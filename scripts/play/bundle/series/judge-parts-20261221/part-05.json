@@ -1,0 +1,470 @@
+{
+ "schema": "vocaflow/play-series-judge-input@1",
+ "proposals_file": "scripts/play/bundle/series/proposals-20261221.json",
+ "series_count": 10,
+ "series": [
+  {
+   "series_id": "author:crystal-warren",
+   "kind": "author",
+   "name": "Crystal Warren",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "1bf0e555-feb2-407b-b625-b9184e580fca",
+     "proposed_order": 1,
+     "title": "The Best Nest",
+     "source": "lets_read",
+     "authors_all": [
+      "Crystal Warren"
+     ],
+     "illustrators": [
+      "Meghan Vermaak"
+     ],
+     "publisher": "Book Dash",
+     "categories": [],
+     "credit_line": "The Best Nest (English), written by Crystal Warren, illustrated by Meghan Vermaak, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/e57a745a-5538-4161-bc31-2a2d7e5625c2?bookLang=4846240843956224, originally published at https://bookdash.org/books/the-best-nest/.",
+     "description": "Two birds go on a quest to find the best nest ever.",
+     "island_level": 3,
+     "word_count": 169,
+     "proposal_reason": "첫 글쓴이 Crystal Warren"
+    },
+    {
+     "book_id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+     "proposed_order": 2,
+     "title": "What’s In The Pot?",
+     "source": "book_dash",
+     "authors_all": [
+      "Crystal Warren"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“What’s In The Pot?”. Written by Crystal Warren. Illustrated by Hayley Alonzo. Designed by Rat Western. Edited by Nabeela Latha Kalla. Book Dash (https://bookdash.org/books/whats-in-the-pot/) — CC BY 4.0",
+     "description": "Sam can’t wait for supper. What’s in the pot? Wait and see.",
+     "island_level": 2,
+     "word_count": 228,
+     "proposal_reason": "첫 글쓴이 Crystal Warren"
+    }
+   ]
+  },
+  {
+   "series_id": "author:edna-gicovi",
+   "kind": "author",
+   "name": "Edna Gicovi",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "97e546ff-c82b-4da0-8bce-675718f87812",
+     "proposed_order": 1,
+     "title": "Brave Bora",
+     "source": "book_dash",
+     "authors_all": [
+      "Edna Gicovi"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Brave Bora”. Written by Edna Gicovi. Illustrated by Ellen Heydenrych. Designed by Raeesah Vawda. Edited by David Mann. Book Dash (https://bookdash.org/books/brave-bora/) — CC BY 4.0",
+     "description": "Going to the doctor can be scary! Can Bora overcome his fears, with a little help from Baba and Jojo?",
+     "island_level": 3,
+     "word_count": 211,
+     "proposal_reason": "첫 글쓴이 Edna Gicovi"
+    },
+    {
+     "book_id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+     "proposed_order": 2,
+     "title": "Tone’s Big Drop",
+     "source": "book_dash",
+     "authors_all": [
+      "Edna Gicovi"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Tone’s Big Drop”. Written by Edna Gicovi. Illustrated by Musonda Kabwe and Robyn Daly. Designed by Robyn Daly. Edited by Monique Whitaker. Book Dash (https://bookdash.org/books/tones-big-drop/) — CC BY 4.0",
+     "description": "Tone the raindrop is wondering what’s way down there on the ground. She and her friend Nyunyu go on a journey to find out.",
+     "island_level": 3,
+     "word_count": 274,
+     "proposal_reason": "첫 글쓴이 Edna Gicovi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:elana-bregin",
+   "kind": "author",
+   "name": "Elana Bregin",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+     "proposed_order": 1,
+     "title": "A Beautiful Day",
+     "source": "book_dash",
+     "authors_all": [
+      "Elana Bregin"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“A Beautiful Day”. Written by Elana Bregin. Illustrated by Lindy Pelzl. Designed by Raeesah Vawda. Book Dash (https://bookdash.org/books/a-beautiful-day/) — CC BY 4.0",
+     "description": "It’s a beautiful day for a picnic. Everyone wants to join in the fun.",
+     "island_level": 2,
+     "word_count": 126,
+     "proposal_reason": "첫 글쓴이 Elana Bregin"
+    },
+    {
+     "book_id": "89029426-c127-407f-ba7d-ab1cce075831",
+     "proposed_order": 2,
+     "title": "Who Took My Shoe?",
+     "source": "book_dash",
+     "authors_all": [
+      "Elana Bregin"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Who Took My Shoe?”. Written by Elana Bregin. Illustrated by Nicki Blackbeard. Designed by Kathryn Elliott. Edited by Mariam Mahomed. Book Dash (https://bookdash.org/books/who-took-my-shoe/) — CC BY 4.0",
+     "description": "Jabulani has lost his school shoe. He can’t find it anywhere. Where can it be?",
+     "island_level": 2,
+     "word_count": 224,
+     "proposal_reason": "첫 글쓴이 Elana Bregin"
+    }
+   ]
+  },
+  {
+   "series_id": "author:gayathri-tirthapura",
+   "kind": "author",
+   "name": "Gayathri Tirthapura",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+     "proposed_order": 1,
+     "title": "More or Less? Need to Guess!",
+     "source": "storyweaver",
+     "authors_all": [
+      "Gayathri Tirthapura"
+     ],
+     "illustrators": [
+      "Sahitya Rani"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Family & Friends",
+      "Lifeskills",
+      "Math",
+      "STEM"
+     ],
+     "credit_line": "More or Less? Need to Guess! (English), written by Gayathri Tirthapura, illustrated by Sahitya Rani, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 4,
+     "word_count": 727,
+     "proposal_reason": "첫 글쓴이 Gayathri Tirthapura"
+    },
+    {
+     "book_id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+     "proposed_order": 2,
+     "title": "Dum Dum-a-Dum Biryani!",
+     "source": "lets_read",
+     "authors_all": [
+      "Gayathri Tirthapura"
+     ],
+     "illustrators": [
+      "Kabini Amin"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Dum Dum-a-Dum Biryani! (English), written by Gayathri Tirthapura, illustrated by Kabini Amin, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/f45e17ea-9bfb-4515-a4ca-b73892d94bc6?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/4772-dum-dum-a-dum-biryani.",
+     "description": "Basha and Sainabi are in a panic. Ammi is ill, and Saira aunty has just announced that she is arriving for lunch - with 23 other people! Budding chef Basha thinks he can cook Ammi's Dum Biryani, but her recipe only makes enough for 4 people. Math wiz Sainabi jumps in to help, declaring that she know",
+     "island_level": 5,
+     "word_count": 1054,
+     "proposal_reason": "첫 글쓴이 Gayathri Tirthapura"
+    }
+   ]
+  },
+  {
+   "series_id": "author:hani-du-toit",
+   "kind": "author",
+   "name": "Hani du Toit",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+     "proposed_order": 1,
+     "title": "Just Like Me",
+     "source": "book_dash",
+     "authors_all": [
+      "Hani du Toit"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Just Like Me”. Written by Hani du Toit. Illustrated by Mary-Anne Hampton. Designed by Christian Jaggers. Edited by Carla Lever. Book Dash (https://bookdash.org/books/just-like-me/) — CC BY 4.0",
+     "description": "It’s Rahah’s birthday party. Mum wants to know who she will invite. Will they all fit in?",
+     "island_level": 3,
+     "word_count": 190,
+     "proposal_reason": "첫 글쓴이 Hani du Toit"
+    },
+    {
+     "book_id": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+     "proposed_order": 2,
+     "title": "The Best Gift",
+     "source": "book_dash",
+     "authors_all": [
+      "Hani du Toit"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The Best Gift”. Written by Hani du Toit. Illustrated by Chantelle & Burgen Thorne. Designed by Ezra Harerimana. Edited by Alison Ziki. Book Dash (https://bookdash.org/books/the-best-gift/) — CC BY 4.0",
+     "description": "Jibraan explores his many talents and gifts. He loves learning new skills. But what’s the Best Gift of all?",
+     "island_level": 4,
+     "word_count": 367,
+     "proposal_reason": "첫 글쓴이 Hani du Toit"
+    }
+   ]
+  },
+  {
+   "series_id": "author:ingrid-schechter",
+   "kind": "author",
+   "name": "Ingrid Schechter",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+     "proposed_order": 1,
+     "title": "This is Mara's family",
+     "source": "african_storybook",
+     "authors_all": [
+      "Ingrid Schechter",
+      "African Storybook"
+     ],
+     "illustrators": [
+      "Zito Jorge Ngovene"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "This is Mara's family, written by Ingrid Schechter, adapted by African Storybook, illustrated by Zito Jorge Ngovene, language: English, © African Storybook Initiative 2019, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=32409)",
+     "description": "All about a little girl\\'s family,  using simple sentences.",
+     "island_level": 2,
+     "word_count": 53,
+     "proposal_reason": "첫 글쓴이 Ingrid Schechter"
+    },
+    {
+     "book_id": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+     "proposed_order": 2,
+     "title": "My cat is hiding",
+     "source": "african_storybook",
+     "authors_all": [
+      "Ingrid Schechter"
+     ],
+     "illustrators": [
+      "Bronwen Heath and Ingrid Schechter"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "My cat is hiding, written by Ingrid Schechter, illustrated by Bronwen Heath, Ingrid Schechter, language: English, © African Storybook Initiative 2019, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=32340)",
+     "description": "A full-colour Level 2 version of the storybook \\\"Where is my cat?\\\" Good practice for asking and answering questions,  and vocabulary for prepositions and parts of a home.",
+     "island_level": 2,
+     "word_count": 120,
+     "proposal_reason": "첫 글쓴이 Ingrid Schechter"
+    }
+   ]
+  },
+  {
+   "series_id": "author:judith-baker",
+   "kind": "author",
+   "name": "Judith Baker",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+     "proposed_order": 1,
+     "title": "Elephant's nose",
+     "source": "african_storybook",
+     "authors_all": [
+      "Judith Baker",
+      "Lorato Trok",
+      "African Storybook"
+     ],
+     "illustrators": [
+      "Wiehan de Jager"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Elephant's nose, written by Judith Baker, Lorato Trok, translated by African Storybook, illustrated by Wiehan de Jager, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=15093)",
+     "description": "Why does the elephant have a long nose?",
+     "island_level": 3,
+     "word_count": 248,
+     "proposal_reason": "첫 글쓴이 Judith Baker"
+    },
+    {
+     "book_id": "59654648-761a-4d26-b9c4-b1a053b2749d",
+     "proposed_order": 2,
+     "title": "Curious baby elephant",
+     "source": "african_storybook",
+     "authors_all": [
+      "Judith Baker",
+      "Lorato Trok"
+     ],
+     "illustrators": [
+      "Wiehan de Jager"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Curious baby elephant, written by Judith Baker, Lorato Trok, illustrated by Wiehan de Jager, language: English, © African Storybook Initiative 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=1881)",
+     "description": "Elephants once had short noses, but thanks to a curious baby elephant, they ended up with useful long trunks.",
+     "island_level": 3,
+     "word_count": 341,
+     "proposal_reason": "첫 글쓴이 Judith Baker"
+    }
+   ]
+  },
+  {
+   "series_id": "author:kiran-kasturia",
+   "kind": "author",
+   "name": "Kiran Kasturia",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7599d2a0-2404-4cad-8826-da6ee0288391",
+     "proposed_order": 1,
+     "title": "The Red Raincoat",
+     "source": "storyweaver",
+     "authors_all": [
+      "Kiran Kasturia"
+     ],
+     "illustrators": [
+      "Zainab Tambawalla"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Family & Friends",
+      "Fiction",
+      "Read-Aloud Stories",
+      "Science & Nature"
+     ],
+     "credit_line": "The Red Raincoat (English), written by Kiran Kasturia, illustrated by Zainab Tambawalla, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 2,
+     "word_count": 231,
+     "proposal_reason": "첫 글쓴이 Kiran Kasturia"
+    },
+    {
+     "book_id": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+     "proposed_order": 2,
+     "title": "Bheema, the Sleepyhead",
+     "source": "lets_read",
+     "authors_all": [
+      "Kiran Kasturia"
+     ],
+     "illustrators": [
+      "Shweta Mohapatra"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Bheema, the Sleepyhead (English), written by Kiran Kasturia, illustrated by Shweta Mohapatra, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/084ecbad-3ec0-4378-8bea-6831abfa8a33?bookLang=4846240843956224, originally published at https://storyweaver.org.in/.",
+     "description": "Bheema has a problem that many of us have every morning. He just can't wake up on time! A little friend helps him. Would you like to find out how?",
+     "island_level": 4,
+     "word_count": 281,
+     "proposal_reason": "첫 글쓴이 Kiran Kasturia"
+    }
+   ]
+  },
+  {
+   "series_id": "author:leo-daly",
+   "kind": "author",
+   "name": "Leo Daly",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+     "proposed_order": 1,
+     "title": "Lynne\\'s birthday surprise",
+     "source": "african_storybook",
+     "authors_all": [
+      "Leo Daly"
+     ],
+     "illustrators": [
+      "Marleen Visser"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Lynne's birthday surprise, written by Leo Daly, illustrated by Marleen Visser, language: English, © African Storybook Initiative 2017, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=20158)",
+     "description": "Lynne has done a lot of work getting things ready for her birthday party, but will a burnt cake ruin everything? (Also available in Level 2).",
+     "island_level": 5,
+     "word_count": 980,
+     "proposal_reason": "첫 글쓴이 Leo Daly"
+    },
+    {
+     "book_id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+     "proposed_order": 2,
+     "title": "Little Jojo\\'s long tall tale",
+     "source": "african_storybook",
+     "authors_all": [
+      "Leo Daly"
+     ],
+     "illustrators": [
+      "Marleen Visser"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Little Jojo's long tall tale, written by Leo Daly, illustrated by Marleen Visser, language: English, © African Storybook Initiative 2017, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19923)",
+     "description": "The Chief of the Village of Many Shapes has lost the special horn that he blows to start the springtime party. Little Jojo goes in search of the missing horn, but can he find it?",
+     "island_level": 5,
+     "word_count": 1047,
+     "proposal_reason": "첫 글쓴이 Leo Daly"
+    }
+   ]
+  },
+  {
+   "series_id": "author:letta-machoga",
+   "kind": "author",
+   "name": "Letta Machoga",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+     "proposed_order": 1,
+     "title": "Rain",
+     "source": "african_storybook",
+     "authors_all": [
+      "Letta Machoga",
+      "Lorato Trok"
+     ],
+     "illustrators": [
+      "Marleen Visser"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Rain, written by Letta Machoga, translated by Lorato Trok, illustrated by Marleen Visser, language: English, © African Storybook Initiative and Molteno Institute 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=9828)",
+     "description": "All children love playing with water!",
+     "island_level": 2,
+     "word_count": 45,
+     "proposal_reason": "첫 글쓴이 Letta Machoga"
+    },
+    {
+     "book_id": "becf49ab-e277-42ce-a3b0-c29453997c31",
+     "proposed_order": 2,
+     "title": "Rain for Nomvula",
+     "source": "african_storybook",
+     "authors_all": [
+      "Letta Machoga",
+      "Nolitha Bikitsha"
+     ],
+     "illustrators": [
+      "Marleen Visser"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Rain for Nomvula, written by Letta Machoga, translated by Nolitha Bikitsha, illustrated by Marleen Visser, language: English, © African Storybook Initiative and Molteno Institute 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=9830)",
+     "description": "Nomvula wants to play - but first it is too hot, and then it is too wet. She discovers it is fun to play in the rain.",
+     "island_level": 3,
+     "word_count": 191,
+     "proposal_reason": "첫 글쓴이 Letta Machoga"
+    }
+   ]
+  }
+ ],
+ "part": 5
+}

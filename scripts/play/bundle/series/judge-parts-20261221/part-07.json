@@ -1,0 +1,484 @@
+{
+ "schema": "vocaflow/play-series-judge-input@1",
+ "proposals_file": "scripts/play/bundle/series/proposals-20261221.json",
+ "series_count": 10,
+ "series": [
+  {
+   "series_id": "author:peter-k-amoabil",
+   "kind": "author",
+   "name": "Peter K. Amoabil",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+     "proposed_order": 1,
+     "title": "Achiodem's School Tour: A Day of Discovery",
+     "source": "african_storybook",
+     "authors_all": [
+      "Peter K. Amoabil"
+     ],
+     "illustrators": [
+      "Peter K. Amoabil"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Achiodem's School Tour: A Day of Discovery, written by Peter K. Amoabil, illustrated by Peter K. Amoabil, language: English, © African Storybook Initiative 2025, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=50045)",
+     "description": "This book is a story about Achiodem\\'s tour of his school. The storybook\\'s images are AI-generated, published by Peter K. Amoabil from Ghana, an ASb Champion supported by the mc2h Foundation.",
+     "island_level": 4,
+     "word_count": 196,
+     "proposal_reason": "첫 글쓴이 Peter K. Amoabil"
+    },
+    {
+     "book_id": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+     "proposed_order": 2,
+     "title": "The Big Game: Friendship and Football",
+     "source": "african_storybook",
+     "authors_all": [
+      "Peter K. Amoabil"
+     ],
+     "illustrators": [
+      "Language - English"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "The Big Game: Friendship and Football, written by Peter K. Amoabil, language: English, © African Storybook Initiative 2025, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=50056)",
+     "description": "This storybook was created by Peter K. Amoabil, an ASb champion from Ghana. The images are AI-generated. It is part of ASb champions programme in collaboration with the mch2 Foundation.",
+     "island_level": 4,
+     "word_count": 230,
+     "proposal_reason": "첫 글쓴이 Peter K. Amoabil"
+    }
+   ]
+  },
+  {
+   "series_id": "author:priyadarshini-gogoi",
+   "kind": "author",
+   "name": "Priyadarshini Gogoi",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+     "proposed_order": 1,
+     "title": "When We Are Home",
+     "source": "storyweaver",
+     "authors_all": [
+      "Priyadarshini Gogoi"
+     ],
+     "illustrators": [
+      "Pankaj Saikia"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Award Winning",
+      "Events in Life",
+      "Family & Friends",
+      "Me and My Daily Life",
+      "My Surroundings",
+      "Place & Culture",
+      "STEM"
+     ],
+     "credit_line": "When We Are Home (English), written by Priyadarshini Gogoi, illustrated by Pankaj Saikia, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 3,
+     "word_count": 102,
+     "proposal_reason": "첫 글쓴이 Priyadarshini Gogoi"
+    },
+    {
+     "book_id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+     "proposed_order": 2,
+     "title": "Have You Ever Climbed a Tree?",
+     "source": "storyweaver",
+     "authors_all": [
+      "Priyadarshini Gogoi"
+     ],
+     "illustrators": [
+      "Barkha Lohia"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Adventure & Mystery",
+      "Award Winning",
+      "Hobbies & Interests",
+      "My Surroundings",
+      "Place & Culture",
+      "STEM"
+     ],
+     "credit_line": "Have You Ever Climbed a Tree? (English), written by Priyadarshini Gogoi, illustrated by Barkha Lohia, a branch of a moringa tree, by Barkha Lohia, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 4,
+     "word_count": 249,
+     "proposal_reason": "첫 글쓴이 Priyadarshini Gogoi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:rajiv-eipe",
+   "kind": "author",
+   "name": "Rajiv Eipe",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+     "proposed_order": 1,
+     "title": "Ammachi's Amazing Machines",
+     "source": "storyweaver",
+     "authors_all": [
+      "Rajiv Eipe"
+     ],
+     "illustrators": [
+      "Rajiv Eipe"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Award Winning",
+      "Family & Friends",
+      "Lifeskills",
+      "Place & Culture",
+      "Read-Aloud Stories",
+      "STEM",
+      "Science & Nature"
+     ],
+     "credit_line": "Ammachi's Amazing Machines (English), written by Rajiv Eipe, illustrated by Rajiv Eipe, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 2,
+     "word_count": 188,
+     "proposal_reason": "첫 글쓴이 Rajiv Eipe"
+    },
+    {
+     "book_id": "49114885-94d2-467a-806e-a28d846d81ce",
+     "proposed_order": 2,
+     "title": "DIVE!",
+     "source": "gdl",
+     "authors_all": [
+      "Rajiv Eipe"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“DIVE!”. Author: Rajiv Eipe · Illustrator: Rajiv Eipe. Publisher: StoryWeaver. This story: DIVE! is written by Rajiv Eipe . © Pratham Books , 2016. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/dive/) — CC-BY-4.0",
+     "description": "Take a dive with us into the spectacular world of coral reefs, and catch a glimpse of some strange and beautiful sea creatures!",
+     "island_level": 4,
+     "word_count": 728,
+     "proposal_reason": "첫 글쓴이 Rajiv Eipe"
+    }
+   ]
+  },
+  {
+   "series_id": "author:rukmini-banerji",
+   "kind": "author",
+   "name": "Rukmini Banerji",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+     "proposed_order": 1,
+     "title": "City of Stories",
+     "source": "lets_read",
+     "authors_all": [
+      "Rukmini Banerji"
+     ],
+     "illustrators": [
+      "Bindia Thapar"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "City of Stories (English), written by Rukmini Banerji, illustrated by Bindia Thapar, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/f15d6c7b-06ef-4991-80fa-5b13f0e07e76?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/6887-city-of-stories.",
+     "description": "Nobody in the city has time to tell a story, until Didi and a little girl start a tidal wave of stories, that washes over everybody. Read this fascinating fable of transformation of a city into the City of Stories.",
+     "island_level": 4,
+     "word_count": 1026,
+     "proposal_reason": "첫 글쓴이 Rukmini Banerji"
+    },
+    {
+     "book_id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+     "proposed_order": 2,
+     "title": "Counting on Moru",
+     "source": "gdl",
+     "authors_all": [
+      "Rukmini Banerji"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Counting on Moru”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/counting-on-moru/) — CC-BY-4.0",
+     "description": "In Moru's world, numbers danced, digits waved out and long division looked ike a graceful tail. But one day, this world came crumbling down in school. Moru then became the local bully. Then, someone helped him discover the joy of learning again. Read all about it in this heartwarming story.",
+     "island_level": 5,
+     "word_count": 1962,
+     "proposal_reason": "첫 글쓴이 Rukmini Banerji"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sam-beckbessinger",
+   "kind": "author",
+   "name": "Sam Beckbessinger",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+     "proposed_order": 1,
+     "title": "Lost Toy",
+     "source": "lets_read",
+     "authors_all": [
+      "Sam Beckbessinger"
+     ],
+     "illustrators": [
+      "Amy Slatem"
+     ],
+     "publisher": "Book Dash",
+     "categories": [],
+     "credit_line": "Lost Toy (English), written by Sam Beckbessinger, illustrated by Amy Slatem, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/b5acf17c-2140-44ca-aee8-8170679f4c00?bookLang=4846240843956224, originally published at https://bookdash.org/books/lost-toy/.",
+     "description": "A child has lost their favourite toy. They are so sad. Will some kind strangers help?",
+     "island_level": 1,
+     "word_count": 0,
+     "proposal_reason": "첫 글쓴이 Sam Beckbessinger"
+    },
+    {
+     "book_id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+     "proposed_order": 2,
+     "title": "How to Tame a Monster",
+     "source": "book_dash",
+     "authors_all": [
+      "Sam Beckbessinger"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“How to Tame a Monster”. Written by Sam Beckbessinger. Illustrated by Anja Venter. Designed by Wilna Combrinck. Edited by Carla Lever. Book Dash (https://bookdash.org/books/how-to-tame-a-monster/) — CC BY 4.0",
+     "description": "When Lwando’s little sister gets mad, she turns into a monster. Can Lwando help her tame her big feelings?",
+     "island_level": 2,
+     "word_count": 116,
+     "proposal_reason": "첫 글쓴이 Sam Beckbessinger"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sanjiv-jaiswal-sanjay",
+   "kind": "author",
+   "name": "Sanjiv Jaiswal 'Sanjay'",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+     "proposed_order": 1,
+     "title": "Playtime",
+     "source": "lets_read",
+     "authors_all": [
+      "Sanjiv Jaiswal 'Sanjay'"
+     ],
+     "illustrators": [
+      "Ajit Narayan"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Playtime (English), written by Sanjiv Jaiswal 'Sanjay', illustrated by Ajit Narayan, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/c97206d4-3362-4670-8443-da9f185a814b?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/375-playtime.",
+     "description": "Golu and Chhotu sure make a funny pair. Read about their antics in this funny story.",
+     "island_level": 3,
+     "word_count": 137,
+     "proposal_reason": "첫 글쓴이 Sanjiv Jaiswal 'Sanjay'"
+    },
+    {
+     "book_id": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+     "proposed_order": 2,
+     "title": "The Royal Toothache",
+     "source": "gdl",
+     "authors_all": [
+      "Sanjiv Jaiswal 'Sanjay'"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The Royal Toothache”. Author: Sanjiv Jaiswal 'Sanjay' · Illustrator: Ajit Narayan · Translator: Manisha Chaudhry. Publisher: StoryWeaver. This story: The Royal Toothache is translated by Manisha Chaudhry . The © for this translation lies with Pratham Books, 2006. Some rights reserved. Released under CC BY 4.0 license. Based on Original story: ' राजा का दर्द ' , by Sanjiv Jaiswal 'Sanjay' . © Prat",
+     "description": "Even the king of the jungle must keep his teeth clean. Read this sweet story about who taught him this important lesson.",
+     "island_level": 2,
+     "word_count": 223,
+     "proposal_reason": "첫 글쓴이 Sanjiv Jaiswal 'Sanjay'"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sharon-uja-ikpoko",
+   "kind": "author",
+   "name": "Sharon-Uja Ikpoko",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "d7fbca52-f443-4171-8950-f715744cf912",
+     "proposed_order": 1,
+     "title": "Who is following Orok?",
+     "source": "african_storybook",
+     "authors_all": [
+      "Sharon-Uja Ikpoko"
+     ],
+     "illustrators": [
+      "AI Gemini"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Who is following Orok?, written by Sharon-Uja Ikpoko, illustrated by AI Gemini, language: English, © African Storybook Initiative 2026, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=52929)",
+     "description": "The funny story of a young boy\\'s first experience of his shadow.",
+     "island_level": 3,
+     "word_count": 125,
+     "proposal_reason": "첫 글쓴이 Sharon-Uja Ikpoko"
+    },
+    {
+     "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+     "proposed_order": 2,
+     "title": "Esuuk Builds a Bridge",
+     "source": "african_storybook",
+     "authors_all": [
+      "Sharon-Uja Ikpoko"
+     ],
+     "illustrators": [
+      "Language - English"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Esuuk builds a bridge, written by Sharon-Uja Ikpoko, language: English, © African Storybook Initiative 2025, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=50345)",
+     "description": "This story is about a zebra who designed and built a bridge with her friends. It was created by the ASb Champion from Calabar 2025. The images are AI-generated.",
+     "island_level": 3,
+     "word_count": 155,
+     "proposal_reason": "첫 글쓴이 Sharon-Uja Ikpoko"
+    }
+   ]
+  },
+  {
+   "series_id": "author:simon-ipoo",
+   "kind": "author",
+   "name": "Simon Ipoo",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+     "proposed_order": 1,
+     "title": "Palm tree",
+     "source": "african_storybook",
+     "authors_all": [
+      "Simon Ipoo"
+     ],
+     "illustrators": [
+      "Rob Owen"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Palm tree, written by Simon Ipoo, translated by Simon Ipoo, illustrated by Rob Owen, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=13626)",
+     "description": "An elder from Turkana teaches us about the importance of palm trees.",
+     "island_level": 2,
+     "word_count": 64,
+     "proposal_reason": "첫 글쓴이 Simon Ipoo"
+    },
+    {
+     "book_id": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+     "proposed_order": 2,
+     "title": "Akadeli's Lucky Day",
+     "source": "african_storybook",
+     "authors_all": [
+      "Simon Ipoo",
+      "Ursula Nafula"
+     ],
+     "illustrators": [
+      "Rob Owen"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Akadeli's Lucky Day, written by Simon Ipoo, translated by Ursula Nafula, illustrated by Rob Owen, language: English, © African Storybook Initiative 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19095)",
+     "description": "Four girls go out to pick wild fruits. When three play a dirty trick on the other one,  they don\\'t know it would be her lucky day.",
+     "island_level": 3,
+     "word_count": 220,
+     "proposal_reason": "첫 글쓴이 Simon Ipoo"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sudeshna-shome-ghosh",
+   "kind": "author",
+   "name": "Sudeshna Shome Ghosh",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+     "proposed_order": 1,
+     "title": "How Many?",
+     "source": "storyweaver",
+     "authors_all": [
+      "Sudeshna Shome Ghosh",
+      "Sudeshna  Shome Ghosh"
+     ],
+     "illustrators": [
+      "Sayan  Mukherjee"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Animal Stories",
+      "Living Things",
+      "Math",
+      "STEM"
+     ],
+     "credit_line": "How Many? (English), written by Sudeshna Shome Ghosh, illustrated by Sayan Mukherjee, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 1,
+     "word_count": 141,
+     "proposal_reason": "첫 글쓴이 Sudeshna Shome Ghosh"
+    },
+    {
+     "book_id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+     "proposed_order": 2,
+     "title": "A Friend for Little Goat",
+     "source": "gdl",
+     "authors_all": [
+      "Sudeshna Shome Ghosh"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“A Friend for Little Goat”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/a-friend-for-little-goat/) — CC-BY-4.0",
+     "description": "Little Goat does not really like going to school. The school is so big, and Little Goat is so little. But he discovers that friends make school a happier place.",
+     "island_level": 4,
+     "word_count": 639,
+     "proposal_reason": "첫 글쓴이 Sudeshna Shome Ghosh"
+    }
+   ]
+  },
+  {
+   "series_id": "author:tania-kliphuis",
+   "kind": "author",
+   "name": "Tania Kliphuis",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+     "proposed_order": 1,
+     "title": "How do you want your eggs?",
+     "source": "book_dash",
+     "authors_all": [
+      "Tania Kliphuis"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“How do you want your eggs?”. Written by Tania Kliphuis. Illustrated by Richard Bolland. Designed by Takadzo Makahane. Edited by Ester Levinrad. Book Dash (https://bookdash.org/books/how-do-you-want-your-eggs/) — CC BY 4.0",
+     "description": "Boiled, scrambled or fried? How does Luzuko want his eggs?",
+     "island_level": 2,
+     "word_count": 62,
+     "proposal_reason": "첫 글쓴이 Tania Kliphuis"
+    },
+    {
+     "book_id": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+     "proposed_order": 2,
+     "title": "The Box",
+     "source": "book_dash",
+     "authors_all": [
+      "Tania Kliphuis"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The Box”. Written by Tania Kliphuis. Illustrated by Nicola Anne Smith. Designed by Mari Retief. Edited by Angela Briggs. Book Dash (https://bookdash.org/books/the-box/) — CC BY 4.0",
+     "description": "Dad comes home with a box. Boring. Until Max and Andi’s friends come to play… What will they do with the box?",
+     "island_level": 2,
+     "word_count": 62,
+     "proposal_reason": "첫 글쓴이 Tania Kliphuis"
+    }
+   ]
+  }
+ ],
+ "part": 7
+}

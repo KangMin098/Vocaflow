@@ -1,0 +1,3566 @@
+{
+ "schema": "vocaflow/play-series-proposals@1",
+ "generated_from": "scripts/play/bundle/series/propose.mjs",
+ "rules": [
+  "hero > author > theme, 한 책은 한 묶음",
+  "author = 첫 글쓴이, 플랫폼·전래 표기 제외",
+  "같은 작품 다른 원천 사본은 한 작품으로 세고 붙여 둔다",
+  "차례 = 원천 차례 정보 없음 → 낱말 수 적은 책부터"
+ ],
+ "summary": {
+  "series": 80,
+  "by_kind": {
+   "hero": 3,
+   "author": 73,
+   "theme": 4
+  },
+  "member_books": 264,
+  "books_total": 597
+ },
+ "proposals": [
+  {
+   "series_id": "hero:anansi",
+   "kind": "hero",
+   "name": "Anansi",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+     "bundle_id": "2db9db5c-68ef-40d4-923f-8aad8c7cf081",
+     "title": "Lazy Anansi",
+     "source": "african_storybook",
+     "author": null,
+     "level": 2,
+     "word_count": 86,
+     "order": 1,
+     "why": "제목의 주인공 Anansi(가나 전래 이야기, 같은 원천 African Storybook)"
+    },
+    {
+     "book_id": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+     "bundle_id": "404cf316-2fcf-4904-849c-732af8623f52",
+     "title": "Anansi and wisdom",
+     "source": "african_storybook",
+     "author": null,
+     "level": 5,
+     "word_count": 285,
+     "order": 2,
+     "why": "제목의 주인공 Anansi(가나 전래 이야기, 같은 원천 African Storybook)"
+    },
+    {
+     "book_id": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+     "bundle_id": "a641cd4c-ccab-4c53-b042-f1618eb4f875",
+     "title": "Anansi and Vulture",
+     "source": "african_storybook",
+     "author": null,
+     "level": 4,
+     "word_count": 507,
+     "order": 3,
+     "why": "제목의 주인공 Anansi(가나 전래 이야기, 같은 원천 African Storybook)"
+    },
+    {
+     "book_id": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+     "bundle_id": "93f84426-21ec-4d15-a743-88167fd6833a",
+     "title": "Anansi and Turtle",
+     "source": "african_storybook",
+     "author": null,
+     "level": 5,
+     "word_count": 568,
+     "order": 4,
+     "why": "제목의 주인공 Anansi(가나 전래 이야기, 같은 원천 African Storybook)"
+    },
+    {
+     "book_id": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+     "bundle_id": "e1d9db38-8adc-417a-98ac-b4b99bc53654",
+     "title": "Anansi, the Crows, and the Crocodiles",
+     "source": "african_storybook",
+     "author": null,
+     "level": 5,
+     "word_count": 708,
+     "order": 5,
+     "why": "제목의 주인공 Anansi(가나 전래 이야기, 같은 원천 African Storybook)"
+    }
+   ]
+  },
+  {
+   "series_id": "hero:sister-sister",
+   "kind": "hero",
+   "name": "Sister! Sister!",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "50e1932d-f34a-4347-a90e-1e455b791e43",
+     "bundle_id": "08627dea-a2c1-4d05-8986-f9ebbe6de702",
+     "title": "Sister! Sister! Where Does the Sun Go at Night?",
+     "source": "gdl",
+     "author": "Roopa Pai",
+     "level": 5,
+     "word_count": 660,
+     "order": 1,
+     "why": "제목 「Sister! Sister! …?」 — Roopa Pai 의 같은 두 자매 질문 시리즈 · 같은 작품의 다른 원천 사본(gdl, lets_read)"
+    },
+    {
+     "book_id": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+     "bundle_id": "ec7ad4f8-5542-4b26-8938-fbfaa0de36d1",
+     "title": "Sister Where Does the Sun Go at Night?",
+     "source": "gdl",
+     "author": "Roopa Pai",
+     "level": 5,
+     "word_count": 660,
+     "order": 2,
+     "why": "제목 「Sister! Sister! …?」 — Roopa Pai 의 같은 두 자매 질문 시리즈 · 같은 작품의 다른 원천 사본(gdl, lets_read)"
+    },
+    {
+     "book_id": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+     "bundle_id": "99fa8f0b-0a54-4f67-9c17-6a4cf130892c",
+     "title": "Sister! Sister! Where Does the Sun Go at Night?",
+     "source": "lets_read",
+     "author": "Roopa Pai",
+     "level": 5,
+     "word_count": 660,
+     "order": 3,
+     "why": "제목 「Sister! Sister! …?」 — Roopa Pai 의 같은 두 자매 질문 시리즈 · 같은 작품의 다른 원천 사본(gdl, gdl)"
+    },
+    {
+     "book_id": "1a291673-8770-4f1b-9447-f68c167d83fd",
+     "bundle_id": "adc72be7-a7b2-4cd9-921f-c3230ca89513",
+     "title": "Sister! Sister! Why is the Sky So Blue?",
+     "source": "gdl",
+     "author": "Roopa Pai",
+     "level": 5,
+     "word_count": 724,
+     "order": 4,
+     "why": "제목 「Sister! Sister! …?」 — Roopa Pai 의 같은 두 자매 질문 시리즈 · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "b28326dd-a4e3-4098-987f-2dc209dda889",
+     "bundle_id": "5019d69d-fb90-4914-8e6c-ad6558bbdbdd",
+     "title": "Sister! Sister! Why is the Sky So Blue?",
+     "source": "lets_read",
+     "author": "Roopa Pai",
+     "level": 5,
+     "word_count": 727,
+     "order": 5,
+     "why": "제목 「Sister! Sister! …?」 — Roopa Pai 의 같은 두 자매 질문 시리즈 · 같은 작품의 다른 원천 사본(gdl)"
+    },
+    {
+     "book_id": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+     "bundle_id": "7c272a7d-fb1b-4f40-90a1-cdd1cd95e9c6",
+     "title": "Sister! Sister! Where Does Thunder Come From?",
+     "source": "lets_read",
+     "author": "Roopa Pai",
+     "level": 5,
+     "word_count": 728,
+     "order": 6,
+     "why": "제목 「Sister! Sister! …?」 — Roopa Pai 의 같은 두 자매 질문 시리즈"
+    },
+    {
+     "book_id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+     "bundle_id": "2670adb6-2ac0-49c4-9702-0fa3139fcf75",
+     "title": "Sister, Sister, Why Don't Things Fall Up?",
+     "source": "lets_read",
+     "author": "Roopa Pai",
+     "level": 4,
+     "word_count": 740,
+     "order": 7,
+     "why": "제목 「Sister! Sister! …?」 — Roopa Pai 의 같은 두 자매 질문 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "hero:cat-and-dog",
+   "kind": "hero",
+   "name": "Cat & Dog",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "11b79b03-08cb-4343-9306-d1367e051a48",
+     "bundle_id": "35e26b27-32c2-4568-9446-01471281beba",
+     "title": "Cat & Dog and the Yam",
+     "source": "gdl",
+     "author": "Elke Leisink",
+     "level": 4,
+     "word_count": 180,
+     "order": 1,
+     "why": "제목의 주인공 Cat & Dog(Leisink, Biblionef 시리즈)"
+    },
+    {
+     "book_id": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+     "bundle_id": "49bbd737-8c59-4e12-9c38-897fc898341a",
+     "title": "Cat & Dog and the Hat",
+     "source": "gdl",
+     "author": "Elke and René Leisink",
+     "level": 2,
+     "word_count": 199,
+     "order": 2,
+     "why": "제목의 주인공 Cat & Dog(Leisink, Biblionef 시리즈)"
+    },
+    {
+     "book_id": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+     "bundle_id": "efd74289-2835-4b9c-b2c6-3be85d3f69cd",
+     "title": "Cat & Dog: Dog Is Cold",
+     "source": "gdl",
+     "author": "René Leisink Elke Leisink",
+     "level": 2,
+     "word_count": 237,
+     "order": 3,
+     "why": "제목의 주인공 Cat & Dog(Leisink, Biblionef 시리즈)"
+    }
+   ]
+  },
+  {
+   "series_id": "author:ursula-nafula",
+   "kind": "author",
+   "name": "Ursula Nafula",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+     "bundle_id": "3d6a8a23-eeaf-4b8b-9b4b-b825b8630cbe",
+     "title": "I Am a Girl",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 1,
+     "word_count": 0,
+     "order": 1,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+     "bundle_id": "bce963c0-09ab-4fc1-ad04-f547dc09cfb6",
+     "title": "I Like",
+     "source": "lets_read",
+     "author": "Ursula Nafula",
+     "level": 1,
+     "word_count": 0,
+     "order": 2,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "ded52abe-9fa2-4255-a315-c618b288b397",
+     "bundle_id": "2f82c15c-055f-4c90-aec1-2f5dd7a2a37c",
+     "title": "What shall I use to travel?",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 2,
+     "word_count": 124,
+     "order": 3,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+     "bundle_id": "eb5d0736-1a55-45ee-9e6b-9e72cad62cee",
+     "title": "Annoying mosquito",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 2,
+     "word_count": 128,
+     "order": 4,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "fd86b405-f943-45d6-9e2a-b62cbfefcec7",
+     "bundle_id": "8a2b1234-2f1b-4f12-a628-1119cca2c339",
+     "title": "Wind",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 2,
+     "word_count": 128,
+     "order": 5,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+     "bundle_id": "e5413f22-d065-474f-9529-60e4833a750a",
+     "title": "Khalai talks to plants",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 3,
+     "word_count": 156,
+     "order": 6,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+     "bundle_id": "0a9fdf44-d618-4273-a684-d1cef36cc23a",
+     "title": "My first pair of shoes",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 2,
+     "word_count": 316,
+     "order": 7,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+     "bundle_id": "1ee309c2-a2ea-4f70-b763-94b075b0c7cc",
+     "title": "Akai's special mat",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 3,
+     "word_count": 350,
+     "order": 8,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+     "bundle_id": "4909c7d1-6fea-412f-a379-573e6ce54ec7",
+     "title": "Grandma\\'s bananas",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 5,
+     "word_count": 532,
+     "order": 9,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "df514a71-9a30-4d25-be06-91000b96c385",
+     "bundle_id": "20affdc5-baff-4bfa-846d-191626871b05",
+     "title": "Abike\\'s day",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 5,
+     "word_count": 583,
+     "order": 10,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+     "bundle_id": "9c41fb08-ef18-425d-a0c4-42d096d68daf",
+     "title": "My first day at the market",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 4,
+     "word_count": 608,
+     "order": 11,
+     "why": "첫 글쓴이 Ursula Nafula"
+    },
+    {
+     "book_id": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+     "bundle_id": "138903ae-e086-40d2-8aa4-e9cf4357fda9",
+     "title": "Waiting for baby",
+     "source": "african_storybook",
+     "author": "Ursula Nafula",
+     "level": 5,
+     "word_count": 651,
+     "order": 12,
+     "why": "첫 글쓴이 Ursula Nafula"
+    }
+   ]
+  },
+  {
+   "series_id": "author:komar-rien-komar-cheh",
+   "kind": "author",
+   "name": "Komar Rien Komar Cheh",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+     "bundle_id": "a0511a95-2a46-4fe6-a62d-818bc8f048cb",
+     "title": "The Lion Runs and the Cow Walks",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 24,
+     "order": 1,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+     "bundle_id": "6d9fd62a-fb31-4a3a-b82f-58ec73c2f1fd",
+     "title": "Hide-and-Seek",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 25,
+     "order": 2,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+     "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+     "title": "Let's Count Legs",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 1,
+     "word_count": 36,
+     "order": 3,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+     "bundle_id": "de06aac7-1555-4621-97af-c215e408ef04",
+     "title": "Turtle Dove",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 46,
+     "order": 4,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+     "bundle_id": "4a061fdd-a661-4df8-9ddd-281eac8ac584",
+     "title": "Everyone Eats",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 52,
+     "order": 5,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+     "bundle_id": "34a49ab7-56db-45b6-a528-9adaca00ccd1",
+     "title": "Run, Run, Run!",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 61,
+     "order": 6,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+     "bundle_id": "c7025d80-b54c-4f67-abb5-db00259673c2",
+     "title": "Can Duck Jump?",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 63,
+     "order": 7,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+     "bundle_id": "75e5be8c-89cf-42ef-b497-aaccc59ba34e",
+     "title": "We Visit Siem Reap",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 63,
+     "order": 8,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+     "bundle_id": "677c8dbc-98b5-4f73-a963-7c3138c27cfa",
+     "title": "Toto Imitates Grandpa",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 67,
+     "order": 9,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+     "bundle_id": "63623a23-5a4c-4160-9062-8945c48d9e71",
+     "title": "Whose Voice is This?",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 72,
+     "order": 10,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+     "bundle_id": "9c7290c0-862f-434b-a09d-f4300ec8701b",
+     "title": "Knock! Knock! Knock!",
+     "source": "lets_read",
+     "author": "Komar Rien Komar Cheh",
+     "level": 2,
+     "word_count": 127,
+     "order": 11,
+     "why": "글쓴이 표기가 단체(Komar Rien Komar Cheh) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:little-zebra-books",
+   "kind": "author",
+   "name": "Little Zebra Books",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+     "bundle_id": "dbbec234-8a05-4892-91a8-7f5dea790520",
+     "title": "Body",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 10,
+     "order": 1,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+     "bundle_id": "637315ce-081a-4a10-8295-31f3d538646a",
+     "title": "Everyone is Different",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 10,
+     "order": 2,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+     "bundle_id": "10c06096-24df-4526-a916-5c048bdaf587",
+     "title": "Face",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 10,
+     "order": 3,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+     "bundle_id": "97e70c4f-5467-41f4-97ec-6ac8a51eeebd",
+     "title": "Farm animals",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 10,
+     "order": 4,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+     "bundle_id": "fbf9faa4-b0b8-4f90-8e7b-4e4d1035b5ce",
+     "title": "What Are They Doing?",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 18,
+     "order": 5,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+     "bundle_id": "6891eab2-85c0-47ee-a455-ef21688a2835",
+     "title": "Fruits and Vegetables",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 38,
+     "order": 6,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+     "bundle_id": "1ba000d1-27ed-4f27-96ec-b112d764cf08",
+     "title": "Where Is...?",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 40,
+     "order": 7,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+     "bundle_id": "5e5f22a6-8a6f-4dc7-91d4-d61cca79f180",
+     "title": "One fruit, two fruits",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 72,
+     "order": 8,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+     "bundle_id": "1c1dbccb-3fcd-45fc-8d2d-d5c9f7cd14da",
+     "title": "Granddad is Sick",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 2,
+     "word_count": 81,
+     "order": 9,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "81d6bbec-84f2-4495-ae80-e98247108071",
+     "bundle_id": "b171b4e0-b8da-43dd-8a28-1849c4515d68",
+     "title": "Nema buys thread",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 3,
+     "word_count": 187,
+     "order": 10,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+     "bundle_id": "1ed28d80-dbe4-4244-a156-664a679258dd",
+     "title": "Chameleon Races Rabbit",
+     "source": "african_storybook",
+     "author": "Little Zebra Books",
+     "level": 3,
+     "word_count": 212,
+     "order": 11,
+     "why": "글쓴이 표기가 단체(Little Zebra Books) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:roopa-pai",
+   "kind": "author",
+   "name": "Roopa Pai",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+     "bundle_id": "91668585-2e72-4675-8ca9-1363b986f6e7",
+     "title": "Same Same or Different",
+     "source": "lets_read",
+     "author": "Roopa Pai",
+     "level": 2,
+     "word_count": 805,
+     "order": 1,
+     "why": "첫 글쓴이 Roopa Pai"
+    },
+    {
+     "book_id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+     "bundle_id": "f6b43710-30ff-47a4-af80-952a1e61f20c",
+     "title": "Devi and Bonda",
+     "source": "lets_read",
+     "author": "Lea Shaver",
+     "level": 5,
+     "word_count": 1277,
+     "order": 2,
+     "why": "첫 글쓴이 Roopa Pai · 같은 작품의 다른 원천 사본(gdl)"
+    },
+    {
+     "book_id": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+     "bundle_id": "bf15f889-3e84-4f0d-81c5-7af6063ed984",
+     "title": "Devi and Bonda",
+     "source": "gdl",
+     "author": "Roopa Pai",
+     "level": 5,
+     "word_count": 1278,
+     "order": 3,
+     "why": "첫 글쓴이 Roopa Pai · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "4922e16a-0030-4027-afeb-4843e414758a",
+     "bundle_id": "bce98b7a-f1b1-47b4-855c-92820b5e4549",
+     "title": "Inside the World Wide Web",
+     "source": "gdl",
+     "author": "Roopa Pai",
+     "level": 4,
+     "word_count": 1569,
+     "order": 4,
+     "why": "첫 글쓴이 Roopa Pai"
+    }
+   ]
+  },
+  {
+   "series_id": "author:mimi-werna",
+   "kind": "author",
+   "name": "Mimi Werna",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+     "bundle_id": "36a68456-6040-442c-a8ff-fa8ab494f48a",
+     "title": "I Dabble, Waddle, Wiggle, Quack",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 2,
+     "word_count": 67,
+     "order": 1,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+     "bundle_id": "63851d44-58f8-4d9c-a84f-c53929e51512",
+     "title": "Beam's break from brushing",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 2,
+     "word_count": 119,
+     "order": 2,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+     "bundle_id": "a006a832-3a2e-4e47-ad9a-4340cba60c56",
+     "title": "Eat Fruit of All Colours!",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 2,
+     "word_count": 126,
+     "order": 3,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "6b7c1520-0214-45be-ae87-86c928e77e50",
+     "bundle_id": "65192a85-bdea-43dc-9566-b6e8e819618f",
+     "title": "Have you ever seen?",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 3,
+     "word_count": 151,
+     "order": 4,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+     "bundle_id": "db294dbc-0035-4976-a280-f99297955aa0",
+     "title": "The Houses That Grew from the Earth",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 3,
+     "word_count": 167,
+     "order": 5,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "d77adddb-4e32-482e-b3fa-896a3330c2e9",
+     "bundle_id": "03d67300-ab1d-4629-847a-8814fc2e9502",
+     "title": "Busy Busy Sun",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 2,
+     "word_count": 170,
+     "order": 6,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "17c37f08-3c94-4d58-aa2e-f8e560513151",
+     "bundle_id": "41302abe-77d7-417f-983a-476e3d313d3d",
+     "title": "Emotions come and go",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 2,
+     "word_count": 217,
+     "order": 7,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+     "bundle_id": "910fe89a-b5dc-472c-b24d-f70d9d8643d3",
+     "title": "Sentence Street",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 5,
+     "word_count": 416,
+     "order": 8,
+     "why": "첫 글쓴이 Mimi Werna"
+    },
+    {
+     "book_id": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+     "bundle_id": "d90136a1-c726-42c8-adc0-70eae30ca1d2",
+     "title": "26 Letter Alphabet",
+     "source": "african_storybook",
+     "author": "Mimi Werna",
+     "level": 3,
+     "word_count": 586,
+     "order": 9,
+     "why": "첫 글쓴이 Mimi Werna"
+    }
+   ]
+  },
+  {
+   "series_id": "author:alyson-curro",
+   "kind": "author",
+   "name": "Alyson Curro",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+     "bundle_id": "0f5eb833-d7ab-4a8c-a798-4677fbf0e7d3",
+     "title": "The Nun",
+     "source": "lets_read",
+     "author": "Alyson Curro",
+     "level": 5,
+     "word_count": 248,
+     "order": 1,
+     "why": "첫 글쓴이 Alyson Curro"
+    },
+    {
+     "book_id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+     "bundle_id": "5723d5f5-b6e4-49e1-9dc0-bf0235a14a26",
+     "title": "The Journalist",
+     "source": "gdl",
+     "author": "Alyson Curro",
+     "level": 3,
+     "word_count": 315,
+     "order": 2,
+     "why": "첫 글쓴이 Alyson Curro"
+    },
+    {
+     "book_id": "1effbe88-337f-4151-ac5c-614c31ad0968",
+     "bundle_id": "80b686a2-ba02-4685-9696-dcfafbfc6c18",
+     "title": "The Village Leader",
+     "source": "lets_read",
+     "author": "Alyson Curro",
+     "level": 4,
+     "word_count": 330,
+     "order": 3,
+     "why": "첫 글쓴이 Alyson Curro"
+    },
+    {
+     "book_id": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+     "bundle_id": "a27ff575-3390-42e7-a720-59b4f72f4800",
+     "title": "The Archer",
+     "source": "lets_read",
+     "author": "Alyson Curro",
+     "level": 4,
+     "word_count": 333,
+     "order": 4,
+     "why": "첫 글쓴이 Alyson Curro"
+    },
+    {
+     "book_id": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+     "bundle_id": "83504a91-209c-4464-a88a-0d70f398eb98",
+     "title": "The Queen",
+     "source": "lets_read",
+     "author": "Alyson Curro",
+     "level": 5,
+     "word_count": 340,
+     "order": 5,
+     "why": "첫 글쓴이 Alyson Curro"
+    },
+    {
+     "book_id": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+     "bundle_id": "04ec5d10-c562-473b-b50a-37422b5b0f82",
+     "title": "The Doctor",
+     "source": "lets_read",
+     "author": "Alyson Curro",
+     "level": 4,
+     "word_count": 343,
+     "order": 6,
+     "why": "첫 글쓴이 Alyson Curro"
+    },
+    {
+     "book_id": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+     "bundle_id": "da9040cf-25b8-46b7-b852-d20fa6d54d4b",
+     "title": "The Humanitarian",
+     "source": "gdl",
+     "author": "Alyson Curro",
+     "level": 4,
+     "word_count": 376,
+     "order": 7,
+     "why": "첫 글쓴이 Alyson Curro · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+     "bundle_id": "6aad9986-42f1-4560-8360-18827e9b7260",
+     "title": "The Humanitarian",
+     "source": "lets_read",
+     "author": "Alyson Curro",
+     "level": 5,
+     "word_count": 376,
+     "order": 8,
+     "why": "첫 글쓴이 Alyson Curro · 같은 작품의 다른 원천 사본(gdl)"
+    }
+   ]
+  },
+  {
+   "series_id": "author:tandi-jackson",
+   "kind": "author",
+   "name": "Tandi Jackson",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+     "bundle_id": "11785d78-d43b-4e9c-8f3b-cf198309e614",
+     "title": "Caterpillar Lives in Our Garden",
+     "source": "lets_read",
+     "author": "Tandi Jackson",
+     "level": 2,
+     "word_count": 35,
+     "order": 1,
+     "why": "첫 글쓴이 Tandi Jackson"
+    },
+    {
+     "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+     "bundle_id": "1de3f79b-2eb3-4b20-82f8-6ba140e822f2",
+     "title": "My Body",
+     "source": "lets_read",
+     "author": "Tandi Jackson",
+     "level": 2,
+     "word_count": 47,
+     "order": 2,
+     "why": "첫 글쓴이 Tandi Jackson"
+    },
+    {
+     "book_id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+     "bundle_id": "d22c354a-992b-4a8e-a11e-d26c472703fc",
+     "title": "When Mama is Away",
+     "source": "lets_read",
+     "author": "Tandi Jackson",
+     "level": 2,
+     "word_count": 68,
+     "order": 3,
+     "why": "첫 글쓴이 Tandi Jackson"
+    },
+    {
+     "book_id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+     "bundle_id": "97b93b5f-2d08-4769-81da-0dbafcb0f1af",
+     "title": "Trees",
+     "source": "lets_read",
+     "author": "Tandi Jackson",
+     "level": 2,
+     "word_count": 82,
+     "order": 4,
+     "why": "첫 글쓴이 Tandi Jackson"
+    },
+    {
+     "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+     "bundle_id": "54f30f83-3128-452b-ad43-7c972dc46a98",
+     "title": "Transport",
+     "source": "lets_read",
+     "author": "Tandi Jackson",
+     "level": 2,
+     "word_count": 93,
+     "order": 5,
+     "why": "첫 글쓴이 Tandi Jackson"
+    },
+    {
+     "book_id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+     "bundle_id": "1860be98-05b0-4f97-9d5c-d4ba8cff50e6",
+     "title": "About Birds",
+     "source": "lets_read",
+     "author": "Tandi Jackson",
+     "level": 3,
+     "word_count": 215,
+     "order": 6,
+     "why": "첫 글쓴이 Tandi Jackson"
+    },
+    {
+     "book_id": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+     "bundle_id": "1631e4b0-abdd-4614-9fa7-8033111985e5",
+     "title": "Peter's Peanuts",
+     "source": "gdl",
+     "author": "Tandi Jackson",
+     "level": 4,
+     "word_count": 236,
+     "order": 7,
+     "why": "첫 글쓴이 Tandi Jackson"
+    },
+    {
+     "book_id": "9d7e925c-62ea-4f62-995e-147a074582a7",
+     "bundle_id": "f247caed-031e-4396-8661-30e30df2470d",
+     "title": "Papa and the Snake",
+     "source": "gdl",
+     "author": "Tandi Jackson",
+     "level": 4,
+     "word_count": 239,
+     "order": 8,
+     "why": "첫 글쓴이 Tandi Jackson"
+    }
+   ]
+  },
+  {
+   "series_id": "author:all-children-reading-cambodia",
+   "kind": "author",
+   "name": "All Children Reading - Cambodia",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+     "bundle_id": "8b1398a3-5580-4a60-aa88-39cbf736a74a",
+     "title": "Grandson Wants to Draw",
+     "source": "lets_read",
+     "author": "All Children Reading - Cambodia",
+     "level": 3,
+     "word_count": 34,
+     "order": 1,
+     "why": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+     "bundle_id": "47f782d6-dea9-424e-b526-944ef261ca1b",
+     "title": "Small and Big",
+     "source": "lets_read",
+     "author": "All Children Reading - Cambodia",
+     "level": 3,
+     "word_count": 64,
+     "order": 2,
+     "why": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+     "bundle_id": "e1c3d2c7-3e23-4ad8-b4a3-ebe87910568d",
+     "title": "Put it Here",
+     "source": "lets_read",
+     "author": "All Children Reading - Cambodia",
+     "level": 3,
+     "word_count": 66,
+     "order": 3,
+     "why": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+     "bundle_id": "5ee314c6-f1c7-4276-9ad3-cfd4c9a7aebc",
+     "title": "I Can See Clearly",
+     "source": "lets_read",
+     "author": "All Children Reading - Cambodia",
+     "level": 3,
+     "word_count": 114,
+     "order": 4,
+     "why": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+     "bundle_id": "6b85e74a-e187-4610-9e7e-04b4d0753fe2",
+     "title": "Where is the kitten?",
+     "source": "lets_read",
+     "author": "All Children Reading - Cambodia",
+     "level": 3,
+     "word_count": 126,
+     "order": 5,
+     "why": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+     "bundle_id": "6f5f8351-49c3-4a83-94c0-49b5a477542b",
+     "title": "Different Occupations",
+     "source": "lets_read",
+     "author": "All Children Reading - Cambodia",
+     "level": 3,
+     "word_count": 140,
+     "order": 6,
+     "why": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+     "bundle_id": "8163d404-4227-4282-bc9a-e34ca4697800",
+     "title": "Different Houses",
+     "source": "lets_read",
+     "author": "All Children Reading - Cambodia",
+     "level": 2,
+     "word_count": 144,
+     "order": 7,
+     "why": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:kanchan-bannerjee",
+   "kind": "author",
+   "name": "Kanchan Bannerjee",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "b0cfe86a-9950-41d5-a574-729bf69e4221",
+     "bundle_id": "7419994a-9e39-4526-852e-b319c14bcfb5",
+     "title": "The Race",
+     "source": "storyweaver",
+     "author": "Kanchan Bannerjee",
+     "level": null,
+     "word_count": 55,
+     "order": 1,
+     "why": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "e4886200-0a88-4863-9324-b004f98238be",
+     "bundle_id": "f153a9cc-7e63-41ff-8f4e-40bed69cbbf9",
+     "title": "The Mango Tree",
+     "source": "storyweaver",
+     "author": "Kanchan Bannerjee",
+     "level": 2,
+     "word_count": 73,
+     "order": 2,
+     "why": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+     "bundle_id": "5ff50f6b-9fa0-4735-994b-cfb9d34f8422",
+     "title": "Bed-Time Stories",
+     "source": "storyweaver",
+     "author": "Kanchan Bannerjee",
+     "level": 2,
+     "word_count": 78,
+     "order": 3,
+     "why": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+     "bundle_id": "9322a773-d3fe-4606-95c6-295352de3542",
+     "title": "Naughty Dog",
+     "source": "lets_read",
+     "author": "Kanchan Bannerjee",
+     "level": 3,
+     "word_count": 167,
+     "order": 4,
+     "why": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+     "bundle_id": "d2508b69-0036-4376-85b8-bdfed0917e71",
+     "title": "Noisy Crows",
+     "source": "gdl",
+     "author": "Kanchan Bannerjee",
+     "level": 3,
+     "word_count": 177,
+     "order": 5,
+     "why": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+     "bundle_id": "f600de16-8489-4a52-9f40-d0c9c1194d23",
+     "title": "Busy Ants",
+     "source": "lets_read",
+     "author": "Kanchan Bannerjee",
+     "level": 3,
+     "word_count": 192,
+     "order": 6,
+     "why": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+     "bundle_id": "fc05c30d-ce00-4a47-b8ef-db4f47fea210",
+     "title": "Clean Cat",
+     "source": "lets_read",
+     "author": "Kanchan Bannerjee",
+     "level": 3,
+     "word_count": 203,
+     "order": 7,
+     "why": "첫 글쓴이 Kanchan Bannerjee"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nina-orange",
+   "kind": "author",
+   "name": "Nina Orange",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+     "bundle_id": "271856d7-d79d-4494-ba86-b28c96c970f2",
+     "title": "What are you doing?",
+     "source": "african_storybook",
+     "author": "Nina Orange",
+     "level": 2,
+     "word_count": 21,
+     "order": 1,
+     "why": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+     "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+     "title": "Can We Count Our Cats?",
+     "source": "african_storybook",
+     "author": "Nina Orange",
+     "level": 1,
+     "word_count": 138,
+     "order": 2,
+     "why": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+     "bundle_id": "34753114-1e1b-413e-aa1c-0c02bc53b3a1",
+     "title": "Keeper and His Nursery",
+     "source": "african_storybook",
+     "author": "Nina Orange",
+     "level": 3,
+     "word_count": 308,
+     "order": 3,
+     "why": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+     "bundle_id": "b1bfe70a-da9f-490f-a577-5ec90f7c6b65",
+     "title": "Africa Unity Race",
+     "source": "african_storybook",
+     "author": "Nina Orange",
+     "level": 4,
+     "word_count": 458,
+     "order": 4,
+     "why": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+     "bundle_id": "db832507-dcda-4b44-84f1-d6f39847e0a4",
+     "title": "Ann interviews AI",
+     "source": "african_storybook",
+     "author": "Nina Orange",
+     "level": 5,
+     "word_count": 668,
+     "order": 5,
+     "why": "첫 글쓴이 Nina Orange"
+    }
+   ]
+  },
+  {
+   "series_id": "author:rohini-nilekani",
+   "kind": "author",
+   "name": "Rohini Nilekani",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+     "bundle_id": "a5ce9366-5441-4e8d-9ecc-65a0cb8f606a",
+     "title": "The Moon and the Cap",
+     "source": "lets_read",
+     "author": "Rohini Nilekani",
+     "level": 3,
+     "word_count": 143,
+     "order": 1,
+     "why": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+     "bundle_id": "3adf4d73-7400-4880-b062-a879b28823cb",
+     "title": "Bath Time for Chunnu and Munnu",
+     "source": "lets_read",
+     "author": "Rohini Nilekani",
+     "level": 3,
+     "word_count": 174,
+     "order": 2,
+     "why": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+     "bundle_id": "433f637f-f780-45ad-aeb1-310948f4a17c",
+     "title": "Topsy Turvy",
+     "source": "lets_read",
+     "author": "Rohini Nilekani",
+     "level": 3,
+     "word_count": 198,
+     "order": 3,
+     "why": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "e7439829-20fa-44d8-8938-88d67b4beffe",
+     "bundle_id": "fe3a89df-e447-4625-9e19-7fc911ed2865",
+     "title": "Annual Haircut Day",
+     "source": "gdl",
+     "author": "Rohini Nilekani",
+     "level": 3,
+     "word_count": 241,
+     "order": 4,
+     "why": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "38215e15-e68d-45e1-85d9-31036008d353",
+     "bundle_id": "ad3e714c-de54-4297-8b6a-b76e0dd36420",
+     "title": "Grandma's Glasses",
+     "source": "lets_read",
+     "author": "Rohini Nilekani",
+     "level": 3,
+     "word_count": 282,
+     "order": 5,
+     "why": "첫 글쓴이 Rohini Nilekani"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sam-wilson",
+   "kind": "author",
+   "name": "Sam Wilson",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+     "bundle_id": "6a0f133c-b869-440e-8c64-a350d0a5b49f",
+     "title": "Shhhhh!",
+     "source": "book_dash",
+     "author": "Sam Wilson",
+     "level": 2,
+     "word_count": 48,
+     "order": 1,
+     "why": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+     "bundle_id": "905d8533-22aa-43d7-936b-f0d5b6c0e437",
+     "title": "Tikky! Boom! Tish!",
+     "source": "book_dash",
+     "author": "Sam Wilson",
+     "level": 2,
+     "word_count": 69,
+     "order": 2,
+     "why": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+     "bundle_id": "bb702fe1-105a-472b-a1a0-c5c0381f9d83",
+     "title": "Tig’s World",
+     "source": "book_dash",
+     "author": "Sam Wilson",
+     "level": 3,
+     "word_count": 175,
+     "order": 3,
+     "why": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+     "bundle_id": "c8d234a1-952e-4ec2-b596-dc37b617eb05",
+     "title": "You! Yes You!",
+     "source": "book_dash",
+     "author": "Sam Wilson",
+     "level": 3,
+     "word_count": 223,
+     "order": 4,
+     "why": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "70744de7-e574-4399-b392-e3668bdeb9f5",
+     "bundle_id": "bc53ab96-1266-400a-9b33-445d0a79eb27",
+     "title": "The Elephant in the Room",
+     "source": "book_dash",
+     "author": "Sam Wilson",
+     "level": 3,
+     "word_count": 376,
+     "order": 5,
+     "why": "첫 글쓴이 Sam Wilson"
+    }
+   ]
+  },
+  {
+   "series_id": "author:marion-drew",
+   "kind": "author",
+   "name": "Marion Drew",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "9068c946-3273-4d20-9850-ea5a2e941174",
+     "bundle_id": "f0ede73f-c582-4e73-be47-b9e8a64c968d",
+     "title": "My red ball",
+     "source": "african_storybook",
+     "author": "Marion Drew",
+     "level": 2,
+     "word_count": 72,
+     "order": 1,
+     "why": "첫 글쓴이 Marion Drew"
+    },
+    {
+     "book_id": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+     "bundle_id": "3dca8448-a7c9-4327-8892-ba9eddd57302",
+     "title": "Can We Eat a Rainbow?",
+     "source": "book_dash",
+     "author": "Marion Drew",
+     "level": 2,
+     "word_count": 286,
+     "order": 2,
+     "why": "첫 글쓴이 Marion Drew"
+    },
+    {
+     "book_id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+     "bundle_id": "103d77b4-e703-41d0-9945-0b63fb1a84dd",
+     "title": "Mme Maneo\\'s Pumpkin",
+     "source": "african_storybook",
+     "author": "Marion Drew",
+     "level": 4,
+     "word_count": 386,
+     "order": 3,
+     "why": "첫 글쓴이 Marion Drew"
+    },
+    {
+     "book_id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+     "bundle_id": "f588b4a9-4d22-416d-98cc-d62e91d1bd5c",
+     "title": "Refiloe and the washed chickens",
+     "source": "african_storybook",
+     "author": "Marion Drew",
+     "level": 5,
+     "word_count": 731,
+     "order": 4,
+     "why": "첫 글쓴이 Marion Drew"
+    }
+   ]
+  },
+  {
+   "series_id": "author:natasha-sharma",
+   "kind": "author",
+   "name": "Natasha Sharma",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+     "bundle_id": "509f47c7-529b-4f11-96bd-f2028859f28e",
+     "title": "Spot and Spike",
+     "source": "lets_read",
+     "author": "Natasha Sharma",
+     "level": 3,
+     "word_count": 122,
+     "order": 1,
+     "why": "첫 글쓴이 Natasha Sharma"
+    },
+    {
+     "book_id": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+     "bundle_id": "5a0b067c-0d16-4064-8eb2-35d560b03f81",
+     "title": "What Shall I Wear Today?",
+     "source": "gdl",
+     "author": "Natasha Sharma",
+     "level": 3,
+     "word_count": 135,
+     "order": 2,
+     "why": "첫 글쓴이 Natasha Sharma"
+    },
+    {
+     "book_id": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+     "bundle_id": "3c0cd1f6-d55c-4c02-81eb-3879b3c01ad2",
+     "title": "Anaya's Thumb",
+     "source": "lets_read",
+     "author": "Natasha Sharma",
+     "level": 3,
+     "word_count": 445,
+     "order": 3,
+     "why": "첫 글쓴이 Natasha Sharma"
+    },
+    {
+     "book_id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+     "bundle_id": "f5602f14-2123-4002-8a4a-c1427661f254",
+     "title": "Kaka and Munni: A Folktale from Punjab",
+     "source": "lets_read",
+     "author": "Natasha Sharma",
+     "level": 5,
+     "word_count": 1156,
+     "order": 4,
+     "why": "첫 글쓴이 Natasha Sharma"
+    }
+   ]
+  },
+  {
+   "series_id": "author:shabnam-minwalla",
+   "kind": "author",
+   "name": "Shabnam Minwalla",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+     "bundle_id": "5b71f99b-837e-4ee6-bc66-a3e71edd9870",
+     "title": "Tell Me, What is a Drone?",
+     "source": "storyweaver",
+     "author": "Shabnam Minwalla",
+     "level": 3,
+     "word_count": 211,
+     "order": 1,
+     "why": "첫 글쓴이 Shabnam Minwalla"
+    },
+    {
+     "book_id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+     "bundle_id": "0f4d0850-4e26-4ea1-95ad-f5bcc06aae9e",
+     "title": "Let's Play Cricket",
+     "source": "storyweaver",
+     "author": "Shabnam Minwalla",
+     "level": 3,
+     "word_count": 233,
+     "order": 2,
+     "why": "첫 글쓴이 Shabnam Minwalla"
+    },
+    {
+     "book_id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+     "bundle_id": "91c9f450-4b49-4b8a-9e2d-b49edb80894a",
+     "title": "An Umbrella for Druvi",
+     "source": "storyweaver",
+     "author": "Shabnam Minwalla",
+     "level": 3,
+     "word_count": 350,
+     "order": 3,
+     "why": "첫 글쓴이 Shabnam Minwalla"
+    },
+    {
+     "book_id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+     "bundle_id": "9fdd4f9a-8af8-4162-9993-cae08ec7da52",
+     "title": "Every Minute Counts",
+     "source": "storyweaver",
+     "author": "Shabnam Minwalla",
+     "level": 4,
+     "word_count": 355,
+     "order": 4,
+     "why": "첫 글쓴이 Shabnam Minwalla"
+    }
+   ]
+  },
+  {
+   "series_id": "author:diane-awerbuck",
+   "kind": "author",
+   "name": "Diane Awerbuck",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+     "bundle_id": "41ffc1a1-724b-4ffc-be27-bfe8243f42c4",
+     "title": "Julia Loves Books",
+     "source": "book_dash",
+     "author": "Diane Awerbuck",
+     "level": 2,
+     "word_count": 57,
+     "order": 1,
+     "why": "첫 글쓴이 Diane Awerbuck"
+    },
+    {
+     "book_id": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+     "bundle_id": "9a287909-f7a2-4c90-9766-3525e4d475c9",
+     "title": "How do you sleep?",
+     "source": "book_dash",
+     "author": null,
+     "level": 2,
+     "word_count": 65,
+     "order": 2,
+     "why": "첫 글쓴이 Diane Awerbuck · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+     "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+     "title": "How Do You Sleep?",
+     "source": "lets_read",
+     "author": "Diane Awerbuck",
+     "level": 2,
+     "word_count": 114,
+     "order": 3,
+     "why": "첫 글쓴이 Diane Awerbuck · 같은 작품의 다른 원천 사본(book_dash)"
+    },
+    {
+     "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+     "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+     "title": "How Do You Eat?",
+     "source": "book_dash",
+     "author": "Diane Awerbuck",
+     "level": 3,
+     "word_count": 172,
+     "order": 4,
+     "why": "첫 글쓴이 Diane Awerbuck"
+    }
+   ]
+  },
+  {
+   "series_id": "author:jaco-jacobs",
+   "kind": "author",
+   "name": "Jaco Jacobs",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+     "bundle_id": "916fbffb-de17-476a-b83f-1fa80ff94382",
+     "title": "Eagle\\'s needle",
+     "source": "african_storybook",
+     "author": "Jaco Jacobs",
+     "level": 5,
+     "word_count": 308,
+     "order": 1,
+     "why": "첫 글쓴이 Jaco Jacobs"
+    },
+    {
+     "book_id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+     "bundle_id": "4f2a0343-0bbb-4c12-9dd1-c8956ff1def0",
+     "title": "How Zebra got his stripes",
+     "source": "african_storybook",
+     "author": "Jaco Jacobs",
+     "level": 5,
+     "word_count": 459,
+     "order": 2,
+     "why": "첫 글쓴이 Jaco Jacobs"
+    },
+    {
+     "book_id": "21c1471d-5314-417c-93f8-e2c1e2fa5b79",
+     "bundle_id": "6ad93e11-7cc6-4f26-91a0-8d565b8918f4",
+     "title": "Why Fly pesters Cow",
+     "source": "african_storybook",
+     "author": "Jaco Jacobs",
+     "level": 5,
+     "word_count": 600,
+     "order": 3,
+     "why": "첫 글쓴이 Jaco Jacobs"
+    }
+   ]
+  },
+  {
+   "series_id": "author:jade-mathieson",
+   "kind": "author",
+   "name": "Jade Mathieson",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+     "bundle_id": "f5fa3450-3e85-4727-8559-fa31609930c0",
+     "title": "Who is our friend?",
+     "source": "book_dash",
+     "author": "Jade Mathieson",
+     "level": 2,
+     "word_count": 99,
+     "order": 1,
+     "why": "첫 글쓴이 Jade Mathieson"
+    },
+    {
+     "book_id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+     "bundle_id": "e87560ec-7008-4864-9780-8cf7fe9c460f",
+     "title": "Walking Together",
+     "source": "book_dash",
+     "author": "Jade Mathieson",
+     "level": 3,
+     "word_count": 216,
+     "order": 2,
+     "why": "첫 글쓴이 Jade Mathieson"
+    },
+    {
+     "book_id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+     "bundle_id": "d74a51a6-a028-4134-aed7-a24166d6293f",
+     "title": "Singing the Truth",
+     "source": "book_dash",
+     "author": "Jade Mathieson",
+     "level": 4,
+     "word_count": 469,
+     "order": 3,
+     "why": "첫 글쓴이 Jade Mathieson"
+    }
+   ]
+  },
+  {
+   "series_id": "author:khothatso-ranoosi",
+   "kind": "author",
+   "name": "Khothatso Ranoosi",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+     "bundle_id": "45884f7c-960b-48ee-9ee4-91454094fe4f",
+     "title": "Funny story",
+     "source": "african_storybook",
+     "author": "Khothatso Ranoosi",
+     "level": 2,
+     "word_count": 110,
+     "order": 1,
+     "why": "첫 글쓴이 Khothatso Ranoosi"
+    },
+    {
+     "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+     "bundle_id": "43b532a8-02cd-4fcf-8bd6-518a0741930b",
+     "title": "Selemeng's cats",
+     "source": "african_storybook",
+     "author": "Khothatso Ranoosi",
+     "level": 2,
+     "word_count": 164,
+     "order": 2,
+     "why": "첫 글쓴이 Khothatso Ranoosi"
+    },
+    {
+     "book_id": "d7a36175-7d2b-4840-ad28-87c25bc32aef",
+     "bundle_id": "acdc58f1-d878-4fb1-bc7c-08606e9e63cc",
+     "title": "The day the Sun went away",
+     "source": "african_storybook",
+     "author": "Khothatso Ranoosi",
+     "level": 2,
+     "word_count": 188,
+     "order": 3,
+     "why": "첫 글쓴이 Khothatso Ranoosi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:lavina-mahbubani",
+   "kind": "author",
+   "name": "Lavina Mahbubani",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+     "bundle_id": "ce87e49f-3f05-4488-bed0-9490f8be06aa",
+     "title": "The Magic Block",
+     "source": "gdl",
+     "author": "Lavina Mahbubani",
+     "level": 3,
+     "word_count": 321,
+     "order": 1,
+     "why": "첫 글쓴이 Lavina Mahbubani · 같은 작품의 다른 원천 사본(storyweaver)"
+    },
+    {
+     "book_id": "c743fed4-e178-4628-b229-803bf6fce769",
+     "bundle_id": "847c3a17-4af6-43ba-9e14-6a5e762023b6",
+     "title": "The Magic Block",
+     "source": "storyweaver",
+     "author": "Lavina Mahbubani",
+     "level": 3,
+     "word_count": 399,
+     "order": 2,
+     "why": "첫 글쓴이 Lavina Mahbubani · 같은 작품의 다른 원천 사본(gdl)"
+    },
+    {
+     "book_id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+     "bundle_id": "67c597c9-8ff6-4e8f-9efd-4ac98055e058",
+     "title": "The Bone Puzzle",
+     "source": "storyweaver",
+     "author": "Lavina Mahbubani",
+     "level": 4,
+     "word_count": 615,
+     "order": 3,
+     "why": "첫 글쓴이 Lavina Mahbubani"
+    }
+   ]
+  },
+  {
+   "series_id": "author:lawrence-a-konjuro",
+   "kind": "author",
+   "name": "Lawrence A. Konjuro",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+     "bundle_id": "24898337-62b9-4164-b353-ba69bb96f67c",
+     "title": "Day with my doll",
+     "source": "african_storybook",
+     "author": "Lawrence A. Konjuro",
+     "level": 1,
+     "word_count": 0,
+     "order": 1,
+     "why": "첫 글쓴이 Lawrence A. Konjuro"
+    },
+    {
+     "book_id": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+     "bundle_id": "2a939ed1-9f59-4b72-9b37-5cd086d53583",
+     "title": "Azizi the doll",
+     "source": "african_storybook",
+     "author": "Lawrence A. Konjuro",
+     "level": 2,
+     "word_count": 109,
+     "order": 2,
+     "why": "첫 글쓴이 Lawrence A. Konjuro"
+    },
+    {
+     "book_id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+     "bundle_id": "88a59c24-df59-43a6-bf1f-153c3f378c4d",
+     "title": "Teacher Akinyi",
+     "source": "african_storybook",
+     "author": "Lawrence A. Konjuro",
+     "level": 2,
+     "word_count": 130,
+     "order": 3,
+     "why": "첫 글쓴이 Lawrence A. Konjuro"
+    }
+   ]
+  },
+  {
+   "series_id": "author:mala-kumar",
+   "kind": "author",
+   "name": "Mala Kumar",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "97746e60-ec7d-4432-bd2f-080452c288b9",
+     "bundle_id": "85fbdc76-6ced-4839-8437-42de6657c9a5",
+     "title": "Where is Gogo?",
+     "source": "lets_read",
+     "author": "Mala Kumar",
+     "level": 4,
+     "word_count": 200,
+     "order": 1,
+     "why": "첫 글쓴이 Mala Kumar"
+    },
+    {
+     "book_id": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+     "bundle_id": "b971baa9-6e43-494f-94ee-81cb5489dd30",
+     "title": "I Want That One!",
+     "source": "gdl",
+     "author": "Mala Kumar",
+     "level": 2,
+     "word_count": 292,
+     "order": 2,
+     "why": "첫 글쓴이 Mala Kumar"
+    },
+    {
+     "book_id": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+     "bundle_id": "8bce4cd2-60c6-4b49-88cc-a83cfff4c8de",
+     "title": "Tara Finds Her Stars",
+     "source": "gdl",
+     "author": "Manisha Chaudhry",
+     "level": 4,
+     "word_count": 348,
+     "order": 3,
+     "why": "첫 글쓴이 Mala Kumar · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+     "bundle_id": "98baed71-04aa-4563-a7ac-0ece5adbc280",
+     "title": "Tara Finds Her Stars",
+     "source": "lets_read",
+     "author": "Mala Kumar",
+     "level": 4,
+     "word_count": 348,
+     "order": 4,
+     "why": "첫 글쓴이 Mala Kumar · 같은 작품의 다른 원천 사본(gdl)"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nabanita-deshmukh",
+   "kind": "author",
+   "name": "Nabanita Deshmukh",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+     "bundle_id": "8eea1784-af0d-4466-acde-ed4703f699bf",
+     "title": "Why Do Bees Buzz?",
+     "source": "gdl",
+     "author": "Nabanita Deshmukh",
+     "level": 3,
+     "word_count": 217,
+     "order": 1,
+     "why": "첫 글쓴이 Nabanita Deshmukh · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+     "bundle_id": "10f29c53-406a-4034-83d0-53f189951455",
+     "title": "Why Do Bees Buzz?",
+     "source": "lets_read",
+     "author": "Nabanita Deshmukh",
+     "level": 5,
+     "word_count": 514,
+     "order": 2,
+     "why": "첫 글쓴이 Nabanita Deshmukh · 같은 작품의 다른 원천 사본(gdl)"
+    },
+    {
+     "book_id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+     "bundle_id": "a98e3b7c-0738-43b9-ab59-abb8431c16f6",
+     "title": "Why Can't We Glow Like Fireflies?",
+     "source": "gdl",
+     "author": "Nabanita Deshmukh",
+     "level": 4,
+     "word_count": 664,
+     "order": 3,
+     "why": "첫 글쓴이 Nabanita Deshmukh"
+    }
+   ]
+  },
+  {
+   "series_id": "author:room-to-read",
+   "kind": "author",
+   "name": "Room to Read",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+     "bundle_id": "b0268b6d-3f8a-4828-a687-b3c520964187",
+     "title": "Counting Together",
+     "source": "lets_read",
+     "author": "Room to Read",
+     "level": 2,
+     "word_count": 93,
+     "order": 1,
+     "why": "글쓴이 표기가 단체(Room to Read) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+     "bundle_id": "8f6cb372-c442-4a92-8202-a032b0318667",
+     "title": "Safety",
+     "source": "lets_read",
+     "author": "Room to Read",
+     "level": 2,
+     "word_count": 103,
+     "order": 2,
+     "why": "글쓴이 표기가 단체(Room to Read) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+     "bundle_id": "87a7da7e-02d9-4fd4-b189-640e9c75c1fd",
+     "title": "Ali’s Little Star",
+     "source": "lets_read",
+     "author": "Room to Read",
+     "level": 2,
+     "word_count": 127,
+     "order": 3,
+     "why": "글쓴이 표기가 단체(Room to Read) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sarah-mcgregor",
+   "kind": "author",
+   "name": "Sarah McGregor",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+     "bundle_id": "c2e3a247-a6e9-41ef-9164-cc124cbecb7a",
+     "title": "I don’t want to go to sleep!",
+     "source": "book_dash",
+     "author": "Sarah McGregor",
+     "level": 2,
+     "word_count": 120,
+     "order": 1,
+     "why": "첫 글쓴이 Sarah McGregor"
+    },
+    {
+     "book_id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+     "bundle_id": "996b0876-924a-48c0-9aeb-18a29cd0722a",
+     "title": "AAAAAHHH!!!! Mmawe!",
+     "source": "book_dash",
+     "author": "Sarah McGregor",
+     "level": 2,
+     "word_count": 122,
+     "order": 2,
+     "why": "첫 글쓴이 Sarah McGregor"
+    },
+    {
+     "book_id": "38ceb721-7061-417e-a224-bafe783e78ba",
+     "bundle_id": "9dc3e9aa-126e-49ac-83a8-86288a304de3",
+     "title": "Dudu’s Hat",
+     "source": "book_dash",
+     "author": "Sarah McGregor",
+     "level": 2,
+     "word_count": 315,
+     "order": 3,
+     "why": "첫 글쓴이 Sarah McGregor"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sheela-preuitt",
+   "kind": "author",
+   "name": "Sheela Preuitt",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+     "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+     "title": "Cube Cat, Cone Cat",
+     "source": "lets_read",
+     "author": "Sheela Preuitt",
+     "level": 2,
+     "word_count": 112,
+     "order": 1,
+     "why": "첫 글쓴이 Sheela Preuitt"
+    },
+    {
+     "book_id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+     "bundle_id": "5d8cd402-0d74-48f3-a4eb-c59c832583b3",
+     "title": "Stick Your Tongue Out",
+     "source": "lets_read",
+     "author": "Sheela Preuitt",
+     "level": 3,
+     "word_count": 214,
+     "order": 2,
+     "why": "첫 글쓴이 Sheela Preuitt"
+    },
+    {
+     "book_id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+     "bundle_id": "2797d713-9efe-481d-9a2c-43999b5ac4d5",
+     "title": "3…2…1… Blast Off",
+     "source": "lets_read",
+     "author": "Sheela Preuitt",
+     "level": 4,
+     "word_count": 498,
+     "order": 3,
+     "why": "첫 글쓴이 Sheela Preuitt"
+    }
+   ]
+  },
+  {
+   "series_id": "author:veena-prasad",
+   "kind": "author",
+   "name": "Veena Prasad",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+     "bundle_id": "3e23695c-695c-4ce0-9b79-ead509b568e0",
+     "title": "How Does the Toothpaste Get into the Tube?",
+     "source": "gdl",
+     "author": "Veena Prasad",
+     "level": 4,
+     "word_count": 458,
+     "order": 1,
+     "why": "첫 글쓴이 Veena Prasad"
+    },
+    {
+     "book_id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+     "bundle_id": "4132272f-0b57-4fb0-9c56-36543d9afcfc",
+     "title": "Creatures of Old",
+     "source": "gdl",
+     "author": "Veena Prasad",
+     "level": 5,
+     "word_count": 904,
+     "order": 2,
+     "why": "첫 글쓴이 Veena Prasad · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+     "bundle_id": "4f63b49f-504f-4365-bd99-0ac971916d81",
+     "title": "Creatures of Old",
+     "source": "lets_read",
+     "author": "Veena Prasad",
+     "level": 5,
+     "word_count": 904,
+     "order": 3,
+     "why": "첫 글쓴이 Veena Prasad · 같은 작품의 다른 원천 사본(gdl)"
+    }
+   ]
+  },
+  {
+   "series_id": "author:venkatramana-gowda",
+   "kind": "author",
+   "name": "Venkatramana Gowda",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+     "bundle_id": "4dfd7f95-8a17-4755-9d56-b7848fc03441",
+     "title": "The Day the Vegetables Came to School",
+     "source": "lets_read",
+     "author": "Venkatramana Gowda",
+     "level": 4,
+     "word_count": 458,
+     "order": 1,
+     "why": "첫 글쓴이 Venkatramana Gowda"
+    },
+    {
+     "book_id": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+     "bundle_id": "e92fb5a0-34e2-41cb-a3fc-e014c51809cc",
+     "title": "The Hare & the Tortoise (Again!)",
+     "source": "lets_read",
+     "author": "Venkatramana Gowda",
+     "level": 4,
+     "word_count": 465,
+     "order": 2,
+     "why": "첫 글쓴이 Venkatramana Gowda"
+    },
+    {
+     "book_id": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+     "bundle_id": "99e7486a-a15e-4896-b0e1-91048b4e569a",
+     "title": "The Generous Crow",
+     "source": "lets_read",
+     "author": "Venkatramana Gowda",
+     "level": 5,
+     "word_count": 656,
+     "order": 3,
+     "why": "첫 글쓴이 Venkatramana Gowda"
+    }
+   ]
+  },
+  {
+   "series_id": "author:alisha-berger",
+   "kind": "author",
+   "name": "Alisha Berger",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "93dfbdba-83aa-4034-b100-35b09eed6494",
+     "bundle_id": "b8895b42-0372-4b03-bae0-7a08d5059da2",
+     "title": "Animal Hide-and-Seek",
+     "source": "lets_read",
+     "author": "Alisha Berger",
+     "level": 5,
+     "word_count": 410,
+     "order": 1,
+     "why": "첫 글쓴이 Alisha Berger"
+    },
+    {
+     "book_id": "411320d6-bf84-4e7f-855a-4e3da47d6a5d",
+     "bundle_id": "24466b31-0dc7-463a-a6f8-ea4b7de7dcfb",
+     "title": "Tra's Red Bean Plant",
+     "source": "lets_read",
+     "author": "Alisha Berger",
+     "level": 3,
+     "word_count": 412,
+     "order": 2,
+     "why": "첫 글쓴이 Alisha Berger"
+    }
+   ]
+  },
+  {
+   "series_id": "author:anuradha",
+   "kind": "author",
+   "name": "Anuradha",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+     "bundle_id": "a315ba1f-3d38-4108-9969-c69387c81d64",
+     "title": "Muna and Milan's Game",
+     "source": "lets_read",
+     "author": "Anuradha",
+     "level": 2,
+     "word_count": 66,
+     "order": 1,
+     "why": "첫 글쓴이 Anuradha"
+    },
+    {
+     "book_id": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+     "bundle_id": "efc232ae-588c-404d-8ce6-7012f2a73a12",
+     "title": "We Are All Nepali",
+     "source": "lets_read",
+     "author": "Anuradha",
+     "level": 2,
+     "word_count": 256,
+     "order": 2,
+     "why": "첫 글쓴이 Anuradha"
+    }
+   ]
+  },
+  {
+   "series_id": "author:athieno-gertrude",
+   "kind": "author",
+   "name": "Athieno Gertrude",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+     "bundle_id": "c6106fd6-ebe1-45c2-b594-67f06fdb354b",
+     "title": "Drum",
+     "source": "african_storybook",
+     "author": "Athieno Gertrude",
+     "level": 4,
+     "word_count": 206,
+     "order": 1,
+     "why": "첫 글쓴이 Athieno Gertrude"
+    },
+    {
+     "book_id": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+     "bundle_id": "2e05640e-47ba-4ab9-871f-192ad36cba18",
+     "title": "Skillful musicians",
+     "source": "african_storybook",
+     "author": "Athieno Gertrude",
+     "level": 5,
+     "word_count": 489,
+     "order": 2,
+     "why": "첫 글쓴이 Athieno Gertrude"
+    }
+   ]
+  },
+  {
+   "series_id": "author:bridget-krone",
+   "kind": "author",
+   "name": "Bridget Krone",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "76d2bd7b-c064-4601-990c-827b716647a5",
+     "bundle_id": "c2c76683-05b0-4295-aded-69044dd1a352",
+     "title": "I Can Dress Myself!",
+     "source": "lets_read",
+     "author": "Bridget Krone",
+     "level": 1,
+     "word_count": 0,
+     "order": 1,
+     "why": "첫 글쓴이 Bridget Krone"
+    },
+    {
+     "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+     "bundle_id": "7bdadcf1-8305-49e9-b02e-fc353f75c21b",
+     "title": "My Little Garden",
+     "source": "lets_read",
+     "author": "Bridget Krone",
+     "level": 1,
+     "word_count": 0,
+     "order": 2,
+     "why": "첫 글쓴이 Bridget Krone"
+    }
+   ]
+  },
+  {
+   "series_id": "author:candice-dingwall",
+   "kind": "author",
+   "name": "Candice Dingwall",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+     "bundle_id": "8a1c9a75-183d-42d5-a76f-219a437e3c5e",
+     "title": "Little Ant's Big Plan",
+     "source": "storyweaver",
+     "author": "Candice Dingwall",
+     "level": 3,
+     "word_count": 202,
+     "order": 1,
+     "why": "첫 글쓴이 Candice Dingwall"
+    },
+    {
+     "book_id": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+     "bundle_id": "5b5a1a8c-07d8-44fe-bd23-0c01088e000d",
+     "title": "My Special Hair",
+     "source": "book_dash",
+     "author": "Candice Dingwall",
+     "level": 2,
+     "word_count": 287,
+     "order": 2,
+     "why": "첫 글쓴이 Candice Dingwall"
+    }
+   ]
+  },
+  {
+   "series_id": "author:caren-echesa",
+   "kind": "author",
+   "name": "Caren Echesa",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+     "bundle_id": "8fa92967-2fb7-4a44-acbd-3d9eb415d25e",
+     "title": "I know colours",
+     "source": "african_storybook",
+     "author": "Caren Echesa",
+     "level": 1,
+     "word_count": 0,
+     "order": 1,
+     "why": "첫 글쓴이 Caren Echesa"
+    },
+    {
+     "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+     "bundle_id": "6bad05d8-e1d0-4735-8ebe-d78404f6d9e9",
+     "title": "Seven Colours in a Rainbow",
+     "source": "african_storybook",
+     "author": "Caren Echesa",
+     "level": 2,
+     "word_count": 73,
+     "order": 2,
+     "why": "첫 글쓴이 Caren Echesa"
+    }
+   ]
+  },
+  {
+   "series_id": "author:clare-verbeek",
+   "kind": "author",
+   "name": "Clare Verbeek",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+     "bundle_id": "6cbed16f-e863-4bd2-8702-98b957a8b186",
+     "title": "What type of teeth?",
+     "source": "african_storybook",
+     "author": "Clare Verbeek",
+     "level": 2,
+     "word_count": 51,
+     "order": 1,
+     "why": "첫 글쓴이 Clare Verbeek"
+    },
+    {
+     "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+     "bundle_id": "3a3192cd-2ecf-45fe-9a2d-a540c7f574b8",
+     "title": "Counting animals",
+     "source": "african_storybook",
+     "author": "Clare Verbeek",
+     "level": 2,
+     "word_count": 74,
+     "order": 2,
+     "why": "첫 글쓴이 Clare Verbeek"
+    }
+   ]
+  },
+  {
+   "series_id": "author:connie-makgabo",
+   "kind": "author",
+   "name": "Connie Makgabo",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "84548a25-b29a-463e-a88b-d8324fdd6cdf",
+     "bundle_id": "a8a80679-e8e9-47b6-8edf-d6b6204302f6",
+     "title": "Talking about the earth",
+     "source": "african_storybook",
+     "author": "Connie Makgabo",
+     "level": 2,
+     "word_count": 197,
+     "order": 1,
+     "why": "첫 글쓴이 Connie Makgabo"
+    },
+    {
+     "book_id": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+     "bundle_id": "053061b8-8724-4763-aef7-1d0ad23beab7",
+     "title": "Why are flamingos pink?",
+     "source": "african_storybook",
+     "author": "Connie Makgabo",
+     "level": 5,
+     "word_count": 349,
+     "order": 2,
+     "why": "첫 글쓴이 Connie Makgabo"
+    }
+   ]
+  },
+  {
+   "series_id": "author:corinne-lamoral-rosmarin",
+   "kind": "author",
+   "name": "Corinne Lamoral Rosmarin",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+     "bundle_id": "dae9c82f-f37e-43e7-9d88-7cda176b878c",
+     "title": "The Great Tidy Up",
+     "source": "book_dash",
+     "author": "Corinne Lamoral Rosmarin",
+     "level": 2,
+     "word_count": 137,
+     "order": 1,
+     "why": "첫 글쓴이 Corinne Lamoral Rosmarin"
+    },
+    {
+     "book_id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+     "bundle_id": "2b1ee2af-f0bb-4581-950f-40509f0e7f03",
+     "title": "Thato’s Birthday Surprise",
+     "source": "book_dash",
+     "author": "Corinne Lamoral Rosmarin",
+     "level": 3,
+     "word_count": 212,
+     "order": 2,
+     "why": "첫 글쓴이 Corinne Lamoral Rosmarin"
+    }
+   ]
+  },
+  {
+   "series_id": "author:crystal-warren",
+   "kind": "author",
+   "name": "Crystal Warren",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "1bf0e555-feb2-407b-b625-b9184e580fca",
+     "bundle_id": "1eb947eb-766e-41c5-b09e-5e14b02db05d",
+     "title": "The Best Nest",
+     "source": "lets_read",
+     "author": "Crystal Warren",
+     "level": 3,
+     "word_count": 169,
+     "order": 1,
+     "why": "첫 글쓴이 Crystal Warren"
+    },
+    {
+     "book_id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+     "bundle_id": "3cacd7fc-6584-41ca-88fb-fa31abfae6e8",
+     "title": "What’s In The Pot?",
+     "source": "book_dash",
+     "author": "Crystal Warren",
+     "level": 2,
+     "word_count": 228,
+     "order": 2,
+     "why": "첫 글쓴이 Crystal Warren"
+    }
+   ]
+  },
+  {
+   "series_id": "author:edna-gicovi",
+   "kind": "author",
+   "name": "Edna Gicovi",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "97e546ff-c82b-4da0-8bce-675718f87812",
+     "bundle_id": "6adce040-0da0-4707-ba6d-8faea3293c56",
+     "title": "Brave Bora",
+     "source": "book_dash",
+     "author": "Edna Gicovi",
+     "level": 3,
+     "word_count": 211,
+     "order": 1,
+     "why": "첫 글쓴이 Edna Gicovi"
+    },
+    {
+     "book_id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+     "bundle_id": "b27afbb8-ded8-429e-bccf-e1396c8a65fb",
+     "title": "Tone’s Big Drop",
+     "source": "book_dash",
+     "author": "Edna Gicovi",
+     "level": 3,
+     "word_count": 274,
+     "order": 2,
+     "why": "첫 글쓴이 Edna Gicovi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:elana-bregin",
+   "kind": "author",
+   "name": "Elana Bregin",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+     "bundle_id": "e7cea29b-04f3-457a-8d06-ad48d2d9b21f",
+     "title": "A Beautiful Day",
+     "source": "book_dash",
+     "author": "Elana Bregin",
+     "level": 2,
+     "word_count": 126,
+     "order": 1,
+     "why": "첫 글쓴이 Elana Bregin"
+    },
+    {
+     "book_id": "89029426-c127-407f-ba7d-ab1cce075831",
+     "bundle_id": "d04ca929-fa84-4b0e-8215-b4ef625bab51",
+     "title": "Who Took My Shoe?",
+     "source": "book_dash",
+     "author": "Elana Bregin",
+     "level": 2,
+     "word_count": 224,
+     "order": 2,
+     "why": "첫 글쓴이 Elana Bregin"
+    }
+   ]
+  },
+  {
+   "series_id": "author:gayathri-tirthapura",
+   "kind": "author",
+   "name": "Gayathri Tirthapura",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+     "bundle_id": "e109409b-a1c2-4baf-8458-ad469dc7a76e",
+     "title": "More or Less? Need to Guess!",
+     "source": "storyweaver",
+     "author": "Gayathri Tirthapura",
+     "level": 4,
+     "word_count": 727,
+     "order": 1,
+     "why": "첫 글쓴이 Gayathri Tirthapura"
+    },
+    {
+     "book_id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+     "bundle_id": "1758e082-b9ba-4187-a915-5165ffc90c44",
+     "title": "Dum Dum-a-Dum Biryani!",
+     "source": "lets_read",
+     "author": "Gayathri Tirthapura",
+     "level": 5,
+     "word_count": 1054,
+     "order": 2,
+     "why": "첫 글쓴이 Gayathri Tirthapura"
+    }
+   ]
+  },
+  {
+   "series_id": "author:hani-du-toit",
+   "kind": "author",
+   "name": "Hani du Toit",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+     "bundle_id": "5a07116d-7eb6-4aee-b224-d96000b959e3",
+     "title": "Just Like Me",
+     "source": "book_dash",
+     "author": "Hani du Toit",
+     "level": 3,
+     "word_count": 190,
+     "order": 1,
+     "why": "첫 글쓴이 Hani du Toit"
+    },
+    {
+     "book_id": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+     "bundle_id": "245384da-dd14-4e79-a958-784cc9672fa0",
+     "title": "The Best Gift",
+     "source": "book_dash",
+     "author": "Hani du Toit",
+     "level": 4,
+     "word_count": 367,
+     "order": 2,
+     "why": "첫 글쓴이 Hani du Toit"
+    }
+   ]
+  },
+  {
+   "series_id": "author:ingrid-schechter",
+   "kind": "author",
+   "name": "Ingrid Schechter",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+     "bundle_id": "e484deba-5f26-4f69-a718-f53b357463e7",
+     "title": "This is Mara's family",
+     "source": "african_storybook",
+     "author": "Ingrid Schechter",
+     "level": 2,
+     "word_count": 53,
+     "order": 1,
+     "why": "첫 글쓴이 Ingrid Schechter"
+    },
+    {
+     "book_id": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+     "bundle_id": "06ed36dd-3064-4642-b024-9ec1fc32ed0b",
+     "title": "My cat is hiding",
+     "source": "african_storybook",
+     "author": "Ingrid Schechter",
+     "level": 2,
+     "word_count": 120,
+     "order": 2,
+     "why": "첫 글쓴이 Ingrid Schechter"
+    }
+   ]
+  },
+  {
+   "series_id": "author:judith-baker",
+   "kind": "author",
+   "name": "Judith Baker",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+     "bundle_id": "0df285d5-d6cd-4bea-8278-e0c1067dc8ef",
+     "title": "Elephant's nose",
+     "source": "african_storybook",
+     "author": "Judith Baker",
+     "level": 3,
+     "word_count": 248,
+     "order": 1,
+     "why": "첫 글쓴이 Judith Baker"
+    },
+    {
+     "book_id": "59654648-761a-4d26-b9c4-b1a053b2749d",
+     "bundle_id": "d3e63b06-3ee9-4489-b630-f6d41b4a0928",
+     "title": "Curious baby elephant",
+     "source": "african_storybook",
+     "author": "Judith Baker",
+     "level": 3,
+     "word_count": 341,
+     "order": 2,
+     "why": "첫 글쓴이 Judith Baker"
+    }
+   ]
+  },
+  {
+   "series_id": "author:kiran-kasturia",
+   "kind": "author",
+   "name": "Kiran Kasturia",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7599d2a0-2404-4cad-8826-da6ee0288391",
+     "bundle_id": "093f6912-d886-4782-b27e-657df07b0a94",
+     "title": "The Red Raincoat",
+     "source": "storyweaver",
+     "author": "Kiran Kasturia",
+     "level": 2,
+     "word_count": 231,
+     "order": 1,
+     "why": "첫 글쓴이 Kiran Kasturia"
+    },
+    {
+     "book_id": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+     "bundle_id": "d973ba72-6a19-4afb-9f30-223e2c270445",
+     "title": "Bheema, the Sleepyhead",
+     "source": "lets_read",
+     "author": "Kiran Kasturia",
+     "level": 4,
+     "word_count": 281,
+     "order": 2,
+     "why": "첫 글쓴이 Kiran Kasturia"
+    }
+   ]
+  },
+  {
+   "series_id": "author:leo-daly",
+   "kind": "author",
+   "name": "Leo Daly",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+     "bundle_id": "4f0a1c1c-4a36-411f-ac06-065d071e8d65",
+     "title": "Lynne\\'s birthday surprise",
+     "source": "african_storybook",
+     "author": "Leo Daly",
+     "level": 5,
+     "word_count": 980,
+     "order": 1,
+     "why": "첫 글쓴이 Leo Daly"
+    },
+    {
+     "book_id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+     "bundle_id": "0bd08f1d-7692-4b3c-93ea-6ff4d1faa4e6",
+     "title": "Little Jojo\\'s long tall tale",
+     "source": "african_storybook",
+     "author": "Leo Daly",
+     "level": 5,
+     "word_count": 1047,
+     "order": 2,
+     "why": "첫 글쓴이 Leo Daly"
+    }
+   ]
+  },
+  {
+   "series_id": "author:letta-machoga",
+   "kind": "author",
+   "name": "Letta Machoga",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+     "bundle_id": "7fb108b6-b133-4389-8412-84c0acb82107",
+     "title": "Rain",
+     "source": "african_storybook",
+     "author": "Letta Machoga",
+     "level": 2,
+     "word_count": 45,
+     "order": 1,
+     "why": "첫 글쓴이 Letta Machoga"
+    },
+    {
+     "book_id": "becf49ab-e277-42ce-a3b0-c29453997c31",
+     "bundle_id": "ed8542fe-9789-480f-a50a-a12b6d139388",
+     "title": "Rain for Nomvula",
+     "source": "african_storybook",
+     "author": "Letta Machoga",
+     "level": 3,
+     "word_count": 191,
+     "order": 2,
+     "why": "첫 글쓴이 Letta Machoga"
+    }
+   ]
+  },
+  {
+   "series_id": "author:liesl-jobson",
+   "kind": "author",
+   "name": "Liesl Jobson",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+     "bundle_id": "f566fa8f-5b12-43be-8426-41332d1c755d",
+     "title": "A Fish and a Gift",
+     "source": "book_dash",
+     "author": "Liesl Jobson",
+     "level": 4,
+     "word_count": 655,
+     "order": 1,
+     "why": "첫 글쓴이 Liesl Jobson"
+    },
+    {
+     "book_id": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+     "bundle_id": "fb489f1f-b925-45de-a889-4a8ec0d86184",
+     "title": "Together We're Strong",
+     "source": "lets_read",
+     "author": "Liesl Jobson",
+     "level": 5,
+     "word_count": 1661,
+     "order": 2,
+     "why": "첫 글쓴이 Liesl Jobson"
+    }
+   ]
+  },
+  {
+   "series_id": "author:lorato-trok",
+   "kind": "author",
+   "name": "Lorato Trok",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "475d9b8c-d563-4cca-a37f-599f51363613",
+     "bundle_id": "f1db4538-976e-48de-b7a9-5bba549b44d8",
+     "title": "Why do we need bees?",
+     "source": "african_storybook",
+     "author": "Lorato Trok",
+     "level": 5,
+     "word_count": 515,
+     "order": 1,
+     "why": "첫 글쓴이 Lorato Trok"
+    },
+    {
+     "book_id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+     "bundle_id": "7e543162-06c9-4b66-9758-02a468c75b03",
+     "title": "Mr Mkhize\\'s quarters",
+     "source": "african_storybook",
+     "author": "Lorato Trok",
+     "level": 5,
+     "word_count": 679,
+     "order": 2,
+     "why": "첫 글쓴이 Lorato Trok"
+    }
+   ]
+  },
+  {
+   "series_id": "author:madhav-chavan",
+   "kind": "author",
+   "name": "Madhav Chavan",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+     "bundle_id": "ed7d1937-5095-4839-9492-4a4b4834a0ef",
+     "title": "Colours",
+     "source": "african_storybook",
+     "author": "Madhav Chavan",
+     "level": 2,
+     "word_count": 65,
+     "order": 1,
+     "why": "첫 글쓴이 Madhav Chavan"
+    },
+    {
+     "book_id": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+     "bundle_id": "10a12e6a-73d9-4e98-85ab-4f1b99fa77c4",
+     "title": "Where is my bat?",
+     "source": "african_storybook",
+     "author": "Madhav Chavan",
+     "level": 2,
+     "word_count": 77,
+     "order": 2,
+     "why": "첫 글쓴이 Madhav Chavan"
+    }
+   ]
+  },
+  {
+   "series_id": "author:manohar-chamoli",
+   "kind": "author",
+   "name": "Manohar Chamoli",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+     "bundle_id": "8050bf52-8e2c-49cd-8059-c84716984a66",
+     "title": "Now I've Got You!",
+     "source": "lets_read",
+     "author": "Manohar Chamoli",
+     "level": 2,
+     "word_count": 145,
+     "order": 1,
+     "why": "첫 글쓴이 Manohar Chamoli"
+    },
+    {
+     "book_id": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+     "bundle_id": "81914bbd-2a21-499d-9f22-56151418de03",
+     "title": "The Walking Mountain",
+     "source": "gdl",
+     "author": "Manohar Chamoli",
+     "level": 3,
+     "word_count": 346,
+     "order": 2,
+     "why": "첫 글쓴이 Manohar Chamoli"
+    }
+   ]
+  },
+  {
+   "series_id": "author:matthew-kalil",
+   "kind": "author",
+   "name": "Matthew Kalil",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "377135ae-9190-43dd-8583-6846a180ed57",
+     "bundle_id": "d6156cb4-5d39-40ac-93ba-30d327c3c440",
+     "title": "Samoosas!",
+     "source": "book_dash",
+     "author": "Matthew Kalil",
+     "level": 2,
+     "word_count": 146,
+     "order": 1,
+     "why": "첫 글쓴이 Matthew Kalil"
+    },
+    {
+     "book_id": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+     "bundle_id": "cd8264d5-a386-49cf-ae42-44b7b9fc15eb",
+     "title": "Grandpa Farouk’s Garden",
+     "source": "book_dash",
+     "author": "Matthew Kalil",
+     "level": 3,
+     "word_count": 221,
+     "order": 2,
+     "why": "첫 글쓴이 Matthew Kalil"
+    }
+   ]
+  },
+  {
+   "series_id": "author:melissa-fagan",
+   "kind": "author",
+   "name": "Melissa Fagan",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+     "bundle_id": "9edbce1c-3b24-44da-b23a-f38ad36d333b",
+     "title": "Where is Thabo?",
+     "source": "book_dash",
+     "author": "Melissa Fagan",
+     "level": 2,
+     "word_count": 102,
+     "order": 1,
+     "why": "첫 글쓴이 Melissa Fagan"
+    },
+    {
+     "book_id": "69985581-b57e-4f1a-ac58-04895ecb524d",
+     "bundle_id": "80c3323c-96a1-4082-b79c-ade62eee46ea",
+     "title": "The best thing ever",
+     "source": "book_dash",
+     "author": "Melissa Fagan",
+     "level": 3,
+     "word_count": 181,
+     "order": 2,
+     "why": "첫 글쓴이 Melissa Fagan"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nathalie-koenig",
+   "kind": "author",
+   "name": "Nathalie Koenig",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "ba9c8f31-9939-45fb-b766-a6448f316163",
+     "bundle_id": "0f569456-1706-42e4-b40b-fdab9b98de10",
+     "title": "Clever Pig",
+     "source": "book_dash",
+     "author": "Nathalie Koenig",
+     "level": 2,
+     "word_count": 68,
+     "order": 1,
+     "why": "첫 글쓴이 Nathalie Koenig"
+    },
+    {
+     "book_id": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+     "bundle_id": "cf84fe57-b404-4c67-837e-68293fd4a171",
+     "title": "Jock and Me",
+     "source": "book_dash",
+     "author": "Nathalie Koenig",
+     "level": 2,
+     "word_count": 71,
+     "order": 2,
+     "why": "첫 글쓴이 Nathalie Koenig"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nicola-rijsdijk",
+   "kind": "author",
+   "name": "Nicola Rijsdijk",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+     "bundle_id": "b4a0bb7d-f576-4856-8393-6cbe0ca1f10f",
+     "title": "Come back, cat!",
+     "source": "book_dash",
+     "author": "Nicola Rijsdijk",
+     "level": 2,
+     "word_count": 59,
+     "order": 1,
+     "why": "첫 글쓴이 Nicola Rijsdijk"
+    },
+    {
+     "book_id": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+     "bundle_id": "5c6300fb-f55a-4712-bdcd-9f9d72258391",
+     "title": "A Tiny Seed",
+     "source": "lets_read",
+     "author": "Nicola Rijsdijk",
+     "level": 4,
+     "word_count": 413,
+     "order": 2,
+     "why": "첫 글쓴이 Nicola Rijsdijk"
+    }
+   ]
+  },
+  {
+   "series_id": "author:othong-khaminsou",
+   "kind": "author",
+   "name": "Othong KhamInsou",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+     "bundle_id": "9a1d770f-6455-478f-84a7-3204a2c8468b",
+     "title": "Flower Garden",
+     "source": "lets_read",
+     "author": "Othong KhamInsou",
+     "level": 2,
+     "word_count": 86,
+     "order": 1,
+     "why": "첫 글쓴이 Othong KhamInsou"
+    },
+    {
+     "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+     "bundle_id": "24c266f2-f5f2-43f5-8114-95b6a6ce778b",
+     "title": "Tools for Rice Farming",
+     "source": "lets_read",
+     "author": "Othong KhamInsou",
+     "level": 2,
+     "word_count": 109,
+     "order": 2,
+     "why": "첫 글쓴이 Othong KhamInsou"
+    }
+   ]
+  },
+  {
+   "series_id": "author:penelope-smith",
+   "kind": "author",
+   "name": "Penelope Smith",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+     "bundle_id": "62a26953-6a88-44e2-aee9-1cf7e655375c",
+     "title": "Share it fair!",
+     "source": "african_storybook",
+     "author": "Penelope Smith",
+     "level": 5,
+     "word_count": 622,
+     "order": 1,
+     "why": "첫 글쓴이 Penelope Smith"
+    },
+    {
+     "book_id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+     "bundle_id": "d228aee2-35e7-4a96-94ef-2f65abc5f9a5",
+     "title": "Counting cabbages",
+     "source": "african_storybook",
+     "author": "Penelope Smith",
+     "level": 4,
+     "word_count": 626,
+     "order": 2,
+     "why": "첫 글쓴이 Penelope Smith"
+    }
+   ]
+  },
+  {
+   "series_id": "author:peter-k-amoabil",
+   "kind": "author",
+   "name": "Peter K. Amoabil",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+     "bundle_id": "d9a56879-eeef-47ff-a212-011333b8fce4",
+     "title": "Achiodem's School Tour: A Day of Discovery",
+     "source": "african_storybook",
+     "author": "Peter K. Amoabil",
+     "level": 4,
+     "word_count": 196,
+     "order": 1,
+     "why": "첫 글쓴이 Peter K. Amoabil"
+    },
+    {
+     "book_id": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+     "bundle_id": "28965286-e199-4a90-80f0-4cb7bb2403e0",
+     "title": "The Big Game: Friendship and Football",
+     "source": "african_storybook",
+     "author": "Peter K. Amoabil",
+     "level": 4,
+     "word_count": 230,
+     "order": 2,
+     "why": "첫 글쓴이 Peter K. Amoabil"
+    }
+   ]
+  },
+  {
+   "series_id": "author:priyadarshini-gogoi",
+   "kind": "author",
+   "name": "Priyadarshini Gogoi",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+     "bundle_id": "e1fd25ef-823c-43d2-a6ea-e757676f4848",
+     "title": "When We Are Home",
+     "source": "storyweaver",
+     "author": "Priyadarshini Gogoi",
+     "level": 3,
+     "word_count": 102,
+     "order": 1,
+     "why": "첫 글쓴이 Priyadarshini Gogoi"
+    },
+    {
+     "book_id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+     "bundle_id": "37e7b757-919c-441c-a024-417350add229",
+     "title": "Have You Ever Climbed a Tree?",
+     "source": "storyweaver",
+     "author": "Priyadarshini Gogoi",
+     "level": 4,
+     "word_count": 249,
+     "order": 2,
+     "why": "첫 글쓴이 Priyadarshini Gogoi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:rajiv-eipe",
+   "kind": "author",
+   "name": "Rajiv Eipe",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+     "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+     "title": "Ammachi's Amazing Machines",
+     "source": "storyweaver",
+     "author": "Rajiv Eipe",
+     "level": 2,
+     "word_count": 188,
+     "order": 1,
+     "why": "첫 글쓴이 Rajiv Eipe"
+    },
+    {
+     "book_id": "49114885-94d2-467a-806e-a28d846d81ce",
+     "bundle_id": "039b0f3c-3c43-4d32-bb6d-6599a04d1018",
+     "title": "DIVE!",
+     "source": "gdl",
+     "author": "Rajiv Eipe",
+     "level": 4,
+     "word_count": 728,
+     "order": 2,
+     "why": "첫 글쓴이 Rajiv Eipe"
+    }
+   ]
+  },
+  {
+   "series_id": "author:rukmini-banerji",
+   "kind": "author",
+   "name": "Rukmini Banerji",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+     "bundle_id": "96c4ae69-6e86-446b-abed-e7f5b3b21d08",
+     "title": "City of Stories",
+     "source": "lets_read",
+     "author": "Rukmini Banerji",
+     "level": 4,
+     "word_count": 1026,
+     "order": 1,
+     "why": "첫 글쓴이 Rukmini Banerji"
+    },
+    {
+     "book_id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+     "bundle_id": "8f39bb3a-16d1-40bf-86ea-7daccfbfc8a8",
+     "title": "Counting on Moru",
+     "source": "gdl",
+     "author": "Rukmini Banerji",
+     "level": 5,
+     "word_count": 1962,
+     "order": 2,
+     "why": "첫 글쓴이 Rukmini Banerji"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sam-beckbessinger",
+   "kind": "author",
+   "name": "Sam Beckbessinger",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+     "bundle_id": "fe092036-e7dc-49e2-899b-59d8d31c3b3f",
+     "title": "Lost Toy",
+     "source": "lets_read",
+     "author": "Sam Beckbessinger",
+     "level": 1,
+     "word_count": 0,
+     "order": 1,
+     "why": "첫 글쓴이 Sam Beckbessinger"
+    },
+    {
+     "book_id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+     "bundle_id": "718338ca-05c5-4c5e-a6f7-4618c16def2c",
+     "title": "How to Tame a Monster",
+     "source": "book_dash",
+     "author": "Sam Beckbessinger",
+     "level": 2,
+     "word_count": 116,
+     "order": 2,
+     "why": "첫 글쓴이 Sam Beckbessinger"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sanjiv-jaiswal-sanjay",
+   "kind": "author",
+   "name": "Sanjiv Jaiswal 'Sanjay'",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+     "bundle_id": "df7f5f4f-ca77-45ac-b6d6-0661b7399725",
+     "title": "Playtime",
+     "source": "lets_read",
+     "author": "Sanjiv Jaiswal 'Sanjay'",
+     "level": 3,
+     "word_count": 137,
+     "order": 1,
+     "why": "첫 글쓴이 Sanjiv Jaiswal 'Sanjay'"
+    },
+    {
+     "book_id": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+     "bundle_id": "b4b0b6f2-0e3a-4a8c-bedd-35caf5733a00",
+     "title": "The Royal Toothache",
+     "source": "gdl",
+     "author": "Sanjiv Jaiswal 'Sanjay'",
+     "level": 2,
+     "word_count": 223,
+     "order": 2,
+     "why": "첫 글쓴이 Sanjiv Jaiswal 'Sanjay'"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sharon-uja-ikpoko",
+   "kind": "author",
+   "name": "Sharon-Uja Ikpoko",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "d7fbca52-f443-4171-8950-f715744cf912",
+     "bundle_id": "0db64597-abd9-4326-bf13-324882b743f4",
+     "title": "Who is following Orok?",
+     "source": "african_storybook",
+     "author": "Sharon-Uja Ikpoko",
+     "level": 3,
+     "word_count": 125,
+     "order": 1,
+     "why": "첫 글쓴이 Sharon-Uja Ikpoko"
+    },
+    {
+     "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+     "bundle_id": "5133a945-0df2-45c7-aa4b-0ba77ea2c38d",
+     "title": "Esuuk Builds a Bridge",
+     "source": "african_storybook",
+     "author": "Sharon-Uja Ikpoko",
+     "level": 3,
+     "word_count": 155,
+     "order": 2,
+     "why": "첫 글쓴이 Sharon-Uja Ikpoko"
+    }
+   ]
+  },
+  {
+   "series_id": "author:simon-ipoo",
+   "kind": "author",
+   "name": "Simon Ipoo",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+     "bundle_id": "f89e0669-e0ad-4e31-a8b3-1c930d4a3c06",
+     "title": "Palm tree",
+     "source": "african_storybook",
+     "author": "Simon Ipoo",
+     "level": 2,
+     "word_count": 64,
+     "order": 1,
+     "why": "첫 글쓴이 Simon Ipoo"
+    },
+    {
+     "book_id": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+     "bundle_id": "65b754ae-6763-47de-8c1d-2639b5071649",
+     "title": "Akadeli's Lucky Day",
+     "source": "african_storybook",
+     "author": "Simon Ipoo",
+     "level": 3,
+     "word_count": 220,
+     "order": 2,
+     "why": "첫 글쓴이 Simon Ipoo"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sudeshna-shome-ghosh",
+   "kind": "author",
+   "name": "Sudeshna Shome Ghosh",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+     "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+     "title": "How Many?",
+     "source": "storyweaver",
+     "author": "Sudeshna Shome Ghosh",
+     "level": 1,
+     "word_count": 141,
+     "order": 1,
+     "why": "첫 글쓴이 Sudeshna Shome Ghosh"
+    },
+    {
+     "book_id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+     "bundle_id": "d46fbe35-c083-46ab-b8fb-711635204eef",
+     "title": "A Friend for Little Goat",
+     "source": "gdl",
+     "author": "Sudeshna Shome Ghosh",
+     "level": 4,
+     "word_count": 639,
+     "order": 2,
+     "why": "첫 글쓴이 Sudeshna Shome Ghosh"
+    }
+   ]
+  },
+  {
+   "series_id": "author:tania-kliphuis",
+   "kind": "author",
+   "name": "Tania Kliphuis",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+     "bundle_id": "849a0a69-4b6e-4134-8e9c-45fe62ae1ce8",
+     "title": "How do you want your eggs?",
+     "source": "book_dash",
+     "author": "Tania Kliphuis",
+     "level": 2,
+     "word_count": 62,
+     "order": 1,
+     "why": "첫 글쓴이 Tania Kliphuis"
+    },
+    {
+     "book_id": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+     "bundle_id": "323c8e7a-c328-4fc5-bb19-aa547f0beb17",
+     "title": "The Box",
+     "source": "book_dash",
+     "author": "Tania Kliphuis",
+     "level": 2,
+     "word_count": 62,
+     "order": 2,
+     "why": "첫 글쓴이 Tania Kliphuis"
+    }
+   ]
+  },
+  {
+   "series_id": "author:thobile-gama",
+   "kind": "author",
+   "name": "Thobile Gama",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "e71836df-f36a-4724-b618-a8806812fa04",
+     "bundle_id": "0ad6f247-7377-4ae0-b862-99e07849ef23",
+     "title": "Disobedience!",
+     "source": "african_storybook",
+     "author": "Thobile Gama",
+     "level": 2,
+     "word_count": 124,
+     "order": 1,
+     "why": "첫 글쓴이 Thobile Gama"
+    },
+    {
+     "book_id": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+     "bundle_id": "fd48f02c-1f1f-48ef-9bf7-50fef3898559",
+     "title": "Pig that wouldn't listen",
+     "source": "african_storybook",
+     "author": "Thobile Gama",
+     "level": 3,
+     "word_count": 289,
+     "order": 2,
+     "why": "첫 글쓴이 Thobile Gama"
+    }
+   ]
+  },
+  {
+   "series_id": "author:ubongo",
+   "kind": "author",
+   "name": "Ubongo",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+     "bundle_id": "886ec118-8088-4773-9bb8-4efba4c6c34e",
+     "title": "Our home",
+     "source": "african_storybook",
+     "author": "Ubongo",
+     "level": 2,
+     "word_count": 22,
+     "order": 1,
+     "why": "글쓴이 표기가 단체(Ubongo) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "631d996a-2584-4b27-ab8a-3d721da35368",
+     "bundle_id": "ca5f3c61-5957-4116-a78a-0803baf5af16",
+     "title": "Senses",
+     "source": "african_storybook",
+     "author": "Ubongo",
+     "level": 2,
+     "word_count": 128,
+     "order": 2,
+     "why": "글쓴이 표기가 단체(Ubongo) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:varsha-joshi",
+   "kind": "author",
+   "name": "Varsha Joshi",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+     "bundle_id": "972512ee-5190-4f8c-99f8-01e40de6939b",
+     "title": "Why Does A Poori Puff Up?",
+     "source": "gdl",
+     "author": "Varsha Joshi",
+     "level": 4,
+     "word_count": 770,
+     "order": 1,
+     "why": "첫 글쓴이 Varsha Joshi"
+    },
+    {
+     "book_id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+     "bundle_id": "7de271c8-1a82-4fd8-88e0-1af628a116d3",
+     "title": "Under the Invisibility Cloak",
+     "source": "gdl",
+     "author": "Varsha Joshi",
+     "level": 5,
+     "word_count": 1026,
+     "order": 2,
+     "why": "첫 글쓴이 Varsha Joshi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:vinayak-varma",
+   "kind": "author",
+   "name": "Vinayak Varma",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+     "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+     "title": "Angry Akku",
+     "source": "storyweaver",
+     "author": "Vinayak Varma",
+     "level": 2,
+     "word_count": 580,
+     "order": 1,
+     "why": "첫 글쓴이 Vinayak Varma"
+    },
+    {
+     "book_id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+     "bundle_id": "bb9148f1-852a-40e7-84a5-62ca97d94254",
+     "title": "Jadav and The Tree-Place",
+     "source": "lets_read",
+     "author": "Vinayak Varma",
+     "level": 4,
+     "word_count": 937,
+     "order": 2,
+     "why": "첫 글쓴이 Vinayak Varma"
+    }
+   ]
+  },
+  {
+   "series_id": "author:wong-chew-wee",
+   "kind": "author",
+   "name": "Wong Chew Wee",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+     "bundle_id": "52d16db3-94a8-4699-92e3-e8afa81c2998",
+     "title": "Dolly and Her Little Red Umbrella",
+     "source": "gdl",
+     "author": "Wong Chew Wee",
+     "level": 3,
+     "word_count": 254,
+     "order": 1,
+     "why": "첫 글쓴이 Wong Chew Wee"
+    },
+    {
+     "book_id": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+     "bundle_id": "94a6452b-017d-41b8-a171-7eaf2652f8de",
+     "title": "Three Gifts",
+     "source": "lets_read",
+     "author": "Wong Chew Wee",
+     "level": 5,
+     "word_count": 566,
+     "order": 2,
+     "why": "첫 글쓴이 Wong Chew Wee"
+    }
+   ]
+  },
+  {
+   "series_id": "author:yamini-vijayan",
+   "kind": "author",
+   "name": "Yamini Vijayan",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "863d9314-232a-4915-b9ce-b845bfc83eba",
+     "bundle_id": "fec8b821-dfc7-492f-a6ec-c59c666e64ce",
+     "title": "Satya, Watch Out!",
+     "source": "lets_read",
+     "author": "Yamini Vijayan",
+     "level": 4,
+     "word_count": 425,
+     "order": 1,
+     "why": "첫 글쓴이 Yamini Vijayan"
+    },
+    {
+     "book_id": "1405cec3-121e-4249-928e-24eda19ef1fe",
+     "bundle_id": "fe5959e2-fd15-408c-85e3-8e2bcbaf727e",
+     "title": "Stage Fright",
+     "source": "gdl",
+     "author": "Yamini Vijayan",
+     "level": 4,
+     "word_count": 560,
+     "order": 2,
+     "why": "첫 글쓴이 Yamini Vijayan"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:counting",
+   "kind": "theme",
+   "name": "Counting",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "c33be27e-539f-41af-a4ad-f7cc341bec1f",
+     "bundle_id": "c0714fb6-fc75-43d6-948d-76539b6b4f5d",
+     "title": "Learning to Count",
+     "source": "lets_read",
+     "author": "Nouza Sayasane",
+     "level": 2,
+     "word_count": 158,
+     "order": 1,
+     "why": "제목이 수 세기를 다룬다"
+    },
+    {
+     "book_id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+     "bundle_id": "2e83df0b-a836-46c8-8f1c-e774b6918124",
+     "title": "This is How You Count Eggs",
+     "source": "storyweaver",
+     "author": "Aparna Athreya",
+     "level": 3,
+     "word_count": 390,
+     "order": 2,
+     "why": "제목이 수 세기를 다룬다"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:colours",
+   "kind": "theme",
+   "name": "Colours and Rainbows",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+     "bundle_id": "a0923d27-1e02-4309-bddf-18f89c1fb33f",
+     "title": "The Rainbow",
+     "source": "african_storybook",
+     "author": "Jane Tsharane",
+     "level": 2,
+     "word_count": 61,
+     "order": 1,
+     "why": "제목이 색·무지개를 다룬다"
+    },
+    {
+     "book_id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+     "bundle_id": "c8cf7dc3-72ad-4d5b-9dc4-87c8b53c9cd4",
+     "title": "How the Insects Got Their Colors",
+     "source": "gdl",
+     "author": "ສຸກສະດາ ສຸດທິໄຊ",
+     "level": 2,
+     "word_count": 132,
+     "order": 2,
+     "why": "제목이 색·무지개를 다룬다"
+    },
+    {
+     "book_id": "294f4ba2-305b-46ae-9965-7421250583a3",
+     "bundle_id": "4930a6ce-b25d-4a9e-adef-ebc6c40a521c",
+     "title": "I’m the Colour of Honey",
+     "source": "book_dash",
+     "author": "Maïmouna Jallow",
+     "level": 3,
+     "word_count": 278,
+     "order": 3,
+     "why": "제목이 색·무지개를 다룬다"
+    },
+    {
+     "book_id": "88b1d706-0218-4d78-b90a-9c684478ab8d",
+     "bundle_id": "ac3d1d53-0246-42da-86ba-84fcc38014a7",
+     "title": "The Day All Colours Disappeared",
+     "source": "african_storybook",
+     "author": "Nondlela Mthimkhulu",
+     "level": 3,
+     "word_count": 412,
+     "order": 4,
+     "why": "제목이 색·무지개를 다룬다"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:birthday",
+   "kind": "theme",
+   "name": "Birthdays",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+     "bundle_id": "8e6939bb-bedc-4993-8a1c-b12203071561",
+     "title": "Mina and the Birthday Dress",
+     "source": "book_dash",
+     "author": "Ndidi Chiazor-Enenmor",
+     "level": 3,
+     "word_count": 130,
+     "order": 1,
+     "why": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "517afe70-3165-4256-9e04-651f4d7b8b32",
+     "bundle_id": "a747a57a-3e73-45da-bd21-0c836c2cb903",
+     "title": "Puppy's Birthday Party",
+     "source": "lets_read",
+     "author": "Bounhome Khensonema",
+     "level": 3,
+     "word_count": 136,
+     "order": 2,
+     "why": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+     "bundle_id": "c89a779d-d7c2-4315-9805-cf0d705db056",
+     "title": "The Birthday Chocolate",
+     "source": "lets_read",
+     "author": "Tariq Manzoor",
+     "level": 3,
+     "word_count": 198,
+     "order": 3,
+     "why": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+     "bundle_id": "54eeb267-f195-4831-be6e-9f00992ffad7",
+     "title": "It’s my birthday!",
+     "source": "book_dash",
+     "author": "Sinovuyo Mcunukelwa",
+     "level": 3,
+     "word_count": 262,
+     "order": 4,
+     "why": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+     "bundle_id": "56058cfc-e58c-4f1f-a5ef-78bc276d0160",
+     "title": "The Birthday Menu",
+     "source": "storyweaver",
+     "author": "Meenu Thomas",
+     "level": 4,
+     "word_count": 644,
+     "order": 5,
+     "why": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+     "bundle_id": "11bb7134-5be2-4917-9ef1-97a801fead8a",
+     "title": "The Birthday Present",
+     "source": "lets_read",
+     "author": "Vinaykumar Kasju",
+     "level": 4,
+     "word_count": 975,
+     "order": 6,
+     "why": "제목이 생일을 다룬다"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:alphabet",
+   "kind": "theme",
+   "name": "Alphabet Books",
+   "order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+     "bundle_id": "c628f8a1-b202-414a-b1d1-0cdeeafb2bae",
+     "title": "ABCD - A Nature Alphabet Book",
+     "source": "lets_read",
+     "author": "Adrija Ghosh",
+     "level": 1,
+     "word_count": 0,
+     "order": 1,
+     "why": "제목이 알파벳 책이다"
+    },
+    {
+     "book_id": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+     "bundle_id": "295931fd-4b8d-4954-915c-36adbf2dd0c1",
+     "title": "26 Letter Sign Language Alphabet",
+     "source": "african_storybook",
+     "author": "Queen Francisca",
+     "level": 3,
+     "word_count": 182,
+     "order": 2,
+     "why": "제목이 알파벳 책이다"
+    }
+   ]
+  }
+ ]
+}
