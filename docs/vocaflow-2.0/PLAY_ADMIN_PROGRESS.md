@@ -4,6 +4,10 @@
 
 ## 열리는 책 5차(2026-12-22 아침) — 관문 나눔 · 두 AI 판정 · 쓰기 계획
 
+- **승인 뒤 적용(08:10)**: 쓰기 sha `1fb36977…` — 꾸러미 37 저장(읽어 줄 책 27 r1 · 그림 산책 10 r1→r2, 앞 모습 scratchpad `backup-r5-before.json`) · 새 본문 5 `play_usage` · **그림 산책 10권 개발 발행**(`dev_gates ['picture_walk']`). 카탈로그 새 행 22는 `library_seed_catalog_source_check` 에 manual 이 없어 첫 행에서 거절(쓰인 것 0) → 같은 sha 의 부분집합으로 그 22행만 빼고 적용(`--except catalog_insert`). 음성 sha `b9916ea7…` 9요청 대기열·승인 표시(실행 0).
+- **자체 이야기 쓰임 자리**: 스키마를 바꾸지 않고 책 행 `curation_metadata.play_usage` 에서 읽게 함(`usageMetaOf`, 40c1e1c84). 쓰기 `own-usage-r5.mts` 계획 sha `4f22825f…`(22편, 키 하나) — **승인 대기**.
+- 낭독 올리기: 연출표 `asb-r5-directions.json`·`own-story-directions.json` 은 이 가지에 있다 — 실행자 몫이 끝나면 `publish` 에 이 연출표를 넘겨야 한다(main-serving 에는 없음).
+
 - **관문 나눔**(144b20b4a · 계약 판 11): 읽어 줄 책 관문 일곱 · 그림 산책 관문 · 이끎은 읽어 줄 책 통과 위에만(`dev_gates`). 재고·대시보드·`loadDevOpenBooks`(guide-server `guideReadable`)·개발 발행이 같은 판정을 쓴다. 권리는 `openBookRightsOk`(CC BY 또는 manual 자체 저작물 정확한 표기, c105bb300) — 이끎 권리는 그대로.
 - **두 AI 판정**(ai_review, Claude claude-opus-5-5 · Codex GPT-6): 1회차 따로(아이용·쓰임 aloud 1-2·글그림 대조·질문 둘·가리킬 것) → 2회차 교차(Codex 가 Claude 질문을 정답 모른 채 풀기 54문항 · 서로의 가리킬 것 71쪽 확인).
   - 자체 이야기 30 → **22 통과**. 탈락 8: Animals·Colors·Things(쪽마다 같은 그림 → Claude 쓰임 disagree) · Numbers(컵 수 어긋남, 둘 다 reject) · Dress Up·First Picnic·My Room·Outside Review(Codex 글그림 reject — 이유 글이 깨져 다시 판정 필요).
