@@ -64,6 +64,7 @@ export function ReportsClient({ read }: { read: RecentReportsRead }) {
           <CalendarRange size={18} strokeWidth={1.75} />
         </span>
         <div className="flex-1">
+          <span className="account-reference__eyebrow mb-2 block font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Reports · 주간 카드</span>
           <h1 className="font-editorial text-[20px] font-[800] text-[var(--t1)]">주간 리포트</h1>
           <p className="font-body text-[12px] text-[var(--t2)]">주마다 학습을 차분히 돌아봐요</p>
         </div>
@@ -92,9 +93,7 @@ export function ReportsClient({ read }: { read: RecentReportsRead }) {
         <ReadFailure status={read.status} reloading={reloading} onReload={reload} />
       ) : read.reports.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] px-6 py-16 text-center">
-          <span className="select-none text-4xl" aria-hidden>
-            🗓️
-          </span>
+          <CalendarRange size={28} strokeWidth={1.6} aria-hidden className="text-[var(--p)]" />
           <p className="font-display text-[15px] font-[700] text-[var(--t1)]">
             아직 리포트가 없어요
           </p>
