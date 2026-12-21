@@ -513,3 +513,17 @@
     display: none;
   }
 }
+
+/* Tines 눈썹 · 제목 대비(2026-12-21) — 모노 대문자 눈썹, 굵은 산세리프 제목 안의 세리프 한 낱말 */
+.mapHeading p.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mapHeading h1 .soft {
+  font-family: var(--font-serif), var(--font-ko-display), serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}

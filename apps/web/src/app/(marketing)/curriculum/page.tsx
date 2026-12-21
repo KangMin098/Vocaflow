@@ -18,6 +18,7 @@ import { buildExplainerInput } from '@/lib/explainer-video/input'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getCourseProgressSnapshot } from '@/lib/course/progress-server'
 import { CourseProgressSurface } from '@/components/course/CourseProgressSurface'
+import { FlowNextBand } from '@/components/layout/FlowNextBand'
 
 export const metadata: Metadata = {
   title: '커리큘럼',
@@ -50,8 +51,10 @@ export default async function CurriculumPage() {
       <CurriculumViewBeacon page="map" signedIn={!!my?.signedIn} />
       <header className={atlas.mapHeading}>
         <div>
-          <p>영어 읽기 과정</p>
-          <h1>내게 맞는 과정 찾기</h1>
+          <p className={atlas.eyebrow}>Curriculum · 영어 읽기 과정</p>
+          <h1>
+            내게 맞는 <span className={atlas.soft}>과정</span> 찾기
+          </h1>
         </div>
         <div className={atlas.actions}>
           {my?.level != null ? (
@@ -93,6 +96,8 @@ export default async function CurriculumPage() {
         </Link>
         에 있습니다.
       </p>
+      {/* 다음 흐름 — 지도를 본 뒤 첫 단계(Read)로 잇는다. 학습 셸 밖 공개 화면이라 여기서 직접 둔다. */}
+      <FlowNextBand />
     </div>
   )
 }
