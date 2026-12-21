@@ -812,3 +812,68 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 《The Mango Tree》 3쪽을 고정하고 쓰기 예시를 입력하면 320px 화면의 264px 칸에 571px가 필요했다. 자동 줄바꿈 후 내용 너비가 264px로 맞고 세 줄 모두 보였다. 390·820px에서는 두 줄로 줄었다. 세 화면에서 그림·질문·원문·예시 답이 함께 보였다.
 - 문장당 180자 제한과 제출 단위를 유지한다. 붙여넣은 줄바꿈은 공백으로 바꾸고 Enter는 다음 칸으로 이동하거나 마지막 칸 편집만 끝낸다.
 - Chromium·WebKit에서 180자 입력과 화면 폭 전환, 제출 흐름을 확인했다. Chromium 격리 화면에서 실제 책 클립 재생 완료 후 SHA-256이 세 화면 모두 일치했다. 재검사 중 14초 대기 초과 후 55초 한도로 재시도했다. 로그인·실기기 키보드·DB 쓰기는 시험하지 않았다.
+
+## 학습 방법 정렬 M1~M7 (CLAUDE_CODE_PLAY_METHOD_APP_INSTRUCTION · 2026-12-21)
+
+설계 정본은 `PLAY_METHOD_ALIGNMENT_DESIGN.md` §3이다. §7의 세 결정은 권고안으로 진행했다. 브랜치는 `feat/play-method`이며 하위 작업 공간 네 곳(pm-day·pm-reading·pm-unitcheck·pm-voice)에서 나눠 만든 뒤 합쳤다.
+
+### 먼저 확인 넷
+
+| 확인 | 결과 |
+| --- | --- |
+| 1섬 Trace는 무엇을 따라 그리나 | 대문자 한 글자를 따라 그린다(`contracts.ts`, 발행 꾸러미 trace 20개). 선·도형이 아니다. 기록만 했고 바꾸지 않았다. |
+| 말하기에 점수·퍼센트가 보이나 | 점수·퍼센트는 없다. 대신 개수·계단·통과/「아직 연습 중이에요」로 보인다. 「다음 계단까지 N개」는 재촉형 문구다(이번 범위에서 바꾸지 않음). |
+| 예산 15분이면 책이 어떻게 되나 | 다음 날 홈 첫 순서로 밀렸다(`todayBookSlot` 'next-day-first'). → M2에서 없앰. |
+| 한국어 안내가 어디서 나오나 | 모든 코스 활동이 시작 때 한국어 instructionAudio를 자동 재생했다. 보이는 한국어와 CSS content 한국어도 여러 곳에 있었다. → M7에서 정리. |
+
+### DB (한 번 적용)
+
+- `supabase/migrations/20261221100000_play_method_alignment.sql`(SHA-256 `b8710d2b6042a0924d7b2cbb2fd9166694545f355fedd31ef7a0d2af672689b7`)을 vocaflow-dev에 2026-12-21 적용했다. 더하기만 했다.
+  - `play_book_reads`에 NULL 허용 6칸 추가: way · source · word_count · listened_seconds · page_count · quick_pages
+  - `play_unit_checks` 표 추가(RLS: 보호자 본인 아이만)
+  - `kids_guardian_settings.daily_limit_chosen` 칸과 `play_mark_daily_limit_chosen` RPC 추가
+- 적용 뒤 확인: 6칸·표·RLS·칸이 모두 있고, 옛 행 2건이 그대로이며, anon은 함수를 실행할 수 없다.
+- 되돌리기는 `scripts/db/play-method/rollback.sql`(SHA-256 `14795287d4762bb73c932a92091ea0fc017b3580eadfcbd488b413c54ec9e0eb`)이다. 쌓인 기록을 지우므로 별도 명시 승인 전에는 돌리지 않는다.
+- 앱은 칸·표가 없는 옛 DB(42703·42P01·PGRST204/205)에서도 옛 쓰기로 다시 시도하거나 기능을 끈다.
+
+### 한 것
+
+| 항목 | 파일·함수 | 내용 |
+| --- | --- | --- |
+| M1 네 구간 | `lib/play-content/stages.ts`(`stageOf` · `STAGE_INFO` · `readingEndPoint`) · `PlayGuardianScope` | 섬 1 = 가, 섬 2~3 = 나, 섬 4~5 = 다, 섬 6·열린 바다 = 라. 보호자 화면에 네 구간 표·지금 구간·끝 지점 안내를 둔다. 끝 지점 판정은 기록 원천이 없어 지금은 늘 「아직 재지 않음」이다. |
+| M2 하루 순서와 시간 | `day-plan.ts`(`dayBudget` · `planDay` · `mayContinueCourse`) · `todayBookSlot` · `day-plan-server.ts` | 구간 기본 예산 15·20·25·30분, 보호자가 고른 값이 우선이다. 5~6세(가 또는 학년 0)는 20분 상한이고, 앱 예산은 서버 daily_limit을 넘지 않는다. 다·라는 책이 먼저, 가·나는 코스가 먼저이며 책은 어떤 예산에서도 다음 날로 밀리지 않는다. 보호자가 시간을 고르면 `play_mark_daily_limit_chosen`을 부른다. |
+| M3 한 권 더 | `more-books.ts`(`pickMoreBooks`) · `PlayMoreBooks` · 책갈피(`lib/play-device/more-bookmark.ts`) | 적합도 98% 이상 책을 같은 묶음(없으면 같은 글쓴이)→같은 단계 순으로 셋 보인다. 시간이 다 되면 책갈피를 꽂고 다음에 그 쪽부터 이어 읽는다. 질문은 1개다. |
+| M4 읽은 양·들은 양 | `reading-amount.ts` · `play-motto-db.ts` · `recordTodayBookRead` · `PlayReadShelf` · `PlayWeeklyReport` | 낱말 수·낭독 길이·쪽 수는 서버가 책 자료로 정한다. 읽은 낱말은 혼자·같이 읽기만, 같은 책은 하루 한 번 센다. 2초 미만 쪽이 절반 이상이면 세지 않는다. 나무 Read 가지에는 지나온 이정표만 보이고 남은 수는 보이지 않는다. 보호자 주간 리포트에 줄을 더했다. 계단·별·금화에는 넣지 않았다. |
+| M5 유닛 들머리 확인 | `unit-check.ts` · `unit-check-server.ts` · `submitPlayUnitCheck` · `course-view` `unit-check` 뷰 | 대상은 섬 2~3 유닛 첫날 시작 전이고 자격은 학년 1 이상·배치 섬 2 이상·첫 시도 만점 2연속이다. 서버가 채점해 한 번 저장한다. **전용 문항(`catalog.unitChecks`)이 발행되기 전까지 꺼져 있다** — 유닛 퀴즈 문항을 재사용하면 첫 시도 판정이 오염된다(독립 검토 ④). 「아는 유닛 건너뛰기」는 DB RPC 계약이 필요해 하지 않았다. |
+| M6 듣기만 | `PlayListenOnlySetting`(보호자 기기 설정, 기본 끔, 15·30분) · `PlayListenOnly` · `recordListenOnly` | 이미 읽고 기기에 보관한 책만 듣는다. 어두운 화면에서 낭독을 이어 듣고 타이머가 되면 멈춘다. way='listen'으로 기록하며 읽은 권수에는 넣지 않는다. 같은 책·같은 날은 한 번만 기록한다. |
+| M7 안내 말 | `guide-cue.ts`(`startCueSrc` · `replayCueSrc` · `autoCueSrc`) · KidsApp 등 | 활동 시작·평가·잡지·시간 끝의 한국어 자동 재생을 영어 목표 소리 또는 무음으로 바꿨다. 아이가 누르는 귀 단추는 한국어 도움을 그대로 둔다. CSS content 한국어 8곳과 「읽어 주기」·「길게 눌러요」 글자를 영어로 바꿨다(한국어는 sr). |
+
+### 검사
+
+| 검사 | 결과 |
+| --- | --- |
+| 순수 함수 시험 | stages 11 · day-plan 16 · book-reads 20(책 자리 경계 포함) · reading-amount 18 · more-books 6 · unit-check 23 · unit-check-actions 13 · guide-cue 9가 통과했다. |
+| 영향 범위 시험 | 합친 뒤 `vitest related`(바뀐 파일 75개): 208파일 가운데 206 통과·1 건너뜀·1 실패, 2400 시험 통과. 실패한 `play-api.test.ts` 1건은 이번 변경 전 코드에서도 똑같이 실패한다(Supabase URL 환경값 없음). 검토 반영 뒤 고친 7파일을 다시 돌려 모두 통과했다. |
+| 타입·lint | `tsc --noEmit`(8GB 힙): 9건이 남았으나 모두 이번 변경 밖 파일의 기존 오류다(csat auto-reading · play-motion.test · genre-shortfall.test · scriptquiz questions · play-expansion e2e). eslint `--quiet` 0건, ai-slop-scan 발견 0건. |
+| 가로 패드 걷기 | `tests/e2e/play-method-walk.ipad.spec.ts`를 1194×834·1024×768 × iPad WebKit·갤럭시탭 Chromium으로 돌려 **24 통과**했다. 장면은 구간 다 하루(책→한 권 더→남은 코스, 책갈피), 구간 나 15분 하루, 7세 들머리 통과·미통과, 듣기만 15분 타이머다. 장면마다 가로 스크롤 없음·주요 단추 44px 이상·보이는 한국어 없음·재촉 문구 없음을 확인했다. 실제 로그인·DB·홈 전체 화면은 쓰지 않았다(순수 함수와 화면 컴포넌트를 묶어 그림). |
+| 독립 검토(만들지 않은 에이전트) | ① 책 밀림: 가·나 홈에서 완료 화면을 건너뛴 날 책이 밀렸다 → `courseOpen`으로 고쳤다. ② 읽은 양 누수: 없다. ③ 재촉·비교: 없다. ④ 섬 1~2 코스 데이터는 그대로지만 들머리가 유닛 퀴즈 문항을 미리 보여 줬다 → 전용 문항만 쓰게 하고 지금은 껐다. ⑤ 한국어: 잡지·시간 끝 인사 자동 재생이 남아 있었다 → 고쳤다. 보안: 듣기만 반복 기록 → 하루 한 번으로 막았다. |
+
+### 계약 요청
+
+- **`word_count`**: 꾸러미 `elements.word_count`(정수, 쪽 본문 기준)를 요청한다. 지금은 쪽 글에서 센다. `library_books.word_count`는 원서 전체 기준일 수 있어 쓰지 않는다.
+- **`series`**: 꾸러미 `elements.series`(문자열, 120자 이하)를 요청한다. 지금은 같은 글쓴이·같은 단계로 대신한다.
+- **들머리 확인 문항의 꼴**: 번들 `unitChecks[]` = `AuthoredKidsQuiz`(unitId · revision · 듣기·읽기 문항 다섯 · answer)를 요청한다. 그 유닛에 없는 같은 규칙 낱말로 만들고 검수 뒤 발행한다. 섬 3 퀴즈처럼 말하기·쓰기가 섞이면 쓰지 않는다.
+- 아는 유닛 건너뛰기: `play_curriculum_write`가 `play_unit_checks.first_correct = 5` 유닛을 완료로 볼지 결정하고 승인해야 한다(DB 함수 변경).
+- 영어 한마디 녹음 24개: `voice-g1` guide 색인 `cue/<id>`(목록은 `GUIDE_CUES`, `see-you` 포함). 넣으면 코드 수정 없이 쓰인다.
+- 패드 앱: `unit-check` 뷰를 켜기 전에 minAppVersion을 올려야 한다.
+- 끝 지점 판정 원천: 책마다 질문 셋의 첫 응답과 책 단계를 담은 기록.
+
+### 남은 것 · 모름
+
+- 영어 한마디 녹음이 없어 많은 자리가 무음으로 시작한다. 핍이 먼저 해 보이기(§3.7)는 없다. 가 구간 아이가 처음 보는 활동을 이해하는지는 **모름**(실제 아이 확인 없음).
+- 한국어 자동 재생이 남은 곳은 편지함 열 때(`guide('inbox')`)와 오프라인 저장 오류(`guide('error')`)다. 보이는 한국어가 남은 곳은 PlayFreeChoice·PlayMarket·PlayGarden·PlayHome·PetPlay·PlayCompanions·PlaySpaces·PlayChantLibrary·PlayGrowthTree 일부와 런처 「자유 활동/소리 도전」이다. 섬 4 이상의 오늘의 책·리더 방식 이름은 기존 `koreanChildText` 예외로 한국어가 보인다 — 의도와 맞는지 **모름**.
+- 보안: `recordTodayBookRead`의 `reading.source`와 `pageSeconds`는 클라이언트 값이다(오늘의 책 자리·보호자 리포트에만 영향). `play_book_reads`·`play_unit_checks`의 INSERT RLS가 보호자 세션의 직접 쓰기를 허용해 서버 채점이 DB에서 강제되지 않는다 — RPC 경로로 바꾸려면 DB 변경 승인이 필요하다.
+- 시간 문은 「책이 있다」고 보고 센다. 맞는 책이 없는 날에도 가·나의 마지막 활동 넘기기나 다·라의 코스 멈춤이 걸릴 수 있다. 마지막 활동 넘기기는 홈으로 돌아와야 적용된다.
+- 「5~6세」는 나이 칸이 없어 가 구간 또는 학년 0으로 대신한다(미취학 7세도 포함된다).
+- 섬 2~3을 지나는 데 걸린 달 수 기록은 하지 않았다. 화면이 꺼진 뒤 듣기만 소리가 이어지는지는 기기마다 달라 **모름**. 갤럭시탭 Chromium(DPR 2.5)의 완료 화면 프레임 지연은 한 번 나타났다가 다시 나타나지 않았고 원인은 **모름**.
+- 실제 로그인·DB 쓰기·실기기 걷기는 하지 않았다(LIVE_UNVERIFIED). 학습 효과는 재지 않았다.
