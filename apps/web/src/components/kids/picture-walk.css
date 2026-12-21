@@ -9,4 +9,6 @@
 .picture-walk-turn { display: flex; justify-content: space-between; align-items: center; }
 .picture-walk-turn .kids-button { min-width: 64px; min-height: 64px; display: inline-grid; place-items: center; }
 @keyframes picture-walk-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+/* 오늘 이미 그림 산책을 했으면 컴포넌트가 비어 있다 — 홈 첫 순서 감싸개의 빈 칸을 남기지 않는다(독립 검토 3차 2). */
+.kids-today-book-first:empty { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .picture-walk-hand { animation: none; } }

@@ -27,7 +27,7 @@ export type PlayHomeData =
     /** 다시 떠올리기·다시 만나기 첫 응답 정답 누계(서버 판정 기록 수). 세지 못했거나 아이 미선택이면 null — 그 배지 묶음을 그리지 않는다. */
     recallCorrect?: number | null
     rewards?: NonNullable<HomeProps['rewards']>['state']
-    /** 예산 15분으로 다음 날 첫 순서가 된 오늘의 책(PLAY_MOTTO_DESIGN §5.2). 없으면 null. */
+    /** 홈 첫 순서의 오늘의 책(PLAY_METHOD_ALIGNMENT_DESIGN §3.2 — 다음 날로 밀리지 않는다). 둘 자리가 아니면 null. */
     todayBook?: import('@/lib/play-content/book-reads').TodayBookPick | null
     /** 구간 가에서 읽어 줄 책이 없을 때만 — 그림 산책 후보(계약 판 10). 기기가 하루 한 권을 고른다. */
     pictureWalks?: import('@/lib/play-content/picture-walk').PictureWalkBook[]

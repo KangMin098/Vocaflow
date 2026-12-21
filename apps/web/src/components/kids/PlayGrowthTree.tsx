@@ -579,12 +579,12 @@ function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; 
     <details className="play-badges">
       <summary className="break-keep">
         <span className="play-badges-medal" aria-hidden="true"><Award size={26} /></span>
-        <span className="play-badges-count"><EnKo en="Badges" ko="업적 배지" /> <b>{board.earned}</b><small>/{board.total}</small></span>
+        <span className="play-badges-count"><EnKo en="Badges" ko="업적 배지" /> <b>{board.earned}</b></span>
         {board.next && <small className="play-badges-next"><EnKo en={nextTextEn(board.next)} ko={<>다음 배지 {nextText(board.next)}</>} /></small>}
       </summary>
       <ul className="play-badges-families">
         {board.families.map(view => <li key={view.family} data-family={view.family}>
-          <p className="play-badges-family break-keep">{BADGE_ICON[view.family](20)}<b><EnKo en={FAMILY_TITLE_EN[view.family]} ko={view.title} /></b><small>{view.earned.length}/{view.total}</small></p>
+          <p className="play-badges-family break-keep">{BADGE_ICON[view.family](20)}<b><EnKo en={FAMILY_TITLE_EN[view.family]} ko={view.title} /></b><small>{view.earned.length}</small></p>
           <ul className="play-badges-row">
             {BADGES.filter(badge => badge.family === view.family).map(badge => {
               const got = badgeEarned(badge, floor)
