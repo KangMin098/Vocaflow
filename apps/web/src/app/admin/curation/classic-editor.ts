@@ -16,6 +16,25 @@ export type ClassicDraft = {
   placements: { chapterIndex: number; pageNumber: number; unit: number; after: number; reveal: string }[]
 }
 
+/** 그림의 단서 위치는 장 안에서 센다. 실제 원문의 앞뒤 발화를 함께 확인한다. */
+export function illustrationContext(source: ClassicSource, chapterIndex: number, pageNumber: number) {
+  const pic = source.illustrations.find(p => p.chapterIndex === chapterIndex && p.pageNumber === pageNumber)
+  if (!pic) return null
+  let offset = 0
+  for (const chapter of source.chapters) {
+    if (chapter.chapterIndex === chapterIndex) {
+      const at = pic.clueParagraph
+      if (!Number.isSafeInteger(at) || at < 0 || at >= chapter.paragraphs.length) return null
+      const start = Math.max(0, at - 1)
+      return chapter.paragraphs.slice(start, at + 2).map((text, i) => ({
+        number: offset + start + i, text, clue: start + i === at,
+      }))
+    }
+    offset += chapter.paragraphs.length
+  }
+  return null
+}
+
 export function classicTemplate(source: ClassicSource): ClassicDraft {
   let offset = 0
   const placements: ClassicDraft['placements'] = []
@@ -42,14 +61,19 @@ export function placementError(source: ClassicSource, draft: ClassicDraft): stri
   if (!Array.isArray(draft.units) || !Array.isArray(draft.placements) ||
     draft.placements.length !== source.illustrations.length) return '원서 삽화를 순서대로 한 번씩 연결하세요.'
   const starts = new Map<number, number>()
+  const lengths = new Map<number, number>()
   let offset = 0
   for (const ch of source.chapters) {
     starts.set(ch.chapterIndex, offset)
+    lengths.set(ch.chapterIndex, ch.paragraphs.length)
     offset += ch.paragraphs.length
   }
   let lastUnit = -1
   let lastAfter = -1
   for (const [i, pic] of source.illustrations.entries()) {
+    if (!Number.isSafeInteger(pic.clueParagraph) || pic.clueParagraph < 0 ||
+        pic.clueParagraph >= (lengths.get(pic.chapterIndex) ?? 0))
+      return `${pic.chapterIndex}장 ${pic.pageNumber}쪽의 삽화 단서가 해당 장의 범위를 벗어났습니다.`
     const p = draft.placements[i]
     const scene = p && draft.units[p.unit]
     const clue = starts.get(pic.chapterIndex)! + pic.clueParagraph
