@@ -137,7 +137,7 @@ export function PracticeChooser({
           </span>
         )}
       </header>
-      <PatternStrip tone="green" />
+      <PatternStrip />
 
       {/* 가장 무른 면에 도구가 없을 때만 — 조용히 바꿔치기하지 않고 사실을 말한다. */}
       {weakest != null && !weakestHasTool && (
