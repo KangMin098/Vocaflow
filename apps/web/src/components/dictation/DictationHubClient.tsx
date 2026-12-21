@@ -326,7 +326,7 @@ function DailyCard({
 
   return (
     <section
-      className="flex flex-col gap-4 rounded-[var(--r-lg)] border border-[var(--bd)] bg-gradient-to-br from-[var(--bg)] to-[var(--bg2)] p-5 shadow-[var(--sh-sm)]"
+      className="flex flex-col gap-4 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]"
       aria-labelledby="daily-dictation-title"
     >
       <div className="flex items-start justify-between gap-3">
@@ -364,7 +364,7 @@ function DailyCard({
         onClick={onStart}
         disabled={starting}
         className="group inline-flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[14px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[var(--sh-md)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+        style={{ background: DICTATION_ACCENT }}
       >
         {starting ? (
           <>

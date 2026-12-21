@@ -372,7 +372,7 @@ export function DictationSetupClient() {
       )}
 
       {/* ─── 미리보기 — 무엇을, 얼마나, 무슨 단어를 ─── */}
-      <section className="grid grid-cols-3 gap-2 rounded-[var(--r-lg)] border border-[var(--bd)] bg-gradient-to-br from-[var(--bg)] to-[var(--bg2)] p-4 shadow-[var(--sh-sm)]">
+      <section className="grid grid-cols-3 gap-2 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)]">
         {/* 고른 수만 보여주면 "얼마 중에 얼마인지"를 알 수 없다 — 분모를 함께 준다 */}
         <PreviewStat
           value={preview.items}
@@ -589,7 +589,7 @@ export function DictationSetupClient() {
         onClick={start}
         disabled={starting}
         className={`group flex items-center justify-center gap-2 rounded-[var(--r-lg)] py-4 font-display text-[15px] font-[700] text-[var(--ti)] shadow-[var(--sh-md)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[var(--sh-lg)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS_RING}`}
-        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+        style={{ background: DICTATION_ACCENT }}
       >
         {starting ? (
           <>

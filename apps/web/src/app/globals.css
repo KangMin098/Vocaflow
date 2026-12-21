@@ -1443,6 +1443,65 @@ body.studying .sidebar:hover { opacity: 1; }
 /* 흐름선은 움직임이 사라지면 **점선 자체도 없앤다** — 멈춘 점선은 고장으로 읽힌다. */
 [data-reduced-motion='on'] .vf-flow { background-image: none; }
 
+/* ══════════════════════════════════════════════════════════════
+   내용 모션 (2026-12-20 · docs/design/renewal-20261220/MOTION_BY_CONTENT.md)
+   움직임 하나 = 화면의 사실 하나. 쌓였다(count) · 순서대로 찼다(wipe) · 결론이 찍혔다(pop) ·
+   아직 모르는 낱말(newword) · 칸을 훑어 찾는다(scan).
+   ⚠️ 끝 상태가 기본 스타일이다 — 줄이기(OS · 앱)에서는 `animation: none` 으로 끝 화면만 남긴다.
+   OS 전역 규칙(§4.4)은 길이만 0.01ms 로 줄이고 **지연은 남겨** 늦게 찍히는 표가 그동안
+   비어 보이므로, 여기서는 아예 끈다.
+   ══════════════════════════════════════════════════════════════ */
+@property --vf-n { syntax: '<integer>'; inherits: false; initial-value: 0; }
+@keyframes vf-count { from { --vf-n: 0; } }
+@keyframes vf-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes vf-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes vf-newword { from { background-size: 0% 2px; } }
+@keyframes vf-scan {
+  0%, 100% { background-color: var(--scan-off); }
+  35% { background-color: var(--scan-on); }
+}
+
+/* 수가 0에서 실측값까지 쌓인다. 보이는 글자는 counter, 읽히는 글자는 옆의 sr-only 실제 값. */
+.vf-count {
+  --vf-n: var(--to, 0);
+  counter-reset: vfn var(--vf-n);
+  animation: vf-count var(--count-dur, 1100ms) var(--ease-out-quint) var(--count-delay, 0s) both;
+}
+.vf-count::after { content: counter(vfn); }
+/* 순서 있는 축을 앞에서부터 훑어 채운다 */
+.vf-wipe { animation: vf-wipe var(--wipe-dur, 1200ms) var(--ease-out-quint) var(--wipe-delay, 0s) both; }
+/* 결론 한 점이 마지막에 찍힌다 */
+.vf-pop { animation: vf-pop 420ms var(--ease-out-quint) var(--pop-delay, 0s) both; }
+/* 아직 모르는 낱말 — 밑줄이 차례로 그어진다 */
+.vf-newword {
+  background: linear-gradient(var(--newword-ink, var(--ju)), var(--newword-ink, var(--ju))) no-repeat 0 100% / 100% 2px;
+  padding-bottom: 2px;
+  animation: vf-newword 520ms var(--ease-out-quint) calc(250ms + var(--i, 0) * 90ms) both;
+}
+/* 칸을 훑는다 — 눈금마다 한 번 밝아지고 원래 색으로 돌아간다 */
+.vf-scan {
+  background-color: var(--scan-off);
+  animation: vf-scan 520ms ease-in-out calc(200ms + var(--i, 0) * 70ms) 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-count, .vf-wipe, .vf-pop, .vf-newword, .vf-scan { animation: none !important; }
+}
+[data-reduced-motion='on'] :is(.vf-count, .vf-wipe, .vf-pop, .vf-newword, .vf-scan) { animation: none; }
+/* 소리 막대 — 재생 중(data-sound-bars=on)에만 흔들린다. 멈추면 낮은 막대로 가라앉는다.
+   줄이기에서는 흔들림 대신 높이만 바뀐다(움직임은 낮추되 「재생 중」이라는 사실은 남긴다). */
+.vf-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.vf-bars > i { display: block; width: 2px; height: 3px; border-radius: 1px; background: currentColor; opacity: .45; transition: height var(--dur-fast, 150ms) ease; }
+.vf-bars[data-sound-bars='on'] > i { opacity: 1; height: 10px; transform-origin: bottom; animation: vf-bar 900ms ease-in-out infinite; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(2) { animation-delay: -300ms; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(3) { animation-delay: -600ms; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(4) { animation-delay: -150ms; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(5) { animation-delay: -450ms; }
+@keyframes vf-bar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .vf-bars[data-sound-bars='on'] > i { animation: none !important; } }
+[data-reduced-motion='on'] .vf-bars[data-sound-bars='on'] > i { animation: none; }
+
+
 /* 캡처 결정론 — 끄지 않고 세운다. `--scene-time` 초 지점의 한 프레임이 찍힌다.
 
    ⚠️ **선택자가 `*` 인 이유**(2026-09-23 실측): 처음에는 `.vf-*` 일곱만 적었는데, 두 번 찍은

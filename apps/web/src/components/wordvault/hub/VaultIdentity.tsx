@@ -3,10 +3,11 @@
 // WordVault Section 1 (v06.36) — Activity Ring + 거대한 hero + 캡슐 메타.
 // iOS Foundation 프리미티브 사용 (Card / Capsule / ActivityRing / PrimaryButton / StatPill).
 
+import { CountUp } from '@/components/ui/CountUp'
 import { ActivityRing, Capsule, Card, PrimaryButton, StatPill } from '@/components/ui/ios'
 import type { MemoryState } from '@/lib/srs'
 import { MEMORY_LABEL } from '@/lib/framework/memory-labels'
-import { BookmarkPlus, Library, ShieldCheck, Sparkles, Waves, type LucideIcon } from 'lucide-react'
+import { BookmarkPlus, CloudFog, Library, ShieldCheck, Waves, type LucideIcon } from 'lucide-react'
 
 export interface VaultIdentityProps {
   total: number
@@ -20,7 +21,7 @@ export interface VaultIdentityProps {
 }
 
 const NF = new Intl.NumberFormat('en-US')
-const BUCKET_ICON: Record<MemoryState, LucideIcon> = { stable: ShieldCheck, shaky: Waves, risk: Sparkles, new: BookmarkPlus }
+const BUCKET_ICON: Record<MemoryState, LucideIcon> = { stable: ShieldCheck, shaky: Waves, risk: CloudFog, new: BookmarkPlus }
 
 // 4 메모리 상태 색 = iOS systemColor 1:1 (--memory-{stable/shaky/risk/new} 토큰과 정합)
 // 학습 효과 — 의미별 명확 매핑 (green=달성, orange=주의, red=회복, gray=중립)
@@ -88,9 +89,11 @@ export function VaultIdentity({
 
         <div className="flex flex-col gap-3">
           <div className="flex items-end gap-3">
-            <span className="font-editorial text-[72px] font-[500] tabular-nums leading-[0.95] tracking-[-0.022em] text-[var(--t1)] md:text-[96px]">
-              {NF.format(total)}
-            </span>
+            {/* 내용 모션 — 읽다 담은 단어가 0에서 지금까지 쌓인다(MOTION_BY_CONTENT §단어장). */}
+            <CountUp
+              value={total}
+              className="font-editorial text-[72px] font-[500] tabular-nums leading-[0.95] tracking-[-0.022em] text-[var(--t1)] md:text-[96px]"
+            />
             <span className="mb-2 font-body text-[14px] font-[500] text-[var(--t2)]">단어</span>
           </div>
 
@@ -129,7 +132,7 @@ export function VaultIdentity({
         })}
       </div>
       <dl className="vault-reference__memory hidden lg:grid">
-        {(['stable', 'shaky', 'risk', 'new'] as MemoryState[]).map((state) => {
+        {(['stable', 'shaky', 'risk', 'new'] as MemoryState[]).map((state, i) => {
           const Icon = BUCKET_ICON[state]
           return (
             <div key={state}>
@@ -138,7 +141,7 @@ export function VaultIdentity({
                 {BUCKET_META[state].label}
               </dt>
               <dd className={`mt-3 flex items-baseline gap-3 font-display text-[40px] font-[400] leading-none ${buckets[state] === 0 ? 'opacity-55' : ''}`}>
-                {NF.format(buckets[state])}
+                <CountUp value={buckets[state]} delayMs={250 + i * 90} />
                 <span className="text-[13px]">{total > 0 ? Math.round(buckets[state] / total * 100) : 0}%</span>
               </dd>
             </div>

@@ -24,7 +24,9 @@ import { ArrowRight, BookOpen, Check, Languages, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { SpotState } from '@/components/ui/SpotState'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition, type CSSProperties } from 'react'
+
+import { TINT_CLASS } from '@/lib/design/tone'
 
 import type { QueueBook, QueueChapter, QuizQueue } from '@/lib/scriptquiz/queue'
 
@@ -34,10 +36,15 @@ const ACCENT_INK = 'var(--active-ink)'
 const ON_ACCENT = '#231a09'
 
 /** 며칠 전인지 — "언제 읽었나" 가 이 화면에서 가장 값나가는 한 줄이다(간격 인출 근거). */
-function daysAgo(iso: string): string {
+function daysSince(iso: string): number | null {
   const t = Date.parse(iso)
-  if (Number.isNaN(t)) return ''
-  const d = Math.floor((Date.now() - t) / 86_400_000)
+  if (Number.isNaN(t)) return null
+  return Math.floor((Date.now() - t) / 86_400_000)
+}
+
+function daysAgo(iso: string): string {
+  const d = daysSince(iso)
+  if (d === null) return ''
   if (d <= 0) return '오늘 읽었어요'
   if (d === 1) return '어제 읽었어요'
   if (d < 30) return `${d}일 전에 읽었어요`
@@ -202,12 +209,13 @@ function NextStep({
   href: string
 }) {
   return (
+    // Tines 제품 카드 문법 — 옅은 면 한 장 안에 이 화면의 근거(간격 선)가 그림 자리에 선다.
     <section
       aria-label="다음 한 걸음"
-      className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]"
+      className={`${TINT_CLASS.peach} rounded-[20px] border border-[color-mix(in_srgb,var(--t1)_12%,transparent)] p-6 md:p-7`}
     >
       <p className="font-body text-[12px] text-[var(--t2)]">{daysAgo(chapter.readAt)}</p>
-      <h2 className="mt-1 font-english text-[19px] font-[700] leading-snug text-[var(--t1)]">
+      <h2 className="mt-1 font-english text-[22px] font-[700] leading-snug text-[var(--t1)] md:text-[24px]">
         {bookTitle}
       </h2>
       <p className="mt-0.5 font-english text-[14px] text-[var(--t2)]">
@@ -217,6 +225,10 @@ function NextStep({
         읽고 시간이 지난 챕터부터 확인해요. 바로 뒤에 푸는 것보다 이렇게 사이를 둔 인출이 더
         오래 남아요.
       </p>
+      {(() => {
+        const days = daysSince(chapter.readAt)
+        return days !== null && days > 0 ? <SpacingLine days={days} /> : null
+      })()}
       <Link
         href={href}
         className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-5 font-display text-[13px] font-[700] shadow-[var(--sh-sm)] transition-transform duration-[var(--dur-normal)] hover:scale-[1.02] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
@@ -226,6 +238,44 @@ function NextStep({
         <ArrowRight size={14} strokeWidth={2.5} aria-hidden />
       </Link>
     </section>
+  )
+}
+
+/**
+ * 간격 선 — 「읽음」에서 「지금」까지 선이 그어지고, 가운데 「N일 간격」이 뜬 뒤 「지금」이 찍힌다
+ * (내용 모션 · MOTION_BY_CONTENT §읽은 것 확인). 기다린 시간이 이 화면이 권하는 근거라 그것을 그린다.
+ * 같은 사실이 위 문장(「N일 전에 읽었어요」)에 이미 있으므로 그림은 화면 읽기에서 숨긴다.
+ */
+function SpacingLine({ days }: { days: number }) {
+  const gap = days === 1 ? '하루' : days < 30 ? `${days}일` : `${Math.floor(days / 30)}달`
+  return (
+    <div aria-hidden data-spacing-line className="mt-6 flex items-start gap-3">
+      <span className="flex w-10 flex-col items-center gap-1.5">
+        <span className="h-3.5 w-3.5 rounded-full border-2 border-[var(--t1)] bg-[var(--bg)]" />
+        <span className="font-display text-[11px] text-[var(--t2)]">읽음</span>
+      </span>
+      <span className="relative mt-[6px] h-[2px] flex-1">
+        <span
+          className="vf-grow absolute inset-0 bg-[repeating-linear-gradient(to_right,var(--t1)_0_6px,transparent_6px_11px)] opacity-60"
+          style={{ '--grow-delay': '250ms' } as CSSProperties}
+        />
+        <span className="absolute left-1/2 top-[-30px] -translate-x-1/2">
+          <span
+            className="vf-pop block whitespace-nowrap rounded-full bg-[var(--bg)] px-3 py-1 font-display text-[12px] font-[700] text-[var(--t1)]"
+            style={{ '--pop-delay': '800ms' } as CSSProperties}
+          >
+            {gap} 간격
+          </span>
+        </span>
+      </span>
+      <span className="flex w-10 flex-col items-center gap-1.5">
+        <span
+          className="vf-pop h-3.5 w-3.5 rounded-full border-2 border-[var(--t1)] bg-[var(--active)]"
+          style={{ '--pop-delay': '1000ms' } as CSSProperties}
+        />
+        <span className="font-display text-[11px] font-[700] text-[var(--t1)]">지금</span>
+      </span>
+    </div>
   )
 }
 

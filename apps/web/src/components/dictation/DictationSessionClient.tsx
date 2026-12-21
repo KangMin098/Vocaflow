@@ -360,7 +360,7 @@ export function DictationSessionClient() {
           type="button"
           onClick={() => router.replace(withDictationFrom(`/dictate/results?sessionId=${sessionId}`, from))}
           className={`inline-flex h-11 items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+          style={{ background: DICTATION_ACCENT }}
         >
           결과 보기
           <ArrowRight size={14} />
@@ -410,7 +410,7 @@ export function DictationSessionClient() {
             disabled={restoring}
             aria-busy={restoring}
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 ${FOCUS_RING}`}
-            style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+            style={{ background: DICTATION_ACCENT }}
           >
             <RotateCw size={14} aria-hidden className={restoring ? 'animate-spin motion-reduce:animate-none' : undefined} />
             {restoring ? '다시 불러오는 중…' : '같은 받아쓰기 다시 불러오기'}
@@ -447,7 +447,7 @@ export function DictationSessionClient() {
           type="button"
           onClick={() => router.push('/dictate')}
           className={`inline-flex h-11 items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+          style={{ background: DICTATION_ACCENT }}
         >
           받아쓰기로 돌아가기
           <ArrowRight size={14} />
@@ -488,7 +488,7 @@ export function DictationSessionClient() {
                 if (usable()) retryFinish()
               }}
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] ${FOCUS_RING}`}
-              style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+              style={{ background: DICTATION_ACCENT }}
             >
               다시 저장하기
               <ArrowRight size={14} aria-hidden />
@@ -522,7 +522,7 @@ export function DictationSessionClient() {
             if (usable()) finishSaved()
           }}
           className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+          style={{ background: DICTATION_ACCENT }}
         >
           저장된 답으로 결과 보기
           <ArrowRight size={14} aria-hidden />
@@ -581,7 +581,7 @@ export function DictationSessionClient() {
                   className="h-full rounded-full transition-[width] duration-300"
                   style={{
                     width: `${progress * 100}%`,
-                    background: `linear-gradient(90deg, ${DICTATION_ACCENT}, var(--p-dark))`,
+                    background: DICTATION_ACCENT,
                   }}
                 />
               </div>
@@ -609,7 +609,7 @@ export function DictationSessionClient() {
         {restoredNotice}
 
         {/* ─── Audio Player ─── */}
-        <section className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-gradient-to-br from-[var(--bg)] to-[var(--bg2)] p-5 shadow-[var(--sh-sm)]">
+        <section className="rounded-[20px] border border-[var(--bd)] bg-[var(--bg)] p-5 md:p-6">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span
@@ -624,7 +624,11 @@ export function DictationSessionClient() {
                 </span>
               )}
             </div>
-            <span className="font-mono text-[11px] text-[var(--t2)]">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] text-[var(--t2)]">
+              {/* 내용 모션 — 소리가 나오는 동안만 막대가 흔들린다. 막대 수는 고정(낱말 수를 알려 주면 힌트가 된다). */}
+              <span aria-hidden data-sound-bars={audio.isPlaying ? 'on' : 'off'} className="vf-bars" style={{ color: DICTATION_ACCENT }}>
+                <i /><i /><i /><i /><i />
+              </span>
               {audio.preparing
                 ? '음성 준비 중'
                 : audio.isPlaying
@@ -666,7 +670,7 @@ export function DictationSessionClient() {
               type="button"
               onClick={audio.isPlaying ? stopAudio : playAudio}
               className={`inline-flex h-14 w-14 items-center justify-center rounded-full text-[var(--ti)] shadow-[var(--sh-md)] transition-transform active:scale-95 ${FOCUS_RING}`}
-              style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+              style={{ background: DICTATION_ACCENT }}
               aria-label={audio.isPlaying ? '정지' : '재생'}
             >
               {audio.isPlaying ? <Pause size={22} /> : <Play size={22} className="ml-1" />}
@@ -848,7 +852,7 @@ export function DictationSessionClient() {
                 onClick={handleSubmit}
                 disabled={userInput.trim().length === 0}
                 className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING}`}
-                style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+                style={{ background: DICTATION_ACCENT }}
               >
                 제출
                 <ArrowRight size={14} />
@@ -1053,7 +1057,7 @@ function FeedbackSection({
           type="button"
           onClick={onNext}
           className={`flex flex-1 items-center justify-center gap-2 rounded-[var(--r-md)] py-2 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+          style={{ background: DICTATION_ACCENT }}
         >
           {isLast ? '마치기' : '다음'}
           <ArrowRight size={14} />
