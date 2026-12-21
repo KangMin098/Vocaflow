@@ -141,3 +141,12 @@ describe('기록 경로와 분리됨 — 구조', () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{\s*\.pip-demo-hand \{ transition: opacity/)
   })
 })
+
+describe('코스를 여는 두 길 모두 시범 층을 붙인다', () => {
+  it('온라인 코스(KidsApp)와 연결 없이 이어하기(PlayOffline) 모두 시작 뒤 활동마다 PipDemoLayer 를 연다', () => {
+    for (const file of ['src/components/kids/KidsApp.tsx', 'src/components/kids/PlayOffline.tsx']) {
+      const text = readFileSync(path.resolve(process.cwd(), file), 'utf8')
+      expect(text, file).toMatch(/<PipDemoLayer key=\{activity\.id\} kind=\{activity\.kind\} \/>/)
+    }
+  })
+})

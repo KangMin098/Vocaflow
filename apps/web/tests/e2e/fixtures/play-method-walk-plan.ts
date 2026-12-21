@@ -24,8 +24,8 @@ function shelfFor4(): TodayBook[] {
   const qs = [question('Who runs?', 'duck', ['cake', 'milk']), question('What is red?', 'ball', ['duck', 'yarn']), question('What is big?', 'cake', ['ball', 'wand'])]
   const book = (id: string, title: string, texts: string[], extra: Partial<TodayBook> = {}): TodayBook => ({ id, title, level: 4, cover: `${RACE}/page-01.webp`, pages: texts.map((text, i) => page(i + 1, text)), questions: qs, author: 'Walk Studio', ...extra })
   return [
-    book('walk-a', 'Duck Runs', ['The duck can run.', 'The duck is fast.', 'Look at the duck go!'], { series: 'duck-days' }),
-    book('walk-b', 'Duck and Ball', ['The duck has a red ball.', 'Hop, duck, hop!'], { series: 'duck-days' }),
+    book('walk-a', 'Duck Runs', ['The duck can run.', 'The duck is fast.', 'Look at the duck go!'], { series: { id: 'duck-days', order: 1 } }),
+    book('walk-b', 'Duck and Ball', ['The duck has a red ball.', 'Hop, duck, hop!'], { series: { id: 'duck-days', order: 2 } }),
     book('walk-c', 'Big Cake', ['I see a big cake.', 'The cat can see it.'], { author: 'Other Studio' }),
     book('walk-d', 'Sun Dog', ['The dog can see the sun.', 'Go, dog, go!'], { author: 'Other Studio' }),
     book('walk-hard', 'Mysterious Expedition', ['Archaeologists discovered extraordinary hieroglyphics.', 'Expeditions require perseverance.']),

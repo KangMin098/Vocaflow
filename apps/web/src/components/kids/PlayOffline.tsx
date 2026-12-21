@@ -8,6 +8,7 @@ import type { KidsAttempt } from './contracts'
 import { KidsActivityView } from './Activities'
 import { KidsActivityTrail } from './KidsActivityTrail'
 import { AudioRecovery } from './AudioRecovery'
+import { PipDemoLayer } from './PipDemoLayer'
 import { PlayAccessibilityProvider } from './PlayAccessibility'
 import { track } from '@/lib/analytics/client'
 import { appendOfflineAttempt, clearOfflineSession, assertOfflineFresh, createOfflineSession, guardedOfflineStore, hasOfflineSession, pendingOfflineAttempts, replaceOfflineSession, syncOfflineSession, unlockOfflineSession, archiveOfflineConflict, offlineArchives, OfflineSyncConflict, type OfflineSession } from './offline/storage'
@@ -168,6 +169,7 @@ function OfflineDevice() {
     <header className="kids-course-header"><button className="kids-button" aria-label="자료 닫기" disabled={busy || capturing} onClick={close}><Home size={36} /></button>{course && activity ? <KidsActivityTrail activities={course.activities} index={index} /> : <span aria-hidden><WifiOff size={40} /></span>}<button className="kids-button" aria-label="연결 없이 이어하기 안내" disabled={capturing} onClick={() => void play(guide(activity && fresh ? 'start' : waiting ? 'pending' : 'connect'))}><Ear size={36} /></button></header>
     <section className="kids-activity-stage">
       {activity && fresh ? started ? <KidsActivityView key={activity.id} activity={activity} play={src => void play(src)} stopAudio={stop} playingAudio={activeSrc} onCaptureChange={setCapturing} onComplete={complete} /> : <button className="kids-button kids-start" aria-label="준비한 활동 시작" onClick={() => { setStarted(true); const cue = startCueSrc(activity); if (cue) void play(cue); visit('start') }}><Play size={68} /></button> : <div className="play-offline-finish" role="status" aria-label={waiting ? '응답을 이 기기에 보관했어요. 연결되면 보내요.' : finished ? '온라인 홈에서 다음 코스를 확인해요.' : '연결해서 자료를 다시 준비해요.'}>{waiting ? <CloudUpload size={112} aria-hidden /> : finished ? <CloudCheck size={112} aria-hidden /> : <WifiOff size={112} aria-hidden />}<button className="kids-button" aria-label="연결 안내 듣기" onClick={() => void play(guide(waiting ? 'pending' : 'connect'))}><Ear size={44} /></button></div>}
+      {activity && fresh && started && <PipDemoLayer key={activity.id} kind={activity.kind} />}
     </section>
     {failed && <AudioRecovery onRetry={retry} />}
     {!started && <footer className="play-offline-controls">{waiting > 0 && <button className="kids-button" aria-label="보관한 응답 보내기" disabled={busy} aria-busy={busy} onClick={() => void sync()}><CloudUpload size={38} /><RotateCcw size={24} /></button>}<a className="kids-button" href="/everyen/play" aria-label="온라인 홈으로"><Home size={38} /></a></footer>}
