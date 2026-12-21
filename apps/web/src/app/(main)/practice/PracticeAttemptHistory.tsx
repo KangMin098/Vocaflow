@@ -78,8 +78,8 @@ export function PracticeAttemptHistory({ history }: { history: History }) {
     )
   }
   return (
-    <section aria-labelledby="practice-history-h" className="flex flex-col gap-2.5 pb-8" data-testid="practice-history" data-state={history.state}>
-      <h2 id="practice-history-h" className="font-body text-[12px] text-[var(--t2)]">
+    <section aria-labelledby="practice-history-h" className="mb-8 flex flex-col gap-2.5 tone-green rounded-[20px] border border-transparent p-6 md:p-8" data-testid="practice-history" data-state={history.state}>
+      <h2 id="practice-history-h" className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--t2)]">
         지난 연습 응답 · 한 번에 20개
       </h2>
       <p className={NOTE}>새로 풀지 않고, 그때 고른 답과 받은 피드백을 다시 봐요.</p>
