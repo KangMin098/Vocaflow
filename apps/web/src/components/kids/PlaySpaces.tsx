@@ -37,7 +37,7 @@ import type { PlayPraise } from '@/app/kids/_data/expansion'
 import './PlaySpaces.css'
 import type { PlayMagazine } from '@/app/kids/_data/magazine'
 import './play-magazine.css'
-import { startCueSrc } from '@/lib/play-content/guide-cue'
+import { autoCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
 
 export type PlaySpaceKind = 'theater' | 'chant' | 'words' | 'games' | 'stickers' | 'inbox'
 export interface PlaySpacesProps { kind: PlaySpaceKind; stories?: readonly PlayStory[]; words: KidsWord[]; units?: KidsUnit[]; currentUnitId?: string | null; books: PlayLibraryBook[]; completedUnitIds: string[]; praise: PlayPraise[]; play: (src: string) => void; stop: () => void; onClose: () => void; onOpenPraise?: (id: string) => Promise<void>; audioRecovery?: ReactNode; magazine?: PlayMagazine; onMagazine?: () => void; playingAudio?: string | null; audioPosition?: () => number; focusSkill?: Skill | null; childId?: string }
@@ -199,7 +199,7 @@ export function PlaySpaces(props: PlaySpacesProps) {
     if (pending.current) return
     const version = epoch.current
     pending.current = true; setOpening(item.id); setMailError(false)
-    try { await callbacks.current.onOpenPraise?.(item.id); if (version !== epoch.current) return; setOpened(previous => [...new Set([...previous, item.id])]); play(guide('inbox')) }
+    try { await callbacks.current.onOpenPraise?.(item.id); if (version !== epoch.current) return; setOpened(previous => [...new Set([...previous, item.id])]); const cue = autoCueSrc('well-done'); if (cue) play(cue) }
     catch { if (version === epoch.current) setMailError(true) }
     finally { pending.current = false; if (version === epoch.current) setOpening(null) }
   }

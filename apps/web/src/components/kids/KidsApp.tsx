@@ -43,6 +43,7 @@ import { PlayGuardianAccount } from './PlayGuardianAccount'
 import { useKidsUsage } from './KidsUsage'
 import type { DailyLimit, KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
 import { autoCueSrc, replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
+import { PipDemoLayer } from './PipDemoLayer'
 
 export interface KidsRewardBindings {
   state: KidsRewardsState
@@ -242,6 +243,8 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     track({ name: 'kids_viewed', props: { surface: 'course' } })
   }, [courseId, revision, initialProgress, activityCount, stop])
   const activity = course.activities[session.index]
+  // 저장 실패: 한국어 room-error 녹음을 자동으로 틀지 않는다(방법 정렬 2차 §1.3) — 영어 한마디 try-again(녹음이 없으면 조용히) + 동그란 화살표 그림.
+  function sayTryAgain() { const cue = autoCueSrc('try-again'); if (cue) void play(cue) }
   async function startActivity() {
     if (starting.current) return
     const token = generation.current
@@ -251,7 +254,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     const cue = startCueSrc(activity)
     if (cue) void play(cue)
     try { if (onCourseBegin) await onCourseBegin(); if (token === generation.current) setBegun(true) }
-    catch { if (token === generation.current) { stop(); setSaveError(true); void play('/kids/media/curriculum/room-error.wav') } }
+    catch { if (token === generation.current) { stop(); setSaveError(true); sayTryAgain() } }
     finally { if (token === generation.current) { starting.current = false; setOpening(false) } }
   }
   async function advance(attempt: KidsAttempt) {
@@ -266,7 +269,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
       if (token !== generation.current) return
       retryAttempt.current = null; setSession(next); setBegun(false)
       track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
-    } catch { if (token === generation.current) { setSaveError(true); void play('/kids/media/curriculum/room-error.wav') } }
+    } catch { if (token === generation.current) { setSaveError(true); sayTryAgain() } }
     finally { if (token === generation.current) { advancing.current = false; setSaving(false) } }
   }
   if (!loaded) return <main className="kids-world kids-loading" aria-busy="true"><Moru /></main>
@@ -279,6 +282,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span className="kids-course-combo"><PlayCombo count={comboOf(session.attempts)} /></span>{(() => { const moment = begun ? runMoment(session.index, course.activities.length) : null; return moment ? <span key={session.index} className="play-run-moment play-course-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null })()}</header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <PlayClipCourseProvider courseId={course.id} revision={course.revision}><KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} /></PlayClipCourseProvider>}
+      {begun && <PipDemoLayer key={activity.id} kind={activity.kind} />}
     </section>
     <aside className="kids-guide" data-speaking={playing && activeSrc === replayCueSrc(activity)} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === replayCueSrc(activity)} onClick={() => void play(replayCueSrc(activity))}><Ear size={40} /></button><ListenSlowToggle /></aside>
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
