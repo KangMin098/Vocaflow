@@ -102,7 +102,8 @@ export function ModuleHero({
             {eyebrow}
           </span>
           <span className="opacity-30" aria-hidden>·</span>
-          <h1 className="font-editorial text-[length:var(--fs-17)] font-[700] leading-tight md:text-[length:var(--fs-20)]">
+          {/* 색 면 위 제목은 면 글자색 — 전역 Tines 규칙(h1 → --t1)이 보라 면 위에서 검정 제목을 만들었다(2026-12-21 받아쓰기 실측). */}
+          <h1 className={`font-editorial text-[length:var(--fs-17)] font-[700] leading-tight md:text-[length:var(--fs-20)] ${quiet ? '' : '!text-[var(--ti)]'}`}>
             {title}
           </h1>
           {subText && (
