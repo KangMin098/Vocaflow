@@ -13,6 +13,7 @@
 'use client'
 
 import Link from 'next/link'
+import { navigationPrefetch } from './navigation-prefetch'
 import { usePathname } from 'next/navigation'
 import { useMemo } from 'react'
 
@@ -49,6 +50,7 @@ export function LadderRibbon({ data }: LadderRibbonProps) {
     <div data-ladder-ribbon className="bg-[var(--bg)]">
       <div className="mx-auto flex w-full max-w-[1360px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 lg:px-10">
         <Link
+          prefetch={navigationPrefetch(pathname)}
           href="/curriculum"
           aria-label={`${model.label} — 지도 열기`}
           className={`group flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-[var(--r-md)] px-1.5 transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] ${FOCUS}`}
@@ -98,6 +100,7 @@ export function LadderRibbon({ data }: LadderRibbonProps) {
 
         {model.needsDiagnosis && (
           <Link
+            prefetch={navigationPrefetch(pathname)}
             href="/diagnostic"
             className={`inline-flex min-h-11 shrink-0 items-center gap-1 break-keep rounded-full px-2 font-display text-[length:var(--fs-15)] font-[700] text-[var(--p)] underline-offset-4 hover:underline ${FOCUS}`}
           >

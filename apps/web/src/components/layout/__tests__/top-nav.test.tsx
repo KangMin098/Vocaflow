@@ -26,8 +26,8 @@ vi.mock('next/navigation', () => ({
 }))
 
 vi.mock('next/link', () => ({
-  default: ({ href, children, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
-    <a href={href} {...rest}>
+  default: ({ href, children, prefetch, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean }) => (
+    <a href={href} {...rest} data-manual={prefetch === false ? "yes" : undefined}>
       {children}
     </a>
   ),
@@ -64,6 +64,17 @@ const render = (band: AudienceBand | null, pathname = '/hub', search = new URLSe
 
 const hrefsIn = (html: string) =>
   [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'))
+
+it('이야기 독서 중에는 메뉴 링크만 유지하고 다른 화면에서는 기본 사전 요청을 유지한다', () => {
+  const reader = render(null, '/library/stories/lsr_' + 'a'.repeat(32), new URLSearchParams('unit=1'))
+  const shelf = render(null, '/library/stories')
+  expect(hrefsIn(reader)).toContain('/hub')
+  expect(hrefsIn(reader)).toEqual(hrefsIn(shelf))
+  // 접힌 패널에도 링크가 있다. 첫 화면에서 보이는 홈과 교사 메뉴를 각각 검사한다.
+  const manual = [...reader.matchAll(/<a href="([^"]+)"[^>]*data-manual="yes"/g)].map(m => m[1])
+  expect(manual).toEqual(expect.arrayContaining(['/hub', '/teacher']))
+  expect(shelf).not.toContain('data-manual')
+})
 
 it.each(BANDS)('$slug 안내와 학습 메뉴의 도착지가 일치하고 현재 과정이 하나다', (band) => {
   expect(band.course.href).toBe(COURSE_BY_BAND[band.band].href)

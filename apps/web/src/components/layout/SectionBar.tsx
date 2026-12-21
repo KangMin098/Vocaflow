@@ -8,6 +8,7 @@
 'use client'
 
 import Link from 'next/link'
+import { navigationPrefetch } from './navigation-prefetch'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
@@ -38,6 +39,7 @@ export function SectionBar({ band = null }: { band?: AudienceBand | null }) {
     >
       <p className="flex min-w-0 items-center gap-3 font-display text-[14px] font-[500]">
         <Link
+          prefetch={navigationPrefetch(pathname)}
           href={trail.sectionHref}
           className={`inline-flex min-h-[44px] items-center rounded-full px-1 ${FOCUS}`}
         >
@@ -53,6 +55,7 @@ export function SectionBar({ band = null }: { band?: AudienceBand | null }) {
             return (
               <li key={s.href} className="shrink-0">
                 <Link
+                  prefetch={navigationPrefetch(pathname)}
                   href={s.href}
                   aria-label={s.ariaLabel ?? s.label}
                   className={`inline-flex min-h-[44px] items-center rounded-full px-3 font-display text-[14px] font-[500] transition-colors duration-[var(--dur-quick)] hover:bg-[color-mix(in_srgb,var(--p)_8%,transparent)] ${
