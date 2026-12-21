@@ -6,6 +6,7 @@
 
 - **승인 뒤 적용(08:10)**: 쓰기 sha `1fb36977…` — 꾸러미 37 저장(읽어 줄 책 27 r1 · 그림 산책 10 r1→r2, 앞 모습 scratchpad `backup-r5-before.json`) · 새 본문 5 `play_usage` · **그림 산책 10권 개발 발행**(`dev_gates ['picture_walk']`). 카탈로그 새 행 22는 `library_seed_catalog_source_check` 에 manual 이 없어 첫 행에서 거절(쓰인 것 0) → 같은 sha 의 부분집합으로 그 22행만 빼고 적용(`--except catalog_insert`). 음성 sha `b9916ea7…` 9요청 대기열·승인 표시(실행 0).
 - **자체 이야기 쓰임 자리**: 스키마를 바꾸지 않고 책 행 `curation_metadata.play_usage` 에서 읽게 함(`usageMetaOf`, 40c1e1c84). 쓰기 `own-usage-r5.mts` 계획 sha `4f22825f…`(22편, 키 하나) — **승인 대기**.
+- **독립 검토 (1)(4)(Codex GPT-6, ai_review)**: (4) PASS — 계획 sha 재계산 일치, 쓰기 = 꾸러미 37·쓰임 5·개발 발행 10, 카탈로그 새 행 0, 승인 밖 쓰기 증거 없음. (1) 기계 조건(아이용·권리·쪽 그림·쓰임 두 AI·쪽마다 하나·walkPointsSha 결속) 10권 모두 PASS, 표본 4권 그림 실물에서 2권 지적 — The Little Red String 3·5쪽 balloon(나무보다 작음) · I Am a Girl 0쪽 ball(팔에 일부 가림). 제작 쪽(Claude)이 그림을 다시 열어 봄: 풍선은 흰 바탕에 빨간 줄로 또렷하고 이야기 주제 물건, 공도 흑백 무늬로 알아볼 수 있어 가리키기는 가능하다고 봄 — 다만 「가장 크게」 기준엔 못 미침. 발행은 그대로 두고 두 권 세 쪽을 3회차(갈린 2권과 함께)에 다시 맞춘다. 발행 해제는 DB 쓰기라 하지 않음.
 - 낭독 올리기: 연출표 `asb-r5-directions.json`·`own-story-directions.json` 은 이 가지에 있다 — 실행자 몫이 끝나면 `publish` 에 이 연출표를 넘겨야 한다(main-serving 에는 없음).
 
 - **관문 나눔**(144b20b4a · 계약 판 11): 읽어 줄 책 관문 일곱 · 그림 산책 관문 · 이끎은 읽어 줄 책 통과 위에만(`dev_gates`). 재고·대시보드·`loadDevOpenBooks`(guide-server `guideReadable`)·개발 발행이 같은 판정을 쓴다. 권리는 `openBookRightsOk`(CC BY 또는 manual 자체 저작물 정확한 표기, c105bb300) — 이끎 권리는 그대로.
