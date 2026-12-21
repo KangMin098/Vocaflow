@@ -1,0 +1,545 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.898Z",
+ "series": [
+  {
+   "series_id": "hero:anansi",
+   "verdict": "accept",
+   "reason": "다섯 권 모두 거미 Anansi가 주인공인 가나 전래 이야기 세계(같은 그린이 Wiehan de Jager)",
+   "members": [
+    {
+     "book_id": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "hero:sister-sister",
+   "verdict": "accept",
+   "reason": "Roopa Pai의 Sister! Sister! 시리즈(Big Sister·Little Brother 문답) — 같은 작품 사본 3·2권은 모두 남김",
+   "members": [
+    {
+     "book_id": "50e1932d-f34a-4347-a90e-1e455b791e43",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "1a291673-8770-4f1b-9447-f68c167d83fd",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "b28326dd-a4e3-4098-987f-2dc209dda889",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    },
+    {
+     "book_id": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+     "keep": true,
+     "order": 6,
+     "reason": ""
+    },
+    {
+     "book_id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+     "keep": true,
+     "order": 7,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "hero:cat-and-dog",
+   "verdict": "accept",
+   "reason": "Elke·René Leisink의 Cat & Dog 시리즈(같은 주인공·같은 출판사 Biblionef)",
+   "members": [
+    {
+     "book_id": "11b79b03-08cb-4343-9306-d1367e051a48",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:ursula-nafula",
+   "verdict": "accept",
+   "reason": "12권 모두 credit_line에 written by Ursula Nafula(일부는 Penelope Smith가 각색했을 뿐 글쓴이는 Ursula)",
+   "members": [
+    {
+     "book_id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "ded52abe-9fa2-4255-a315-c618b288b397",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "fd86b405-f943-45d6-9e2a-b62cbfefcec7",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    },
+    {
+     "book_id": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+     "keep": true,
+     "order": 6,
+     "reason": ""
+    },
+    {
+     "book_id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+     "keep": true,
+     "order": 7,
+     "reason": ""
+    },
+    {
+     "book_id": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+     "keep": true,
+     "order": 8,
+     "reason": ""
+    },
+    {
+     "book_id": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+     "keep": true,
+     "order": 9,
+     "reason": ""
+    },
+    {
+     "book_id": "df514a71-9a30-4d25-be06-91000b96c385",
+     "keep": true,
+     "order": 10,
+     "reason": ""
+    },
+    {
+     "book_id": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+     "keep": true,
+     "order": 11,
+     "reason": ""
+    },
+    {
+     "book_id": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+     "keep": true,
+     "order": 12,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:komar-rien-komar-cheh",
+   "verdict": "reject",
+   "reason": "Komar Rien Komar Cheh는 캄보디아 단체 이름이지 개인 글쓴이가 아니고, 책들도 이어지는 시리즈가 아니라 개별 개념책 모음",
+   "members": [
+    {
+     "book_id": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    }
+   ]
+  },
+  {
+   "series_id": "author:little-zebra-books",
+   "verdict": "reject",
+   "reason": "Little Zebra Books는 출판사(단체)이며, 낱말책·민담·코로나 이야기가 섞여 한 시리즈로 볼 근거가 없음",
+   "members": [
+    {
+     "book_id": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "81d6bbec-84f2-4495-ae80-e98247108071",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    }
+   ]
+  },
+  {
+   "series_id": "author:roopa-pai",
+   "verdict": "accept",
+   "reason": "모두 Roopa Pai가 글쓴이(Devi and Bonda는 Lea Shaver와 공동) — Devi and Bonda 두 사본 모두 남김",
+   "members": [
+    {
+     "book_id": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "4922e16a-0030-4027-afeb-4843e414758a",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:mimi-werna",
+   "verdict": "accept",
+   "reason": "9권 모두 written by Mimi Werna",
+   "members": [
+    {
+     "book_id": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "6b7c1520-0214-45be-ae87-86c928e77e50",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    },
+    {
+     "book_id": "d77adddb-4e32-482e-b3fa-896a3330c2e9",
+     "keep": true,
+     "order": 6,
+     "reason": ""
+    },
+    {
+     "book_id": "17c37f08-3c94-4d58-aa2e-f8e560513151",
+     "keep": true,
+     "order": 7,
+     "reason": ""
+    },
+    {
+     "book_id": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+     "keep": true,
+     "order": 8,
+     "reason": ""
+    },
+    {
+     "book_id": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+     "keep": true,
+     "order": 9,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:alyson-curro",
+   "verdict": "accept",
+   "reason": "Alyson Curro의 미얀마 여성 인물 이야기 연작(The ○○ 제목) — The Humanitarian 두 사본 모두 남김",
+   "members": [
+    {
+     "book_id": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "1effbe88-337f-4151-ac5c-614c31ad0968",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    },
+    {
+     "book_id": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+     "keep": true,
+     "order": 6,
+     "reason": ""
+    },
+    {
+     "book_id": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+     "keep": true,
+     "order": 7,
+     "reason": ""
+    },
+    {
+     "book_id": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+     "keep": true,
+     "order": 8,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:tandi-jackson",
+   "verdict": "accept",
+   "reason": "8권 모두 Tandi Jackson 글(GDL 두 권은 authors_all로 확인)",
+   "members": [
+    {
+     "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    },
+    {
+     "book_id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+     "keep": true,
+     "order": 6,
+     "reason": ""
+    },
+    {
+     "book_id": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+     "keep": true,
+     "order": 7,
+     "reason": ""
+    },
+    {
+     "book_id": "9d7e925c-62ea-4f62-995e-147a074582a7",
+     "keep": true,
+     "order": 8,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

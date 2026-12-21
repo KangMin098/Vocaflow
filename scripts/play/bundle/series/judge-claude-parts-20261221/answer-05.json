@@ -1,0 +1,197 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.923Z",
+ "series": [
+  {
+   "series_id": "author:crystal-warren",
+   "verdict": "accept",
+   "reason": "2권 모두 Crystal Warren 글",
+   "members": [
+    {
+     "book_id": "1bf0e555-feb2-407b-b625-b9184e580fca",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:edna-gicovi",
+   "verdict": "accept",
+   "reason": "2권 모두 Written by Edna Gicovi",
+   "members": [
+    {
+     "book_id": "97e546ff-c82b-4da0-8bce-675718f87812",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:elana-bregin",
+   "verdict": "accept",
+   "reason": "2권 모두 Written by Elana Bregin",
+   "members": [
+    {
+     "book_id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "89029426-c127-407f-ba7d-ab1cce075831",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:gayathri-tirthapura",
+   "verdict": "accept",
+   "reason": "2권 모두 Gayathri Tirthapura 글",
+   "members": [
+    {
+     "book_id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:hani-du-toit",
+   "verdict": "accept",
+   "reason": "2권 모두 Written by Hani du Toit",
+   "members": [
+    {
+     "book_id": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:ingrid-schechter",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Ingrid Schechter",
+   "members": [
+    {
+     "book_id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:judith-baker",
+   "verdict": "reject",
+   "reason": "두 권은 같은 글쓴이·같은 그린이의 같은 이야기(아기 코끼리 코가 길어진 유래)를 수준만 달리한 판으로 보여 서로 다른 작품이 2개 미만",
+   "members": [
+    {
+     "book_id": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "59654648-761a-4d26-b9c4-b1a053b2749d",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    }
+   ]
+  },
+  {
+   "series_id": "author:kiran-kasturia",
+   "verdict": "accept",
+   "reason": "2권 모두 Kiran Kasturia 글",
+   "members": [
+    {
+     "book_id": "7599d2a0-2404-4cad-8826-da6ee0288391",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:leo-daly",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Leo Daly",
+   "members": [
+    {
+     "book_id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:letta-machoga",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Letta Machoga(줄거리 설명이 달라 서로 다른 작품으로 봄)",
+   "members": [
+    {
+     "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "becf49ab-e277-42ce-a3b0-c29453997c31",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}
