@@ -14,7 +14,9 @@ import { selectPages } from '../publish.mjs'
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../../..')
 const TMP = `/__review_s5_${process.pid}`
 const TMP_DIR = path.join(ROOT, 'apps/web/public', TMP)
-test.after(() => fs.rmSync(TMP_DIR, { recursive: true, force: true }))
+// runDay 의 쪽 잇기(writeSetPages)는 /kids/media/narr/<book>/ 에 쓴다 — 가짜 책 b1 쪽도 지운다(실제 책 폴더는 UUID · 2026-12-21 독립 검토).
+const PAGE_DIR = path.join(ROOT, 'apps/web/public/kids/media/narr/b1')
+test.after(() => { fs.rmSync(TMP_DIR, { recursive: true, force: true }); fs.rmSync(PAGE_DIR, { recursive: true, force: true }) })
 test.beforeEach(() => fs.rmSync(TMP_DIR, { recursive: true, force: true }))
 
 const NOW = new Date('2026-12-16T08:30:00Z') // 한국 17:30 → 한도 날 2026-12-16

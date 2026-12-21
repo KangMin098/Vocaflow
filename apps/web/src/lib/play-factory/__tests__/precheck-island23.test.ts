@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CURRICULUM_UNITS } from '../../play-content/curriculum-plan'
 import bundleJson from '../precheck/island23-precheck.json'
-import { fitsUnitRule } from '../precheck/rules'
+import { fitsUnitRule, focusContrast, PRECHECK_EXCLUDED } from '../precheck/rules'
 import { checkUnitPrecheck, PRECHECK_ITEMS, PRECHECK_OPTIONS, PRECHECK_SCHEMA, readUnitPrecheckBundle, type UnitPrecheck } from '../unit-precheck'
 
 const ROOT = new URL('../../../../../../', import.meta.url)
@@ -17,6 +17,11 @@ type Report = {
   units: { unit_id: string; items: { kind: string; word: string; options: ReportOption[] }[] }[]
 }
 const report = readJson<Report>('scripts/play/precheck/island23-precheck.report.json')
+/** revision 2 에서 두 AI 가 모두 승인해 굳힌 유닛(빌더가 그대로 옮긴다). */
+const r2 = readJson<{ dev_unit_ids: string[]; reviews: { kind: string; model: string; approved_unit_ids: string[] }[]; units: { unit_id: string }[] }>(
+  'scripts/play/precheck/island23-precheck.r2-dev.json')
+/** 판정 기준 5 를 못 채운 문항 — i3-l13-u4 는 아직 안 가르친 u_e·e_e 낱말이 다섯뿐이라 complete 에 맞는 초점 대비 낱말이 풀에 없다(다음 검수에 알림). */
+const KNOWN_NO_FOCUS = ['i3-l13-u4#5']
 
 /** build.mts 「가르친 낱말(유닛별 누적)」과 같은 계산 — 섬 1 꾸러미 전용 유닛 + 코스 계획 newWords·sightWords·practiceWords + 꾸러미 낱말. */
 const taughtThrough = (() => {
@@ -51,7 +56,7 @@ const taughtThrough = (() => {
 const bundle = readUnitPrecheckBundle(bundleJson)
 const units: UnitPrecheck[] = bundle?.units ?? []
 /** 글자 이름·대소문자 유닛 — 첫소리 듣고 고르기로 재지 못해 들머리 확인을 두지 않는다(2026-12-21 두 AI 검수 · 사용자 결정 거리). */
-const EXCLUDED = ['i2-l09-u4', 'i2-l09-u5']
+const EXCLUDED = Object.keys(PRECHECK_EXCLUDED)
 const island23 = CURRICULUM_UNITS.filter(u => (u.island === 2 || u.island === 3) && !EXCLUDED.includes(u.id)).map(u => u.id)
 
 describe('섬 2~3 들머리 확인 묶음', () => {
@@ -132,15 +137,40 @@ describe('섬 2~3 들머리 확인 묶음', () => {
     expect(bad).toEqual([])
   })
 
-  it('개발 사용 유닛 = 서로 다른 두 AI(ai_review)가 모두 승인한 유닛만', () => {
-    const raw = bundleJson as unknown as { reviews: { kind: string; model: string; approved_unit_ids: string[] }[]; dev_unit_ids: string[] }
-    expect(raw.reviews.length).toBeGreaterThanOrEqual(2)
-    for (const r of raw.reviews) expect(r.kind).toBe('ai_review')
-    expect(new Set(raw.reviews.map(r => r.model.split('-')[0])).size).toBeGreaterThanOrEqual(2)
-    const ids = new Set(units.map(u => u.unit_id))
-    for (const id of raw.dev_unit_ids) {
-      expect(ids.has(id), id).toBe(true)
-      for (const r of raw.reviews) expect(r.approved_unit_ids, id).toContain(id)
+  type Review = { kind: string; model: string; revision: number; scope_unit_ids: string[]; approved_unit_ids: string[] }
+  const raw = bundleJson as unknown as { revision: number; reviews: Review[]; dev_unit_ids: string[]; units: { unit_id: string }[] }
+
+  it('revision 3 — 판마다 서로 다른 두 AI(ai_review) 검수 기록', () => {
+    expect(raw.revision).toBe(3)
+    for (const rev of [2, 3]) {
+      const rs = raw.reviews.filter(r => r.revision === rev)
+      expect(rs.length, `rev ${rev}`).toBeGreaterThanOrEqual(2)
+      for (const r of rs) expect(r.kind).toBe('ai_review')
+      expect(new Set(rs.map(r => r.model.split('-')[0])).size, `rev ${rev}`).toBeGreaterThanOrEqual(2)
     }
+  })
+
+  it('개발 사용 유닛 = 그 유닛을 검수한 판의 두 AI 가 모두 승인 · revision 2 승인 31 유닛은 바이트까지 같다', () => {
+    const now = new Map(raw.units.map(u => [u.unit_id, u]))
+    const then = new Map(r2.units.map(u => [u.unit_id, u]))
+    for (const id of r2.dev_unit_ids) {
+      expect(raw.dev_unit_ids, id).toContain(id)
+      expect(JSON.stringify(now.get(id)), id).toBe(JSON.stringify(then.get(id)))
+    }
+    for (const id of raw.dev_unit_ids) {
+      expect(now.has(id), id).toBe(true)
+      // 그 유닛을 마지막으로 다룬 판(3판 범위면 3, 아니면 2)의 검수 기록 모두가 승인해야 한다
+      const rev = raw.reviews.some(r => r.revision === 3 && r.scope_unit_ids.includes(id)) ? 3 : 2
+      for (const r of raw.reviews.filter(x => x.revision === rev)) expect(r.approved_unit_ids, `${id} rev ${rev} ${r.model}`).toContain(id)
+    }
+  })
+
+  it('판정 기준 5 — 다시 만든 유닛의 모든 문항에 정답과 유닛 초점 소리 하나에서만 다른 보기가 있다', () => {
+    const dev = new Set(r2.dev_unit_ids)
+    const bad = report.units.filter(u => !dev.has(u.unit_id)).flatMap(u => u.items.map((it, i) => {
+      const ipa = it.options.find(o => o.word === it.word)!.ipa
+      return it.options.some(o => o.word !== it.word && focusContrast(u.unit_id, it.word, ipa, o.ipa, o.word)) ? null : `${u.unit_id}#${i + 1}`
+    })).filter(Boolean)
+    expect(bad).toEqual(KNOWN_NO_FOCUS)
   })
 })

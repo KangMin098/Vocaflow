@@ -78,6 +78,16 @@ export function unmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
   return out
 }
 
+/** 글 없는 그림책(낱말 수 0) — 「그림 산책」으로 열고 읽어 줄 책에는 세지 않는다(보완 2026-12-21 저녁 2). 낱말 수를 모르면 글 있는 책으로 본다. */
+export function isWordless(b: StockBook): boolean {
+  return b.wordCount === 0
+}
+
+/** 그림 산책 열림 조건 — 낭독은 해당 없음(아이용·권리 · 쓰임 판정 · 관문). */
+export function walkUnmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
+  return unmet(b, env).filter((c) => c !== 'narration')
+}
+
 /** 책이 드는 구간 — 섬 구간 하나 + (열린 바다 쓰임이면) 열린 바다. 한 책이 두 줄에 셀 수 있다. */
 export function bandsOf(b: StockBook): BandKey[] {
   const out: BandKey[] = []
@@ -97,6 +107,8 @@ export interface BandRow {
   gapDev: number
   /** 단계별 분포 — 섬 구간은 섬 번호, 열린 바다는 단계(1~4, 모름 0). 값은 [운영, 개발, 초안] */
   byLevel: { level: number; prod: number; dev: number; draft: number }[]
+  /** 그림 산책(글 없는 그림책) — 읽어 줄 책(prod·dev·draft)과 따로 센다. 열림 = 낭독 뺀 조건 셋. */
+  walk: { prod: number; dev: number; total: number }
   /** 개발에서 안 열린 책이 막힌 조건 수(한 책이 여러 조건에 걸릴 수 있다) */
   blocked: Record<Condition, number>
 }
@@ -124,7 +136,14 @@ export function bandStock(books: readonly StockBook[], limit = 20): BandStock {
     const levels = new Map<number, { prod: number; dev: number; draft: number }>()
     const blocked = Object.fromEntries(CONDITIONS.map((c) => [c, 0])) as Record<Condition, number>
     let prod = 0, dev = 0, draft = 0
+    const walk = { prod: 0, dev: 0, total: 0 }
     for (const b of mine) {
+      if (isWordless(b)) {
+        walk.total++
+        if (walkUnmet(b, 'prod').length === 0) walk.prod++
+        if (walkUnmet(b, 'dev').length === 0) walk.dev++
+        continue
+      }
       const lv = levelOf(def, b)
       const cell = levels.get(lv) ?? { prod: 0, dev: 0, draft: 0 }
       const p = unmet(b, 'prod').length === 0
@@ -134,12 +153,12 @@ export function bandStock(books: readonly StockBook[], limit = 20): BandStock {
       levels.set(lv, cell)
     }
     const byLevel = [...levels.entries()].sort((a, b) => a[0] - b[0]).map(([level, v]) => ({ level, ...v }))
-    return { def, prod, dev, draft, gapProd: Math.max(0, def.min - prod), gapDev: Math.max(0, def.min - dev), byLevel, blocked }
+    return { def, prod, dev, draft, gapProd: Math.max(0, def.min - prod), gapDev: Math.max(0, def.min - dev), byLevel, walk, blocked }
   })
   const worst = [...rows].sort((a, b) => b.gapDev - a.gapDev || b.gapDev / b.def.min - a.gapDev / a.def.min)[0].def.key
   const focus = rows.find((r) => r.gapDev > 0)?.def.key ?? worst
   const candidates = books
-    .filter((b) => bandsOf(b).includes(focus) && unmet(b, 'dev').length > 0)
+    .filter((b) => bandsOf(b).includes(focus) && !isWordless(b) && unmet(b, 'dev').length > 0)
     .map((b): Candidate => ({ bookId: b.bookId, title: b.title, level: levelOf(BANDS.find((d) => d.key === focus)!, b), unmet: unmet(b, 'dev'), narrationLeft: b.narration ? b.narration.sentences - b.narration.clearDone : null, wordCount: b.wordCount }))
     // 가까운 책부터: 막힌 조건 수 → 남은 또렷한 벌 문장(모르면 뒤) → 짧은 책
     .sort((a, b) => a.unmet.length - b.unmet.length || (a.narrationLeft ?? 1e9) - (b.narrationLeft ?? 1e9) || (a.wordCount ?? 1e9) - (b.wordCount ?? 1e9) || a.title.localeCompare(b.title))
@@ -161,4 +180,12 @@ export function narrationStateOf(elements: unknown): NarrationState | null {
   let clearDone = 0, storyDone = 0
   for (const id of ids) { if (has(id, 'clear')) clearDone++; if (has(id, 'story')) storyDone++ }
   return { sentences: ids.length, clearDone, storyDone }
+}
+
+/** 개발에서 열리는 책(계약 판 10 §27) — 읽어 줄 책은 조건 넷, 글 없는 책은 낭독을 뺀 셋으로 그림 산책. 순수 함수(loadDevOpenBooks 가 쓴다). */
+export type DevOpenBook = { bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk' }
+export function devOpenOf(books: StockBook[]): DevOpenBook[] {
+  return books
+    .filter((b) => (isWordless(b) ? walkUnmet(b, 'dev') : unmet(b, 'dev')).length === 0)
+    .map((b) => ({ bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud' }))
 }

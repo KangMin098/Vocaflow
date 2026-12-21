@@ -124,7 +124,7 @@ const FOCUS3: Record<string, readonly string[]> = {
 }
 
 /** 한 문항 자리의 규칙 이름·판정·초점 소리. */
-export type Slot = { rule: string; fit: Fit; focus: readonly string[] }
+export type Slot = { rule: string; fit: Fit; focus: readonly string[]; subSlots?: readonly Slot[] }
 
 /** 섬 2 유닛 문항 자리 다섯 — 글자가 여럿이면 돌아가며, 복습 유닛(u6)은 그 레벨 u1~u5 규칙을 하나씩. */
 function teachSlots(unitId: string): Slot[] {
@@ -142,13 +142,17 @@ function teachSlots(unitId: string): Slot[] {
   throw new Error(`no precheck rule for ${unitId}`)
 }
 
+const reviewedUnits = (level: string) => [1, 2, 3, 4, 5].map(u => `${level}-u${u}`).filter(id => !PRECHECK_EXCLUDED[id])
+
 export function precheckSlots(unitId: string): Slot[] {
   const m = unitId.match(/^(i[23]-l\d+)-u6$/)
   if (!m) return teachSlots(unitId)
-  return [1, 2, 3, 4, 5].map(u => {
-    const id = `${m[1]}-u${u}`, slots = teachSlots(id)
-    return { rule: `${id}:any`, fit: (w: string, i: string) => slots.some(s => s.fit(w, i)), focus: [...new Set(slots.flatMap(s => s.focus))] }
+  // 복습 유닛 — 그 레벨 u1~u5 규칙을 하나씩(들머리 확인이 없는 유닛은 빼고 남은 규칙을 돌려 다섯 자리)
+  const subs = reviewedUnits(m[1]).map(id => {
+    const slots = teachSlots(id)
+    return { rule: `${id}:any`, fit: (w: string, i: string) => slots.some(s => s.fit(w, i)), focus: [...new Set(slots.flatMap(s => s.focus))], subSlots: slots }
   })
+  return Array.from({ length: 5 }, (_, k) => subs[k % subs.length])
 }
 
 /**
@@ -169,6 +173,69 @@ export function differsInFocus(targetIpa: string, optionIpa: string, focus: read
 /** 낱말이 그 유닛의 규칙(복습 유닛은 그 레벨 규칙 가운데 하나)에 맞는가. */
 export function fitsUnitRule(unitId: string, word: string, ipa: string): boolean {
   const m = unitId.match(/^(i[23]-l\d+)-u6$/)
-  const units = m ? [1, 2, 3, 4, 5].map(u => `${m[1]}-u${u}`) : [unitId]
+  const units = m ? reviewedUnits(m[1]) : [unitId]
   return units.some(u => teachSlots(u).some(s => s.fit(word, ipa)))
+}
+
+/** 들머리 확인을 두지 않는 유닛(글자 이름·대소문자) — 복습 유닛(u6)도 이 유닛 규칙을 표본으로 삼지 않는다. */
+export const PRECHECK_EXCLUDED: Readonly<Record<string, string>> = {
+  'i2-l09-u4': 'letter-name units — precheck not applicable',
+  'i2-l09-u5': 'letter-name units — precheck not applicable',
+}
+
+/** 마법의 e 규칙 — 끝 e 만 뺀 낱말(huge/hug · cute/cut)은 소리가 둘 바뀌어도(g→dʒ) 그 규칙 하나의 대비다. */
+const MAGIC_E = /:[aiou]_e$/
+
+/** 규칙 이름 → 대비 꼴. 자음(글자 하나·이중 글자) · 첫 이어 소리 · 끝 이어 소리 · 짧은 모음 · 긴 모음(마법의 e·모음 짝) · r 모음. */
+type ContrastKind = 'consonant' | 'blend-initial' | 'blend-final' | 'vowel' | 'vowel-long' | 'vowel-r'
+function contrastKind(rule: string): ContrastKind {
+  const name = rule.split(':')[1] ?? ''
+  if (/^cvc-/.test(name) || (name.length === 1 && 'aeiou'.includes(name))) return 'vowel'
+  if (['l', 'r', 's'].includes(name) && rule.startsWith('i3-')) return 'blend-initial'
+  if (name === 'end') return 'blend-final'
+  if (['a_e', 'i_e', 'o_e', 'u_e', 'ai', 'ee', 'oa'].includes(name)) return 'vowel-long'
+  if (['ar', 'or', 'er'].includes(name)) return 'vowel-r'
+  if (['oo', 'ou', 'oi', 'y'].includes(name)) return 'vowel'
+  return 'consonant'
+}
+const SHORT_VOWEL = new Set(['æ', 'ɛ', 'ɪ', 'ɑ', 'ɔ', 'ʌ', 'ʊ'])
+const PLAIN_VOWEL = new Set([...SHORT_VOWEL, 'ə', 'i', 'u', 'eɪ', 'aɪ', 'oʊ', 'aʊ', 'ɔɪ', 'ju'])
+const isVowelToken = (p: string) => PLAIN_VOWEL.has(p) || VOWEL_PHONEMES.has(p) || (/ɹ$/.test(p) && p.length === 2)
+
+/** 한 규칙 자리에서 보기가 정답과 「그 규칙 소리 하나에서만」 다른가. */
+function slotContrast(rule: string, focus: readonly string[], targetIpa: string, optionIpa: string): boolean {
+  const a = soundTokens(targetIpa), b = soundTokens(optionIpa)
+  if (Math.abs(a.length - b.length) > 1) return false
+  let i = 0
+  while (i < a.length && i < b.length && a[i] === b[i]) i++
+  let j = 0
+  while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++
+  const ra = a.slice(i, a.length - j), rb = b.slice(i, b.length - j)
+  if (ra.length !== 1 || rb.length > 1) return false // 정답 쪽 소리 하나가 바뀌거나 빠진다
+  const t = ra[0], o = rb[0]
+  switch (contrastKind(rule)) {
+    case 'consonant': // ship/sip · joy/boy · thing/thin — 초점 자음이 다른 자음으로 바뀌거나 빠진다
+      return focus.includes(t) && (o === undefined || !isVowelToken(o))
+    case 'blend-initial': // free/fee · skip/sip · clap/cap — 첫 이어 소리의 자음 하나가 빠진다
+      return o === undefined && !isVowelToken(t) && i <= 1 && !isVowelToken(a[0]) && !isVowelToken(a[1] ?? 'ə')
+    case 'blend-final': { // post/pose · sound/sown — 끝 이어 소리의 자음 하나가 빠진다
+      const k = a.length - 1 - (a[a.length - 1] === 's' || a[a.length - 1] === 'z' ? 1 : 0)
+      return o === undefined && !isVowelToken(t) && i >= k - 1 && i <= k && !isVowelToken(a[k]) && !isVowelToken(a[k - 1] ?? 'ə')
+    }
+    case 'vowel': // back/buck · pool/pull — 초점 모음이 r 없는 다른 모음으로
+      return focus.includes(t) && o !== undefined && PLAIN_VOWEL.has(o)
+    case 'vowel-long': // cape/cap · feet/fit · spoke/speak — 긴 모음이 r 없는 다른 모음으로
+      return focus.includes(t) && o !== undefined && PLAIN_VOWEL.has(o)
+    case 'vowel-r': // bark/back · bird/bud — r 모음이 r 없는 모음으로
+      return focus.includes(t) && o !== undefined && PLAIN_VOWEL.has(o)
+  }
+}
+
+/**
+ * 판정 기준 5(규칙이 정답을 가른다) — 보기가 정답과 그 유닛 초점 소리 「하나에서만」 다른가.
+ * 짧은/긴 모음 · 이어 소리/홑자음 · 이중 글자/홑글자 · r 모음/보통 모음 · 마법의 e 있음/없음(optionWord). 정답이 맞는 규칙 자리(복습 유닛은 그 레벨 규칙들) 가운데 하나라도 그러면 참.
+ */
+export function focusContrast(unitId: string, word: string, targetIpa: string, optionIpa: string, optionWord?: string): boolean {
+  return precheckSlots(unitId).some(s => s.fit(word, targetIpa) && (s.subSlots ?? [s]).some(x => x.fit(word, targetIpa) &&
+    (slotContrast(x.rule, x.focus, targetIpa, optionIpa) || (MAGIC_E.test(x.rule) && optionWord + 'e' === word))))
 }

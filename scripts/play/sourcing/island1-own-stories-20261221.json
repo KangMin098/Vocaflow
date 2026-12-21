@@ -1,0 +1,3745 @@
+{
+ "schema": "vocaflow/island1-own-stories@1",
+ "made_at": "2026-12-21",
+ "worktree": "D:/workspace/Vocaflow-play-method-admin",
+ "head": "a1ac2c5d13b5765ffa2a28e23aaaf36fa62f9c08",
+ "rule": "PLAY_METHOD_ALIGNMENT_DESIGN.md 「보완 (2026-12-21 저녁)」 2·3 — 읽어 줄 책 = 쪽마다 한두 문장 + 낭독(또렷한 벌 모든 문장). 글 없는 책은 그림 산책.",
+ "sources_read": [
+  "scripts/kids/letter-island/letter-island-release.bundle.json (섬 1 = sound-island 31유닛, 책 활동 155개 → 고유 책 32)",
+  "apps/web/src/app/kids/_data/catalog.ts",
+  "apps/web/src/lib/play-content/island-one.ts",
+  "apps/web/src/lib/play-content/stories.ts",
+  "scripts/kids/{sun-moon,curriculum,expansion}/media.json",
+  "scripts/kids/expansion/audio-hashes.json",
+  "scripts/kids/curriculum/read-along.json",
+  "scripts/kids/{curriculum,expansion}/illustrations.json",
+  "apps/web/content/play-story-assets/pip-snack/r2",
+  "apps/web/src/lib/play-content/voice-g1.json (이 worktree·main HEAD 모두 빈 맵)",
+  "D:/workspace/Vocaflow-main-serving voice-g1.json 작업 트리(미커밋 WIP)"
+ ],
+ "summary": {
+  "own_stories_total": 33,
+  "by_kind": {
+   "unit_story_single_page": 1,
+   "unit_reader_word_pairs": 4,
+   "unit_reader_word_pairs_stage": 26,
+   "theater_picture_story": 2
+  },
+  "pages_total": 107,
+  "stories_with_1_2_sentence_pages": 0,
+  "read_aloud_as_is": 0,
+  "read_aloud_with_new_narration_only": 0,
+  "read_aloud_with_new_text_and_clear_narration_on_existing_art": [
+   "pip-picnic",
+   "pip-snack"
+  ],
+  "conditional_pattern_books": [
+   "curriculum-things",
+   "curriculum-colors",
+   "curriculum-numbers",
+   "curriculum-animals"
+  ],
+  "not_a_book": 27,
+  "sapi_audio_files_unique": 96,
+  "sapi_audio_page_refs": 107,
+  "sapi_hash_mismatch": [],
+  "sapi_no_recorded_hash": [
+   "/kids/media/sun-moon/story.wav"
+  ],
+  "gemini_clear_or_story_sets": 0,
+  "gemini_wip_uncommitted_pages": [
+   "/kids/media/expansion/story-picnic-2.wav",
+   "/kids/media/expansion/story-picnic-3.wav",
+   "/kids/media/expansion/story-snack-v1-1.wav",
+   "/kids/media/expansion/story-snack-v1-2.wav",
+   "/kids/media/expansion/story-snack-v1-3.wav",
+   "/kids/media/expansion/story-snack-v1-4.wav"
+  ]
+ },
+ "excluded_reference": [
+  {
+   "id": "the-race-b0cfe86a",
+   "title": "The Race",
+   "unit": [
+    "colors-race-01"
+   ],
+   "reason": "자체 이야기가 아님 — StoryWeaver(Pratham Books) CC BY 4.0 외부 책. 「판정 통과 공개 라이선스 책」 원천으로 따로 센다. 이미 play_book_bundles 행(bundle 7419994a-9e39-4526-852e-b319c14bcfb5 rev 1, scripts/kids/book-adaptations/the-race-b0cfe86a.json)이 있다.",
+   "pages": 5,
+   "page_text": [
+    "Four friends want to have a race with their toys.",
+    "Veena has a green car. Meena has a yellow auto.",
+    "Sanju has a red bus. Manju has a blue lorry.",
+    "Ready 1-2-3, GO! Here comes Lucky. Ha-ha, Lucky has joined the race.",
+    "Look, look! Lucky is the fastest of them all. Lucky wins the race."
+   ],
+   "audio": "SAPI Microsoft Zira Desktop(book-audio.ps1) 쪽 단위 녹음 — 발음 검토 pending",
+   "courses": [
+    "colors-race-01-day-1"
+   ]
+  }
+ ],
+ "not_counted": [
+  "노래(chant-lines.json 66곡) — 이야기가 아님",
+  "island3-readers 초안 — 섬 3",
+  "글자 섬(섬 2) 책 활동 — 섬 2"
+ ],
+ "rows": [
+  {
+   "id": "sun-moon-story",
+   "title": "핍과 해와 달 — 해와 달 이야기(book-sky)",
+   "kind": "unit_story_single_page",
+   "source": "self_made",
+   "units": [
+    "sky-things"
+   ],
+   "courses": [
+    "sun-moon-v0-01"
+   ],
+   "course_count": 1,
+   "page_count": 1,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/sun-moon/story.png",
+     "word_art_overlay": false,
+     "words": [
+      "sun",
+      "moon"
+     ],
+     "narration_text": "Sun. Moon. Sun. Moon.",
+     "sentences_formal": 4,
+     "sentences_real": 0,
+     "audio": "/kids/media/sun-moon/story.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "f2d072458a62e49dd9295b64628a288e5e675cdc104050cc339758a980986dec",
+     "audio_sha256_recorded": null,
+     "audio_hash_match": null,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": true,
+    "art_kind": "원화 1장(낮·밤 두 칸 장면, 핍 등장) — sun-moon/media.json 에 생성 프롬프트",
+    "files": [
+     {
+      "path": "/kids/media/sun-moon/story.png",
+      "sha256_file": "3146c93111e009ef1b6e428ec8e773593499d84c4bd23ac43e86765474b336c7",
+      "sha256_recorded": null
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "1쪽뿐이고 글이 「Sun. Moon. Sun. Moon.」 — 책 길이가 안 된다. 다른 낱말 그림책의 한 쪽으로나 쓸 수 있음",
+   "missing": [
+    "쪽 수(1쪽)",
+    "문장 본문",
+    "또렷한 벌 낭독"
+   ]
+  },
+  {
+   "id": "curriculum-things",
+   "title": "Things (유닛 그림책 · 그림 낱말 짝)",
+   "kind": "unit_reader_word_pairs",
+   "source": "self_made",
+   "units": [
+    "sky-things"
+   ],
+   "courses": [
+    "sky-things-v0-02",
+    "sky-things-v0-03",
+    "sky-things-v0-04",
+    "sky-things-v0-05"
+   ],
+   "course_count": 4,
+   "page_count": 5,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/curriculum/things.webp",
+     "word_art_overlay": true,
+     "words": [
+      "sun",
+      "moon"
+     ],
+     "narration_text": "Sun. Moon.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/things-page-1.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "04dc41fd7bd05523ff56988cba40836941bfd8e2d23ab5cf683d2190a8d83ed8",
+     "audio_sha256_recorded": "04dc41fd7bd05523ff56988cba40836941bfd8e2d23ab5cf683d2190a8d83ed8",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/curriculum/things.webp",
+     "word_art_overlay": true,
+     "words": [
+      "star",
+      "rain"
+     ],
+     "narration_text": "Star. Rain.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/things-page-2.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "12937061fe425e675b79eeae8d72de904890917c34bd644ae74ab806b08ac940",
+     "audio_sha256_recorded": "12937061fe425e675b79eeae8d72de904890917c34bd644ae74ab806b08ac940",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/curriculum/things.webp",
+     "word_art_overlay": true,
+     "words": [
+      "book",
+      "cup"
+     ],
+     "narration_text": "Book. Cup.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/things-page-3.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "f25724b484f68ff6394146aaa36b49e9fdf36575161ae81cabb40c192acf10ab",
+     "audio_sha256_recorded": "f25724b484f68ff6394146aaa36b49e9fdf36575161ae81cabb40c192acf10ab",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 4,
+     "image": "/kids/media/curriculum/things.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hat",
+      "egg"
+     ],
+     "narration_text": "Hat. Egg.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/things-page-4.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "d26968cc41ced2938d2d45d95a5e3896ad8f584fb2625591e1bdc29518be38d2",
+     "audio_sha256_recorded": "d26968cc41ced2938d2d45d95a5e3896ad8f584fb2625591e1bdc29518be38d2",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 5,
+     "image": "/kids/media/curriculum/things.webp",
+     "word_art_overlay": true,
+     "words": [
+      "red",
+      "blue"
+     ],
+     "narration_text": "Red. Blue.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/things-page-5.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_sha256_recorded": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": true,
+    "art_kind": "원화 1장을 5쪽 모두 같이 씀(쪽마다 다른 그림 아님) + 낱말 그림 카드 겹침(wordArt)",
+    "files": [
+     {
+      "path": "/kids/media/curriculum/things.webp",
+      "sha256_file": "773eb5c939ff186d128cf5debdfdc27185959b292e52b282a5b4ae2bab4ad61a",
+      "sha256_recorded": "773eb5c939ff186d128cf5debdfdc27185959b292e52b282a5b4ae2bab4ad61a"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "CONDITIONAL_PATTERN_BOOK",
+   "fit_ko": "같은 원화 1장을 5쪽이 함께 써서 「쪽마다 그림」이 약하다. 되풀이 문형 책(예: I see the sun.)으로 새로 쓰면 조건부 후보 — 쪽 그림 분리(장면 잘라내기·새 그림) 필요",
+   "missing": [
+    "쪽마다 영어 한두 문장 새 본문(지금은 낱말 둘)",
+    "쪽마다 다른 그림(지금 5쪽 같은 그림) — 잘라내기 또는 새 원화",
+    "또렷한 벌 Gemini 낭독 모든 문장",
+    "library_books 자리(source=manual) — DB 쓰기 승인",
+    "꾸러미 필수 요소 전부"
+   ]
+  },
+  {
+   "id": "curriculum-colors",
+   "title": "Colors (유닛 그림책 · 그림 낱말 짝)",
+   "kind": "unit_reader_word_pairs",
+   "source": "self_made",
+   "units": [
+    "colors",
+    "colors-race-01"
+   ],
+   "courses": [
+    "colors-v0-01",
+    "colors-v0-02",
+    "colors-v0-03",
+    "colors-v0-04",
+    "colors-v0-05",
+    "colors-race-01-day-2",
+    "colors-race-01-day-3",
+    "colors-race-01-day-4",
+    "colors-race-01-day-5"
+   ],
+   "course_count": 9,
+   "page_count": 5,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/curriculum/colors.webp",
+     "word_art_overlay": true,
+     "words": [
+      "red",
+      "blue"
+     ],
+     "narration_text": "Red. Blue.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/colors-page-1.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_sha256_recorded": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/curriculum/colors.webp",
+     "word_art_overlay": true,
+     "words": [
+      "yellow",
+      "green"
+     ],
+     "narration_text": "Yellow. Green.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/colors-page-2.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "3f0023dd22848edfc15ee48151aa0a585fbe3ba3db8ece31714f190a5954b1a2",
+     "audio_sha256_recorded": "3f0023dd22848edfc15ee48151aa0a585fbe3ba3db8ece31714f190a5954b1a2",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/curriculum/colors.webp",
+     "word_art_overlay": true,
+     "words": [
+      "orange",
+      "pink"
+     ],
+     "narration_text": "Orange. Pink.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/colors-page-3.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "abebde1740446d339724ecd43ffd2fd21f1fbb63d3a267983070d27921e4d3c8",
+     "audio_sha256_recorded": "abebde1740446d339724ecd43ffd2fd21f1fbb63d3a267983070d27921e4d3c8",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 4,
+     "image": "/kids/media/curriculum/colors.webp",
+     "word_art_overlay": true,
+     "words": [
+      "brown",
+      "black"
+     ],
+     "narration_text": "Brown. Black.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/colors-page-4.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "0ec8060c9799963d57a9b34a2cd2048a15735406ff733dffba47d556a271560a",
+     "audio_sha256_recorded": "0ec8060c9799963d57a9b34a2cd2048a15735406ff733dffba47d556a271560a",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 5,
+     "image": "/kids/media/curriculum/colors.webp",
+     "word_art_overlay": true,
+     "words": [
+      "white",
+      "star"
+     ],
+     "narration_text": "White. Star.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/colors-page-5.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "f0237872f7bd98aa32b5701e5344324fb9e96027382c7aee511977a39201c660",
+     "audio_sha256_recorded": "f0237872f7bd98aa32b5701e5344324fb9e96027382c7aee511977a39201c660",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": true,
+    "art_kind": "원화 1장을 5쪽 모두 같이 씀(쪽마다 다른 그림 아님) + 낱말 그림 카드 겹침(wordArt)",
+    "files": [
+     {
+      "path": "/kids/media/curriculum/colors.webp",
+      "sha256_file": "491338c122d89ec66e315fc9af1c20d7917c7250cb3469e601add9702dcf00e9",
+      "sha256_recorded": "491338c122d89ec66e315fc9af1c20d7917c7250cb3469e601add9702dcf00e9"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "CONDITIONAL_PATTERN_BOOK",
+   "fit_ko": "같은 원화 1장을 5쪽이 함께 써서 「쪽마다 그림」이 약하다. 되풀이 문형 책(예: I see the sun.)으로 새로 쓰면 조건부 후보 — 쪽 그림 분리(장면 잘라내기·새 그림) 필요",
+   "missing": [
+    "쪽마다 영어 한두 문장 새 본문(지금은 낱말 둘)",
+    "쪽마다 다른 그림(지금 5쪽 같은 그림) — 잘라내기 또는 새 원화",
+    "또렷한 벌 Gemini 낭독 모든 문장",
+    "library_books 자리(source=manual) — DB 쓰기 승인",
+    "꾸러미 필수 요소 전부"
+   ]
+  },
+  {
+   "id": "curriculum-numbers",
+   "title": "Numbers (유닛 그림책 · 그림 낱말 짝)",
+   "kind": "unit_reader_word_pairs",
+   "source": "self_made",
+   "units": [
+    "numbers"
+   ],
+   "courses": [
+    "numbers-v0-01",
+    "numbers-v0-02",
+    "numbers-v0-03",
+    "numbers-v0-04",
+    "numbers-v0-05"
+   ],
+   "course_count": 5,
+   "page_count": 5,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/curriculum/numbers.webp",
+     "word_art_overlay": true,
+     "words": [
+      "one",
+      "two"
+     ],
+     "narration_text": "One. Two.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/numbers-page-1.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "0c942e6f93c1f0f8d67d456a56540574692ca2be3f3e2744c0c554e903bf3f6c",
+     "audio_sha256_recorded": "0c942e6f93c1f0f8d67d456a56540574692ca2be3f3e2744c0c554e903bf3f6c",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/curriculum/numbers.webp",
+     "word_art_overlay": true,
+     "words": [
+      "three",
+      "four"
+     ],
+     "narration_text": "Three. Four.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/numbers-page-2.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "49922f9d0555d8ca63fc9b2a9c1a87e5a26bd71e6050aeb3d6ccc795e14055a4",
+     "audio_sha256_recorded": "49922f9d0555d8ca63fc9b2a9c1a87e5a26bd71e6050aeb3d6ccc795e14055a4",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/curriculum/numbers.webp",
+     "word_art_overlay": true,
+     "words": [
+      "five",
+      "six"
+     ],
+     "narration_text": "Five. Six.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/numbers-page-3.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "daaf4e2cce669551792071e79520ee2f3fad85f5f032c95cfc981d67da130b3d",
+     "audio_sha256_recorded": "daaf4e2cce669551792071e79520ee2f3fad85f5f032c95cfc981d67da130b3d",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 4,
+     "image": "/kids/media/curriculum/numbers.webp",
+     "word_art_overlay": true,
+     "words": [
+      "seven",
+      "eight"
+     ],
+     "narration_text": "Seven. Eight.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/numbers-page-4.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "5cb70731113a27a5c56ca6203bdd6fc1a68f95695d396806065b2d1731f5cfe7",
+     "audio_sha256_recorded": "5cb70731113a27a5c56ca6203bdd6fc1a68f95695d396806065b2d1731f5cfe7",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 5,
+     "image": "/kids/media/curriculum/numbers.webp",
+     "word_art_overlay": true,
+     "words": [
+      "nine",
+      "ten"
+     ],
+     "narration_text": "Nine. Ten.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/numbers-page-5.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "45aff3e0f99eec409d877236c2030a8a59f94811e5a2dd79a3721b291ffbd974",
+     "audio_sha256_recorded": "45aff3e0f99eec409d877236c2030a8a59f94811e5a2dd79a3721b291ffbd974",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": true,
+    "art_kind": "원화 1장을 5쪽 모두 같이 씀(쪽마다 다른 그림 아님) + 낱말 그림 카드 겹침(wordArt)",
+    "files": [
+     {
+      "path": "/kids/media/curriculum/numbers.webp",
+      "sha256_file": "c606cfc781f6e068d1d6a04495c3b6947df701499d117a65172174e2555c7e74",
+      "sha256_recorded": "c606cfc781f6e068d1d6a04495c3b6947df701499d117a65172174e2555c7e74"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "CONDITIONAL_PATTERN_BOOK",
+   "fit_ko": "같은 원화 1장을 5쪽이 함께 써서 「쪽마다 그림」이 약하다. 되풀이 문형 책(예: I see the sun.)으로 새로 쓰면 조건부 후보 — 쪽 그림 분리(장면 잘라내기·새 그림) 필요",
+   "missing": [
+    "쪽마다 영어 한두 문장 새 본문(지금은 낱말 둘)",
+    "쪽마다 다른 그림(지금 5쪽 같은 그림) — 잘라내기 또는 새 원화",
+    "또렷한 벌 Gemini 낭독 모든 문장",
+    "library_books 자리(source=manual) — DB 쓰기 승인",
+    "꾸러미 필수 요소 전부"
+   ]
+  },
+  {
+   "id": "curriculum-animals",
+   "title": "Animals (유닛 그림책 · 그림 낱말 짝)",
+   "kind": "unit_reader_word_pairs",
+   "source": "self_made",
+   "units": [
+    "animals"
+   ],
+   "courses": [
+    "animals-v0-01",
+    "animals-v0-02",
+    "animals-v0-03",
+    "animals-v0-04",
+    "animals-v0-05"
+   ],
+   "course_count": 5,
+   "page_count": 5,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/curriculum/animals.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bear",
+      "bird"
+     ],
+     "narration_text": "Bear. Bird.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/animals-page-1.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "34d3cf6352c96eae2ef15a5785b958ab35c81c75682c4eee7d4838c5ac2b26fc",
+     "audio_sha256_recorded": "34d3cf6352c96eae2ef15a5785b958ab35c81c75682c4eee7d4838c5ac2b26fc",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/curriculum/animals.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cat",
+      "cow"
+     ],
+     "narration_text": "Cat. Cow.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/animals-page-2.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "51fa9a611bb1a4235b56cae034e08c0b5562bd35a047b170fb0ef02f6e52a805",
+     "audio_sha256_recorded": "51fa9a611bb1a4235b56cae034e08c0b5562bd35a047b170fb0ef02f6e52a805",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/curriculum/animals.webp",
+     "word_art_overlay": true,
+     "words": [
+      "dog",
+      "fish"
+     ],
+     "narration_text": "Dog. Fish.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/animals-page-3.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "970ef2a48be00e84009ed60d98a2b4729198ab164c444b4355d76ff642f6ded6",
+     "audio_sha256_recorded": "970ef2a48be00e84009ed60d98a2b4729198ab164c444b4355d76ff642f6ded6",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 4,
+     "image": "/kids/media/curriculum/animals.webp",
+     "word_art_overlay": true,
+     "words": [
+      "sun",
+      "moon"
+     ],
+     "narration_text": "Sun. Moon.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/animals-page-4.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "04dc41fd7bd05523ff56988cba40836941bfd8e2d23ab5cf683d2190a8d83ed8",
+     "audio_sha256_recorded": "04dc41fd7bd05523ff56988cba40836941bfd8e2d23ab5cf683d2190a8d83ed8",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 5,
+     "image": "/kids/media/curriculum/animals.webp",
+     "word_art_overlay": true,
+     "words": [
+      "red",
+      "blue"
+     ],
+     "narration_text": "Red. Blue.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/curriculum/animals-page-5.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_sha256_recorded": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": true,
+    "art_kind": "원화 1장을 5쪽 모두 같이 씀(쪽마다 다른 그림 아님) + 낱말 그림 카드 겹침(wordArt)",
+    "files": [
+     {
+      "path": "/kids/media/curriculum/animals.webp",
+      "sha256_file": "0fb8066c394d6f700145f9d199339fb9986c1108eb57cd0c9056c3745bc5d47f",
+      "sha256_recorded": "0fb8066c394d6f700145f9d199339fb9986c1108eb57cd0c9056c3745bc5d47f"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "CONDITIONAL_PATTERN_BOOK",
+   "fit_ko": "같은 원화 1장을 5쪽이 함께 써서 「쪽마다 그림」이 약하다. 되풀이 문형 책(예: I see the sun.)으로 새로 쓰면 조건부 후보 — 쪽 그림 분리(장면 잘라내기·새 그림) 필요",
+   "missing": [
+    "쪽마다 영어 한두 문장 새 본문(지금은 낱말 둘)",
+    "쪽마다 다른 그림(지금 5쪽 같은 그림) — 잘라내기 또는 새 원화",
+    "또렷한 벌 Gemini 낭독 모든 문장",
+    "library_books 자리(source=manual) — DB 쓰기 승인",
+    "꾸러미 필수 요소 전부"
+   ]
+  },
+  {
+   "id": "island-one-my-room",
+   "title": "my-room (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "my-room"
+   ],
+   "courses": [
+    "my-room-day-1",
+    "my-room-day-2",
+    "my-room-day-3",
+    "my-room-day-4",
+    "my-room-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bag",
+      "bed"
+     ],
+     "narration_text": "bag. bed.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bag-bed.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "591c6917460a87c25c1a164a45011b7c18be105b634eb61a9705c1c59811af5e",
+     "audio_sha256_recorded": "591c6917460a87c25c1a164a45011b7c18be105b634eb61a9705c1c59811af5e",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "box",
+      "door"
+     ],
+     "narration_text": "box. door.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-box-door.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "95e4fba72f02daf95ba2c19687b03765f4415bf8b0a1834c0ad0631a5eb3dbe7",
+     "audio_sha256_recorded": "95e4fba72f02daf95ba2c19687b03765f4415bf8b0a1834c0ad0631a5eb3dbe7",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "book",
+      "cup"
+     ],
+     "narration_text": "book. cup.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-book-cup.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "f25724b484f68ff6394146aaa36b49e9fdf36575161ae81cabb40c192acf10ab",
+     "audio_sha256_recorded": "f25724b484f68ff6394146aaa36b49e9fdf36575161ae81cabb40c192acf10ab",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-first-picnic",
+   "title": "first-picnic (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "first-picnic"
+   ],
+   "courses": [
+    "first-picnic-day-1",
+    "first-picnic-day-2",
+    "first-picnic-day-3",
+    "first-picnic-day-4",
+    "first-picnic-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "moon",
+      "red"
+     ],
+     "narration_text": "moon. red.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-moon-red.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "6826c617f14bec37e156d9357ee7f7a1c235e5da09a088c0a4f7ff4a1369331b",
+     "audio_sha256_recorded": "6826c617f14bec37e156d9357ee7f7a1c235e5da09a088c0a4f7ff4a1369331b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "one",
+      "dog"
+     ],
+     "narration_text": "one. dog.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-one-dog.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "03eb4afecf2a13271f01d1ce967da252f6f84a46f2ca6570dbb0a37ab7fae054",
+     "audio_sha256_recorded": "03eb4afecf2a13271f01d1ce967da252f6f84a46f2ca6570dbb0a37ab7fae054",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bag",
+      "cup"
+     ],
+     "narration_text": "bag. cup.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bag-cup.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "fe4fd6e5b8d42afa8132389de759f007a6e6924670a75eeeabc64752b7485d39",
+     "audio_sha256_recorded": "fe4fd6e5b8d42afa8132389de759f007a6e6924670a75eeeabc64752b7485d39",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-body-friends",
+   "title": "body-friends (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "body-friends"
+   ],
+   "courses": [
+    "body-friends-day-1",
+    "body-friends-day-2",
+    "body-friends-day-3",
+    "body-friends-day-4",
+    "body-friends-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hand",
+      "foot"
+     ],
+     "narration_text": "hand. foot.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hand-foot.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "d9e94c27397b6150cc2a3279365ac72e2354b5384d2c555f65c013b71385a8dc",
+     "audio_sha256_recorded": "d9e94c27397b6150cc2a3279365ac72e2354b5384d2c555f65c013b71385a8dc",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "ear",
+      "eye"
+     ],
+     "narration_text": "ear. eye.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-ear-eye.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "345797169f918a14cbbfe292d150c27bc8289cb02ffcfbccab6ae122c3da9fce",
+     "audio_sha256_recorded": "345797169f918a14cbbfe292d150c27bc8289cb02ffcfbccab6ae122c3da9fce",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "head",
+      "mouth"
+     ],
+     "narration_text": "head. mouth.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-head-mouth.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "1822f4c8b0e56e8bfed54ce710070842b54bb2f16c72f087540c87b1932a925e",
+     "audio_sha256_recorded": "1822f4c8b0e56e8bfed54ce710070842b54bb2f16c72f087540c87b1932a925e",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-my-family",
+   "title": "my-family (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "my-family"
+   ],
+   "courses": [
+    "my-family-day-1",
+    "my-family-day-2",
+    "my-family-day-3",
+    "my-family-day-4",
+    "my-family-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "mom",
+      "dad"
+     ],
+     "narration_text": "mom. dad.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-mom-dad.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "01f2755c43c62d17d10fae16c23f7daaa84ba5a832d07f42d3befa7d5c50ce82",
+     "audio_sha256_recorded": "01f2755c43c62d17d10fae16c23f7daaa84ba5a832d07f42d3befa7d5c50ce82",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "brother",
+      "sister"
+     ],
+     "narration_text": "brother. sister.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-brother-sister.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "af81b68bb31a7a1489e8456a42b20db5801fe44817b0e3a6cb9ebe40ce05fd42",
+     "audio_sha256_recorded": "af81b68bb31a7a1489e8456a42b20db5801fe44817b0e3a6cb9ebe40ce05fd42",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "baby",
+      "family"
+     ],
+     "narration_text": "baby. family.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-baby-family.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "76fe5bdc646477b2a0677788b0f58e8df98e8b7d07a73ba3bf0c3d3322ce6e19",
+     "audio_sha256_recorded": "76fe5bdc646477b2a0677788b0f58e8df98e8b7d07a73ba3bf0c3d3322ce6e19",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-breakfast",
+   "title": "breakfast (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "breakfast"
+   ],
+   "courses": [
+    "breakfast-day-1",
+    "breakfast-day-2",
+    "breakfast-day-3",
+    "breakfast-day-4",
+    "breakfast-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bread",
+      "rice"
+     ],
+     "narration_text": "bread. rice.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bread-rice.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "13cef74505af65b03eff2aafa8355d36587f578692e73d41377359958917028b",
+     "audio_sha256_recorded": "13cef74505af65b03eff2aafa8355d36587f578692e73d41377359958917028b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "milk",
+      "water"
+     ],
+     "narration_text": "milk. water.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-milk-water.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "0bf743348b33378b67fb83eca1e32c11b3fb677c26327b79a913b84101767b38",
+     "audio_sha256_recorded": "0bf743348b33378b67fb83eca1e32c11b3fb677c26327b79a913b84101767b38",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "egg",
+      "cake"
+     ],
+     "narration_text": "egg. cake.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-egg-cake.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "94fdd9680ada26277c88b062c25f4f28ea7aae6b9c60469953a1f71e5f7cfe3d",
+     "audio_sha256_recorded": "94fdd9680ada26277c88b062c25f4f28ea7aae6b9c60469953a1f71e5f7cfe3d",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-move-together",
+   "title": "move-together (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "move-together"
+   ],
+   "courses": [
+    "move-together-day-1",
+    "move-together-day-2",
+    "move-together-day-3",
+    "move-together-day-4",
+    "move-together-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "run",
+      "sit"
+     ],
+     "narration_text": "run. sit.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-run-sit.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "e52594bad856a40ae3f31becb4a3ce8b07ee9ffc1a9d9efee8996e40606c21a3",
+     "audio_sha256_recorded": "e52594bad856a40ae3f31becb4a3ce8b07ee9ffc1a9d9efee8996e40606c21a3",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "eat",
+      "sleep"
+     ],
+     "narration_text": "eat. sleep.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-eat-sleep.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "f638456dcd5710105e014d6bf194b00f33fae2b2a219eda112be4ec5e9c9fa4b",
+     "audio_sha256_recorded": "f638456dcd5710105e014d6bf194b00f33fae2b2a219eda112be4ec5e9c9fa4b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "up",
+      "down"
+     ],
+     "narration_text": "up. down.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-up-down.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "356fadae23c1353053b0b4b81926c87344c8c5cd4eec8af42fecf769c7d5bc94",
+     "audio_sha256_recorded": "356fadae23c1353053b0b4b81926c87344c8c5cd4eec8af42fecf769c7d5bc94",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-big-small",
+   "title": "big-small (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "big-small"
+   ],
+   "courses": [
+    "big-small-day-1",
+    "big-small-day-2",
+    "big-small-day-3",
+    "big-small-day-4",
+    "big-small-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "big",
+      "small"
+     ],
+     "narration_text": "big. small.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-big-small.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a90b10f3ceb8814bfba7a6d4d140211ecc2012f59094745281f22634b01b2af8",
+     "audio_sha256_recorded": "a90b10f3ceb8814bfba7a6d4d140211ecc2012f59094745281f22634b01b2af8",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "tree",
+      "mouse"
+     ],
+     "narration_text": "tree. mouse.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-tree-mouse.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "9fcf7710497045e8402239f2199df305c7ab7ba9ffe3e443bdd99d30e0b5a74a",
+     "audio_sha256_recorded": "9fcf7710497045e8402239f2199df305c7ab7ba9ffe3e443bdd99d30e0b5a74a",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "horse",
+      "car"
+     ],
+     "narration_text": "horse. car.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-horse-car.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "f4e643650c75b3391b7743499fad4d9b164c27d8b4295be677ebadeb7d4a0b5c",
+     "audio_sha256_recorded": "f4e643650c75b3391b7743499fad4d9b164c27d8b4295be677ebadeb7d4a0b5c",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-everyday-review",
+   "title": "everyday-review (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "everyday-review"
+   ],
+   "courses": [
+    "everyday-review-day-1",
+    "everyday-review-day-2",
+    "everyday-review-day-3",
+    "everyday-review-day-4",
+    "everyday-review-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hand",
+      "mom"
+     ],
+     "narration_text": "hand. mom.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hand-mom.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "401f3790885ed8c66ec995cb2110f9cc3ad38541752a31af4cecf709e3c9b099",
+     "audio_sha256_recorded": "401f3790885ed8c66ec995cb2110f9cc3ad38541752a31af4cecf709e3c9b099",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bread",
+      "run"
+     ],
+     "narration_text": "bread. run.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bread-run.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "fa40f8e9530416f8a9ef52e8094b8e3bf8ebcc6de9023a516d1ec247a4d15b6f",
+     "audio_sha256_recorded": "fa40f8e9530416f8a9ef52e8094b8e3bf8ebcc6de9023a516d1ec247a4d15b6f",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "big",
+      "small"
+     ],
+     "narration_text": "big. small.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-big-small.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a90b10f3ceb8814bfba7a6d4d140211ecc2012f59094745281f22634b01b2af8",
+     "audio_sha256_recorded": "a90b10f3ceb8814bfba7a6d4d140211ecc2012f59094745281f22634b01b2af8",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-dress-up",
+   "title": "dress-up (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "dress-up"
+   ],
+   "courses": [
+    "dress-up-day-1",
+    "dress-up-day-2",
+    "dress-up-day-3",
+    "dress-up-day-4",
+    "dress-up-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hat",
+      "shoe"
+     ],
+     "narration_text": "hat. shoe.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hat-shoe.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "08a8043154fccdfad5e76601ee86b37fce5a6196d9bfe2333ed9a53e40a1a561",
+     "audio_sha256_recorded": "08a8043154fccdfad5e76601ee86b37fce5a6196d9bfe2333ed9a53e40a1a561",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bag",
+      "hair"
+     ],
+     "narration_text": "bag. hair.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bag-hair.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "9aabc2d69d7d84e6431e49116ced16ef5ba960989202520da7c1fa96467fb7f5",
+     "audio_sha256_recorded": "9aabc2d69d7d84e6431e49116ced16ef5ba960989202520da7c1fa96467fb7f5",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "head",
+      "foot"
+     ],
+     "narration_text": "head. foot.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-head-foot.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "fc90725218b3a6c6f525c5ba9428f616206ee945c6c72224a7ff49172d5e4504",
+     "audio_sha256_recorded": "fc90725218b3a6c6f525c5ba9428f616206ee945c6c72224a7ff49172d5e4504",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-animal-homes",
+   "title": "animal-homes (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "animal-homes"
+   ],
+   "courses": [
+    "animal-homes-day-1",
+    "animal-homes-day-2",
+    "animal-homes-day-3",
+    "animal-homes-day-4",
+    "animal-homes-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "horse",
+      "mouse"
+     ],
+     "narration_text": "horse. mouse.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-horse-mouse.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "2811289ff6777fa25a0b14a10fbc88c5f1cb1a08eb3195b18c860c7333a2f8de",
+     "audio_sha256_recorded": "2811289ff6777fa25a0b14a10fbc88c5f1cb1a08eb3195b18c860c7333a2f8de",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cat",
+      "dog"
+     ],
+     "narration_text": "cat. dog.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-cat-dog.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "7096afcd0907449b07908c52a222529021dd1e0df6412b6a4f892638577308ac",
+     "audio_sha256_recorded": "7096afcd0907449b07908c52a222529021dd1e0df6412b6a4f892638577308ac",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cow",
+      "bird"
+     ],
+     "narration_text": "cow. bird.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-cow-bird.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "04c656d481a56af89e9891fb9821d688907a0eca7abefb1495c714326607c713",
+     "audio_sha256_recorded": "04c656d481a56af89e9891fb9821d688907a0eca7abefb1495c714326607c713",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-warm-cold",
+   "title": "warm-cold (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "warm-cold"
+   ],
+   "courses": [
+    "warm-cold-day-1",
+    "warm-cold-day-2",
+    "warm-cold-day-3",
+    "warm-cold-day-4",
+    "warm-cold-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hot",
+      "cold"
+     ],
+     "narration_text": "hot. cold.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hot-cold.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "81c4a652acb5025d15ee88d6e3604ddb3579f707e5a434bd93ac19db2b95dcd9",
+     "audio_sha256_recorded": "81c4a652acb5025d15ee88d6e3604ddb3579f707e5a434bd93ac19db2b95dcd9",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "sun",
+      "rain"
+     ],
+     "narration_text": "sun. rain.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-sun-rain.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "51192289b1d09c76d317312a448b8c517f968f3a8b56a511c88d2127eaf7c540",
+     "audio_sha256_recorded": "51192289b1d09c76d317312a448b8c517f968f3a8b56a511c88d2127eaf7c540",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "milk",
+      "water"
+     ],
+     "narration_text": "milk. water.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-milk-water.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "0bf743348b33378b67fb83eca1e32c11b3fb677c26327b79a913b84101767b38",
+     "audio_sha256_recorded": "0bf743348b33378b67fb83eca1e32c11b3fb677c26327b79a913b84101767b38",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-feelings",
+   "title": "feelings (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "feelings"
+   ],
+   "courses": [
+    "feelings-day-1",
+    "feelings-day-2",
+    "feelings-day-3",
+    "feelings-day-4",
+    "feelings-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "happy",
+      "sad"
+     ],
+     "narration_text": "happy. sad.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-happy-sad.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "6e2dd166e9a8f21ecdc03ea43b9334d0aa9f9ed8215212657d38f86c639183f9",
+     "audio_sha256_recorded": "6e2dd166e9a8f21ecdc03ea43b9334d0aa9f9ed8215212657d38f86c639183f9",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "family",
+      "baby"
+     ],
+     "narration_text": "family. baby.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-family-baby.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "ad7cb45d6c6b1989e9b5b100b5a2ba414009febb7b8583aa4af4657fe3780f36",
+     "audio_sha256_recorded": "ad7cb45d6c6b1989e9b5b100b5a2ba414009febb7b8583aa4af4657fe3780f36",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "mom",
+      "dad"
+     ],
+     "narration_text": "mom. dad.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-mom-dad.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "01f2755c43c62d17d10fae16c23f7daaa84ba5a832d07f42d3befa7d5c50ce82",
+     "audio_sha256_recorded": "01f2755c43c62d17d10fae16c23f7daaa84ba5a832d07f42d3befa7d5c50ce82",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-garden-trip",
+   "title": "garden-trip (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "garden-trip"
+   ],
+   "courses": [
+    "garden-trip-day-1",
+    "garden-trip-day-2",
+    "garden-trip-day-3",
+    "garden-trip-day-4",
+    "garden-trip-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "tree",
+      "bird"
+     ],
+     "narration_text": "tree. bird.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-tree-bird.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a0f9cf763405bd5bf86f3e704a39d7df733d6b0465231160057f76c69a4fe9b7",
+     "audio_sha256_recorded": "a0f9cf763405bd5bf86f3e704a39d7df733d6b0465231160057f76c69a4fe9b7",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "yellow",
+      "sun"
+     ],
+     "narration_text": "yellow. sun.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-yellow-sun.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "036b96609f88c77136d3589f9a0c10305fc3515794933c4c7a90181f2dc68179",
+     "audio_sha256_recorded": "036b96609f88c77136d3589f9a0c10305fc3515794933c4c7a90181f2dc68179",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "rain",
+      "car"
+     ],
+     "narration_text": "rain. car.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-rain-car.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "dc5868334799117e1babac9a9aeabacc9f90f93212ff8d29d821a4edd34bc0bf",
+     "audio_sha256_recorded": "dc5868334799117e1babac9a9aeabacc9f90f93212ff8d29d821a4edd34bc0bf",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-outside-review",
+   "title": "outside-review (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "outside-review"
+   ],
+   "courses": [
+    "outside-review-day-1",
+    "outside-review-day-2",
+    "outside-review-day-3",
+    "outside-review-day-4",
+    "outside-review-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hat",
+      "shoe"
+     ],
+     "narration_text": "hat. shoe.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hat-shoe.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "08a8043154fccdfad5e76601ee86b37fce5a6196d9bfe2333ed9a53e40a1a561",
+     "audio_sha256_recorded": "08a8043154fccdfad5e76601ee86b37fce5a6196d9bfe2333ed9a53e40a1a561",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "horse",
+      "cold"
+     ],
+     "narration_text": "horse. cold.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-horse-cold.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "85808d63cfa26eaaf4c5121c192f8966aa93c467f7cbbe55b5a957f7607e0492",
+     "audio_sha256_recorded": "85808d63cfa26eaaf4c5121c192f8966aa93c467f7cbbe55b5a957f7607e0492",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "happy",
+      "tree"
+     ],
+     "narration_text": "happy. tree.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-happy-tree.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a9a63ddf53117e17186b7d61b780192fa6f0b257fcc984e0f5cda6843a11f51e",
+     "audio_sha256_recorded": "a9a63ddf53117e17186b7d61b780192fa6f0b257fcc984e0f5cda6843a11f51e",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-hands-help",
+   "title": "hands-help (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "hands-help"
+   ],
+   "courses": [
+    "hands-help-day-1",
+    "hands-help-day-2",
+    "hands-help-day-3",
+    "hands-help-day-4",
+    "hands-help-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hand",
+      "arm"
+     ],
+     "narration_text": "hand. arm.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hand-arm.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "8f1bbb574ee1432c9a5516cd4fb03334aacc5517349576677b09f643379e8a2b",
+     "audio_sha256_recorded": "8f1bbb574ee1432c9a5516cd4fb03334aacc5517349576677b09f643379e8a2b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "box",
+      "book"
+     ],
+     "narration_text": "box. book.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-box-book.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "ac0620b7770876050b1f0e767f8d0bbd3ca2ccc49c734a1e2be2a983cde310e6",
+     "audio_sha256_recorded": "ac0620b7770876050b1f0e767f8d0bbd3ca2ccc49c734a1e2be2a983cde310e6",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cup",
+      "door"
+     ],
+     "narration_text": "cup. door.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-cup-door.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "397cc5c91013cf4348a93b2914b0db278da16f4f6d0e616a06b64f95dcb49daf",
+     "audio_sha256_recorded": "397cc5c91013cf4348a93b2914b0db278da16f4f6d0e616a06b64f95dcb49daf",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-feet-go",
+   "title": "feet-go (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "feet-go"
+   ],
+   "courses": [
+    "feet-go-day-1",
+    "feet-go-day-2",
+    "feet-go-day-3",
+    "feet-go-day-4",
+    "feet-go-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "foot",
+      "leg"
+     ],
+     "narration_text": "foot. leg.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-foot-leg.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "b55607272dcf0f44961cdbb50f5a67cd980c2f6b96f73603423b952119471cbb",
+     "audio_sha256_recorded": "b55607272dcf0f44961cdbb50f5a67cd980c2f6b96f73603423b952119471cbb",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "run",
+      "sit"
+     ],
+     "narration_text": "run. sit.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-run-sit.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "e52594bad856a40ae3f31becb4a3ce8b07ee9ffc1a9d9efee8996e40606c21a3",
+     "audio_sha256_recorded": "e52594bad856a40ae3f31becb4a3ce8b07ee9ffc1a9d9efee8996e40606c21a3",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "up",
+      "down"
+     ],
+     "narration_text": "up. down.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-up-down.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "356fadae23c1353053b0b4b81926c87344c8c5cd4eec8af42fecf769c7d5bc94",
+     "audio_sha256_recorded": "356fadae23c1353053b0b4b81926c87344c8c5cd4eec8af42fecf769c7d5bc94",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-look-listen",
+   "title": "look-listen (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "look-listen"
+   ],
+   "courses": [
+    "look-listen-day-1",
+    "look-listen-day-2",
+    "look-listen-day-3",
+    "look-listen-day-4",
+    "look-listen-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "eye",
+      "ear"
+     ],
+     "narration_text": "eye. ear.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-eye-ear.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "ac03479aa297d60921a01dc64c0daae986ad7cd9c1c8a9275de1a6b7dc402b3c",
+     "audio_sha256_recorded": "ac03479aa297d60921a01dc64c0daae986ad7cd9c1c8a9275de1a6b7dc402b3c",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "mouth",
+      "head"
+     ],
+     "narration_text": "mouth. head.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-mouth-head.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "1df5b3fd15c16cf6b79fd5f8171892145d25bf6dff09cc153fecf106ef340623",
+     "audio_sha256_recorded": "1df5b3fd15c16cf6b79fd5f8171892145d25bf6dff09cc153fecf106ef340623",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hair",
+      "hand"
+     ],
+     "narration_text": "hair. hand.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hair-hand.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "1696a7f7f6a731a3e16b247013bde7c2b358db9afb206c56f29c735cb2447bd1",
+     "audio_sha256_recorded": "1696a7f7f6a731a3e16b247013bde7c2b358db9afb206c56f29c735cb2447bd1",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-night-day",
+   "title": "night-day (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "night-day"
+   ],
+   "courses": [
+    "night-day-day-1",
+    "night-day-day-2",
+    "night-day-day-3",
+    "night-day-day-4",
+    "night-day-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "sun",
+      "moon"
+     ],
+     "narration_text": "sun. moon.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-sun-moon.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "fb7ecf9b35deb5d60b7318486304d44630754a1aee890794513c9d155e76c643",
+     "audio_sha256_recorded": "fb7ecf9b35deb5d60b7318486304d44630754a1aee890794513c9d155e76c643",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "star",
+      "sleep"
+     ],
+     "narration_text": "star. sleep.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-star-sleep.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "c3cf8233434fd8f7b12a9aa99e8b2ca61723478d22999329596c9d6a4ff996b4",
+     "audio_sha256_recorded": "c3cf8233434fd8f7b12a9aa99e8b2ca61723478d22999329596c9d6a4ff996b4",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bed",
+      "baby"
+     ],
+     "narration_text": "bed. baby.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bed-baby.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "938ae228483fca85813a846376cbb974bc49323b009a6596df45b4803c9cb303",
+     "audio_sha256_recorded": "938ae228483fca85813a846376cbb974bc49323b009a6596df45b4803c9cb303",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-snack-party",
+   "title": "snack-party (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "snack-party"
+   ],
+   "courses": [
+    "snack-party-day-1",
+    "snack-party-day-2",
+    "snack-party-day-3",
+    "snack-party-day-4",
+    "snack-party-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cake",
+      "bread"
+     ],
+     "narration_text": "cake. bread.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-cake-bread.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "9b45ed8affe2757ddea176cd54159aa12876e5a9f0ecc254a85b22a3b67b433f",
+     "audio_sha256_recorded": "9b45ed8affe2757ddea176cd54159aa12876e5a9f0ecc254a85b22a3b67b433f",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "milk",
+      "water"
+     ],
+     "narration_text": "milk. water.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-milk-water.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "0bf743348b33378b67fb83eca1e32c11b3fb677c26327b79a913b84101767b38",
+     "audio_sha256_recorded": "0bf743348b33378b67fb83eca1e32c11b3fb677c26327b79a913b84101767b38",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "egg",
+      "happy"
+     ],
+     "narration_text": "egg. happy.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-egg-happy.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "97960accc548846624383bcaf8a813bc0c2b1b8a2b5ff6553cce8a2d5d9925eb",
+     "audio_sha256_recorded": "97960accc548846624383bcaf8a813bc0c2b1b8a2b5ff6553cce8a2d5d9925eb",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-together-review",
+   "title": "together-review (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "together-review"
+   ],
+   "courses": [
+    "together-review-day-1",
+    "together-review-day-2",
+    "together-review-day-3",
+    "together-review-day-4",
+    "together-review-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "arm",
+      "leg"
+     ],
+     "narration_text": "arm. leg.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-arm-leg.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "930bb359ab930fbae7f3ec2ff8b4f274be9dddaa4c2da196821943926dd8ed5c",
+     "audio_sha256_recorded": "930bb359ab930fbae7f3ec2ff8b4f274be9dddaa4c2da196821943926dd8ed5c",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "eye",
+      "moon"
+     ],
+     "narration_text": "eye. moon.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-eye-moon.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "9c8fcc8d85cd45e48b43773952f66061dbab9336514f6af9e417df10b1268c16",
+     "audio_sha256_recorded": "9c8fcc8d85cd45e48b43773952f66061dbab9336514f6af9e417df10b1268c16",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cake",
+      "happy"
+     ],
+     "narration_text": "cake. happy.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-cake-happy.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "74f80746d4f9a09098e66a01837b3eaa7c779260f74a4848085a13c4414b18d1",
+     "audio_sha256_recorded": "74f80746d4f9a09098e66a01837b3eaa7c779260f74a4848085a13c4414b18d1",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-color-room",
+   "title": "color-room (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "color-room"
+   ],
+   "courses": [
+    "color-room-day-1",
+    "color-room-day-2",
+    "color-room-day-3",
+    "color-room-day-4",
+    "color-room-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "red",
+      "blue"
+     ],
+     "narration_text": "red. blue.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-red-blue.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_sha256_recorded": "c811cb3edab0fee06f6196bde178de94ac40a812036898670167bace7c6b435b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "green",
+      "yellow"
+     ],
+     "narration_text": "green. yellow.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-green-yellow.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "e99a965b57acec020269340c27249e21a30cd9db762cfe93b0339b8ae7978fb8",
+     "audio_sha256_recorded": "e99a965b57acec020269340c27249e21a30cd9db762cfe93b0339b8ae7978fb8",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bed",
+      "box"
+     ],
+     "narration_text": "bed. box.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bed-box.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "7adee0248edad44ad2d1b9e1a0790b8c7a283f67d2f19518b24308f3cce34591",
+     "audio_sha256_recorded": "7adee0248edad44ad2d1b9e1a0790b8c7a283f67d2f19518b24308f3cce34591",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-count-picnic",
+   "title": "count-picnic (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "count-picnic"
+   ],
+   "courses": [
+    "count-picnic-day-1",
+    "count-picnic-day-2",
+    "count-picnic-day-3",
+    "count-picnic-day-4",
+    "count-picnic-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "one",
+      "two"
+     ],
+     "narration_text": "one. two.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-one-two.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "0c942e6f93c1f0f8d67d456a56540574692ca2be3f3e2744c0c554e903bf3f6c",
+     "audio_sha256_recorded": "0c942e6f93c1f0f8d67d456a56540574692ca2be3f3e2744c0c554e903bf3f6c",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "three",
+      "four"
+     ],
+     "narration_text": "three. four.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-three-four.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "49922f9d0555d8ca63fc9b2a9c1a87e5a26bd71e6050aeb3d6ccc795e14055a4",
+     "audio_sha256_recorded": "49922f9d0555d8ca63fc9b2a9c1a87e5a26bd71e6050aeb3d6ccc795e14055a4",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cup",
+      "bread"
+     ],
+     "narration_text": "cup. bread.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-cup-bread.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "b8177d8834cdf96b802cec900a5b8c9a4aee3b57da07e880f76baa91b66f92ae",
+     "audio_sha256_recorded": "b8177d8834cdf96b802cec900a5b8c9a4aee3b57da07e880f76baa91b66f92ae",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-family-trip",
+   "title": "family-trip (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "family-trip"
+   ],
+   "courses": [
+    "family-trip-day-1",
+    "family-trip-day-2",
+    "family-trip-day-3",
+    "family-trip-day-4",
+    "family-trip-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "family",
+      "mom"
+     ],
+     "narration_text": "family. mom.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-family-mom.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a9758f0e825220a1a89045951ff53a0b15706defd611b9629dd4a13d0e24ef1f",
+     "audio_sha256_recorded": "a9758f0e825220a1a89045951ff53a0b15706defd611b9629dd4a13d0e24ef1f",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "dad",
+      "baby"
+     ],
+     "narration_text": "dad. baby.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-dad-baby.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a6000cb5c1651134601cf6748e9d35c1d5a2c3e978ef5737a427d91fb4506b7b",
+     "audio_sha256_recorded": "a6000cb5c1651134601cf6748e9d35c1d5a2c3e978ef5737a427d91fb4506b7b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "car",
+      "tree"
+     ],
+     "narration_text": "car. tree.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-car-tree.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a8f00bb3394de413065d835b404b1caf70f9632892e3bb8b01c808cfc818cc25",
+     "audio_sha256_recorded": "a8f00bb3394de413065d835b404b1caf70f9632892e3bb8b01c808cfc818cc25",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-animal-sounds",
+   "title": "animal-sounds (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "animal-sounds"
+   ],
+   "courses": [
+    "animal-sounds-day-1",
+    "animal-sounds-day-2",
+    "animal-sounds-day-3",
+    "animal-sounds-day-4",
+    "animal-sounds-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "bear",
+      "bird"
+     ],
+     "narration_text": "bear. bird.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-bear-bird.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "34d3cf6352c96eae2ef15a5785b958ab35c81c75682c4eee7d4838c5ac2b26fc",
+     "audio_sha256_recorded": "34d3cf6352c96eae2ef15a5785b958ab35c81c75682c4eee7d4838c5ac2b26fc",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "horse",
+      "mouse"
+     ],
+     "narration_text": "horse. mouse.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-horse-mouse.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "2811289ff6777fa25a0b14a10fbc88c5f1cb1a08eb3195b18c860c7333a2f8de",
+     "audio_sha256_recorded": "2811289ff6777fa25a0b14a10fbc88c5f1cb1a08eb3195b18c860c7333a2f8de",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "fish",
+      "cow"
+     ],
+     "narration_text": "fish. cow.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-fish-cow.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "d3c50c7f5a757b5019c778b4c8d6297c317a0f2ee2bd80133b3f6b53012f3057",
+     "audio_sha256_recorded": "d3c50c7f5a757b5019c778b4c8d6297c317a0f2ee2bd80133b3f6b53012f3057",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-opposite-play",
+   "title": "opposite-play (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "opposite-play"
+   ],
+   "courses": [
+    "opposite-play-day-1",
+    "opposite-play-day-2",
+    "opposite-play-day-3",
+    "opposite-play-day-4",
+    "opposite-play-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "up",
+      "down"
+     ],
+     "narration_text": "up. down.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-up-down.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "356fadae23c1353053b0b4b81926c87344c8c5cd4eec8af42fecf769c7d5bc94",
+     "audio_sha256_recorded": "356fadae23c1353053b0b4b81926c87344c8c5cd4eec8af42fecf769c7d5bc94",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "big",
+      "small"
+     ],
+     "narration_text": "big. small.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-big-small.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "a90b10f3ceb8814bfba7a6d4d140211ecc2012f59094745281f22634b01b2af8",
+     "audio_sha256_recorded": "a90b10f3ceb8814bfba7a6d4d140211ecc2012f59094745281f22634b01b2af8",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "hot",
+      "cold"
+     ],
+     "narration_text": "hot. cold.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-hot-cold.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "81c4a652acb5025d15ee88d6e3604ddb3579f707e5a434bd93ac19db2b95dcd9",
+     "audio_sha256_recorded": "81c4a652acb5025d15ee88d6e3604ddb3579f707e5a434bd93ac19db2b95dcd9",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "island-one-island-review",
+   "title": "island-review (유닛 그림책 · 무대 + 낱말 그림 카드)",
+   "kind": "unit_reader_word_pairs_stage",
+   "source": "self_made",
+   "units": [
+    "island-review"
+   ],
+   "courses": [
+    "island-review-day-1",
+    "island-review-day-2",
+    "island-review-day-3",
+    "island-review-day-4",
+    "island-review-day-5"
+   ],
+   "course_count": 5,
+   "page_count": 3,
+   "pages": [
+    {
+     "page": 1,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "red",
+      "two"
+     ],
+     "narration_text": "red. two.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-red-two.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "dd52ea481c22158996e1f9d4cfbecd159090eeab7a9c87eeb94a1a8167e4b30b",
+     "audio_sha256_recorded": "dd52ea481c22158996e1f9d4cfbecd159090eeab7a9c87eeb94a1a8167e4b30b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "family",
+      "horse"
+     ],
+     "narration_text": "family. horse.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-family-horse.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "9f7affa16be7f9afb283faa4a454707c66c4452703a3dd859018a7856e16fdc5",
+     "audio_sha256_recorded": "9f7affa16be7f9afb283faa4a454707c66c4452703a3dd859018a7856e16fdc5",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 3,
+     "image": "/kids/media/expansion/book-stage.webp",
+     "word_art_overlay": true,
+     "words": [
+      "cold",
+      "happy"
+     ],
+     "narration_text": "cold. happy.",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/pair-cold-happy.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "d775cbdc404d71f20b146f8b62b5bf559f263dea0b05828c16faa5e802eba0a2",
+     "audio_sha256_recorded": "d775cbdc404d71f20b146f8b62b5bf559f263dea0b05828c16faa5e802eba0a2",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": false,
+    "art_kind": "공용 무대 그림 book-stage.webp(모든 26권이 같은 그림) + 낱말 그림 카드 — 이야기 장면 원화 아님",
+    "files": [
+     {
+      "path": "/kids/media/expansion/book-stage.webp",
+      "sha256_file": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6",
+      "sha256_recorded": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 0
+   },
+   "text_judgement": "쪽 글이 낱말 둘(「Sun. Moon.」 형태) — 문장이 아니다. 읽어 줄 책의 「쪽마다 한두 문장」에 해당하지 않는다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NOT_A_BOOK",
+   "fit_ko": "낱말 그림 카드 책(공용 무대 그림 + 낱말 둘) — 이야기 원화가 없어 새 그림·새 본문이 필요. 사실상 「새 본문」 원천",
+   "missing": [
+    "이야기 장면 원화(지금 26권 모두 같은 book-stage.webp)",
+    "쪽마다 영어 한두 문장 새 본문",
+    "또렷한 벌 Gemini 낭독",
+    "library_books 자리(source=manual)"
+   ]
+  },
+  {
+   "id": "pip-picnic",
+   "title": "핍의 소풍",
+   "kind": "theater_picture_story",
+   "source": "self_made",
+   "units": [
+    "(극장 · PlaySpaces theater — 유닛 소속 아님, 섬 1 낱말)"
+   ],
+   "courses": [],
+   "course_count": 0,
+   "page_count": 4,
+   "pages": [
+    {
+     "page": 1,
+     "scene_id": "sun-bag",
+     "image": "/kids/media/expansion/story-picnic.webp (2×2 아틀라스 칸 1)",
+     "description_ko": "햇살 아래 핍이 가방을 들고 소풍을 떠나요.",
+     "caption_en": "Sun. Bag.",
+     "narration_text": "따뜻한 햇살 아래 핍이 가방을 들고 소풍을 가요. Sun. Bag.",
+     "narration_lang": "ko",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-picnic-1.wav",
+     "audio_voice": "Microsoft Heami Desktop",
+     "audio_sha256_file": "c41f6302864d7c7a7dd753f44e13585a12cab910b98fb1517d23f50552e5b757",
+     "audio_sha256_recorded": "c41f6302864d7c7a7dd753f44e13585a12cab910b98fb1517d23f50552e5b757",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    },
+    {
+     "page": 2,
+     "scene_id": "rain-tree",
+     "image": "/kids/media/expansion/story-picnic.webp (2×2 아틀라스 칸 2)",
+     "description_ko": "비가 내려 핍이 나무 아래에서 잠시 쉬어요.",
+     "caption_en": "Rain. Tree.",
+     "narration_text": "비가 톡톡 내려요. 핍은 나무 아래에서 잠깐 기다려요. Rain. Tree.",
+     "narration_lang": "ko",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-picnic-2.wav",
+     "audio_voice": "Microsoft Heami Desktop",
+     "audio_sha256_file": "bbcb2ae37a2fb50e3176173aa07ef1c4cd9814aa8485e58b58e9ce458de44bbf",
+     "audio_sha256_recorded": "bbcb2ae37a2fb50e3176173aa07ef1c4cd9814aa8485e58b58e9ce458de44bbf",
+     "audio_hash_match": true,
+     "gemini_wip": {
+      "swap_url": "/kids/media/voice-g1/expansion/story-picnic-2.wav",
+      "voice": "Leda",
+      "role": "pip",
+      "text": "비가 톡톡 내려요. 핍은 나무 아래에서 잠깐 기다려요. Rain. Tree.",
+      "seconds": 7.67,
+      "sha256": "6183cc1a2b52ed3d58376abc6ffe0ba3649f079c25a36e011f2e650a8fd997de",
+      "state": "main-serving 작업 트리 미커밋(다른 세션 WIP) — main HEAD 의 voice-g1.json 은 비어 있음"
+     }
+    },
+    {
+     "page": 3,
+     "scene_id": "family-door",
+     "image": "/kids/media/expansion/story-picnic.webp (2×2 아틀라스 칸 3)",
+     "description_ko": "핍이 문 앞에서 기다리는 가족을 만나요.",
+     "caption_en": "Family. Door.",
+     "narration_text": "비가 그쳤어요. 문 앞에서 가족이 반갑게 맞아 줘요. Family. Door.",
+     "narration_lang": "ko",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-picnic-3.wav",
+     "audio_voice": "Microsoft Heami Desktop",
+     "audio_sha256_file": "01f45e625a0023898be41cb3dda2efe464ee3b7d36cd8366e7149b60f92e0aad",
+     "audio_sha256_recorded": "01f45e625a0023898be41cb3dda2efe464ee3b7d36cd8366e7149b60f92e0aad",
+     "audio_hash_match": true,
+     "gemini_wip": {
+      "swap_url": "/kids/media/voice-g1/expansion/story-picnic-3.wav",
+      "voice": "Leda",
+      "role": "pip",
+      "text": "비가 그쳤어요. 문 앞에서 가족이 반갑게 맞아 줘요. Family. Door.",
+      "seconds": 6.58,
+      "sha256": "5fef86dbe9661ffc50804512d6169b7592fe7914c4063789d0867ae59702fb2f",
+      "state": "main-serving 작업 트리 미커밋(다른 세션 WIP) — main HEAD 의 voice-g1.json 은 비어 있음"
+     }
+    },
+    {
+     "page": 4,
+     "scene_id": "happy-family",
+     "image": "/kids/media/expansion/story-picnic.webp (2×2 아틀라스 칸 4)",
+     "description_ko": "핍과 가족이 함께 모여 행복하게 소풍을 마쳐요.",
+     "caption_en": "Happy. Family.",
+     "narration_text": "함께 안아 주니 마음이 기뻐요. 내 소풍 이야기를 들려줄래요? Happy. Family.",
+     "narration_lang": "ko",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-picnic-4.wav",
+     "audio_voice": "Microsoft Heami Desktop",
+     "audio_sha256_file": "d89addbe9f4632f154dcc560b22ea3b9f078daec7c93d0b0fe07b6af33dc947b",
+     "audio_sha256_recorded": "d89addbe9f4632f154dcc560b22ea3b9f078daec7c93d0b0fe07b6af33dc947b",
+     "audio_hash_match": true,
+     "gemini_wip": null
+    }
+   ],
+   "pictures": {
+    "has_original_art": true,
+    "art_kind": "원화 아틀라스 1장(2×2 = 장면 4칸, 장면마다 다른 그림)",
+    "files": [
+     {
+      "path": "/kids/media/expansion/story-picnic.webp",
+      "sha256_file": "7183000317c8801e54cb89da057d1795b990360d8f92c3b449f94677a221d3c0",
+      "sha256_recorded": "7183000317c8801e54cb89da057d1795b990360d8f92c3b449f94677a221d3c0"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Heami Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 2
+   },
+   "text_judgement": "화면 영어 글은 낱말 둘(「Sun. Bag.」). 녹음은 한국어 서술 두 문장 + 영어 낱말 둘 — 영어 문장 없음. 이야기 흐름(출발→비→귀가→기쁨)은 있다.",
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NEW_TEXT_ON_EXISTING_ART",
+   "fit_ko": "새 영어 본문(쪽마다 1~2문장)을 쓰면 원화 4장면을 그대로 쓰는 읽어 줄 책이 된다 — 가장 가까운 후보",
+   "missing": [
+    "쪽마다 영어 한두 문장 새 본문(지금은 낱말 둘) — 섬 1 낱말 안에서, 두 AI 검수",
+    "또렷한 벌(clear) Gemini 낭독 모든 문장 — narration_v2 새 클립(옛 SAPI·한국어 섞인 녹음은 쓰지 않음)",
+    "이야기 벌(story)은 열린 뒤 채움(선택)",
+    "아틀라스 한 장 → 쪽 그림 4장 분리(꾸러미는 삽화 번호를 씀) 또는 칸 좌표 계약",
+    "library_books 자리(book_id NOT NULL FK) — source='manual' 행 추가는 DB 쓰기 승인 대상",
+    "꾸러미 필수 요소: opening·words(3~6)·questions(2~3)·try·home_mission_ko·talk_card·level=1",
+    "narrationGate: 연출표 확정·섬 1~2 강한 연출 없음"
+   ]
+  },
+  {
+   "id": "pip-snack",
+   "title": "핍의 간식 나눔 (v1)",
+   "kind": "theater_picture_story",
+   "source": "self_made",
+   "units": [
+    "(극장 · PlaySpaces theater — 유닛 소속 아님, 섬 1 낱말)"
+   ],
+   "courses": [],
+   "course_count": 0,
+   "page_count": 4,
+   "pages": [
+    {
+     "page": 1,
+     "scene_id": "bread-cup",
+     "image": "/kids/media/expansion/story-snack-v1.webp (2×2 아틀라스 칸 1)",
+     "description_ko": "핍이 탁자에 빵과 손잡이 컵을 준비해요.",
+     "caption_en": "Bread. Cup.",
+     "narration_text": "Bread. Cup.",
+     "narration_lang": "en",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-snack-v1-1.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "03fcf43078572303cbbb0079ff59df025f660badcd2ca0df28fde312ece88cbb",
+     "audio_sha256_recorded": "03fcf43078572303cbbb0079ff59df025f660badcd2ca0df28fde312ece88cbb",
+     "audio_hash_match": true,
+     "gemini_wip": {
+      "swap_url": "/kids/media/voice-g1/expansion/story-snack-v1-1.wav",
+      "voice": "Sulafat",
+      "role": "model",
+      "text": "Bread. Cup.",
+      "seconds": 2.13,
+      "sha256": "221e45c01d52ca89692d2c4ab2b702b350b39c8ca4a288373f6f4e155a49a8d4",
+      "state": "main-serving 작업 트리 미커밋(다른 세션 WIP) — main HEAD 의 voice-g1.json 은 비어 있음"
+     }
+    },
+    {
+     "page": 2,
+     "scene_id": "milk-cup",
+     "image": "/kids/media/expansion/story-snack-v1.webp (2×2 아틀라스 칸 2)",
+     "description_ko": "어른과 함께 흰 우유를 컵에 천천히 따라요.",
+     "caption_en": "Milk. Cup.",
+     "narration_text": "Milk. Cup.",
+     "narration_lang": "en",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-snack-v1-2.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "1f95a10c39f80f268223fd3443cffcb4020b6d28d392de767046cc9181e344a9",
+     "audio_sha256_recorded": "1f95a10c39f80f268223fd3443cffcb4020b6d28d392de767046cc9181e344a9",
+     "audio_hash_match": true,
+     "gemini_wip": {
+      "swap_url": "/kids/media/voice-g1/expansion/story-snack-v1-2.wav",
+      "voice": "Sulafat",
+      "role": "model",
+      "text": "Milk. Cup.",
+      "seconds": 2.32,
+      "sha256": "ef165d9f10b41b2d1cddeaa6319ef15a47ba8aa2ed68ad2b3c749f73f05513b8",
+      "state": "main-serving 작업 트리 미커밋(다른 세션 WIP) — main HEAD 의 voice-g1.json 은 비어 있음"
+     }
+    },
+    {
+     "page": 3,
+     "scene_id": "bread-family",
+     "image": "/kids/media/expansion/story-snack-v1.webp (2×2 아틀라스 칸 3)",
+     "description_ko": "핍과 가족이 빵 조각을 함께 나누며 웃어요.",
+     "caption_en": "Bread. Family.",
+     "narration_text": "Bread. Family.",
+     "narration_lang": "en",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-snack-v1-3.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "ea3fdc032e3dccf716cfc5933a203df4f93a68a3c49dcba1cf1bb1bbb8105c6c",
+     "audio_sha256_recorded": "ea3fdc032e3dccf716cfc5933a203df4f93a68a3c49dcba1cf1bb1bbb8105c6c",
+     "audio_hash_match": true,
+     "gemini_wip": {
+      "swap_url": "/kids/media/voice-g1/expansion/story-snack-v1-3.wav",
+      "voice": "Sulafat",
+      "role": "model",
+      "text": "Bread. Family.",
+      "seconds": 2.38,
+      "sha256": "90f7974ed1a2a32104be7192135a8621cc7ba9d7ff9c15632523b9260b94ca7c",
+      "state": "main-serving 작업 트리 미커밋(다른 세션 WIP) — main HEAD 의 voice-g1.json 은 비어 있음"
+     }
+    },
+    {
+     "page": 4,
+     "scene_id": "happy-family",
+     "image": "/kids/media/expansion/story-snack-v1.webp (2×2 아틀라스 칸 4)",
+     "description_ko": "핍과 가족이 컵을 들고 편안하게 웃으며 간식 시간을 마쳐요.",
+     "caption_en": "Happy. Family.",
+     "narration_text": "Happy. Family.",
+     "narration_lang": "en",
+     "sentences_formal": 2,
+     "sentences_real": 0,
+     "audio": "/kids/media/expansion/story-snack-v1-4.wav",
+     "audio_voice": "Microsoft Zira Desktop",
+     "audio_sha256_file": "5a4820b8064a12b8ad334efb260951dd6eb5ec53d60c879937ea58f6a2f3cb27",
+     "audio_sha256_recorded": "5a4820b8064a12b8ad334efb260951dd6eb5ec53d60c879937ea58f6a2f3cb27",
+     "audio_hash_match": true,
+     "gemini_wip": {
+      "swap_url": "/kids/media/voice-g1/expansion/story-snack-v1-4.wav",
+      "voice": "Sulafat",
+      "role": "model",
+      "text": "Happy. Family.",
+      "seconds": 2.35,
+      "sha256": "f911b206b31d2e5629c23314140ade10b776b9ce6cd6c933d6622005e95d9c16",
+      "state": "main-serving 작업 트리 미커밋(다른 세션 WIP) — main HEAD 의 voice-g1.json 은 비어 있음"
+     }
+    }
+   ],
+   "pictures": {
+    "has_original_art": true,
+    "art_kind": "원화 아틀라스 1장(2×2 = 장면 4칸, 장면마다 다른 그림)",
+    "files": [
+     {
+      "path": "/kids/media/expansion/story-snack-v1.webp",
+      "sha256_file": "4cf79e89b00f28f307c8761a951c0ebddc201ad89d0c785e736a70b955e0847c",
+      "sha256_recorded": "4cf79e89b00f28f307c8761a951c0ebddc201ad89d0c785e736a70b955e0847c"
+     }
+    ]
+   },
+   "audio_summary": {
+    "kind": "SAPI 설치 음성(옛 녹음)",
+    "voices": [
+     "Microsoft Zira Desktop"
+    ],
+    "gemini_clear_set": false,
+    "gemini_story_set": false,
+    "gemini_wip_pages": 4
+   },
+   "text_judgement": "화면·녹음 모두 영어 낱말 둘(「Bread. Cup.」). 이야기 흐름(준비→따르기→나누기→마침)은 한국어 설명에만 있다.",
+   "revisions": [
+    {
+     "revision": 2,
+     "path": "apps/web/content/play-story-assets/pip-snack/r2/5639f1b3c5ad7c01d767148ba3fbcca98229cd14ba109a5c12f4dbf3b8c0d171/",
+     "state": "awaiting_review(발행 안 됨 · publications 없음)",
+     "image": "atlas.png sha256 b6ebdf62c27182906fc838fc282f14bc35ab19d967458c14497198ac47392c85",
+     "audio": "scene-1~4.wav Microsoft Zira — 해시가 v1 녹음과 같음(03fcf430…, 1f95a10c…, ea3fdc03…, 5a4820b8…)",
+     "text": "같은 낱말 둘 캡션"
+    }
+   ],
+   "pages_with_1_2_sentences": 0,
+   "read_aloud_as_is": false,
+   "verdict": "NEW_TEXT_ON_EXISTING_ART",
+   "fit_ko": "새 영어 본문(쪽마다 1~2문장)을 쓰면 원화 4장면을 그대로 쓰는 읽어 줄 책이 된다 — 가장 가까운 후보",
+   "missing": [
+    "쪽마다 영어 한두 문장 새 본문(지금은 낱말 둘) — 섬 1 낱말 안에서, 두 AI 검수",
+    "또렷한 벌(clear) Gemini 낭독 모든 문장 — narration_v2 새 클립(옛 SAPI·한국어 섞인 녹음은 쓰지 않음)",
+    "이야기 벌(story)은 열린 뒤 채움(선택)",
+    "아틀라스 한 장 → 쪽 그림 4장 분리(꾸러미는 삽화 번호를 씀) 또는 칸 좌표 계약",
+    "library_books 자리(book_id NOT NULL FK) — source='manual' 행 추가는 DB 쓰기 승인 대상",
+    "꾸러미 필수 요소: opening·words(3~6)·questions(2~3)·try·home_mission_ko·talk_card·level=1",
+    "narrationGate: 연출표 확정·섬 1~2 강한 연출 없음",
+    "r2(awaiting_review) 와 v1 중 어느 판을 바탕으로 할지 결정 — 극장 v1 을 바꾸지 않고 새 책으로 복사"
+   ]
+  }
+ ]
+}

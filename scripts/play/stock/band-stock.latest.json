@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-21T04:09:06.369Z",
+  "measured_at": "2026-12-21T12:40:12.763Z",
   "books": 597,
   "rows": [
     {
@@ -8,7 +8,12 @@
       "min": 30,
       "prod": 0,
       "dev": 0,
-      "draft": 16,
+      "draft": 3,
+      "walk": {
+        "prod": 0,
+        "dev": 0,
+        "total": 13
+      },
       "gapProd": 30,
       "gapDev": 30,
       "byLevel": [
@@ -16,14 +21,14 @@
           "level": 1,
           "prod": 0,
           "dev": 0,
-          "draft": 16
+          "draft": 3
         }
       ],
       "blocked": {
         "kids_rights": 0,
-        "narration": 16,
-        "usage": 13,
-        "gate": 13
+        "narration": 3,
+        "usage": 0,
+        "gate": 0
       }
     },
     {
@@ -31,10 +36,15 @@
       "label": "나 · 글 깨치기 (섬 2~3)",
       "min": 40,
       "prod": 0,
-      "dev": 15,
-      "draft": 342,
+      "dev": 16,
+      "draft": 341,
+      "walk": {
+        "prod": 0,
+        "dev": 0,
+        "total": 0
+      },
       "gapProd": 40,
-      "gapDev": 25,
+      "gapDev": 24,
       "byLevel": [
         {
           "level": 2,
@@ -45,14 +55,14 @@
         {
           "level": 3,
           "prod": 0,
-          "dev": 3,
-          "draft": 165
+          "dev": 4,
+          "draft": 164
         }
       ],
       "blocked": {
         "kids_rights": 0,
         "narration": 334,
-        "usage": 289,
+        "usage": 288,
         "gate": 326
       }
     },
@@ -63,6 +73,11 @@
       "prod": 0,
       "dev": 0,
       "draft": 223,
+      "walk": {
+        "prod": 0,
+        "dev": 0,
+        "total": 0
+      },
       "gapProd": 80,
       "gapDev": 80,
       "byLevel": [
@@ -93,6 +108,11 @@
       "prod": 0,
       "dev": 0,
       "draft": 0,
+      "walk": {
+        "prod": 0,
+        "dev": 0,
+        "total": 0
+      },
       "gapProd": 60,
       "gapDev": 60,
       "byLevel": [],
@@ -108,10 +128,15 @@
       "label": "라 · 열린 바다",
       "min": 150,
       "prod": 0,
-      "dev": 15,
-      "draft": 450,
+      "dev": 16,
+      "draft": 449,
+      "walk": {
+        "prod": 0,
+        "dev": 0,
+        "total": 0
+      },
       "gapProd": 150,
-      "gapDev": 135,
+      "gapDev": 134,
       "byLevel": [
         {
           "level": 1,
@@ -122,8 +147,8 @@
         {
           "level": 2,
           "prod": 0,
-          "dev": 3,
-          "draft": 135
+          "dev": 4,
+          "draft": 134
         },
         {
           "level": 3,
@@ -141,7 +166,7 @@
       "blocked": {
         "kids_rights": 0,
         "narration": 444,
-        "usage": 394,
+        "usage": 393,
         "gate": 433
       }
     }
@@ -178,162 +203,6 @@
       ],
       "narrationLeft": 21,
       "wordCount": 138
-    },
-    {
-      "bookId": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
-      "title": "ABCD - A Nature Alphabet Book",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "d459db26-cf97-489d-9403-d9d99bf97ae6",
-      "title": "Day with my doll",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "0a567106-bcbe-483a-b62e-4a923ff87783",
-      "title": "Dog's Day",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
-      "title": "I Am a Girl",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "76d2bd7b-c064-4601-990c-827b716647a5",
-      "title": "I Can Dress Myself!",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
-      "title": "I know colours",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "49b7e962-a0f7-466b-acd3-e7b909994969",
-      "title": "I Like",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
-      "title": "Josias goes shopping",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "7c659843-cb1b-4045-89f5-9d4525e93c90",
-      "title": "Lost Toy",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "db59b22b-343f-4256-a7bc-98678bc638d2",
-      "title": "My Little Garden",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
-      "title": "My parents",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "2d649d1b-e06a-454b-b888-f00cf70b0562",
-      "title": "My Street",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
-    },
-    {
-      "bookId": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
-      "title": "The Little Red String",
-      "level": 1,
-      "unmet": [
-        "narration",
-        "usage",
-        "gate"
-      ],
-      "narrationLeft": null,
-      "wordCount": 0
     }
   ],
   "bookBands": [
@@ -725,7 +594,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -1204,7 +1072,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -2118,7 +1985,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -2520,7 +2386,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -2712,9 +2577,7 @@
         "na",
         "ra_sea"
       ],
-      "unmet": [
-        "usage"
-      ],
+      "unmet": [],
       "narration": {
         "sentences": 11,
         "clearDone": 11,
@@ -3140,7 +3003,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -4346,7 +4208,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -4801,7 +4662,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -4867,7 +4727,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -4994,7 +4853,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -7449,7 +7307,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -8165,7 +8022,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -8408,7 +8264,6 @@
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": null,
@@ -9986,7 +9841,7 @@
     },
     {
       "band": "na",
-      "devClearAll": 15
+      "devClearAll": 16
     },
     {
       "band": "da",
@@ -9998,7 +9853,7 @@
     },
     {
       "band": "ra_sea",
-      "devClearAll": 15
+      "devClearAll": 16
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema": "vocaflow/play-unit-precheck@1",
-  "revision": 2,
+  "revision": 3,
   "release": "dev",
   "course_bundle": {
     "id": "colors-race-01-release",
@@ -71,59 +71,59 @@
       "unit_id": "i2-l06-u2",
       "items": [
         {
-          "kind": "read_pick",
-          "word": "fan",
-          "options": [
-            "fun",
-            "man",
-            "fan"
-          ],
-          "answer": 2,
-          "ipa": "/fˈæn/"
-        },
-        {
           "kind": "listen_pick",
           "word": "had",
           "options": [
             "had",
-            "hard",
-            "head"
+            "head",
+            "hard"
           ],
           "answer": 0,
           "ipa": "/hˈæd/"
         },
         {
           "kind": "listen_pick",
-          "word": "back",
-          "options": [
-            "bark",
-            "back",
-            "bank"
-          ],
-          "answer": 1,
-          "ipa": "/bˈæk/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "last",
           "options": [
             "lost",
-            "last",
-            "fast"
+            "fast",
+            "last"
           ],
-          "answer": 1,
+          "answer": 2,
           "ipa": "/lˈæst/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "man",
+          "options": [
+            "man",
+            "men",
+            "mean"
+          ],
+          "answer": 0,
+          "ipa": "/mˈæn/"
         },
         {
           "kind": "listen_pick",
           "word": "plan",
           "options": [
-            "plan",
             "plane",
+            "plan",
             "pan"
           ],
-          "answer": 0,
+          "answer": 1,
           "ipa": "/plˈæn/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "track",
+          "options": [
+            "track",
+            "trick",
+            "truck"
+          ],
+          "answer": 0,
+          "ipa": "/tɹˈæk/"
         }
       ]
     },
@@ -323,32 +323,32 @@
         },
         {
           "kind": "listen_pick",
-          "word": "man",
+          "word": "flat",
           "options": [
-            "men",
-            "man",
-            "mean"
+            "float",
+            "flash",
+            "flat"
           ],
-          "answer": 1,
-          "ipa": "/mˈæn/"
+          "answer": 2,
+          "ipa": "/flˈæt/"
         },
         {
           "kind": "listen_pick",
-          "word": "track",
+          "word": "trap",
           "options": [
-            "crack",
-            "track",
-            "trick"
+            "wrap",
+            "trap",
+            "trip"
           ],
           "answer": 1,
-          "ipa": "/tɹˈæk/"
+          "ipa": "/tɹˈæp/"
         },
         {
           "kind": "listen_pick",
           "word": "pen",
           "options": [
             "hen",
-            "ten",
+            "men",
             "pen"
           ],
           "answer": 2,
@@ -356,14 +356,14 @@
         },
         {
           "kind": "listen_pick",
-          "word": "thing",
+          "word": "fix",
           "options": [
-            "thin",
-            "think",
-            "thing"
+            "fox",
+            "fix",
+            "mix"
           ],
-          "answer": 2,
-          "ipa": "/θˈɪŋ/"
+          "answer": 1,
+          "ipa": "/fˈɪks/"
         }
       ]
     },
@@ -792,17 +792,6 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "shop",
-          "options": [
-            "shop",
-            "sharp",
-            "hop"
-          ],
-          "answer": 0,
-          "ipa": "/ʃˈɑp/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "block",
           "options": [
             "block",
@@ -814,36 +803,47 @@
         },
         {
           "kind": "listen_pick",
-          "word": "spot",
-          "options": [
-            "sport",
-            "spot",
-            "pot"
-          ],
-          "answer": 1,
-          "ipa": "/spˈɑt/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "lock",
-          "options": [
-            "lick",
-            "look",
-            "lock"
-          ],
-          "answer": 2,
-          "ipa": "/lˈɑk/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "nod",
           "options": [
+            "nod",
             "need",
-            "not",
-            "nod"
+            "not"
           ],
-          "answer": 2,
+          "answer": 0,
           "ipa": "/nˈɑd/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "sock",
+          "options": [
+            "sock",
+            "sick",
+            "soak"
+          ],
+          "answer": 0,
+          "ipa": "/sˈɑk/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "fox",
+          "options": [
+            "fox",
+            "fix",
+            "box"
+          ],
+          "answer": 0,
+          "ipa": "/fˈɑks/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "stop",
+          "options": [
+            "step",
+            "stop",
+            "stomp"
+          ],
+          "answer": 1,
+          "ipa": "/stˈɑp/"
         }
       ]
     },
@@ -1125,25 +1125,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "zero",
-          "options": [
-            "zero",
-            "blow",
-            "dear"
-          ],
-          "answer": 0,
-          "ipa": "/zˈɪɹoʊ/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "joy",
           "options": [
             "boy",
-            "joy",
-            "toy"
+            "toy",
+            "joy"
+          ],
+          "answer": 2,
+          "ipa": "/dʒˈɔɪ/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "jaw",
+          "options": [
+            "law",
+            "jaw",
+            "saw"
           ],
           "answer": 1,
-          "ipa": "/dʒˈɔɪ/"
+          "ipa": "/dʒˈɔ/"
         }
       ]
     },
@@ -1152,14 +1152,14 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "win",
+          "word": "went",
           "options": [
-            "win",
-            "thin",
-            "shin"
+            "tent",
+            "want",
+            "went"
           ],
-          "answer": 0,
-          "ipa": "/wˈɪn/"
+          "answer": 2,
+          "ipa": "/wˈɛnt/"
         },
         {
           "kind": "read_pick",
@@ -1174,25 +1174,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "wing",
+          "word": "win",
           "options": [
-            "king",
-            "wing",
-            "ring"
+            "thin",
+            "win",
+            "shin"
           ],
           "answer": 1,
-          "ipa": "/wˈɪŋ/"
+          "ipa": "/wˈɪn/"
         },
         {
           "kind": "listen_pick",
-          "word": "voice",
+          "word": "wing",
           "options": [
-            "chase",
-            "force",
-            "voice"
+            "king",
+            "ring",
+            "wing"
           ],
           "answer": 2,
-          "ipa": "/vˈɔɪs/"
+          "ipa": "/wˈɪŋ/"
         },
         {
           "kind": "listen_pick",
@@ -1256,14 +1256,14 @@
         },
         {
           "kind": "listen_pick",
-          "word": "you",
+          "word": "yummy",
           "options": [
-            "you",
-            "air",
-            "eye"
+            "tummy",
+            "funny",
+            "yummy"
           ],
-          "answer": 0,
-          "ipa": "/jˈu/"
+          "answer": 2,
+          "ipa": "/jˈʌmi/"
         }
       ]
     },
@@ -1272,14 +1272,14 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "jaw",
+          "word": "jar",
           "options": [
-            "jaw",
-            "law",
-            "saw"
+            "jar",
+            "car",
+            "jaw"
           ],
           "answer": 0,
-          "ipa": "/dʒˈɔ/"
+          "ipa": "/dʒˈɑɹ/"
         },
         {
           "kind": "listen_pick",
@@ -1305,25 +1305,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "click",
+          "word": "joy",
           "options": [
-            "click",
-            "lick",
-            "kick"
+            "boy",
+            "join",
+            "joy"
           ],
-          "answer": 0,
-          "ipa": "/klˈɪk/"
+          "answer": 2,
+          "ipa": "/dʒˈɔɪ/"
         },
         {
           "kind": "listen_pick",
-          "word": "spend",
+          "word": "way",
           "options": [
-            "send",
-            "spend",
-            "spent"
+            "day",
+            "way",
+            "lay"
           ],
           "answer": 1,
-          "ipa": "/spˈɛnd/"
+          "ipa": "/wˈeɪ/"
         }
       ]
     },
@@ -1512,28 +1512,6 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "rush",
-          "options": [
-            "brush",
-            "run",
-            "rush"
-          ],
-          "answer": 2,
-          "ipa": "/ɹˈʌʃ/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "such",
-          "options": [
-            "such",
-            "touch",
-            "much"
-          ],
-          "answer": 0,
-          "ipa": "/sˈʌtʃ/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "but",
           "options": [
             "but",
@@ -1547,20 +1525,42 @@
           "kind": "listen_pick",
           "word": "mud",
           "options": [
-            "mud",
             "mad",
-            "muddy"
+            "muddy",
+            "mud"
+          ],
+          "answer": 2,
+          "ipa": "/mˈʌd/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "luck",
+          "options": [
+            "luck",
+            "lick",
+            "lack"
           ],
           "answer": 0,
-          "ipa": "/mˈʌd/"
+          "ipa": "/lˈʌk/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "much",
+          "options": [
+            "match",
+            "touch",
+            "much"
+          ],
+          "answer": 2,
+          "ipa": "/mˈʌtʃ/"
         },
         {
           "kind": "listen_pick",
           "word": "bun",
           "options": [
-            "born",
+            "bone",
             "bun",
-            "bunch"
+            "son"
           ],
           "answer": 1,
           "ipa": "/bˈʌn/"
@@ -1605,25 +1605,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "web",
+          "word": "get",
           "options": [
-            "wet",
-            "web",
-            "well"
+            "get",
+            "goat",
+            "set"
           ],
-          "answer": 1,
-          "ipa": "/wˈɛb/"
+          "answer": 0,
+          "ipa": "/ɡˈɛt/"
         },
         {
           "kind": "listen_pick",
-          "word": "less",
+          "word": "well",
           "options": [
-            "guess",
-            "less",
-            "leg"
+            "wall",
+            "shell",
+            "well"
           ],
-          "answer": 1,
-          "ipa": "/lˈɛs/"
+          "answer": 2,
+          "ipa": "/wˈɛl/"
         }
       ]
     },
@@ -1632,25 +1632,25 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "has",
+          "word": "had",
           "options": [
-            "had",
-            "has",
-            "hat"
+            "head",
+            "hand",
+            "had"
           ],
-          "answer": 1,
-          "ipa": "/hˈæz/"
+          "answer": 2,
+          "ipa": "/hˈæd/"
         },
         {
           "kind": "listen_pick",
-          "word": "kick",
+          "word": "did",
           "options": [
-            "click",
-            "kick",
-            "thick"
+            "dad",
+            "kid",
+            "did"
           ],
-          "answer": 1,
-          "ipa": "/kˈɪk/"
+          "answer": 2,
+          "ipa": "/dˈɪd/"
         },
         {
           "kind": "listen_pick",
@@ -1658,7 +1658,7 @@
           "options": [
             "lock",
             "lick",
-            "luck"
+            "look"
           ],
           "answer": 0,
           "ipa": "/lˈɑk/"
@@ -1823,24 +1823,13 @@
         },
         {
           "kind": "listen_pick",
-          "word": "breath",
-          "options": [
-            "bread",
-            "breathe",
-            "breath"
-          ],
-          "answer": 2,
-          "ipa": "/bɹˈɛθ/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "thin",
           "options": [
+            "thin",
             "shin",
-            "win",
-            "thin"
+            "win"
           ],
-          "answer": 2,
+          "answer": 0,
           "ipa": "/θˈɪn/"
         },
         {
@@ -1864,6 +1853,17 @@
           ],
           "answer": 1,
           "ipa": "/θˈʌmp/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "third",
+          "options": [
+            "bird",
+            "third",
+            "thirty"
+          ],
+          "answer": 1,
+          "ipa": "/θˈɝd/"
         }
       ]
     },
@@ -1992,14 +1992,14 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "shirt",
+          "word": "rush",
           "options": [
-            "dirt",
-            "shirt",
-            "short"
+            "rush",
+            "run",
+            "brush"
           ],
-          "answer": 1,
-          "ipa": "/ʃˈɝt/"
+          "answer": 0,
+          "ipa": "/ɹˈʌʃ/"
         },
         {
           "kind": "listen_pick",
@@ -2014,25 +2014,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "third",
+          "word": "thin",
           "options": [
-            "third",
-            "bird",
-            "thirty"
+            "shin",
+            "thick",
+            "thin"
           ],
-          "answer": 0,
-          "ipa": "/θˈɝd/"
+          "answer": 2,
+          "ipa": "/θˈɪn/"
         },
         {
           "kind": "listen_pick",
-          "word": "match",
+          "word": "back",
           "options": [
-            "catch",
-            "match",
-            "march"
+            "back",
+            "bad",
+            "bark"
           ],
-          "answer": 1,
-          "ipa": "/mˈætʃ/"
+          "answer": 0,
+          "ipa": "/bˈæk/"
         },
         {
           "kind": "listen_pick",
@@ -2074,17 +2074,6 @@
         },
         {
           "kind": "listen_pick",
-          "word": "string",
-          "options": [
-            "spring",
-            "strong",
-            "string"
-          ],
-          "answer": 2,
-          "ipa": "/stɹˈɪŋ/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "link",
           "options": [
             "lick",
@@ -2098,12 +2087,23 @@
           "kind": "listen_pick",
           "word": "swing",
           "options": [
-            "swing",
             "swim",
-            "wing"
+            "wing",
+            "swing"
           ],
-          "answer": 0,
+          "answer": 2,
           "ipa": "/swˈɪŋ/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "tongue",
+          "options": [
+            "touch",
+            "tough",
+            "tongue"
+          ],
+          "answer": 2,
+          "ipa": "/tˈʌŋ/"
         }
       ]
     },
@@ -2172,58 +2172,58 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "trap",
-          "options": [
-            "tap",
-            "wrap",
-            "trap"
-          ],
-          "answer": 2,
-          "ipa": "/tɹˈæp/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "trail",
           "options": [
+            "trail",
             "tail",
-            "train",
-            "trail"
+            "train"
           ],
-          "answer": 2,
+          "answer": 0,
           "ipa": "/tɹˈeɪl/"
         },
         {
           "kind": "listen_pick",
-          "word": "fry",
+          "word": "trap",
           "options": [
-            "fly",
-            "cry",
-            "fry"
-          ],
-          "answer": 2,
-          "ipa": "/fɹˈaɪ/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "free",
-          "options": [
-            "three",
-            "tree",
-            "free"
-          ],
-          "answer": 2,
-          "ipa": "/fɹˈi/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "greet",
-          "options": [
-            "greet",
-            "great",
-            "green"
+            "trap",
+            "wrap",
+            "tap"
           ],
           "answer": 0,
-          "ipa": "/ɡɹˈit/"
+          "ipa": "/tɹˈæp/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "trick",
+          "options": [
+            "trick",
+            "tick",
+            "brick"
+          ],
+          "answer": 0,
+          "ipa": "/tɹˈɪk/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "great",
+          "options": [
+            "gate",
+            "great",
+            "grade"
+          ],
+          "answer": 1,
+          "ipa": "/ɡɹˈeɪt/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "break",
+          "options": [
+            "bake",
+            "break",
+            "brave"
+          ],
+          "answer": 1,
+          "ipa": "/bɹˈeɪk/"
         }
       ]
     },
@@ -2232,46 +2232,24 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "scare",
+          "word": "spend",
           "options": [
-            "care",
-            "square",
-            "scare"
+            "send",
+            "spent",
+            "spend"
           ],
           "answer": 2,
-          "ipa": "/skˈɛɹ/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "scream",
-          "options": [
-            "cream",
-            "stream",
-            "scream"
-          ],
-          "answer": 2,
-          "ipa": "/skɹˈim/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "spine",
-          "options": [
-            "spice",
-            "spin",
-            "spine"
-          ],
-          "answer": 2,
-          "ipa": "/spˈaɪn/"
+          "ipa": "/spˈɛnd/"
         },
         {
           "kind": "listen_pick",
           "word": "sport",
           "options": [
+            "sort",
             "sport",
-            "support",
-            "sort"
+            "support"
           ],
-          "answer": 0,
+          "answer": 1,
           "ipa": "/spˈɔɹt/"
         },
         {
@@ -2279,11 +2257,33 @@
           "word": "skip",
           "options": [
             "skip",
-            "slip",
-            "sip"
+            "sip",
+            "slip"
           ],
           "answer": 0,
           "ipa": "/skˈɪp/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "smell",
+          "options": [
+            "smell",
+            "sell",
+            "small"
+          ],
+          "answer": 0,
+          "ipa": "/smˈɛl/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "stick",
+          "options": [
+            "sick",
+            "tick",
+            "stick"
+          ],
+          "answer": 2,
+          "ipa": "/stˈɪk/"
         }
       ]
     },
@@ -2303,24 +2303,13 @@
         },
         {
           "kind": "listen_pick",
-          "word": "sound",
-          "options": [
-            "pound",
-            "round",
-            "sound"
-          ],
-          "answer": 2,
-          "ipa": "/sˈaʊnd/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "plant",
           "options": [
+            "plant",
             "plan",
-            "planet",
-            "plant"
+            "planet"
           ],
-          "answer": 2,
+          "answer": 0,
           "ipa": "/plˈænt/"
         },
         {
@@ -2336,14 +2325,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "post",
+          "word": "feast",
           "options": [
-            "most",
-            "past",
-            "post"
+            "feet",
+            "feast",
+            "least"
+          ],
+          "answer": 1,
+          "ipa": "/fˈist/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "went",
+          "options": [
+            "wet",
+            "tent",
+            "went"
           ],
           "answer": 2,
-          "ipa": "/pˈoʊst/"
+          "ipa": "/wˈɛnt/"
         }
       ]
     },
@@ -2365,8 +2365,8 @@
           "kind": "listen_pick",
           "word": "flow",
           "options": [
-            "follow",
             "low",
+            "follow",
             "flow"
           ],
           "answer": 2,
@@ -2374,36 +2374,36 @@
         },
         {
           "kind": "listen_pick",
-          "word": "true",
+          "word": "trap",
           "options": [
-            "tree",
-            "true",
-            "truth"
+            "trap",
+            "wrap",
+            "track"
           ],
-          "answer": 1,
-          "ipa": "/tɹˈu/"
+          "answer": 0,
+          "ipa": "/tɹˈæp/"
         },
         {
           "kind": "listen_pick",
-          "word": "spice",
+          "word": "spot",
           "options": [
-            "spine",
-            "spice",
-            "space"
+            "pot",
+            "spot",
+            "sport"
           ],
           "answer": 1,
-          "ipa": "/spˈaɪs/"
+          "ipa": "/spˈɑt/"
         },
         {
           "kind": "listen_pick",
-          "word": "round",
+          "word": "went",
           "options": [
-            "pound",
-            "round",
-            "sound"
+            "went",
+            "wet",
+            "want"
           ],
-          "answer": 1,
-          "ipa": "/ɹˈaʊnd/"
+          "answer": 0,
+          "ipa": "/wˈɛnt/"
         }
       ]
     },
@@ -2436,8 +2436,8 @@
           "kind": "listen_pick",
           "word": "sale",
           "options": [
-            "say",
-            "safe",
+            "sell",
+            "mail",
             "sale"
           ],
           "answer": 2,
@@ -2445,25 +2445,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "wave",
+          "word": "chase",
           "options": [
-            "way",
-            "wave",
-            "cave"
+            "choice",
+            "case",
+            "chase"
           ],
-          "answer": 1,
-          "ipa": "/wˈeɪv/"
+          "answer": 2,
+          "ipa": "/tʃˈeɪs/"
         },
         {
           "kind": "listen_pick",
-          "word": "plate",
+          "word": "shade",
           "options": [
-            "plate",
-            "place",
-            "late"
+            "shade",
+            "should",
+            "shake"
           ],
           "answer": 0,
-          "ipa": "/plˈeɪt/"
+          "ipa": "/ʃˈeɪd/"
         }
       ]
     },
@@ -2505,25 +2505,25 @@
         },
         {
           "kind": "listen_pick",
-          "word": "ripe",
+          "word": "spine",
           "options": [
-            "rope",
-            "ripe",
-            "rice"
+            "spin",
+            "spine",
+            "spice"
           ],
           "answer": 1,
-          "ipa": "/ɹˈaɪp/"
+          "ipa": "/spˈaɪn/"
         },
         {
           "kind": "listen_pick",
-          "word": "line",
+          "word": "ripe",
           "options": [
-            "line",
-            "lie",
-            "fine"
+            "rope",
+            "rice",
+            "ripe"
           ],
-          "answer": 0,
-          "ipa": "/lˈaɪn/"
+          "answer": 2,
+          "ipa": "/ɹˈaɪp/"
         }
       ]
     },
@@ -2543,36 +2543,36 @@
         },
         {
           "kind": "listen_pick",
+          "word": "broke",
+          "options": [
+            "break",
+            "brick",
+            "broke"
+          ],
+          "answer": 2,
+          "ipa": "/bɹˈoʊk/"
+        },
+        {
+          "kind": "listen_pick",
           "word": "hole",
           "options": [
-            "hole",
-            "hold",
-            "home"
+            "hall",
+            "bowl",
+            "hole"
           ],
-          "answer": 0,
+          "answer": 2,
           "ipa": "/hˈoʊl/"
         },
         {
           "kind": "listen_pick",
           "word": "cone",
           "options": [
-            "bone",
-            "phone",
-            "cone"
+            "cone",
+            "coin",
+            "coat"
           ],
-          "answer": 2,
+          "answer": 0,
           "ipa": "/kˈoʊn/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "broke",
-          "options": [
-            "break",
-            "broke",
-            "brick"
-          ],
-          "answer": 1,
-          "ipa": "/bɹˈoʊk/"
         },
         {
           "kind": "listen_pick",
@@ -2592,10 +2592,32 @@
       "items": [
         {
           "kind": "listen_pick",
+          "word": "rule",
+          "options": [
+            "rule",
+            "roll",
+            "cool"
+          ],
+          "answer": 0,
+          "ipa": "/ɹˈul/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "tune",
+          "options": [
+            "town",
+            "tune",
+            "moon"
+          ],
+          "answer": 1,
+          "ipa": "/tˈun/"
+        },
+        {
+          "kind": "listen_pick",
           "word": "cute",
           "options": [
             "cut",
-            "kite",
+            "coat",
             "cute"
           ],
           "answer": 2,
@@ -2605,34 +2627,12 @@
           "kind": "listen_pick",
           "word": "huge",
           "options": [
-            "huge",
             "hug",
-            "hide"
-          ],
-          "answer": 0,
-          "ipa": "/hjˈudʒ/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "rule",
-          "options": [
-            "cool",
-            "rule",
-            "pool"
+            "huge",
+            "cage"
           ],
           "answer": 1,
-          "ipa": "/ɹˈul/"
-        },
-        {
-          "kind": "listen_pick",
-          "word": "tune",
-          "options": [
-            "moon",
-            "town",
-            "tune"
-          ],
-          "answer": 2,
-          "ipa": "/tˈun/"
+          "ipa": "/hjˈudʒ/"
         },
         {
           "kind": "listen_pick",
@@ -2652,14 +2652,14 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "shade",
+          "word": "plane",
           "options": [
-            "shake",
-            "shape",
-            "shade"
+            "plane",
+            "plan",
+            "place"
           ],
-          "answer": 2,
-          "ipa": "/ʃˈeɪd/"
+          "answer": 0,
+          "ipa": "/plˈeɪn/"
         },
         {
           "kind": "listen_pick",
@@ -2688,22 +2688,22 @@
           "word": "rule",
           "options": [
             "rule",
-            "cool",
-            "roll"
+            "roll",
+            "pool"
           ],
           "answer": 0,
           "ipa": "/ɹˈul/"
         },
         {
           "kind": "listen_pick",
-          "word": "cave",
+          "word": "whale",
           "options": [
-            "cage",
-            "cave",
-            "cake"
+            "wheel",
+            "mail",
+            "whale"
           ],
-          "answer": 1,
-          "ipa": "/kˈeɪv/"
+          "answer": 2,
+          "ipa": "/wˈeɪl/"
         }
       ]
     },
@@ -2712,42 +2712,42 @@
       "items": [
         {
           "kind": "listen_pick",
-          "word": "cage",
+          "word": "plane",
           "options": [
-            "cage",
-            "cake",
-            "came"
+            "plan",
+            "plane",
+            "plate"
           ],
-          "answer": 0,
-          "ipa": "/kˈeɪdʒ/"
+          "answer": 1,
+          "ipa": "/plˈeɪn/"
         },
         {
           "kind": "listen_pick",
-          "word": "size",
+          "word": "spice",
           "options": [
-            "side",
-            "site",
-            "size"
+            "spice",
+            "space",
+            "spine"
           ],
-          "answer": 2,
-          "ipa": "/sˈaɪz/"
+          "answer": 0,
+          "ipa": "/spˈaɪs/"
         },
         {
           "kind": "listen_pick",
-          "word": "hole",
+          "word": "drove",
           "options": [
-            "hole",
-            "hold",
-            "hope"
+            "drive",
+            "drove",
+            "brave"
           ],
-          "answer": 0,
-          "ipa": "/hˈoʊl/"
+          "answer": 1,
+          "ipa": "/dɹˈoʊv/"
         },
         {
           "kind": "listen_pick",
           "word": "rule",
           "options": [
-            "cool",
+            "roll",
             "rule",
             "roof"
           ],
@@ -2816,14 +2816,14 @@
         },
         {
           "kind": "listen_pick",
-          "word": "may",
+          "word": "straight",
           "options": [
-            "make",
-            "may",
-            "day"
+            "straight",
+            "street",
+            "state"
           ],
-          "answer": 1,
-          "ipa": "/mˈeɪ/"
+          "answer": 0,
+          "ipa": "/stɹˈeɪt/"
         }
       ]
     },
@@ -3083,14 +3083,14 @@
         },
         {
           "kind": "listen_pick",
-          "word": "cheek",
+          "word": "greet",
           "options": [
-            "cheek",
-            "check",
-            "seek"
+            "great",
+            "green",
+            "greet"
           ],
-          "answer": 0,
-          "ipa": "/tʃˈik/"
+          "answer": 2,
+          "ipa": "/ɡɹˈit/"
         },
         {
           "kind": "listen_pick",
@@ -3105,14 +3105,14 @@
         },
         {
           "kind": "listen_pick",
-          "word": "pool",
+          "word": "mood",
           "options": [
-            "cool",
-            "poor",
-            "pool"
+            "mood",
+            "mad",
+            "food"
           ],
-          "answer": 2,
-          "ipa": "/pˈul/"
+          "answer": 0,
+          "ipa": "/mˈud/"
         },
         {
           "kind": "listen_pick",
@@ -3143,17 +3143,6 @@
         },
         {
           "kind": "listen_pick",
-          "word": "art",
-          "options": [
-            "art",
-            "arm",
-            "heart"
-          ],
-          "answer": 0,
-          "ipa": "/ˈɑɹt/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "march",
           "options": [
             "march",
@@ -3169,21 +3158,32 @@
           "options": [
             "jaw",
             "jar",
-            "car"
+            "far"
           ],
           "answer": 1,
           "ipa": "/dʒˈɑɹ/"
         },
         {
           "kind": "listen_pick",
-          "word": "mark",
+          "word": "art",
           "options": [
-            "dark",
-            "mark",
-            "park"
+            "art",
+            "eat",
+            "out"
+          ],
+          "answer": 0,
+          "ipa": "/ˈɑɹt/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "sharp",
+          "options": [
+            "shape",
+            "sharp",
+            "shop"
           ],
           "answer": 1,
-          "ipa": "/mˈɑɹk/"
+          "ipa": "/ʃˈɑɹp/"
         }
       ]
     },
@@ -3205,45 +3205,45 @@
           "kind": "listen_pick",
           "word": "born",
           "options": [
-            "burn",
+            "bun",
             "born",
-            "bun"
+            "burn"
           ],
           "answer": 1,
           "ipa": "/bˈɔɹn/"
         },
         {
           "kind": "listen_pick",
-          "word": "warn",
-          "options": [
-            "win",
-            "warm",
-            "warn"
-          ],
-          "answer": 2,
-          "ipa": "/wˈɔɹn/"
-        },
-        {
-          "kind": "listen_pick",
           "word": "corn",
           "options": [
+            "corn",
             "coin",
-            "can",
-            "corn"
+            "can"
           ],
-          "answer": 2,
+          "answer": 0,
           "ipa": "/kˈɔɹn/"
         },
         {
           "kind": "listen_pick",
           "word": "horn",
           "options": [
-            "horn",
             "hen",
+            "horn",
             "horse"
           ],
-          "answer": 0,
+          "answer": 1,
           "ipa": "/hˈɔɹn/"
+        },
+        {
+          "kind": "listen_pick",
+          "word": "snore",
+          "options": [
+            "snore",
+            "snow",
+            "score"
+          ],
+          "answer": 0,
+          "ipa": "/snˈɔɹ/"
         }
       ]
     },
@@ -3527,6 +3527,67 @@
         "i3-l15-u4",
         "i3-l15-u5",
         "i3-l15-u6"
+      ],
+      "revision": 2,
+      "scope_unit_ids": [
+        "i2-l06-u1",
+        "i2-l06-u2",
+        "i2-l06-u3",
+        "i2-l06-u4",
+        "i2-l06-u5",
+        "i2-l06-u6",
+        "i2-l07-u1",
+        "i2-l07-u2",
+        "i2-l07-u3",
+        "i2-l07-u4",
+        "i2-l07-u5",
+        "i2-l07-u6",
+        "i2-l08-u1",
+        "i2-l08-u2",
+        "i2-l08-u3",
+        "i2-l08-u4",
+        "i2-l08-u5",
+        "i2-l08-u6",
+        "i2-l09-u1",
+        "i2-l09-u2",
+        "i2-l09-u3",
+        "i2-l09-u6",
+        "i2-l10-u1",
+        "i2-l10-u2",
+        "i2-l10-u3",
+        "i2-l10-u4",
+        "i2-l10-u5",
+        "i2-l10-u6",
+        "i3-l11-u1",
+        "i3-l11-u2",
+        "i3-l11-u3",
+        "i3-l11-u4",
+        "i3-l11-u5",
+        "i3-l11-u6",
+        "i3-l12-u1",
+        "i3-l12-u2",
+        "i3-l12-u3",
+        "i3-l12-u4",
+        "i3-l12-u5",
+        "i3-l12-u6",
+        "i3-l13-u1",
+        "i3-l13-u2",
+        "i3-l13-u3",
+        "i3-l13-u4",
+        "i3-l13-u5",
+        "i3-l13-u6",
+        "i3-l14-u1",
+        "i3-l14-u2",
+        "i3-l14-u3",
+        "i3-l14-u4",
+        "i3-l14-u5",
+        "i3-l14-u6",
+        "i3-l15-u1",
+        "i3-l15-u2",
+        "i3-l15-u3",
+        "i3-l15-u4",
+        "i3-l15-u5",
+        "i3-l15-u6"
       ]
     },
     {
@@ -3568,14 +3629,201 @@
         "i3-l15-u4",
         "i3-l15-u5",
         "i3-l15-u6"
+      ],
+      "revision": 2,
+      "scope_unit_ids": [
+        "i2-l06-u1",
+        "i2-l06-u2",
+        "i2-l06-u3",
+        "i2-l06-u4",
+        "i2-l06-u5",
+        "i2-l06-u6",
+        "i2-l07-u1",
+        "i2-l07-u2",
+        "i2-l07-u3",
+        "i2-l07-u4",
+        "i2-l07-u5",
+        "i2-l07-u6",
+        "i2-l08-u1",
+        "i2-l08-u2",
+        "i2-l08-u3",
+        "i2-l08-u4",
+        "i2-l08-u5",
+        "i2-l08-u6",
+        "i2-l09-u1",
+        "i2-l09-u2",
+        "i2-l09-u3",
+        "i2-l09-u6",
+        "i2-l10-u1",
+        "i2-l10-u2",
+        "i2-l10-u3",
+        "i2-l10-u4",
+        "i2-l10-u5",
+        "i2-l10-u6",
+        "i3-l11-u1",
+        "i3-l11-u2",
+        "i3-l11-u3",
+        "i3-l11-u4",
+        "i3-l11-u5",
+        "i3-l11-u6",
+        "i3-l12-u1",
+        "i3-l12-u2",
+        "i3-l12-u3",
+        "i3-l12-u4",
+        "i3-l12-u5",
+        "i3-l12-u6",
+        "i3-l13-u1",
+        "i3-l13-u2",
+        "i3-l13-u3",
+        "i3-l13-u4",
+        "i3-l13-u5",
+        "i3-l13-u6",
+        "i3-l14-u1",
+        "i3-l14-u2",
+        "i3-l14-u3",
+        "i3-l14-u4",
+        "i3-l14-u5",
+        "i3-l14-u6",
+        "i3-l15-u1",
+        "i3-l15-u2",
+        "i3-l15-u3",
+        "i3-l15-u4",
+        "i3-l15-u5",
+        "i3-l15-u6"
+      ]
+    },
+    {
+      "kind": "ai_review",
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T10:30:29.973Z",
+      "revision": 3,
+      "record": "scripts/play/precheck/review-codex-r3-20261221.json",
+      "scope_unit_ids": [
+        "i2-l06-u2",
+        "i2-l06-u6",
+        "i2-l08-u2",
+        "i2-l09-u1",
+        "i2-l09-u2",
+        "i2-l09-u3",
+        "i2-l09-u6",
+        "i2-l10-u4",
+        "i2-l10-u5",
+        "i2-l10-u6",
+        "i3-l11-u3",
+        "i3-l11-u6",
+        "i3-l12-u1",
+        "i3-l12-u3",
+        "i3-l12-u4",
+        "i3-l12-u5",
+        "i3-l12-u6",
+        "i3-l13-u1",
+        "i3-l13-u2",
+        "i3-l13-u3",
+        "i3-l13-u4",
+        "i3-l13-u5",
+        "i3-l13-u6",
+        "i3-l14-u1",
+        "i3-l14-u6",
+        "i3-l15-u1",
+        "i3-l15-u2"
+      ],
+      "approved_unit_ids": [
+        "i2-l06-u2",
+        "i2-l06-u6",
+        "i2-l08-u2",
+        "i2-l09-u1",
+        "i2-l09-u2",
+        "i2-l09-u3",
+        "i2-l09-u6",
+        "i2-l10-u4",
+        "i2-l10-u5",
+        "i2-l10-u6",
+        "i3-l11-u3",
+        "i3-l12-u3",
+        "i3-l12-u5",
+        "i3-l12-u6",
+        "i3-l13-u1",
+        "i3-l13-u2",
+        "i3-l13-u3",
+        "i3-l13-u5",
+        "i3-l13-u6",
+        "i3-l14-u1",
+        "i3-l14-u6",
+        "i3-l15-u1",
+        "i3-l15-u2"
+      ]
+    },
+    {
+      "kind": "ai_review",
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T10:30:29.973Z",
+      "revision": 3,
+      "record": "scripts/play/precheck/review-claude-r3-20261221.json",
+      "scope_unit_ids": [
+        "i2-l06-u2",
+        "i2-l06-u6",
+        "i2-l08-u2",
+        "i2-l09-u1",
+        "i2-l09-u2",
+        "i2-l09-u3",
+        "i2-l09-u6",
+        "i2-l10-u4",
+        "i2-l10-u5",
+        "i2-l10-u6",
+        "i3-l11-u3",
+        "i3-l11-u6",
+        "i3-l12-u1",
+        "i3-l12-u3",
+        "i3-l12-u4",
+        "i3-l12-u5",
+        "i3-l12-u6",
+        "i3-l13-u1",
+        "i3-l13-u2",
+        "i3-l13-u3",
+        "i3-l13-u4",
+        "i3-l13-u5",
+        "i3-l13-u6",
+        "i3-l14-u1",
+        "i3-l14-u6",
+        "i3-l15-u1",
+        "i3-l15-u2"
+      ],
+      "approved_unit_ids": [
+        "i2-l06-u2",
+        "i2-l06-u6",
+        "i2-l08-u2",
+        "i2-l09-u1",
+        "i2-l09-u2",
+        "i2-l09-u3",
+        "i2-l09-u6",
+        "i2-l10-u4",
+        "i2-l10-u5",
+        "i2-l10-u6",
+        "i3-l11-u3",
+        "i3-l11-u6",
+        "i3-l12-u1",
+        "i3-l12-u3",
+        "i3-l12-u5",
+        "i3-l12-u6",
+        "i3-l13-u1",
+        "i3-l13-u2",
+        "i3-l13-u3",
+        "i3-l13-u4",
+        "i3-l13-u5",
+        "i3-l13-u6",
+        "i3-l14-u1",
+        "i3-l15-u1",
+        "i3-l15-u2"
       ]
     }
   ],
   "dev_unit_ids": [
     "i2-l06-u1",
+    "i2-l06-u2",
     "i2-l06-u3",
     "i2-l06-u4",
     "i2-l06-u5",
+    "i2-l06-u6",
     "i2-l07-u1",
     "i2-l07-u2",
     "i2-l07-u3",
@@ -3583,22 +3831,42 @@
     "i2-l07-u5",
     "i2-l07-u6",
     "i2-l08-u1",
+    "i2-l08-u2",
     "i2-l08-u3",
     "i2-l08-u4",
     "i2-l08-u5",
     "i2-l08-u6",
+    "i2-l09-u1",
+    "i2-l09-u2",
+    "i2-l09-u3",
+    "i2-l09-u6",
     "i2-l10-u1",
     "i2-l10-u2",
     "i2-l10-u3",
+    "i2-l10-u4",
+    "i2-l10-u5",
+    "i2-l10-u6",
     "i3-l11-u1",
     "i3-l11-u2",
+    "i3-l11-u3",
     "i3-l11-u4",
     "i3-l11-u5",
     "i3-l12-u2",
+    "i3-l12-u3",
+    "i3-l12-u5",
+    "i3-l12-u6",
+    "i3-l13-u1",
+    "i3-l13-u2",
+    "i3-l13-u3",
+    "i3-l13-u5",
+    "i3-l13-u6",
+    "i3-l14-u1",
     "i3-l14-u2",
     "i3-l14-u3",
     "i3-l14-u4",
     "i3-l14-u5",
+    "i3-l15-u1",
+    "i3-l15-u2",
     "i3-l15-u3",
     "i3-l15-u4",
     "i3-l15-u5",

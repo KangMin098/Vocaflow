@@ -21,9 +21,10 @@ export async function BandStock() {
             <tr>
               <th scope="col" className="p-2 text-left">구간</th>
               <th scope="col" className="p-2">최소</th>
-              <th scope="col" className="p-2">운영에서 열림</th>
+              <th scope="col" className="p-2">읽어 줄 책 · 운영에서 열림</th>
               <th scope="col" className="p-2">개발에서 열림</th>
               <th scope="col" className="p-2">초안</th>
+              <th scope="col" className="p-2">그림 산책(운영 · 개발 · 전체)</th>
               <th scope="col" className="p-2">모자람(운영 · 개발)</th>
               {CONDITIONS.map((c) => <th key={c} scope="col" className="p-2">막힘: {CONDITION_KO[c]}</th>)}
             </tr>
@@ -36,6 +37,7 @@ export async function BandStock() {
                 <td className="p-2">{r.prod}</td>
                 <td className="p-2">{r.dev}</td>
                 <td className="p-2">{r.draft}</td>
+                <td className="p-2">{r.walk.prod} · {r.walk.dev} · {r.walk.total}</td>
                 <td className="p-2">{r.gapProd} · {r.gapDev}</td>
                 {CONDITIONS.map((c) => <td key={c} className="p-2">{r.blocked[c]}</td>)}
               </tr>

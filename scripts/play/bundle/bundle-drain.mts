@@ -14,7 +14,7 @@
 //
 // 실행(apps/web 에서):
 //   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/bundle/bundle-drain.mts measure
-//   … export --n 30 --size 6 --dir ../../scripts/play/bundle/drain
+//   … export --n 30 --size 6 --dir ../../scripts/play/bundle/drain [--ids <id 또는 앞 8자리,…>]
 //   … import --dir ../../scripts/play/bundle/drain [--commit --actor <제작자 uid>]
 import fs from 'node:fs'
 import path from 'node:path'
@@ -28,7 +28,8 @@ import { englishTokens } from '../../../apps/web/src/lib/play-factory/guide-word
 import { ISLAND_WORDS } from '../../../apps/web/src/lib/play-factory/guide-templates'
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
-for (const line of fs.readFileSync(path.join(repo, 'apps/web/.env.local'), 'utf8').split(/\r?\n/)) {
+const envFile = path.join(repo, 'apps/web/.env.local') // worktree 에는 없을 수 있다 — 그때는 --env-file 로 받은 값을 쓴다
+for (const line of (fs.existsSync(envFile) ? fs.readFileSync(envFile, 'utf8') : '').split(/\r?\n/)) {
   const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/)
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '')
 }
@@ -95,7 +96,9 @@ async function exportChunks() {
   const SIZE = Number(arg('size') ?? 6)
   const books = await slateBooks()
   const bundles = await latestBundles()
-  const ok = books.filter((b) => ['ready', 'published'].includes(b.status) && b.age_band === 'kids' && !bundles.has(b.id)).filter((b) => {
+  // --ids a,b — 고른 책만(앞 8자리도 됨, 2026-12-21 섬 1 후보). 슬레이트·kids·꾸러미 없음 조건은 그대로.
+  const IDS = arg('ids')?.split(',').map((x) => x.trim()).filter(Boolean) ?? null
+  const ok = books.filter((b) => ['ready', 'published'].includes(b.status) && b.age_band === 'kids' && !bundles.has(b.id) && (!IDS || IDS.some((x) => b.id.startsWith(x)))).filter((b) => {
     const p = pagesOf(b)
     return p.length >= 4 && p.length <= 40 && p.filter((t) => t.length > 0).length >= Math.ceil(p.length * 0.6)
   }).sort((a, c) => a.id.localeCompare(c.id))

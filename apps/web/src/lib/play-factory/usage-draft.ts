@@ -60,7 +60,7 @@ export function draftPlayUsage(input: UsageDraftInput, now: string): PlayUsage {
     return u
   }
   if (stage === 0) {
-    u.walk = pictureOnly ? e(['1-2', '3-4', '5-6', 'open'], 'plain', '섬 3~4 그림 보고 말하기 · 섬 5~6 그림 보고 쓰기 · 열린 바다 이야기 지어 말하고 쓰기') : { bands: [], status: 'rejected', reason: '그림만으로 이해되지 않는 글 없는 책' }
+    u.walk = pictureOnly ? e(['1-2', '3-4', '5-6', 'open'], 'plain', '섬 3~4 그림 보고 말하기 · 섬 5~6 그림 보고 쓰기 · 열린 바다 이야기 지어 말하고 쓰기') : e(['1-2'], 'plain', '섬 1~2 그림 산책 — 글 없는 책은 그림 산책으로 연다(보완 2026-12-21 저녁). 그림만으로 이야기가 서는지는 그림을 본 두 AI 판정이 정한다')
   } else if (stage === 1) {
     u.walk = e(['1-2'])
     u.aloud = e(['1-2', '3-4'])

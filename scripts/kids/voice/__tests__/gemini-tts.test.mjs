@@ -61,3 +61,22 @@ test('question pilot excludes cheers and stays separate from ordinary production
   assert.ok(pilot.every(c => c.role === 'model' && c.lang === 'en' && c.id.startsWith('book-questions/')))
   assert.ok(inventory().every(c => !c.id.startsWith('book-questions/')))
 })
+
+test('N5 셈 그림책 — 숫자+수 낱말 한 번 읽기 · + = 는 plus equals', async () => {
+  const { sameSpeech } = await import('../gemini-tts.mjs')
+  assert.equal(sameSpeech('0 Zero cats.', 'zero cats', 'en'), true)
+  assert.equal(sameSpeech('1 One cat.', 'One. One cat.', 'en'), true)
+  assert.equal(sameSpeech('Snail + Fish + Butterfly + Pig + Ant + Worm', 'snail plus fish plus butterfly plus pig plus ant plus worm', 'en'), true)
+  assert.equal(sameSpeech('1 + 1 + 1 + 1 + 1 + 1 = 6', 'one plus one plus one plus one plus one plus one equals six', 'en'), true)
+  // 실제로 다른 말은 여전히 걸린다
+  assert.equal(sameSpeech('Spider has eight legs.', 'A spider has eight legs.', 'en'), false)
+  assert.equal(sameSpeech('2 Two cats.', 'three cats', 'en'), false)
+  assert.equal(sameSpeech('Snail + Fish', 'snail fish', 'en'), false)
+  // 독립 검토 D-V1(2026-12-21): 되풀이 수를 하나 빠뜨린 낭독은 통과가 아니다 — 짝은 대본의 「숫자 + 같은 수 낱말」만
+  assert.equal(sameSpeech('Two, two!', 'Two!', 'en'), false)
+  assert.equal(sameSpeech('one two three, three two one', 'one two three two one', 'en'), false)
+  assert.equal(sameSpeech('Tick tock, one, one.', 'Tick tock, one.', 'en'), false)
+  assert.equal(sameSpeech('3 Three', '3', 'en'), true)
+  assert.equal(sameSpeech('3 Three', 'three three', 'en'), true)
+  assert.equal(sameSpeech('3 Three', 'four', 'en'), false)
+})
