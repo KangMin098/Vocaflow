@@ -57,30 +57,35 @@
   gap: 8px 24px;
   margin-top: 24px;
 }
+/* Tines 알약 짝 — 진한 보라 알약(주) + 보라 테두리 알약(보조). 각진 검정 버튼 + 밑줄 링크였다(2026-12-22 참조 홈 대조). */
 .actions a {
-  color: var(--t1);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  padding: 0 22px;
+  border: 1.5px solid var(--p);
+  border-radius: 999px;
+  color: var(--p);
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: var(--fs-15);
+  text-decoration: none;
+  transition: background var(--dur-normal), color var(--dur-normal);
+}
+.actions a:hover {
+  background: var(--tint-lavender);
 }
 .actions a:first-child {
-  color: var(--bg);
-  background: var(--t1);
-  text-decoration: none;
   min-height: 52px;
-  border-radius: var(--r-md);
-  padding: 12px 22px;
-  transition: background var(--dur-normal);
+  color: var(--on-p);
+  background: var(--p);
 }
 .actions a:first-child::after {
   content: '→';
-  font-size: var(--fs-20);
-  margin-left: 12px;
+  font-size: var(--fs-17);
+  margin-left: 4px;
 }
 .actions a:first-child:hover {
   color: var(--on-p);
   background: var(--p);
+  opacity: 0.9;
 }
 .actions a:focus-visible,
 .hero a:focus-visible,
