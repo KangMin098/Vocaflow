@@ -319,6 +319,7 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 ### 31. 관문 — 읽어 줄 책 · 그림 산책
 
 - **읽어 줄 책**(`readAloudGate`, 조건 일곱): ① 아이용·권리 ② 쪽 그림 모두·쪽 글 있음 ③ 또렷한 벌이 모든 문장에(클립 sha256 · 문장 글 = 쪽 글 · 개발 발행 때 파일 바이트 해시까지) ④ 쓰임 판정(개발 = §26 두 AI 일치) ⑤ 내용 질문 하나 이상(근거 = 정답 그림 쪽, 두 AI 일치) ⑥ 미리 만나기 낱말마다 낱말 클립 또는 `point_only` ⑦ 글·그림 대조 두 AI 일치.
+- 두 관문의 ① 권리는 `openBookRightsOk(source, license)`(`play-license.ts`) — CC BY 계열, 또는 `source = manual` 이고 라이선스가 정확히 `Vocaflow original (own work)` 인 자체 이야기. 이끎 관문·kid-judge 의 권리(`playLicenseOk`)는 넓히지 않는다(2026-12-22 5차).
 - **그림 산책**(`walkGate`): ①·④ + §30 가리킬 것(두 AI 일치). 낭독·질문·이끎 소리 없음. 글 없는 책 = `word_count` 0 또는 `wordless` 층.
 - 판정 입력 모으기 `evalOpenBook`(`open-book-eval.ts`) — 재고·개발 발행·스크립트가 같이 쓴다.
 

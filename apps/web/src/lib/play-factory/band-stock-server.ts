@@ -5,7 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { readPlayUsage, usageHasDevUse } from '@/lib/play-content/storyweaver-usage'
 import { bundleRelease } from './release-marker'
-import { playLicenseOk } from './play-license'
+import { openBookRightsOk, playLicenseOk } from './play-license'
 import { openSeaStage } from './open-sea-stage'
 import { readWordCount } from './book-bundle'
 import { devOpenOf, narrationStateOf, type DevOpenBook, type StockBook } from './band-stock'
@@ -53,7 +53,7 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
     const wc = readWordCount(r.elements)
     const playUsage = readPlayUsage(meta)
     // 계약 판 11 — 읽어 줄 책·그림 산책 관문(파일 해시는 개발 발행 때 dev-release-server 가 본다)
-    const open = evalOpenBook(r.elements, { license_ok: playLicenseOk(b.license), age_band: b.age_band, illustrations: b.illustrations }, usageHasDevUse(playUsage))
+    const open = evalOpenBook(r.elements, { license_ok: openBookRightsOk(b.source, b.license), age_band: b.age_band, illustrations: b.illustrations }, usageHasDevUse(playUsage))
     return [{
       bookId: id, title: b.title, island: Number.isInteger(lvl) && lvl >= 1 && lvl <= 6 ? lvl : null,
       status: r.status, release: bundleRelease(r.elements), ageBand: b.age_band, licenseOk: playLicenseOk(b.license),
