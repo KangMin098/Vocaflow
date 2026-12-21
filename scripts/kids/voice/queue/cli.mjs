@@ -24,6 +24,7 @@ const INDEX_FILE = path.join(ROOT, 'apps/web/src/lib/play-content/voice-g1.json'
 const GUIDE_FILE = path.join(VOICE_DIR, 'book-guide-lines.json')
 const STEM_DIRECTIONS_FILE = path.join(VOICE_DIR, 'stem-ten-directions.json')
 const STOCK_FILE = path.join(ROOT, 'scripts/play/stock/band-stock.latest.json')
+const OPEN_HISTORY_FILE = path.join(ROOT, 'scripts/play/stock/open-history.json')
 
 /** 재고 차례(A4) — 파일이 없으면 null(옛 차례). */
 async function loadOrder(file) {
@@ -146,7 +147,14 @@ async function main() {
     console.log(`승인 기록 ${ids.length}요청 · sha ${sha}`)
     return
   }
-  if (cmd === 'status') { console.log(await completion(readJsonFile(LEDGER_FILE, ctx.ledger))); console.log(dailyLine(q, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg)); return }
+  if (cmd === 'status') {
+    const key = quotaDay(new Date(), ctx.cfg.reset_hour_kst)
+    const { openBooksLine } = await import('./stock-order.mjs')
+    console.log(openBooksLine(key, q.days?.[key] ?? null, readJsonFile(OPEN_HISTORY_FILE, {})))
+    console.log(await completion(readJsonFile(LEDGER_FILE, ctx.ledger)))
+    console.log(dailyLine(q, key, ctx.cfg))
+    return
+  }
   if (cmd === 'publish') {
     const { publish, indexSha256, numberIndexClips } = await import('./publish.mjs')
     if (flag('index')) {

@@ -97,6 +97,14 @@ describe('Korean pip voice', () => {
 describe('devReleaseGate', () => {
   it('passes with AI notes + three distinct AI reviews + audio', () => expect(dev(pack())).toMatchObject({ ok: true, reasons: [] }))
   it('fails without a guide', () => expect(dev(undefined).reasons).toEqual(['guide']))
+  it('보완 1·2: 또렷한 벌이 모든 문장에 · 개발 쓰임 판정 — 주면 막고, 안 주면 옛 판정 그대로', () => {
+    expect(dev(pack(), { narration: { sentences: 3, clearDone: 3, storyDone: 0 }, usageDevOk: true })).toMatchObject({ ok: true, reasons: [] })
+    expect(dev(pack(), { narration: { sentences: 3, clearDone: 2, storyDone: 3 } }).reasons).toContain('dev.narration.clear_all')
+    expect(dev(pack(), { narration: null }).reasons).toContain('dev.narration.clear_all')
+    expect(dev(pack(), { usageDevOk: false }).reasons).toContain('dev.usage.unjudged')
+    // 운영 관문은 바뀌지 않는다 — guidePublishGate 는 이 입력을 보지 않는다
+    expect(guidePublishGate({ guide: pack(), ...base }).reasons).toEqual(guidePublishGate({ guide: pack(), ...base, narration: null, usageDevOk: false } as never).reasons)
+  })
   it('needs each AI role', () => {
     const r = dev(pack({ reviews: [ai('english', 'ai-en'), ai('tone_safety', 'ai-tone')] }))
     expect(r.ok).toBe(false)

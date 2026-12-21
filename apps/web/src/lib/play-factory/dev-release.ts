@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto'
 import { guidePublishGate, type GateInput, type GateResult, type GuideReview, type PageNotes, type PlayGuidePack, type ReviewRole } from './guide-pack'
 import type { PlayRelease } from './release-marker'
 
+import { narrationComplete, type NarrationState } from './band-stock'
 export { bundleRelease, type PlayRelease } from './release-marker'
 export type ReleaseEnv = 'development' | 'test' | 'production'
 
@@ -74,6 +75,10 @@ export function modelFamily(model: string | undefined): string {
 export interface DevReleaseInput extends GateInput {
   requiredClipIds: readonly string[]
   availableClipIds: readonly string[]
+  /** 보완 1(2026-12-21) — 꾸러미 낭독 상태. 주면 또렷한 벌이 모든 문장에 있어야 개발 발행. */
+  narration?: NarrationState | null
+  /** 보완 2 — 개발 쓰임 판정(사용자 확정 또는 서로 다른 AI 둘 일치). 주면 참이어야 개발 발행. */
+  usageDevOk?: boolean
 }
 
 /** 현재 revision 의 승인된 AI 검수. */
@@ -116,6 +121,10 @@ export function devReleaseGate(input: DevReleaseInput): GateResult {
     const second = extra.filter((c) => c.verdict === 'confirmed' && c.ai_model && c.at && c.actor !== notes.confirmed_by && modelFamily(c.ai_model) !== firstFamily)
     if (!second.length) reasons.push('dev.page_notes.second_ai_missing')
   }
+
+  // 열림 조건 보완 1·2 — 운영 관문(guidePublishGate)은 그대로 두고 개발 발행에만 더한다.
+  if (input.narration !== undefined && !narrationComplete(input.narration)) reasons.push('dev.narration.clear_all')
+  if (input.usageDevOk === false) reasons.push('dev.usage.unjudged')
 
   // 소리 완비.
   const have = new Set(input.availableClipIds)

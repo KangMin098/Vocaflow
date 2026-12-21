@@ -16,7 +16,7 @@ export const BUCKET = 'play-book-audio'
 const EDITABLE = ['draft', 'in_review'] // 승인·은퇴 꾸러미는 고치지 않는다
 
 /** apps/web/src/lib/play-factory/book-bundle-hash.ts bundleSha256 과 같은 계산(키 순서 무관, 판 8 카탈로그 칸 제외). */
-const HASH_EXCLUDED = ['word_count', 'word_count_basis', 'series']
+const HASH_EXCLUDED = ['word_count', 'word_count_basis', 'series', 'narration_sets'] // book-bundle.ts BUNDLE_HASH_EXCLUDED_KEYS 와 같게
 export function bundleSha256(elements) {
   const canon = (v) => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v
   const top = { ...elements }
@@ -203,7 +203,11 @@ export function nextElementsV2(elements, direction, clips, pages = [], origin = 
   const pw = [...byPage].map(([page, texts]) => { const text = texts.join(' '); const o = oldPw.get(page); return { page, text, words: Array.isArray(o?.words) && o.words.length ? o.words : pageWords(text) } })
   for (const [page, p] of oldPw) if (!byPage.has(page)) pw.push(p)
   pw.sort((a, b) => a.page - b.page)
-  return { ...elements, narration_v2: { schema: V2_SCHEMA, direction: dir, sentences }, page_words: pw }
+  // 계약 판 9 narration_sets — 모든 문장(연출표 문장)에 클립이 있는 벌(해시 밖 표시).
+  const clipOf = (id, set) => sentences.find((x) => x.id === id)?.[set]?.sha256
+  const full = (set) => dir?.sentences?.length > 0 && dir.sentences.every((d) => clipOf(d.id, set) || (d.refrain_of && clipOf(d.refrain_of, set)))
+  const narration_sets = full('clear') ? (full('story') ? ['clear', 'story'] : ['clear']) : []
+  return { ...elements, narration_v2: { schema: V2_SCHEMA, direction: dir, sentences }, page_words: pw, narration_sets }
 }
 
 /**

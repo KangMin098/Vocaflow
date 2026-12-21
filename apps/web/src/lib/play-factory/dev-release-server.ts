@@ -13,6 +13,8 @@ import { confirmRecords, devBoardRow, devReleaseClips, planDevRelease, type Conf
 import type { GateResult } from './guide-pack'
 import { guideContentRevision, inCSample } from './guide-review'
 import { playLicenseOk } from './play-license'
+import { narrationStateOf } from './band-stock'
+import { readPlayUsage, usageHasDevUse } from '@/lib/play-content/storyweaver-usage'
 
 const VOICE_GUIDE: Readonly<Record<string, string>> = (voiceIndex as { guide?: Record<string, string> }).guide ?? {}
 
@@ -39,7 +41,16 @@ export async function devGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | '
     storyWords: await loadStoryWords(words, client),
     requiredClipIds: clips.required,
     availableClipIds: clips.available,
+    narration: narrationStateOf(row.elements),
+    usageDevOk: usageHasDevUse(readPlayUsage(await catalogMeta(row.book_id, client))),
   })
+}
+
+/** 카탈로그 curation_meta(쓰임 판정 자리) — 없으면 null. */
+async function catalogMeta(bookId: string, client: SupabaseClient): Promise<unknown> {
+  const { data, error } = await client.from('library_seed_catalog').select('curation_meta').eq('imported_book_id', bookId).limit(1)
+  if (error) throw new Error('카탈로그를 읽지 못했다')
+  return data?.[0]?.curation_meta ?? null
 }
 
 async function rowById(id: string, client: SupabaseClient): Promise<BundleRow> {

@@ -75,10 +75,24 @@ export interface PlayBookBundleElements {
    * 해시에서 뺀다.
    */
   series?: BundleSeries
+  /**
+   * 계약 판 9 — 모든 문장에 클립이 있는 낭독 벌. ['clear'] = 또렷한 벌만(듣기도 또렷한 벌로), ['clear','story'] = 두 벌.
+   * 칸이 없거나 빈 배열이면 열림 조건의 낭독이 아직 안 된 책이다. narration_v2 에서 셈하는 표시라 해시에서 뺀다.
+   */
+  narration_sets?: NarrationSet[]
 }
 
-/** 해시(bundleSha256)에서 빼는 최상위 칸 — 검수 대상 내용이 아닌 카탈로그 성질. 판 8 부터. */
-export const BUNDLE_HASH_EXCLUDED_KEYS = ['word_count', 'word_count_basis', 'series'] as const
+export type NarrationSet = 'clear' | 'story'
+
+/** 해시(bundleSha256)에서 빼는 최상위 칸 — 검수 대상 내용이 아닌 카탈로그 성질·파생 표시. 판 8(낱말 수·묶음)·판 9(narration_sets). */
+export const BUNDLE_HASH_EXCLUDED_KEYS = ['word_count', 'word_count_basis', 'series', 'narration_sets'] as const
+
+/** narration_sets 칸을 너그럽게 읽는다 — 'clear' 가 없으면 빈 배열(이야기 벌만으로는 열리지 않는다). */
+export function readNarrationSets(e: unknown): NarrationSet[] {
+  const v = (e as { narration_sets?: unknown } | null)?.narration_sets
+  if (!Array.isArray(v) || !v.includes('clear')) return []
+  return v.includes('story') ? ['clear', 'story'] : ['clear']
+}
 
 export interface WordCountBasis {
   /** 셈 규칙 판 — 'pages@1' = 삽화 쪽 글(illustrations[].alt)에서 판권·제목 쪽을 빼고 셈 */

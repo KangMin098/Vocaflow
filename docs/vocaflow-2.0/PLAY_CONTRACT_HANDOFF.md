@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **8** (판 8 = 2026-12-21 낱말 수·묶음·들머리 확인 · 판 1~7 칸은 그대로)
+현재 판: **9** (판 9 = 2026-12-21 열리는 책 — 낭독 벌 표시·개발 쓰임 판정 · 판 1~8 칸은 그대로)
 
 ## 판 1
 
@@ -273,6 +273,25 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 판정: 앱은 **첫 응답**만 서버로 보내고 서버가 `judgePrecheckItem`·`precheckPassed`(다섯 중 다섯)로 판정한다. 뜨는 조건·「아는 유닛」 처리는 정본 §3.5(앱 세션).
 - `release:'dev'` 묶음은 개발에서만 읽는다(판 1 §4 와 같은 규칙).
 
+## 판 9 (2026-12-21 · 열리는 책 — PLAY_METHOD_ALIGNMENT_DESIGN 끝 「보완」)
+
+### 25. 낭독 벌 `narration_sets`(선택 칸)
+
+- `elements.narration_sets: ['clear'] | ['clear','story']` — **모든 문장**(연출표 문장, 되풀이 문장은 원 문장 클립으로)에 클립이 있는 벌. 빈 배열이나 칸 없음 = 아직 열리지 않은 낭독.
+- 어드민이 낭독 올리기(`publish.mjs`) 때 narration_v2 에서 셈해 적는다. 해시에서 뺀다(`BUNDLE_HASH_EXCLUDED_KEYS` — 옛 해시·검수 결속 그대로). 읽기: `readNarrationSets`.
+- **이야기 벌이 없으면 듣기도 또렷한 벌로 한다.** `['clear']` 인 책은 이야기 듣기 자리에서 또렷한 벌 클립을 쓴다(이야기 벌은 열린 뒤 채운다). 칸이 없던 앞 판 꾸러미는 narration_v2 의 문장 클립으로 같은 판정을 한다(`narrationStateOf` → `narrationSets`).
+
+### 26. 열림 조건 · 개발 쓰임 판정
+
+- 열리는 책 = 조건 넷: 아이용·권리 · **또렷한 벌이 모든 문장에** · 쓰임 판정 · 관문(운영 = 승인, 개발 = 승인 또는 `release:'dev'`). 정본 `band-stock.ts` `unmet`.
+- 쓰임 판정의 **개발 확정** = `library_seed_catalog.curation_meta.play_usage.ai_agreement`(서로 다른 계열 AI 둘의 일치, `kind:'ai_review'`, 판정 때 `drafted_at` 과 같아야 유효 — `usageHasDevUse`). **운영 확정은 지금처럼 사용자 확정(`status:'confirmed'`)만** — `usageHasUse` 그대로.
+- 개발 발행 관문(`devReleaseGate`)은 `narration`·`usageDevOk` 를 받아 `dev.narration.clear_all`·`dev.usage.unjudged` 로 막는다. 운영 관문(`guidePublishGate`)은 바뀌지 않았다.
+
+### 27. 개발에서 열리는 책 목록 받기
+
+- 서버 함수 `loadDevOpenBooks()`(`apps/web/src/lib/play-factory/band-stock-server.ts`, server-only) → `{ bookId, title, island, bands, narrationSets }[]`. 개발 환경에서만 쓴다(운영은 판 1 §4 `isReadableRelease` 그대로).
+- 같은 목록의 날짜별 사본: `scripts/play/stock/band-stock.latest.json` 의 `bookBands`(unmet 가 빈 책) — 어드민이 다시 셀 때마다 덮어쓴다.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |
@@ -299,3 +318,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 6 | 2026-12-16 | 탐험 유닛 `library_books.curation_metadata.play_stem_unit`(`ExplorationUnit` v1 · `readStemUnit`) — 다섯 걸음·보호자 칸·개정·관문, 견본 exploration-unit.json. 꾸러미 칸 변경 없음, 판 1~5 견본 그대로 읽힘 |
 | 7 | 2026-12-17 | 글 없는 그림책 그림 설명 `elements.wordless`(scenes·judged, `isWordlessBook`·`checkWordlessLayer`) — 낱말 근거 = 그림 설명, 선택 칸, 앞 판 그대로 |
 | 8 | 2026-12-21 | 본문 낱말 수 `word_count`(+`word_count_basis`)·묶음 `series` — 해시에서 뺌(옛 해시 그대로), 들머리 확인 `unit_precheck` 별도 묶음(정답·들을 낱말은 서버 전용, `precheckForScreen`) — 모두 선택 칸 |
+| 9 | 2026-12-21 | 낭독 벌 `narration_sets`(해시에서 뺌, 이야기 벌 없으면 듣기도 또렷한 벌) · 열림 조건 낭독 = 또렷한 벌 모든 문장 · 개발 쓰임 판정 `play_usage.ai_agreement`(두 AI 일치, 운영은 사용자 확정 그대로) · 개발에서 열리는 책 `loadDevOpenBooks()` — 모두 선택 칸 |
