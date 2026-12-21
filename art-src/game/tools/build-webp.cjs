@@ -1,0 +1,68 @@
+// art-src/game/tools/build-webp.cjs
+// ledger.json 의 통과 그림만 앱용 webp 로 바꾼다 → apps/web/public/kids/papercut/<id>.webp
+// 투명 그림: 알파 테두리로 잘라(여백 2%) 긴 변을 크기 등급에 맞춘다. 배경(불투명): 원본 크기 유지.
+// 끝에 apps/web/src/components/kids/papercut/game-art/assets.generated.ts 를 쓴다(그림 이름표 → 주소·크기).
+const fs = require('node:fs')
+const path = require('node:path')
+const ROOT = path.resolve(__dirname, '../../..')
+const sharp = require(require.resolve('sharp', { paths: [path.join(ROOT, 'apps/web')] }))
+const GAME = path.resolve(__dirname, '..')
+const OUT = path.join(ROOT, 'apps/web/public/kids/papercut')
+const GEN = path.join(ROOT, 'apps/web/src/components/kids/papercut/game-art/assets.generated.ts')
+
+/** 긴 변 크기(px) — 화면에서 가장 크게 그려지는 크기의 약 2배 */
+function sizeFor(id) {
+  if (id.startsWith('pip-pose')) return 720
+  if (id.startsWith('home-') || id.startsWith('map-island')) return 720
+  if (id.startsWith('map-cloud') || id.startsWith('prop-')) return 512
+  if (id === 'map-boat' || id.startsWith('flag-')) return 400
+  if (id.startsWith('node-')) return 320
+  return 640
+}
+const OPAQUE = (id) => /^(map-sea-bg|island1-level-map|home1-far|stage-)/.test(id)
+const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 전체 층 — 자르지 않는다
+
+;(async () => {
+  const ledger = JSON.parse(fs.readFileSync(path.join(GAME, 'ledger.json'), 'utf8'))
+  fs.mkdirSync(OUT, { recursive: true })
+  const assets = {}
+  let total = 0
+  for (const e of ledger.entries) {
+    if (e.batch === 'ref' || e.verdict !== 'pass' || !e.exists) continue
+    const src = path.join(GAME, e.file)
+    const dest = path.join(OUT, `${e.id}.webp`)
+    let img = sharp(src)
+    const meta = await img.metadata()
+    if (OPAQUE(e.id)) {
+      img = img.removeAlpha().webp({ quality: 80 })
+    } else if (LAYER(e.id)) {
+      img = img.webp({ quality: 80, alphaQuality: 85 })
+    } else {
+      // 알파 테두리 자르기
+      const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+      let x0 = info.width, y0 = info.height, x1 = 0, y1 = 0
+      for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+        if (data[(y * info.width + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
+      }
+      const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.02)
+      const left = Math.max(0, x0 - pad), top = Math.max(0, y0 - pad)
+      const width = Math.min(info.width, x1 + pad + 1) - left, height = Math.min(info.height, y1 + pad + 1) - top
+      const long = sizeFor(e.id)
+      img = sharp(src).extract({ left, top, width, height }).resize({ width: width >= height ? long : undefined, height: height > width ? long : undefined, withoutEnlargement: true }).webp({ quality: 82, alphaQuality: 90 })
+    }
+    await img.toFile(dest)
+    const m = await sharp(dest).metadata()
+    const bytes = fs.statSync(dest).size
+    total += bytes
+    assets[e.id] = { src: `/kids/papercut/${e.id}.webp`, w: m.width, h: m.height, bytes, source: { w: meta.width, h: meta.height } }
+    console.log(`${e.id.padEnd(24)} ${m.width}x${m.height} ${(bytes / 1024).toFixed(0)}KB`)
+  }
+  // 통과에서 빠진 옛 webp 는 지운다(앱이 낡은 그림을 쓰지 않게)
+  for (const f of fs.readdirSync(OUT)) if (f.endsWith('.webp') && !assets[f.replace(/\.webp$/, '')]) fs.unlinkSync(path.join(OUT, f))
+  const lines = Object.entries(assets).map(([k, a]) => `  '${k}': { src: '${a.src}', w: ${a.w}, h: ${a.h}, bytes: ${a.bytes} },`)
+  fs.writeFileSync(
+    GEN,
+    `// apps/web/src/components/kids/papercut/game-art/assets.generated.ts\n// 생성물 — art-src/game/tools/build-webp.cjs 가 ledger.json 의 통과 그림으로 쓴다. 손으로 고치지 않는다.\nexport const GAME_ASSETS = {\n${lines.join('\n')}\n} as const\nexport type GameAssetKey = keyof typeof GAME_ASSETS\n`,
+  )
+  console.log(`assets ${Object.keys(assets).length} · total ${(total / 1024).toFixed(0)}KB`)
+})()

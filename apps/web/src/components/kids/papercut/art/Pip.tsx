@@ -59,7 +59,7 @@ const P = {
   shell: cut([[60, 23], [51, 17], [53, 11], [57, 8.5], [60, 8], [63, 8.5], [67, 11], [69, 17]], 34, 0.3),
 }
 
-export function PipFigure({ state = 'idle', size, className, title, base = true }: ArtProps & { state?: PipState; base?: boolean }) {
+export function PipFigure({ state = 'idle', size, className, title, base = true, pose }: ArtProps & { state?: PipState; base?: boolean; /** 게임 그림의 자세(상태가 아닌 것: walk-a·walk-b·sleepy·read·wave·think) — 없으면 상태의 자세 */ pose?: string }) {
   return (
     <ArtSvg
       name="PipFigure"
@@ -69,7 +69,8 @@ export function PipFigure({ state = 'idle', size, className, title, base = true 
       size={size}
       title={title}
       className={`pc-pip${className ? ` ${className}` : ''}`}
-      extra={{ 'data-pip-state': state }}
+      extra={{ 'data-pip-state': state, 'data-pip-pose': pose }}
+      raster={pose ?? state}
     >
       <Contact cx={60} cy={155} rx={32} ry={4.5} />
       {base && <FoldBase cx={60} y={149} w={42} h={7} />}

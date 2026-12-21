@@ -12,6 +12,7 @@ import type { PaperHomeProps } from './contracts'
 import { CutPaper } from './CutPaper'
 import { seedOf } from './cut-shapes'
 import { reducedMotion, useFirstTimes } from './PapercutRoot'
+import { useLayer } from './game-art/context'
 import { sfxDawnBird, sfxStep, type SfxName } from '@/lib/play-content/sfx'
 import {
   Boat, Butterfly, CloudDoor, Conch, Crayon, Flower, HornBird, Megaphone,
@@ -302,6 +303,10 @@ const WAVES = ['M800 70 q 22 -12 44 0 t 44 0 t 44 0', 'M900 190 q 22 -12 44 0 t 
 
 export function PaperHome({ course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio }: PaperHomeProps) {
   const labels = useFirstTimes('home-places')
+  // 게임 그림 층(켜져 있고 그림이 있을 때만) — 없으면 아래 2차 종이 면 그대로
+  const farArt = useLayer('home1-far')
+  const midArt = useLayer('home1-mid')
+  const frontArt = useLayer('home1-front')
   const steps = useRef(0)
   const activities = course?.activities ?? []
   const stones = activities.map((activity, index) => ({ activity, index })).filter(entry => entry.activity.kind !== 'book')
@@ -409,19 +414,21 @@ export function PaperHome({ course, cursor, complete, stars, startHref, onBlocke
       {/* ── 먼 층: 하늘·해·구름·오늘 별·바다·먼 섬·보호자 문 ── */}
       <div className="pc-layer pc-layer-far">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 0 }}>
-          <div className="ph-sea-wrap">
-            <Sheet d={SEA} fill="var(--ph-sea)" className="ph-sea" react="sea">
-              {WAVES.map(w => <path key={w} d={w} fill="none" stroke="var(--pc-paper)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.85" />)}
-            </Sheet>
-          </div>
+          {farArt
+            ? <img className="ph-game-far" src={farArt.src} width={farArt.w} height={farArt.h} alt="" draggable={false} data-react="sea" data-game-layer="home1-far" />
+            : <div className="ph-sea-wrap">
+                <Sheet d={SEA} fill="var(--ph-sea)" className="ph-sea" react="sea">
+                  {WAVES.map(w => <path key={w} d={w} fill="none" stroke="var(--pc-paper)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.85" />)}
+                </Sheet>
+              </div>}
           <span className="ph-at ph-art" data-react="sun" style={at(91, 76, '14vmin')}><PaperSun /></span>
           <SkyCloud x={31} y={80} w="17vmin" seed={seedOf('cloud-a')} />
           <SkyCloud x={64} y={84} w="12vmin" seed={seedOf('cloud-b')} />
           <span className="ph-stars" role="img" aria-label={`오늘 별 ${Math.max(0, Math.min(3, stars))}개`}>
             {[0, 1, 2].map(i => <span key={i} className="ph-art ph-star" data-react="star" data-earned={i < stars || undefined} style={{ ['--h' as string]: '6.4vmin', ['--i' as string]: i }}>{i < stars ? <PaperStar /> : <EmptyStar />}</span>)}
           </span>
-          <span className="ph-at ph-art" data-react="hill" style={at(41, 58.5, '9vmin')}><FarHill /></span>
-          <span className="ph-at ph-art ph-next-island" data-react="island" style={at(90, 58.5, '9vmin')}><NextIsland /></span>
+          {!farArt && <span className="ph-at ph-art" data-react="hill" style={at(41, 58.5, '9vmin')}><FarHill /></span>}
+          {!farArt && <span className="ph-at ph-art ph-next-island" data-react="island" style={at(90, 58.5, '9vmin')}><NextIsland /></span>}
           <span className="ph-at ph-door" style={at(11, 82, '11vmin')}>
             <button type="button" className="ph-btn pc-touch" aria-label="보호자 문" data-destination="adult" onClick={event => place(event, onAdult)}>
               <span className="ph-art" style={{ ['--h' as string]: '11vmin' }}><CloudDoor /></span>
@@ -434,12 +441,14 @@ export function PaperHome({ course, cursor, complete, stars, startHref, onBlocke
       {/* ── 가운데 층: 겹친 풀밭 띠·바닷가·나무 위 책 집·연못 놀이터·핍의 집·배 ── */}
       <div className="pc-layer pc-layer-mid">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 1 }}>
-          <div className="ph-ground-wrap">
-            <Sheet d={SHORE} fill="var(--pc-paper)" className="ph-shore" />
-            <Sheet d={MEADOW} fill="var(--ph-meadow)" className="ph-ground" react="ground" />
-            <Sheet d={GROUND} fill="var(--pc-ground)" className="ph-ground" react="ground" />
-            <Sheet d={FRONT} fill="var(--ph-ground-front)" className="ph-ground" react="ground" />
-          </div>
+          {midArt
+            ? <img className="ph-game-mid" src={midArt.src} width={midArt.w} height={midArt.h} alt="" draggable={false} data-react="ground" data-game-layer="home1-mid" />
+            : <div className="ph-ground-wrap">
+                <Sheet d={SHORE} fill="var(--pc-paper)" className="ph-shore" />
+                <Sheet d={MEADOW} fill="var(--ph-meadow)" className="ph-ground" react="ground" />
+                <Sheet d={GROUND} fill="var(--pc-ground)" className="ph-ground" react="ground" />
+                <Sheet d={FRONT} fill="var(--ph-ground-front)" className="ph-ground" react="ground" />
+              </div>}
           <span className="ph-at ph-place" style={at(43, 45, '28vmin')}>
             <button type="button" className="ph-btn pc-touch" aria-label="나무 위 책 집" data-destination="books" onClick={event => place(event, onBooks, 'tree')}>
               <span className="ph-art"><TreeBookHouse /></span>
@@ -474,6 +483,7 @@ export function PaperHome({ course, cursor, complete, stars, startHref, onBlocke
       {/* ── 앞 층: 풀·길·디딤돌·언덕 위 책·핍·금화 쓰는 곳 ── */}
       <div className="pc-layer pc-layer-near">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 2 }}>
+          {frontArt && <img className="ph-game-front" src={frontArt.src} width={frontArt.w} height={frontArt.h} alt="" draggable={false} data-react="grass" data-game-layer="home1-front" />}
           <svg className="ph-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d={pathD} fill="none" stroke="var(--pc-paper)" strokeWidth="16" strokeLinecap="round" strokeDasharray="1 30" vectorEffect="non-scaling-stroke" />
           </svg>

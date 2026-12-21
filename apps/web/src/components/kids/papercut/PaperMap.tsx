@@ -20,6 +20,8 @@ import { flatArt } from '@/lib/play-content/flat-art'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
+import { useLayer } from './game-art/context'
+import { GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
 
 /** 화면 읽기 전용 이름(보이지 않는다) */
 const ISLAND_NAMES = ['소리 섬', '글자 섬', '파닉스 섬', '낱말 섬', '문장 섬', '이야기 섬'] as const
@@ -408,6 +410,9 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   const peekTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const here = islandOfUnit(islands, currentUnitId)
   const seaRef = useRef<HTMLDivElement>(null)
+  // 게임 그림(바다·섬 1 안 지도 배경)이 켜져 있고 그림이 있으면 그림 지도로 그린다 — 없으면 2차 임시 SVG 지도
+  const seaArt = useLayer('map-sea-bg')
+  const island1Art = useLayer('island1-level-map')
 
   // 옛 지도와 같이 열 때 지도 안내 소리를 한 번 낸다.
   useEffect(() => { play(MAP_AUDIO) }, [play])
@@ -459,6 +464,30 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     const pictures = unitPictures(units, courses)
     const ribbons = bends.map((bend, i) => ribbonPath(bend, halfW(i), halfW(i + 1), seedOf(island.levels[i].id)))
     const terraces = bends.map((bend, i) => ribbonPath(bend, 11 - i * 1.2, 10 - i * 1.2, seedOf(`${island.levels[i].id}:t`), 0.5))
+    if (no === 1 && island1Art && island.levels.length <= 5 && island.levels.every(level => level.unitIds.length <= 6)) {
+      const currentLevel = island.levels.findIndex(level => level.unitIds.includes(currentUnitId ?? ''))
+      const nodes: IslandNode[] = island.levels.flatMap((level, li) => level.unitIds.map((id, ui) => {
+        const done = completedUnitIds.includes(id)
+        const current = id === currentUnitId
+        const state: IslandNode['state'] = current ? 'now' : done ? 'done' : currentLevel < 0 || li <= currentLevel ? 'next' : 'locked'
+        return { id, name: unitTitle.get(id) ?? id, level: li, index: ui, state, picture: pictures.get(id), seed: seedOf(id) }
+      }))
+      return (
+        <div className={`pm-root pm-inside pm-game pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} data-game-art="on" role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
+          <GameIsland1
+            nodes={nodes}
+            currentHref={startHref ?? undefined}
+            onBack={back}
+            onPoke={el => wobble(el, 'paper-swish')}
+            onNode={(node, el) => {
+              if (node.state === 'now' && startHref) { sfx('paper-swish'); nav.push(startHref); return }
+              wobble(el, node.state === 'locked' ? 'paper-flap' : 'paper-tick')
+              sfxStep('paper-tick', node.index % 5)
+            }}
+          />
+        </div>
+      )
+    }
     return (
       <div className={`pm-root pm-inside pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
         <div className="pc-layer pc-layer-far">
@@ -556,6 +585,21 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     )
   }
 
+  if (seaArt) {
+    return (
+      <div ref={seaRef} className="pm-root pm-sea pm-game" data-map-view="sea" data-game-art="on" role="region" aria-label="바다 지도">
+        <GameSea
+          islands={ISLAND_NAMES.map((name, index) => ({ name, ready: isReady(islands, index), here: index === here, peek: peek === index, peekN }))}
+          openSea={openSeaBooks > 0}
+          pipState={peek !== null ? 'shake' : 'idle'}
+          onIsland={(index, el) => { if (isReady(islands, index)) { wobble(el.querySelector('.pm-island-shape'), 'paper-swish'); enter(index) } else locked(index, el) }}
+          onBoat={el => { wobble(el, 'paper-swish'); if (isReady(islands, here)) enter(here) }}
+          onHome={el => { wobble(el, 'paper-swish'); onClose() }}
+          onPoke={el => wobble(el, 'paper-flap')}
+        />
+      </div>
+    )
+  }
   const boatAt: [number, number] = [SPOTS[here][0] + 9, SPOTS[here][1] + 24]
   const wake: [number, number][] = [HOME_SHORE, ...SPOTS.slice(0, here + 1).map(([x, y]) => [x - 2, y + 13] as [number, number]), boatAt]
   return (

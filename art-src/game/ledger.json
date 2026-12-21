@@ -1,0 +1,1461 @@
+{
+  "generated_at": "2026-12-21T13:26:09.042Z",
+  "canon": "docs/vocaflow-2.0/PLAY_GAME_ART_DESIGN.md §7 (여섯 가지 판정)",
+  "note": "기준 그림(ref/)이 바뀌면 그 뒤 그림은 모두 다시 만든다.",
+  "entries": [
+    {
+      "id": "ref-pip",
+      "batch": "ref",
+      "file": "ref/ref-pip.png",
+      "canonical_file": "ref/ref-pip.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [],
+      "prompt": "Please create an image. Use this STYLE for every image in this conversation. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, a few stitched-thread and button details. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. IMAGE (square 1024x1024): A character turnaround hero shot, front three-quarter view, full body, standing on a small round cardboard base. The character is PIP: a cute pink axolotl child explorer, about 2.5 heads tall, built from rolled and folded pink paper. Three pairs of feathery external gills on the sides of the head made of folded darker-pink paper fronds. A green knitted-look beanie made of paper with two white stripes and a tiny yellow paper seashell on top. Yellow sleeveless top, dark navy shorts, a small round compass pendant on a yellow ribbon around the neck, a thick rounded pink tail. Dot eyes, small happy smile, round coral cheek stickers. Friendly, curious pose with one hand slightly raised. Plain soft cream paper backdrop, subtle floor shadow. Centered, generous margin.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "ref-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "ref/ref-pip.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "6/6. 비니 골이 수박처럼 보일 수 있음 · 머리 비율 약 2.2등신(실패 아님)."
+        }
+      ]
+    },
+    {
+      "id": "ref-island1",
+      "batch": "ref",
+      "file": "ref/ref-island1.png",
+      "canonical_file": "ref/ref-island1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [],
+      "prompt": "Next image, landscape 1536x1024, same STYLE: A single small floating island diorama seen from a 35-degree top-down three-quarter game camera, sitting on a calm paper sea. Dawn light, peach-to-cream sky. The island has layered cardboard cliffs, rolling bright-green paper grass hills, a winding cream paper path that spirals from a little beach dock up to the island's landmark: a giant coral-pink paper conch seashell on the hilltop. A few curled-paper trees with tiny paper bells hanging from them, paper flowers, a folded paper boat at the dock. Stepping-stone discs along the path. Cozy, inviting, readable at a glance like a world-map level of a top-tier family video game. No characters. Sea made of overlapping translucent teal paper waves. No text.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "ref-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "ref/ref-island1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "6/6. 종 달린 나무가 알려진 게임을 옅게 떠올리게 함 → 이후 프롬프트는 열매로 바꿈(실패 아님)."
+        }
+      ]
+    },
+    {
+      "id": "ref-props",
+      "batch": "ref",
+      "file": "ref/ref-props.png",
+      "canonical_file": "ref/ref-props.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [],
+      "prompt": "Next image, landscape 1536x1024, same STYLE: A neat lineup of five separate papercraft props on a plain cream paper backdrop, evenly spaced, each with its own soft contact shadow, same camera height (slightly above eye level): 1) an orange round bird whose beak is a small golden paper trumpet, 2) a chunky purple crayon standing upright with a wrapped paper label (blank, no text), 3) a striped orange-and-pink conch seashell, 4) a blue paper megaphone on a small stand, 5) a small open picture book with blank cream pages and a red cover. All clearly made of cut and folded paper. No text, no numbers.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "ref-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "ref/ref-props.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "6/6. 바느질 표현이 많음 · 접지 그림자가 약함(실패 아님) → 이후 프롬프트에 '바느질 적게' 추가."
+        }
+      ]
+    },
+    {
+      "id": "pip-pose-idle",
+      "batch": "B",
+      "file": "B/pip-pose-idle.png",
+      "canonical_file": "B/pip-pose-idle.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: standing relaxed, arms at sides, gentle smile",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-idle.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "On-model Pip (3 gill pairs, striped beanie with shell, compass, yellow top, navy shorts); clean on light/teal, only faint low-alpha pink fringe visible on pure black."
+        }
+      ]
+    },
+    {
+      "id": "pip-pose-wave",
+      "batch": "B",
+      "file": "B/pip-pose-wave.png",
+      "canonical_file": "B/pip-pose-wave.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: waving hello with the right hand, big smile",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-wave.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "On-model, friendly open-mouth wave, reads well as a greeting pose."
+        }
+      ]
+    },
+    {
+      "id": "pip-pose-point",
+      "batch": "B",
+      "file": "B/pip-pose-point.png",
+      "canonical_file": "B/pip-pose-point.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: pointing forward-right with the right arm, looking where it points, encouraging",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-point.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "On-model, clear pointing gesture to the right, tail mirrored to left side as expected for the turn."
+        }
+      ]
+    },
+    {
+      "id": "pip-pose-listen",
+      "batch": "B",
+      "file": "B/pip-pose-listen.png",
+      "canonical_file": "B/pip-pose-listen.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: leaning slightly, one hand cupped behind the head gills as if listening carefully, eyes wide",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "pip-pose-think",
+      "batch": "B",
+      "file": "B/pip-pose-think.png",
+      "canonical_file": "B/pip-pose-think.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: one finger on chin, looking up, small curious mouth",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-think.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "On-model; fist-near-head reads as thinking/cheering, slightly ambiguous but acceptable."
+        }
+      ]
+    },
+    {
+      "id": "pip-pose-cheer",
+      "batch": "B",
+      "file": "B/pip-pose-cheer.png",
+      "canonical_file": "B/pip-pose-cheer.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: jumping with both arms up, eyes closed happily, gills flared",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "pip-pose-nope",
+      "batch": "B",
+      "file": "B/pip-pose-nope.png",
+      "canonical_file": "B/pip-pose-nope.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: gentle friendly head tilt with a small \"try again\" shrug, still smiling, not sad",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-nope.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Gentle palms-up shrug with smile reads as 'try again'. Three gill pairs, striped green beanie with yellow shell, compass, yellow top, navy shorts all match ref-pip. Alpha clean on teal/white; soft contact shadow under feet. The red/green glow seen in a raw view is RGB hidden under alpha 0, not a visible fringe. Top margin is tight (shell starts at row 23 of 1254, under the 8% guide); alpha<=16 dust on row 0 is invisible."
+        }
+      ]
+    },
+    {
+      "id": "pip-pose-walk-a",
+      "batch": "B",
+      "file": "B/pip-pose-walk-a.png",
+      "canonical_file": "B/pip-pose-walk-a.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: mid-step walking to the right, side three-quarter view, left foot forward, arms swinging",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "pip-pose-walk-b",
+      "batch": "B",
+      "file": "B/pip-pose-walk-b.png",
+      "canonical_file": "B/pip-pose-walk-b.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: mid-step walking to the right, side three-quarter view, right foot forward, arms swinging the other way",
+      "attempts": 1,
+      "verdict": "unjudged",
+      "judgements": []
+    },
+    {
+      "id": "pip-pose-sleepy",
+      "batch": "B",
+      "file": "B/pip-pose-sleepy.png",
+      "canonical_file": "B/pip-pose-sleepy.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: sitting, eyes half closed, tiny yawn, beanie slightly tilted",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "pip-pose-read",
+      "batch": "B",
+      "file": "B/pip-pose-read.png",
+      "canonical_file": "B/pip-pose-read.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: sitting cross-legged holding an open red picture book with blank pages, delighted",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "map-sea-bg",
+      "batch": "C",
+      "file": "C/map-sea-bg.png",
+      "canonical_file": "C/map-sea-bg.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A wide top-down three-quarter view of a huge open pop-up book lying on a wooden desk; the two pages are covered by a papercraft sea made of layered teal and turquoise paper waves. The sky strip at the top of the pages shifts smoothly from peach dawn on the far left, through bright morning blue and midday, to golden afternoon, orange sunset and deep starry indigo on the far right, blended with layered paper clouds so there are no hard stripes. A stitched dotted thread route curves across the sea from lower left to upper right with seven empty circular clearings of calm flat water where islands will be placed later. Beyond the right page edge, faint aurora-colored paper ribbons over dark water. No islands, no boats, no characters, no text.",
+      "attempts": 1,
+      "verdict": "fail",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-sea-bg.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false
+          },
+          "fix": "Keep every element inside the open book: no ribbon waves or sea strips spilling past the right page edge or cut off by the image frame.",
+          "note": "Good concept with 7 clear empty water spots for islands and dotted routes, but a stray aurora ribbon and sea strip bleed off the right page onto the desk and are cropped by the frame."
+        }
+      ]
+    },
+    {
+      "id": "map-island-1",
+      "batch": "C",
+      "file": "C/map-island-1.png",
+      "canonical_file": "C/map-island-1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: soft peach dawn. ISLAND: green hills, curled paper trees with small round paper berries, landmark: a giant coral-pink conch seashell",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Faithful to ref-island1 (conch, curl trees, dock, path), clean cut-out with soft water skirt."
+        }
+      ]
+    },
+    {
+      "id": "map-island-2",
+      "batch": "C",
+      "file": "C/map-island-2.png",
+      "canonical_file": "C/map-island-2.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: fresh bright morning. ISLAND: a forest of giant colored pencils standing like trees, landmark: a tall tower of stacked blank toy blocks (no letters on them)",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "map-island-3",
+      "batch": "C",
+      "file": "C/map-island-3.png",
+      "canonical_file": "C/map-island-3.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: clear midday. ISLAND: paper waterfall and stream, landmark: a rainbow xylophone bridge across the stream",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Xylophone bridge and waterfall island is distinctive and on-style; cut-out clean on teal."
+        }
+      ]
+    },
+    {
+      "id": "map-island-4",
+      "batch": "C",
+      "file": "C/map-island-4.png",
+      "canonical_file": "C/map-island-4.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: golden afternoon. ISLAND: wheat-yellow paper fields and tiny market stalls, landmark: a big paper windmill with patterned sails",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Windmill/market farm island, on-style and readable at map scale; minor lime specks only visible on pure black."
+        }
+      ]
+    },
+    {
+      "id": "map-island-5",
+      "batch": "C",
+      "file": "C/map-island-5.png",
+      "canonical_file": "C/map-island-5.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: orange sunset. ISLAND: a curved paper railway looping the island with a small paper train, landmark: a little train station with a clock tower with a blank clock face (no numbers)",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "map-island-6",
+      "batch": "C",
+      "file": "C/map-island-6.png",
+      "canonical_file": "C/map-island-6.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: deep blue starry night with warm lanterns. ISLAND: a lantern-lit path, landmark: a castle built from giant stacked books (blank spines)",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-6.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Book castle at starry night, with a lantern path, dock and foam ring. Same 35-degree diorama camera and layered cardboard cliffs as ref-island1. The book spines are blank. Clean cut-out on teal and white."
+        }
+      ]
+    },
+    {
+      "id": "map-island-open-sea",
+      "batch": "C",
+      "file": "C/map-island-open-sea.png",
+      "canonical_file": "C/map-island-open-sea.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: aurora night. ISLAND: several tiny floating book-shaped islets around a striped paper lighthouse with a warm beam",
+      "attempts": 1,
+      "verdict": "fail",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-open-sea.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": false,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Make the lighthouse beam a cut-paper cone of translucent pale-yellow tissue paper with crisp hand-cut edges and visible paper layers, not a soft airbrushed glow that fades into nothing.",
+          "note": "Lighthouse, floating book islets, aurora ribbons, dock and camera all fit the style. The large light beam is a smooth digital gradient that fades out. It reads as a CG glow rather than paper and is the most prominent non-paper element in the batch. Alpha has no fringe."
+        }
+      ]
+    },
+    {
+      "id": "map-cloud-a",
+      "batch": "C",
+      "file": "C/map-cloud-a.png",
+      "canonical_file": "C/map-cloud-a.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A fluffy pile of cotton-and-paper clouds, big enough to cover a small island, wide low mound arrangement, transparent background (PNG with alpha), soft contact shadow only. Centered, 8% margin.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-cloud-a.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Cotton wool over layered cream/blue cut-paper scroll clouds, as the prompt asked. Warm light from upper left. Large enough to cover an island. Clean alpha; grey semi-transparent edge pixels are only the soft underside shadow."
+        }
+      ]
+    },
+    {
+      "id": "map-cloud-b",
+      "batch": "C",
+      "file": "C/map-cloud-b.png",
+      "canonical_file": "C/map-cloud-b.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A fluffy pile of cotton-and-paper clouds, big enough to cover a small island, tall stacked arrangement with three puffs on top, transparent background (PNG with alpha), soft contact shadow only. Centered, 8% margin.",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "map-cloud-c",
+      "batch": "C",
+      "file": "C/map-cloud-c.png",
+      "canonical_file": "C/map-cloud-c.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A fluffy pile of cotton-and-paper clouds, big enough to cover a small island, lopsided arrangement leaning to the right with many small puffs, transparent background (PNG with alpha), soft contact shadow only. Centered, 8% margin.",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "map-boat",
+      "batch": "C",
+      "file": "C/map-boat.png",
+      "canonical_file": "C/map-boat.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A folded origami paper boat in magenta and white on a tiny patch of paper waves, three-quarter view, transparent background (PNG with alpha). Centered, 8% margin. No characters.",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "island1-level-map",
+      "batch": "D",
+      "file": "D/island1-level-map.png",
+      "canonical_file": "D/island1-level-map.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A close game-level-map view of the Sound Island from the attached island reference, 35-degree camera, filling the frame. One continuous cream paper path starts at the beach dock in the lower left and winds upward through FIVE visually distinct zones to the giant conch shell at the top right: (1) sandy beach with shells, (2) flower meadow, (3) grove of curled-paper trees hung with tiny paper bells, (4) little pond with a paper bridge, (5) hilltop terrace under the conch. Along the path leave 30 evenly spaced empty round flat clearings (six per zone) where stepping stones will be placed later; keep the clearings plain and unobstructed. A small paper gate arch stands at the end of each zone. Dawn light. No characters, no flags, no text.",
+      "attempts": 1,
+      "verdict": "pass",
+      "override": {
+        "verdict": "pass",
+        "reason": "판정 1회차에서 여섯 판정은 모두 참이었고, 실패 사유는 그 밖의 '쓰임 적합'(아래 다리 옆 두 자리 막다른 갈래 · 길 위 문 그림)이었다. 자리 30곳은 막다른 갈래를 빼고 본 길 위에서 쟀고(D/island1-spots-check.png), 문은 배경 그림의 아치를 쓰도록 덧그림 문을 뺐다. 다시 만들면 30자리를 다시 재야 해 유지한다.",
+        "by": "producer (판정자 이유가 여섯 판정 밖 — 투명하게 기록)"
+      },
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/island1-level-map.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Make the path one continuous route from the dock to the conch with no side branches or dead ends, and do not paint arches on the path (gates are placed as separate overlays).",
+          "note": "Style matches ref well and has ~30 empty clearings, but fails fit for purpose: a two-clearing dead-end spur branches off below the left bridge, and five baked-in arches would clash with node-gate overlays."
+        }
+      ]
+    },
+    {
+      "id": "node-done",
+      "batch": "D",
+      "file": "D/node-done.png",
+      "canonical_file": "D/node-done.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A single small game map node, three-quarter top-down view, transparent background (PNG with alpha), soft contact shadow, centered, 8% margin. No text. NODE: a round stone-colored cardboard stepping disc with small paper flowers blooming around it",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/node-done.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Kraft disc with flower garnish reads as finished/celebrated; disc tone is a bit greyer than node-next, consider warming in a later pass."
+        }
+      ]
+    },
+    {
+      "id": "node-now",
+      "batch": "D",
+      "file": "D/node-now.png",
+      "canonical_file": "D/node-now.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A single small game map node, three-quarter top-down view, transparent background (PNG with alpha), soft contact shadow, centered, 8% margin. No text. NODE: the same kind of round stepping disc glowing with a warm golden paper halo ring and tiny sparkles made of folded paper",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/node-now.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Glowing yellow ring and paper sparkles make the current node unmistakable at small size; soft glow is intentional."
+        }
+      ]
+    },
+    {
+      "id": "node-next",
+      "batch": "D",
+      "file": "D/node-next.png",
+      "canonical_file": "D/node-next.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A single small game map node, three-quarter top-down view, transparent background (PNG with alpha), soft contact shadow, centered, 8% margin. No text. NODE: a plain clean cream paper round stepping disc",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/node-next.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Plain corrugated disc reads as available-but-not-started; clean cut-out."
+        }
+      ]
+    },
+    {
+      "id": "node-locked",
+      "batch": "D",
+      "file": "D/node-locked.r2.png",
+      "canonical_file": "D/node-locked.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A single small game map node, three-quarter top-down view, transparent background (PNG with alpha), soft contact shadow, centered, 8% margin. No text. NODE: a grey folded-shut paper round disc with a small paper ribbon tied around it (no padlock symbol)",
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/node-locked.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Replace the ribbon and bow with a small grey paper padlock on the grey disc so it reads as locked, not as a wrapped present.",
+          "note": "Material and light fine, but fails fit for purpose: the ribbon-and-bow reads as a gift/reward at small size and would invite tapping instead of signalling locked."
+        },
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/node-locked.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This attempt reads clearly as locked, not as a gift box. A grey felt-paper padlock with layered edges sits on a grey folded-shut disc with a corrugated cardboard rim. The palette is intentionally muted but the light still comes from the upper left. Clean alpha."
+        }
+      ]
+    },
+    {
+      "id": "node-gate",
+      "batch": "D",
+      "file": "D/node-gate.png",
+      "canonical_file": "D/node-gate.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A single small game map node, three-quarter top-down view, transparent background (PNG with alpha), soft contact shadow, centered, 8% margin. No text. NODE: a small friendly paper archway gate with a blank round medallion on top",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/node-gate.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Arch with blank medallion reads clearly as a gate; clean on light/teal, though a large faint low-alpha matte (red/yellow) shows on pure black, so avoid very dark backdrops or re-matte."
+        }
+      ]
+    },
+    {
+      "id": "flag-a",
+      "batch": "D",
+      "file": "D/flag-a.png",
+      "canonical_file": "D/flag-a.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A little paper flag on a wooden stick with a blank coral cloth, slightly waving, stick planted in a tiny grass tuft. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/flag-a.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Coral cloth is blank, large and gently waving, which suits a word-picture overlay. Rolled-paper pole and paper grass tuft. Clean alpha with a small contact shadow."
+        }
+      ]
+    },
+    {
+      "id": "flag-b",
+      "batch": "D",
+      "file": "D/flag-b.png",
+      "canonical_file": "D/flag-b.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A little paper flag on a wooden stick with a blank teal cloth, slightly waving, stick planted in a tiny grass tuft. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "unjudged",
+      "judgements": []
+    },
+    {
+      "id": "flag-c",
+      "batch": "D",
+      "file": "D/flag-c.png",
+      "canonical_file": "D/flag-c.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A little paper flag on a wooden stick with a blank yellow cloth, slightly waving, stick planted in a tiny grass tuft. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/flag-c.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Yellow twin of flag-a, with the same blank large cloth and clean alpha. The file is 1254px against flag-a's 1024px; this only matters for downscaling consistency."
+        }
+      ]
+    },
+    {
+      "id": "home1-far",
+      "batch": "E",
+      "file": "E/home1-far.png",
+      "canonical_file": "E/home1-far.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. Far background layer only: dawn peach sky, soft paper clouds, distant sea horizon with one tiny hazy island silhouette, slightly out of focus. Lower 55% of the image left as plain sky-to-sea gradient. No characters, no text.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "E/home1-far.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Peach-to-coral dawn sky with cut-paper clouds and a tiny hazy island on the horizon. Below the horizon (lower ~58%) is a plain teal gradient with paper grain, which is usable as the plain lower area. Opaque, with no frame or border."
+        }
+      ]
+    },
+    {
+      "id": "home1-mid",
+      "batch": "E",
+      "file": "E/home1-mid.png",
+      "canonical_file": "E/home1-mid.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. Middle layer only on transparent background (PNG with alpha): rolling bright-green paper hills with cardboard edges filling the lower two thirds, a cream path curving from lower left to a small hilltop at the right, a strip of teal paper sea on the far right edge. The top third fully transparent. No buildings, no characters, no text.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "E/home1-mid.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Green felt-paper hills with cardboard edges fill the lower ~63%, with a cream path curving up to the right hilltop and a teal sea strip on the right. The top ~37% is fully transparent (first solid row 383/1024). The yellow-green glow in a raw view is RGB hidden under alpha 0; composited on teal the edge is clean. Use premultiplied resizing so the hidden RGB cannot bleed."
+        }
+      ]
+    },
+    {
+      "id": "home1-front",
+      "batch": "E",
+      "file": "E/home1-front.png",
+      "canonical_file": "E/home1-front.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. Foreground layer only on transparent background (PNG with alpha): tufts of curled paper grass, a few paper flowers, a small bush with berries and two rounded hill corners along the very bottom edge and lower corners; the center and top fully transparent. No characters, no text.",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "home-bookhouse",
+      "batch": "E",
+      "file": "E/home-bookhouse.png",
+      "canonical_file": "E/home-bookhouse.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A cozy treehouse library: a round paper tree with a little blue house built among the leaves, the roof is an open red book, a paper ladder leaning on the trunk. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "home-playground",
+      "batch": "E",
+      "file": "E/home-playground.png",
+      "canonical_file": "E/home-playground.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A tiny playground by a round blue paper pond: a small slide, a swing, lily pads. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "unjudged",
+      "judgements": []
+    },
+    {
+      "id": "home-piphouse",
+      "batch": "E",
+      "file": "E/home-piphouse.png",
+      "canonical_file": "E/home-piphouse.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A small cottage with a magenta folded-paper roof, yellow walls, round windows and a round door, a tiny mailbox with a blank flag. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "home-bookstand",
+      "batch": "E",
+      "file": "E/home-bookstand.png",
+      "canonical_file": "E/home-bookstand.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A small grassy mound with a wooden book stand on top, empty, ready to hold a picture book. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "prop-hornbird",
+      "batch": "F",
+      "file": "F/prop-hornbird.png",
+      "canonical_file": "F/prop-hornbird.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. An orange round paper bird whose beak is a small golden paper trumpet, standing, three-quarter view. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/prop-hornbird.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Matches ref-props horn bird closely, crisp paper construction."
+        }
+      ]
+    },
+    {
+      "id": "prop-crayon",
+      "batch": "F",
+      "file": "F/prop-crayon.png",
+      "canonical_file": "F/prop-crayon.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A chunky purple paper crayon standing upright, slightly tilted, with a wrapped blank paper label. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/prop-crayon.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Rolled-paper purple crayon matching ref, no label text."
+        }
+      ]
+    },
+    {
+      "id": "prop-conch",
+      "batch": "F",
+      "file": "F/prop-conch.png",
+      "canonical_file": "F/prop-conch.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A striped orange-and-pink paper conch seashell, opening facing the viewer. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/prop-conch.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Striped stitched conch matching ref, clean edge and soft contact shadow."
+        }
+      ]
+    },
+    {
+      "id": "prop-megaphone",
+      "batch": "F",
+      "file": "F/prop-megaphone.png",
+      "canonical_file": "F/prop-megaphone.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A blue paper megaphone with a small paper handle, tilted upward. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "fail",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/prop-megaphone.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Generate the blue paper megaphone on a small round stand from ref-props, with no bird or character in the image.",
+          "note": "Wrong subject: the file contains a near-duplicate of the horn bird instead of the megaphone."
+        }
+      ]
+    },
+    {
+      "id": "prop-openbook",
+      "batch": "F",
+      "file": "F/prop-openbook.png",
+      "canonical_file": "F/prop-openbook.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A small open picture book with blank cream pages and a red cover, lying open. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch1-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/prop-openbook.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Red stitched-cover open book with blank pages matching ref, no text on pages."
+        }
+      ]
+    },
+    {
+      "id": "stage-stump-island1",
+      "batch": "F",
+      "file": "F/stage-stump-island1.png",
+      "canonical_file": "F/stage-stump-island1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: a wide tree-stump table in a meadow, the flat top empty",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/stage-stump-island1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "A wide stump with a flat, empty corrugated-cardboard top fills the centre. Curl-paper trees frame both sides, with the sun at upper left and a meadow and flowers in front. Opaque, no border."
+        }
+      ]
+    },
+    {
+      "id": "stage-line-island1",
+      "batch": "F",
+      "file": "F/stage-line-island1.png",
+      "canonical_file": "F/stage-line-island1.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: a clothesline strung between two paper trees with empty wooden clothespins, meadow below",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "stage-desk-island1",
+      "batch": "F",
+      "file": "F/stage-desk-island1.png",
+      "canonical_file": "F/stage-desk-island1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: a cozy wooden desk top seen from above at an angle with a big blank cream sheet of paper in the center, crayons in a cup at the side",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch2-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/stage-desk-island1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "The big cream sheet is acceptable as a sheet of paper (a paper object, like the book exception, and explicitly requested). It is quite flat and vector-clean, with no visible thickness or hand-cut irregularity. A retry could add a slight deckled edge, but this is not a fail. Felt crayons in a stitched cup, a potted plant and wood-grain paper desk. Dawn hills on the horizon, light from upper left. Opaque, no border."
+        }
+      ]
+    },
+    {
+      "id": "stage-pond-island1",
+      "batch": "F",
+      "file": "F/stage-pond-island1.png",
+      "canonical_file": "F/stage-pond-island1.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: a round pond with six empty lily pads arranged in two rows",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "stage-cave-island1",
+      "batch": "F",
+      "file": "F/stage-cave-island1.png",
+      "canonical_file": "F/stage-cave-island1.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: the mouth of a friendly paper cave with soft echo rings made of layered paper arcs inside, an empty flat rock in front",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    },
+    {
+      "id": "stage-book-island1",
+      "batch": "F",
+      "file": "F/stage-book-island1.png",
+      "canonical_file": "F/stage-book-island1.png",
+      "exists": false,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: a calm reading nook: a big cushion and a low table with empty space in the center, soft plain backdrop",
+      "attempts": 1,
+      "verdict": "missing",
+      "judgements": []
+    }
+  ]
+}

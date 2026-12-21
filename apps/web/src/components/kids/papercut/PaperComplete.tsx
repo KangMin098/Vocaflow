@@ -13,6 +13,7 @@ import { press } from './PaperChoice'
 import { PaperCutWord } from './PaperCutWord'
 import { Bush, ClosedBook, CloudPuff, Flower, Hill, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
 import { sfx } from '@/lib/play-content/sfx'
+import { useLayer } from './game-art/context'
 import './paper-activity.css'
 
 type Sound = Parameters<typeof sfx>[0]
@@ -27,6 +28,19 @@ function Tag({ show, children }: { show: boolean; children: string }) {
 /** 누르면 흔들리기만 하는 장면 그림 */
 function Prop({ className, sound, children }: { className: string; sound?: Sound; children: React.ReactNode }) {
   return <span className={`pc-prop pc-sized ${className}`} aria-hidden="true" onPointerDown={react(sound)}>{children}</span>
+}
+
+/** 게임 그림 뒷배경 — 홈과 같은 섬 1 새벽 하늘·풀밭 그림(있을 때만). 있으면 언덕·덤불·땅 SVG 를 대신한다. */
+function useBackdrop() {
+  const far = useLayer('home1-far')
+  const mid = useLayer('home1-mid')
+  const node = (far || mid) && (
+    <>
+      {far && <img className="pc-game-far" src={far.src} width={far.w} height={far.h} alt="" aria-hidden="true" draggable={false} data-game-layer={far.key} onPointerDown={event => press(event.currentTarget)} />}
+      {mid && <img className="pc-game-mid" src={mid.src} width={mid.w} height={mid.h} alt="" aria-hidden="true" draggable={false} data-game-layer={mid.key} onPointerDown={event => press(event.currentTarget)} />}
+    </>
+  )
+  return { node, ground: !!mid }
 }
 
 /** 오늘 만난 낱말 — 코스 순서대로, 겹침 없이, 최대 4개 */
@@ -47,20 +61,22 @@ export function PaperComplete({ course, wordsToday, wordsNew, bookCover, onHello
   const labels = useFirstTimes('complete')
   const fresh = wordsNew !== null && wordsNew > 0 ? wordsNew : null
   const met = metWordsOf(course)
+  const backdrop = useBackdrop()
   return (
     <main className="pc-complete" aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
       <h1 className="pc-sr">핍과 한 바퀴!</h1>
+      {backdrop.node}
       <div className="pc-layer pc-layer-far">
         <Prop className="pc-complete-cloud pc-complete-cloud-a"><CloudPuff /></Prop>
         <Prop className="pc-complete-cloud pc-complete-cloud-b"><CloudPuff /></Prop>
         {[0, 1, 2].map(i => <Prop key={i} className={`pc-complete-star pc-complete-star-${i}`} sound="paper-flap"><PaperStar /></Prop>)}
       </div>
       <div className="pc-layer pc-layer-mid">
-        <Prop className="pc-complete-hill pc-complete-hill-a"><Hill /></Prop>
-        <Prop className="pc-complete-hill pc-complete-hill-b"><Hill /></Prop>
-        <Prop className="pc-complete-bush"><Bush /></Prop>
+        {!backdrop.ground && <Prop className="pc-complete-hill pc-complete-hill-a"><Hill /></Prop>}
+        {!backdrop.ground && <Prop className="pc-complete-hill pc-complete-hill-b"><Hill /></Prop>}
+        {!backdrop.ground && <Prop className="pc-complete-bush"><Bush /></Prop>}
       </div>
-      <div className="pc-choice-ground pc-complete-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={23} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>
+      {!backdrop.ground && <div className="pc-choice-ground pc-complete-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={23} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>}
       {[0, 1, 2, 3].map(i => <Prop key={i} className={`pc-complete-flower pc-complete-flower-${i}`}><Flower /></Prop>)}
 
       {/* 땅 위에 선 큰 책 — 펼친 책이 덮이고 표지에 도장. 책은 네모가 허락된 유일한 물건이다. */}
@@ -110,18 +126,20 @@ export function PaperComplete({ course, wordsToday, wordsNew, bookCover, onHello
 
 /** 끝낸 것이 없는 하루 마침 — 언덕 위 덮인 오늘의 책(반짝) · 그 책을 가리키는 핍 · 집. 보이는 글·숫자 없음, 누를 것 9개 이하. */
 export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
+  const backdrop = useBackdrop()
   return (
     <main className="pc-complete pc-complete-empty" aria-label="오늘의 책이 기다려요">
       <h1 className="pc-sr">오늘의 책이 기다려요</h1>
+      {backdrop.node}
       <div className="pc-layer pc-layer-far">
         <Prop className="pc-complete-cloud pc-complete-cloud-a"><CloudPuff /></Prop>
         <Prop className="pc-complete-cloud pc-complete-cloud-b"><CloudPuff /></Prop>
       </div>
       <div className="pc-layer pc-layer-mid">
-        <Prop className="pc-complete-hill pc-complete-hill-a"><Hill /></Prop>
-        <Prop className="pc-complete-hill pc-complete-hill-b"><Hill /></Prop>
+        {!backdrop.ground && <Prop className="pc-complete-hill pc-complete-hill-a"><Hill /></Prop>}
+        {!backdrop.ground && <Prop className="pc-complete-hill pc-complete-hill-b"><Hill /></Prop>}
       </div>
-      <div className="pc-choice-ground pc-complete-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={23} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>
+      {!backdrop.ground && <div className="pc-choice-ground pc-complete-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={23} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>}
       {[0, 1].map(i => <Prop key={i} className={`pc-complete-flower pc-complete-flower-${i}`}><Flower /></Prop>)}
       {/* 작은 언덕 위 덮인 오늘의 책 — 반짝인다 */}
       <div className="pc-empty-mound" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}>

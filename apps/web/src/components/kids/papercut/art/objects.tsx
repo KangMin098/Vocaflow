@@ -200,13 +200,21 @@ function FlagPictureImage({ picture, cx, cy, r }: { picture: FlagPicture; cx: nu
   )
 }
 
-export function Flag({ size, className, title, variant = 0, seed, picture, muted = false, base = true }: ArtProps & VariantProps & { picture?: FlagPicture; muted?: boolean; base?: boolean }) {
+export function Flag({ size, className, title, variant = 0, seed, picture, muted = false, base = true, pictureSpot }: ArtProps & VariantProps & { picture?: FlagPicture; muted?: boolean; base?: boolean; /** 게임 그림 깃발에서 천 가운데(viewBox 80×130) — 낱말 그림을 얹는 곳 */ pictureSpot?: { x: number; y: number; r: number } }) {
   const clip = 'pcf' + useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const shape = FLAG_CLOTHS[variant] ?? FLAG_CLOTHS[0]
   const [fill, deep] = muted ? [C.retry, C.stoneDeep] : ACCENTS[((seed ?? variant * 2) % ACCENTS.length + ACCENTS.length) % ACCENTS.length]
   const [px, py, pr] = shape.pic
+  const spot = pictureSpot ?? { x: px, y: py, r: pr }
+  // 게임 그림일 때: 그림 깃발 위 천 가운데에 낱말 그림을 둥근 종이 딱지로 얹는다
+  const overlay = picture !== undefined ? (
+    <g className="pc-flag-picture" data-part="picture">
+      <circle cx={spot.x} cy={spot.y} r={spot.r + 1.8} fill={C.paper} stroke={deep} strokeWidth={1.4} />
+      <FlagPictureImage picture={picture} cx={spot.x} cy={spot.y} r={spot.r} />
+    </g>
+  ) : undefined
   return (
-    <ArtSvg name="Flag" w={80} h={130} defaultSize={90} size={size} title={title} className={`${muted ? 'pc-flag-muted' : ''}${className ? ` ${className}` : ''}`.trim() || undefined} extra={{ 'data-variant': String(variant), 'data-muted': muted ? 'true' : undefined }}>
+    <ArtSvg name="Flag" w={80} h={130} defaultSize={90} size={size} title={title} className={`${muted ? 'pc-flag-muted' : ''}${className ? ` ${className}` : ''}`.trim() || undefined} extra={{ 'data-variant': String(variant), 'data-muted': muted ? 'true' : undefined }} raster={variant} overlay={overlay}>
       <g transform={jitterTransform(seed, 22, 126)}>
         <Contact cx={22} cy={126} rx={18} ry={3} />
         {base ? <FoldBase cx={22} y={121} w={16} h={7} /> : <Piece d={FL.mound} fill={C.groundDeep} />}

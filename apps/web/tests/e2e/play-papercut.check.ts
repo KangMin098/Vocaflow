@@ -14,6 +14,15 @@
 //   그래서 코스 시작(beginCourse 기록)은 실패하고, 듣고 고르기의 보기 단계는 실제 경로로 닿지 못하면 「fixture」 로 표시한다.
 // 결과: checks.json · checks.md · <screen>-<w>x<h>.png · compare-<screen>.png · compare3-<화면>.png(옛|1차|2차) · states/ · flow.webm
 //   단계만: --only=home,map,activity,complete,activity-fixture,complete-fixture,map-fixture,states,sound · 1차 사진: PAPERCUT_ROUND1(기본 <OUT>/round1)
+//
+// 고정 화면만(로그인·실제 경로 없음 — 개발 서버는 미디어 GET 용으로만 필요):
+//   node tests/e2e/play-papercut.check.ts --fixtures-only --gameart on    → <OUT>/gameart-on/
+//   node tests/e2e/play-papercut.check.ts --fixtures-only --gameart off   → <OUT>/gameart-off/
+//   일곱 화면: home · map · island · activity(player) · complete · book · tree(<screen>-fixture). 상태 캡처·소리·세로·동영상은 실제 경로라 건너뛴다.
+//   --gameart on|off(기본 on): 고정 화면 주소에 &play_gameart=<v> 를 붙인다. 이 플래그(또는 --fixtures-only)가 있으면 결과는 <OUT>/gameart-<v>/,
+//   두 실행이 모두 끝나 있으면 <OUT>/compare-gameart-<화면>.png(왼쪽 on | 오른쪽 off)를 만든다.
+// 원화 일치(art consistency): 화면의 래스터(svg.pc-art-raster[data-raster] · img[data-game-layer])가 GAME_ASSETS 에 있고
+//   art-src/game/ledger.json 에서 verdict "pass" 인지, 아직 임시 SVG 인 자리(svg.pc-art[data-papercut-art]:not(.pc-art-raster))는 몇인지.
 import { createRequire } from 'node:module'
 import { parseEnv } from 'node:util'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, rmSync } from 'node:fs'
@@ -25,8 +34,19 @@ const { chromium } = requireWeb('@playwright/test')
 const sharp = requireWeb('sharp')
 
 const BASE = process.env.PAPERCUT_BASE ?? 'http://localhost:3100'
-const OUT = process.env.PAPERCUT_OUT ?? path.resolve(web, '../../output/play-papercut')
-const args = new Set(process.argv.slice(2))
+const argv = process.argv.slice(2)
+const args = new Set(argv)
+const FIXTURES_ONLY = args.has('--fixtures-only')
+/** --gameart on|off 또는 --gameart=on|off (기본 on) */
+const gameartArg = (() => {
+  const eq = argv.find(a => a.startsWith('--gameart='))?.slice(10)
+  const at = argv.indexOf('--gameart')
+  return eq ?? (at >= 0 ? argv[at + 1] : undefined)
+})()
+if (gameartArg !== undefined && gameartArg !== 'on' && gameartArg !== 'off') throw new Error(`--gameart must be on or off (got ${gameartArg})`)
+const GAMEART: 'on' | 'off' = gameartArg ?? 'on'
+const OUT_ROOT = process.env.PAPERCUT_OUT ?? path.resolve(web, '../../output/play-papercut')
+const OUT = gameartArg !== undefined || FIXTURES_ONLY ? path.join(OUT_ROOT, `gameart-${GAMEART}`) : OUT_ROOT
 const SCREENS = ['home', 'map', 'activity', 'complete'] as const
 type Screen = typeof SCREENS[number]
 const VIEWPORTS = [{ width: 1194, height: 834 }, { width: 1024, height: 768 }, { width: 1366, height: 1024 }, { width: 960, height: 600 }]
@@ -133,19 +153,47 @@ async function fixtureBundle(): Promise<string> {
   return fixtureHtml
 }
 const FIXTURE_PATH = '/__play-papercut-fixture'
-type Fixture = 'activity-fixture' | 'complete-fixture' | 'map-fixture'
-const rootOf = (screen: string) => screen.replace(/-fixture$/, '')
+type Fixture = 'activity-fixture' | 'complete-fixture' | 'map-fixture' | 'home-fixture' | 'island-fixture' | 'book-fixture' | 'tree-fixture'
+/** --fixtures-only 의 일곱 화면(순서 = 표 순서) */
+const FIXTURES_ONLY_RUN: Fixture[] = ['home-fixture', 'map-fixture', 'island-fixture', 'activity-fixture', 'complete-fixture', 'book-fixture', 'tree-fixture']
+/** 화면 이름 → 그 화면을 감싸는 [data-papercut-screen] 값(섬 안은 지도 루트 · 책은 활동 루트 · 나무는 홈 위 장) */
+const ROOT_OF: Record<string, string> = { island: 'map', book: 'activity', tree: 'home' }
+const rootOf = (screen: string) => { const base = screen.replace(/-fixture$/, ''); return ROOT_OF[base] ?? base }
+/** 고정 화면 → 입구 파일의 장면(#hash) */
+const fixtureScene = (screen: string) => screen === 'activity-fixture' ? 'player' : screen.replace(/-fixture$/, '')
+/** 같은 문서 안 #hash 이동은 다시 읽지 않는다 — 고정 화면은 매번 새로 읽도록 주소에 번호를 붙인다. */
+let fixtureLoads = 0
+const fixtureUrl = (scene: string, art: 'classic' | 'default') => `${BASE}${FIXTURE_PATH}?play_art=${art}&play_gameart=${GAMEART}&scene=${scene}&n=${++fixtureLoads}#${scene}`
 
 async function reach(page: any, screen: Screen | 'island' | Fixture, classic = false): Promise<string | null> {
   if (screen.endsWith('-fixture')) {
     const html = await fixtureBundle()
     await page.route(`${BASE}${FIXTURE_PATH}*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
-    const scene = screen === 'activity-fixture' ? 'player' : rootOf(screen)
-    await page.goto(`${BASE}${FIXTURE_PATH}?play_art=${classic ? 'classic' : 'default'}&scene=${scene}#${scene}`, { timeout: 120_000 })
+    const scene = fixtureScene(screen)
+    await page.goto(fixtureUrl(scene, classic ? 'classic' : 'default'), { timeout: 120_000 })
     await settle(page, 1500)
-    if (classic && scene === 'player') { await page.locator('button[aria-label="안내 듣고 활동 시작"]').first().click().catch(() => {}); await settle(page, 2000) }
+    if (classic && (scene === 'player' || scene === 'book')) { await page.locator('button[aria-label="안내 듣고 활동 시작"]').first().click().catch(() => {}); await settle(page, 2000) }
     if (classic) return null
-    if (scene !== 'player') return await page.locator(`[data-papercut-screen=${scene}]`).count() ? null : `fixture: no [data-papercut-screen=${scene}]`
+    const root = rootOf(screen)
+    if (scene === 'island') {
+      // 섬 안은 아이처럼 섬 1 을 눌러 들어간다(PaperMap 의 inside 는 누름으로만 열린다).
+      if (!await page.locator('[data-papercut-screen=map]').count()) return 'fixture: no [data-papercut-screen=map]'
+      const island1 = page.locator('[data-papercut-screen=map] .pm-island[data-island-no="1"][data-ready=true]')
+      if (!await island1.count()) return 'fixture: island 1 not ready on the sea map'
+      await island1.first().click()
+      await page.locator('[data-map-view=island]').waitFor({ timeout: 15_000 }).catch(() => {})
+      await settle(page, 1500)
+      if (!await page.locator('[data-map-view=island][data-island-no="1"]').count()) return 'fixture: tapping island 1 did not open [data-map-view=island]'
+      return null
+    }
+    if (scene === 'tree') return await page.locator('[data-papercut-screen=home] .pc-sheet').count() ? null : 'fixture: no [data-papercut-screen=home] .pc-sheet'
+    if (scene === 'book') {
+      // 책은 활동 안내(시작 단추)가 있으면 듣고 고르기와 같이 눌러 연다.
+      const start = page.locator('[data-papercut-screen=activity] button[aria-label="안내 듣고 활동 시작"]')
+      if (await start.count()) { await start.first().click(); await settle(page, 2000) }
+      return await page.locator('[data-papercut-screen=activity]').count() ? null : 'fixture: no [data-papercut-screen=activity]'
+    }
+    if (scene !== 'player') return await page.locator(`[data-papercut-screen=${root}]`).count() ? null : `fixture: no [data-papercut-screen=${root}]`
     const start = page.locator('[data-papercut-screen=activity] button[aria-label="안내 듣고 활동 시작"]')
     if (!await start.count()) return 'fixture: no start button'
     await start.first().click()
@@ -207,10 +255,11 @@ function domMeasure(screen: string) {
   const alpha = (c: string) => { const m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return c === 'transparent' ? 0 : 1; const p = m[1].split(/[ ,/]+/).filter(Boolean); return p.length > 3 ? parseFloat(p[3]) : 1 }
   const all = [...document.querySelectorAll('body *')].filter(inScope)
 
-  // 1 직사각형 그릇
+  // 1 직사각형 그릇 — 책·책장([data-papercut-book])과 그림 파일 자체(래스터 img·svg·image)는 뺀다. 그림을 감싼 그릇(단추·꼬리표·틀)은 그대로 잰다.
+  const RASTER = 'img[data-game-layer], svg.pc-art-raster, image.pc-raster'
   const rects: any[] = []
   for (const el of all) {
-    if (!(el instanceof HTMLElement) || el.closest('[data-papercut-book]') || !visible(el)) continue
+    if (!(el instanceof HTMLElement) || el.closest('[data-papercut-book]') || el.matches(RASTER) || !visible(el)) continue
     const r = el.getBoundingClientRect()
     if (r.width < 12 || r.height < 12 || r.width * r.height > vw * vh * 0.9) continue
     const s = getComputedStyle(el)
@@ -248,9 +297,21 @@ function domMeasure(screen: string) {
   // 5 그림 요소 후보(밖 svg/img, 24px 초과)
   const pics = all.filter(el => (el.matches('svg, img')) && visible(el) && !(el.parentElement && el.parentElement.closest('svg'))).filter(el => { const r = el.getBoundingClientRect(); return r.width > 24 && r.height > 24 && r.width * r.height < vw * vh * 0.25 && r.width < vw * 0.9 })
   const pictures = pics.map(el => { const r = el.getBoundingClientRect(); return { el: label(el), x: r.x + r.width / 2, y: r.y + r.height / 2, w: Math.round(r.width), h: Math.round(r.height) } })
+  // 9 누름 단위(채도 비교용) — 보이는 button · a · [data-react] · [role=button] 의 상자(화면 안으로 자른 값)
+  const pressables = all.filter(el => el.matches('button, a, [data-react], [role=button]') && visible(el)).map(el => {
+    const r = el.getBoundingClientRect()
+    const x0 = Math.max(0, r.left), y0 = Math.max(0, r.top), x1 = Math.min(vw, r.right), y1 = Math.min(vh, r.bottom)
+    return { el: label(el), x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
+  }).filter(b => b.w >= 2 && b.h >= 2)
+  // 10 원화 일치 — 쓰는 래스터(이름표)와 아직 임시 SVG 인 자리
+  const rasters: { key: string; kind: 'svg' | 'layer'; visible: boolean }[] = [
+    ...[...document.querySelectorAll('svg.pc-art-raster[data-raster]')].map(el => ({ key: el.getAttribute('data-raster') ?? '', kind: 'svg' as const, visible: visible(el) })),
+    ...[...document.querySelectorAll('img[data-game-layer]')].map(el => ({ key: el.getAttribute('data-game-layer') ?? '', kind: 'layer' as const, visible: visible(el) })),
+  ]
+  const tempSvgs = [...document.querySelectorAll('svg.pc-art[data-papercut-art]:not(.pc-art-raster)')].filter(el => { const r = el.getBoundingClientRect(); return r.width * r.height > 0 && visible(el) }).map(el => el.getAttribute('data-papercut-art') ?? '?')
   return {
     present: !!root, parallax: root?.dataset.parallax ?? null,
-    rects, lucide, hangul, numerals, texts, pictures,
+    rects, lucide, hangul, numerals, texts, pictures, pressables, rasters, tempSvgs,
     touch: { total: interactive.length, small },
     tabbable: interactive.filter(el => (el as HTMLElement).tabIndex >= 0).length,
   }
@@ -317,6 +378,89 @@ function dominantColors(shot: { data: Buffer; width: number; height: number }) {
   }
   const hex = (v: number) => Math.round(v).toString(16).padStart(2, '0')
   return [...bins.values()].filter(b => b.n / total >= 0.05).sort((a, b) => b.n - a.n).map(b => ({ color: `#${hex(b.r / b.n)}${hex(b.g / b.n)}${hex(b.b / b.n)}`, share: +(b.n / total).toFixed(3) }))
+}
+
+/**
+ * 누름 단위가 배경보다 채도가 높은가 — 보이는 누름 상자들(겹침은 한 번만) 안 평균 HSL 채도 vs 화면 전체 평균 채도.
+ * 화면 절반을 넘는 상자(화면을 덮는 누름 틀)는 배경과 같아 비교가 무의미하므로 빼고 그 수를 남긴다. 누름 상자가 없으면 판정하지 않는다(null).
+ */
+function pressableSaturation(shot: { data: Buffer; width: number; height: number }, boxes: { el: string; x: number; y: number; w: number; h: number }[]) {
+  const sat = (i: number) => {
+    const r = shot.data[i]! / 255, g = shot.data[i + 1]! / 255, b = shot.data[i + 2]! / 255
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min
+    if (d === 0) return 0
+    const l = (max + min) / 2
+    return d / (1 - Math.abs(2 * l - 1))
+  }
+  const W = shot.width, H = shot.height, STEP = 2
+  const big = boxes.filter(b => b.w * b.h > W * H * 0.5)
+  const used = boxes.filter(b => b.w * b.h <= W * H * 0.5)
+  const mask = new Uint8Array(W * H)
+  for (const b of used) {
+    const x0 = Math.max(0, Math.floor(b.x)), y0 = Math.max(0, Math.floor(b.y)), x1 = Math.min(W, Math.ceil(b.x + b.w)), y1 = Math.min(H, Math.ceil(b.y + b.h))
+    for (let y = y0; y < y1; y++) mask.fill(1, y * W + x0, y * W + x1)
+  }
+  let all = 0, allN = 0, press = 0, pressN = 0
+  for (let y = 0; y < H; y += STEP) for (let x = 0; x < W; x += STEP) {
+    const s = sat((y * W + x) * 3)
+    all += s; allN++
+    if (mask[y * W + x]) { press += s; pressN++ }
+  }
+  const background = allN ? all / allN : 0
+  const pressable = pressN ? press / pressN : null
+  return {
+    pressable: pressable === null ? null : +pressable.toFixed(3), background: +background.toFixed(3),
+    boxes: used.length, skippedLarge: big.map(b => b.el).slice(0, 4), sampledPixels: pressN,
+    pass: pressable === null ? null : pressable > background,
+  }
+}
+
+/* ---------- 원화 일치: GAME_ASSETS(생성물) · art-src/game/ledger.json(판정 원장) ---------- */
+const ASSETS_FILE = path.join(web, 'src/components/kids/papercut/game-art/assets.generated.ts')
+const LEDGER_FILE = path.resolve(web, '../../art-src/game/ledger.json')
+function loadArtSources(): { assetKeys: Set<string>; assetsNote: string | null; ledger: Map<string, string> | null; ledgerNote: string | null } {
+  let assetKeys = new Set<string>(), assetsNote: string | null = null
+  try {
+    const text = readFileSync(ASSETS_FILE, 'utf8')
+    const block = /GAME_ASSETS\s*=\s*\{([\s\S]*?)\n\}\s*as const/.exec(text)?.[1]
+    if (block === undefined) assetsNote = 'GAME_ASSETS block not found'
+    else assetKeys = new Set([...block.matchAll(/^\s*(?:'([^']+)'|"([^"]+)"|([\w$-]+))\s*:\s*\{/gm)].map(m => m[1] ?? m[2] ?? m[3]!))
+  } catch (error) { assetsNote = `assets file unreadable: ${String((error as Error).message).slice(0, 80)}` }
+  if (!existsSync(LEDGER_FILE)) return { assetKeys, assetsNote, ledger: null, ledgerNote: 'ledger missing' }
+  try {
+    const raw = JSON.parse(readFileSync(LEDGER_FILE, 'utf8'))
+    // 형태: { entries: [{ id, verdict }] } · [{ id, verdict }] · { <id>: { verdict } }
+    const list: any[] = Array.isArray(raw) ? raw : Array.isArray(raw?.entries) ? raw.entries : Object.entries(raw ?? {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]: [string, any]) => ({ id, ...v }))
+    const ledger = new Map<string, string>()
+    for (const e of list) if (e && typeof e.id === 'string') ledger.set(e.id, String(e.verdict ?? 'unknown'))
+    return { assetKeys, assetsNote, ledger, ledgerNote: null }
+  } catch (error) { return { assetKeys, assetsNote, ledger: null, ledgerNote: `ledger unreadable: ${String((error as Error).message).slice(0, 80)}` } }
+}
+const ART = loadArtSources()
+/** 화면 하나의 원화 일치: 래스터마다 GAME_ASSETS 에 있는가 · 원장 판정이 pass 인가 + 임시 SVG 자리 */
+function artConsistency(rasters: { key: string; kind: string; visible: boolean }[], tempSvgs: string[]) {
+  const byKey = new Map<string, { key: string; kinds: Set<string>; count: number; visible: number }>()
+  for (const r of rasters) {
+    const row = byKey.get(r.key) ?? { key: r.key, kinds: new Set<string>(), count: 0, visible: 0 }
+    row.kinds.add(r.kind); row.count++; if (r.visible) row.visible++
+    byKey.set(r.key, row)
+  }
+  const list = [...byKey.values()].map(row => {
+    const inAssets = ART.assetKeys.has(row.key)
+    const verdict = ART.ledger ? ART.ledger.get(row.key) ?? 'not in ledger' : null
+    return { key: row.key, kinds: [...row.kinds].join('+'), count: row.count, visible: row.visible, inAssets, verdict, pass: inAssets && verdict === 'pass' }
+  })
+  const temp: Record<string, number> = {}
+  for (const name of tempSvgs) temp[name] = (temp[name] ?? 0) + 1
+  const notInAssets = list.filter(r => !r.inAssets).map(r => r.key)
+  const notPass = ART.ledger ? list.filter(r => r.verdict !== 'pass').map(r => `${r.key} (${r.verdict})`) : []
+  // 원장이 없으면 「pass」 확인을 못 한다 — GAME_ASSETS 에 없는 래스터가 있으면 FAIL, 아니면 판정 없음(—)
+  const pass = notInAssets.length ? false : ART.ledger ? notPass.length === 0 : (list.length ? null : true)
+  return {
+    pass, rasters: list, rasterCount: list.length, notInAssets, notPass,
+    ledger: ART.ledgerNote ?? `${ART.ledger!.size} entries`, assets: ART.assetsNote ?? `${ART.assetKeys.size} keys`,
+    tempSvgCount: tempSvgs.length, tempSvgs: temp,
+  }
 }
 
 const lum = (rgb: number[]) => { const [r, g, b] = rgb.map(v => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
@@ -839,23 +983,24 @@ async function captureStates(newContext: (opts?: any) => Promise<any>) {
 
 /* ---------- 실행 ---------- */
 // --report-only: 브라우저 없이 checks.json 에서 표만 다시 쓴다.
-const report: any = args.has('--report-only') ? JSON.parse(readFileSync(path.join(OUT, 'checks.json'), 'utf8')) : { base: BASE, startedAt: new Date().toISOString(), notes: [] as string[], blocked: [] as string[], screens: {}, switchOff: {}, portrait: [] }
+const report: any = args.has('--report-only') ? JSON.parse(readFileSync(path.join(OUT, 'checks.json'), 'utf8')) : { base: BASE, startedAt: new Date().toISOString(), mode: FIXTURES_ONLY ? 'fixtures-only' : 'real-routes + fixtures', gameart: GAMEART, notes: [] as string[], blocked: [] as string[], screens: {}, switchOff: {}, portrait: [] }
 const browser = args.has('--report-only') ? null : await chromium.launch()
 if (browser) try {
-  const { state, notes } = await login(browser)
+  // --fixtures-only: 로그인하지 않는다(고정 화면은 인증·DB 없이 그린다). 읽기 전용 막음은 그대로 건다.
+  const { state, notes } = FIXTURES_ONLY ? { state: undefined, notes: ['fixtures-only: no login, no real routes'] } : await login(browser)
   report.notes.push(...notes)
   const newContext = async (opts: any = {}) => {
-    const ctx = await browser.newContext({ storageState: state, hasTouch: true, viewport: VIEWPORTS[0], ...opts })
+    const ctx = await browser.newContext({ ...(state ? { storageState: state } : {}), hasTouch: true, viewport: VIEWPORTS[0], ...opts })
     await readOnly(ctx, report.blocked)
     return ctx
   }
 
   const only = [...args].find(a => a.startsWith('--only='))?.slice(7).split(',')
-  const RUN: (Screen | Fixture)[] = [...SCREENS, 'activity-fixture', 'complete-fixture', 'map-fixture']
+  const RUN: (Screen | Fixture)[] = FIXTURES_ONLY ? FIXTURES_ONLY_RUN : [...SCREENS, 'activity-fixture', 'complete-fixture', 'map-fixture']
   for (const screen of RUN) {
     if (only && !only.includes(screen)) continue
     // 고정 화면(fixture)은 늘 함께 잰다(읽기 전용 계정은 진행 상태를 만들 수 없다: 보기 단계 · 하루 마침 · 섬 목록). --no-fixtures 로 끈다.
-    if (screen.endsWith('-fixture') && args.has('--no-fixtures')) continue
+    if (screen.endsWith('-fixture') && args.has('--no-fixtures') && !FIXTURES_ONLY) continue
     const entry: any = report.screens[screen] = { source: screen.endsWith('-fixture') ? 'FIXTURE (esbuild real components, local data, no DB)' : 'real-route', viewports: {} }
     const ctx = await newContext()
     const page = await ctx.newPage()
@@ -882,11 +1027,14 @@ if (browser) try {
         }
       }
       if (screen === 'activity-fixture') entry.stage = await page.locator('[data-papercut-screen=activity] [data-choice-state], [data-papercut-screen=activity] .kids-answer').count() ? 'choices' : 'no choices'
+      if (screen === 'book-fixture') entry.stage = await page.locator('[data-papercut-screen=activity] [data-papercut-book]').count() ? 'paper book' : 'no [data-papercut-book] (game art off → old book view)'
       await page.screenshot({ path: path.join(OUT, `${screen}-${key}.png`) })
       const dom = await page.evaluate(domMeasure, rootOf(screen))
       const fonts = await platformFonts(page, client)
       const shot = await rawShot(page)
       const colors = dominantColors(shot)
+      const saturation = pressableSaturation(shot, dom.pressables)
+      const art = artConsistency(dom.rasters, dom.tempSvgs)
       const contrastResult = await contrast(page, dom.texts)
       const focus = await focusCheck(page, rootOf(screen))
       const v: any = {
@@ -895,7 +1043,7 @@ if (browser) try {
         fonts: fonts.used, badFonts: fonts.bad.slice(0, 8),
         hangul: dom.hangul.length, hangulList: dom.hangul.slice(0, 8),
         numerals: dom.numerals.length, numeralList: dom.numerals.slice(0, 10),
-        colors, dominant: colors.length,
+        colors, dominant: colors.length, saturation, art,
         touchSmall: dom.touch.small, touchTotal: dom.touch.total,
         focus, contrast: { checked: contrastResult.checked, fails: contrastResult.fails.slice(0, 10), failCount: contrastResult.fails.length },
       }
@@ -917,14 +1065,15 @@ if (browser) try {
       await ctx.close()
     }
     // 스위치 끔 + 옛/새 나란히
-    if (screen !== 'map-fixture') {
+    // 지도·섬·홈·나무 고정 화면은 종이 컴포넌트를 바로 그린다(옛/새 스위치는 KidsApp 에 있다) — 스위치 끔 비교는 하지 않는다.
+    if (!['map-fixture', 'island-fixture', 'home-fixture', 'tree-fixture'].includes(screen)) {
       const ctx = await newContext()
       const page = await ctx.newPage()
       await reach(page, screen === 'map' ? 'home' : screen, true)
       const oldShot = await page.screenshot({ path: path.join(OUT, `classic-${screen}.png`) })
       const papercutLeft = await page.locator('[data-papercut-screen]').count()
       const oldWorld = await page.locator('.kids-world, main').count()
-      const reset = screen.endsWith('-fixture') ? `${BASE}${FIXTURE_PATH}?play_art=default#${screen === 'activity-fixture' ? 'player' : rootOf(screen)}` : `${BASE}${screen === 'activity' ? '/kids/course' : screen === 'complete' ? '/kids/complete' : '/kids'}?play_art=default`
+      const reset = screen.endsWith('-fixture') ? fixtureUrl(fixtureScene(screen), 'default') : `${BASE}${screen === 'activity' ? '/kids/course' : screen === 'complete' ? '/kids/complete' : '/kids'}?play_art=default`
       await page.goto(reset, { timeout: 300_000 }); await settle(page, 1500)
       const back = await page.locator('[data-papercut-screen]').count()
       report.switchOff[screen] = { classicHasPapercut: papercutLeft, classicHasOldMain: oldWorld > 0, defaultRestoresPapercut: back > 0, oldUsedFor: screen === 'map' ? 'classic home (map lives on home)' : screen }
@@ -939,12 +1088,13 @@ if (browser) try {
   }
 
   // 상태 캡처
-  if (!only || only.includes('states')) { log('states'); report.states = await captureStates(newContext) }
+  // --fixtures-only: 상태 캡처·소리·세로·동영상은 실제 경로(/kids)를 쓰므로 건너뛴다.
+  if (!FIXTURES_ONLY && (!only || only.includes('states'))) { log('states'); report.states = await captureStates(newContext) }
   // 소리(§9)
-  if (!only || only.includes('sound')) { log('sound'); report.sound = await soundCheck(newContext) }
+  if (!FIXTURES_ONLY && (!only || only.includes('sound'))) { log('sound'); report.sound = await soundCheck(newContext) }
 
   // 세로·휴대폰 — 돌림 안내만
-  for (const viewport of only ? [] : PORTRAITS) {
+  for (const viewport of only || FIXTURES_ONLY ? [] : PORTRAITS) {
     const ctx = await newContext({ viewport })
     const page = await ctx.newPage()
     await page.goto(`${BASE}/kids`, { timeout: 300_000 }); await settle(page, 1500)
@@ -961,7 +1111,7 @@ if (browser) try {
   }
 
   // 동영상: 홈 → 지도 → 섬 안 → 활동 → 마침
-  if (!args.has('--skip-video') && !only) {
+  if (!args.has('--skip-video') && !only && !FIXTURES_ONLY) {
     const videoDir = path.join(OUT, '.video')
     rmSync(videoDir, { recursive: true, force: true })
     const ctx = await newContext({ recordVideo: { dir: videoDir, size: VIEWPORTS[0] } })
@@ -1010,6 +1160,10 @@ for (const screen of Object.keys(report.screens)) {
     rects: max(v => v.rects), lucide: max(v => v.lucide), badFonts: max(v => v.badFonts.length), hangul: max(v => v.hangul),
     taps: def.taps ? `${def.taps.reacted}/${def.taps.total} (${def.taps.ratio})` : null, tapRatio: def.taps?.ratio ?? null,
     numerals: max(v => v.numerals), dominant: max(v => v.dominant),
+    // 누름 채도 > 배경: 크기 하나라도 FAIL 이면 FAIL, 판정된 크기가 없으면 —(누름 상자 없음). 여유는 최악 크기의 (누름 − 배경).
+    satPass: live.some(([, v]) => v.saturation?.pass === false) ? false : live.some(([, v]) => v.saturation?.pass === true) ? true : null,
+    satMargin: (() => { const d = live.map(([, v]) => v.saturation).filter((x: any) => x && x.pressable !== null).map((x: any) => x.pressable - x.background); return d.length ? +Math.min(...d).toFixed(3) : null })(),
+    artPass: def.art ? def.art.pass : null, artRasters: def.art?.rasterCount ?? null, artTemp: def.art?.tempSvgCount ?? null,
     touchSmall: max(v => v.touchSmall.length), noRing: max(v => v.focus.noRing.length + v.focus.unreached.length),
     reduced: entry.reducedMotion?.moving ? entry.reducedMotion.moving.length : null,
     contrastFails: max(v => v.contrast.failCount),
@@ -1032,29 +1186,38 @@ const choose = (row: string, real: string, route: string, fixture: string | null
   else picks.push({ row, key: fixture, route: 'FIXTURE', why: fixtureWhy })
   void route
 }
-choose('home', 'home', '/kids', null, true, '')
-choose('map (+ island)', 'map', '/kids → boat', 'map-fixture', liveReal('map'), realWhy('map', '/kids → boat'))
-choose('activity (listen & choose)', 'activity', '/kids/course', 'activity-fixture', liveReal('activity') && report.screens.activity?.stage === 'choices', realWhy('activity', '/kids/course'))
-// 읽기 전용 아이는 오늘 마친 코스가 없다 → 실제 /kids/complete 는 빈 날 화면이다(아래 별도 줄).
-choose('complete (day complete)', 'complete', '/kids/complete', 'complete-fixture', false, 'real /kids/complete: the read-only child has no course finished today, so it shows the empty view (own row below)')
-if (picks.at(-1)!.route === 'FIXTURE' && report.screens.complete) picks.push({ row: 'complete — empty day', key: 'complete', route: 'real' })
+const FIXTURE_ROWS: Record<string, string> = { 'home-fixture': 'home', 'map-fixture': 'map (sea)', 'island-fixture': 'island 1 (inside)', 'activity-fixture': 'activity (listen & choose)', 'complete-fixture': 'complete (day complete)', 'book-fixture': 'book (reading)', 'tree-fixture': 'English tree (home sheet)' }
+if (FIXTURES_ONLY) {
+  // 고정 화면만: 일곱 줄 모두 FIXTURE(로그인·실제 경로 없음 — 표 위 한 줄로 밝힌다)
+  for (const key of FIXTURES_ONLY_RUN) if (report.screens[key]) picks.push({ row: FIXTURE_ROWS[key]!, key, route: 'FIXTURE' })
+} else {
+  choose('home', 'home', '/kids', null, true, '')
+  choose('map (+ island)', 'map', '/kids → boat', 'map-fixture', liveReal('map'), realWhy('map', '/kids → boat'))
+  choose('activity (listen & choose)', 'activity', '/kids/course', 'activity-fixture', liveReal('activity') && report.screens.activity?.stage === 'choices', realWhy('activity', '/kids/course'))
+  // 읽기 전용 아이는 오늘 마친 코스가 없다 → 실제 /kids/complete 는 빈 날 화면이다(아래 별도 줄).
+  choose('complete (day complete)', 'complete', '/kids/complete', 'complete-fixture', false, 'real /kids/complete: the read-only child has no course finished today, so it shows the empty view (own row below)')
+  if (picks.at(-1)!.route === 'FIXTURE' && report.screens.complete) picks.push({ row: 'complete — empty day', key: 'complete', route: 'real' })
+}
 const notes: string[] = []
+const artCell = (s: any) => s.artPass === undefined || (s.artPass === null && s.artRasters === null) ? '—' : cell(s.artPass, `${s.artRasters} raster · ${s.artTemp} temp SVG`)
+const satCell = (s: any) => s.satPass === undefined || (s.satPass === null && s.satMargin === null) ? '—' : cell(s.satPass, s.satMargin === null ? 'no pressables' : `Δ ${s.satMargin}`)
 const rows = picks.map(p => {
   const s = summary[p.key]
-  const route = p.route === 'real' ? 'real' : `FIXTURE[^${notes.push(p.why!)}]`
-  if (!s) return `| ${p.row} | ${route} | not run | — | — | — | — | — | — | — | — | — | — | — |`
-  return `| ${p.row} | ${route} | ${s.reached} | ${s.rects === null ? '—' : cell(s.rects === 0, String(s.rects))} | ${s.lucide === null ? '—' : cell(s.lucide === 0, String(s.lucide))} | ${s.badFonts === null ? '—' : cell(s.badFonts === 0, String(s.badFonts))} | ${s.hangul === null ? '—' : cell(s.hangul === 0, String(s.hangul))} | ${s.tapRatio === null ? '—' : cell(s.tapRatio >= 0.9, s.taps!)} | ${s.numerals === null ? '—' : cell(s.numerals <= 2, String(s.numerals))} | ${s.dominant === null ? '—' : cell(s.dominant <= 4, String(s.dominant))} | ${s.touchSmall === null ? '—' : cell(s.touchSmall === 0 && s.noRing === 0, `${s.touchSmall} small · ${s.noRing} no-ring`)} | ${s.reduced === null ? '—' : cell(s.reduced === 0, String(s.reduced))} | ${s.contrastFails === null ? '—' : cell(s.contrastFails === 0, String(s.contrastFails))} | ${s.switchOff === null ? '—' : cell(s.switchOff, '')} |`
+  const route = p.route === 'real' ? 'real' : p.why ? `FIXTURE[^${notes.push(p.why)}]` : 'FIXTURE'
+  if (!s) return `| ${p.row} | ${route} | not run | — | — | — | — | — | — | — | — | — | — | — | — |`
+  return `| ${p.row} | ${route} | ${s.reached} | ${s.rects === null ? '—' : cell(s.rects === 0, String(s.rects))} | ${s.lucide === null ? '—' : cell(s.lucide === 0, String(s.lucide))} | ${s.badFonts === null ? '—' : cell(s.badFonts === 0, String(s.badFonts))} | ${s.hangul === null ? '—' : cell(s.hangul === 0, String(s.hangul))} | ${s.tapRatio === null ? '—' : cell(s.tapRatio >= 0.9, s.taps!)} | ${s.numerals === null ? '—' : cell(s.numerals <= 2, String(s.numerals))} | ${satCell(s)} | ${artCell(s)} | ${s.touchSmall === null ? '—' : cell(s.touchSmall === 0 && s.noRing === 0, `${s.touchSmall} small · ${s.noRing} no-ring`)} | ${s.reduced === null ? '—' : cell(s.reduced === 0, String(s.reduced))} | ${s.contrastFails === null ? '—' : cell(s.contrastFails === 0, String(s.contrastFails))} | ${s.switchOff === null ? '—' : cell(s.switchOff, '')} |`
 })
 report.rows = picks
 
 // 세 갈래 비교: 옛 classic | 1차(round1/) | 2차(지금) — 화면마다 하나
-const ROUND1 = process.env.PAPERCUT_ROUND1 ?? path.join(OUT, 'round1')
+const ROUND1 = process.env.PAPERCUT_ROUND1 ?? path.join(OUT_ROOT, 'round1')
 const compares: string[] = []
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 for (const p of picks.filter(p => !p.row.includes('empty'))) {
   const root = rootOf(p.key)
-  const classic = [`classic-${p.key}.png`, `classic-${root}.png`, ...(root === 'map' ? ['classic-home.png'] : [])].map(f => path.join(OUT, f)).find(existsSync)
-  const round1 = [`${p.key}-1194x834.png`, `${root}-1194x834.png`, `${root}-fixture-1194x834.png`].map(f => path.join(ROUND1, f)).find(existsSync)
+  // 고정 화면만 실행: 화면 이름이 루트와 다를 수 있다(섬→지도 · 책→활동 · 나무→홈) — 그 화면 자신의 사진만 찾는다.
+  const classic = (FIXTURES_ONLY ? [`classic-${p.key}.png`] : [`classic-${p.key}.png`, `classic-${root}.png`, ...(root === 'map' ? ['classic-home.png'] : [])]).map(f => path.join(OUT, f)).find(existsSync)
+  const round1 = (FIXTURES_ONLY ? [`${p.key}-1194x834.png`] : [`${p.key}-1194x834.png`, `${root}-1194x834.png`, `${root}-fixture-1194x834.png`]).map(f => path.join(ROUND1, f)).find(existsSync)
   const round2 = path.join(OUT, `${p.key}-1194x834.png`)
   const panels = [
     { file: classic, label: `old classic${root === 'map' ? ' (home — classic has no map)' : ''}` },
@@ -1070,10 +1233,44 @@ for (const p of picks.filter(p => !p.row.includes('empty'))) {
     layers.push({ input: img, left, top: band })
     layers.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${band}"><rect width="100%" height="100%" fill="#222"/><text x="14" y="29" font-family="Arial, sans-serif" font-size="20" fill="#fff">${esc(text)}</text></svg>`), left, top: 0 })
   }
-  const out = `compare3-${root}.png`
+  const out = `compare3-${FIXTURES_ONLY ? fixtureScene(p.key) : root}.png`
   await sharp({ create: { width: W * 3 + gap * 2, height: H + band, channels: 3, background: '#ffffff' } }).composite(layers).png().toFile(path.join(OUT, out))
   compares.push(`${out} (${p.row})`)
 }
+
+// 게임 그림 켬 | 끔 나란히 — 두 실행(gameart-on · gameart-off)이 모두 있으면 <OUT_ROOT>/compare-gameart-<화면>.png
+const gameartCompares: string[] = []
+if (OUT !== OUT_ROOT) {
+  const onDir = path.join(OUT_ROOT, 'gameart-on'), offDir = path.join(OUT_ROOT, 'gameart-off')
+  const W = 800, H = Math.round(W * VIEWPORTS[0].height / VIEWPORTS[0].width), band = 44, gap = 16
+  for (const p of picks) {
+    const files = [path.join(onDir, `${p.key}-1194x834.png`), path.join(offDir, `${p.key}-1194x834.png`)]
+    if (!files.every(existsSync)) continue
+    const layers: any[] = []
+    for (const [i, file] of files.entries()) {
+      const left = i * (W + gap)
+      layers.push({ input: await sharp(file).resize(W, H, { fit: 'contain', background: '#dddddd' }).png().toBuffer(), left, top: band })
+      layers.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${band}"><rect width="100%" height="100%" fill="#222"/><text x="14" y="29" font-family="Arial, sans-serif" font-size="20" fill="#fff">${esc(`game art ${i ? 'off' : 'on'} — ${p.row}`)}</text></svg>`), left, top: 0 })
+    }
+    const out = `compare-gameart-${fixtureScene(p.key)}.png`
+    await sharp({ create: { width: W * 2 + gap, height: H + band, channels: 3, background: '#ffffff' } }).composite(layers).png().toFile(path.join(OUT_ROOT, out))
+    gameartCompares.push(out)
+  }
+}
+
+// 원화 일치(1194×834): 래스터마다 GAME_ASSETS · 원장 판정, 아직 임시 SVG 인 자리
+const artMd = [
+  '## 원화 일치(1194×834)', '',
+  `GAME_ASSETS: ${ART.assetsNote ?? `${ART.assetKeys.size} keys`} · ledger(art-src/game/ledger.json): ${ART.ledgerNote ?? `${ART.ledger!.size} entries`}. 래스터 = svg.pc-art-raster[data-raster] · img[data-game-layer]. 임시 SVG = 보이는 svg.pc-art[data-papercut-art]:not(.pc-art-raster).`, '',
+  '| 화면 | 판정 | 래스터(이름 · 판정) | GAME_ASSETS 에 없음 | 원장 pass 아님 | 임시 SVG 자리(이름 ×수) |', '| --- | --- | --- | --- | --- | --- |',
+  ...picks.map(p => {
+    const a = report.screens[p.key]?.viewports['1194x834']?.art
+    if (!a) return `| ${p.row} | — | not measured | — | — | — |`
+    const rasters = a.rasters.map((r: any) => `${r.key}${r.verdict ? `[${r.verdict}]` : ''}${r.visible ? '' : ' (hidden)'}`).join(', ') || '없음'
+    const temp = Object.entries(a.tempSvgs).map(([k, v]) => `${k} ×${v}`).join(', ') || '없음'
+    return `| ${p.row} | ${a.pass === null ? `— (${a.ledger})` : a.pass ? 'PASS' : 'FAIL'} | ${rasters} | ${a.notInAssets.join(', ') || '—'} | ${ART.ledger ? a.notPass.join(', ') || '—' : a.ledger} | ${a.tempSvgCount}: ${temp} |`
+  }),
+]
 
 // 소리 표
 const sound = report.sound
@@ -1085,22 +1282,26 @@ const soundMd = sound ? [
   `5음 사다리: ${Object.entries(sound.ladder).map(([k, v]) => `${k} 칸 ${(v as number[]).join('·')}`).join(' · ') || '—'} → ${sound.ladderPass ? 'PASS (한 소리가 0~4 다섯 칸 모두 났다)' : 'FAIL (다섯 칸을 다 듣지 못했다)'}`, '',
   `겹침 한도(1초 창 ≤ ${SFX_WINDOW_LIMIT}, 같은 이름 60ms 안 1번):`,
   ...sound.overlap.map((o: any) => `- ${o.where} (${o.source}): ${o.taps}번 25ms 간격 → 종이 소리 ${o.voices ?? 0}개, 1초 창 최대 ${o.maxPer1s ?? 0} → ${o.pass ? 'PASS' : 'FAIL'}${o.note ? ` (${o.note})` : ''}`),
-] : ['## 소리(§9)', '', '이번 실행에서 생략(--only 에 sound 없음).']
+] : ['## 소리(§9)', '', FIXTURES_ONLY ? '이번 실행에서 생략(--fixtures-only — 소리 검사는 실제 홈 경로를 쓴다).' : '이번 실행에서 생략(--only 에 sound 없음).']
 
 writeFileSync(path.join(OUT, 'checks.json'), JSON.stringify(report, null, 2))
 const md = [
   '# Play papercut — 자동 검사', '',
   `- base ${BASE} · ${report.finishedAt} · chromium · 값은 4 크기(1194×834·1024×768·1366×1024·960×600) 중 최악, 누름 반응은 1194×834`,
   `- 읽기 전용: 막은 쓰기 요청 ${report.blockedCount}건 (${report.blocked.slice(0, 6).join(', ')})`,
-  `- 실행: \`cd apps/web && node tests/e2e/play-papercut.check.ts\``, '',
-  '| 화면 | 경로 | 닿음 | 직사각형 0 | lucide 0 | 글꼴 밖 0 | 한글 0 | 누름 반응 ≥90% | 숫자 ≤2 | 주된 색 ≤4 | 터치 64·포커스 | 움직임 줄이기 | 대비 AA | 스위치 끔 |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  `- 실행: \`cd apps/web && node tests/e2e/play-papercut.check.ts${argv.length ? ` ${argv.join(' ')}` : ''}\` · 게임 그림 ${GAMEART}(고정 화면 주소 &play_gameart=${GAMEART})${FIXTURES_ONLY ? ' · 고정 화면만(로그인·실제 경로 없음 — 모든 줄이 FIXTURE: 실제 컴포넌트 + 지역 자료, DB 없음)' : ''}`,
+  '- 직사각형 0: 책·책장([data-papercut-book])과 그림 파일 자체(img[data-game-layer] · svg.pc-art-raster · image.pc-raster)는 빼고, 그것을 감싼 단추·꼬리표·틀은 잰다.',
+  '- 누름 채도 > 배경: 보이는 누름 단위(button · a · [data-react] · [role=button]) 상자 안 평균 HSL 채도가 화면 전체 평균보다 높아야 한다(Δ = 최악 크기의 누름 − 배경; 화면 절반을 넘는 상자는 뺀다). 주된 색 목록은 아래에 참고로만 남긴다.', '',
+  '| 화면 | 경로 | 닿음 | 직사각형 0 | lucide 0 | 글꼴 밖 0 | 한글 0 | 누름 반응 ≥90% | 숫자 ≤2 | 누름 채도 > 배경 | 원화 일치 | 터치 64·포커스 | 움직임 줄이기 | 대비 AA | 스위치 끔 |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...rows, '',
   ...notes.map((n, i) => `[^${i + 1}]: ${n}`), '',
   `세로·휴대폰: ${report.portrait.length ? report.portrait.map((p: any) => `${p.viewport} ${p.pass ? 'PASS' : `FAIL(gate ${p.gateShown}, leaking ${p.leaking.join('/')})`}`).join(' · ') : '생략'}`, '',
-  '주된 색(1194×834): ' + picks.map(p => `${p.row} ${(report.screens[p.key]?.viewports['1194x834']?.colors ?? []).map((c: any) => `${c.color} ${Math.round(c.share * 100)}%`).join(' ')}`).join(' · '),
+  '주된 색(1194×834, 참고 — 판정 아님): ' + picks.map(p => `${p.row} ${(report.screens[p.key]?.viewports['1194x834']?.colors ?? []).map((c: any) => `${c.color} ${Math.round(c.share * 100)}%`).join(' ')}`).join(' · '),
   '', `세 갈래 비교(옛 classic | 1차 | 2차): ${compares.join(' · ') || '없음'}`,
   `동영상: ${report.video ? `${report.video.file} — ${report.video.flow.join(' → ')}` : '생략'}`,
+  `게임 그림 켬|끔 비교: ${gameartCompares.length ? gameartCompares.map(f => path.join(OUT_ROOT, f)).join(' · ') : OUT !== OUT_ROOT ? '다른 쪽(gameart-on/off) 실행이 아직 없다' : '해당 없음(--gameart 없이 실행)'}`,
+  '', ...artMd,
   '', ...soundMd,
   '', '상세(위반 목록)는 checks.json 의 screens.<화면>.viewports.<크기> · 소리는 checks.json 의 sound.',
 ].join('\n')

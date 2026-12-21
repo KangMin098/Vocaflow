@@ -1,0 +1,132 @@
+/* apps/web/src/components/kids/papercut/game-art/game-map.css */
+/* 게임 그림 무대 — 그림 비율을 지키며 화면을 덮는다(가운데 맞춤). 안쪽 물건은 그림 기준 % 좌표. */
+.gm-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  --gm-wake: rgba(255, 250, 235, 0.9);
+}
+.gm-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * var(--gm-arn, 1.5)));
+  aspect-ratio: var(--gm-ar, 3 / 2);
+  transform: translate(-50%, -50%);
+}
+.gm-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+/* 무대 안 한 점에 서는 것 — 기준점이 그 점 */
+.gm-stage .gm-island-spot,
+.gm-stage .gm-node-spot,
+.gm-stage .gm-boat,
+.gm-stage .gm-home,
+.gm-stage .gm-back,
+.gm-stage .gm-summit,
+.gm-stage .gm-pip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  list-style: none;
+}
+.gm-islands,
+.gm-path,
+.gm-nodes,
+.gm-zone {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 누를 영역: 보이지 않는 둥근 단추(64px 이상). 포커스는 둥근 고리로 보인다. */
+.gm-stage button,
+.gm-stage a {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  min-width: 64px;
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+.gm-stage button:focus-visible,
+.gm-stage a:focus-visible {
+  outline: 4px solid #fff7d6;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px rgba(34, 28, 64, 0.55);
+}
+
+/* ── 바다 ── */
+.gm-sea .gm-island-spot { width: 17%; }
+.gm-sea .gm-open-sea { width: 15%; }
+.gm-island { position: relative; width: 100%; aspect-ratio: 1; }
+.gm-island-art { display: grid; place-items: center; width: 100%; height: 100%; }
+.gm-island-art svg { width: 100%; height: auto; }
+.gm-island[data-ready='false'] .gm-island-art { filter: saturate(0.85); }
+.gm-clouds { position: absolute; inset: 0; pointer-events: none; }
+.gm-cloud {
+  position: absolute;
+  width: calc(60% * var(--gm-cz, 0.8));
+  transform: scaleX(var(--gm-cm, 1));
+  animation: gm-cloud-drift 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--gm-ck, 0) * -2.3s);
+}
+.gm-cloud svg { width: 100%; height: auto; }
+.gm-island[data-peek] .gm-cloud { animation: gm-cloud-part 1.7s ease-in-out both; }
+.gm-island[data-peek] .gm-cloud:nth-child(odd) { --gm-dx: -40%; }
+.gm-island[data-peek] .gm-cloud:nth-child(even) { --gm-dx: 40%; }
+@keyframes gm-cloud-drift { from { translate: -2% 0; } to { translate: 3% -2%; } }
+@keyframes gm-cloud-part {
+  0% { translate: 0 0; opacity: 1; }
+  35%, 65% { translate: var(--gm-dx, 30%) -6%; opacity: 0.55; }
+  100% { translate: 0 0; opacity: 1; }
+}
+.gm-island[data-here='true'] .gm-island-art { filter: drop-shadow(0 0 1.2vmin rgba(255, 236, 160, 0.95)); }
+.gm-boat { width: 10%; aspect-ratio: 1; }
+.gm-boat-ride { position: relative; display: block; width: 100%; height: 100%; animation: gm-rock 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.gm-boat-ride > svg:last-child { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.gm-boat-pip { position: absolute; left: 22%; bottom: 34%; width: 56% !important; height: auto; }
+@keyframes gm-rock { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+.gm-home { width: 9%; }
+.gm-home svg, .gm-back svg { width: 100%; height: auto; }
+.gm-open-sea[data-open-sea='false'] .gm-island-art { opacity: 0.85; }
+.gm-wake { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ── 섬 1 안 ── */
+.gm-node-spot { width: 5.4%; }
+.gm-node { position: relative; width: 100%; aspect-ratio: 1; }
+.gm-node-art { position: absolute; left: 50%; top: 50%; width: 150%; transform: translate(-50%, -38%); pointer-events: none; }
+.gm-node-art svg { width: 100%; height: auto; }
+.gm-node-flag { position: absolute; left: 48%; bottom: 34%; width: 135%; pointer-events: none; animation: gm-flag-sway 3.6s ease-in-out infinite; transform-origin: 20% 100%; }
+.gm-node-flag svg { width: 100%; height: auto; }
+.gm-node[data-node='locked'] .gm-node-art { opacity: 0.92; }
+.gm-node[data-node='now'] .gm-node-art { animation: gm-glow 2.2s ease-in-out infinite; }
+@keyframes gm-flag-sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@keyframes gm-glow { 0%, 100% { filter: drop-shadow(0 0 0.4vmin rgba(255, 220, 120, 0.7)); } 50% { filter: drop-shadow(0 0 1.4vmin rgba(255, 220, 120, 1)); } }
+.gm-pip { width: 9%; transform: translate(-50%, -88%); transition: left 0.5s linear, top 0.5s linear; pointer-events: none; z-index: 3; }
+.gm-pip svg { width: 100%; height: auto; }
+.gm-pip:not([data-walking]) .pc-art-raster { animation: gm-pip-pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both; transform-origin: 50% 100%; }
+@keyframes gm-pip-pop { 0% { scale: 1.08 0.9; } 60% { scale: 0.96 1.06; } 100% { scale: 1 1; } }
+.gm-summit { width: 14%; aspect-ratio: 1.2; }
+.gm-back { width: 9%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-cloud, .gm-boat-ride, .gm-node-flag, .gm-node[data-node='now'] .gm-node-art, .gm-pip .pc-art-raster { animation: none !important; }
+  .gm-pip { transition: none; }
+  .gm-island[data-peek] .gm-cloud { animation: gm-fade 1.7s ease-in-out both !important; }
+  @keyframes gm-fade { 0%, 100% { opacity: 1; } 40%, 60% { opacity: 0.4; } }
+}
+:root[data-reduced-motion='true'] .gm-cloud,
+:root[data-reduced-motion='true'] .gm-boat-ride,
+:root[data-reduced-motion='true'] .gm-node-flag,
+:root[data-reduced-motion='true'] .gm-node[data-node='now'] .gm-node-art,
+:root[data-reduced-motion='true'] .gm-pip .pc-art-raster { animation: none !important; }

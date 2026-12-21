@@ -1,0 +1,62 @@
+// art-src/game/tools/recv.mjs
+// 브라우저(ChatGPT 탭)에서 생성 그림을 받아 art-src/game/<path> 에 저장하는 로컬 수신기. 127.0.0.1 전용.
+// POST /save?path=ref/try/x.png  (body = 그림 바이트)
+import http from 'node:http'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const PORT = Number(process.env.RECV_PORT ?? 8765)
+
+http
+  .createServer((req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', 'https://chatgpt.com')
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    res.setHeader('Access-Control-Allow-Private-Network', 'true')
+    if (req.method === 'OPTIONS') return res.end()
+    const u = new URL(req.url, 'http://x')
+    if (req.method === 'GET' && u.pathname === '/file') {
+      const p = path.resolve(GAME, u.searchParams.get('path') ?? '')
+      if (!p.startsWith(GAME + path.sep) || !fs.existsSync(p)) { res.statusCode = 404; return res.end('nf') }
+      res.setHeader('Content-Type', 'image/png')
+      return res.end(fs.readFileSync(p))
+    }
+    if (req.method === 'GET' && u.pathname === '/bridge') {
+      // ChatGPT 창이 postMessage 로 {rel, buf} 를 보내면 같은 출처로 /save 에 올리고 결과를 돌려준다.
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      return res.end(`<!doctype html><title>vf bridge</title><p id=s>ready</p><script>
+addEventListener('message', async (e) => {
+  if (e.origin !== 'https://chatgpt.com' || !e.data) return
+  if (e.data.get) {
+    const r = await fetch('/file?path=' + encodeURIComponent(e.data.get))
+    const buf = r.ok ? await r.arrayBuffer() : null
+    e.source.postMessage({ vfFile: e.data.get, buf }, e.origin)
+    return
+  }
+  if (!e.data.rel) return
+  const r = await fetch('/save?path=' + encodeURIComponent(e.data.rel), { method: 'POST', body: e.data.buf })
+  const t = await r.text()
+  document.getElementById('s').textContent = e.data.rel + ' ' + t
+  e.source.postMessage({ vfAck: e.data.rel, status: r.status, body: t }, e.origin)
+})
+</script>`)
+    }
+    const rel = u.searchParams.get('path') ?? ''
+    const dest = path.resolve(GAME, rel)
+    if (req.method !== 'POST' || !rel || !dest.startsWith(GAME + path.sep) || !/\.(png|webp|jpg)$/i.test(dest)) {
+      res.statusCode = 400
+      return res.end('bad')
+    }
+    const chunks = []
+    req.on('data', (c) => chunks.push(c))
+    req.on('end', () => {
+      fs.mkdirSync(path.dirname(dest), { recursive: true })
+      const buf = Buffer.concat(chunks)
+      fs.writeFileSync(dest, buf)
+      console.log(`saved ${rel} ${buf.length}`)
+      res.end(JSON.stringify({ ok: true, bytes: buf.length }))
+    })
+  })
+  .listen(PORT, '127.0.0.1', () => console.log(`recv on ${PORT}`))

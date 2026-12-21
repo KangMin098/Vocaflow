@@ -1,0 +1,98 @@
+// art-src/game/tools/prompts.mjs
+// 1차 그림의 프롬프트 정본(ChatGPT 탭에 넣은 것과 같은 틀). 원장(ledger.json)이 이 문자열을 기록한다.
+// 정본 묶음: docs/vocaflow-2.0/PLAY_GAME_ART_PROMPTS.md. 바꾼 점: 바느질 줄이기(기준 판정 메모), 받침 없음(자세), 글자 금지 반복.
+export const STYLE =
+  'STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details (paper, not felt). No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character.'
+
+const head = (size) => `Please create an image (${size}). Use the attached three images as the exact style, material, lighting and camera reference. ${STYLE} `
+const SQ = 'square 1024x1024'
+const LS = 'landscape 1536x1024'
+const pip = (pose) =>
+  `${head(SQ)}PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: ${pose}`
+const isl = (light, content) =>
+  `${head(SQ)}One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: ${light}. ISLAND: ${content}`
+const node = (c) => `${head(SQ)}A single small game map node, three-quarter top-down view, transparent background (PNG with alpha), soft contact shadow, centered, 8% margin. No text. NODE: ${c}`
+const obj = (c) => `${head(SQ)}${c} Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.`
+const stage = (c) =>
+  `${head(LS)}A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: ${c}`
+const cloud = (shape) => `${head(SQ)}A fluffy pile of cotton-and-paper clouds, big enough to cover a small island, ${shape}, transparent background (PNG with alpha), soft contact shadow only. Centered, 8% margin.`
+
+/** 이 대화에서 쓴 그대로의 기준 그림 프롬프트(A, 첨부 없음) */
+const REF_A = {
+  'ref-pip': `Please create an image. Use this STYLE for every image in this conversation. ${STYLE.replace('very few stitch details (paper, not felt)', 'a few stitched-thread and button details')} IMAGE (square 1024x1024): A character turnaround hero shot, front three-quarter view, full body, standing on a small round cardboard base. The character is PIP: a cute pink axolotl child explorer, about 2.5 heads tall, built from rolled and folded pink paper. Three pairs of feathery external gills on the sides of the head made of folded darker-pink paper fronds. A green knitted-look beanie made of paper with two white stripes and a tiny yellow paper seashell on top. Yellow sleeveless top, dark navy shorts, a small round compass pendant on a yellow ribbon around the neck, a thick rounded pink tail. Dot eyes, small happy smile, round coral cheek stickers. Friendly, curious pose with one hand slightly raised. Plain soft cream paper backdrop, subtle floor shadow. Centered, generous margin.`,
+  'ref-island1': "Next image, landscape 1536x1024, same STYLE: A single small floating island diorama seen from a 35-degree top-down three-quarter game camera, sitting on a calm paper sea. Dawn light, peach-to-cream sky. The island has layered cardboard cliffs, rolling bright-green paper grass hills, a winding cream paper path that spirals from a little beach dock up to the island's landmark: a giant coral-pink paper conch seashell on the hilltop. A few curled-paper trees with tiny paper bells hanging from them, paper flowers, a folded paper boat at the dock. Stepping-stone discs along the path. Cozy, inviting, readable at a glance like a world-map level of a top-tier family video game. No characters. Sea made of overlapping translucent teal paper waves. No text.",
+  'ref-props': 'Next image, landscape 1536x1024, same STYLE: A neat lineup of five separate papercraft props on a plain cream paper backdrop, evenly spaced, each with its own soft contact shadow, same camera height (slightly above eye level): 1) an orange round bird whose beak is a small golden paper trumpet, 2) a chunky purple crayon standing upright with a wrapped paper label (blank, no text), 3) a striped orange-and-pink conch seashell, 4) a blue paper megaphone on a small stand, 5) a small open picture book with blank cream pages and a red cover. All clearly made of cut and folded paper. No text, no numbers.',
+}
+
+export const ITEMS = [
+  ...Object.entries(REF_A).map(([id, prompt]) => ({ id, batch: 'ref', file: `ref/${id}.png`, prompt, refs: false })),
+  ...[
+    ['pip-pose-idle', 'standing relaxed, arms at sides, gentle smile'],
+    ['pip-pose-wave', 'waving hello with the right hand, big smile'],
+    ['pip-pose-point', 'pointing forward-right with the right arm, looking where it points, encouraging'],
+    ['pip-pose-listen', 'leaning slightly, one hand cupped behind the head gills as if listening carefully, eyes wide'],
+    ['pip-pose-think', 'one finger on chin, looking up, small curious mouth'],
+    ['pip-pose-cheer', 'jumping with both arms up, eyes closed happily, gills flared'],
+    ['pip-pose-nope', 'gentle friendly head tilt with a small "try again" shrug, still smiling, not sad'],
+    ['pip-pose-walk-a', 'mid-step walking to the right, side three-quarter view, left foot forward, arms swinging'],
+    ['pip-pose-walk-b', 'mid-step walking to the right, side three-quarter view, right foot forward, arms swinging the other way'],
+    ['pip-pose-sleepy', 'sitting, eyes half closed, tiny yawn, beanie slightly tilted'],
+    ['pip-pose-read', 'sitting cross-legged holding an open red picture book with blank pages, delighted'],
+  ].map(([id, pose]) => ({ id, batch: 'B', file: `B/${id}.png`, prompt: pip(pose) })),
+  {
+    id: 'map-sea-bg', batch: 'C', file: 'C/map-sea-bg.png',
+    prompt: `${head(LS)}A wide top-down three-quarter view of a huge open pop-up book lying on a wooden desk; the two pages are covered by a papercraft sea made of layered teal and turquoise paper waves. The sky strip at the top of the pages shifts smoothly from peach dawn on the far left, through bright morning blue and midday, to golden afternoon, orange sunset and deep starry indigo on the far right, blended with layered paper clouds so there are no hard stripes. A stitched dotted thread route curves across the sea from lower left to upper right with seven empty circular clearings of calm flat water where islands will be placed later. Beyond the right page edge, faint aurora-colored paper ribbons over dark water. No islands, no boats, no characters, no text.`,
+  },
+  ...[
+    ['map-island-1', 'soft peach dawn', 'green hills, curled paper trees with small round paper berries, landmark: a giant coral-pink conch seashell'],
+    ['map-island-2', 'fresh bright morning', 'a forest of giant colored pencils standing like trees, landmark: a tall tower of stacked blank toy blocks (no letters on them)'],
+    ['map-island-3', 'clear midday', 'paper waterfall and stream, landmark: a rainbow xylophone bridge across the stream'],
+    ['map-island-4', 'golden afternoon', 'wheat-yellow paper fields and tiny market stalls, landmark: a big paper windmill with patterned sails'],
+    ['map-island-5', 'orange sunset', 'a curved paper railway looping the island with a small paper train, landmark: a little train station with a clock tower with a blank clock face (no numbers)'],
+    ['map-island-6', 'deep blue starry night with warm lanterns', 'a lantern-lit path, landmark: a castle built from giant stacked books (blank spines)'],
+    ['map-island-open-sea', 'aurora night', 'several tiny floating book-shaped islets around a striped paper lighthouse with a warm beam'],
+  ].map(([id, light, c]) => ({ id, batch: 'C', file: `C/${id}.png`, prompt: isl(light, c) })),
+  { id: 'map-cloud-a', batch: 'C', file: 'C/map-cloud-a.png', prompt: cloud('wide low mound arrangement') },
+  { id: 'map-cloud-b', batch: 'C', file: 'C/map-cloud-b.png', prompt: cloud('tall stacked arrangement with three puffs on top') },
+  { id: 'map-cloud-c', batch: 'C', file: 'C/map-cloud-c.png', prompt: cloud('lopsided arrangement leaning to the right with many small puffs') },
+  { id: 'map-boat', batch: 'C', file: 'C/map-boat.png', prompt: `${head(SQ)}A folded origami paper boat in magenta and white on a tiny patch of paper waves, three-quarter view, transparent background (PNG with alpha). Centered, 8% margin. No characters.` },
+  {
+    id: 'island1-level-map', batch: 'D', file: 'D/island1-level-map.png',
+    prompt: `${head(LS)}A close game-level-map view of the Sound Island from the attached island reference, 35-degree camera, filling the frame. One continuous cream paper path starts at the beach dock in the lower left and winds upward through FIVE visually distinct zones to the giant conch shell at the top right: (1) sandy beach with shells, (2) flower meadow, (3) grove of curled-paper trees hung with tiny paper bells, (4) little pond with a paper bridge, (5) hilltop terrace under the conch. Along the path leave 30 evenly spaced empty round flat clearings (six per zone) where stepping stones will be placed later; keep the clearings plain and unobstructed. A small paper gate arch stands at the end of each zone. Dawn light. No characters, no flags, no text.`,
+  },
+  ...[
+    ['node-done', 'a round stone-colored cardboard stepping disc with small paper flowers blooming around it'],
+    ['node-now', 'the same kind of round stepping disc glowing with a warm golden paper halo ring and tiny sparkles made of folded paper'],
+    ['node-next', 'a plain clean cream paper round stepping disc'],
+    ['node-locked', 'a grey folded-shut paper round disc with a small paper ribbon tied around it (no padlock symbol)'],
+    ['node-gate', 'a small friendly paper archway gate with a blank round medallion on top'],
+  ].map(([id, c]) => ({ id, batch: 'D', file: `D/${id}.png`, prompt: node(c) })),
+  ...[['a', 'coral'], ['b', 'teal'], ['c', 'yellow']].map(([v, col]) => ({
+    id: `flag-${v}`, batch: 'D', file: `D/flag-${v}.png`,
+    prompt: obj(`A little paper flag on a wooden stick with a blank ${col} cloth, slightly waving, stick planted in a tiny grass tuft.`),
+  })),
+  { id: 'home1-far', batch: 'E', file: 'E/home1-far.png', prompt: `${head(LS)}Far background layer only: dawn peach sky, soft paper clouds, distant sea horizon with one tiny hazy island silhouette, slightly out of focus. Lower 55% of the image left as plain sky-to-sea gradient. No characters, no text.` },
+  { id: 'home1-mid', batch: 'E', file: 'E/home1-mid.png', prompt: `${head(LS)}Middle layer only on transparent background (PNG with alpha): rolling bright-green paper hills with cardboard edges filling the lower two thirds, a cream path curving from lower left to a small hilltop at the right, a strip of teal paper sea on the far right edge. The top third fully transparent. No buildings, no characters, no text.` },
+  { id: 'home1-front', batch: 'E', file: 'E/home1-front.png', prompt: `${head(LS)}Foreground layer only on transparent background (PNG with alpha): tufts of curled paper grass, a few paper flowers, a small bush with berries and two rounded hill corners along the very bottom edge and lower corners; the center and top fully transparent. No characters, no text.` },
+  ...[
+    ['home-bookhouse', 'A cozy treehouse library: a round paper tree with a little blue house built among the leaves, the roof is an open red book, a paper ladder leaning on the trunk.'],
+    ['home-playground', 'A tiny playground by a round blue paper pond: a small slide, a swing, lily pads.'],
+    ['home-piphouse', 'A small cottage with a magenta folded-paper roof, yellow walls, round windows and a round door, a tiny mailbox with a blank flag.'],
+    ['home-bookstand', 'A small grassy mound with a wooden book stand on top, empty, ready to hold a picture book.'],
+  ].map(([id, c]) => ({ id, batch: 'E', file: `E/${id}.png`, prompt: obj(c) })),
+  ...[
+    ['prop-hornbird', 'An orange round paper bird whose beak is a small golden paper trumpet, standing, three-quarter view.'],
+    ['prop-crayon', 'A chunky purple paper crayon standing upright, slightly tilted, with a wrapped blank paper label.'],
+    ['prop-conch', 'A striped orange-and-pink paper conch seashell, opening facing the viewer.'],
+    ['prop-megaphone', 'A blue paper megaphone with a small paper handle, tilted upward.'],
+    ['prop-openbook', 'A small open picture book with blank cream pages and a red cover, lying open.'],
+  ].map(([id, c]) => ({ id, batch: 'F', file: `F/${id}.png`, prompt: obj(c) })),
+  ...[
+    ['stage-stump-island1', 'a wide tree-stump table in a meadow, the flat top empty'],
+    ['stage-line-island1', 'a clothesline strung between two paper trees with empty wooden clothespins, meadow below'],
+    ['stage-desk-island1', 'a cozy wooden desk top seen from above at an angle with a big blank cream sheet of paper in the center, crayons in a cup at the side'],
+    ['stage-pond-island1', 'a round pond with six empty lily pads arranged in two rows'],
+    ['stage-cave-island1', 'the mouth of a friendly paper cave with soft echo rings made of layered paper arcs inside, an empty flat rock in front'],
+    ['stage-book-island1', 'a calm reading nook: a big cushion and a low table with empty space in the center, soft plain backdrop'],
+  ].map(([id, c]) => ({ id, batch: 'F', file: `F/${id}.png`, prompt: stage(c) })),
+]

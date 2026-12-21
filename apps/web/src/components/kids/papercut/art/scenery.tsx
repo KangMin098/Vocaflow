@@ -189,7 +189,7 @@ const CLOUDS: readonly { back: string; front: string }[] = [
 export function CloudPuff({ size, className, title, variant = 0, seed }: ArtProps & VariantProps) {
   const c = CLOUDS[variant] ?? CLOUDS[0]
   return (
-    <ArtSvg name="CloudPuff" w={160} h={90} defaultSize={70} size={size} title={title} className={className} extra={{ 'data-variant': String(variant) }}>
+    <ArtSvg name="CloudPuff" w={160} h={90} defaultSize={70} size={size} title={title} className={className} extra={{ 'data-variant': String(variant) }} raster={variant} anchor="center">
       <g transform={jitterTransform(seed, 80, 78)}>
         <Piece d={c.back} fill="#E4ECF4" edge={false} opacity={0.9} />
         <Piece d={c.front} fill={C.paper} lift={1.5} grain />
@@ -201,9 +201,9 @@ export function CloudPuff({ size, className, title, variant = 0, seed }: ArtProp
 /* ── 디딤돌 ── */
 const SS = { side: blob(60, 36, 54, 20, 271, 0.05), top: blob(60, 28, 52, 18, 272, 0.05), fleck: blob(44, 24, 10, 4, 273) }
 
-export function Stepstone({ size, className, title, base = true }: ArtProps & { base?: boolean }) {
+export function Stepstone({ size, className, title, base = true, look = 'next' }: ArtProps & { base?: boolean; look?: 'next' | 'now' | 'done' | 'locked' }) {
   return (
-    <ArtSvg name="Stepstone" w={120} h={60} defaultSize={44} size={size} title={title} className={className}>
+    <ArtSvg name="Stepstone" w={120} h={60} defaultSize={44} size={size} title={title} className={className} raster={look}>
       <Contact cx={60} cy={53} rx={54} ry={4} />
       {base && <FoldBase cx={60} y={48} w={92} h={8} />}
       <Piece d={SS.side} fill={C.stoneDeep} edge={false} />

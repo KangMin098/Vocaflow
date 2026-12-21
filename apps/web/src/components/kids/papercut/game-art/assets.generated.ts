@@ -1,0 +1,31 @@
+// apps/web/src/components/kids/papercut/game-art/assets.generated.ts
+// 생성물 — art-src/game/tools/build-webp.cjs 가 ledger.json 의 통과 그림으로 쓴다. 손으로 고치지 않는다.
+export const GAME_ASSETS = {
+  'pip-pose-idle': { src: '/kids/papercut/pip-pose-idle.webp', w: 593, h: 720, bytes: 89574 },
+  'pip-pose-wave': { src: '/kids/papercut/pip-pose-wave.webp', w: 585, h: 720, bytes: 92706 },
+  'pip-pose-point': { src: '/kids/papercut/pip-pose-point.webp', w: 611, h: 720, bytes: 91958 },
+  'pip-pose-think': { src: '/kids/papercut/pip-pose-think.webp', w: 617, h: 720, bytes: 100378 },
+  'pip-pose-nope': { src: '/kids/papercut/pip-pose-nope.webp', w: 592, h: 720, bytes: 128288 },
+  'map-island-1': { src: '/kids/papercut/map-island-1.webp', w: 720, h: 708, bytes: 115656 },
+  'map-island-3': { src: '/kids/papercut/map-island-3.webp', w: 720, h: 692, bytes: 95266 },
+  'map-island-4': { src: '/kids/papercut/map-island-4.webp', w: 712, h: 720, bytes: 111604 },
+  'map-island-6': { src: '/kids/papercut/map-island-6.webp', w: 690, h: 720, bytes: 106166 },
+  'map-cloud-a': { src: '/kids/papercut/map-cloud-a.webp', w: 512, h: 288, bytes: 26742 },
+  'island1-level-map': { src: '/kids/papercut/island1-level-map.webp', w: 1536, h: 1024, bytes: 293182 },
+  'node-done': { src: '/kids/papercut/node-done.webp', w: 320, h: 223, bytes: 19224 },
+  'node-now': { src: '/kids/papercut/node-now.webp', w: 320, h: 224, bytes: 28682 },
+  'node-next': { src: '/kids/papercut/node-next.webp', w: 320, h: 176, bytes: 12280 },
+  'node-locked': { src: '/kids/papercut/node-locked.webp', w: 320, h: 267, bytes: 16544 },
+  'node-gate': { src: '/kids/papercut/node-gate.webp', w: 317, h: 320, bytes: 26626 },
+  'flag-a': { src: '/kids/papercut/flag-a.webp', w: 311, h: 400, bytes: 16874 },
+  'flag-c': { src: '/kids/papercut/flag-c.webp', w: 311, h: 400, bytes: 16830 },
+  'home1-far': { src: '/kids/papercut/home1-far.webp', w: 1536, h: 1024, bytes: 20998 },
+  'home1-mid': { src: '/kids/papercut/home1-mid.webp', w: 1536, h: 1024, bytes: 175150 },
+  'prop-hornbird': { src: '/kids/papercut/prop-hornbird.webp', w: 438, h: 512, bytes: 37316 },
+  'prop-crayon': { src: '/kids/papercut/prop-crayon.webp', w: 204, h: 512, bytes: 23250 },
+  'prop-conch': { src: '/kids/papercut/prop-conch.webp', w: 485, h: 512, bytes: 41798 },
+  'prop-openbook': { src: '/kids/papercut/prop-openbook.webp', w: 512, h: 362, bytes: 32126 },
+  'stage-stump-island1': { src: '/kids/papercut/stage-stump-island1.webp', w: 1536, h: 1024, bytes: 173082 },
+  'stage-desk-island1': { src: '/kids/papercut/stage-desk-island1.webp', w: 1536, h: 1024, bytes: 94912 },
+} as const
+export type GameAssetKey = keyof typeof GAME_ASSETS

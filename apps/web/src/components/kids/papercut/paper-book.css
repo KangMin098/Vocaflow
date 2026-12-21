@@ -1,0 +1,139 @@
+/* apps/web/src/components/kids/papercut/paper-book.css */
+/* 그림책 읽기 — 읽기 쉼터 무대 위에 펼친 종이 책(책만 네모). 낭독 중 낱말은 종이 띠 위에서 차례로 밝아진다. */
+.pc-root .pb-scene {
+  position: relative;
+  container-type: size;
+  flex: 1 1 auto;
+  align-self: stretch;
+  width: 100%;
+  min-height: 440px;
+  max-width: none;
+  overflow: hidden;
+  background: none;
+}
+/* 활동 무대(grid·가운데 맞춤)를 책 장면이 가득 채우게 — 듣고 고르기(.pc-choice)와 같은 펼침 */
+.pc-root .kids-course.pc-course > .kids-activity-stage:has(.pb-scene) { display: flex; flex: 1 1 auto; min-height: 0; padding: 0; gap: 0; place-content: stretch; align-items: stretch; justify-content: stretch; }
+.pc-root .pc-course:has(.pb-scene) .pc-guide-pip { display: none; }
+.pc-root .pb-stage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; user-select: none; }
+
+/* 펼친 책 — 표지(두꺼운 판)와 종이 한 장. 책은 네모가 허락된 물건 */
+.pc-root .pb-book {
+  position: absolute;
+  left: 50%;
+  top: 3.5cqh;
+  translate: -50% 0;
+  width: min(62cqw, 80cqh);
+  display: grid;
+  gap: 4.4cqh;
+  justify-items: center;
+}
+.pc-root .pb-cover { display: none; }
+.pc-root .pb-page {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--pc-paper);
+  border-radius: 6px;
+  /* 두꺼운 표지 = 바깥 테(종이 판) + 그 아래 그림자 */
+  box-shadow: 0 0 0 10px var(--pc-paper), 0 0 0 18px var(--pc-accent), 0 24px 0 color-mix(in srgb, var(--pc-accent) 60%, var(--pc-ink)), 0 30px 30px rgba(42, 35, 64, 0.22);
+  overflow: hidden;
+}
+.pc-root .pb-picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 낱말 자리 — 보이지 않는 둥근 누를 곳(64px 이상) + 작은 종이 점. 그림 낱말이면 오린 그림 */
+.pc-root .pb-spot {
+  position: absolute;
+  translate: -50% -50%;
+  min-width: 64px;
+  min-height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pc-root .pb-spot-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pc-paper);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--pc-accent) 80%, transparent), 0 3px 6px rgba(42, 35, 64, 0.3);
+  transition: scale var(--dur-fast, 160ms) ease;
+}
+.pc-root .pb-spot[data-active] .pb-spot-dot { scale: 1.35; background: var(--pc-a-yellow, #FFD34E); }
+.pc-root .pb-spot[data-art] { filter: drop-shadow(0 4px 0 var(--pc-edge-dark)); }
+.pc-root .pb-spot[data-art][data-active] { scale: 1.1; }
+.pc-root .pb-spot:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 3px; }
+
+/* 읽는 글 — 오린 종이 띠 위 큰 글자(Andika). 낭독 중인 낱말만 밝은 종이로 떠오른다 */
+.pc-root .pb-line {
+  position: relative;
+  margin: 0;
+  padding: 1.2cqh 3cqw 1.4cqh;
+  background: var(--pc-paper);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--pc-edge-dark), 0 8px 18px rgba(42, 35, 64, 0.16);
+  font-family: var(--pc-font-read);
+  font-size: clamp(26px, 5.4cqh, 46px);
+  line-height: 1.25;
+  color: var(--pc-ink);
+  text-align: center;
+  max-width: 100%;
+}
+.pc-root .pb-line span { border-radius: 10px; transition: background-color var(--dur-fast, 160ms) ease; }
+.pc-root .pb-line span[data-lit] { background: var(--pc-a-yellow, #FFD34E); }
+.pc-root .pb-credit { position: absolute; left: 2cqw; bottom: 1cqh; margin: 0; font-family: var(--pc-font-read); font-size: 14px; color: var(--pc-ink); background: var(--pc-paper); padding: 2px 10px; border-radius: 999px; }
+
+/* 핍 — 책 옆에서 함께 읽는다 */
+.pc-root .pb-pip { position: absolute; left: 2cqw; bottom: 17cqh; width: min(14cqw, 24cqh); cursor: pointer; }
+.pc-root .pb-pip svg { width: 100%; height: auto; }
+
+/* 넘기기 — 땅 위에 선 물건들(발자국·나팔새·종이 잎·발자국) */
+.pc-root .pb-tools {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 1.5cqh;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+.pc-root .pb-back, .pc-root .pb-read {
+  width: 92px;
+  height: 92px;
+  min-width: 64px;
+  min-height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pc-root .pb-back svg, .pc-root .pb-read svg { width: 100%; height: auto; }
+.pc-root .pb-back .pc-art { scale: -1 1; }
+.pc-root .pb-back:disabled { opacity: 0.45; cursor: default; }
+.pc-root .pb-back:focus-visible, .pc-root .pb-read:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 3px; }
+.pc-root .pb-leaves { display: flex; gap: 8px; }
+/* 다음 장면 = 발자국 하나(고르기 화면의 다음과 같은 모습 — 네모 판 없음) */
+.pc-root .pb-tools .kids-next { width: 92px; height: 92px; min-width: 64px; min-height: 64px; border: 0; border-radius: 50%; background: none; box-shadow: none; padding: 0; display: grid; place-items: center; }
+.pc-root .pb-tools .kids-next .pc-art { width: 64px; height: auto; animation: pc-hop 1400ms ease-in-out infinite; }
+.pc-root .pb-tools .kids-next:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 4px; }
+.pc-root .pb-leaves i {
+  width: 18px;
+  height: 26px;
+  border-radius: 50% 0 50% 0;
+  background: var(--pc-retry);
+  rotate: 20deg;
+}
+.pc-root .pb-leaves i[data-read] { background: var(--pc-ground); }
+.pc-root .pb-leaves i[data-active] { background: var(--pc-accent); scale: 1.25; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .pb-spot-dot, .pc-root .pb-line span { transition: none; }
+  .pc-root .pb-tools .kids-next .pc-art { animation: none; }
+  .pc-root .pb-spot[data-active] .pb-spot-dot, .pc-root .pb-spot[data-art][data-active] { scale: 1; }
+}

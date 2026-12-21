@@ -5,6 +5,7 @@
 'use client'
 import { useId, type ReactNode } from 'react'
 import { seeded } from '../cut-shapes'
+import { useArtRaster } from '../game-art/context'
 
 export type ArtProps = {
   /** 높이(px) — 너비는 viewBox 비로 정해진다 */
@@ -286,16 +287,57 @@ export function FoldBase({ cx, y, w, h = 7 }: { cx: number; y: number; w: number
   )
 }
 
-/** 모든 원화의 바깥 틀 — data-papercut-art / data-style="papercut" · viewBox 고정 · 높이 = size. */
-export function ArtSvg({ name, w, h, size, defaultSize = 120, className, title, children, extra }: ArtProps & {
+/**
+ * 모든 원화의 바깥 틀 — data-papercut-art / data-style="papercut" · viewBox 고정 · 높이 = size.
+ * 게임 그림이 켜져 있고(PapercutRoot) 이 이름의 그림이 있으면 안쪽을 그림 한 장(<image>)으로 바꿔 끼운다 — 틀·이름·viewBox·기준점은 그대로.
+ * raster: 그림 변형 키(핍 자세·구름 모양 등). anchor: 땅에 서는 것은 아래 가운데, 떠 있는 것은 가운데.
+ */
+export function ArtSvg({ name, w, h, size, defaultSize = 120, className, title, children, extra, raster, anchor = 'bottom-center', overlay }: ArtProps & {
   name: string
   w: number
   h: number
   defaultSize?: number
   children?: ReactNode
   extra?: Record<string, string | undefined>
+  raster?: string | number | null
+  anchor?: 'bottom-center' | 'center'
+  /** 그림 위에 얹을 것(깃발 천의 낱말 그림 등) — 그림일 때만 그린다 */
+  overlay?: ReactNode
 }) {
   const height = size ?? defaultSize
+  const img = useArtRaster(name, raster)
+  if (img) {
+    return (
+      <svg
+        className={`pc-art pc-art-raster${className ? ` ${className}` : ''}`}
+        data-papercut-art={name}
+        data-style="papercut"
+        data-raster={img.key}
+        viewBox={`0 0 ${w} ${h}`}
+        height={height}
+        width={Math.round((height * w) / h)}
+        role={title ? 'img' : undefined}
+        aria-label={title}
+        aria-hidden={title ? undefined : true}
+        focusable="false"
+        style={{ ['--pc-art-h' as string]: height }}
+        {...extra}
+      >
+        {title && <title>{title}</title>}
+        <image
+          key={img.key}
+          className="pc-raster"
+          href={img.src}
+          x={0}
+          y={0}
+          width={w}
+          height={h}
+          preserveAspectRatio={anchor === 'center' ? 'xMidYMid meet' : 'xMidYMax meet'}
+        />
+        {overlay}
+      </svg>
+    )
+  }
   return (
     <svg
       className={`pc-art${className ? ` ${className}` : ''}`}

@@ -216,9 +216,9 @@ function StoryCastle() {
   )
 }
 
-export function IslandLandmark({ island, size, className, title }: ArtProps & { island: IslandNo }) {
+export function IslandLandmark({ island, size, className, title, raster }: ArtProps & { island: IslandNo; /** 'none' = 그림 대신 임시 SVG(섬 안 지도의 꼭대기처럼 섬 전체 그림이 맞지 않는 곳) */ raster?: 'none' | 'open' }) {
   return (
-    <ArtSvg name="IslandLandmark" w={W} h={H} defaultSize={200} size={size} title={title} className={className} extra={{ 'data-island': String(island) }}>
+    <ArtSvg name="IslandLandmark" w={W} h={H} defaultSize={200} size={size} title={title} className={className} extra={{ 'data-island': String(island) }} raster={raster ?? island}>
       {island === 1 ? <ShellBody /> : island === 2 ? <LetterMountain /> : island === 3 ? <SoundBells /> : island === 4 ? <WordTree /> : island === 5 ? <SentenceBridge /> : <StoryCastle />}
     </ArtSvg>
   )

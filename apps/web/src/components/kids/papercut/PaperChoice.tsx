@@ -10,6 +10,7 @@ import { cutPath, seedOf } from './cut-shapes'
 import { fold, wobble } from './PapercutRoot'
 import { Bush, CloudPuff, Flower, HornBird, Hill, PaperMoon, PaperStar, PaperSun, PipFigure, Stump, type PipState } from './art'
 import { PaperCutWord } from './PaperCutWord'
+import { useLayer } from './game-art/context'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import './paper-activity.css'
 
@@ -117,6 +118,8 @@ export function PaperChoice({ activity, answer, promptRef, speaking, onReplay, i
   const replayRef = useRef(onReplay)
   useEffect(() => { replayRef.current = onReplay })
   const change = sceneChangeOf(answer)
+  // 게임 그림 무대(그루터기 들판) — 있으면 언덕·덤불·땅·그루터기 SVG 대신 한 장 그림 위에 보기를 얹는다
+  const stage = useLayer('stage-stump-island1')
   // 틀리면 고른 그 보기만 고개를 숙이듯 접힌다 — 고르는 그 순간, 틀린 보기 요소에만(맞힌 보기는 절대 접지 않는다).
   // 그 뒤로는 접힌 채 누워 있다(회색 종이, 빨간 × 없음).
   const pick = (value: string, el: HTMLButtonElement) => {
@@ -166,10 +169,11 @@ export function PaperChoice({ activity, answer, promptRef, speaking, onReplay, i
   return (
     <div className="pc-choice" data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}
       style={{ ['--pc-n' as string]: activity.choices.length }}>
+      {stage && <img className="pc-choice-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
       {/* 먼 층: 하늘 · 구름 · (맞히면) 해/달/별/구름 */}
       <div className="pc-layer pc-layer-far">
-        <Prop className="pc-sized pc-choice-cloud pc-choice-cloud-a pc-stand"><CloudPuff /></Prop>
-        <Prop className="pc-sized pc-choice-cloud pc-choice-cloud-b pc-stand"><CloudPuff /></Prop>
+        {!stage && <Prop className="pc-sized pc-choice-cloud pc-choice-cloud-a pc-stand"><CloudPuff /></Prop>}
+        {!stage && <Prop className="pc-sized pc-choice-cloud pc-choice-cloud-b pc-stand"><CloudPuff /></Prop>}
         {solved && change === 'sun' && <Prop className="pc-sized pc-sky-change pc-sky-sun" sound="paper-flap"><PaperSun /></Prop>}
         {solved && change === 'moon' && <Prop className="pc-sized pc-sky-change pc-sky-moon" sound="paper-flap"><PaperMoon /></Prop>}
         {solved && change === 'stars' && [0, 1, 2].map(i => <Prop key={i} className={`pc-sized pc-sky-change pc-sky-star pc-sky-star-${i}`} sound="paper-flap"><PaperStar /></Prop>)}
@@ -177,15 +181,15 @@ export function PaperChoice({ activity, answer, promptRef, speaking, onReplay, i
       </div>
       {/* 가운데 층: 겹친 종이 언덕 둘 · 덤불 */}
       <div className="pc-layer pc-layer-mid">
-        <Prop className="pc-sized pc-choice-hill pc-choice-hill-a pc-stand"><Hill /></Prop>
-        <Prop className="pc-sized pc-choice-hill pc-choice-hill-b pc-stand" ><Hill /></Prop>
-        <Prop className="pc-sized pc-choice-bush pc-stand"><Bush /></Prop>
+        {!stage && <Prop className="pc-sized pc-choice-hill pc-choice-hill-a pc-stand"><Hill /></Prop>}
+        {!stage && <Prop className="pc-sized pc-choice-hill pc-choice-hill-b pc-stand" ><Hill /></Prop>}
+        {!stage && <Prop className="pc-sized pc-choice-bush pc-stand"><Bush /></Prop>}
         {solved && change === 'bushes' && [0, 1, 2].map(i => <Prop key={i} className={`pc-sized pc-sky-change pc-grow-bush pc-grow-bush-${i}`}><Bush /></Prop>)}
       </div>
       {/* 가까운 층: 땅 · 큰 그루터기 · 그 위에 서 있는 보기 */}
-      <div className="pc-choice-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={11} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>
+      {!stage && <div className="pc-choice-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={11} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>}
       {solved && change === 'flowers' && [0, 1, 2, 3, 4].map(i => <Prop key={i} className={`pc-sized pc-sky-change pc-bloom pc-bloom-${i}`}><Flower /></Prop>)}
-      <Prop className="pc-sized pc-choice-stump pc-stand"><Stump /></Prop>
+      {!stage && <Prop className="pc-sized pc-choice-stump pc-stand"><Stump /></Prop>}
 
       <button ref={promptRef} type="button" className="pc-touch pc-sized pc-choice-replay pc-stand" style={{ ['--pc-stand-i' as string]: 3 }} data-speaking={speaking} aria-label="낱말 다시 듣기" onClick={event => { wobble(event.currentTarget, 'paper-tick'); onReplay() }}>
         <HornBird singing={speaking} />
