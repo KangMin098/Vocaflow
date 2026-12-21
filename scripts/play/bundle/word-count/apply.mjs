@@ -22,7 +22,7 @@ import { createClient } from '@supabase/supabase-js'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 
 /** apps/web/src/lib/play-factory/book-bundle-hash.ts bundleSha256 과 같은 계산(키 순서 무관, 판 8 카탈로그 칸 제외). */
-export const HASH_EXCLUDED = ['word_count', 'word_count_basis', 'series']
+export const HASH_EXCLUDED = ['word_count', 'word_count_basis', 'series', 'narration_sets'] // book-bundle.ts BUNDLE_HASH_EXCLUDED_KEYS 와 같게
 export function bundleSha256(elements) {
   const canon = (v) => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v
   const top = { ...elements }

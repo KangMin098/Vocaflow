@@ -277,7 +277,7 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 
 ### 25. 낭독 벌 `narration_sets`(선택 칸)
 
-- `elements.narration_sets: ['clear'] | ['clear','story']` — **모든 문장**(연출표 문장, 되풀이 문장은 원 문장 클립으로)에 클립이 있는 벌. 빈 배열이나 칸 없음 = 아직 열리지 않은 낭독.
+- `elements.narration_sets: ['clear'] | ['clear','story']` — **모든 문장**(연출표 문장, 되풀이 문장은 원 문장 클립으로)에 클립이 있는 벌. 빈 배열 = 아직 열리지 않은 낭독. **칸 없음은 「모름」이다**(승인 꾸러미는 게시 스크립트가 다시 쓰지 않아 칸이 생기지 않는다 — 2026-12-21 597권 모두 칸 없음). 열림 판정은 이 칸이 아니라 §27 `loadDevOpenBooks()`(낭독 기록에서 다시 계산)를 쓴다.
 - 어드민이 낭독 올리기(`publish.mjs`) 때 narration_v2 에서 셈해 적는다. 해시에서 뺀다(`BUNDLE_HASH_EXCLUDED_KEYS` — 옛 해시·검수 결속 그대로). 읽기: `readNarrationSets`.
 - **이야기 벌이 없으면 듣기도 또렷한 벌로 한다.** `['clear']` 인 책은 이야기 듣기 자리에서 또렷한 벌 클립을 쓴다(이야기 벌은 열린 뒤 채운다). 칸이 없던 앞 판 꾸러미는 narration_v2 의 문장 클립으로 같은 판정을 한다(`narrationStateOf` → `narrationSets`).
 

@@ -1,0 +1,195 @@
+{
+  "chunk": 6,
+  "books": [
+    {
+      "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~4쪽 \"A drone is not a ___\" 대조와 7~9쪽 미래 설명은 글이 있어야 뜻이 선다 — 그림 산책으로 이야기가 되지 않음",
+          "suggest": {
+            "bands": []
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "disagree",
+          "why": "새 낱말 68, 7~9쪽 criss-cross·detect·parcels 긴 설명 — 섬 3~4 같이 읽기에 무겁다",
+          "suggest": {
+            "bands": [
+              "5-6",
+              "open"
+            ],
+            "mode": "together_to_alone"
+          }
+        }
+      }
+    },
+    {
+      "book_id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+      "kinds": {
+        "walk": {
+          "verdict": "agree",
+          "why": "쪽 글 0낱말 — 그림을 볼 수 없어 그림 산책 근거가 없고, 초안 거절(그림만으로 이해되지 않음)을 뒤집을 근거도 없다"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "읽어 줄 글이 없다(초안에 aloud 칸 없음)"
+      }
+    },
+    {
+      "book_id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+      "kinds": {
+        "walk": {
+          "verdict": "agree",
+          "why": "쪽 글 0낱말 — 그림을 볼 수 없어 그림 산책 근거가 없고, 초안 거절(그림만으로 이해되지 않음)을 뒤집을 근거도 없다"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "읽어 줄 글이 없다(초안에 aloud 칸 없음)"
+      }
+    },
+    {
+      "book_id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+      "kinds": {
+        "walk": {
+          "verdict": "agree",
+          "why": "쪽 글 0낱말 — 그림을 볼 수 없어 그림 산책 근거가 없고, 초안 거절(그림만으로 이해되지 않음)을 뒤집을 근거도 없다"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "읽어 줄 글이 없다(초안에 aloud 칸 없음)"
+      }
+    },
+    {
+      "book_id": "76d2bd7b-c064-4601-990c-827b716647a5",
+      "kinds": {
+        "walk": {
+          "verdict": "agree",
+          "why": "쪽 글 0낱말 — 그림을 볼 수 없어 그림 산책 근거가 없고, 초안 거절(그림만으로 이해되지 않음)을 뒤집을 근거도 없다"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "읽어 줄 글이 없다(초안에 aloud 칸 없음)"
+      }
+    },
+    {
+      "book_id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+      "kinds": {
+        "walk": {
+          "verdict": "agree",
+          "why": "쪽 글 0낱말 — 그림을 볼 수 없어 그림 산책 근거가 없고, 초안 거절(그림만으로 이해되지 않음)을 뒤집을 근거도 없다"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "읽어 줄 글이 없다(초안에 aloud 칸 없음)"
+      }
+    }
+  ]
+}
