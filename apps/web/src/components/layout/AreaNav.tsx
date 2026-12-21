@@ -40,6 +40,7 @@ export function AreaNav({
   ariaLabel,
   items,
   right,
+  prefetch,
   watch,
 }: {
   /** 구역 이름 — 막대 맨 앞 알약 */
@@ -48,6 +49,7 @@ export function AreaNav({
   ariaLabel: string
   items: AreaNavItem[]
   right?: React.ReactNode
+  prefetch?: false
   /** 바뀌면 선택 면을 화면 안으로 끌어온다(보통 pathname) */
   watch?: string
   /** 예전 막대 면 색 — 막대를 걷어 지금은 쓰지 않는다(호출부 호환) */
@@ -90,6 +92,7 @@ export function AreaNav({
             <Link
               key={it.href}
               href={it.href}
+              prefetch={prefetch}
               role="tab"
               aria-selected={it.active}
               aria-label={it.ariaLabel ?? it.label}

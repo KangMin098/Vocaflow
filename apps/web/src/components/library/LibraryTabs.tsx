@@ -12,6 +12,7 @@
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
+import { navigationPrefetch } from '@/components/layout/navigation-prefetch'
 import { AreaNav } from '@/components/layout/AreaNav'
 import { routeArt } from '@/lib/design/route-art'
 import { LIBRARY_TABS } from '@/lib/library/tabs'
@@ -29,7 +30,7 @@ export function LibraryTabs({ variant = 'row' }: { variant?: 'row' | 'rail' }) {
     return (
       <nav aria-label="서가 자료 유형" className="flex flex-col py-3">
         {LIBRARY_TABS.map(({ href, label, icon: Icon }) => (
-          <Link key={href} href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}
+          <Link key={href} href={href} prefetch={navigationPrefetch(pathname)} aria-current={pathname.startsWith(href) ? 'page' : undefined}
             className="flex min-h-11 items-center gap-3 rounded-lg px-3 font-display text-[14px] text-[var(--ju)] transition-colors hover:bg-[var(--tint-lavender)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] aria-[current=page]:font-[700]">
             <Icon size={16} strokeWidth={1.5} aria-hidden />{label}
           </Link>
@@ -43,6 +44,7 @@ export function LibraryTabs({ variant = 'row' }: { variant?: 'row' | 'rail' }) {
       tint={routeArt(pathname)?.tint ?? 'lavender'}
       ariaLabel="라이브러리 탭"
       watch={pathname}
+      prefetch={navigationPrefetch(pathname)}
       items={LIBRARY_TABS.map((t) => ({
         href: t.href,
         label: t.label,
