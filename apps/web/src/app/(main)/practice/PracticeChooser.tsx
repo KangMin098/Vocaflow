@@ -122,8 +122,12 @@ export function PracticeChooser({
 
   return (
     <div className="flex flex-col gap-5 py-6">
-      <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 className="font-editorial text-[30px] font-[500] leading-[1.15] tracking-[-0.014em] text-[var(--t1)] md:text-[36px]">
+      {/* 머리 — Tines 구성 문법(모노 눈썹 → 큰 제목). 숫자는 제목 곁 모노 한 줄로만. */}
+      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <p className="w-full font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">
+          Practice · 여섯 면 연습
+        </p>
+        <h1 className="break-keep font-display text-[40px] font-[800] leading-[1.02] tracking-[-0.02em] text-[var(--t1)] md:text-[56px]">
           연습
         </h1>
         {ownedTotal != null && (
