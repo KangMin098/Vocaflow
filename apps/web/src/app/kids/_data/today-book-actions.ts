@@ -5,7 +5,12 @@
 import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadKidsCurriculum } from './curriculum-server'
 import { learnedWordsOf, loadBookReads, loadTodayBookShelf } from './today-book-server'
-import { bookCoverage, rereadBooks, questionCountForIsland, storedBookMode, type TodayBookMode } from '@/lib/play-content/book-reads'
+import { bookCoverage, rereadBooks, questionCountForIsland, storedBookMode, withoutAnswers, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
+import { bookStorySeconds, bookWordCount, clampWay, dwellSummary, READING_LIMITS } from '@/lib/play-content/reading-amount'
+import { MORE_QUESTION_COUNT, pickMoreBooks } from '@/lib/play-content/more-books'
+import { kidsCurriculumContext } from './curriculum-server'
+import { kidsRewardsContext, kidsRewardsEnabled } from './rewards-server'
+import { stairOfCourse } from './receipt-response'
 import { createSupabaseBookReads } from './play-motto-db'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 
@@ -25,16 +30,72 @@ export async function checkTodayBookAnswer(childId: string, bookId: string, inde
   return { correct: answer === choice, answer }
 }
 
-export async function recordTodayBookRead(childId: string, bookId: string, mode: TodayBookMode, responses: { index: number; choice: string }[]): Promise<{ recorded: true }> {
-  if (!UUID.test(childId) || responseTooLarge(responses) || !Array.isArray(responses) || responses.length > 10) throw new Error('잘못된 요청이에요.')
+/** 읽은 양(§3.4)을 재는 클라이언트 값 — 어디서 열었는지와 쪽마다 머문 초. 낱말 수·낭독 길이·쪽 수는 서버가 책에서 정한다. */
+export interface TodayBookReading { source?: 'today' | 'more' | 'shelf'; pageSeconds?: number[] }
+
+/** 이 출처에서 받을 질문 수 — 오늘의 책은 섬별, 한 권 더는 하나, 내 책장 다시 읽기는 없음. */
+function questionLimit(level: number, source: 'today' | 'more' | 'shelf'): number {
+  return source === 'shelf' ? 0 : source === 'more' ? Math.min(MORE_QUESTION_COUNT, questionCountForIsland(level)) : questionCountForIsland(level)
+}
+
+export async function recordTodayBookRead(childId: string, bookId: string, mode: TodayBookMode, responses: { index: number; choice: string }[], reading: TodayBookReading = {}): Promise<{ recorded: true }> {
+  if (!UUID.test(childId) || responseTooLarge(responses) || responseTooLarge(reading) || !Array.isArray(responses) || responses.length > 10) throw new Error('잘못된 요청이에요.')
+  const source = reading?.source ?? 'today'
+  if (!['today', 'more', 'shelf'].includes(source) || (reading?.pageSeconds !== undefined && (!Array.isArray(reading.pageSeconds) || reading.pageSeconds.length > READING_LIMITS.pageCount))) throw new Error('잘못된 요청이에요.')
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
   const book = (await loadTodayBookShelf()).find(item => item.id === bookId)
-  if (!book || !['alone', 'together', 'aloud'].includes(mode) || !Array.isArray(responses) || responses.length > questionCountForIsland(book.level) || responses.some(item => !item || typeof item !== 'object')) throw new Error('잘못된 요청이에요.')
+  if (!book || !['alone', 'together', 'aloud'].includes(mode) || !Array.isArray(responses) || responses.length > questionLimit(book.level, source) || responses.some(item => !item || typeof item !== 'object')) throw new Error('잘못된 요청이에요.')
   const questionFirstResponses = responses.map(({ index, choice }) => ({ index: Number(index), choice: String(choice), correct: book.questions[Number(index)]?.answer === choice }))
   // 섬 기본보다 쉬운 방식은 「도움 받아 함」. 같이 읽기는 DB CHECK(alone·aloud)에 맞춰 aloud 로 저장한다(혼자 읽기 근거가 아님).
   const now = new Date()
   const coverage = bookCoverage(book, await learnedWordsOf((await loadKidsCurriculum(childId)).completedCourseIds), now)
-  await createSupabaseBookReads(db, guardianId).record({ childId, bookId, mode: storedBookMode(mode, book.level), questionFirstResponses, at: now.toISOString(), coverage })
+  // 읽은 양 칸: 방식은 섬 기본을 넘지 못하게, 낱말 수·낭독 길이·쪽 수는 서버의 책 자료로(클라이언트 값을 믿지 않는다).
+  const way = clampWay(mode, book.level)
+  const listened = way === 'aloud' ? bookStorySeconds(book) : null
+  const dwell = dwellSummary(book.pages.length, reading?.pageSeconds)
+  await createSupabaseBookReads(db, guardianId).record({ childId, bookId, mode: storedBookMode(mode, book.level), questionFirstResponses, at: now.toISOString(), coverage,
+    way, source, wordCount: bookWordCount(book), ...(listened !== null ? { listenedSeconds: listened } : {}), ...dwell })
+  return { recorded: true }
+}
+
+/**
+ * 한 권 더(§3.3) — 방금 마친 책 뒤에 보일 표지 셋. 하루 시간 문(자유 활동)을 따른다: 시간이 다 되었으면 빈 목록.
+ * remainingSeconds: 남은 하루 예산(초) — 책을 읽는 동안 다 되면 화면이 책갈피를 꽂는다. 시간 기록이 꺼진 환경이면 null(책갈피 없음).
+ */
+export async function loadMoreBooks(childId: string, afterBookId: string, bookmarkId: string | null = null): Promise<{ picks: TodayBookPick[]; remainingSeconds: number | null }> {
+  if (!UUID.test(childId) || typeof afterBookId !== 'string' || afterBookId.length > 120 || (bookmarkId !== null && (typeof bookmarkId !== 'string' || bookmarkId.length > 120))) throw new Error('잘못된 요청이에요.')
+  const reads = await loadBookReads(childId)
+  let remainingSeconds: number | null = null
+  if (kidsRewardsEnabled()) {
+    // 시간 문을 읽지 못하면 열지 않는다(자유 활동 문과 같은 쪽).
+    const budget = await kidsRewardsContext(childId).then(context => context.state.timeBudget, () => null)
+    if (!budget || !budget.mayStartFreeActivity) return { picks: [], remainingSeconds: 0 }
+    remainingSeconds = budget.remainingSeconds
+  }
+  const now = new Date()
+  const [curriculum, shelf] = await Promise.all([kidsCurriculumContext(childId, now), loadTodayBookShelf()])
+  const learnedWords = await learnedWordsOf(curriculum.state.completedCourseIds)
+  const island = curriculum.state.unitId ? stairOfCourse({ unitId: curriculum.state.unitId }, curriculum.catalog.islands) : undefined
+  const after = shelf.find(book => book.id === afterBookId) ?? null
+  const picks = pickMoreBooks(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), after, now, island: island ?? (curriculum.catalog.islands.length ? undefined : 1), bookmarkId })
+  return { picks: picks.map(withoutAnswers), remainingSeconds }
+}
+
+/**
+ * 듣기만(§3.6) 한 권을 끝까지 들었다 — 들은 시간만 남긴다(읽은 책·스스로 근거 아님). 이미 읽은 책만 받는다.
+ * 들은 길이는 서버가 책의 이야기 낭독 길이로 정한다.
+ */
+export async function recordListenOnly(childId: string, bookId: string): Promise<{ recorded: boolean }> {
+  if (!UUID.test(childId) || typeof bookId !== 'string' || bookId.length > 120) throw new Error('잘못된 요청이에요.')
+  const { db, guardianId } = await guardianClient()
+  await ownedChild(db, guardianId, childId)
+  const port = createSupabaseBookReads(db, guardianId)
+  const [reads, shelf] = await Promise.all([port.list(childId), loadTodayBookShelf()])
+  const book = shelf.find(item => item.id === bookId)
+  if (!book || !reads.some(read => read.bookId === bookId && read.way !== 'listen')) throw new Error('잘못된 요청이에요.')
+  const listened = bookStorySeconds(book)
+  if (listened === null) return { recorded: false }
+  await port.record({ childId, bookId, mode: 'aloud', questionFirstResponses: [], at: new Date().toISOString(), way: 'listen', source: 'listen-only', wordCount: bookWordCount(book), listenedSeconds: listened })
   return { recorded: true }
 }

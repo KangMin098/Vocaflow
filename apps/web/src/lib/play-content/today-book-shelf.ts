@@ -15,12 +15,14 @@ export interface ShelfBundleRow {
   book_id: string
   revision?: number
   status: string
-  elements: Partial<PlayBookBundleElements> & { picture_led?: unknown }
+  /** word_count·series 는 계약 요청(§4) — 아직 꾸러미에 없을 수 있다. 있으면 쓰고, 꼴이 맞지 않으면 버린다. */
+  elements: Partial<PlayBookBundleElements> & { picture_led?: unknown; word_count?: unknown; series?: unknown }
 }
 export interface ShelfBook {
   cover_image_url?: string | null
   id: string
   title: string
+  author?: string | null
   illustrations: { url?: string; alt?: string; idx?: number }[]
 }
 
@@ -73,6 +75,9 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     questions: e.motto_questions!,
     ...(e.guardian ? { guardian: e.guardian } : {}),
     ...(e.picture_led === true ? { pictureLed: true } : {}),
+    ...(typeof e.word_count === 'number' && Number.isInteger(e.word_count) && e.word_count > 0 && e.word_count <= 100000 ? { wordCount: e.word_count } : {}),
+    ...(typeof e.series === 'string' && e.series.trim() && e.series.length <= 120 ? { series: e.series.trim() } : {}),
+    ...(typeof book.author === 'string' && book.author.trim() ? { author: book.author.trim() } : {}),
   }
 }
 

@@ -10,6 +10,7 @@ import { stairOfCourse } from './receipt-response'
 import { loadKidsCourse } from './load-course'
 import { guardianClient, ownedChild } from './profiles'
 import { createSupabaseBookReads } from './play-motto-db'
+import { isTodayBookRead } from '@/lib/play-content/reading-amount'
 import { kidsCurriculumContext } from './curriculum-server'
 import { STAGE_INFO } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
@@ -46,7 +47,7 @@ export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty'): 
     const rows = readableBundleRows(bundles.data as ShelfBundleRow[], releaseEnvFromProcess())
     if (!rows.length) return []
     const ids = [...new Set(rows.map(row => row.book_id))]
-    const books = await db.from('library_books').select('id,title,cover_image_url,illustrations').in('id', ids)
+    const books = await db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', ids)
     if (books.error || !Array.isArray(books.data)) throw new Error('books unavailable')
     return todayBookShelf(rows, (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })))
   } catch {
@@ -80,7 +81,8 @@ export async function loadTodayBookFor(place: 'complete' | 'home', childId: stri
     order: stage ? STAGE_INFO[stage].order : 'course-first',
     deferLastActivity: plan?.deferLastActivity ?? false,
     atLastActivity: !!course && course.activities.length > 1 && context.state.activityIndex === course.activities.length - 1,
-    bookReadAt: reads.map(read => read.at), now,
+    // 한 권 더·다시 읽기·듣기만 기록은 오늘의 책을 읽은 것으로 세지 않는다(§3.3·§3.6).
+    bookReadAt: reads.filter(isTodayBookRead).map(read => read.at), now,
   }, place)
   if (slot === 'none') return null
   const [learnedWords, shelf] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadTodayBookShelf()])

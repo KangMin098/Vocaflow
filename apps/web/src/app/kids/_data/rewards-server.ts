@@ -9,6 +9,8 @@ import { readNewestRows } from './word-memory-server'
 import { createSupabaseBookReads, createSupabaseOutputConfirmations, mottoEventsFrom, type MottoReceipt } from './play-motto-db'
 import type { MottoEvent } from './rewards'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
+import type { BookReadRecord } from '@/lib/play-content/book-reads'
+import { readingWeek } from '@/lib/play-content/reading-amount'
 import { kidsBookIdentity, previousKstWeek, projectKidsRewards, unavailableKidsRewards, type KidsBookReceipt, type KidsGuardianSettings, type KidsPurchaseReceipt, type KidsUsageReceipt, type KidsRewardsState, type KidsCourseStart } from './rewards'
 
 export const REWARDS_ERROR = '별과 이용 기록을 확인하지 못했어요. 잠시 뒤 다시 열어 주세요.'
@@ -28,7 +30,7 @@ async function ownedRows(db: SupabaseClient, table: 'kids_book_reads' | 'kids_us
 }
 
 /** 보호자 네 칸 근거(§7.4). 한 출처라도 못 읽으면 undefined — 네 칸은 「아직 재지 않아요」로 남고 별·리포트 나머지는 그대로 간다. */
-async function readMottoEvents(db: SupabaseClient, guardianId: string, childId: string): Promise<MottoEvent[] | undefined> {
+async function readMottoEvents(db: SupabaseClient, guardianId: string, childId: string): Promise<{ events: MottoEvent[]; bookReads: BookReadRecord[] } | undefined> {
   try {
     type Row = { activity_id: string; course_id: string; revision: string; response: { kind?: unknown; correct?: unknown; independent?: unknown; unseen?: unknown; heard?: unknown } | null; created_at: string }
     const [receipts, bookReads, confirmations] = await Promise.all([
@@ -40,7 +42,7 @@ async function readMottoEvents(db: SupabaseClient, guardianId: string, childId: 
     const rows: MottoReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
       ? [{ activityId: row.activity_id, courseId: row.course_id, revision: row.revision, kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, at: row.created_at }]
       : [])
-    return mottoEventsFrom(rows, bookReads, confirmations)
+    return { events: mottoEventsFrom(rows, bookReads, confirmations), bookReads }
   } catch { return undefined }
 }
 
@@ -55,7 +57,7 @@ export async function kidsRewardsContext(childId: string, now = new Date()) {
   const week = previousKstWeek(now)
   const monthStart=`${new Date(now.getTime()+9*3600000).toISOString().slice(0,7)}-01`
   const since = new Date(Math.min(Date.parse(`${week.from}T00:00:00+09:00`),Date.parse(`${monthStart}T00:00:00+09:00`)) - 30000).toISOString()
-  const [settingsResult, purchasesResult, startsResult, bookRows, usageRows, mottoEvents, schoolGrade] = await Promise.all([
+  const [settingsResult, purchasesResult, startsResult, bookRows, usageRows, motto, schoolGrade] = await Promise.all([
     db.from('kids_guardian_settings').select('*').eq('child_id', childId).eq('guardian_id', guardianId).maybeSingle(),
     db.from('kids_room_purchases').select('*', { count: 'exact' }).eq('child_id', childId).eq('guardian_id', guardianId),
     db.from('kids_course_starts').select('*', { count: 'exact' }).eq('child_id', childId).eq('guardian_id', guardianId),
@@ -86,7 +88,10 @@ export async function kidsRewardsContext(childId: string, now = new Date()) {
   if (settings && (!settings.equipped || typeof settings.equipped !== 'object' || Array.isArray(settings.equipped))) throw new Error(REWARDS_ERROR)
   const resolvedCourses = courses.map(course => { const revision = curriculum.progress.find(row => row.course_id === course.id)?.revision ?? starts.find(row => row.course_id === course.id)?.revision; return revision ? allCourses.find(row => row.id === course.id && row.revision === revision) ?? course : course })
   const quizKeys=catalog?[...catalog.quizzes,...(catalog.history?.flatMap(bundle=>bundle.quizzes)??[])]:KIDS_UNIT_QUIZZES
+  const mottoEvents = motto?.events
   const state = projectKidsRewards({ courses: resolvedCourses, progress: curriculum.progress, quizzes: curriculum.quizzes, books, purchases: purchasesResult.data as KidsPurchaseReceipt[], usage, starts, settings, curriculum: curriculum.state, quizKeys, ...(mottoEvents ? { mottoEvents } : {}), day: { stage: currentStage(curriculum.state.unitId, catalog?.islands), schoolGrade } }, now)
+  // 읽은 양(§3.4) — 보호자 리포트에만. 별·시간 문·계단 계산(projectKidsRewards)에는 넣지 않는다.
+  if (motto) state.report.reading = readingWeek(motto.bookReads, week.from, week.to)
   return { ...curriculum, books, usage, starts, state, curriculumState: curriculum.state }
 }
 

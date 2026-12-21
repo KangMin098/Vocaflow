@@ -61,6 +61,8 @@ export interface PlayGrowth {
   stairs?: Record<Skill, SkillStair>
   /** 지난 7일 동안 기능마다 늘어난 「스스로」 수(계단과 같은 기준) — 보호자 리포트용. */
   selfWeek?: Record<Skill, number>
+  /** 읽은 양(PLAY_METHOD_ALIGNMENT §3.4): Read 가지의 책장 한 줄(최근 읽은 책)과 지나온 낱말 이정표. 계단·보상 조건이 아니다. 서버 기록에서 왔을 때만. */
+  readingShelf?: { books: { id: string; title: string; cover: string | null }[]; milestones: number[] }
 }
 export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 

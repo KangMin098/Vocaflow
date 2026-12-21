@@ -14,6 +14,7 @@ import { stairLabel } from '@/lib/play-content/motto'
 import { graduationEligible } from '@/lib/play-content/graduation'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayBurst } from './PlayBurst'
+import { PlayReadShelf } from './PlayReadShelf'
 import { useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { PlayHome } from './PlayHome'
 import { PlayMuseum } from './PlayMuseum'
@@ -686,6 +687,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         </li>
       })}
     </ul>
+    {growth.readingShelf && <PlayReadShelf shelf={growth.readingShelf} />}
     <div className="play-growth-ladder">
       <p className="play-growth-words"><b>{learned}</b>개 낱말 기억 · 다음 목표 {next}개</p>
       <div className="play-growth-bar" role="progressbar" aria-label="다음 낱말 목표까지" aria-valuemin={previous} aria-valuemax={next} aria-valuenow={learned}><span style={{ width: `${ladder}%` }} /></div>

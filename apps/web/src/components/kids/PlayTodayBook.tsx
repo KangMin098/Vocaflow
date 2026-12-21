@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { BookOpen, Check, Ear, X } from 'lucide-react'
+import { Bookmark, BookOpen, Check, Ear, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import { easierModes, todayBookQuestions, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
@@ -17,15 +17,37 @@ import { rememberArtRatio } from './guide/ReaderArt'
 import { TodayBookReader } from './guide/TodayBookReader'
 import { TodayChoiceArt } from './TodayChoiceArt'
 import { koreanChildText } from '@/lib/play-content/scope'
+import { createPageClock, type PageClock } from '@/lib/play-content/reading-amount'
+import { MORE_QUESTION_COUNT } from '@/lib/play-content/more-books'
+import { clearBookmark, readBookmark, saveBookmark } from '@/lib/play-device/more-bookmark'
+import { PlayMoreBooks, type MoreBooksLoad } from './PlayMoreBooks'
 import './today-book.css'
 
 type Answer = { index: number; choice: string }
-export type TodayBookRecorder = (bookId: string, mode: TodayBookMode, responses: Answer[]) => Promise<unknown>
+/** reading: 어디서 연 책인지(오늘의 책·한 권 더)와 쪽마다 머문 초(읽은 양 §3.4 — 서버가 다시 정리한다). */
+export type TodayBookRecorder = (bookId: string, mode: TodayBookMode, responses: Answer[], reading: { source: 'today' | 'more'; pageSeconds: number[] }) => Promise<unknown>
+/** 한 권 더(§3.3) 표지 셋을 묻는다 — 시간 문을 넘었으면 빈 목록. */
+export type TodayBookMore = (afterBookId: string, bookmarkId: string | null) => Promise<{ picks: TodayBookPick[]; remainingSeconds: number | null }>
 /** 고른 뒤 정답 그림을 서버에 묻는다 — 아이 화면 값에는 정답이 없다(withoutAnswers). 없으면(미리보기) 책 값의 정답을 쓴다. */
 export type TodayBookChecker = (bookId: string, index: number, choice: string) => Promise<{ answer: string }>
 
-export function PlayTodayBook({ pick, childId = null, onRecord, onCheck }: { pick: TodayBookPick; childId?: string | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker }) {
+export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onCheck, onMore }: { pick: TodayBookPick; childId?: string | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker; onMore?: TodayBookMore }) {
+  // 지금 읽는 책 — 처음엔 오늘의 책, 다 읽으면 「한 권 더」에서 고른 책.
+  const [current, setCurrent] = useState<{ pick: TodayBookPick; source: 'today' | 'more'; startPage: number }>({ pick: todayPick, source: 'today', startPage: 0 })
+  const { pick, source } = current
   const { book } = pick
+  // 쪽마다 머문 시간(읽은 양 §3.4) — 시각은 이 화면이 주입한다.
+  const clock = useRef<PageClock | null>(null)
+  const pageSeconds = useRef<number[]>([])
+  const lastPage = useRef(0)
+  const budgetTimer = useRef<number | null>(null)
+  const onPage = useCallback((page: number) => { lastPage.current = page; clock.current?.at(page) }, [])
+  const stopBudget = useCallback(() => { if (budgetTimer.current !== null) window.clearTimeout(budgetTimer.current); budgetTimer.current = null }, [])
+  useEffect(() => stopBudget, [stopBudget])
+  // 부르는 쪽이 렌더마다 새 함수를 넘겨도 표지 셋을 다시 묻지 않게 마지막 값만 쥔다.
+  const moreRef = useRef(onMore)
+  useEffect(() => { moreRef.current = onMore }, [onMore])
+  const loadMore = useCallback<MoreBooksLoad>(() => moreRef.current && childId ? moreRef.current(book.id, readBookmark(childId)?.bookId ?? null) : Promise.resolve({ picks: [], remainingSeconds: 0 }), [childId, book.id])
   const { play, stop } = useKidsAudio()
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<TodayBookMode>(pick.mode)
@@ -36,25 +58,58 @@ export function PlayTodayBook({ pick, childId = null, onRecord, onCheck }: { pic
     const active = turn
     return () => { active.current++ }
   }, [])
-  const [step, setStep] = useState<'read' | 'ask' | 'done'>('read')
+  const [step, setStep] = useState<'read' | 'ask' | 'done' | 'bookmark'>('read')
   const [answers, setAnswers] = useState<Answer[]>([])
   const [picked, setPicked] = useState<string | null>(null)
   const [shown, setShown] = useState<string | null>(null)
-  const questions = todayBookQuestions(book)
+  const questions = source === 'more' ? todayBookQuestions(book).slice(0, MORE_QUESTION_COUNT) : todayBookQuestions(book)
   const question = questions[answers.length]
   const assist = useCallback((next: TodayBookMode) => {
     setMode(previous => easierModes(previous).includes(next) ? next : previous)
   }, [])
+  function startClock(pages: number) {
+    clock.current = createPageClock(pages, () => performance.now())
+    pageSeconds.current = []
+  }
   function close() {
     turn.current++
     pending.current = false
+    stopBudget()
     stop()
     setOpen(false)
+    setCurrent({ pick: todayPick, source: 'today', startPage: 0 }); setMode(todayPick.mode)
   }
   function begin() {
     turn.current++
+    startClock(book.pages.length)
     setOpen(true); setStep('read'); setAnswers([]); setPicked(null); setShown(null)
     track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'read-alone' } })
+  }
+  /** 한 권 더 — 고른 책을 연다. 책갈피 책이면 그 쪽부터. 하루 예산이 남은 만큼만 읽고, 다 되면 책갈피를 꽂는다. */
+  function startMore(next: TodayBookPick, remainingSeconds: number | null) {
+    turn.current++
+    pending.current = false
+    stop(); stopBudget()
+    const mark = childId ? readBookmark(childId) : null
+    const startPage = mark?.bookId === next.book.id ? Math.min(mark.page, next.book.pages.length - 1) : 0
+    startClock(next.book.pages.length)
+    lastPage.current = startPage
+    setCurrent({ pick: next, source: 'more', startPage }); setMode(next.mode)
+    setStep('read'); setAnswers([]); setPicked(null); setShown(null)
+    track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'read-alone' } })
+    if (remainingSeconds !== null) budgetTimer.current = window.setTimeout(() => {
+      budgetTimer.current = null
+      if (childId) saveBookmark(childId, { bookId: next.book.id, page: lastPage.current })
+      stop()
+      setStep('bookmark')
+    }, Math.max(0, remainingSeconds) * 1000)
+  }
+  function finishReading() {
+    stopBudget()
+    pageSeconds.current = clock.current?.finish() ?? []
+    if (source === 'more' && childId) clearBookmark(childId, book.id)
+    if (!questions.length) { void onRecord?.(book.id, mode, [], { source, pageSeconds: pageSeconds.current }).catch(() => {}); setStep('done'); return }
+    setStep('ask'); void play(questions[0].promptAudio)
   }
   function choose(choice: string) {
     if (!question || picked || pending.current) return
@@ -66,7 +121,7 @@ export function PlayTodayBook({ pick, childId = null, onRecord, onCheck }: { pic
     track({ name: 'kids_action', props: { action: 'answer', activity: 'read-alone' } })
     const reveal = onCheck ? onCheck(book.id, answers.length, choice).then(result => result.answer, () => null) : Promise.resolve(question.answer || null)
     void reveal.then(answer => { if (turn.current === request) setShown(answer) })
-    if (next.length >= questions.length) void onRecord?.(book.id, mode, next).catch(() => {})
+    if (next.length >= questions.length) void onRecord?.(book.id, mode, next, { source, pageSeconds: pageSeconds.current }).catch(() => {})
     window.setTimeout(() => {
       if (turn.current !== request) return
       turn.current++
@@ -86,8 +141,8 @@ export function PlayTodayBook({ pick, childId = null, onRecord, onCheck }: { pic
 
   return <section className="kids-today-book play-guide-flow" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-step={step} data-mode={mode}>
     <button type="button" className="play-guide-close" aria-label="오늘의 책 닫기" onClick={close}><X size={32} /></button>
-    {step === 'read' && <TodayBookReader book={book} childId={childId} initial={mode} onMode={assist}
-      onFinish={() => { setStep('ask'); void play(questions[0].promptAudio) }} />}
+    {step === 'read' && <TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage}
+      onFinish={finishReading} />}
     {step === 'ask' && question && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 820, width: '100%' }}>
       <p className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>{korean && '질문 '}{answers.length + 1} / {questions.length}</p>
       {question.prompt && <p lang="en" style={{ fontSize: 34, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)', textAlign: 'center' }}>{question.prompt}</p>}
@@ -104,6 +159,12 @@ export function PlayTodayBook({ pick, childId = null, onRecord, onCheck }: { pic
       <BookOpen size={64} aria-hidden="true" />
       <p className={korean ? 'break-keep' : 'kids-sr'} style={{ fontSize: 28, color: 'var(--kids-ink, #1f2d3d)' }}>오늘의 책을 다 읽었어요!</p>
       <button type="button" className="kids-button" aria-label="닫기" onClick={close}>{korean ? '닫기' : <Check size={32} aria-hidden />}</button>
+      {onMore && childId && <PlayMoreBooks key={book.id} load={loadMore} bookmarkId={readBookmark(childId)?.bookId ?? null} onPick={startMore} />}
+    </div>}
+    {step === 'bookmark' && <div role="status" style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>
+      <Bookmark size={64} aria-hidden="true" />
+      <p style={{ fontSize: 28, color: 'var(--kids-ink, #1f2d3d)' }}><span lang="en" aria-hidden="true">Bookmark in. See you tomorrow!</span><span className="kids-sr">책갈피를 꽂았어요. 내일 이 쪽에서 이어 읽어요.</span></p>
+      <button type="button" className="kids-button" aria-label="닫기" onClick={close}><Check size={32} aria-hidden /></button>
     </div>}
   </section>
 }
