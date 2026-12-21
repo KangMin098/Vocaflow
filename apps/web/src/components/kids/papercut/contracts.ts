@@ -1,0 +1,88 @@
+// apps/web/src/components/kids/papercut/contracts.ts
+// 「펼치는 책 세상」 시범 네 화면의 입력 계약 — KidsApp.tsx(배선)와 각 화면 구현이 이 모양으로만 만난다.
+// 보이는 모습과 화면 구성만 바꾼다: 기록·판정·발행 데이터는 기존 경로 그대로 호출부가 넘긴다.
+import type { KidsActivity, KidsCourse } from '../contracts'
+import type { PlayIsland } from '@/app/kids/_data/bundles'
+import type { KidsUnit } from '../contracts'
+
+export interface PaperHomeProps {
+  course: KidsCourse | null
+  /** 지금 활동 번호(0..활동 수) */
+  cursor: number
+  /** 오늘 코스를 다 마쳤는가 */
+  complete: boolean
+  /** 하늘의 오늘 별(0..3) — 코스 완료 별 */
+  stars: number
+  /** 지금 활동을 시작할 수 있으면 그 주소(배치·승급 평가 포함), 아니면 null */
+  startHref: string | null
+  /** 시작할 수 없을 때 핍/돌을 누르면(시간 끝·준비 중 등) — 기존 동작 그대로 */
+  onBlocked: () => void
+  /** 오늘의 책 표지(있으면) — 길 끝의 책. 없으면 덮인 책 */
+  todayBookCover: string | null
+  /** 길 끝의 책을 눌렀을 때(오늘의 책 열기 또는 그림책 다시 읽기) */
+  onTodayBook: () => void
+  /** 나무 위 책 집 */
+  onBooks: () => void
+  /** 연못 놀이터(놀이) — 없으면 null(그림은 반응만 한다) */
+  onPlay: (() => void) | null
+  /** 핍의 집(나) */
+  onMe: () => void
+  /** 바닷가 배(지도) — 섬 자료가 없으면 null */
+  onMap: (() => void) | null
+  /** 구름 뒤 작은 문(보호자 문 — 기존 KidsParentGate 를 연다) */
+  onAdult: () => void
+  /** 금화 쓰는 곳이 열렸는가 — 코스 다섯 칸 뒤 */
+  shopOpen: boolean
+  /** 금화 쓰는 곳 열기(shopOpen 일 때만 보인다) */
+  onShop: (() => void) | null
+  /** 소리 재생(활동 안내·핍 인사) */
+  play: (src: string) => void
+  playingAudio: string | null
+}
+
+export interface PaperMapProps {
+  islands: readonly PlayIsland[]
+  units: readonly KidsUnit[] | undefined
+  /** 레벨 굽이에 세울 물건(주된 활동)을 고를 때 쓰는 코스들 — 없으면 굽이에 꽃·덤불 */
+  courses?: readonly KidsCourse[]
+  currentUnitId: string | null
+  completedUnitIds: readonly string[]
+  /** 열린 바다 책 수(지도 끝 표시만) */
+  openSeaBooks: number
+  play: (src: string) => void
+  /** 유닛 깃발을 눌렀을 때(지금 유닛이면 시작 주소로) */
+  startHref: string | null
+  onClose: () => void
+}
+
+export interface PaperTrailProps {
+  activities: readonly KidsActivity[]
+  index: number
+}
+
+export interface PaperCompleteProps {
+  course: KidsCourse
+  /** 오늘 만난 낱말 수 · 처음 만난 수(null 이면 모름) — 숫자는 둘 이하로 보인다 */
+  wordsToday: number
+  wordsNew: number | null
+  bookCover: string | null
+  onHello: () => void
+  /** 그림책 다시 읽기(없으면 null) */
+  onBook: (() => void) | null
+  /** 오늘의 책 입구(코스 밖) — 그대로 끼운다 */
+  todayBook?: React.ReactNode
+  /** 핍 칭찬 단추(녹음이 있으면) — 그대로 끼운다 */
+  praise?: React.ReactNode
+  homeHref: string
+}
+
+export interface PaperCourseGuideProps {
+  feedback: 'correct' | 'retry' | 'help' | 'idle'
+  /** 안내 소리가 나오는 중 */
+  speaking: boolean
+  disabled: boolean
+  /** 나팔새 — 안내 다시 듣기 */
+  onReplay: () => void
+  /** 느리게 듣기 토글(기존 그대로) */
+  slow: React.ReactNode
+}

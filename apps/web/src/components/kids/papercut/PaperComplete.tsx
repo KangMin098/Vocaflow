@@ -1,0 +1,145 @@
+// apps/web/src/components/kids/papercut/PaperComplete.tsx
+// 하루 마침 — 「보상의 순간」(PLAY_ART_DIRECTION_DESIGN §5.6·지시 C.4). 땅 위에 선 큰 책이 덮이고 표지에 오늘의 도장이 찍히며, 별 셋이 하늘로 둥글게 올라간다.
+// 보이는 숫자 없음 — 만난 낱말 수는 화면 읽기 라벨에만, 눈에는 책 둘레의 오린 글자 낱말이 보인다. 보이는 한글·선 아이콘 없음 — 단추는 땅 위에 선 물건이다.
+// 오늘 만난 낱말(코스 자료에서 최대 4개)은 책 둘레에 선 오린 글자(PaperCutWord) — 글자를 누르면 흔들리며 제 음을 낸다.
+// 끝낸 것이 없을 때(PaperCompleteEmpty): 언덕 위에 덮인 오늘의 책이 반짝이고, 핍이 그 책을 가리키며, 집으로 돌아갈 수 있다.
+'use client'
+import Link from 'next/link'
+import type { PaperCompleteProps } from './contracts'
+import { activityWords } from '../contracts'
+import { CutPaper } from './CutPaper'
+import { useFirstTimes, wobble } from './PapercutRoot'
+import { press } from './PaperChoice'
+import { PaperCutWord } from './PaperCutWord'
+import { Bush, ClosedBook, CloudPuff, Flower, Hill, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
+import { sfx } from '@/lib/play-content/sfx'
+import './paper-activity.css'
+
+type Sound = Parameters<typeof sfx>[0]
+const react = (sound: Sound = 'paper-tick') => (event: React.PointerEvent<HTMLElement>) => wobble(event.currentTarget, sound)
+
+/** 물건 아래 꼬리표 글(처음 세 번만) — 눌러도 흔들린다. */
+function Tag({ show, children }: { show: boolean; children: string }) {
+  if (!show) return null
+  return <CutPaper kind="tag" seed={children.length * 7} fill="var(--pc-paper)" aspect={2.4} lift={1} className="pc-complete-tag" aria-hidden="true" onPointerDown={react()}><span className="pc-label" lang="en">{children}</span></CutPaper>
+}
+
+/** 누르면 흔들리기만 하는 장면 그림 */
+function Prop({ className, sound, children }: { className: string; sound?: Sound; children: React.ReactNode }) {
+  return <span className={`pc-prop pc-sized ${className}`} aria-hidden="true" onPointerDown={react(sound)}>{children}</span>
+}
+
+/** 오늘 만난 낱말 — 코스 순서대로, 겹침 없이, 최대 4개 */
+export const MET_WORDS_MAX = 4
+export function metWordsOf(course: PaperCompleteProps['course']): string[] {
+  const seen: string[] = []
+  for (const activity of course.activities) {
+    for (const word of activityWords(activity)) {
+      const text = word.word.trim()
+      if (text && /^[a-z' -]+$/i.test(text) && !seen.includes(text)) seen.push(text)
+      if (seen.length >= MET_WORDS_MAX) return seen
+    }
+  }
+  return seen
+}
+
+export function PaperComplete({ course, wordsToday, wordsNew, bookCover, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
+  const labels = useFirstTimes('complete')
+  const fresh = wordsNew !== null && wordsNew > 0 ? wordsNew : null
+  const met = metWordsOf(course)
+  return (
+    <main className="pc-complete" aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
+      <h1 className="pc-sr">핍과 한 바퀴!</h1>
+      <div className="pc-layer pc-layer-far">
+        <Prop className="pc-complete-cloud pc-complete-cloud-a"><CloudPuff /></Prop>
+        <Prop className="pc-complete-cloud pc-complete-cloud-b"><CloudPuff /></Prop>
+        {[0, 1, 2].map(i => <Prop key={i} className={`pc-complete-star pc-complete-star-${i}`} sound="paper-flap"><PaperStar /></Prop>)}
+      </div>
+      <div className="pc-layer pc-layer-mid">
+        <Prop className="pc-complete-hill pc-complete-hill-a"><Hill /></Prop>
+        <Prop className="pc-complete-hill pc-complete-hill-b"><Hill /></Prop>
+        <Prop className="pc-complete-bush"><Bush /></Prop>
+      </div>
+      <div className="pc-choice-ground pc-complete-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={23} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>
+      {[0, 1, 2, 3].map(i => <Prop key={i} className={`pc-complete-flower pc-complete-flower-${i}`}><Flower /></Prop>)}
+
+      {/* 땅 위에 선 큰 책 — 펼친 책이 덮이고 표지에 도장. 책은 네모가 허락된 유일한 물건이다. */}
+      <div className="pc-complete-book" data-papercut-book="closing" aria-hidden="true" onPointerDown={react('paper-flap')}>
+        <span className="pc-complete-book-open pc-sized"><OpenBook /></span>
+        <span className="pc-complete-book-closed">
+          {bookCover ? <span className="pc-complete-cover" data-papercut-book="cover" style={{ backgroundImage: `url(${bookCover})` }} /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}
+          <span className="pc-complete-stamp pc-sized"><Stamp /></span>
+        </span>
+      </div>
+
+      {/* 오늘 만난 낱말 — 앞 땅에 받침을 대고 선 오린 글자(정본 §4.4) · 누르면 글자가 연기한다 */}
+      <div className="pc-complete-met" lang="en" aria-hidden="true">
+        {met.map((word, i) => <PaperCutWord key={word} word={word} base standDelay={2000 + i * 220} className={`pc-complete-met-word pc-complete-met-${i}`} />)}
+      </div>
+
+      <nav className="pc-complete-actions" aria-label="다음에 할 것">
+        <span className="pc-complete-action pc-complete-action-pip">
+          <button type="button" className="pc-touch pc-sized pc-complete-pip" aria-label="핍 인사 다시 듣기" onPointerDown={react('paper-flap')} onClick={() => onHello()}>
+            <PipFigure state="cheer" />
+          </button>
+        </span>
+        {onBook && (
+          <span className="pc-complete-action pc-complete-action-read">
+            <button type="button" className="pc-touch pc-sized pc-complete-reread" aria-label="그림책 다시 읽기" onPointerDown={react('paper-swish')} onClick={() => onBook()}>
+              <OpenBook />
+            </button>
+            <Tag show={labels}>Read</Tag>
+          </span>
+        )}
+        {(todayBook || praise) && (
+          <span className="pc-complete-action pc-complete-action-slots">
+            {todayBook && <span className="pc-complete-slot">{todayBook}</span>}
+            {praise && <span className="pc-complete-slot">{praise}</span>}
+          </span>
+        )}
+        <span className="pc-complete-action pc-complete-action-home">
+          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label="핍의 섬으로 돌아가기" onPointerDown={react('paper-swish')}>
+            <PipHouse />
+          </Link>
+          <Tag show={labels}>Home</Tag>
+        </span>
+      </nav>
+    </main>
+  )
+}
+
+/** 끝낸 것이 없는 하루 마침 — 언덕 위 덮인 오늘의 책(반짝) · 그 책을 가리키는 핍 · 집. 보이는 글·숫자 없음, 누를 것 9개 이하. */
+export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
+  return (
+    <main className="pc-complete pc-complete-empty" aria-label="오늘의 책이 기다려요">
+      <h1 className="pc-sr">오늘의 책이 기다려요</h1>
+      <div className="pc-layer pc-layer-far">
+        <Prop className="pc-complete-cloud pc-complete-cloud-a"><CloudPuff /></Prop>
+        <Prop className="pc-complete-cloud pc-complete-cloud-b"><CloudPuff /></Prop>
+      </div>
+      <div className="pc-layer pc-layer-mid">
+        <Prop className="pc-complete-hill pc-complete-hill-a"><Hill /></Prop>
+        <Prop className="pc-complete-hill pc-complete-hill-b"><Hill /></Prop>
+      </div>
+      <div className="pc-choice-ground pc-complete-ground" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}><CutPaper kind="strip" seed={23} fill="var(--pc-ground)" aspect={6} lift={1} straight className="pc-choice-ground-paper" /></div>
+      {[0, 1].map(i => <Prop key={i} className={`pc-complete-flower pc-complete-flower-${i}`}><Flower /></Prop>)}
+      {/* 작은 언덕 위 덮인 오늘의 책 — 반짝인다 */}
+      <div className="pc-empty-mound" aria-hidden="true" onPointerDown={event => press(event.currentTarget)}>
+        <CutPaper kind="pebble" seed={61} fill="var(--pc-ground)" aspect={3} lift={2} className="pc-empty-mound-paper" />
+      </div>
+      <div className="pc-empty-book pc-sized pc-glint pc-stand" data-papercut-book="closed" style={{ ['--pc-stand-i' as string]: 1 }} aria-hidden="true" onPointerDown={react('paper-flap')}>
+        <ClosedBook />
+      </div>
+      <span className="pc-empty-pip pc-sized pc-stand" style={{ ['--pc-stand-i' as string]: 2 }} aria-hidden="true" onPointerDown={react('paper-flap')}>
+        <PipFigure state="point" />
+      </span>
+      <nav className="pc-complete-actions" aria-label="다음에 할 것">
+        <span className="pc-complete-action pc-complete-action-home">
+          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label="핍의 섬으로 돌아가기" onPointerDown={react('paper-swish')}>
+            <PipHouse />
+          </Link>
+        </span>
+      </nav>
+    </main>
+  )
+}

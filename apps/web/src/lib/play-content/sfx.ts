@@ -12,6 +12,7 @@ export type SfxName =
   | 'wear-1' | 'wear-2' | 'wear-3' | 'wear-4' | 'unwear'
   | 'voice-sera' | 'voice-jun' | 'voice-mina' | 'voice-doha' | 'voice-ara' | 'voice-rio' | 'coin'
   | 'lift' | 'drop' | 'back' | 'ink'
+  | 'paper-swish' | 'paper-tick' | 'paper-flap'
 
 /** noise: 음 대신 대역 통과 잡음(f = 중심 주파수) — 종이·바람·쿵 같은 질감 층 */
 /**
@@ -92,6 +93,10 @@ export const SFX: Record<SfxName, Note[]> = {
   back: [{ f: 659, at: 0, d: 0.1, wave: 'triangle', g: 0.035 }, { f: 1200, at: 0, d: 0.1, noise: true, g: 0.015 }],
   // 따라 쓰기: 길이 밝혀질수록 같은 칼림바 한 음이 도·레·미·솔로 오른다(sfxStep)
   ink: [{ f: 1047, at: 0, d: 0.12, g: 0.045, env: { a: 0.004, dcy: 0.04, s: 0.5 } }],
+  // 「펼치는 책 세상」 종이 소리 셋(PLAY_ART_DIRECTION_DESIGN §4.8) — 파일 없이 기기에서 합성한다. 음 높이는 5음 사다리(sfxStep)로 올린다.
+  'paper-swish': [{ f: 2600, at: 0, d: 0.16, noise: true, g: 0.05 }, { f: 523, at: 0.05, d: 0.09, wave: 'triangle', g: 0.035, env: { a: 0.004, dcy: 0.03, s: 0.5 } }],
+  'paper-tick': [{ f: 1800, at: 0, d: 0.03, noise: true, g: 0.05 }, { f: 784, at: 0, d: 0.08, wave: 'triangle', g: 0.045, env: { a: 0.002, dcy: 0.02, s: 0.4 } }],
+  'paper-flap': [{ f: 900, at: 0, d: 0.05, noise: true, g: 0.06 }, { f: 1400, at: 0.07, d: 0.05, noise: true, g: 0.045 }, { f: 659, at: 0.1, d: 0.12, wave: 'triangle', g: 0.035 }],
   coin: [{ f: 1976, at: 0, d: 0.07, g: 0.05 }, { f: 2637, at: 0.06, d: 0.18, g: 0.05 }, { f: 7000, at: 0, d: 0.06, noise: true, g: 0.02 }, { f: 2637, at: 0.2, d: 0.14, g: 0.03 }, ...shimmer(1976, 0.12, 0.2, 0.02)],
 }
 
@@ -436,4 +441,24 @@ function play(notes: readonly Note[]): void {
       else if ((wave === 'sine' || wave === 'triangle') && note.f * 2 < 4200) voice(ctx, out, note, now, note.f * 2, peak * 0.22, 'sine', still)
     }
   } catch { /* 소리 실패는 놀이를 막지 않는다 */ }
+}
+
+/**
+ * 섬의 새벽 새(종이 섬 홈 전용 환경음) — 파일 없이 짧은 고음 미끄럼 두세 개로 지저귄다.
+ * 효과음과 같은 길을 탄다: 보호자 단계(끄기·작게)·말소리 중 양보·1초 4개 한도(shapeSfx)·움직임 줄이기(떨림 빼기).
+ * 아주 작게(일반 효과음의 약 1/4) 내고, 영어 소리가 나오는 중이면 아예 건너뛴다. 낸 경우 true.
+ */
+export const DAWN_CHIRPS: readonly (readonly Note[])[] = [
+  [{ f: 2650, at: 0, d: 0.07, slide: 3500, g: 0.016 }, { f: 2900, at: 0.11, d: 0.06, slide: 3800, g: 0.014 }],
+  [{ f: 3300, at: 0, d: 0.09, slide: 2500, g: 0.015 }, { f: 2800, at: 0.13, d: 0.05, slide: 3400, g: 0.012 }, { f: 3000, at: 0.21, d: 0.05, slide: 3600, g: 0.011 }],
+]
+export function sfxDawnBird(variant = 0): boolean {
+  if (!sfxEnabled() || speechPlaying()) return false
+  const ctx = audio()
+  if (!ctx || ctx.state !== 'running') return false
+  const notes = DAWN_CHIRPS[Math.abs(Math.floor(variant)) % DAWN_CHIRPS.length]!
+  const shaped = shapeSfx('chirp', notes, ctx.currentTime, shapeState)
+  if (!shaped) return false
+  play(shaped)
+  return true
 }

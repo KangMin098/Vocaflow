@@ -1,0 +1,39 @@
+/* apps/web/src/components/kids/papercut/fonts/play-fonts.css
+ * 「펼치는 책 세상」 글꼴 — 저장소에 둔 파일을 직접 제공한다(SIL OFL 1.1, 라이선스 OFL-Baloo2.txt · OFL-Andika.txt).
+ * 출처: @fontsource/baloo-2 5.3.1 · @fontsource/andika 5.3.1 의 latin 부분 woff2 — 아이 화면에 보이는 글은 영어 꼬리표·낱말뿐이다.
+ * Baloo 2 = 제목·꼬리표, Andika = 읽기·낱말(아이 글자 모양 a·g). */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(./baloo-2-latin-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./baloo-2-latin-700-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(./baloo-2-latin-800-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./andika-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./andika-latin-700-normal.woff2) format('woff2');
+}
