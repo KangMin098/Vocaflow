@@ -6,6 +6,7 @@
 import { DRAGON_STAGES, dragonNext, dragonStage } from './dragon'
 import type { PlayGrowth, Skill } from './growth'
 import { learnedCount } from './growth'
+import { euro } from './josa'
 import type { SfxName } from './sfx'
 
 export type CompanionId = 'dragon' | 'lumi' | 'momo' | 'kiko' | 'nova' | 'sera' | 'jun' | 'mina' | 'doha' | 'ara' | 'rio'
@@ -67,7 +68,7 @@ export interface CompanionState {
   stage: number
   /** 훈련 횟수 = 그 기능의 실제 누적 놀이 수 */
   trained: number
-  /** 다음 단계까지 남은 실제 조건(마지막이면 null) */
+  /** 다음 단계로 자라는 길(무엇으로 자라는지) — 남은 수는 말하지 않는다(지나온 것은 trained·progress). 마지막이면 null */
   next: string | null
   /** 오늘 훈련했는지 */
   today: number
@@ -89,15 +90,16 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
     const next = stage === 0 ? '첫 놀이를 하면 알을 받아요' : (() => {
       const left = dragonNext(growth, levelOrder, stage)
       if (!left) return null
-      return [left.speak > 0 && `말하기 ${left.speak}번`, left.known > 0 && `낱말 ${left.known}개`, left.level > 0 && `레벨 ${left.level} 더`].filter(Boolean).join(' · ') || null
+      const ways = [left.speak > 0 && '말하기', left.known > 0 && '낱말', left.level > 0 && '레벨'].filter((way): way is string => Boolean(way)).join(' · ')
+      return ways ? `${euro(ways)} 자라요` : null
     })()
-    return { companion, stage, trained: skill.total, next, today: skill.today, progress: next === null ? 1 : 0 } // 드래곤은 조건이 여럿이라 막대 대신 남은 조건 문장만 보인다
+    return { companion, stage, trained: skill.total, next, today: skill.today, progress: next === null ? 1 : 0 } // 드래곤은 조건이 여럿이라 막대 대신 자라는 길 문장만 보인다
   }
   if (companion.measure === 'words') {
     const known = learnedCount(growth)
     const stage = WORD_COMPANION_STAGE_AT.filter(at => known >= at).length
     const nextAt = WORD_COMPANION_STAGE_AT[stage]
-    const next = nextAt === undefined ? null : stage === 0 ? '낱말 1개를 기억하면 알을 받아요' : `낱말 ${nextAt - known}개 더 기억하기`
+    const next = nextAt === undefined ? null : stage === 0 ? '낱말 1개를 기억하면 알을 받아요' : `${euro(companion.training)} 자라요`
     return { companion, stage, trained: known, next, today: 0, progress: within(known, WORD_COMPANION_STAGE_AT, stage) }
   }
   if (companion.measure === 'all') {
@@ -107,12 +109,12 @@ export function companionState(companion: Companion, growth: PlayGrowth, levelOr
     const steps = companion.age === 'junior' ? COMPANION_STAGE_AT : PARTNER_STAGE_AT
     const stage = steps.filter(at => total >= at).length
     const nextAt = steps[stage]
-    const next = nextAt === undefined ? null : stage === 0 ? '어떤 놀이든 1번이면 함께해요' : `모험 ${nextAt - total}번 더`
+    const next = nextAt === undefined ? null : stage === 0 ? '어떤 놀이든 1번이면 함께해요' : `${euro(companion.training)} 자라요`
     return { companion, stage, trained: total, next, today, progress: within(total, steps, stage) }
   }
   const stage = COMPANION_STAGE_AT.filter(at => skill.total >= at).length
   const nextAt = COMPANION_STAGE_AT[stage]
-  const next = nextAt === undefined ? null : stage === 0 ? `${companion.training} 1번이면 알을 받아요` : `${companion.training} ${nextAt - skill.total}번 더`
+  const next = nextAt === undefined ? null : stage === 0 ? `${companion.training} 1번이면 알을 받아요` : `${euro(companion.training)} 자라요`
   return { companion, stage, trained: skill.total, next, today: skill.today, progress: within(skill.total, COMPANION_STAGE_AT, stage) }
 }
 

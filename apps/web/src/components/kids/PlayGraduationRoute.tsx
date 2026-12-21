@@ -1,10 +1,10 @@
 // apps/web/src/components/kids/PlayGraduationRoute.tsx
 'use client'
 // 졸업 평가 화면(PLAY_MOTTO_DESIGN §3 · §10). 네 과제를 「스스로」 틀(MottoActivityView)로 차례대로 하고, 첫 응답만 서버로 보낸다.
-// 결과는 네 모습 중 무엇을 해냈는지만 쉬운 말로 — 등급·시험 이름·다른 아이와의 비교는 쓰지 않는다.
+// 결과는 네 모습 중 무엇을 해냈는지만 쉬운 말로(아직인 모습은 새싹 그림 + 화면 읽기 문장) — 등급·시험 이름·다른 아이와의 비교는 쓰지 않는다.
 // 기준은 출발값이라는 것을 결과 화면에 함께 적는다.
 import { useRef, useState } from 'react'
-import { Check, Home, Play } from 'lucide-react'
+import { Check, Home, Play, Sprout } from 'lucide-react'
 import { usePlayNav } from '@/lib/play-port/nav'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { GRADUATION_SKILL_LINE, type GraduationMaterialSet, type GraduationResponses, type GraduationResults } from '@/lib/play-content/graduation'
@@ -91,7 +91,7 @@ function GraduationRun({ view, onSubmit, play, stop, home, audioRecovery }: { vi
   if (result) return <main className="play-assessment play-graduation-result" aria-label="졸업 평가 결과">
     {preview && <p className="break-keep" role="note">어드민 미리보기 — 초안 재료로 돌린 것이라 아이의 기록에 들어가지 않아요.</p>}
     <ul className="play-graduation-skills">{MOTTO_SKILLS.map(skill => <li key={skill} className="break-keep" data-passed={result[skill]}>
-      {result[skill] && <Check size={28} aria-hidden="true" />}<strong>{MOTTO[skill].title}</strong> {result[skill] ? GRADUATION_SKILL_LINE[skill].passed : GRADUATION_SKILL_LINE[skill].notYet}
+      {result[skill] ? <Check size={28} aria-hidden="true" /> : <Sprout size={28} aria-hidden="true" data-not-yet="" />}<strong>{MOTTO[skill].title}</strong> {result[skill] ? GRADUATION_SKILL_LINE[skill].passed : <span className="kids-sr">{GRADUATION_SKILL_LINE[skill].notYet}</span>}
     </li>)}</ul>
     <p className="break-keep">졸업은 서로 다른 날 세 번 중 두 번 해내면 돼요.</p>
     <p className="break-keep">이 기준은 처음 정한 출발값이에요. 아이들과 확인하면서 바뀔 수 있어요.</p>

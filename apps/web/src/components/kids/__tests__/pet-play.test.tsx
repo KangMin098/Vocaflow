@@ -184,11 +184,11 @@ it('영어로 부르기: 카드를 누르면 영어로 들려주고 그 동작�
   expect(host.querySelector('[data-action="jump"]')!.hasAttribute('data-move')).toBe(true)
 })
 
-it('영어 재주: 말하기 누적으로 배운 재주만 카드로 보이고, 다음 재주까지 「말하기 n번 더」', () => {
+it('영어 재주: 말하기 누적으로 배운 재주만 카드로 보이고, 다음 재주는 이름만(남은 말하기 수 없이)', () => {
   act(() => { root.render(<PetCommandPlay companionId="sera" petName="세라" onAct={() => {}} speakTotal={12} />) })
   const cards = [...host.querySelectorAll('.play-command-cards button')].map(entry => entry.getAttribute('data-action'))
   expect(cards).toEqual(['sit', 'spin'])
-  expect(host.querySelector('.play-command-next')!.textContent).toContain('말하기 18번 더')
+  expect(host.querySelector('.play-command-next')!.textContent).not.toMatch(/\d+번 더/)
   expect(host.querySelector('.play-command-next')!.textContent).toContain('Jump high!')
   // 재주가 셋 미만이면 듣고 맞히기는 잠겨 있다
   expect(button(/듣고 맞히기/).disabled).toBe(true)
