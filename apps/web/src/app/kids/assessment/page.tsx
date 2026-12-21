@@ -4,7 +4,7 @@ import { PlayAssessmentRoute } from '@/components/kids/PlayAssessmentRoute'
 import { PlayGraduationRoute } from '@/components/kids/PlayGraduationRoute'
 import { PLAY_APP_PATH } from '@/lib/brand'
 import { loadKidsAccount } from '../_data/profiles'
-import { loadPlayAssessment } from '../_data/expansion-actions'
+import { loadPlayAssessment, loadPlayExpansion } from '../_data/expansion-actions'
 import { loadPlayGraduation, submitPlayGraduation } from '../_data/graduation-actions'
 import { serverActionPort } from '../_data/port'
 export default async function PlayAssessmentPage({searchParams}: {searchParams:{kind?:string;level?:string;preview?:string}}) {
@@ -17,6 +17,8 @@ export default async function PlayAssessmentPage({searchParams}: {searchParams:{
     return <PlayGraduationRoute key={account.selectedId} view={view} onSubmit={submitPlayGraduation.bind(null,account.selectedId)}/>
   }
   const kind=searchParams.kind==='promotion'?'promotion':'placement'
+  // 처음 소리 여행은 한 번이다(허브의 시작 단추도 배치 기록이 있으면 숨는다) — 다시 들어오면 홈으로.
+  if(kind==='placement'&&(await loadPlayExpansion(account.selectedId)).assessments.some(row=>row.kind==='placement'))redirect(PLAY_APP_PATH)
   const assessment=await loadPlayAssessment(account.selectedId,kind,searchParams.level)
   if(!assessment)redirect(PLAY_APP_PATH)
   return <PlayAssessmentRoute key={`${account.selectedId}:${assessment.id}`} childId={account.selectedId} assessment={assessment} onSubmit={serverActionPort.submitAssessment.bind(null,account.selectedId)}/>

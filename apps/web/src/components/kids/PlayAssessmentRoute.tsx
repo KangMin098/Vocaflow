@@ -10,5 +10,5 @@ import { AudioRecovery } from './AudioRecovery'
 import { PLAY_APP_PATH } from '@/lib/brand'
 export function PlayAssessmentRoute({childId,assessment,onSubmit}: {childId:string;assessment:PlayAssessment;onSubmit:(id:string,answers:QuizAnswer[])=>Promise<PlayExpansionState>}) {
   const router=usePlayNav(),{play,stop,failed,retry}=useKidsAudio()
-  return <PlayAssessmentView childId={childId} assessment={assessment} onClose={()=>{stop();router.push(PLAY_APP_PATH)}} onSubmit={onSubmit} play={src=>void play(src)} stop={stop} audioRecovery={failed?<AudioRecovery onRetry={retry}/>:undefined}/>
+  return <PlayAssessmentView childId={childId} assessment={assessment} onClose={()=>{stop();router.push(PLAY_APP_PATH)}} onSubmit={onSubmit} play={src=>void play(src)} stop={stop} audioRecovery={failed?<AudioRecovery onRetry={retry}/>:undefined} refreshAfterSubmit={false}/>
 }

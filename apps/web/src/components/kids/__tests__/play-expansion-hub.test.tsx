@@ -121,6 +121,13 @@ describe('assessment first-response and session boundaries', () => {
     await click('평가 응답 다시 저장')
     expect(submit.mock.calls[1]).toEqual(submit.mock.calls[0]); expect(mocks.refresh).toHaveBeenCalledOnce()
   })
+  it('standalone route keeps its done screen without a refresh that would hand out the next attempt', async () => {
+    const submit = vi.fn().mockResolvedValue(state)
+    await render(<PlayAssessmentView childId="child-a" assessment={assessment} onSubmit={submit} onClose={close} play={play} stop={stop} refreshAfterSubmit={false} />)
+    await firstFour(); await click('해'); await click('다음 평가 소리')
+    expect(submit).toHaveBeenCalledOnce(); expect(mocks.refresh).not.toHaveBeenCalled()
+    expect(host.querySelector('[aria-label="소리 여행 홈으로"]')).not.toBeNull()
+  })
   it('does not refresh or play completion after closing a pending submission', async () => {
     const pending = deferred<PlayExpansionState>(), submit = vi.fn(() => pending.promise)
     await render(view(submit)); await firstFour(); await click('해'); await click('다음 평가 소리'); await render(null)
