@@ -967,14 +967,16 @@ export function DiagnosticClient({
     }
 
     // 목표 기반 보조 진단 — 조용한 위계 (recognition over recall: 목표 라벨 우선)
-    const renderGoal = (t: TestInfo) => {
+    // 목표별 진단 — Tines 옅은 색 면을 돌려 쓴다(흰 상자만 이어지던 목록에 색 구획 리듬).
+    const GOAL_TINTS = ['tone-lavender', 'tone-green', 'tone-peach', 'tone-teal'] as const
+    const renderGoal = (t: TestInfo, i = 0) => {
       const p = TEST_PRESENTATION[presoKey(t)]
       if (!p) return null
       const goal = GOAL[presoKey(t)] ?? p.title
       return (
         <div
           key={t.id}
-          className="flex items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)] transition-colors hover:border-[var(--p)]"
+          className={`${GOAL_TINTS[i % GOAL_TINTS.length]} flex items-center gap-3 rounded-[20px] border border-transparent p-5 transition-colors hover:border-[var(--p)]`}
         >
           <SealMark label={goal} />
           <div className="min-w-0 flex-1">
@@ -1157,7 +1159,7 @@ export function DiagnosticClient({
                   </span>
                   <span className="h-px flex-1 bg-[var(--bd)]" aria-hidden />
                 </div>
-                <div className="flex flex-col gap-3">{secondary.map(renderGoal)}</div>
+                <div className="grid gap-3 md:grid-cols-2">{secondary.map((t, i) => renderGoal(t, i))}</div>
               </section>
             )}
           </>
