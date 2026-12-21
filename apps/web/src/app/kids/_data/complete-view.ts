@@ -22,7 +22,7 @@ export async function loadPlayComplete(): Promise<PlayCompleteData> {
   const completedId = state?.completedCourseIds.at(-1)
   const { course } = completedId ? await loadKidsCourse(completedId) : { course: null }
   if (!course) return { view: 'none' }
-  // 오늘의 책(§5.2) — 예산 15분이면 여기 두지 않고 다음 날 홈 첫 순서로. 실패해도 완료 화면은 그대로 연다.
+  // 오늘의 책(§3.2) — 오늘 아직 읽지 않았으면 코스 뒤에 둔다(다음 날로 밀지 않는다). 실패해도 완료 화면은 그대로 연다.
   const todayBook = child && state ? await loadTodayBookFor('complete', child, new Date()).catch(() => null) : null
   return { view: 'complete', childId: child, course, rewardsEnabled: kidsRewardsEnabled() && !!child, todayBook, metBefore: wordsMetBefore(state?.completedCourseIds ?? [], course.id) }
 }

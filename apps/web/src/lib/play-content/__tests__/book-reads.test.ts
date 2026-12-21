@@ -115,25 +115,31 @@ describe('today book modes by island (§5.2)', () => {
   })
 })
 
-describe('today book daily budget carry-over (§5.2)', () => {
-  const at = (iso: string) => new Date(iso)
+describe('today book slot in the day order (PLAY_METHOD_ALIGNMENT §3.2)', () => {
   // KST 12-14 10:00 = 12-14T01:00Z
-  const nowKst = at('2026-12-14T01:00:00Z')
+  const now = new Date('2026-12-14T01:00:00Z')
   const yesterday = '2026-12-13T05:00:00Z'
-  it('30/45 minutes: after the course, never on home', () => {
-    expect(todayBookSlot({ limitMinutes: 30, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'complete')).toBe('after-course')
-    expect(todayBookSlot({ limitMinutes: 45, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'home')).toBe('none')
+  const base = { bookReadAt: [] as string[], now }
+  it('course-first (가·나): after the course, never pushed to the next day — any budget', () => {
+    expect(todayBookSlot({ ...base, order: 'course-first' }, 'complete')).toBe('after-course')
+    expect(todayBookSlot({ ...base, order: 'course-first', deferLastActivity: true }, 'complete')).toBe('after-course')
+    expect(todayBookSlot({ ...base, order: 'course-first' }, 'home')).toBe('none')
   })
-  it('15 minutes: not after the course; first slot next day when unread', () => {
-    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'complete')).toBe('none')
-    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday], bookReadAt: [], now: nowKst }, 'home')).toBe('next-day-first')
+  it('course-first short budget: book first on home only at the last activity', () => {
+    expect(todayBookSlot({ ...base, order: 'course-first', deferLastActivity: true, atLastActivity: true }, 'home')).toBe('first')
+    expect(todayBookSlot({ ...base, order: 'course-first', deferLastActivity: true, atLastActivity: false }, 'home')).toBe('none')
+    expect(todayBookSlot({ ...base, order: 'course-first', deferLastActivity: false, atLastActivity: true }, 'home')).toBe('none')
   })
-  it('15 minutes: nothing carried when the book was read after that course, or the course was today, or no course', () => {
-    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday], bookReadAt: ['2026-12-14T00:30:00Z'], now: nowKst }, 'home')).toBe('none')
-    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: ['2026-12-14T00:10:00Z'], bookReadAt: [], now: nowKst }, 'home')).toBe('none')
-    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [], bookReadAt: [], now: nowKst }, 'home')).toBe('none')
+  it('book-first (다·라): first on home, after the course when the course came first', () => {
+    expect(todayBookSlot({ ...base, order: 'book-first' }, 'home')).toBe('first')
+    expect(todayBookSlot({ ...base, order: 'book-first' }, 'complete')).toBe('after-course')
   })
-  it('15 minutes: yesterday book still first even after finishing a course today', () => {
-    expect(todayBookSlot({ limitMinutes: 15, courseCompletedAt: [yesterday, '2026-12-14T00:10:00Z'], bookReadAt: ['2026-12-12T05:00:00Z'], now: nowKst }, 'home')).toBe('next-day-first')
+  it('read today (KST) → none everywhere; read yesterday does not count', () => {
+    for (const order of ['course-first', 'book-first'] as const) for (const place of ['home', 'complete'] as const) {
+      // KST 12-14 00:30 = 12-13T15:30Z — the same KST day
+      expect(todayBookSlot({ order, deferLastActivity: true, atLastActivity: true, bookReadAt: ['2026-12-13T15:30:00Z'], now }, place)).toBe('none')
+    }
+    // KST 12-13 23:59 — the previous KST day
+    expect(todayBookSlot({ order: 'book-first', bookReadAt: [yesterday, '2026-12-13T14:59:00Z'], now }, 'home')).toBe('first')
   })
 })

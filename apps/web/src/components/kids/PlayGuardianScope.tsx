@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { PLAY_AGE_KO, READING_STAGE_KO, SCHOOL_LIST_DONE_ISLAND, ZONES, zoneAgeLine } from '@/lib/play-content/scope'
 import type { GuardianScopeReport } from '@/app/kids/_data/scope-actions'
 import type { CarryOver } from '@/lib/play-content/scope'
+import { END_POINT_READING, PLAY_STAGES, STAGE_INFO } from '@/lib/play-content/stages'
 
 const NOT_YET = '아직 재지 않음'
 
@@ -42,6 +43,13 @@ export function PlayGuardianScope({ load, exportCarry, saveGrade }: { load: () =
       <thead><tr><th scope="col">구역</th><th scope="col">수준</th><th scope="col">나이대</th></tr></thead>
       <tbody>{ZONES.map(zone => <tr key={String(zone.zone)} data-zone={zone.zone}><th scope="row" className="break-keep">{zone.nameKo}</th><td>{zone.level}</td><td className="break-keep">{zoneAgeLine(zone.zone)}</td></tr>)}</tbody>
     </table>
+    <table className="kids-guardian-scope-zones" data-testid="scope-stages">
+      <caption className="break-keep">네 구간 — 날수가 아니라 할 수 있는 것으로 다음 구간에 가요</caption>
+      <thead><tr><th scope="col">구간</th><th scope="col">자리 · 나이대</th><th scope="col">하루 권장</th><th scope="col">끝났다는 표시</th></tr></thead>
+      <tbody>{PLAY_STAGES.map(stage => { const info = STAGE_INFO[stage]; const current = report?.stage === stage
+        return <tr key={stage} data-stage={stage} aria-current={current ? 'step' : undefined}><th scope="row" className="break-keep">{stage}. {info.nameKo}{current ? ' (지금)' : ''}</th><td className="break-keep">{info.placeKo} · {info.ageKo}</td><td className="break-keep">{info.dailyMinutes}분 · {info.order === 'book-first' ? '책 먼저' : '코스 먼저'}</td><td className="break-keep">{info.doneKo}</td></tr> })}</tbody>
+    </table>
+    <p className="break-keep">끝 지점(초4 무렵): {END_POINT_READING.storyLevel}단계 책을 혼자 읽고 질문 {END_POINT_READING.questions}개 가운데 {END_POINT_READING.correct}개에 답해요. 서로 다른 날 {END_POINT_READING.days}번 가운데 {END_POINT_READING.passDays}번이면 닿은 거예요.</p>
     <p className="break-keep">섬 {SCHOOL_LIST_DONE_ISLAND}를 마치면 초등 영어 교과서의 낱말을 모두 만난 거예요.</p>
     {failed && <p role="status">기록을 불러오지 못했어요.</p>}
     {!failed && <dl className="kids-guardian-scope-facts">
@@ -57,7 +65,9 @@ export function PlayGuardianScope({ load, exportCarry, saveGrade }: { load: () =
       <dd>{report === null ? '…' : <><select id="kids-scope-grade" className="kids-guardian-scope-grade" value={report.schoolGrade ?? ''} disabled={!saveGrade || gradeState === 'busy'} onChange={event => void changeGrade(event.target.value)}>
         <option value="">고르지 않음</option>{GRADES.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
       </select>{gradeState === 'saved' && <span role="status"> 저장했어요. 다음에 열 때 판정에 반영돼요.</span>}{gradeState === 'failed' && <span role="status"> 저장하지 못했어요.</span>}</>}</dd>
-      <dt>다음 앱을 해 볼 때</dt>
+      <dt>끝 지점 읽기</dt>
+      <dd data-testid="scope-end-point">{report === null ? '…' : report.endPoint ? report.endPoint.reached ? '닿았어요' : `최근 ${report.endPoint.days}날 가운데 ${report.endPoint.passedDays}날 넘었어요` : NOT_YET}</dd>
+      <dt>다음 앱을 해 볼 때(중간 표시)</dt>
       <dd data-testid="scope-next">{report === null ? '…' : report.nextApp.show ? '이제 다음 앱을 함께 써 봐도 좋아요(권유예요 — 지금 앱을 그만둘 필요는 없어요)' : report.nextApp.because === 'grade-unknown' ? '아직 판정하지 않아요(학년 정보를 받으면 알려 드려요)' : '아직은 Play가 잘 맞아요'}</dd>
     </dl>}
     {exportCarry && <p><button type="button" className="kids-guardian-scope-export" onClick={save} disabled={saving === 'busy'}>배운 기록 파일로 저장</button>{saving === 'failed' && <span role="status"> 저장하지 못했어요.</span>}</p>}
