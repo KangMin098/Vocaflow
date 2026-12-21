@@ -55,7 +55,7 @@ export default async function DiagnosticHistoryPage() {
             <span className="lg:hidden">진단·학습·수동 갱신의 audit chain — 시간 순으로 V-Level 변화 추적</span>
             <span className="hidden lg:inline">진단·학습으로 달라진 수준을 시간 순으로 확인해요.</span>
           </p>
-          <Image src="/illustrations/tines/scene-history-route-v1.webp" alt="" width={1200} height={800} sizes="320px" className="account-reference__scene hidden lg:block" />
+          <Image src="/illustrations/tines/scene-history-route-v1.webp" alt="" width={1200} height={800} sizes="320px" className="account-reference__scene vf-illo hidden lg:block" />
         </header>
 
         <HistoryReadState unavailable={read.status !== 'ok'}>

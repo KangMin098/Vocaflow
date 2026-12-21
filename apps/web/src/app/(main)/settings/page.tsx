@@ -236,7 +236,7 @@ export default function SettingsPage() {
           <p className="mt-2 font-body text-[15px] leading-relaxed text-[var(--t2)]">
             학습 흐름은 당신의 것이에요. 무엇이든 자유롭게 바꿔보세요.
           </p>
-          <Image src="/illustrations/tines/scene-settings-tune-v1.webp" alt="" width={1536} height={1024} sizes="320px" className="account-reference__scene hidden lg:block" />
+          <Image src="/illustrations/tines/scene-settings-tune-v1.webp" alt="" width={1536} height={1024} sizes="320px" className="account-reference__scene vf-illo hidden lg:block" />
         </header>
 
         {/* ── Quick TOC — iOS 캡슐 ── */}
