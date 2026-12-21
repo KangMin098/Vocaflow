@@ -230,6 +230,7 @@ export default function SettingsPage() {
         <SaveIndicator />
         {/* ── Header ── */}
         <header className="account-reference__intro mb-6 px-1">
+          <span className="account-reference__eyebrow block font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Settings · 학습 흐름</span>
           <h1 className="font-editorial text-[44px] font-[500] tracking-[-0.012em] leading-[1.02] text-[var(--t1)] md:text-[56px]">
             설정
           </h1>
