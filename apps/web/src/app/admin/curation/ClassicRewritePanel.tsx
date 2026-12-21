@@ -6,7 +6,7 @@ import { ClassicReaderPreview } from './ClassicReaderPreview'
 import type { ClassicSource } from '@/lib/library/story/classic-source'
 import { STORY_UPLOAD_MAX_BYTES } from '@/lib/library/story/types'
 import { openClassicAction, prepareClassicAction } from './classic-actions'
-import { CAROL_ID, classicTemplate, placementError, type ClassicDraft } from './classic-editor'
+import { CAROL_ID, classicTemplate, illustrationContext, placementError, type ClassicDraft } from './classic-editor'
 
 const control = 'min-h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50'
 
@@ -120,6 +120,12 @@ export function ClassicRewritePanel({ disabled, onPrepare }: { disabled: boolean
             <label>장면 선택 <select className={control + ' max-w-full'} value={index} onChange={e => setScene(Number(e.target.value))}>
               {draft.units.map((u, i) => <option key={i} value={i}>{i + 1}. {u.title}</option>)}
             </select></label>
+            <details key={'continuity' + index}>
+              <summary className="min-h-11 cursor-pointer py-3 focus-visible:outline">발화자와 사건 순서 확인 · 앞뒤 회차</summary>
+              <p>이 말을 한 사람은 누구인가요? 이 시점에 인물이 알 수 없는 사실이나 소문을 사실처럼 전한 부분이 있는지 원문과 대조하세요.</p>
+              {draft.units[index - 1] && <p>앞 회차 끝 · <span lang="en">{draft.units[index - 1]?.paragraphs.at(-1)}</span></p>}
+              {draft.units[index + 1] && <p>다음 회차 시작 · <span lang="en">{draft.units[index + 1]?.paragraphs[0]}</span></p>}
+            </details>
             <details key={'edit' + index}>
               <summary className="min-h-11 cursor-pointer py-3 focus-visible:outline">이 장면의 본문과 편집 근거 수정</summary>
               <div className="grid gap-3">
@@ -131,6 +137,11 @@ export function ClassicRewritePanel({ disabled, onPrepare }: { disabled: boolean
                       <textarea className={control + ' block min-h-32 w-full'} value={p}
                         onChange={e => editScene(u => { u.paragraphs[i] = e.target.value })} />
                     </label>
+                    {position && pic && <details>
+                      <summary className="min-h-11 cursor-pointer py-3 focus-visible:outline">원문 단서와 앞뒤 발화 대조</summary>
+                      {illustrationContext(source, pic.chapterIndex, pic.pageNumber)?.map(line =>
+                        <p key={line.number} className="mb-2">{line.clue && <strong>그림 단서 · </strong>}{line.number} <span lang="en">{line.text}</span></p>)}
+                    </details>}
                     {position && pic && <label>{pic.chapterIndex}장 {pic.pageNumber}쪽 공개 문구 · {pic.alt}
                       <input className={control + ' block w-full'} value={typeof position.reveal === 'string' ? position.reveal : ''}
                         onChange={e => editScene(() => { position.reveal = e.target.value })} />

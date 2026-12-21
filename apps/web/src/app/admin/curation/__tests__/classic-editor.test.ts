@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { checkStoryCandidate, type StoryRpcClient } from '@/lib/library/story/admin'
 import type { ClassicSource } from '@/lib/library/story/classic-source'
 import { openClassicAction, prepareClassicAction } from '../classic-actions'
-import { CAROL_ID, classicTemplate, placementError, type ClassicDraft } from '../classic-editor'
+import { CAROL_ID, classicTemplate, illustrationContext, placementError, type ClassicDraft } from '../classic-editor'
 import pilot from '../carol-draft.json'
 import { readerWebpEvidence } from '@/lib/reader/__tests__/reader-delivery-evidence'
 import manifest from '@/lib/reader/books/a-christmas-carol.json'
@@ -39,6 +39,16 @@ function filled() {
   })
   return draft
 }
+
+it('장 안의 단서를 전권 번호로 표시하고 앞 장 발화를 섞지 않는다', () => {
+  expect(illustrationContext(source, 2, 1)).toEqual([
+    { number: 2, text: 'A girl stood at the gate.', clue: false },
+    { number: 3, text: 'The gate opened.', clue: true },
+  ])
+  const bad = { ...source, illustrations: source.illustrations.map(pic => ({ ...pic, clueParagraph: 2 })) }
+  expect(illustrationContext(bad, 1, 1)).toBeNull()
+  expect(placementError(bad, filled())).toContain('해당 장의 범위')
+})
 
 beforeEach(() => {
   vi.clearAllMocks()

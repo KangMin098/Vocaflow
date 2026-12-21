@@ -14,6 +14,7 @@ import { ScreenViewTracker } from '@/components/layout/ScreenViewTracker'
 import { MobileTabBar } from '@/components/layout/MobileTabBar'
 import { MobileUtilityBar } from '@/components/layout/MobileUtilityBar'
 import { ModuleBanner } from '@/components/layout/ModuleBanner'
+import { FlowNextBand } from '@/components/layout/FlowNextBand'
 import { SessionFrame } from '@/components/layout/SessionFrame'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { LadderRibbon } from '@/components/layout/LadderRibbon'
@@ -75,6 +76,8 @@ export default async function MainLayout({ children }: { children: React.ReactNo
           {/* 모듈 머리띠 — 경로의 범주 색 면 + 타일(DD-68 · tines-mapping §16). 세션 · 그림 머리가 있는 화면은 스스로 빠진다. */}
           <ModuleBanner />
           <SessionFrame>{children}</SessionFrame>
+          {/* 다음 흐름 띠 — 화면 끝에서 학습 흐름의 다음 단계를 건넨다(tines 진한 보라 띠 문법 · 2026-12-21). */}
+          <FlowNextBand />
         </main>
         {/* 탭 자체는 fixed 이고, 콘텐츠 끝을 가리지 않게 하는 여백은 이 컴포넌트가 같이 낸다.
             여백을 여기 레이아웃에 두면 **탭이 없는 풀스크린 세션에도** 남아 세션 화면이
