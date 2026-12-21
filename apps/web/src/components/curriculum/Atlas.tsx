@@ -104,7 +104,8 @@ export function AtlasHeader({
     <div className={s.hero} data-compact={compact} data-scene={scene}>
       <div className={s.copy}>{children}</div>
       {!compact && (
-        <div className={s.picture} aria-hidden>
+        <div className={`${s.picture} vf-illo`} aria-hidden>
+          {/* 큰 그림은 도착 + 느린 떠다님(MOTION_BY_CONTENT §4 `.vf-illo`) */}
           <Print scene={scene} large />
         </div>
       )}

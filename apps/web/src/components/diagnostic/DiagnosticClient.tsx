@@ -967,14 +967,16 @@ export function DiagnosticClient({
     }
 
     // 목표 기반 보조 진단 — 조용한 위계 (recognition over recall: 목표 라벨 우선)
-    const renderGoal = (t: TestInfo) => {
+    // 목표별 진단 — Tines 옅은 색 면을 돌려 쓴다(흰 상자만 이어지던 목록에 색 구획 리듬).
+    const GOAL_TINTS = ['tone-lavender', 'tone-green', 'tone-peach', 'tone-teal'] as const
+    const renderGoal = (t: TestInfo, i = 0) => {
       const p = TEST_PRESENTATION[presoKey(t)]
       if (!p) return null
       const goal = GOAL[presoKey(t)] ?? p.title
       return (
         <div
           key={t.id}
-          className="flex items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)] transition-colors hover:border-[var(--p)]"
+          className={`${GOAL_TINTS[i % GOAL_TINTS.length]} flex items-center gap-3 rounded-[20px] border border-transparent p-5 transition-colors hover:border-[var(--p)]`}
         >
           <SealMark label={goal} />
           <div className="min-w-0 flex-1">
@@ -1006,7 +1008,9 @@ export function DiagnosticClient({
     return (
       <div className="mx-auto max-w-[var(--ios-content-wide-max)] px-4 py-6 md:px-6 md:py-8">
         <header className="mb-6">
-          <h1 className="font-editorial text-[32px] font-[500] tracking-[-0.012em] text-[var(--t1)] md:text-[40px]">
+          {/* Tines 머리 문법 — 모노 눈썹 → 큰 제목 */}
+          <p className="mb-3 font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Diagnostic · 단계 점검</p>
+          <h1 className="font-display text-[36px] font-[800] leading-[1.05] tracking-[-0.02em] text-[var(--t1)] md:text-[52px]">
             어휘 진단
           </h1>
           <p className="mt-3 font-body text-[15px] leading-relaxed text-[var(--t2)]">
@@ -1155,7 +1159,7 @@ export function DiagnosticClient({
                   </span>
                   <span className="h-px flex-1 bg-[var(--bd)]" aria-hidden />
                 </div>
-                <div className="flex flex-col gap-3">{secondary.map(renderGoal)}</div>
+                <div className="grid gap-3 md:grid-cols-2">{secondary.map((t, i) => renderGoal(t, i))}</div>
               </section>
             )}
           </>

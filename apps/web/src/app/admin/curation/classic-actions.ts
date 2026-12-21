@@ -7,7 +7,7 @@ import { loadClassicSource } from '@/lib/library/story/classic-source'
 import { resolveClassicArt } from '@/lib/library/story/classic-art'
 import { STORY_UPLOAD_MAX_BYTES } from '@/lib/library/story/types'
 import { createClient } from '@/lib/supabase/server'
-import { CAROL_ID, placementError, type ClassicDraft } from './classic-editor'
+import { CAROL_ID, pendingScenes, placementError, type ClassicDraft } from './classic-editor'
 
 async function readBook(id: string) {
   const client = await createClient()
@@ -31,6 +31,15 @@ export async function openClassicAction(id: string) {
 }
 
 export async function prepareClassicAction(id: string, json: string, review?: { evidenceRef: string; aligned: boolean }) {
+  return buildFiles(id, json, true, review)
+}
+
+export async function previewClassicAction(id: string, json: string) {
+  const result = await buildFiles(id, json, false)
+  return result.files ? { edition: result.files.edition } as const : { error: result.error } as const
+}
+
+async function buildFiles(id: string, json: string, candidate: boolean, review?: { evidenceRef: string; aligned: boolean }) {
   try {
     if (typeof json !== 'string' || Buffer.byteLength(json) > STORY_UPLOAD_MAX_BYTES)
       return { error: '초안 파일 용량을 확인하세요.' } as const
@@ -42,6 +51,10 @@ export async function prepareClassicAction(id: string, json: string, review?: { 
     if (error) return { error } as const
     if (review && (typeof review.evidenceRef !== 'string' || review.evidenceRef.length > 500 || typeof review.aligned !== 'boolean'))
       return { error: '삽화 검토 입력을 확인하세요.' } as const
+    if (candidate) {
+      const [pending] = await pendingScenes(source, draft)
+      if (pending) return { error: (pending.index + 1) + '회 · ' + pending.issue } as const
+    }
     const illustrations = resolveClassicArt(source, draft.placements).map(pic => ({
       ...pic, evidenceRef: review?.evidenceRef.trim() || undefined, alignmentVerified: review?.aligned === true,
     }))

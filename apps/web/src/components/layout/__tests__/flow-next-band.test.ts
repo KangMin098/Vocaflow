@@ -38,3 +38,14 @@ describe('nextFlow — 다음 흐름 단계', () => {
     for (const p of ['/text/abc', '/wordvault/study', '/play/cascade', '/dictate/session', '/library/books/xyz', '/csat']) expect(wantsFlowBand(p)).toBe(false)
   })
 })
+
+describe('bandIsWide — 띠 폭은 본문 시작선을 따른다', () => {
+  it('1440 전체 폭 화면은 넓은 띠', async () => {
+    const { bandIsWide } = await import('../FlowNextBand')
+    for (const p of ['/library', '/library/books', '/wordvault', '/practice', '/dashboard']) expect(bandIsWide(p)).toBe(true)
+  })
+  it('오늘 · 계획 · 리포트 · 서가 하위(스크립트 등)는 기본 띠', async () => {
+    const { bandIsWide } = await import('../FlowNextBand')
+    for (const p of ['/hub', '/plan', '/reports', '/library/scripts', '/wordvault/browse']) expect(bandIsWide(p)).toBe(false)
+  })
+})

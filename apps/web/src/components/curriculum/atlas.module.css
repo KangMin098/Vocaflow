@@ -367,12 +367,15 @@
   background: var(--tint-lavender);
   box-shadow: inset 4px 0 var(--p);
 }
+/* 「이렇게 배워요」 세 걸음 = Tines 옅은 색 면 셋(선 하나로 갈라지던 칸 · 2026-12-21) */
 .band .demo li {
   border: 0;
-  border-top: 1px solid var(--atlas-edge);
-  padding: 20px 0;
-  border-radius: 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--tint-lavender);
 }
+.band .demo li:nth-child(3n + 2) { background: var(--tint-green); }
+.band .demo li:nth-child(3n) { background: var(--tint-peach); }
 .demo li > p:first-child {
   color: var(--t1);
   font-size: var(--fs-17);
@@ -532,4 +535,13 @@
   font-family: var(--font-serif), var(--font-ko-display), serif;
   font-weight: 400;
   letter-spacing: -0.02em;
+}
+
+/* 머리 첫 줄 = Tines 모노 눈썹(과정 지도 .mapHeading p.eyebrow 와 같은 문법) */
+.copy > p:first-child {
+  font-family: var(--font-mono), var(--font-body), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
