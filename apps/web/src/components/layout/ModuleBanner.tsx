@@ -53,9 +53,9 @@ export function ModuleBanner({ slot = 'main' }: { slot?: 'main' | 'library' }) {
           )}
           {stage && <p className="mt-2 break-keep font-serif text-[20px] leading-[1.25] text-[var(--t1)] md:text-[24px]">{stage.says}</p>}
         </div>
-        <Image src={`/illustrations/tines/${art.spot}.webp`} alt="" width={1328} height={1328} className={`pointer-events-none absolute bottom-2 right-[108px] hidden w-[64px] select-none md:right-[132px] md:block ${desktopArt ? 'lg:hidden' : ''}`} />
-        <Image src={`/illustrations/tines/${art.tile}.webp`} alt="" width={1328} height={1328} priority className={`pointer-events-none absolute right-3 top-1/2 w-[92px] -translate-y-1/2 select-none rounded-[14px] md:w-[108px] ${desktopArt ? 'lg:hidden' : ''}`} />
-        {desktopArt && <Image src={desktopArt} alt="" width={1536} height={1024} sizes="180px" className="pointer-events-none absolute right-3 top-1/2 hidden h-auto w-[180px] -translate-y-1/2 select-none object-contain lg:block" />}
+        <Image src={`/illustrations/tines/${art.spot}.webp`} alt="" width={1328} height={1328} className={`vf-illo pointer-events-none absolute bottom-2 right-[108px] hidden w-[64px] select-none [--illo-delay:420ms] md:right-[132px] md:block ${desktopArt ? 'lg:hidden' : ''}`} />
+        <Image src={`/illustrations/tines/${art.tile}.webp`} alt="" width={1328} height={1328} priority className={`vf-illo pointer-events-none absolute right-3 top-1/2 w-[92px] -translate-y-1/2 select-none rounded-[14px] md:w-[108px] ${desktopArt ? 'lg:hidden' : ''}`} />
+        {desktopArt && <Image src={desktopArt} alt="" width={1536} height={1024} sizes="180px" className="vf-illo pointer-events-none absolute right-3 top-1/2 hidden h-auto w-[180px] -translate-y-1/2 select-none object-contain lg:block" />}
       </div>
     </div>
   )
