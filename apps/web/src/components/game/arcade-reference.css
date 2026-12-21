@@ -39,7 +39,7 @@
   .arc-reference .crs-ord, .arc-reference .crs-mark, .arc-reference .crs-arrow, .arc-reference .crs-chip { color: var(--tint-teal-ink); }
   .arc-reference .crs-chip { background: transparent; border-color: var(--bd); }
   .arc-reference .arc-daily { margin: 0; }
-  .arc-reference .arc-daily-card { padding: 24px; border-color: var(--bd); border-radius: 16px; background: var(--tint-lavender); color: var(--t1); box-shadow: none; transform: none; }
+  .arc-reference .arc-daily-card { padding: 28px 32px; border: 0; border-radius: 20px; background: var(--tint-lavender); color: var(--t1); box-shadow: none; transform: none; }
   .arc-reference .arc-daily-card::after, .arc-reference .arc-card::before, .arc-reference .arc-card::after, .arc-reference .arc-card-glow { display: none; }
   .arc-reference .arc-daily-name, .arc-reference .arc-daily-tag, .arc-reference .arc-daily-eyebrow, .arc-reference .arc-daily-meta { color: var(--tint-lavender-ink); text-shadow: none; }
   .arc-reference .arc-daily-name { font-size: 30px; font-weight: 500; }
