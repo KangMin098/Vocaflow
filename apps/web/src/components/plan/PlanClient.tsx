@@ -736,6 +736,8 @@ export function PlanClient({
     <div className="plan-reference flex w-full flex-col gap-5 py-6 md:py-8">
       {/* Hero */}
       <header className="account-reference__intro">
+        {/* Tines 머리 문법 — 모노 눈썹 → 큰 제목(.account-reference__intro p 의 16px 를 이기려고 전용 클래스) */}
+        <span className="account-reference__eyebrow block font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Plan · 주간 보드</span>
         {/* v07 — 둥근 아이콘 칩 + `Sparkles` 를 주묵 획으로. `Sparkles` 는 지금 AI 생성 UI 의
             공통 표식이라 화면마다 붙이면 출신 표시가 된다(00-inventory C4). */}
         <h1 ref={setHeading} tabIndex={-1} data-testid="plan-heading" className="flex items-center gap-2.5 rounded-[var(--r-sm)] font-editorial text-[24px] font-[600] text-[var(--t1)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 md:text-[28px]">

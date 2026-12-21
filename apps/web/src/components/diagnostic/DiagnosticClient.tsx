@@ -1006,7 +1006,9 @@ export function DiagnosticClient({
     return (
       <div className="mx-auto max-w-[var(--ios-content-wide-max)] px-4 py-6 md:px-6 md:py-8">
         <header className="mb-6">
-          <h1 className="font-editorial text-[32px] font-[500] tracking-[-0.012em] text-[var(--t1)] md:text-[40px]">
+          {/* Tines 머리 문법 — 모노 눈썹 → 큰 제목 */}
+          <p className="mb-3 font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Diagnostic · 단계 점검</p>
+          <h1 className="font-display text-[36px] font-[800] leading-[1.05] tracking-[-0.02em] text-[var(--t1)] md:text-[52px]">
             어휘 진단
           </h1>
           <p className="mt-3 font-body text-[15px] leading-relaxed text-[var(--t2)]">
