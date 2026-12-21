@@ -84,6 +84,60 @@
 - **되돌리기**: `down.sql` — 그 세 아이와 걷기 중 생긴 그 아이들의 기록(`kids_child_profiles` 를 참조하는 표, `pg_constraint` 로 찾음)을 지운다. **데이터 삭제이므로 실행 때 따로 명시 승인을 받는다.**
 - **구간은 학년이 아니라 진도로 정해진다.** 개발 기본 꾸러미(`colors-race-01-release`)에는 섬 1만 있어 세 아이 모두 구간 가로 시작한다. 구간 나는 어드민이 개발 전용 꾸러미에 섬 2를 넣은 뒤, 구간 다는 섬 4 코스가 개발에 들어온 뒤에야 걸을 수 있다(학년으로 구간을 짐작하는 변경은 하지 않는다).
 
+## 4차 답과 그 뒤 (2026-12-22)
+
+| 요청 | 사용자 답 | 결과 |
+| --- | --- | --- |
+| C 검사용 아이 셋 | 승인 | 적용함. up.sql sha 확인(dcd9db89…6773) 뒤 그대로 실행 → 5146a57f(가) · 777b3f51(나) · eae65f0b(다) |
+| A 아는 유닛 건너뛰기 | 보류(섬 2가 열릴 때 다시) | 적용 안 함 |
+| B 읽기 기록의 서버 강제 | 승인 — 「읽기 기록과 들머리 확인 기록을 서버 함수로만」 | **B는 그대로 적용하지 않았다.** B2·C2를 다시 승인받는다(아래) |
+
+### B를 그대로 적용하지 않은 까닭
+
+- B의 서버 함수는 `status = 'approved'` 꾸러미의 책만 기록한다.
+- 지금 개발에서 열리는 책 16권은 모두 `draft` + `elements.release = 'dev'`다(2026-12-22 조회: approved 19 · draft 576 중 release dev 16 · in_review 2).
+- 그래서 B를 적용하면 이 16권과 곧 열릴 섬 1 자체 이야기의 읽기 기록을 남길 수 없다(직접 쓰기는 막히고 함수는 거절). 걷기에서 「읽은 양이 리포트에 실제 값으로」를 볼 수 없게 된다.
+- 들머리 확인 기록(`play_unit_checks`)의 직접 쓰기 막기는 A에 들어 있었고, A는 보류다. 「들머리 확인 기록도 서버 함수로만」이라는 답을 채울 SQL이 따로 없었다.
+
+### B2. 읽기 기록의 서버 강제(개발에 연 책 포함)
+
+- 파일: `scripts/db/play-method-round2/b2-book-read-rpc.up.sql`, sha256 `fef43ff86b58bf4a79ac504ed7d1935b807080cc85a19a99f00dac47f0684199`
+- 되돌리기: `b2-book-read-rpc.down.sql`, sha256 `a4c024d2e037101c14b8803c45c7442403901e77bc2654846457afacf09fdf23`
+  - B 되돌리기와 같은 글이다. 데이터를 지우지 않고, 직접 쓰기 정책을 지금 모습대로 되살린다.
+- B와 다른 곳은 꾸러미 고르기 한 곳뿐이다.
+  - 조건이 `status = 'approved'`에서 `status = 'approved' OR (edition_id IS NULL AND elements->>'release' = 'dev')`로 바뀐다.
+  - 승인 꾸러미를 먼저 고른다.
+  - 앱 서가(today-book-server)가 개발에 연 책을 고르는 규칙과 같다.
+- 운영 꾸러미(release 표시 없음)의 draft는 받지 않는다. 운영에서 release dev 꾸러미를 막는 문은 앱 서버다(서가에 없는 책은 거절).
+- 영향:
+  - 새 함수 `play_record_book_read`(service_role만)
+  - 정책 `play_book_reads_create` 삭제
+  - authenticated의 INSERT 회수
+  - 기존 행 2건은 그대로
+
+### C2. 들머리 확인 기록의 서버 강제
+
+- 파일: `scripts/db/play-method-round2/c2-unit-check-rpc.up.sql`, sha256 `d78fae0253d2d74c6da27870d597b0aea1cba370accf11936202d36e6f4e9822`
+- 되돌리기: `c2-unit-check-rpc.down.sql`, sha256 `282e18fc0d19f0c8bcdfba7af53854398872bfe507a4e4a76ebbce30f9aa3fcc`
+  - 데이터를 지우지 않는다. 정책 원문은 pg_policies에서 읽은 값이다.
+- 하는 일:
+  - 새 함수 `play_record_unit_check`(service_role만)
+    - 아이 소유와 응답 모양(5칸, 0~5)을 확인한다.
+    - 한 아이·한 유닛에 한 번만 받는다. 같은 응답의 재전송은 통과하고, 다른 응답은 거절한다.
+  - 정책 `play_unit_checks_create` 삭제
+  - authenticated의 INSERT 회수
+- A(건너뛰기 표, play_curriculum_write)는 건드리지 않는다. 지금 0행이다.
+
+### 차례
+
+- 앱이 먼저 들어갔다(`7e483af31`).
+  - 앱은 서버 함수를 먼저 부른다. 함수가 없는 DB(PGRST202·42883)에서만 지금처럼 직접 쓴다. 그래서 B2·C2를 적용하기 전이든 뒤든 기록이 끊기지 않는다.
+  - 함수가 거절하면 직접 쓰기로 우회하지 않는다.
+- 승인 뒤에 할 일:
+  1. `apply_migration`으로 적용한다.
+  2. 보호자 세션(authenticated)에서 두 표에 직접 INSERT가 막히는지(42501) 시험한다.
+  3. 앱 경로의 기록이 서버 함수로 남는지 시험한다.
+
 ## 모름 · 한계
 
 - **SQL은 실행해 보지 않았다.** 쓰기 금지 범위라서 함수 생성·트랜잭션 시험을 하지 않았다. 표현식(manifest 섬·유닛 위치, 낱말·낭독·빠른 쪽 계산)만 SELECT로 실제 데이터에 맞춰 봤다. 적용 전 dev에서 구문·시험 트랜잭션이 필요하다.
