@@ -106,6 +106,9 @@
   .growth-memory-detail > aside { margin-top: 32px; padding: 24px 0; border-top: 1px solid var(--bd); border-radius: 0; background: transparent; }
   .growth-memory-detail > aside > p:first-child { font-size: 15px; }
   /* 되찾은 단어 · 28일 흐름은 한 줄 전체 폭에 나란히 — 왼쪽 칸에만 쌓이면 오른쪽 칸이 ~500px 비었다(실측 2026-12-15) */
+  /* 「기억이 버티는 시간」 면은 두 줄을 차지한다 — 키가 커서 왼쪽 사다리 아래 ~270px 와 과정 카드 오른쪽이 함께 비었다(2026-12-21 실측).
+     두 줄을 맡기면 과정 카드가 사다리 바로 아래로 올라와 두 구멍이 같이 메워진다. */
+  .dashboard-reference__memory { grid-row: span 2; }
   .dashboard-reference__history { grid-column: 1 / -1; }
   /* 「지금 할 1가지」 — 첫 화면 전체 폭 한 줄: 왼쪽 행동(제목·이유·시작) · 오른쪽 기억 4상태·실제 단어.
      카드들이 같은 무게로 나란히 서서 다음 행동 위계가 약했다(2026-12-15 독립 채점 구성 7.0) */
