@@ -101,9 +101,9 @@ export function FlowNextBand() {
           aria-hidden
           width={1664}
           height={928}
-          // 꽃밭은 왼쪽 아래 70% 에만 — 글자 아래 여백(pb) 안에서만 자라 알약과 겹치지 않는다(참조 홈 USP 면 배치).
+          // 꽃밭은 왼쪽 아래에만 — 글자 아래 여백(pb) 안에서만 자라 알약과 겹치지 않고, 오른쪽 끝은 마스크로 스며 사라진다(잘린 단면 방지).
           sizes="(min-width: 1024px) 900px, 100vw"
-          className="vf-bed pointer-events-none absolute bottom-[-60px] left-0 z-0 h-auto w-full select-none md:w-[70%]"
+          className="vf-bed pointer-events-none absolute bottom-[-60px] left-0 z-0 h-auto w-full select-none [mask-image:linear-gradient(to_right,black_72%,transparent)] md:w-[78%]"
         />
       </div>
     </section>
