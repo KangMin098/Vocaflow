@@ -24,6 +24,7 @@ import { AtlasHeader, CourseIndex } from '@/components/curriculum/Atlas'
 import atlas from '@/components/curriculum/atlas.module.css'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { PatternStrip } from '@/components/layout/PatternStrip'
 
 import { Screen } from '@/components/ui/ios'
 import { ToneTabs } from '@/components/ui/ToneTabs'
@@ -118,13 +119,7 @@ export default async function HubPage() {
             </div>
           </AtlasHeader>
 
-          {/* Tines 무늬 띠 — 참조 홈의 머리 아래 무늬 줄처럼, 머리와 오늘 판을 그림 띠로 가른다(장식 · alt="").
-              band-scatter 윗줄을 760px 로 줄여 가로로 잇고, 화면에 들어올 때 도착 모션(vf-illo-view). PC 만. */}
-          <div
-            aria-hidden
-            className="vf-illo-view pointer-events-none hidden h-[88px] rounded-[20px] bg-[var(--tint-lavender)] bg-[length:760px_auto] bg-[position:0_-6px] bg-repeat-x lg:block"
-            style={{ backgroundImage: 'url(/illustrations/tines/band-scatter.webp)' }}
-          />
+          <PatternStrip />
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
           <CourseToday />
           {!model && <TitleMarquee books={portal.newBooks} />}
