@@ -15,17 +15,56 @@ import { guideContentRevision, inCSample } from './guide-review'
 import { playLicenseOk } from './play-license'
 import { narrationStateOf } from './band-stock'
 import { readPlayUsage, usageHasDevUse } from '@/lib/play-content/storyweaver-usage'
+import { createHash } from 'node:crypto'
+import { clearClips, evalOpenBook } from './open-book-eval'
+import type { DevGate, OpenBookKind } from './open-book-gate'
 
 const VOICE_GUIDE: Readonly<Record<string, string>> = (voiceIndex as { guide?: Record<string, string> }).guide ?? {}
 
 const altTexts = (ills: unknown): string[] => (Array.isArray(ills) ? (ills as { alt?: unknown }[]).map((i) => (typeof i?.alt === 'string' ? i.alt : '')).filter(Boolean) : [])
 
-/** 개발 발행 관문 — 운영 관문(guideGateFor)과 같은 입력(권리·쓰임·낱말·이야기 낱말 storyWords) + 영어 소리 클립. */
-export async function devGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | 'elements'>, client: SupabaseClient): Promise<GateResult> {
-  const g = row.elements.guide
-  if (!g) return { ok: false, reasons: ['guide'] }
+/** 개발 발행 판정(계약 판 11) — 읽어 줄 책·그림 산책 관문 + (이끎이 있으면) 이끎 관문을 따로. gates = 통과한 관문. */
+export type DevGateResult = GateResult & { kind: OpenBookKind; gates: DevGate[]; guide: GateResult | null }
+
+/**
+ * 개발 발행 관문(계약 판 11 · 보완 2026-12-22 오전 — 관문). 열기는 읽어 줄 책 관문(조건 일곱) 또는 그림 산책 관문이 정한다.
+ * 이끎 관문(devReleaseGate)은 이끎이 있는 읽어 줄 책에만 따로 돌리고, 통과해야 gates 에 'guide' 가 든다 — 이끎 실패는 경고(열기는 막지 않음).
+ * verifyFiles = 또렷한 벌 클립 파일을 받아 바이트 해시를 기록 sha256 과 대조(개발 발행 때). 재고·현황판은 기록 해시만.
+ */
+export async function devGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | 'elements'>, client: SupabaseClient, opts: { verifyFiles?: boolean } = {}): Promise<DevGateResult> {
   const { data: book, error } = await client.from('library_books').select('license,age_band,illustrations').eq('id', row.book_id).single()
   if (error || !book) throw new Error('책을 찾지 못했다')
+  const usageDevOk = usageHasDevUse(readPlayUsage(await catalogMeta(row.book_id, client)))
+  const clipFileMismatch = opts.verifyFiles ? await clipFileMismatchOf(row.elements) : undefined
+  const open = evalOpenBook(row.elements as unknown as Record<string, unknown>, { license_ok: playLicenseOk(book.license as string | null), age_band: book.age_band as string | null, illustrations: book.illustrations }, usageDevOk, { clipFileMismatch })
+  const gates: DevGate[] = open.ok ? [open.kind] : []
+  let guide: GateResult | null = null
+  if (open.kind === 'read_aloud' && row.elements.guide) {
+    guide = await guideGateFor(row, book, client)
+    if (open.ok && guide.ok) gates.push('guide')
+  }
+  const warnings = guide && !guide.ok ? guide.reasons.map((r) => `guide:${r}`) : guide?.warnings ?? []
+  return { ok: open.ok, reasons: open.reasons, warnings, kind: open.kind, gates, guide }
+}
+
+/** 또렷한 벌 클립 파일 바이트 해시 ≠ 기록 sha256 인 클립의 문장 id(받지 못한 파일도 다름으로 센다). */
+async function clipFileMismatchOf(elements: unknown): Promise<string[]> {
+  const out: string[] = []
+  for (const c of clearClips(elements)) {
+    try {
+      const res = await fetch(c.url)
+      if (!res.ok) { out.push(c.id); continue }
+      const h = createHash('sha256').update(Buffer.from(await res.arrayBuffer())).digest('hex')
+      if (h !== c.sha256.toLowerCase()) out.push(c.id)
+    } catch { out.push(c.id) }
+  }
+  return out
+}
+
+/** 이끎 관문(개발) — 운영 관문(guideGateFor)과 같은 입력(권리·쓰임·낱말·이야기 낱말 storyWords) + 영어 소리 클립. */
+async function guideGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | 'elements'>, book: { license: unknown; age_band: unknown; illustrations: unknown }, client: SupabaseClient): Promise<GateResult> {
+  const g = row.elements.guide
+  if (!g) return { ok: false, reasons: ['guide'] }
   const kids = book.age_band === 'kids'
   const words = altTexts(book.illustrations)
   const clips = devReleaseClips(g, VOICE_GUIDE)
@@ -59,7 +98,7 @@ async function rowById(id: string, client: SupabaseClient): Promise<BundleRow> {
   return data as BundleRow
 }
 
-export interface DevReleaseStatus { id: string; revision: number; status: string; release: 'dev' | 'prod'; sha: string; gate: GateResult; records: ConfirmRecord[] }
+export interface DevReleaseStatus { id: string; revision: number; status: string; release: 'dev' | 'prod'; sha: string; gate: DevGateResult; records: ConfirmRecord[] }
 
 /** 화면용 — 개발 발행 관문·현재 표시·확인 기록. 읽기만. */
 export async function devReleaseStatus(id: string, client = createAdminClient() as unknown as SupabaseClient): Promise<DevReleaseStatus> {
@@ -74,7 +113,7 @@ export async function devReleaseStatus(id: string, client = createAdminClient() 
  */
 export async function setDevRelease(id: string, expectedSha: string, action: DevReleaseAction, client = createAdminClient() as unknown as SupabaseClient): Promise<{ id: string; release: 'dev' | 'prod'; sha: string }> {
   const row = await rowById(id, client)
-  const gate = action === 'release' ? await devGateFor(row, client) : null
+  const gate = action === 'release' ? await devGateFor(row, client, { verifyFiles: true }) : null
   const plan = planDevRelease({ status: row.status, edition_id: row.edition_id, elements: row.elements as unknown as Record<string, unknown>, elements_sha256: row.elements_sha256 }, expectedSha, action, gate)
   if (!plan.ok) throw new DevReleaseError(plan.error, plan.code === 'conflict' ? 409 : 422)
   const elements = plan.elements as unknown as PlayBookBundleElements

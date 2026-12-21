@@ -3,15 +3,17 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { readPlayUsage } from '@/lib/play-content/storyweaver-usage'
+import { readPlayUsage, usageHasDevUse } from '@/lib/play-content/storyweaver-usage'
 import { bundleRelease } from './release-marker'
 import { playLicenseOk } from './play-license'
 import { openSeaStage } from './open-sea-stage'
 import { readWordCount } from './book-bundle'
 import { devOpenOf, narrationStateOf, type DevOpenBook, type StockBook } from './band-stock'
+import { evalOpenBook } from './open-book-eval'
+import { readDevGates } from './open-book-gate'
 
 interface BundleRow { book_id: string; edition_id: string | null; revision: number; status: string; elements: Record<string, unknown> }
-interface BookRow { id: string; title: string; source: string | null; age_band: string | null; license: string | null; word_count: number | null; curation_metadata: Record<string, unknown> | null }
+interface BookRow { id: string; title: string; source: string | null; age_band: string | null; license: string | null; word_count: number | null; curation_metadata: Record<string, unknown> | null; illustrations: unknown }
 interface CatalogRow { imported_book_id: string; curation_meta: Record<string, unknown> | null }
 
 async function pages<T>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
@@ -34,7 +36,7 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
   for (let i = 0; i < ids.length; i += 100) {
     const part = ids.slice(i, i + 100)
     const [bk, cat] = await Promise.all([
-      client.from('library_books').select('id,title,source,age_band,license,word_count,curation_metadata').in('id', part),
+      client.from('library_books').select('id,title,source,age_band,license,word_count,curation_metadata,illustrations').in('id', part),
       client.from('library_seed_catalog').select('imported_book_id,curation_meta').in('imported_book_id', part),
     ])
     if (bk.error || cat.error || !bk.data || !cat.data) throw new Error('책·카탈로그를 읽지 못했습니다.')
@@ -49,12 +51,17 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
     const sw = (b.curation_metadata?.storyweaver as { level?: unknown } | undefined)?.level
     const swLevel = sw == null || sw === '' ? null : Number(sw)
     const wc = readWordCount(r.elements)
+    const playUsage = readPlayUsage(meta)
+    // 계약 판 11 — 읽어 줄 책·그림 산책 관문(파일 해시는 개발 발행 때 dev-release-server 가 본다)
+    const open = evalOpenBook(r.elements, { license_ok: playLicenseOk(b.license), age_band: b.age_band, illustrations: b.illustrations }, usageHasDevUse(playUsage))
     return [{
       bookId: id, title: b.title, island: Number.isInteger(lvl) && lvl >= 1 && lvl <= 6 ? lvl : null,
       status: r.status, release: bundleRelease(r.elements), ageBand: b.age_band, licenseOk: playLicenseOk(b.license),
-      narration: narrationStateOf(r.elements), usage: readPlayUsage(meta),
+      narration: narrationStateOf(r.elements), usage: playUsage,
       seaStage: openSeaStage({ source: b.source ?? '', swLevel: Number.isInteger(swLevel) ? swLevel : null, sourceLevel: meta?.reading_level, storedStage: meta?.open_sea_stage, wordCount: wc ?? b.word_count }),
       wordCount: wc,
+      open: { kind: open.kind, ok: open.ok, reasons: open.reasons },
+      devGates: readDevGates(r.elements),
     }]
   })
 }
@@ -63,6 +70,8 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
  * 개발에서 열리는 책 목록(계약 판 9 §25) — 조건 넷(아이용·권리 · 또렷한 벌 모든 문장 · 개발 쓰임 판정 · 승인 또는 개발 발행 표시)을 모두 채운 책.
  * 앱은 이 목록을 개발 환경에서만 쓴다(운영은 운영 관문·isReadableRelease 그대로). 읽기만.
  * 계약 판 10 §27(2026-12-21 저녁 보완): 글 없는 책은 낭독 조건 없이 나머지 셋으로 「그림 산책」(kind picture_walk)으로 연다 — 읽어 주기 책이 아니다.
+ * 계약 판 11(2026-12-22 오전 보완 — 관문): 개발 열림 = 읽어 줄 책 관문(조건 일곱) 또는 그림 산책 관문을 통과하고 그 관문으로 개발 발행(dev_gates)된 책.
+ *   이끎 관문은 따로다 — 이끎 없는 책도 읽어 줄 책으로 열린다. 운영 열림(승인 + 조건 넷)은 그대로.
  */
 export async function loadDevOpenBooks(client = createAdminClient() as unknown as SupabaseClient): Promise<DevOpenBook[]> {
   return devOpenOf(await loadStockBooks(client))

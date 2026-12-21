@@ -7,9 +7,12 @@
 //   4 관문·검수 통과(운영 = 승인, 개발 = 승인 또는 개발 발행 표시)
 // 채우는 차례(보완 3) = 아이가 지금 있는 곳부터: 가 → 나 → 다 → 라(섬 6 → 열린 바다). focus 가 그 차례의 첫 모자란 구간이다.
 // 숫자는 세 줄: 운영에서 열림 / 개발에서 열림 / 초안(꾸러미는 있으나 개발에서도 아직 안 열림).
+// 계약 판 11(보완 2026-12-22 오전 — 관문): 개발 열림은 읽어 줄 책 관문(조건 일곱)·그림 산책 관문 판정(StockBook.open) + 그 관문의 개발 발행.
+//   운영 열림은 위 조건 넷 그대로(사람 확정·묶음 승인). 이끎 관문은 재고 조건이 아니다(책 위에 얹는 덤).
 
 import { usageHasDevUse, usageHasUse, type PlayUsage } from '@/lib/play-content/storyweaver-usage'
 import type { OpenSeaStage } from './open-sea-stage'
+import type { DevGate, OpenBookKind } from './open-book-gate'
 
 export type BandKey = 'ga' | 'na' | 'da' | 'ra_island' | 'ra_sea'
 export interface BandDef { key: BandKey; group: '가' | '나' | '다' | '라'; label: string; islands: number[]; min: number; easyMin: number | null }
@@ -23,9 +26,16 @@ export const BANDS: readonly BandDef[] = [
   { key: 'ra_sea', group: '라', label: '라 · 열린 바다', islands: [], min: 150, easyMin: 100 },
 ]
 
-export const CONDITIONS = ['kids_rights', 'narration', 'usage', 'gate'] as const
+export const CONDITIONS = ['kids_rights', 'pages', 'narration', 'usage', 'question', 'premeet', 'text_picture', 'walk_points', 'gate'] as const
 export type Condition = (typeof CONDITIONS)[number]
-export const CONDITION_KO: Record<Condition, string> = { kids_rights: '아이용·권리', narration: '낭독 전 문장(또렷한 벌)', usage: '쓰임 판정', gate: '관문·검수' }
+export const CONDITION_KO: Record<Condition, string> = { kids_rights: '아이용·권리', pages: '쪽 글·그림', narration: '낭독 전 문장(또렷한 벌)', usage: '쓰임 판정', question: '내용 질문(두 AI)', premeet: '미리 만나기 클립·가리키기', text_picture: '글·그림 대조(두 AI)', walk_points: '가리킬 것(두 AI)', gate: '관문·검수' }
+
+/** 읽어 줄 책·그림 산책 관문 사유(open-book-gate) → 재고 조건. */
+export function conditionOfReason(reason: string): Condition {
+  const head = reason.split('.')[0]
+  if (head === 'walk') return 'walk_points'
+  return (CONDITIONS as readonly string[]).includes(head) ? (head as Condition) : 'gate'
+}
 
 export interface NarrationState { sentences: number; clearDone: number; storyDone: number }
 
@@ -43,6 +53,13 @@ export interface StockBook {
   /** 열린 바다 단계(1~4) — 열린 바다 분포용 */
   seaStage: OpenSeaStage | null
   wordCount: number | null
+  /**
+   * 계약 판 11 — 읽어 줄 책·그림 산책 관문 판정(서버가 evalOpenBook 로 셈 · 파일 해시는 보지 않음).
+   * 있으면 개발 열림은 이 관문 통과 + 그 관문으로 개발 발행(dev_gates)된 책. 없으면 옛 조건 넷(시험·옛 입력).
+   */
+  open?: { kind: OpenBookKind; ok: boolean; reasons: string[] } | null
+  /** elements.dev_gates(readDevGates) — 개발 발행 때 통과한 관문 */
+  devGates?: DevGate[]
 }
 
 /** 열림 조건의 낭독 — 또렷한 벌이 모든 문장에(보완 1). */
@@ -67,8 +84,18 @@ export function usesOpenSea(u: PlayUsage | null): boolean {
   return Object.values(u).some((e) => !!e && typeof e === 'object' && Array.isArray((e as { bands?: unknown }).bands) && (e as { bands: string[] }).bands.includes('open'))
 }
 
-/** 조건 넷 중 채우지 못한 것(env 기준). */
+/** 채우지 못한 조건(env 기준). 운영은 옛 조건 넷 그대로. 개발은 open 이 있으면 새 관문(계약 판 11). */
 export function unmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
+  if (env === 'dev' && b.open) {
+    if (unmetLegacy(b, 'prod').length === 0) return []
+    const out = [...new Set(b.open.reasons.map(conditionOfReason))]
+    if (!(b.devGates ?? []).includes(b.open.kind)) out.push('gate')
+    return [...new Set(out)]
+  }
+  return unmetLegacy(b, env)
+}
+
+function unmetLegacy(b: StockBook, env: 'prod' | 'dev'): Condition[] {
   const out: Condition[] = []
   if (!(b.ageBand === 'kids' && b.licenseOk)) out.push('kids_rights')
   if (!narrationComplete(b.narration)) out.push('narration')
@@ -80,12 +107,13 @@ export function unmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
 
 /** 글 없는 그림책(낱말 수 0) — 「그림 산책」으로 열고 읽어 줄 책에는 세지 않는다(보완 2026-12-21 저녁 2). 낱말 수를 모르면 글 있는 책으로 본다. */
 export function isWordless(b: StockBook): boolean {
-  return b.wordCount === 0
+  return b.open ? b.open.kind === 'picture_walk' : b.wordCount === 0
 }
 
 /** 그림 산책 열림 조건 — 낭독은 해당 없음(아이용·권리 · 쓰임 판정 · 관문). */
 export function walkUnmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
-  return unmet(b, env).filter((c) => c !== 'narration')
+  if (env === 'dev' && b.open) return unmet(b, env)
+  return unmetLegacy(b, env).filter((c) => c !== 'narration')
 }
 
 /** 책이 드는 구간 — 섬 구간 하나 + (열린 바다 쓰임이면) 열린 바다. 한 책이 두 줄에 셀 수 있다. */

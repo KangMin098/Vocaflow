@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **9** (판 9 = 2026-12-21 열리는 책 — 낭독 벌 표시·개발 쓰임 판정 · 판 1~8 칸은 그대로)
+현재 판: **11** (판 11 = 2026-12-22 관문 나눔 — 읽어 줄 책·그림 산책 관문을 이끎 관문과 따로 · 판 1~10 칸은 그대로)
 
 ## 판 1
 
@@ -299,6 +299,35 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 조건: main-serving 이 깨끗하고 잠금이 없을 때. 2026-12-21 밤에는 다른 세션의 미커밋 35파일(이 문서 포함)로 미뤘다.
 - 개발 전용 꾸러미 채널 `play_bundle_releases.channel='dev'`(승인 바 뒤에만 생긴다): 생기면 앱은 개발 환경에서 'dev' 를 먼저, 없으면 'default' 를 읽으면 된다 — 운영은 'default' 그대로. 생기기 전에는 아무것도 바꾸지 않는다.
 
+## 판 11 (2026-12-22 · 관문 나눔 — PLAY_METHOD_ALIGNMENT_DESIGN 끝 「보완 (2026-12-22 오전 — 관문)」)
+
+> 이끎 관문(판 1 §4 `devReleaseGate` · 운영 `guidePublishGate`)은 그대로다. 읽어 줄 책에는 이끎이 필요 없다 — 이끎은 읽어 줄 책 관문을 통과한 책 위에만 얹는다.
+> 운영으로 가는 길(사람 확정·묶음 승인)과 운영 열림 조건 넷(§26)은 바뀌지 않았다.
+
+### 29. 읽어 줄 책 층 — `elements.read_aloud`(선택 칸)
+
+- `{ version: 1, questions: ReadAloudQuestion[], question_judges: AiJudge[], text_picture_judges: AiJudge[], point_only?: string[] }` — 정본 `open-book-gate.ts` `readReadAloudLayer`.
+- `ReadAloudQuestion = { prompt_ko, choices: 삽화 번호 2~3, answer: choices 안 위치, evidence: { illustration: 정답 삽화, basis: 'text' | 'picture', quote? } }` — 그림 고르기 내용 질문. 한국어 글은 보호자·화면용(소리로 만들지 않는다).
+- `AiJudge = { kind: 'ai_review', model, actor, at, verdict: 'agree' | 'reject', sha, note? }`. **두 AI 일치**(`aiAgreed`) = 현재 내용 해시의 agree 가 서로 다른 행위자·서로 다른 모델 계열 둘 이상 + 같은 해시의 reject 없음. 사람 판정으로 올리지 않는다.
+- 해시(`open-book-sha.ts`): 질문 = `readAloudQuestionsSha(questions)`, 글·그림 대조 = `bookPagesSha(삽화 차례대로 쪽 글·그림 주소)` — 글·그림·질문이 바뀌면 판정이 낡는다.
+- `point_only` — 낱말 클립 없이 「가리키기만」으로 여는 미리 만나기 낱말(앱은 소리 없이 그림을 가리킨다).
+
+### 30. 그림 산책 층 — `elements.walk`(선택 칸)
+
+- `{ version: 1, points: { illustration, word }[], judges: AiJudge[] }` — 쪽마다(판권·제목 쪽 `word_count_basis.excluded` 제외) 가리킬 것 하나. 해시 `walkPointsSha(points)`.
+
+### 31. 관문 — 읽어 줄 책 · 그림 산책
+
+- **읽어 줄 책**(`readAloudGate`, 조건 일곱): ① 아이용·권리 ② 쪽 그림 모두·쪽 글 있음 ③ 또렷한 벌이 모든 문장에(클립 sha256 · 문장 글 = 쪽 글 · 개발 발행 때 파일 바이트 해시까지) ④ 쓰임 판정(개발 = §26 두 AI 일치) ⑤ 내용 질문 하나 이상(근거 = 정답 그림 쪽, 두 AI 일치) ⑥ 미리 만나기 낱말마다 낱말 클립 또는 `point_only` ⑦ 글·그림 대조 두 AI 일치.
+- **그림 산책**(`walkGate`): ①·④ + §30 가리킬 것(두 AI 일치). 낭독·질문·이끎 소리 없음. 글 없는 책 = `word_count` 0 또는 `wordless` 층.
+- 판정 입력 모으기 `evalOpenBook`(`open-book-eval.ts`) — 재고·개발 발행·스크립트가 같이 쓴다.
+
+### 32. 개발 발행 표시 — `elements.dev_gates`
+
+- 개발 발행(`release: 'dev'`) 때 통과한 관문을 남긴다: `['read_aloud']` · `['read_aloud','guide']` · `['picture_walk']`. **칸이 없는 옛 개발 발행 = `['guide']`**(옛 관문은 이끎 관문뿐 — `readDevGates`). 해제 때 `release` 와 함께 뺀다.
+- 앱 이끎(`guideReadable`)은 개발 발행 중 `dev_gates` 에 `'guide'` 가 있을 때만 읽는다 — 읽어 줄 책 관문만 통과한 책이 이끎 책처럼 보이지 않는다.
+- `loadDevOpenBooks()`(§27) 는 이제 새 관문을 쓴다: 개발 열림 = 운영 열림 또는 (관문 통과 + 그 관문으로 개발 발행). 옛 이끎 관문 개발 발행만으로는 읽어 줄 책에 세지 않는다. 반환 모양은 그대로.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |
@@ -327,3 +356,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 8 | 2026-12-21 | 본문 낱말 수 `word_count`(+`word_count_basis`)·묶음 `series` — 해시에서 뺌(옛 해시 그대로), 들머리 확인 `unit_precheck` 별도 묶음(정답·들을 낱말은 서버 전용, `precheckForScreen`) — 모두 선택 칸 |
 | 9 | 2026-12-21 | 낭독 벌 `narration_sets`(해시에서 뺌, 이야기 벌 없으면 듣기도 또렷한 벌) · 열림 조건 낭독 = 또렷한 벌 모든 문장 · 개발 쓰임 판정 `play_usage.ai_agreement`(두 AI 일치, 운영은 사용자 확정 그대로) · 개발에서 열리는 책 `loadDevOpenBooks()` — 모두 선택 칸 |
 | 10 | 2026-12-21 | 개발 열림 목록 `kind`(read_aloud · picture_walk) — 글 없는 책은 그림 산책으로 연다(낭독 조건 없음) · 선택 칸 |
+| 11 | 2026-12-22 | 관문 나눔 — 읽어 줄 책 층 `read_aloud`(내용 질문·두 AI 판정·가리키기만) · 그림 산책 층 `walk` · 개발 발행 `dev_gates`(칸 없음 = 이끎) · `loadDevOpenBooks()` 새 관문 · 이끎 관문·운영 관문 그대로 — 모두 선택 칸 |
