@@ -226,7 +226,8 @@ describe('Kids island journey', () => {
     await click('해')
     await click('다음 활동')
     expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('5개 활동 중 1번째')
-    expect(mocks.play).toHaveBeenLastCalledWith('/kids/media/curriculum/room-error.wav')
+    // 한국어 room-error 녹음을 자동으로 틀지 않는다 — 영어 한마디 try-again 녹음이 없으면 조용히, 동그란 화살표 그림으로 알린다
+    expect(mocks.play).not.toHaveBeenCalledWith('/kids/media/curriculum/room-error.wav')
     expect(control('이어할 위치 다시 저장')).not.toBeNull()
     expect(host.querySelector('.kids-reward-stars')).toBeNull()
     await click('이어할 위치 다시 저장')

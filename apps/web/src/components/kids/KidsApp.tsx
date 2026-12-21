@@ -243,6 +243,8 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     track({ name: 'kids_viewed', props: { surface: 'course' } })
   }, [courseId, revision, initialProgress, activityCount, stop])
   const activity = course.activities[session.index]
+  // 저장 실패: 한국어 room-error 녹음을 자동으로 틀지 않는다(방법 정렬 2차 §1.3) — 영어 한마디 try-again(녹음이 없으면 조용히) + 동그란 화살표 그림.
+  function sayTryAgain() { const cue = autoCueSrc('try-again'); if (cue) void play(cue) }
   async function startActivity() {
     if (starting.current) return
     const token = generation.current
@@ -252,7 +254,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     const cue = startCueSrc(activity)
     if (cue) void play(cue)
     try { if (onCourseBegin) await onCourseBegin(); if (token === generation.current) setBegun(true) }
-    catch { if (token === generation.current) { stop(); setSaveError(true); void play('/kids/media/curriculum/room-error.wav') } }
+    catch { if (token === generation.current) { stop(); setSaveError(true); sayTryAgain() } }
     finally { if (token === generation.current) { starting.current = false; setOpening(false) } }
   }
   async function advance(attempt: KidsAttempt) {
@@ -267,7 +269,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
       if (token !== generation.current) return
       retryAttempt.current = null; setSession(next); setBegun(false)
       track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
-    } catch { if (token === generation.current) { setSaveError(true); void play('/kids/media/curriculum/room-error.wav') } }
+    } catch { if (token === generation.current) { setSaveError(true); sayTryAgain() } }
     finally { if (token === generation.current) { advancing.current = false; setSaving(false) } }
   }
   if (!loaded) return <main className="kids-world kids-loading" aria-busy="true"><Moru /></main>
