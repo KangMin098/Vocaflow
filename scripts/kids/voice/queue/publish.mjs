@@ -15,10 +15,13 @@ import { ROOT } from './config.mjs'
 export const BUCKET = 'play-book-audio'
 const EDITABLE = ['draft', 'in_review'] // 승인·은퇴 꾸러미는 고치지 않는다
 
-/** apps/web/src/lib/play-factory/book-bundle-hash.ts bundleSha256 과 같은 계산(키 순서 무관). */
+/** apps/web/src/lib/play-factory/book-bundle-hash.ts bundleSha256 과 같은 계산(키 순서 무관, 판 8 카탈로그 칸 제외). */
+const HASH_EXCLUDED = ['word_count', 'word_count_basis', 'series']
 export function bundleSha256(elements) {
   const canon = (v) => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v
-  return crypto.createHash('sha256').update(JSON.stringify(canon(elements))).digest('hex')
+  const top = { ...elements }
+  for (const k of HASH_EXCLUDED) delete top[k]
+  return crypto.createHash('sha256').update(JSON.stringify(canon(top))).digest('hex')
 }
 
 /**
