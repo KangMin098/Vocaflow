@@ -24,3 +24,9 @@ test('혼자 읽기(knownRatio)는 기능어를 그대로 센다 — 바뀌지 �
   const withSight = knownRatio(unit, 'I see a zebra.', ['i', 'see', 'a'])
   assert.equal(withSight.known, 3)
 })
+
+test('미리 만나기 낱말(편당 셋까지)은 그 책에서 아는 낱말로 센다', () => {
+  const unit = ISLAND1_UNITS[0]
+  assert.equal(readAloudRatio(unit, 'I see a zebra.', ['zebra']).ratio, 1)
+  assert.throws(() => readAloudRatio(unit, 'x', ['a', 'b', 'c', 'd']))
+})

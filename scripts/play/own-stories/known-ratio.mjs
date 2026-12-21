@@ -68,9 +68,12 @@ if (READ_ALOUD_FUNCTION_WORDS.size > 40) throw new Error(`읽어 주기 기능�
 /**
  * 읽어 주기 적합도(구간 가·나 읽어 줄 책) — 기능어 목록을 뺀 뜻 낱말에서 아는 비율. 사이트 워드 선언은 쓰지 않는다.
  * 혼자 읽기·같이 읽기 적합도는 knownRatio(모든 낱말)를 그대로 쓴다.
+ * premeet = 그 책의 「미리 만나기」 가르치는 낱말(편당 셋까지 · 보완 2026-12-22 아침 1) — 그 책에서 아는 낱말로 센다.
  */
-export function readAloudRatio(unitId, text) {
-  const known = knownThrough(unitId)
+export const PREMEET_MAX = 3
+export function readAloudRatio(unitId, text, premeet = []) {
+  if (premeet.length > PREMEET_MAX) throw new Error(`미리 만나기 낱말은 ${PREMEET_MAX}개까지`)
+  const known = new Set([...knownThrough(unitId), ...premeet.map((w) => w.toLowerCase())])
   const t = tokens(text).filter((w) => !READ_ALOUD_FUNCTION_WORDS.has(w))
   const unknown = t.filter((w) => !isKnown(w, known))
   return { ratio: t.length ? (t.length - unknown.length) / t.length : 0, total: t.length, known: t.length - unknown.length, unknown: [...new Set(unknown)] }
@@ -81,12 +84,13 @@ function main() {
   if (a[0] === '--known') { console.log([...knownThrough(a[1])].sort().join(' ')); return }
   if (a[0] === '--file') {
     const j = JSON.parse(fs.readFileSync(a[1], 'utf8'))
+    const pm = a.includes('--premeet') ? JSON.parse(fs.readFileSync(a[a.indexOf('--premeet') + 1], 'utf8')).stories : {}
     for (const s of j.stories) {
       if (!s.pages) continue
       const text = s.pages.map((p) => p.text).join(' ')
       const r = knownRatio(s.unit, text, s.sight_words ?? [])
       const bare = knownRatio(s.unit, text)
-      const ra = readAloudRatio(s.unit, text)
+      const ra = readAloudRatio(s.unit, text, pm[s.id] ?? [])
       console.log(`${s.id}\t${s.unit}\t${(r.ratio * 100).toFixed(1)}%\t${r.known}/${r.total}\t사이트워드 빼면 ${(bare.ratio * 100).toFixed(1)}%\t읽어 주기(뜻 낱말) ${(ra.ratio * 100).toFixed(1)}% ${ra.known}/${ra.total}\t모름: ${r.unknown.join(',')}${ra.unknown.length ? `\t뜻 낱말 모름: ${ra.unknown.join(',')}` : ''}`)
     }
     return
