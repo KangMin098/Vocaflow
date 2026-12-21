@@ -54,10 +54,10 @@ export function FlowNextBand() {
     <section
       aria-labelledby="flow-next-title"
       data-flow-next={next.href}
-      className="mx-auto mt-16 w-full max-w-[var(--ios-content-wide-max)] px-4 pb-10 md:px-6"
+      className="mx-auto mt-16 w-full max-w-[1360px] px-4 pb-10 lg:px-10"
     >
       <div className="relative isolate overflow-hidden rounded-[28px] bg-[var(--p)] text-[var(--on-p)]">
-        <div className="relative z-10 grid gap-8 px-6 pb-40 pt-10 md:grid-cols-[1fr_auto] md:px-12 md:pb-48 md:pt-14">
+        <div className="relative z-10 grid gap-8 px-6 pb-[200px] pt-10 md:grid-cols-[1fr_auto] md:px-12 md:pb-[250px] md:pt-14">
           <div className="min-w-0">
             <p className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] opacity-80">
               Next in flow · {String(next.step).padStart(2, '0')} / {String(next.total).padStart(2, '0')}
@@ -101,8 +101,9 @@ export function FlowNextBand() {
           aria-hidden
           width={1664}
           height={928}
-          sizes="(min-width: 1024px) 1200px, 100vw"
-          className="vf-bed pointer-events-none absolute inset-x-0 bottom-[-18%] z-0 h-auto w-full select-none"
+          // 꽃밭은 왼쪽 아래에만 — 글자 아래 여백(pb) 안에서만 자라 알약과 겹치지 않고, 오른쪽 끝은 마스크로 스며 사라진다(잘린 단면 방지).
+          sizes="(min-width: 1024px) 900px, 100vw"
+          className="vf-bed pointer-events-none absolute bottom-[-60px] left-0 z-0 h-auto w-full select-none [mask-image:linear-gradient(to_right,black_72%,transparent)] md:w-[78%]"
         />
       </div>
     </section>

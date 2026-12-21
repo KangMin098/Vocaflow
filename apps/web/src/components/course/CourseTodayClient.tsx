@@ -10,6 +10,7 @@ import { gradeCourseItem, openCourseStep, registerCourse, saveCourseOutcome, typ
 import { courseBudget, nextCoursePosition, type CourseBudget, type CourseSnapshot } from '@/lib/course/model'
 import { COURSE_BLOCK_NAME, PRESCRIPTION_BLOCK_NAME } from '@/lib/learner/prescription-blocks'
 import { track } from '@/lib/analytics/client'
+import { TINT_CLASS } from '@/lib/design/tone'
 import { CourseUnitCheck } from './CourseUnitCheck'
 import { projectCourseProgress } from '@/lib/course/progress'
 
@@ -92,8 +93,9 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
   if (!snapshot.available) return <section aria-label="Course" className="break-keep p-5"><p>과정 기록을 불러오지 못했어요. 기존 학습은 계속할 수 있어요.</p><button type="button" className={BUTTON} onClick={() => router.refresh()}>과정 다시 불러오기</button></section>
 
   return (
-    <section aria-labelledby="course-today-title" data-course-id={course?.id ?? ''} className="break-keep rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 md:p-7">
-      <h2 id="course-today-title" className="font-display text-xl text-[var(--t1)]">{COURSE_BLOCK_NAME}</h2>
+    <section aria-labelledby="course-today-title" data-course-id={course?.id ?? ''} className={`${TINT_CLASS.lavender} break-keep rounded-[20px] border border-transparent p-6 md:p-8`}>
+      {/* Tines 옅은 면 구획 — 오늘 화면의 크림 바탕 사이에 「내 과정」 한 구획을 색으로 묶는다(2026-12-21) */}
+      <h2 id="course-today-title" className="font-display text-[22px] font-[700] text-[var(--t1)] md:text-[24px]">{COURSE_BLOCK_NAME}</h2>
       {progress && <p data-testid="course-today-progress" data-course-id={progress.id} data-completed-steps={progress.completedSteps} data-total-steps={progress.totalSteps} data-completed-units={progress.completedUnits} className="mt-3 text-sm text-[var(--t2)]">마친 걸음 {progress.completedSteps}/{progress.totalSteps} · 마친 유닛 {progress.completedUnits}/{progress.totalUnits} · 건너뜀 {progress.skippedSteps}</p>}
       <p className="mt-2 text-sm text-[var(--t2)]">고른 교재를 한 걸음씩 이어가요. 쉰 날의 분량은 쌓이지 않아요.</p>
       {snapshot.courses.length === 0 && <p className="mt-4">발행된 자료로 과정을 준비하고 있어요. <Link href="/library/textbooks" className={BUTTON}>교재 둘러보기</Link></p>}
