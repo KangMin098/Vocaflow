@@ -17,16 +17,16 @@ describe('애니풍 동료 — 담당 기능의 실제 놀이(훈련)로만 자�
     expect(state.next).toBe('듣기 훈련 1번이면 알을 받아요')
   })
   it('문턱(1·10·30·60·100)마다 한 단계, 남은 횟수는 실제 값', () => {
-    expect(companionState(byId('momo'), growth({ read: 1 }), 1)).toMatchObject({ stage: 1, trained: 1, next: '읽기 훈련 9번 더' })
-    expect(companionState(byId('momo'), growth({ read: 59 }), 1)).toMatchObject({ stage: 3, next: '읽기 훈련 1번 더' })
+    expect(companionState(byId('momo'), growth({ read: 1 }), 1)).toMatchObject({ stage: 1, trained: 1, next: '읽기 훈련으로 자라요' })
+    expect(companionState(byId('momo'), growth({ read: 59 }), 1)).toMatchObject({ stage: 3, next: '읽기 훈련으로 자라요' })
     expect(companionState(byId('kiko'), growth({ write: 140 }), 1)).toMatchObject({ stage: 5, next: null })
   })
   it('노바는 기억한 낱말(FSRS) 수로만 자란다', () => {
     expect(companionState(byId('nova'), growth({ listen: 99 }), 1)).toMatchObject({ stage: 0, next: '낱말 1개를 기억하면 알을 받아요' })
-    expect(companionState(byId('nova'), growth({ known: 45 }), 1)).toMatchObject({ stage: 2, trained: 45, next: '낱말 15개 더 기억하기' })
+    expect(companionState(byId('nova'), growth({ known: 45 }), 1)).toMatchObject({ stage: 2, trained: 45, next: '낱말 기억으로 자라요' })
   })
   it('또래 파트너(세라·준)는 네 기능 놀이 합(모험)으로 자란다', () => {
-    expect(companionState(byId('sera'), growth({ listen: 10, speak: 5, read: 3, write: 2 }), 1)).toMatchObject({ stage: 2, trained: 20, next: '모험 40번 더' })
+    expect(companionState(byId('sera'), growth({ listen: 10, speak: 5, read: 3, write: 2 }), 1)).toMatchObject({ stage: 2, trained: 20, next: '모험으로 자라요' })
     expect(companionState(byId('sera'), growth({ listen: 40 }), 1).progress).toBe(0.5)
     expect(companionState(byId('jun'), growth(), 1)).toMatchObject({ stage: 0, next: '어떤 놀이든 1번이면 함께해요' })
   })

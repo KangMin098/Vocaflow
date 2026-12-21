@@ -389,7 +389,7 @@ function useVoiceCommandsOn(): boolean {
 
 /**
  * 「영어 재주」: 말하기 누적 횟수로 배운 재주만 카드로 보이고, 카드를 고르면 영어로 들려주고 동료가 그 동작을 한다.
- * 다음 재주까지 「말하기 n번 더」를 보이고, 새 재주를 배우면 이 기기에서 한 번 축하한다(영어 음성 + 동작).
+ * 다음 재주 이름만 보이고(남은 말하기 수는 보이지 않는다), 새 재주를 배우면 이 기기에서 한 번 축하한다(영어 음성 + 동작).
  * 영어(en-US)를 기기 안에서 인식할 수 있다고 브라우저가 확인해 주고 보호자가 켠 기기에서는 「말해서 부르기」로 아이가 직접 말하면,
  * 인식된 글에 명령의 핵심 낱말이 있을 때
  * 동료가 움직인다(채점·저장·성장 산입 없음, 녹음 파일을 만들지 않는다). 마이크 권한은 그 버튼을 누를 때만 묻는다.
@@ -573,15 +573,14 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
         </button>
       </li>)}
       {upcoming && mode === 'call' && <li>
-        <p className="play-command-next" aria-label={`다음 재주 ${upcoming.trick.en} — 말하기 ${upcoming.left}번 더 하면 배워요`}>
+        <p className="play-command-next" aria-label={`다음 재주 ${upcoming.trick.en} — 말하기 놀이로 배워요`}>
           <Lock size={18} aria-hidden="true" />
           <b lang="en">{upcoming.trick.en}</b>
-          <small className="break-keep">말하기 {upcoming.left}번 더</small>
         </p>
       </li>}
     </ul>
     <p className="play-command-note break-keep">{upcoming
-      ? <>말하기 놀이를 할수록 {subject} 새 재주를 배워요. 다음 재주 <q lang="en">{upcoming.trick.en}</q>까지 말하기 {upcoming.left}번 더. </>
+      ? <>말하기 놀이를 할수록 {subject} 새 재주를 배워요. 다음 재주는 <q lang="en">{upcoming.trick.en}</q>. </>
       : speakTotal !== undefined ? <>{subject} 재주를 모두 배웠어요! </> : null}부르기 놀이는 기분·성장에 더해지지 않아요. 말한 소리는 저장하지 않아요.</p>
   </section>
 }

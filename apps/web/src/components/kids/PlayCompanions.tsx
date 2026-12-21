@@ -607,14 +607,14 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
     <h4 className="break-keep"><EnKo en="Dress up" ko="동료 꾸미기" /> <em>{open}/{wearable.length}</em> <small><EnKo en={`Up to ${MAX_EQUIPPED}`} ko={`최대 ${MAX_EQUIPPED}개`} /></small></h4>
     <p className="play-decor-where break-keep"><EnKo en="Home items go in the buddy home, garden items in your garden" ko="집 아이템은 동료의 집, 정원 아이템은 나의 정원에 놓아요" /></p>
     <ul className="play-decor-list">
-      {wearable.map(({ decoration, unlocked, left }) => {
+      {wearable.map(({ decoration, unlocked }) => {
         const on = equipped.includes(decoration.id)
         return <li key={decoration.id} data-tier={decoration.tier} data-unlocked={unlocked || undefined}>
-          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '벗기' : '입히기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)}, ${left} 남음`}`}>
+          <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '벗기' : '입히기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${ruleText(decoration.rule)}`}>
             <span className="play-decor-icon">{unlocked ? <DecorArt id={decoration.id} /> : <Lock size={18} aria-hidden="true" />}</span>
             <b className="break-keep" lang="en">{DECORATION_EN[decoration.id]}</b>
             <span className="play-decor-tier" lang="en">{TIER_NAMES_EN[decoration.tier]}</span>
-            <small className="break-keep" lang="en">{unlocked ? on ? 'Wearing' : 'Wear' : (decoration.rule.kind === 'event' ? ruleTextEn(decoration.rule) : `${ruleTextEn(decoration.rule)} · ${left} left`)}</small>
+            <small className="break-keep" lang="en">{unlocked ? on ? 'Wearing' : 'Wear' : ruleTextEn(decoration.rule)}</small>
           </button>
         </li>
       })}
@@ -668,7 +668,7 @@ export function WeeklyBox({ growth, childId }: { growth: PlayGrowth; childId?: s
 /** 모험 일지 도장: 누적 논 날(연속 아님)이 문턱에 닿으면 확정 도장. 새 도장은 이 기기에서 한 번 쾅 찍힌다. */
 export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?: string }) {
   const days = growth.playDays ?? 0
-  const { stamps, next, left } = dayStamps(days)
+  const { stamps, next } = dayStamps(days)
   const got = stamps.filter(item => item.got).length
   const [fresh, setFresh] = useState(0)
   useEffect(() => {
@@ -697,7 +697,7 @@ export function DayStampBook({ growth, childId }: { growth: PlayGrowth; childId?
         <small className="break-keep">{stamp.at}일</small>
       </li>)}
     </ol>
-    <p className="play-stamps-note break-keep">{next ? `「${next.name}」까지 ${left}일 — 쉬어도 줄지 않아요` : '모든 도장을 모았어요!'}</p>
+    <p className="play-stamps-note break-keep">{next ? `다음 도장 「${next.name}」 — 쉬어도 줄지 않아요` : '모든 도장을 모았어요!'}</p>
     {stampTurn && <PlayBurst pieces={14} />}
     <GiftPick growth={growth} childId={childId} />
   </section>

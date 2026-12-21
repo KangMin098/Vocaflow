@@ -556,17 +556,17 @@ function useBadgeFloor(record: ReturnType<typeof badgeRecord>, childId: string |
 
 /** 배지판에 보이는 영어 한 줄(배지 이름·단위는 화면 읽기의 한국어 nextText 가 맡는다) */
 function nextTextEn(next: BadgeNext): ReactNode {
-  return next.gate ? <>Next badge: listen right <b>{LISTEN_STAGE_GATE}%</b></> : <>Next badge: <b>{next.left}</b> more</>
+  return next.gate ? <>Next badge: listen right <b>{LISTEN_STAGE_GATE}%</b></> : <>Next badge</>
 }
 
 function nextText(next: BadgeNext): ReactNode {
   return next.gate
     ? <>듣고 바로 맞히기 <b>{LISTEN_STAGE_GATE}%</b> 넘으면 「{next.badge.name}」</>
-    : <><b>{next.left}{next.unit}</b> · {next.badge.name}</>
+    : <>「{next.badge.name}」</>
 }
 
 /**
- * 업적 배지판(접힘): 실제 기록 이정표만 — 받은 배지 수와 「다음 배지까지 n」을 접힌 머리에, 펼치면 묶음마다 배지와 다음 배지.
+ * 업적 배지판(접힘): 실제 기록 이정표만 — 받은 배지 수와 다음 배지 이름(남은 수 없이)을 접힌 머리에, 펼치면 묶음마다 배지와 다음 배지.
  * 첫 화면 높이를 늘리지 않게 허브 왼쪽 열 맨 아래(다음 놀이 1번 · 주간 칩 뒤)에 접어 둔다. 새로 받은 배지는 축하 차례표(4순위)로 한 번.
  */
 function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; childId?: string; recallCorrect: number | null }) {
@@ -579,7 +579,7 @@ function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; 
       <summary className="break-keep">
         <span className="play-badges-medal" aria-hidden="true"><Award size={26} /></span>
         <span className="play-badges-count"><EnKo en="Badges" ko="업적 배지" /> <b>{board.earned}</b><small>/{board.total}</small></span>
-        {board.next && <small className="play-badges-next"><EnKo en={nextTextEn(board.next)} ko={<>다음 배지까지 {nextText(board.next)}</>} /></small>}
+        {board.next && <small className="play-badges-next"><EnKo en={nextTextEn(board.next)} ko={<>다음 배지 {nextText(board.next)}</>} /></small>}
       </summary>
       <ul className="play-badges-families">
         {board.families.map(view => <li key={view.family} data-family={view.family}>
@@ -593,7 +593,7 @@ function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; 
               </li>
             })}
           </ul>
-          {view.next ? <p className="play-badges-left break-keep"><EnKo en={nextTextEn(view.next)} ko={<>다음 배지까지 {nextText(view.next)}</>} /></p> : <p className="play-badges-left break-keep" data-done="true"><EnKo en="All badges here!" ko="이 묶음 배지를 모두 받았어요" /></p>}
+          {view.next ? <p className="play-badges-left break-keep"><EnKo en={nextTextEn(view.next)} ko={<>다음 배지 {nextText(view.next)}</>} /></p> : <p className="play-badges-left break-keep" data-done="true"><EnKo en="All badges here!" ko="이 묶음 배지를 모두 받았어요" /></p>}
         </li>)}
       </ul>
     </details>
@@ -669,20 +669,19 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
           const stairText = motto.ready ? '준비' : stairLabel(motto.stair)
           // §4.1 첫 일주일: 1계단은 「1계단 · 씨앗」으로만 보인다(「아직 재지 않음」은 2계단부터).
           const unmeasured = !motto.measured && !motto.ready && motto.stair > 1
-          const need = motto.nextNeed
-          const needText = !need ? null : need.count > 0 ? `다음 계단까지 ${need.count}개` : '다음 계단까지 한 번에 맞히기 70%'
+          // 남은 수(다음 계단까지 n개)는 보이지 않는다 — 지나온 계단과 스스로 한 수만.
           return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined} data-stair={motto.ready ? 'ready' : motto.stair} data-measured={motto.measured || undefined}
-            aria-label={`${view.label} ${stairText}: ${motto.measured ? `스스로 ${motto.independentCount}번, ` : unmeasured ? '스스로 아직 재지 않음, ' : ''}연습 ${growthOf.total}번${needText ? `, ${needText}` : ''}`}>
+            aria-label={`${view.label} ${stairText}: ${motto.measured ? `스스로 ${motto.independentCount}번, ` : unmeasured ? '스스로 아직 재지 않음, ' : ''}연습 ${growthOf.total}번`}>
             {view.icon}<span className="play-growth-label">{view.label}</span>
             <b className="play-growth-self" aria-hidden>{motto.measured ? motto.independentCount : '–'}</b>
-            <span className="play-growth-stage" aria-hidden>{motto.measured || unmeasured || motto.ready ? `스스로${unmeasured ? ' · 아직 재지 않음' : ''} · ` : ''}{stairText}{needText && <span className="play-growth-next"><span className="play-growth-dot"> · </span>{needText}</span>}</span>
+            <span className="play-growth-stage" aria-hidden>{motto.measured || unmeasured || motto.ready ? `스스로${unmeasured ? ' · 아직 재지 않음' : ''} · ` : ''}{stairText}</span>
             <small className="play-growth-practice break-keep" aria-hidden>연습 {growthOf.total}</small>
             {growthOf.today > 0 && <span className="play-growth-today" aria-hidden>오늘 +{growthOf.today}</span>}
           </li>
         }
         return <li key={skill} className="play-growth-branch" data-skill={skill} data-grew={growthOf.today > 0 || undefined}
           data-stage={stage.stage} aria-label={`${view.label} ${stage.stage}단계 ${stage.name}: 모두 ${growthOf.total}번${growthOf.today > 0 ? `, 오늘 ${growthOf.today}번 ${view.verb}` : ''}${stage.gated ? ', 다음 단계는 한 번에 듣고 맞히기 70% 넘으면' : ''}`}>
-          {view.icon}<span className="play-growth-label">{view.label}</span><b>{growthOf.total}</b><span className="play-growth-stage" aria-hidden>{stage.stage}단계 · {stage.name}{stage.next !== null && !stage.gated && <span className="play-growth-next"><span className="play-growth-dot"> · </span>다음까지 {stage.next - growthOf.total}</span>}</span>
+          {view.icon}<span className="play-growth-label">{view.label}</span><b>{growthOf.total}</b><span className="play-growth-stage" aria-hidden>{stage.stage}단계 · {stage.name}</span>
           {growthOf.today > 0 && <span className="play-growth-today" aria-hidden>오늘 +{growthOf.today}</span>}
         </li>
       })}
@@ -754,8 +753,8 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
   const todayTotal = SKILLS.reduce((total, skill) => total + growth.skills[skill].today, 0)
   const grewToday = todayTotal > 0
   const ahead = SKILLS.filter(skill => skillStage(skill, growth).stage > stage).length
-  // 다음 나무 단계까지: 아직 그 단계에 못 간 가지들이 문턱까지 더 해야 하는 실제 횟수의 합(모자라면 재지 않는다 — 문턱이 없으면 0)
-  const { nextAt, toGo, percent, listenGate } = treeNext(growth)
+  // 다음 나무 단계: 채운 비율(게이지)과 막힌 조건만 보인다 — 남은 놀이 수는 보이지 않는다
+  const { nextAt, percent, listenGate } = treeNext(growth)
   // 돌보기 아이템: 놀이 종류마다 다른 아이템(물·햇빛·영양제), 개수는 실제 놀이 기록에서만 센다
   const [used, setUsed] = useState<Record<TreeItemId, number | null>>({ water: null, sun: null, feed: null })
   useEffect(() => {
@@ -879,8 +878,8 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
       <div className="play-tree-gauge" data-gate={listenGate ? 'listen' : undefined} role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
         <span style={{ '--gauge': `${percent}%` } as React.CSSProperties} />
         <p className="break-keep">{nextAt === null ? <EnKo en="Fully grown!" ko="나무가 다 자랐어요!" />
-          : listenGate ? <><EnKo en={<>{toGo > 0 && <>{toGo} more · </>}Listen right <b>{listenGate.need}%</b> → {STAGE_NAMES_EN[stage]}</>} ko={<>{toGo > 0 && <>놀이 {toGo}번 더 · </>}듣고 바로 맞히기 {listenGate.need}% 넘으면 「{STAGE_NAMES[stage]}」{josaIGa(STAGE_NAMES[stage])} 돼요</>} /><small className="play-tree-gate-now">{listenGate.rate !== null ? <EnKo en={`Now ${listenGate.rate}%`} ko={`지금 ${listenGate.rate}%`} /> : <EnKo en="Listen 5 times to check" ko="듣기 5번 넘게 하면 재요" />}{onGate && <span className="play-tree-gate-go"><EnKo en=" · Tap to listen" ko=" · 눌러서 듣기 놀이" /></span>}</small></>
-          : <EnKo en={<>{STAGE_NAMES_EN[stage]} <b>{percent}%</b> · {toGo} more {toGo === 1 ? 'play' : 'plays'}</>} ko={`「${STAGE_NAMES[stage]}」까지 ${percent}% · 놀이 ${toGo}번 더`} />}</p>
+          : listenGate ? <><EnKo en={<>Listen right <b>{listenGate.need}%</b> → {STAGE_NAMES_EN[stage]}</>} ko={<>듣고 바로 맞히기 {listenGate.need}% 넘으면 「{STAGE_NAMES[stage]}」{josaIGa(STAGE_NAMES[stage])} 돼요</>} /><small className="play-tree-gate-now">{listenGate.rate !== null ? <EnKo en={`Now ${listenGate.rate}%`} ko={`지금 ${listenGate.rate}%`} /> : <EnKo en="Listen 5 times to check" ko="듣기 5번 넘게 하면 재요" />}{onGate && <span className="play-tree-gate-go"><EnKo en=" · Tap to listen" ko=" · 눌러서 듣기 놀이" /></span>}</small></>
+          : <EnKo en={<>{STAGE_NAMES_EN[stage]} <b>{percent}%</b></>} ko={`「${STAGE_NAMES[stage]}」까지 ${percent}%`} />}</p>
       </div>
       {/* 막힌 단계 바로 연습: 게이지 위에 겹친 단추(높이를 늘리지 않는다) — 기존 「다음 놀이 1번」 입구로 가서 첫 시도 정답률이 쌓이는 듣기 놀이를 한다 */}
       {listenGate && onGate && nextAt !== null && <button type="button" className="play-tree-gauge-go" data-skill="listen" onClick={onGate}
