@@ -293,6 +293,12 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 판 10(2026-12-21 저녁 보완): `kind` = `'read_aloud'`(읽어 줄 책 — 조건 넷) | `'picture_walk'`(글 없는 책 — 낭독 조건 없이 아이용·권리·쓰임 walk 판정·관문 셋). 그림 산책은 읽어 주기 화면이 아니라 그림 보며 이야기 나누기로 연다(`narrationSets` 는 빈 배열). 섬 1 읽어 줄 책 30권에는 세지 않는다. 칸을 모르는 앱은 `narrationSets` 가 비었으니 읽어 주기로 열지 않는다(앞 판 그대로 안전).
 - 같은 목록의 날짜별 사본: `scripts/play/stock/band-stock.latest.json` 의 `bookBands`(unmet 가 빈 책) — 어드민이 다시 셀 때마다 덮어쓴다.
 
+### 28. 통합 차례(2026-12-21 · 열리는 책 3차 §4)
+
+- 어드민 `feat/play-method-admin`(재고 나눔 · 대기열 차례 · 낱말 맞추기 고침 · 판 10 · 이웃 문장 검사)과 앱 세션 브랜치는 **같은 날 로컬 main 에 합친다**. 차례: ① 어드민(계약 판 10 이 먼저 들어가야 앱이 `kind` 를 읽는다) → ② 앱. push 없음.
+- 조건: main-serving 이 깨끗하고 잠금이 없을 때. 2026-12-21 밤에는 다른 세션의 미커밋 35파일(이 문서 포함)로 미뤘다.
+- 개발 전용 꾸러미 채널 `play_bundle_releases.channel='dev'`(승인 바 뒤에만 생긴다): 생기면 앱은 개발 환경에서 'dev' 를 먼저, 없으면 'default' 를 읽으면 된다 — 운영은 'default' 그대로. 생기기 전에는 아무것도 바꾸지 않는다.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |
