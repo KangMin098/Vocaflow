@@ -111,7 +111,7 @@ export function FlowNextBand() {
           // 꽃밭은 왼쪽 아래에만 — 글자 아래 여백(pb) 안에서만 자라 알약과 겹치지 않고, 오른쪽 끝은 마스크로 스며 사라진다(잘린 단면 방지).
           // 높이는 글자 아래 여백(pb 200/250)보다 낮게 고정 — 띠 폭이 넓어져도 꽃이 알약까지 오르지 않는다(object-bottom — 그림 위쪽은 빈 하늘이라 꽃이 빽빽한 아래를 남긴다).
           sizes="(min-width: 1024px) 900px, 100vw"
-          className="vf-bed pointer-events-none absolute bottom-0 left-0 z-0 h-[190px] w-full select-none object-cover object-bottom [mask-image:linear-gradient(to_right,black_72%,transparent)] md:h-[240px] md:w-[78%]"
+          className="vf-bed pointer-events-none absolute bottom-0 left-0 z-0 h-[190px] w-full select-none object-cover object-bottom [mask-image:linear-gradient(to_right,black_72%,transparent),linear-gradient(to_bottom,transparent,black_45%)] [mask-composite:intersect] md:h-[240px] md:w-[78%]"
         />
       </div>
     </section>
