@@ -130,6 +130,11 @@ describe('today book slot in the day order (PLAY_METHOD_ALIGNMENT §3.2)', () =>
     expect(todayBookSlot({ ...base, order: 'course-first', deferLastActivity: true, atLastActivity: false }, 'home')).toBe('none')
     expect(todayBookSlot({ ...base, order: 'course-first', deferLastActivity: false, atLastActivity: true }, 'home')).toBe('none')
   })
+  it('course-first: course done today or not a course day → first on home (never pushed to tomorrow)', () => {
+    expect(todayBookSlot({ ...base, order: 'course-first', courseOpen: false }, 'home')).toBe('first')
+    expect(todayBookSlot({ ...base, order: 'course-first', courseOpen: true }, 'home')).toBe('none')
+    expect(todayBookSlot({ order: 'course-first', courseOpen: false, bookReadAt: ['2026-12-13T15:30:00Z'], now }, 'home')).toBe('none')
+  })
   it('book-first (다·라): first on home, after the course when the course came first', () => {
     expect(todayBookSlot({ ...base, order: 'book-first' }, 'home')).toBe('first')
     expect(todayBookSlot({ ...base, order: 'book-first' }, 'complete')).toBe('after-course')

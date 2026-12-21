@@ -147,7 +147,8 @@ describe('Kids room receipt-backed decorating', () => {
     await act(async () => pending.resolve(received))
     expect(changed).toHaveBeenCalledWith(received)
     expect(props.onClose).toHaveBeenCalledOnce()
-    expect(props.play).toHaveBeenLastCalledWith('/kids/media/curriculum/time-goodbye.wav')
+    // 시간이 다 돼 저절로 닫힐 때는 한국어 인사를 저절로 틀지 않는다(§3.7 — 영어 한마디 녹음이 생기면 그것을 튼다).
+    expect(props.play).not.toHaveBeenCalledWith('/kids/media/curriculum/time-goodbye.wav')
   })
   it('opens a native dialog with actual balance and only actual owned, equipped furniture', async () => {
     const interaction = vi.fn()

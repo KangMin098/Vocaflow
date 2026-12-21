@@ -220,11 +220,8 @@ for (const viewport of [{ width: 1194, height: 834 }, { width: 1024, height: 768
       await mount(page, { kind: 'course', course: day.course, resumeAt: day.resumeAt })
       const steps = page.locator('.kids-course-header .kids-progress > span')
       await expect(steps.nth(day.resumeAt)).toHaveAttribute('data-active', 'true')
-      // 알려진 결함(이 걷기에서 찾음, 고치지 않음): 코스 머리의 나가기 단추가 「길게 눌러요」를 보이는 글자로 그린다
-      // (KidsJourney.tsx KidsHoldExit · play-screens.css .kids-hold-exit span). 그 한 줄만 따로 확인해 남기고 나머지 한국어는 여전히 실패로 본다.
-      const holdLabel = (await visibleKorean(page)).filter(text => text === '길게 눌러요')
-      if (holdLabel.length) info.annotations.push({ type: 'known-defect', description: 'visible Korean 「길게 눌러요」 in course header (KidsJourney.tsx KidsHoldExit)' })
-      await padCheck(page, [page.locator('.kids-course-header a.kids-button, .kids-course-header button.kids-button').first(), page.locator('.kids-activity-stage button').first()], ['길게 눌러요'])
+      // 코스 머리의 나가기 단추 글자는 「Hold」(한국어는 kids-sr) — 보이는 한국어 예외 없음.
+      await padCheck(page, [page.locator('.kids-course-header a.kids-button, .kids-course-header button.kids-button').first(), page.locator('.kids-activity-stage button').first()])
       await shot(page, info, 'day-course.png')
       expect(errors).toEqual([])
     })

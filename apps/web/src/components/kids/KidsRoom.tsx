@@ -5,6 +5,7 @@ import { Check, Ear, LoaderCircle, RefreshCw, ShoppingBag, Star, Undo2, X } from
 import type { KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
 import type { KidsB5Interaction } from './KidsGuardian'
 import { Moru } from './Moru'
+import { autoCueSrc } from '@/lib/play-content/guide-cue'
 
 export interface KidsRoomAudio { intro: string; buy: string; equipped: string; error: string; shortStars: string }
 export interface KidsRoomProps {
@@ -45,7 +46,7 @@ function RoomDialog({ state, onPurchase, onEquip, onReload, onChange, onClose, p
   useEffect(() => {
     if (!timeReached || busy || sending.current || ended.current) return
     ended.current = true
-    onClose(); play('/kids/media/curriculum/time-goodbye.wav')
+    onClose(); const cue = autoCueSrc('see-you'); if (cue) play(cue)
   }, [timeReached, busy, onClose, play])
   const selected = snapshot?.available ? snapshot.items.find(item => item.id === selectedId) : undefined
   const owned = !!selected && !!snapshot?.purchasedItemIds.includes(selected.id)

@@ -12,6 +12,7 @@ import { guardianClient, ownedChild } from './profiles'
 import { createSupabaseBookReads } from './play-motto-db'
 import { isTodayBookRead } from '@/lib/play-content/reading-amount'
 import { kidsCurriculumContext } from './curriculum-server'
+import { kstDate } from './curriculum'
 import { STAGE_INFO } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
@@ -81,6 +82,8 @@ export async function loadTodayBookFor(place: 'complete' | 'home', childId: stri
     order: stage ? STAGE_INFO[stage].order : 'course-first',
     deferLastActivity: plan?.deferLastActivity ?? false,
     atLastActivity: !!course && course.activities.length > 1 && context.state.activityIndex === course.activities.length - 1,
+    // 오늘(KST) 코스를 이미 끝냈거나 코스 날이 아니면 가·나도 홈에 책을 둔다(독립 검토 ① — 완료 화면에서 건너뛴 책이 하루 밀리지 않게).
+    courseOpen: !!course && !context.progress.some(row => !!row.completed_at && kstDate(row.completed_at) === kstDate(now)),
     // 한 권 더·다시 읽기·듣기만 기록은 오늘의 책을 읽은 것으로 세지 않는다(§3.3·§3.6).
     bookReadAt: reads.filter(isTodayBookRead).map(read => read.at), now,
   }, place)

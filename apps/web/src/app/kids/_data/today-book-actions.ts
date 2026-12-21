@@ -96,6 +96,10 @@ export async function recordListenOnly(childId: string, bookId: string): Promise
   if (!book || !reads.some(read => read.bookId === bookId && read.way !== 'listen')) throw new Error('잘못된 요청이에요.')
   const listened = bookStorySeconds(book)
   if (listened === null) return { recorded: false }
-  await port.record({ childId, bookId, mode: 'aloud', questionFirstResponses: [], at: new Date().toISOString(), way: 'listen', source: 'listen-only', wordCount: bookWordCount(book), listenedSeconds: listened })
+  // 같은 책·같은 날(KST)은 한 번만 — 되풀이 호출로 들은 시간이 부풀지 않게(독립 검토 보안).
+  const at = new Date()
+  const day = (value: string | Date) => new Date(new Date(value).getTime() + 9 * 3600000).toISOString().slice(0, 10)
+  if (reads.some(read => read.bookId === bookId && read.way === 'listen' && day(read.at) === day(at))) return { recorded: false }
+  await port.record({ childId, bookId, mode: 'aloud', questionFirstResponses: [], at: at.toISOString(), way: 'listen', source: 'listen-only', wordCount: bookWordCount(book), listenedSeconds: listened })
   return { recorded: true }
 }

@@ -35,6 +35,7 @@ export const GUIDE_CUES = {
   'tap-listen': { en: 'Tap and listen.', ko: '눌러서 들어요.' },
   color: { en: 'Color it.', ko: '색칠해요.' },
   'well-done': { en: 'Well done!', ko: '잘했어요!' },
+  'see-you': { en: 'All done for today. See you tomorrow!', ko: '오늘은 여기까지. 내일 또 만나요!' },
 } as const satisfies Record<string, { en: string; ko: string }>
 
 export type GuideCueId = keyof typeof GUIDE_CUES

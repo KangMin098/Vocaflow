@@ -235,6 +235,11 @@ export interface TodayBookSlotInput {
   deferLastActivity?: boolean
   /** 오늘 코스의 마지막 활동에 와 있는가 */
   atLastActivity?: boolean
+  /**
+   * 오늘 아직 할 코스가 남았는가(가·나). false = 오늘 코스를 이미 끝냈거나 코스 날이 아님(유닛 퀴즈·도움·승급·들머리) —
+   * 그때 홈에 책을 첫 순서로 둔다(완료 화면에서 책을 건너뛰고 홈에 온 날도 책이 밀리지 않게). 모르면(undefined) 코스 뒤.
+   */
+  courseOpen?: boolean
   bookReadAt: readonly string[]
   now: Date
 }
@@ -243,6 +248,7 @@ export interface TodayBookSlotInput {
  * 오늘의 책을 어디에 둘지. 책은 어떤 예산에서도 다음 날로 밀리지 않는다(옛 「예산 15분이면 다음 날 첫 순서」를 없앴다).
  * - 다·라(책 먼저): 오늘(KST) 아직 읽지 않았으면 홈 첫 순서('first'), 코스를 먼저 끝냈으면 완료 화면 뒤('after-course').
  * - 가·나(코스 먼저): 완료 화면 뒤. 예산이 모자라 마지막 활동을 넘기는 날에는 마지막 활동 앞에서 홈 첫 순서로.
+ *   오늘 코스를 이미 끝냈거나 코스 날이 아니면(courseOpen === false) 홈 첫 순서로 — 다음 날로 밀리지 않는다.
  * - 오늘 이미 읽었으면 'none'.
  * now 는 주입한다(로직 안에서 시계를 읽지 않는다).
  */
@@ -251,5 +257,6 @@ export function todayBookSlot(input: TodayBookSlotInput, place: 'complete' | 'ho
   if (input.bookReadAt.some(at => Number.isFinite(Date.parse(at)) && kstDay(at) === today)) return 'none'
   if (place === 'complete') return 'after-course'
   if (input.order === 'book-first') return 'first'
+  if (input.courseOpen === false) return 'first'
   return input.deferLastActivity && input.atLastActivity ? 'first' : 'none'
 }

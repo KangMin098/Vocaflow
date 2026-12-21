@@ -14,7 +14,7 @@ const quiz = (unitId: string) => ({ id: `${unitId}-quiz`, unitId, revision: '1',
 const catalog = {
   islands: [{ id: 'i1', title: '', vLevel: 0, levels: [{ id: 'l1', title: '', order: 1, vLevel: 0, unitIds: ['u1', 'u2'] }] }, { id: 'i2', title: '', vLevel: 1, levels: [{ id: 'l2', title: '', order: 2, vLevel: 1, unitIds: ['u3'] }] }],
   units: ['u1', 'u2', 'u3'].map(id => ({ id, courseIds: [] })),
-  courses: [], quizzes: ['u1', 'u2', 'u3'].map(quiz),
+  courses: [], quizzes: ['u1', 'u2', 'u3'].map(quiz), unitChecks: ['u1', 'u2', 'u3'].map(quiz),
 }
 
 type Table = { rows: Record<string, unknown>[]; error?: { code: string } | null }
@@ -55,6 +55,10 @@ describe('loadUnitCheck', () => {
     expect(snapshot.due?.unitId).toBe('u3')
     expect(snapshot.due?.quiz.questions).toHaveLength(5)
     expect(JSON.stringify(snapshot.due?.quiz)).not.toContain('"answer"')
+  })
+  it('들머리 전용 문항이 없으면 유닛 퀴즈 문항으로 대신하지 않고 뜨지 않는다(첫 시도 오염 방지)', async () => {
+    const snapshot = await loadUnitCheck(CHILD, { ...context(), catalog: { ...catalog, unitChecks: undefined } } as never)
+    expect(snapshot.due).toBeNull()
   })
   it('school_grade 0 · 배치 없음 · 연속 만점 없음이면 뜨지 않는다', async () => {
     tables.kids_child_profiles.rows = [{ school_grade: 0 }]

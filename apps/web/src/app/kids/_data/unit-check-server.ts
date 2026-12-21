@@ -4,7 +4,7 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { KidsUnitQuiz } from '@/components/kids/contracts'
-import { catalogQuiz, type PlayCatalog } from './bundles'
+import type { PlayCatalog } from './bundles'
 import { kidsCurriculumContext } from './curriculum-server'
 import type { CurriculumQuizReceipt, KidsCurriculumState } from './curriculum'
 import { publicKidsQuiz, type AuthoredKidsQuiz } from './quiz-catalog'
@@ -22,9 +22,12 @@ export async function readUnitChecks(db: SupabaseClient, guardianId: string, chi
   return Array.isArray(result.data) ? result.data as UnitCheckRow[] : []
 }
 
-/** 들머리 문항(정답 포함) — 그 유닛의 지금 발행된 퀴즈에서 고른다. 고를 수 없으면 null. */
+/**
+ * 들머리 문항(정답 포함) — 들머리 전용 발행 문항(catalog.unitChecks)에서만 고른다. 없으면 null(기능 끔).
+ * 그 유닛의 유닛 퀴즈 문항은 쓰지 않는다 — 미리 보면 유닛 퀴즈 첫 시도(첫 응답 판정·연속 만점)가 오염된다(독립 검토 ④).
+ */
 export function unitCheckQuiz(catalog: PlayCatalog, unitId: string): { authored: AuthoredKidsQuiz; quiz: KidsUnitQuiz } | null {
-  const source = catalogQuiz(catalog, unitId)
+  const source = catalog.unitChecks?.find(quiz => quiz.unitId === unitId)
   const questions = pickUnitCheckQuestions(source?.questions)
   if (!source || !questions) return null
   const authored: AuthoredKidsQuiz = { id: `${source.id}-check`, unitId, revision: source.revision, questions }

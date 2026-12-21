@@ -169,7 +169,7 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
     onKeyUp={event => { if (event.key === ' ') { event.preventDefault(); cancel() } }}
     onClick={event => { if (event.detail === 0) { cancel(); onOpen() } }}>
     <ArrowLeft size={30} />
-    <span aria-hidden="true">길게 눌러요</span>
+    <span aria-hidden="true" lang="en">Hold</span>
   </button><span id={hintId} className="kids-sr">길게 누르거나 Enter 키를 누르면 나가기 확인이 열려요.</span></>
 }
 
