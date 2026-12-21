@@ -402,9 +402,14 @@
 }
 .band [aria-labelledby='band-open'] dl {
   max-width: none;
-  background: var(--atlas-sheet);
-  border-radius: var(--r-xl);
-  padding: 24px;
+  /* Tines 수치 띠 — 회색 종이 대신 라벤더 색 면, 숫자는 크게 */
+  background: var(--tint-lavender);
+  border-radius: 20px;
+  padding: 28px 32px;
+}
+.band [aria-labelledby='band-open'] dd {
+  font-size: 40px;
+  line-height: 1.1;
 }
 .band [aria-labelledby='band-open'] li {
   border-left: 4px solid var(--p);
