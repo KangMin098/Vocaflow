@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-21T04:02:09.917Z",
+  "measured_at": "2026-12-21T04:09:06.369Z",
   "books": 597,
   "rows": [
     {
@@ -31,16 +31,16 @@
       "label": "나 · 글 깨치기 (섬 2~3)",
       "min": 40,
       "prod": 0,
-      "dev": 12,
-      "draft": 345,
+      "dev": 15,
+      "draft": 342,
       "gapProd": 40,
-      "gapDev": 28,
+      "gapDev": 25,
       "byLevel": [
         {
           "level": 2,
           "prod": 0,
-          "dev": 9,
-          "draft": 180
+          "dev": 12,
+          "draft": 177
         },
         {
           "level": 3,
@@ -52,7 +52,7 @@
       "blocked": {
         "kids_rights": 0,
         "narration": 334,
-        "usage": 294,
+        "usage": 289,
         "gate": 326
       }
     },
@@ -108,16 +108,16 @@
       "label": "라 · 열린 바다",
       "min": 150,
       "prod": 0,
-      "dev": 12,
-      "draft": 448,
+      "dev": 15,
+      "draft": 450,
       "gapProd": 150,
-      "gapDev": 138,
+      "gapDev": 135,
       "byLevel": [
         {
           "level": 1,
           "prod": 0,
-          "dev": 9,
-          "draft": 122
+          "dev": 12,
+          "draft": 124
         },
         {
           "level": 2,
@@ -140,9 +140,9 @@
       ],
       "blocked": {
         "kids_rights": 0,
-        "narration": 442,
+        "narration": 444,
         "usage": 394,
-        "gate": 431
+        "gate": 433
       }
     }
   ],
@@ -1773,11 +1773,11 @@
       "title": "Counting animals",
       "island": 2,
       "bands": [
-        "na"
+        "na",
+        "ra_sea"
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": {
@@ -2861,11 +2861,10 @@
       "title": "My Body",
       "island": 2,
       "bands": [
-        "na"
+        "na",
+        "ra_sea"
       ],
-      "unmet": [
-        "usage"
-      ],
+      "unmet": [],
       "narration": {
         "sentences": 12,
         "clearDone": 12,
@@ -4616,11 +4615,10 @@
       "title": "Flower Garden",
       "island": 2,
       "bands": [
-        "na"
+        "na",
+        "ra_sea"
       ],
-      "unmet": [
-        "usage"
-      ],
+      "unmet": [],
       "narration": {
         "sentences": 10,
         "clearDone": 10,
@@ -7267,11 +7265,10 @@
       "title": "Caterpillar Lives in Our Garden",
       "island": 2,
       "bands": [
-        "na"
+        "na",
+        "ra_sea"
       ],
-      "unmet": [
-        "usage"
-      ],
+      "unmet": [],
       "narration": {
         "sentences": 7,
         "clearDone": 7,
@@ -8211,11 +8208,11 @@
       "title": "Counting Together",
       "island": 2,
       "bands": [
-        "na"
+        "na",
+        "ra_sea"
       ],
       "unmet": [
         "narration",
-        "usage",
         "gate"
       ],
       "narration": {
@@ -9989,7 +9986,7 @@
     },
     {
       "band": "na",
-      "devClearAll": 12
+      "devClearAll": 15
     },
     {
       "band": "da",
@@ -10001,7 +9998,7 @@
     },
     {
       "band": "ra_sea",
-      "devClearAll": 12
+      "devClearAll": 15
     }
   ]
 }

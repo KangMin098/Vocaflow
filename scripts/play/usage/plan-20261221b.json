@@ -1,0 +1,222 @@
+{
+ "made_at": "2026-12-21T04:08:55.350Z",
+ "judges": [
+  "claude-opus-5-5",
+  "gpt-6.3-astra"
+ ],
+ "rows": [
+  {
+   "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+   "catalog_id": "aecb8bb7-4d73-4259-a7af-33ac9b3caf7a",
+   "title": "Caterpillar Lives in Our Garden",
+   "drafted_at": "2026-12-21T04:07:08.710Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T04:08:55.350Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T04:08:55.350Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~5쪽에서 애벌레가 해가 나거나 비가 올 때 채소와 콩, 옥수수를 먹는다. 그림을 보며 날씨와 먹이를 짚어 이야기하기 좋다."
+     }
+    ],
+    "drafted_at": "2026-12-21T04:07:08.710Z",
+    "at": "2026-12-21T04:08:55.350Z"
+   }
+  },
+  {
+   "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+   "catalog_id": "439a595f-be7d-4429-82cd-a8ba64717954",
+   "title": "Counting animals",
+   "drafted_at": "2026-12-21T04:07:08.710Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T04:08:55.350Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T04:08:55.350Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~5쪽에서 물가로 모이는 동물의 종류와 수를 그림으로 짚고, 6~7쪽에서 사자와 함께 물을 마시는 동물을 찾아볼 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-21T04:07:08.710Z",
+    "at": "2026-12-21T04:08:55.350Z"
+   }
+  },
+  {
+   "book_id": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+   "catalog_id": "f6112216-af81-451f-90a0-32d13de30981",
+   "title": "Counting Together",
+   "drafted_at": "2026-12-21T04:07:08.710Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T04:08:55.350Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T04:08:55.350Z"
+     }
+    ],
+    "entries": {
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 4~9쪽에서 망고를 챙기고 계단을 내려가 학교에서 친구들과 망고를 세고 나누어 먹는 장면을 그림으로 따라갈 수 있다."
+     },
+     {
+      "kind": "aloud",
+      "why": "J2: 1쪽 'Before leaving for school'과 5~7쪽의 등교 과정에서 문장 구조가 계속 바뀐다. 숫자 9는 반복되지만 듣고 다음 말을 예상할 수 있는 문형이 부족하다."
+     }
+    ],
+    "drafted_at": "2026-12-21T04:07:08.710Z",
+    "at": "2026-12-21T04:08:55.350Z"
+   }
+  },
+  {
+   "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+   "catalog_id": "87daa001-562d-4794-9d2e-511453c6ea3e",
+   "title": "Flower Garden",
+   "drafted_at": "2026-12-21T04:07:08.710Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T04:08:55.350Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T04:08:55.350Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 3~5쪽에서 곤충 세 마리가 찾아가는 꽃이 바뀌고 7~9쪽에서 꽃의 색이 달라진다. 그림을 보며 곤충을 찾고 꽃의 색과 모양을 비교하기 좋다."
+     }
+    ],
+    "drafted_at": "2026-12-21T04:07:08.710Z",
+    "at": "2026-12-21T04:08:55.350Z"
+   }
+  },
+  {
+   "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+   "catalog_id": "4ae7b80a-5724-4813-ab31-74217003de03",
+   "title": "My Body",
+   "drafted_at": "2026-12-21T04:07:08.710Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T04:08:55.350Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T04:08:55.350Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~10쪽에서 머리, 다리, 손, 코 등 신체 부위를 하나씩 가리킨다. 글을 읽지 않고 그림과 자기 몸에서 같은 부위를 찾으며 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-21T04:07:08.710Z",
+    "at": "2026-12-21T04:08:55.350Z"
+   }
+  }
+ ]
+}
