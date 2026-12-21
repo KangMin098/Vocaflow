@@ -16,8 +16,18 @@ import { ArrowRight } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 
 import { NAV_GROUPS } from '@/components/layout/sidebar-config'
-import { routeArt, wantsBanner } from '@/lib/design/route-art'
+import { routeArt } from '@/lib/design/route-art'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
+
+/**
+ * 띠를 두는 화면 — 학습 허브 · 서가 · 기록처럼 「여기서 다음으로 넘어가는」 화면만.
+ * 세션 · 게임 플레이 · 읽기 작업 공간 · 상세 화면은 그 안에서 할 일이 끝나지 않았으므로 두지 않는다.
+ */
+const BAND_ROUTES = [
+  /^\/(hub|curriculum|practice|arcade|scriptquiz|dictate|dashboard|diagnostic|plan|reports|wordvault|flashcard|spellforge|pairflip|wordblitz|my)$/,
+  /^\/library(\/(books|scripts|vocab|textbooks|stories))?$/,
+]
+export const wantsFlowBand = (pathname: string) => !isFullScreenRoute(pathname) && BAND_ROUTES.some((re) => re.test(pathname))
 
 type Next = { step: number; total: number; label: string; item: string; href: string; says: string }
 
@@ -36,8 +46,7 @@ export function nextFlow(pathname: string): Next | null {
 
 export function FlowNextBand() {
   const pathname = usePathname() ?? ''
-  if (isFullScreenRoute(pathname)) return null
-  if (!(wantsBanner(pathname, 'main') || wantsBanner(pathname, 'library') || pathname === '/library')) return null
+  if (!wantsFlowBand(pathname)) return null
   const next = nextFlow(pathname)
   if (!next) return null
   const art = routeArt(next.href)
