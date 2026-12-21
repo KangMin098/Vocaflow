@@ -137,24 +137,31 @@ describe('섬 2~3 들머리 확인 묶음', () => {
     expect(bad).toEqual([])
   })
 
-  it('revision 3 — 다시 검수 전이라 reviews 는 비어 있다', () => {
-    const raw = bundleJson as unknown as { revision: number; reviews: unknown[] }
+  type Review = { kind: string; model: string; revision: number; scope_unit_ids: string[]; approved_unit_ids: string[] }
+  const raw = bundleJson as unknown as { revision: number; reviews: Review[]; dev_unit_ids: string[]; units: { unit_id: string }[] }
+
+  it('revision 3 — 판마다 서로 다른 두 AI(ai_review) 검수 기록', () => {
     expect(raw.revision).toBe(3)
-    expect(raw.reviews).toEqual([])
+    for (const rev of [2, 3]) {
+      const rs = raw.reviews.filter(r => r.revision === rev)
+      expect(rs.length, `rev ${rev}`).toBeGreaterThanOrEqual(2)
+      for (const r of rs) expect(r.kind).toBe('ai_review')
+      expect(new Set(rs.map(r => r.model.split('-')[0])).size, `rev ${rev}`).toBeGreaterThanOrEqual(2)
+    }
   })
 
-  it('개발 사용 유닛 = revision 2 에서 서로 다른 두 AI(ai_review)가 모두 승인한 31 유닛 · 문항은 revision 2 와 바이트까지 같다', () => {
-    const raw = bundleJson as unknown as { dev_unit_ids: string[]; units: { unit_id: string }[] }
-    expect(raw.dev_unit_ids).toEqual(r2.dev_unit_ids)
-    expect(raw.dev_unit_ids).toHaveLength(31)
-    expect(r2.reviews.length).toBeGreaterThanOrEqual(2)
-    for (const r of r2.reviews) expect(r.kind).toBe('ai_review')
-    expect(new Set(r2.reviews.map(r => r.model.split('-')[0])).size).toBeGreaterThanOrEqual(2)
+  it('개발 사용 유닛 = 그 유닛을 검수한 판의 두 AI 가 모두 승인 · revision 2 승인 31 유닛은 바이트까지 같다', () => {
     const now = new Map(raw.units.map(u => [u.unit_id, u]))
     const then = new Map(r2.units.map(u => [u.unit_id, u]))
-    for (const id of raw.dev_unit_ids) {
-      for (const r of r2.reviews) expect(r.approved_unit_ids, id).toContain(id)
+    for (const id of r2.dev_unit_ids) {
+      expect(raw.dev_unit_ids, id).toContain(id)
       expect(JSON.stringify(now.get(id)), id).toBe(JSON.stringify(then.get(id)))
+    }
+    for (const id of raw.dev_unit_ids) {
+      expect(now.has(id), id).toBe(true)
+      // 그 유닛을 마지막으로 다룬 판(3판 범위면 3, 아니면 2)의 검수 기록 모두가 승인해야 한다
+      const rev = raw.reviews.some(r => r.revision === 3 && r.scope_unit_ids.includes(id)) ? 3 : 2
+      for (const r of raw.reviews.filter(x => x.revision === rev)) expect(r.approved_unit_ids, `${id} rev ${rev} ${r.model}`).toContain(id)
     }
   })
 

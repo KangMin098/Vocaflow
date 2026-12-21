@@ -1,9 +1,23 @@
 [
  {
+  "word": "art",
+  "clip_id": "word/art",
+  "units": [
+   "i3-l15-u1"
+  ]
+ },
+ {
   "word": "bad",
   "clip_id": "word/bad",
   "units": [
    "i2-l08-u5"
+  ]
+ },
+ {
+  "word": "bark",
+  "clip_id": "word/bark",
+  "units": [
+   "i3-l15-u1"
   ]
  },
  {
@@ -56,6 +70,20 @@
   ]
  },
  {
+  "word": "bite",
+  "clip_id": "word/bite",
+  "units": [
+   "i3-l13-u5"
+  ]
+ },
+ {
+  "word": "block",
+  "clip_id": "word/block",
+  "units": [
+   "i2-l08-u2"
+  ]
+ },
+ {
   "word": "blow",
   "clip_id": "word/blow",
   "units": [
@@ -77,10 +105,31 @@
   ]
  },
  {
+  "word": "born",
+  "clip_id": "word/born",
+  "units": [
+   "i3-l15-u2"
+  ]
+ },
+ {
+  "word": "break",
+  "clip_id": "word/break",
+  "units": [
+   "i3-l12-u3"
+  ]
+ },
+ {
   "word": "bring",
   "clip_id": "word/bring",
   "units": [
    "i2-l08-u5"
+  ]
+ },
+ {
+  "word": "broke",
+  "clip_id": "word/broke",
+  "units": [
+   "i3-l13-u3"
   ]
  },
  {
@@ -136,6 +185,13 @@
   ]
  },
  {
+  "word": "chase",
+  "clip_id": "word/chase",
+  "units": [
+   "i3-l13-u1"
+  ]
+ },
+ {
   "word": "check",
   "clip_id": "word/check",
   "units": [
@@ -178,6 +234,13 @@
   ]
  },
  {
+  "word": "clay",
+  "clip_id": "word/clay",
+  "units": [
+   "i3-l14-u1"
+  ]
+ },
+ {
   "word": "clock",
   "clip_id": "word/clock",
   "units": [
@@ -189,6 +252,20 @@
   "clip_id": "word/coin",
   "units": [
    "i3-l15-u4"
+  ]
+ },
+ {
+  "word": "cone",
+  "clip_id": "word/cone",
+  "units": [
+   "i3-l13-u3"
+  ]
+ },
+ {
+  "word": "corn",
+  "clip_id": "word/corn",
+  "units": [
+   "i3-l15-u2"
   ]
  },
  {
@@ -216,7 +293,8 @@
   "word": "did",
   "clip_id": "word/did",
   "units": [
-   "i2-l06-u5"
+   "i2-l06-u5",
+   "i2-l10-u6"
   ]
  },
  {
@@ -238,6 +316,13 @@
   "clip_id": "word/dream",
   "units": [
    "i2-l07-u6"
+  ]
+ },
+ {
+  "word": "drove",
+  "clip_id": "word/drove",
+  "units": [
+   "i3-l13-u6"
   ]
  },
  {
@@ -269,6 +354,13 @@
   ]
  },
  {
+  "word": "feast",
+  "clip_id": "word/feast",
+  "units": [
+   "i3-l12-u5"
+  ]
+ },
+ {
   "word": "fell",
   "clip_id": "word/fell",
   "units": [
@@ -280,6 +372,20 @@
   "clip_id": "word/fit",
   "units": [
    "i2-l10-u2"
+  ]
+ },
+ {
+  "word": "fix",
+  "clip_id": "word/fix",
+  "units": [
+   "i2-l06-u6"
+  ]
+ },
+ {
+  "word": "flat",
+  "clip_id": "word/flat",
+  "units": [
+   "i2-l06-u6"
   ]
  },
  {
@@ -297,10 +403,31 @@
   ]
  },
  {
+  "word": "flow",
+  "clip_id": "word/flow",
+  "units": [
+   "i3-l12-u6"
+  ]
+ },
+ {
   "word": "fold",
   "clip_id": "word/fold",
   "units": [
    "i3-l14-u3"
+  ]
+ },
+ {
+  "word": "force",
+  "clip_id": "word/force",
+  "units": [
+   "i3-l15-u2"
+  ]
+ },
+ {
+  "word": "fox",
+  "clip_id": "word/fox",
+  "units": [
+   "i2-l08-u2"
   ]
  },
  {
@@ -357,6 +484,7 @@
   "clip_id": "word/get",
   "units": [
    "i2-l07-u2",
+   "i2-l10-u5",
    "i2-l10-u6"
   ]
  },
@@ -372,6 +500,13 @@
   "clip_id": "word/goat",
   "units": [
    "i3-l14-u3"
+  ]
+ },
+ {
+  "word": "great",
+  "clip_id": "word/great",
+  "units": [
+   "i3-l12-u3"
   ]
  },
  {
@@ -400,6 +535,14 @@
   "clip_id": "word/guess",
   "units": [
    "i2-l08-u1"
+  ]
+ },
+ {
+  "word": "had",
+  "clip_id": "word/had",
+  "units": [
+   "i2-l06-u2",
+   "i2-l10-u6"
   ]
  },
  {
@@ -452,11 +595,25 @@
   ]
  },
  {
+  "word": "hole",
+  "clip_id": "word/hole",
+  "units": [
+   "i3-l13-u3"
+  ]
+ },
+ {
   "word": "hop",
   "clip_id": "word/hop",
   "units": [
    "i2-l07-u3",
    "i2-l10-u3"
+  ]
+ },
+ {
+  "word": "horn",
+  "clip_id": "word/horn",
+  "units": [
+   "i3-l15-u2"
   ]
  },
  {
@@ -471,6 +628,37 @@
   "clip_id": "word/hurt",
   "units": [
    "i3-l15-u3"
+  ]
+ },
+ {
+  "word": "jar",
+  "clip_id": "word/jar",
+  "units": [
+   "i2-l09-u1",
+   "i2-l09-u6",
+   "i3-l15-u1"
+  ]
+ },
+ {
+  "word": "jaw",
+  "clip_id": "word/jaw",
+  "units": [
+   "i2-l09-u1"
+  ]
+ },
+ {
+  "word": "joy",
+  "clip_id": "word/joy",
+  "units": [
+   "i2-l09-u1",
+   "i2-l09-u6"
+  ]
+ },
+ {
+  "word": "just",
+  "clip_id": "word/just",
+  "units": [
+   "i2-l09-u1"
   ]
  },
  {
@@ -523,6 +711,13 @@
   ]
  },
  {
+  "word": "last",
+  "clip_id": "word/last",
+  "units": [
+   "i2-l06-u2"
+  ]
+ },
+ {
   "word": "later",
   "clip_id": "word/later",
   "units": [
@@ -534,6 +729,13 @@
   "clip_id": "word/law",
   "units": [
    "i3-l15-u4"
+  ]
+ },
+ {
+  "word": "lay",
+  "clip_id": "word/lay",
+  "units": [
+   "i3-l14-u1"
   ]
  },
  {
@@ -577,7 +779,6 @@
   "word": "lock",
   "clip_id": "word/lock",
   "units": [
-   "i2-l08-u2",
    "i2-l10-u3",
    "i2-l10-u6"
   ]
@@ -593,7 +794,15 @@
   "word": "luck",
   "clip_id": "word/luck",
   "units": [
-   "i2-l08-u3"
+   "i2-l08-u3",
+   "i2-l10-u4"
+  ]
+ },
+ {
+  "word": "man",
+  "clip_id": "word/man",
+  "units": [
+   "i2-l06-u2"
   ]
  },
  {
@@ -609,8 +818,7 @@
   "word": "mark",
   "clip_id": "word/mark",
   "units": [
-   "i2-l07-u6",
-   "i3-l15-u1"
+   "i2-l07-u6"
   ]
  },
  {
@@ -621,6 +829,27 @@
   ]
  },
  {
+  "word": "men",
+  "clip_id": "word/men",
+  "units": [
+   "i2-l10-u5"
+  ]
+ },
+ {
+  "word": "mess",
+  "clip_id": "word/mess",
+  "units": [
+   "i2-l10-u5"
+  ]
+ },
+ {
+  "word": "mind",
+  "clip_id": "word/mind",
+  "units": [
+   "i3-l12-u5"
+  ]
+ },
+ {
   "word": "miss",
   "clip_id": "word/miss",
   "units": [
@@ -628,17 +857,26 @@
   ]
  },
  {
+  "word": "mix",
+  "clip_id": "word/mix",
+  "units": [
+   "i2-l09-u3"
+  ]
+ },
+ {
   "word": "mood",
   "clip_id": "word/mood",
   "units": [
-   "i3-l14-u4"
+   "i3-l14-u4",
+   "i3-l14-u6"
   ]
  },
  {
   "word": "much",
   "clip_id": "word/much",
   "units": [
-   "i2-l08-u6"
+   "i2-l08-u6",
+   "i2-l10-u4"
   ]
  },
  {
@@ -654,6 +892,13 @@
   "clip_id": "word/nest",
   "units": [
    "i2-l06-u5"
+  ]
+ },
+ {
+  "word": "nod",
+  "clip_id": "word/nod",
+  "units": [
+   "i2-l08-u2"
   ]
  },
  {
@@ -707,6 +952,20 @@
   ]
  },
  {
+  "word": "pain",
+  "clip_id": "word/pain",
+  "units": [
+   "i3-l14-u1"
+  ]
+ },
+ {
+  "word": "paint",
+  "clip_id": "word/paint",
+  "units": [
+   "i3-l12-u5"
+  ]
+ },
+ {
   "word": "pan",
   "clip_id": "word/pan",
   "units": [
@@ -735,10 +994,47 @@
   ]
  },
  {
+  "word": "pen",
+  "clip_id": "word/pen",
+  "units": [
+   "i2-l06-u6"
+  ]
+ },
+ {
+  "word": "pet",
+  "clip_id": "word/pet",
+  "units": [
+   "i2-l10-u5"
+  ]
+ },
+ {
   "word": "pick",
   "clip_id": "word/pick",
   "units": [
    "i2-l06-u4"
+  ]
+ },
+ {
+  "word": "plan",
+  "clip_id": "word/plan",
+  "units": [
+   "i2-l06-u2"
+  ]
+ },
+ {
+  "word": "plane",
+  "clip_id": "word/plane",
+  "units": [
+   "i3-l13-u1",
+   "i3-l13-u5",
+   "i3-l13-u6"
+  ]
+ },
+ {
+  "word": "plant",
+  "clip_id": "word/plant",
+  "units": [
+   "i3-l12-u5"
   ]
  },
  {
@@ -754,6 +1050,21 @@
   "clip_id": "word/pound",
   "units": [
    "i3-l14-u5",
+   "i3-l14-u6"
+  ]
+ },
+ {
+  "word": "race",
+  "clip_id": "word/race",
+  "units": [
+   "i3-l13-u1"
+  ]
+ },
+ {
+  "word": "raise",
+  "clip_id": "word/raise",
+  "units": [
+   "i3-l14-u1",
    "i3-l14-u6"
   ]
  },
@@ -779,10 +1090,49 @@
   ]
  },
  {
+  "word": "ripe",
+  "clip_id": "word/ripe",
+  "units": [
+   "i3-l13-u2"
+  ]
+ },
+ {
+  "word": "rise",
+  "clip_id": "word/rise",
+  "units": [
+   "i3-l13-u2",
+   "i3-l13-u6"
+  ]
+ },
+ {
   "word": "rock",
   "clip_id": "word/rock",
   "units": [
    "i2-l07-u4"
+  ]
+ },
+ {
+  "word": "rope",
+  "clip_id": "word/rope",
+  "units": [
+   "i3-l13-u3",
+   "i3-l13-u5"
+  ]
+ },
+ {
+  "word": "rule",
+  "clip_id": "word/rule",
+  "units": [
+   "i3-l13-u4",
+   "i3-l13-u5",
+   "i3-l13-u6"
+  ]
+ },
+ {
+  "word": "sale",
+  "clip_id": "word/sale",
+  "units": [
+   "i3-l13-u1"
   ]
  },
  {
@@ -828,6 +1178,13 @@
   ]
  },
  {
+  "word": "shade",
+  "clip_id": "word/shade",
+  "units": [
+   "i3-l13-u1"
+  ]
+ },
+ {
   "word": "shake",
   "clip_id": "word/shake",
   "units": [
@@ -849,10 +1206,24 @@
   ]
  },
  {
+  "word": "sharp",
+  "clip_id": "word/sharp",
+  "units": [
+   "i3-l15-u1"
+  ]
+ },
+ {
   "word": "sheet",
   "clip_id": "word/sheet",
   "units": [
    "i3-l11-u1"
+  ]
+ },
+ {
+  "word": "shine",
+  "clip_id": "word/shine",
+  "units": [
+   "i3-l13-u2"
   ]
  },
  {
@@ -899,6 +1270,13 @@
   ]
  },
  {
+  "word": "site",
+  "clip_id": "word/site",
+  "units": [
+   "i3-l13-u2"
+  ]
+ },
+ {
   "word": "slip",
   "clip_id": "word/slip",
   "units": [
@@ -906,10 +1284,60 @@
   ]
  },
  {
+  "word": "snore",
+  "clip_id": "word/snore",
+  "units": [
+   "i3-l15-u2"
+  ]
+ },
+ {
+  "word": "sock",
+  "clip_id": "word/sock",
+  "units": [
+   "i2-l08-u2"
+  ]
+ },
+ {
   "word": "soon",
   "clip_id": "word/soon",
   "units": [
    "i3-l14-u4"
+  ]
+ },
+ {
+  "word": "spice",
+  "clip_id": "word/spice",
+  "units": [
+   "i3-l13-u6"
+  ]
+ },
+ {
+  "word": "spine",
+  "clip_id": "word/spine",
+  "units": [
+   "i3-l13-u2"
+  ]
+ },
+ {
+  "word": "spoke",
+  "clip_id": "word/spoke",
+  "units": [
+   "i3-l13-u3"
+  ]
+ },
+ {
+  "word": "spot",
+  "clip_id": "word/spot",
+  "units": [
+   "i3-l12-u6"
+  ]
+ },
+ {
+  "word": "stick",
+  "clip_id": "word/stick",
+  "units": [
+   "i2-l06-u6",
+   "i3-l12-u4"
   ]
  },
  {
@@ -923,7 +1351,15 @@
   "word": "stop",
   "clip_id": "word/stop",
   "units": [
-   "i2-l06-u1"
+   "i2-l06-u1",
+   "i2-l08-u2"
+  ]
+ },
+ {
+  "word": "straight",
+  "clip_id": "word/straight",
+  "units": [
+   "i3-l14-u1"
   ]
  },
  {
@@ -984,10 +1420,46 @@
   ]
  },
  {
+  "word": "thick",
+  "clip_id": "word/thick",
+  "units": [
+   "i3-l11-u3"
+  ]
+ },
+ {
+  "word": "thin",
+  "clip_id": "word/thin",
+  "units": [
+   "i3-l11-u3",
+   "i3-l11-u6"
+  ]
+ },
+ {
   "word": "think",
   "clip_id": "word/think",
   "units": [
    "i2-l06-u5"
+  ]
+ },
+ {
+  "word": "third",
+  "clip_id": "word/third",
+  "units": [
+   "i3-l11-u3"
+  ]
+ },
+ {
+  "word": "throw",
+  "clip_id": "word/throw",
+  "units": [
+   "i3-l11-u3"
+  ]
+ },
+ {
+  "word": "thump",
+  "clip_id": "word/thump",
+  "units": [
+   "i3-l11-u3"
   ]
  },
  {
@@ -1012,10 +1484,34 @@
   ]
  },
  {
+  "word": "track",
+  "clip_id": "word/track",
+  "units": [
+   "i2-l06-u2"
+  ]
+ },
+ {
+  "word": "trail",
+  "clip_id": "word/trail",
+  "units": [
+   "i3-l12-u3"
+  ]
+ },
+ {
+  "word": "trap",
+  "clip_id": "word/trap",
+  "units": [
+   "i2-l06-u6",
+   "i3-l12-u3",
+   "i3-l12-u6"
+  ]
+ },
+ {
   "word": "trick",
   "clip_id": "word/trick",
   "units": [
-   "i3-l11-u4"
+   "i3-l11-u4",
+   "i3-l12-u3"
   ]
  },
  {
@@ -1026,10 +1522,41 @@
   ]
  },
  {
+  "word": "way",
+  "clip_id": "word/way",
+  "units": [
+   "i2-l09-u6"
+  ]
+ },
+ {
   "word": "well",
   "clip_id": "word/well",
   "units": [
-   "i2-l07-u2"
+   "i2-l07-u2",
+   "i2-l10-u5"
+  ]
+ },
+ {
+  "word": "went",
+  "clip_id": "word/went",
+  "units": [
+   "i2-l09-u2",
+   "i3-l12-u5",
+   "i3-l12-u6"
+  ]
+ },
+ {
+  "word": "wet",
+  "clip_id": "word/wet",
+  "units": [
+   "i2-l09-u2"
+  ]
+ },
+ {
+  "word": "whale",
+  "clip_id": "word/whale",
+  "units": [
+   "i3-l13-u5"
   ]
  },
  {
@@ -1040,10 +1567,67 @@
   ]
  },
  {
+  "word": "win",
+  "clip_id": "word/win",
+  "units": [
+   "i2-l09-u2"
+  ]
+ },
+ {
+  "word": "wing",
+  "clip_id": "word/wing",
+  "units": [
+   "i2-l09-u2"
+  ]
+ },
+ {
+  "word": "wish",
+  "clip_id": "word/wish",
+  "units": [
+   "i2-l09-u6"
+  ]
+ },
+ {
   "word": "worry",
   "clip_id": "word/worry",
   "units": [
    "i3-l15-u5"
+  ]
+ },
+ {
+  "word": "year",
+  "clip_id": "word/year",
+  "units": [
+   "i2-l09-u3"
+  ]
+ },
+ {
+  "word": "yell",
+  "clip_id": "word/yell",
+  "units": [
+   "i2-l09-u3"
+  ]
+ },
+ {
+  "word": "yet",
+  "clip_id": "word/yet",
+  "units": [
+   "i2-l09-u3",
+   "i2-l09-u6"
+  ]
+ },
+ {
+  "word": "yummy",
+  "clip_id": "word/yummy",
+  "units": [
+   "i2-l09-u3"
+  ]
+ },
+ {
+  "word": "zoom",
+  "clip_id": "word/zoom",
+  "units": [
+   "i2-l09-u1"
   ]
  }
 ]
