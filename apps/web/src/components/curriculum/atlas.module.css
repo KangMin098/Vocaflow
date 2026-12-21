@@ -561,3 +561,12 @@
     background: var(--tint-peach);
   }
 }
+/* 사다리 지도 = Tines 옅은 색 면(흰 테두리 상자 → 28px 노랑 면 · PC). 고른 칸(라벤더)과 옆 설명 판이 면 위에서 또렷하다. */
+@media (min-width: 1024px) {
+  .mapBlock {
+    padding: 36px 40px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--tint-yellow);
+  }
+}
