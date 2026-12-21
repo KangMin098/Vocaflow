@@ -7,7 +7,7 @@
   .arc-reference .arc-inner > * { grid-column: 2; min-width: 0; }
   .arc-reference .arc-head { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 24px; min-height: 240px; margin: 0; }
   .arc-reference .arc-head .reference-scene { width: 100%; max-width: 440px; height: 240px; object-fit: contain; }
-  .arc-reference .arc-eyebrow { color: var(--t2); font-family: var(--font-display); letter-spacing: .03em; font-size: 12px; }
+  .arc-reference .arc-eyebrow { color: var(--p); font-family: var(--font-mono); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
   .arc-reference .arc-title { color: var(--t1); font-family: var(--font-serif); font-size: 52px; font-weight: 500; text-shadow: none; }
   .arc-reference .arc-sub { color: var(--t2); font-size: 17px; }
   .arc-reference .arc-inner > .arc-index { grid-column: 1; grid-row: 1 / span 12; position: sticky; top: 88px; align-self: start; display: flex; flex-direction: column; gap: 4px; margin: 0; }
@@ -26,11 +26,16 @@
   .arc-reference .arc-scope-mark, .arc-reference .arc-scope-clear, .arc-reference .arc-scope-clear:hover { color: var(--tint-green-ink); background: transparent; border-color: var(--bd); }
   .arc-reference .crs { position: relative; margin: 0; border: 0; border-radius: 0; padding: 8px 104px 20px 0; background: transparent; box-shadow: none; }
   .arc-reference .arc-course-icon { position: absolute; right: 12px; top: 12px; color: var(--tint-teal-ink); }
-  .arc-reference .crs-eyebrow { color: var(--t2); letter-spacing: .03em; }
+  .arc-reference .crs-eyebrow { color: var(--p); font-family: var(--font-mono); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
   .arc-reference .crs-title { color: var(--t1); font-size: 27px; font-weight: 500; }
   .arc-reference .crs-empty, .arc-reference .crs-why, .arc-reference .crs-res, .arc-reference .crs-role, .arc-reference .crs-tag, .arc-reference .crs-extra-label { color: var(--t2); }
   .arc-reference .crs-empty strong, .arc-reference .crs-name { color: var(--t1); }
-  .arc-reference .crs-link { color: var(--t1); background: transparent; border-color: var(--bd); border-radius: 10px; box-shadow: none; }
+  .arc-reference .crs-link { color: var(--t1); background: var(--tint-lavender); border: 0; border-radius: 20px; padding: 20px 24px; box-shadow: none; }
+  /* 세 걸음은 Tines 색 면 셋으로 — 떠올리기 · 만들기 · 추론이 한눈에 다른 면이 된다. */
+  .arc-reference .crs-step:nth-child(3n+2) .crs-link { background: var(--tint-green); }
+  .arc-reference .crs-step:nth-child(3n) .crs-link { background: var(--tint-peach); }
+  .arc-reference .crs-link:hover { box-shadow: 0 14px 28px -22px color-mix(in srgb, var(--t1) 40%, transparent); }
+  .arc-reference .crs-link--locked { background: var(--bg3, var(--bg)); }
   .arc-reference .crs-ord, .arc-reference .crs-mark, .arc-reference .crs-arrow, .arc-reference .crs-chip { color: var(--tint-teal-ink); }
   .arc-reference .crs-chip { background: transparent; border-color: var(--bd); }
   .arc-reference .arc-daily { margin: 0; }
