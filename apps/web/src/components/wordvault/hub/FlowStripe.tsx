@@ -23,6 +23,9 @@ interface FlowStripeProps {
   lastActivity: { date: string; modules: string[] } | null
 }
 
+/** Tines 색 면 셋 — 평균 · 활동 · 총합이 회색 한 색이면 칸이 갈리지 않는다. */
+const TINT_PILL = 'rounded-[20px] p-5'
+
 export function FlowStripe({ days, lastActivity }: FlowStripeProps) {
   if (days.length === 0) {
     return (
@@ -42,9 +45,9 @@ export function FlowStripe({ days, lastActivity }: FlowStripeProps) {
     <Frame title="지난 28일">
       {/* Stats — iOS Health 캡슐 row */}
       <div className="mb-5 grid grid-cols-3 gap-3">
-        <StatPill label="평균" value={NF.format(avg)} unit="개/일" />
-        <StatPill label="활동" value={NF.format(activeDays)} unit="일" />
-        <StatPill label="총합" value={NF.format(total)} unit="개" />
+        <StatPill label="평균" value={NF.format(avg)} unit="개/일" className={`${TINT_PILL} bg-[var(--tint-lavender)]`} />
+        <StatPill label="활동" value={NF.format(activeDays)} unit="일" className={`${TINT_PILL} bg-[var(--tint-green)]`} />
+        <StatPill label="총합" value={NF.format(total)} unit="개" className={`${TINT_PILL} bg-[var(--tint-peach)]`} />
       </div>
 
       {/* Sparkline — 캡슐 막대 28일 */}
