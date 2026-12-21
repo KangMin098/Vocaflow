@@ -27,6 +27,13 @@ const BAND_ROUTES = [
   /^\/(hub|curriculum|practice|arcade|scriptquiz|dictate|dashboard|diagnostic|plan|reports|wordvault|flashcard|spellforge|pairflip|wordblitz|my)$/,
   /^\/library(\/(books|scripts|vocab|textbooks|stories))?$/,
 ]
+/**
+ * 본문이 1440 전체 폭(좌우 40px)으로 깔리는 화면 — 띠도 같은 시작선에 선다.
+ * 실측 2026-12-21(1440 폭 h1 왼쪽 끝): 서가 · 도서 · WordVault · 연습 · 기록 = 40px, 오늘 · 계획 · 리포트 = 80px.
+ */
+const WIDE_ROUTES = /^\/(library(\/books)?|wordvault|practice|dashboard)$/
+export const bandIsWide = (pathname: string) => WIDE_ROUTES.test(pathname)
+
 export const wantsFlowBand = (pathname: string) => !isFullScreenRoute(pathname) && BAND_ROUTES.some((re) => re.test(pathname))
 
 type Next = { step: number; total: number; label: string; item: string; href: string; says: string }
@@ -54,7 +61,7 @@ export function FlowNextBand() {
     <section
       aria-labelledby="flow-next-title"
       data-flow-next={next.href}
-      className="mx-auto mt-16 w-full max-w-[1360px] px-4 pb-10 lg:px-10"
+      className={`mx-auto mt-16 w-full px-4 pb-10 ${bandIsWide(pathname) ? 'max-w-[1440px] md:px-10' : 'max-w-[1360px] lg:px-10'}`}
     >
       <div className="relative isolate overflow-hidden rounded-[28px] bg-[var(--p)] text-[var(--on-p)]">
         <div className="relative z-10 grid gap-8 px-6 pb-[200px] pt-10 md:grid-cols-[1fr_auto] md:px-12 md:pb-[250px] md:pt-14">
