@@ -62,6 +62,8 @@ export function ModuleHero({
   bottomSlot,
 }: ModuleHeroProps) {
   const subText = note ?? tagline ?? null
+  // 색 면 위 보조 글은 면 글자색(--ti)을 낮춰 쓴다 — 회색(--t2)은 보라 면 위에서 대비가 무너졌다(2026-12-21 받아쓰기 실측).
+  const subTone = quiet ? 'text-[var(--t2)]' : 'opacity-85'
 
   return (
     // 이름 붙은 구역이다 — `<header>` 였을 때는 스크린리더에서 이름 없는 덩어리였고,
@@ -106,7 +108,7 @@ export function ModuleHero({
           {subText && (
             <>
               <span className="hidden opacity-30 sm:inline" aria-hidden>·</span>
-              <p className="hidden truncate font-body text-[length:var(--fs-13)] text-[var(--t2)] sm:block">
+              <p className={`hidden truncate font-body text-[length:var(--fs-13)] sm:block ${subTone}`}>
                 {subText}
               </p>
             </>
@@ -118,7 +120,7 @@ export function ModuleHero({
 
       {/* 좁은 화면 — subText 줄바꿈 */}
       {subText && (
-        <p className="mt-1 truncate font-body text-[length:var(--fs-13)] text-[var(--t2)] sm:hidden">
+        <p className={`mt-1 truncate font-body text-[length:var(--fs-13)] sm:hidden ${subTone}`}>
           {subText}
         </p>
       )}
