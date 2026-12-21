@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-factory/__tests__/band-stock.test.ts
 import { describe, expect, it } from 'vitest'
-import { bandStock, bandsOf, narrationSets, narrationStateOf, unmet, type StockBook } from '../band-stock'
+import { bandStock, bandsOf, isWordless, walkUnmet, narrationSets, narrationStateOf, unmet, type StockBook } from '../band-stock'
 
 const clip = { url: 'https://x/a.wav', sha256: 'a'.repeat(64), seconds: 1.2 }
 const usageOk = { read: { status: 'confirmed', bands: ['1-2'] } } as unknown as StockBook['usage']
@@ -81,6 +81,19 @@ describe('bandStock', () => {
     expect(u.focus).toBe('ga')
     expect(u.candidates.map((c) => c.bookId)).toEqual(['y', 'x'])
     expect(u.candidates[0].narrationLeft).toBe(2)
+  })
+  it('글 없는 책은 그림 산책으로 따로 — 읽어 줄 책 줄·막힘·후보에 넣지 않고 낭독 없이도 열린다', () => {
+    const w = bandStock([
+      book({ bookId: 'w1', title: 'Walk', island: 1, wordCount: 0, narration: null }),
+      book({ bookId: 'w2', title: 'WalkDraft', island: 1, wordCount: 0, narration: null, status: 'draft' }),
+    ])
+    const ga = w.rows.find((r) => r.def.key === 'ga')!
+    expect([ga.prod, ga.dev, ga.draft]).toEqual([0, 0, 0])
+    expect(ga.walk).toEqual({ prod: 1, dev: 1, total: 2 })
+    expect(ga.blocked.narration).toBe(0)
+    expect(w.candidates).toEqual([])
+    expect(isWordless(book({ wordCount: 0 }))).toBe(true)
+    expect(walkUnmet(book({ wordCount: 0, narration: null }), 'prod')).toEqual([])
   })
 })
 

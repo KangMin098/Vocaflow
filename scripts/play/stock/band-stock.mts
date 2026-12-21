@@ -16,7 +16,7 @@ const s = bandStock(books)
 const out = {
   measured_at: new Date().toISOString(),
   books: s.books,
-  rows: s.rows.map((r) => ({ band: r.def.key, label: r.def.label, min: r.def.min, prod: r.prod, dev: r.dev, draft: r.draft, gapProd: r.gapProd, gapDev: r.gapDev, byLevel: r.byLevel, blocked: r.blocked })),
+  rows: s.rows.map((r) => ({ band: r.def.key, label: r.def.label, min: r.def.min, prod: r.prod, dev: r.dev, draft: r.draft, walk: r.walk, gapProd: r.gapProd, gapDev: r.gapDev, byLevel: r.byLevel, blocked: r.blocked })),
   worst: s.worst,
   focus: s.focus,
   candidates: s.candidates,
