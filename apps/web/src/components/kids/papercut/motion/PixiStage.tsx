@@ -1,0 +1,178 @@
+// apps/web/src/components/kids/papercut/motion/PixiStage.tsx
+// 장면 층(정본 §2.1·§8.2) — PixiJS(pixi.js 8.23.0, WebGL만) 캔버스 하나. 누름과 글은 DOM(부모가 그린다).
+// 확인한 문서(2026-12-21): https://pixijs.com/8.x/guides/components/application · https://pixijs.download/v8.24.0/docs/app.Application.html.md
+//   · filters https://pixijs.download/v8.24.0/docs/filters.html.md · GC https://pixijs.download/v8.24.0/docs/core-concepts-6.html.md
+// - preference: ['webgl'] 는 허용 목록 → WebGL 이 없으면 init 이 던진다 → onFallback(임시 SVG 화면 그대로).
+// - 화면이 가려지면(visibilitychange·화면 밖) 그리기를 멈춘다. 10초 누름 없으면 30fps, 2분이면 멈춤(§2.4 배터리).
+// - 프레임이 떨어지면 입자 → 그물 → 시차 순으로 끈다(FrameGovernor).
+// - 떠날 때 장면이 쓴 텍스처를 내리고(Assets.unload) 앱을 부순다.
+'use client'
+import { useEffect, useRef, type CSSProperties } from 'react'
+import type { Application, Container } from 'pixi.js'
+import { FrameGovernor, type Feature } from './core'
+
+type Pixi = typeof import('pixi.js')
+
+export type SceneContext = {
+  PIXI: Pixi
+  app: Application
+  root: Container
+  /** 캔버스 크기(CSS px) */
+  size: () => { w: number; h: number }
+  reduced: boolean
+}
+
+export type SceneHandle = {
+  /** 장면이 받은 텍스처 주소(떠날 때 내린다) */
+  urls: string[]
+  /** 한 프레임: dt 초, now 초(밖에서 넘긴 시계) */
+  tick: (dt: number, now: number) => void
+  resize?: (w: number, h: number) => void
+  shed?: (feature: Feature) => void
+  destroy?: () => void
+  /** 늘 움직이는 것의 이름(측정) */
+  ambient?: string[]
+  /** 지금 배경 움직임 크기(1 평소 · 0.5 듣는 중 · 0 줄이기)와 입자 수(측정) */
+  probe?: () => { ambientScale: number; particles: number }
+}
+
+/** 측정용 — 검사 도구가 읽는다(값만, 비밀 없음) */
+export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[] }
+declare global { interface Window { __pcMotion?: Record<string, MotionStats> } }
+
+const IDLE_30FPS_MS = 10_000
+const IDLE_STOP_MS = 120_000
+
+export function PixiStage({ name, build, reduced, onReady, onFallback, className, style }: {
+  name: string
+  build: (ctx: SceneContext) => Promise<SceneHandle>
+  reduced: boolean
+  onReady?: () => void
+  onFallback?: (reason: string) => void
+  className?: string
+  style?: CSSProperties
+}) {
+  const host = useRef<HTMLDivElement>(null)
+  const buildRef = useRef(build)
+  buildRef.current = build
+  const cb = useRef({ onReady, onFallback })
+  cb.current = { onReady, onFallback }
+
+  useEffect(() => {
+    const el = host.current
+    if (!el) return
+    let cancelled = false
+    let app: Application | null = null
+    let handle: SceneHandle | null = null
+    let PIXI: Pixi | null = null
+    const cleanups: (() => void)[] = []
+    const t0 = performance.now()
+    const stats: MotionStats = { renderer: 'none', frames: 0, dts: [], shed: [], running: false, fpsCap: 60, textures: 0, initMs: 0, ambient: [], ambientScale: 1, particles: 0, pressAt: [] }
+    window.__pcMotion = { ...(window.__pcMotion ?? {}), [name]: stats }
+
+    ;(async () => {
+      try {
+        PIXI = await import('pixi.js')
+        if (cancelled) return
+        if (!PIXI.isWebGLSupported()) throw new Error('webgl-unsupported')
+        app = new PIXI.Application()
+        await app.init({
+          preference: ['webgl'] as unknown as 'webgl',
+          backgroundAlpha: 0,
+          antialias: false, // 종이 그림은 가장자리 계단이 거의 안 보이고, 끄면 물 셰이더 단계가 가벼워진다
+          autoDensity: true,
+          resolution: Math.min(window.devicePixelRatio || 1, 2),
+          resizeTo: el,
+          autoStart: false,
+        })
+        if (cancelled) { app.destroy(true, { children: true }); app = null; return }
+        app.canvas.setAttribute('aria-hidden', 'true')
+        app.canvas.dataset.pixiScene = name
+        app.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none'
+        el.appendChild(app.canvas)
+        stats.renderer = app.renderer.name
+        const size = () => ({ w: el.clientWidth, h: el.clientHeight })
+        handle = await buildRef.current({ PIXI, app, root: app.stage, size, reduced })
+        if (cancelled) return
+        stats.textures = handle.urls.length
+        stats.ambient = handle.ambient ?? []
+        stats.initMs = Math.round(performance.now() - t0)
+
+        const governor = new FrameGovernor()
+        let clock = 0
+        app.ticker.add(ticker => {
+          const dt = Math.min(ticker.deltaMS / 1000, 0.1)
+          clock += dt
+          stats.frames++
+          stats.dts.push(ticker.deltaMS)
+          if (stats.dts.length > 600) stats.dts.shift()
+          if (stats.fpsCap >= 60) {
+            const shed = governor.frame(dt)
+            if (shed) { stats.shed.push(shed); handle?.shed?.(shed) }
+          }
+          handle?.tick(dt, clock)
+          const probe = handle?.probe?.()
+          if (probe) { stats.ambientScale = probe.ambientScale; stats.particles = probe.particles }
+        })
+        const ro = new ResizeObserver(() => { const s = size(); handle?.resize?.(s.w, s.h) })
+        ro.observe(el)
+        cleanups.push(() => ro.disconnect())
+
+        // 그리기 멈춤/다시: 가려짐 · 화면 밖 · 오래 누름 없음
+        let visible = !document.hidden
+        let onScreen = true
+        let lastInput = performance.now()
+        const apply = () => {
+          if (!app) return
+          const idle = performance.now() - lastInput
+          const run = visible && onScreen && idle < IDLE_STOP_MS
+          const cap = idle > IDLE_30FPS_MS ? 30 : 60
+          if (cap !== stats.fpsCap) { stats.fpsCap = cap; app.ticker.maxFPS = cap === 60 ? 0 : cap }
+          if (run && !stats.running) { app.start(); stats.running = true }
+          if (!run && stats.running) { app.stop(); stats.running = false }
+        }
+        const onVis = () => { visible = !document.hidden; apply() }
+        const onInput = () => { lastInput = performance.now(); apply() }
+        document.addEventListener('visibilitychange', onVis)
+        window.addEventListener('pointerdown', onInput, { passive: true })
+        window.addEventListener('keydown', onInput)
+        const io = new IntersectionObserver(entries => { onScreen = entries.some(e => e.isIntersecting); apply() })
+        io.observe(el)
+        const idleTimer = window.setInterval(apply, 2000)
+        cleanups.push(() => {
+          document.removeEventListener('visibilitychange', onVis)
+          window.removeEventListener('pointerdown', onInput)
+          window.removeEventListener('keydown', onInput)
+          io.disconnect()
+          window.clearInterval(idleTimer)
+        })
+        apply()
+        cb.current.onReady?.()
+      } catch (error) {
+        if (cancelled) return
+        stats.renderer = 'fallback'
+        cb.current.onFallback?.(String((error as Error)?.message ?? error))
+      }
+    })()
+
+    return () => {
+      cancelled = true
+      for (const c of cleanups) c()
+      handle?.destroy?.()
+      const urls = handle?.urls ?? []
+      if (app) {
+        app.destroy(true, { children: true, texture: true, textureSource: true })
+        app = null
+      }
+      // 텍스처 내리기 — 받아 둔 것만(받지 않은 주소를 내리면 Assets 가 던진다)
+      if (PIXI && urls.length) {
+        const cached = urls.filter(u => PIXI!.Assets.cache.has(u))
+        if (cached.length) void PIXI.Assets.unload(cached).catch(() => undefined)
+      }
+      stats.running = false
+      stats.textures = 0
+    }
+  }, [name, reduced])
+
+  return <div ref={host} className={className} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', ...style }} data-pixi-host={name} />
+}

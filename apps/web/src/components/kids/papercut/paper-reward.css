@@ -1,0 +1,17 @@
+/* apps/web/src/components/kids/papercut/paper-reward.css */
+/* 하루 마침 보상(정본 §3.5·원칙 5) — 2.5초 안: 책 덮임(0.3~1.2s) → 도장 쿵(1.3s, 짧은 멈춤 + 화면 2px 떨림) → 별 셋이 날아가 박힘(~2.5s).
+   누르면 0.2초 안에 끝 상태로(data-reward='skip'). 움직임 줄이기: 떨림·이동 없음, 나타남만. 시간표 자료: motion/timelines.ts REWARD_COMPLETE. */
+.pc-root .pc-complete .pc-complete-book-open { animation-delay: 300ms; animation-duration: 600ms; }
+.pc-root .pc-complete .pc-complete-book-closed { animation-delay: 650ms; animation-duration: 550ms; }
+.pc-root .pc-complete .pc-complete-stamp { animation-delay: 1300ms; animation-duration: 360ms; }
+.pc-root .pc-complete .pc-complete-star { animation-duration: 800ms; }
+.pc-root .pc-complete .pc-complete-star-0 { animation-delay: 1500ms; }
+.pc-root .pc-complete .pc-complete-star-1 { animation-delay: 1600ms; }
+.pc-root .pc-complete .pc-complete-star-2 { animation-delay: 1700ms; }
+/* 도장이 닿는 순간 화면이 2px 떨린다 */
+.pc-root .pc-complete[data-reward='play'] { animation: pc-thud 140ms linear 1500ms 1; }
+@keyframes pc-thud { 0% { translate: 0 0; } 25% { translate: 0 2px; } 50% { translate: 0 -2px; } 75% { translate: 0 1px; } 100% { translate: 0 0; } }
+/* 건너뛰기 — 모든 보상 움직임을 끝 상태로 */
+.pc-root .pc-complete[data-reward='skip'] :is(.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star) { animation-delay: 0s !important; animation-duration: 120ms !important; }
+@media (prefers-reduced-motion: reduce) { .pc-root .pc-complete[data-reward] { animation: none !important; } }
+:root[data-reduced-motion='true'] .pc-root .pc-complete[data-reward] { animation: none !important; }

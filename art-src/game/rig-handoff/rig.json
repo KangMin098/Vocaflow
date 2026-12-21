@@ -1,0 +1,42 @@
+{
+  "character": "pip",
+  "purpose": "Rive (or Spine) rig for Pip — handoff pack for an animator. Motion instruction §2-다; canon PLAY_GAME_MOTION_DESIGN.md §8.3.",
+  "status": "Rive editor not attempted: it needs an account login, which this run must stop at. Parts below are specified with prompts but not generated yet; the pose sheets and weight maps exist.",
+  "canvas": { "size": [1254, 1254], "origin": "feet centre (see rig/weights/<pose>.json anchors.feet)" },
+  "parts": [
+    { "id": "head", "pivot": "neck", "notes": "face skin only, no beanie, no gills; eyes and mouth are separate" },
+    { "id": "beanie", "pivot": "head", "notes": "green knit beanie with two cream stripes and a yellow shell on top; follows head with a 2-frame lag" },
+    { "id": "gill-l1", "pivot": "head" }, { "id": "gill-l2", "pivot": "head" }, { "id": "gill-l3", "pivot": "head" },
+    { "id": "gill-r1", "pivot": "head" }, { "id": "gill-r2", "pivot": "head" }, { "id": "gill-r3", "pivot": "head" },
+    { "id": "body", "pivot": "hips", "notes": "yellow sleeveless top, compass pendant (pendant swings on its own bone), navy shorts" },
+    { "id": "arm-l", "pivot": "shoulder-l" }, { "id": "arm-r", "pivot": "shoulder-r" },
+    { "id": "leg-l", "pivot": "hip-l" }, { "id": "leg-r", "pivot": "hip-r" },
+    { "id": "tail", "pivot": "tail-root", "notes": "3 bones for a soft S-curve" },
+    { "id": "eyes", "variants": ["open", "closed", "happy-arc"], "notes": "art/pip-eyes-closed when it passes judging" },
+    { "id": "mouth", "variants": ["closed", "small-o", "a", "e"], "notes": "art/pip-mouth-o|a|e when they pass judging" }
+  ],
+  "partPrompt": "Same STYLE block as art-src/game/tools/prompts.mjs, then: 'PIP body part for a cut-out puppet: ONLY the <part> of the exact same character as the attached reference, isolated, front three-quarter view, same scale as the reference full-body image, transparent background, no shadow, a 6 px overlap margin at the joint edge.'",
+  "states": ["idle", "look", "listen", "talk", "think", "cheer", "nope", "walk", "sleepy", "read"],
+  "inputs": {
+    "isTalking": "bool — mouth driven by `mouth` while true",
+    "mouth": "number 0..1 — audio RMS (0 closed · 0.3 small-o · 0.6 e · 1 a)",
+    "lookX": "number -1..1 — finger / pointer direction",
+    "lookY": "number -1..1",
+    "mood": "number 0 calm · 1 happy · 2 puzzled"
+  },
+  "transitions": [
+    ["any", "listen", "English audio starts"],
+    ["listen", "idle", "audio ends + 300ms"],
+    ["any", "cheer", "correct answer (≤1.5s, then idle)"],
+    ["any", "nope", "wrong answer (0.6s, puzzled head tilt)"],
+    ["idle", "walk", "moving between spots (two-step cycle 0.36s)"],
+    ["idle", "sleepy", "no input for 40s"],
+    ["any", "read", "book screen"]
+  ],
+  "timing": { "blink": "every 2.5–5s, 120ms close", "breath": "3s loop, ±2% height", "poseSwap": "squash 0.86 → swap → overshoot 1.04, 260ms" },
+  "references": {
+    "poses": "art-src/game/B/pip-pose-*.png (passed: idle, wave, point, think, nope, walk-b, sleepy, read)",
+    "weightMaps": "art-src/game/rig/weights/<pose>.json (+ .check.png) — colour-derived regions h/g/b/a/t/l with neck, head, feet, eyes, mouth, tailRoot anchors",
+    "runtimeFallback": "apps/web/src/components/kids/papercut/motion/pip-mesh.ts — mesh deformation used in the island scene until a rig exists"
+  }
+}

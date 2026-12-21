@@ -234,7 +234,7 @@ html[data-play-art='papercut']::view-transition-new(root) { animation: pc-page-i
 .pc-root[data-game-art='on'] .pc-sheet { background: var(--gm-backdrop, none) 50% 60% / cover no-repeat, var(--pc-sky-bottom, #FFF3DC); }
 
 /* 소리 다시 재생(소리가 막혔을 때만 뜨는 공용 단추) — 게임 그림이 켜지면 선 아이콘 대신 나팔새 종이 그림 + 둥근 종이 받침 */
-.pc-root[data-game-art='on'] .kids-audio-recovery-button {
+.pc-root:has([data-art-on='on']) .kids-audio-recovery-button {
   width: 88px;
   height: 88px;
   border-radius: 50%;
@@ -242,7 +242,7 @@ html[data-play-art='papercut']::view-transition-new(root) { animation: pc-page-i
   background: url(/kids/papercut/prop-hornbird.webp) 50% 55% / 74% auto no-repeat, var(--pc-paper, #FFF8EC);
   box-shadow: 0 5px 0 var(--pc-edge-dark, rgba(122, 86, 54, 0.35)), 0 10px 18px rgba(42, 35, 64, 0.18);
 }
-.pc-root[data-game-art='on'] .kids-audio-recovery-button > svg { visibility: hidden; }
-.pc-root[data-game-art='on'] .kids-audio-recovery-badge { border-radius: 50%; border: 0; box-shadow: 0 2px 0 var(--pc-edge-dark, rgba(122, 86, 54, 0.35)); }
-.pc-root[data-game-art='on'] .kids-audio-recovery-badge svg { visibility: hidden; }
-.pc-root[data-game-art='on'] .kids-audio-recovery-button:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 4px; }
+.pc-root:has([data-art-on='on']) .kids-audio-recovery-button > svg { visibility: hidden; }
+.pc-root:has([data-art-on='on']) .kids-audio-recovery-badge { border-radius: 50%; border: 0; box-shadow: 0 2px 0 var(--pc-edge-dark, rgba(122, 86, 54, 0.35)); }
+.pc-root:has([data-art-on='on']) .kids-audio-recovery-badge svg { visibility: hidden; }
+.pc-root:has([data-art-on='on']) .kids-audio-recovery-button:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 4px; }

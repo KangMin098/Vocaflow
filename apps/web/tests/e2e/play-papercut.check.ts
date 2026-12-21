@@ -455,9 +455,13 @@ function artConsistency(rasters: { key: string; kind: string; visible: boolean }
   const notInAssets = list.filter(r => !r.inAssets).map(r => r.key)
   const notPass = ART.ledger ? list.filter(r => r.verdict !== 'pass').map(r => `${r.key} (${r.verdict})`) : []
   // 원장이 없으면 「pass」 확인을 못 한다 — GAME_ASSETS 에 없는 래스터가 있으면 FAIL, 아니면 판정 없음(—)
-  const pass = notInAssets.length ? false : ART.ledger ? notPass.length === 0 : (list.length ? null : true)
+  const pass0 = notInAssets.length ? false : ART.ledger ? notPass.length === 0 : (list.length ? null : true)
+  // 스타일 섞임(그림 보완 §1): 보이는 새 그림과 보이는 임시 SVG가 한 화면에 함께 있으면 실패 — 화면은 한 가지 출처로만 그린다
+  const visibleRasters = list.reduce((n, r) => n + r.visible, 0)
+  const mixed = visibleRasters > 0 && tempSvgs.length > 0
+  const pass = mixed ? false : pass0
   return {
-    pass, rasters: list, rasterCount: list.length, notInAssets, notPass,
+    pass, mixed, visibleRasters, rasters: list, rasterCount: list.length, notInAssets, notPass,
     ledger: ART.ledgerNote ?? `${ART.ledger!.size} entries`, assets: ART.assetsNote ?? `${ART.assetKeys.size} keys`,
     tempSvgCount: tempSvgs.length, tempSvgs: temp,
   }
@@ -1163,7 +1167,7 @@ for (const screen of Object.keys(report.screens)) {
     // 누름 채도 > 배경: 크기 하나라도 FAIL 이면 FAIL, 판정된 크기가 없으면 —(누름 상자 없음). 여유는 최악 크기의 (누름 − 배경).
     satPass: live.some(([, v]) => v.saturation?.pass === false) ? false : live.some(([, v]) => v.saturation?.pass === true) ? true : null,
     satMargin: (() => { const d = live.map(([, v]) => v.saturation).filter((x: any) => x && x.pressable !== null).map((x: any) => x.pressable - x.background); return d.length ? +Math.min(...d).toFixed(3) : null })(),
-    artPass: def.art ? def.art.pass : null, artRasters: def.art?.rasterCount ?? null, artTemp: def.art?.tempSvgCount ?? null,
+    artPass: def.art ? def.art.pass : null, artRasters: def.art?.rasterCount ?? null, artTemp: def.art?.tempSvgCount ?? null, artMixed: def.art ? def.art.mixed : null,
     touchSmall: max(v => v.touchSmall.length), noRing: max(v => v.focus.noRing.length + v.focus.unreached.length),
     reduced: entry.reducedMotion?.moving ? entry.reducedMotion.moving.length : null,
     contrastFails: max(v => v.contrast.failCount),
@@ -1199,7 +1203,7 @@ if (FIXTURES_ONLY) {
   if (picks.at(-1)!.route === 'FIXTURE' && report.screens.complete) picks.push({ row: 'complete — empty day', key: 'complete', route: 'real' })
 }
 const notes: string[] = []
-const artCell = (s: any) => s.artPass === undefined || (s.artPass === null && s.artRasters === null) ? '—' : cell(s.artPass, `${s.artRasters} raster · ${s.artTemp} temp SVG`)
+const artCell = (s: any) => s.artPass === undefined || (s.artPass === null && s.artRasters === null) ? '—' : cell(s.artPass, `${s.artMixed ? 'MIXED · ' : s.artRasters ? 'all-new · ' : 'all-SVG · '}${s.artRasters} raster · ${s.artTemp} temp SVG`)
 const satCell = (s: any) => s.satPass === undefined || (s.satPass === null && s.satMargin === null) ? '—' : cell(s.satPass, s.satMargin === null ? 'no pressables' : `Δ ${s.satMargin}`)
 const rows = picks.map(p => {
   const s = summary[p.key]

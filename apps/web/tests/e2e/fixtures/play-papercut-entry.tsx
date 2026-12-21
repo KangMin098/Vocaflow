@@ -7,12 +7,16 @@
 //   #island   PaperMap whose island 1 has ≤5 levels × ≤6 units, so the island-1 game view (GameIsland1) can render — the check
 //             script enters it by tapping island 1 ([data-island-no="1"]), the same way a child does
 //   #book     KidsCoursePlayer opened on a course's book activity (PaperBook when the game art is on)
+//   #motion-island  측정 전용: GameIsland1 의 장면 층(Pixi)을 그림 판정과 상관없이 바로 그린다(배경은 판정 통과한 옛 지도 그림을 대역으로).
+//             화면 단위 그림 스위치를 우회하는 것은 이 측정 화면뿐 — 제품 경로는 scenes.ts 그대로.
 //   #tree     PlayGrowthTree inside the home sheet (.pc-sheet), with a local growth sample (same shape as growth-tree.test.tsx)
 import { createRoot } from 'react-dom/client'
 import { KidsCoursePlayer, KidsComplete } from '../../../src/components/kids/KidsApp'
 import { PapercutRoot } from '../../../src/components/kids/papercut/PapercutRoot'
 import { PaperMap } from '../../../src/components/kids/papercut/PaperMap'
 import { PaperHome } from '../../../src/components/kids/papercut/PaperHome'
+import { GameIsland1, type IslandNode } from '../../../src/components/kids/papercut/game-art/GameMap'
+import { GameArtContext } from '../../../src/components/kids/papercut/game-art/context'
 import { PlayGrowthTree } from '../../../src/components/kids/PlayGrowthTree'
 import { KIDS_COURSES, KIDS_UNITS } from '../../../src/app/kids/_data/catalog'
 import { flatArt } from '../../../src/lib/play-content/flat-art'
@@ -66,7 +70,21 @@ const growth: PlayGrowth = {
   words: { known: 18, met: 40, next: 30, previous: 10 }, listening: { week: 70, lastWeek: 55 }, daysThisWeek: 3, playDays: 9,
 }
 
+/* #motion-island — 자리 30(구역 5 × 6), 마친 7 · 지금 1 · 다음(같은 구역) · 잠김 */
+const motionNodes: IslandNode[] = Array.from({ length: 30 }, (_, i) => {
+  const level = Math.floor(i / 6), index = i % 6
+  const state: IslandNode['state'] = i < ISLAND_DONE ? 'done' : i === ISLAND_DONE ? 'now' : level <= Math.floor(ISLAND_DONE / 6) ? 'next' : 'locked'
+  return { id: `m${i}`, name: `자리 ${i + 1}`, level, index, state, seed: i * 7919 }
+})
+
 function Scene() {
+  if (scene === 'motion-island') return (
+    <PapercutRoot screen="map"><GameArtContext.Provider value={true}>
+      <div className="pm-root pm-inside pm-game" data-map-view="island" data-art-scene="island" data-art-on="on" style={{ position: 'fixed', inset: 0 }}>
+        <GameIsland1 nodes={motionNodes} bg="island1-level-map" currentHref="#island-start" onNode={noop} onPoke={noop} onBack={noop} listening={new URLSearchParams(location.search).get('listening') === '1'} />
+      </div>
+    </GameArtContext.Provider></PapercutRoot>
+  )
   if (scene === 'complete') return <KidsComplete course={course} />
   if (scene === 'map') return <PapercutRoot screen="map"><PaperMap islands={islands} units={KIDS_UNITS} currentUnitId={KIDS_UNITS[1]?.id ?? null} completedUnitIds={KIDS_UNITS.slice(0, 1).map(unit => unit.id)} openSeaBooks={0} courses={KIDS_COURSES} play={playAudio} startHref="#player" onClose={() => {}} /></PapercutRoot>
   if (scene === 'island') return <PapercutRoot screen="map"><PaperMap islands={islandIslands} units={islandUnits} currentUnitId={islandUnits[ISLAND_DONE]?.id ?? null} completedUnitIds={islandUnits.slice(0, ISLAND_DONE).map(unit => unit.id)} openSeaBooks={0} courses={KIDS_COURSES} play={playAudio} startHref="#island-start" onClose={noop} /></PapercutRoot>

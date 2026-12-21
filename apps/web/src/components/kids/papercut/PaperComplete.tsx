@@ -11,9 +11,11 @@ import { CutPaper } from './CutPaper'
 import { useFirstTimes, wobble } from './PapercutRoot'
 import { press } from './PaperChoice'
 import { PaperCutWord } from './PaperCutWord'
+import './paper-reward.css'
+import { useEffect, useState } from 'react'
 import { Bush, ClosedBook, CloudPuff, Flower, Hill, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
 import { sfx } from '@/lib/play-content/sfx'
-import { useLayer } from './game-art/context'
+import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import './paper-activity.css'
 
 type Sound = Parameters<typeof sfx>[0]
@@ -57,13 +59,17 @@ export function metWordsOf(course: PaperCompleteProps['course']): string[] {
   return seen
 }
 
-export function PaperComplete({ course, wordsToday, wordsNew, bookCover, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
+function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
+  const artOn = useGameArtOn()
   const labels = useFirstTimes('complete')
   const fresh = wordsNew !== null && wordsNew > 0 ? wordsNew : null
   const met = metWordsOf(course)
   const backdrop = useBackdrop()
+  // 보상 장면(2.5초) — 그 안에 누르면 0.2초 안에 끝 상태로(건너뛰기). 끝나면 표식을 지운다.
+  const [reward, setReward] = useState<'play' | 'skip' | undefined>('play')
+  useEffect(() => { const t = window.setTimeout(() => setReward(r => (r === 'play' ? undefined : r)), 2500); return () => window.clearTimeout(t) }, [])
   return (
-    <main className="pc-complete" aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
+    <main className="pc-complete" {...artSceneAttrs('complete', artOn)} data-reward={reward} onPointerDownCapture={() => setReward(r => (r === 'play' ? 'skip' : r))} aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
       <h1 className="pc-sr">핍과 한 바퀴!</h1>
       {backdrop.node}
       <div className="pc-layer pc-layer-far">
@@ -160,4 +166,9 @@ export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
       </nav>
     </main>
   )
+}
+
+/** 화면 단위 그림 스위치 — complete 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
+export function PaperComplete(props: PaperCompleteProps) {
+  return <ArtScene name="complete"><PaperCompleteScene {...props} /></ArtScene>
 }

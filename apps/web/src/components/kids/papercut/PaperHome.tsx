@@ -12,7 +12,9 @@ import type { PaperHomeProps } from './contracts'
 import { CutPaper } from './CutPaper'
 import { seedOf } from './cut-shapes'
 import { reducedMotion, useFirstTimes } from './PapercutRoot'
-import { useLayer } from './game-art/context'
+import { WorldEvents } from './motion/WorldEvents'
+import { activityWords } from '../contracts'
+import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import { sfxDawnBird, sfxStep, type SfxName } from '@/lib/play-content/sfx'
 import {
   Boat, Butterfly, CloudDoor, Conch, Crayon, Flower, HornBird, Megaphone,
@@ -301,7 +303,12 @@ const FRONT = 'M0 500 C 50 474 130 478 180 516 C 204 536 214 572 220 600 L0 600 
 /** 바다 물결 — 종이 띠의 흰 가장자리 */
 const WAVES = ['M800 70 q 22 -12 44 0 t 44 0 t 44 0', 'M900 190 q 22 -12 44 0 t 44 0', 'M930 330 q 18 -10 36 0 t 36 0', 'M950 470 q 16 -9 32 0 t 32 0', 'M560 40 q 22 -12 44 0 t 44 0']
 
-export function PaperHome({ course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio }: PaperHomeProps) {
+function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio }: PaperHomeProps) {
+  const artOn = useGameArtOn()
+  // 세계 이벤트(날씨·깜짝 손님) — 오늘 날짜는 여기서 한 번 읽어 넘긴다(이벤트 계산은 날짜를 받는다)
+  const [today] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })
+  const [reducedNow] = useState(() => reducedMotion())
+  const guestWord = (course?.activities ?? []).slice(0, Math.max(1, cursor)).flatMap(activity => activityWords(activity)).find(word => !!word.audio) ?? null
   const labels = useFirstTimes('home-places')
   // 게임 그림 층(켜져 있고 그림이 있을 때만) — 없으면 아래 2차 종이 면 그대로
   const farArt = useLayer('home1-far')
@@ -346,6 +353,9 @@ export function PaperHome({ course, cursor, complete, stars, startHref, onBlocke
     return () => timers.forEach(t => window.clearTimeout(t))
   }, [])
   const listening = playingAudio !== null
+  // 지금 돌을 누르면: 핍이 물건을 집고(0.3초) 카메라가 그 돌로 당겨 들어간다(0.52초) — 다음 화면이 뜨는 동안. 움직임 줄이기면 없음.
+  const [dive, setDive] = useState<{ x: number; y: number } | null>(null)
+  useEffect(() => { if (!dive) return; const t = window.setTimeout(() => setDive(null), 1400); return () => window.clearTimeout(t) }, [dive])
   const pipState: PipState = listening ? 'listen' : pose
   function hopThen(next?: () => void) {
     if (!reducedMotion()) { setHop(false); requestAnimationFrame(() => setHop(true)) }
@@ -385,7 +395,7 @@ export function PaperHome({ course, cursor, complete, stars, startHref, onBlocke
   const startLabel = cursor > 0 ? '오늘 코스 이어하기' : '오늘 코스 시작'
   const blockedLabel = finished ? '오늘 코스를 마쳤어요. 그림책 다시 읽기' : course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'
   const go = (children: ReactNode, className: string, label: string) => startHref
-    ? <Link href={startHref} className={`ph-btn pc-touch ${className}`} aria-label={label} data-destination="start" onPointerDown={() => hopThen()} onClick={() => sfxStep('paper-swish', 2)}>{children}</Link>
+    ? <Link href={startHref} className={`ph-btn pc-touch ${className}`} aria-label={label} data-destination="start" onPointerDown={() => { hopThen(); if (!reducedMotion()) setDive(currentStone >= 0 ? spots[currentStone] : bookAt) }} onClick={() => sfxStep('paper-swish', 2)}>{children}</Link>
     : <button type="button" className={`ph-btn pc-touch ${className}`} aria-label={blockedLabel} data-destination="start" onClick={() => hopThen(onBlocked)}>{children}</button>
 
   const bookArt = <TodayBook cover={todayBookCover} />
@@ -408,7 +418,7 @@ export function PaperHome({ course, cursor, complete, stars, startHref, onBlocke
   }
 
   return (
-    <div className="ph-scene" onClick={sceneTap} data-complete={finished || undefined}>
+    <div className="ph-scene" onClick={sceneTap} data-complete={finished || undefined} data-diving={dive ? true : undefined} style={dive ? { transformOrigin: `${dive.x}% ${100 - dive.y}%` } : undefined} {...artSceneAttrs('home', artOn)}>
       <h1 className="pc-sr">소리 섬 — 오늘의 길</h1>
 
       {/* ── 먼 층: 하늘·해·구름·오늘 별·바다·먼 섬·보호자 문 ── */}
@@ -552,6 +562,12 @@ export function PaperHome({ course, cursor, complete, stars, startHref, onBlocke
           )}
         </div>
       </div>
+      <WorldEvents today={today} word={guestWord} play={play} reduced={reducedNow} />
     </div>
   )
+}
+
+/** 화면 단위 그림 스위치 — home 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
+export function PaperHome(props: PaperHomeProps) {
+  return <ArtScene name="home"><PaperHomeScene {...props} /></ArtScene>
 }

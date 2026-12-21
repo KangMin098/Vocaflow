@@ -7,7 +7,7 @@ import type { ReactNode } from 'react'
 import { KidsFigure } from '../KidsFigure'
 import type { KidsWord } from '../contracts'
 import { wobble } from './PapercutRoot'
-import { useLayer } from './game-art/context'
+import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import { Footprint, HornBird, PipFigure } from './art'
 import './paper-book.css'
 
@@ -30,10 +30,11 @@ export interface PaperBookProps {
   status: ReactNode
 }
 
-export function PaperBook({ image, imageAlt, page, pageCount, spots, showWordArt, tokens, narrating, credit, canBack, onBack, onReadAloud, next, status }: PaperBookProps) {
+function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, tokens, narrating, credit, canBack, onBack, onReadAloud, next, status }: PaperBookProps) {
+  const artOn = useGameArtOn()
   const stage = useLayer('stage-book-island1')
   return (
-    <div className="pb-scene kids-activity-board" data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined}>
+    <div className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined}>
       {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
       <div className="pb-book" data-papercut-book="reading">
         <span className="pb-cover" aria-hidden="true" />
@@ -70,4 +71,9 @@ export function PaperBook({ image, imageAlt, page, pageCount, spots, showWordArt
       {status}
     </div>
   )
+}
+
+/** 화면 단위 그림 스위치 — book 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
+export function PaperBook(props: PaperBookProps) {
+  return <ArtScene name="book"><PaperBookScene {...props} /></ArtScene>
 }

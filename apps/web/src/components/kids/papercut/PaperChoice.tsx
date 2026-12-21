@@ -10,7 +10,9 @@ import { cutPath, seedOf } from './cut-shapes'
 import { fold, wobble } from './PapercutRoot'
 import { Bush, CloudPuff, Flower, HornBird, Hill, PaperMoon, PaperStar, PaperSun, PipFigure, Stump, type PipState } from './art'
 import { PaperCutWord } from './PaperCutWord'
-import { useLayer } from './game-art/context'
+import './paper-word-motion.css'
+import { wordCount, wordMotion } from './motion/word-motion'
+import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import './paper-activity.css'
 
@@ -113,7 +115,8 @@ export interface PaperChoiceProps {
   next: ReactNode
 }
 
-export function PaperChoice({ activity, answer, promptRef, speaking, onReplay, instructionSpeaking = false, onInstruction, audioPosition, onChoose, stateOf, solved, hinting, mistakes, status, next }: PaperChoiceProps) {
+function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, instructionSpeaking = false, onInstruction, audioPosition, onChoose, stateOf, solved, hinting, mistakes, status, next }: PaperChoiceProps) {
+  const artOn = useGameArtOn()
   const standees = useRef(new Map<string, HTMLButtonElement>())
   const replayRef = useRef(onReplay)
   useEffect(() => { replayRef.current = onReplay })
@@ -167,8 +170,10 @@ export function PaperChoice({ activity, answer, promptRef, speaking, onReplay, i
   const pip = choicePipState({ cheering, shaking, speaking: anySpeaking, prompting: prompting && !solved, saying })
 
   return (
-    <div className="pc-choice" data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}
-      style={{ ['--pc-n' as string]: activity.choices.length }}>
+    <div className="pc-choice" {...artSceneAttrs('choose', artOn)} data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}
+      data-word-motion={solved ? wordMotion(answer) : undefined}
+      data-listening={anySpeaking || undefined}
+      style={{ ['--pc-n' as string]: activity.choices.length, ['--wm-n' as string]: wordCount(answer), ['--wm-color' as string]: WORD_COLORS[answer] ?? '#ffd34e' }}>
       {stage && <img className="pc-choice-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
       {/* 먼 층: 하늘 · 구름 · (맞히면) 해/달/별/구름 */}
       <div className="pc-layer pc-layer-far">
@@ -233,4 +238,12 @@ export function PaperChoice({ activity, answer, promptRef, speaking, onReplay, i
       <div className="pc-choice-dock">{next}</div>
     </div>
   )
+}
+
+/** color 꼬리표 낱말이 물드는 색 */
+const WORD_COLORS: Record<string, string> = { red: '#e0483a', blue: '#3a7be0', pink: '#f28bb8', yellow: '#ffd34e', green: '#3fae5a', orange: '#f28c28', brown: '#8a5a32', black: '#2a2340', white: '#ffffff' }
+
+/** 화면 단위 그림 스위치 — choose 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
+export function PaperChoice(props: PaperChoiceProps) {
+  return <ArtScene name="choose"><PaperChoiceScene {...props} /></ArtScene>
 }

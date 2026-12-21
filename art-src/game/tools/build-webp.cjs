@@ -19,7 +19,7 @@ function sizeFor(id) {
   if (id.startsWith('node-')) return 320
   return 640
 }
-const OPAQUE = (id) => /^(map-sea-bg|island1-level-map|home1-far|stage-)/.test(id)
+const OPAQUE = (id) => /^(map-sea-bg|island1-level-map|island1-path-map|home1-far|stage-)/.test(id)
 const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 전체 층 — 자르지 않는다
 
 ;(async () => {

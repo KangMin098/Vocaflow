@@ -8,15 +8,16 @@ import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
 import { activeToken, lineTokens } from './readAlong'
 import { usePaperScreen } from '../papercut/screen-context'
-import { useGameArtOn } from '../papercut/game-art/context'
+import { useGameArtSwitch } from '../papercut/game-art/context'
+import { sceneReady } from '../papercut/game-art/scenes'
 import { PaperBook } from '../papercut/PaperBook'
 
 export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegin, onBookPage, playingAudio, audioPosition }: Props & { activity: OfKind<'book'> }) {
   const [page, setPage] = useState(0)
-  // 종이 장면 + 게임 그림이 켜져 있을 때만 종이 책 모습(PaperBook). 판정·저장 흐름은 아래 그대로 하나다.
+  // 종이 장면 + 게임 그림 스위치 + 책 화면 그림이 다 모였을 때만 종이 책 모습(PaperBook). 판정·저장 흐름은 아래 그대로 하나다.
   const paperScreen = usePaperScreen()
-  const gameArt = useGameArtOn()
-  const paperBook = paperScreen !== null && gameArt
+  const gameArt = useGameArtSwitch()
+  const paperBook = paperScreen !== null && gameArt && sceneReady('book')
   const currentPage = useRef(0)
   const [activeWord, setActiveWord] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)

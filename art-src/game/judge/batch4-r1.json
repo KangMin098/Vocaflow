@@ -1,0 +1,87 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 4, "date": "2026-12-22" },
+  "island1-path-map.r3": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is a 1536x1024 opaque background. The cream path is one continuous, plain band with no discs or stepping stones. It runs from the dock at the lower left in five switchback rows up to the conch at the top right. There are exactly five arch gates: right end of row 1, left end of row 2, right end of row 3, left end of row 4 and in front of the conch. None is at the dock, and each row is about the same length, so the zones are close to equal. The zones read in order: sandy beach with shells, flower meadow, a grove of curled trees with red/orange fruit, a pond with a paper bridge, and the hilltop under the conch. There are no bells anywhere. The material, dawn palette and camera match ref-island1. The path is more rectilinear (straight rows) than the gentle S-curves in the brief, but it still reads clearly as one game path, so this is not a fail."
+  },
+  "map-sea-bg7": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "An open red pop-up book on a wooden desk holds a teal paper-wave sea. The sky strip runs from dawn at the left to a starry indigo at the right. I counted exactly seven empty light-teal round slots (three in the upper row, four in the lower row). Each is about one fifth of the image height, and none has an island, boat or cloud over it. Cream dot routes chain all seven slots in a zigzag from the lower left to the upper right. This is a 1536x1024 opaque background with the book fully in frame and no seams. The slots are very flat discs with no visible paper edge, which is slightly graphic, but that is acceptable for overlay slots."
+  },
+  "prop-footprint": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Two pink cardstock footprints lie flat, side by side and touching, with separate toe ovals. The fibrous matte texture and visible cut thickness match the references. Alpha: 1254x1254, 53.5% transparent, 42.9% opaque, 3.5% partial (soft edge plus contact shadow), border pixels 0% non-transparent. Margins are L6.5 T6.9 R7.1 B3.6%, so nothing is cropped. The view is nearly straight top-down rather than 'at an angle', which is minor."
+  },
+  "prop-stamp": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": false, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Regenerate prop-stamp as its own image: 'A single round rubber-stamp shape made of paper: a chunky rounded wooden-look cardstock handle on top of a round coral paper base whose blank face is turned slightly toward the viewer, standing upright; no footprints, no other objects.'",
+    "note": "The file has the wrong content. It is a second pair of pink paper footprints (a different file hash from prop-footprint.png, but the same subject), not a stamp with a wooden handle and a coral face. The material and alpha are fine: 57.9% transparent, 38.9% opaque, 3.2% partial, border 0%, margins L7.2 T6.7 R7.8 B3.3%. It fails only because it does not match its brief."
+  },
+  "prop-star": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A chunky golden-yellow five-point star with rounded tips and crisp radial fold creases, slightly tilted, in a matte felt-paper texture that matches the references. Alpha: 55.7% transparent, 43.0% opaque, 1.2% partial, border 0%, margins about 5-6% on all sides. The contact shadow is very faint, but it is present."
+  },
+  "pip-pose-cheer": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": false, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Regenerate with 'Pip jumping in the air, both feet off the ground, BOTH arms raised straight up overhead with open hands, eyes squeezed shut as happy upside-down arcs, big open smile, gills flared outward' and state 'not waving, not one hand'.",
+    "note": "Pip stands flat-footed with one hand raised beside the head next to the lowest left gill and the other arm down. The eyes are open dots and the mouth is a small closed smile. This is not a cheer: there is no jump, no two arms up and no closed happy eyes. It reads as a wave or listen and is almost the same image as pip-pose-listen. Identity is correct (three gill pairs per side, a striped green beanie with a yellow shell, the compass, the yellow top, navy shorts and the tail). Alpha: 58.1% transparent, 2.2% partial, border 0%. The top margin is tight (1.8%) but nothing is cropped."
+  },
+  "pip-pose-listen": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": false, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Regenerate with 'Pip leaning and tilting the whole head clearly to one side, one hand cupped open behind the gills with the palm facing forward toward the sound, eyes wide and round, mouth a small o, the other hand on the knee' so the pose cannot be read as a wave.",
+    "note": "Pip stands with one hand half-cupped beside the lowest left gill, the head upright, ordinary dot eyes and the same closed smile as idle. There is no lean, no head tilt and no wide eyes. At game size the raised hand reads as a small wave (compare B/pip-pose-wave.png, where the hand is at shoulder height), and the image is nearly identical to pip-pose-cheer. Identity is correct (three gill pairs per side, beanie with stripes and shell, compass, top, shorts, tail). Alpha: 55.4% transparent, 2.5% partial, border 0%, top margin 2.0%."
+  },
+  "pip-pose-read": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Pip sits cross-legged holding an open red-cover book with blank cream pages and has a delighted open smile, as the brief asks. All identity items are present: three gill pairs per side, a green beanie with two cream stripes and a yellow shell, the compass on a yellow ribbon, the yellow sleeveless top, navy shorts and the thick tail. The book matches the ref-props open book. Alpha: 49.9% transparent, 2.0% partial, border 0%. Margins are tight (T2.2, B1.0%) but the feet and the shell are not cropped."
+  },
+  "home-piphouse": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A rounded yellow cottage with a magenta scalloped folded-paper roof with curled eaves, two round cross-pane windows, a round teal door on a corrugated-cardboard step, and a blue mailbox with a blank coral flag. The material, palette and lighting match the references, and nothing is lettered. Alpha: 50.4% transparent, 47.3% opaque, 2.3% partial, border 0%, margins about 8.3-9.7% on all sides."
+  },
+  "home1-front": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A 1536x1024 foreground layer. Two rounded green hill corners sit at the lower left and lower right with grass tufts and flowers, and there is a bush with red berries on the right. The center and top are fully transparent (89.5% transparent, 0.33% partial, content only from y=723 down). The border touches only the bottom and lower side edges (26.4% of border pixels), which is intended for a bleed layer. There is no halo or leftover background. The bottom center between the two corners is empty, which fits 'lower corners' and keeps the stage clear."
+  },
+  "home-bookstand": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "An empty wood-tone cardstock lectern with a cloud-shaped back, a ledge with two pegs and a turned pedestal stands on a grassy mound with flowers and a corrugated-cardboard edge. It is empty and ready to hold a book, as briefed, and the material matches the references. Alpha: 55.6% transparent, 0.86% partial, border 0%, margins L13.4 T5.9 R17.4 B4.2%."
+  },
+  "map-island-2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A floating island with layered cardboard cliffs, a winding cream path from a dock, a grove of giant colored-pencil 'trees', and a tall landmark tower of five blank colored blocks. There are no letters on the blocks and no bells (only small red/orange fruit on the ground). The bright morning light and the camera match ref-island1. Alpha: 47.9% transparent, 2.5% partial, border 0%. The margins are tight (L2.3 T3.0 R1.7 B3.3%, below the 8% rule) but nothing is cropped."
+  },
+  "map-island-5": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A floating island with a looping paper railway, a small red steam train with no face, a station with a clock tower whose round face is blank, curled trees with red/orange fruit (no bells), and a dock and path. The windows are lit warm, and the overall light is warm but reads more as late afternoon than a strong orange sunset; that is minor. Alpha: 42.8% transparent, 3.7% partial, border 0%. Margins are L2.9 T5.8 R2.6 B7.4%, with nothing cropped."
+  },
+  "map-boat": {
+    "verdict": "fail",
+    "checks": { "paper": false, "match": false, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Regenerate map-boat as 'one folded origami paper boat in magenta and white cardstock with crisp fold creases, sitting on a small patch of layered teal paper waves, three-quarter view, transparent background; no clouds, no cotton'.",
+    "note": "The file has the wrong content. It is a large cloud built from fluffy cotton-wool puffs with a few cardstock cloud and swirl cut-outs, not an origami boat. The cotton-wool material does not match the matte cardstock and felt-paper of the references, so 'paper' also fails. Alpha is clean: 1396x1127, 59.9% transparent, 4.0% partial (soft cotton fringe), border 0%."
+  }
+}

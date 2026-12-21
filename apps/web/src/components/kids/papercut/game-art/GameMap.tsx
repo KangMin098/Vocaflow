@@ -6,22 +6,29 @@
 // 자료 의미·누름 동작은 PaperMap 이 정하고 여기는 그리기만 한다.
 'use client'
 import './game-map.css'
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { sfxStep } from '@/lib/play-content/sfx'
+import { PixiStage } from '../motion/PixiStage'
+import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene'
+import { buildSeaScene } from '../motion/sea-scene'
+import { ISLAND_OPEN } from '../motion/timelines'
 import { Boat, CloudPuff, Flag, IslandLandmark, PipFigure, PipHouse, Stepstone, type FlagPicture, type IslandNo } from '../art'
 import { reducedMotion } from '../PapercutRoot'
 import { gameAsset } from './context'
-import { SEA_HOME, SEA_SPOTS } from './sea-spots'
+import { SEA7_SLOTS } from './sea7-slots'
 import { ISLAND1_SPOTS, ISLAND1_SUMMIT } from './island1-spots'
+import { ISLAND1_PATH_DOCK, ISLAND1_PATH_GATES, ISLAND1_PATH_LINE, ISLAND1_PATH_SPOTS, ISLAND1_PATH_SUMMIT, ISLAND1_PATH_WIDTH_PCT } from './island1-path'
+import { PathFollower } from '../motion/core'
 
 const at = ([x, y]: readonly [number, number], extra?: CSSProperties): CSSProperties => ({ ...extra, left: `${x}%`, top: `${y}%` })
 
 /** 그림 비율을 지키며 화면을 덮는 무대(가운데 맞춤). 안쪽 좌표는 그림 기준 % */
-export function GameStage({ bg, className, children, label }: { bg: string; className?: string; children: ReactNode; label?: string }) {
+export function GameStage({ bg, className, children, label, canvas }: { bg: string; className?: string; children: ReactNode; label?: string; canvas?: 'on' | 'fallback' }) {
   const a = gameAsset(bg)
   if (!a) return null
   return (
     <div className="gm-host">
-      <div className={`gm-stage${className ? ` ${className}` : ''}`} style={{ ['--gm-ar' as string]: `${a.w} / ${a.h}`, ['--gm-arn' as string]: a.w / a.h }} data-game-bg={bg} role="group" aria-label={label}>
+      <div className={`gm-stage${className ? ` ${className}` : ''}`} style={{ ['--gm-ar' as string]: `${a.w} / ${a.h}`, ['--gm-arn' as string]: a.w / a.h }} data-game-bg={bg} data-canvas={canvas} role="group" aria-label={label}>
         {/* eslint-disable-next-line @next/next/no-img-element -- 배경 그림 한 장(정적 webp, 크기 고정) */}
         <img className="gm-bg" src={a.src} alt="" aria-hidden="true" draggable={false} />
         {children}
@@ -43,7 +50,16 @@ const GAME_CLOUDS: readonly (readonly CloudBit[])[] = [
   [{ variant: 0, x: 4, y: 24, z: 0.8, flip: true }, { variant: 2, x: 42, y: 18, z: 0.7 }, { variant: 1, x: 18, y: 46, z: 0.8 }],
 ]
 
-export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, onPoke }: {
+const SEA_SEEN_KEY = 'everyen-play-sea-seen-ready'
+/** 지난번 본 뒤 새로 열린 섬(가장 앞의 하나) — 처음 보는 기기는 없음 */
+export function freshlyOpened(ready: readonly boolean[], seenCount: number | null): number | null {
+  if (seenCount === null) return null
+  const count = ready.filter(Boolean).length
+  return count > seenCount ? ready.lastIndexOf(true) : null
+}
+const SAIL_MS = 480
+
+export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, onPoke, listening = false }: {
   islands: readonly SeaIsland[]
   openSea: boolean
   pipState: 'idle' | 'shake'
@@ -51,26 +67,62 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
   onBoat: (el: HTMLElement) => void
   onHome: (el: HTMLElement) => void
   onPoke: (el: HTMLElement) => void
+  /** 영어 소리가 나는 중 — 배경 움직임 절반 */
+  listening?: boolean
 }) {
+  const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
+  const listeningRef = useRef(listening)
+  listeningRef.current = listening
+  const buildSea = useCallback((ctx: Parameters<typeof buildSeaScene>[0]) => buildSeaScene(ctx, { bg: gameAsset('map-sea-bg7')?.src ?? '', listening: () => listeningRef.current }), [])
+  // 배 타고 들어가기: 누른 섬으로 카메라가 당겨진 뒤(0.48초) 섬 안으로. 그 사이 다시 누르면 바로.
+  const [sail, setSail] = useState<number | null>(null)
+  const sailTimer = useRef<number | undefined>(undefined)
+  const sailTo = (index: number, el: HTMLElement) => {
+    if (reducedMotion() || !islands[index]?.ready) { onIsland(index, el); return }
+    if (sail !== null) { window.clearTimeout(sailTimer.current); setSail(null); onIsland(index, el); return }
+    setSail(index)
+    sailTimer.current = window.setTimeout(() => { setSail(null); onIsland(index, el) }, SAIL_MS)
+  }
+  useEffect(() => () => window.clearTimeout(sailTimer.current), [])
+  // 섬 열림(5초 이하, 누르면 0.2초 안에 끝): 구름 걷힘 → 햇빛 → 섬이 솟으며 인사
+  const [opening, setOpening] = useState<number | null>(null)
+  useEffect(() => {
+    let seen: number | null = null
+    try { const raw = window.localStorage.getItem(SEA_SEEN_KEY); seen = raw === null ? null : Number(raw) } catch { seen = null }
+    const ready = islands.map(i => i.ready)
+    const fresh = freshlyOpened(ready, seen)
+    try { window.localStorage.setItem(SEA_SEEN_KEY, String(ready.filter(Boolean).length)) } catch { /* 이번만 */ }
+    if (fresh === null || reducedMotion()) return
+    setOpening(fresh)
+    const t = window.setTimeout(() => setOpening(null), ISLAND_OPEN.length * 1000)
+    return () => window.clearTimeout(t)
+  // 처음 그릴 때 한 번
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const skipOpening = () => { if (opening !== null) setOpening(null) }
+  // 자리 = 배경 그림의 빈 물자리 일곱(sea-slots.cjs 가 잰 값). 뱃길은 그림에 그려진 점선을 그대로 쓴다(덧그린 선 없음).
   const here = Math.max(0, islands.findIndex(i => i.here))
-  const hereSpot = SEA_SPOTS[here]
-  const boat: [number, number] = [hereSpot[0] + 7.5, hereSpot[1] + 13]
-  const wake = [SEA_HOME, ...SEA_SPOTS.slice(0, here + 1)]
+  const slot = (i: number) => SEA7_SLOTS[i]
+  const spotStyle = (i: number): CSSProperties => at([slot(i).x, slot(i).y], { width: `${(slot(i).r * 2) / 0.84}%` })
+  // 배는 지금 섬 자리의 오른쪽 아래 물 위(반지름은 그림 너비 % → 높이 % 는 ×1.5)
+  const boatAt = sail ?? here
+  const boat: [number, number] = [slot(boatAt).x + slot(boatAt).r * 0.95, slot(boatAt).y + slot(boatAt).r * 1.5 * 0.85]
   return (
-    <GameStage bg="map-sea-bg" className="gm-sea" label="바다 지도 그림">
-      <svg className="gm-wake" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-wake-to={here + 1}>
-        <polyline points={wake.map(([x, y]) => `${x},${y + 4}`).join(' ')} fill="none" stroke="var(--gm-wake)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="0.1 18" vectorEffect="non-scaling-stroke" />
-      </svg>
+    <GameStage bg="map-sea-bg7" className="gm-sea" label="바다 지도 그림" canvas={canvas}>
+      <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
+      <div className="gm-sea-camera" data-sail={sail ?? undefined} data-opening={opening ?? undefined} onPointerDownCapture={skipOpening}
+        style={sail !== null ? { transformOrigin: `${slot(sail).x}% ${slot(sail).y}%` } : opening !== null ? { transformOrigin: `${slot(opening).x}% ${slot(opening).y}%` } : undefined}>
       <ol className="pm-islands gm-islands" aria-label="섬 여섯">
         {islands.map((island, index) => {
           const no = (index + 1) as IslandNo
           return (
-            <li key={island.name} className={`gm-island-spot pm-tone-${no}`} style={at(SEA_SPOTS[index])}>
+            <li key={island.name} className={`gm-island-spot pm-tone-${no}`} style={spotStyle(index)}>
               <button type="button" className="pm-island gm-island pc-touch" data-ready={island.ready} data-here={island.here && island.ready ? 'true' : undefined} data-peek={island.peek || undefined} data-peek-n={island.peek ? island.peekN : undefined} data-island-no={no}
                 aria-label={island.ready ? `${island.name} 길 보기` : `${island.name} 구름 속`}
-                onClick={e => onIsland(index, e.currentTarget)}>
+                data-opening={opening === index || undefined}
+                onClick={e => sailTo(index, e.currentTarget)}>
                 <span className="pm-island-shape gm-island-art" aria-hidden="true"><IslandLandmark island={no} size={200} /></span>
-                {!island.ready && (
+                {(!island.ready || opening === index) && (
                   <span key={island.peek ? island.peekN : 0} className="pm-clouds gm-clouds" aria-hidden="true">
                     {GAME_CLOUDS[index].map((bit, k) => (
                       <span key={k} className="gm-cloud" data-cloud-variant={bit.variant} style={{ left: `${bit.x}%`, top: `${bit.y}%`, ['--gm-cz' as string]: bit.z, ['--gm-cm' as string]: bit.flip ? -1 : 1, ['--gm-ck' as string]: k }}>
@@ -83,7 +135,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
             </li>
           )
         })}
-        <li className="gm-island-spot gm-open-sea" style={at(SEA_SPOTS[6])} data-open-sea={openSea}>
+        <li className="gm-island-spot gm-open-sea" style={spotStyle(6)} data-open-sea={openSea}>
           <button type="button" tabIndex={-1} className="pm-poke gm-island gm-poke pc-touch" aria-label={openSea ? '열린 바다' : '열린 바다 구름 속'} data-reacts="wobble" onClick={e => onPoke(e.currentTarget.firstElementChild as HTMLElement)}>
             <span className="gm-island-art" aria-hidden="true"><IslandLandmark island={6} raster="open" size={200} className="gm-open-sea-art" /></span>
             {!openSea && (
@@ -104,9 +156,10 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
           <Boat size={150} />
         </span>
       </button>
-      <button type="button" className="pm-home gm-home pc-touch" aria-label="홈으로" data-control="close" style={at([SEA_HOME[0] + 2, SEA_HOME[1] - 4])} onClick={e => onHome(e.currentTarget.querySelector('.pm-home-house') as HTMLElement)}>
+      <button type="button" className="pm-home gm-home pc-touch" aria-label="홈으로" data-control="close" style={at([6, 12])} onClick={e => onHome(e.currentTarget.querySelector('.pm-home-house') as HTMLElement)}>
         <span className="pm-home-house"><PipHouse size={150} /></span>
       </button>
+      </div>
     </GameStage>
   )
 }
@@ -127,6 +180,42 @@ export const FLAG_CLOTH: Record<0 | 1 | 2, { x: number; y: number; r: number }> 
   0: { x: 44.5, y: 58.7, r: 17 },
   1: { x: 49, y: 57.8, r: 16 },
   2: { x: 49.3, y: 58.3, r: 16 },
+}
+
+const SEEN_KEY = 'everyen-play-island1-seen-done'
+/** 지난번에 본 뒤 새로 마친 자리(최근 둘까지)와 그 때문에 새로 다 찬 구역 — 기기 기억, 보상·점수와 무관 */
+export function freshlyDone(nodes: readonly IslandNode[], seen: ReadonlySet<string> | null): { bloom: string[]; gates: number[] } {
+  if (!seen) return { bloom: [], gates: [] } // 처음 보는 기기: 지난 기록을 한꺼번에 터뜨리지 않는다
+  const fresh = nodes.filter(n => n.state === 'done' && !seen.has(n.id))
+  const gates = [0, 1, 2, 3, 4].filter(level => {
+    const zone = nodes.filter(n => n.level === level)
+    return zone.length > 0 && zone.every(n => n.state === 'done') && zone.some(n => fresh.includes(n))
+  })
+  return { bloom: fresh.slice(-2).map(n => n.id), gates }
+}
+
+const DAYS_KEY = 'everyen-play-island1-days'
+/** 날마다 그날 새로 마친 자리(이어하기의 기억 — 어제 핀 꽃). 날짜 'YYYY-MM-DD' 는 사전순 = 시간순 */
+export type DayLog = Record<string, string[]>
+/** 오늘 마친 자리를 기록한다 — 앞선 날에 이미 있던 자리는 빼고, 최근 14일만 남긴다 */
+export function recordDay(log: DayLog, today: string, doneIds: readonly string[]): DayLog {
+  const before = new Set(Object.entries(log).filter(([d]) => d < today).flatMap(([, ids]) => ids))
+  const next: DayLog = { ...log, [today]: doneIds.filter(id => !before.has(id)) }
+  return Object.fromEntries(Object.keys(next).sort().slice(-14).map(d => [d, next[d]]))
+}
+/** 오늘보다 앞선 마지막 날(자리를 마친 날)에 핀 꽃 — 없으면 빈 목록 */
+export function lastDayBlooms(log: DayLog, today: string): string[] {
+  const prev = Object.keys(log).filter(d => d < today && log[d].length > 0).sort().pop()
+  return prev ? log[prev] : []
+}
+
+/** 길 그림의 중심선을 따라 a → b 로 걷는 점들(자리 사이를 곧게 가로지르지 않는다) */
+const ISLAND1_FOLLOWER = new PathFollower(ISLAND1_PATH_LINE.flat().map(([x, y]) => ({ x, y })))
+function walkAlongPath(a: readonly [number, number], b: readonly [number, number]): (readonly [number, number])[] {
+  const ta = ISLAND1_FOLLOWER.nearest({ x: a[0], y: a[1] }).t
+  const tb = ISLAND1_FOLLOWER.nearest({ x: b[0], y: b[1] }).t
+  const n = Math.max(2, Math.round(Math.abs(tb - ta) * 60))
+  return Array.from({ length: n + 1 }, (_, i) => { const p = ISLAND1_FOLLOWER.at(ta + ((tb - ta) * i) / n); return [p.x, p.y] as const })
 }
 
 /** 핍 걷기 — 지난 자리에서 지금 자리로 길을 따라 걷는다(걷기 두 장 번갈아). 다 오면 가리키기. */
@@ -152,24 +241,88 @@ function WalkingPip({ path, size }: { path: readonly (readonly [number, number])
   )
 }
 
-export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref }: {
+export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = 'island1-path-map', listening = false }: {
   nodes: readonly IslandNode[]
   onNode: (node: IslandNode, el: HTMLElement) => void
   onPoke: (el: HTMLElement) => void
   onBack: () => void
   currentHref?: string
+  /** 배경 이름표(기본: 끊김 없는 길 그림) */
+  bg?: string
+  /** 영어 소리가 나는 중 — 배경 움직임을 절반으로 */
+  listening?: boolean
 }) {
-  const spot = (n: IslandNode) => ISLAND1_SPOTS[Math.min(n.level, 4)][Math.min(n.index, 5)]
+  // 끊김 없는 길 그림이면 그 그림에서 잰 중심선 위 자리(path-trace.cjs), 아니면 옛 디딤돌 그림의 자리
+  const onPath = bg === 'island1-path-map'
+  const spots = onPath ? ISLAND1_PATH_SPOTS : ISLAND1_SPOTS
+  const summit = onPath ? ISLAND1_PATH_SUMMIT : ISLAND1_SUMMIT
+  const spot = (n: IslandNode) => spots[Math.min(n.level, 4)][Math.min(n.index, 5)]
+  // 장면 층(Pixi) — 되면 배경·자리·핍을 캔버스가 그리고 DOM 단추는 같은 좌표에서 누름만 받는다. WebGL 이 없으면 아래 DOM 그림 그대로.
+  const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
+  const scene = useRef<IslandSceneHandle | null>(null)
+  const listeningRef = useRef(listening)
+  listeningRef.current = listening
+  const order = new Map(nodes.map((n, i) => [n.id, i]))
+  // 눌림은 손가락이 닿는 순간(pointerdown) — 찌그러짐 + 자리 순서대로 오르는 음. 동작(onNode)은 누름이 끝날 때(click).
+  const down = (node: IslandNode) => {
+    scene.current?.press(node.id)
+    sfxStep('paper-tick', (order.get(node.id) ?? 0) % 5)
+  }
+  const press = (node: IslandNode, el: HTMLElement) => onNode(node, el)
   const now = nodes.find(n => n.state === 'now')
   // 핍이 걸어올 길: 지금 자리 앞의 마친 자리 둘(없으면 선착장)에서 지금 자리로
   const nowAt = now ? nodes.indexOf(now) : -1
   const walk: (readonly [number, number])[] = now
-    ? [...(nowAt > 0 ? nodes.slice(Math.max(0, nowAt - 2), nowAt).map(spot) : [[16, 86] as const]), spot(now)]
+    ? onPath
+      ? walkAlongPath(nowAt > 0 ? spot(nodes[Math.max(0, nowAt - 2)]) : ISLAND1_PATH_DOCK, spot(now))
+      : [...(nowAt > 0 ? nodes.slice(Math.max(0, nowAt - 2), nowAt).map(spot) : [[16, 86] as const]), spot(now)]
     : []
+  // 새로 마친 자리·새로 열린 문 — 처음 그릴 때 한 번 정하고 기억을 갱신한다
+  const [celebrate] = useState(() => {
+    if (typeof window === 'undefined') return { bloom: [], gates: [] }
+    let seen: Set<string> | null = null
+    try { const raw = window.localStorage.getItem(SEEN_KEY); seen = raw ? new Set(JSON.parse(raw) as string[]) : null } catch { seen = null }
+    const c = freshlyDone(nodes, seen)
+    try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(nodes.filter(n => n.state === 'done').map(n => n.id))) } catch { /* 이번만 */ }
+    return c
+  })
+  // 어제 핀 꽃 — 지난 날 마친 자리에 작은 꽃 무리가 남아 있다(보상·점수와 무관한 기억)
+  const [memory] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return []
+    const d = new Date()
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    let log: DayLog = {}
+    try { log = JSON.parse(window.localStorage.getItem(DAYS_KEY) ?? '{}') as DayLog } catch { log = {} }
+    const mem = lastDayBlooms(log, today).filter(id => nodes.some(n => n.id === id && n.state === 'done'))
+    try { window.localStorage.setItem(DAYS_KEY, JSON.stringify(recordDay(log, today, nodes.filter(n => n.state === 'done').map(n => n.id)))) } catch { /* 이번만 */ }
+    return mem
+  })
+  const build = useCallback(async (ctx: Parameters<typeof buildIslandScene>[0]) => {
+    const src = (key: string, fallback: string) => gameAsset(key)?.src ?? gameAsset(fallback)?.src ?? ''
+    const handle = await buildIslandScene(ctx, {
+      bg: src(bg, 'island1-level-map'),
+      nodeArt: { done: src('node-done', 'node-next'), now: src('node-now', 'node-next'), next: src('node-next', 'node-next'), locked: src('node-locked', 'node-next') },
+      nodes: nodes.map(n => { const [x, y] = spot(n); return { id: n.id, x, y, state: n.state } }),
+      // 자리 지름 = 길 폭의 1.2배(ROUND2 §2) — 잰 폭(그림 너비 %)을 화면 높이 % 로(그림 3:2)
+      nodeSize: onPath ? ISLAND1_PATH_WIDTH_PCT * 1.2 * 1.5 : 7.2,
+      pip: { idle: src('pip-pose-idle', 'pip-pose-point'), point: gameAsset('pip-pose-point')?.src, blink: gameAsset('pip-eyes-closed')?.src, walkA: src('pip-pose-walk-a', 'pip-pose-walk-b'), walkB: src('pip-pose-walk-b', 'pip-pose-idle') },
+      walk: walk.map(([x, y]) => ({ x, y })),
+      listening: () => listeningRef.current,
+      gates: onPath ? ISLAND1_PATH_GATES.map(([x, y]) => ({ x, y })) : undefined,
+      celebrate,
+      memory,
+    })
+    scene.current = handle
+    return handle
+  // 자리 상태·길이 바뀌면 장면을 다시 짓는다
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bg, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
-    <GameStage bg="island1-level-map" className="gm-island1" label="소리 섬 길 그림">
-      <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(ISLAND1_SUMMIT)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
-      <ol className="pm-path gm-path" aria-label="산길">
+    <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
+      <PixiStage name="island1" build={build} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
+      <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
+      {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
+      <ol className="pm-path gm-path" aria-label="산길" style={onPath ? { ['--gm-node-art' as string]: `${((ISLAND1_PATH_WIDTH_PCT * 1.2) / 5.4) * 100}%` } : undefined}>
         {[0, 1, 2, 3, 4].map(level => {
           const inLevel = nodes.filter(n => n.level === level)
           if (!inLevel.length) return null
@@ -192,12 +345,12 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref }: {
                   )
                   const common = { className: 'pm-flag gm-node pc-touch', 'data-flag': node.state === 'now' ? 'current' : node.state === 'done' ? 'done' : 'ahead', 'data-node': node.state, 'data-done': node.state === 'done', 'data-picture': !!node.picture } as const
                   return (
-                    <li key={node.id} className="pm-flag-spot gm-node-spot" data-current={node.state === 'now' || undefined} style={at(s)}>
+                    <li key={node.id} className="pm-flag-spot gm-node-spot" data-current={node.state === 'now' || undefined} data-fresh={celebrate.bloom.includes(node.id) || undefined} style={at(s)}>
                       {node.state === 'now' && currentHref ? (
-                        <a href={currentHref} {...common} className={`${common.className} pc-glint`} aria-current="step" aria-label={`${node.name} 지금 시작`} onClick={e => { e.preventDefault(); onNode(node, e.currentTarget) }}>{inner}</a>
+                        <a href={currentHref} {...common} onPointerDown={() => down(node)} className={`${common.className} pc-glint`} aria-current="step" aria-label={`${node.name} 지금 시작`} onClick={e => { e.preventDefault(); press(node, e.currentTarget) }}>{inner}</a>
                       ) : (
-                        <button type="button" {...common} aria-current={node.state === 'now' ? 'step' : undefined} aria-label={node.state === 'done' ? `${node.name} 마친 깃발` : node.state === 'locked' ? `${node.name} 접힌 자리` : `${node.name} 자리`}
-                          onClick={e => onNode(node, e.currentTarget)}>{inner}</button>
+                        <button type="button" {...common} onPointerDown={() => down(node)} aria-current={node.state === 'now' ? 'step' : undefined} aria-label={node.state === 'done' ? `${node.name} 마친 깃발` : node.state === 'locked' ? `${node.name} 접힌 자리` : `${node.name} 자리`}
+                          onClick={e => press(node, e.currentTarget)}>{inner}</button>
                       )}
                     </li>
                   )
@@ -207,7 +360,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref }: {
           )
         })}
       </ol>
-      {now && <WalkingPip path={walk} size={110} />}
+      {now && canvas !== 'on' && <WalkingPip path={walk} size={110} />}
       <button type="button" className="pm-back gm-back pc-touch" aria-label="바다 지도로" data-control="to-sea" onClick={onBack} style={at([7, 88])}>
         <span className="pm-back-boat"><Boat size={110} /></span>
       </button>

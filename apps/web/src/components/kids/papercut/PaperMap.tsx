@@ -20,7 +20,8 @@ import { flatArt } from '@/lib/play-content/flat-art'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
-import { useLayer } from './game-art/context'
+import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
+import { sceneReady } from './game-art/scenes'
 import { GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
 
 /** 화면 읽기 전용 이름(보이지 않는다) */
@@ -411,8 +412,10 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   const here = islandOfUnit(islands, currentUnitId)
   const seaRef = useRef<HTMLDivElement>(null)
   // 게임 그림(바다·섬 1 안 지도 배경)이 켜져 있고 그림이 있으면 그림 지도로 그린다 — 없으면 2차 임시 SVG 지도
-  const seaArt = useLayer('map-sea-bg')
-  const island1Art = useLayer('island1-level-map')
+  // 화면 단위 — 그 화면의 그림이 다 모였을 때만(그림 보완 §1). 모자라면 임시 SVG 지도 전부.
+  const artSwitch = useGameArtSwitch()
+  const seaArt = artSwitch && sceneReady('sea') ? gameAsset('map-sea-bg7') : null
+  const island1Art = artSwitch && sceneReady('island') ? gameAsset('island1-path-map') : null
 
   // 옛 지도와 같이 열 때 지도 안내 소리를 한 번 낸다.
   useEffect(() => { play(MAP_AUDIO) }, [play])
@@ -473,7 +476,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         return { id, name: unitTitle.get(id) ?? id, level: li, index: ui, state, picture: pictures.get(id), seed: seedOf(id) }
       }))
       return (
-        <div className={`pm-root pm-inside pm-game pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} data-game-art="on" role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
+        <ArtScene name="island"><div className={`pm-root pm-inside pm-game pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
           <GameIsland1
             nodes={nodes}
             currentHref={startHref ?? undefined}
@@ -485,11 +488,11 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
               sfxStep('paper-tick', node.index % 5)
             }}
           />
-        </div>
+        </div></ArtScene>
       )
     }
     return (
-      <div className={`pm-root pm-inside pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
+      <ArtOff><div className={`pm-root pm-inside pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
         <div className="pc-layer pc-layer-far">
           <Poke className="pm-sky-thing pc-stand" style={standI(0)} label={no === 6 ? '달' : '해'}>
             {no === 6 ? <PaperMoon size={96} /> : <PaperSun size={110} />}
@@ -581,13 +584,13 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
           <span className="pm-back-water" aria-hidden="true" />
           <span className="pm-back-boat"><Boat size={88} /></span>
         </button>
-      </div>
+      </div></ArtOff>
     )
   }
 
   if (seaArt) {
     return (
-      <div ref={seaRef} className="pm-root pm-sea pm-game" data-map-view="sea" data-game-art="on" role="region" aria-label="바다 지도">
+      <ArtScene name="sea"><div ref={seaRef} className="pm-root pm-sea pm-game" data-map-view="sea" data-game-art="on" {...artSceneAttrs('sea', true)} role="region" aria-label="바다 지도">
         <GameSea
           islands={ISLAND_NAMES.map((name, index) => ({ name, ready: isReady(islands, index), here: index === here, peek: peek === index, peekN }))}
           openSea={openSeaBooks > 0}
@@ -597,13 +600,13 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
           onHome={el => { wobble(el, 'paper-swish'); onClose() }}
           onPoke={el => wobble(el, 'paper-flap')}
         />
-      </div>
+      </div></ArtScene>
     )
   }
   const boatAt: [number, number] = [SPOTS[here][0] + 9, SPOTS[here][1] + 24]
   const wake: [number, number][] = [HOME_SHORE, ...SPOTS.slice(0, here + 1).map(([x, y]) => [x - 2, y + 13] as [number, number]), boatAt]
   return (
-    <div ref={seaRef} className="pm-root pm-sea" data-map-view="sea" role="region" aria-label="바다 지도">
+    <ArtOff><div ref={seaRef} className="pm-root pm-sea" data-map-view="sea" role="region" aria-label="바다 지도">
       <div className="pm-spread" aria-hidden="true" data-open-sea={openSeaBooks > 0}>
         <SeaBands />
       </div>
@@ -655,6 +658,6 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         <CutPaper kind="pebble" seed={seedOf('home-shore')} fill="var(--pc-i1-ground)" aspect={2.2} lift={2} className="pm-home-shore" aria-hidden="true" />
         <span className="pm-home-house"><PipHouse size={96} /></span>
       </button>
-    </div>
+    </div></ArtOff>
   )
 }

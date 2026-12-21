@@ -8,7 +8,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PaperDefs } from './CutPaper'
 import { sfx } from '@/lib/play-content/sfx'
 import { PaperScreenContext } from './screen-context'
-import { GameArtContext, gameAsset } from './game-art/context'
+import { GameArtSwitchContext, gameAsset } from './game-art/context'
+import { sceneReady } from './game-art/scenes'
 import { useGameArt } from './game-art/switch'
 
 export type IslandTone = 1 | 2 | 3 | 4 | 5 | 6 | 'sea'
@@ -97,16 +98,16 @@ export function useFirstTimes(key: string, limit = 3): boolean {
 export function PapercutRoot({ screen, island = 1, children, className }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const parallax = usePaperParallax(ref)
-  // 게임 그림 스위치(play_gameart) — 이 화면 아래 원화·배경이 그림을 쓸지 한 번 정한다
+  // 게임 그림 스위치(play_gameart) — 켜져 있어도 각 화면(ArtScene)은 제 그림이 다 모였을 때만 새 그림을 쓴다
   const gameArt = useGameArt()
   // 겹 화면(핍의 집 · 영어 나무)의 뒷배경 — 홈과 같은 섬 1 새벽 그림(있을 때만)
-  const backdrop = gameArt ? gameAsset('home1-far') : null
+  const backdrop = gameArt && sceneReady('tree') ? gameAsset('home1-far') : null
   return (
     <div ref={ref} className={`pc-root pc-stage${className ? ` ${className}` : ''}`} data-island={String(island)} data-papercut-screen={screen} data-parallax={parallax ? 'on' : 'off'} data-game-art={gameArt ? 'on' : 'off'} style={backdrop ? { ['--gm-backdrop' as string]: `url(${backdrop.src})` } : undefined}>
       <PaperDefs />
-      <GameArtContext.Provider value={gameArt}>
+      <GameArtSwitchContext.Provider value={gameArt}>
         <PaperScreenContext.Provider value={screen}>{children}</PaperScreenContext.Provider>
-      </GameArtContext.Provider>
+      </GameArtSwitchContext.Provider>
     </div>
   )
 }
