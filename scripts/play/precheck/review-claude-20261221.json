@@ -1,0 +1,1640 @@
+{
+ "model": "claude-opus-5-5",
+ "kind": "ai_review",
+ "at": "2026-12-21T03:54:14.701Z",
+ "scope": "apps/web/src/lib/play-factory/precheck/island23-precheck.json (60 units x 5 items)",
+ "checked": "target taught-status recomputed independently from curriculum-plan.ts RAW_UNITS (newWords+sightWords+practiceWords, island 1 included) — no target is taught at or before its unit; every answer index points at the word; no duplicate options; IPA rule fit checked by hand",
+ "systemic": [
+  "Answer position is a fixed rotation (build.mts answerSlot = (unitIdx*2+n)%3 → 1,2,0,1,2 / 0,1,2,0,1 / 2,0,1,2,0, zero breaks over 300 items) and unit-precheck.ts serves options in bundle order without shuffling — the position sequence is predictable. Shuffle per serve or randomize answerSlot with a seed.",
+  "Most contrast-2 items have exactly one option that contains the unit focus letter/pattern; if the screen shows the unit focus, those items are answerable by letter-spotting without listening.",
+  "8 of 10 review units (u6) do not sample one word per level rule (i2-l08/l09/l10, i3-l11/l12/l13/l14/l15); i3-l13-u5 mixed unit lacks o_e and u_e.",
+  "19 target words repeat across units, several with identical option sets (e.g. mark bark/mark/dark i2-l07-u4#4 = i3-l15-u1#2; jar i2-l09-u1#3 = i3-l15-u1#3; cone i3-l11-u6#4 = i3-l13-u3#3; lock/but/well appear 3 times)."
+ ],
+ "units": [
+  {
+   "unit_id": "i2-l06-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "read_pick target \"sell\" (and distractor \"tell\") is an abstract verb — no unambiguous picture; a child reading \"sell\" cannot reliably tell the sell picture from the tell picture. Same bell/sell/tell picture set is reused in i2-l06-u3#1 and i2-l08-u5#1.",
+     "suggest": "concrete s word, e.g. read_pick \"sock\" with sock/rock/lock pictures"
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "read_pick target \"tell\" is an abstract verb, not picturable; sell/tell pictures are interchangeable. Also identical option set to i2-l06-u1#1.",
+     "suggest": "concrete t word, e.g. read_pick \"tub\" with tub/cub/sub, or \"top\" with top/mop/hop pictures"
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "why": "ok — bell is concrete; note sell/tell distractor pictures are abstract and the same 3-picture set appears for the third time"
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss o (u2) and u (u3): gate/glow/goat are all g (u1)",
+     "suggest": "short-o word, e.g. \"mop\" with mop/map/mug"
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss o (u2) and u (u3): gate/glow/goat are all g (u1)",
+     "suggest": "short-u word, e.g. \"nut\" with nut/net/not"
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "weak fallback: \"yes\" is a whole word virtually every Korean child already knows by sight, so it measures sight recognition not y→/j/ decoding; unit already has 3 other y items and no qu item.",
+     "suggest": "qu word, e.g. \"quack\" with quack/back/snack, or \"yam\" with yam/jam/ham (j vs y contrast)"
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss j·z (u1) and y·x·qu (u3): way/week/wave are all w (u2)",
+     "suggest": "j/z word, e.g. \"jet\" with jet/net/wet"
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss j·z (u1) and y·x·qu (u3): way/week/wave are all w (u2)",
+     "suggest": "y/x/qu word, e.g. \"yam\" with yam/jam/ham or \"quilt\""
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss short-i CVC (u2): hang and path are both short a",
+     "suggest": "short-i CVC, e.g. \"lid\" with lid/lad/led"
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss sh, ch, th and the ng/ck mix: corn/cave/cage/cone/kite are all k (u5)",
+     "suggest": "sh word, e.g. \"shed\" with shed/sled/red"
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss sh, ch, th and the ng/ck mix: all five items are k (u5)",
+     "suggest": "ch word, e.g. \"chin\" with chin/thin/shin"
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss sh, ch, th and the ng/ck mix: all five items are k (u5)",
+     "suggest": "th word, e.g. \"moth\" with moth/mop/math"
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss sh, ch, th and the ng/ck mix: all five items are k (u5); cone/bone/phone is also repeated verbatim as i3-l13-u3#3",
+     "suggest": "ng word, e.g. \"rang\" with rang/ran/rag"
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss ng·nk (u1): flip and clay are both l-blends (u2)",
+     "suggest": "ng/nk word, e.g. \"sang\" with sang/sag/sand or \"honk\""
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "distractor \"raise\" /ɹeɪz/ vs target \"race\" /ɹeɪs/ differ only in final s/z voicing — near-minimal pair Korean 7–9 year-olds cannot reliably hear (final consonants devoice); raise is also the ai spelling taught next level.",
+     "suggest": "replace raise with a vowel contrast, e.g. race/rice/rose"
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "\"mate\" is not a child word (animal mating / British slang \"friend\"); confusing or awkward meaning for 7–9 year-olds.",
+     "suggest": "other a_e word, e.g. \"cape\" with cape/cap/cup or \"lane\""
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true,
+     "why": "ok (weak fallback checked): broke /bɹoʊk/ is a true o_e; break/brick differ by vowel; kid-safe as \"the cup broke\""
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "weak fallback: \"robe\" is uncommon for children, and robe/road differ only by an unreleased final b vs d — very hard to hear for Korean learners; only one option (robe) carries o_e so it is also rule-guessable.",
+     "suggest": "o_e word with clear contrast, e.g. \"joke\" with joke/jog/jug or \"pole\" with pole/pile/pool"
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "why": "ok (pinned): cute /kjut/ u_e, cut/kite clearly differ"
+    },
+    {
+     "n": 2,
+     "ok": true,
+     "why": "ok (pinned): huge /hjudʒ/ u_e, hug/hide clearly differ"
+    },
+    {
+     "n": 3,
+     "ok": true,
+     "why": "ok: rule /ɹul/ valid u_e (/u/ after r); cool/fool differ by onset"
+    },
+    {
+     "n": 4,
+     "ok": true,
+     "why": "ok: tune /tun/ (US) u_e; moon/town differ"
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "weak fallback (tier 3): \"include\" is a 2-syllable academic word; distractors instead/indeed are abstract adverbs; all three start \"in-\" so the item tests long-word reading far above island 3 rather than u_e; not meaningful for 7–9 year-olds.",
+     "suggest": "one-syllable picturable u_e, e.g. \"flute\" with flute/float/flat, or \"cube\" with cube/cub/cab"
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "mixed magic-e unit has no o_e or u_e item: shade/gave are a_e and size/ride/wise are i_e (rules.ts rotates a_e,i_e,o_e,u_e).",
+     "suggest": "o_e word, e.g. \"hose\" with hose/house/his"
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "mixed magic-e unit has no u_e item (see #3).",
+     "suggest": "u_e word, e.g. \"cube\" with cube/cub/cab"
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss a_e, o_e and u_e: hide/bite/spine/ripe are i_e (u2), mine is i_e too",
+     "suggest": "a_e word, e.g. \"cape\" with cape/cap/cup"
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss a_e, o_e and u_e: four i_e items",
+     "suggest": "o_e word, e.g. \"pole\" with pole/pile/pool"
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss a_e, o_e and u_e: four i_e items",
+     "suggest": "u_e word, e.g. \"mule\" with mule/mile/mole"
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true,
+     "why": "ok; distractor \"mate\" is a slightly odd word for children (see i3-l13-u1#4) — consider \"mail\""
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "distractor \"race\" vs target \"raise\" differ only in final s/z voicing — near-minimal pair Korean children cannot reliably separate by ear.",
+     "suggest": "replace race with a vowel contrast, e.g. raise/rise/rose"
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true,
+     "why": "ok: too has homophone \"two\" (taught in island 1) but two is not among options; answer unique"
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true,
+     "why": "ok (weak fallback checked): owl /aʊl/ ow; out shares /aʊ/ so rule cannot be guessed; all/out audibly differ"
+    },
+    {
+     "n": 5,
+     "ok": true,
+     "why": "ok (weak fallback checked): how /haʊ/; high gives aʊ/aɪ contrast; cow is a taught distractor, fine"
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss ai·ay (u1) and ou·ow (u5): reach/seek/feed are all ee·ea (u2)",
+     "suggest": "ai/ay word, e.g. \"snail\" with snail/snake/nail"
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss ai·ay (u1) and ou·ow (u5): three ee·ea items",
+     "suggest": "ou/ow word, e.g. \"couch\" with couch/coach/catch"
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true,
+     "why": "ok (weak fallback checked): party /pɑɹti/ ar; sorry/forty audibly distinct; 2-syllable but kid-familiar"
+    },
+    {
+     "n": 5,
+     "ok": true,
+     "why": "ok (weak fallback checked): sharp /ʃɑɹp/; share (ar letters, /ɛɹ/) blocks spelling-only guessing; shape distinct"
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true,
+     "why": "ok (weak fallback checked): roar /ɹɔɹ/ oar; drawer is audibly dr- onset; drawer TTS may come out 1 or 2 syllables — \"road\" would be a cleaner swap if audio sounds odd"
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "review unit should sample one word per level unit rule (rules.ts precheckSlots); this level's items over-sample one rule and miss ar (u1): world and burn are both er (u3)",
+     "suggest": "ar word, e.g. \"barn\" with barn/born/burn"
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

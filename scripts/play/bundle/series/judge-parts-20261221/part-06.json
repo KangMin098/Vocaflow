@@ -1,0 +1,451 @@
+{
+ "schema": "vocaflow/play-series-judge-input@1",
+ "proposals_file": "scripts/play/bundle/series/proposals-20261221.json",
+ "series_count": 10,
+ "series": [
+  {
+   "series_id": "author:liesl-jobson",
+   "kind": "author",
+   "name": "Liesl Jobson",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+     "proposed_order": 1,
+     "title": "A Fish and a Gift",
+     "source": "book_dash",
+     "authors_all": [
+      "Liesl Jobson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“A Fish and a Gift”. Written by Liesl Jobson. Illustrated by Jesse Breytenbach. Designed by Andy Thesen. Book Dash (https://bookdash.org/books/a-fish-and-a-gift/) — CC BY 4.0",
+     "description": "Yusuf waits on the beach while Papa pushes out his boat. Surfers, turtles and sharks come from the sea. What will Papa bring back for Yusuf?",
+     "island_level": 4,
+     "word_count": 655,
+     "proposal_reason": "첫 글쓴이 Liesl Jobson"
+    },
+    {
+     "book_id": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+     "proposed_order": 2,
+     "title": "Together We're Strong",
+     "source": "lets_read",
+     "authors_all": [
+      "Liesl Jobson"
+     ],
+     "illustrators": [
+      "Alice Toich"
+     ],
+     "publisher": "Book Dash",
+     "categories": [],
+     "credit_line": "Together We're Strong (English), written by Liesl Jobson, illustrated by Alice Toich, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/582addf7-bdad-4da4-8dcd-e38f02b8ac57?bookLang=4846240843956224, originally published at https://bookdash.org/books/together-were-strong/.",
+     "description": "From the day she was born to the day she died, Albertina Sisulu lived a life of love and sacrifice. A brave girl who rode a horse, she was a blessing to her family, to her community and to South Africa. This story of a unique and powerful woman, who stood up for her beliefs no matter what, will insp",
+     "island_level": 5,
+     "word_count": 1661,
+     "proposal_reason": "첫 글쓴이 Liesl Jobson"
+    }
+   ]
+  },
+  {
+   "series_id": "author:lorato-trok",
+   "kind": "author",
+   "name": "Lorato Trok",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "475d9b8c-d563-4cca-a37f-599f51363613",
+     "proposed_order": 1,
+     "title": "Why do we need bees?",
+     "source": "african_storybook",
+     "authors_all": [
+      "Lorato Trok",
+      "African Storybook"
+     ],
+     "illustrators": [
+      "Zainab Tambawalla"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Why do we need bees?, written by Lorato Trok, translated by African Storybook, Lorato Trok, illustrated by Zainab Tambawalla, language: English, © African Storybook Initiative 2021, Pratham Books (images), licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=36038)",
+     "description": "Reabetswe and Rebone visit the National Botanical Gardens. It turns out to be a competition about who knows the most about these useful insects. This story was inspired by \\'Why do bees buzz?\\',  published on StoryWeaver. (The writing and publishing of this storybook was made possible by funding fro",
+     "island_level": 5,
+     "word_count": 515,
+     "proposal_reason": "첫 글쓴이 Lorato Trok"
+    },
+    {
+     "book_id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+     "proposed_order": 2,
+     "title": "Mr Mkhize\\'s quarters",
+     "source": "african_storybook",
+     "authors_all": [
+      "Lorato Trok"
+     ],
+     "illustrators": [
+      "Marleen Visser"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Mr Mkhize's quarters, written by Lorato Trok, illustrated by Marleen Visser, language: English, © African Storybook Initiative 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=15732)",
+     "description": "A story about quarters, and lunch. (This storybook was made possible by a grant from the Oppenheimer Memorial Trust.).",
+     "island_level": 5,
+     "word_count": 679,
+     "proposal_reason": "첫 글쓴이 Lorato Trok"
+    }
+   ]
+  },
+  {
+   "series_id": "author:madhav-chavan",
+   "kind": "author",
+   "name": "Madhav Chavan",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+     "proposed_order": 1,
+     "title": "Colours",
+     "source": "african_storybook",
+     "authors_all": [
+      "Madhav Chavan"
+     ],
+     "illustrators": [
+      "Rijuta Ghate"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Colours, written by Madhav Chavan, illustrated by Rijuta Ghate, language: English, © Pratham Books 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=1927)",
+     "description": "We ask why things are different colours.",
+     "island_level": 2,
+     "word_count": 65,
+     "proposal_reason": "첫 글쓴이 Madhav Chavan"
+    },
+    {
+     "book_id": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+     "proposed_order": 2,
+     "title": "Where is my bat?",
+     "source": "african_storybook",
+     "authors_all": [
+      "Madhav Chavan"
+     ],
+     "illustrators": [
+      "Rijuta Ghate"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Where is my bat?, written by Madhav Chavan, illustrated by Rijuta Ghate, language: English, © Pratham Books 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=2615)",
+     "description": "A boy is looking everywhere for his cricket bat. Will he find it?",
+     "island_level": 2,
+     "word_count": 77,
+     "proposal_reason": "첫 글쓴이 Madhav Chavan"
+    }
+   ]
+  },
+  {
+   "series_id": "author:manohar-chamoli",
+   "kind": "author",
+   "name": "Manohar Chamoli",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+     "proposed_order": 1,
+     "title": "Now I've Got You!",
+     "source": "lets_read",
+     "authors_all": [
+      "Manohar Chamoli"
+     ],
+     "illustrators": [
+      "Mayukh Gosh"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Now I've Got You! (English), written by Manohar Chamoli, illustrated by Mayukh Gosh, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/c13ede7b-d0ed-4ceb-a3cb-9d108cc9fdba?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/39638-aata-too-sampalaas.",
+     "description": "One day, Frog catches Wasp. “Now I've got you!\" Frog says. But Wasp sees that Frog is in trouble, too! In a humorous chain of events, each animal is caught and nearly eaten by another, until Wasp comes up with a clever solution to save them all!",
+     "island_level": 2,
+     "word_count": 145,
+     "proposal_reason": "첫 글쓴이 Manohar Chamoli"
+    },
+    {
+     "book_id": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+     "proposed_order": 2,
+     "title": "The Walking Mountain",
+     "source": "gdl",
+     "authors_all": [
+      "Manohar Chamoli"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The Walking Mountain”. Author: Manohar Chamoli · Illustrator: Jitendra Thakur · Translator: Gouri Srinidhi. Publisher: StoryWeaver. This story:The Walking Mountainis translated byGouri Srinidhi. The © for this translation lies with Room to Read, 2018. Some rights reserved. Released under CC BY 4.0 license.Based on Original story:'चलता पहाड़', byManohar Chamoli. © Room to Read , 2016. Some rights r",
+     "description": "One day, a camel gets buried in a sandstorm. Only his humps can be seen. Two tortoises climb on the humps, thinking they are mountains. But when the ‘mountain’ starts to walk, the tortoises call him a ‘walking mountain’! After the camel is mistaken for a mountain several times, he goes in search of a real mountain. Does he find one?",
+     "island_level": 3,
+     "word_count": 346,
+     "proposal_reason": "첫 글쓴이 Manohar Chamoli"
+    }
+   ]
+  },
+  {
+   "series_id": "author:matthew-kalil",
+   "kind": "author",
+   "name": "Matthew Kalil",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "377135ae-9190-43dd-8583-6846a180ed57",
+     "proposed_order": 1,
+     "title": "Samoosas!",
+     "source": "book_dash",
+     "authors_all": [
+      "Matthew Kalil"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Samoosas!”. Written by Matthew Kalil. Illustrated by Subi Bosa. Designed by Jessica Janutsch. Edited by Angela Briggs. Book Dash (https://bookdash.org/books/samoosas/) — CC BY 4.0",
+     "description": "Chop! Shake! Fold! Amir’s samoosas aren’t perfect triangles, but Grandma knows: different can be delicious.",
+     "island_level": 2,
+     "word_count": 146,
+     "proposal_reason": "첫 글쓴이 Matthew Kalil"
+    },
+    {
+     "book_id": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+     "proposed_order": 2,
+     "title": "Grandpa Farouk’s Garden",
+     "source": "book_dash",
+     "authors_all": [
+      "Matthew Kalil"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Grandpa Farouk’s Garden”. Written by Matthew Kalil. Illustrated by Sam van Riet. Designed by Nina Lewis. Edited by Ingrid Nye. Book Dash (https://bookdash.org/books/grandpa-farouks-garden/) — CC BY 4.0",
+     "description": "Amir loves Grandpa Farouk’s garden. But it’s dying. What can Amir do to help?",
+     "island_level": 3,
+     "word_count": 221,
+     "proposal_reason": "첫 글쓴이 Matthew Kalil"
+    }
+   ]
+  },
+  {
+   "series_id": "author:melissa-fagan",
+   "kind": "author",
+   "name": "Melissa Fagan",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+     "proposed_order": 1,
+     "title": "Where is Thabo?",
+     "source": "book_dash",
+     "authors_all": [
+      "Melissa Fagan"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Where is Thabo?”. Written by Melissa Fagan. Illustrated by Ndumiso Nyoni. Designed by Fathima Kathrada. Edited by Bongani Kona. Book Dash (https://bookdash.org/books/where-is-thabo/) — CC BY 4.0",
+     "description": "Thabo’s family is getting ready for the day and making a big mess as they hurry to get things done. But where is Thabo?",
+     "island_level": 2,
+     "word_count": 102,
+     "proposal_reason": "첫 글쓴이 Melissa Fagan"
+    },
+    {
+     "book_id": "69985581-b57e-4f1a-ac58-04895ecb524d",
+     "proposed_order": 2,
+     "title": "The best thing ever",
+     "source": "book_dash",
+     "authors_all": [
+      "Melissa Fagan"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The best thing ever”. Written by Melissa Fagan. Illustrated by Lauren Nel. Designed by Stefania Origgi. Book Dash (https://bookdash.org/books/the-best-thing-ever/) — CC BY 4.0",
+     "description": "Muzi loves to build with his toys. But when he leaves them behind to travel to uGogo’s house, he discovers something very special about the world. And he learns something […]",
+     "island_level": 3,
+     "word_count": 181,
+     "proposal_reason": "첫 글쓴이 Melissa Fagan"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nathalie-koenig",
+   "kind": "author",
+   "name": "Nathalie Koenig",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "ba9c8f31-9939-45fb-b766-a6448f316163",
+     "proposed_order": 1,
+     "title": "Clever Pig",
+     "source": "book_dash",
+     "authors_all": [
+      "Nathalie Koenig"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Clever Pig”. Written by Nathalie Koenig. Illustrated by Joshua Morgan. Designed by Lee-Ann Knowles. Edited by Carol Kagezi. Book Dash (https://bookdash.org/books/clever-pig/) — CC BY 4.0",
+     "description": "Pig loves to play! Clever Pig One day, Pig is gone. Will Pig come back?",
+     "island_level": 2,
+     "word_count": 68,
+     "proposal_reason": "첫 글쓴이 Nathalie Koenig"
+    },
+    {
+     "book_id": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+     "proposed_order": 2,
+     "title": "Jock and Me",
+     "source": "book_dash",
+     "authors_all": [
+      "Nathalie Koenig"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Jock and Me”. Written by Nathalie Koenig. Illustrated by Rebecca Potterton. Designed by Bronwyn Webb. Edited by Alison Ziki. Book Dash (https://bookdash.org/books/jock-and-me/) — CC BY 4.0",
+     "description": "Jock the dog is our good, old friend. Come have fun with us!",
+     "island_level": 2,
+     "word_count": 71,
+     "proposal_reason": "첫 글쓴이 Nathalie Koenig"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nicola-rijsdijk",
+   "kind": "author",
+   "name": "Nicola Rijsdijk",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+     "proposed_order": 1,
+     "title": "Come back, cat!",
+     "source": "book_dash",
+     "authors_all": [
+      "Nicola Rijsdijk"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Come back, cat!”. Written by Nicola Rijsdijk. Illustrated by Karen Lilje. Designed by Sam Scarborough. Book Dash (https://bookdash.org/books/come-back-cat/) — CC BY 4.0",
+     "description": "A delightful tale about an independent cat.",
+     "island_level": 2,
+     "word_count": 59,
+     "proposal_reason": "첫 글쓴이 Nicola Rijsdijk"
+    },
+    {
+     "book_id": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+     "proposed_order": 2,
+     "title": "A Tiny Seed",
+     "source": "lets_read",
+     "authors_all": [
+      "Nicola Rijsdijk"
+     ],
+     "illustrators": [
+      "Maya Marshak"
+     ],
+     "publisher": "Book Dash",
+     "categories": [],
+     "credit_line": "A Tiny Seed (English), written by Nicola Rijsdijk, illustrated by Maya Marshak, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/db780a75-5787-4a09-847f-cefd5c48ba90?bookLang=4846240843956224, originally published at https://bookdash.org/books/a-tiny-seed/.",
+     "description": "In a village on the slopes of Mount Kenya, a little girl worked in the fields with her mother. She worried as she saw the big forests disappearing, but she knew the power of a tiny seed.",
+     "island_level": 4,
+     "word_count": 413,
+     "proposal_reason": "첫 글쓴이 Nicola Rijsdijk"
+    }
+   ]
+  },
+  {
+   "series_id": "author:othong-khaminsou",
+   "kind": "author",
+   "name": "Othong KhamInsou",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+     "proposed_order": 1,
+     "title": "Flower Garden",
+     "source": "lets_read",
+     "authors_all": [
+      "Othong KhamInsou"
+     ],
+     "illustrators": [
+      "Phounsouk Samountee"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Flower Garden (English), written by Othong KhamInsou, illustrated by Phounsouk Samountee, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/d81d4225-cc15-42ac-b4f9-327aae139ffe?bookLang=4846240843956224",
+     "description": "A flower garden is full of different types of flowers, and there are some insects that like smelling the flowers. What flowers are there in the garden?",
+     "island_level": 2,
+     "word_count": 86,
+     "proposal_reason": "첫 글쓴이 Othong KhamInsou"
+    },
+    {
+     "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+     "proposed_order": 2,
+     "title": "Tools for Rice Farming",
+     "source": "lets_read",
+     "authors_all": [
+      "Othong KhamInsou"
+     ],
+     "illustrators": [
+      "Ounla Santhi"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Tools for Rice Farming (English), written by Othong KhamInsou, illustrated by Ounla Santhi, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/459277bb-07e9-435c-8df7-0515ca2f7ab4?bookLang=4846240843956224",
+     "description": "Rice farming season has arrived. There are many tools for rice farming. What are they and how are they used?",
+     "island_level": 2,
+     "word_count": 109,
+     "proposal_reason": "첫 글쓴이 Othong KhamInsou"
+    }
+   ]
+  },
+  {
+   "series_id": "author:penelope-smith",
+   "kind": "author",
+   "name": "Penelope Smith",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+     "proposed_order": 1,
+     "title": "Share it fair!",
+     "source": "african_storybook",
+     "authors_all": [
+      "Penelope Smith"
+     ],
+     "illustrators": [
+      "Magriet Brink"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Share it fair!, written by Penelope Smith, illustrated by Magriet Brink, language: English, © African Storybook Initiative 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=16510)",
+     "description": "A maths story about the importance of sharing,  even when it is difficult to work out exactly how to share fairly! (This maths storybook was made possible by funding from the Oppenheimer Memorial Trust.).",
+     "island_level": 5,
+     "word_count": 622,
+     "proposal_reason": "첫 글쓴이 Penelope Smith"
+    },
+    {
+     "book_id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+     "proposed_order": 2,
+     "title": "Counting cabbages",
+     "source": "african_storybook",
+     "authors_all": [
+      "Penelope Smith"
+     ],
+     "illustrators": [
+      "Magriet Brink"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Counting cabbages, written by Penelope Smith, illustrated by Magriet Brink, language: English, © African Storybook Initiative 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19421)",
+     "description": "A maths story about counting and sharing. (This storybook was made possible by funding from the Oppenheimer Memorial Trust.).",
+     "island_level": 4,
+     "word_count": 626,
+     "proposal_reason": "첫 글쓴이 Penelope Smith"
+    }
+   ]
+  }
+ ],
+ "part": 6
+}

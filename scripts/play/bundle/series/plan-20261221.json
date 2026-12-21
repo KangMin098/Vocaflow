@@ -1,0 +1,5268 @@
+{
+ "schema": "vocaflow/play-series-plan@1",
+ "judges": [
+  {
+   "model": "gpt-6-luna",
+   "at": "2026-12-21T02:50:33.134Z",
+   "file": "scripts/play/bundle/series/judge-codex-20261221.json"
+  },
+  {
+   "model": "claude-opus-5-5",
+   "at": "2026-12-21T02:53:48.933Z",
+   "file": "scripts/play/bundle/series/judge-claude-20261221.json"
+  }
+ ],
+ "summary": {
+  "proposed": 80,
+  "agreed": 73,
+  "disagreed": 7,
+  "rows": 223
+ },
+ "agreed": [
+  {
+   "series_id": "hero:anansi",
+   "members": 5
+  },
+  {
+   "series_id": "hero:sister-sister",
+   "members": 7
+  },
+  {
+   "series_id": "hero:cat-and-dog",
+   "members": 3
+  },
+  {
+   "series_id": "author:ursula-nafula",
+   "members": 12
+  },
+  {
+   "series_id": "author:roopa-pai",
+   "members": 4
+  },
+  {
+   "series_id": "author:mimi-werna",
+   "members": 9
+  },
+  {
+   "series_id": "author:alyson-curro",
+   "members": 8
+  },
+  {
+   "series_id": "author:tandi-jackson",
+   "members": 8
+  },
+  {
+   "series_id": "author:kanchan-bannerjee",
+   "members": 7
+  },
+  {
+   "series_id": "author:nina-orange",
+   "members": 5
+  },
+  {
+   "series_id": "author:rohini-nilekani",
+   "members": 5
+  },
+  {
+   "series_id": "author:sam-wilson",
+   "members": 5
+  },
+  {
+   "series_id": "author:marion-drew",
+   "members": 4
+  },
+  {
+   "series_id": "author:natasha-sharma",
+   "members": 4
+  },
+  {
+   "series_id": "author:shabnam-minwalla",
+   "members": 4
+  },
+  {
+   "series_id": "author:diane-awerbuck",
+   "members": 2
+  },
+  {
+   "series_id": "author:jaco-jacobs",
+   "members": 3
+  },
+  {
+   "series_id": "author:jade-mathieson",
+   "members": 3
+  },
+  {
+   "series_id": "author:khothatso-ranoosi",
+   "members": 3
+  },
+  {
+   "series_id": "author:lavina-mahbubani",
+   "members": 3
+  },
+  {
+   "series_id": "author:lawrence-a-konjuro",
+   "members": 3
+  },
+  {
+   "series_id": "author:mala-kumar",
+   "members": 4
+  },
+  {
+   "series_id": "author:nabanita-deshmukh",
+   "members": 3
+  },
+  {
+   "series_id": "author:sarah-mcgregor",
+   "members": 3
+  },
+  {
+   "series_id": "author:sheela-preuitt",
+   "members": 3
+  },
+  {
+   "series_id": "author:veena-prasad",
+   "members": 3
+  },
+  {
+   "series_id": "author:venkatramana-gowda",
+   "members": 3
+  },
+  {
+   "series_id": "author:alisha-berger",
+   "members": 2
+  },
+  {
+   "series_id": "author:anuradha",
+   "members": 2
+  },
+  {
+   "series_id": "author:athieno-gertrude",
+   "members": 2
+  },
+  {
+   "series_id": "author:bridget-krone",
+   "members": 2
+  },
+  {
+   "series_id": "author:candice-dingwall",
+   "members": 2
+  },
+  {
+   "series_id": "author:caren-echesa",
+   "members": 2
+  },
+  {
+   "series_id": "author:clare-verbeek",
+   "members": 2
+  },
+  {
+   "series_id": "author:connie-makgabo",
+   "members": 2
+  },
+  {
+   "series_id": "author:corinne-lamoral-rosmarin",
+   "members": 2
+  },
+  {
+   "series_id": "author:crystal-warren",
+   "members": 2
+  },
+  {
+   "series_id": "author:edna-gicovi",
+   "members": 2
+  },
+  {
+   "series_id": "author:elana-bregin",
+   "members": 2
+  },
+  {
+   "series_id": "author:gayathri-tirthapura",
+   "members": 2
+  },
+  {
+   "series_id": "author:hani-du-toit",
+   "members": 2
+  },
+  {
+   "series_id": "author:ingrid-schechter",
+   "members": 2
+  },
+  {
+   "series_id": "author:kiran-kasturia",
+   "members": 2
+  },
+  {
+   "series_id": "author:leo-daly",
+   "members": 2
+  },
+  {
+   "series_id": "author:letta-machoga",
+   "members": 2
+  },
+  {
+   "series_id": "author:liesl-jobson",
+   "members": 2
+  },
+  {
+   "series_id": "author:lorato-trok",
+   "members": 2
+  },
+  {
+   "series_id": "author:madhav-chavan",
+   "members": 2
+  },
+  {
+   "series_id": "author:manohar-chamoli",
+   "members": 2
+  },
+  {
+   "series_id": "author:matthew-kalil",
+   "members": 2
+  },
+  {
+   "series_id": "author:melissa-fagan",
+   "members": 2
+  },
+  {
+   "series_id": "author:nathalie-koenig",
+   "members": 2
+  },
+  {
+   "series_id": "author:nicola-rijsdijk",
+   "members": 2
+  },
+  {
+   "series_id": "author:othong-khaminsou",
+   "members": 2
+  },
+  {
+   "series_id": "author:penelope-smith",
+   "members": 2
+  },
+  {
+   "series_id": "author:peter-k-amoabil",
+   "members": 2
+  },
+  {
+   "series_id": "author:priyadarshini-gogoi",
+   "members": 2
+  },
+  {
+   "series_id": "author:rajiv-eipe",
+   "members": 2
+  },
+  {
+   "series_id": "author:rukmini-banerji",
+   "members": 2
+  },
+  {
+   "series_id": "author:sam-beckbessinger",
+   "members": 2
+  },
+  {
+   "series_id": "author:sanjiv-jaiswal-sanjay",
+   "members": 2
+  },
+  {
+   "series_id": "author:sharon-uja-ikpoko",
+   "members": 2
+  },
+  {
+   "series_id": "author:simon-ipoo",
+   "members": 2
+  },
+  {
+   "series_id": "author:sudeshna-shome-ghosh",
+   "members": 2
+  },
+  {
+   "series_id": "author:tania-kliphuis",
+   "members": 2
+  },
+  {
+   "series_id": "author:varsha-joshi",
+   "members": 2
+  },
+  {
+   "series_id": "author:vinayak-varma",
+   "members": 2
+  },
+  {
+   "series_id": "author:wong-chew-wee",
+   "members": 2
+  },
+  {
+   "series_id": "author:yamini-vijayan",
+   "members": 2
+  },
+  {
+   "series_id": "theme:counting",
+   "members": 2
+  },
+  {
+   "series_id": "theme:colours",
+   "members": 3
+  },
+  {
+   "series_id": "theme:birthday",
+   "members": 6
+  },
+  {
+   "series_id": "theme:alphabet",
+   "members": 2
+  }
+ ],
+ "disagreed": [
+  {
+   "series_id": "author:komar-rien-komar-cheh",
+   "why": [
+    "B:reject"
+   ]
+  },
+  {
+   "series_id": "author:little-zebra-books",
+   "why": [
+    "B:reject"
+   ]
+  },
+  {
+   "series_id": "author:all-children-reading-cambodia",
+   "why": [
+    "B:reject"
+   ]
+  },
+  {
+   "series_id": "author:room-to-read",
+   "why": [
+    "A:reject",
+    "B:reject"
+   ]
+  },
+  {
+   "series_id": "author:judith-baker",
+   "why": [
+    "B:reject"
+   ]
+  },
+  {
+   "series_id": "author:thobile-gama",
+   "why": [
+    "B:reject"
+   ]
+  },
+  {
+   "series_id": "author:ubongo",
+   "why": [
+    "B:reject"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "bundle_id": "2db9db5c-68ef-40d4-923f-8aad8c7cf081",
+   "book_id": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+   "title": "Lazy Anansi",
+   "elements_sha256_before": "ccae6598fa715fdfddfcc8576faee60d4493f78fe119b0a3919cd5f48c3c2282",
+   "series": {
+    "id": "hero:anansi",
+    "kind": "hero",
+    "order": 1,
+    "name": "Anansi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "404cf316-2fcf-4904-849c-732af8623f52",
+   "book_id": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+   "title": "Anansi and wisdom",
+   "elements_sha256_before": "76a109936622087489ab53b06c42683a45ac7ef74ced66fb68753e8812b59492",
+   "series": {
+    "id": "hero:anansi",
+    "kind": "hero",
+    "order": 2,
+    "name": "Anansi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a641cd4c-ccab-4c53-b042-f1618eb4f875",
+   "book_id": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+   "title": "Anansi and Vulture",
+   "elements_sha256_before": "2848db1539f467dc184225582e7b85aaf6f7edd84facd2c35391e1e8612c38c7",
+   "series": {
+    "id": "hero:anansi",
+    "kind": "hero",
+    "order": 3,
+    "name": "Anansi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "93f84426-21ec-4d15-a743-88167fd6833a",
+   "book_id": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+   "title": "Anansi and Turtle",
+   "elements_sha256_before": "579ada43fd18e6f6fa92402564ff81993b965beaea402067799a96f16594313d",
+   "series": {
+    "id": "hero:anansi",
+    "kind": "hero",
+    "order": 4,
+    "name": "Anansi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e1d9db38-8adc-417a-98ac-b4b99bc53654",
+   "book_id": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+   "title": "Anansi, the Crows, and the Crocodiles",
+   "elements_sha256_before": "5e74c87c931874579231f8dc5dbbbbe0c4a71b73628dccab17800658b24b81e1",
+   "series": {
+    "id": "hero:anansi",
+    "kind": "hero",
+    "order": 5,
+    "name": "Anansi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "08627dea-a2c1-4d05-8986-f9ebbe6de702",
+   "book_id": "50e1932d-f34a-4347-a90e-1e455b791e43",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "elements_sha256_before": "ae653764567f7fd01f9b5cc77f1ce33fee7c7f2df480e42567b688ff4472337b",
+   "series": {
+    "id": "hero:sister-sister",
+    "kind": "hero",
+    "order": 1,
+    "name": "Sister! Sister!",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "ec7ad4f8-5542-4b26-8938-fbfaa0de36d1",
+   "book_id": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "elements_sha256_before": "7ff74f2c5a3d2384cac5e83b8a0cc1acc1736629f8de6e10fd1ce4b03bf8a200",
+   "series": {
+    "id": "hero:sister-sister",
+    "kind": "hero",
+    "order": 2,
+    "name": "Sister! Sister!",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "99fa8f0b-0a54-4f67-9c17-6a4cf130892c",
+   "book_id": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "elements_sha256_before": "99c4b55b2fc48836133b22be79a1679d0b8d4022940ff0a417dcd3b3faffe577",
+   "series": {
+    "id": "hero:sister-sister",
+    "kind": "hero",
+    "order": 3,
+    "name": "Sister! Sister!",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "adc72be7-a7b2-4cd9-921f-c3230ca89513",
+   "book_id": "1a291673-8770-4f1b-9447-f68c167d83fd",
+   "title": "Sister! Sister! Why is the Sky So Blue?",
+   "elements_sha256_before": "cbd3fd16f45d1bdae7c5e9321513d78060eb6e3c04dabb6449537720c0ffb6fa",
+   "series": {
+    "id": "hero:sister-sister",
+    "kind": "hero",
+    "order": 4,
+    "name": "Sister! Sister!",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5019d69d-fb90-4914-8e6c-ad6558bbdbdd",
+   "book_id": "b28326dd-a4e3-4098-987f-2dc209dda889",
+   "title": "Sister! Sister! Why is the Sky So Blue?",
+   "elements_sha256_before": "6d006a02fdc96b1950b4530adbbbbfc127953fad7ddb0f5bf6a9eab2fc298f66",
+   "series": {
+    "id": "hero:sister-sister",
+    "kind": "hero",
+    "order": 5,
+    "name": "Sister! Sister!",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "7c272a7d-fb1b-4f40-90a1-cdd1cd95e9c6",
+   "book_id": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+   "title": "Sister! Sister! Where Does Thunder Come From?",
+   "elements_sha256_before": "c53965b27cec3ea5036be87386e49e478582dd3af83ac7a7b314a2b33afcfa6b",
+   "series": {
+    "id": "hero:sister-sister",
+    "kind": "hero",
+    "order": 6,
+    "name": "Sister! Sister!",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "2670adb6-2ac0-49c4-9702-0fa3139fcf75",
+   "book_id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+   "title": "Sister, Sister, Why Don't Things Fall Up?",
+   "elements_sha256_before": "d1eca07fe62351ac3f44486ecc6b4528bd3ae93a523dcbc93aa0a300a4131afc",
+   "series": {
+    "id": "hero:sister-sister",
+    "kind": "hero",
+    "order": 7,
+    "name": "Sister! Sister!",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "35e26b27-32c2-4568-9446-01471281beba",
+   "book_id": "11b79b03-08cb-4343-9306-d1367e051a48",
+   "title": "Cat & Dog and the Yam",
+   "elements_sha256_before": "e0c9c969b979e2c4214a611f005d5b2154e12c32a41c62b8dd25ec0d265113de",
+   "series": {
+    "id": "hero:cat-and-dog",
+    "kind": "hero",
+    "order": 1,
+    "name": "Cat & Dog",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "49bbd737-8c59-4e12-9c38-897fc898341a",
+   "book_id": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+   "title": "Cat & Dog and the Hat",
+   "elements_sha256_before": "2d82d1ed610d04932ed4e728977b3dd35a818c923aecba6efcf5e236ca3942a4",
+   "series": {
+    "id": "hero:cat-and-dog",
+    "kind": "hero",
+    "order": 2,
+    "name": "Cat & Dog",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "efd74289-2835-4b9c-b2c6-3be85d3f69cd",
+   "book_id": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+   "title": "Cat & Dog: Dog Is Cold",
+   "elements_sha256_before": "8ef30d89b50b945f509e561a3b636d8eed589b55bd813d82465f3afdf82353d4",
+   "series": {
+    "id": "hero:cat-and-dog",
+    "kind": "hero",
+    "order": 3,
+    "name": "Cat & Dog",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "3d6a8a23-eeaf-4b8b-9b4b-b825b8630cbe",
+   "book_id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+   "title": "I Am a Girl",
+   "elements_sha256_before": "56b5e313b4b1ab9804f648dd87a9fcf65ed4f3cae9fd5050a4de694403785d62",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 1,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "bce963c0-09ab-4fc1-ad04-f547dc09cfb6",
+   "book_id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+   "title": "I Like",
+   "elements_sha256_before": "1ffff30bcef0f143b401024f204649efd07afb6f6a7956ad257105a7be950fbe",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 2,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "2f82c15c-055f-4c90-aec1-2f5dd7a2a37c",
+   "book_id": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "elements_sha256_before": "9196f50561c5796a4ffadbeee1a60bb33ebc34c62e97c4fef60d638056a23cf0",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 3,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "eb5d0736-1a55-45ee-9e6b-9e72cad62cee",
+   "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "title": "Annoying mosquito",
+   "elements_sha256_before": "a2b2376d71c64d3e0c29311937fb971ed86b7de32ca9ce0a4ef1c838b7711f4f",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 4,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8a2b1234-2f1b-4f12-a628-1119cca2c339",
+   "book_id": "fd86b405-f943-45d6-9e2a-b62cbfefcec7",
+   "title": "Wind",
+   "elements_sha256_before": "0adc0648b5dff39abe67905158e88419be893f3ac8b32dea0d32cf77d722d667",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 5,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e5413f22-d065-474f-9529-60e4833a750a",
+   "book_id": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+   "title": "Khalai talks to plants",
+   "elements_sha256_before": "988518f15c9a21751b6bc9ba0c48f77749c218330023b8cfeb93e4958e32a8e8",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 6,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "0a9fdf44-d618-4273-a684-d1cef36cc23a",
+   "book_id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+   "title": "My first pair of shoes",
+   "elements_sha256_before": "f93819ac462d90e0bcad5707c078036302615ffa06fa5715f8a6af36c09212cd",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 7,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "1ee309c2-a2ea-4f70-b763-94b075b0c7cc",
+   "book_id": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+   "title": "Akai's special mat",
+   "elements_sha256_before": "d788d20b94a3131fe1ae0858d2f9019aafc4b8f7051cf75ac35f767e4d89437b",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 8,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "4909c7d1-6fea-412f-a379-573e6ce54ec7",
+   "book_id": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+   "title": "Grandma\\'s bananas",
+   "elements_sha256_before": "17d1b20d47287e65ebb4fa4baff2882b3646e022ac9fb5f0c420ef46dc0a10fc",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 9,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "20affdc5-baff-4bfa-846d-191626871b05",
+   "book_id": "df514a71-9a30-4d25-be06-91000b96c385",
+   "title": "Abike\\'s day",
+   "elements_sha256_before": "f55368a310ac7de32698886b69bd2d2dd9e4aa5e7e13d64603036bd584c44030",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 10,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "9c41fb08-ef18-425d-a0c4-42d096d68daf",
+   "book_id": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+   "title": "My first day at the market",
+   "elements_sha256_before": "208822d0df4b814cf0660749356816e6cb1fdeaa7b587a5350bf07465e54e4c3",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 11,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "138903ae-e086-40d2-8aa4-e9cf4357fda9",
+   "book_id": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "title": "Waiting for baby",
+   "elements_sha256_before": "8288137b3edd14b9b36f96e4f541d7fbc12fba12dc0216b861b9c3f7ed416eab",
+   "series": {
+    "id": "author:ursula-nafula",
+    "kind": "author",
+    "order": 12,
+    "name": "Ursula Nafula",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "91668585-2e72-4675-8ca9-1363b986f6e7",
+   "book_id": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+   "title": "Same Same or Different",
+   "elements_sha256_before": "200e993aba4a2999147b88fb84ba5707fc92249b5fc6bb61d1e2a45e81be807e",
+   "series": {
+    "id": "author:roopa-pai",
+    "kind": "author",
+    "order": 1,
+    "name": "Roopa Pai",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f6b43710-30ff-47a4-af80-952a1e61f20c",
+   "book_id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+   "title": "Devi and Bonda",
+   "elements_sha256_before": "a291755ed84a6ce1133248c6b1a0595d17e8d713296791232d79ff0c5249e1bc",
+   "series": {
+    "id": "author:roopa-pai",
+    "kind": "author",
+    "order": 2,
+    "name": "Roopa Pai",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "bf15f889-3e84-4f0d-81c5-7af6063ed984",
+   "book_id": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+   "title": "Devi and Bonda",
+   "elements_sha256_before": "b59ffb1b97249b5acc167c8dd2ab494ce0f91e7d110b7f1f59815342b70f9ac1",
+   "series": {
+    "id": "author:roopa-pai",
+    "kind": "author",
+    "order": 3,
+    "name": "Roopa Pai",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "bce98b7a-f1b1-47b4-855c-92820b5e4549",
+   "book_id": "4922e16a-0030-4027-afeb-4843e414758a",
+   "title": "Inside the World Wide Web",
+   "elements_sha256_before": "f3204259fa57a0569146d7b1dddf2e7f7e45add4c7f54a18188a36d03c57991c",
+   "series": {
+    "id": "author:roopa-pai",
+    "kind": "author",
+    "order": 4,
+    "name": "Roopa Pai",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "36a68456-6040-442c-a8ff-fa8ab494f48a",
+   "book_id": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+   "title": "I Dabble, Waddle, Wiggle, Quack",
+   "elements_sha256_before": "0df1b669802a27a2a8b72af477c41303dd90733f26bae0733d30f69a01f5b290",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 1,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "63851d44-58f8-4d9c-a84f-c53929e51512",
+   "book_id": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+   "title": "Beam's break from brushing",
+   "elements_sha256_before": "7ab4fb9a0171fc9bdd9563d55b094ea4fa15d9a8d1fce605116b13b8b5c569fc",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 2,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a006a832-3a2e-4e47-ad9a-4340cba60c56",
+   "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "elements_sha256_before": "abd74b8d06a07ebb5389279c7ff45b4b5ce50df3412ec78886c82a521bc300cf",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 3,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "65192a85-bdea-43dc-9566-b6e8e819618f",
+   "book_id": "6b7c1520-0214-45be-ae87-86c928e77e50",
+   "title": "Have you ever seen?",
+   "elements_sha256_before": "faa34595569b649a2415ebad294fd5f1dc75d97036468276b42a46377f8bfa4f",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 4,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "db294dbc-0035-4976-a280-f99297955aa0",
+   "book_id": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+   "title": "The Houses That Grew from the Earth",
+   "elements_sha256_before": "34e5086c8f8ee617772c3251a0f9bde48d8f3b4e06498dac5a7643b566b93700",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 5,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "03d67300-ab1d-4629-847a-8814fc2e9502",
+   "book_id": "d77adddb-4e32-482e-b3fa-896a3330c2e9",
+   "title": "Busy Busy Sun",
+   "elements_sha256_before": "e339ea0f2526d8424a66ef5589e2bea3a4de93c0da71a682eac073a0661ceffd",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 6,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "41302abe-77d7-417f-983a-476e3d313d3d",
+   "book_id": "17c37f08-3c94-4d58-aa2e-f8e560513151",
+   "title": "Emotions come and go",
+   "elements_sha256_before": "fb84c3eb40e14b9dd855ca6374a653452f3f2d8b3fee994579fa20e72f7a72b9",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 7,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "910fe89a-b5dc-472c-b24d-f70d9d8643d3",
+   "book_id": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+   "title": "Sentence Street",
+   "elements_sha256_before": "c8836c49ef35d1956b44256e7cdcd2d71545253d6a56b18b64a50c3b13029504",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 8,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d90136a1-c726-42c8-adc0-70eae30ca1d2",
+   "book_id": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+   "title": "26 Letter Alphabet",
+   "elements_sha256_before": "e52b15312934f0e19e8ed6d748e95a955c8539cf56eb059aaa9e1716c93678fa",
+   "series": {
+    "id": "author:mimi-werna",
+    "kind": "author",
+    "order": 9,
+    "name": "Mimi Werna",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "0f5eb833-d7ab-4a8c-a798-4677fbf0e7d3",
+   "book_id": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+   "title": "The Nun",
+   "elements_sha256_before": "f48c799869bc88332ecaf88320e5167f154d1fdb050803388c5e4ca030fea891",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 1,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5723d5f5-b6e4-49e1-9dc0-bf0235a14a26",
+   "book_id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+   "title": "The Journalist",
+   "elements_sha256_before": "b16e489cf47f9ef4c064360190a21439cb7b1b27a6c542716c2f1286f8401224",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 2,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "80b686a2-ba02-4685-9696-dcfafbfc6c18",
+   "book_id": "1effbe88-337f-4151-ac5c-614c31ad0968",
+   "title": "The Village Leader",
+   "elements_sha256_before": "fb01ee4f2645abde949a9ab76b072b9f8b2e35a4cb227614f609d86b8a59477b",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 3,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a27ff575-3390-42e7-a720-59b4f72f4800",
+   "book_id": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+   "title": "The Archer",
+   "elements_sha256_before": "d7803b4f620faf51492cb4b6d5508a7578f9e4d161e9d1294e2fd96fa63d7cc1",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 4,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "83504a91-209c-4464-a88a-0d70f398eb98",
+   "book_id": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+   "title": "The Queen",
+   "elements_sha256_before": "63cda8b0d316b6efd549eaef5dfec91539fa6585f3b0d3deee673e17b998d1c1",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 5,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "04ec5d10-c562-473b-b50a-37422b5b0f82",
+   "book_id": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+   "title": "The Doctor",
+   "elements_sha256_before": "7a531ee27d828d3f4d4f95053203a6a16bac3cea6b5d23f1bb8a9d16a5834453",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 6,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "da9040cf-25b8-46b7-b852-d20fa6d54d4b",
+   "book_id": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+   "title": "The Humanitarian",
+   "elements_sha256_before": "b77536a638819bafcbf7211a33061b748c4b5a33304c7e07411f97e1e27c5e0a",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 7,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "6aad9986-42f1-4560-8360-18827e9b7260",
+   "book_id": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+   "title": "The Humanitarian",
+   "elements_sha256_before": "7425f5a9730b0cf44d865adb7ec1b37a246becccc3ded2326f6f9cc1d1e1eac3",
+   "series": {
+    "id": "author:alyson-curro",
+    "kind": "author",
+    "order": 8,
+    "name": "Alyson Curro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "11785d78-d43b-4e9c-8f3b-cf198309e614",
+   "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+   "title": "Caterpillar Lives in Our Garden",
+   "elements_sha256_before": "247f45848832aac8a14c0ad292f0dd4bfb131f0ac4becaff97d5f1e06dc2856d",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 1,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "1de3f79b-2eb3-4b20-82f8-6ba140e822f2",
+   "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+   "title": "My Body",
+   "elements_sha256_before": "2649f2520ac1891b12fb3e883ad4459835fd1a1711a0400313f5fda8fbbd3597",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 2,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d22c354a-992b-4a8e-a11e-d26c472703fc",
+   "book_id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "title": "When Mama is Away",
+   "elements_sha256_before": "1fb9f60c9d0644e1ca0f30c37955ae1f7c16b8278ce0f0225ef000234cb5396d",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 3,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "97b93b5f-2d08-4769-81da-0dbafcb0f1af",
+   "book_id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "elements_sha256_before": "7d03b28b4de168fa2ca30c20a65893c874df2f4e2cb238ef26d2cafba4d084ec",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 4,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "54f30f83-3128-452b-ad43-7c972dc46a98",
+   "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "elements_sha256_before": "8d284bb7333dcc508069170f031e685b98952428ff7703f2dce8c126bbba04d7",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 5,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "1860be98-05b0-4f97-9d5c-d4ba8cff50e6",
+   "book_id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "elements_sha256_before": "0647934ffe694c79e9545fd263211c08d0ea27d243c386681cd6794984a275f5",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 6,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "1631e4b0-abdd-4614-9fa7-8033111985e5",
+   "book_id": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+   "title": "Peter's Peanuts",
+   "elements_sha256_before": "a46c9c928a50e473983626e51b36dc8b0f7e840c0411b83347bbb84b097b581a",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 7,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f247caed-031e-4396-8661-30e30df2470d",
+   "book_id": "9d7e925c-62ea-4f62-995e-147a074582a7",
+   "title": "Papa and the Snake",
+   "elements_sha256_before": "69d1792a9811554f4144fd54473cc70ef44d3afb8e2736f7886a88625177c733",
+   "series": {
+    "id": "author:tandi-jackson",
+    "kind": "author",
+    "order": 8,
+    "name": "Tandi Jackson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "7419994a-9e39-4526-852e-b319c14bcfb5",
+   "book_id": "b0cfe86a-9950-41d5-a574-729bf69e4221",
+   "title": "The Race",
+   "elements_sha256_before": "dd3a4decb27ed689dbbd9e2e837bf9f2f2c7ecb78149391b7594ba4837d50a47",
+   "series": {
+    "id": "author:kanchan-bannerjee",
+    "kind": "author",
+    "order": 1,
+    "name": "Kanchan Bannerjee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f153a9cc-7e63-41ff-8f4e-40bed69cbbf9",
+   "book_id": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "elements_sha256_before": "1f237c44373360cf866a14d197f4a57fb3eca9d29333f33ede54f94c205f2ffc",
+   "series": {
+    "id": "author:kanchan-bannerjee",
+    "kind": "author",
+    "order": 2,
+    "name": "Kanchan Bannerjee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5ff50f6b-9fa0-4735-994b-cfb9d34f8422",
+   "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "elements_sha256_before": "8eff0bae5b6eb99e680b81dc6bc1088709cface6781f4e1049c45de589bba3cf",
+   "series": {
+    "id": "author:kanchan-bannerjee",
+    "kind": "author",
+    "order": 3,
+    "name": "Kanchan Bannerjee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "9322a773-d3fe-4606-95c6-295352de3542",
+   "book_id": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "title": "Naughty Dog",
+   "elements_sha256_before": "cb6314cb8c33cce1c9251154854c68e8359eaa9ca2c758a2884150dc65063608",
+   "series": {
+    "id": "author:kanchan-bannerjee",
+    "kind": "author",
+    "order": 4,
+    "name": "Kanchan Bannerjee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d2508b69-0036-4376-85b8-bdfed0917e71",
+   "book_id": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+   "title": "Noisy Crows",
+   "elements_sha256_before": "d0855f314a14b5b853265ece84359c757565340869a03df67cb5ba3da5c3d382",
+   "series": {
+    "id": "author:kanchan-bannerjee",
+    "kind": "author",
+    "order": 5,
+    "name": "Kanchan Bannerjee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f600de16-8489-4a52-9f40-d0c9c1194d23",
+   "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "title": "Busy Ants",
+   "elements_sha256_before": "b3b4341ccdb1e7caaefdf916eaf1ddf0d1758ccc1a25364202be33de91755db5",
+   "series": {
+    "id": "author:kanchan-bannerjee",
+    "kind": "author",
+    "order": 6,
+    "name": "Kanchan Bannerjee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "fc05c30d-ce00-4a47-b8ef-db4f47fea210",
+   "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "elements_sha256_before": "ab2f207efddddc4d378388ccd0b6cfeaaf5bd407467319963526a590b1f97968",
+   "series": {
+    "id": "author:kanchan-bannerjee",
+    "kind": "author",
+    "order": 7,
+    "name": "Kanchan Bannerjee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "271856d7-d79d-4494-ba86-b28c96c970f2",
+   "book_id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "elements_sha256_before": "8e6620356e9cbbe499e6eadac69e89af87b26bc86ff6d1061c2a4b0dcce7c354",
+   "series": {
+    "id": "author:nina-orange",
+    "kind": "author",
+    "order": 1,
+    "name": "Nina Orange",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "elements_sha256_before": "e758ce30b1a7297b218ea3f7606294fe15a73c206207511b13a36fd15db80a66",
+   "series": {
+    "id": "author:nina-orange",
+    "kind": "author",
+    "order": 2,
+    "name": "Nina Orange",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "34753114-1e1b-413e-aa1c-0c02bc53b3a1",
+   "book_id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+   "title": "Keeper and His Nursery",
+   "elements_sha256_before": "520c1050da8eeb2dbc0d933e44b05296748d26ac1b712fd248d619d3184ee810",
+   "series": {
+    "id": "author:nina-orange",
+    "kind": "author",
+    "order": 3,
+    "name": "Nina Orange",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "b1bfe70a-da9f-490f-a577-5ec90f7c6b65",
+   "book_id": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+   "title": "Africa Unity Race",
+   "elements_sha256_before": "b1780c912627dca1e3185ba5b812d763719d5a3b1ea22827ddbda047ec6e0e09",
+   "series": {
+    "id": "author:nina-orange",
+    "kind": "author",
+    "order": 4,
+    "name": "Nina Orange",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "db832507-dcda-4b44-84f1-d6f39847e0a4",
+   "book_id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+   "title": "Ann interviews AI",
+   "elements_sha256_before": "eb1fba1c2556fd35337769bd80cdca8a16a19cace6fbdd7f549ecf2a8a6b61b5",
+   "series": {
+    "id": "author:nina-orange",
+    "kind": "author",
+    "order": 5,
+    "name": "Nina Orange",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a5ce9366-5441-4e8d-9ecc-65a0cb8f606a",
+   "book_id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+   "title": "The Moon and the Cap",
+   "elements_sha256_before": "035301fadc418d239e3662826fac5bdc5a559b3fb0ec66e14b95c4bf960d41cd",
+   "series": {
+    "id": "author:rohini-nilekani",
+    "kind": "author",
+    "order": 1,
+    "name": "Rohini Nilekani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "3adf4d73-7400-4880-b062-a879b28823cb",
+   "book_id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "elements_sha256_before": "a5f89e6616aebb495ac5dbe464bb6343faeec6fd47a5af5f3cc863de42d3ddea",
+   "series": {
+    "id": "author:rohini-nilekani",
+    "kind": "author",
+    "order": 2,
+    "name": "Rohini Nilekani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "433f637f-f780-45ad-aeb1-310948f4a17c",
+   "book_id": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+   "title": "Topsy Turvy",
+   "elements_sha256_before": "122cca2caff5b5a3d45b26e195e4b26e5f20ce2347eac7d66f2dda8be7eadab0",
+   "series": {
+    "id": "author:rohini-nilekani",
+    "kind": "author",
+    "order": 3,
+    "name": "Rohini Nilekani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "fe3a89df-e447-4625-9e19-7fc911ed2865",
+   "book_id": "e7439829-20fa-44d8-8938-88d67b4beffe",
+   "title": "Annual Haircut Day",
+   "elements_sha256_before": "8adeb7ef5d06c40a440430d2be8c1ca45f850987bd0efd184ae57f68e55f44a8",
+   "series": {
+    "id": "author:rohini-nilekani",
+    "kind": "author",
+    "order": 4,
+    "name": "Rohini Nilekani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "ad3e714c-de54-4297-8b6a-b76e0dd36420",
+   "book_id": "38215e15-e68d-45e1-85d9-31036008d353",
+   "title": "Grandma's Glasses",
+   "elements_sha256_before": "7cbd449ac41fb8c174f73452f1d175b4eab16756b330c0dc8c41134a6c98a46c",
+   "series": {
+    "id": "author:rohini-nilekani",
+    "kind": "author",
+    "order": 5,
+    "name": "Rohini Nilekani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "6a0f133c-b869-440e-8c64-a350d0a5b49f",
+   "book_id": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+   "title": "Shhhhh!",
+   "elements_sha256_before": "574c357d9d2ac7e1fe4ed445c1450f37d7ed0b39f8bcac2b2c9bb9336c4307a6",
+   "series": {
+    "id": "author:sam-wilson",
+    "kind": "author",
+    "order": 1,
+    "name": "Sam Wilson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "905d8533-22aa-43d7-936b-f0d5b6c0e437",
+   "book_id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "title": "Tikky! Boom! Tish!",
+   "elements_sha256_before": "1d9b249296e3495152ec0f23d977dd1690b5717eb75efe99a6e7d329b867a153",
+   "series": {
+    "id": "author:sam-wilson",
+    "kind": "author",
+    "order": 2,
+    "name": "Sam Wilson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "bb702fe1-105a-472b-a1a0-c5c0381f9d83",
+   "book_id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+   "title": "Tig’s World",
+   "elements_sha256_before": "64272eac290b88418a55d76176e69478a1d5a26c9e30054efac4363ddd1b712a",
+   "series": {
+    "id": "author:sam-wilson",
+    "kind": "author",
+    "order": 3,
+    "name": "Sam Wilson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c8d234a1-952e-4ec2-b596-dc37b617eb05",
+   "book_id": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+   "title": "You! Yes You!",
+   "elements_sha256_before": "3cafb676bc74b9bda7b1c0aef91b5d5e16f3365c9ba908825577fccf911d56fd",
+   "series": {
+    "id": "author:sam-wilson",
+    "kind": "author",
+    "order": 4,
+    "name": "Sam Wilson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "bc53ab96-1266-400a-9b33-445d0a79eb27",
+   "book_id": "70744de7-e574-4399-b392-e3668bdeb9f5",
+   "title": "The Elephant in the Room",
+   "elements_sha256_before": "aac7c51f99142eebf5faecefea1799455e35c01b6dc4c7c3c64e9e83d7e68677",
+   "series": {
+    "id": "author:sam-wilson",
+    "kind": "author",
+    "order": 5,
+    "name": "Sam Wilson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f0ede73f-c582-4e73-be47-b9e8a64c968d",
+   "book_id": "9068c946-3273-4d20-9850-ea5a2e941174",
+   "title": "My red ball",
+   "elements_sha256_before": "5aea3877fa89ba0773f7389bf54ea545b0960ed6751b758aaf952f75080e5916",
+   "series": {
+    "id": "author:marion-drew",
+    "kind": "author",
+    "order": 1,
+    "name": "Marion Drew",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "3dca8448-a7c9-4327-8892-ba9eddd57302",
+   "book_id": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+   "title": "Can We Eat a Rainbow?",
+   "elements_sha256_before": "deb0890d0d7499dd0530c6dd0e8ccc107a7951bd71c5ead5758befb4845310c0",
+   "series": {
+    "id": "author:marion-drew",
+    "kind": "author",
+    "order": 2,
+    "name": "Marion Drew",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "103d77b4-e703-41d0-9945-0b63fb1a84dd",
+   "book_id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+   "title": "Mme Maneo\\'s Pumpkin",
+   "elements_sha256_before": "e3c9a19bf8fafad31317a4e385e189ce78f2baeac06f69eb601e0b64839e6f7f",
+   "series": {
+    "id": "author:marion-drew",
+    "kind": "author",
+    "order": 3,
+    "name": "Marion Drew",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f588b4a9-4d22-416d-98cc-d62e91d1bd5c",
+   "book_id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+   "title": "Refiloe and the washed chickens",
+   "elements_sha256_before": "9b6ed52e06ffb24293b20af9b5fac78724f761288251237dbaa38dde59b7ce61",
+   "series": {
+    "id": "author:marion-drew",
+    "kind": "author",
+    "order": 4,
+    "name": "Marion Drew",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "509f47c7-529b-4f11-96bd-f2028859f28e",
+   "book_id": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+   "title": "Spot and Spike",
+   "elements_sha256_before": "8146af37b385512218d535748c2f20d709f3153b7b30c538987af94d44cac0ae",
+   "series": {
+    "id": "author:natasha-sharma",
+    "kind": "author",
+    "order": 1,
+    "name": "Natasha Sharma",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5a0b067c-0d16-4064-8eb2-35d560b03f81",
+   "book_id": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+   "title": "What Shall I Wear Today?",
+   "elements_sha256_before": "cf909c247cd7aca5bf1e325bd1aa4dc5bf11666230d91d2689252fe64751cc9d",
+   "series": {
+    "id": "author:natasha-sharma",
+    "kind": "author",
+    "order": 2,
+    "name": "Natasha Sharma",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "3c0cd1f6-d55c-4c02-81eb-3879b3c01ad2",
+   "book_id": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+   "title": "Anaya's Thumb",
+   "elements_sha256_before": "6dcad73e86d5e4604caa206597cfcbeda9aba6de56c69ea538e9bffc9199c7e3",
+   "series": {
+    "id": "author:natasha-sharma",
+    "kind": "author",
+    "order": 3,
+    "name": "Natasha Sharma",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f5602f14-2123-4002-8a4a-c1427661f254",
+   "book_id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+   "title": "Kaka and Munni: A Folktale from Punjab",
+   "elements_sha256_before": "29fe214a4d57d6a8860ff8ce011a2d62de8fcf4b56e4607f03285872c6211893",
+   "series": {
+    "id": "author:natasha-sharma",
+    "kind": "author",
+    "order": 4,
+    "name": "Natasha Sharma",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5b71f99b-837e-4ee6-bc66-a3e71edd9870",
+   "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "elements_sha256_before": "75ae9010d490384e534954904e01cf192a783995d7e44040ce341556be7f6b92",
+   "series": {
+    "id": "author:shabnam-minwalla",
+    "kind": "author",
+    "order": 1,
+    "name": "Shabnam Minwalla",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "0f4d0850-4e26-4ea1-95ad-f5bcc06aae9e",
+   "book_id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+   "title": "Let's Play Cricket",
+   "elements_sha256_before": "1a720c78f192313a67a7fa684651cb39808ec934d891e87e2da7b88ff234f91a",
+   "series": {
+    "id": "author:shabnam-minwalla",
+    "kind": "author",
+    "order": 2,
+    "name": "Shabnam Minwalla",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "91c9f450-4b49-4b8a-9e2d-b49edb80894a",
+   "book_id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "title": "An Umbrella for Druvi",
+   "elements_sha256_before": "fa36554faa70b87643a8fd0c39842b26dc1c835b46a14542cb779c0e858c2910",
+   "series": {
+    "id": "author:shabnam-minwalla",
+    "kind": "author",
+    "order": 3,
+    "name": "Shabnam Minwalla",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "9fdd4f9a-8af8-4162-9993-cae08ec7da52",
+   "book_id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+   "title": "Every Minute Counts",
+   "elements_sha256_before": "b82c7b3237aa8ed34fedfb6218d6ccd4e69d80f175a054cbc92d092133aed3cd",
+   "series": {
+    "id": "author:shabnam-minwalla",
+    "kind": "author",
+    "order": 4,
+    "name": "Shabnam Minwalla",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "41ffc1a1-724b-4ffc-be27-bfe8243f42c4",
+   "book_id": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+   "title": "Julia Loves Books",
+   "elements_sha256_before": "84baf4e1fd322d31ca37b83fa1de6f3da0453eb15575d976d0cc79eb7d153d46",
+   "series": {
+    "id": "author:diane-awerbuck",
+    "kind": "author",
+    "order": 1,
+    "name": "Diane Awerbuck",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "title": "How Do You Eat?",
+   "elements_sha256_before": "2d698e8aea7a078d9867514bc3f8e655970f17c8e5496e5d7375d46ac7051d81",
+   "series": {
+    "id": "author:diane-awerbuck",
+    "kind": "author",
+    "order": 2,
+    "name": "Diane Awerbuck",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "916fbffb-de17-476a-b83f-1fa80ff94382",
+   "book_id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+   "title": "Eagle\\'s needle",
+   "elements_sha256_before": "3bdb87c5318153eeb48d8395f29704f5d02844524945a3bafa3468acf86eebfc",
+   "series": {
+    "id": "author:jaco-jacobs",
+    "kind": "author",
+    "order": 1,
+    "name": "Jaco Jacobs",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "4f2a0343-0bbb-4c12-9dd1-c8956ff1def0",
+   "book_id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+   "title": "How Zebra got his stripes",
+   "elements_sha256_before": "c01c9c960df5d1ff0ca5174325a0135546c703dc7adaae33c8ded52f95e60f7b",
+   "series": {
+    "id": "author:jaco-jacobs",
+    "kind": "author",
+    "order": 2,
+    "name": "Jaco Jacobs",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "6ad93e11-7cc6-4f26-91a0-8d565b8918f4",
+   "book_id": "21c1471d-5314-417c-93f8-e2c1e2fa5b79",
+   "title": "Why Fly pesters Cow",
+   "elements_sha256_before": "97d642a5dae6db770e858667c3ce3fcb60e11e7ed6e8943f7a6efd6f5fb45271",
+   "series": {
+    "id": "author:jaco-jacobs",
+    "kind": "author",
+    "order": 3,
+    "name": "Jaco Jacobs",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f5fa3450-3e85-4727-8559-fa31609930c0",
+   "book_id": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+   "title": "Who is our friend?",
+   "elements_sha256_before": "73a3e38a2c8ab28ce60f4b3e4b766ce78a8e64b3d2a074cb9d818311ee2eaf0e",
+   "series": {
+    "id": "author:jade-mathieson",
+    "kind": "author",
+    "order": 1,
+    "name": "Jade Mathieson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e87560ec-7008-4864-9780-8cf7fe9c460f",
+   "book_id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+   "title": "Walking Together",
+   "elements_sha256_before": "0790b3b9e45fb229aff53ddadb69791354821c8b86efaf99e36886a6cd0e6a9c",
+   "series": {
+    "id": "author:jade-mathieson",
+    "kind": "author",
+    "order": 2,
+    "name": "Jade Mathieson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d74a51a6-a028-4134-aed7-a24166d6293f",
+   "book_id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+   "title": "Singing the Truth",
+   "elements_sha256_before": "ee5bcd2a1db7cef385ac7497b6fd80d10ffd2bbab1959de9965af9878778a658",
+   "series": {
+    "id": "author:jade-mathieson",
+    "kind": "author",
+    "order": 3,
+    "name": "Jade Mathieson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "45884f7c-960b-48ee-9ee4-91454094fe4f",
+   "book_id": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "title": "Funny story",
+   "elements_sha256_before": "0468d51bf0e5eeaf297dc5b5cd9aed8f331da866b55cd82f0e88535a55e978c4",
+   "series": {
+    "id": "author:khothatso-ranoosi",
+    "kind": "author",
+    "order": 1,
+    "name": "Khothatso Ranoosi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "43b532a8-02cd-4fcf-8bd6-518a0741930b",
+   "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "title": "Selemeng's cats",
+   "elements_sha256_before": "61c3cbaa7c0145d63a981e620c4a3263b260a011dfda8c9d21f58deedf20e5f3",
+   "series": {
+    "id": "author:khothatso-ranoosi",
+    "kind": "author",
+    "order": 2,
+    "name": "Khothatso Ranoosi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "acdc58f1-d878-4fb1-bc7c-08606e9e63cc",
+   "book_id": "d7a36175-7d2b-4840-ad28-87c25bc32aef",
+   "title": "The day the Sun went away",
+   "elements_sha256_before": "1806e18f3a9973fbbe6a079f096d9d6ff1aae85c56c635a17fea6214430f06b0",
+   "series": {
+    "id": "author:khothatso-ranoosi",
+    "kind": "author",
+    "order": 3,
+    "name": "Khothatso Ranoosi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "ce87e49f-3f05-4488-bed0-9490f8be06aa",
+   "book_id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+   "title": "The Magic Block",
+   "elements_sha256_before": "8d92f617d121ede8e02a340addbb0c005d45485e83be69c8d9fdba16ae53c075",
+   "series": {
+    "id": "author:lavina-mahbubani",
+    "kind": "author",
+    "order": 1,
+    "name": "Lavina Mahbubani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "847c3a17-4af6-43ba-9e14-6a5e762023b6",
+   "book_id": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "elements_sha256_before": "27345a07a4699bbd870faa896fe72d134b2ba43ea3025deafbed138ba834ada9",
+   "series": {
+    "id": "author:lavina-mahbubani",
+    "kind": "author",
+    "order": 2,
+    "name": "Lavina Mahbubani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "67c597c9-8ff6-4e8f-9efd-4ac98055e058",
+   "book_id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+   "title": "The Bone Puzzle",
+   "elements_sha256_before": "9b139401f4cdb6415b469e57804a4a31b7f610b6de5b73a0d4465544978ce342",
+   "series": {
+    "id": "author:lavina-mahbubani",
+    "kind": "author",
+    "order": 3,
+    "name": "Lavina Mahbubani",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "24898337-62b9-4164-b353-ba69bb96f67c",
+   "book_id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+   "title": "Day with my doll",
+   "elements_sha256_before": "ddba2946dec742e593258dcfb9f988d332d3249f623e3e209e81e2e41b6d2c65",
+   "series": {
+    "id": "author:lawrence-a-konjuro",
+    "kind": "author",
+    "order": 1,
+    "name": "Lawrence A. Konjuro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "2a939ed1-9f59-4b72-9b37-5cd086d53583",
+   "book_id": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+   "title": "Azizi the doll",
+   "elements_sha256_before": "fd8a181596f123836d37981bbceb3915fd29bd3fd548c8ce771ff3f65518068b",
+   "series": {
+    "id": "author:lawrence-a-konjuro",
+    "kind": "author",
+    "order": 2,
+    "name": "Lawrence A. Konjuro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "88a59c24-df59-43a6-bf1f-153c3f378c4d",
+   "book_id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+   "title": "Teacher Akinyi",
+   "elements_sha256_before": "168c2a036435fbf400f556782a4790d063112611dd80ebafff508f897da102bf",
+   "series": {
+    "id": "author:lawrence-a-konjuro",
+    "kind": "author",
+    "order": 3,
+    "name": "Lawrence A. Konjuro",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "85fbdc76-6ced-4839-8437-42de6657c9a5",
+   "book_id": "97746e60-ec7d-4432-bd2f-080452c288b9",
+   "title": "Where is Gogo?",
+   "elements_sha256_before": "db1add96641d9e14d993f22f9d898c27f570a538a720ae784e4e5d3749ea7305",
+   "series": {
+    "id": "author:mala-kumar",
+    "kind": "author",
+    "order": 1,
+    "name": "Mala Kumar",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "b971baa9-6e43-494f-94ee-81cb5489dd30",
+   "book_id": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+   "title": "I Want That One!",
+   "elements_sha256_before": "2f0a5a513edc5330c3fba19fc59403431648231be30e5997a8e5401a88047314",
+   "series": {
+    "id": "author:mala-kumar",
+    "kind": "author",
+    "order": 2,
+    "name": "Mala Kumar",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8bce4cd2-60c6-4b49-88cc-a83cfff4c8de",
+   "book_id": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+   "title": "Tara Finds Her Stars",
+   "elements_sha256_before": "9a22a7ec9d91de4978aec2134725672a1f84d6083d56ed5951ff307f8dfecccb",
+   "series": {
+    "id": "author:mala-kumar",
+    "kind": "author",
+    "order": 3,
+    "name": "Mala Kumar",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "98baed71-04aa-4563-a7ac-0ece5adbc280",
+   "book_id": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+   "title": "Tara Finds Her Stars",
+   "elements_sha256_before": "7e7d49be9e0a6f5b9596a471cee3b5d75f9bb118bf3e2ba453c087517bf590a6",
+   "series": {
+    "id": "author:mala-kumar",
+    "kind": "author",
+    "order": 4,
+    "name": "Mala Kumar",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8eea1784-af0d-4466-acde-ed4703f699bf",
+   "book_id": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+   "title": "Why Do Bees Buzz?",
+   "elements_sha256_before": "26b0e046c9631b44133e9d043be7b1ff48efcb0e0c2d3f056c585c014c9bd4b6",
+   "series": {
+    "id": "author:nabanita-deshmukh",
+    "kind": "author",
+    "order": 1,
+    "name": "Nabanita Deshmukh",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "10f29c53-406a-4034-83d0-53f189951455",
+   "book_id": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+   "title": "Why Do Bees Buzz?",
+   "elements_sha256_before": "a0093a3ff8e79c710b0f014bbb491dd110e52e9ba76df4df66d378598d9ad211",
+   "series": {
+    "id": "author:nabanita-deshmukh",
+    "kind": "author",
+    "order": 2,
+    "name": "Nabanita Deshmukh",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a98e3b7c-0738-43b9-ab59-abb8431c16f6",
+   "book_id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+   "title": "Why Can't We Glow Like Fireflies?",
+   "elements_sha256_before": "185e635afdc39bf3626a82b008c7ec77fa200bc9acaa6aa78d29b6c30e1e556e",
+   "series": {
+    "id": "author:nabanita-deshmukh",
+    "kind": "author",
+    "order": 3,
+    "name": "Nabanita Deshmukh",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c2e3a247-a6e9-41ef-9164-cc124cbecb7a",
+   "book_id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "elements_sha256_before": "3cba580908650602f2320033a5258aff43ca58f53d6aeed61188162b9f64e241",
+   "series": {
+    "id": "author:sarah-mcgregor",
+    "kind": "author",
+    "order": 1,
+    "name": "Sarah McGregor",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "996b0876-924a-48c0-9aeb-18a29cd0722a",
+   "book_id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "elements_sha256_before": "710943eb5212a267e93375c66ba20edfab5af46f58392c721c975699b47e2ba2",
+   "series": {
+    "id": "author:sarah-mcgregor",
+    "kind": "author",
+    "order": 2,
+    "name": "Sarah McGregor",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "9dc3e9aa-126e-49ac-83a8-86288a304de3",
+   "book_id": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "elements_sha256_before": "6106229e4d7df39c1537b8c79e78c423f3d8cdfc03ca04d04f73f7886c73f962",
+   "series": {
+    "id": "author:sarah-mcgregor",
+    "kind": "author",
+    "order": 3,
+    "name": "Sarah McGregor",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "elements_sha256_before": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "series": {
+    "id": "author:sheela-preuitt",
+    "kind": "author",
+    "order": 1,
+    "name": "Sheela Preuitt",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5d8cd402-0d74-48f3-a4eb-c59c832583b3",
+   "book_id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+   "title": "Stick Your Tongue Out",
+   "elements_sha256_before": "6448bdf1e827bc30c768ee48309e7f8bd085aa5322f5d0890f4d27a41afae11c",
+   "series": {
+    "id": "author:sheela-preuitt",
+    "kind": "author",
+    "order": 2,
+    "name": "Sheela Preuitt",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "2797d713-9efe-481d-9a2c-43999b5ac4d5",
+   "book_id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+   "title": "3…2…1… Blast Off",
+   "elements_sha256_before": "2eeafab09c05a284b9711bc62f5153a28ebb2feafa67082fbd130eebc86ebe5c",
+   "series": {
+    "id": "author:sheela-preuitt",
+    "kind": "author",
+    "order": 3,
+    "name": "Sheela Preuitt",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "3e23695c-695c-4ce0-9b79-ead509b568e0",
+   "book_id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+   "title": "How Does the Toothpaste Get into the Tube?",
+   "elements_sha256_before": "089cbf67329d748d812de2cae23f02ddfd8d370a2f94b765c3b5bd7b23f3222a",
+   "series": {
+    "id": "author:veena-prasad",
+    "kind": "author",
+    "order": 1,
+    "name": "Veena Prasad",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "4132272f-0b57-4fb0-9c56-36543d9afcfc",
+   "book_id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+   "title": "Creatures of Old",
+   "elements_sha256_before": "8bbe6d562d622b7f50ac107cd5996e01efb4a7386bd9a51c89beadedcb680630",
+   "series": {
+    "id": "author:veena-prasad",
+    "kind": "author",
+    "order": 2,
+    "name": "Veena Prasad",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "4f63b49f-504f-4365-bd99-0ac971916d81",
+   "book_id": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+   "title": "Creatures of Old",
+   "elements_sha256_before": "9d17adcfb4e552ec34f2f5498ee59923908ad19245868f58c92c5a603575c514",
+   "series": {
+    "id": "author:veena-prasad",
+    "kind": "author",
+    "order": 3,
+    "name": "Veena Prasad",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "4dfd7f95-8a17-4755-9d56-b7848fc03441",
+   "book_id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+   "title": "The Day the Vegetables Came to School",
+   "elements_sha256_before": "e0c5245715042c719398681836ad1c6e338b69d65eebdde16bf41bc9f936b6ee",
+   "series": {
+    "id": "author:venkatramana-gowda",
+    "kind": "author",
+    "order": 1,
+    "name": "Venkatramana Gowda",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e92fb5a0-34e2-41cb-a3fc-e014c51809cc",
+   "book_id": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+   "title": "The Hare & the Tortoise (Again!)",
+   "elements_sha256_before": "b65ef637dc936d2c2f4d5ce13e53a29c95199908c7d9f9d0115d99ca07b8ec81",
+   "series": {
+    "id": "author:venkatramana-gowda",
+    "kind": "author",
+    "order": 2,
+    "name": "Venkatramana Gowda",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "99e7486a-a15e-4896-b0e1-91048b4e569a",
+   "book_id": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+   "title": "The Generous Crow",
+   "elements_sha256_before": "6a9910e478ceda6638328b4e57ece1d5d4e1e31e3c9fea2abfd2babe9e3b0d82",
+   "series": {
+    "id": "author:venkatramana-gowda",
+    "kind": "author",
+    "order": 3,
+    "name": "Venkatramana Gowda",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "b8895b42-0372-4b03-bae0-7a08d5059da2",
+   "book_id": "93dfbdba-83aa-4034-b100-35b09eed6494",
+   "title": "Animal Hide-and-Seek",
+   "elements_sha256_before": "f915cffaab17c18186097dd2c4aa907aeea548b3b644a9995f91e9513b8f51b9",
+   "series": {
+    "id": "author:alisha-berger",
+    "kind": "author",
+    "order": 1,
+    "name": "Alisha Berger",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "24466b31-0dc7-463a-a6f8-ea4b7de7dcfb",
+   "book_id": "411320d6-bf84-4e7f-855a-4e3da47d6a5d",
+   "title": "Tra's Red Bean Plant",
+   "elements_sha256_before": "6906b1497177c9f38840c2145fb2c91858033259f5d9777fec9df3f1321f4e4a",
+   "series": {
+    "id": "author:alisha-berger",
+    "kind": "author",
+    "order": 2,
+    "name": "Alisha Berger",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a315ba1f-3d38-4108-9969-c69387c81d64",
+   "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "title": "Muna and Milan's Game",
+   "elements_sha256_before": "26814689da72c73e5bb07b7ddd10df250d825abbeba9aacc196d78b040774c41",
+   "series": {
+    "id": "author:anuradha",
+    "kind": "author",
+    "order": 1,
+    "name": "Anuradha",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "efc232ae-588c-404d-8ce6-7012f2a73a12",
+   "book_id": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+   "title": "We Are All Nepali",
+   "elements_sha256_before": "0bc2c98ec3c924e4ee156c987f78850436684a41fd108ea97100e31e8955e7ce",
+   "series": {
+    "id": "author:anuradha",
+    "kind": "author",
+    "order": 2,
+    "name": "Anuradha",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c6106fd6-ebe1-45c2-b594-67f06fdb354b",
+   "book_id": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+   "title": "Drum",
+   "elements_sha256_before": "1cf5d3a53e0ee25b8eb2988e95147daf7be32965b30051b908d4192851e8c678",
+   "series": {
+    "id": "author:athieno-gertrude",
+    "kind": "author",
+    "order": 1,
+    "name": "Athieno Gertrude",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "2e05640e-47ba-4ab9-871f-192ad36cba18",
+   "book_id": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+   "title": "Skillful musicians",
+   "elements_sha256_before": "c8e10ac8443df36848f9543f93aecab67a1c4c123ba162f14ac8c10a01592561",
+   "series": {
+    "id": "author:athieno-gertrude",
+    "kind": "author",
+    "order": 2,
+    "name": "Athieno Gertrude",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c2c76683-05b0-4295-aded-69044dd1a352",
+   "book_id": "76d2bd7b-c064-4601-990c-827b716647a5",
+   "title": "I Can Dress Myself!",
+   "elements_sha256_before": "5fa1a38498bf99e8e0d5918124785f8a9669e718ff366a7cfc7c2def7ce9b1d1",
+   "series": {
+    "id": "author:bridget-krone",
+    "kind": "author",
+    "order": 1,
+    "name": "Bridget Krone",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "7bdadcf1-8305-49e9-b02e-fc353f75c21b",
+   "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+   "title": "My Little Garden",
+   "elements_sha256_before": "5bcfb6be72fe204b61d57ec1c4d11d362c7344fc9481b02dc340e23561e05365",
+   "series": {
+    "id": "author:bridget-krone",
+    "kind": "author",
+    "order": 2,
+    "name": "Bridget Krone",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8a1c9a75-183d-42d5-a76f-219a437e3c5e",
+   "book_id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+   "title": "Little Ant's Big Plan",
+   "elements_sha256_before": "9c316ea7f70c35c885a0e8bcbeab9e5dff78992f58b7732b1ff74644d10b6da7",
+   "series": {
+    "id": "author:candice-dingwall",
+    "kind": "author",
+    "order": 1,
+    "name": "Candice Dingwall",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5b5a1a8c-07d8-44fe-bd23-0c01088e000d",
+   "book_id": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+   "title": "My Special Hair",
+   "elements_sha256_before": "4fe5f32cecb2521a541736cade8f230932cdfad3c8cf58b202a95fe036d6ab71",
+   "series": {
+    "id": "author:candice-dingwall",
+    "kind": "author",
+    "order": 2,
+    "name": "Candice Dingwall",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8fa92967-2fb7-4a44-acbd-3d9eb415d25e",
+   "book_id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+   "title": "I know colours",
+   "elements_sha256_before": "6c9c06866554298e80b3ff0cdc49896068200b2108ac394caf0c6fb24ebe60a1",
+   "series": {
+    "id": "author:caren-echesa",
+    "kind": "author",
+    "order": 1,
+    "name": "Caren Echesa",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "6bad05d8-e1d0-4735-8ebe-d78404f6d9e9",
+   "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "elements_sha256_before": "a7e2d95090ddb8691bfc7150c386071e655e7b20cc77158611c72a21d8982276",
+   "series": {
+    "id": "author:caren-echesa",
+    "kind": "author",
+    "order": 2,
+    "name": "Caren Echesa",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "6cbed16f-e863-4bd2-8702-98b957a8b186",
+   "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+   "title": "What type of teeth?",
+   "elements_sha256_before": "b8d182841ea217c58b04e8ae206d3375e75e2b009082ccf91bd57657ba31dc82",
+   "series": {
+    "id": "author:clare-verbeek",
+    "kind": "author",
+    "order": 1,
+    "name": "Clare Verbeek",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "3a3192cd-2ecf-45fe-9a2d-a540c7f574b8",
+   "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+   "title": "Counting animals",
+   "elements_sha256_before": "0df2fdaf9e277f95f3e7c1d4f5d36b3bf0afc9dcad943141eac1e9cec5bb4f20",
+   "series": {
+    "id": "author:clare-verbeek",
+    "kind": "author",
+    "order": 2,
+    "name": "Clare Verbeek",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a8a80679-e8e9-47b6-8edf-d6b6204302f6",
+   "book_id": "84548a25-b29a-463e-a88b-d8324fdd6cdf",
+   "title": "Talking about the earth",
+   "elements_sha256_before": "9a0dd93f72348cc3c8a241243292944470f473e01916fc8a0a8a5d06abb8d217",
+   "series": {
+    "id": "author:connie-makgabo",
+    "kind": "author",
+    "order": 1,
+    "name": "Connie Makgabo",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "053061b8-8724-4763-aef7-1d0ad23beab7",
+   "book_id": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+   "title": "Why are flamingos pink?",
+   "elements_sha256_before": "a8f73631ed1e6deeb688334f1c93eed27b32c18823e3eb16df5c279f49bfbd5e",
+   "series": {
+    "id": "author:connie-makgabo",
+    "kind": "author",
+    "order": 2,
+    "name": "Connie Makgabo",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "dae9c82f-f37e-43e7-9d88-7cda176b878c",
+   "book_id": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+   "title": "The Great Tidy Up",
+   "elements_sha256_before": "bd00d3961896b4c2a84e1ed342cc8b3716e3e54c2f9e6be911dd9f5123cd64cb",
+   "series": {
+    "id": "author:corinne-lamoral-rosmarin",
+    "kind": "author",
+    "order": 1,
+    "name": "Corinne Lamoral Rosmarin",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "2b1ee2af-f0bb-4581-950f-40509f0e7f03",
+   "book_id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+   "title": "Thato’s Birthday Surprise",
+   "elements_sha256_before": "f7c6376ae68635835867d8c18c2f3a4a0127b2d4dcd5deedaad6aba9d85f79ff",
+   "series": {
+    "id": "author:corinne-lamoral-rosmarin",
+    "kind": "author",
+    "order": 2,
+    "name": "Corinne Lamoral Rosmarin",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "1eb947eb-766e-41c5-b09e-5e14b02db05d",
+   "book_id": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "title": "The Best Nest",
+   "elements_sha256_before": "60166a4f27f478851fc5ec7e506a72cc3aa852a4fd90c1fc258c50375f6547e2",
+   "series": {
+    "id": "author:crystal-warren",
+    "kind": "author",
+    "order": 1,
+    "name": "Crystal Warren",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "3cacd7fc-6584-41ca-88fb-fa31abfae6e8",
+   "book_id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+   "title": "What’s In The Pot?",
+   "elements_sha256_before": "980b7e6cc1763109d9aaed26c8de11d6330a78b658c852edf6d25b8d391eff55",
+   "series": {
+    "id": "author:crystal-warren",
+    "kind": "author",
+    "order": 2,
+    "name": "Crystal Warren",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "6adce040-0da0-4707-ba6d-8faea3293c56",
+   "book_id": "97e546ff-c82b-4da0-8bce-675718f87812",
+   "title": "Brave Bora",
+   "elements_sha256_before": "d3b5696499b378821a66dcd05cb6c710f1b1b8f13a0c2ea10a3e7ee17986bcdd",
+   "series": {
+    "id": "author:edna-gicovi",
+    "kind": "author",
+    "order": 1,
+    "name": "Edna Gicovi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "b27afbb8-ded8-429e-bccf-e1396c8a65fb",
+   "book_id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+   "title": "Tone’s Big Drop",
+   "elements_sha256_before": "0db0db1c32e39965cacaff5b363e462fae20d2b7cc8bf1a462ae3c8cab7b187d",
+   "series": {
+    "id": "author:edna-gicovi",
+    "kind": "author",
+    "order": 2,
+    "name": "Edna Gicovi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e7cea29b-04f3-457a-8d06-ad48d2d9b21f",
+   "book_id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "title": "A Beautiful Day",
+   "elements_sha256_before": "905bfa21cc785333406e7d2a0a436e30f833ca2b1ed89cc5afc7ccb80aaf5e99",
+   "series": {
+    "id": "author:elana-bregin",
+    "kind": "author",
+    "order": 1,
+    "name": "Elana Bregin",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d04ca929-fa84-4b0e-8215-b4ef625bab51",
+   "book_id": "89029426-c127-407f-ba7d-ab1cce075831",
+   "title": "Who Took My Shoe?",
+   "elements_sha256_before": "55c6c8d93c8c3f5630d7a597e98d7bfff36551ce20efd05f234b5ce16c470e3b",
+   "series": {
+    "id": "author:elana-bregin",
+    "kind": "author",
+    "order": 2,
+    "name": "Elana Bregin",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e109409b-a1c2-4baf-8458-ad469dc7a76e",
+   "book_id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "title": "More or Less? Need to Guess!",
+   "elements_sha256_before": "09f244ae077bfdcd8ccc7c764eafeec6e7f766b9770df4153057ba009d4e3edc",
+   "series": {
+    "id": "author:gayathri-tirthapura",
+    "kind": "author",
+    "order": 1,
+    "name": "Gayathri Tirthapura",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "1758e082-b9ba-4187-a915-5165ffc90c44",
+   "book_id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
+   "elements_sha256_before": "53b7f069041b57665871f2549d2cc4d681816336f91da623c9b4b929d38a66d9",
+   "series": {
+    "id": "author:gayathri-tirthapura",
+    "kind": "author",
+    "order": 2,
+    "name": "Gayathri Tirthapura",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5a07116d-7eb6-4aee-b224-d96000b959e3",
+   "book_id": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+   "title": "Just Like Me",
+   "elements_sha256_before": "2726ab20c60c87a3c0e6954d774acdcdd392cd49e8680f5a6c85ea6704bd06cb",
+   "series": {
+    "id": "author:hani-du-toit",
+    "kind": "author",
+    "order": 1,
+    "name": "Hani du Toit",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "245384da-dd14-4e79-a958-784cc9672fa0",
+   "book_id": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+   "title": "The Best Gift",
+   "elements_sha256_before": "c389269860285ed4d73226901fcc831da5d4ab9e12f3c037a385134a82e1e6bf",
+   "series": {
+    "id": "author:hani-du-toit",
+    "kind": "author",
+    "order": 2,
+    "name": "Hani du Toit",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e484deba-5f26-4f69-a718-f53b357463e7",
+   "book_id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+   "title": "This is Mara's family",
+   "elements_sha256_before": "37fecf1c2beccd7e7218229fa31660cbad5e2342789c2a4bea45bb928abda245",
+   "series": {
+    "id": "author:ingrid-schechter",
+    "kind": "author",
+    "order": 1,
+    "name": "Ingrid Schechter",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "06ed36dd-3064-4642-b024-9ec1fc32ed0b",
+   "book_id": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+   "title": "My cat is hiding",
+   "elements_sha256_before": "0240a681e57bba002c427e62f7c9c25b7e2e11ef0f99b34361c0885fcbfdd1e5",
+   "series": {
+    "id": "author:ingrid-schechter",
+    "kind": "author",
+    "order": 2,
+    "name": "Ingrid Schechter",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "093f6912-d886-4782-b27e-657df07b0a94",
+   "book_id": "7599d2a0-2404-4cad-8826-da6ee0288391",
+   "title": "The Red Raincoat",
+   "elements_sha256_before": "3eb6a16a7c1a154607c8ae357276b8e129f329fe520f56919ac4fae3b7071a0c",
+   "series": {
+    "id": "author:kiran-kasturia",
+    "kind": "author",
+    "order": 1,
+    "name": "Kiran Kasturia",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d973ba72-6a19-4afb-9f30-223e2c270445",
+   "book_id": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+   "title": "Bheema, the Sleepyhead",
+   "elements_sha256_before": "3953a8e8c540a0ef29b001bf3b63660703daf77ce9f021b638144a046661b69d",
+   "series": {
+    "id": "author:kiran-kasturia",
+    "kind": "author",
+    "order": 2,
+    "name": "Kiran Kasturia",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "4f0a1c1c-4a36-411f-ac06-065d071e8d65",
+   "book_id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+   "title": "Lynne\\'s birthday surprise",
+   "elements_sha256_before": "49576834151bb1f107f88d039b725c3e2f3c8ea357662f2bd6818351d581f9c2",
+   "series": {
+    "id": "author:leo-daly",
+    "kind": "author",
+    "order": 1,
+    "name": "Leo Daly",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "0bd08f1d-7692-4b3c-93ea-6ff4d1faa4e6",
+   "book_id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+   "title": "Little Jojo\\'s long tall tale",
+   "elements_sha256_before": "2a1bb1d1e3975528b22c4273c8c444d7198c471c0abf2b50655b34fc60af3bda",
+   "series": {
+    "id": "author:leo-daly",
+    "kind": "author",
+    "order": 2,
+    "name": "Leo Daly",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "7fb108b6-b133-4389-8412-84c0acb82107",
+   "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+   "title": "Rain",
+   "elements_sha256_before": "512eeb792e6b7ee4779c3dc7c0a9396d91d9a4e471fa256d2130b7478fe85b27",
+   "series": {
+    "id": "author:letta-machoga",
+    "kind": "author",
+    "order": 1,
+    "name": "Letta Machoga",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "ed8542fe-9789-480f-a50a-a12b6d139388",
+   "book_id": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "elements_sha256_before": "7d425750e42e76864d259426d5e97b1d3c9b4b85070653c49b27e472085b4e44",
+   "series": {
+    "id": "author:letta-machoga",
+    "kind": "author",
+    "order": 2,
+    "name": "Letta Machoga",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f566fa8f-5b12-43be-8426-41332d1c755d",
+   "book_id": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+   "title": "A Fish and a Gift",
+   "elements_sha256_before": "0c032b0212081a9287f6b27843c181fe2ff62c7346fbde781c6250183172fffa",
+   "series": {
+    "id": "author:liesl-jobson",
+    "kind": "author",
+    "order": 1,
+    "name": "Liesl Jobson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "fb489f1f-b925-45de-a889-4a8ec0d86184",
+   "book_id": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+   "title": "Together We're Strong",
+   "elements_sha256_before": "1c324531225014e47d298ea2f9dae85c0e379c80133ae907cf8201b85ca5c448",
+   "series": {
+    "id": "author:liesl-jobson",
+    "kind": "author",
+    "order": 2,
+    "name": "Liesl Jobson",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f1db4538-976e-48de-b7a9-5bba549b44d8",
+   "book_id": "475d9b8c-d563-4cca-a37f-599f51363613",
+   "title": "Why do we need bees?",
+   "elements_sha256_before": "fe8eca86bd87884ae3de9fc771e68d02d8391468fa539be8bc050382bc12629c",
+   "series": {
+    "id": "author:lorato-trok",
+    "kind": "author",
+    "order": 1,
+    "name": "Lorato Trok",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "7e543162-06c9-4b66-9758-02a468c75b03",
+   "book_id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+   "title": "Mr Mkhize\\'s quarters",
+   "elements_sha256_before": "313558081ee9cb4560bc87a8b44afe1afa7c4d4b2aaf04a87a56562047a73fb3",
+   "series": {
+    "id": "author:lorato-trok",
+    "kind": "author",
+    "order": 2,
+    "name": "Lorato Trok",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "ed7d1937-5095-4839-9492-4a4b4834a0ef",
+   "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+   "title": "Colours",
+   "elements_sha256_before": "9cb69fb5959c816cbbd593f42fbfdbf838486a8f6ccf55f1177c14387d168961",
+   "series": {
+    "id": "author:madhav-chavan",
+    "kind": "author",
+    "order": 1,
+    "name": "Madhav Chavan",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "10a12e6a-73d9-4e98-85ab-4f1b99fa77c4",
+   "book_id": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+   "title": "Where is my bat?",
+   "elements_sha256_before": "d802f15b9cbe9a221456b00fe4b89b1889668f65a40dcf4596e17b6c39df0500",
+   "series": {
+    "id": "author:madhav-chavan",
+    "kind": "author",
+    "order": 2,
+    "name": "Madhav Chavan",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8050bf52-8e2c-49cd-8059-c84716984a66",
+   "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "elements_sha256_before": "4b1f6a68d2e450f29dd6c85d4beec4a95f35563f85298668ae28d0f5e2d1c66b",
+   "series": {
+    "id": "author:manohar-chamoli",
+    "kind": "author",
+    "order": 1,
+    "name": "Manohar Chamoli",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "81914bbd-2a21-499d-9f22-56151418de03",
+   "book_id": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+   "title": "The Walking Mountain",
+   "elements_sha256_before": "66a78352d75ce4ae3d9a61f775af5b8c500ed39f6238bf9784fd65d6c9aedbcd",
+   "series": {
+    "id": "author:manohar-chamoli",
+    "kind": "author",
+    "order": 2,
+    "name": "Manohar Chamoli",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d6156cb4-5d39-40ac-93ba-30d327c3c440",
+   "book_id": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "elements_sha256_before": "a4e82188f2a6cb9bbaaa200ca4010dc9d27f0c1d07f8e45ad84355f4cf34d909",
+   "series": {
+    "id": "author:matthew-kalil",
+    "kind": "author",
+    "order": 1,
+    "name": "Matthew Kalil",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "cd8264d5-a386-49cf-ae42-44b7b9fc15eb",
+   "book_id": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+   "title": "Grandpa Farouk’s Garden",
+   "elements_sha256_before": "396ce8f0da2a848c4a5173e0762df4c3bfdecd7cb0a610422b4de0d4583f3969",
+   "series": {
+    "id": "author:matthew-kalil",
+    "kind": "author",
+    "order": 2,
+    "name": "Matthew Kalil",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "9edbce1c-3b24-44da-b23a-f38ad36d333b",
+   "book_id": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+   "title": "Where is Thabo?",
+   "elements_sha256_before": "137c3186501b7fd92a4e7d8499f9704c362b81c56e2bb51edf1c57f84179c42b",
+   "series": {
+    "id": "author:melissa-fagan",
+    "kind": "author",
+    "order": 1,
+    "name": "Melissa Fagan",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "80c3323c-96a1-4082-b79c-ade62eee46ea",
+   "book_id": "69985581-b57e-4f1a-ac58-04895ecb524d",
+   "title": "The best thing ever",
+   "elements_sha256_before": "b9c35a336f965d1a9db221265624fdca32d2d3f6b91f2739b9edb8f943fb147a",
+   "series": {
+    "id": "author:melissa-fagan",
+    "kind": "author",
+    "order": 2,
+    "name": "Melissa Fagan",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "0f569456-1706-42e4-b40b-fdab9b98de10",
+   "book_id": "ba9c8f31-9939-45fb-b766-a6448f316163",
+   "title": "Clever Pig",
+   "elements_sha256_before": "efc56104f94112d239261efbb66e7a2ec942a21632cc29a82e7269ce9824e22b",
+   "series": {
+    "id": "author:nathalie-koenig",
+    "kind": "author",
+    "order": 1,
+    "name": "Nathalie Koenig",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "cf84fe57-b404-4c67-837e-68293fd4a171",
+   "book_id": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+   "title": "Jock and Me",
+   "elements_sha256_before": "672cd16ac7bbb53275fba59770e64718c6618c1136d36f6c67730684123a2f96",
+   "series": {
+    "id": "author:nathalie-koenig",
+    "kind": "author",
+    "order": 2,
+    "name": "Nathalie Koenig",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "b4a0bb7d-f576-4856-8393-6cbe0ca1f10f",
+   "book_id": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+   "title": "Come back, cat!",
+   "elements_sha256_before": "919d6a307c24045aed445e457752f17b7cd76be94b6cba6a0ba22937c0843a33",
+   "series": {
+    "id": "author:nicola-rijsdijk",
+    "kind": "author",
+    "order": 1,
+    "name": "Nicola Rijsdijk",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5c6300fb-f55a-4712-bdcd-9f9d72258391",
+   "book_id": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+   "title": "A Tiny Seed",
+   "elements_sha256_before": "8ca7368a697dc284f50e7ab4805735ecd5e06f2566db7dfe568cfc3dbabe174a",
+   "series": {
+    "id": "author:nicola-rijsdijk",
+    "kind": "author",
+    "order": 2,
+    "name": "Nicola Rijsdijk",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "9a1d770f-6455-478f-84a7-3204a2c8468b",
+   "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+   "title": "Flower Garden",
+   "elements_sha256_before": "f325bb74800e37dcd25aae527d6940eb4d1ff2040ea7254cdfb73751a4438723",
+   "series": {
+    "id": "author:othong-khaminsou",
+    "kind": "author",
+    "order": 1,
+    "name": "Othong KhamInsou",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "24c266f2-f5f2-43f5-8114-95b6a6ce778b",
+   "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+   "title": "Tools for Rice Farming",
+   "elements_sha256_before": "3db9696094c8885f169fbe0614f47fa172179551c7c72acfb37775c90a118732",
+   "series": {
+    "id": "author:othong-khaminsou",
+    "kind": "author",
+    "order": 2,
+    "name": "Othong KhamInsou",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "62a26953-6a88-44e2-aee9-1cf7e655375c",
+   "book_id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+   "title": "Share it fair!",
+   "elements_sha256_before": "820471bc65593e8d188d19940afd6468177d4075d987b4e585904eba94729150",
+   "series": {
+    "id": "author:penelope-smith",
+    "kind": "author",
+    "order": 1,
+    "name": "Penelope Smith",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d228aee2-35e7-4a96-94ef-2f65abc5f9a5",
+   "book_id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+   "title": "Counting cabbages",
+   "elements_sha256_before": "6515f055a600ae69b8485bf6d05f53eebc955ed106536fc0f45ce20d6a9f3167",
+   "series": {
+    "id": "author:penelope-smith",
+    "kind": "author",
+    "order": 2,
+    "name": "Penelope Smith",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d9a56879-eeef-47ff-a212-011333b8fce4",
+   "book_id": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+   "title": "Achiodem's School Tour: A Day of Discovery",
+   "elements_sha256_before": "0c986e4c9deaea3a670b1f29e3e424acb96d1fe7cf7a55e4d457f5dcb62df7e8",
+   "series": {
+    "id": "author:peter-k-amoabil",
+    "kind": "author",
+    "order": 1,
+    "name": "Peter K. Amoabil",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "28965286-e199-4a90-80f0-4cb7bb2403e0",
+   "book_id": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+   "title": "The Big Game: Friendship and Football",
+   "elements_sha256_before": "fd3b7bf0129a08d804d93dca33f920a096ea3953b00e9af460e2ac3e84fc874d",
+   "series": {
+    "id": "author:peter-k-amoabil",
+    "kind": "author",
+    "order": 2,
+    "name": "Peter K. Amoabil",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "e1fd25ef-823c-43d2-a6ea-e757676f4848",
+   "book_id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "title": "When We Are Home",
+   "elements_sha256_before": "729280b7ea91a07665307c42ee90c9e2b5f8b5c575df578c95a36feaaf4a8da3",
+   "series": {
+    "id": "author:priyadarshini-gogoi",
+    "kind": "author",
+    "order": 1,
+    "name": "Priyadarshini Gogoi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "37e7b757-919c-441c-a024-417350add229",
+   "book_id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+   "title": "Have You Ever Climbed a Tree?",
+   "elements_sha256_before": "9c3b62024e9f70ee02345caed07cba41e1a582a7de58f57a515b3290b734995b",
+   "series": {
+    "id": "author:priyadarshini-gogoi",
+    "kind": "author",
+    "order": 2,
+    "name": "Priyadarshini Gogoi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "elements_sha256_before": "16714b605156226c0c34477bac3e53e47fb7162ed0d9caba7fc51873d1fdfa60",
+   "series": {
+    "id": "author:rajiv-eipe",
+    "kind": "author",
+    "order": 1,
+    "name": "Rajiv Eipe",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "039b0f3c-3c43-4d32-bb6d-6599a04d1018",
+   "book_id": "49114885-94d2-467a-806e-a28d846d81ce",
+   "title": "DIVE!",
+   "elements_sha256_before": "91d9106fbf0699a3ce372bd25d3953d43cf0bb77834fa550031d5b2b7553f7f4",
+   "series": {
+    "id": "author:rajiv-eipe",
+    "kind": "author",
+    "order": 2,
+    "name": "Rajiv Eipe",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "96c4ae69-6e86-446b-abed-e7f5b3b21d08",
+   "book_id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+   "title": "City of Stories",
+   "elements_sha256_before": "7c929a8bfffdb6dc772f6373caa6a7a9af35646d721af57b0c83dc6c3d40737a",
+   "series": {
+    "id": "author:rukmini-banerji",
+    "kind": "author",
+    "order": 1,
+    "name": "Rukmini Banerji",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8f39bb3a-16d1-40bf-86ea-7daccfbfc8a8",
+   "book_id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "elements_sha256_before": "0ac2c4c7d5da225b6845e9205030cec9b6ca710ec896f7ea7e7f81ea3fbe7be0",
+   "series": {
+    "id": "author:rukmini-banerji",
+    "kind": "author",
+    "order": 2,
+    "name": "Rukmini Banerji",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "fe092036-e7dc-49e2-899b-59d8d31c3b3f",
+   "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+   "title": "Lost Toy",
+   "elements_sha256_before": "f4c862e2b35c47a924b9f193ee761b17fb4dd0d6b78b18139ccc938b47012d11",
+   "series": {
+    "id": "author:sam-beckbessinger",
+    "kind": "author",
+    "order": 1,
+    "name": "Sam Beckbessinger",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "718338ca-05c5-4c5e-a6f7-4618c16def2c",
+   "book_id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "elements_sha256_before": "4a93a87e90e536f65c4ed3bad3f0cf8f4bede8159fcd2e2bb172e88e6133b2a5",
+   "series": {
+    "id": "author:sam-beckbessinger",
+    "kind": "author",
+    "order": 2,
+    "name": "Sam Beckbessinger",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "df7f5f4f-ca77-45ac-b6d6-0661b7399725",
+   "book_id": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+   "title": "Playtime",
+   "elements_sha256_before": "7949d4806bc7be9eef7878ec2493143b4faa8d68638c23847d2767cdcd26164c",
+   "series": {
+    "id": "author:sanjiv-jaiswal-sanjay",
+    "kind": "author",
+    "order": 1,
+    "name": "Sanjiv Jaiswal 'Sanjay'",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "b4b0b6f2-0e3a-4a8c-bedd-35caf5733a00",
+   "book_id": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+   "title": "The Royal Toothache",
+   "elements_sha256_before": "d76976ae31b49182bbb3e07443ded58f3c225e383921c67bd97a035d7ec3e579",
+   "series": {
+    "id": "author:sanjiv-jaiswal-sanjay",
+    "kind": "author",
+    "order": 2,
+    "name": "Sanjiv Jaiswal 'Sanjay'",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "0db64597-abd9-4326-bf13-324882b743f4",
+   "book_id": "d7fbca52-f443-4171-8950-f715744cf912",
+   "title": "Who is following Orok?",
+   "elements_sha256_before": "e4478f400eccdab495b106fea0f4c357d95f30f913cb8766684f1d3ad04bf936",
+   "series": {
+    "id": "author:sharon-uja-ikpoko",
+    "kind": "author",
+    "order": 1,
+    "name": "Sharon-Uja Ikpoko",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "5133a945-0df2-45c7-aa4b-0ba77ea2c38d",
+   "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "title": "Esuuk Builds a Bridge",
+   "elements_sha256_before": "04f7ba33379a0f59d44d0e719985a25bbbb07bd5fe64b982da79c5ba9f9ecc19",
+   "series": {
+    "id": "author:sharon-uja-ikpoko",
+    "kind": "author",
+    "order": 2,
+    "name": "Sharon-Uja Ikpoko",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "f89e0669-e0ad-4e31-a8b3-1c930d4a3c06",
+   "book_id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "title": "Palm tree",
+   "elements_sha256_before": "41c9db20f81dda7f9449083a3c265f583cf16be74c90e3f43a9114a0e6f0d4c0",
+   "series": {
+    "id": "author:simon-ipoo",
+    "kind": "author",
+    "order": 1,
+    "name": "Simon Ipoo",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "65b754ae-6763-47de-8c1d-2639b5071649",
+   "book_id": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+   "title": "Akadeli's Lucky Day",
+   "elements_sha256_before": "1f444d83e4a8048f31a947b5be5a68800198b4f1ea7ced04ff09318bf277e4ef",
+   "series": {
+    "id": "author:simon-ipoo",
+    "kind": "author",
+    "order": 2,
+    "name": "Simon Ipoo",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "elements_sha256_before": "6a91a75c31e86e48a4bdcd3463c3eb9572b6994bc4fbf518348f77a20986a58d",
+   "series": {
+    "id": "author:sudeshna-shome-ghosh",
+    "kind": "author",
+    "order": 1,
+    "name": "Sudeshna Shome Ghosh",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "d46fbe35-c083-46ab-b8fb-711635204eef",
+   "book_id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+   "title": "A Friend for Little Goat",
+   "elements_sha256_before": "6d59f3b16399a6a18b2f57b0fe747f904415e6fdf3e748519d2884287b40499c",
+   "series": {
+    "id": "author:sudeshna-shome-ghosh",
+    "kind": "author",
+    "order": 2,
+    "name": "Sudeshna Shome Ghosh",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "849a0a69-4b6e-4134-8e9c-45fe62ae1ce8",
+   "book_id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "elements_sha256_before": "5eff9d007fc997e0f0e5f0d28c9a35c2319fdccec8a31a74b0b8615817040ba6",
+   "series": {
+    "id": "author:tania-kliphuis",
+    "kind": "author",
+    "order": 1,
+    "name": "Tania Kliphuis",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "323c8e7a-c328-4fc5-bb19-aa547f0beb17",
+   "book_id": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "elements_sha256_before": "7b4298936f38602ba0bec2c067f3d7da108fa24f6bc41019da43504022d72a94",
+   "series": {
+    "id": "author:tania-kliphuis",
+    "kind": "author",
+    "order": 2,
+    "name": "Tania Kliphuis",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "972512ee-5190-4f8c-99f8-01e40de6939b",
+   "book_id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+   "title": "Why Does A Poori Puff Up?",
+   "elements_sha256_before": "d20da66459130793c555498813ca88a901d59bea857316b7a96b51b8c3ac3763",
+   "series": {
+    "id": "author:varsha-joshi",
+    "kind": "author",
+    "order": 1,
+    "name": "Varsha Joshi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "7de271c8-1a82-4fd8-88e0-1af628a116d3",
+   "book_id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "elements_sha256_before": "688205e394326f71bfd3a0b0fa8211aaf7f9ab759897a0e34b5a48ca8df42ce0",
+   "series": {
+    "id": "author:varsha-joshi",
+    "kind": "author",
+    "order": 2,
+    "name": "Varsha Joshi",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "elements_sha256_before": "b167f7f09b0cea25fd7e398b228bbe4bdd7bd7fb5b6283bd014b5468861762b7",
+   "series": {
+    "id": "author:vinayak-varma",
+    "kind": "author",
+    "order": 1,
+    "name": "Vinayak Varma",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "bb9148f1-852a-40e7-84a5-62ca97d94254",
+   "book_id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+   "title": "Jadav and The Tree-Place",
+   "elements_sha256_before": "eee6aed00f806c9cf3b3a89bb5db3ddce12ed63fd7887457049ea79601750f82",
+   "series": {
+    "id": "author:vinayak-varma",
+    "kind": "author",
+    "order": 2,
+    "name": "Vinayak Varma",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "52d16db3-94a8-4699-92e3-e8afa81c2998",
+   "book_id": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+   "title": "Dolly and Her Little Red Umbrella",
+   "elements_sha256_before": "25933e3293fe4a374198951735de4b046f82de4098ba2c8bf254e4ebeff6eb33",
+   "series": {
+    "id": "author:wong-chew-wee",
+    "kind": "author",
+    "order": 1,
+    "name": "Wong Chew Wee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "94a6452b-017d-41b8-a171-7eaf2652f8de",
+   "book_id": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+   "title": "Three Gifts",
+   "elements_sha256_before": "51cc41db7724249580aca7c475a5a8d6b747229d6c513bb49e87cf2180bbf66f",
+   "series": {
+    "id": "author:wong-chew-wee",
+    "kind": "author",
+    "order": 2,
+    "name": "Wong Chew Wee",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "fec8b821-dfc7-492f-a6ec-c59c666e64ce",
+   "book_id": "863d9314-232a-4915-b9ce-b845bfc83eba",
+   "title": "Satya, Watch Out!",
+   "elements_sha256_before": "3e24a1be7e6fda0d9031538907afa49d259f5c948a49580e628f6081cc7b2121",
+   "series": {
+    "id": "author:yamini-vijayan",
+    "kind": "author",
+    "order": 1,
+    "name": "Yamini Vijayan",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "fe5959e2-fd15-408c-85e3-8e2bcbaf727e",
+   "book_id": "1405cec3-121e-4249-928e-24eda19ef1fe",
+   "title": "Stage Fright",
+   "elements_sha256_before": "fa0333ef4aec410be14c0df0001482f82e29aece1cc1a554d0d23b50e8dbcf74",
+   "series": {
+    "id": "author:yamini-vijayan",
+    "kind": "author",
+    "order": 2,
+    "name": "Yamini Vijayan",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c0714fb6-fc75-43d6-948d-76539b6b4f5d",
+   "book_id": "c33be27e-539f-41af-a4ad-f7cc341bec1f",
+   "title": "Learning to Count",
+   "elements_sha256_before": "ec12746325a88d1efedf44c261ca1bd5a10c4f6a727810dbfc546c662e4769f0",
+   "series": {
+    "id": "theme:counting",
+    "kind": "theme",
+    "order": 1,
+    "name": "Counting",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "2e83df0b-a836-46c8-8f1c-e774b6918124",
+   "book_id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+   "title": "This is How You Count Eggs",
+   "elements_sha256_before": "d6f01f494b1a4fc7c434fc607679710ebe077815155e6ef75a19d17edb76aaf1",
+   "series": {
+    "id": "theme:counting",
+    "kind": "theme",
+    "order": 2,
+    "name": "Counting",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a0923d27-1e02-4309-bddf-18f89c1fb33f",
+   "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "title": "The Rainbow",
+   "elements_sha256_before": "6702aed6b9e3774b69e7b483185669e9306665cc945c084cb26057b2207d3476",
+   "series": {
+    "id": "theme:colours",
+    "kind": "theme",
+    "order": 1,
+    "name": "Colours and Rainbows",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c8cf7dc3-72ad-4d5b-9dc4-87c8b53c9cd4",
+   "book_id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+   "title": "How the Insects Got Their Colors",
+   "elements_sha256_before": "6be485fcd08cc89cc9927f08792533b1d8dfe917e85165f492e7c904db11b64e",
+   "series": {
+    "id": "theme:colours",
+    "kind": "theme",
+    "order": 2,
+    "name": "Colours and Rainbows",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "ac3d1d53-0246-42da-86ba-84fcc38014a7",
+   "book_id": "88b1d706-0218-4d78-b90a-9c684478ab8d",
+   "title": "The Day All Colours Disappeared",
+   "elements_sha256_before": "bd08cc7d66bec7b50003baec6b1a02c69d2ca969abd6bd2cd45af0ee1f901e9f",
+   "series": {
+    "id": "theme:colours",
+    "kind": "theme",
+    "order": 3,
+    "name": "Colours and Rainbows",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "8e6939bb-bedc-4993-8a1c-b12203071561",
+   "book_id": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+   "title": "Mina and the Birthday Dress",
+   "elements_sha256_before": "25751d74e06fe66462524548698f6933bca892575e2927e3e4deb6fc4a0f780c",
+   "series": {
+    "id": "theme:birthday",
+    "kind": "theme",
+    "order": 1,
+    "name": "Birthdays",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "a747a57a-3e73-45da-bd21-0c836c2cb903",
+   "book_id": "517afe70-3165-4256-9e04-651f4d7b8b32",
+   "title": "Puppy's Birthday Party",
+   "elements_sha256_before": "b53dedc79b937d0233008c3e980292b575fa3b3c1f3c48701f716083521545cd",
+   "series": {
+    "id": "theme:birthday",
+    "kind": "theme",
+    "order": 2,
+    "name": "Birthdays",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c89a779d-d7c2-4315-9805-cf0d705db056",
+   "book_id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+   "title": "The Birthday Chocolate",
+   "elements_sha256_before": "0bd429187b623afa78df44bffb0fcb62ea9f965fe34b27012337b63ed939ea31",
+   "series": {
+    "id": "theme:birthday",
+    "kind": "theme",
+    "order": 3,
+    "name": "Birthdays",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "54eeb267-f195-4831-be6e-9f00992ffad7",
+   "book_id": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+   "title": "It’s my birthday!",
+   "elements_sha256_before": "1b4745bdbd73c7072cb539a83d4f72eb9fd360998ff55cd879804445e7c751da",
+   "series": {
+    "id": "theme:birthday",
+    "kind": "theme",
+    "order": 4,
+    "name": "Birthdays",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "56058cfc-e58c-4f1f-a5ef-78bc276d0160",
+   "book_id": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+   "title": "The Birthday Menu",
+   "elements_sha256_before": "48ca2726e339829274a8e884da89c60d8412e4a2bd61c67806b2f631577975c7",
+   "series": {
+    "id": "theme:birthday",
+    "kind": "theme",
+    "order": 5,
+    "name": "Birthdays",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "11bb7134-5be2-4917-9ef1-97a801fead8a",
+   "book_id": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+   "title": "The Birthday Present",
+   "elements_sha256_before": "5145131a1a6462082e684c8a85a779dd64328008002b1ac3602ea37eb6045994",
+   "series": {
+    "id": "theme:birthday",
+    "kind": "theme",
+    "order": 6,
+    "name": "Birthdays",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "c628f8a1-b202-414a-b1d1-0cdeeafb2bae",
+   "book_id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+   "title": "ABCD - A Nature Alphabet Book",
+   "elements_sha256_before": "3df9803ddd7ac6d87335d93b766182b036200f59c0642e0dca64ce31acee3971",
+   "series": {
+    "id": "theme:alphabet",
+    "kind": "theme",
+    "order": 1,
+    "name": "Alphabet Books",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  },
+  {
+   "bundle_id": "295931fd-4b8d-4954-915c-36adbf2dd0c1",
+   "book_id": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+   "title": "26 Letter Sign Language Alphabet",
+   "elements_sha256_before": "5de85b8eeb74c7179b215ec97d0c969f1826781a7332a875b7342bbbc6dba36d",
+   "series": {
+    "id": "theme:alphabet",
+    "kind": "theme",
+    "order": 2,
+    "name": "Alphabet Books",
+    "judged": [
+     {
+      "model": "gpt-6-luna",
+      "at": "2026-12-21T02:50:33.134Z"
+     },
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T02:53:48.933Z"
+     }
+    ]
+   }
+  }
+ ]
+}

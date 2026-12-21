@@ -1,5 +1,6 @@
 // apps/web/src/app/admin/play/page.tsx
 import { SlateProgress } from './SlateProgress'
+import { BandStock } from './BandStock'
 import Link from 'next/link'
 import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 import { requireAdmin } from '@/lib/auth/require-admin'
@@ -18,6 +19,7 @@ export default async function PlayFactoryPage({ searchParams }: { searchParams?:
           워크시트 연결 현황
         </Link>
       )}
+      <BandStock />
       <SlateProgress />
       <PlayFactory initialDraftId={searchParams?.draft ?? null} />
     </>

@@ -1,0 +1,675 @@
+{
+ "schema": "vocaflow/play-series-judge-input@1",
+ "proposals_file": "scripts/play/bundle/series/proposals-20261221.json",
+ "series_count": 10,
+ "series": [
+  {
+   "series_id": "author:jade-mathieson",
+   "kind": "author",
+   "name": "Jade Mathieson",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+     "proposed_order": 1,
+     "title": "Who is our friend?",
+     "source": "book_dash",
+     "authors_all": [
+      "Jade Mathieson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Who is our friend?”. Written by Jade Mathieson. Illustrated by Gerhard Van Wyk. Designed by Lara de Groot. Book Dash (https://bookdash.org/books/who-is-our-friend/) — CC BY 4.0",
+     "description": "Rhino, Crocodile, Giraffe and Zebra all have an unlikely friend. Can you guess who he is?",
+     "island_level": 2,
+     "word_count": 99,
+     "proposal_reason": "첫 글쓴이 Jade Mathieson"
+    },
+    {
+     "book_id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+     "proposed_order": 2,
+     "title": "Walking Together",
+     "source": "book_dash",
+     "authors_all": [
+      "Jade Mathieson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Walking Together”. Written by Jade Mathieson. Illustrated by Louwrisa Blaauw. Designed by Bianca de Jong. Book Dash (https://bookdash.org/books/walking-together/) — CC BY 4.0",
+     "description": "A walk to the clinic doesn’t have to be dull, when there are so many wonderful things to see on the way.",
+     "island_level": 3,
+     "word_count": 216,
+     "proposal_reason": "첫 글쓴이 Jade Mathieson"
+    },
+    {
+     "book_id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+     "proposed_order": 3,
+     "title": "Singing the Truth",
+     "source": "book_dash",
+     "authors_all": [
+      "Jade Mathieson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Singing the Truth”. Written by Jade Mathieson. Illustrated by Louwrisa Blaauw. Designed by Bianca de Jong. Book Dash (https://bookdash.org/books/singing-the-truth/) — CC BY 4.0",
+     "description": "Learn about the amazing life of a little girl who grew up to use her gift of singing to help bring freedom to South Africa.",
+     "island_level": 4,
+     "word_count": 469,
+     "proposal_reason": "첫 글쓴이 Jade Mathieson"
+    }
+   ]
+  },
+  {
+   "series_id": "author:khothatso-ranoosi",
+   "kind": "author",
+   "name": "Khothatso Ranoosi",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+     "proposed_order": 1,
+     "title": "Funny story",
+     "source": "african_storybook",
+     "authors_all": [
+      "Khothatso Ranoosi"
+     ],
+     "illustrators": [
+      "Khothatso Ranoosi"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Funny story, written by Khothatso Ranoosi, translated by Khothatso Ranoosi, Marion Drew, illustrated by Khothatso Ranoosi, language: English, © Artwork: African Storybook Initiative; Text: Khothatso Ranoosi and Marion Drew 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=13306)",
+     "description": "Meet some unusual animals and people in this unusual story!",
+     "island_level": 2,
+     "word_count": 110,
+     "proposal_reason": "첫 글쓴이 Khothatso Ranoosi"
+    },
+    {
+     "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+     "proposed_order": 2,
+     "title": "Selemeng's cats",
+     "source": "african_storybook",
+     "authors_all": [
+      "Khothatso Ranoosi",
+      "Marion Drew"
+     ],
+     "illustrators": [
+      "Marleen Visser and Wiehan de Jager"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Selemeng's cats, written by Khothatso Ranoosi, Marion Drew, translated by Khothatso Ranoosi, Marion Drew, illustrated by Marleen Visser, Wiehan de Jager, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=12155)",
+     "description": "Selemeng has many cats. How many cats does Selemeng have?",
+     "island_level": 2,
+     "word_count": 164,
+     "proposal_reason": "첫 글쓴이 Khothatso Ranoosi"
+    },
+    {
+     "book_id": "d7a36175-7d2b-4840-ad28-87c25bc32aef",
+     "proposed_order": 3,
+     "title": "The day the Sun went away",
+     "source": "african_storybook",
+     "authors_all": [
+      "Khothatso Ranoosi",
+      "Marion Drew"
+     ],
+     "illustrators": [
+      "Jesse Breytenbach"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "The day the Sun went away, written by Khothatso Ranoosi, Marion Drew, translated by Khothatso Ranoosi, Marion Drew, illustrated by Jesse Breytenbach, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=14771)",
+     "description": "What do you think might happen if the sun disappeared.",
+     "island_level": 2,
+     "word_count": 188,
+     "proposal_reason": "첫 글쓴이 Khothatso Ranoosi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:lavina-mahbubani",
+   "kind": "author",
+   "name": "Lavina Mahbubani",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+     "proposed_order": 1,
+     "title": "The Magic Block",
+     "source": "gdl",
+     "authors_all": [
+      "Lavina Mahbubani"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The Magic Block”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/the-magic-block/) — CC-BY-4.0",
+     "description": "A special pen slides under the bed. Rinky tries to get it back but she can’t reach it! Will a simple black block be able to help her?",
+     "island_level": 3,
+     "word_count": 321,
+     "proposal_reason": "첫 글쓴이 Lavina Mahbubani · 같은 작품의 다른 원천 사본(storyweaver)"
+    },
+    {
+     "book_id": "c743fed4-e178-4628-b229-803bf6fce769",
+     "proposed_order": 2,
+     "title": "The Magic Block",
+     "source": "storyweaver",
+     "authors_all": [
+      "Lavina Mahbubani",
+      "Lavina  Mahbubani"
+     ],
+     "illustrators": [
+      "Rohit Karandadi"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Fiction",
+      "Lifeskills",
+      "Read-Aloud Stories",
+      "STEM",
+      "Science & Nature"
+     ],
+     "credit_line": "The Magic Block (English), written by Lavina Mahbubani, illustrated by Rohit Karandadi, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 3,
+     "word_count": 399,
+     "proposal_reason": "첫 글쓴이 Lavina Mahbubani · 같은 작품의 다른 원천 사본(gdl)"
+    },
+    {
+     "book_id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+     "proposed_order": 3,
+     "title": "The Bone Puzzle",
+     "source": "storyweaver",
+     "authors_all": [
+      "Lavina Mahbubani",
+      "Lavina  Mahbubani"
+     ],
+     "illustrators": [
+      "Rajasee Ray"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Family & Friends",
+      "Growing Up",
+      "Science & Nature"
+     ],
+     "credit_line": "The Bone Puzzle (English), written by Lavina Mahbubani, illustrated by Rajasee Ray, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 4,
+     "word_count": 615,
+     "proposal_reason": "첫 글쓴이 Lavina Mahbubani"
+    }
+   ]
+  },
+  {
+   "series_id": "author:lawrence-a-konjuro",
+   "kind": "author",
+   "name": "Lawrence A. Konjuro",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+     "proposed_order": 1,
+     "title": "Day with my doll",
+     "source": "african_storybook",
+     "authors_all": [
+      "Lawrence A. Konjuro",
+      "Nina Orange"
+     ],
+     "illustrators": [
+      "Natalie Propa"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Day with my doll, written by Lawrence A. Konjuro, adapted by Nina Orange, illustrated by Natalie Propa, language: English, © African Storybook Initiative 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=10428)",
+     "description": "A wordless story about a child\\'s activities with her doll.",
+     "island_level": 1,
+     "word_count": 0,
+     "proposal_reason": "첫 글쓴이 Lawrence A. Konjuro"
+    },
+    {
+     "book_id": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+     "proposed_order": 2,
+     "title": "Azizi the doll",
+     "source": "african_storybook",
+     "authors_all": [
+      "Lawrence A. Konjuro"
+     ],
+     "illustrators": [
+      "Natalie Propa"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Azizi the doll, written by Lawrence A. Konjuro, illustrated by Natalie Propa, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=9748)",
+     "description": "This child enjoys looking after her doll. And her doll is always a happy friend.",
+     "island_level": 2,
+     "word_count": 109,
+     "proposal_reason": "첫 글쓴이 Lawrence A. Konjuro"
+    },
+    {
+     "book_id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+     "proposed_order": 3,
+     "title": "Teacher Akinyi",
+     "source": "african_storybook",
+     "authors_all": [
+      "Lawrence A. Konjuro"
+     ],
+     "illustrators": [
+      "Vusi Malindi"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Teacher Akinyi, written by Lawrence A. Konjuro, translated by Lawrence A. Konjuro, illustrated by Vusi Malindi, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=9700)",
+     "description": "A short and simple story about a wonderful teacher and what she teaches us.",
+     "island_level": 2,
+     "word_count": 130,
+     "proposal_reason": "첫 글쓴이 Lawrence A. Konjuro"
+    }
+   ]
+  },
+  {
+   "series_id": "author:mala-kumar",
+   "kind": "author",
+   "name": "Mala Kumar",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "97746e60-ec7d-4432-bd2f-080452c288b9",
+     "proposed_order": 1,
+     "title": "Where is Gogo?",
+     "source": "lets_read",
+     "authors_all": [
+      "Mala Kumar",
+      "Manisha Chaudhry",
+      "Mala Kumar, Manisha Chaudhry"
+     ],
+     "illustrators": [
+      "Soumya Menon"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Where is Gogo? (English), written by Mala Kumar, Manisha Chaudhry, illustrated by Soumya Menon, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/e4c34958-d112-4c98-9415-c56b612c5cc3?bookLang=4846240843956224, originally published at https://storyweaver.org.in/.",
+     "description": "When Toto spotted Gogo's empty cage, he knew he was in trouble. Would you like to help Toto find Gogo?",
+     "island_level": 4,
+     "word_count": 200,
+     "proposal_reason": "첫 글쓴이 Mala Kumar"
+    },
+    {
+     "book_id": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+     "proposed_order": 2,
+     "title": "I Want That One!",
+     "source": "gdl",
+     "authors_all": [
+      "Mala Kumar"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“I Want That One!”. Author: Mala Kumar · Illustrator: Soumya Menon. Publisher: StoryWeaver. This story: I Want That One! is written by Mala Kumar . © Pratham Books , 2015. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/i-want-that-one/) — CC-BY-4.0",
+     "description": "\"Not that one,\" says Anil's mother when he asks for something. \"Not that one!\" say all the shopkeepers in the market too. That makes the little boy very angry indeed!",
+     "island_level": 2,
+     "word_count": 292,
+     "proposal_reason": "첫 글쓴이 Mala Kumar"
+    },
+    {
+     "book_id": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+     "proposed_order": 3,
+     "title": "Tara Finds Her Stars",
+     "source": "gdl",
+     "authors_all": [
+      "Manisha Chaudhry",
+      "Mala Kumar"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Tara Finds Her Stars”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/tara-finds-her-stars/) — CC-BY-4.0",
+     "description": "Do you like sleeping under the stars? Tara does! Join her as she makes an exciting journey.",
+     "island_level": 4,
+     "word_count": 348,
+     "proposal_reason": "첫 글쓴이 Mala Kumar · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+     "proposed_order": 4,
+     "title": "Tara Finds Her Stars",
+     "source": "lets_read",
+     "authors_all": [
+      "Mala Kumar",
+      "Manisha Chaudhry",
+      "Mala Kumar, Manisha Chaudhry"
+     ],
+     "illustrators": [
+      "Shikha Nambiar"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Tara Finds Her Stars (English), written by Mala Kumar, Manisha Chaudhry, illustrated by Shikha Nambiar, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/0b803965-3564-4d07-9dfe-5af5bdc58670?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/1219-tara-finds-her-stars.",
+     "description": "Do you like sleeping under the stars? Tara does! Join her as she makes an exciting journey.",
+     "island_level": 4,
+     "word_count": 348,
+     "proposal_reason": "첫 글쓴이 Mala Kumar · 같은 작품의 다른 원천 사본(gdl)"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nabanita-deshmukh",
+   "kind": "author",
+   "name": "Nabanita Deshmukh",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+     "proposed_order": 1,
+     "title": "Why Do Bees Buzz?",
+     "source": "gdl",
+     "authors_all": [
+      "Nabanita Deshmukh"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Why Do Bees Buzz?”. Author: Nabanita Deshmukh · Illustrator: Zainab Tambawalla. Publisher: StoryWeaver. This story: Why Do Bees Buzz? is written by Nabanita Deshmukh . © Storyweaver, Pratham Books , 2015. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/why-do-bees-buzz/) — CC-BY-4.0",
+     "description": "Why can't bees work quietly? They buzz because there are some very good reasons to do so. Learn about the humble bees in this book.",
+     "island_level": 3,
+     "word_count": 217,
+     "proposal_reason": "첫 글쓴이 Nabanita Deshmukh · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+     "proposed_order": 2,
+     "title": "Why Do Bees Buzz?",
+     "source": "lets_read",
+     "authors_all": [
+      "Nabanita Deshmukh"
+     ],
+     "illustrators": [
+      "Zainab Tambawalla"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Why Do Bees Buzz? (English), written by Nabanita Deshmukh, illustrated by Zainab Tambawalla, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/e171c8c0-970d-4486-9036-9c926026100f?bookLang=4846240843956224, originally published at https://storyweaver.org.in/.",
+     "description": "Why can't bees work quietly? They buzz because there are some very good reasons to do so. Learn about the humble bees in this book.",
+     "island_level": 5,
+     "word_count": 514,
+     "proposal_reason": "첫 글쓴이 Nabanita Deshmukh · 같은 작품의 다른 원천 사본(gdl)"
+    },
+    {
+     "book_id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+     "proposed_order": 3,
+     "title": "Why Can't We Glow Like Fireflies?",
+     "source": "gdl",
+     "authors_all": [
+      "Nabanita Deshmukh"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Why Can't We Glow Like Fireflies?”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/why-cant-we-glow-like-fireflies/) — CC-BY-4.0",
+     "description": "Did you know that fireflies are also called lightning bugs? And did you know that baby fireflies use their glow to chase away predators? Jump right into this book if you want to find out more about these creatures that light up the dark.",
+     "island_level": 4,
+     "word_count": 664,
+     "proposal_reason": "첫 글쓴이 Nabanita Deshmukh"
+    }
+   ]
+  },
+  {
+   "series_id": "author:room-to-read",
+   "kind": "author",
+   "name": "Room to Read",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+     "proposed_order": 1,
+     "title": "Counting Together",
+     "source": "lets_read",
+     "authors_all": [
+      "Room to Read"
+     ],
+     "illustrators": [
+      "Nivong Sengsakoun"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Counting Together (English), written by Room to Read, illustrated by Nivong Sengsakoun, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/bb7e0841-f29e-4843-9cb7-db43865aa299?bookLang=4846240843956224",
+     "description": "Keo asks his mother for mangoes to share with his friends at school. How many mangoes does he want?",
+     "island_level": 2,
+     "word_count": 93,
+     "proposal_reason": "글쓴이 표기가 단체(Room to Read) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+     "proposed_order": 2,
+     "title": "Safety",
+     "source": "lets_read",
+     "authors_all": [
+      "Room to Read"
+     ],
+     "illustrators": [
+      "Aphisith Souphavongtay"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Safety (English), written by Room to Read, illustrated by Aphisith Souphavongtay, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/180821c2-420c-4cfd-a07c-bb3c2d0b68f3?bookLang=4846240843956224",
+     "description": "One day, Thongdy asks his friend to go and play volleyball together at the school. They walk past many streets and arrive at school safely.",
+     "island_level": 2,
+     "word_count": 103,
+     "proposal_reason": "글쓴이 표기가 단체(Room to Read) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+     "proposed_order": 3,
+     "title": "Ali’s Little Star",
+     "source": "lets_read",
+     "authors_all": [
+      "Room to Read"
+     ],
+     "illustrators": [
+      "Vongsavanh Damlongsouk"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Ali’s Little Star (English), written by Room to Read, illustrated by Vongsavanh Damlongsouk, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/2dae7d26-9113-4a7d-a9e2-7101755eec57?bookLang=4846240843956224",
+     "description": "At night, the sky is full of stars. What if you could make your own star? Come learn how.",
+     "island_level": 2,
+     "word_count": 127,
+     "proposal_reason": "글쓴이 표기가 단체(Room to Read) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sarah-mcgregor",
+   "kind": "author",
+   "name": "Sarah McGregor",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+     "proposed_order": 1,
+     "title": "I don’t want to go to sleep!",
+     "source": "book_dash",
+     "authors_all": [
+      "Sarah McGregor"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“I don’t want to go to sleep!”. Written by Sarah McGregor. Illustrated by Subi Bosa. Designed by Alexia Greeff. Edited by Anna Stroud. Book Dash (https://bookdash.org/books/i-dont-want-to-go-to-sleep/) — CC BY 4.0",
+     "description": "Nandi doesn’t want to go to sleep. No way! She wants to go on an adventure. Join Nandi as she lets her imagination run wild and free.",
+     "island_level": 2,
+     "word_count": 120,
+     "proposal_reason": "첫 글쓴이 Sarah McGregor"
+    },
+    {
+     "book_id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+     "proposed_order": 2,
+     "title": "AAAAAHHH!!!! Mmawe!",
+     "source": "book_dash",
+     "authors_all": [
+      "Sarah McGregor"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“AAAAAHHH!!!! Mmawe!”. Written by Sarah McGregor. Illustrated by Dumisani Jere. Designed by Batsirai Freddy. Edited by Kelly Norwood-Young. Book Dash (https://bookdash.org/books/aaaaahhh-mmawe/) — CC BY 4.0",
+     "description": "Tshedza is a little boy with a big imagination. Sometimes Tshedza gets scared, but maybe the world is not as scary as it seems?",
+     "island_level": 2,
+     "word_count": 122,
+     "proposal_reason": "첫 글쓴이 Sarah McGregor"
+    },
+    {
+     "book_id": "38ceb721-7061-417e-a224-bafe783e78ba",
+     "proposed_order": 3,
+     "title": "Dudu’s Hat",
+     "source": "book_dash",
+     "authors_all": [
+      "Sarah McGregor"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Dudu’s Hat”. Written by Sarah McGregor. Illustrated by Stephen Wallace. Designed by Benjamin Tetteh. Edited by Nabeela Kalla. Book Dash (https://bookdash.org/books/dudus-hat/) — CC BY 4.0",
+     "description": "Hats off! Dudu and Dumisani have made up a new game. Ssh! Don’t tell Teacher.",
+     "island_level": 2,
+     "word_count": 315,
+     "proposal_reason": "첫 글쓴이 Sarah McGregor"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sheela-preuitt",
+   "kind": "author",
+   "name": "Sheela Preuitt",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+     "proposed_order": 1,
+     "title": "Cube Cat, Cone Cat",
+     "source": "lets_read",
+     "authors_all": [
+      "Sheela Preuitt",
+      "Praba Ram",
+      "Praba Ram Sheela Preuitt"
+     ],
+     "illustrators": [],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Cube Cat, Cone Cat (English), written by Sheela Preuitt, Praba Ram, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/49c12fab-2a6d-40c6-b620-75cf88f2f7a8?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/12218-cube-cat-cone-cat.",
+     "description": "The cat in this book loves shapes. Have fun following the cat and his little friend and look at all the shapes that they see.",
+     "island_level": 2,
+     "word_count": 112,
+     "proposal_reason": "첫 글쓴이 Sheela Preuitt"
+    },
+    {
+     "book_id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+     "proposed_order": 2,
+     "title": "Stick Your Tongue Out",
+     "source": "lets_read",
+     "authors_all": [
+      "Sheela Preuitt",
+      "Praba Ram",
+      "Praba Ram Sheela Preuitt"
+     ],
+     "illustrators": [
+      "Sandhya Prabhat"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Stick Your Tongue Out (English), written by Sheela Preuitt, Praba Ram, illustrated by Sandhya Prabhat, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/83ec0801-78b7-4126-96f9-f8570ad04d43?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/25932-stick-your-tongue-out.",
+     "description": "Do you think tongues are just soft and pink? Animals have tongues of various shapes, sizes and colours. They use their tongues in many different ways, but not for talking like humans do.",
+     "island_level": 3,
+     "word_count": 214,
+     "proposal_reason": "첫 글쓴이 Sheela Preuitt"
+    },
+    {
+     "book_id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+     "proposed_order": 3,
+     "title": "3…2…1… Blast Off",
+     "source": "lets_read",
+     "authors_all": [
+      "Sheela Preuitt",
+      "Praba Ram",
+      "Praba Ram Sheela Preuitt"
+     ],
+     "illustrators": [
+      "Vidyun Sabhaney"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "3…2…1… Blast Off (English), written by Sheela Preuitt, Praba Ram, illustrated by Vidyun Sabhaney, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/52077cd2-7fe5-4f1d-8bf8-eff3867a449c?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/25462-3-2-1-blast-off.",
+     "description": "This count-down book introduces readers to fascinating celestial objects, to space concepts and to the people involved in the various facets of astronomy. It may just inspire them to take a step towards a career in astronomy. Come, let us go space travelling!",
+     "island_level": 4,
+     "word_count": 498,
+     "proposal_reason": "첫 글쓴이 Sheela Preuitt"
+    }
+   ]
+  },
+  {
+   "series_id": "author:veena-prasad",
+   "kind": "author",
+   "name": "Veena Prasad",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+     "proposed_order": 1,
+     "title": "How Does the Toothpaste Get into the Tube?",
+     "source": "gdl",
+     "authors_all": [
+      "Veena Prasad"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“How Does the Toothpaste Get into the Tube?”. Author: Veena Prasad · Illustrator: Rajiv Eipe. Publisher: StoryWeaver. This story: How Does the Toothpaste Get into the Tube? is written by Veena Prasad . © Storyweaver, Pratham Books , 2015. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/how-does-the-toothpaste-get-into-t",
+     "description": "Squeezing out the toothpaste from the tube every morning is simple. But do you know how it got into the tube? Let's tell you how.",
+     "island_level": 4,
+     "word_count": 458,
+     "proposal_reason": "첫 글쓴이 Veena Prasad"
+    },
+    {
+     "book_id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+     "proposed_order": 2,
+     "title": "Creatures of Old",
+     "source": "gdl",
+     "authors_all": [
+      "Veena Prasad"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Creatures of Old”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/creatures-of-old/) — CC-BY-4.0",
+     "description": "Ever wondered what the planet was like millions of years ago? What kind of creatures roamed the earth? What trees grew in the prehistoric forests? Well, there is a way to find out—through palaeontology, a special science that is all about digging up and unscrambling clues to the past.",
+     "island_level": 5,
+     "word_count": 904,
+     "proposal_reason": "첫 글쓴이 Veena Prasad · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+     "proposed_order": 3,
+     "title": "Creatures of Old",
+     "source": "lets_read",
+     "authors_all": [
+      "Veena Prasad"
+     ],
+     "illustrators": [
+      "Kabini Amin"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Creatures of Old (English), written by Veena Prasad, illustrated by Kabini Amin, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/b5f27263-441a-457f-9ec8-334d45c9e6b0?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/28887-creatures-of-old.",
+     "description": "Ever wondered what the planet was like millions of years ago? What kind of creatures roamed the earth? What trees grew in the prehistoric forests? Well, there is a way to find out—through palaeontology, a special science that is all about digging up and unscrambling clues to the past.",
+     "island_level": 5,
+     "word_count": 904,
+     "proposal_reason": "첫 글쓴이 Veena Prasad · 같은 작품의 다른 원천 사본(gdl)"
+    }
+   ]
+  }
+ ],
+ "part": 3
+}

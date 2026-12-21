@@ -3,7 +3,8 @@
 //   node scripts/kids/voice/queue/cli.mjs plan [--json]            글 검사(무료) + 대기열 범위(요청·분·금액·날) 출력. 아무것도 쓰지 않는다.
 //   node scripts/kids/voice/queue/cli.mjs enqueue [--inbox-only]   계획 범위(+ 어드민 「대기열에 넣기」 inbox)를 queue.json 에 넣는다(재실행 안전: 같은 요청 id 는 건너뜀).
 //   node scripts/kids/voice/queue/cli.mjs approve --confirm-sha <sha>  사용자 승인 범위 기록(대기 중 생산·시험 요청 id 목록의 sha). 범위가 바뀌면 sha 가 달라 거부.
-//   node scripts/kids/voice/queue/cli.mjs status                   오늘 한 줄 기록.
+//   node scripts/kids/voice/queue/cli.mjs status                   오늘 한 줄 기록 + 하루 낭독 완성 책 수(A4).
+//   run·status 는 재고 파일(--stock <json>, 기본 scripts/play/stock/band-stock.latest.json)이 있으면 그 차례(모자란 구간·일부 통과 책 먼저)로 몫을 쓴다.
 //   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run  승인 항목만 그날 몫만 보낸다(한국 17시 뒤).
 //   node scripts/kids/voice/queue/cli.mjs publish [--set clear] [--book <id>]   통과 쪽 소리 올리기·꾸러미 낭독 칸 쓰기 계획(DRY-RUN).
 //     실제 쓰기는 --commit 과 VOICE_PUBLISH_APPROVED=1 둘 다 있어야 한다(publish.mjs). 연출표가 있는 책은 문장 클립·narration_v2·page_words 도.
@@ -21,6 +22,24 @@ import { checkTargets, guideTargets, narrationTargets, numberTargets, textCheck 
 const DIRECTIONS_FILE = path.join(ROOT, 'apps/web/src/lib/play-content/narration-directions.json')
 const INDEX_FILE = path.join(ROOT, 'apps/web/src/lib/play-content/voice-g1.json')
 const GUIDE_FILE = path.join(VOICE_DIR, 'book-guide-lines.json')
+const STEM_DIRECTIONS_FILE = path.join(VOICE_DIR, 'stem-ten-directions.json')
+const STOCK_FILE = path.join(ROOT, 'scripts/play/stock/band-stock.latest.json')
+const OPEN_HISTORY_FILE = path.join(ROOT, 'scripts/play/stock/open-history.json')
+
+/** 재고 차례(A4) — 파일이 없으면 null(옛 차례). */
+async function loadOrder(file) {
+  const stock = readJsonFile(file ?? STOCK_FILE, null)
+  if (!stock?.bookBands) return null
+  const { stockComparator, stockRanks } = await import('./stock-order.mjs')
+  return stockComparator(stockRanks(stock))
+}
+
+/** 하루 낭독 완성 책 수 한 줄(A4) — 장부 + 연출표 둘. */
+async function completion(ledger) {
+  const { booksCompletedByDay, completionLine } = await import('./stock-order.mjs')
+  const dirs = [...(readJsonFile(DIRECTIONS_FILE, { directions: [] }).directions ?? []), ...(readJsonFile(STEM_DIRECTIONS_FILE, { directions: [] }).directions ?? [])]
+  return completionLine(booksCompletedByDay(ledger, dirs))
+}
 
 export const emptyLedger = () => ({ version: 1, clips: {}, pages: {} })
 
@@ -128,7 +147,14 @@ async function main() {
     console.log(`승인 기록 ${ids.length}요청 · sha ${sha}`)
     return
   }
-  if (cmd === 'status') { console.log(dailyLine(q, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg)); return }
+  if (cmd === 'status') {
+    const key = quotaDay(new Date(), ctx.cfg.reset_hour_kst)
+    const { openBooksLine } = await import('./stock-order.mjs')
+    console.log(openBooksLine(key, q.days?.[key] ?? null, readJsonFile(OPEN_HISTORY_FILE, {})))
+    console.log(await completion(readJsonFile(LEDGER_FILE, ctx.ledger)))
+    console.log(dailyLine(q, key, ctx.cfg))
+    return
+  }
   if (cmd === 'publish') {
     const { publish, indexSha256, numberIndexClips } = await import('./publish.mjs')
     if (flag('index')) {
@@ -154,7 +180,8 @@ async function main() {
       // 잠금을 잡은 뒤 대기열·장부를 다시 읽는다(앞선 run 이 쓴 것을 덮지 않게)
       const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
       const { runDay } = await import('./run.mjs')
-      await runDay(fresh, ledger, ctx.cfg, { save: () => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) } })
+      await runDay(fresh, ledger, ctx.cfg, { order: await loadOrder(val('stock')), save: () => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) } })
+      console.log(await completion(ledger))
     } finally { lock.release() }
     return
   }

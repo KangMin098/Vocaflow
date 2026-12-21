@@ -1,0 +1,294 @@
+{
+  "chunk": 5,
+  "books": [
+    {
+      "book_id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1~2쪽 물 마시기, 5~7쪽 수영과 손 씻기, 빨래는 그림을 보며 이야기하기 좋은 구체적인 행동이다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽마다 짧은 한 문장이고 물을 사용하는 장면이 구체적이다. 1~2쪽의 drink water와 6~7쪽의 We wash … with water가 반복된다."
+      }
+    },
+    {
+      "book_id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1쪽 던지고 받기, 3쪽 달리고 쫓기, 6쪽 발로 차기 등 그림에서 동작을 찾아 흉내 내며 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~9쪽이 한두 동작을 나타내는 짧은 표현이다. 동사에 -ing를 붙인 형태와 두 동작을 and로 잇는 형태가 반복된다."
+      }
+    },
+    {
+      "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~5쪽 동물들의 이빨 모양과 유무를 비교하고 6~7쪽 아이의 앞니 변화를 찾아보는 그림 산책이 가능하다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽마다 한두 문장으로 짧고 동물의 이빨이라는 관찰 대상이 분명하다. 0~3쪽에서 A … has … teeth 문형이 반복된다."
+      }
+    },
+    {
+      "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~9쪽은 개미부터 염소까지 동물을 찾는 구성으로, 글을 읽지 않고도 그림에서 동물을 찾아 위치를 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~9쪽 모두 Where is the …?라는 짧은 질문에서 동물 이름만 바뀐다. 들으면서 해당 동물을 찾아 가리키기 좋다."
+      }
+    },
+    {
+      "book_id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~5쪽 개미부터 코끼리까지 점점 커지는 동물과 6쪽 별이 가득한 하늘을 보며 크기를 비교할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "1~5쪽은 대사가 반복되지만 6쪽에 여섯 문장이 몰리고 It stretched forever in every direction처럼 추상적인 공간 표현과 관점 전환이 나온다.",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "동물 크기와 반복 대사는 이해를 돕지만 6쪽에서 문장 수와 설명의 난도가 급격히 올라가 섬 1~2의 짧은 장면 중심 듣기에 부담이 된다."
+      }
+    },
+    {
+      "book_id": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1~7쪽 가족의 버스 나들이와 기린, 영양, 사자, 코끼리를 차례로 보는 장면은 그림만으로도 이야기하기 좋다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1~6쪽 무릎에 앉기, 친구 기다리기, 몸단장, 숨기, 나무 오르기 등 고양이의 일상을 그림으로 따라가며 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~6쪽 농사, 수업, 자동차 점검, 요리, 진찰, 바느질 등 직업별 행동과 도구를 그림에서 찾아 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "disagree",
+          "why": "3쪽 coordinating the traffic, 5쪽 pediatrician, 7쪽 competition, 10쪽 preparing to board the spaceship 등 낯선 전문 어휘가 연속되고 새 낱말이 21개여서 섬 3~4의 같이 읽기에도 부담이 크다.",
+          "suggest": {
+            "bands": [
+              "5-6",
+              "open"
+            ],
+            "mode": "together_to_alone"
+          }
+        }
+      }
+    },
+    {
+      "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0쪽 강 건너기 문제에서 4~6쪽 다리 그리기, 만들기, 시험하기, 건너기로 이어지는 행동의 흐름을 그림으로 따라갈 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "2~4쪽 에너지의 축적과 방출, 5~7쪽 전기 에너지로의 변환과 나중의 이용은 그림만으로 핵심 인과관계를 파악하기 어렵다.",
+          "suggest": {
+            "bands": []
+          }
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "2~3쪽 resists the wind’s movement와 releasing in a violent burst, 5쪽 transform wind energy into electrical energy 등 추상적인 과학 설명이 반복 문형 없이 이어진다.",
+          "suggest": {
+            "bands": [
+              "5-6"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "disagree",
+          "why": "2~3쪽에 걸친 조건절과 4~7쪽 에너지 전환 과정을 이해하려면 과학 개념과 복합 문장을 함께 해석해야 하므로 섬 3~4에서 읽기에는 어렵다.",
+          "suggest": {
+            "bands": [
+              "5-6",
+              "open"
+            ],
+            "mode": "together_to_alone"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8495 @@
+{
+ "generated_by": "scripts/play/precheck/build.mts",
+ "course_bundle": {
+  "id": "colors-race-01-release",
+  "revision": "1"
+ },
+ "counts": {
+  "units": 58,
+  "items": 290,
+  "listen_pick": 285,
+  "read_pick": 5,
+  "clips_needed": 259,
+  "pool": 1556
+ },
+ "excluded": [
+  {
+   "unit_id": "i2-l09-u4",
+   "reason": "letter-name units — precheck not applicable"
+  },
+  {
+   "unit_id": "i2-l09-u5",
+   "reason": "letter-name units — precheck not applicable"
+  }
+ ],
+ "units": [
+  {
+   "unit_id": "i2-l06-u1",
+   "focus": "글자 s · /s/",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "set",
+     "rule": "i2-l06-u1:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "let",
+       "ipa": "/lˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "set",
+       "ipa": "/sˈɛt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "send",
+     "rule": "i2-l06-u1:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bend",
+       "ipa": "/bˈɛnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "end",
+       "ipa": "/ˈɛnd/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "send",
+       "ipa": "/sˈɛnd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "stop",
+     "rule": "i2-l06-u1:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "stop",
+       "ipa": "/stˈɑp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "top",
+       "ipa": "/tˈɑp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "step",
+       "ipa": "/stˈɛp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sell",
+     "rule": "i2-l06-u1:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sell",
+       "ipa": "/sˈɛl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "bell",
+       "ipa": "/bˈɛl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "fell",
+       "ipa": "/fˈɛl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sing",
+     "rule": "i2-l06-u1:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sing",
+       "ipa": "/sˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "king",
+       "ipa": "/kˈɪŋ/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "ring",
+       "ipa": "/ɹˈɪŋ/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u2",
+   "focus": "글자 a · 짧은 /æ/",
+   "items": [
+    {
+     "kind": "read_pick",
+     "word": "fan",
+     "rule": "i2-l06-u2:a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fun",
+       "ipa": "/fˈʌn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "man",
+       "ipa": "/mˈæn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "fan",
+       "ipa": "/fˈæn/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "had",
+     "rule": "i2-l06-u2:a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "had",
+       "ipa": "/hˈæd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hard",
+       "ipa": "/hˈɑɹd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "head",
+       "ipa": "/hˈɛd/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "back",
+     "rule": "i2-l06-u2:a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bark",
+       "ipa": "/bˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "back",
+       "ipa": "/bˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bank",
+       "ipa": "/bˈæŋk/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "last",
+     "rule": "i2-l06-u2:a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lost",
+       "ipa": "/lˈɔst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "last",
+       "ipa": "/lˈæst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fast",
+       "ipa": "/fˈæst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "plan",
+     "rule": "i2-l06-u2:a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "plan",
+       "ipa": "/plˈæn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "plane",
+       "ipa": "/plˈeɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pan",
+       "ipa": "/pˈæn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u3",
+   "focus": "글자 t · /t/",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "tell",
+     "rule": "i2-l06-u3:t",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bell",
+       "ipa": "/bˈɛl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "tell",
+       "ipa": "/tˈɛl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "fell",
+       "ipa": "/fˈɛl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "test",
+     "rule": "i2-l06-u3:t",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "test",
+       "ipa": "/tˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "best",
+       "ipa": "/bˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nest",
+       "ipa": "/nˈɛst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "top",
+     "rule": "i2-l06-u3:t",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hop",
+       "ipa": "/hˈɑp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "top",
+       "ipa": "/tˈɑp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "shop",
+       "ipa": "/ʃˈɑp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "trip",
+     "rule": "i2-l06-u3:t",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "grip",
+       "ipa": "/ɡɹˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "trap",
+       "ipa": "/tɹˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "trip",
+       "ipa": "/tɹˈɪp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "task",
+     "rule": "i2-l06-u3:t",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "task",
+       "ipa": "/tˈæsk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "ask",
+       "ipa": "/ˈæsk/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "tank",
+       "ipa": "/tˈæŋk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u4",
+   "focus": "글자 p · /p/",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "part",
+     "rule": "i2-l06-u4:p",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "part",
+       "ipa": "/pˈɑɹt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "art",
+       "ipa": "/ˈɑɹt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "heart",
+       "ipa": "/hˈɑɹt/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "past",
+     "rule": "i2-l06-u4:p",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fast",
+       "ipa": "/fˈæst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "last",
+       "ipa": "/lˈæst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "past",
+       "ipa": "/pˈæst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pick",
+     "rule": "i2-l06-u4:p",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "kick",
+       "ipa": "/kˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pick",
+       "ipa": "/pˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "path",
+     "rule": "i2-l06-u4:p",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bath",
+       "ipa": "/bˈæθ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "path",
+       "ipa": "/pˈæθ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pan",
+       "ipa": "/pˈæn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pack",
+     "rule": "i2-l06-u4:p",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pack",
+       "ipa": "/pˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "back",
+       "ipa": "/bˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lack",
+       "ipa": "/lˈæk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u5",
+   "focus": "글자 i·n",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "did",
+     "rule": "i2-l06-u5:i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "dad",
+       "ipa": "/dˈæd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "did",
+       "ipa": "/dˈɪd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dig",
+       "ipa": "/dˈɪɡ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "nest",
+     "rule": "i2-l06-u5:n",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "best",
+       "ipa": "/bˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rest",
+       "ipa": "/ɹˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nest",
+       "ipa": "/nˈɛst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "will",
+     "rule": "i2-l06-u5:i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "wall",
+       "ipa": "/wˈɔl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "will",
+       "ipa": "/wˈɪl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "well",
+       "ipa": "/wˈɛl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "not",
+     "rule": "i2-l06-u5:n",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hot",
+       "ipa": "/hˈɑt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "pot",
+       "ipa": "/pˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "not",
+       "ipa": "/nˈɑt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "think",
+     "rule": "i2-l06-u5:i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "think",
+       "ipa": "/θˈɪŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "thank",
+       "ipa": "/θˈæŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "thick",
+       "ipa": "/θˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u6",
+   "focus": "레벨 6 낱말·글자 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "stick",
+     "rule": "i2-l06-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "tick",
+       "ipa": "/tˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "stack",
+       "ipa": "/stˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "stick",
+       "ipa": "/stˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "man",
+     "rule": "i2-l06-u2:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "men",
+       "ipa": "/mˈɛn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "man",
+       "ipa": "/mˈæn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "mean",
+       "ipa": "/mˈin/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "track",
+     "rule": "i2-l06-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "crack",
+       "ipa": "/kɹˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "track",
+       "ipa": "/tɹˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "trick",
+       "ipa": "/tɹˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pen",
+     "rule": "i2-l06-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hen",
+       "ipa": "/hˈɛn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "ten",
+       "ipa": "/tˈɛn/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "pen",
+       "ipa": "/pˈɛn/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "thing",
+     "rule": "i2-l06-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "thin",
+       "ipa": "/θˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "think",
+       "ipa": "/θˈɪŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "thing",
+       "ipa": "/θˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u1",
+   "focus": "글자 c·k · /k/",
+   "items": [
+    {
+     "kind": "read_pick",
+     "word": "cap",
+     "rule": "i2-l07-u1:c",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "map",
+       "ipa": "/mˈæp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "camp",
+       "ipa": "/kˈæmp/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "cap",
+       "ipa": "/kˈæp/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "kid",
+     "rule": "i2-l07-u1:k",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "did",
+       "ipa": "/dˈɪd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kick",
+       "ipa": "/kˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kid",
+       "ipa": "/kˈɪd/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "class",
+     "rule": "i2-l07-u1:c",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "glass",
+       "ipa": "/ɡlˈæs/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "class",
+       "ipa": "/klˈæs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "clap",
+       "ipa": "/klˈæp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "kiss",
+     "rule": "i2-l07-u1:k",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "miss",
+       "ipa": "/mˈɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hiss",
+       "ipa": "/hˈɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kiss",
+       "ipa": "/kˈɪs/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "cut",
+     "rule": "i2-l07-u1:c",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cut",
+       "ipa": "/kˈʌt/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "but",
+       "ipa": "/bˈʌt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cute",
+       "ipa": "/kjˈut/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u2",
+   "focus": "글자 e · 짧은 /ɛ/",
+   "items": [
+    {
+     "kind": "read_pick",
+     "word": "bell",
+     "rule": "i2-l07-u2:e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bell",
+       "ipa": "/bˈɛl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "ball",
+       "ipa": "/bˈɔl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "belt",
+       "ipa": "/bˈɛlt/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "ever",
+     "rule": "i2-l07-u2:e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "over",
+       "ipa": "/ˈoʊvɚ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "ever",
+       "ipa": "/ˈɛvɚ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "never",
+       "ipa": "/nˈɛvɚ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "get",
+     "rule": "i2-l07-u2:e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "goat",
+       "ipa": "/ɡˈoʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "let",
+       "ipa": "/lˈɛt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "best",
+     "rule": "i2-l07-u2:e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "best",
+       "ipa": "/bˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "burst",
+       "ipa": "/bˈɝst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nest",
+       "ipa": "/nˈɛst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "well",
+     "rule": "i2-l07-u2:e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "wall",
+       "ipa": "/wˈɔl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "well",
+       "ipa": "/wˈɛl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "will",
+       "ipa": "/wˈɪl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u3",
+   "focus": "글자 h · /h/",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "hard",
+     "rule": "i2-l07-u3:h",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "card",
+       "ipa": "/kˈɑɹd/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "hard",
+       "ipa": "/hˈɑɹd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "had",
+       "ipa": "/hˈæd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hit",
+     "rule": "i2-l07-u3:h",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bit",
+       "ipa": "/bˈɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fit",
+       "ipa": "/fˈɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hit",
+       "ipa": "/hˈɪt/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hang",
+     "rule": "i2-l07-u3:h",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hang",
+       "ipa": "/hˈæŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bang",
+       "ipa": "/bˈæŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "has",
+       "ipa": "/hˈæz/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hop",
+     "rule": "i2-l07-u3:h",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "top",
+       "ipa": "/tˈɑp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "hope",
+       "ipa": "/hˈoʊp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hop",
+       "ipa": "/hˈɑp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hiss",
+     "rule": "i2-l07-u3:h",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hiss",
+       "ipa": "/hˈɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kiss",
+       "ipa": "/kˈɪs/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "miss",
+       "ipa": "/mˈɪs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u4",
+   "focus": "글자 r·m",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "rest",
+     "rule": "i2-l07-u4:r",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "best",
+       "ipa": "/bˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nest",
+       "ipa": "/nˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rest",
+       "ipa": "/ɹˈɛst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "read_pick",
+     "word": "map",
+     "rule": "i2-l07-u4:m",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cap",
+       "ipa": "/kˈæp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "man",
+       "ipa": "/mˈæn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "map",
+       "ipa": "/mˈæp/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "rock",
+     "rule": "i2-l07-u4:r",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rock",
+       "ipa": "/ɹˈɑk/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "sock",
+       "ipa": "/sˈɑk/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "miss",
+     "rule": "i2-l07-u4:m",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "miss",
+       "ipa": "/mˈɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kiss",
+       "ipa": "/kˈɪs/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "hiss",
+       "ipa": "/hˈɪs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "rat",
+     "rule": "i2-l07-u4:r",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bat",
+       "ipa": "/bˈæt/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "cat",
+       "ipa": "/kˈæt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "rat",
+       "ipa": "/ɹˈæt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u5",
+   "focus": "글자 d · /d/",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "dark",
+     "rule": "i2-l07-u5:d",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bark",
+       "ipa": "/bˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dark",
+       "ipa": "/dˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mark",
+       "ipa": "/mˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "dish",
+     "rule": "i2-l07-u5:d",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fish",
+       "ipa": "/fˈɪʃ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "dish",
+       "ipa": "/dˈɪʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "wish",
+       "ipa": "/wˈɪʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "dig",
+     "rule": "i2-l07-u5:d",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "big",
+       "ipa": "/bˈɪɡ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "pig",
+       "ipa": "/pˈɪɡ/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "dig",
+       "ipa": "/dˈɪɡ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "dust",
+     "rule": "i2-l07-u5:d",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "just",
+       "ipa": "/dʒˈʌst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "must",
+       "ipa": "/mˈʌst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dust",
+       "ipa": "/dˈʌst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "day",
+     "rule": "i2-l07-u5:d",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lay",
+       "ipa": "/lˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "may",
+       "ipa": "/mˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "day",
+       "ipa": "/dˈeɪ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u6",
+   "focus": "레벨 7 낱말·글자 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "clock",
+     "rule": "i2-l07-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "block",
+       "ipa": "/blˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "clock",
+       "ipa": "/klˈɑk/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "let",
+     "rule": "i2-l07-u2:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lot",
+       "ipa": "/lˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "let",
+       "ipa": "/lˈɛt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hen",
+     "rule": "i2-l07-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hen",
+       "ipa": "/hˈɛn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pen",
+       "ipa": "/pˈɛn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "men",
+       "ipa": "/mˈɛn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "mark",
+     "rule": "i2-l07-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mark",
+       "ipa": "/mˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bark",
+       "ipa": "/bˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dark",
+       "ipa": "/dˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "dream",
+     "rule": "i2-l07-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "dream",
+       "ipa": "/dɹˈim/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cream",
+       "ipa": "/kɹˈim/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "drum",
+       "ipa": "/dɹˈʌm/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u1",
+   "focus": "글자 g · /g/",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "gap",
+     "rule": "i2-l08-u1:g",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "gap",
+       "ipa": "/ɡˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cap",
+       "ipa": "/kˈæp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "lap",
+       "ipa": "/lˈæp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "grip",
+     "rule": "i2-l08-u1:g",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "trip",
+       "ipa": "/tɹˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "grip",
+       "ipa": "/ɡɹˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "grin",
+       "ipa": "/ɡɹˈɪn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "grow",
+     "rule": "i2-l08-u1:g",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "crow",
+       "ipa": "/kɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "throw",
+       "ipa": "/θɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "grow",
+       "ipa": "/ɡɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "game",
+     "rule": "i2-l08-u1:g",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "game",
+       "ipa": "/ɡˈeɪm/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "came",
+       "ipa": "/kˈeɪm/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "name",
+       "ipa": "/nˈeɪm/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "guess",
+     "rule": "i2-l08-u1:g",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "less",
+       "ipa": "/lˈɛs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mess",
+       "ipa": "/mˈɛs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "guess",
+       "ipa": "/ɡˈɛs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u2",
+   "focus": "글자 o · 짧은 /ɑ/ (o로 시작하는 짧은 o 낱말이 교육과정 목록에 없어 첫 모음 o 낱말로)",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "shop",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shop",
+       "ipa": "/ʃˈɑp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sharp",
+       "ipa": "/ʃˈɑɹp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hop",
+       "ipa": "/hˈɑp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "block",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "block",
+       "ipa": "/blˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "black",
+       "ipa": "/blˈæk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "clock",
+       "ipa": "/klˈɑk/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "spot",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sport",
+       "ipa": "/spˈɔɹt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spot",
+       "ipa": "/spˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pot",
+       "ipa": "/pˈɑt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lock",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "look",
+       "ipa": "/lˈʊk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "nod",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "need",
+       "ipa": "/nˈid/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "not",
+       "ipa": "/nˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nod",
+       "ipa": "/nˈɑd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u3",
+   "focus": "글자 u · 짧은 /ʌ/ (u로 시작하는 그림 낱말은 uncle뿐이라 첫 모음 u 낱말로 보충)",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "but",
+     "rule": "i2-l08-u3:u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bat",
+       "ipa": "/bˈæt/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "but",
+       "ipa": "/bˈʌt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bit",
+       "ipa": "/bˈɪt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "fun",
+     "rule": "i2-l08-u3:u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fan",
+       "ipa": "/fˈæn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "fun",
+       "ipa": "/fˈʌn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "run",
+       "ipa": "/ɹˈʌn/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "mud",
+     "rule": "i2-l08-u3:u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mud",
+       "ipa": "/mˈʌd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mad",
+       "ipa": "/mˈæd/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "mood",
+       "ipa": "/mˈud/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bun",
+     "rule": "i2-l08-u3:u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bun",
+       "ipa": "/bˈʌn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "born",
+       "ipa": "/bˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "burn",
+       "ipa": "/bˈɝn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "luck",
+     "rule": "i2-l08-u3:u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "luck",
+       "ipa": "/lˈʌk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u4",
+   "focus": "글자 l·f",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "land",
+     "rule": "i2-l08-u4:l",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "land",
+       "ipa": "/lˈænd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hand",
+       "ipa": "/hˈænd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "sand",
+       "ipa": "/sˈænd/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "far",
+     "rule": "i2-l08-u4:f",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "far",
+       "ipa": "/fˈɑɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "car",
+       "ipa": "/kˈɑɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "jar",
+       "ipa": "/dʒˈɑɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "link",
+     "rule": "i2-l08-u4:l",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pink",
+       "ipa": "/pˈɪŋk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "link",
+       "ipa": "/lˈɪŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "think",
+       "ipa": "/θˈɪŋk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "fell",
+     "rule": "i2-l08-u4:f",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fell",
+       "ipa": "/fˈɛl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bell",
+       "ipa": "/bˈɛl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "sell",
+       "ipa": "/sˈɛl/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lip",
+     "rule": "i2-l08-u4:l",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sip",
+       "ipa": "/sˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "chip",
+       "ipa": "/tʃˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lip",
+       "ipa": "/lˈɪp/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u5",
+   "focus": "글자 b · /b/",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "bring",
+     "rule": "i2-l08-u5:b",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "ring",
+       "ipa": "/ɹˈɪŋ/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "boring",
+       "ipa": "/bˈɔɹɪŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bring",
+       "ipa": "/bɹˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bad",
+     "rule": "i2-l08-u5:b",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bad",
+       "ipa": "/bˈæd/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "dad",
+       "ipa": "/dˈæd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "had",
+       "ipa": "/hˈæd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bit",
+     "rule": "i2-l08-u5:b",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fit",
+       "ipa": "/fˈɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bit",
+       "ipa": "/bˈɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hit",
+       "ipa": "/hˈɪt/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bend",
+     "rule": "i2-l08-u5:b",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "send",
+       "ipa": "/sˈɛnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bend",
+       "ipa": "/bˈɛnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "end",
+       "ipa": "/ˈɛnd/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bath",
+     "rule": "i2-l08-u5:b",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bath",
+       "ipa": "/bˈæθ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "path",
+       "ipa": "/pˈæθ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "both",
+       "ipa": "/bˈoʊθ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u6",
+   "focus": "레벨 8 낱말·글자 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "gate",
+     "rule": "i2-l08-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "gate",
+       "ipa": "/ɡˈeɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "late",
+       "ipa": "/lˈeɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "game",
+       "ipa": "/ɡˈeɪm/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pot",
+     "rule": "i2-l08-u2:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pet",
+       "ipa": "/pˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "put",
+       "ipa": "/pˈʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pot",
+       "ipa": "/pˈɑt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "much",
+     "rule": "i2-l08-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "much",
+       "ipa": "/mˈʌtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "march",
+       "ipa": "/mˈɑɹtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "match",
+       "ipa": "/mˈætʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "fast",
+     "rule": "i2-l08-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "past",
+       "ipa": "/pˈæst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fact",
+       "ipa": "/fˈækt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fast",
+       "ipa": "/fˈæst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bat",
+     "rule": "i2-l08-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cat",
+       "ipa": "/kˈæt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "bat",
+       "ipa": "/bˈæt/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "hat",
+       "ipa": "/hˈæt/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u1",
+   "focus": "글자 j·z",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "just",
+     "rule": "i2-l09-u1:j",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "just",
+       "ipa": "/dʒˈʌst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dust",
+       "ipa": "/dˈʌst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "must",
+       "ipa": "/mˈʌst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "zoom",
+     "rule": "i2-l09-u1:z",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "zoom",
+       "ipa": "/zˈum/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "boom",
+       "ipa": "/bˈum/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "room",
+       "ipa": "/ɹˈum/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "jar",
+     "rule": "i2-l09-u1:j",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "car",
+       "ipa": "/kˈɑɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "jar",
+       "ipa": "/dʒˈɑɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "far",
+       "ipa": "/fˈɑɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "zero",
+     "rule": "i2-l09-u1:z",
+     "distractor_tier": 2,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "zero",
+       "ipa": "/zˈɪɹoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "blow",
+       "ipa": "/blˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dear",
+       "ipa": "/dˈɪɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "joy",
+     "rule": "i2-l09-u1:j",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "boy",
+       "ipa": "/bˈɔɪ/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "joy",
+       "ipa": "/dʒˈɔɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "toy",
+       "ipa": "/tˈɔɪ/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u2",
+   "focus": "글자 w·v",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "win",
+     "rule": "i2-l09-u2:w",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "win",
+       "ipa": "/wˈɪn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "thin",
+       "ipa": "/θˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shin",
+       "ipa": "/ʃˈɪn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "read_pick",
+     "word": "van",
+     "rule": "i2-l09-u2:v",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "van",
+       "ipa": "/vˈæn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "fan",
+       "ipa": "/fˈæn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "man",
+       "ipa": "/mˈæn/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "wing",
+     "rule": "i2-l09-u2:w",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "king",
+       "ipa": "/kˈɪŋ/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "wing",
+       "ipa": "/wˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "ring",
+       "ipa": "/ɹˈɪŋ/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "voice",
+     "rule": "i2-l09-u2:v",
+     "distractor_tier": 2,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "chase",
+       "ipa": "/tʃˈeɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "force",
+       "ipa": "/fˈɔɹs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "voice",
+       "ipa": "/vˈɔɪs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "wet",
+     "rule": "i2-l09-u2:w",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "wet",
+       "ipa": "/wˈɛt/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "let",
+       "ipa": "/lˈɛt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u3",
+   "focus": "글자 y·x·qu",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "yet",
+     "rule": "i2-l09-u3:yxqu",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "let",
+       "ipa": "/lˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "yet",
+       "ipa": "/jˈɛt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "mix",
+     "rule": "i2-l09-u3:yxqu",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mix",
+       "ipa": "/mˈɪks/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "miss",
+       "ipa": "/mˈɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fix",
+       "ipa": "/fˈɪks/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "yell",
+     "rule": "i2-l09-u3:yxqu",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bell",
+       "ipa": "/bˈɛl/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "fell",
+       "ipa": "/fˈɛl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "yell",
+       "ipa": "/jˈɛl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "year",
+     "rule": "i2-l09-u3:yxqu",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "dear",
+       "ipa": "/dˈɪɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "year",
+       "ipa": "/jˈɪɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fear",
+       "ipa": "/fˈɪɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "you",
+     "rule": "i2-l09-u3:yxqu",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "you",
+       "ipa": "/jˈu/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "air",
+       "ipa": "/ˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "eye",
+       "ipa": "/ˈaɪ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u6",
+   "focus": "레벨 9 낱말·글자 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "jaw",
+     "rule": "i2-l09-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "jaw",
+       "ipa": "/dʒˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "law",
+       "ipa": "/lˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "saw",
+       "ipa": "/sˈɔ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "wish",
+     "rule": "i2-l09-u2:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "wish",
+       "ipa": "/wˈɪʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dish",
+       "ipa": "/dˈɪʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fish",
+       "ipa": "/fˈɪʃ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "yet",
+     "rule": "i2-l09-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "yet",
+       "ipa": "/jˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pet",
+       "ipa": "/pˈɛt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "click",
+     "rule": "i2-l09-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "click",
+       "ipa": "/klˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kick",
+       "ipa": "/kˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "spend",
+     "rule": "i2-l09-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "send",
+       "ipa": "/sˈɛnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spend",
+       "ipa": "/spˈɛnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spent",
+       "ipa": "/spˈɛnt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u1",
+   "focus": "CVC 잇기 · 짧은 a",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "tap",
+     "rule": "i2-l10-u1:cvc-a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "tape",
+       "ipa": "/tˈeɪp/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "top",
+       "ipa": "/tˈɑp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "tap",
+       "ipa": "/tˈæp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lap",
+     "rule": "i2-l10-u1:cvc-a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lap",
+       "ipa": "/lˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lip",
+       "ipa": "/lˈɪp/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "leap",
+       "ipa": "/lˈip/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pan",
+     "rule": "i2-l10-u1:cvc-a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pen",
+       "ipa": "/pˈɛn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "pain",
+       "ipa": "/pˈeɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pan",
+       "ipa": "/pˈæn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "can",
+     "rule": "i2-l10-u1:cvc-a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "can",
+       "ipa": "/kˈæn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "coin",
+       "ipa": "/kˈɔɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "corn",
+       "ipa": "/kˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lack",
+     "rule": "i2-l10-u1:cvc-a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lack",
+       "ipa": "/lˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u2",
+   "focus": "CVC 잇기 · 짧은 i",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "fit",
+     "rule": "i2-l10-u2:cvc-i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "foot",
+       "ipa": "/fˈʊt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "bit",
+       "ipa": "/bˈɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fit",
+       "ipa": "/fˈɪt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "till",
+     "rule": "i2-l10-u2:cvc-i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "tall",
+       "ipa": "/tˈɔl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "till",
+       "ipa": "/tˈɪl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "tell",
+       "ipa": "/tˈɛl/",
+       "taught": false,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sick",
+     "rule": "i2-l10-u2:cvc-i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sock",
+       "ipa": "/sˈɑk/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "sick",
+       "ipa": "/sˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "six",
+       "ipa": "/sˈɪks/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lick",
+     "rule": "i2-l10-u2:cvc-i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "link",
+       "ipa": "/lˈɪŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sip",
+     "rule": "i2-l10-u2:cvc-i",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "soup",
+       "ipa": "/sˈup/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "sip",
+       "ipa": "/sˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "chip",
+       "ipa": "/tʃˈɪp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u3",
+   "focus": "CVC 잇기 · 짧은 o",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "lot",
+     "rule": "i2-l10-u3:cvc-o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lot",
+       "ipa": "/lˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "let",
+       "ipa": "/lˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hot",
+       "ipa": "/hˈɑt/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lock",
+     "rule": "i2-l10-u3:cvc-o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lack",
+       "ipa": "/lˈæk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pot",
+     "rule": "i2-l10-u3:cvc-o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pot",
+       "ipa": "/pˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pet",
+       "ipa": "/pˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "part",
+       "ipa": "/pˈɑɹt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hop",
+     "rule": "i2-l10-u3:cvc-o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hope",
+       "ipa": "/hˈoʊp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hop",
+       "ipa": "/hˈɑp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shop",
+       "ipa": "/ʃˈɑp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "not",
+     "rule": "i2-l10-u3:cvc-o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "not",
+       "ipa": "/nˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "note",
+       "ipa": "/nˈoʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nod",
+       "ipa": "/nˈɑd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u4",
+   "focus": "CVC 잇기 · 짧은 u",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "rush",
+     "rule": "i2-l10-u4:cvc-u",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "brush",
+       "ipa": "/bɹˈʌʃ/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "run",
+       "ipa": "/ɹˈʌn/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "rush",
+       "ipa": "/ɹˈʌʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "such",
+     "rule": "i2-l10-u4:cvc-u",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "such",
+       "ipa": "/sˈʌtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "touch",
+       "ipa": "/tˈʌtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "much",
+       "ipa": "/mˈʌtʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "but",
+     "rule": "i2-l10-u4:cvc-u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "but",
+       "ipa": "/bˈʌt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bat",
+       "ipa": "/bˈæt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "boat",
+       "ipa": "/bˈoʊt/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "mud",
+     "rule": "i2-l10-u4:cvc-u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mud",
+       "ipa": "/mˈʌd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mad",
+       "ipa": "/mˈæd/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "muddy",
+       "ipa": "/mˈʌdi/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bun",
+     "rule": "i2-l10-u4:cvc-u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "born",
+       "ipa": "/bˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bun",
+       "ipa": "/bˈʌn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bunch",
+       "ipa": "/bˈʌntʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u5",
+   "focus": "CVC 잇기 · 짧은 e",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "pet",
+     "rule": "i2-l10-u5:cvc-e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pot",
+       "ipa": "/pˈɑt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pet",
+       "ipa": "/pˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "put",
+       "ipa": "/pˈʊt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "men",
+     "rule": "i2-l10-u5:cvc-e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "men",
+       "ipa": "/mˈɛn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "man",
+       "ipa": "/mˈæn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "mean",
+       "ipa": "/mˈin/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "mess",
+     "rule": "i2-l10-u5:cvc-e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mess",
+       "ipa": "/mˈɛs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "miss",
+       "ipa": "/mˈɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "guess",
+       "ipa": "/ɡˈɛs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "web",
+     "rule": "i2-l10-u5:cvc-e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "wet",
+       "ipa": "/wˈɛt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "web",
+       "ipa": "/wˈɛb/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "well",
+       "ipa": "/wˈɛl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "less",
+     "rule": "i2-l10-u5:cvc-e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "guess",
+       "ipa": "/ɡˈɛs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "less",
+       "ipa": "/lˈɛs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "leg",
+       "ipa": "/lˈɛɡ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u6",
+   "focus": "레벨 10 낱말·글자 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "has",
+     "rule": "i2-l10-u1:any",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "had",
+       "ipa": "/hˈæd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "has",
+       "ipa": "/hˈæz/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hat",
+       "ipa": "/hˈæt/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "kick",
+     "rule": "i2-l10-u2:any",
+     "distractor_tier": 0,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "click",
+       "ipa": "/klˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kick",
+       "ipa": "/kˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "thick",
+       "ipa": "/θˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lock",
+     "rule": "i2-l10-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "luck",
+       "ipa": "/lˈʌk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "but",
+     "rule": "i2-l10-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "but",
+       "ipa": "/bˈʌt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bat",
+       "ipa": "/bˈæt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "bus",
+       "ipa": "/bˈʌs/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "get",
+     "rule": "i2-l10-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "goat",
+       "ipa": "/ɡˈoʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pet",
+       "ipa": "/pˈɛt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u1",
+   "focus": "3a sh 한 소리",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "share",
+     "rule": "i3-l11-u1:sh",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "share",
+       "ipa": "/ʃˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "care",
+       "ipa": "/kˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shoe",
+       "ipa": "/ʃˈu/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "shape",
+     "rule": "i3-l11-u1:sh",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shape",
+       "ipa": "/ʃˈeɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "tape",
+       "ipa": "/tˈeɪp/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "shade",
+       "ipa": "/ʃˈeɪd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "shock",
+     "rule": "i3-l11-u1:sh",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shock",
+       "ipa": "/ʃˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lock",
+       "ipa": "/lˈɑk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rock",
+       "ipa": "/ɹˈɑk/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "shake",
+     "rule": "i3-l11-u1:sh",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bake",
+       "ipa": "/bˈeɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cake",
+       "ipa": "/kˈeɪk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "shake",
+       "ipa": "/ʃˈeɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sheet",
+     "rule": "i3-l11-u1:sh",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sheet",
+       "ipa": "/ʃˈit/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "meet",
+       "ipa": "/mˈit/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "feet",
+       "ipa": "/fˈit/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u2",
+   "focus": "3a ch 한 소리",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "reach",
+     "rule": "i3-l11-u2:ch",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "reach",
+       "ipa": "/ɹˈitʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "real",
+       "ipa": "/ɹˈil/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "beach",
+       "ipa": "/bˈitʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "check",
+     "rule": "i3-l11-u2:ch",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "neck",
+       "ipa": "/nˈɛk/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "check",
+       "ipa": "/tʃˈɛk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cheek",
+       "ipa": "/tʃˈik/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "chip",
+     "rule": "i3-l11-u2:ch",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lip",
+       "ipa": "/lˈɪp/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "chip",
+       "ipa": "/tʃˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sip",
+       "ipa": "/sˈɪp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "cheer",
+     "rule": "i3-l11-u2:ch",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cheer",
+       "ipa": "/tʃˈɪɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "deer",
+       "ipa": "/dˈɪɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "chew",
+       "ipa": "/tʃˈu/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "march",
+     "rule": "i3-l11-u2:ch",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mark",
+       "ipa": "/mˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "match",
+       "ipa": "/mˈætʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "march",
+       "ipa": "/mˈɑɹtʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u3",
+   "focus": "3a th 한 소리",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "throw",
+     "rule": "i3-l11-u3:th",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "throw",
+       "ipa": "/θɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "grow",
+       "ipa": "/ɡɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "crow",
+       "ipa": "/kɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "breath",
+     "rule": "i3-l11-u3:th",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bread",
+       "ipa": "/bɹˈɛd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "breathe",
+       "ipa": "/bɹˈið/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "breath",
+       "ipa": "/bɹˈɛθ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "thin",
+     "rule": "i3-l11-u3:th",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shin",
+       "ipa": "/ʃˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "win",
+       "ipa": "/wˈɪn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "thin",
+       "ipa": "/θˈɪn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "thick",
+     "rule": "i3-l11-u3:th",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "thick",
+       "ipa": "/θˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kick",
+       "ipa": "/kˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "thump",
+     "rule": "i3-l11-u3:th",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bump",
+       "ipa": "/bˈʌmp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "thump",
+       "ipa": "/θˈʌmp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "jump",
+       "ipa": "/dʒˈʌmp/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u4",
+   "focus": "3a sh·ch·th·ck·ng 섞어 읽기(wh는 섬 4 사이트 워드 what·who·where로)",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "shout",
+     "rule": "i3-l11-u4:sh",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "out",
+       "ipa": "/ˈaʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shout",
+       "ipa": "/ʃˈaʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "short",
+       "ipa": "/ʃˈɔɹt/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "beach",
+     "rule": "i3-l11-u4:ch",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "beach",
+       "ipa": "/bˈitʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "beak",
+       "ipa": "/bˈik/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "reach",
+       "ipa": "/ɹˈitʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "thank",
+     "rule": "i3-l11-u4:th",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bank",
+       "ipa": "/bˈæŋk/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "tank",
+       "ipa": "/tˈæŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "thank",
+       "ipa": "/θˈæŋk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "swing",
+     "rule": "i3-l11-u4:ng",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "swim",
+       "ipa": "/swˈɪm/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "swing",
+       "ipa": "/swˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sing",
+       "ipa": "/sˈɪŋ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "trick",
+     "rule": "i3-l11-u4:ck",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "trip",
+       "ipa": "/tɹˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "trick",
+       "ipa": "/tɹˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "brick",
+       "ipa": "/bɹˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u5",
+   "focus": "3a k 소리 c·k·ck",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "came",
+     "rule": "i3-l11-u5:k",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "game",
+       "ipa": "/ɡˈeɪm/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "came",
+       "ipa": "/kˈeɪm/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "name",
+       "ipa": "/nˈeɪm/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "case",
+     "rule": "i3-l11-u5:k",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "chase",
+       "ipa": "/tʃˈeɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cage",
+       "ipa": "/kˈeɪdʒ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "case",
+       "ipa": "/kˈeɪs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "kind",
+     "rule": "i3-l11-u5:k",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "find",
+       "ipa": "/fˈaɪnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mind",
+       "ipa": "/mˈaɪnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "kind",
+       "ipa": "/kˈaɪnd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "keep",
+     "rule": "i3-l11-u5:k",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "keep",
+       "ipa": "/kˈip/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "deep",
+       "ipa": "/dˈip/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "key",
+       "ipa": "/kˈi/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "care",
+     "rule": "i3-l11-u5:k",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "share",
+       "ipa": "/ʃˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "car",
+       "ipa": "/kˈɑɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "care",
+       "ipa": "/kˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u6",
+   "focus": "레벨 11 낱말·소리 규칙 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "shirt",
+     "rule": "i3-l11-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "dirt",
+       "ipa": "/dˈɝt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shirt",
+       "ipa": "/ʃˈɝt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "short",
+       "ipa": "/ʃˈɔɹt/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "chest",
+     "rule": "i3-l11-u2:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "best",
+       "ipa": "/bˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nest",
+       "ipa": "/nˈɛst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "chest",
+       "ipa": "/tʃˈɛst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "third",
+     "rule": "i3-l11-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "third",
+       "ipa": "/θˈɝd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bird",
+       "ipa": "/bˈɝd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "thirty",
+       "ipa": "/θˈɝdˌi/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "match",
+     "rule": "i3-l11-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "catch",
+       "ipa": "/kˈætʃ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "match",
+       "ipa": "/mˈætʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "march",
+       "ipa": "/mˈɑɹtʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "cook",
+     "rule": "i3-l11-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cook",
+       "ipa": "/kˈʊk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "book",
+       "ipa": "/bˈʊk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "look",
+       "ipa": "/lˈʊk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u1",
+   "focus": "3a ng·nk 끝소리",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "tank",
+     "rule": "i3-l12-u1:ng",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "task",
+       "ipa": "/tˈæsk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bank",
+       "ipa": "/bˈæŋk/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "tank",
+       "ipa": "/tˈæŋk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bang",
+     "rule": "i3-l12-u1:ng",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bad",
+       "ipa": "/bˈæd/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "bang",
+       "ipa": "/bˈæŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bag",
+       "ipa": "/bˈæɡ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "string",
+     "rule": "i3-l12-u1:ng",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "spring",
+       "ipa": "/spɹˈɪŋ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "strong",
+       "ipa": "/stɹˈɔŋ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "string",
+       "ipa": "/stɹˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "link",
+     "rule": "i3-l12-u1:ng",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "link",
+       "ipa": "/lˈɪŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pink",
+       "ipa": "/pˈɪŋk/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "swing",
+     "rule": "i3-l12-u1:ng",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "swing",
+       "ipa": "/swˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "swim",
+       "ipa": "/swˈɪm/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "wing",
+       "ipa": "/wˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u2",
+   "focus": "3a bl·cl·fl·gl·pl·sl",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "floor",
+     "rule": "i3-l12-u2:l",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "for",
+       "ipa": "/fˈɔɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "floor",
+       "ipa": "/flˈɔɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "flow",
+       "ipa": "/flˈoʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "slip",
+     "rule": "i3-l12-u2:l",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "slip",
+       "ipa": "/slˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "skip",
+       "ipa": "/skˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lip",
+       "ipa": "/lˈɪp/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "glow",
+     "rule": "i3-l12-u2:l",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "grow",
+       "ipa": "/ɡɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "low",
+       "ipa": "/lˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "glow",
+       "ipa": "/ɡlˈoʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "clap",
+     "rule": "i3-l12-u2:l",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cap",
+       "ipa": "/kˈæp/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "lap",
+       "ipa": "/lˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "clap",
+       "ipa": "/klˈæp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "blow",
+     "rule": "i3-l12-u2:l",
+     "distractor_tier": 0,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "low",
+       "ipa": "/lˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "below",
+       "ipa": "/bɪlˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "blow",
+       "ipa": "/blˈoʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u3",
+   "focus": "3a br·cr·dr·fr·gr·pr·tr",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "trap",
+     "rule": "i3-l12-u3:r",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "tap",
+       "ipa": "/tˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "wrap",
+       "ipa": "/ɹˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "trap",
+       "ipa": "/tɹˈæp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "trail",
+     "rule": "i3-l12-u3:r",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "tail",
+       "ipa": "/tˈeɪl/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "train",
+       "ipa": "/tɹˈeɪn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "trail",
+       "ipa": "/tɹˈeɪl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "fry",
+     "rule": "i3-l12-u3:r",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fly",
+       "ipa": "/flˈaɪ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "cry",
+       "ipa": "/kɹˈaɪ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "fry",
+       "ipa": "/fɹˈaɪ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "free",
+     "rule": "i3-l12-u3:r",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "three",
+       "ipa": "/θɹˈi/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "tree",
+       "ipa": "/tɹˈi/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "free",
+       "ipa": "/fɹˈi/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "greet",
+     "rule": "i3-l12-u3:r",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "greet",
+       "ipa": "/ɡɹˈit/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "great",
+       "ipa": "/ɡɹˈeɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "green",
+       "ipa": "/ɡɹˈin/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u4",
+   "focus": "3a sk·sm·sn·sp·st·sw",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "scare",
+     "rule": "i3-l12-u4:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "care",
+       "ipa": "/kˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "square",
+       "ipa": "/skwˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "scare",
+       "ipa": "/skˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "scream",
+     "rule": "i3-l12-u4:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cream",
+       "ipa": "/kɹˈim/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "stream",
+       "ipa": "/stɹˈim/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "scream",
+       "ipa": "/skɹˈim/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "spine",
+     "rule": "i3-l12-u4:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "spice",
+       "ipa": "/spˈaɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spin",
+       "ipa": "/spˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spine",
+       "ipa": "/spˈaɪn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sport",
+     "rule": "i3-l12-u4:s",
+     "distractor_tier": 0,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "sport",
+       "ipa": "/spˈɔɹt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "support",
+       "ipa": "/səpˈɔɹt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sort",
+       "ipa": "/sˈɔɹt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "skip",
+     "rule": "i3-l12-u4:s",
+     "distractor_tier": 0,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "skip",
+       "ipa": "/skˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "slip",
+       "ipa": "/slˈɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sip",
+       "ipa": "/sˈɪp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u5",
+   "focus": "3a nd·nt·mp·st·lk·ft",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "mind",
+     "rule": "i3-l12-u5:end",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mine",
+       "ipa": "/mˈaɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mind",
+       "ipa": "/mˈaɪnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "find",
+       "ipa": "/fˈaɪnd/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sound",
+     "rule": "i3-l12-u5:end",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pound",
+       "ipa": "/pˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "round",
+       "ipa": "/ɹˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sound",
+       "ipa": "/sˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "plant",
+     "rule": "i3-l12-u5:end",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "plan",
+       "ipa": "/plˈæn/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "planet",
+       "ipa": "/plˈænət/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "plant",
+       "ipa": "/plˈænt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "paint",
+     "rule": "i3-l12-u5:end",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pain",
+       "ipa": "/pˈeɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "paint",
+       "ipa": "/pˈeɪnt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "faint",
+       "ipa": "/fˈeɪnt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "post",
+     "rule": "i3-l12-u5:end",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "most",
+       "ipa": "/mˈoʊst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "past",
+       "ipa": "/pˈæst/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "post",
+       "ipa": "/pˈoʊst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u6",
+   "focus": "레벨 12 낱말·소리 규칙 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "link",
+     "rule": "i3-l12-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "link",
+       "ipa": "/lˈɪŋk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "think",
+       "ipa": "/θˈɪŋk/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "flow",
+     "rule": "i3-l12-u2:any",
+     "distractor_tier": 0,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "follow",
+       "ipa": "/fˈɑloʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "low",
+       "ipa": "/lˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "flow",
+       "ipa": "/flˈoʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "true",
+     "rule": "i3-l12-u3:any",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "tree",
+       "ipa": "/tɹˈi/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "true",
+       "ipa": "/tɹˈu/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "truth",
+       "ipa": "/tɹˈuθ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "spice",
+     "rule": "i3-l12-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "spine",
+       "ipa": "/spˈaɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spice",
+       "ipa": "/spˈaɪs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "space",
+       "ipa": "/spˈeɪs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "round",
+     "rule": "i3-l12-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pound",
+       "ipa": "/pˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "round",
+       "ipa": "/ɹˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sound",
+       "ipa": "/sˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u1",
+   "focus": "3b 마법의 e · a_e",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "race",
+     "rule": "i3-l13-u1:a_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "rice",
+       "ipa": "/ɹˈaɪs/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "face",
+       "ipa": "/fˈeɪs/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "race",
+       "ipa": "/ɹˈeɪs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "plane",
+     "rule": "i3-l13-u1:a_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "plane",
+       "ipa": "/plˈeɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "plan",
+       "ipa": "/plˈæn/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "play",
+       "ipa": "/plˈeɪ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sale",
+     "rule": "i3-l13-u1:a_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "say",
+       "ipa": "/sˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "safe",
+       "ipa": "/sˈeɪf/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "sale",
+       "ipa": "/sˈeɪl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "wave",
+     "rule": "i3-l13-u1:a_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "way",
+       "ipa": "/wˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "wave",
+       "ipa": "/wˈeɪv/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cave",
+       "ipa": "/kˈeɪv/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "plate",
+     "rule": "i3-l13-u1:a_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "plate",
+       "ipa": "/plˈeɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "place",
+       "ipa": "/plˈeɪs/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "late",
+       "ipa": "/lˈeɪt/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u2",
+   "focus": "3b 마법의 e · i_e",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "rise",
+     "rule": "i3-l13-u2:i_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "rose",
+       "ipa": "/ɹˈoʊz/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "raise",
+       "ipa": "/ɹˈeɪz/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rise",
+       "ipa": "/ɹˈaɪz/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "site",
+     "rule": "i3-l13-u2:i_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "site",
+       "ipa": "/sˈaɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sit",
+       "ipa": "/sˈɪt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "bite",
+       "ipa": "/bˈaɪt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "shine",
+     "rule": "i3-l13-u2:i_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shine",
+       "ipa": "/ʃˈaɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shin",
+       "ipa": "/ʃˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shiny",
+       "ipa": "/ʃˈaɪni/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "ripe",
+     "rule": "i3-l13-u2:i_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "rope",
+       "ipa": "/ɹˈoʊp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "ripe",
+       "ipa": "/ɹˈaɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rice",
+       "ipa": "/ɹˈaɪs/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "line",
+     "rule": "i3-l13-u2:i_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "line",
+       "ipa": "/lˈaɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lie",
+       "ipa": "/lˈaɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fine",
+       "ipa": "/fˈaɪn/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u3",
+   "focus": "3b 마법의 e · o_e",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "rope",
+     "rule": "i3-l13-u3:o_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "ripe",
+       "ipa": "/ɹˈaɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rope",
+       "ipa": "/ɹˈoʊp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hope",
+       "ipa": "/hˈoʊp/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hole",
+     "rule": "i3-l13-u3:o_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "hole",
+       "ipa": "/hˈoʊl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hold",
+       "ipa": "/hˈoʊld/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "home",
+       "ipa": "/hˈoʊm/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "cone",
+     "rule": "i3-l13-u3:o_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "bone",
+       "ipa": "/bˈoʊn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "phone",
+       "ipa": "/fˈoʊn/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "cone",
+       "ipa": "/kˈoʊn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "broke",
+     "rule": "i3-l13-u3:o_e",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "break",
+       "ipa": "/bɹˈeɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "broke",
+       "ipa": "/bɹˈoʊk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "brick",
+       "ipa": "/bɹˈɪk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "spoke",
+     "rule": "i3-l13-u3:o_e",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "speak",
+       "ipa": "/spˈik/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "soak",
+       "ipa": "/sˈoʊk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spoke",
+       "ipa": "/spˈoʊk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u4",
+   "focus": "3b 마법의 e · u_e·e_e",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "cute",
+     "rule": "i3-l13-u4:u_e:pin",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cut",
+       "ipa": "/kˈʌt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "kite",
+       "ipa": "/kˈaɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cute",
+       "ipa": "/kjˈut/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "huge",
+     "rule": "i3-l13-u4:u_e:pin",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "huge",
+       "ipa": "/hjˈudʒ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hug",
+       "ipa": "/hˈʌɡ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hide",
+       "ipa": "/hˈaɪd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "rule",
+     "rule": "i3-l13-u4:u_e",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "cool",
+       "ipa": "/kˈul/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rule",
+       "ipa": "/ɹˈul/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pool",
+       "ipa": "/pˈul/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "tune",
+     "rule": "i3-l13-u4:u_e",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "moon",
+       "ipa": "/mˈun/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "town",
+       "ipa": "/tˈaʊn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "tune",
+       "ipa": "/tˈun/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "complete",
+     "rule": "i3-l13-u4:u_e",
+     "distractor_tier": 3,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "complete",
+       "ipa": "/kəmplˈit/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "complain",
+       "ipa": "/kəmplˈeɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "computer",
+       "ipa": "/kəmpjˈutɚ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u5",
+   "focus": "3b 마법의 e 섞어 읽기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "shade",
+     "rule": "i3-l13-u5:a_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "shake",
+       "ipa": "/ʃˈeɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shape",
+       "ipa": "/ʃˈeɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shade",
+       "ipa": "/ʃˈeɪd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bite",
+     "rule": "i3-l13-u5:i_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bit",
+       "ipa": "/bˈɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bite",
+       "ipa": "/bˈaɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bike",
+       "ipa": "/bˈaɪk/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "rope",
+     "rule": "i3-l13-u5:o_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "ripe",
+       "ipa": "/ɹˈaɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rose",
+       "ipa": "/ɹˈoʊz/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "rope",
+       "ipa": "/ɹˈoʊp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "rule",
+     "rule": "i3-l13-u5:u_e",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "rule",
+       "ipa": "/ɹˈul/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cool",
+       "ipa": "/kˈul/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "roll",
+       "ipa": "/ɹˈoʊl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "cave",
+     "rule": "i3-l13-u5:a_e",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "cage",
+       "ipa": "/kˈeɪdʒ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cave",
+       "ipa": "/kˈeɪv/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cake",
+       "ipa": "/kˈeɪk/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u6",
+   "focus": "레벨 13 낱말·소리 규칙 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "cage",
+     "rule": "i3-l13-u1:any",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "cage",
+       "ipa": "/kˈeɪdʒ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cake",
+       "ipa": "/kˈeɪk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "came",
+       "ipa": "/kˈeɪm/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "size",
+     "rule": "i3-l13-u2:any",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "side",
+       "ipa": "/sˈaɪd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "site",
+       "ipa": "/sˈaɪt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "size",
+       "ipa": "/sˈaɪz/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hole",
+     "rule": "i3-l13-u3:any",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "hole",
+       "ipa": "/hˈoʊl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hold",
+       "ipa": "/hˈoʊld/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hope",
+       "ipa": "/hˈoʊp/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "rule",
+     "rule": "i3-l13-u4:any",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "cool",
+       "ipa": "/kˈul/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rule",
+       "ipa": "/ɹˈul/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "roof",
+       "ipa": "/ɹˈuf/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "rise",
+     "rule": "i3-l13-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "raise",
+       "ipa": "/ɹˈeɪz/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "ride",
+       "ipa": "/ɹˈaɪd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rise",
+       "ipa": "/ɹˈaɪz/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u1",
+   "focus": "3b 모음 짝 ai·ay",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "raise",
+     "rule": "i3-l14-u1:ai",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "rise",
+       "ipa": "/ɹˈaɪz/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rose",
+       "ipa": "/ɹˈoʊz/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "raise",
+       "ipa": "/ɹˈeɪz/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "lay",
+     "rule": "i3-l14-u1:ai",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lay",
+       "ipa": "/lˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "law",
+       "ipa": "/lˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lake",
+       "ipa": "/lˈeɪk/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pain",
+     "rule": "i3-l14-u1:ai",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pan",
+       "ipa": "/pˈæn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pain",
+       "ipa": "/pˈeɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pen",
+       "ipa": "/pˈɛn/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "clay",
+     "rule": "i3-l14-u1:ai",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "clay",
+       "ipa": "/klˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "claw",
+       "ipa": "/klˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "play",
+       "ipa": "/plˈeɪ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "may",
+     "rule": "i3-l14-u1:ai",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "make",
+       "ipa": "/mˈeɪk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "may",
+       "ipa": "/mˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "day",
+       "ipa": "/dˈeɪ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u2",
+   "focus": "3b 모음 짝 ee·ea",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "mean",
+     "rule": "i3-l14-u2:ee",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "man",
+       "ipa": "/mˈæn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "mean",
+       "ipa": "/mˈin/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "meal",
+       "ipa": "/mˈil/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "seat",
+     "rule": "i3-l14-u2:ee",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "seat",
+       "ipa": "/sˈit/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "set",
+       "ipa": "/sˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sit",
+       "ipa": "/sˈɪt/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "heat",
+     "rule": "i3-l14-u2:ee",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hat",
+       "ipa": "/hˈæt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "hear",
+       "ipa": "/hˈiɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "heat",
+       "ipa": "/hˈit/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "seed",
+     "rule": "i3-l14-u2:ee",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sad",
+       "ipa": "/sˈæd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "seed",
+       "ipa": "/sˈid/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "feed",
+       "ipa": "/fˈid/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "leap",
+     "rule": "i3-l14-u2:ee",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "leap",
+       "ipa": "/lˈip/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lap",
+       "ipa": "/lˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lip",
+       "ipa": "/lˈɪp/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u3",
+   "focus": "3b 긴 o · oa·ow·o",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "over",
+     "rule": "i3-l14-u3:oa",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "ever",
+       "ipa": "/ˈɛvɚ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "owner",
+       "ipa": "/ˈoʊnɚ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "over",
+       "ipa": "/ˈoʊvɚ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "float",
+     "rule": "i3-l14-u3:oa",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "float",
+       "ipa": "/flˈoʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "flat",
+       "ipa": "/flˈæt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "flow",
+       "ipa": "/flˈoʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "fold",
+     "rule": "i3-l14-u3:oa",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "field",
+       "ipa": "/fˈild/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cold",
+       "ipa": "/kˈoʊld/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "fold",
+       "ipa": "/fˈoʊld/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "goat",
+     "rule": "i3-l14-u3:oa",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "boat",
+       "ipa": "/bˈoʊt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "goat",
+       "ipa": "/ɡˈoʊt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "groan",
+     "rule": "i3-l14-u3:oa",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "grin",
+       "ipa": "/ɡɹˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "grow",
+       "ipa": "/ɡɹˈoʊ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "groan",
+       "ipa": "/ɡɹˈoʊn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u4",
+   "focus": "3b 모음 짝 oo·ew·ui",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "suit",
+     "rule": "i3-l14-u4:oo",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "set",
+       "ipa": "/sˈɛt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sit",
+       "ipa": "/sˈɪt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "suit",
+       "ipa": "/sˈut/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "mood",
+     "rule": "i3-l14-u4:oo",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "mad",
+       "ipa": "/mˈæd/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "mud",
+       "ipa": "/mˈʌd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mood",
+       "ipa": "/mˈud/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "too",
+     "rule": "i3-l14-u4:oo",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "toe",
+       "ipa": "/tˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "too",
+       "ipa": "/tˈu/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "toy",
+       "ipa": "/tˈɔɪ/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "chew",
+     "rule": "i3-l14-u4:oo",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "chew",
+       "ipa": "/tʃˈu/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cheer",
+       "ipa": "/tʃˈɪɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "new",
+       "ipa": "/nˈu/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "soon",
+     "rule": "i3-l14-u4:oo",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "soon",
+       "ipa": "/sˈun/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "son",
+       "ipa": "/sˈʌn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "moon",
+       "ipa": "/mˈun/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u5",
+   "focus": "3b 모음 짝 ou·ow(입 벌려)",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "pound",
+     "rule": "i3-l14-u5:ou",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pond",
+       "ipa": "/pˈɑnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "round",
+       "ipa": "/ɹˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pound",
+       "ipa": "/pˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "now",
+     "rule": "i3-l14-u5:ou",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "new",
+       "ipa": "/nˈu/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "know",
+       "ipa": "/nˈoʊ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "now",
+       "ipa": "/nˈaʊ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "shout",
+     "rule": "i3-l14-u5:ou",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shout",
+       "ipa": "/ʃˈaʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "short",
+       "ipa": "/ʃˈɔɹt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "shut",
+       "ipa": "/ʃˈʌt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "out",
+     "rule": "i3-l14-u5:ou",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "art",
+       "ipa": "/ˈɑɹt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "eat",
+       "ipa": "/ˈit/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "out",
+       "ipa": "/ˈaʊt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "how",
+     "rule": "i3-l14-u5:ou",
+     "distractor_tier": 1,
+     "contrast": 2,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "how",
+       "ipa": "/hˈaʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hair",
+       "ipa": "/hˈɛɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "high",
+       "ipa": "/hˈaɪ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u6",
+   "focus": "레벨 14 낱말·소리 규칙 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "raise",
+     "rule": "i3-l14-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "raise",
+       "ipa": "/ɹˈeɪz/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rise",
+       "ipa": "/ɹˈaɪz/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "rain",
+       "ipa": "/ɹˈeɪn/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "cheek",
+     "rule": "i3-l14-u2:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cheek",
+       "ipa": "/tʃˈik/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "check",
+       "ipa": "/tʃˈɛk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "seek",
+       "ipa": "/sˈik/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "crow",
+     "rule": "i3-l14-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cry",
+       "ipa": "/kɹˈaɪ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "crow",
+       "ipa": "/kɹˈoʊ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "grow",
+       "ipa": "/ɡɹˈoʊ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pool",
+     "rule": "i3-l14-u4:any",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "cool",
+       "ipa": "/kˈul/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "poor",
+       "ipa": "/pˈuɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "pool",
+       "ipa": "/pˈul/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "pound",
+     "rule": "i3-l14-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "pond",
+       "ipa": "/pˈɑnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "pound",
+       "ipa": "/pˈaʊnd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sound",
+       "ipa": "/sˈaʊnd/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u1",
+   "focus": "3b r 모음 ar",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "bark",
+     "rule": "i3-l15-u1:ar",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "back",
+       "ipa": "/bˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bark",
+       "ipa": "/bˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "dark",
+       "ipa": "/dˈɑɹk/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "art",
+     "rule": "i3-l15-u1:ar",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "art",
+       "ipa": "/ˈɑɹt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "arm",
+       "ipa": "/ˈɑɹm/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "heart",
+       "ipa": "/hˈɑɹt/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "march",
+     "rule": "i3-l15-u1:ar",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "march",
+       "ipa": "/mˈɑɹtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "match",
+       "ipa": "/mˈætʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "much",
+       "ipa": "/mˈʌtʃ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "jar",
+     "rule": "i3-l15-u1:ar",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "jaw",
+       "ipa": "/dʒˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "jar",
+       "ipa": "/dʒˈɑɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "car",
+       "ipa": "/kˈɑɹ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "mark",
+     "rule": "i3-l15-u1:ar",
+     "distractor_tier": 0,
+     "contrast": 1,
+     "focus_contrast": false,
+     "options": [
+      {
+       "word": "dark",
+       "ipa": "/dˈɑɹk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "mark",
+       "ipa": "/mˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "park",
+       "ipa": "/pˈɑɹk/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u2",
+   "focus": "3b r 모음 or·oar·our",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "force",
+     "rule": "i3-l15-u2:or",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "face",
+       "ipa": "/fˈeɪs/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "force",
+       "ipa": "/fˈɔɹs/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fork",
+       "ipa": "/fˈɔɹk/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "born",
+     "rule": "i3-l15-u2:or",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "burn",
+       "ipa": "/bˈɝn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "born",
+       "ipa": "/bˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bun",
+       "ipa": "/bˈʌn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "warn",
+     "rule": "i3-l15-u2:or",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "win",
+       "ipa": "/wˈɪn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "warm",
+       "ipa": "/wˈɔɹm/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "warn",
+       "ipa": "/wˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "corn",
+     "rule": "i3-l15-u2:or",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "coin",
+       "ipa": "/kˈɔɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "can",
+       "ipa": "/kˈæn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "corn",
+       "ipa": "/kˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "horn",
+     "rule": "i3-l15-u2:or",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "horn",
+       "ipa": "/hˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hen",
+       "ipa": "/hˈɛn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "horse",
+       "ipa": "/hˈɔɹs/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u3",
+   "focus": "3b r 모음 er·ir·ur",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "later",
+     "rule": "i3-l15-u3:er",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "late",
+       "ipa": "/lˈeɪt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "later",
+       "ipa": "/lˈeɪtɚ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "letter",
+       "ipa": "/lˈɛtɚ/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "burn",
+     "rule": "i3-l15-u3:er",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "born",
+       "ipa": "/bˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bun",
+       "ipa": "/bˈʌn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "burn",
+       "ipa": "/bˈɝn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hurt",
+     "rule": "i3-l15-u3:er",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hat",
+       "ipa": "/hˈæt/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "heart",
+       "ipa": "/hˈɑɹt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "hurt",
+       "ipa": "/hˈɝt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "stir",
+     "rule": "i3-l15-u3:er",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "star",
+       "ipa": "/stˈɑɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "stir",
+       "ipa": "/stˈɝ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "stair",
+       "ipa": "/stˈɛɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "fur",
+     "rule": "i3-l15-u3:er",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "far",
+       "ipa": "/fˈɑɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "fur",
+       "ipa": "/fˈɝ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "for",
+       "ipa": "/fˈɔɹ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u4",
+   "focus": "3b oi·oy·aw·au·al",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "saw",
+     "rule": "i3-l15-u4:oi",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "say",
+       "ipa": "/sˈeɪ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "saw",
+       "ipa": "/sˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "jaw",
+       "ipa": "/dʒˈɔ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "law",
+     "rule": "i3-l15-u4:oi",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "lay",
+       "ipa": "/lˈeɪ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "law",
+       "ipa": "/lˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "low",
+       "ipa": "/lˈoʊ/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "noise",
+     "rule": "i3-l15-u4:oi",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "noise",
+       "ipa": "/nˈɔɪz/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "nose",
+       "ipa": "/nˈoʊz/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "noisy",
+       "ipa": "/nˈɔɪzi/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hall",
+     "rule": "i3-l15-u4:oi",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hill",
+       "ipa": "/hˈɪl/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "hall",
+       "ipa": "/hˈɔl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "ball",
+       "ipa": "/bˈɔl/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "coin",
+     "rule": "i3-l15-u4:oi",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "corn",
+       "ipa": "/kˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "coin",
+       "ipa": "/kˈɔɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "can",
+       "ipa": "/kˈæn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u5",
+   "focus": "3b 끝 y 소리(긴 e·긴 i)",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "worry",
+     "rule": "i3-l15-u5:y",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "word",
+       "ipa": "/wˈɝd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "worry",
+       "ipa": "/wˈɝi/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "work",
+       "ipa": "/wˈɝk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "funny",
+     "rule": "i3-l15-u5:y",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "funny",
+       "ipa": "/fˈʌni/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "fun",
+       "ipa": "/fˈʌn/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "sunny",
+       "ipa": "/sˈʌni/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "belly",
+     "rule": "i3-l15-u5:y",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "belly",
+       "ipa": "/bˈɛli/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bell",
+       "ipa": "/bˈɛl/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "belt",
+       "ipa": "/bˈɛlt/",
+       "taught": true,
+       "pictured": true
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "shiny",
+     "rule": "i3-l15-u5:y",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shiny",
+       "ipa": "/ʃˈaɪni/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shine",
+       "ipa": "/ʃˈaɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "tiny",
+       "ipa": "/tˈaɪni/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "furry",
+     "rule": "i3-l15-u5:y",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fur",
+       "ipa": "/fˈɝ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "furry",
+       "ipa": "/fˈɝi/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hurry",
+       "ipa": "/hˈɝi/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u6",
+   "focus": "레벨 15 낱말·소리 규칙 다시 만나기",
+   "items": [
+    {
+     "kind": "listen_pick",
+     "word": "march",
+     "rule": "i3-l15-u1:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "march",
+       "ipa": "/mˈɑɹtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "much",
+       "ipa": "/mˈʌtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mark",
+       "ipa": "/mˈɑɹk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "bored",
+     "rule": "i3-l15-u2:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bed",
+       "ipa": "/bˈɛd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "bored",
+       "ipa": "/bˈɔɹd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "born",
+       "ipa": "/bˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "owner",
+     "rule": "i3-l15-u3:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "own",
+       "ipa": "/ˈoʊn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "over",
+       "ipa": "/ˈoʊvɚ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "owner",
+       "ipa": "/ˈoʊnɚ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "boil",
+     "rule": "i3-l15-u4:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bowl",
+       "ipa": "/bˈoʊl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "soil",
+       "ipa": "/sˈɔɪl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "boil",
+       "ipa": "/bˈɔɪl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sunny",
+     "rule": "i3-l15-u5:any",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sun",
+       "ipa": "/sˈʌn/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "sunny",
+       "ipa": "/sˈʌni/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "funny",
+       "ipa": "/fˈʌni/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

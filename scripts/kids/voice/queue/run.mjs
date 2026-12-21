@@ -58,13 +58,13 @@ const LISTEN_ONE = 'Transcribe ALL speech in this English clip verbatim from sta
  * 대기열 한 날 돌리기. deps 로 시계·저장·로그를 주입한다.
  * 승인(item.approved === true)이 없는 항목은 보내지 않는다. VOICE_GEN_APPROVED=1 이 없으면 시작하지 않는다.
  */
-export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env } = {}) {
+export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, order = null } = {}) {
   if (env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
   const key = loadKey()
   if (!key) throw new Error('Gemini 키 없음')
   const qd = quotaDay(now(), cfg.reset_hour_kst)
   const listenName = await listenModel(key)
-  const todo = pickToday(q, qd, cfg).filter((i) => i.approved === true)
+  const todo = pickToday(q, qd, cfg, order).filter((i) => i.approved === true)
   log(`한도 날 ${qd} · 보낼 차례 ${todo.length} · 받아 적기 ${listenName}`)
   if (day(q, qd).listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 검증할 수 없어 보내지 않는다`); todo.length = 0 }
   let first = true

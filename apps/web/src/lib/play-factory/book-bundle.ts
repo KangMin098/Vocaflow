@@ -63,6 +63,77 @@ export interface PlayBookBundleElements {
    * 있으면 checkBookBundle 이 쪽 글 자리에 장면 설명을 쓴다(opening·words·questions 근거). 글 있는 책에는 쓰지 않는다. bundleTemplate 에 넣지 않는다.
    */
   wordless?: WordlessLayer
+  /**
+   * 계약 판 8 — 본문 낱말 수(제목·판권 쪽 제외). 쉬운 책 판정·단계별 재고에 쓴다. 두 번 세어 일치한 값만 넣는다.
+   * 카탈로그 성질이라 검수 대상 내용이 아니다 — bundleSha256 에서 뺀다(BUNDLE_HASH_EXCLUDED_KEYS, 옛 해시·검수 결속 보존).
+   */
+  word_count?: number
+  /** 계약 판 8 — word_count 를 어떻게 셌는가(근거). word_count 와 함께 해시에서 뺀다. */
+  word_count_basis?: WordCountBasis
+  /**
+   * 계약 판 8 — 묶음(같은 주인공·글쓴이·주제). 두 AI 가 따로 판정해 일치한 것만 넣는다. 일치하지 않으면 칸을 두지 않는다.
+   * 해시에서 뺀다.
+   */
+  series?: BundleSeries
+  /**
+   * 계약 판 9 — 모든 문장에 클립이 있는 낭독 벌. ['clear'] = 또렷한 벌만(듣기도 또렷한 벌로), ['clear','story'] = 두 벌.
+   * 칸이 없거나 빈 배열이면 열림 조건의 낭독이 아직 안 된 책이다. narration_v2 에서 셈하는 표시라 해시에서 뺀다.
+   */
+  narration_sets?: NarrationSet[]
+}
+
+export type NarrationSet = 'clear' | 'story'
+
+/** 해시(bundleSha256)에서 빼는 최상위 칸 — 검수 대상 내용이 아닌 카탈로그 성질·파생 표시. 판 8(낱말 수·묶음)·판 9(narration_sets). */
+export const BUNDLE_HASH_EXCLUDED_KEYS = ['word_count', 'word_count_basis', 'series', 'narration_sets'] as const
+
+/** narration_sets 칸을 너그럽게 읽는다 — 'clear' 가 없으면 빈 배열(이야기 벌만으로는 열리지 않는다). */
+export function readNarrationSets(e: unknown): NarrationSet[] {
+  const v = (e as { narration_sets?: unknown } | null)?.narration_sets
+  if (!Array.isArray(v) || !v.includes('clear')) return []
+  return v.includes('story') ? ['clear', 'story'] : ['clear']
+}
+
+export interface WordCountBasis {
+  /** 셈 규칙 판 — 'pages@1' = 삽화 쪽 글(illustrations[].alt)에서 판권·제목 쪽을 빼고 셈 */
+  method: 'pages@1'
+  /** 센 쪽 수 · 뺀 쪽 번호(0부터, 판권·제목) */
+  pages: number
+  excluded: number[]
+  /** 글 없는 책은 0 — 그림 설명(wordless)은 세지 않는다 */
+  wordless?: boolean
+  /** 두 셈(서로 다른 구현)의 값 — 같아야 넣는다 */
+  counts: [number, number]
+  counted_at: string
+}
+
+export const SERIES_KINDS = ['hero', 'author', 'theme'] as const
+export type SeriesKind = (typeof SERIES_KINDS)[number]
+
+export interface BundleSeries {
+  /** 묶음 id — 'hero:<slug>' · 'author:<slug>' · 'theme:<slug>' */
+  id: string
+  kind: SeriesKind
+  /** 묶음 안 차례(1부터) — 원천의 차례가 있으면 그것, 없으면 판정이 정한 읽을 차례 */
+  order: number
+  /** 화면·어드민용 이름(영어) */
+  name: string
+  /** 두 AI 판정 기록(ai_review) — 사람 판정이 아니다 */
+  judged: { model: string; at: string }[]
+}
+
+/** word_count 칸을 너그럽게 읽는다 — 정수 0 이상이 아니면 null(모름). */
+export function readWordCount(e: unknown): number | null {
+  const v = (e as { word_count?: unknown } | null)?.word_count
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : null
+}
+
+/** series 칸을 너그럽게 읽는다 — 모양이 아니면 null. */
+export function readSeries(e: unknown): BundleSeries | null {
+  const s = (e as { series?: Partial<BundleSeries> } | null)?.series
+  if (!s || typeof s.id !== 'string' || !s.id || !SERIES_KINDS.includes(s.kind as SeriesKind)) return null
+  if (!(Number.isInteger(s.order) && (s.order as number) >= 1) || typeof s.name !== 'string') return null
+  return { id: s.id, kind: s.kind as SeriesKind, order: s.order as number, name: s.name, judged: Array.isArray(s.judged) ? s.judged : [] }
 }
 
 /** 글 없는 책의 그림 설명 — 장면마다 삽화 번호·영어 설명 한 줄·그 그림에서 가리킬 낱말. */

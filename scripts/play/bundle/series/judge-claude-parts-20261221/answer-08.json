@@ -1,0 +1,233 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.933Z",
+ "series": [
+  {
+   "series_id": "author:thobile-gama",
+   "verdict": "reject",
+   "reason": "두 권은 설명·그린이가 같은 한 이야기(말 안 듣는 돼지)를 다르게 옮긴 판으로 서로 다른 작품이 2개 미만",
+   "members": [
+    {
+     "book_id": "e71836df-f36a-4724-b618-a8806812fa04",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    }
+   ]
+  },
+  {
+   "series_id": "author:ubongo",
+   "verdict": "reject",
+   "reason": "Ubongo는 교육 미디어 단체 이름이지 개인 글쓴이가 아니며 시리즈 근거가 없음",
+   "members": [
+    {
+     "book_id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "631d996a-2584-4b27-ab8a-3d721da35368",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    }
+   ]
+  },
+  {
+   "series_id": "author:varsha-joshi",
+   "verdict": "accept",
+   "reason": "2권 모두 Varsha Joshi 글(과학 질문 책)",
+   "members": [
+    {
+     "book_id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:vinayak-varma",
+   "verdict": "accept",
+   "reason": "2권 모두 Vinayak Varma 글·그림",
+   "members": [
+    {
+     "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:wong-chew-wee",
+   "verdict": "accept",
+   "reason": "2권 모두 Wong Chew Wee 글",
+   "members": [
+    {
+     "book_id": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:yamini-vijayan",
+   "verdict": "accept",
+   "reason": "2권 모두 Yamini Vijayan 글(Stage Fright는 authors_all로 확인)",
+   "members": [
+    {
+     "book_id": "863d9314-232a-4915-b9ce-b845bfc83eba",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "1405cec3-121e-4249-928e-24eda19ef1fe",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "theme:counting",
+   "verdict": "accept",
+   "reason": "두 권 모두 제목·내용이 수 세기를 직접 다룸",
+   "members": [
+    {
+     "book_id": "c33be27e-539f-41af-a4ad-f7cc341bec1f",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "theme:colours",
+   "verdict": "accept",
+   "reason": "무지개·색깔이 중심인 3권만 남김",
+   "members": [
+    {
+     "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "294f4ba2-305b-46ae-9965-7421250583a3",
+     "keep": false,
+     "order": null,
+     "reason": "제목에 Colour가 있으나 피부색·가족 정체성 이야기로 색깔 주제가 아님"
+    },
+    {
+     "book_id": "88b1d706-0218-4d78-b90a-9c684478ab8d",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "theme:birthday",
+   "verdict": "accept",
+   "reason": "6권 모두 제목·줄거리가 생일을 중심으로 함",
+   "members": [
+    {
+     "book_id": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "517afe70-3165-4256-9e04-651f4d7b8b32",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    },
+    {
+     "book_id": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+     "keep": true,
+     "order": 6,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "theme:alphabet",
+   "verdict": "accept",
+   "reason": "두 권 모두 알파벳 글자를 차례로 익히는 알파벳 책",
+   "members": [
+    {
+     "book_id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

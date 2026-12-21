@@ -1,0 +1,50 @@
+{
+  "chunk": 1,
+  "books": [
+    {
+      "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+      "kinds": {
+        "walk": { "verdict": "agree", "why": "글(0쪽 'She eats all day long', 1~2쪽 sunny/raining 대조)이 이야기를 이끄는 책이라 글 없는 그림 산책 전용으로 둘 까닭이 약하다. 반려 유지." },
+        "aloud": { "verdict": "agree", "why": "35낱말, 쪽당 한 문장, 'She eats ...' 되풀이(1~5쪽). 섬 1~2·3~4 읽어 주기에 맞다." },
+        "read": { "verdict": "agree", "why": "짧은 되풀이 문장(1~5쪽)이라 섬 3~4 같이 읽기에서 섬 5~6·열린 바다 혼자 읽기로 넘어가기 맞다." }
+      },
+      "aloud_fit": { "per_page_ok": true, "picture_supports": true, "repeated_pattern": true, "ok": true, "why": "쪽당 4~7낱말 한 문장, 해·비·채소·옥수수 등 그림으로 보이는 장면, 'She eats ...' 되풀이." }
+    },
+    {
+      "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+      "kinds": {
+        "walk": { "verdict": "agree", "why": "수 세기(One~Nine)와 마지막 반전(6~7쪽 사자와 함께 마시기)을 글이 전달한다. 반려 유지." },
+        "aloud": { "verdict": "agree", "why": "74낱말, 쪽당 1~3문장, '... are going to drink water' 되풀이. 6쪽 사자 울음은 가볍고 7쪽에서 함께 마시며 끝나 무섭지 않다." },
+        "read": { "verdict": "agree", "why": "2~3쪽 문장이 10~11낱말로 조금 길어 섬 3~4는 같이 읽기, 그 뒤 혼자 읽기가 맞다." }
+      },
+      "aloud_fit": { "per_page_ok": true, "picture_supports": true, "repeated_pattern": true, "ok": true, "why": "쪽마다 동물 수와 행동이 그림으로 보이고(0~5쪽), 'drink/to the water' 문형이 되풀이된다. 6쪽만 3문장이나 짧다." }
+    },
+    {
+      "book_id": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+      "kinds": {
+        "walk": { "verdict": "agree", "why": "대화(2~3쪽 how many / I want 9)와 셈(8쪽)이 글에 있어 그림만으로는 줄거리가 다 전달되지 않는다. 반려 유지." },
+        "aloud": { "verdict": "agree", "why": "93낱말(150 이하), 쪽당 1~2문장, 학교 가는 장면이 그림과 맞물린다. 되풀이 문형은 약하지만 9라는 수가 되풀이(3·4·6·8쪽)된다." },
+        "read": { "verdict": "agree", "why": "prepares·older sister·classroom 등(0·5·7쪽)이 있어 섬 3~4는 같이 읽기, 뒤 구간 혼자 읽기가 맞다." }
+      },
+      "aloud_fit": { "per_page_ok": true, "picture_supports": true, "repeated_pattern": false, "ok": true, "why": "쪽당 1~2문장이고 장면(망고 받기·계단·교실·나눠 먹기)을 직접 가리킨다. 고정 문형 되풀이는 없으나 9 세기 되풀이와 짧은 분량으로 읽어 주기에 맞다." }
+    },
+    {
+      "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+      "kinds": {
+        "walk": { "verdict": "agree", "why": "꽃 이름·색(7~9쪽 'I like yellow sunflowers')을 글이 알려 주는 책이라 글 없는 산책 전용은 아니다. 반려 유지(2·10쪽은 그림만 있는 쪽)." },
+        "aloud": { "verdict": "agree", "why": "86낱말, 'The bee, the butterfly and the dragonfly fly towards ...'(3~5쪽)와 'I like ...'(7~9쪽) 되풀이가 뚜렷하다." },
+        "read": { "verdict": "agree", "why": "3~5쪽 문장이 12~13낱말로 길고 butterfly pea flowers 같은 낱말이 있어 섬 3~4 같이 읽기부터가 맞다." }
+      },
+      "aloud_fit": { "per_page_ok": true, "picture_supports": true, "repeated_pattern": true, "ok": true, "why": "쪽당 한 문장, 해바라기·장미·나비완두꽃과 색이 그림으로 받쳐지고, 두 가지 되풀이 문형이 있다." }
+    },
+    {
+      "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+      "kinds": {
+        "walk": { "verdict": "agree", "why": "'This is my ___'(0~11쪽)의 낱말 이름 익히기가 목적인 글 중심 책이다. 그림만 보고 이야기를 나눌 거리는 적어 반려 유지." },
+        "aloud": { "verdict": "agree", "why": "47낱말, 쪽당 4낱말 한 문장, 같은 문형이 끝까지 되풀이되어 섬 1~2에 잘 맞는다." },
+        "read": { "verdict": "agree", "why": "되풀이 문형(0~11쪽)이라 섬 3~4 같이 읽기에서 곧 혼자 읽기로 넘어가기 좋다." }
+      },
+      "aloud_fit": { "per_page_ok": true, "picture_supports": true, "repeated_pattern": true, "ok": true, "why": "쪽당 'This is my head.' 같은 한 문장, 가리키는 몸 부위가 그림으로 보인다. 같은 문형이 12쪽 내내 되풀이된다." }
+    }
+  ]
+}

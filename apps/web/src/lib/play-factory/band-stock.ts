@@ -1,0 +1,164 @@
+// apps/web/src/lib/play-factory/band-stock.ts
+// 구간별 재고(PLAY_METHOD_ALIGNMENT_DESIGN §4 · PLAY_SCREEN_REVIEW_DESIGN §3.1) — 순수 함수(쓰기·네트워크 없음).
+// 「아이에게 열리는 책」은 조건 넷을 모두 채운 책만 센다:
+//   1 아이용·권리 통과(age_band kids · CC BY) 2 낭독이 모든 문장에서 통과(또렷한 벌 — 일부 문장만 통과한 책은 세지 않는다.
+//     보완 2026-12-21: 이야기 벌은 있으면 쓰고 없으면 듣기도 또렷한 벌로 — PLAY_METHOD_ALIGNMENT_DESIGN 끝 「보완」 1)
+//   3 쓰임 판정 있음(운영 = 사용자 확정, 개발 = 확정 또는 서로 다른 AI 둘 일치 — 보완 2. 초안은 판정이 아니다)
+//   4 관문·검수 통과(운영 = 승인, 개발 = 승인 또는 개발 발행 표시)
+// 채우는 차례(보완 3) = 아이가 지금 있는 곳부터: 가 → 나 → 다 → 라(섬 6 → 열린 바다). focus 가 그 차례의 첫 모자란 구간이다.
+// 숫자는 세 줄: 운영에서 열림 / 개발에서 열림 / 초안(꾸러미는 있으나 개발에서도 아직 안 열림).
+
+import { usageHasDevUse, usageHasUse, type PlayUsage } from '@/lib/play-content/storyweaver-usage'
+import type { OpenSeaStage } from './open-sea-stage'
+
+export type BandKey = 'ga' | 'na' | 'da' | 'ra_island' | 'ra_sea'
+export interface BandDef { key: BandKey; group: '가' | '나' | '다' | '라'; label: string; islands: number[]; min: number; easyMin: number | null }
+
+/** §4 표 — 라 구간은 섬 6(60)과 열린 바다(150)를 따로 센다. 쉬운 책 최소는 앱이 판정하므로 참고로만 보인다. */
+export const BANDS: readonly BandDef[] = [
+  { key: 'ga', group: '가', label: '가 · 소리 (섬 1)', islands: [1], min: 30, easyMin: null },
+  { key: 'na', group: '나', label: '나 · 글 깨치기 (섬 2~3)', islands: [2, 3], min: 40, easyMin: 10 },
+  { key: 'da', group: '다', label: '다 · 읽기 시작 (섬 4~5)', islands: [4, 5], min: 80, easyMin: 30 },
+  { key: 'ra_island', group: '라', label: '라 · 섬 6', islands: [6], min: 60, easyMin: null },
+  { key: 'ra_sea', group: '라', label: '라 · 열린 바다', islands: [], min: 150, easyMin: 100 },
+]
+
+export const CONDITIONS = ['kids_rights', 'narration', 'usage', 'gate'] as const
+export type Condition = (typeof CONDITIONS)[number]
+export const CONDITION_KO: Record<Condition, string> = { kids_rights: '아이용·권리', narration: '낭독 전 문장(또렷한 벌)', usage: '쓰임 판정', gate: '관문·검수' }
+
+export interface NarrationState { sentences: number; clearDone: number; storyDone: number }
+
+export interface StockBook {
+  bookId: string
+  title: string
+  /** elements.level — 섬 1~6(없으면 null) */
+  island: number | null
+  status: string
+  release: 'dev' | 'prod'
+  ageBand: string | null
+  licenseOk: boolean
+  narration: NarrationState | null
+  usage: PlayUsage | null
+  /** 열린 바다 단계(1~4) — 열린 바다 분포용 */
+  seaStage: OpenSeaStage | null
+  wordCount: number | null
+}
+
+/** 열림 조건의 낭독 — 또렷한 벌이 모든 문장에(보완 1). */
+export function narrationComplete(n: NarrationState | null): boolean {
+  return !!n && n.sentences > 0 && n.clearDone === n.sentences
+}
+
+/** 두 벌 모두 모든 문장에 — 열린 뒤 채울 이야기 벌 표시용(조건 아님). */
+export function narrationBoth(n: NarrationState | null): boolean {
+  return narrationComplete(n) && n!.storyDone === n!.sentences
+}
+
+/** 꾸러미의 narration_sets(계약 판 9) — 모든 문장에 있는 벌. 또렷한 벌이 다 없으면 빈 배열. */
+export function narrationSets(n: NarrationState | null): ('clear' | 'story')[] {
+  if (!narrationComplete(n)) return []
+  return narrationBoth(n) ? ['clear', 'story'] : ['clear']
+}
+
+/** 열린 바다 쓰임이 있는가(판정 칸의 구간에 open — 초안이어도 배치에는 쓴다, 판정 조건은 따로 본다). */
+export function usesOpenSea(u: PlayUsage | null): boolean {
+  if (!u) return false
+  return Object.values(u).some((e) => !!e && typeof e === 'object' && Array.isArray((e as { bands?: unknown }).bands) && (e as { bands: string[] }).bands.includes('open'))
+}
+
+/** 조건 넷 중 채우지 못한 것(env 기준). */
+export function unmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
+  const out: Condition[] = []
+  if (!(b.ageBand === 'kids' && b.licenseOk)) out.push('kids_rights')
+  if (!narrationComplete(b.narration)) out.push('narration')
+  if (!(env === 'prod' ? usageHasUse(b.usage) : usageHasDevUse(b.usage))) out.push('usage')
+  const gate = env === 'prod' ? b.status === 'approved' && b.release === 'prod' : b.status === 'approved' || b.release === 'dev'
+  if (!gate) out.push('gate')
+  return out
+}
+
+/** 책이 드는 구간 — 섬 구간 하나 + (열린 바다 쓰임이면) 열린 바다. 한 책이 두 줄에 셀 수 있다. */
+export function bandsOf(b: StockBook): BandKey[] {
+  const out: BandKey[] = []
+  const def = BANDS.find((d) => b.island != null && d.islands.includes(b.island))
+  if (def) out.push(def.key)
+  if (usesOpenSea(b.usage)) out.push('ra_sea')
+  return out
+}
+
+export interface BandRow {
+  def: BandDef
+  prod: number
+  dev: number
+  draft: number
+  /** 최소값과의 차이(0 이상) — 운영 기준·개발 기준 */
+  gapProd: number
+  gapDev: number
+  /** 단계별 분포 — 섬 구간은 섬 번호, 열린 바다는 단계(1~4, 모름 0). 값은 [운영, 개발, 초안] */
+  byLevel: { level: number; prod: number; dev: number; draft: number }[]
+  /** 개발에서 안 열린 책이 막힌 조건 수(한 책이 여러 조건에 걸릴 수 있다) */
+  blocked: Record<Condition, number>
+}
+
+export interface Candidate { bookId: string; title: string; level: number | null; unmet: Condition[]; narrationLeft: number | null; wordCount: number | null }
+
+export interface BandStock {
+  rows: BandRow[]
+  /** 개발 기준 차이가 가장 큰 구간(참고) */
+  worst: BandKey
+  /** 채우는 차례(가 → 나 → 다 → 라)의 첫 모자란 구간 — 후보는 이 구간 */
+  focus: BandKey
+  candidates: Candidate[]
+  books: number
+}
+
+function levelOf(def: BandDef, b: StockBook): number {
+  return def.key === 'ra_sea' ? b.seaStage ?? 0 : b.island ?? 0
+}
+
+/** 구간별 재고 · 가장 모자란 구간(개발 기준 차이가 가장 큰 곳, 같으면 비율) · 그 구간 다음 후보 limit 권. */
+export function bandStock(books: readonly StockBook[], limit = 20): BandStock {
+  const rows: BandRow[] = BANDS.map((def) => {
+    const mine = books.filter((b) => bandsOf(b).includes(def.key))
+    const levels = new Map<number, { prod: number; dev: number; draft: number }>()
+    const blocked = Object.fromEntries(CONDITIONS.map((c) => [c, 0])) as Record<Condition, number>
+    let prod = 0, dev = 0, draft = 0
+    for (const b of mine) {
+      const lv = levelOf(def, b)
+      const cell = levels.get(lv) ?? { prod: 0, dev: 0, draft: 0 }
+      const p = unmet(b, 'prod').length === 0
+      const missDev = unmet(b, 'dev')
+      if (p) { prod++; cell.prod++ }
+      if (missDev.length === 0) { dev++; cell.dev++ } else { draft++; cell.draft++; for (const c of missDev) blocked[c]++ }
+      levels.set(lv, cell)
+    }
+    const byLevel = [...levels.entries()].sort((a, b) => a[0] - b[0]).map(([level, v]) => ({ level, ...v }))
+    return { def, prod, dev, draft, gapProd: Math.max(0, def.min - prod), gapDev: Math.max(0, def.min - dev), byLevel, blocked }
+  })
+  const worst = [...rows].sort((a, b) => b.gapDev - a.gapDev || b.gapDev / b.def.min - a.gapDev / a.def.min)[0].def.key
+  const focus = rows.find((r) => r.gapDev > 0)?.def.key ?? worst
+  const candidates = books
+    .filter((b) => bandsOf(b).includes(focus) && unmet(b, 'dev').length > 0)
+    .map((b): Candidate => ({ bookId: b.bookId, title: b.title, level: levelOf(BANDS.find((d) => d.key === focus)!, b), unmet: unmet(b, 'dev'), narrationLeft: b.narration ? b.narration.sentences - b.narration.clearDone : null, wordCount: b.wordCount }))
+    // 가까운 책부터: 막힌 조건 수 → 남은 또렷한 벌 문장(모르면 뒤) → 짧은 책
+    .sort((a, b) => a.unmet.length - b.unmet.length || (a.narrationLeft ?? 1e9) - (b.narrationLeft ?? 1e9) || (a.wordCount ?? 1e9) - (b.wordCount ?? 1e9) || a.title.localeCompare(b.title))
+    .slice(0, limit)
+  return { rows, worst, focus, candidates, books: books.length }
+}
+
+/** 꾸러미 narration_v2 → 문장 수·두 벌 통과 수. 연출표 문장(direction.sentences)이 있으면 그것이 「모든 문장」이다. */
+export function narrationStateOf(elements: unknown): NarrationState | null {
+  const n = (elements as { narration_v2?: { direction?: { sentences?: { id?: string; refrain_of?: string }[] }; sentences?: { id?: string; clear?: unknown; story?: unknown }[] } } | null)?.narration_v2
+  if (!n || !Array.isArray(n.sentences)) return null
+  const ok = (c: unknown) => { const x = c as { url?: unknown; sha256?: unknown; seconds?: unknown } | null; return !!x && typeof x.url === 'string' && /^[0-9a-f]{64}$/.test(String(x.sha256 ?? '')) && typeof x.seconds === 'number' && x.seconds > 0 }
+  const byId = new Map(n.sentences.filter((s) => typeof s?.id === 'string').map((s) => [s.id as string, s]))
+  const ids = Array.isArray(n.direction?.sentences) && n.direction!.sentences!.length ? n.direction!.sentences!.map((s) => String(s?.id ?? '')) : [...byId.keys()]
+  if (!ids.length) return null
+  // 되풀이 문장(refrain_of)은 원 문장 클립을 다시 쓴다 — 자기 클립이 없으면 원 문장 클립으로 센다.
+  const refrain = new Map((n.direction?.sentences ?? []).filter((d) => typeof d?.refrain_of === 'string').map((d) => [String(d.id), String(d.refrain_of)]))
+  const has = (id: string, set: 'clear' | 'story') => { const s = byId.get(id); if (s && ok(s[set])) return true; const src = refrain.get(id); return !!src && !!byId.get(src) && ok(byId.get(src)![set]) }
+  let clearDone = 0, storyDone = 0
+  for (const id of ids) { if (has(id, 'clear')) clearDone++; if (has(id, 'story')) storyDone++ }
+  return { sentences: ids.length, clearDone, storyDone }
+}

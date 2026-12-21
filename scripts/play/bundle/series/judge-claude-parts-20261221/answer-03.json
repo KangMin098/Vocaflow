@@ -1,0 +1,263 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.920Z",
+ "series": [
+  {
+   "series_id": "author:jade-mathieson",
+   "verdict": "accept",
+   "reason": "3권 모두 Written by Jade Mathieson",
+   "members": [
+    {
+     "book_id": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:khothatso-ranoosi",
+   "verdict": "accept",
+   "reason": "3권 모두 Khothatso Ranoosi가 글쓴이(두 권은 Marion Drew와 공동)",
+   "members": [
+    {
+     "book_id": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "d7a36175-7d2b-4840-ad28-87c25bc32aef",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:lavina-mahbubani",
+   "verdict": "accept",
+   "reason": "Lavina Mahbubani 글 2작품 — The Magic Block 두 사본 모두 남김",
+   "members": [
+    {
+     "book_id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "c743fed4-e178-4628-b229-803bf6fce769",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:lawrence-a-konjuro",
+   "verdict": "accept",
+   "reason": "3권 모두 written by Lawrence A. Konjuro",
+   "members": [
+    {
+     "book_id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:mala-kumar",
+   "verdict": "accept",
+   "reason": "모두 Mala Kumar가 글쓴이(두 작품은 Manisha Chaudhry와 공동) — Tara Finds Her Stars 두 사본 모두 남김",
+   "members": [
+    {
+     "book_id": "97746e60-ec7d-4432-bd2f-080452c288b9",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:nabanita-deshmukh",
+   "verdict": "accept",
+   "reason": "Nabanita Deshmukh 글 2작품 — Why Do Bees Buzz? 두 사본 모두 남김",
+   "members": [
+    {
+     "book_id": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:room-to-read",
+   "verdict": "reject",
+   "reason": "Room to Read는 단체(출판·비영리)이지 개인 글쓴이가 아니며 시리즈 근거가 없음",
+   "members": [
+    {
+     "book_id": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sarah-mcgregor",
+   "verdict": "accept",
+   "reason": "3권 모두 Written by Sarah McGregor",
+   "members": [
+    {
+     "book_id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "38ceb721-7061-417e-a224-bafe783e78ba",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:sheela-preuitt",
+   "verdict": "accept",
+   "reason": "3권 모두 Sheela Preuitt·Praba Ram 공동 글",
+   "members": [
+    {
+     "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:veena-prasad",
+   "verdict": "accept",
+   "reason": "Veena Prasad 글 2작품 — Creatures of Old 두 사본 모두 남김",
+   "members": [
+    {
+     "book_id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

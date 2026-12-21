@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **7** (판 7 = 2026-12-17 글 없는 그림책 `elements.wordless` · 판 1~6 칸은 그대로)
+현재 판: **9** (판 9 = 2026-12-21 열리는 책 — 낭독 벌 표시·개발 쓰임 판정 · 판 1~8 칸은 그대로)
 
 ## 판 1
 
@@ -169,6 +169,16 @@ elements.premeet?
 
 - `PlayGuidePack.names?: string[]` — 여기 **명시한 이름만** 섬 1~3 영어 검사(`islandEnglishCheck`)에서 뺀다(소유격 's 포함). 대문자 추측은 하지 않는다. 앱은 읽지 않아도 된다.
 
+## 판 4 (2026-12-16 · 범위 재설계 S5)
+
+판 1~3 칸은 하나도 바꾸지 않았다. 아래는 **선택 칸**이고 지금은 비어 있다.
+
+### 14. 다음 앱 층 — `elements.next_app`
+
+- 겹치는 수준(StoryWeaver 2~3단계) 책은 꾸러미를 한 번 만들어 Play 층(이끎·두 벌 낭독·확인 활동)과 다음 앱 층(다시 읽기·줄여 쓰기 모범·낱말)을 같이 둔다(`PLAY_SCOPE_KR_DESIGN.md` §6.3).
+- 타입 `NextAppLayer`(`lib/play-factory/book-bundle.ts`) = `{ schema?: string, …다음 앱 설계가 더할 키 }`. 읽기 `readNextAppLayer(elements)` — 없으면 `null`.
+- **내용은 정하지 않았다.** 다음 앱 설계가 정한다. Play 앱은 이 칸을 읽지 않고, 발행 관문·해시(`bundleTemplate`)에도 넣지 않는다.
+
 ## 판 5 (2026-12-16 · 요청 표 처리: 수 클립 · sha256 · book_count)
 
 판 1~4 칸은 하나도 바꾸지 않았다. 아래는 모두 **선택 칸**이다 — 없으면 앞 판 그대로 읽는다(회귀: `premeet-book-count.test.ts` 「옛 판 견본은 그대로 읽힌다」 · `handoff-fixtures.test.ts`).
@@ -224,6 +234,64 @@ elements.wordless?
 - `describe_en` 은 낱말 근거이고 원문이 아니다 — 앱은 이것을 책 글(page_words·낭독)로 보여 주지 않는다. 이 책들은 낭독·쪽 글·내용 질문 재료가 없어 지금 오늘의 책(`bundleToTodayBook`) 후보가 아니다.
 - 드레인: `scripts/play/bundle/wordless-drain.mts`(export 삽화 내려받기 → 그림 보고 채우기 `drain/wordless/_PROMPT.md` → import 검사·draft 저장).
 
+## 판 8 (2026-12-21 · 학습 방법 정렬 — 낱말 수 · 묶음 · 들머리 확인)
+
+판 1~7 칸은 하나도 바꾸지 않았다. 아래는 모두 **선택 칸**이다 — 없으면 앞 판 그대로 읽는다(회귀: `contract-v8.test.ts`). 정본 `PLAY_METHOD_ALIGNMENT_DESIGN.md` §3.5·§4.
+
+### 21. 본문 낱말 수 — `elements.word_count`
+
+- `word_count?: number`(정수 0 이상) = 책 본문 낱말 수. 제목 쪽·판권 쪽(글쓴이·그린이·라이선스·출판 표기)은 세지 않는다. 글 없는 책은 0(그림 설명 `wordless` 는 세지 않는다).
+- 근거 `word_count_basis?` = `{ method:'pages@1', pages, excluded[](뺀 삽화 번호, 0부터), wordless?, counts:[셈1, 셈2], counted_at }`. 서로 다른 두 구현이 같은 값을 낸 책만 넣는다.
+- 읽기 `readWordCount(elements)`(`lib/play-factory/book-bundle.ts`) — 정수 0 이상이 아니면 `null`(모름). 쉬운 책 판정은 아이마다 달라 앱이 한다(§4).
+
+### 22. 묶음 — `elements.series`
+
+- `series?: { id, kind, order, name, judged[] }` — `kind` = `hero`(같은 주인공) · `author`(같은 글쓴이) · `theme`(같은 주제). `id` = `<kind>:<slug>`, `order` = 묶음 안 차례(1부터).
+- 두 AI 가 따로 판정해 **일치한 것만** 넣는다(`judged[]` = `{model, at}`, ai_review — 사람 판정이 아니다). 일치하지 않은 책은 칸이 없다.
+- 읽기 `readSeries(elements)` — 모양이 아니면 `null`.
+
+### 23. 해시
+
+- `word_count` · `word_count_basis` · `series` 는 검수 대상 내용이 아닌 카탈로그 성질이라 `bundleSha256` 에서 뺀다(`BUNDLE_HASH_EXCLUDED_KEYS`). 이 칸이 없던 꾸러미의 `elements_sha256` 은 그대로이고, 칸을 더해도 바뀌지 않는다 — 승인·검수 기록이 묶인 해시가 깨지지 않는다.
+- 같은 계산을 쓰는 곳: `book-bundle-hash.ts`, `scripts/kids/voice/queue/publish.mjs`. 꾸러미 해시를 따로 계산하는 도구는 이 세 칸을 빼야 한다.
+
+### 24. 들머리 확인 — `unit_precheck` (별도 묶음)
+
+타입·판정 정본: `apps/web/src/lib/play-factory/unit-precheck.ts`.
+
+```
+UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'dev'|'prod', course_bundle?, reviews[])
+└─ units[]: unit_precheck { unit_id, items[5] { kind: read_pick|listen_pick, word, options[3], answer } }
+```
+
+- 섬 2~3 유닛마다 다섯 문항. 낱말은 그 유닛의 글자·소리 규칙에 맞고 **그 유닛과 앞 유닛에서 가르치지 않은** 낱말(발음 기호로 확인, `ipa` 는 어드민 기록).
+- 발행된 섬 2 코스 꾸러미(`play_content_bundles`)는 바꾸지 않는다. 들머리 확인은 따로 묶은 파일이다(`apps/web/src/lib/play-factory/precheck/`).
+- **정답과 듣고 고르기의 들을 낱말은 서버 판정용이다.** 화면 값은 `precheckForScreen(unit, media)` 결과만 내려보낸다.
+  - listen_pick: 문항 소리는 낱말이 드러나지 않는 주소(`media.itemAudio`), 보기는 글자 셋.
+  - read_pick: 읽을 글자 + 보기 셋은 그림(조각 위치) 또는 소리 — 보기 글자는 싣지 않는다(글자 맞추기로 풀리지 않게).
+  - 소리·그림이 하나라도 없거나 주소에 보기 낱말이 드러나면 `null` → 앱은 그 유닛의 들머리 확인을 띄우지 않는다.
+- 판정: 앱은 **첫 응답**만 서버로 보내고 서버가 `judgePrecheckItem`·`precheckPassed`(다섯 중 다섯)로 판정한다. 뜨는 조건·「아는 유닛」 처리는 정본 §3.5(앱 세션).
+- `release:'dev'` 묶음은 개발에서만 읽는다(판 1 §4 와 같은 규칙).
+
+## 판 9 (2026-12-21 · 열리는 책 — PLAY_METHOD_ALIGNMENT_DESIGN 끝 「보완」)
+
+### 25. 낭독 벌 `narration_sets`(선택 칸)
+
+- `elements.narration_sets: ['clear'] | ['clear','story']` — **모든 문장**(연출표 문장, 되풀이 문장은 원 문장 클립으로)에 클립이 있는 벌. 빈 배열 = 아직 열리지 않은 낭독. **칸 없음은 「모름」이다**(승인 꾸러미는 게시 스크립트가 다시 쓰지 않아 칸이 생기지 않는다 — 2026-12-21 597권 모두 칸 없음). 열림 판정은 이 칸이 아니라 §27 `loadDevOpenBooks()`(낭독 기록에서 다시 계산)를 쓴다.
+- 어드민이 낭독 올리기(`publish.mjs`) 때 narration_v2 에서 셈해 적는다. 해시에서 뺀다(`BUNDLE_HASH_EXCLUDED_KEYS` — 옛 해시·검수 결속 그대로). 읽기: `readNarrationSets`.
+- **이야기 벌이 없으면 듣기도 또렷한 벌로 한다.** `['clear']` 인 책은 이야기 듣기 자리에서 또렷한 벌 클립을 쓴다(이야기 벌은 열린 뒤 채운다). 칸이 없던 앞 판 꾸러미는 narration_v2 의 문장 클립으로 같은 판정을 한다(`narrationStateOf` → `narrationSets`).
+
+### 26. 열림 조건 · 개발 쓰임 판정
+
+- 열리는 책 = 조건 넷: 아이용·권리 · **또렷한 벌이 모든 문장에** · 쓰임 판정 · 관문(운영 = 승인, 개발 = 승인 또는 `release:'dev'`). 정본 `band-stock.ts` `unmet`.
+- 쓰임 판정의 **개발 확정** = `library_seed_catalog.curation_meta.play_usage.ai_agreement`(서로 다른 계열 AI 둘의 일치, `kind:'ai_review'`, 판정 때 `drafted_at` 과 같아야 유효 — `usageHasDevUse`). **운영 확정은 지금처럼 사용자 확정(`status:'confirmed'`)만** — `usageHasUse` 그대로.
+- 개발 발행 관문(`devReleaseGate`)은 `narration`·`usageDevOk` 를 받아 `dev.narration.clear_all`·`dev.usage.unjudged` 로 막는다. 운영 관문(`guidePublishGate`)은 바뀌지 않았다.
+
+### 27. 개발에서 열리는 책 목록 받기
+
+- 서버 함수 `loadDevOpenBooks()`(`apps/web/src/lib/play-factory/band-stock-server.ts`, server-only) → `{ bookId, title, island, bands, narrationSets }[]`. 개발 환경에서만 쓴다(운영은 판 1 §4 `isReadableRelease` 그대로).
+- 같은 목록의 날짜별 사본: `scripts/play/stock/band-stock.latest.json` 의 `bookBands`(unmet 가 빈 책) — 어드민이 다시 셀 때마다 덮어쓴다.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |
@@ -234,6 +302,8 @@ elements.wordless?
 | 2026-12-15 | 낭독·이끎 소리 항목에 `sha256`(파일 바이트) 칸 | 앱이 받은 클립을 해시로 대조해 어긋나면 「소리 없음」으로 다룸(B5·독립 검토 5) — 지금 계약에 칸이 없어 대조 불가 | 계약 반영(판 3 §7 색인 `sha256` 맵) · 값 채우기 도구 판 5 §16(`publish --index`, `narration_v2` 클립 sha256) — 실제 기록은 run 뒤 |
 | 2026-12-15 | (완료 알림) 요청-to-app `today-book-server` 개발 발행 거르기 | `readableBundleRows` 로 넣음 — 운영·테스트에서 release:'dev' 제외(테스트 포함) | 앱 완료 |
 | 2026-12-16 | `premeet.words[]` 에 발행 책 등장 권수(`book_count`, 선택) | STEM §3.4 「발행 책 3권 이상 낱말만 복습」(앱 D5) — 지금 칸이 없어 미리 만난 낱말은 복습에 하나도 올리지 않음. 칸이 오면 `planStoryMeet` review 로 연결 | 계약 판 5 §17 반영(`book_count?`, `readPremeet`·`withBookCounts`) — 꾸러미 값 채우기는 premeet 를 쓸 때 |
+| 2026-12-16 | (앱 지시 2 대기) 낭독 `narration_v2` 가 실린 꾸러미 한 권 이상 · 색인 `clips['count/1-<n>']` 항목 · `premeet.words` 가 실린 꾸러미 | S1 두 벌 연결·S3 실제 소리 걷기·S4 사람 걸음 시간은 낭독 꾸러미, S2 수 소리는 색인 항목, S5 미리 만나기·복습은 premeet(`book_count` 읽기는 앱에 넣음)이 와야 한다 — 12-16 DB 꾸러미 13권 중 narration_v2 0 · premeet 0 | 대기 |
+| 2026-12-16 | (앱 지시 2 P3·P2) 열린 바다 쓸 책 수(쓰임 판정 열린 바다 열의 발행 책)와 책의 StoryWeaver 단계(1~4)를 앱이 읽을 칸 | 지도의 열린 바다는 책 수 0이면 「곧 열려요」로 닫힘(지금 0으로 고정) · 보호자 「읽는 책의 단계」는 단계 이름만 보이고 책 단계 수는 비움 | 대기 |
 | | | | |
 
 ## 판 기록
@@ -243,6 +313,9 @@ elements.wordless?
 | 1 | 2026-12-15 | 꾸러미 모양(guide·loop·page_notes), 판정 함수 위치(loop-check.ts), 이끎 소리 id 규칙, 개발 발행 표시(release), 견본 3권 |
 | 2 | 2026-12-16 | 책 낭독 두 벌 `elements.narration_v2`(story·clear, 연출표 direction), 소리 주소·sha256·길이·모델, 내려받기 규칙, pickClip(다시 듣기·따라 읽기·받아쓰기 = clear), 견본 narration-two-voice.json — 선택 칸, 판 1·3 견본 그대로 읽힘 |
 | 3 | 2026-12-15 | 미리 만날 낱말 `elements.premeet`(readPremeet), 낱말 클립 id `word/<w>`·`word/<w>@<bookId>`, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names` 인물 이름 — 모두 선택 칸, 판 1 견본 그대로 읽힘 |
+| 4 | 2026-12-16 | 다음 앱 층 `elements.next_app` 빈 자리(`readNextAppLayer`) — 선택 칸, 내용 미정, Play 는 읽지 않음 |
 | 5 | 2026-12-16 | 수 이어 세기 클립 `count/1-<n>`(1~20) 색인 항목, 색인 `sha256` 맵·`narration_v2` 해시 채우기 도구, `premeet.words[].book_count`(발행 책 권수) — 모두 선택 칸, 앞 판 견본 그대로 읽힘 |
 | 6 | 2026-12-16 | 탐험 유닛 `library_books.curation_metadata.play_stem_unit`(`ExplorationUnit` v1 · `readStemUnit`) — 다섯 걸음·보호자 칸·개정·관문, 견본 exploration-unit.json. 꾸러미 칸 변경 없음, 판 1~5 견본 그대로 읽힘 |
 | 7 | 2026-12-17 | 글 없는 그림책 그림 설명 `elements.wordless`(scenes·judged, `isWordlessBook`·`checkWordlessLayer`) — 낱말 근거 = 그림 설명, 선택 칸, 앞 판 그대로 |
+| 8 | 2026-12-21 | 본문 낱말 수 `word_count`(+`word_count_basis`)·묶음 `series` — 해시에서 뺌(옛 해시 그대로), 들머리 확인 `unit_precheck` 별도 묶음(정답·들을 낱말은 서버 전용, `precheckForScreen`) — 모두 선택 칸 |
+| 9 | 2026-12-21 | 낭독 벌 `narration_sets`(해시에서 뺌, 이야기 벌 없으면 듣기도 또렷한 벌) · 열림 조건 낭독 = 또렷한 벌 모든 문장 · 개발 쓰임 판정 `play_usage.ai_agreement`(두 AI 일치, 운영은 사용자 확정 그대로) · 개발에서 열리는 책 `loadDevOpenBooks()` — 모두 선택 칸 |

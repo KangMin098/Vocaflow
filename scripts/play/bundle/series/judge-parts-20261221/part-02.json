@@ -1,0 +1,1031 @@
+{
+ "schema": "vocaflow/play-series-judge-input@1",
+ "proposals_file": "scripts/play/bundle/series/proposals-20261221.json",
+ "series_count": 10,
+ "series": [
+  {
+   "series_id": "author:all-children-reading-cambodia",
+   "kind": "author",
+   "name": "All Children Reading - Cambodia",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+     "proposed_order": 1,
+     "title": "Grandson Wants to Draw",
+     "source": "lets_read",
+     "authors_all": [
+      "All Children Reading - Cambodia"
+     ],
+     "illustrators": [
+      "Lom Phireak",
+      "Sou Kimsan"
+     ],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "Grandson Wants to Draw (English), written by All Children Reading - Cambodia, illustrated by Lom Phireak, Sou Kimsan, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/50baae94-4302-4da2-9879-83f3f5113515?bookLang=4846240843956224",
+     "description": "Grandson Ngee wants to draw.  What does he want to draw?",
+     "island_level": 3,
+     "word_count": 34,
+     "proposal_reason": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+     "proposed_order": 2,
+     "title": "Small and Big",
+     "source": "lets_read",
+     "authors_all": [
+      "All Children Reading - Cambodia"
+     ],
+     "illustrators": [
+      "Chantha Rathana"
+     ],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "Small and Big (English), written by All Children Reading - Cambodia, illustrated by Chantha Rathana, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/190a62f6-1cf6-492d-8751-696ce8818d36?bookLang=4846240843956224",
+     "description": "Whether small or big, these animals are the similar.",
+     "island_level": 3,
+     "word_count": 64,
+     "proposal_reason": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+     "proposed_order": 3,
+     "title": "Put it Here",
+     "source": "lets_read",
+     "authors_all": [
+      "All Children Reading - Cambodia"
+     ],
+     "illustrators": [
+      "Yam Luy Chhuy"
+     ],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "Put it Here (English), written by All Children Reading - Cambodia, illustrated by Yam Luy Chhuy, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/24bd813e-81a4-4c7d-9f38-8f797987c3c4?bookLang=4846240843956224",
+     "description": "Oh, Sa!  Thatis not where that goes! What has Sa the monkey done this time? Can Sa learn how to clean up?",
+     "island_level": 3,
+     "word_count": 66,
+     "proposal_reason": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+     "proposed_order": 4,
+     "title": "I Can See Clearly",
+     "source": "lets_read",
+     "authors_all": [
+      "All Children Reading - Cambodia"
+     ],
+     "illustrators": [
+      "Sin Thuokna"
+     ],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "I Can See Clearly (English), written by All Children Reading - Cambodia, illustrated by Sin Thuokna, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/069f7745-6802-4f52-8851-14f5a811718b?bookLang=4846240843956224",
+     "description": "Can you see clearly? What can you see or hear clearly?",
+     "island_level": 3,
+     "word_count": 114,
+     "proposal_reason": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+     "proposed_order": 5,
+     "title": "Where is the kitten?",
+     "source": "lets_read",
+     "authors_all": [
+      "All Children Reading - Cambodia"
+     ],
+     "illustrators": [],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "Where is the kitten? (English), written by All Children Reading - Cambodia, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/e439e564-fcfd-4164-a58c-5854ba182db1?bookLang=4846240843956224",
+     "description": "This little girl is playing hide and seek with her kitten. Can you help her find it?",
+     "island_level": 3,
+     "word_count": 126,
+     "proposal_reason": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+     "proposed_order": 6,
+     "title": "Different Occupations",
+     "source": "lets_read",
+     "authors_all": [
+      "All Children Reading - Cambodia"
+     ],
+     "illustrators": [
+      "Meth Phearum",
+      "Chantha Rathana"
+     ],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "Different Occupations (English), written by All Children Reading - Cambodia, illustrated by Meth Phearum, Chantha Rathana, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/75c3c3f0-c5b8-4c03-8afb-ff9bfb38bedb?bookLang=4846240843956224",
+     "description": "These people have jobs that they love. Which jobs sound interesting to you?",
+     "island_level": 3,
+     "word_count": 140,
+     "proposal_reason": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+     "proposed_order": 7,
+     "title": "Different Houses",
+     "source": "lets_read",
+     "authors_all": [
+      "All Children Reading - Cambodia"
+     ],
+     "illustrators": [
+      "Meth Phearum"
+     ],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "Different Houses (English), written by All Children Reading - Cambodia, illustrated by Meth Phearum, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/35bdab55-38fe-44f8-b60b-29a807ad8057?bookLang=4846240843956224",
+     "description": "There are so many different types of houses. Come and explore the many places children can live!",
+     "island_level": 2,
+     "word_count": 144,
+     "proposal_reason": "글쓴이 표기가 단체(All Children Reading - Cambodia) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:kanchan-bannerjee",
+   "kind": "author",
+   "name": "Kanchan Bannerjee",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "b0cfe86a-9950-41d5-a574-729bf69e4221",
+     "proposed_order": 1,
+     "title": "The Race",
+     "source": "storyweaver",
+     "authors_all": [
+      "Kanchan Bannerjee"
+     ],
+     "illustrators": [
+      "Kavya Singh",
+      "Natasha  Mehra"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Animal Stories",
+      "Family & Friends",
+      "Fiction",
+      "Funny",
+      "Growing Up",
+      "Read-Aloud Stories",
+      "School Stories",
+      "Story Card"
+     ],
+     "credit_line": "The Race (English), written by Kanchan Bannerjee, illustrated by Natasha Mehra, Kavya Singh, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": null,
+     "word_count": 55,
+     "proposal_reason": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "e4886200-0a88-4863-9324-b004f98238be",
+     "proposed_order": 2,
+     "title": "The Mango Tree",
+     "source": "storyweaver",
+     "authors_all": [
+      "Kanchan Bannerjee"
+     ],
+     "illustrators": [
+      "Kavya Singh"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Animal Stories",
+      "Family & Friends",
+      "Growing Up",
+      "Lifeskills",
+      "Place & Culture",
+      "Read-Aloud Stories",
+      "School Stories",
+      "Story Card"
+     ],
+     "credit_line": "The Mango Tree (English), written by Kanchan Bannerjee, illustrated by Kavya Singh, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 2,
+     "word_count": 73,
+     "proposal_reason": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+     "proposed_order": 3,
+     "title": "Bed-Time Stories",
+     "source": "storyweaver",
+     "authors_all": [
+      "Kanchan Bannerjee"
+     ],
+     "illustrators": [
+      "Harshvardhan Gantha"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Adventure & Mystery",
+      "Animal Stories",
+      "Family & Friends",
+      "Fantasy",
+      "Fiction",
+      "Growing Up",
+      "Read-Aloud Stories",
+      "School Stories",
+      "Story Card"
+     ],
+     "credit_line": "Bed-Time Stories (English), written by Kanchan Bannerjee, illustrated by Harshvardhan Gantha, climbing on a long piece of cloth, by Harshvardhan Gantha, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 2,
+     "word_count": 78,
+     "proposal_reason": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+     "proposed_order": 4,
+     "title": "Naughty Dog",
+     "source": "lets_read",
+     "authors_all": [
+      "Kanchan Bannerjee"
+     ],
+     "illustrators": [
+      "Deepa Balsavar"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Naughty Dog (English), written by Kanchan Bannerjee, illustrated by Deepa Balsavar, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/c93dc3a0-23cd-4a09-b91d-bf14f5253565?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/1067-naughty-dog.",
+     "description": "If you had a tail, you would wag it after reading this book.",
+     "island_level": 3,
+     "word_count": 167,
+     "proposal_reason": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+     "proposed_order": 5,
+     "title": "Noisy Crows",
+     "source": "gdl",
+     "authors_all": [
+      "Kanchan Bannerjee"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Noisy Crows”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/noisy-crows/) — CC-BY-4.0",
+     "description": "Caw! Caw! The crow in this book is calling out to young readers to read this book.",
+     "island_level": 3,
+     "word_count": 177,
+     "proposal_reason": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+     "proposed_order": 6,
+     "title": "Busy Ants",
+     "source": "lets_read",
+     "authors_all": [
+      "Kanchan Bannerjee"
+     ],
+     "illustrators": [
+      "Deepa Balsavar"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Busy Ants (English), written by Kanchan Bannerjee, illustrated by Deepa Balsavar, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/e0590697-3d7e-47c2-b3f8-c48e40570e30?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/1052-busy-ants.",
+     "description": "Follow the ants in this book. They are sure to keep young readers busy.",
+     "island_level": 3,
+     "word_count": 192,
+     "proposal_reason": "첫 글쓴이 Kanchan Bannerjee"
+    },
+    {
+     "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+     "proposed_order": 7,
+     "title": "Clean Cat",
+     "source": "lets_read",
+     "authors_all": [
+      "Kanchan Bannerjee"
+     ],
+     "illustrators": [
+      "Deepa Balsavar"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Clean Cat (English), written by Kanchan Bannerjee, illustrated by Deepa Balsavar, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/f3b18538-ed08-4aa1-9a14-674eacfa69c2?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/1057-clean-cat.",
+     "description": "You take a bath and cats do not. Yet, why do we call them clean?",
+     "island_level": 3,
+     "word_count": 203,
+     "proposal_reason": "첫 글쓴이 Kanchan Bannerjee"
+    }
+   ]
+  },
+  {
+   "series_id": "author:nina-orange",
+   "kind": "author",
+   "name": "Nina Orange",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+     "proposed_order": 1,
+     "title": "What are you doing?",
+     "source": "african_storybook",
+     "authors_all": [
+      "Nina Orange"
+     ],
+     "illustrators": [
+      "Wiehan de Jager"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "What are you doing?, written by Nina Orange, illustrated by Wiehan de Jager, language: English, © African Storybook Initiative 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=7292)",
+     "description": "Short sentences using simple present tense verbs.",
+     "island_level": 2,
+     "word_count": 21,
+     "proposal_reason": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+     "proposed_order": 2,
+     "title": "Can We Count Our Cats?",
+     "source": "african_storybook",
+     "authors_all": [
+      "Nina Orange"
+     ],
+     "illustrators": [
+      "Jesse Breytenbach and Jesse Pietersen"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Can We Count Our Cats?, written by Nina Orange, adapted by Bubaali primary school, illustrated by Jesse Breytenbach, Jesse Pietersen, language: English, © Bubali Primary School 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=13562)",
+     "description": "Counting book,  from zero to nine.",
+     "island_level": 1,
+     "word_count": 138,
+     "proposal_reason": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+     "proposed_order": 3,
+     "title": "Keeper and His Nursery",
+     "source": "african_storybook",
+     "authors_all": [
+      "Nina Orange"
+     ],
+     "illustrators": [
+      "Magriet Brink"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Keeper and his nursery, written by Nina Orange, illustrated by Magriet Brink, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=13025)",
+     "description": "A story about rescued baby animals arriving at a nursery for orphans. These little animals are nursed and looked after by a special person and his team of helpers.",
+     "island_level": 3,
+     "word_count": 308,
+     "proposal_reason": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+     "proposed_order": 4,
+     "title": "Africa Unity Race",
+     "source": "african_storybook",
+     "authors_all": [
+      "Nina Orange",
+      "Ursula Nafula"
+     ],
+     "illustrators": [
+      "Brian Wambi"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Africa Unity Race, written by Nina Orange, Ursula Nafula, illustrated by Brian Wambi, language: English, © African Storybook Initiative 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19876)",
+     "description": "The story is about two young people who run across Africa to spread the message of unity. On the way,  others to join the race.",
+     "island_level": 4,
+     "word_count": 458,
+     "proposal_reason": "첫 글쓴이 Nina Orange"
+    },
+    {
+     "book_id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+     "proposed_order": 5,
+     "title": "Ann interviews AI",
+     "source": "african_storybook",
+     "authors_all": [
+      "Nina Orange"
+     ],
+     "illustrators": [
+      "Kenneth Boyowa Okitikpi"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Ann interviews AI, written by Nina Orange, illustrated by Kenneth Boyowa Okitikpi, language: English, © African Storybook Initiative 2023, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=47073)",
+     "description": "This storybook is about an interview by a Kenyan TV Talk Show host called Ann Asante. She is interviewing an Artificial Intelligence (AI) to find out more about it. The story and characters are entirely imaginary, but Chat GPT-3.5 was consulted. The storybook was funded by the Lenovo Foundation in 2",
+     "island_level": 5,
+     "word_count": 668,
+     "proposal_reason": "첫 글쓴이 Nina Orange"
+    }
+   ]
+  },
+  {
+   "series_id": "author:rohini-nilekani",
+   "kind": "author",
+   "name": "Rohini Nilekani",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+     "proposed_order": 1,
+     "title": "The Moon and the Cap",
+     "source": "lets_read",
+     "authors_all": [
+      "Rohini Nilekani"
+     ],
+     "illustrators": [
+      "Angie & Upesh"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "The Moon and the Cap (English), written by Rohini Nilekani, illustrated by Angie & Upesh, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/2356ddb9-4072-4207-82e2-7faa3c0009da?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/234-the-moon-and-the-cap.",
+     "description": "Do you like to wear a cap on a sunny day? Find out who else likes to wear a cap in this charming book.",
+     "island_level": 3,
+     "word_count": 143,
+     "proposal_reason": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+     "proposed_order": 2,
+     "title": "Bath Time for Chunnu and Munnu",
+     "source": "lets_read",
+     "authors_all": [
+      "Rohini Nilekani"
+     ],
+     "illustrators": [
+      "Sonal Goyal",
+      "Sumit Sakhuja"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Bath Time for Chunnu and Munnu (English), written by Rohini Nilekani, illustrated by Sonal Goyal, Sumit Sakhuja, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/279a93c3-3f79-4904-a5c2-7b96f9a75f1e?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/6100-bath-time-for-chunnu-and-munnu.",
+     "description": "Join Chunnu and Munnu as they splash about while having a bath. A fun read-aloud and a great way to say goodnight.",
+     "island_level": 3,
+     "word_count": 174,
+     "proposal_reason": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+     "proposed_order": 3,
+     "title": "Topsy Turvy",
+     "source": "lets_read",
+     "authors_all": [
+      "Rohini Nilekani"
+     ],
+     "illustrators": [
+      "Angie & Upesh"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Topsy Turvy (English), written by Rohini Nilekani, illustrated by Angie & Upesh, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/a96c323a-3590-4169-a0a5-b6e9ba224b40?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/957-topsy-turvy.",
+     "description": "Everything is turning upside down in a little boy’s house.  What could be the reason for this?",
+     "island_level": 3,
+     "word_count": 198,
+     "proposal_reason": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "e7439829-20fa-44d8-8938-88d67b4beffe",
+     "proposed_order": 4,
+     "title": "Annual Haircut Day",
+     "source": "gdl",
+     "authors_all": [
+      "Rohini Nilekani"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Annual Haircut Day”. Author: Rohini Nilekani · Illustrator: Angie & Upesh. Publisher: StoryWeaver. This story: Annual Haircut Day is written by Rohini Nilekani . © Pratham Books , 2007. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/annual-haircut-day/) — CC-BY-4.0",
+     "description": "Sringeri Srinivas had very long hair. He wanted it cut on Annual Haircut Day. Everyone was busy. You will never guess who helped him that day! Read and enjoy!",
+     "island_level": 3,
+     "word_count": 241,
+     "proposal_reason": "첫 글쓴이 Rohini Nilekani"
+    },
+    {
+     "book_id": "38215e15-e68d-45e1-85d9-31036008d353",
+     "proposed_order": 5,
+     "title": "Grandma's Glasses",
+     "source": "lets_read",
+     "authors_all": [
+      "Rohini Nilekani"
+     ],
+     "illustrators": [
+      "Tanaya Vyas"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Grandma's Glasses (English), written by Rohini Nilekani, illustrated by Tanaya Vyas, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/ee3789c5-a78a-40af-8325-2bcaa5932d57?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/1034-grandma-s-glasses.",
+     "description": "Grandma loses her glasses all the time. Sometimes she needs a smart detective to find them for her!",
+     "island_level": 3,
+     "word_count": 282,
+     "proposal_reason": "첫 글쓴이 Rohini Nilekani"
+    }
+   ]
+  },
+  {
+   "series_id": "author:sam-wilson",
+   "kind": "author",
+   "name": "Sam Wilson",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+     "proposed_order": 1,
+     "title": "Shhhhh!",
+     "source": "book_dash",
+     "authors_all": [
+      "Sam Wilson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Shhhhh!”. Written by Sam Wilson. Illustrated by Alex Latimer. Designed by Anita van der Merwe. Edited by Robert Plummer. Book Dash (https://bookdash.org/books/shhhhh/) — CC BY 4.0",
+     "description": "Shh! Baby is asleep! Why is everyone making so much noise?",
+     "island_level": 2,
+     "word_count": 48,
+     "proposal_reason": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+     "proposed_order": 2,
+     "title": "Tikky! Boom! Tish!",
+     "source": "book_dash",
+     "authors_all": [
+      "Sam Wilson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Tikky! Boom! Tish!”. Written by Sam Wilson. Illustrated by Xanelé Purén. Designed by Nadene Kriel. Edited by Kelly Norwood-Young. Book Dash (https://bookdash.org/books/tikky-boom-tish/) — CC BY 4.0",
+     "description": "Everyone can make music! Just say: Boom! Tikky! Wubba! Tish!",
+     "island_level": 2,
+     "word_count": 69,
+     "proposal_reason": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+     "proposed_order": 3,
+     "title": "Tig’s World",
+     "source": "book_dash",
+     "authors_all": [
+      "Sam Wilson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Tig’s World”. Written by Sam Wilson. Illustrated by Dorian Dutrieux. Designed by Kitso Sedumedi. Edited by Carla Lever. Book Dash (https://bookdash.org/books/tigs-world/) — CC BY 4.0",
+     "description": "If the world is round, why don’t the people on the bottom fall off? Tig’s mom has one answer, and her dad has another. Who’s telling the truth?",
+     "island_level": 3,
+     "word_count": 175,
+     "proposal_reason": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+     "proposed_order": 4,
+     "title": "You! Yes You!",
+     "source": "book_dash",
+     "authors_all": [
+      "Sam Wilson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“You! Yes You!”. Written by Sam Wilson. Illustrated by Annika Brandow. Designed by Wilna Combrinck. Edited by Lisa Treffry-Goatley. Book Dash (https://bookdash.org/books/you-yes-you/) — CC BY 4.0",
+     "description": "Hi! I’m fighting a monster, and I need you to help me. Yes, you!",
+     "island_level": 3,
+     "word_count": 223,
+     "proposal_reason": "첫 글쓴이 Sam Wilson"
+    },
+    {
+     "book_id": "70744de7-e574-4399-b392-e3668bdeb9f5",
+     "proposed_order": 5,
+     "title": "The Elephant in the Room",
+     "source": "book_dash",
+     "authors_all": [
+      "Sam Wilson"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The Elephant in the Room”. Written by Sam Wilson. Illustrated by Michael Tymbios. Designed by Thomas Pepler and Arthur Attwell. Book Dash (https://bookdash.org/books/the-elephant-in-the-room/) — CC BY 4.0",
+     "description": "Lindi finds a very large elephant in her room. But is it really there if no one else believes in it?",
+     "island_level": 3,
+     "word_count": 376,
+     "proposal_reason": "첫 글쓴이 Sam Wilson"
+    }
+   ]
+  },
+  {
+   "series_id": "author:marion-drew",
+   "kind": "author",
+   "name": "Marion Drew",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "9068c946-3273-4d20-9850-ea5a2e941174",
+     "proposed_order": 1,
+     "title": "My red ball",
+     "source": "african_storybook",
+     "authors_all": [
+      "Marion Drew",
+      "Khothatso Ranoosi"
+     ],
+     "illustrators": [
+      "Marion Drew"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "My red ball, written by Marion Drew, translated by Khothatso Ranoosi, Marion Drew, illustrated by Marion Drew, language: English, © Artwork: African Storybook Initiative; Text: Khothatso Ranoosi and Marion Drew 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=13308)",
+     "description": "A big red ball goes on a journey.",
+     "island_level": 2,
+     "word_count": 72,
+     "proposal_reason": "첫 글쓴이 Marion Drew"
+    },
+    {
+     "book_id": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+     "proposed_order": 2,
+     "title": "Can We Eat a Rainbow?",
+     "source": "book_dash",
+     "authors_all": [
+      "Marion Drew"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Can we eat a rainbow?”. Written by Marion Drew. Illustrated by Kelly Brown. Designed by Katlego Modubu. Edited by Ester Levinrad. Book Dash (https://bookdash.org/books/can-we-eat-a-rainbow/) — CC BY 4.0",
+     "description": "Pabi and Boo want to eat a rainbow. Can they find one?",
+     "island_level": 2,
+     "word_count": 286,
+     "proposal_reason": "첫 글쓴이 Marion Drew"
+    },
+    {
+     "book_id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+     "proposed_order": 3,
+     "title": "Mme Maneo\\'s Pumpkin",
+     "source": "african_storybook",
+     "authors_all": [
+      "Marion Drew",
+      "Khothatso Ranoosi"
+     ],
+     "illustrators": [
+      "Marion Drew"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Mme Maneo's Pumpkin, written by Marion Drew, translated by Khothatso Ranoosi, Marion Drew, illustrated by Marion Drew, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=10674)",
+     "description": "Mme Maneo plants a pumpkin seed. It grows into a huge pumpkin. In the summer, this pumpkin has a big surprise for all the people in the valley.",
+     "island_level": 4,
+     "word_count": 386,
+     "proposal_reason": "첫 글쓴이 Marion Drew"
+    },
+    {
+     "book_id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+     "proposed_order": 4,
+     "title": "Refiloe and the washed chickens",
+     "source": "african_storybook",
+     "authors_all": [
+      "Marion Drew"
+     ],
+     "illustrators": [
+      "Wiehan de Jager"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Refiloe and the washed chickens, written by Marion Drew, illustrated by Wiehan de Jager, language: English, © African Storybook Initiative 2014, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=1024)",
+     "description": "Refiloe\\'s sister is getting married. Refiloe\\'s chickens are very dirty and she decides to wash them for the wedding. The chickens do not like being washed. Refiloe cannot find her chickens when it is time for the wedding, and everyone is in for a big surprise.",
+     "island_level": 5,
+     "word_count": 731,
+     "proposal_reason": "첫 글쓴이 Marion Drew"
+    }
+   ]
+  },
+  {
+   "series_id": "author:natasha-sharma",
+   "kind": "author",
+   "name": "Natasha Sharma",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+     "proposed_order": 1,
+     "title": "Spot and Spike",
+     "source": "lets_read",
+     "authors_all": [
+      "Natasha Sharma"
+     ],
+     "illustrators": [
+      "Archana Sreenivasan"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Spot and Spike (English), written by Natasha Sharma, illustrated by Archana Sreenivasan, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/05b3ad59-591d-437a-b09e-63e28b1c6619?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/1233-spot-and-spike.",
+     "description": "Meet Spot and Spike. Spike thinks Spot is boring and ordinary. Little does he know about Spot's clever little plan.",
+     "island_level": 3,
+     "word_count": 122,
+     "proposal_reason": "첫 글쓴이 Natasha Sharma"
+    },
+    {
+     "book_id": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+     "proposed_order": 2,
+     "title": "What Shall I Wear Today?",
+     "source": "gdl",
+     "authors_all": [
+      "Natasha Sharma"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“What Shall I Wear Today?”. Author: Natasha Sharma · Illustrator: Tanvi Choudhury. Publisher: StoryWeaver. This story: What Shall I Wear Today? is written by Natasha Sharma . © Pratham Books , 2015. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/what-shall-i-wear-today/) — CC-BY-4.0",
+     "description": "On some days, it is so difficult to decide what to wear. The little girl in this story tries on many dresses before she finds the perfect one.",
+     "island_level": 3,
+     "word_count": 135,
+     "proposal_reason": "첫 글쓴이 Natasha Sharma"
+    },
+    {
+     "book_id": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+     "proposed_order": 3,
+     "title": "Anaya's Thumb",
+     "source": "lets_read",
+     "authors_all": [
+      "Natasha Sharma"
+     ],
+     "illustrators": [
+      "Ruchi Shah"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Anaya's Thumb (English), written by Natasha Sharma, illustrated by Ruchi Shah, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/df645ad9-1a63-4675-b3f4-a6be2f5d4336?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/1002-anaya-s-thumb.",
+     "description": "Anaya loves her thumb. When she visits the zoo, she finds out what baby animals seem to like.",
+     "island_level": 3,
+     "word_count": 445,
+     "proposal_reason": "첫 글쓴이 Natasha Sharma"
+    },
+    {
+     "book_id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+     "proposed_order": 4,
+     "title": "Kaka and Munni: A Folktale from Punjab",
+     "source": "lets_read",
+     "authors_all": [
+      "Natasha Sharma"
+     ],
+     "illustrators": [
+      "Natasha Sharma"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Kaka and Munni: A Folktale from Punjab (English), written by Natasha Sharma, illustrated by Natasha Sharma, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/a2f210ca-4b52-4dd1-b3c2-6ceaabb1beac?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/207-kaka-and-munni-a-folktale-from-punjab.",
+     "description": "Kaka, the wicked crow, wants to eat Munni's eggs. But Munni is a very clever sparrow. And so are all the characters in this popular folktale from Punjab.",
+     "island_level": 5,
+     "word_count": 1156,
+     "proposal_reason": "첫 글쓴이 Natasha Sharma"
+    }
+   ]
+  },
+  {
+   "series_id": "author:shabnam-minwalla",
+   "kind": "author",
+   "name": "Shabnam Minwalla",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+     "proposed_order": 1,
+     "title": "Tell Me, What is a Drone?",
+     "source": "storyweaver",
+     "authors_all": [
+      "Shabnam Minwalla",
+      "Shabnam  Minwalla"
+     ],
+     "illustrators": [
+      "Ruchi  Bakshi"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Non-fiction",
+      "Read-Aloud Stories",
+      "STEM"
+     ],
+     "credit_line": "Tell Me, What is a Drone? (English), written by Shabnam Minwalla, illustrated by birds, animals, by Ruchi Bakshi, Ruchi Bakshi, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 3,
+     "word_count": 211,
+     "proposal_reason": "첫 글쓴이 Shabnam Minwalla"
+    },
+    {
+     "book_id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+     "proposed_order": 2,
+     "title": "Let's Play Cricket",
+     "source": "storyweaver",
+     "authors_all": [
+      "Shabnam Minwalla",
+      "Shabnam  Minwalla"
+     ],
+     "illustrators": [
+      "Parag Chitale"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Family & Friends",
+      "Math",
+      "STEM"
+     ],
+     "credit_line": "Let's Play Cricket (English), written by Shabnam Minwalla, illustrated by Parag Chitale, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 3,
+     "word_count": 233,
+     "proposal_reason": "첫 글쓴이 Shabnam Minwalla"
+    },
+    {
+     "book_id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+     "proposed_order": 3,
+     "title": "An Umbrella for Druvi",
+     "source": "storyweaver",
+     "authors_all": [
+      "Shabnam Minwalla",
+      "Shabnam  Minwalla"
+     ],
+     "illustrators": [
+      "Malvika Tewari"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Adventure & Mystery",
+      "Animal Stories",
+      "Lifeskills",
+      "Science & Nature"
+     ],
+     "credit_line": "An Umbrella for Druvi (English), written by Shabnam Minwalla, illustrated by Malvika Tewari, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 3,
+     "word_count": 350,
+     "proposal_reason": "첫 글쓴이 Shabnam Minwalla"
+    },
+    {
+     "book_id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+     "proposed_order": 4,
+     "title": "Every Minute Counts",
+     "source": "storyweaver",
+     "authors_all": [
+      "Shabnam Minwalla",
+      "Shabnam  Minwalla"
+     ],
+     "illustrators": [
+      "Shaheen Sheriff"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Math",
+      "Me and My Daily Life",
+      "STEM"
+     ],
+     "credit_line": "Every Minute Counts (English), written by Shabnam Minwalla, illustrated by Shaheen Sheriff, by Shaheen Sheriff, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 4,
+     "word_count": 355,
+     "proposal_reason": "첫 글쓴이 Shabnam Minwalla"
+    }
+   ]
+  },
+  {
+   "series_id": "author:diane-awerbuck",
+   "kind": "author",
+   "name": "Diane Awerbuck",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+     "proposed_order": 1,
+     "title": "Julia Loves Books",
+     "source": "book_dash",
+     "authors_all": [
+      "Diane Awerbuck"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Julia Loves Books”. Written by Diane Awerbuck. Illustrated by Jess Jardim-Wedepohl. Designed by Thokozani Mkhize. Book Dash (https://bookdash.org/books/julia-loves-books/) — CC BY 4.0",
+     "description": "There are so many books in the world! Julia loves to read them all. But one very special book is missing. What will Julia do?",
+     "island_level": 2,
+     "word_count": 57,
+     "proposal_reason": "첫 글쓴이 Diane Awerbuck"
+    },
+    {
+     "book_id": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+     "proposed_order": 2,
+     "title": "How do you sleep?",
+     "source": "book_dash",
+     "authors_all": [],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“How do you sleep?”. Illustrated by Alex Latimer Written and. Designed by Georgia Demertzis. Edited by Diane Awerbuck. Book Dash (https://bookdash.org/books/how-do-you-sleep/) — CC BY 4.0",
+     "description": "Can you sleep with one eye open? Can you sleep in a tree? Pula has a bed, but he wants to know how other creatures sleep.",
+     "island_level": 2,
+     "word_count": 65,
+     "proposal_reason": "첫 글쓴이 Diane Awerbuck · 같은 작품의 다른 원천 사본(lets_read)"
+    },
+    {
+     "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+     "proposed_order": 3,
+     "title": "How Do You Sleep?",
+     "source": "lets_read",
+     "authors_all": [
+      "Diane Awerbuck"
+     ],
+     "illustrators": [
+      "Alex Latimer"
+     ],
+     "publisher": "Book Dash",
+     "categories": [],
+     "credit_line": "How Do You Sleep? (English), written by Diane Awerbuck, illustrated by Alex Latimer, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/5cceb970-aa14-43ba-adc3-535223cc3bc2?bookLang=4846240843956224, originally published at https://bookdash.org/books/how-do-you-sleep/.",
+     "description": "Can you sleep with one eye open? Can you sleep in a tree? Pula has a bed, but he wants to know how other creatures sleep.",
+     "island_level": 2,
+     "word_count": 114,
+     "proposal_reason": "첫 글쓴이 Diane Awerbuck · 같은 작품의 다른 원천 사본(book_dash)"
+    },
+    {
+     "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+     "proposed_order": 4,
+     "title": "How Do You Eat?",
+     "source": "book_dash",
+     "authors_all": [
+      "Diane Awerbuck"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“How do you eat?”. Written by Diane Awerbuck. Illustrated by Alex Latimer. Designed by Georgia Demertzis. Edited by Katie Huston. Book Dash (https://bookdash.org/books/how-do-you-eat/) — CC BY 4.0",
+     "description": "Do you nibble or munch or gulp? Miri crunches her toast, but she wants to know how other creatures eat.",
+     "island_level": 3,
+     "word_count": 172,
+     "proposal_reason": "첫 글쓴이 Diane Awerbuck"
+    }
+   ]
+  },
+  {
+   "series_id": "author:jaco-jacobs",
+   "kind": "author",
+   "name": "Jaco Jacobs",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+     "proposed_order": 1,
+     "title": "Eagle\\'s needle",
+     "source": "african_storybook",
+     "authors_all": [
+      "Jaco Jacobs",
+      "Jaco  Jacobs"
+     ],
+     "illustrators": [
+      "Stephen Wallace"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Eagle's needle, written by Jaco Jacobs, illustrated by Stephen Wallace, language: English, © Lapa 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19260)",
+     "description": "Hen loses Eagle\\'s family heirloom. (This story was donated by LAPA Publishers.).",
+     "island_level": 5,
+     "word_count": 308,
+     "proposal_reason": "첫 글쓴이 Jaco Jacobs"
+    },
+    {
+     "book_id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+     "proposed_order": 2,
+     "title": "How Zebra got his stripes",
+     "source": "african_storybook",
+     "authors_all": [
+      "Jaco Jacobs",
+      "Jaco  Jacobs"
+     ],
+     "illustrators": [
+      "Stephen Wallace"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "How Zebra got his stripes, written by Jaco Jacobs, illustrated by Stephen Wallace, language: English, © Lapa 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19262)",
+     "description": "Brave Zebra saves the day. (This story was donated by LAPA Publishers.).",
+     "island_level": 5,
+     "word_count": 459,
+     "proposal_reason": "첫 글쓴이 Jaco Jacobs"
+    },
+    {
+     "book_id": "21c1471d-5314-417c-93f8-e2c1e2fa5b79",
+     "proposed_order": 3,
+     "title": "Why Fly pesters Cow",
+     "source": "african_storybook",
+     "authors_all": [
+      "Jaco Jacobs",
+      "Jaco  Jacobs"
+     ],
+     "illustrators": [
+      "Stephen Wallace"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Why Fly pesters Cow, written by Jaco Jacobs, illustrated by Stephen Wallace, language: English, © Lapa 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19258)",
+     "description": "A tiny animal with an irritating buzz! (This storybook was donated by LAPA publishers.).",
+     "island_level": 5,
+     "word_count": 600,
+     "proposal_reason": "첫 글쓴이 Jaco Jacobs"
+    }
+   ]
+  }
+ ],
+ "part": 2
+}
