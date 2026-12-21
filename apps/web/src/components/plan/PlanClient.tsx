@@ -855,7 +855,7 @@ export function PlanClient({
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
       >
         {/* 좌: 고르기 */}
-        <div className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)]">
+        <div className="flex flex-col gap-3 tone-lavender rounded-[20px] p-6">
           <h2 className="flex items-center gap-2 font-display text-[14px] font-[800] text-[var(--t1)]">
             <Plus size={15} strokeWidth={2} className="text-[var(--p)]" aria-hidden /> 자료 고르기
           </h2>
@@ -988,7 +988,7 @@ export function PlanClient({
         </div>
 
         {/* 우: 구성 */}
-        <div className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)]">
+        <div className="flex flex-col gap-3 tone-green rounded-[20px] p-6">
           {draft ? (
             <DraftConfig
               draft={draft}
