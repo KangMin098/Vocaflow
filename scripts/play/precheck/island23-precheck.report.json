@@ -7,10 +7,10 @@
  "counts": {
   "units": 58,
   "items": 290,
-  "listen_pick": 285,
-  "read_pick": 5,
-  "clips_needed": 259,
-  "pool": 1556
+  "listen_pick": 286,
+  "read_pick": 4,
+  "clips_needed": 244,
+  "pool": 1554
  },
  "excluded": [
   {
@@ -30,9 +30,9 @@
     {
      "kind": "listen_pick",
      "word": "set",
-     "rule": "i2-l06-u1:s",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -58,9 +58,9 @@
     {
      "kind": "listen_pick",
      "word": "send",
-     "rule": "i2-l06-u1:s",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -86,9 +86,9 @@
     {
      "kind": "listen_pick",
      "word": "stop",
-     "rule": "i2-l06-u1:s",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -114,9 +114,9 @@
     {
      "kind": "listen_pick",
      "word": "sell",
-     "rule": "i2-l06-u1:s",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -142,9 +142,9 @@
     {
      "kind": "listen_pick",
      "word": "sing",
-     "rule": "i2-l06-u1:s",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -174,34 +174,6 @@
    "focus": "글자 a · 짧은 /æ/",
    "items": [
     {
-     "kind": "read_pick",
-     "word": "fan",
-     "rule": "i2-l06-u2:a",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "fun",
-       "ipa": "/fˈʌn/",
-       "taught": false,
-       "pictured": true
-      },
-      {
-       "word": "man",
-       "ipa": "/mˈæn/",
-       "taught": false,
-       "pictured": true
-      },
-      {
-       "word": "fan",
-       "ipa": "/fˈæn/",
-       "taught": false,
-       "pictured": true
-      }
-     ]
-    },
-    {
      "kind": "listen_pick",
      "word": "had",
      "rule": "i2-l06-u2:a",
@@ -216,44 +188,16 @@
        "pictured": false
       },
       {
-       "word": "hard",
-       "ipa": "/hˈɑɹd/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "head",
        "ipa": "/hˈɛd/",
        "taught": true,
        "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "back",
-     "rule": "i2-l06-u2:a",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "bark",
-       "ipa": "/bˈɑɹk/",
-       "taught": false,
-       "pictured": false
       },
       {
-       "word": "back",
-       "ipa": "/bˈæk/",
+       "word": "hard",
+       "ipa": "/hˈɑɹd/",
        "taught": false,
        "pictured": false
-      },
-      {
-       "word": "bank",
-       "ipa": "/bˈæŋk/",
-       "taught": false,
-       "pictured": true
       }
      ]
     },
@@ -272,14 +216,42 @@
        "pictured": false
       },
       {
-       "word": "last",
-       "ipa": "/lˈæst/",
+       "word": "fast",
+       "ipa": "/fˈæst/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "fast",
-       "ipa": "/fˈæst/",
+       "word": "last",
+       "ipa": "/lˈæst/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "man",
+     "rule": "i2-l06-u2:a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "man",
+       "ipa": "/mˈæn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "men",
+       "ipa": "/mˈɛn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "mean",
+       "ipa": "/mˈin/",
        "taught": false,
        "pictured": false
       }
@@ -294,14 +266,14 @@
      "focus_contrast": true,
      "options": [
       {
-       "word": "plan",
-       "ipa": "/plˈæn/",
+       "word": "plane",
+       "ipa": "/plˈeɪn/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "plane",
-       "ipa": "/plˈeɪn/",
+       "word": "plan",
+       "ipa": "/plˈæn/",
        "taught": false,
        "pictured": false
       },
@@ -310,6 +282,34 @@
        "ipa": "/pˈæn/",
        "taught": false,
        "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "track",
+     "rule": "i2-l06-u2:a",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "track",
+       "ipa": "/tɹˈæk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "trick",
+       "ipa": "/tɹˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "truck",
+       "ipa": "/tɹˈʌk/",
+       "taught": false,
+       "pictured": true
       }
      ]
     }
@@ -322,9 +322,9 @@
     {
      "kind": "listen_pick",
      "word": "tell",
-     "rule": "i2-l06-u3:t",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -350,9 +350,9 @@
     {
      "kind": "listen_pick",
      "word": "test",
-     "rule": "i2-l06-u3:t",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -378,9 +378,9 @@
     {
      "kind": "listen_pick",
      "word": "top",
-     "rule": "i2-l06-u3:t",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -406,9 +406,9 @@
     {
      "kind": "listen_pick",
      "word": "trip",
-     "rule": "i2-l06-u3:t",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -434,9 +434,9 @@
     {
      "kind": "listen_pick",
      "word": "task",
-     "rule": "i2-l06-u3:t",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -468,9 +468,9 @@
     {
      "kind": "listen_pick",
      "word": "part",
-     "rule": "i2-l06-u4:p",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -496,9 +496,9 @@
     {
      "kind": "listen_pick",
      "word": "past",
-     "rule": "i2-l06-u4:p",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -524,9 +524,9 @@
     {
      "kind": "listen_pick",
      "word": "pick",
-     "rule": "i2-l06-u4:p",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -552,9 +552,9 @@
     {
      "kind": "listen_pick",
      "word": "path",
-     "rule": "i2-l06-u4:p",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -580,9 +580,9 @@
     {
      "kind": "listen_pick",
      "word": "pack",
-     "rule": "i2-l06-u4:p",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -614,9 +614,9 @@
     {
      "kind": "listen_pick",
      "word": "did",
-     "rule": "i2-l06-u5:i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -642,9 +642,9 @@
     {
      "kind": "listen_pick",
      "word": "nest",
-     "rule": "i2-l06-u5:n",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -670,9 +670,9 @@
     {
      "kind": "listen_pick",
      "word": "will",
-     "rule": "i2-l06-u5:i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -698,9 +698,9 @@
     {
      "kind": "listen_pick",
      "word": "not",
-     "rule": "i2-l06-u5:n",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -726,9 +726,9 @@
     {
      "kind": "listen_pick",
      "word": "think",
-     "rule": "i2-l06-u5:i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -787,27 +787,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "man",
+     "word": "flat",
      "rule": "i2-l06-u2:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "men",
-       "ipa": "/mˈɛn/",
+       "word": "float",
+       "ipa": "/flˈoʊt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "man",
-       "ipa": "/mˈæn/",
+       "word": "flash",
+       "ipa": "/flˈæʃ/",
        "taught": false,
-       "pictured": true
+       "pictured": false
       },
       {
-       "word": "mean",
-       "ipa": "/mˈin/",
+       "word": "flat",
+       "ipa": "/flˈæt/",
        "taught": false,
        "pictured": false
       }
@@ -815,27 +815,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "track",
+     "word": "trap",
      "rule": "i2-l06-u3:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "crack",
-       "ipa": "/kɹˈæk/",
+       "word": "wrap",
+       "ipa": "/ɹˈæp/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "track",
-       "ipa": "/tɹˈæk/",
+       "word": "trap",
+       "ipa": "/tɹˈæp/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "trick",
-       "ipa": "/tɹˈɪk/",
+       "word": "trip",
+       "ipa": "/tɹˈɪp/",
        "taught": false,
        "pictured": false
       }
@@ -856,9 +856,9 @@
        "pictured": false
       },
       {
-       "word": "ten",
-       "ipa": "/tˈɛn/",
-       "taught": true,
+       "word": "men",
+       "ipa": "/mˈɛn/",
+       "taught": false,
        "pictured": false
       },
       {
@@ -871,27 +871,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "thing",
+     "word": "fix",
      "rule": "i2-l06-u5:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "thin",
-       "ipa": "/θˈɪn/",
+       "word": "fox",
+       "ipa": "/fˈɑks/",
        "taught": false,
-       "pictured": false
+       "pictured": true
       },
       {
-       "word": "think",
-       "ipa": "/θˈɪŋk/",
+       "word": "fix",
+       "ipa": "/fˈɪks/",
        "taught": false,
-       "pictured": false
+       "pictured": true
       },
       {
-       "word": "thing",
-       "ipa": "/θˈɪŋ/",
+       "word": "mix",
+       "ipa": "/mˈɪks/",
        "taught": false,
        "pictured": false
       }
@@ -906,9 +906,9 @@
     {
      "kind": "read_pick",
      "word": "cap",
-     "rule": "i2-l07-u1:c",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -934,9 +934,9 @@
     {
      "kind": "listen_pick",
      "word": "kid",
-     "rule": "i2-l07-u1:k",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -962,9 +962,9 @@
     {
      "kind": "listen_pick",
      "word": "class",
-     "rule": "i2-l07-u1:c",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -990,9 +990,9 @@
     {
      "kind": "listen_pick",
      "word": "kiss",
-     "rule": "i2-l07-u1:k",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1018,9 +1018,9 @@
     {
      "kind": "listen_pick",
      "word": "cut",
-     "rule": "i2-l07-u1:c",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1052,9 +1052,9 @@
     {
      "kind": "read_pick",
      "word": "bell",
-     "rule": "i2-l07-u2:e",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1080,9 +1080,9 @@
     {
      "kind": "listen_pick",
      "word": "ever",
-     "rule": "i2-l07-u2:e",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1108,9 +1108,9 @@
     {
      "kind": "listen_pick",
      "word": "get",
-     "rule": "i2-l07-u2:e",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1136,10 +1136,10 @@
     {
      "kind": "listen_pick",
      "word": "best",
-     "rule": "i2-l07-u2:e",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "best",
@@ -1164,9 +1164,9 @@
     {
      "kind": "listen_pick",
      "word": "well",
-     "rule": "i2-l07-u2:e",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1198,9 +1198,9 @@
     {
      "kind": "listen_pick",
      "word": "hard",
-     "rule": "i2-l07-u3:h",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1226,9 +1226,9 @@
     {
      "kind": "listen_pick",
      "word": "hit",
-     "rule": "i2-l07-u3:h",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1254,9 +1254,9 @@
     {
      "kind": "listen_pick",
      "word": "hang",
-     "rule": "i2-l07-u3:h",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1282,9 +1282,9 @@
     {
      "kind": "listen_pick",
      "word": "hop",
-     "rule": "i2-l07-u3:h",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1310,9 +1310,9 @@
     {
      "kind": "listen_pick",
      "word": "hiss",
-     "rule": "i2-l07-u3:h",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1344,9 +1344,9 @@
     {
      "kind": "listen_pick",
      "word": "rest",
-     "rule": "i2-l07-u4:r",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1372,9 +1372,9 @@
     {
      "kind": "read_pick",
      "word": "map",
-     "rule": "i2-l07-u4:m",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1400,9 +1400,9 @@
     {
      "kind": "listen_pick",
      "word": "rock",
-     "rule": "i2-l07-u4:r",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1428,9 +1428,9 @@
     {
      "kind": "listen_pick",
      "word": "miss",
-     "rule": "i2-l07-u4:m",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1456,9 +1456,9 @@
     {
      "kind": "listen_pick",
      "word": "rat",
-     "rule": "i2-l07-u4:r",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1490,9 +1490,9 @@
     {
      "kind": "listen_pick",
      "word": "dark",
-     "rule": "i2-l07-u5:d",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1518,9 +1518,9 @@
     {
      "kind": "listen_pick",
      "word": "dish",
-     "rule": "i2-l07-u5:d",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1546,9 +1546,9 @@
     {
      "kind": "listen_pick",
      "word": "dig",
-     "rule": "i2-l07-u5:d",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1574,9 +1574,9 @@
     {
      "kind": "listen_pick",
      "word": "dust",
-     "rule": "i2-l07-u5:d",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1602,9 +1602,9 @@
     {
      "kind": "listen_pick",
      "word": "day",
-     "rule": "i2-l07-u5:d",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1636,9 +1636,9 @@
     {
      "kind": "listen_pick",
      "word": "clock",
-     "rule": "i2-l07-u1:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1664,9 +1664,9 @@
     {
      "kind": "listen_pick",
      "word": "let",
-     "rule": "i2-l07-u2:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1692,9 +1692,9 @@
     {
      "kind": "listen_pick",
      "word": "hen",
-     "rule": "i2-l07-u3:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1720,9 +1720,9 @@
     {
      "kind": "listen_pick",
      "word": "mark",
-     "rule": "i2-l07-u4:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1748,9 +1748,9 @@
     {
      "kind": "listen_pick",
      "word": "dream",
-     "rule": "i2-l07-u5:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1782,9 +1782,9 @@
     {
      "kind": "listen_pick",
      "word": "gap",
-     "rule": "i2-l08-u1:g",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1810,9 +1810,9 @@
     {
      "kind": "listen_pick",
      "word": "grip",
-     "rule": "i2-l08-u1:g",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1838,9 +1838,9 @@
     {
      "kind": "listen_pick",
      "word": "grow",
-     "rule": "i2-l08-u1:g",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1866,9 +1866,9 @@
     {
      "kind": "listen_pick",
      "word": "game",
-     "rule": "i2-l08-u1:g",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1894,9 +1894,9 @@
     {
      "kind": "listen_pick",
      "word": "guess",
-     "rule": "i2-l08-u1:g",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -1927,34 +1927,6 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "shop",
-     "rule": "i2-l08-u2:o",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "shop",
-       "ipa": "/ʃˈɑp/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "sharp",
-       "ipa": "/ʃˈɑɹp/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "hop",
-       "ipa": "/hˈɑp/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "block",
      "rule": "i2-l08-u2:o",
      "distractor_tier": 0,
@@ -1983,68 +1955,18 @@
     },
     {
      "kind": "listen_pick",
-     "word": "spot",
-     "rule": "i2-l08-u2:o",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "sport",
-       "ipa": "/spˈɔɹt/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "spot",
-       "ipa": "/spˈɑt/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "pot",
-       "ipa": "/pˈɑt/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "lock",
-     "rule": "i2-l08-u2:o",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "lick",
-       "ipa": "/lˈɪk/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "look",
-       "ipa": "/lˈʊk/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "lock",
-       "ipa": "/lˈɑk/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "nod",
      "rule": "i2-l08-u2:o",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
+      {
+       "word": "nod",
+       "ipa": "/nˈɑd/",
+       "taught": false,
+       "pictured": false
+      },
       {
        "word": "need",
        "ipa": "/nˈid/",
@@ -2056,10 +1978,88 @@
        "ipa": "/nˈɑt/",
        "taught": false,
        "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sock",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sock",
+       "ipa": "/sˈɑk/",
+       "taught": false,
+       "pictured": true
       },
       {
-       "word": "nod",
-       "ipa": "/nˈɑd/",
+       "word": "sick",
+       "ipa": "/sˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "soak",
+       "ipa": "/sˈoʊk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "fox",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "fox",
+       "ipa": "/fˈɑks/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "fix",
+       "ipa": "/fˈɪks/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "box",
+       "ipa": "/bˈɑks/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "stop",
+     "rule": "i2-l08-u2:o",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "step",
+       "ipa": "/stˈɛp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "stop",
+       "ipa": "/stˈɑp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "stomp",
+       "ipa": "/stˈɑmp/",
        "taught": false,
        "pictured": false
       }
@@ -2074,9 +2074,9 @@
     {
      "kind": "listen_pick",
      "word": "but",
-     "rule": "i2-l08-u3:u",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2102,9 +2102,9 @@
     {
      "kind": "listen_pick",
      "word": "fun",
-     "rule": "i2-l08-u3:u",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2130,9 +2130,9 @@
     {
      "kind": "listen_pick",
      "word": "mud",
-     "rule": "i2-l08-u3:u",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2158,10 +2158,10 @@
     {
      "kind": "listen_pick",
      "word": "bun",
-     "rule": "i2-l08-u3:u",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "bun",
@@ -2186,9 +2186,9 @@
     {
      "kind": "listen_pick",
      "word": "luck",
-     "rule": "i2-l08-u3:u",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2220,9 +2220,9 @@
     {
      "kind": "listen_pick",
      "word": "land",
-     "rule": "i2-l08-u4:l",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2248,9 +2248,9 @@
     {
      "kind": "listen_pick",
      "word": "far",
-     "rule": "i2-l08-u4:f",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2276,9 +2276,9 @@
     {
      "kind": "listen_pick",
      "word": "link",
-     "rule": "i2-l08-u4:l",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2304,9 +2304,9 @@
     {
      "kind": "listen_pick",
      "word": "fell",
-     "rule": "i2-l08-u4:f",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2332,9 +2332,9 @@
     {
      "kind": "listen_pick",
      "word": "lip",
-     "rule": "i2-l08-u4:l",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2366,9 +2366,9 @@
     {
      "kind": "listen_pick",
      "word": "bring",
-     "rule": "i2-l08-u5:b",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2394,9 +2394,9 @@
     {
      "kind": "listen_pick",
      "word": "bad",
-     "rule": "i2-l08-u5:b",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2422,9 +2422,9 @@
     {
      "kind": "listen_pick",
      "word": "bit",
-     "rule": "i2-l08-u5:b",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2450,9 +2450,9 @@
     {
      "kind": "listen_pick",
      "word": "bend",
-     "rule": "i2-l08-u5:b",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2478,9 +2478,9 @@
     {
      "kind": "listen_pick",
      "word": "bath",
-     "rule": "i2-l08-u5:b",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2512,9 +2512,9 @@
     {
      "kind": "listen_pick",
      "word": "gate",
-     "rule": "i2-l08-u1:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2540,9 +2540,9 @@
     {
      "kind": "listen_pick",
      "word": "pot",
-     "rule": "i2-l08-u2:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2568,9 +2568,9 @@
     {
      "kind": "listen_pick",
      "word": "much",
-     "rule": "i2-l08-u3:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2596,9 +2596,9 @@
     {
      "kind": "listen_pick",
      "word": "fast",
-     "rule": "i2-l08-u4:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2624,9 +2624,9 @@
     {
      "kind": "listen_pick",
      "word": "bat",
-     "rule": "i2-l08-u5:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -2741,34 +2741,6 @@
     },
     {
      "kind": "listen_pick",
-     "word": "zero",
-     "rule": "i2-l09-u1:z",
-     "distractor_tier": 2,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "zero",
-       "ipa": "/zˈɪɹoʊ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "blow",
-       "ipa": "/blˈoʊ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "dear",
-       "ipa": "/dˈɪɹ/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "joy",
      "rule": "i2-l09-u1:j",
      "distractor_tier": 0,
@@ -2782,16 +2754,44 @@
        "pictured": true
       },
       {
-       "word": "joy",
-       "ipa": "/dʒˈɔɪ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "toy",
        "ipa": "/tˈɔɪ/",
        "taught": true,
        "pictured": true
+      },
+      {
+       "word": "joy",
+       "ipa": "/dʒˈɔɪ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "jaw",
+     "rule": "i2-l09-u1:j",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "law",
+       "ipa": "/lˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "jaw",
+       "ipa": "/dʒˈɔ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "saw",
+       "ipa": "/sˈɔ/",
+       "taught": false,
+       "pictured": false
       }
      ]
     }
@@ -2803,27 +2803,27 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "win",
+     "word": "went",
      "rule": "i2-l09-u2:w",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "win",
-       "ipa": "/wˈɪn/",
-       "taught": false,
+       "word": "tent",
+       "ipa": "/tˈɛnt/",
+       "taught": true,
        "pictured": true
       },
       {
-       "word": "thin",
-       "ipa": "/θˈɪn/",
+       "word": "want",
+       "ipa": "/wˈɑnt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "shin",
-       "ipa": "/ʃˈɪn/",
+       "word": "went",
+       "ipa": "/wˈɛnt/",
        "taught": false,
        "pictured": false
       }
@@ -2859,6 +2859,34 @@
     },
     {
      "kind": "listen_pick",
+     "word": "win",
+     "rule": "i2-l09-u2:w",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "thin",
+       "ipa": "/θˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "win",
+       "ipa": "/wˈɪn/",
+       "taught": false,
+       "pictured": true
+      },
+      {
+       "word": "shin",
+       "ipa": "/ʃˈɪn/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
      "word": "wing",
      "rule": "i2-l09-u2:w",
      "distractor_tier": 0,
@@ -2872,42 +2900,14 @@
        "pictured": true
       },
       {
-       "word": "wing",
-       "ipa": "/wˈɪŋ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "ring",
        "ipa": "/ɹˈɪŋ/",
        "taught": true,
        "pictured": true
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "voice",
-     "rule": "i2-l09-u2:v",
-     "distractor_tier": 2,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "chase",
-       "ipa": "/tʃˈeɪs/",
-       "taught": false,
-       "pictured": false
       },
       {
-       "word": "force",
-       "ipa": "/fˈɔɹs/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "voice",
-       "ipa": "/vˈɔɪs/",
+       "word": "wing",
+       "ipa": "/wˈɪŋ/",
        "taught": false,
        "pictured": false
       }
@@ -3061,28 +3061,28 @@
     },
     {
      "kind": "listen_pick",
-     "word": "you",
+     "word": "yummy",
      "rule": "i2-l09-u3:yxqu",
-     "distractor_tier": 1,
-     "contrast": 2,
-     "focus_contrast": false,
+     "distractor_tier": 2,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "you",
-       "ipa": "/jˈu/",
+       "word": "tummy",
+       "ipa": "/tˈʌmi/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "air",
-       "ipa": "/ˈɛɹ/",
+       "word": "funny",
+       "ipa": "/fˈʌni/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "eye",
-       "ipa": "/ˈaɪ/",
-       "taught": true,
+       "word": "yummy",
+       "ipa": "/jˈʌmi/",
+       "taught": false,
        "pictured": false
       }
      ]
@@ -3095,27 +3095,27 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "jaw",
+     "word": "jar",
      "rule": "i2-l09-u1:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
+       "word": "jar",
+       "ipa": "/dʒˈɑɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "car",
+       "ipa": "/kˈɑɹ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
        "word": "jaw",
        "ipa": "/dʒˈɔ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "law",
-       "ipa": "/lˈɔ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "saw",
-       "ipa": "/sˈɔ/",
        "taught": false,
        "pictured": false
       }
@@ -3179,27 +3179,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "click",
-     "rule": "i2-l09-u4:any",
+     "word": "joy",
+     "rule": "i2-l09-u1:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "click",
-       "ipa": "/klˈɪk/",
-       "taught": false,
-       "pictured": false
+       "word": "boy",
+       "ipa": "/bˈɔɪ/",
+       "taught": true,
+       "pictured": true
       },
       {
-       "word": "lick",
-       "ipa": "/lˈɪk/",
-       "taught": false,
-       "pictured": false
+       "word": "join",
+       "ipa": "/dʒˈɔɪn/",
+       "taught": true,
+       "pictured": true
       },
       {
-       "word": "kick",
-       "ipa": "/kˈɪk/",
+       "word": "joy",
+       "ipa": "/dʒˈɔɪ/",
        "taught": false,
        "pictured": false
       }
@@ -3207,27 +3207,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "spend",
-     "rule": "i2-l09-u5:any",
+     "word": "way",
+     "rule": "i2-l09-u2:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "send",
-       "ipa": "/sˈɛnd/",
+       "word": "day",
+       "ipa": "/dˈeɪ/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "spend",
-       "ipa": "/spˈɛnd/",
+       "word": "way",
+       "ipa": "/wˈeɪ/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "spent",
-       "ipa": "/spˈɛnt/",
+       "word": "lay",
+       "ipa": "/lˈeɪ/",
        "taught": false,
        "pictured": false
       }
@@ -3242,9 +3242,9 @@
     {
      "kind": "listen_pick",
      "word": "tap",
-     "rule": "i2-l10-u1:cvc-a",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3270,9 +3270,9 @@
     {
      "kind": "listen_pick",
      "word": "lap",
-     "rule": "i2-l10-u1:cvc-a",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3298,9 +3298,9 @@
     {
      "kind": "listen_pick",
      "word": "pan",
-     "rule": "i2-l10-u1:cvc-a",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3326,9 +3326,9 @@
     {
      "kind": "listen_pick",
      "word": "can",
-     "rule": "i2-l10-u1:cvc-a",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3354,9 +3354,9 @@
     {
      "kind": "listen_pick",
      "word": "lack",
-     "rule": "i2-l10-u1:cvc-a",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3388,9 +3388,9 @@
     {
      "kind": "listen_pick",
      "word": "fit",
-     "rule": "i2-l10-u2:cvc-i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3416,9 +3416,9 @@
     {
      "kind": "listen_pick",
      "word": "till",
-     "rule": "i2-l10-u2:cvc-i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3444,9 +3444,9 @@
     {
      "kind": "listen_pick",
      "word": "sick",
-     "rule": "i2-l10-u2:cvc-i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3472,9 +3472,9 @@
     {
      "kind": "listen_pick",
      "word": "lick",
-     "rule": "i2-l10-u2:cvc-i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3500,9 +3500,9 @@
     {
      "kind": "listen_pick",
      "word": "sip",
-     "rule": "i2-l10-u2:cvc-i",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3534,9 +3534,9 @@
     {
      "kind": "listen_pick",
      "word": "lot",
-     "rule": "i2-l10-u3:cvc-o",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3562,9 +3562,9 @@
     {
      "kind": "listen_pick",
      "word": "lock",
-     "rule": "i2-l10-u3:cvc-o",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3590,9 +3590,9 @@
     {
      "kind": "listen_pick",
      "word": "pot",
-     "rule": "i2-l10-u3:cvc-o",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3618,9 +3618,9 @@
     {
      "kind": "listen_pick",
      "word": "hop",
-     "rule": "i2-l10-u3:cvc-o",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3646,9 +3646,9 @@
     {
      "kind": "listen_pick",
      "word": "not",
-     "rule": "i2-l10-u3:cvc-o",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -3677,62 +3677,6 @@
    "unit_id": "i2-l10-u4",
    "focus": "CVC 잇기 · 짧은 u",
    "items": [
-    {
-     "kind": "listen_pick",
-     "word": "rush",
-     "rule": "i2-l10-u4:cvc-u",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "brush",
-       "ipa": "/bɹˈʌʃ/",
-       "taught": true,
-       "pictured": true
-      },
-      {
-       "word": "run",
-       "ipa": "/ɹˈʌn/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "rush",
-       "ipa": "/ɹˈʌʃ/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "such",
-     "rule": "i2-l10-u4:cvc-u",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "such",
-       "ipa": "/sˈʌtʃ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "touch",
-       "ipa": "/tˈʌtʃ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "much",
-       "ipa": "/mˈʌtʃ/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
     {
      "kind": "listen_pick",
      "word": "but",
@@ -3770,12 +3714,6 @@
      "focus_contrast": true,
      "options": [
       {
-       "word": "mud",
-       "ipa": "/mˈʌd/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "mad",
        "ipa": "/mˈæd/",
        "taught": true,
@@ -3786,6 +3724,68 @@
        "ipa": "/mˈʌdi/",
        "taught": false,
        "pictured": false
+      },
+      {
+       "word": "mud",
+       "ipa": "/mˈʌd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "luck",
+     "rule": "i2-l10-u4:cvc-u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "luck",
+       "ipa": "/lˈʌk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lick",
+       "ipa": "/lˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "lack",
+       "ipa": "/lˈæk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "much",
+     "rule": "i2-l10-u4:cvc-u",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "match",
+       "ipa": "/mˈætʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "touch",
+       "ipa": "/tˈʌtʃ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "much",
+       "ipa": "/mˈʌtʃ/",
+       "taught": false,
+       "pictured": false
       }
      ]
     },
@@ -3793,15 +3793,15 @@
      "kind": "listen_pick",
      "word": "bun",
      "rule": "i2-l10-u4:cvc-u",
-     "distractor_tier": 0,
+     "distractor_tier": 1,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "born",
-       "ipa": "/bˈɔɹn/",
-       "taught": false,
-       "pictured": false
+       "word": "bone",
+       "ipa": "/bˈoʊn/",
+       "taught": true,
+       "pictured": true
       },
       {
        "word": "bun",
@@ -3810,10 +3810,10 @@
        "pictured": false
       },
       {
-       "word": "bunch",
-       "ipa": "/bˈʌntʃ/",
-       "taught": false,
-       "pictured": false
+       "word": "son",
+       "ipa": "/sˈʌn/",
+       "taught": true,
+       "pictured": true
       }
      ]
     }
@@ -3909,27 +3909,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "web",
+     "word": "get",
      "rule": "i2-l10-u5:cvc-e",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "wet",
-       "ipa": "/wˈɛt/",
-       "taught": true,
-       "pictured": true
-      },
-      {
-       "word": "web",
-       "ipa": "/wˈɛb/",
+       "word": "get",
+       "ipa": "/ɡˈɛt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "well",
-       "ipa": "/wˈɛl/",
+       "word": "goat",
+       "ipa": "/ɡˈoʊt/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "set",
+       "ipa": "/sˈɛt/",
        "taught": false,
        "pictured": false
       }
@@ -3937,28 +3937,28 @@
     },
     {
      "kind": "listen_pick",
-     "word": "less",
+     "word": "well",
      "rule": "i2-l10-u5:cvc-e",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "guess",
-       "ipa": "/ɡˈɛs/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "less",
-       "ipa": "/lˈɛs/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "leg",
-       "ipa": "/lˈɛɡ/",
+       "word": "wall",
+       "ipa": "/wˈɔl/",
        "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "shell",
+       "ipa": "/ʃˈɛl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "well",
+       "ipa": "/wˈɛl/",
+       "taught": false,
        "pictured": false
       }
      ]
@@ -3971,55 +3971,55 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "has",
+     "word": "had",
      "rule": "i2-l10-u1:any",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
+      {
+       "word": "head",
+       "ipa": "/hˈɛd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "hand",
+       "ipa": "/hˈænd/",
+       "taught": true,
+       "pictured": false
+      },
       {
        "word": "had",
        "ipa": "/hˈæd/",
        "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "has",
-       "ipa": "/hˈæz/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "hat",
-       "ipa": "/hˈæt/",
-       "taught": true,
        "pictured": false
       }
      ]
     },
     {
      "kind": "listen_pick",
-     "word": "kick",
+     "word": "did",
      "rule": "i2-l10-u2:any",
      "distractor_tier": 0,
-     "contrast": 2,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "click",
-       "ipa": "/klˈɪk/",
-       "taught": false,
+       "word": "dad",
+       "ipa": "/dˈæd/",
+       "taught": true,
        "pictured": false
       },
       {
-       "word": "kick",
-       "ipa": "/kˈɪk/",
-       "taught": false,
-       "pictured": false
+       "word": "kid",
+       "ipa": "/kˈɪd/",
+       "taught": true,
+       "pictured": true
       },
       {
-       "word": "thick",
-       "ipa": "/θˈɪk/",
+       "word": "did",
+       "ipa": "/dˈɪd/",
        "taught": false,
        "pictured": false
       }
@@ -4046,8 +4046,8 @@
        "pictured": false
       },
       {
-       "word": "luck",
-       "ipa": "/lˈʌk/",
+       "word": "look",
+       "ipa": "/lˈʊk/",
        "taught": false,
        "pictured": false
       }
@@ -4118,9 +4118,9 @@
     {
      "kind": "listen_pick",
      "word": "share",
-     "rule": "i3-l11-u1:sh",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4146,9 +4146,9 @@
     {
      "kind": "listen_pick",
      "word": "shape",
-     "rule": "i3-l11-u1:sh",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4174,9 +4174,9 @@
     {
      "kind": "listen_pick",
      "word": "shock",
-     "rule": "i3-l11-u1:sh",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4202,9 +4202,9 @@
     {
      "kind": "listen_pick",
      "word": "shake",
-     "rule": "i3-l11-u1:sh",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4230,9 +4230,9 @@
     {
      "kind": "listen_pick",
      "word": "sheet",
-     "rule": "i3-l11-u1:sh",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4264,9 +4264,9 @@
     {
      "kind": "listen_pick",
      "word": "reach",
-     "rule": "i3-l11-u2:ch",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4292,9 +4292,9 @@
     {
      "kind": "listen_pick",
      "word": "check",
-     "rule": "i3-l11-u2:ch",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4320,9 +4320,9 @@
     {
      "kind": "listen_pick",
      "word": "chip",
-     "rule": "i3-l11-u2:ch",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4348,9 +4348,9 @@
     {
      "kind": "listen_pick",
      "word": "cheer",
-     "rule": "i3-l11-u2:ch",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4376,9 +4376,9 @@
     {
      "kind": "listen_pick",
      "word": "march",
-     "rule": "i3-l11-u2:ch",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4437,40 +4437,18 @@
     },
     {
      "kind": "listen_pick",
-     "word": "breath",
-     "rule": "i3-l11-u3:th",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "bread",
-       "ipa": "/bɹˈɛd/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "breathe",
-       "ipa": "/bɹˈið/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "breath",
-       "ipa": "/bɹˈɛθ/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "thin",
      "rule": "i3-l11-u3:th",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
+      {
+       "word": "thin",
+       "ipa": "/θˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
       {
        "word": "shin",
        "ipa": "/ʃˈɪn/",
@@ -4482,12 +4460,6 @@
        "ipa": "/wˈɪn/",
        "taught": true,
        "pictured": true
-      },
-      {
-       "word": "thin",
-       "ipa": "/θˈɪn/",
-       "taught": false,
-       "pictured": false
       }
      ]
     },
@@ -4546,6 +4518,34 @@
        "pictured": true
       }
      ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "third",
+     "rule": "i3-l11-u3:th",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bird",
+       "ipa": "/bˈɝd/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "third",
+       "ipa": "/θˈɝd/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "thirty",
+       "ipa": "/θˈɝdˌi/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
     }
    ]
   },
@@ -4556,9 +4556,9 @@
     {
      "kind": "listen_pick",
      "word": "shout",
-     "rule": "i3-l11-u4:sh",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4584,9 +4584,9 @@
     {
      "kind": "listen_pick",
      "word": "beach",
-     "rule": "i3-l11-u4:ch",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4612,9 +4612,9 @@
     {
      "kind": "listen_pick",
      "word": "thank",
-     "rule": "i3-l11-u4:th",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4640,9 +4640,9 @@
     {
      "kind": "listen_pick",
      "word": "swing",
-     "rule": "i3-l11-u4:ng",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4668,9 +4668,9 @@
     {
      "kind": "listen_pick",
      "word": "trick",
-     "rule": "i3-l11-u4:ck",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4702,9 +4702,9 @@
     {
      "kind": "listen_pick",
      "word": "came",
-     "rule": "i3-l11-u5:k",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4730,9 +4730,9 @@
     {
      "kind": "listen_pick",
      "word": "case",
-     "rule": "i3-l11-u5:k",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4758,9 +4758,9 @@
     {
      "kind": "listen_pick",
      "word": "kind",
-     "rule": "i3-l11-u5:k",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4786,9 +4786,9 @@
     {
      "kind": "listen_pick",
      "word": "keep",
-     "rule": "i3-l11-u5:k",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4814,9 +4814,9 @@
     {
      "kind": "listen_pick",
      "word": "care",
-     "rule": "i3-l11-u5:k",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -4847,29 +4847,29 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "shirt",
+     "word": "rush",
      "rule": "i3-l11-u1:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "dirt",
-       "ipa": "/dˈɝt/",
+       "word": "rush",
+       "ipa": "/ɹˈʌʃ/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "shirt",
-       "ipa": "/ʃˈɝt/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "short",
-       "ipa": "/ʃˈɔɹt/",
+       "word": "run",
+       "ipa": "/ɹˈʌn/",
        "taught": true,
        "pictured": false
+      },
+      {
+       "word": "brush",
+       "ipa": "/bɹˈʌʃ/",
+       "taught": true,
+       "pictured": true
       }
      ]
     },
@@ -4903,27 +4903,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "third",
+     "word": "thin",
      "rule": "i3-l11-u3:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "third",
-       "ipa": "/θˈɝd/",
+       "word": "shin",
+       "ipa": "/ʃˈɪn/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "bird",
-       "ipa": "/bˈɝd/",
-       "taught": true,
+       "word": "thick",
+       "ipa": "/θˈɪk/",
+       "taught": false,
        "pictured": false
       },
       {
-       "word": "thirty",
-       "ipa": "/θˈɝdˌi/",
+       "word": "thin",
+       "ipa": "/θˈɪn/",
        "taught": false,
        "pictured": false
       }
@@ -4931,27 +4931,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "match",
+     "word": "back",
      "rule": "i3-l11-u4:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "catch",
-       "ipa": "/kˈætʃ/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "match",
-       "ipa": "/mˈætʃ/",
+       "word": "back",
+       "ipa": "/bˈæk/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "march",
-       "ipa": "/mˈɑɹtʃ/",
+       "word": "bad",
+       "ipa": "/bˈæd/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "bark",
+       "ipa": "/bˈɑɹk/",
        "taught": false,
        "pictured": false
       }
@@ -5049,34 +5049,6 @@
     },
     {
      "kind": "listen_pick",
-     "word": "string",
-     "rule": "i3-l12-u1:ng",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "spring",
-       "ipa": "/spɹˈɪŋ/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "strong",
-       "ipa": "/stɹˈɔŋ/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "string",
-       "ipa": "/stɹˈɪŋ/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "link",
      "rule": "i3-l12-u1:ng",
      "distractor_tier": 0,
@@ -5112,12 +5084,6 @@
      "focus_contrast": true,
      "options": [
       {
-       "word": "swing",
-       "ipa": "/swˈɪŋ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "swim",
        "ipa": "/swˈɪm/",
        "taught": false,
@@ -5126,6 +5092,40 @@
       {
        "word": "wing",
        "ipa": "/wˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "swing",
+       "ipa": "/swˈɪŋ/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "tongue",
+     "rule": "i3-l12-u1:ng",
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "touch",
+       "ipa": "/tˈʌtʃ/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "tough",
+       "ipa": "/tˈʌf/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "tongue",
+       "ipa": "/tˈʌŋ/",
        "taught": false,
        "pictured": false
       }
@@ -5140,9 +5140,9 @@
     {
      "kind": "listen_pick",
      "word": "floor",
-     "rule": "i3-l12-u2:l",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -5168,9 +5168,9 @@
     {
      "kind": "listen_pick",
      "word": "slip",
-     "rule": "i3-l12-u2:l",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -5196,9 +5196,9 @@
     {
      "kind": "listen_pick",
      "word": "glow",
-     "rule": "i3-l12-u2:l",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -5224,9 +5224,9 @@
     {
      "kind": "listen_pick",
      "word": "clap",
-     "rule": "i3-l12-u2:l",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -5252,10 +5252,10 @@
     {
      "kind": "listen_pick",
      "word": "blow",
-     "rule": "i3-l12-u2:l",
-     "distractor_tier": 0,
-     "contrast": 2,
-     "focus_contrast": false,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": true,
      "options": [
       {
        "word": "low",
@@ -5285,40 +5285,18 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "trap",
-     "rule": "i3-l12-u3:r",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "tap",
-       "ipa": "/tˈæp/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "wrap",
-       "ipa": "/ɹˈæp/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "trap",
-       "ipa": "/tɹˈæp/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "trail",
      "rule": "i3-l12-u3:r",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
+      {
+       "word": "trail",
+       "ipa": "/tɹˈeɪl/",
+       "taught": false,
+       "pictured": false
+      },
       {
        "word": "tail",
        "ipa": "/tˈeɪl/",
@@ -5330,38 +5308,32 @@
        "ipa": "/tɹˈeɪn/",
        "taught": true,
        "pictured": true
-      },
-      {
-       "word": "trail",
-       "ipa": "/tɹˈeɪl/",
-       "taught": false,
-       "pictured": false
       }
      ]
     },
     {
      "kind": "listen_pick",
-     "word": "fry",
+     "word": "trap",
      "rule": "i3-l12-u3:r",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "fly",
-       "ipa": "/flˈaɪ/",
-       "taught": true,
+       "word": "trap",
+       "ipa": "/tɹˈæp/",
+       "taught": false,
        "pictured": false
       },
       {
-       "word": "cry",
-       "ipa": "/kɹˈaɪ/",
-       "taught": true,
+       "word": "wrap",
+       "ipa": "/ɹˈæp/",
+       "taught": false,
        "pictured": false
       },
       {
-       "word": "fry",
-       "ipa": "/fɹˈaɪ/",
+       "word": "tap",
+       "ipa": "/tˈæp/",
        "taught": false,
        "pictured": false
       }
@@ -5369,27 +5341,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "free",
+     "word": "trick",
      "rule": "i3-l12-u3:r",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "three",
-       "ipa": "/θɹˈi/",
-       "taught": true,
+       "word": "trick",
+       "ipa": "/tɹˈɪk/",
+       "taught": false,
        "pictured": false
       },
       {
-       "word": "tree",
-       "ipa": "/tɹˈi/",
-       "taught": true,
+       "word": "tick",
+       "ipa": "/tˈɪk/",
+       "taught": false,
        "pictured": false
       },
       {
-       "word": "free",
-       "ipa": "/fɹˈi/",
+       "word": "brick",
+       "ipa": "/bɹˈɪk/",
        "taught": false,
        "pictured": false
       }
@@ -5397,15 +5369,15 @@
     },
     {
      "kind": "listen_pick",
-     "word": "greet",
+     "word": "great",
      "rule": "i3-l12-u3:r",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "greet",
-       "ipa": "/ɡɹˈit/",
+       "word": "gate",
+       "ipa": "/ɡˈeɪt/",
        "taught": false,
        "pictured": false
       },
@@ -5416,8 +5388,36 @@
        "pictured": false
       },
       {
-       "word": "green",
-       "ipa": "/ɡɹˈin/",
+       "word": "grade",
+       "ipa": "/ɡɹˈeɪd/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "break",
+     "rule": "i3-l12-u3:r",
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "bake",
+       "ipa": "/bˈeɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "break",
+       "ipa": "/bɹˈeɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "brave",
+       "ipa": "/bɹˈeɪv/",
        "taught": true,
        "pictured": false
       }
@@ -5431,83 +5431,27 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "scare",
+     "word": "spend",
      "rule": "i3-l12-u4:s",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "care",
-       "ipa": "/kˈɛɹ/",
+       "word": "send",
+       "ipa": "/sˈɛnd/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "square",
-       "ipa": "/skwˈɛɹ/",
+       "word": "spent",
+       "ipa": "/spˈɛnt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "scare",
-       "ipa": "/skˈɛɹ/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "scream",
-     "rule": "i3-l12-u4:s",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "cream",
-       "ipa": "/kɹˈim/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "stream",
-       "ipa": "/stɹˈim/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "scream",
-       "ipa": "/skɹˈim/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "spine",
-     "rule": "i3-l12-u4:s",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "spice",
-       "ipa": "/spˈaɪs/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "spin",
-       "ipa": "/spˈɪn/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "spine",
-       "ipa": "/spˈaɪn/",
+       "word": "spend",
+       "ipa": "/spˈɛnd/",
        "taught": false,
        "pictured": false
       }
@@ -5518,9 +5462,15 @@
      "word": "sport",
      "rule": "i3-l12-u4:s",
      "distractor_tier": 0,
-     "contrast": 2,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
+      {
+       "word": "sort",
+       "ipa": "/sˈɔɹt/",
+       "taught": false,
+       "pictured": false
+      },
       {
        "word": "sport",
        "ipa": "/spˈɔɹt/",
@@ -5532,12 +5482,6 @@
        "ipa": "/səpˈɔɹt/",
        "taught": false,
        "pictured": false
-      },
-      {
-       "word": "sort",
-       "ipa": "/sˈɔɹt/",
-       "taught": false,
-       "pictured": false
       }
      ]
     },
@@ -5546,8 +5490,8 @@
      "word": "skip",
      "rule": "i3-l12-u4:s",
      "distractor_tier": 0,
-     "contrast": 2,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
        "word": "skip",
@@ -5556,14 +5500,70 @@
        "pictured": false
       },
       {
-       "word": "slip",
-       "ipa": "/slˈɪp/",
+       "word": "sip",
+       "ipa": "/sˈɪp/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "sip",
-       "ipa": "/sˈɪp/",
+       "word": "slip",
+       "ipa": "/slˈɪp/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "smell",
+     "rule": "i3-l12-u4:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "smell",
+       "ipa": "/smˈɛl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sell",
+       "ipa": "/sˈɛl/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "small",
+       "ipa": "/smˈɔl/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "stick",
+     "rule": "i3-l12-u4:s",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "sick",
+       "ipa": "/sˈɪk/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "tick",
+       "ipa": "/tˈɪk/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "stick",
+       "ipa": "/stˈɪk/",
        "taught": false,
        "pictured": false
       }
@@ -5605,40 +5605,18 @@
     },
     {
      "kind": "listen_pick",
-     "word": "sound",
-     "rule": "i3-l12-u5:end",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "pound",
-       "ipa": "/pˈaʊnd/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "round",
-       "ipa": "/ɹˈaʊnd/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "sound",
-       "ipa": "/sˈaʊnd/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "plant",
      "rule": "i3-l12-u5:end",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
+      {
+       "word": "plant",
+       "ipa": "/plˈænt/",
+       "taught": false,
+       "pictured": false
+      },
       {
        "word": "plan",
        "ipa": "/plˈæn/",
@@ -5648,12 +5626,6 @@
       {
        "word": "planet",
        "ipa": "/plˈænət/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "plant",
-       "ipa": "/plˈænt/",
        "taught": false,
        "pictured": false
       }
@@ -5689,27 +5661,55 @@
     },
     {
      "kind": "listen_pick",
-     "word": "post",
+     "word": "feast",
      "rule": "i3-l12-u5:end",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "most",
-       "ipa": "/mˈoʊst/",
+       "word": "feet",
+       "ipa": "/fˈit/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "past",
-       "ipa": "/pˈæst/",
+       "word": "feast",
+       "ipa": "/fˈist/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "post",
-       "ipa": "/pˈoʊst/",
+       "word": "least",
+       "ipa": "/lˈist/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "went",
+     "rule": "i3-l12-u5:end",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "wet",
+       "ipa": "/wˈɛt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "tent",
+       "ipa": "/tˈɛnt/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "went",
+       "ipa": "/wˈɛnt/",
        "taught": false,
        "pictured": false
       }
@@ -5754,18 +5754,18 @@
      "word": "flow",
      "rule": "i3-l12-u2:any",
      "distractor_tier": 0,
-     "contrast": 2,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "follow",
-       "ipa": "/fˈɑloʊ/",
+       "word": "low",
+       "ipa": "/lˈoʊ/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "low",
-       "ipa": "/lˈoʊ/",
+       "word": "follow",
+       "ipa": "/fˈɑloʊ/",
        "taught": false,
        "pictured": false
       },
@@ -5779,55 +5779,55 @@
     },
     {
      "kind": "listen_pick",
-     "word": "true",
+     "word": "trap",
      "rule": "i3-l12-u3:any",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "tree",
-       "ipa": "/tɹˈi/",
+       "word": "trap",
+       "ipa": "/tɹˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "wrap",
+       "ipa": "/ɹˈæp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "track",
+       "ipa": "/tɹˈæk/",
        "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "true",
-       "ipa": "/tɹˈu/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "truth",
-       "ipa": "/tɹˈuθ/",
-       "taught": false,
        "pictured": false
       }
      ]
     },
     {
      "kind": "listen_pick",
-     "word": "spice",
+     "word": "spot",
      "rule": "i3-l12-u4:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "spine",
-       "ipa": "/spˈaɪn/",
+       "word": "pot",
+       "ipa": "/pˈɑt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "spice",
-       "ipa": "/spˈaɪs/",
+       "word": "spot",
+       "ipa": "/spˈɑt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "space",
-       "ipa": "/spˈeɪs/",
+       "word": "sport",
+       "ipa": "/spˈɔɹt/",
        "taught": false,
        "pictured": false
       }
@@ -5835,28 +5835,28 @@
     },
     {
      "kind": "listen_pick",
-     "word": "round",
+     "word": "went",
      "rule": "i3-l12-u5:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "pound",
-       "ipa": "/pˈaʊnd/",
+       "word": "went",
+       "ipa": "/wˈɛnt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "round",
-       "ipa": "/ɹˈaʊnd/",
-       "taught": false,
-       "pictured": false
+       "word": "wet",
+       "ipa": "/wˈɛt/",
+       "taught": true,
+       "pictured": true
       },
       {
-       "word": "sound",
-       "ipa": "/sˈaʊnd/",
-       "taught": false,
+       "word": "want",
+       "ipa": "/wˈɑnt/",
+       "taught": true,
        "pictured": false
       }
      ]
@@ -5927,21 +5927,21 @@
      "kind": "listen_pick",
      "word": "sale",
      "rule": "i3-l13-u1:a_e",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "say",
-       "ipa": "/sˈeɪ/",
-       "taught": false,
-       "pictured": false
+       "word": "sell",
+       "ipa": "/sˈɛl/",
+       "taught": true,
+       "pictured": true
       },
       {
-       "word": "safe",
-       "ipa": "/sˈeɪf/",
+       "word": "mail",
+       "ipa": "/mˈeɪl/",
        "taught": true,
-       "pictured": false
+       "pictured": true
       },
       {
        "word": "sale",
@@ -5953,27 +5953,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "wave",
+     "word": "chase",
      "rule": "i3-l13-u1:a_e",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "way",
-       "ipa": "/wˈeɪ/",
+       "word": "choice",
+       "ipa": "/tʃˈɔɪs/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "wave",
-       "ipa": "/wˈeɪv/",
-       "taught": false,
+       "word": "case",
+       "ipa": "/kˈeɪs/",
+       "taught": true,
        "pictured": false
       },
       {
-       "word": "cave",
-       "ipa": "/kˈeɪv/",
+       "word": "chase",
+       "ipa": "/tʃˈeɪs/",
        "taught": false,
        "pictured": false
       }
@@ -5981,28 +5981,28 @@
     },
     {
      "kind": "listen_pick",
-     "word": "plate",
+     "word": "shade",
      "rule": "i3-l13-u1:a_e",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "plate",
-       "ipa": "/plˈeɪt/",
+       "word": "shade",
+       "ipa": "/ʃˈeɪd/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "place",
-       "ipa": "/plˈeɪs/",
-       "taught": true,
+       "word": "should",
+       "ipa": "/ʃˈʊd/",
+       "taught": false,
        "pictured": false
       },
       {
-       "word": "late",
-       "ipa": "/lˈeɪt/",
-       "taught": true,
+       "word": "shake",
+       "ipa": "/ʃˈeɪk/",
+       "taught": false,
        "pictured": false
       }
      ]
@@ -6099,6 +6099,34 @@
     },
     {
      "kind": "listen_pick",
+     "word": "spine",
+     "rule": "i3-l13-u2:i_e",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "spin",
+       "ipa": "/spˈɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spine",
+       "ipa": "/spˈaɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "spice",
+       "ipa": "/spˈaɪs/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
      "word": "ripe",
      "rule": "i3-l13-u2:i_e",
      "distractor_tier": 0,
@@ -6112,43 +6140,15 @@
        "pictured": false
       },
       {
-       "word": "ripe",
-       "ipa": "/ɹˈaɪp/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "rice",
        "ipa": "/ɹˈaɪs/",
        "taught": true,
        "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "line",
-     "rule": "i3-l13-u2:i_e",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "line",
-       "ipa": "/lˈaɪn/",
-       "taught": false,
-       "pictured": false
       },
       {
-       "word": "lie",
-       "ipa": "/lˈaɪ/",
+       "word": "ripe",
+       "ipa": "/ɹˈaɪp/",
        "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "fine",
-       "ipa": "/fˈaɪn/",
-       "taught": true,
        "pictured": false
       }
      ]
@@ -6189,66 +6189,10 @@
     },
     {
      "kind": "listen_pick",
-     "word": "hole",
-     "rule": "i3-l13-u3:o_e",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "hole",
-       "ipa": "/hˈoʊl/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "hold",
-       "ipa": "/hˈoʊld/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "home",
-       "ipa": "/hˈoʊm/",
-       "taught": true,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "cone",
-     "rule": "i3-l13-u3:o_e",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "bone",
-       "ipa": "/bˈoʊn/",
-       "taught": true,
-       "pictured": true
-      },
-      {
-       "word": "phone",
-       "ipa": "/fˈoʊn/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "cone",
-       "ipa": "/kˈoʊn/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "broke",
      "rule": "i3-l13-u3:o_e",
      "distractor_tier": 1,
-     "contrast": 2,
+     "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
@@ -6258,16 +6202,72 @@
        "pictured": false
       },
       {
-       "word": "broke",
-       "ipa": "/bɹˈoʊk/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "brick",
        "ipa": "/bɹˈɪk/",
        "taught": false,
        "pictured": false
+      },
+      {
+       "word": "broke",
+       "ipa": "/bɹˈoʊk/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "hole",
+     "rule": "i3-l13-u3:o_e",
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "hall",
+       "ipa": "/hˈɔl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "bowl",
+       "ipa": "/bˈoʊl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "hole",
+       "ipa": "/hˈoʊl/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "cone",
+     "rule": "i3-l13-u3:o_e",
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "cone",
+       "ipa": "/kˈoʊn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "coin",
+       "ipa": "/kˈɔɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "coat",
+       "ipa": "/kˈoʊt/",
+       "taught": true,
+       "pictured": true
       }
      ]
     },
@@ -6276,7 +6276,7 @@
      "word": "spoke",
      "rule": "i3-l13-u3:o_e",
      "distractor_tier": 1,
-     "contrast": 2,
+     "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
@@ -6307,10 +6307,66 @@
    "items": [
     {
      "kind": "listen_pick",
+     "word": "rule",
+     "rule": "i3-l13-u4:u_e",
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "rule",
+       "ipa": "/ɹˈul/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "roll",
+       "ipa": "/ɹˈoʊl/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "cool",
+       "ipa": "/kˈul/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "tune",
+     "rule": "i3-l13-u4:u_e",
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "town",
+       "ipa": "/tˈaʊn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "tune",
+       "ipa": "/tˈun/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "moon",
+       "ipa": "/mˈun/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
      "word": "cute",
-     "rule": "i3-l13-u4:u_e:pin",
-     "distractor_tier": -1,
-     "contrast": -1,
+     "rule": "i3-l13-u4:u_e",
+     "distractor_tier": 1,
+     "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
@@ -6320,10 +6376,10 @@
        "pictured": true
       },
       {
-       "word": "kite",
-       "ipa": "/kˈaɪt/",
-       "taught": false,
-       "pictured": false
+       "word": "coat",
+       "ipa": "/kˈoʊt/",
+       "taught": true,
+       "pictured": true
       },
       {
        "word": "cute",
@@ -6336,17 +6392,11 @@
     {
      "kind": "listen_pick",
      "word": "huge",
-     "rule": "i3-l13-u4:u_e:pin",
-     "distractor_tier": -1,
-     "contrast": -1,
-     "focus_contrast": false,
+     "rule": "i3-l13-u4:u_e",
+     "distractor_tier": 2,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
-      {
-       "word": "huge",
-       "ipa": "/hjˈudʒ/",
-       "taught": false,
-       "pictured": false
-      },
       {
        "word": "hug",
        "ipa": "/hˈʌɡ/",
@@ -6354,64 +6404,14 @@
        "pictured": false
       },
       {
-       "word": "hide",
-       "ipa": "/hˈaɪd/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "rule",
-     "rule": "i3-l13-u4:u_e",
-     "distractor_tier": 1,
-     "contrast": 2,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "cool",
-       "ipa": "/kˈul/",
+       "word": "huge",
+       "ipa": "/hjˈudʒ/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "rule",
-       "ipa": "/ɹˈul/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "pool",
-       "ipa": "/pˈul/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "tune",
-     "rule": "i3-l13-u4:u_e",
-     "distractor_tier": 1,
-     "contrast": 2,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "moon",
-       "ipa": "/mˈun/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "town",
-       "ipa": "/tˈaʊn/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "tune",
-       "ipa": "/tˈun/",
+       "word": "cage",
+       "ipa": "/kˈeɪdʒ/",
        "taught": false,
        "pictured": false
       }
@@ -6453,28 +6453,28 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "shade",
+     "word": "plane",
      "rule": "i3-l13-u5:a_e",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "shake",
-       "ipa": "/ʃˈeɪk/",
+       "word": "plane",
+       "ipa": "/plˈeɪn/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "shape",
-       "ipa": "/ʃˈeɪp/",
-       "taught": false,
+       "word": "plan",
+       "ipa": "/plˈæn/",
+       "taught": true,
        "pictured": false
       },
       {
-       "word": "shade",
-       "ipa": "/ʃˈeɪd/",
-       "taught": false,
+       "word": "place",
+       "ipa": "/plˈeɪs/",
+       "taught": true,
        "pictured": false
       }
      ]
@@ -6540,7 +6540,7 @@
      "word": "rule",
      "rule": "i3-l13-u5:u_e",
      "distractor_tier": 1,
-     "contrast": 2,
+     "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
@@ -6550,14 +6550,14 @@
        "pictured": false
       },
       {
-       "word": "cool",
-       "ipa": "/kˈul/",
+       "word": "roll",
+       "ipa": "/ɹˈoʊl/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "roll",
-       "ipa": "/ɹˈoʊl/",
+       "word": "pool",
+       "ipa": "/pˈul/",
        "taught": false,
        "pictured": false
       }
@@ -6565,28 +6565,28 @@
     },
     {
      "kind": "listen_pick",
-     "word": "cave",
+     "word": "whale",
      "rule": "i3-l13-u5:a_e",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "cage",
-       "ipa": "/kˈeɪdʒ/",
+       "word": "wheel",
+       "ipa": "/wˈil/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "cave",
-       "ipa": "/kˈeɪv/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "cake",
-       "ipa": "/kˈeɪk/",
+       "word": "mail",
+       "ipa": "/mˈeɪl/",
        "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "whale",
+       "ipa": "/wˈeɪl/",
+       "taught": false,
        "pictured": false
       }
      ]
@@ -6599,27 +6599,27 @@
    "items": [
     {
      "kind": "listen_pick",
-     "word": "cage",
+     "word": "plane",
      "rule": "i3-l13-u1:any",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "cage",
-       "ipa": "/kˈeɪdʒ/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "cake",
-       "ipa": "/kˈeɪk/",
+       "word": "plan",
+       "ipa": "/plˈæn/",
        "taught": true,
        "pictured": false
       },
       {
-       "word": "came",
-       "ipa": "/kˈeɪm/",
+       "word": "plane",
+       "ipa": "/plˈeɪn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "plate",
+       "ipa": "/plˈeɪt/",
        "taught": false,
        "pictured": false
       }
@@ -6627,27 +6627,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "size",
+     "word": "spice",
      "rule": "i3-l13-u2:any",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "side",
-       "ipa": "/sˈaɪd/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "site",
-       "ipa": "/sˈaɪt/",
+       "word": "spice",
+       "ipa": "/spˈaɪs/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "size",
-       "ipa": "/sˈaɪz/",
+       "word": "space",
+       "ipa": "/spˈeɪs/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "spine",
+       "ipa": "/spˈaɪn/",
        "taught": false,
        "pictured": false
       }
@@ -6655,27 +6655,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "hole",
+     "word": "drove",
      "rule": "i3-l13-u3:any",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 2,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "hole",
-       "ipa": "/hˈoʊl/",
+       "word": "drive",
+       "ipa": "/dɹˈaɪv/",
+       "taught": true,
+       "pictured": false
+      },
+      {
+       "word": "drove",
+       "ipa": "/dɹˈoʊv/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "hold",
-       "ipa": "/hˈoʊld/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "hope",
-       "ipa": "/hˈoʊp/",
+       "word": "brave",
+       "ipa": "/bɹˈeɪv/",
        "taught": true,
        "pictured": false
       }
@@ -6686,12 +6686,12 @@
      "word": "rule",
      "rule": "i3-l13-u4:any",
      "distractor_tier": 1,
-     "contrast": 2,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "cool",
-       "ipa": "/kˈul/",
+       "word": "roll",
+       "ipa": "/ɹˈoʊl/",
        "taught": false,
        "pictured": false
       },
@@ -6857,28 +6857,28 @@
     },
     {
      "kind": "listen_pick",
-     "word": "may",
+     "word": "straight",
      "rule": "i3-l14-u1:ai",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "make",
-       "ipa": "/mˈeɪk/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "may",
-       "ipa": "/mˈeɪ/",
+       "word": "straight",
+       "ipa": "/stɹˈeɪt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "day",
-       "ipa": "/dˈeɪ/",
-       "taught": true,
+       "word": "street",
+       "ipa": "/stɹˈit/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "state",
+       "ipa": "/stˈeɪt/",
+       "taught": false,
        "pictured": false
       }
      ]
@@ -6892,9 +6892,9 @@
     {
      "kind": "listen_pick",
      "word": "mean",
-     "rule": "i3-l14-u2:ee",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -6920,9 +6920,9 @@
     {
      "kind": "listen_pick",
      "word": "seat",
-     "rule": "i3-l14-u2:ee",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -6948,9 +6948,9 @@
     {
      "kind": "listen_pick",
      "word": "heat",
-     "rule": "i3-l14-u2:ee",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -6976,9 +6976,9 @@
     {
      "kind": "listen_pick",
      "word": "seed",
-     "rule": "i3-l14-u2:ee",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7004,9 +7004,9 @@
     {
      "kind": "listen_pick",
      "word": "leap",
-     "rule": "i3-l14-u2:ee",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7038,9 +7038,9 @@
     {
      "kind": "listen_pick",
      "word": "over",
-     "rule": "i3-l14-u3:oa",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7066,9 +7066,9 @@
     {
      "kind": "listen_pick",
      "word": "float",
-     "rule": "i3-l14-u3:oa",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7094,9 +7094,9 @@
     {
      "kind": "listen_pick",
      "word": "fold",
-     "rule": "i3-l14-u3:oa",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7122,9 +7122,9 @@
     {
      "kind": "listen_pick",
      "word": "goat",
-     "rule": "i3-l14-u3:oa",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7150,9 +7150,9 @@
     {
      "kind": "listen_pick",
      "word": "groan",
-     "rule": "i3-l14-u3:oa",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7184,9 +7184,9 @@
     {
      "kind": "listen_pick",
      "word": "suit",
-     "rule": "i3-l14-u4:oo",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7212,9 +7212,9 @@
     {
      "kind": "listen_pick",
      "word": "mood",
-     "rule": "i3-l14-u4:oo",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7240,9 +7240,9 @@
     {
      "kind": "listen_pick",
      "word": "too",
-     "rule": "i3-l14-u4:oo",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7268,10 +7268,10 @@
     {
      "kind": "listen_pick",
      "word": "chew",
-     "rule": "i3-l14-u4:oo",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "chew",
@@ -7296,9 +7296,9 @@
     {
      "kind": "listen_pick",
      "word": "soon",
-     "rule": "i3-l14-u4:oo",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7330,9 +7330,9 @@
     {
      "kind": "listen_pick",
      "word": "pound",
-     "rule": "i3-l14-u5:ou",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7358,9 +7358,9 @@
     {
      "kind": "listen_pick",
      "word": "now",
-     "rule": "i3-l14-u5:ou",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7386,9 +7386,9 @@
     {
      "kind": "listen_pick",
      "word": "shout",
-     "rule": "i3-l14-u5:ou",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7414,9 +7414,9 @@
     {
      "kind": "listen_pick",
      "word": "out",
-     "rule": "i3-l14-u5:ou",
-     "distractor_tier": 1,
-     "contrast": 2,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7442,9 +7442,9 @@
     {
      "kind": "listen_pick",
      "word": "how",
-     "rule": "i3-l14-u5:ou",
-     "distractor_tier": 1,
-     "contrast": 2,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7503,27 +7503,27 @@
     },
     {
      "kind": "listen_pick",
-     "word": "cheek",
+     "word": "greet",
      "rule": "i3-l14-u2:any",
      "distractor_tier": 0,
      "contrast": 3,
      "focus_contrast": true,
      "options": [
       {
-       "word": "cheek",
-       "ipa": "/tʃˈik/",
+       "word": "great",
+       "ipa": "/ɡɹˈeɪt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "check",
-       "ipa": "/tʃˈɛk/",
+       "word": "green",
+       "ipa": "/ɡɹˈin/",
        "taught": true,
        "pictured": false
       },
       {
-       "word": "seek",
-       "ipa": "/sˈik/",
+       "word": "greet",
+       "ipa": "/ɡɹˈit/",
        "taught": false,
        "pictured": false
       }
@@ -7559,29 +7559,29 @@
     },
     {
      "kind": "listen_pick",
-     "word": "pool",
+     "word": "mood",
      "rule": "i3-l14-u4:any",
      "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "cool",
-       "ipa": "/kˈul/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "poor",
-       "ipa": "/pˈuɹ/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "pool",
-       "ipa": "/pˈul/",
+       "word": "mood",
+       "ipa": "/mˈud/",
        "taught": false,
        "pictured": false
+      },
+      {
+       "word": "mad",
+       "ipa": "/mˈæd/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "food",
+       "ipa": "/fˈud/",
+       "taught": true,
+       "pictured": true
       }
      ]
     },
@@ -7649,34 +7649,6 @@
     },
     {
      "kind": "listen_pick",
-     "word": "art",
-     "rule": "i3-l15-u1:ar",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
-     "options": [
-      {
-       "word": "art",
-       "ipa": "/ˈɑɹt/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "arm",
-       "ipa": "/ˈɑɹm/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "heart",
-       "ipa": "/hˈɑɹt/",
-       "taught": true,
-       "pictured": true
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
      "word": "march",
      "rule": "i3-l15-u1:ar",
      "distractor_tier": 0,
@@ -7724,8 +7696,8 @@
        "pictured": false
       },
       {
-       "word": "car",
-       "ipa": "/kˈɑɹ/",
+       "word": "far",
+       "ipa": "/fˈɑɹ/",
        "taught": true,
        "pictured": false
       }
@@ -7733,29 +7705,57 @@
     },
     {
      "kind": "listen_pick",
-     "word": "mark",
+     "word": "art",
      "rule": "i3-l15-u1:ar",
-     "distractor_tier": 0,
-     "contrast": 1,
-     "focus_contrast": false,
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
      "options": [
       {
-       "word": "dark",
-       "ipa": "/dˈɑɹk/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "mark",
-       "ipa": "/mˈɑɹk/",
+       "word": "art",
+       "ipa": "/ˈɑɹt/",
        "taught": false,
        "pictured": false
       },
       {
-       "word": "park",
-       "ipa": "/pˈɑɹk/",
+       "word": "eat",
+       "ipa": "/ˈit/",
        "taught": true,
-       "pictured": true
+       "pictured": false
+      },
+      {
+       "word": "out",
+       "ipa": "/ˈaʊt/",
+       "taught": false,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "sharp",
+     "rule": "i3-l15-u1:ar",
+     "distractor_tier": 1,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "shape",
+       "ipa": "/ʃˈeɪp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "sharp",
+       "ipa": "/ʃˈɑɹp/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "shop",
+       "ipa": "/ʃˈɑp/",
+       "taught": true,
+       "pictured": false
       }
      ]
     }
@@ -7802,8 +7802,8 @@
      "focus_contrast": true,
      "options": [
       {
-       "word": "burn",
-       "ipa": "/bˈɝn/",
+       "word": "bun",
+       "ipa": "/bˈʌn/",
        "taught": false,
        "pictured": false
       },
@@ -7814,36 +7814,8 @@
        "pictured": false
       },
       {
-       "word": "bun",
-       "ipa": "/bˈʌn/",
-       "taught": false,
-       "pictured": false
-      }
-     ]
-    },
-    {
-     "kind": "listen_pick",
-     "word": "warn",
-     "rule": "i3-l15-u2:or",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
-     "options": [
-      {
-       "word": "win",
-       "ipa": "/wˈɪn/",
-       "taught": true,
-       "pictured": true
-      },
-      {
-       "word": "warm",
-       "ipa": "/wˈɔɹm/",
-       "taught": true,
-       "pictured": false
-      },
-      {
-       "word": "warn",
-       "ipa": "/wˈɔɹn/",
+       "word": "burn",
+       "ipa": "/bˈɝn/",
        "taught": false,
        "pictured": false
       }
@@ -7858,6 +7830,12 @@
      "focus_contrast": true,
      "options": [
       {
+       "word": "corn",
+       "ipa": "/kˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
        "word": "coin",
        "ipa": "/kˈɔɪn/",
        "taught": false,
@@ -7866,12 +7844,6 @@
       {
        "word": "can",
        "ipa": "/kˈæn/",
-       "taught": false,
-       "pictured": false
-      },
-      {
-       "word": "corn",
-       "ipa": "/kˈɔɹn/",
        "taught": false,
        "pictured": false
       }
@@ -7886,20 +7858,48 @@
      "focus_contrast": true,
      "options": [
       {
-       "word": "horn",
-       "ipa": "/hˈɔɹn/",
-       "taught": false,
-       "pictured": false
-      },
-      {
        "word": "hen",
        "ipa": "/hˈɛn/",
        "taught": false,
        "pictured": false
       },
       {
+       "word": "horn",
+       "ipa": "/hˈɔɹn/",
+       "taught": false,
+       "pictured": false
+      },
+      {
        "word": "horse",
        "ipa": "/hˈɔɹs/",
+       "taught": true,
+       "pictured": false
+      }
+     ]
+    },
+    {
+     "kind": "listen_pick",
+     "word": "snore",
+     "rule": "i3-l15-u2:or",
+     "distractor_tier": 0,
+     "contrast": 3,
+     "focus_contrast": true,
+     "options": [
+      {
+       "word": "snore",
+       "ipa": "/snˈɔɹ/",
+       "taught": false,
+       "pictured": false
+      },
+      {
+       "word": "snow",
+       "ipa": "/snˈoʊ/",
+       "taught": true,
+       "pictured": true
+      },
+      {
+       "word": "score",
+       "ipa": "/skˈɔɹ/",
        "taught": true,
        "pictured": false
       }
@@ -7914,10 +7914,10 @@
     {
      "kind": "listen_pick",
      "word": "later",
-     "rule": "i3-l15-u3:er",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "late",
@@ -7942,9 +7942,9 @@
     {
      "kind": "listen_pick",
      "word": "burn",
-     "rule": "i3-l15-u3:er",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7970,9 +7970,9 @@
     {
      "kind": "listen_pick",
      "word": "hurt",
-     "rule": "i3-l15-u3:er",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -7998,10 +7998,10 @@
     {
      "kind": "listen_pick",
      "word": "stir",
-     "rule": "i3-l15-u3:er",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "star",
@@ -8026,10 +8026,10 @@
     {
      "kind": "listen_pick",
      "word": "fur",
-     "rule": "i3-l15-u3:er",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "far",
@@ -8060,9 +8060,9 @@
     {
      "kind": "listen_pick",
      "word": "saw",
-     "rule": "i3-l15-u4:oi",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8088,9 +8088,9 @@
     {
      "kind": "listen_pick",
      "word": "law",
-     "rule": "i3-l15-u4:oi",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8116,9 +8116,9 @@
     {
      "kind": "listen_pick",
      "word": "noise",
-     "rule": "i3-l15-u4:oi",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8144,9 +8144,9 @@
     {
      "kind": "listen_pick",
      "word": "hall",
-     "rule": "i3-l15-u4:oi",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8172,9 +8172,9 @@
     {
      "kind": "listen_pick",
      "word": "coin",
-     "rule": "i3-l15-u4:oi",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8206,10 +8206,10 @@
     {
      "kind": "listen_pick",
      "word": "worry",
-     "rule": "i3-l15-u5:y",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "word",
@@ -8234,10 +8234,10 @@
     {
      "kind": "listen_pick",
      "word": "funny",
-     "rule": "i3-l15-u5:y",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "funny",
@@ -8262,10 +8262,10 @@
     {
      "kind": "listen_pick",
      "word": "belly",
-     "rule": "i3-l15-u5:y",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "belly",
@@ -8290,10 +8290,10 @@
     {
      "kind": "listen_pick",
      "word": "shiny",
-     "rule": "i3-l15-u5:y",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "shiny",
@@ -8318,10 +8318,10 @@
     {
      "kind": "listen_pick",
      "word": "furry",
-     "rule": "i3-l15-u5:y",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "fur",
@@ -8352,9 +8352,9 @@
     {
      "kind": "listen_pick",
      "word": "march",
-     "rule": "i3-l15-u1:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8380,9 +8380,9 @@
     {
      "kind": "listen_pick",
      "word": "bored",
-     "rule": "i3-l15-u2:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8408,10 +8408,10 @@
     {
      "kind": "listen_pick",
      "word": "owner",
-     "rule": "i3-l15-u3:any",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "own",
@@ -8436,9 +8436,9 @@
     {
      "kind": "listen_pick",
      "word": "boil",
-     "rule": "i3-l15-u4:any",
-     "distractor_tier": 0,
-     "contrast": 3,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
      "focus_contrast": true,
      "options": [
       {
@@ -8464,10 +8464,10 @@
     {
      "kind": "listen_pick",
      "word": "sunny",
-     "rule": "i3-l15-u5:any",
-     "distractor_tier": 0,
-     "contrast": 3,
-     "focus_contrast": true,
+     "rule": "frozen-r2",
+     "distractor_tier": -1,
+     "contrast": -1,
+     "focus_contrast": false,
      "options": [
       {
        "word": "sun",

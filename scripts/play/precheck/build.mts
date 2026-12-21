@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const { CURRICULUM_UNITS } = await import('../../../apps/web/src/lib/play-content/curriculum-plan')
-const { precheckSlots, fitsUnitRule, phonemes, soundTokens, differsInFocus } = await import('../../../apps/web/src/lib/play-factory/precheck/rules')
+const { precheckSlots, fitsUnitRule, phonemes, soundTokens, focusContrast, PRECHECK_EXCLUDED } = await import('../../../apps/web/src/lib/play-factory/precheck/rules')
 const { checkUnitPrecheck, PRECHECK_SCHEMA } = await import('../../../apps/web/src/lib/play-factory/unit-precheck')
 type UnitPrecheckBundle = import('../../../apps/web/src/lib/play-factory/unit-precheck').UnitPrecheckBundle
 type PrecheckItem = import('../../../apps/web/src/lib/play-factory/unit-precheck').PrecheckItem
@@ -25,6 +25,8 @@ const ROOT = join(HERE, '..', '..', '..')
 const OUT = join(ROOT, 'apps/web/src/lib/play-factory/precheck/island23-precheck.json')
 const REPORT = join(HERE, 'island23-precheck.report.json')
 const CLIPS = join(HERE, 'word-clips-needed-20261221.json')
+/** revision 2 에서 두 AI 가 모두 승인한 유닛 — 문항을 바이트 그대로 옮긴다(2026-12-21 2차 지시 C4). */
+const FROZEN = join(HERE, 'island23-precheck.r2-dev.json')
 const LETTER_BUNDLE = join(ROOT, 'scripts/kids/letter-island/letter-island-release.bundle.json')
 const VOICE = join(ROOT, 'apps/web/src/lib/play-content/voice-g1.json')
 // .env.local 은 메인 작업 공간에만 있다(작업 트리엔 없을 수 있음).
@@ -67,7 +69,7 @@ const release = get<{ channel: string; bundle_id: string; bundle_revision: strin
 /* ── 아이용 낱말 풀 ─────────────────────────────────────────────────────── */
 /** 이름·감탄사·약어·영국식 철자·아이에게 맞지 않는 말·소리가 둘인 낱말(heteronym)·불규칙 사이트 워드.
  * 2026-12-21 두 AI 검수 반영: yes(감탄사·눈으로 아는 말) mate(아이 말 아님) include·confuse·refuse(학습어) robe(드묾) fool(욕) drawer. */
-const EXCLUDE = new Set(`aha hmm huh hey yeah okay bye mrs sec app email data boo moo wow bop thud mamma momma mama papa mum mummy cosy grey manly lowly
+const EXCLUDE = new Set(`zero you aha hmm huh hey yeah okay bye mrs sec app email data boo moo wow bop thud mamma momma mama papa mum mummy cosy grey manly lowly
 fat hate bully dumb sir tells comes liked times terms used user women taken given known doing going goes being
 was were said does done gone come some one two once would could been any many are have give live lose move love other only
 read lead tear wind bow row close use wound sow dove bass
@@ -152,11 +154,11 @@ type Cand = { word: string; at: number; score: number }
 /** tier 0 = 철자 한 글자(묶음)·소리 하나 차이. tier 1 = 물러섬: 철자는 묻지 않고 소리 하나 차이(you/zoo/two). tier 2 = 같은 글자 수에 소리 둘까지(yummy/tummy/funny). tier 3 = 마지막: 같은 첫 글자 · 글자 수 ±1 · 소리 셋까지. 1~3 은 듣고 고르기에서만.
  * 마법의 e 짝(cut/cute)은 소리 거리와 상관없이 늘 받는다. */
 const distCache = new Map<string, Cand[]>()
-function distractors(target: string, fit: (w: string, i: string) => boolean, focus: readonly string[], allowed: (w: string) => boolean, tier = 0, contrast = 0, fitKey = ''): Cand[] {
-  const key = `${target}|${tier}|${contrast}|${fitKey}`
+function distractors(unitId: string, target: string, fit: (w: string, i: string) => boolean, allowed: (w: string) => boolean, tier = 0, contrast = 0, fitKey = ''): Cand[] {
+  const key = `${unitId}|${target}|${tier}|${contrast}|${fitKey}`
   const hit = distCache.get(key)
   if (hit) return hit.filter(c => allowed(c.word))
-  const all = distractorsAll(target, fit, tier, contrast, focus)
+  const all = distractorsAll(unitId, target, fit, tier, contrast)
   distCache.set(key, all)
   return all.filter(c => allowed(c.word))
 }
@@ -167,7 +169,9 @@ function szOnly(a: string, b: string): boolean {
   const diff = x.map((p, i) => [p, y[i]]).filter(([p, q]) => p !== q)
   return diff.length === 1 && ['s', 'z'].includes(diff[0][0]) && ['s', 'z'].includes(diff[0][1])
 }
-function distractorsAll(target: string, fit: (w: string, i: string) => boolean, tier: number, contrast: number, focus: readonly string[]): Cand[] {
+function distractorsAll(unitId: string, target: string, fit: (w: string, i: string) => boolean, tier: number, contrast: number): Cand[] {
+  // 마법의 e 짝은 섬 2(plan/plane)와 마법의 e 레벨(13)에서만 — 다른 섬 3 유닛에서는 굴절·파생 꼴(breath/breathe)이다
+  const magicOk = unitId.startsWith('i2-') || unitId.startsWith('i3-l13-')
   const allowed = (_: string) => true
   const t = pool.get(target)!
   const out: Cand[] = []
@@ -177,11 +181,12 @@ function distractorsAll(target: string, fit: (w: string, i: string) => boolean, 
     const dist = soundDistance(e.ipa, t.ipa)
     if (at === null || e.word === target || norm(e.ipa) === norm(t.ipa)) continue
     const magicE = e.word + 'e' === target || target + 'e' === e.word // 마법의 e 대비(cut/cute · hop/hope)
+    if (magicE && !magicOk) continue
     if (!magicE && (tier < 2 ? dist !== 1 : tier === 2 ? (dist > 2 || e.word.length !== target.length) : (dist > 3 || Math.abs(e.word.length - target.length) > 1 || e.word[0] !== target[0]))) continue
     if (szOnly(t.ipa, e.ipa)) continue // race/raise — 끝소리 s·z 울림만 다른 짝은 한국 아이가 귀로 가르기 어렵다
     const fits = fit(e.word, e.ipa)
     if (contrast === 2 && fits) continue
-    if (contrast === 3 && !(differsInFocus(t.ipa, e.ipa, focus) && dist === 1)) continue
+    if (contrast === 3 && !(focusContrast(unitId, target, t.ipa, e.ipa, e.word) && (dist === 1 || magicE))) continue
     let score = 0
     if (!fits) score += 3
     if (magicE) score += 3 // 규칙 밖 보기 — 규칙 소리를 가려 들어야 고를 수 있다
@@ -204,23 +209,34 @@ function pickTwo(target: string, cands: Cand[], contrast = 0): [string, string] 
 
 /**
  * 손으로 정한 문항(자동 고르기가 약한 자리). 앞 자리부터 차례로 쓰고, 같은 검사(규칙·풀·가르침·소리 다름)를 그대로 받는다.
- * i3-l13-u4: 아이용 풀에 u_e 새 낱말이 넷뿐 — 마법의 e 짝(cut/cute · hug/huge)과 다른 마법의 e(kite·hide)로 대비.
+ * (revision 3 에서 비움 — 예전 i3-l13-u4 고정 문항은 판정 기준 5 를 자동 고르기로 채운다.)
  */
 const PINS: Record<string, { word: string; two: [string, string] }[]> = {
-  'i3-l13-u4': [{ word: 'cute', two: ['cut', 'kite'] }, { word: 'huge', two: ['hug', 'hide'] }],
+}
+
+/** 그림으로 가르기 어려운 낱말(추상어) — read_pick 보기에서 뺀다(fun). */
+const ABSTRACT = new Set(['fun'])
+/** 정답 낱말 추가 조건 — s 이어 소리 유닛은 sk·sm·sn·sp·st·sw 두 자음만(sc 철자·scr/str 세 자음 제외), or 유닛은 w 뒤 ar/or(warn·word) 철자 제외. */
+const targetOk = (rule: string, w: string) => {
+  const name = rule.split(':')[1]
+  if (name === 's' && rule.startsWith('i3-')) return /^s[kmnptw][aeiouy]/.test(w)
+  if (name === 'or') return !/w[ao]r/.test(w)
+  return true
 }
 
 /* ── 유닛별 다섯 문항 ───────────────────────────────────────────────────── */
 /** 들머리 확인을 두지 않는 유닛 — 글자 이름·대소문자 유닛은 첫소리 듣고 고르기로 재지 못한다(사용자 결정 거리, 2026-12-21 두 AI 검수). */
-const EXCLUDED: Record<string, string> = {
-  'i2-l09-u4': 'letter-name units — precheck not applicable',
-  'i2-l09-u5': 'letter-name units — precheck not applicable',
-}
+const EXCLUDED = PRECHECK_EXCLUDED
 const units = CURRICULUM_UNITS.filter(u => (u.island === 2 || u.island === 3) && !EXCLUDED[u.id])
+const frozen = JSON.parse(readFileSync(FROZEN, 'utf8')) as { dev_unit_ids: string[]; units: { unit_id: string; items: PrecheckItem[] }[] }
+const frozenOf = new Map(frozen.units.map(u => [u.unit_id, u]))
+if (frozen.dev_unit_ids.some(id => !frozenOf.has(id))) throw new Error('frozen snapshot misses a dev unit')
 const usedTargets = new Set<string>()
 /** 다른 유닛과 정답·보기 셋이 똑같은 문항은 다시 내지 않는다(앞 답을 기억으로 고르지 않게). */
 const usedOptionSets = new Set<string>()
 const optionKey = (word: string, two: readonly string[]) => [word, ...[...two].sort()].join('|')
+// 굳힌 유닛의 정답·보기 셋은 다른 유닛이 다시 쓰지 않게 먼저 넣는다
+for (const u of frozen.units) for (const it of u.items) { usedTargets.add(it.word); usedOptionSets.add(optionKey(it.word, it.options.filter(o => o !== it.word))) }
 type ReportItem = { kind: string; word: string; rule: string; distractor_tier: number; contrast: number; focus_contrast: boolean; options: { word: string; ipa: string; taught: boolean; pictured: boolean }[] }
 const report: { unit_id: string; focus: string; items: ReportItem[] }[] = []
 const built: { unit_id: string; items: PrecheckItem[] }[] = []
@@ -228,13 +244,21 @@ const built: { unit_id: string; items: PrecheckItem[] }[] = []
 const answerSlot = (unitId: string, n: number, word: string) => (createHash('sha256').update(`${unitId}|${n}|${word}`).digest()[0] % 3) as 0 | 1 | 2
 
 // (보기 겹침 허용, 철자 물러섬 tier, 대비 contrast: 3 = 보기 하나가 초점 소리에서만 다름 · 2 = 보기 둘 다 규칙 밖 · 1 = 하나 이상 · 0 = 묻지 않음)
-const LADDER = [[false, 0, 3], [true, 0, 3], [false, 0, 2], [true, 0, 2], [false, 0, 1], [true, 0, 1], [true, 1, 2], [true, 1, 1], [true, 2, 1], [true, 2, 0], [true, 3, 1], [true, 3, 0]] as const
+const LADDER = [[false, 0, 3], [true, 0, 3], [false, 0, 2], [true, 0, 2], [false, 0, 1], [true, 0, 1], [true, 1, 3], [true, 1, 2], [true, 1, 1], [true, 2, 3], [true, 2, 1], [true, 2, 0], [true, 3, 3], [true, 3, 1], [true, 3, 0]] as const
 // 철자 한 글자 차이(tier 0) 안에서 먼저 다른 유닛 정답을 다시 쓰지 않고, 그다음 다시 쓰기 허용 — 물러선 tier 도 같은 순서
 const T0 = LADDER.filter(l => l[1] === 0), TN = LADDER.filter(l => l[1] > 0)
 const STEPS = [...T0.map(l => [...l, true] as const), ...T0.map(l => [...l, false] as const), ...TN.map(l => [...l, true] as const), ...TN.map(l => [...l, false] as const)]
 
+/** 판정 기준 5 를 못 채운 문항(사다리 전체에서 초점 대비 보기를 못 찾음). */
+const weak: string[] = []
 for (const unit of units) {
   const taught = taughtThrough.get(unit.id)!
+  const fz = frozenOf.get(unit.id)
+  if (fz) {
+    built.push(fz)
+    report.push({ unit_id: unit.id, focus: unit.focus, items: fz.items.map(it => ({ kind: it.kind, word: it.word, rule: 'frozen-r2', distractor_tier: -1, contrast: -1, focus_contrast: it.options.some(o => o !== it.word && focusContrast(unit.id, it.word, pool.get(it.word)!.ipa, pool.get(o)!.ipa, o)), options: it.options.map(o => ({ word: o, ipa: pool.get(o)!.ipa, taught: taught.has(o), pictured: PICTURED.has(o) })) })) })
+    continue
+  }
   const slots = precheckSlots(unit.id)
   const inUnit = new Set<string>()
   const items: PrecheckItem[] = []
@@ -254,15 +278,15 @@ for (const unit of units) {
   const pair = (word: string, slot: SlotT, allowed: (w: string) => boolean, tier: number, contrast: number): [string, string] | null => {
     const ok = (two: [string, string] | null) => (two && !usedOptionSets.has(optionKey(word, two)) ? two : null)
     if (contrast !== 3) {
-      const cands = distractors(word, slot.fit, slot.focus, allowed, tier, contrast, slot.rule)
+      const cands = distractors(unit.id, word, slot.fit, allowed, tier, contrast, slot.rule)
       for (let i = 0; i < cands.length; i++) for (let j = i + 1; j < cands.length; j++) {
         const two = ok(pickTwo(word, [cands[i], cands[j]], contrast))
         if (two) return two
       }
       return null
     }
-    const focusC = distractors(word, slot.fit, slot.focus, allowed, tier, 3, slot.rule)
-    const anyC = distractors(word, slot.fit, slot.focus, allowed, tier, 1, slot.rule)
+    const focusC = distractors(unit.id, word, slot.fit, allowed, tier, 3, slot.rule)
+    const anyC = distractors(unit.id, word, slot.fit, allowed, tier, 1, slot.rule)
     for (const a of focusC) for (const b of anyC) {
       if (a.word === b.word) continue
       const two = ok(pickTwo(word, [a, b], 0))
@@ -272,14 +296,14 @@ for (const unit of units) {
   }
   /** 한 자리 고르기. relaxed = 보기는 앞 문항의 (정답 아닌) 보기와 겹쳐도 된다. */
   const choose = (slot: SlotT, relaxed: boolean, tier: number, contrast: number, noReuse: boolean): Chosen | null => {
-    const fitting = [...pool.values()].filter(e => fresh(e.word) && !(noReuse && usedTargets.has(e.word)) && slot.fit(e.word, e.ipa) && fitsUnitRule(unit.id, e.word, e.ipa)).sort(rankTarget(slot.rule))
+    const fitting = [...pool.values()].filter(e => fresh(e.word) && !(noReuse && usedTargets.has(e.word)) && slot.fit(e.word, e.ipa) && fitsUnitRule(unit.id, e.word, e.ipa) && targetOk(slot.rule, e.word)).sort(rankTarget(slot.rule))
     // 짧은 낱말 먼저(섬 2 3~6 · 섬 3 3~7), 모자라면 길이 제한 없이
     const short = fitting.filter(e => e.word.length >= 3 && e.word.length <= (unit.island === 2 ? 6 : 7))
     const targets = [...short, ...fitting.filter(e => !short.includes(e))]
     const free = (w: string) => (relaxed ? !unitTargets.has(w) : !inUnit.has(w))
     // read_pick: 보기 셋 모두 글자 섬 그림이 있는 이름씨(그림으로 가를 수 있는 낱말)일 때만(유닛당 최대 2)
     if (unit.island === 2 && reads < 2 && !tier) {
-      const picturable = (w: string) => PICTURED.has(w) && pool.get(w)!.noun
+      const picturable = (w: string) => PICTURED.has(w) && pool.get(w)!.noun && !ABSTRACT.has(w)
       for (const t of targets.filter(e => picturable(e.word) && !usedTargets.has(e.word))) {
         const two = pair(t.word, slot, w => picturable(w) && free(w), 0, contrast)
         if (two) { reads++; return { kind: 'read_pick', word: t.word, two, rule: slot.rule, tier, contrast } }
@@ -292,7 +316,6 @@ for (const unit of units) {
     return null
   }
   const pins = [...(PINS[unit.id] ?? [])]
-  let focusCount = 0
   for (const [k, slot] of slots.entries()) {
     const pin = pins.shift()
     if (pin) {
@@ -305,11 +328,13 @@ for (const unit of units) {
     // 그 자리 규칙으로 사다리 전체를 먼저(복습·섞어 읽기 유닛이 규칙마다 하나씩 되게), 모자라면 같은 유닛의 다른 규칙 자리
     const order = [slot, ...slots.filter(x => x.rule !== slot.rule)]
     // 유닛마다 다섯 가운데 둘 이상은 보기 하나가 초점 소리에서만 달라야 한다 — 남은 자리로 못 채우게 되면 그 자리는 초점 대비부터
-    const needFocus = focusCount + (slots.length - k) <= 2
-    const steps = needFocus ? [...STEPS.filter(st => st[2] === 3), ...STEPS] : STEPS
-    for (const sl of order) {
-      if (chosen) break
-      for (const [relaxed, tier, contrast, noReuse] of steps) { chosen = choose(sl, relaxed, tier, contrast, noReuse); if (chosen) break }
+    // revision 3: 모든 문항이 판정 기준 5 — 초점 대비 보기 하나 이상(사다리 전체·같은 유닛 다른 규칙 자리까지), 끝내 없으면 예전 사다리로 채우고 weak 로 알린다
+    const strict = STEPS.filter(st => st[2] === 3)
+    for (const steps of [strict, STEPS]) {
+      for (const sl of order) {
+        if (chosen) break
+        for (const [relaxed, tier, contrast, noReuse] of steps) { chosen = choose(sl, relaxed, tier, contrast, noReuse); if (chosen) break }
+      }
     }
     if (!chosen) throw new Error(`${unit.id} slot ${k + 1} (${slot.rule}): no word with two confusable options`)
     const n = k + 1, at = answerSlot(unit.id, n, chosen.word)
@@ -321,9 +346,9 @@ for (const unit of units) {
     unitTargets.add(chosen.word)
     usedTargets.add(chosen.word)
     usedOptionSets.add(optionKey(chosen.word, chosen.two))
-    const focusContrast = chosen.two.some(o => differsInFocus(ipa, pool.get(o)!.ipa, slot.focus))
-    if (focusContrast) focusCount++
-    rep.push({ kind: chosen.kind, word: chosen.word, rule: chosen.rule, distractor_tier: chosen.tier, contrast: chosen.contrast, focus_contrast: focusContrast, options: opts.map(o => ({ word: o, ipa: pool.get(o)!.ipa, taught: taught.has(o), pictured: PICTURED.has(o) })) })
+    const fc = chosen.two.some(o => focusContrast(unit.id, chosen!.word, ipa, pool.get(o)!.ipa, o))
+    if (!fc) weak.push(`${unit.id}#${n}:${chosen.word}`)
+    rep.push({ kind: chosen.kind, word: chosen.word, rule: chosen.rule, distractor_tier: chosen.tier, contrast: chosen.contrast, focus_contrast: fc, options: opts.map(o => ({ word: o, ipa: pool.get(o)!.ipa, taught: taught.has(o), pictured: PICTURED.has(o) })) })
   }
   const problems = checkUnitPrecheck({ unit_id: unit.id, items }, taught)
   if (problems.length) throw new Error(`${unit.id}: ${problems.join(', ')}`)
@@ -344,13 +369,14 @@ const clips = [...needed.entries()].sort(([a], [b]) => a.localeCompare(b)).map((
 
 /* ── 쓰기 ──────────────────────────────────────────────────────────────── */
 const prev = existsSync(OUT) ? (JSON.parse(readFileSync(OUT, 'utf8')) as UnitPrecheckBundle) : null
-const bundle: UnitPrecheckBundle = {
+const bundle: UnitPrecheckBundle & { dev_unit_ids: string[] } = {
   schema: PRECHECK_SCHEMA,
-  revision: 2,
+  revision: 3,
   release: 'dev',
   ...(release ? { course_bundle: { id: release.bundle_id, revision: String(release.bundle_revision) } } : {}),
   units: built,
-  reviews: prev?.reviews ?? [],
+  reviews: [],
+  dev_unit_ids: frozen.dev_unit_ids,
 }
 const text = JSON.stringify(bundle, null, 1) + '\n'
 const counts = { units: built.length, items: built.reduce((s, u) => s + u.items.length, 0), listen_pick: built.flatMap(u => u.items).filter(i => i.kind === 'listen_pick').length, read_pick: built.flatMap(u => u.items).filter(i => i.kind === 'read_pick').length, clips_needed: clips.length, pool: pool.size }
@@ -363,3 +389,4 @@ writeFileSync(OUT, text)
 writeFileSync(REPORT, JSON.stringify({ generated_by: 'scripts/play/precheck/build.mts', course_bundle: bundle.course_bundle ?? null, counts, excluded: Object.entries(EXCLUDED).map(([unit_id, reason]) => ({ unit_id, reason })), units: report }, null, 1) + '\n')
 writeFileSync(CLIPS, JSON.stringify(clips, null, 1) + '\n')
 console.log(JSON.stringify(counts))
+console.log(JSON.stringify({ weak }))
