@@ -80,3 +80,12 @@ export function evalOpenBook(elements: Record<string, unknown>, book: OpenBookRo
     }),
   }
 }
+
+/**
+ * 쓰임 판정(play_usage)을 읽을 메타 — 카탈로그 행(library_seed_catalog.curation_meta)이 정본.
+ * 카탈로그가 받지 않는 자체 이야기(source manual — 카탈로그 source 검사 제약 밖)만 책 행 curation_metadata 에서 읽는다.
+ */
+export function usageMetaOf(catalogMeta: unknown, book: { source?: string | null; curation_metadata?: unknown }): unknown {
+  if (catalogMeta != null) return catalogMeta
+  return book.source === 'manual' ? book.curation_metadata ?? null : null
+}

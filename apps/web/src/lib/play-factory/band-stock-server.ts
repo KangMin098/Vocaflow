@@ -9,7 +9,7 @@ import { openBookRightsOk, playLicenseOk } from './play-license'
 import { openSeaStage } from './open-sea-stage'
 import { readWordCount } from './book-bundle'
 import { devOpenOf, narrationStateOf, type DevOpenBook, type StockBook } from './band-stock'
-import { evalOpenBook } from './open-book-eval'
+import { evalOpenBook, usageMetaOf } from './open-book-eval'
 import { readDevGates } from './open-book-gate'
 
 interface BundleRow { book_id: string; edition_id: string | null; revision: number; status: string; elements: Record<string, unknown> }
@@ -46,7 +46,7 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
   return ids.flatMap((id): StockBook[] => {
     const r = latest.get(id)!, b = books.get(id)
     if (!b) return []
-    const meta = usage.get(id) ?? null
+    const meta = usageMetaOf(usage.get(id) ?? null, b)
     const lvl = Number(r.elements.level)
     const sw = (b.curation_metadata?.storyweaver as { level?: unknown } | undefined)?.level
     const swLevel = sw == null || sw === '' ? null : Number(sw)

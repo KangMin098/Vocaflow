@@ -16,7 +16,7 @@ import { openBookRightsOk, playLicenseOk } from './play-license'
 import { narrationStateOf } from './band-stock'
 import { readPlayUsage, usageHasDevUse } from '@/lib/play-content/storyweaver-usage'
 import { createHash } from 'node:crypto'
-import { clearClips, evalOpenBook } from './open-book-eval'
+import { clearClips, evalOpenBook, usageMetaOf } from './open-book-eval'
 import type { DevGate, OpenBookKind } from './open-book-gate'
 
 const VOICE_GUIDE: Readonly<Record<string, string>> = (voiceIndex as { guide?: Record<string, string> }).guide ?? {}
@@ -32,9 +32,9 @@ export type DevGateResult = GateResult & { kind: OpenBookKind; gates: DevGate[];
  * verifyFiles = 또렷한 벌 클립 파일을 받아 바이트 해시를 기록 sha256 과 대조(개발 발행 때). 재고·현황판은 기록 해시만.
  */
 export async function devGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | 'elements'>, client: SupabaseClient, opts: { verifyFiles?: boolean } = {}): Promise<DevGateResult> {
-  const { data: book, error } = await client.from('library_books').select('source,license,age_band,illustrations').eq('id', row.book_id).single()
+  const { data: book, error } = await client.from('library_books').select('source,license,age_band,illustrations,curation_metadata').eq('id', row.book_id).single()
   if (error || !book) throw new Error('책을 찾지 못했다')
-  const usageDevOk = usageHasDevUse(readPlayUsage(await catalogMeta(row.book_id, client)))
+  const usageDevOk = usageHasDevUse(readPlayUsage(usageMetaOf(await catalogMeta(row.book_id, client), book as { source: string | null; curation_metadata: unknown })))
   const clipFileMismatch = opts.verifyFiles ? await clipFileMismatchOf(row.elements) : undefined
   const open = evalOpenBook(row.elements as unknown as Record<string, unknown>, { license_ok: openBookRightsOk(book.source as string | null, book.license as string | null), age_band: book.age_band as string | null, illustrations: book.illustrations }, usageDevOk, { clipFileMismatch })
   const gates: DevGate[] = open.ok ? [open.kind] : []

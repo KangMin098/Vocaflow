@@ -180,6 +180,8 @@ if (args.includes('--commit')) {
   // ① 쓰임(카탈로그) — 새 본문은 play_usage 키 하나만 바꾸고, 자체 이야기는 새 행
   for (const c of plan.catalog as ({ op: 'insert'; row: Record<string, unknown> } | { op: 'update_play_usage'; imported_book_id: string; play_usage: PlayUsage })[]) {
     if (c.op === 'insert') {
+      // --except catalog_insert — 승인한 계획에서 카탈로그 새 행만 빼고 쓴다(같은 sha · 부분집합). 자체 이야기 쓰임은 따로 승인.
+      if (args.includes('catalog_insert') && val('except') === 'catalog_insert') { console.log(`카탈로그 새 행 뺌 ${c.row.source_id}`); continue }
       const { data: had } = await db.from('library_seed_catalog').select('id').eq('source', 'manual').eq('source_id', c.row.source_id as string).limit(1)
       if (had?.length) { console.log(`카탈로그 있음 — 건너뜀 ${c.row.source_id}`); continue }
       const { error } = await db.from('library_seed_catalog').insert(c.row)
