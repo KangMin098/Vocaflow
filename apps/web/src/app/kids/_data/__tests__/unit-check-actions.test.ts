@@ -5,6 +5,10 @@ import type { KidsCurriculumState } from '../curriculum'
 const mocks = vi.hoisted(() => ({ context: vi.fn() }))
 vi.mock('server-only', () => ({}))
 vi.mock('../curriculum-server', () => ({ CURRICULUM_ERROR: 'curriculum', kidsCurriculumContext: mocks.context }))
+// 승인 ③: 기본은 「함수 없음」(SQL 적용 전 — 지금처럼 직접 쓴다).
+const unitByServer = vi.hoisted(() => vi.fn<[unknown, unknown], Promise<'saved' | 'missing'>>(async () => 'missing'))
+vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({ admin: true }) }))
+vi.mock('../server-record-rpc', () => ({ recordUnitCheckByServer: unitByServer }))
 import { submitPlayUnitCheck } from '../unit-check-actions'
 import { loadUnitCheck, loadUnitCheckFor } from '../unit-check-server'
 
@@ -114,5 +118,16 @@ describe('submitPlayUnitCheck', () => {
     insertError = { code: '23505' }
     tables.play_unit_checks.rows = []
     await expect(submitPlayUnitCheck(CHILD, 'u3', answers())).rejects.toThrow()
+  })
+  it('승인 ③: 서버 함수가 있으면 그것으로만 쓴다(서버 채점 값을 넘기고 직접 INSERT 없음)', async () => {
+    unitByServer.mockResolvedValueOnce('saved')
+    await expect(submitPlayUnitCheck(CHILD, 'u3', answers())).resolves.toEqual({ saved: true })
+    expect(inserted).toHaveLength(0)
+    expect(unitByServer).toHaveBeenLastCalledWith({ admin: true }, { guardianId: 'g', childId: CHILD, unitId: 'u3', answers: answers(), firstCorrect: 5 })
+  })
+  it('승인 ③: 서버 함수가 거절하면 직접 쓰기로 우회하지 않는다', async () => {
+    unitByServer.mockRejectedValueOnce(new Error('Unit check not saved'))
+    await expect(submitPlayUnitCheck(CHILD, 'u3', answers())).rejects.toThrow()
+    expect(inserted).toHaveLength(0)
   })
 })

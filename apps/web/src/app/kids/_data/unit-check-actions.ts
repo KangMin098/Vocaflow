@@ -7,6 +7,9 @@ import { CURRICULUM_ERROR, kidsCurriculumContext } from './curriculum-server'
 import type { QuizAnswer } from './curriculum'
 import { loadUnitCheck, readUnitChecks } from './unit-check-server'
 import { gradeUnitCheck, sameUnitCheckAnswers } from './unit-check'
+import { createAdminClient } from '@/lib/supabase/admin'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { recordUnitCheckByServer } from './server-record-rpc'
 
 const SAVE_ERROR = '응답을 저장하지 못했어요. 같은 응답으로 다시 확인해 주세요.'
 
@@ -22,6 +25,12 @@ export async function submitPlayUnitCheck(childId: string, unitId: string, answe
   const snapshot = await loadUnitCheck(childId, context)
   if (!snapshot.due || snapshot.due.unitId !== unitId) throw new Error(CURRICULUM_ERROR)
   const grade = gradeUnitCheck(snapshot.due.authored.questions, answers)
+  // 승인 ③: 서버 함수(play_record_unit_check)로만 쓴다 — 소유·모양·한 번을 DB 가 강제. 함수가 아직 없는 DB 에서만 지금처럼 직접 쓴다.
+  try {
+    if (await recordUnitCheckByServer(createAdminClient() as unknown as SupabaseClient, { guardianId: context.guardianId, childId, unitId, answers: grade.answers, firstCorrect: grade.firstCorrect }) === 'saved') return { saved: true }
+  } catch {
+    throw new Error(SAVE_ERROR)
+  }
   const { error } = await context.db.from('play_unit_checks').insert({ child_id: childId, guardian_id: context.guardianId, unit_id: unitId, answers: grade.answers, first_correct: grade.firstCorrect })
   if (error) {
     // 동시에 두 번 보낸 경우(23505) — 저장된 응답과 같으면 통과.

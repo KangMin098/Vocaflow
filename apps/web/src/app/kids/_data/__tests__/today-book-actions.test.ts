@@ -2,15 +2,20 @@
 import { describe, expect, it, vi } from 'vitest'
 import { TODAY_BOOKS_FIXTURE } from '@/lib/play-content/today-books.fixture'
 
+const shelf = vi.hoisted(() => ({ extra: [] as typeof import('@/lib/play-content/today-books.fixture').TODAY_BOOKS_FIXTURE }))
 const record = vi.hoisted(() => vi.fn(async () => undefined))
 vi.mock('server-only', () => ({}))
 vi.mock('../profiles', () => ({ guardianClient: async () => ({ db: {}, guardianId: 'g1' }), ownedChild: async () => undefined, UUID: /^[0-9a-f-]{36}$/ }))
 const list = vi.hoisted(() => vi.fn(async () => [] as { bookId: string; way?: string }[]))
 vi.mock('../curriculum-server', () => ({ loadKidsCurriculum: async () => ({ completedCourseIds: [] }), kidsCurriculumContext: async () => ({ state: { completedCourseIds: [], unitId: null }, catalog: { islands: [] } }) }))
-vi.mock('../today-book-server', () => ({ learnedWordsOf: async () => new Set<string>(), loadTodayBookShelf: async () => TODAY_BOOKS_FIXTURE, loadBookReads: async () => [] }))
+vi.mock('../today-book-server', () => ({ learnedWordsOf: async () => new Set<string>(), loadTodayBookShelf: async () => shelf.extra.length ? [...TODAY_BOOKS_FIXTURE, ...shelf.extra] : TODAY_BOOKS_FIXTURE, loadBookReads: async () => [] }))
 vi.mock('../play-motto-db', () => ({ createSupabaseBookReads: () => ({ record, list }) }))
 vi.mock('../rewards-server', () => ({ kidsRewardsEnabled: () => false, kidsRewardsContext: async () => { throw new Error('off') } }))
 vi.mock('../receipt-response', () => ({ stairOfCourse: () => undefined }))
+// 승인 ③: 서버 함수 쓰기. 기본은 「함수 없음」(SQL 적용 전 — 지금처럼 직접 쓴다), 아래 묶음에서 'saved'·오류를 본다.
+const byServer = vi.hoisted(() => vi.fn<[unknown, unknown], Promise<'saved' | 'skipped' | 'missing'>>(async () => 'missing'))
+vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({ admin: true }) }))
+vi.mock('../server-record-rpc', () => ({ recordBookReadByServer: byServer }))
 
 const CHILD = '11111111-1111-4111-8111-111111111111'
 const book = TODAY_BOOKS_FIXTURE[0]
@@ -79,5 +84,36 @@ describe('읽은 양 기록(서버가 정한 값)', () => {
     expect(result.remainingSeconds).toBeNull()
     expect(result.picks.some(pick => pick.book.id === book.id)).toBe(false)
     expect(result.picks.every(pick => pick.book.questions.every(question => question.answer === ''))).toBe(true)
+  })
+})
+
+describe('승인 ③ — 서버 함수로만 쓰기', () => {
+  it('서버 함수가 있으면 그것으로 쓰고 보호자 세션 직접 쓰기를 부르지 않는다(방식·출처·첫 응답·쪽 초를 넘긴다)', async () => {
+    record.mockClear(); byServer.mockClear(); byServer.mockResolvedValueOnce('saved')
+    const { recordTodayBookRead } = await import('../today-book-actions')
+    const choice = book.questions[0]?.answer ?? 'a'
+    await expect(recordTodayBookRead(CHILD, book.id, 'alone', [{ index: 0, choice }], { source: 'more', pageSeconds: [3, Number.NaN] })).resolves.toEqual({ recorded: true })
+    expect(record).not.toHaveBeenCalled()
+    expect(byServer).toHaveBeenCalledWith({ admin: true }, expect.objectContaining({ guardianId: 'g1', childId: CHILD, bookId: book.id, way: 'alone', source: 'more', responses: [{ index: 0, choice }], pageSeconds: [3, 0] }))
+  })
+  it('서버 함수가 거절하면 직접 쓰기로 우회하지 않는다', async () => {
+    record.mockClear(); byServer.mockRejectedValueOnce(new Error('Book read not saved'))
+    const { recordTodayBookRead } = await import('../today-book-actions')
+    await expect(recordTodayBookRead(CHILD, book.id, 'alone', [])).rejects.toThrow()
+    expect(record).not.toHaveBeenCalled()
+  })
+  it('듣기만도 서버 함수로 — DB 가 같은 날 두 번째를 건너뛰면 recorded false', async () => {
+    // 낭독 길이가 있는 책(고정 자료에는 없다 — 낭독 길이가 없으면 서버 함수 전에 끝나 시험이 빈다)
+    const clip = { url: '/s.mp3', sha256: 'a'.repeat(64), seconds: 4 }
+    const listenBook = { ...book, id: 'voiced-book', pages: book.pages.map(page => ({ ...page, voice: [{ text: page.text, story: clip, clear: null }] })) }
+    shelf.extra = [listenBook]
+    const { bookStorySeconds } = await import('@/lib/play-content/reading-amount')
+    expect(bookStorySeconds(listenBook)).toBe(4 * book.pages.length)
+    record.mockClear(); byServer.mockClear(); byServer.mockResolvedValueOnce('skipped')
+    list.mockResolvedValueOnce([{ bookId: listenBook!.id, way: 'alone' }])
+    const { recordListenOnly } = await import('../today-book-actions')
+    await expect(recordListenOnly(CHILD, listenBook!.id)).resolves.toEqual({ recorded: false })
+    expect(byServer).toHaveBeenCalledWith({ admin: true }, expect.objectContaining({ bookId: listenBook!.id, way: 'listen', source: 'listen-only', responses: [] }))
+    expect(record).not.toHaveBeenCalled()
   })
 })

@@ -13,6 +13,12 @@ import { kidsRewardsContext, kidsRewardsEnabled } from './rewards-server'
 import { stairOfCourse } from './receipt-response'
 import { createSupabaseBookReads } from './play-motto-db'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
+import { createAdminClient } from '@/lib/supabase/admin'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { recordBookReadByServer } from './server-record-rpc'
+
+/** 서버 함수 쓰기용(service_role). 소유 확인은 보호자 세션으로 먼저 한다(승인 ③ · 2026-12-22). */
+const serverWriter = () => createAdminClient() as unknown as SupabaseClient
 
 export async function loadTodayRereads(childId: string) {
   if (!UUID.test(childId)) throw new Error('잘못된 요청이에요.')
@@ -54,6 +60,10 @@ export async function recordTodayBookRead(childId: string, bookId: string, mode:
   const way = clampWay(mode, book.level)
   const listened = way === 'aloud' ? bookStorySeconds(book) : null
   const dwell = dwellSummary(book.pages.length, reading?.pageSeconds)
+  // 승인 ③: 서버 함수(play_record_book_read)가 낱말 수·낭독 길이·정답·빠른 쪽을 꾸러미로 다시 정해 쓴다. 함수가 아직 없는 DB 에서만 지금처럼 직접 쓴다.
+  const pageSeconds = Array.isArray(reading?.pageSeconds) ? reading.pageSeconds.map(value => (typeof value === 'number' && Number.isFinite(value) ? value : 0)) : null
+  const byServer = await recordBookReadByServer(serverWriter(), { guardianId, childId, bookId, way: mode, source, responses: questionFirstResponses.map(({ index, choice }) => ({ index, choice })), pageSeconds, coverage })
+  if (byServer !== 'missing') return { recorded: true }
   await createSupabaseBookReads(db, guardianId).record({ childId, bookId, mode: storedBookMode(mode, book.level), questionFirstResponses, at: now.toISOString(), coverage,
     way, source, wordCount: bookWordCount(book), ...(listened !== null ? { listenedSeconds: listened } : {}), ...dwell })
   return { recorded: true }
@@ -100,6 +110,8 @@ export async function recordListenOnly(childId: string, bookId: string): Promise
   const at = new Date()
   const day = (value: string | Date) => new Date(new Date(value).getTime() + 9 * 3600000).toISOString().slice(0, 10)
   if (reads.some(read => read.bookId === bookId && read.way === 'listen' && day(read.at) === day(at))) return { recorded: false }
+  const byServer = await recordBookReadByServer(serverWriter(), { guardianId, childId, bookId, way: 'listen', source: 'listen-only', responses: [] })
+  if (byServer !== 'missing') return { recorded: byServer === 'saved' }
   await port.record({ childId, bookId, mode: 'aloud', questionFirstResponses: [], at: at.toISOString(), way: 'listen', source: 'listen-only', wordCount: bookWordCount(book), listenedSeconds: listened })
   return { recorded: true }
 }
