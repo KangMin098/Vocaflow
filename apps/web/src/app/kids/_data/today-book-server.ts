@@ -18,6 +18,8 @@ import { STAGE_INFO } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
+import { pictureWalkOffer, pictureWalkShelf, type PictureWalkBook } from '@/lib/play-content/picture-walk'
+import { wordClipSrc } from '@/lib/play-content/voice'
 
 /** 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app). */
 export function readableBundleRows<T extends { elements?: unknown }>(rows: readonly T[], env: ReleaseEnv): T[] {
@@ -60,6 +62,14 @@ export async function learnedWordsOf(completedCourseIds: readonly string[]): Pro
  * 보호자 확인 뒤 서버 전용 관리 클라이언트로 읽는다(bundle-server.ts 와 같은 원칙). 조회 실패 시 오늘의 책 추천은 건너뛰고, 다시 읽기 책장은 재시도를 제공한다.
  */
 export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<ReturnType<typeof todayBookShelf>> {
+  return (await loadBookShelves(failure, nowMs)).today
+}
+
+/**
+ * 한 번 읽어 두 책장을 만든다: 오늘의 책(읽어 줄 책) · 그림 산책(계약 판 10 — 글 없는 책, 낭독 없음).
+ * 그림 산책도 받는 조건은 같다(승인, 또는 개발에서 열리는 책). 실패 처리는 loadTodayBookShelf 와 같다.
+ */
+export async function loadBookShelves(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<{ today: ReturnType<typeof todayBookShelf>; walks: PictureWalkBook[] }> {
   try {
     const db = createAdminClient() as unknown as SupabaseClient
     const env = releaseEnvFromProcess()
@@ -73,14 +83,15 @@ export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', n
       const dev = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('book_id', devIds).is('edition_id', null).neq('status', 'approved').order('revision', { ascending: false }).limit(500)
       if (!dev.error && Array.isArray(dev.data)) rows = withDevOpenRows(rows, readableBundleRows(dev.data as ShelfBundleRow[], env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
     }
-    if (!rows.length) return []
+    if (!rows.length) return { today: [], walks: [] }
     const ids = [...new Set(rows.map(row => row.book_id))]
     const books = await db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', ids)
     if (books.error || !Array.isArray(books.data)) throw new Error('books unavailable')
-    return todayBookShelf(rows, (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })), { devOpen })
+    const shelfBooks = (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] }))
+    return { today: todayBookShelf(rows, shelfBooks, { devOpen }), walks: pictureWalkShelf(rows, shelfBooks, word => wordClipSrc(`word/${word}`), { devOpen }) }
   } catch {
     if (failure === 'retry') throw new Error('책장을 불러오지 못했어요.')
-    return []
+    return { today: [], walks: [] }
   }
 }
 
@@ -100,6 +111,14 @@ async function guardianLimitOf(childId: string): Promise<{ storedLimit: number |
  * 구간 다·라는 홈 첫 순서, 가·나는 코스 뒤(예산이 모자라는 날은 마지막 활동 앞에서 홈 첫 순서). 둘 자리가 아니면 null.
  */
 export async function loadTodayBookFor(place: 'complete' | 'home', childId: string, now: Date): Promise<TodayBookPick | null> {
+  return (await loadDayBookFor(place, childId, now)).todayBook
+}
+
+/**
+ * 하루의 책 자리: 오늘의 책(읽어 줄 책)과, 구간 가에서 읽어 줄 책이 없을 때만 그림 산책 후보(계약 판 10 · 보완 2026-12-21 저녁).
+ * 그림 산책은 기기에서 하루 한 권을 고른다(pickPictureWalk) — 서버는 후보만 넘긴다.
+ */
+export async function loadDayBookFor(place: 'complete' | 'home', childId: string, now: Date): Promise<{ todayBook: TodayBookPick | null; pictureWalks: PictureWalkBook[] }> {
   const [context, reads, limit] = await Promise.all([kidsCurriculumContext(childId, now), loadBookReads(childId), guardianLimitOf(childId)])
   const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined
   const stage = currentStage(context.state.unitId, context.catalog.islands)
@@ -114,9 +133,12 @@ export async function loadTodayBookFor(place: 'complete' | 'home', childId: stri
     // 한 권 더·다시 읽기·듣기만 기록은 오늘의 책을 읽은 것으로 세지 않는다(§3.3·§3.6).
     bookReadAt: reads.filter(isTodayBookRead).map(read => read.at), now,
   }, place)
-  if (slot === 'none') return null
-  const [learnedWords, shelf] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadTodayBookShelf()])
+  if (slot === 'none') return { todayBook: null, pictureWalks: [] }
+  const [learnedWords, shelves] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadBookShelves('empty', now.getTime())])
   // 아이 화면으로 나가는 값 — 정답은 지운다(채점·정답 보여 주기는 서버 액션).
-  const pick = pickTodayBook(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: island ?? (context.catalog.islands.length ? undefined : 1) })
-  return pick ? withoutAnswers(pick) : null
+  const pickIsland = island ?? (context.catalog.islands.length ? undefined : 1)
+  const pick = pickTodayBook(shelves.today, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland })
+  // 구간 가(섬 구간을 모르는 개발 기본 꾸러미는 섬 1로 본다 — 학년으로 짐작하지 않는다).
+  const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: shelves.walks, readBookIds: reads.map(read => read.bookId) })
+  return { todayBook: pick ? withoutAnswers(pick) : null, pictureWalks }
 }

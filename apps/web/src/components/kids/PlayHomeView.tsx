@@ -5,6 +5,7 @@ import { KidsHome } from './KidsApp'
 import { bindHome, type PlayHomeData } from '@/lib/play-port/home'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import { PlayTodayBook } from './PlayTodayBook'
+import { PlayPictureWalk } from './PlayPictureWalk'
 import { checkTodayBookAnswer, loadMoreBooks, loadTodayRereads, recordListenOnly, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
 import { checkGuideDictation, checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, loadGuideReadBooks, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
 import { GuideHomeShelf, type GuideHomeActions } from './guide/GuideHomeShelf'
@@ -39,6 +40,12 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} readVersion={readVersion}
     today={todayBook ? { book: todayBook.book, start: () => todaySlot.current?.querySelector<HTMLButtonElement>('[data-destination="today-book"]')?.click() } : undefined} /> : null
   const home = <>{guide}<KidsHome key={childId ?? 'none'} {...bindHome(data, port)} /></>
+  // 구간 가: 읽어 줄 책이 없을 때만 그림 산책(계약 판 10). 기록은 기기의 「본 책」에만.
+  const walks = data.mode === 'curriculum' && !todayBook ? data.pictureWalks ?? [] : []
+  if (!todayBook && walks.length) return <>
+    <div className="kids-today-book-first" data-slot="first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}><PlayPictureWalk key={childId} walks={walks} /></div>
+    {home}
+  </>
   if (!todayBook) return home
   return <>
     <div ref={todaySlot} className="kids-today-book-first" data-slot="first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>

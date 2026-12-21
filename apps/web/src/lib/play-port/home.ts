@@ -29,6 +29,8 @@ export type PlayHomeData =
     rewards?: NonNullable<HomeProps['rewards']>['state']
     /** 예산 15분으로 다음 날 첫 순서가 된 오늘의 책(PLAY_MOTTO_DESIGN §5.2). 없으면 null. */
     todayBook?: import('@/lib/play-content/book-reads').TodayBookPick | null
+    /** 구간 가에서 읽어 줄 책이 없을 때만 — 그림 산책 후보(계약 판 10). 기기가 하루 한 권을 고른다. */
+    pictureWalks?: import('@/lib/play-content/picture-walk').PictureWalkBook[]
   }
 
 /** 스냅샷과 포트로 KidsHome props 를 만든다. 아이 id 는 스냅샷에서 묶는다(화면은 아이 id 를 몰라도 된다). */

@@ -1,0 +1,65 @@
+// apps/web/src/components/kids/PlayPictureWalk.tsx
+'use client'
+// 그림 산책(계약 판 10 · 구간 가 책 자리) — 글 없는 그림책을 낭독 없이 넘긴다. 쪽마다 핍의 손이 그림 속 한 가지(낱말 하나)를 가리키고,
+// 섬 1~2 낱말이면 낱말 클립을 들려준다(클립이 없으면 가리키기만 — 기기 내장 음성으로 읽지 않는다).
+// 기록: play_book_reads 에 쓰지 않는다(읽은 책·읽은 낱말·들은 시간 밖). 끝까지 넘기면 이 기기의 「본 책」에만 남긴다.
+import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import { Check, ChevronLeft, ChevronRight, Footprints, Pointer, Volume2, X } from 'lucide-react'
+import { pickPictureWalk, type PictureWalkBook } from '@/lib/play-content/picture-walk'
+import { markWalkSeen, readWalkSeen } from '@/lib/play-device/walk-seen'
+import './picture-walk.css'
+
+export function PlayPictureWalk({ walks, now = () => new Date(), onDone }: { walks: readonly PictureWalkBook[]; now?: () => Date; onDone?: (bookId: string) => void }) {
+  // 기기 기록으로 고르므로 화면에 붙은 뒤에 정한다(서버 그림과 어긋나지 않게).
+  const [book, setBook] = useState<PictureWalkBook | null>(null)
+  const [open, setOpen] = useState(false)
+  const [page, setPage] = useState(0)
+  const audio = useRef<HTMLAudioElement | null>(null)
+  useEffect(() => { setBook(pickPictureWalk(walks, readWalkSeen(), now())) }, [walks]) // eslint-disable-line react-hooks/exhaustive-deps -- now 는 주입 시계(바뀌어도 다시 고르지 않는다)
+  const current = book && open ? book.pages[page] : null
+  const say = (src: string | null) => {
+    audio.current?.pause()
+    if (!src) return
+    const next = new Audio(src)
+    audio.current = next
+    next.play().catch(() => { /* 재생 막힘 — 가리키기만 */ })
+  }
+  useEffect(() => { if (current) say(current.sound) }, [current]) // eslint-disable-line react-hooks/exhaustive-deps -- 쪽이 바뀔 때만
+  useEffect(() => () => audio.current?.pause(), [])
+  if (!book) return null
+  const last = page === book.pages.length - 1
+  const close = () => { audio.current?.pause(); setOpen(false); setPage(0) }
+  const finish = () => {
+    markWalkSeen(book.id, now().toISOString())
+    close()
+    setBook(null)
+    onDone?.(book.id)
+  }
+
+  if (!open) return <button type="button" className="kids-button kids-complete-choice" data-destination="picture-walk" aria-label={`그림 산책 ${book.title} 보기`} onClick={() => setOpen(true)}>
+    <span className="kids-complete-book-cover" aria-hidden="true"><Image src={book.cover} alt="" width={160} height={100} unoptimized /><Footprints size={40} /></span>
+    <span className="break-keep" lang="en">Picture walk</span>
+  </button>
+
+  return <section className="kids-today-book play-guide-flow picture-walk" role="dialog" aria-modal="true" aria-label={`그림 산책 ${book.title}`} data-page={page + 1}>
+    <button type="button" className="play-guide-close" aria-label="그림 산책 닫기" onClick={close}><X size={32} /></button>
+    {current && <figure className="picture-walk-page">
+      <Image src={current.image} alt={current.imageAlt} width={900} height={620} unoptimized className="picture-walk-art" />
+      <figcaption className="picture-walk-point">
+        <span className="picture-walk-hand" aria-hidden="true"><Pointer size={52} strokeWidth={2.2} /></span>
+        <button type="button" className="kids-button picture-walk-word" lang="en" onClick={() => say(current.sound)} disabled={!current.sound}
+          aria-label={current.sound ? `${current.point} 다시 듣기` : current.point}>
+          {current.point}{current.sound && <Volume2 size={28} aria-hidden="true" />}
+        </button>
+      </figcaption>
+    </figure>}
+    <nav className="picture-walk-turn" aria-label="쪽 넘기기">
+      <button type="button" className="kids-button" aria-label="앞 쪽" disabled={page === 0} onClick={() => setPage(p => Math.max(0, p - 1))}><ChevronLeft size={40} /></button>
+      <span className="kids-sr" aria-live="polite">{`${book.pages.length}쪽 가운데 ${page + 1}쪽`}</span>
+      {last
+        ? <button type="button" className="kids-button picture-walk-done" aria-label="그림 산책 마치기" onClick={finish}><Check size={40} /></button>
+        : <button type="button" className="kids-button" aria-label="다음 쪽" onClick={() => setPage(p => Math.min(book.pages.length - 1, p + 1))}><ChevronRight size={40} /></button>}
+    </nav>
+  </section>
+}

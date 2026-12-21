@@ -1,8 +1,8 @@
-# Play 방법 정렬 2차 — DB 변경 승인 요청 (승인 대기 · 적용하지 않음)
+# Play 방법 정렬 2·3차 — DB 변경 승인 요청 (승인 대기 · 적용하지 않음)
 
 2026-12-21 · vocaflow-dev(`jajenrevcbmrpaliomxv`) · 근거: `PLAY_METHOD_ALIGNMENT_DESIGN.md` §3.4·§3.5·§3.6, `PLAY_APP_PROGRESS.md` 1차 「남은 것」(보안)
 
-두 변경은 서로 독립이다. 따로 승인할 수 있다. 둘 다 **데이터를 지우지 않는다.** SQL 전문은 아래 파일이고, 이 문서 끝 「부록」에 같은 글을 그대로 실었다.
+세 변경(A·B·C)은 서로 독립이다. 따로 승인할 수 있다. 셋 다 적용은 **데이터를 지우지 않는다**(C 의 되돌리기만 삭제 — 별도 승인). SQL 전문은 아래 파일이고, 이 문서 끝 「부록」에 같은 글을 그대로 실었다.
 
 | 파일 | SHA-256 |
 | --- | --- |
@@ -70,6 +70,19 @@
 - **검사**:
   - `pg_policies`에 `play_book_reads` INSERT 정책이 없어야 한다. `has_table_privilege('authenticated','public.play_book_reads','INSERT')`는 false, anon·authenticated의 함수 EXECUTE도 false여야 한다.
   - dev 트랜잭션(ROLLBACK)에서 service_role로 다음을 확인한다. 승인 책 기록의 word_count·page_count·listened가 꾸러미 계산과 같아야 한다. `pageSeconds=[1,1,5]`이면 quick이 계산대로 나와야 한다. 같은 날 듣기만을 두 번 기록하면 두 번째가 NULL이어야 한다. 보호자 세션의 직접 insert는 42501이어야 한다.
+
+## C. 검사용 아이 셋 (3차 지시 §3 ① · §4 걷기)
+
+**목적**: 실제 경로 걷기. 구간 가 5세 · 구간 나 7세 · 구간 다 초2. dev(`jajenrevcbmrpaliomxv`) 전용.
+
+| 파일 | SHA-256 |
+| --- | --- |
+| `scripts/db/play-method-walk-children/up.sql` | `dcd9db89125d13a309493d7b10785416d15f6fa31c994b86fb4e56cf6d286773` |
+| `scripts/db/play-method-walk-children/down.sql` | `e7253a238c656fbf6237e8dd7eced7c9e6e680447a829b211209bc921a855bb5` |
+
+- **만들 행**: `kids_child_profiles` 3행 — 보호자 = 개발 검수 계정 learner_a(`4820844c-…`), `display_name` `검사2차-가5세` · `검사2차-나7세` · `검사2차-다초2`(검사용 표시 = 이름 머리 `검사2차-`), `avatar` 'seed', `school_grade` 0·1·2. 나이 칸은 없다.
+- **되돌리기**: `down.sql` — 그 세 아이와 걷기 중 생긴 그 아이들의 기록(`kids_child_profiles` 를 참조하는 표, `pg_constraint` 로 찾음)을 지운다. **데이터 삭제이므로 실행 때 따로 명시 승인을 받는다.**
+- **구간은 학년이 아니라 진도로 정해진다.** 개발 기본 꾸러미(`colors-race-01-release`)에는 섬 1만 있어 세 아이 모두 구간 가로 시작한다. 구간 나는 어드민이 개발 전용 꾸러미에 섬 2를 넣은 뒤, 구간 다는 섬 4 코스가 개발에 들어온 뒤에야 걸을 수 있다(학년으로 구간을 짐작하는 변경은 하지 않는다).
 
 ## 모름 · 한계
 

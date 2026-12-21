@@ -1,0 +1,103 @@
+// apps/web/src/lib/play-content/__tests__/picture-walk.test.ts
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { bundleToPictureWalk, pickPictureWalk, pictureWalkOffer, pictureWalkShelf, pointWordOf, PICTURE_WALK_OFFER, type PictureWalkBook } from '../picture-walk'
+import { todayBookShelf, type ShelfBook, type ShelfBundleRow } from '../today-book-shelf'
+import { parseWalkSeen, seenWalkIds } from '@/lib/play-device/walk-seen'
+import { readingTotals, readShelfIds } from '../reading-amount'
+
+const scenes = [
+  { illustration: 0, describe_en: 'A girl hugs a red doll.', words: ['girl', 'red'] },
+  { illustration: 1, describe_en: 'A dog sleeps by a car.', words: ['car', 'dog'] },
+  { illustration: 2, describe_en: 'The sun is in the sky.', words: ['sun'] },
+]
+const wordless = { version: 1, scenes, judged: { kind: 'ai_review', ai_model: 'claude-opus-5-5', images_viewed: true, at: '2026-12-21T12:00:00Z' } }
+const row = (over: Partial<ShelfBundleRow> = {}, elements: Record<string, unknown> = {}): ShelfBundleRow => ({ book_id: 'walk-1', revision: 2, status: 'approved', elements: { level: 1, word_count: 0, wordless, ...elements } as ShelfBundleRow['elements'], ...over })
+const book = (over: Partial<ShelfBook> = {}): ShelfBook => ({ id: 'walk-1', title: 'Dog Day', cover_image_url: null, illustrations: [0, 1, 2, 3].map(idx => ({ idx, url: `https://img.test/${idx}.png`, alt: '' })), ...over })
+const clipOf = (word: string) => `/kids/media/word/${word}.wav`
+
+describe('그림 산책 책 만들기(계약 판 10)', () => {
+  it('글 없는 책 층 + 낱말 수 0 이면 장면마다 그림·가리킬 낱말을 낸다', () => {
+    const walk = bundleToPictureWalk(row(), book(), clipOf)!
+    expect(walk.pages.map(page => page.point)).toEqual(['red', 'dog', 'sun'])
+    expect(walk.pages[0].image).toBe('https://img.test/0.png')
+    expect(walk.cover).toBe('https://img.test/0.png')
+  })
+  it('섬 1~2 낱말만 소리를 붙이고, 아니면 가리키기만(null)', () => {
+    const walk = bundleToPictureWalk(row(), book(), clipOf)!
+    expect(walk.pages[0].sound).toBe('/kids/media/word/red.wav')
+    expect(walk.pages[1].sound).toBe('/kids/media/word/dog.wav')
+    expect(walk.pages[2].sound).toBeNull()
+  })
+  it('클립이 없으면 가리키기만', () => {
+    expect(bundleToPictureWalk(row(), book(), () => null)!.pages.every(page => page.sound === null)).toBe(true)
+  })
+  it('받지 않는 꾸러미: 낱말 수가 0 이 아니거나 없음 · 층 없음 · 승인도 개발 열림도 아님 · 쪽 글이 있는 책', () => {
+    expect(bundleToPictureWalk(row({}, { word_count: 12 }), book(), clipOf)).toBeNull()
+    expect(bundleToPictureWalk(row({}, { word_count: undefined }), book(), clipOf)).toBeNull()
+    expect(bundleToPictureWalk(row({}, { wordless: undefined }), book(), clipOf)).toBeNull()
+    expect(bundleToPictureWalk(row({ status: 'draft' }), book(), clipOf)).toBeNull()
+    expect(bundleToPictureWalk(row({ status: 'draft' }), book(), clipOf, { devOpen: new Set(['walk-1']) })).not.toBeNull()
+    expect(bundleToPictureWalk(row(), book({ illustrations: [0, 1, 2].map(idx => ({ idx, url: `https://img.test/${idx}.png`, alt: 'Some words here.' })) }), clipOf)).toBeNull()
+  })
+  it('그림 산책 책은 오늘의 책(읽어 줄 책) 책장에 들지 않는다 — 낭독 조건 없음', () => {
+    expect(todayBookShelf([row()], [book()])).toEqual([])
+    expect(pictureWalkShelf([row(), row({ revision: 1 })], [book()], clipOf)).toHaveLength(1)
+  })
+  it('가리킬 낱말: 섬 낱말 먼저, 없으면 첫 낱말, 꼴이 틀린 값은 버림', () => {
+    expect(pointWordOf(['giraffe', 'bag', 'cat'])).toBe('cat')
+    expect(pointWordOf(['giraffe', 'bag'])).toBe('giraffe')
+    expect(pointWordOf([3, '', '<b>'])).toBeNull()
+  })
+})
+
+const walk = (id: string): PictureWalkBook => ({ id, revision: 1, title: id, cover: 'c', pages: [] })
+
+describe('구간 가 책 자리 — 읽어 줄 책이 먼저', () => {
+  const base = { stageIsGa: true, slotOpen: true, hasReadAloud: false, walks: ['a', 'b', 'c', 'd', 'e'].map(walk), readBookIds: [] as string[] }
+  it('읽어 줄 책이 있으면 그림 산책은 없다', () => {
+    expect(pictureWalkOffer({ ...base, hasReadAloud: true })).toEqual([])
+  })
+  it('구간 가가 아니거나 책 자리가 아니면 없다', () => {
+    expect(pictureWalkOffer({ ...base, stageIsGa: false })).toEqual([])
+    expect(pictureWalkOffer({ ...base, slotOpen: false })).toEqual([])
+  })
+  it('읽어 줄 책이 없을 때만 후보(최대 수까지), 읽은 책 기록에 있는 책은 뺀다', () => {
+    const offer = pictureWalkOffer({ ...base, readBookIds: ['a'] })
+    expect(offer.map(item => item.id)).toEqual(['b', 'c', 'd', 'e'].slice(0, PICTURE_WALK_OFFER))
+  })
+})
+
+describe('기기에서 하루 한 권 고르기', () => {
+  const now = new Date('2026-12-22T01:00:00Z') // KST 12-22 10:00
+  it('오늘(KST) 이미 걸었으면 없음', () => {
+    expect(pickPictureWalk([walk('a')], [{ bookId: 'b', at: '2026-12-21T15:30:00Z' }], now)).toBeNull()
+  })
+  it('어제(KST) 걸은 책이 있으면 아직 안 본 첫 책', () => {
+    expect(pickPictureWalk([walk('a'), walk('b')], [{ bookId: 'a', at: '2026-12-21T14:00:00Z' }], now)?.id).toBe('b')
+  })
+  it('모두 봤으면 가장 오래전에 본 책', () => {
+    const seen = [{ bookId: 'a', at: '2026-12-20T01:00:00Z' }, { bookId: 'b', at: '2026-12-19T01:00:00Z' }]
+    expect(pickPictureWalk([walk('a'), walk('b')], seen, now)?.id).toBe('b')
+  })
+  it('후보가 없으면 없음', () => {
+    expect(pickPictureWalk([], [], now)).toBeNull()
+  })
+})
+
+describe('본 책 기록(기기) — 읽은 양 밖', () => {
+  it('꼴이 맞지 않는 값은 버리고 최근 순 중복 없이', () => {
+    const seen = parseWalkSeen(JSON.stringify([{ bookId: 'a', at: '2026-12-20T00:00:00Z' }, { bookId: 'b', at: 'x' }, 3, { bookId: 'a', at: '2026-12-21T00:00:00Z' }, { bookId: 'c', at: '2026-12-20T05:00:00Z' }]))
+    expect(seen).toHaveLength(3)
+    expect(seenWalkIds(seen)).toEqual(['a', 'c'])
+    expect(parseWalkSeen('{bad')).toEqual([])
+  })
+  it('그림 산책 화면은 읽기 기록(play_book_reads) 경로를 부르지 않는다 — 읽은 책·낱말·들은 시간 0', () => {
+    const source = readFileSync(join(__dirname, '../../../components/kids/PlayPictureWalk.tsx'), 'utf8').replace(/^\s*\/\/.*$/gm, '')
+    expect(source).not.toMatch(/recordTodayBookRead|recordListenOnly|today-book-actions|play_book_reads|speechSynthesis/)
+    // 기록이 없으니 읽은 양 계산에는 나타날 수 없다.
+    expect(readingTotals([])).toEqual({ books: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 })
+    expect(readShelfIds([])).toEqual([])
+  })
+})
