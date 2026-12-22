@@ -276,7 +276,7 @@ const chooseListen = await (async () => {
 // ── 섬 열림 건너뛰기: 열림이 도는 중에 누르면 끝 상태까지(≤150ms) ──
 const islandOpenSkip = await (async () => {
   const out: number[] = []
-  let late = 0
+  let late = 0, noOpen = 0, stuck = 0
   for (let i = 0; i < 3; i++) {
     const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
     await ctx.addInitScript(() => { try { localStorage.setItem('everyen-play-sea-seen-ready', '0') } catch { /* 없음 */ } })
@@ -285,7 +285,7 @@ const islandOpenSkip = await (async () => {
     await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on&n=${i}#map`)
     const cam = page.locator('.gm-sea-camera[data-opening]')
     const opened = await cam.waitFor({ timeout: 8000 }).then(() => true, () => false)
-    if (!opened) { await ctx.close(); continue }
+    if (!opened) { noOpen++; await ctx.close(); continue }
     // 열림이 끝나기 전에 누른다(0.3·0.6·0.9초) — 누르는 순간에도 열림 중인지 다시 본다
     await page.waitForTimeout(300 + i * 300)
     if (!(await cam.count())) { late++; await ctx.close(); continue }
@@ -293,7 +293,9 @@ const islandOpenSkip = await (async () => {
       const w = window as any; w.__skipMs = null
       window.addEventListener('pointerdown', () => {
         const t0 = performance.now()
-        const check = (now: number) => {
+        // rAF 시각은 그 프레임 시작이라 누른 순간보다 앞설 수 있다(음수) — 지금 시각으로 잰다
+        const check = () => {
+          const now = performance.now()
           const busy = document.querySelector('.gm-sea-camera[data-opening]') || document.getAnimations().some(a => a.playState === 'running' && /gm-open/.test((a as any).animationName ?? ''))
           if (!busy) { w.__skipMs = +(now - t0).toFixed(1); return }
           if (now - t0 > 2000) { w.__skipMs = -1; return }
@@ -305,10 +307,10 @@ const islandOpenSkip = await (async () => {
     await page.mouse.click(597, 600)
     await page.waitForFunction(() => (window as any).__skipMs !== null, null, { timeout: 4000 }).catch(() => undefined)
     const ms = await page.evaluate(() => (window as any).__skipMs)
-    if (typeof ms === 'number' && ms >= 0) out.push(ms)
+    if (typeof ms === 'number' && ms >= 0) out.push(ms); else stuck++
     await ctx.close()
   }
-  return { skips: out, late, maxMs: out.length ? Math.max(...out) : null }
+  return { skips: out, late, noOpen, stuck, maxMs: out.length ? Math.max(...out) : null }
 })()
 
 // ── 핍 사라짐·밝기 뜀: play-motion.frames.ts(합성기 프레임) 결과를 함께 싣는다 — 따로 돌린 측정이라 그 시각을 붙인다 ──
@@ -612,7 +614,7 @@ const lines = [
   `- 고르기 틀림: 움직임 ${chooseAv.wrong?.motionMs ?? '—'} ms · 소리 어긋남 ${chooseAv.wrong?.soundOffsetMs ?? '—'} ms · 핍 ${chooseAv.wrong?.pose ?? '—'}→${chooseAv.wrong?.poseLater ?? '—'} · ${pass(!!chooseAv.wrong && (chooseAv.wrong.soundOffsetMs ?? 999) <= 50)}`,
   `- 고르기 맞음: 움직임 ${chooseAv.right?.motionMs ?? '—'} ms · 소리 어긋남 ${chooseAv.right?.soundOffsetMs ?? '—'} ms · 핍 ${chooseAv.right?.pose ?? '—'}→${chooseAv.right?.poseLater ?? '—'} · ${pass(!!chooseAv.right && (chooseAv.right.soundOffsetMs ?? 999) <= 50)}`,
   `- 섬 열림 소리 큐: ${islandOpenAv.cues.map(c => `${c.id} ${c.ms}ms`).join(', ') || '잡지 못함'} · 최대 ${islandOpenAv.maxMs ?? '—'} ms · ${pass(islandOpenAv.maxMs !== null && islandOpenAv.maxMs <= 50)}`,
-  `- 섬 열림 건너뛰기(열림 중 누름 → 끝 상태): ${islandOpenSkip.skips.join(', ') || '잡지 못함'} ms(3회 중 잡음 ${islandOpenSkip.skips.length} · 누르기 전 이미 끝남 ${islandOpenSkip.late}) · 최대 ${islandOpenSkip.maxMs ?? '—'} ms · ${pass(islandOpenSkip.maxMs !== null && islandOpenSkip.maxMs <= 150)}`,
+  `- 섬 열림 건너뛰기(열림 중 누름 → 끝 상태): ${islandOpenSkip.skips.join(', ') || '잡지 못함'} ms(3회 중 잡음 ${islandOpenSkip.skips.length} · 누르기 전 이미 끝남 ${islandOpenSkip.late} · 열림 안 뜸 ${islandOpenSkip.noOpen} · 2초 뒤에도 열림 중 ${islandOpenSkip.stuck}) · 최대 ${islandOpenSkip.maxMs ?? '—'} ms · ${pass(islandOpenSkip.maxMs !== null && islandOpenSkip.maxMs <= 150)}`,
   ...(framesMd ? ['', `## 핍 사라짐·밝기 뜀 · 바다→섬 빈 프레임(합성기 프레임 · play-motion.frames.ts · ${framesMd.at})`, '', '| 방식 | 구간 | 프레임 | 빈(한 색) 프레임 | 튀었다 돌아온 프레임 | 넓은 바다로 되돌아감 | 핍 사라짐 | 핍 밝기 뜀 | 비고 |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |', ...framesMd.rows, '', `- 핍 밝기 뜀 0 · 핍 사라짐 0 · 바다→섬 빈 프레임 0: ${pass(framesMd.rows.every(r => { const c = r.split('|').map(x => x.trim()); return [4, 7, 8].every(k => c[k] === '—' || /^0\b/.test(c[k])) }))}`, ''] : ['- 핍 밝기 뜀: play-motion.frames.ts 결과 없음(미실행) · FAIL']),
   `- WebGL 없음: renderer=${fallback.renderer} · data-canvas=${fallback.canvas} · DOM 배경 ${fallback.domBgVisible} · ${pass(fallback.renderer === 'fallback' && fallback.domBgVisible === 'visible')}`,
 ]
