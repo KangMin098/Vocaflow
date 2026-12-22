@@ -18,6 +18,7 @@ vi.mock('../PlayTodayBook', () => ({ PlayTodayBook: () => null }))
 vi.mock('../PlayPictureWalk', () => ({ PlayPictureWalk: () => null }))
 vi.mock('@/app/kids/_data/today-book-actions', () => ({ loadCourseFinishBook: seen.load, checkTodayBookAnswer: vi.fn(), loadMoreBooks: vi.fn(), recordTodayBookRead: vi.fn() }))
 import { PlayCourseView } from '../PlayCourseView'
+import { resetCourseFinishAhead } from '../PlayCompleteView'
 import { PlayPictureWalk } from '../PlayPictureWalk'
 import { PlayTodayBook } from '../PlayTodayBook'
 
@@ -34,7 +35,7 @@ async function renderComplete(result: unknown) {
 }
 
 describe('코스 화면 안의 완료 — 오늘의 책 자리(8차)', () => {
-  beforeEach(() => { seen.complete = []; seen.player = null })
+  beforeEach(() => { seen.complete = []; seen.player = null; resetCourseFinishAhead() })
 
   it('읽어 주기 책이 없으면 그림 산책을 붙인다', async () => {
     const root = await renderComplete({ todayBook: null, pictureWalks: [walk], metBefore: [] })
@@ -74,6 +75,49 @@ describe('코스 화면 안의 완료 — 오늘의 책 자리(8차)', () => {
     act(() => root.render(<PlayCourseView port={port} data={{ view: 'player', key: 'k', childId: 'child-a', course, rewardsEnabled: false, initialProgress: 0 }} />))
     const render = seen.player!.renderComplete as () => ReactElement
     await act(async () => root.render(render()))
+    expect(isValidElement(lastSlot()) && lastSlot()!.type).toBe(PlayPictureWalk)
+    act(() => root.unmount())
+  })
+  it('마지막 활동에 들어갈 때 미리 받아 두면 완료 화면 첫 그림부터 책 자리가 있다(9차)', async () => {
+    seen.load.mockReset().mockResolvedValue({ todayBook: null, pictureWalks: [walk], metBefore: [] })
+    const host = document.createElement('div'); const root = createRoot(host)
+    act(() => root.render(<PlayCourseView port={port} data={{ view: 'player', key: 'k', childId: 'child-a', course, rewardsEnabled: false, initialProgress: 4 }} />))
+    const ahead = seen.player!.onLastActivity as () => void
+    await act(async () => { ahead(); ahead() })
+    expect(seen.load).toHaveBeenCalledTimes(1)
+    expect(seen.load).toHaveBeenCalledWith('child-a', 'c1')
+    seen.complete = []
+    const render = seen.player!.renderComplete as () => ReactElement
+    act(() => root.render(render()))
+    // 첫 그림(효과 전)부터 그림 산책 — 다시 묻지 않는다.
+    expect(isValidElement(seen.complete[0]?.todayBook) && (seen.complete[0]!.todayBook as ReactElement).type).toBe(PlayPictureWalk)
+    expect(seen.load).toHaveBeenCalledTimes(1)
+    act(() => root.unmount())
+  })
+
+  it('미리 받기가 아직 끝나지 않았으면 그 응답을 기다려 붙인다(두 번 묻지 않는다)', async () => {
+    let resolve!: (value: unknown) => void
+    seen.load.mockReset().mockReturnValue(new Promise(r => { resolve = r }))
+    const host = document.createElement('div'); const root = createRoot(host)
+    act(() => root.render(<PlayCourseView port={port} data={{ view: 'player', key: 'k', childId: 'child-a', course, rewardsEnabled: false, initialProgress: 4 }} />))
+    act(() => (seen.player!.onLastActivity as () => void)())
+    const render = seen.player!.renderComplete as () => ReactElement
+    act(() => root.render(render()))
+    expect(lastSlot()).toBeUndefined()
+    await act(async () => resolve({ todayBook: { id: 'b1' }, pictureWalks: [], metBefore: [] }))
+    expect(isValidElement(lastSlot()) && lastSlot()!.type).toBe(PlayTodayBook)
+    expect(seen.load).toHaveBeenCalledTimes(1)
+    act(() => root.unmount())
+  })
+
+  it('미리 받기가 실패하면 완료 화면이 다시 묻는다', async () => {
+    seen.load.mockReset().mockRejectedValueOnce(new Error('offline')).mockResolvedValue({ todayBook: null, pictureWalks: [walk], metBefore: [] })
+    const host = document.createElement('div'); const root = createRoot(host)
+    act(() => root.render(<PlayCourseView port={port} data={{ view: 'player', key: 'k', childId: 'child-a', course, rewardsEnabled: false, initialProgress: 4 }} />))
+    await act(async () => (seen.player!.onLastActivity as () => void)())
+    const render = seen.player!.renderComplete as () => ReactElement
+    await act(async () => root.render(render()))
+    expect(seen.load).toHaveBeenCalledTimes(2)
     expect(isValidElement(lastSlot()) && lastSlot()!.type).toBe(PlayPictureWalk)
     act(() => root.unmount())
   })

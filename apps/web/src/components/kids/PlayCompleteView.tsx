@@ -24,18 +24,43 @@ export function PlayCompleteView({ data, port }: { data: PlayCompleteData; port:
   return <KidsComplete course={course} todayBook={completeBookSlot(childId, data.todayBook, data.pictureWalks)} metBefore={data.metBefore} {...book} />
 }
 
+type FinishBook = Awaited<ReturnType<typeof loadCourseFinishBook>>
+/** 미리 받아 둔 완료 화면 책 자리(아이·코스별). 완료 화면이 한 번 쓰면 지운다 — 다음에 열면 새로 묻는다(오늘 읽은 뒤엔 비어야 하므로). */
+const finishAhead = new Map<string, { promise: Promise<FinishBook | null>; value?: FinishBook }>()
+const aheadKey = (childId: string, courseId: string) => `${childId}:${courseId}`
+
+/** 마지막 활동에 들어갈 때 완료 화면의 책 자리를 미리 묻는다(9차 — 완료 화면과 함께 보이게). 이미 묻는 중이면 그대로 둔다. 실패하면 지워 완료 화면이 다시 묻는다. */
+export function prefetchCourseFinish(childId: string | null, courseId: string): Promise<FinishBook | null> | null {
+  if (!childId) return null
+  const key = aheadKey(childId, courseId)
+  const known = finishAhead.get(key)
+  if (known) return known.promise
+  const entry: { promise: Promise<FinishBook | null>; value?: FinishBook } = { promise: Promise.resolve(null) }
+  entry.promise = loadCourseFinishBook(childId, courseId).then(result => { entry.value = result; return result }, () => { if (finishAhead.get(key) === entry) finishAhead.delete(key); return null })
+  finishAhead.set(key, entry)
+  return entry.promise
+}
+
 /**
  * 코스 화면 안의 완료(코스를 막 마쳤거나 오늘 마친 코스를 다시 연 때) — 방법 정렬 8차.
- * 완료 주소와 같은 오늘의 책 자리를 서버에서 받아 붙인다. 받기 전·실패하면 책 자리 없이 완료 화면만(지금과 같음).
+ * 완료 주소와 같은 오늘의 책 자리를 서버에서 받아 붙인다. 마지막 활동에서 미리 받아 두었으면(9차) 첫 그림부터 함께 보인다.
+ * 받기 전·실패하면 책 자리 없이 완료 화면만(지금과 같음).
  */
 export function PlayCourseFinish({ childId, ...props }: { childId: string | null } & Omit<ComponentProps<typeof KidsComplete>, 'todayBook' | 'metBefore'>) {
-  const [extra, setExtra] = useState<Awaited<ReturnType<typeof loadCourseFinishBook>> | null>(null)
   const courseId = props.course.id
+  const [extra, setExtra] = useState<FinishBook | null>(() => (childId ? finishAhead.get(aheadKey(childId, courseId))?.value : undefined) ?? null)
   useEffect(() => {
     if (!childId) return
     let live = true
-    loadCourseFinishBook(childId, courseId).then(result => { if (live) setExtra(result) }, () => undefined)
+    const key = aheadKey(childId, courseId)
+    const ahead = finishAhead.get(key)
+    const load = ahead?.value ? Promise.resolve(ahead.value) : (ahead?.promise ?? loadCourseFinishBook(childId, courseId))
+    finishAhead.delete(key)
+    load.then(result => { if (live && result) setExtra(result) }, () => undefined)
     return () => { live = false }
   }, [childId, courseId])
   return <KidsComplete {...props} todayBook={extra ? completeBookSlot(childId, extra.todayBook, extra.pictureWalks) : undefined} metBefore={extra?.metBefore} />
 }
+
+/** 시험용 — 미리 받아 둔 책 자리를 지운다. */
+export function resetCourseFinishAhead(): void { finishAhead.clear() }

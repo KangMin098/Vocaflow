@@ -118,7 +118,7 @@ export async function loadTodayBookFor(place: 'complete' | 'home', childId: stri
  * 하루의 책 자리: 오늘의 책(읽어 줄 책)과, 구간 가에서 읽어 줄 책이 없을 때만 그림 산책 후보(계약 판 10 · 보완 2026-12-21 저녁).
  * 그림 산책은 기기에서 하루 한 권을 고른다(pickPictureWalk) — 서버는 후보만 넘긴다.
  */
-export async function loadDayBookFor(place: 'complete' | 'home', childId: string, now: Date): Promise<{ todayBook: TodayBookPick | null; pictureWalks: PictureWalkBook[] }> {
+export async function loadDayBookFor(place: 'complete' | 'home', childId: string, now: Date, finishing?: string): Promise<{ todayBook: TodayBookPick | null; pictureWalks: PictureWalkBook[] }> {
   const [context, reads, limit] = await Promise.all([kidsCurriculumContext(childId, now), loadBookReads(childId), guardianLimitOf(childId)])
   const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined
   const stage = currentStage(context.state.unitId, context.catalog.islands)
@@ -134,7 +134,9 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
     bookReadAt: reads.filter(isTodayBookRead).map(read => read.at), now,
   }, place)
   if (slot === 'none') return { todayBook: null, pictureWalks: [] }
-  const [learnedWords, shelves] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadBookShelves('empty', now.getTime())])
+  // 마지막 활동에서 미리 고를 때(9차): 지금 하는 코스(이 아이의 열린 코스일 때만)를 마친 것으로 보고 고른다 — 완료 뒤 고른 것과 같다.
+  const done = finishing && finishing === context.state.courseId ? [...context.state.completedCourseIds, finishing] : context.state.completedCourseIds
+  const [learnedWords, shelves] = await Promise.all([learnedWordsOf(done), loadBookShelves('empty', now.getTime())])
   // 아이 화면으로 나가는 값 — 정답은 지운다(채점·정답 보여 주기는 서버 액션).
   const pickIsland = bookPickIsland(island)
   const pick = pickTodayBook(shelves.today, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland })

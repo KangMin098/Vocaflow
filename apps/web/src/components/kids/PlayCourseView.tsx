@@ -2,7 +2,7 @@
 'use client'
 import { KidsCoursePlayer, KidsHome } from './KidsApp'
 import { KidsQuizSupport, KidsUnitQuiz } from './KidsUnitQuiz'
-import { PlayCourseFinish } from './PlayCompleteView'
+import { PlayCourseFinish, prefetchCourseFinish } from './PlayCompleteView'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import type { PlayCourseData } from '@/lib/play-port/course'
 
@@ -18,5 +18,5 @@ export function PlayCourseView({ data, port }: { data: Exclude<PlayCourseData, {
   const book = data.rewardsEnabled ? { onBookBegin: port.beginBookRead.bind(null, child, course.id, course.revision), onBookPage: port.recordBookPage.bind(null, child, course.id, course.revision) } : {}
   // 코스 뒤 오늘의 책 자리(8차): 완료 주소와 같은 책을 코스 화면 안의 완료에도 붙인다 — 첫날에도 비지 않게(읽어 주기 책 → 그림 산책).
   if (data.view === 'complete') return <PlayCourseFinish childId={child} course={course} {...book} />
-  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} renderComplete={() => <PlayCourseFinish childId={child} course={course} {...book} />} />
+  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} renderComplete={() => <PlayCourseFinish childId={child} course={course} {...book} />} onLastActivity={() => { void prefetchCourseFinish(child, course.id) }} />
 }

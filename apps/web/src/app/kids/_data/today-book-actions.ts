@@ -102,12 +102,13 @@ export async function loadMoreBooks(childId: string, afterBookId: string, bookma
 /**
  * 코스 화면 안에서 코스를 마친 뒤(완료 화면) 둘 오늘의 책 — 방법 정렬 8차. 완료 주소(/complete)와 같은 loadDayBookFor('complete') 결과다.
  * 구간 가에서 읽어 줄 책이 없으면 그림 산책 후보가 오고, 둘 다 없을 때만 비운다. 정답은 지운 채로 나간다.
+ * 9차: 마지막 활동에 들어갈 때 미리 부른다 — 그 코스가 아이의 열린 코스면 마친 것으로 보고 고른다(완료 뒤와 같은 책).
  */
 export async function loadCourseFinishBook(childId: string, courseId: string): Promise<{ todayBook: TodayBookPick | null; pictureWalks: PictureWalkBook[]; metBefore: string[] }> {
   if (!UUID.test(childId) || typeof courseId !== 'string' || courseId.length > 120) throw new Error('잘못된 요청이에요.')
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
-  const [day, curriculum] = await Promise.all([loadDayBookFor('complete', childId, new Date()), loadKidsCurriculum(childId)])
+  const [day, curriculum] = await Promise.all([loadDayBookFor('complete', childId, new Date(), courseId), loadKidsCurriculum(childId)])
   return { ...day, metBefore: wordsMetBefore(curriculum.completedCourseIds, courseId) }
 }
 

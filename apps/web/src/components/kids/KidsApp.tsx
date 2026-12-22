@@ -212,7 +212,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   </main>
 }
 
-export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin, renderComplete }: { course: KidsCourse; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void>; /** 코스를 마친 뒤 완료 화면(없으면 기본 KidsComplete) — 오늘의 책 자리를 붙일 때 */ renderComplete?: () => React.ReactNode } & BookBindings) {
+export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin, renderComplete, onLastActivity }: { course: KidsCourse; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void>; /** 코스를 마친 뒤 완료 화면(없으면 기본 KidsComplete) — 오늘의 책 자리를 붙일 때 */ renderComplete?: () => React.ReactNode; /** 마지막 활동에 들어갈 때 한 번 — 완료 화면 재료를 미리 받을 때(9차) */ onLastActivity?: () => void } & BookBindings) {
   const [session, setSession] = useState<Session>({ courseId: course.id, revision: course.revision, index: 0, attempts: [] })
   const [loaded, setLoaded] = useState(false)
   const [exit, setExit] = useState(false)
@@ -242,6 +242,10 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     setSession(saved ?? { courseId, revision, index: 0, attempts: [] }); setBegun(false); setLoaded(true)
     track({ name: 'kids_viewed', props: { surface: 'course' } })
   }, [courseId, revision, initialProgress, activityCount, stop])
+  const lastActivity = loaded && session.courseId === courseId && session.index === activityCount - 1
+  const lastActivityRef = useRef(onLastActivity)
+  useEffect(() => { lastActivityRef.current = onLastActivity }, [onLastActivity])
+  useEffect(() => { if (lastActivity) lastActivityRef.current?.() }, [lastActivity, courseId])
   const activity = course.activities[session.index]
   // 저장 실패: 한국어 room-error 녹음을 자동으로 틀지 않는다(방법 정렬 2차 §1.3) — 영어 한마디 try-again(녹음이 없으면 조용히) + 동그란 화살표 그림.
   function sayTryAgain() { const cue = autoCueSrc('try-again'); if (cue) void play(cue) }
