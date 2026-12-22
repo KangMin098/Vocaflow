@@ -60,9 +60,10 @@ const flushing = new Map<string, Promise<{ sent: number; left: number }>>()
 export function flushBookReads(storage: OutboxStorage, childId: string, send: (item: BookReadOutboxItem) => Promise<unknown>, now: () => number = Date.now): Promise<{ sent: number; left: number }> {
   const running = flushing.get(childId)
   if (running) return running.then(() => flushBookReads(storage, childId, send, now))
-  const locks = typeof navigator !== 'undefined' ? (navigator as Navigator & { locks?: { request: <T>(name: string, run: () => Promise<T>) => Promise<T> } }).locks : undefined
-  const run = () => drain(storage, childId, send, now())
-  const work = (locks ? locks.request(key(childId), run) : run()).finally(() => flushing.delete(childId))
+  type Result = { sent: number; left: number }
+  const locks = typeof navigator !== 'undefined' ? (navigator as { locks?: { request: (name: string, run: () => Promise<Result>) => Promise<Result> } }).locks : undefined
+  const run = (): Promise<Result> => drain(storage, childId, send, now())
+  const work: Promise<Result> = (locks ? locks.request(key(childId), run) : run()).finally(() => flushing.delete(childId))
   flushing.set(childId, work)
   return work
 }
