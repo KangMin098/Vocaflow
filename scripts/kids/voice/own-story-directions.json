@@ -1,0 +1,2530 @@
+{
+ "source": "library_books manual own-island1-* (열리는 책 3·4차)",
+ "directions": [
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "8375b23f-0ffc-43fa-9303-9cc3abd48051",
+   "title": "Animals",
+   "flavor": "counting",
+   "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a brown bear.",
+     "say_text": "I see a brown bear.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a yellow bird.",
+     "say_text": "I see a yellow bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a cat.",
+     "say_text": "I see a cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a dog.",
+     "say_text": "I see a dog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see a cow.",
+     "say_text": "I see a cow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a fish.",
+     "say_text": "I see a fish.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "One, two, three, four, five, six!",
+     "say_text": "One, two, three, four, five, six!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "15cf0eaf-79d1-4d25-a2e4-19f86c2f7d9c",
+   "title": "Colors",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see red.",
+     "say_text": "I see red.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I see blue.",
+     "say_text": "I see blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see yellow.",
+     "say_text": "I see yellow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I see green.",
+     "say_text": "I see green.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see orange.",
+     "say_text": "I see orange.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I see pink.",
+     "say_text": "I see pink.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see brown.",
+     "say_text": "I see brown.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I see black.",
+     "say_text": "I see black.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see white.",
+     "say_text": "I see white.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a yellow sun!",
+     "say_text": "I see a yellow sun!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "bb3d20ab-fea0-4c09-b2c8-daffe84079fc",
+   "title": "Numbers",
+   "flavor": "counting",
+   "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see one hat.",
+     "say_text": "I see one hat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see one cup.",
+     "say_text": "I see one cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see two cups.",
+     "say_text": "I see two cups.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see three cups.",
+     "say_text": "I see three cups.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "One, two, three cups!",
+     "say_text": "One, two, three cups!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "85d2045d-e4da-4183-8dc0-65a3ed75520d",
+   "title": "Things",
+   "flavor": "bedtime",
+   "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see the sun.",
+     "say_text": "I see the sun.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see the moon.",
+     "say_text": "I see the moon.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see the star.",
+     "say_text": "I see the star.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see the rain.",
+     "say_text": "I see the rain.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see the cup.",
+     "say_text": "I see the cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see the hat.",
+     "say_text": "I see the hat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I see the egg.",
+     "say_text": "I see the egg.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I see the book.",
+     "say_text": "I see the book.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I see the sun and moon!",
+     "say_text": "I see the sun and moon!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "f002e755-5ab0-4b01-9c58-96f370e257c4",
+   "title": "Animal Homes",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a cat.",
+     "say_text": "I see a cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I see a box.",
+     "say_text": "I see a box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a bird.",
+     "say_text": "I see a bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I see a tree.",
+     "say_text": "I see a tree.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a fish.",
+     "say_text": "I see a fish.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I see water.",
+     "say_text": "I see water.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a dog.",
+     "say_text": "I see a dog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I see a bed.",
+     "say_text": "I see a bed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see a mouse.",
+     "say_text": "I see a mouse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I see a shoe.",
+     "say_text": "I see a shoe.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "A cow and a horse!",
+     "say_text": "A cow and a horse!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "0e5d5e97-072d-4c3c-9629-4596ab8cdf77",
+   "title": "Animal Sounds",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a brown bear.",
+     "say_text": "Here is a brown bear.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a yellow bird.",
+     "say_text": "Here is a yellow bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a big horse.",
+     "say_text": "Here is a big horse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is a small mouse.",
+     "say_text": "Here is a small mouse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a fish.",
+     "say_text": "Here is a fish.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a cow.",
+     "say_text": "Here is a cow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Moo!",
+     "say_text": "Moo!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "b56d7db9-b15d-463a-b23a-eac262a5b493",
+   "title": "Big Small",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "The horse is big.",
+     "say_text": "The horse is big.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "The mouse is small.",
+     "say_text": "The mouse is small.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "The tree is big.",
+     "say_text": "The tree is big.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "The car is red.",
+     "say_text": "The car is red.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This box is big.",
+     "say_text": "This box is big.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "This box is small.",
+     "say_text": "This box is small.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Big horse, small mouse!",
+     "say_text": "Big horse, small mouse!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d9abf26c-a08d-4d9a-8351-a46d0e2d0bc5",
+   "title": "Body Friends",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is my head.",
+     "say_text": "This is my head.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "This is my eye.",
+     "say_text": "This is my eye.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This is my ear.",
+     "say_text": "This is my ear.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "This is my mouth.",
+     "say_text": "This is my mouth.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This is my hand.",
+     "say_text": "This is my hand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "This is my foot.",
+     "say_text": "This is my foot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Head, eyes, ears, and mouth!",
+     "say_text": "Head, eyes, ears, and mouth!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "148ddec6-7fa8-489d-94fe-2b8792e4430a",
+   "title": "Breakfast",
+   "flavor": "call_response",
+   "line": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Is it water?",
+     "say_text": "Is it water?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "It is milk!",
+     "say_text": "It is milk!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Is it milk?",
+     "say_text": "Is it milk?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It is water!",
+     "say_text": "It is water!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Is it bread?",
+     "say_text": "Is it bread?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "It is rice!",
+     "say_text": "It is rice!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Is it cake?",
+     "say_text": "Is it cake?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is bread!",
+     "say_text": "It is bread!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Is it bread?",
+     "say_text": "Is it bread?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "It is cake!",
+     "say_text": "It is cake!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "It is cake and milk!",
+     "say_text": "It is cake and milk!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [
+    "p03s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "9eabc6f9-d32d-46a9-8b28-17bb5039ca71",
+   "title": "Color Room",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "My bed is blue.",
+     "say_text": "My bed is blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "My cup is red.",
+     "say_text": "My cup is red.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "My hat is green.",
+     "say_text": "My hat is green.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "My shoe is yellow.",
+     "say_text": "My shoe is yellow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "My box is brown.",
+     "say_text": "My box is brown.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My star is yellow!",
+     "say_text": "My star is yellow!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "A brown box, a yellow star!",
+     "say_text": "A brown box, a yellow star!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "89213c1d-9ef3-4c19-a902-49a047063608",
+   "title": "Count Picnic",
+   "flavor": "counting",
+   "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "We have one cup.",
+     "say_text": "We have one cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "We have two cups.",
+     "say_text": "We have two cups.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "We have bread and milk.",
+     "say_text": "We have bread and milk.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "We have two eggs.",
+     "say_text": "We have two eggs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "We have cake!",
+     "say_text": "We have cake!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "One, two, three, four.",
+     "say_text": "One, two, three, four.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "My family!",
+     "say_text": "My family!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "f1c99de2-956e-4b04-9230-7829d60f09f9",
+   "title": "Dress Up",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "My hair is brown.",
+     "say_text": "My hair is brown.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "My hat is green.",
+     "say_text": "My hat is green.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This is my head.",
+     "say_text": "This is my head.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "My shoe is yellow.",
+     "say_text": "My shoe is yellow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This is my foot.",
+     "say_text": "This is my foot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My bag is green.",
+     "say_text": "My bag is green.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "My green hat and green bag!",
+     "say_text": "My green hat and green bag!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "025bcea7-9654-4489-8d80-7d54ddad576c",
+   "title": "Everyday Review",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my mom.",
+     "say_text": "Here is my mom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is my hand.",
+     "say_text": "Here is my hand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is my bread.",
+     "say_text": "Here is my bread.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I eat bread.",
+     "say_text": "I eat bread.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I run, run, run!",
+     "say_text": "I run, run, run!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My box is big.",
+     "say_text": "My box is big.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "My box is small!",
+     "say_text": "My box is small!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "c9942e57-e9ec-4d3a-a85d-9db802be40e4",
+   "title": "Family Trip",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "The car is red.",
+     "say_text": "The car is red.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Mom is happy.",
+     "say_text": "Mom is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Dad is happy.",
+     "say_text": "Dad is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "The baby is happy.",
+     "say_text": "The baby is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "The family is happy.",
+     "say_text": "The family is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "The tree is green.",
+     "say_text": "The tree is green.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Go, car, go!",
+     "say_text": "Go, car, go!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "7ba74557-3f55-4fb1-b5b7-44be0508a459",
+   "title": "Feelings",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is my family.",
+     "say_text": "This is my family.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Mom is happy.",
+     "say_text": "Mom is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Dad is happy.",
+     "say_text": "Dad is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "The baby is happy.",
+     "say_text": "The baby is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "My brother is sad.",
+     "say_text": "My brother is sad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Cake!",
+     "say_text": "Cake!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "My brother is happy.",
+     "say_text": "My brother is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "My family is happy!",
+     "say_text": "My family is happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "bd130160-34f9-4f7c-a852-5d6c71c4049f",
+   "title": "Feet Go",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I can run.",
+     "say_text": "I can run.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I can sit.",
+     "say_text": "I can sit.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I can go up.",
+     "say_text": "I can go up.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I can go down.",
+     "say_text": "I can go down.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "My leg can go up.",
+     "say_text": "My leg can go up.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My foot can go down.",
+     "say_text": "My foot can go down.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Run, run, run!",
+     "say_text": "Run, run, run!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I can go!",
+     "say_text": "I can go!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "0b7a4522-870b-4950-ba37-fd16ea6d373c",
+   "title": "First Picnic",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I have a green bag.",
+     "say_text": "I have a green bag.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I have a red cup.",
+     "say_text": "I have a red cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I have one egg.",
+     "say_text": "I have one egg.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I have a book.",
+     "say_text": "I have a book.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I have a dog.",
+     "say_text": "I have a dog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "My dog!",
+     "say_text": "My dog!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I have one bag.",
+     "say_text": "I have one bag.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I have one dog!",
+     "say_text": "I have one dog!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "af4dab62-3c86-4172-902b-da1b9488bbcd",
+   "title": "Garden Trip",
+   "flavor": "nature",
+   "line": "Picture book about nature for a 7-year-old: interested and gently amazed, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "A red car.",
+     "say_text": "A red car.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Dad is happy.",
+     "say_text": "Dad is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p01s1"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "A green tree.",
+     "say_text": "A green tree.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p01s1"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "A yellow bird.",
+     "say_text": "A yellow bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p01s1"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "The sun is yellow.",
+     "say_text": "The sun is yellow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Rain!",
+     "say_text": "Rain!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Run, run, run!",
+     "say_text": "Run, run, run!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [
+    "p01s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d3e8c2cd-4aed-4354-8269-497eca1ac28c",
+   "title": "Hands Help",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my hand.",
+     "say_text": "Here is my hand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is my arm.",
+     "say_text": "Here is my arm.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a red cup.",
+     "say_text": "Here is a red cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is a book.",
+     "say_text": "Here is a book.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a box.",
+     "say_text": "Here is a box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a door.",
+     "say_text": "Here is a door.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a cake!",
+     "say_text": "Here is a cake!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Eat, eat!",
+     "say_text": "Eat, eat!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "93a184a0-5730-4649-8bd9-a29f92e60057",
+   "title": "Island Review",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "A red car.",
+     "say_text": "A red car.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p01s1"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "Two red cups.",
+     "say_text": "Two red cups.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p01s1"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "My family.",
+     "say_text": "My family.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p01s1"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "A brown horse.",
+     "say_text": "A brown horse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "My brother is cold.",
+     "say_text": "My brother is cold.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My brother is happy!",
+     "say_text": "My brother is happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [
+    "p01s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160",
+   "title": "Look Listen",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is my eye.",
+     "say_text": "This is my eye.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "This is my ear.",
+     "say_text": "This is my ear.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This is my mouth.",
+     "say_text": "This is my mouth.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "This is my hair.",
+     "say_text": "This is my hair.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This is my hand.",
+     "say_text": "This is my hand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My eyes, my ears, my mouth!",
+     "say_text": "My eyes, my ears, my mouth!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "529a89a3-4c6d-4d34-8997-25966c02695c",
+   "title": "Move Together",
+   "flavor": "bedtime",
+   "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I can run.",
+     "say_text": "I can run.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I can sit.",
+     "say_text": "I can sit.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I can eat bread.",
+     "say_text": "I can eat bread.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I can go up.",
+     "say_text": "I can go up.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I can go down.",
+     "say_text": "I can go down.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I can sleep.",
+     "say_text": "I can sleep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Sleep, sleep!",
+     "say_text": "Sleep, sleep!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "357b336f-ccc1-4f59-84c7-dbb732d28dc3",
+   "title": "My Family",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I like my mom.",
+     "say_text": "I like my mom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I like my dad.",
+     "say_text": "I like my dad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I like my brother.",
+     "say_text": "I like my brother.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I like my sister.",
+     "say_text": "I like my sister.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I like the baby.",
+     "say_text": "I like the baby.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My mom, my dad, my family!",
+     "say_text": "My mom, my dad, my family!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d82e0af0-7f86-4b97-887a-391930a0e909",
+   "title": "My Room",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my door.",
+     "say_text": "Here is my door.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is my blue bed.",
+     "say_text": "Here is my blue bed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is my green bag.",
+     "say_text": "Here is my green bag.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is my green book.",
+     "say_text": "Here is my green book.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is my red cup.",
+     "say_text": "Here is my red cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is my box.",
+     "say_text": "Here is my box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "My red cup.",
+     "say_text": "My red cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "My brown box!",
+     "say_text": "My brown box!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "468710dc-f493-4220-a351-b51025cb6f57",
+   "title": "Opposite Play",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Go up, up, up!",
+     "say_text": "Go up, up, up!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Go down, down, down!",
+     "say_text": "Go down, down, down!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This box is big.",
+     "say_text": "This box is big.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "This box is small.",
+     "say_text": "This box is small.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This cup is hot.",
+     "say_text": "This cup is hot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Cold, cold!",
+     "say_text": "Cold, cold!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "My blue hat!",
+     "say_text": "My blue hat!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Cold?",
+     "say_text": "Cold?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "This cup is hot!",
+     "say_text": "This cup is hot!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p05s1"
+    }
+   ],
+   "refrains": [
+    "p05s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d294b31f-d3e7-41b4-8b61-22c75fea1e35",
+   "title": "Outside Review",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "My hat is green.",
+     "say_text": "My hat is green.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "My shoe is yellow.",
+     "say_text": "My shoe is yellow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "My horse is brown.",
+     "say_text": "My horse is brown.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "My tree is green.",
+     "say_text": "My tree is green.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "It is cold.",
+     "say_text": "It is cold.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "My hat is on.",
+     "say_text": "My hat is on.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Run, horse, run!",
+     "say_text": "Run, horse, run!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Happy, happy!",
+     "say_text": "Happy, happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "23049aa0-d139-4c0c-951d-913f71e8b5cf",
+   "title": "Snack Party",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I like bread.",
+     "say_text": "I like bread.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I like milk.",
+     "say_text": "I like milk.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I like water.",
+     "say_text": "I like water.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I like eggs.",
+     "say_text": "I like eggs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I like cake!",
+     "say_text": "I like cake!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I eat bread.",
+     "say_text": "I eat bread.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Happy, happy!",
+     "say_text": "Happy, happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "b5af451b-f361-4ecc-b4b5-ff2d89fd76af",
+   "title": "Together Review",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my arm.",
+     "say_text": "Here is my arm.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is my leg.",
+     "say_text": "Here is my leg.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is my eye.",
+     "say_text": "Here is my eye.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is the moon.",
+     "say_text": "Here is the moon.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is my cake.",
+     "say_text": "Here is my cake.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My cake!",
+     "say_text": "My cake!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Happy, happy!",
+     "say_text": "Happy, happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "baf4745b-d959-4e49-8951-172818239f9b",
+   "title": "Warm Cold",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "The sun is hot.",
+     "say_text": "The sun is hot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "It is hot.",
+     "say_text": "It is hot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "Water, water!",
+     "say_text": "Water, water!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "The rain is cold.",
+     "say_text": "The rain is cold.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "It is cold.",
+     "say_text": "It is cold.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "My hat is blue.",
+     "say_text": "My hat is blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "It is cold.",
+     "say_text": "It is cold.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p04s1"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "My cup is hot!",
+     "say_text": "My cup is hot!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [
+    "p04s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "20a4341e-b87a-4f10-baa3-a9836e177246",
+   "title": "Pip Snack",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is the bread.",
+     "say_text": "Here is the bread.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Here is the cup.",
+     "say_text": "Here is the cup.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is the milk.",
+     "say_text": "Here is the milk.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "Dad is happy.",
+     "say_text": "Dad is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "We eat the bread.",
+     "say_text": "We eat the bread.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "We drink the milk.",
+     "say_text": "We drink the milk.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1,
+   "own_story": true
+  }
+ ]
+}
