@@ -19,6 +19,12 @@ export function bookPagesSha(pages: readonly { text: string; url: string }[]): s
   return sha(pages.map((p) => ({ text: p.text.trim().replace(/\s+/g, ' '), url: p.url })))
 }
 
+/** 그림 산책 층 해시 — 「가리킬 것 없음」 쪽이 있으면 함께 묶는다(없으면 walkPointsSha 와 같아 앞서 발행한 판정이 그대로 산다). */
+export function walkLayerSha(layer: Pick<WalkLayer, 'points' | 'no_point'>): string {
+  const np = [...new Set(layer.no_point ?? [])].sort((a, b) => a - b)
+  return np.length ? sha({ points: layer.points.map((p) => ({ illustration: p.illustration, word: p.word })), no_point: np }) : walkPointsSha(layer.points)
+}
+
 /** 가리킬 것 해시. */
 export function walkPointsSha(points: WalkLayer['points']): string {
   return sha(points.map((p) => ({ illustration: p.illustration, word: p.word })))

@@ -323,12 +323,14 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 두 관문의 ④ 쓰임은 카탈로그 `curation_meta.play_usage` 가 정본. 카탈로그 source 검사 제약 밖인 자체 이야기(source manual)만 책 행 `library_books.curation_metadata.play_usage` 에서 읽는다(`usageMetaOf`, 2026-12-22 5차).
 - **그림 산책**(`walkGate`): ①·④ + §30 가리킬 것(두 AI 일치). 낭독·질문·이끎 소리 없음. 글 없는 책 = `word_count` 0 또는 `wordless` 층.
 - 판정 입력 모으기 `evalOpenBook`(`open-book-eval.ts`) — 재고·개발 발행·스크립트가 같이 쓴다.
+- 그림 산책 `walk.no_point`(선택 · 6차 2026-12-22): 3회차까지 두 AI 가 갈린 쪽 = 「가리킬 것 없음」. 그 쪽엔 가리킬 것을 두지 않고(앱은 그 쪽을 그림만 보여 준다), 뺀 쪽 제외 쪽 수의 1/4(최소 1쪽)까지, 가리킬 쪽 하나는 남아야 한다. 판정 해시 `walkLayerSha`(없음 쪽 없으면 `walkPointsSha` 와 같다).
 
 ### 32. 개발 발행 표시 — `elements.dev_gates`
 
 - 개발 발행(`release: 'dev'`) 때 통과한 관문을 남긴다: `['read_aloud']` · `['read_aloud','guide']` · `['picture_walk']`. **칸이 없는 옛 개발 발행 = `['guide']`**(옛 관문은 이끎 관문뿐 — `readDevGates`). 해제 때 `release` 와 함께 뺀다.
 - 앱 이끎(`guideReadable`)은 개발 발행 중 `dev_gates` 에 `'guide'` 가 있을 때만 읽는다 — 읽어 줄 책 관문만 통과한 책이 이끎 책처럼 보이지 않는다.
 - `loadDevOpenBooks()`(§27) 는 이제 새 관문을 쓴다: 개발 열림 = 운영 열림 또는 (관문 통과 + 그 관문으로 개발 발행). 옛 이끎 관문 개발 발행만으로는 읽어 줄 책에 세지 않는다. 반환 모양은 그대로.
+- `DevOpenBook` 더한 칸(6차 §3 · 2026-12-22): `groups`(가·나·다·라, 섬 단계로) · `usageBands`(쓰임 판정 구간) · `meaningLemmas`(쪽 글 뜻 낱말 원형 — 기능어 39낱말·뺀 쪽 제외, `read-aloud-words.ts`) · `premeetWords`. **앱은 `devOpenForIsland(books, island)` 로 고른다** — 같은 구간 + 쓰임 구간 안 책만, 없으면 「오늘의 책 없음」(구간 밖 대체 금지 · Granddad is Sick 일). 읽어 주기 적합도는 `meaningKnownRatio(lemmas, 아는 낱말, premeet)`.
 
 ## 요청 (앱 세션이 적는다)
 
@@ -358,4 +360,5 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 8 | 2026-12-21 | 본문 낱말 수 `word_count`(+`word_count_basis`)·묶음 `series` — 해시에서 뺌(옛 해시 그대로), 들머리 확인 `unit_precheck` 별도 묶음(정답·들을 낱말은 서버 전용, `precheckForScreen`) — 모두 선택 칸 |
 | 9 | 2026-12-21 | 낭독 벌 `narration_sets`(해시에서 뺌, 이야기 벌 없으면 듣기도 또렷한 벌) · 열림 조건 낭독 = 또렷한 벌 모든 문장 · 개발 쓰임 판정 `play_usage.ai_agreement`(두 AI 일치, 운영은 사용자 확정 그대로) · 개발에서 열리는 책 `loadDevOpenBooks()` — 모두 선택 칸 |
 | 10 | 2026-12-21 | 개발 열림 목록 `kind`(read_aloud · picture_walk) — 글 없는 책은 그림 산책으로 연다(낭독 조건 없음) · 선택 칸 |
+| 11 | 2026-12-22 | 관문 셋(읽어 줄 책·그림 산책·이끎) · `dev_gates` · 개발 열림 `groups`·`usageBands`·`meaningLemmas`·`premeetWords`·`devOpenForIsland` · 그림 산책 `walk.no_point` — 모두 선택 칸 |
 | 11 | 2026-12-22 | 관문 나눔 — 읽어 줄 책 층 `read_aloud`(내용 질문·두 AI 판정·가리키기만) · 그림 산책 층 `walk` · 개발 발행 `dev_gates`(칸 없음 = 이끎) · `loadDevOpenBooks()` 새 관문 · 이끎 관문·운영 관문 그대로 — 모두 선택 칸 |

@@ -4,7 +4,7 @@
 import { readWordCount, type WordCountBasis } from './book-bundle'
 import { narrationStateOf } from './band-stock'
 import { readAloudGate, readReadAloudLayer, readWalkLayer, walkGate, type GatePage, type OpenBookKind, type OpenGateResult } from './open-book-gate'
-import { bookPagesSha, readAloudQuestionsSha, walkPointsSha } from './open-book-sha'
+import { bookPagesSha, readAloudQuestionsSha, walkLayerSha } from './open-book-sha'
 import { readPremeet } from './story-words'
 import { readNarrationV2 } from '@/lib/play-content/narration'
 import { wordClipSrc } from '@/lib/play-content/voice'
@@ -60,7 +60,7 @@ export function evalOpenBook(elements: Record<string, unknown>, book: OpenBookRo
   const common = { kidsRightsOk: book.age_band === 'kids' && book.license_ok, usageDevOk, pages, excluded }
   if (isWalkBundle(elements)) {
     const layer = readWalkLayer(elements)
-    return { kind: 'picture_walk', ...walkGate({ ...common, layer, walkSha: layer ? walkPointsSha(layer.points) : null }) }
+    return { kind: 'picture_walk', ...walkGate({ ...common, layer, walkSha: layer ? walkLayerSha(layer) : null }) }
   }
   const layer = readReadAloudLayer(elements)
   const premeet = readPremeet(elements).words

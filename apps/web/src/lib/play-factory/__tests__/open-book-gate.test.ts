@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-factory/__tests__/open-book-gate.test.ts
 import { describe, expect, it } from 'vitest'
 import { aiAgreed, readAloudGate, readDevGates, walkGate, type AiJudge, type ReadAloudGateInput, type ReadAloudLayer, type WalkGateInput } from '../open-book-gate'
-import { bookPagesSha, readAloudQuestionsSha, walkPointsSha } from '../open-book-sha'
+import { bookPagesSha, readAloudQuestionsSha, walkLayerSha, walkPointsSha } from '../open-book-sha'
 
 const j = (model: string, actor: string, sha: string, verdict: 'agree' | 'reject' = 'agree'): AiJudge => ({ kind: 'ai_review', model, actor, at: '2026-12-22T00:00:00Z', verdict, sha })
 const pages = [{ text: 'I see a cat.', image: true }, { text: 'The cat can hop.', image: true }, { text: 'Hop, cat, hop!', image: true }]
@@ -61,6 +61,24 @@ describe('walkGate — 그림 산책', () => {
     expect(walkGate({ ...w(), layer: { ...w().layer!, points: points.slice(0, 1) } }).reasons).toContain('walk.points')
     expect(walkGate({ ...w(), pages: [...wp, { text: 'Story by X', image: true }], excluded: [2] }).ok).toBe(true)
     expect(walkGate({ ...w(), usageDevOk: false, kidsRightsOk: false }).reasons).toEqual(['kids_rights', 'usage'])
+  })
+  it('「가리킬 것 없음」 쪽 — 두 AI 가 그 쪽까지 묶은 해시로 통과, 쪽 수의 1/4 까지', () => {
+    const p5 = Array.from({ length: 5 }, () => ({ text: '', image: true }))
+    const pts = [0, 1, 2, 4].map((i) => ({ illustration: i, word: 'cat' }))
+    const lay = { version: 1 as const, points: pts, no_point: [3] }
+    const sh = walkLayerSha(lay)
+    const ok: WalkGateInput = { kidsRightsOk: true, usageDevOk: true, pages: p5, layer: { ...lay, judges: [j('claude-opus-5-5', 'a', sh), j('gpt-6-codex', 'b', sh)] }, walkSha: sh }
+    expect(walkGate(ok)).toEqual({ ok: true, reasons: [] })
+    expect(sh).not.toBe(walkPointsSha(pts))
+    expect(walkLayerSha({ points: pts })).toBe(walkPointsSha(pts))
+    // 판정이 no_point 없는 해시에 묶였으면 두 AI 일치가 아니다
+    expect(walkGate({ ...ok, layer: { ...ok.layer!, judges: [j('claude-opus-5-5', 'a', walkPointsSha(pts)), j('gpt-6-codex', 'b', walkPointsSha(pts))] } }).reasons).toEqual(['walk.ai_agree'])
+    // 그 쪽에 가리킬 것을 함께 두면 막는다
+    expect(walkGate({ ...ok, layer: { ...ok.layer!, points: [...pts, { illustration: 3, word: 'dog' }] } }).reasons).toContain('walk.points')
+    // 1/4 를 넘으면 막는다(5쪽 → 1쪽까지)
+    expect(walkGate({ ...ok, layer: { ...ok.layer!, points: pts.slice(0, 3), no_point: [3, 4] } }).reasons).toContain('walk.no_point')
+    // 없는 쪽 번호
+    expect(walkGate({ ...ok, layer: { ...ok.layer!, no_point: [9] } }).reasons).toContain('walk.no_point')
   })
 })
 

@@ -60,8 +60,13 @@ export interface ReadAloudLayer {
 export interface WalkLayer {
   version: 1
   points: { illustration: number; word: string }[]
-  /** sha = walkPointsSha(points) */
+  /** sha = walkLayerSha(layer) — no_point 가 없으면 walkPointsSha(points) 와 같다 */
   judges: AiJudge[]
+  /**
+   * 「가리킬 것 없음」 쪽(삽화 차례 번호) — 3회차까지 두 AI 가 갈린 쪽만(열리는 책 6차 §2). 그 쪽엔 가리킬 것을 두지 않는다.
+   * 한 권에 쪽 수(뺀 쪽 제외)의 1/4 까지(최소 1쪽), 가리킬 쪽이 하나는 남아야 한다.
+   */
+  no_point?: number[]
 }
 
 export interface GatePage { text: string; image: boolean }
@@ -170,10 +175,13 @@ export function walkGate(input: WalkGateInput): OpenGateResult {
   if (!need.length) reasons.push('pages.none')
   else if (need.some(({ p }) => !p.image)) reasons.push('pages.image_missing')
   const pts = input.layer?.points ?? []
+  const noPoint = new Set(input.layer?.no_point ?? [])
+  if (noPoint.size && ([...noPoint].some((i) => !need.some((n) => n.i === i)) || noPoint.size > Math.max(1, Math.floor(need.length / 4)) || noPoint.size >= need.length)) reasons.push('walk.no_point')
+  const pointNeed = need.filter(({ i }) => !noPoint.has(i))
   const byPage = new Map<number, number>()
   for (const p of pts) byPage.set(p.illustration, (byPage.get(p.illustration) ?? 0) + 1)
   const badWord = pts.some((p) => typeof p.word !== 'string' || !/^[a-z][a-z' -]{0,30}$/.test(p.word))
-  if (!pts.length || need.some(({ i }) => byPage.get(i) !== 1) || pts.some((p) => !need.some(({ i }) => i === p.illustration)) || badWord) reasons.push('walk.points')
+  if (!pts.length || pointNeed.some(({ i }) => byPage.get(i) !== 1) || pts.some((p) => !pointNeed.some(({ i }) => i === p.illustration)) || badWord) reasons.push('walk.points')
   if (!aiAgreed(input.layer?.judges, input.walkSha)) reasons.push('walk.ai_agree')
   return { ok: reasons.length === 0, reasons }
 }
@@ -189,7 +197,8 @@ export function readReadAloudLayer(e: unknown): ReadAloudLayer | null {
 export function readWalkLayer(e: unknown): WalkLayer | null {
   const l = (e as { walk?: Partial<WalkLayer> } | null)?.walk
   if (!l || l.version !== 1 || !Array.isArray(l.points)) return null
-  return { version: 1, points: l.points, judges: Array.isArray(l.judges) ? l.judges : [] }
+  const noPoint = Array.isArray(l.no_point) ? l.no_point.filter((n): n is number => Number.isInteger(n)) : []
+  return { version: 1, points: l.points, judges: Array.isArray(l.judges) ? l.judges : [], ...(noPoint.length ? { no_point: noPoint } : {}) }
 }
 
 /** elements.dev_gates — 개발 발행 때 통과한 관문. release 'dev' 인데 칸이 없으면 옛 개발 발행 = ['guide']. dev 가 아니면 빈 배열. */
