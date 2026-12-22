@@ -298,12 +298,266 @@ for (const [scene, sel] of [['home', '.pc-root button, .pc-root a'], ['player', 
   if (v) pressScreens.push({ scene, ...v })
   await ctx.close()
 }
+// ── 무거운 구간 프레임(r2 모션 채점 기준 3): 바다→섬 당기기 · 섬 들어가 핍 걷기 · 하루 마침 보상 — CPU ×1·×4 ──
+// 짧은 구간이라 「최저(1초 창)」 대신 구간 평균 · 가장 긴 한 프레임 · 하위 5% 를 함께 남긴다. 판정은 구간 평균 ≥55 · 하위 5% ≥45.
+const segOf = (dts: number[]) => {
+  const sorted = [...dts].sort((a, b) => b - a)
+  const avg = dts.length ? 1000 / (dts.reduce((a, b) => a + b, 0) / dts.length) : 0
+  return { frames: dts.length, avgFps: +avg.toFixed(1), p5Fps: dts.length ? +(1000 / sorted[Math.floor(sorted.length * 0.05)]).toFixed(1) : 0, worstMs: dts.length ? +sorted[0].toFixed(1) : 0 }
+}
+const heavy = [] as { seg: string; cpu: number; frames: number; avgFps: number; p5Fps: number; worstMs: number; note: string }[]
+for (const cpu of [1, 4]) {
+  // 바다 → 섬(같은 카메라) 그리고 섬 안 핍 걷기
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+    const page = await ctx.newPage()
+    await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+    await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#island`)
+    const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]')
+    await island1.first().waitFor({ timeout: 20000 })
+    await page.waitForFunction(() => (window.__pcMotion?.sea?.frames ?? 0) > 20 || window.__pcMotion?.sea?.renderer === 'fallback', null, { timeout: 30000 }).catch(() => undefined)
+    const cdp = await ctx.newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
+    const box = await island1.first().boundingBox()
+    // 당기기(누른 뒤 0.72초 — DIVE_MS 640 + 80)와 그 뒤 장면 층 준비 순간(0.72~1.6초)을 나눠 남긴다
+    await page.evaluate(() => { (window as any).__diveP = new Promise<{ dts: number[]; after: number[]; diveSeen: boolean; seaUnderIsland: boolean }>(resolve => {
+      const out: number[] = []; const after: number[] = []; let last = 0; let diveSeen = false; let seaUnderIsland = false
+      let t0 = 0
+      window.addEventListener('pointerdown', () => { t0 = performance.now() }, { capture: true, once: true })
+      const end = performance.now() + 2600
+      const loop = (t: number) => {
+        if (last && t0 && t > t0) (t - t0 <= 720 ? out : after).push(t - last)
+        last = t
+        if (t0 && t - t0 > 1600) return resolve({ dts: out, after, diveSeen, seaUnderIsland })
+        const dive = document.querySelector('.gm-dive')
+        if (dive) diveSeen = true
+        if (dive && document.querySelector('[data-map-view="island"]')) seaUnderIsland = true
+        if (t < end) requestAnimationFrame(loop); else resolve({ dts: out, after, diveSeen, seaUnderIsland })
+      }
+      requestAnimationFrame(loop)
+    }) })
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
+    const dive = await page.evaluate(() => (window as any).__diveP) as { dts: number[]; after: number[]; diveSeen: boolean; seaUnderIsland: boolean }
+    heavy.push({ seg: '바다→섬 당기기(0.72초)', cpu, ...segOf(dive.dts), note: `섬 화면 뒤 바다 ${dive.seaUnderIsland ? '보임' : '안 보임'}` })
+    heavy.push({ seg: '당기기 뒤 장면 층 준비(0.72~1.6초 · 참고)', cpu, ...segOf(dive.after), note: '움직임이 멈춘 섬 그림 위에서 WebGL 준비 — 판정 밖, 가장 긴 프레임을 기록' })
+    await page.waitForFunction(() => (window.__pcMotion?.island1?.frames ?? 0) > 0 || window.__pcMotion?.island1?.renderer === 'fallback', null, { timeout: 20000 }).catch(() => undefined)
+    const walk = await frames(page, 2000)
+    heavy.push({ seg: '섬 들어가 핍 걷기(2초 — 걷기 1.6초)', cpu, ...segOf(walk), note: `장면 층 ${await page.evaluate(() => window.__pcMotion?.island1?.renderer ?? 'none')}` })
+    await ctx.close()
+  }
+  // 하루 마침 보상(0~2.6초)
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+    const page = await ctx.newPage()
+    const cdp = await ctx.newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
+    await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+    await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#complete`)
+    await page.waitForSelector('.pc-complete', { timeout: 15000 })
+    heavy.push({ seg: '하루 마침 보상(2.6초)', cpu, ...segOf(await frames(page, 2600)), note: '' })
+    await ctx.close()
+  }
+}
+
+// ── 모든 화면의 누를 것 전부: 실제 마우스 누름 → 눌림 움직임 시작 프레임 · 그 누름의 소리 시작(WebAudio·Audio) ──
+// 소리 시작 = AudioScheduledSourceNode.start(when) 의 실제 울림 시각(when 이 미래면 그만큼 더한다) · HTMLMediaElement.play 시각.
+// 어긋남 = |소리 시작 − 눌림 움직임이 처음 그려진 프레임|. 소리가 없는 누름(장식 아닌 이동 단추 등)은 어긋남에서 뺀다.
+const AUDIO_HOOK = () => {
+  const w = window as any
+  w.__snd = [] as number[]
+  // AudioBufferSourceNode(잡음 층·파일 효과음)는 start 를 제 프로토타입에 따로 가진다 — 부모(AudioScheduledSourceNode)만 걸면 소리 첫머리를 놓친다
+  for (const S of [(window as any).AudioScheduledSourceNode?.prototype, (window as any).AudioBufferSourceNode?.prototype]) {
+    if (!S || Object.prototype.hasOwnProperty.call(S, '__hooked')) continue
+    const orig = S.start
+    S.start = function (this: any, when?: number, ...rest: unknown[]) {
+      const ctx = this.context as BaseAudioContext
+      const ahead = typeof when === 'number' && when > ctx.currentTime ? (when - ctx.currentTime) * 1000 : 0
+      w.__snd.push(performance.now() + ahead)
+      return orig.call(this, when, ...rest)
+    }
+    S.__hooked = true
+  }
+  const M = HTMLMediaElement.prototype as any
+  if (!M.__hooked) { const p = M.play; M.play = function (this: HTMLMediaElement) { w.__snd.push(performance.now()); return p.call(this) }; M.__hooked = true }
+}
+type PressRow = { scene: string; target: string; ms: number | null; started: boolean; soundOffsetMs: number | null }
+const pressAll = [] as PressRow[]
+const PRESSABLE = 'button, a[href], [data-react], [data-reacts], [role=button]'
+for (const scene of ['home', 'map', 'island', 'player', 'complete', 'book', 'tree']) {
+  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  await ctx.addInitScript(AUDIO_HOOK)
+  await servePublicAudio(ctx)
+  const page = await ctx.newPage()
+  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  const open = async () => {
+    await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on&n=${Date.now()}#${scene}`)
+    if (scene === 'island') {
+      const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]')
+      await island1.first().waitFor({ timeout: 20000 })
+      await island1.first().click()
+      await page.locator('[data-map-view=island]').waitFor({ timeout: 15000 })
+    }
+    await page.waitForTimeout(2500)
+    const start = page.locator('button[aria-label="안내 듣고 활동 시작"]')
+    if (await start.count()) { await start.first().click(); await page.waitForTimeout(800) }
+  }
+  await open()
+  // 누를 것 목록(화면 안 · 44px 이상 · 그 점의 맨 위가 자기 자신이거나 안쪽) — 매번 다시 찾는다(누른 뒤 화면이 바뀔 수 있다)
+  const listTargets = () => page.evaluate((sel: string) => {
+    const seen = new Set<Element>()
+    const out: { key: string; x: number; y: number; label: string }[] = []
+    for (const el of document.querySelectorAll<HTMLElement>(sel)) {
+      const r = el.getBoundingClientRect()
+      if (r.width < 44 || r.height < 44 || r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) continue
+      if (r.width * r.height > innerWidth * innerHeight * 0.5) continue
+      const x = r.left + r.width / 2, y = r.top + r.height / 2
+      const top = document.elementFromPoint(x, y)
+      if (!top || !(el === top || el.contains(top))) continue
+      const owner = top.closest(sel)
+      if (owner !== el || seen.has(el)) continue
+      seen.add(el)
+      const label = (el.getAttribute('aria-label') ?? el.getAttribute('data-react') ?? el.getAttribute('data-game-layer') ?? el.className.toString()).slice(0, 26)
+      out.push({ key: `${Math.round(x)}:${Math.round(y)}:${label}`, x, y, label })
+    }
+    return out
+  }, PRESSABLE)
+  const done = new Set<string>()
+  for (let guard = 0; guard < 80; guard++) {
+    const targets = ((await listTargets()) as { key: string; x: number; y: number; label: string }[]).filter(t => !done.has(t.key))
+    if (!targets.length) break
+    const t = targets[0]
+    done.add(t.key)
+    await page.evaluate(([x, y]: [number, number]) => {
+      const w = window as any
+      w.__pr = null
+      const el = document.elementFromPoint(x, y)
+      const target = (el?.closest('button, a[href], [data-react], [data-reacts], [role=button]') ?? el) as HTMLElement | null
+      const before = new Set(document.getAnimations())
+      const scaleBefore = target ? getComputedStyle(target).scale + '|' + getComputedStyle(target).transform : ''
+      const snd0 = (w.__snd as number[]).length
+      const onDown = () => {
+        const t0 = performance.now()
+        const check = (now: number) => {
+          const fresh = document.getAnimations().filter(a => !before.has(a))
+          const tgt = target ? getComputedStyle(target).scale + '|' + getComputedStyle(target).transform : ''
+          const started = fresh.length > 0 || tgt !== scaleBefore
+          if (started || now - t0 > 300) {
+            // 소리는 누름 뒤 0.3초 안에 시작된 것 중 첫째
+            setTimeout(() => {
+              const hits = (w.__snd as number[]).slice(snd0).filter(v => v >= t0 - 5 && v <= t0 + 300); const s = hits.length ? Math.min(...hits) : undefined
+              w.__pr = { ms: started ? +(now - t0).toFixed(1) : null, started, soundOffsetMs: started && s !== undefined ? +Math.abs(s - now).toFixed(1) : null }
+            }, 320)
+            return
+          }
+          requestAnimationFrame(check)
+        }
+        requestAnimationFrame(check)
+      }
+      window.addEventListener('pointerdown', onDown, { capture: true, once: true })
+    }, [t.x, t.y])
+    await page.mouse.move(t.x, t.y)
+    await page.mouse.down()
+    await page.waitForFunction(() => (window as any).__pr !== null, null, { timeout: 3000 }).catch(() => undefined)
+    // 손을 떼기 전에 화면 밖 쪽으로 빼서 누름이 화면을 옮기지 않게(한 화면의 누를 것을 다 잰다)
+    await page.mouse.move(2, 830)
+    await page.mouse.up()
+    const r = await page.evaluate(() => (window as any).__pr)
+    pressAll.push({ scene, target: t.label, ms: r?.ms ?? null, started: !!r?.started, soundOffsetMs: r?.soundOffsetMs ?? null })
+    // 효과음은 1초에 4개까지만 난다(sfx shapeSfx — 아이가 마구 눌러도 시끄럽지 않게). 누름마다 1.1초를 두어 그 누름의 소리를 잰다
+    await page.waitForTimeout(1100)
+    // 화면이 바뀌었으면 다시 연다
+    const still = await page.evaluate((s: string) => !!document.querySelector(s === 'island' ? '[data-map-view=island]' : s === 'map' ? '[data-map-view=sea]' : '.pc-root'), scene)
+    if (!still) await open()
+  }
+  await ctx.close()
+}
+
+// ── 고르기 맞음·틀림: 누른 보기의 움직임 시작 ↔ 그 소리 · 틀림 뒤 핍 갸웃(look) · 맞음 뒤 환호(cheer) ──
+// 정답은 화면에 드러나지 않으므로 보기를 차례로 누르고 바뀐 상태(out = 틀림 · solved = 맞음)로 가른다.
+const chooseAv = await (async () => {
+  type Av = { motionMs: number; soundOffsetMs: number | null; state: string | null; pose: string | null; poseLater: string | null }
+  const got: { wrong: Av | null; right: Av | null } = { wrong: null, right: null }
+  for (let attempt = 0; attempt < 3 && !(got.wrong && got.right); attempt++) {
+    const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+    await ctx.addInitScript(AUDIO_HOOK)
+    await servePublicAudio(ctx)
+    const page = await ctx.newPage()
+    await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+    await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on&n=${attempt}#player`)
+    await page.waitForTimeout(2500)
+    const start = page.locator('button[aria-label="안내 듣고 활동 시작"]')
+    if (await start.count()) await start.first().click()
+    await page.locator('.pc-choice .pc-standee').first().waitFor({ timeout: 20000 })
+    // 안내 소리(약 9초)가 끝나길 기다린다 — 고르기 소리와 섞이지 않게
+    await page.waitForTimeout(10500)
+    const cards = page.locator('.pc-choice .pc-standee')
+    const n = await cards.count()
+    // 시도마다 다른 보기부터(마지막 → 첫째 순으로 돌린다)
+    const order = Array.from({ length: n }, (_, i) => (n - 1 - i + attempt) % n)
+    for (const idx of order) {
+      if (got.wrong && got.right) break
+      const card = cards.nth(idx)
+      if (await card.isDisabled()) continue
+      const box = await card.boundingBox()
+      if (!box) continue
+      await page.evaluate(() => {
+        const w = window as any; w.__cv = null
+        const before = new Set(document.getAnimations()); const snd0 = (w.__snd as number[]).length
+        window.addEventListener('pointerdown', () => {
+          const t0 = performance.now()
+          const check = (now: number) => {
+            const fresh = document.getAnimations().filter(a => !before.has(a))
+            if (fresh.length || now - t0 > 400) {
+              setTimeout(() => {
+                const hits = (w.__snd as number[]).slice(snd0).filter(v => v >= t0 - 5); const s = hits.length ? Math.min(...hits) : undefined
+                w.__cv = { motionMs: +(now - t0).toFixed(1), soundOffsetMs: s !== undefined ? +Math.abs(s - now).toFixed(1) : null }
+              }, 450)
+              return
+            }
+            requestAnimationFrame(check)
+          }
+          requestAnimationFrame(check)
+        }, { capture: true, once: true })
+      })
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+      await page.waitForFunction(() => (window as any).__cv !== null, null, { timeout: 3000 }).catch(() => undefined)
+      const cv = await page.evaluate(() => (window as any).__cv)
+      const state = await card.getAttribute('data-choice-state')
+      const poseOf = () => page.evaluate(() => document.querySelector('.pc-choice-pip [data-pip-state]')?.getAttribute('data-pip-state') ?? null)
+      const pose = await poseOf()
+      await page.waitForTimeout(700)
+      const poseLater = await poseOf()
+      const row: Av = { motionMs: cv?.motionMs ?? -1, soundOffsetMs: cv?.soundOffsetMs ?? null, state, pose, poseLater }
+      if (state === 'out' && !got.wrong) got.wrong = row
+      else if (state === 'solved' && !got.right) got.right = row
+      if (state === 'solved') break
+      await page.waitForTimeout(900)
+    }
+    await ctx.close()
+  }
+  return got
+})()
+
+// ── 섬 열림 소리 큐(구름 걷힘 · 열림) ↔ 같은 시계의 움직임 ──
+const islandOpenAv = await (async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  await ctx.addInitScript(() => { try { localStorage.setItem('everyen-play-sea-seen-ready', '0') } catch { /* 없음 */ } })
+  const page = await ctx.newPage()
+  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
+  await page.waitForTimeout(6000)
+  const cues = await page.evaluate(() => (window as any).__pcCues?.['island-open'] ?? []) as { id: string; at: number; firedMs: number }[]
+  await ctx.close()
+  const offs = cues.map(c => ({ id: c.id, ms: Math.round(c.firedMs - c.at * 1000) }))
+  return { cues: offs, maxMs: offs.length ? Math.max(...offs.map(o => Math.abs(o.ms))) : null }
+})()
+
 const dom = [] as Awaited<ReturnType<typeof domAmbient>>[]
 for (const scene of ['home', 'map', 'island', 'player', 'complete', 'book', 'tree']) for (const r of [false, true]) dom.push(await domAmbient(scene, r))
 await browser.close()
 
 const pass = (b: boolean) => (b ? 'PASS' : 'FAIL')
-const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync, chooseListen, pressScreens }
+const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync, chooseListen, pressScreens, heavy, pressAll, chooseAv, islandOpenAv }
 writeFileSync(path.join(OUT, 'measure.json'), JSON.stringify(result, null, 2))
 const lines = [
   '# 모션 측정 — 섬 안 지도 장면 층(Pixi)', '',
@@ -330,6 +584,16 @@ const lines = [
   '', '## 화면마다 누름 → 다음 그린 프레임', '', '| 화면 | 누른 것 | ms | 눌림 움직임 시작 |', '| --- | --- | --- | --- |',
   ...pressScreens.map(p => `| ${p.scene} | ${p.target} | ${p.ms} | ${p.started ? '예' : '아니오'} |`), '',
   `- 화면 누름 기준(≤100ms): ${pass(pressScreens.length >= 4 && pressScreens.every(p => p.ms <= 100))}`,
+  '', '## 무거운 구간 프레임(바다→섬 당기기 · 핍 걷기 · 보상)', '', '| 구간 | CPU | 프레임 | 구간 평균 fps | 하위 5% | 가장 긴 프레임 ms | 비고 |', '| --- | --- | --- | --- | --- | --- | --- |',
+  ...heavy.map(h => `| ${h.seg} | ×${h.cpu} | ${h.frames} | ${h.avgFps} | ${h.p5Fps} | ${h.worstMs} | ${h.note} |`), '',
+  `- 무거운 구간 기준(구간 평균 55 · 하위 5% 45 · 참고 행 제외): ${heavy.filter(h => !h.seg.includes('참고')).map(h => `${h.seg.split('(')[0]}×${h.cpu} ${pass(h.avgFps >= 55 && h.p5Fps >= 45)}`).join(' · ')}`,
+  '', '## 모든 화면 누를 것 — 실제 마우스 누름', '', '| 화면 | 누른 것 | 눌림 시작 ms | 움직임 | 소리 어긋남 ms |', '| --- | --- | --- | --- | --- |',
+  ...pressAll.map(p => `| ${p.scene} | ${p.target} | ${p.ms ?? '—'} | ${p.started ? '예' : '아니오'} | ${p.soundOffsetMs ?? '—'} |`), '',
+  `- 누름 기준(전부 ≤100ms · 움직임 시작): ${pressAll.filter(p => p.started && (p.ms ?? 999) <= 100).length}/${pressAll.length} · ${pass(pressAll.length >= 7 && pressAll.every(p => p.started && (p.ms ?? 999) <= 100))}`,
+  `- 누름 소리 어긋남(소리 있는 누름 ${pressAll.filter(p => p.soundOffsetMs !== null).length}개): 최대 ${Math.max(0, ...pressAll.filter(p => p.soundOffsetMs !== null).map(p => p.soundOffsetMs as number))} ms · ${pass(pressAll.every(p => p.soundOffsetMs === null || p.soundOffsetMs <= 50))}`,
+  `- 고르기 틀림: 움직임 ${chooseAv.wrong?.motionMs ?? '—'} ms · 소리 어긋남 ${chooseAv.wrong?.soundOffsetMs ?? '—'} ms · 핍 ${chooseAv.wrong?.pose ?? '—'}→${chooseAv.wrong?.poseLater ?? '—'} · ${pass(!!chooseAv.wrong && (chooseAv.wrong.soundOffsetMs ?? 999) <= 50)}`,
+  `- 고르기 맞음: 움직임 ${chooseAv.right?.motionMs ?? '—'} ms · 소리 어긋남 ${chooseAv.right?.soundOffsetMs ?? '—'} ms · 핍 ${chooseAv.right?.pose ?? '—'}→${chooseAv.right?.poseLater ?? '—'} · ${pass(!!chooseAv.right && (chooseAv.right.soundOffsetMs ?? 999) <= 50)}`,
+  `- 섬 열림 소리 큐: ${islandOpenAv.cues.map(c => `${c.id} ${c.ms}ms`).join(', ') || '잡지 못함'} · 최대 ${islandOpenAv.maxMs ?? '—'} ms · ${pass(islandOpenAv.maxMs !== null && islandOpenAv.maxMs <= 50)}`,
   `- WebGL 없음: renderer=${fallback.renderer} · data-canvas=${fallback.canvas} · DOM 배경 ${fallback.domBgVisible} · ${pass(fallback.renderer === 'fallback' && fallback.domBgVisible === 'visible')}`,
 ]
 writeFileSync(path.join(OUT, 'measure.md'), lines.join('\n') + '\n')

@@ -12,7 +12,7 @@ import type { PlayLevel } from '@/app/kids/_data/bundles'
 import { activityWords, type KidsCourse, type KidsUnit, type KidsWord } from '../contracts'
 import { CutPaper } from './CutPaper'
 import { seeded, seedOf } from './cut-shapes'
-import { wobble } from './PapercutRoot'
+import { reducedMotion, wobble } from './PapercutRoot'
 import { stoneThing } from './PaperHome'
 import { Boat, Bush, CloudPuff, Conch, Crayon, Flag, Flower, HornBird, IslandLandmark, Megaphone, OpenBook, PaperMoon, PaperSun, PipFigure, PipHouse, Stepstone, Stump, type FlagPicture, type IslandNo } from './art'
 import { PLAY_WORDS, withArt } from '@/lib/play-content/words'
@@ -22,7 +22,7 @@ import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
-import { GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
+import { DIVE_MS, GameIsland1, GameSea, GameSeaDive, type IslandNode } from './game-art/GameMap'
 import { SEA7_SLOTS } from './game-art/sea7-slots'
 import { wordArt } from './game-art/word-art'
 
@@ -442,9 +442,20 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     return () => window.removeEventListener('keydown', key)
   })
 
+  // 바다 → 섬(게임 그림): 바다 카메라가 섬으로 당긴 그 배율에서 섬 화면이 이어 커진다 — 화면 넘김 없음
+  const [dive, setDive] = useState<number | null>(null)
+  const diveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (diveTimer.current) clearTimeout(diveTimer.current) }, [])
   function enter(index: number) {
     if (!isReady(islands, index)) return
     sfx('paper-swish')
+    if (seaArt && island1Art && index === 0 && !reducedMotion()) {
+      setInside(index)
+      setDive(index)
+      if (diveTimer.current) clearTimeout(diveTimer.current)
+      diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80)
+      return
+    }
     playTransition(() => setInside(index))
   }
   function back() {
@@ -481,8 +492,9 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         return { id, name: unitTitle.get(id) ?? id, level: li, index: ui, state, picture: pictures.get(id), seed: seedOf(id) }
       }))
       return (
-        <ArtScene name="island"><div className={`pm-root pm-inside pm-game pm-tone-${no} gm-zoom-in`} style={{ transformOrigin: `${SEA7_SLOTS[inside]?.x ?? 50}% ${SEA7_SLOTS[inside]?.y ?? 50}%` }} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
+        <ArtScene name="island">{dive !== null && <GameSeaDive index={dive} ready={ISLAND_NAMES.map((_, i) => isReady(islands, i))} />}<div className={`pm-root pm-inside pm-game pm-tone-${no}${dive !== null ? ' gm-zoom-in' : ''}`} style={{ transformOrigin: `${SEA7_SLOTS[inside]?.x ?? 50}% ${SEA7_SLOTS[inside]?.y ?? 50}%` }} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
           <GameIsland1
+            deferCanvas={dive !== null}
             nodes={nodes}
             currentHref={startHref ?? undefined}
             onBack={back}

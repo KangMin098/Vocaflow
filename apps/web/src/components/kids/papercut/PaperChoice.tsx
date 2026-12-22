@@ -64,11 +64,12 @@ export const PIP_SHAKE_MS = 900
 export const PIP_INTRO_MS = 2400
 export const PIP_IDLE_MS = 5000
 
-/** 나팔새 옆 핍의 자세 — 맞힌 낱말 소리가 나면 글자를 가리키며 함께 말하기(show + 입·깃), 소리가 나면 귀 기울이기(listen), 맞으면 환호, 틀리면 고개 젓기, 시작·5초 조용하면 그루터기를 가리킨다. */
+/** 나팔새 옆 핍의 자세 — 맞힌 낱말 소리가 나면 글자를 가리키며 함께 말하기(show + 입·깃), 소리가 나면 귀 기울이기(listen), 맞으면 환호, 틀리면 갸웃, 시작·5초 조용하면 그루터기를 가리킨다. */
 export function choicePipState({ cheering, shaking, speaking, prompting, saying = false }: { cheering: boolean; shaking: boolean; speaking: boolean; prompting: boolean; saying?: boolean }): PipState {
   if (saying) return 'show'
   if (cheering) return 'cheer'
-  if (shaking) return 'shake'
+  // 틀리면 갸웃(고개 기울여 생각 — 시간표 CHOOSE_WRONG 의 pip-tilt). 고개 젓기는 아이를 나무라는 것처럼 읽혔다(독립 채점 r2 「갸웃」)
+  if (shaking) return 'look'
   if (speaking) return 'listen'
   if (prompting) return 'point'
   return 'idle'

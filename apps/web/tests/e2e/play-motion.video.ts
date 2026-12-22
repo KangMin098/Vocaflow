@@ -96,13 +96,19 @@ async function pokes(page: any, n: number, gapMs: number) {
 }
 
 /** 고르기: 틀린 보기 → 정답 순서로 눌러 틀림·맞음 연기가 둘 다 영상에 남게(3차 §5). 고정 화면이 정답·오답 뜻을 data-fixture-* 로 알려 준다 */
-async function wrongThenRight(page: any, gapMs: number) {
+async function wrongThenRight(page: any, gapMs: number): Promise<string> {
   const { answer, wrong } = await page.evaluate(() => { const k = document.querySelector('.kids-root'); return { answer: k?.getAttribute('data-fixture-answer') ?? '', wrong: k?.getAttribute('data-fixture-wrong') ?? '' } })
-  for (const label of [wrong, answer]) {
-    if (!label) continue
-    await page.locator(`[data-choice-state][aria-label="${label}"]`).first().click().catch(() => {})
+  const done: string[] = []
+  for (const [kind, label] of [['틀림', wrong], ['맞음', answer]] as const) {
+    if (!label) { done.push(`${kind} 보기 없음`); continue }
+    const card = page.locator(`[data-choice-state][aria-label="${label}"]`).first()
+    // 조용히 넘기지 않는다 — 누르지 못했으면 영상 목록에 그대로 남긴다(r2: 틀림 장면이 영상에 없었다)
+    const ok = await card.click({ timeout: 4000 }).then(() => true, () => false)
+    const state = ok ? await card.getAttribute('data-choice-state').catch(() => null) : null
+    done.push(`${kind} ${ok ? `누름→${state}` : '누르지 못함'}`)
     await wait(gapMs)
   }
+  return done.join(' · ')
 }
 
 // 1) 화면마다 20초
@@ -119,14 +125,16 @@ for (const s of SCREENS) {
   const r = await recorder(s.name, false)
   const t0 = Date.now()
   const what = await enter(r.page, s.scene).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
-  await wait(8000)
+  // 고르기는 안내 소리(약 9초) 동안 보기를 누를 수 없다 — 그 뒤에 누른다(보기는 듣는 동안에도 무대에 서 있다)
+  await wait(s.scene === 'player' ? 10500 : 8000)
+  let acted = ''
   if (s.scene === 'player') {
-    // 고르기: 보기를 하나씩 눌러 틀림·맞음 연기가 영상에 남게(독립 채점 r1 — 맞음·틀림이 영상에 없었다)
-    await wrongThenRight(r.page, 2600)
+    // 고르기: 틀린 보기 → 정답 순서로 눌러 틀림(핍 갸웃)·맞음(환호) 연기가 영상에 남게
+    acted = await wrongThenRight(r.page, 3200)
   } else await pokes(r.page, 4, 1500)
   await wait(Math.max(0, 20000 - (Date.now() - t0)))
   await r.finish()
-  log.push(`| ${s.name}.webm | ${s.scene} | ${what} | 20s |`)
+  log.push(`| ${s.name}.webm | ${s.scene} | ${what}${acted ? ` · ${acted}` : ''} | 20s |`)
 }
 
 // 1b) 섬 열림(새로 열린 섬이 있을 때 바다 지도에서 한 번 — 구름 걷힘 → 햇빛 → 섬이 솟으며 인사, 5초 이하). 본 섬 수를 0 으로 두고 들어간다

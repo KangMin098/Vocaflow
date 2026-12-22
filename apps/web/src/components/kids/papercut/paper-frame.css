@@ -62,3 +62,5 @@
 }
 html[data-reduced-motion='true'] .pc-root .pc-frame-slow[data-on='true'] .pc-art,
 html[data-reduced-motion='true'] .pc-root .pc-frame-next[aria-busy='true'] .pc-art { animation: none; }
+/* 게임 그림 켬: 꺼진 달팽이를 반투명 유령 대신 불투명한 바랜 종이로(독립 채점 r2 기준 9) — 켜짐은 색 + 기어감, 꺼짐은 바랜 색 + 멈춤 */
+.pc-root[data-game-art='on'] .pc-frame-slow:not([data-on='true']) .pc-art { opacity: 1; filter: grayscale(0.7) brightness(1.06); }

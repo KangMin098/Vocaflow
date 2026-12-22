@@ -56,3 +56,5 @@
 .pc-root svg.pc-cut-bg[data-paper='matched'] .pc-grain-raster { mix-blend-mode: multiply; opacity: 0.7; }
 .pc-root svg.pc-cut-bg[data-paper='matched'] .pc-grain-fill { opacity: 0.35; }
 .pc-root svg.pc-cut-bg[data-paper='matched'] .pc-edge-thick { opacity: 0.9; }
+/* 마침 그림 바탕(하늘)에 크림 구름이 이미 있다 — 겹친 소용돌이 펠트 구름은 두 재료가 되므로 숨긴다(독립 채점 r2 「구름 한 종」) */
+.pc-root [data-art-scene='complete'][data-art-on='on'] .pc-complete-cloud { display: none; }

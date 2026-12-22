@@ -43,6 +43,11 @@ declare global { interface Window { __pcMotion?: Record<string, MotionStats> } }
 const IDLE_30FPS_MS = 10_000
 const IDLE_STOP_MS = 120_000
 
+/** 장면들이 지금 쓰고 있는 텍스처 주소 → 쓰는 장면 수(늦춘 정리가 새 장면의 그림을 내리지 않게) */
+const liveUrls = new Map<string, number>()
+/** 장면 정리를 미루는 시간 — 화면 넘김 움직임(바다→섬 0.72초)이 끝난 뒤 */
+const TEARDOWN_DELAY_MS = 900
+
 export function PixiStage({ name, build, reduced, onReady, onFallback, className, style }: {
   name: string
   build: (ctx: SceneContext) => Promise<SceneHandle>
@@ -62,6 +67,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
     const el = host.current
     if (!el) return
     let cancelled = false
+    let held: string[] = []
     let app: Application | null = null
     let handle: SceneHandle | null = null
     let PIXI: Pixi | null = null
@@ -94,6 +100,8 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
         const size = () => ({ w: el.clientWidth, h: el.clientHeight })
         handle = await buildRef.current({ PIXI, app, root: app.stage, size, reduced })
         if (cancelled) return
+        held = [...handle.urls]
+        for (const u of held) liveUrls.set(u, (liveUrls.get(u) ?? 0) + 1)
         stats.textures = handle.urls.length
         stats.ambient = handle.ambient ?? []
         stats.initMs = Math.round(performance.now() - t0)
@@ -159,16 +167,21 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
       cancelled = true
       for (const c of cleanups) c()
       handle?.destroy?.()
-      const urls = handle?.urls ?? []
-      if (app) {
-        app.destroy(true, { children: true, texture: true, textureSource: true })
-        app = null
-      }
-      // 텍스처 내리기 — 받아 둔 것만(받지 않은 주소를 내리면 Assets 가 던진다)
-      if (PIXI && urls.length) {
-        const cached = urls.filter(u => PIXI!.Assets.cache.has(u))
-        if (cached.length) void PIXI.Assets.unload(cached).catch(() => undefined)
-      }
+      for (const u of held) liveUrls.set(u, Math.max(0, (liveUrls.get(u) ?? 1) - 1))
+      // 그리기는 곧바로 멈추고, 무거운 정리(WebGL 해제·텍스처 내리기)는 화면 넘김 움직임이 끝난 뒤로 미룬다
+      // (측정: 바다→섬 당기기 첫 프레임에서 정리하면 한 프레임 66~117ms). 그 사이 새 장면이 같은 그림을 쓰면 내리지 않는다.
+      const dead = app
+      app = null
+      dead?.ticker?.stop()
+      const urls = held
+      window.setTimeout(() => {
+        dead?.destroy(true, { children: true, texture: false, textureSource: false })
+        // 텍스처 내리기 — 받아 둔 것 중 지금 살아 있는 장면이 쓰지 않는 것만(받지 않은 주소를 내리면 Assets 가 던진다)
+        if (PIXI && urls.length) {
+          const cached = urls.filter(u => (liveUrls.get(u) ?? 0) === 0 && PIXI!.Assets.cache.has(u))
+          if (cached.length) void PIXI.Assets.unload(cached).catch(() => undefined)
+        }
+      }, TEARDOWN_DELAY_MS)
       stats.running = false
       stats.textures = 0
     }

@@ -12,6 +12,7 @@ import { PixiStage } from '../motion/PixiStage'
 import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene'
 import { buildSeaScene } from '../motion/sea-scene'
 import { ISLAND_OPEN } from '../motion/timelines'
+import { useTimelineSounds } from '../motion/cue-sounds'
 import { Boat, CloudPuff, Flag, IslandLandmark, PipFigure, PipHouse, Stepstone, type FlagPicture, type IslandNo } from '../art'
 import { reducedMotion, wobble } from '../PapercutRoot'
 import { gameAsset } from './context'
@@ -60,6 +61,28 @@ export function freshlyOpened(ready: readonly boolean[], seenCount: number | nul
   return count > seenCount ? ready.lastIndexOf(true) : null
 }
 const SAIL_MS = 480
+/** 바다 → 섬 당기기 배율(바다 카메라 끝 = 섬 화면 시작의 역수). 섬 자리 지름 13.5% × 2.6 ≈ 섬 화면 시작 크기 1/2.6 — 같은 카메라로 이어진다 */
+export const DIVE_SCALE = 2.6
+export const DIVE_MS = 640
+
+/** 섬 화면이 막 열릴 때 그 뒤에 남는 바다 — 바다 카메라가 멈춘 그 배율에서 이어서 더 당기며 옅어진다(3차 §4 「갈아 끼우지 않는다」).
+ *  누를 것 없음 · 읽지 않음. 섬 그림은 바다 화면과 같은 자리·크기(잠긴 섬은 옅게). */
+export function GameSeaDive({ index, ready }: { index: number; ready: readonly boolean[] }) {
+  const s = SEA7_SLOTS[index] ?? SEA7_SLOTS[0]
+  return (
+    <div className="gm-dive" aria-hidden="true">
+      <GameStage bg="map-sea-bg7" className="gm-sea">
+        <div className="gm-sea-camera gm-dive-camera" style={{ transformOrigin: `${s.x}% ${s.y}%` }}>
+          {ready.map((on, i) => (
+            <span key={i} className="gm-island-spot gm-dive-island" data-ready={on} style={at([SEA7_SLOTS[i].x, SEA7_SLOTS[i].y], { width: `${(SEA7_SLOTS[i].r * 2) / 0.84}%` })}>
+              <span className="gm-island-art"><IslandLandmark island={(i + 1) as IslandNo} size={200} /></span>
+            </span>
+          ))}
+        </div>
+      </GameStage>
+    </div>
+  )
+}
 
 /** 핍 걷기·뛰기 시트(4×4 · 10차 판정 통과 · sheet-prep.cjs 가 칸 313×341, 발밑 = 칸의 (0.5, 0.94)) — 걷기 여덟 칸이 위 두 줄. 몸 키 ≈ 칸의 86% */
 const PIP_SHEET = () => {
@@ -80,6 +103,13 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
 }) {
   const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
   const listeningRef = useRef(listening)
+  useEffect(() => {
+    const a = gameAsset('island1-path-map')
+    if (!a || typeof Image === 'undefined') return
+    const img = new Image()
+    img.src = a.src
+    img.decode?.().catch(() => undefined)
+  }, [])
   listeningRef.current = listening
   const buildSea = useCallback((ctx: Parameters<typeof buildSeaScene>[0]) => buildSeaScene(ctx, { bg: gameAsset('map-sea-bg7')?.src ?? '', listening: () => listeningRef.current, beam: SEA_LAMP }), [])
   // 배 타고 들어가기: 누른 섬으로 카메라가 당겨진 뒤(0.48초) 섬 안으로. 그 사이 다시 누르면 바로.
@@ -89,7 +119,8 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
     if (reducedMotion() || !islands[index]?.ready) { onIsland(index, el); return }
     if (sail !== null) { window.clearTimeout(sailTimer.current); setSail(null); onIsland(index, el); return }
     setSail(index)
-    sailTimer.current = window.setTimeout(() => { setSail(null); onIsland(index, el) }, SAIL_MS)
+    // 당긴 카메라는 되돌리지 않는다 — 섬 화면이 같은 배율에서 이어 받는다(GameSeaDive)
+    sailTimer.current = window.setTimeout(() => onIsland(index, el), SAIL_MS)
   }
   useEffect(() => () => window.clearTimeout(sailTimer.current), [])
   // 섬 열림(5초 이하, 누르면 0.2초 안에 끝): 구름 걷힘 → 햇빛 → 섬이 솟으며 인사
@@ -107,7 +138,9 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
   // 처음 그릴 때 한 번
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const skipOpening = () => { if (opening !== null) setOpening(null) }
+  // 섬 열림 소리 큐(구름 걷힘 · 열림)를 움직임과 같은 시계로 — 건너뛰면 남은 소리 없음
+  const openSounds = useTimelineSounds(ISLAND_OPEN, opening !== null)
+  const skipOpening = () => { if (opening !== null) { openSounds.current?.skip(); setOpening(null) } }
   // 자리 = 배경 그림의 빈 물자리 일곱(sea-slots.cjs 가 잰 값). 뱃길은 그림에 그려진 점선을 그대로 쓴다(덧그린 선 없음).
   const here = Math.max(0, islands.findIndex(i => i.here))
   const slot = (i: number) => SEA7_SLOTS[i]
@@ -254,7 +287,7 @@ function WalkingPip({ path, size }: { path: readonly (readonly [number, number])
   )
 }
 
-export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = 'island1-path-map', listening = false }: {
+export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = 'island1-path-map', listening = false, deferCanvas = false }: {
   nodes: readonly IslandNode[]
   onNode: (node: IslandNode, el: HTMLElement) => void
   onPoke: (el: HTMLElement) => void
@@ -264,6 +297,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   bg?: string
   /** 영어 소리가 나는 중 — 배경 움직임을 절반으로 */
   listening?: boolean
+  /** 바다→섬 당기기 중 — 장면 층(WebGL 준비·텍스처 올리기)을 당기기가 끝난 뒤로 미룬다(측정: 당기기 중 준비하면 한 프레임 117ms) */
+  deferCanvas?: boolean
 }) {
   // 끊김 없는 길 그림이면 그 그림에서 잰 중심선 위 자리(path-trace.cjs), 아니면 옛 디딤돌 그림의 자리
   const onPath = bg === 'island1-path-map'
@@ -335,7 +370,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   }, [bg, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
     <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
-      <PixiStage name="island1" build={build} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
+      {!deferCanvas && <PixiStage name="island1" build={build} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />}
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
       <ol className="pm-path gm-path" aria-label="산길" style={onPath ? { ['--gm-node-art' as string]: `${((ISLAND1_PATH_WIDTH_PCT * 1.2) / 5.4) * 100}%` } : undefined}>

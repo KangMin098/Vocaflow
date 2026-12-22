@@ -335,3 +335,9 @@
 @media (prefers-reduced-motion: reduce) { .pc-root .ph-book[data-open] .ph-tbook-art { animation: none; } }
 /* 누를 장소 그림은 바탕보다 진하게(정본 §2 「만질 수 있는 것은 더 진하게」) — 바탕 0.7 · 장소 1.2 */
 .ph-scene[data-art-on='on'] .ph-place .ph-art > .pc-art-raster { filter: saturate(1.2); }
+/* 보호자 문 구름(펠트 래스터)을 그림 바탕의 크림 구름 색으로 — 한 종의 구름처럼(독립 채점 r2) */
+.ph-scene[data-art-on='on'] .ph-door .pc-art-raster { filter: sepia(0.35) saturate(0.55) brightness(1.08) hue-rotate(-8deg); }
+/* 누르면 반응만 하는 그림(달팽이·나비·돌…)도 손가락이 닿는 순간 눌린다 — 반응 몸짓은 손을 뗄 때(측정: 실제 누름 5곳이 눌림 없음) */
+.pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap) { transition: scale 90ms ease-out; }
+.pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap):active { scale: 0.92; }
+@media (prefers-reduced-motion: reduce) { .pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap):active { scale: 1; } }
