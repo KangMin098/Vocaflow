@@ -16,6 +16,8 @@ import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/cont
 import { useRegisterActiveScene } from './game-art/active-scene'
 import type { ArtSceneName } from './game-art/scenes'
 import { press } from './PaperChoice'
+import { useRef } from 'react'
+import { useHoldScene } from './game-art/hold'
 
 /** 활동 종류 → 그 활동의 물건(듣기=나팔새 · 말하기=확성기 · 쓰기=크레용 · 읽기=펼친 책). */
 export function activityArtOf(kind: KidsActivity['kind']): ComponentType<ArtProps> {
@@ -77,8 +79,11 @@ function InvitationScene({ activity, onStart, busy, scene }: { activity: KidsAct
   const Art = activityArtOf(activity.kind)
   const artOn = useGameArtOn()
   const stage = useLayer(scene ? INVITE_STAGE[scene] ?? '' : '')
+  // 시작을 누르면 이 시작 화면을 활동 화면 그림이 풀릴 때까지 붙잡고, 핍은 같은 핍이 제자리로 옮겨 간다(r5 §1·§3)
+  const self = useRef<HTMLDivElement>(null)
+  useHoldScene(self)
   return (
-    <div className="pc-invite" data-kind={activity.kind} data-testid="kids-activity-invitation" {...(scene ? artSceneAttrs(scene, artOn) : {})}>
+    <div ref={self} className="pc-invite" data-kind={activity.kind} data-testid="kids-activity-invitation" {...(scene ? artSceneAttrs(scene, artOn) : {})}>
       {stage && <img className="pc-invite-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
       <span className="pc-invite-pip pc-stand" style={{ ['--pc-stand-i' as string]: 0 }} onClick={e => wobble(e.currentTarget, 'paper-flap')}>
         <PipFigure state="point" size={190} />

@@ -35,6 +35,15 @@
   transform: translate(-50%, -50%);
   list-style: none;
 }
+/* 섬 장면 카메라를 따라가는 DOM 층 — 장면 층(Pixi)과 같은 배율·옮김(island-scene.ts onCamera). 카메라가 쉬면 변환 없음 */
+.gm-cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transform: translate(calc(var(--gm-cam-x, 0) * 100%), calc(var(--gm-cam-y, 0) * 100%)) scale(var(--gm-cam-s, 1));
+  pointer-events: none;
+}
+.gm-cam > * { pointer-events: auto; }
 .gm-islands,
 .gm-path,
 .gm-nodes,
@@ -149,7 +158,8 @@
 /* ── 바다: 카메라 층 · 배 타고 들어가기 · 섬 열림(그림 보완 지시 §3 · 모션 정본 §3.3) ── */
 .gm-sea-camera { position: absolute; inset: 0; transition: transform 480ms cubic-bezier(0.3, 0.7, 0.3, 1); will-change: transform; }
 .gm-sea-camera[data-sail] { transform: scale(2.6); } /* = DIVE_SCALE — 섬 화면이 이 배율에서 이어 받는다 */
-.gm-sea .gm-boat { transition: left 460ms cubic-bezier(0.4, 0, 0.3, 1), top 460ms cubic-bezier(0.4, 0, 0.3, 1); }
+/* r5 §5 — 배는 합성되는 translate 로 옮긴다(left/top 전환은 항해 내내 매 프레임 레이아웃 · 측정 ×4) */
+.gm-sea .gm-boat { transition: translate 460ms cubic-bezier(0.4, 0, 0.3, 1); }
 /* 섬 열림 5초: 0–1.6 구름 걷힘 · 1.4–2.6 햇빛 · 2.4–4.0 섬이 솟으며 인사 · 4.6 끝(timelines.ts ISLAND_OPEN 과 같은 수치) */
 .gm-sea-camera[data-opening] { animation: gm-open-cam 4.6s cubic-bezier(0.4, 0, 0.3, 1) both; }
 @keyframes gm-open-cam { 0% { transform: scale(1); } 30%, 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
@@ -211,21 +221,36 @@
 .gm-diving { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .pm-root.gm-diving ~ .pm-inside { z-index: 1; }
 .gm-diving .gm-sea-camera { animation: gm-dive-cam 640ms cubic-bezier(0.3, 0.7, 0.3, 1) both; will-change: transform, opacity; }
-.gm-diving :is(.gm-boat, .gm-pip, .gm-sea-ui, .gm-back, .gm-home) { visibility: hidden; }
+.gm-diving :is(.gm-sea-ui, .gm-back, .gm-home) { visibility: hidden; }
+/* r5 §3 — 배와 배 위 핍은 한 프레임에 사라지지 않고 섬 판이 커지는 동안 옅어진다(섬 판의 핍이 그 사이 들어선다) */
+.gm-diving :is(.gm-boat, .gm-pip) { animation: gm-dive-boat-out 260ms ease-in both; }
+@keyframes gm-dive-boat-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes gm-dive-cam { from { transform: scale(2.6); opacity: 1; } 70% { opacity: 1; } to { transform: scale(6.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .gm-diving { display: none; } }
 :root[data-reduced-motion='true'] .gm-diving { display: none; }
 /* 게임 그림: 남색 그림자 고리 대신 실밥 점선(종이 공예 재료) — 초점 표시는 남긴다 */
 .pc-root[data-game-art='on'] .gm-stage :is(button, a):focus-visible { box-shadow: none; outline: 3px dashed #fff7d6; outline-offset: 5px; }
-/* r4 §5 — 섬 판은 바다 속 섬 자리에서 둥글게 번져 커진다(네모 가장자리가 바다 위에 서지 않게): 가장자리 가림을 넓히며 곧 사라진다 */
-.pm-root.gm-diving ~ .gm-zoom-in {
-  animation-name: gm-zoom-in-soft;
+/* r4 §5 — 섬 판은 바다 속 섬 자리에서 둥글게 번져 커진다(네모 가장자리가 바다 위에 서지 않게): 가장자리 가림을 넓히며 곧 사라진다.
+   r5 §5 — 커짐(transform·opacity)과 가장자리 가림(mask-size)을 두 요소로 나눈다: 한 움직임에 합성 안 되는 속성(mask-size)이 섞이면
+   커짐까지 메인 스레드에서 매 프레임 스타일·그리기를 다시 했다(측정 ×4 당기기 프레임 33ms). 커짐은 합성기가, 가림만 안쪽 판(.gm-host)이 맡는다.
+   당긴 바다(.gm-diving)에서 오는 길에만 — 데운 섬은 그 형제로 서 있다(.pm-root.gm-diving ~). */
+.pm-root.gm-diving ~ .gm-zoom-in { animation-name: gm-zoom-in-soft; }
+.pm-root.gm-diving ~ .gm-zoom-in > .gm-host {
   -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
   -webkit-mask-position: 50% 50%; mask-position: 50% 50%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: gm-zoom-mask 640ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
 }
 @keyframes gm-zoom-in-soft {
-  from { transform: scale(0.385); opacity: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  from { transform: scale(0.385); opacity: 0; }
   45% { opacity: 1; }
-  to { transform: none; opacity: 1; -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
+  to { transform: none; opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .pm-root.gm-diving ~ .gm-zoom-in { animation-name: pc-fade; -webkit-mask-image: none; mask-image: none; } }
+@keyframes gm-zoom-mask {
+  from { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  to { -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
+}
+@media (prefers-reduced-motion: reduce) { .pm-root.gm-diving ~ .gm-zoom-in { animation-name: pc-fade; } .pm-root.gm-diving ~ .gm-zoom-in > .gm-host { -webkit-mask-image: none; mask-image: none; animation: none; } }
+/* r5 §5 — 바다 옆(화면 밖)에 미리 세운 섬 화면: 스타일·레이아웃·장면 층 첫 그림은 끝내 두고 누름·읽기에서 빠진다(inert · aria-hidden).
+   숨김 방식(측정 ×4): opacity 0 은 항해 중 매 프레임 화면 전체 층을 합성해 느렸고, visibility 는 상속이라 풀 때 섬 안 241개 스타일을 다시 계산했다(43ms).
+   상속되지 않는 translate 로 화면 밖에 두면 당길 때 이 한 요소만 다시 계산한다. */
+.pm-root.gm-warm { translate: -100vw 0; pointer-events: none; }

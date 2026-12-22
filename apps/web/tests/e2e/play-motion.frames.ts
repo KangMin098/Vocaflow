@@ -6,6 +6,8 @@
 // 프레임은 CDP Page.startScreencast(합성기가 실제로 내보낸 프레임)로 받는다 — 동영상 인코딩을 거치지 않는다.
 //   1) 바다→섬 당기기: 섬 1 을 누른 때부터 1.6초 — 크림 빈 프레임(거의 한 색) · 넓은 바다로 되돌아감(앞 프레임보다 크게 바뀌었다가 되돌아감)
 //   2) 고르기 핍 말하기: 안내 소리 동안 8초 — 핍 자리의 분홍(핍 몸) 비율이 중앙값의 40% 아래로 떨어진 프레임 = 핍 사라짐 · 밝기 뜀
+//   3) 섬 카메라(r5 §2·§6): 섬 꽃 피기 7초 — 장면 층 카메라가 움직이는 동안 크림 빈 바탕 비율 · 깃발 줄이 섬 그림 밖(크림 위)에 있는 프레임
+//   4) 고르기 틀림→맞음(r5 §3·§6): 자세가 바뀌는 순간(듣기·갸웃·환호)에 핍 사라짐 · 밝기 뜀
 // 판정 숫자는 scripts 아래 python 이 계산한다(프레임 jpg 를 읽어 픽셀을 센다).
 // 실행: cd apps/web && node tests/e2e/play-motion.frames.ts [--ref <커밋>]   (개발 서버 3100 주소만 빌린다 · DB·로그인 없음)
 import { createRequire } from 'node:module'
@@ -81,7 +83,7 @@ async function screencast(page: any, dir: string, ms: number, fn: () => Promise<
   return times
 }
 
-const rows: { mode: string; seg: string; dir: string; box?: number[] }[] = []
+const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][] }[] = []
 for (const mode of ['headless', 'headed'] as const) {
   const { browser, page } = await open(mode === 'headless')
   // 1) 바다→섬
@@ -106,7 +108,54 @@ for (const mode of ['headless', 'headed'] as const) {
   const talking = await page.evaluate(() => document.querySelector('.pc-choice-pip [data-pip-pose]')?.getAttribute('data-pip-pose') ?? null)
   rows.push({ mode, seg: 'pip-talk', dir: talkDir, box: pipBox ? [pipBox.x, pipBox.y, pipBox.width, pipBox.height] : undefined })
   console.log(mode, 'pose at end', talking)
+  // 4) 고르기 틀림 → 맞음: 자세가 바뀌는 순간
+  const { answer, wrong } = await page.evaluate(() => { const k = document.querySelector('.kids-root'); return { answer: k?.getAttribute('data-fixture-answer') ?? '', wrong: k?.getAttribute('data-fixture-wrong') ?? '' } })
+  // 안내 소리와 처음 낱말이 끝나 보기가 열린 뒤에 누른다(measure 와 같이 시작부터 12초)
+  await page.waitForTimeout(3500)
+  const reactBox = await page.locator('.pc-choice-pip').first().boundingBox()
+  const tapped: string[] = []
+  const reactDir = path.join(OUT, mode, 'pip-react')
+  const poses: string[] = []
+  const posesP = page.evaluate(() => new Promise<string[]>(resolve => {
+    const seen: string[] = []; const end = performance.now() + 5200
+    const loop = () => { const p = document.querySelector('.pc-choice-pip [data-pip-state]')?.getAttribute('data-pip-state') ?? '—'; if (seen[seen.length - 1] !== p) seen.push(p); if (performance.now() < end) requestAnimationFrame(loop); else resolve(seen) }
+    requestAnimationFrame(loop)
+  }))
+  await screencast(page, reactDir, 5000, async () => {
+    for (const label of [wrong, answer]) {
+      const card = page.locator(`[data-choice-state][aria-label="${label}"]`).first()
+      const ok = label ? await card.click({ timeout: 4000 }).then(() => true, () => false) : false
+      await page.waitForTimeout(150)
+      tapped.push(ok ? (await card.getAttribute('data-choice-state').catch(() => null)) ?? '?' : '누르지 못함')
+      await page.waitForTimeout(2050)
+    }
+  })
+  poses.push(...await posesP)
+  rows.push({ mode, seg: 'pip-react', dir: reactDir, box: reactBox ? [reactBox.x, reactBox.y, reactBox.width, reactBox.height] : undefined, note: `${poses.join('→')} · 누른 보기 ${tapped.join(', ')}` })
   await browser.close()
+  // 3) 섬 카메라: 새로 마친 자리 5개로 꽃 피기(카메라 당김·돌아옴)를 일으킨다
+  {
+    const { browser: b2, page: p2 } = await open(mode === 'headless')
+    await p2.addInitScript(() => { try { window.localStorage.setItem('everyen-play-island1-seen-done', JSON.stringify(['m0', 'm1', 'm2', 'm3', 'm4'])) } catch { /* 없음 */ } })
+    const camDir = path.join(OUT, mode, 'island-camera')
+    await p2.goto(`${BASE}/__motion?play_art=default&play_gameart=on#motion-island`)
+    await p2.locator('[data-map-view="island"] .gm-cam').first().waitFor({ timeout: 20000 }).catch(() => undefined)
+    // 깃발·자리 단추는 DOM 층(.gm-cam)이 장면 카메라 변수를 받는다 — 움직인 프레임 수를 같이 적는다(0 이면 카메라가 움직이지 않은 것)
+    const camP = p2.evaluate(() => new Promise<{ moved: number; frames: number }>(resolve => {
+      let moved = 0, frames = 0; let prev = ''; const end = performance.now() + 7000
+      const loop = () => {
+        const cam = document.querySelector<HTMLElement>('[data-map-view="island"] .gm-cam')
+        if (cam) { frames++; const v = ['--gm-cam-s', '--gm-cam-x', '--gm-cam-y'].map(k => cam.style.getPropertyValue(k)).join(','); if (v !== prev) { moved++; prev = v } }
+        if (performance.now() < end) requestAnimationFrame(loop); else resolve({ moved, frames })
+      }
+      requestAnimationFrame(loop)
+    }))
+    await screencast(p2, camDir, 7000, async () => undefined)
+    const cam = await camP
+    const spots = await p2.evaluate(() => [...document.querySelectorAll('[data-map-view="island"] .gm-node-spot')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height] }))
+    rows.push({ mode, seg: 'island-camera', dir: camDir, spots, note: `DOM 층 카메라 값이 바뀐 프레임 ${cam.moved}/${cam.frames}` })
+    await b2.close()
+  }
 }
 
 writeFileSync(path.join(OUT, 'rows.json'), JSON.stringify(rows, null, 1))

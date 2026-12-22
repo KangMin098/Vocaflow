@@ -544,7 +544,8 @@ async function focusCheck(page: any, screen: string) {
     const sig = (0, eval)(`(${sigSrc})`)()
     ;(document.activeElement as HTMLElement | null)?.blur?.()
     const root = document.querySelector(`[data-papercut-screen=${screen}]`)
-    const els = [...(root?.querySelectorAll('button, a[href], [role=button], [tabindex]:not([tabindex="-1"])') ?? [])].filter(el => (el as HTMLElement).tabIndex >= 0 && el.getBoundingClientRect().width > 1)
+    const els = [...(root?.querySelectorAll('button, a[href], [role=button], [tabindex]:not([tabindex="-1"])') ?? [])].filter(el => (el as HTMLElement).tabIndex >= 0 && el.getBoundingClientRect().width > 1 && !el.closest('[inert]'))
+    // [inert] 안(바다 뒤에 미리 세운 섬 화면 — r5 §5)은 초점을 받지 않는 것이 맞다 — 기준에서 뺀다
     els.forEach((el, i) => el.setAttribute('data-pcf', String(i)))
     return els.map(el => sig(el))
   }, { screen, sigSrc: focusSignature.toString() })

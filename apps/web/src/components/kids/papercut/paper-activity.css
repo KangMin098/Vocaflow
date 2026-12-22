@@ -335,3 +335,22 @@ html[data-reduced-motion='true'] .pc-root .pc-complete :is(.pc-complete-met-word
 .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: 0 -2.4cqh; scale: 1.07; filter: drop-shadow(0 2.4cqh 1.2cqh rgba(58, 42, 26, .28)); }
 @media (prefers-reduced-motion: reduce) { .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: none; scale: none; } }
 html[data-reduced-motion='true'] .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: none; scale: none; }
+
+/* r5 §1 — 마침 시작: 빈 책장 펼친 책(큰 빈 책) 단계를 빼고 표지 책이 받침 위로 내려앉는다 · 낱말 띠는 글자가 서는 때 같이 나타난다(빈 흰 띠 0) */
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-book-open { display: none; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { transform-origin: 50% 100%; animation: pc-book-land 560ms var(--play-spring, ease-out) 120ms both; }
+@keyframes pc-book-land { from { transform: translateY(-10cqh) rotate(-5deg) scale(0.92); } 70% { transform: translateY(0.6cqh) rotate(0.6deg) scale(1.01); } to { transform: none; } }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word { animation: pc-strip-in 320ms var(--play-spring, ease-out) both; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(1) { animation-delay: 1250ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(2) { animation-delay: 1370ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(3) { animation-delay: 1490ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(4) { animation-delay: 1610ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward='skip'] .pc-complete-met-word { animation-delay: 0s !important; animation-duration: 1ms !important; }
+@keyframes pc-strip-in { from { opacity: 0; transform: translateY(1.5vmin) scale(0.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { animation-name: pc-fade; }
+  .pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word { animation-name: pc-fade !important; animation-duration: 200ms !important; }
+}
+html[data-reduced-motion='true'] .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { animation-name: pc-fade; }
+/* r5 §3 — 시작 화면 핍이 그대로 옮겨 와 선다(장면 붙잡기 FLIP) — 핍 칸은 다시 일어서지 않는다(빈 그루터기 뒤 핍이 툭 나타나던 것) */
+.pc-root .pc-choice[data-art-on='on'] .pc-choice-pip-slot { animation: none; }

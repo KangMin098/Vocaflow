@@ -41,3 +41,6 @@
 
 /* 종이 원화 손님 — 오린 모양(clip-path)·바탕 없이 그림 그대로 */
 .pw-guest .pw-guest-art.pw-guest-img { inset: auto; left: 50%; top: 50%; translate: -50% -50%; width: 130%; height: auto; border-radius: 0; background: none; clip-path: none; object-fit: contain; filter: drop-shadow(0 4px 0 rgba(122, 86, 54, 0.3)) drop-shadow(0 10px 12px rgba(58, 42, 26, 0.18)); pointer-events: none; }
+/* r5 §4 — 손님 종이배는 하늘이 아니라 오른쪽 아래 물길 위로 들어온다(해 아래 하늘에 떠서 Map 종이배와 「배 두 척」으로 겹쳤다) */
+.pw-guest[data-guest='paper-boat'] { top: auto; bottom: 26%; right: 0.5%; width: 84px; height: 84px; }
+.pw-guest[data-guest='paper-boat'] .pw-guest-art.pw-guest-img { width: 118%; }

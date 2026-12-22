@@ -13,6 +13,7 @@ import { FollowScene, GameArtSwitchContext, gameAsset } from './game-art/context
 import { useActiveScene } from './game-art/active-scene'
 import { sceneReady } from './game-art/scenes'
 import { useGameArt } from './game-art/switch'
+import { useHoldScene } from './game-art/hold'
 
 export type IslandTone = 1 | 2 | 3 | 4 | 5 | 6 | 'sea'
 
@@ -32,9 +33,16 @@ export function usePaperParallax(root: React.RefObject<HTMLElement | null>): boo
     const el = root.current
     if (!el || reducedMotion()) return
     setOn(true)
+    // 값이 바뀔 때만 쓴다 — 뿌리의 상속 변수를 쓰면 화면의 모든 요소 스타일을 다시 계산한다(r5 측정 ×4: 누를 때마다 384개 · 53ms).
+    // 그대로 0 인데 손을 뗄 때마다 다시 쓰던 것이 바다→섬 누름 프레임을 무겁게 했다.
+    let last = ['0.000', '0.000']
     const set = (x: number, y: number) => {
-      el.style.setProperty('--pc-px', String(Math.max(-1, Math.min(1, x)).toFixed(3)))
-      el.style.setProperty('--pc-py', String(Math.max(-1, Math.min(1, y)).toFixed(3)))
+      const px = Math.max(-1, Math.min(1, x)).toFixed(3)
+      const py = Math.max(-1, Math.min(1, y)).toFixed(3)
+      if (px === last[0] && py === last[1]) return
+      last = [px, py]
+      el.style.setProperty('--pc-px', px)
+      el.style.setProperty('--pc-py', py)
     }
     let start: { x: number; y: number } | null = null
     const down = (e: PointerEvent) => { start = { x: e.clientX, y: e.clientY } }
@@ -66,13 +74,15 @@ export function usePaperParallax(root: React.RefObject<HTMLElement | null>): boo
   return on
 }
 
-/** 닿으면 흔들림 + 종이 소리 — 장면의 해·구름·나무처럼 누르면 반응만 하는 그림에 쓴다. */
-export function wobble(el: Element | null, sound: Parameters<typeof sfx>[0] = 'paper-tick'): void {
+/** 닿으면 흔들림 + 종이 소리 — 장면의 해·구름·나무처럼 누르면 반응만 하는 그림에 쓴다.
+ *  afterPaint: 소리를 누른 프레임을 그린 뒤 다음 틈에 낸다(한 프레임 안쪽 늦음) — 누른 프레임이 무거운 곳(바다→섬 당기기)에서 쓴다. */
+export function wobble(el: Element | null, sound: Parameters<typeof sfx>[0] = 'paper-tick', afterPaint = false): void {
   if (!el) return
   el.classList.remove('pc-wobble')
   void (el as HTMLElement).offsetWidth
   el.classList.add('pc-wobble')
-  sfx(sound)
+  if (afterPaint) requestAnimationFrame(() => { window.setTimeout(() => sfx(sound), 0) })
+  else sfx(sound)
 }
 
 /** 틀렸을 때 살짝 접힘 */
@@ -100,6 +110,8 @@ export function useFirstTimes(key: string, limit = 3): boolean {
 export function PapercutRoot({ screen, island = 1, children, className }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const parallax = usePaperParallax(ref)
+  // 화면이 바뀔 때 앞 화면을 다음 화면 그림이 풀릴 때까지 붙잡는다(빈 바탕 프레임 0 — r5 §1)
+  useHoldScene(ref)
   // 게임 그림 스위치(play_gameart) — 켜져 있어도 각 화면(ArtScene)은 제 그림이 다 모였을 때만 새 그림을 쓴다
   const gameArt = useGameArt()
   // 겹 화면(핍의 집 · 영어 나무)의 뒷배경 — 홈과 같은 섬 1 새벽 그림(있을 때만)

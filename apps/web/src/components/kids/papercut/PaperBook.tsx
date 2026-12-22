@@ -3,7 +3,8 @@
 // 판정·저장·쪽 넘김·낭독 따라 읽기는 BookActivity 가 그대로 갖는다 — 이 화면은 그 상태를 받아 모습만 그린다(PaperChoice 와 같은 나눔).
 // 선 아이콘 없음: 앞 장면 = 거꾸로 선 발자국, 다시 읽어 주기 = 나팔새, 다음 = 발자국(Next). 쪽 표시는 숫자 대신 종이 잎.
 'use client'
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
+import { useHoldScene } from './game-art/hold'
 import { KidsFigure } from '../KidsFigure'
 import type { KidsWord } from '../contracts'
 import { wobble } from './PapercutRoot'
@@ -34,8 +35,10 @@ export interface PaperBookProps {
 function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, tokens, narrating, credit, canBack, onBack, onReadAloud, next, status }: PaperBookProps) {
   const artOn = useGameArtOn()
   const stage = useLayer('stage-book-island1')
+  const self = useRef<HTMLDivElement>(null)
+  useHoldScene(self)
   return (
-    <div className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined}>
+    <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined}>
       {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
       <div className="pb-book" data-papercut-book="reading">
         <span className="pb-cover" aria-hidden="true" />

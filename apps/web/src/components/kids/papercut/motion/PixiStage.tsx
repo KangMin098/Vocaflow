@@ -7,6 +7,7 @@
 // - 프레임이 떨어지면 입자 → 그물 → 시차 순으로 끈다(FrameGovernor).
 // - 떠날 때 장면이 쓴 텍스처를 내리고(Assets.unload) 앱을 부순다.
 'use client'
+import { registerSnapshot } from '../game-art/hold'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Application, Container } from 'pixi.js'
 import { FrameGovernor, type Feature } from './core'
@@ -47,6 +48,14 @@ const IDLE_STOP_MS = 120_000
 const liveUrls = new Map<string, number>()
 /** 장면 정리를 미루는 시간 — 화면 넘김 움직임(바다→섬 0.72초)이 끝난 뒤 */
 const TEARDOWN_DELAY_MS = 900
+
+/** 서 있는 장면 층(장면 상자 → 곧바로 멈추기). React 갱신을 기다리지 않고 멈출 때 쓴다(바다→섬 당기기 시작 프레임). */
+const stages = new Map<HTMLElement, () => void>()
+/** root 안의 장면 층을 이 프레임에 멈춘다 — 다음 React 갱신이 paused 를 넘기기 전까지 그대로 멈춰 있다 */
+export function pauseStagesIn(root: Element | null): void {
+  if (!root) return
+  for (const [host, stop] of stages) if (root.contains(host)) stop()
+}
 
 export function PixiStage({ name, build, reduced, onReady, onFallback, className, style, paused = false }: {
   name: string
@@ -96,12 +105,27 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
           resolution: Math.min(window.devicePixelRatio || 1, 2),
           resizeTo: el,
           autoStart: false,
+          // 장면 층은 누름을 받지 않는다(누름은 같은 자리 DOM 단추) — Pixi 이벤트 체계의 문서 전체 pointermove 히트 테스트를 끈다(측정 ×4: 누를 때 17ms)
+          eventFeatures: { move: false, globalMove: false, click: false, wheel: false },
         })
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
         app.canvas.setAttribute('aria-hidden', 'true')
         app.canvas.dataset.pixiScene = name
         app.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none'
         el.appendChild(app.canvas)
+        // 장면 붙잡기(game-art/hold.ts): 떠날 때 지금 그림을 한 번 그려 곧바로 2D 캔버스로 옮긴다(WebGL 버퍼는 그린 직후에만 읽힌다)
+        {
+          const live = app
+          cleanups.push(registerSnapshot(live.canvas, () => {
+            try {
+              live.render()
+              const copy = document.createElement('canvas')
+              copy.width = live.canvas.width; copy.height = live.canvas.height
+              copy.getContext('2d')?.drawImage(live.canvas, 0, 0)
+              return copy
+            } catch { return null }
+          }))
+        }
         stats.renderer = app.renderer.name
         const size = () => ({ w: el.clientWidth, h: el.clientHeight })
         handle = await buildRef.current({ PIXI, app, root: app.stage, size, reduced })
@@ -147,6 +171,8 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
         }
         applyRef.current = apply
         cleanups.push(() => { applyRef.current = null })
+        stages.set(el, () => { pausedRef.current = true; apply() })
+        cleanups.push(() => { stages.delete(el) })
         const onVis = () => { visible = !document.hidden; apply() }
         const onInput = () => { lastInput = performance.now(); apply() }
         document.addEventListener('visibilitychange', onVis)
@@ -163,6 +189,8 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
           window.clearInterval(idleTimer)
         })
         apply()
+        // 멈춘 채 세워졌으면(r5 §5 미리 데우기) 첫 그림 한 장만 그려 텍스처·셰이더를 GPU 에 올려 둔다 — 풀릴 때 첫 프레임이 가볍다
+        if (!stats.running) { try { app.render() } catch { /* 다음 그리기에서 */ } }
         cb.current.onReady?.()
       } catch (error) {
         if (cancelled) return
@@ -183,7 +211,9 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
       dead?.ticker?.stop()
       const urls = held
       window.setTimeout(() => {
-        dead?.destroy(true, { children: true, texture: false, textureSource: false })
+        // 첫 인자를 true 로 주면 Pixi 가 전역 자원(모든 장면이 함께 쓰는 묶음 그리기 풀)까지 비워, 아직 살아 있는 다른 장면 층
+        // (바다 뒤에 데워 둔 섬 — r5 §5)이 다음 그리기에서 던지고 멈춘다(측정: 섬 들어간 뒤 40프레임에서 멈춤 · 크기 바꾸면 잘린 그림).
+        dead?.destroy({ removeView: true }, { children: true, texture: false, textureSource: false })
         // 텍스처 내리기 — 받아 둔 것 중 지금 살아 있는 장면이 쓰지 않는 것만(받지 않은 주소를 내리면 Assets 가 던진다)
         if (PIXI && urls.length) {
           const cached = urls.filter(u => (liveUrls.get(u) ?? 0) === 0 && PIXI!.Assets.cache.has(u))

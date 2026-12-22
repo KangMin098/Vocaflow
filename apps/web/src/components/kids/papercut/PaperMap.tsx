@@ -17,12 +17,13 @@ import { stoneThing } from './PaperHome'
 import { Boat, Bush, CloudPuff, Conch, Crayon, Flag, Flower, HornBird, IslandLandmark, Megaphone, OpenBook, PaperMoon, PaperSun, PipFigure, PipHouse, Stepstone, Stump, type FlagPicture, type IslandNo } from './art'
 import { PLAY_WORDS, withArt } from '@/lib/play-content/words'
 import { flatArt } from '@/lib/play-content/flat-art'
-import { sfx, sfxStep } from '@/lib/play-content/sfx'
+import { sfx, sfxContext, sfxStep, warmPlaySounds } from '@/lib/play-content/sfx'
 import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
 import { DIVE_MS, GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
+import { pauseStagesIn } from './motion/PixiStage'
 import { SEA7_SLOTS } from './game-art/sea7-slots'
 import { wordArt } from './game-art/word-art'
 
@@ -35,6 +36,10 @@ const HOME_SHORE: [number, number] = [9, 86]
 const MAP_AUDIO = '/kids/media/expansion/map.wav'
 const PEEK_MS = 1700
 
+/** 섬 1 게임 그림 지도에 들어가는 크기(층 5 · 층마다 자리 6 이하) */
+function fitsGameIsland1(island: PaperMapProps['islands'][number] | undefined): boolean {
+  return !!island && island.levels.length <= 5 && island.levels.every(level => level.unitIds.length <= 6)
+}
 /** 섬 n 이 열렸다 = 발행 꾸러미에 그 순서의 섬이 있고 유닛이 하나라도 있다(옛 지도와 같은 순서 규칙). */
 function isReady(islands: PaperMapProps['islands'], index: number): boolean {
   return !!islands[index]?.levels.some(level => level.unitIds.length > 0)
@@ -433,7 +438,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   }, [inside])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
+      if (e.key !== 'Escape' || diving.current) return
       e.preventDefault()
       if (inside !== null) back()
       else onClose()
@@ -446,16 +451,59 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   const [dive, setDive] = useState<number | null>(null)
   const diveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (diveTimer.current) clearTimeout(diveTimer.current) }, [])
+  // r5 §5 — 섬 1 화면 미리 데우기: 바다가 멈춰 있을 때(한가할 때) 섬 화면을 숨긴 채 미리 세우고 장면 층(WebGL·텍스처)을 한 번 그려 둔다.
+  // 당길 때는 같은 것(key="island")의 숨김만 풀린다 — 당기기 끝 무렵의 큰 그리기(측정 ×4: 타이머 50~138ms + 렌더 180~264ms)가 사라진다.
+  const canWarm = !!(seaArt && island1Art && isReady(islands, 0) && fitsGameIsland1(islands[0]))
+  const [warm, setWarm] = useState(false)
+  useEffect(() => {
+    if (warm || inside !== null || !canWarm || reducedMotion()) return
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
+    let idle = 0
+    // 바다 장면 층이 먼저 서고 첫 움직임이 지난 뒤(0.6초) 한가한 틈에
+    const lead = window.setTimeout(() => {
+      // 소리 장치도 함께 만들어 둔다(깨우지는 않는다) — 당기기 끝 첫 효과음에서 장치를 만드는 한 작업(측정 ×4: 107ms)이 사라진다
+      const go = () => { sfxContext(); warmPlaySounds(); setWarm(true) }
+      idle = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 1500 }) : window.setTimeout(go, 200)
+    }, 600)
+    return () => {
+      window.clearTimeout(lead)
+      if (idle) { if (w.cancelIdleCallback) w.cancelIdleCallback(idle); else window.clearTimeout(idle) }
+    }
+  }, [warm, inside, canWarm])
+  // 데워 둔 섬으로 당기는 중(React 는 아직 바다) — 누름·Esc 를 받지 않는다
+  const diving = useRef(false)
   function enter(index: number) {
-    if (!isReady(islands, index)) return
-    sfx('paper-swish')
+    if (!isReady(islands, index) || diving.current) return
     if (seaArt && island1Art && index === 0 && !reducedMotion()) {
+      const warmEl = warm ? document.querySelector<HTMLElement>('[data-map-view="island-warm"]') : null
+      const sea = seaRef.current
+      if (diveTimer.current) clearTimeout(diveTimer.current)
+      if (warmEl && sea) {
+        // 데워 둔 섬 화면: 이 프레임에는 줄(class)만 바꿔 당기기를 바로 시작한다. 당기는 0.72초 동안 React 는 그리지 않고
+        // (측정 ×4: 당기는 중 React 조각·바다 장면 층이 프레임마다 33ms), 끝난 뒤 한 번에 섬 안 화면으로 넘긴다.
+        // 소리는 누른 섬의 흔들림(wobble)이 이미 냈다 — 같은 소리를 겹쳐 내지 않는다.
+        pauseStagesIn(sea)
+        // 바다 소품 움직임은 배가 떠날 때(GameSea) 이미 멈췄다 — 보이는 채로 카메라와 함께 커지며 옅어진다
+        // 누름은 .gm-diving 의 pointer-events 가 막고 Esc 는 diving 이 막는다 — inert 는 붙이지 않는다(바다 전체 스타일을 다시 계산했다 · 측정 ×4 23ms)
+        sea.classList.add('gm-diving')
+        warmEl.classList.remove('gm-warm')
+        warmEl.classList.add('gm-zoom-in')
+        diving.current = true
+        diveTimer.current = setTimeout(() => {
+          diving.current = false
+          // 멈춰 둔 섬 안 움직임(깃발 흔들림 등)은 섬 판이 다 커진 뒤 다시 튼다
+          for (const a of warmEl.getAnimations?.({ subtree: true }) ?? []) if (a.playState === 'paused') a.play()
+          setInside(index)
+        }, DIVE_MS + 80)
+        return
+      }
+      sfx('paper-swish')
       setInside(index)
       setDive(index)
-      if (diveTimer.current) clearTimeout(diveTimer.current)
       diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80)
       return
     }
+    sfx('paper-swish')
     playTransition(() => setInside(index))
   }
   function back() {
@@ -483,10 +531,55 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
           islands={ISLAND_NAMES.map((name, index) => ({ name, ready: isReady(islands, index), here: index === here, peek: peek === index, peekN }))}
           openSea={openSeaBooks > 0}
           pipState={peek !== null ? 'shake' : 'idle'}
-          onIsland={(index, el) => { if (isReady(islands, index)) { wobble(el.querySelector('.pm-island-shape'), 'paper-swish'); enter(index) } else locked(index, el) }}
+          // 배 출발 소리는 녹음 파일이 있는 swish — 합성 paper-swish 는 소리 마디를 그 자리에서 만들어 누른 프레임이 무거웠다(측정 ×4: 30ms)
+          onSailStart={(_, el) => wobble(el.querySelector('.pm-island-shape'), 'swish', true)}
+          onIsland={(index, el, sailed) => { if (isReady(islands, index)) { if (!sailed) wobble(el.querySelector('.pm-island-shape'), 'paper-swish'); enter(index) } else locked(index, el) }}
           onBoat={el => { wobble(el, 'paper-swish'); if (isReady(islands, here)) enter(here) }}
           onHome={el => { wobble(el, 'paper-swish'); onClose() }}
           onPoke={el => wobble(el, 'paper-flap')}
+        />
+      </div>
+    )
+  }
+
+  // 섬 1 게임 그림 화면 — 'live' 섬 안 · 'dive' 바다에서 당겨 커지는 중 · 'warm' 바다 화면 뒤에 숨겨 미리 세운 것(누름·읽기·초점 없음)
+  function island1Game(mode: 'live' | 'dive' | 'warm') {
+    const island = islands[0]
+    const unitTitle = new Map((units ?? []).map(unit => [unit.id, unit.title]))
+    const pictures = unitPictures(units, courses, !!island1Art)
+    const currentLevel = island.levels.findIndex(level => level.unitIds.includes(currentUnitId ?? ''))
+    const nodes: IslandNode[] = island.levels.flatMap((level, li) => level.unitIds.map((id, ui) => {
+      const done = completedUnitIds.includes(id)
+      const current = id === currentUnitId
+      const state: IslandNode['state'] = current ? 'now' : done ? 'done' : currentLevel < 0 || li <= currentLevel ? 'next' : 'locked'
+      return { id, name: unitTitle.get(id) ?? id, level: li, index: ui, state, picture: pictures.get(id), seed: seedOf(id) }
+    }))
+    const live = mode !== 'warm'
+    const attrs = live
+      ? { 'data-map-view': 'island', ...artSceneAttrs('island', true), role: 'dialog', 'aria-label': `${ISLAND_NAMES[0]} 길` }
+      : { 'data-map-view': 'island-warm', 'aria-hidden': true }
+    return (
+      <div key="island" ref={el => {
+        if (!el) return
+        if (live) { el.removeAttribute('inert'); return }
+        el.setAttribute('inert', '')
+        // 숨긴 동안 섬 안 움직임(깃발 흔들림 등)을 멈춘다 — 보이지 않는 요소의 움직임은 합성되지 않아 바다 화면의 매 프레임 스타일 계산에 들어간다(측정 ×4).
+        // 줄(CSS)로 멈추면 풀 때 섬 안 전체 스타일을 다시 계산하므로 움직임 객체만 멈추고, 당길 때 다시 튼다.
+        requestAnimationFrame(() => { if (el.classList.contains('gm-warm')) for (const a of el.getAnimations?.({ subtree: true }) ?? []) a.pause() })
+      }} className={`pm-root pm-inside pm-game pm-tone-1${mode === 'dive' ? ' gm-zoom-in' : ''}${live ? '' : ' gm-warm'}`} style={{ transformOrigin: `${SEA7_SLOTS[0]?.x ?? 50}% ${SEA7_SLOTS[0]?.y ?? 50}%` }} data-island-no={1} data-game-art="on" {...attrs}>
+        <GameIsland1
+          active={live}
+          paused={mode !== 'live'}
+          deferCanvas={mode === 'dive'}
+          nodes={nodes}
+          currentHref={startHref ?? undefined}
+          onBack={back}
+          onPoke={el => wobble(el, 'paper-swish')}
+          onNode={(node, el) => {
+            if (node.state === 'now' && startHref) { sfx('paper-swish'); nav.push(startHref); return }
+            wobble(el, node.state === 'locked' ? 'paper-flap' : 'paper-tick')
+            sfxStep('paper-tick', node.index % 5)
+          }}
         />
       </div>
     )
@@ -496,6 +589,12 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     const island = islands[inside]
     const no = (inside + 1) as IslandNo
     const unitTitle = new Map((units ?? []).map(unit => [unit.id, unit.title]))
+    // 게임 그림 섬 1 은 아래 종이 지도 계산(길 띠·표식·그림 짝)이 필요 없다 — 먼저 돌려준다(당기기 끝 렌더를 가볍게)
+    if (no === 1 && island1Art && fitsGameIsland1(island)) {
+      return (
+        <ArtScene name="island">{dive !== null && seaArt && seaView(true)}{island1Game(dive !== null ? 'dive' : 'live')}</ArtScene>
+      )
+    }
     const bends = hillBends(island.levels.length)
     const n = Math.max(bends.length - 1, 1)
     const halfW = (i: number) => 3.8 - (i * 1.8) / n
@@ -503,31 +602,6 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     const pictures = unitPictures(units, courses, !!island1Art)
     const ribbons = bends.map((bend, i) => ribbonPath(bend, halfW(i), halfW(i + 1), seedOf(island.levels[i].id)))
     const terraces = bends.map((bend, i) => ribbonPath(bend, 11 - i * 1.2, 10 - i * 1.2, seedOf(`${island.levels[i].id}:t`), 0.5))
-    if (no === 1 && island1Art && island.levels.length <= 5 && island.levels.every(level => level.unitIds.length <= 6)) {
-      const currentLevel = island.levels.findIndex(level => level.unitIds.includes(currentUnitId ?? ''))
-      const nodes: IslandNode[] = island.levels.flatMap((level, li) => level.unitIds.map((id, ui) => {
-        const done = completedUnitIds.includes(id)
-        const current = id === currentUnitId
-        const state: IslandNode['state'] = current ? 'now' : done ? 'done' : currentLevel < 0 || li <= currentLevel ? 'next' : 'locked'
-        return { id, name: unitTitle.get(id) ?? id, level: li, index: ui, state, picture: pictures.get(id), seed: seedOf(id) }
-      }))
-      return (
-        <ArtScene name="island">{dive !== null && seaArt && seaView(true)}<div key="island" className={`pm-root pm-inside pm-game pm-tone-${no}${dive !== null ? ' gm-zoom-in' : ''}`} style={{ transformOrigin: `${SEA7_SLOTS[inside]?.x ?? 50}% ${SEA7_SLOTS[inside]?.y ?? 50}%` }} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
-          <GameIsland1
-            deferCanvas={dive !== null}
-            nodes={nodes}
-            currentHref={startHref ?? undefined}
-            onBack={back}
-            onPoke={el => wobble(el, 'paper-swish')}
-            onNode={(node, el) => {
-              if (node.state === 'now' && startHref) { sfx('paper-swish'); nav.push(startHref); return }
-              wobble(el, node.state === 'locked' ? 'paper-flap' : 'paper-tick')
-              sfxStep('paper-tick', node.index % 5)
-            }}
-          />
-        </div></ArtScene>
-      )
-    }
     return (
       <ArtOff><div className={`pm-root pm-inside pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
         <div className="pc-layer pc-layer-far">
@@ -627,7 +701,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
 
   if (seaArt) {
     return (
-      <ArtScene name="sea">{seaView(false)}</ArtScene>
+      <ArtScene name="sea">{seaView(false)}{warm && canWarm && island1Game('warm')}</ArtScene>
     )
   }
   const boatAt: [number, number] = [SPOTS[here][0] + 9, SPOTS[here][1] + 24]

@@ -76,6 +76,24 @@ def pip(row):
     return {'frames': len(vals), 'seconds': round(span, 2), 'pink_median': round(med, 3), 'pip_gone': gone, 'brightness_jumps': jumps}
 
 
+def cream(px):
+    r, g, b = px
+    return r > 238 and g > 222 and b > 190 and abs(r - g) < 30
+
+
+def camera(row):
+    # 장면 층(Pixi)만 당겨지고 DOM 층이 제자리면 섬 그림이 밀려나 크림 빈 바탕이 넓게 드러난다(r4 모션 채점: 화면 약 40%).
+    # 프레임마다 크림 비율 — 첫 프레임(카메라 쉼)보다 0.08 넘게 늘어난 프레임 = 빈 바탕 드러남
+    paths, times = frames(row['dir'])
+    vals = []
+    for p in paths:
+        data = list(small(p).getdata())
+        vals.append(sum(1 for q in data if cream(q)) / len(data))
+    base = vals[0] if vals else 0
+    bare = [i for i, v in enumerate(vals) if v > base + 0.08]
+    return {'frames': len(vals), 'base': round(base, 3), 'max': round(max(vals), 3) if vals else None, 'bare': bare}
+
+
 lines = ['# 합성기 프레임 — 녹화 전용인가, 실제 크롬 창에서도인가', '',
          '- 프레임: CDP Page.startScreencast(동영상 인코딩 없음) · 1194×834 · 고정 화면(DB·로그인 없음)',
          '- headless = 녹화·측정에 쓰던 화면 없는 크롬 · headed = 화면에 뜬 실제 크롬 창', '',
@@ -85,6 +103,12 @@ for row in rows:
     if row['seg'] == 'dive':
         r = dive(row)
         lines.append(f"| {row['mode']} | 바다→섬 | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | {len(r['flash'])} {r['flash'][:6]} | {len(r['back_to_wide'])} {r['back_to_wide'][:6]} | — | — | 가장 긴 프레임 사이 {r['max_gap_ms']} ms |")
+    elif row['seg'] == 'island-camera':
+        r = camera(row)
+        lines.append(f"| {row['mode']} | 섬 카메라(꽃 피기 7초) | {r['frames']} | 크림 드러남 {len(r['bare'])} {r['bare'][:6]} | — | — | — | — | 크림 비율 처음 {r['base']} · 최대 {r['max']} · {row.get('note', '')} |")
+    elif row['seg'] == 'pip-react':
+        r = pip(row)
+        lines.append(f"| {row['mode']} | 고르기 틀림→맞음 핍 | {r['frames']} ({r['seconds']}s) | — | — | — | {len(r['pip_gone'])} {r['pip_gone'][:6]} | {len(r['brightness_jumps'])} {r['brightness_jumps'][:6]} | 자세 {row.get('note', '')} · 분홍 비율 중앙값 {r['pink_median']} |")
     else:
         r = pip(row)
         lines.append(f"| {row['mode']} | 고르기 핍 말하기 | {r['frames']} ({r['seconds']}s) | — | — | — | {len(r['pip_gone'])} {r['pip_gone'][:6]} | {len(r['brightness_jumps'])} {r['brightness_jumps'][:6]} | 분홍 비율 중앙값 {r['pink_median']} |")

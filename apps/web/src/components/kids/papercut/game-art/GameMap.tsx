@@ -8,7 +8,7 @@
 import './game-map.css'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfxStep } from '@/lib/play-content/sfx'
-import { PixiStage } from '../motion/PixiStage'
+import { PixiStage, pauseStagesIn } from '../motion/PixiStage'
 import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene'
 import { buildSeaScene } from '../motion/sea-scene'
 import { ISLAND_OPEN } from '../motion/timelines'
@@ -71,13 +71,16 @@ const PIP_SHEET = () => {
   return a ? { url: a.src, cols: 4, rows: 4, walk: [0, 1, 2, 3, 4, 5, 6, 7], anchor: [0.5, 0.94] as const, fig: 0.865 } : undefined
 }
 
-export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, onPoke, listening = false, paused = false }: {
+export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onBoat, onHome, onPoke, listening = false, paused = false }: {
   islands: readonly SeaIsland[]
   /** 섬으로 당겨 들어가는 동안: 바다 물결 그리기를 멈춘다(섬 화면이 그 위에서 커지는 동안 프레임 예산을 섬에 준다) */
   paused?: boolean
   openSea: boolean
   pipState: 'idle' | 'shake'
-  onIsland: (index: number, el: HTMLElement) => void
+  /** 섬으로 들어간다 — sailed: 배가 그 섬으로 당겨 간 뒤(누른 순간의 반응은 onSailStart 가 이미 냈다) */
+  onIsland: (index: number, el: HTMLElement, sailed: boolean) => void
+  /** 열린 섬을 누른 순간(배 당기기 시작) — 누름 반응(흔들림·소리)을 여기서 낸다 */
+  onSailStart?: (index: number, el: HTMLElement) => void
   onBoat: (el: HTMLElement) => void
   onHome: (el: HTMLElement) => void
   onPoke: (el: HTMLElement) => void
@@ -96,14 +99,35 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
   listeningRef.current = listening
   const buildSea = useCallback((ctx: Parameters<typeof buildSeaScene>[0]) => buildSeaScene(ctx, { bg: gameAsset('map-sea-bg7')?.src ?? '', listening: () => listeningRef.current, beam: SEA_LAMP }), [])
   // 배 타고 들어가기: 누른 섬으로 카메라가 당겨진 뒤(0.48초) 섬 안으로. 그 사이 다시 누르면 바로.
-  const [sail, setSail] = useState<number | null>(null)
+  // 당기기는 React 를 거치지 않고 카메라·배 요소에 바로 쓴다(r5 §5 — 누른 프레임에 바다 전체를 다시 그리지 않는다 · 측정 ×4).
+  // React 쪽 값(data-sail·style)은 늘 비어 있어 이후 다시 그려도 덮어쓰지 않는다. 바다는 당긴 뒤 섬 화면으로 넘어가며 사라진다.
+  const camera = useRef<HTMLDivElement>(null)
+  const boatEl = useRef<HTMLButtonElement>(null)
+  const sail = useRef<number | null>(null)
   const sailTimer = useRef<number | undefined>(undefined)
   const sailTo = (index: number, el: HTMLElement) => {
-    if (reducedMotion() || !islands[index]?.ready) { onIsland(index, el); return }
-    if (sail !== null) { window.clearTimeout(sailTimer.current); setSail(null); onIsland(index, el); return }
-    setSail(index)
+    if (reducedMotion() || !islands[index]?.ready) { onIsland(index, el, false); return }
+    if (sail.current !== null) { window.clearTimeout(sailTimer.current); sail.current = null; onIsland(index, el, true); return }
+    sail.current = index
+    const cam = camera.current
+    // 누른 프레임에는 읽기 → 누름 반응 → 쓰기 순서로 스타일 계산을 한 번만 한다(측정 ×4: 읽기·쓰기가 섞여 누른 프레임이 50~89ms).
+    // 배는 지금 자리(left/top 그대로)에서 누른 섬 자리까지 translate 로 — 카메라 안 좌표(변환 전 크기)로 잰다
+    const camW = cam?.clientWidth ?? 0, camH = cam?.clientHeight ?? 0
+    onSailStart?.(index, el)
+    // 카메라가 CSS 로 당겨지는 동안 물결 그리기와 바다 소품 움직임(구름·갈매기·게·물보라)은 멈춘다 — 화면 전체가 커지며 움직이는 동안이라
+    // 멈춤이 눈에 띄지 않고, 매 프레임 메인 스레드 일(물결 그리기·스타일 계산)이 빠진다(측정 ×4: 항해·당기기 프레임이 자주 33ms).
+    pauseStagesIn(cam)
+    if (cam) { cam.style.transformOrigin = `${slot(index).x}% ${slot(index).y}%`; cam.dataset.sail = String(index) }
+    const b = boatEl.current
+    if (b && cam) {
+      const [fx, fy] = boatSpot(here), [tx, ty] = boatSpot(index)
+      b.style.translate = `${((tx - fx) / 100) * camW}px ${((ty - fy) / 100) * camH}px`
+    }
+    // 소품 CSS 움직임 멈춤은 누른 프레임을 그린 다음 프레임에(목록 읽기가 스타일 계산을 당겨 온다 — 누른 프레임에 두면 ×4 에서 5ms).
+    // 카메라·배를 옮기는 CSS 전환(CSSTransition)은 멈추지 않는다.
+    if (cam) requestAnimationFrame(() => requestAnimationFrame(() => { for (const a of cam.getAnimations?.({ subtree: true }) ?? []) if ('animationName' in a) a.pause() }))
     // 당긴 카메라는 되돌리지 않는다 — 섬 화면이 같은 배율에서 이어 받는다(PaperMap 이 이 바다를 섬 화면 뒤에 그대로 남겨 둔다)
-    sailTimer.current = window.setTimeout(() => onIsland(index, el), SAIL_MS)
+    sailTimer.current = window.setTimeout(() => onIsland(index, el, true), SAIL_MS)
   }
   useEffect(() => () => window.clearTimeout(sailTimer.current), [])
   // 섬 열림(5초 이하, 누르면 0.2초 안에 끝): 구름 걷힘 → 햇빛 → 섬이 솟으며 인사
@@ -130,12 +154,12 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
   const spotStyle = (i: number): CSSProperties => at([slot(i).x, slot(i).y], { width: `${(slot(i).r * 2) / 0.84}%` })
   // 배는 지금 섬 자리의 오른쪽 아래 물 위(반지름은 그림 너비 % → 높이 % 는 ×1.5).
   // 배 상자의 왼변이 섬 가운데보다 오른쪽에 오게 — 섬 가운데를 누르는 손가락이 배에 먹히지 않는다(검사에서 섬 1 누름이 배 상자에 가로막혔다)
-  const boatAt = sail ?? here
-  const boat: [number, number] = [Math.min(95, slot(boatAt).x + slot(boatAt).r * 1.7), Math.min(92, slot(boatAt).y + slot(boatAt).r * 1.5 * 0.85 + 2)]
+  const boatSpot = (i: number): [number, number] => [Math.min(95, slot(i).x + slot(i).r * 1.7), Math.min(92, slot(i).y + slot(i).r * 1.5 * 0.85 + 2)]
+  const boat = boatSpot(here)
   return (
     <GameStage bg="map-sea-bg7" className="gm-sea" label="바다 지도 그림" canvas={canvas}>
-      <div className="gm-sea-camera" data-sail={sail ?? undefined} data-opening={opening ?? undefined} onPointerDownCapture={skipOpening}
-        style={sail !== null ? { transformOrigin: `${slot(sail).x}% ${slot(sail).y}%` } : opening !== null ? { transformOrigin: `${slot(opening).x}% ${slot(opening).y}%` } : undefined}>
+      <div className="gm-sea-camera" ref={camera} data-opening={opening ?? undefined} onPointerDownCapture={skipOpening}
+        style={opening !== null ? { transformOrigin: `${slot(opening).x}% ${slot(opening).y}%` } : undefined}>
       {/* 바탕(물·빈 자리·뱃길 점)을 그리는 장면 층도 같은 카메라 안 — 당겨 들어갈 때 섬만 미끄러져 빈 자리가 남지 않는다(독립 채점 r1) */}
       <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} paused={paused} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
       <ol className="pm-islands gm-islands" aria-label="섬 여섯">
@@ -177,7 +201,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
         </li>
       </ol>
       <SeaLife />
-      <button type="button" tabIndex={-1} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={at(boat)}
+      <button type="button" tabIndex={-1} ref={boatEl} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={at(boat)}
         onPointerDown={e => wobble(e.currentTarget.querySelector('.gm-boat-ride'), 'paper-flap')} onClick={e => onBoat(e.currentTarget.querySelector('.pm-boat-ride') as HTMLElement)}>
         <span className="pm-boat-ride gm-boat-ride">
           <BoatSpray />
@@ -224,6 +248,10 @@ export function freshlyDone(nodes: readonly IslandNode[], seen: ReadonlySet<stri
 }
 
 const DAYS_KEY = 'everyen-play-island1-days'
+function todayKey(): string {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
 /** 날마다 그날 새로 마친 자리(이어하기의 기억 — 어제 핀 꽃). 날짜 'YYYY-MM-DD' 는 사전순 = 시간순 */
 export type DayLog = Record<string, string[]>
 /** 오늘 마친 자리를 기록한다 — 앞선 날에 이미 있던 자리는 빼고, 최근 14일만 남긴다 */
@@ -270,7 +298,7 @@ function WalkingPip({ path, size }: { path: readonly (readonly [number, number])
   )
 }
 
-export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = 'island1-path-map', listening = false, deferCanvas = false }: {
+export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = 'island1-path-map', listening = false, deferCanvas = false, active = true, paused = false }: {
   nodes: readonly IslandNode[]
   onNode: (node: IslandNode, el: HTMLElement) => void
   onPoke: (el: HTMLElement) => void
@@ -282,6 +310,10 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   listening?: boolean
   /** 바다→섬 당기기 중 — 장면 층(WebGL 준비·텍스처 올리기)을 당기기가 끝난 뒤로 미룬다(측정: 당기기 중 준비하면 한 프레임 117ms) */
   deferCanvas?: boolean
+  /** 학습자가 이 섬 안에 있다(false = 바다 뒤에 숨겨 미리 세운 것 — 「본 깃발·지난 날」 기억을 아직 고치지 않는다) */
+  active?: boolean
+  /** 장면 층 그리기 멈춤(숨겨 데우는 동안 · 당기는 동안). 멈춰도 첫 그림 한 장은 그려 텍스처를 올려 둔다. */
+  paused?: boolean
 }) {
   // 끊김 없는 길 그림이면 그 그림에서 잰 중심선 위 자리(path-trace.cjs), 아니면 옛 디딤돌 그림의 자리
   const onPath = bg === 'island1-path-map'
@@ -291,6 +323,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   // 장면 층(Pixi) — 되면 배경·자리·핍을 캔버스가 그리고 DOM 단추는 같은 좌표에서 누름만 받는다. WebGL 이 없으면 아래 DOM 그림 그대로.
   const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
   const scene = useRef<IslandSceneHandle | null>(null)
+  // 장면 카메라를 따라가는 DOM 층(깃발 줄·종이배·자리 단추) — 매 프레임 React 를 거치지 않고 변수만 바꾼다
+  const camLayer = useRef<HTMLDivElement | null>(null)
   const listeningRef = useRef(listening)
   listeningRef.current = listening
   const order = new Map(nodes.map((n, i) => [n.id, i]))
@@ -312,25 +346,32 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       : [...(nowAt > 0 ? nodes.slice(Math.max(0, nowAt - 2), nowAt).map(spot) : [[16, 86] as const]), spot(now)]
     : []
   // 새로 마친 자리·새로 열린 문 — 처음 그릴 때 한 번 정하고 기억을 갱신한다
+  // 읽기는 처음 그릴 때(미리 세울 때도), 기억 쓰기는 학습자가 실제로 들어왔을 때 한 번(r5 §5 — 들어가지 않은 섬을 「본 것」으로 적지 않는다)
   const [celebrate] = useState(() => {
     if (typeof window === 'undefined') return { bloom: [], gates: [] }
     let seen: Set<string> | null = null
     try { const raw = window.localStorage.getItem(SEEN_KEY); seen = raw ? new Set(JSON.parse(raw) as string[]) : null } catch { seen = null }
-    const c = freshlyDone(nodes, seen)
-    try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(nodes.filter(n => n.state === 'done').map(n => n.id))) } catch { /* 이번만 */ }
-    return c
+    return freshlyDone(nodes, seen)
   })
   // 어제 핀 꽃 — 지난 날 마친 자리에 작은 꽃 무리가 남아 있다(보상·점수와 무관한 기억)
   const [memory] = useState<string[]>(() => {
     if (typeof window === 'undefined') return []
-    const d = new Date()
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
     let log: DayLog = {}
     try { log = JSON.parse(window.localStorage.getItem(DAYS_KEY) ?? '{}') as DayLog } catch { log = {} }
-    const mem = lastDayBlooms(log, today).filter(id => nodes.some(n => n.id === id && n.state === 'done'))
-    try { window.localStorage.setItem(DAYS_KEY, JSON.stringify(recordDay(log, today, nodes.filter(n => n.state === 'done').map(n => n.id)))) } catch { /* 이번만 */ }
-    return mem
+    return lastDayBlooms(log, todayKey()).filter(id => nodes.some(n => n.id === id && n.state === 'done'))
   })
+  const recorded = useRef(false)
+  useEffect(() => {
+    if (!active || recorded.current) return
+    recorded.current = true
+    const done = nodes.filter(n => n.state === 'done').map(n => n.id)
+    try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(done)) } catch { /* 이번만 */ }
+    let log: DayLog = {}
+    try { log = JSON.parse(window.localStorage.getItem(DAYS_KEY) ?? '{}') as DayLog } catch { log = {} }
+    try { window.localStorage.setItem(DAYS_KEY, JSON.stringify(recordDay(log, todayKey(), done))) } catch { /* 이번만 */ }
+  // 들어온 그때 한 번
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active])
   const build = useCallback(async (ctx: Parameters<typeof buildIslandScene>[0]) => {
     const src = (key: string, fallback: string) => gameAsset(key)?.src ?? gameAsset(fallback)?.src ?? ''
     const handle = await buildIslandScene(ctx, {
@@ -345,6 +386,13 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       gates: onPath ? ISLAND1_PATH_GATES.map(([x, y]) => ({ x, y })) : undefined,
       celebrate,
       memory,
+      onCamera: (s, x, y) => {
+        const el = camLayer.current
+        if (!el) return
+        el.style.setProperty('--gm-cam-s', String(s))
+        el.style.setProperty('--gm-cam-x', String(x))
+        el.style.setProperty('--gm-cam-y', String(y))
+      },
     })
     scene.current = handle
     return handle
@@ -353,7 +401,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   }, [bg, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
     <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
-      {!deferCanvas && <PixiStage name="island1" build={build} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />}
+      {!deferCanvas && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />}
+      <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
       <ol className="pm-path gm-path" aria-label="산길" style={onPath ? { ['--gm-node-art' as string]: `${((ISLAND1_PATH_WIDTH_PCT * 1.2) / 5.4) * 100}%` } : undefined}>
@@ -398,6 +447,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       <button type="button" className="pm-back gm-back pc-touch" aria-label="바다 지도로" data-control="to-sea" onClick={onBack} style={at([7, 88])}>
         <span className="pm-back-boat"><Boat size={110} /></span>
       </button>
+      </div>
     </GameStage>
   )
 }

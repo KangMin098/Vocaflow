@@ -59,8 +59,11 @@ const P = {
   shell: cut([[60, 23], [51, 17], [53, 11], [57, 8.5], [60, 8], [63, 8.5], [67, 11], [69, 17]], 34, 0.3),
 }
 
-/** 말하는 동안 번갈아 보이는 자세(닫힌 입 = idle · 입 셋) — 미리 겹쳐 둔다 */
-const PIP_TALK_STACK: readonly string[] = ['idle', 'mouth-a', 'mouth-e', 'mouth-o']
+/**
+ * 핍 자세 그림 전부(서로 다른 그림만) — 미리 겹쳐 두고 보이기만 바꾼다.
+ * 입 셋만 겹쳤던 4회차에는 listen·look·cheer 로 바뀔 때마다 새 그림이 풀리는 한 프레임 핍이 비었다(r4 모션 채점 기준 10).
+ */
+export const PIP_STACK: readonly string[] = ['idle', 'mouth-a', 'mouth-e', 'mouth-o', 'point', 'wave', 'cheer', 'shake', 'think', 'listen', 'walk-a', 'walk-b', 'sleepy', 'read']
 
 export function PipFigure({ state = 'idle', size, className, title, base = true, pose }: ArtProps & { state?: PipState; base?: boolean; /** 게임 그림의 자세(상태가 아닌 것: walk-a·walk-b·sleepy·read·wave·think) — 없으면 상태의 자세 */ pose?: string }) {
   return (
@@ -74,7 +77,7 @@ export function PipFigure({ state = 'idle', size, className, title, base = true,
       className={`pc-pip${className ? ` ${className}` : ''}`}
       extra={{ 'data-pip-state': state, 'data-pip-pose': pose }}
       raster={pose ?? state}
-      stack={pose && PIP_TALK_STACK.includes(pose) ? PIP_TALK_STACK : undefined}
+      stack={PIP_STACK}
     >
       <Contact cx={60} cy={155} rx={32} ry={4.5} />
       {base && <FoldBase cx={60} y={149} w={42} h={7} />}

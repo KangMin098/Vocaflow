@@ -29,6 +29,17 @@ export type IslandSceneInput = {
   celebrate?: { bloom: string[]; gates: number[] }
   /** 지난 날 마친 자리 — 작은 종이 꽃 무리가 남아 흔들린다(이어하기의 기억) */
   memory?: string[]
+  /**
+   * 카메라가 움직일 때마다(바뀐 때만) — 배율과 옮김(화면 너비·높이에 대한 비). DOM 깃발 줄·종이배·자리 단추가 같은 변환을 받는다.
+   * 4회차까지는 장면 층만 확대돼 꽃 피기·문 열림 동안 깃발이 섬에서 떨어져 떠 있었다(r4 모션 채점 기준 12).
+   */
+  onCamera?: (scale: number, x: number, y: number) => void
+}
+
+/** 카메라 옮김을 그림 안에 가둔다 — 확대한 그림 가장자리 밖(빈 바탕)이 화면에 나오지 않게. 배율 1 아래면 가운데. */
+export function clampCamera(pos: number, scale: number, span: number): number {
+  if (scale <= 1) return (span - span * scale) / 2
+  return Math.min(0, Math.max(span - span * scale, pos))
 }
 
 export type IslandSceneHandle = SceneHandle & {
@@ -280,6 +291,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   let gateRelease = 0
 
   let W = 1, H = 1
+  let lastCam: [number, number, number] = [1, 0, 0]
   const layout = (w: number, h: number) => {
     W = w; H = h
     bg.width = w * 1.03; bg.height = h * 1.03
@@ -478,8 +490,13 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
 
       // 카메라
       const s = cam.s.step(dt), cx = cam.x.step(dt), cy = cam.y.step(dt)
+      const px = clampCamera(W / 2 - (cx / 100) * W * s, s, W), py = clampCamera(H / 2 - (cy / 100) * H * s, s, H)
       camera.scale.set(s)
-      camera.position.set(W / 2 - (cx / 100) * W * s, H / 2 - (cy / 100) * H * s)
+      camera.position.set(px, py)
+      if (input.onCamera) {
+        const fx = Math.round((px / W) * 1e4) / 1e4, fy = Math.round((py / H) * 1e4) / 1e4, fs = Math.round(s * 1e4) / 1e4
+        if (fs !== lastCam[0] || fx !== lastCam[1] || fy !== lastCam[2]) { lastCam = [fs, fx, fy]; input.onCamera(fs, fx, fy) }
+      }
     },
     destroy: () => { for (const t of Object.values(pieceTex)) t.destroy(true) },
   }

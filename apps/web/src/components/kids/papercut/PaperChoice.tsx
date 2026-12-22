@@ -3,6 +3,7 @@
 // 판정·기록·도움 사다리는 ChoiceActivity 가 그대로 갖는다 — 이 화면은 그 상태를 받아 모습만 그린다.
 'use client'
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useHoldScene } from './game-art/hold'
 import { KidsFigure } from '../KidsFigure'
 import type { OfKind } from '../activities/types'
 import { CutButton, CutPaper } from './CutPaper'
@@ -63,6 +64,8 @@ export const PIP_CHEER_MS = 1600
 export const PIP_SHAKE_MS = 900
 export const PIP_INTRO_MS = 2400
 export const PIP_IDLE_MS = 5000
+/** 처음 안내가 끝난 뒤 낱말 소리까지 쉼(ms) */
+export const FIRST_WORD_GAP_MS = 350
 
 /** 나팔새 옆 핍의 자세 — 맞힌 낱말 소리가 나면 글자를 가리키며 함께 말하기(show + 입·깃), 소리가 나면 귀 기울이기(listen), 맞으면 환호, 틀리면 갸웃, 시작·5초 조용하면 그루터기를 가리킨다. */
 export function choicePipState({ cheering, shaking, speaking, prompting, saying = false }: { cheering: boolean; shaking: boolean; speaking: boolean; prompting: boolean; saying?: boolean }): PipState {
@@ -174,13 +177,30 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
     const t = window.setTimeout(() => setPrompting(true), PIP_IDLE_MS)
     return () => { window.clearTimeout(t); setPrompting(false) }
   }, [anySpeaking, solved, mistakes])
+  // r5 §3 — 처음 안내가 끝나면 낱말 소리를 한 번 들려준다(안내에는 낱말이 없다): 첫 소리부터 나팔새 물결 + 핍 귀 기울이기가 보인다.
+  // 한 활동에 한 번 · 이미 고르기 시작했거나 맞혔으면 내지 않는다
+  const firstWord = useRef(false)
+  const wasInstructing = useRef(false)
+  const mistakesRef = useRef(mistakes)
+  mistakesRef.current = mistakes
+  useEffect(() => {
+    const was = wasInstructing.current
+    wasInstructing.current = instructionSpeaking
+    if (!was || instructionSpeaking || firstWord.current || solved || mistakesRef.current) return
+    firstWord.current = true
+    const t = window.setTimeout(() => { if (!mistakesRef.current) replayRef.current() }, FIRST_WORD_GAP_MS)
+    return () => window.clearTimeout(t)
+  }, [instructionSpeaking, solved])
   const saying = solved && speaking
   const pip = choicePipState({ cheering, shaking, speaking: anySpeaking, prompting: prompting && !solved, saying })
   // 핍이 말하는 동안(안내 · 맞힌 낱말 따라 말하기) 입이 움직인다 — 게임 그림의 입 셋이 있을 때만
   const mouth = useMouthPose(instructionSpeaking || saying)
+  // 시작 화면·앞 화면을 이 화면 그림이 풀릴 때까지 붙잡는다 — 그 사이 빈 그루터기·크림 바탕 0(r5 §1)
+  const self = useRef<HTMLDivElement>(null)
+  useHoldScene(self)
 
   return (
-    <div className="pc-choice" {...artSceneAttrs('choose', artOn)} data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}
+    <div ref={self} className="pc-choice" {...artSceneAttrs('choose', artOn)} data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}
       data-word-motion={solved ? wordMotion(answer) : undefined}
       data-listening={anySpeaking || undefined}
       style={{ ['--pc-n' as string]: activity.choices.length, ['--wm-n' as string]: wordCount(answer), ['--wm-color' as string]: WORD_COLORS[answer] ?? '#ffd34e' }}>
