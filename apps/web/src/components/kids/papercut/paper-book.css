@@ -151,3 +151,6 @@
 @keyframes pb-spot-twinkle { 0%, 100% { scale: 0.85; rotate: 0deg; opacity: 0.75; } 50% { scale: 1.1; rotate: 18deg; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pc-root .pb-scene[data-art-on='on'] .pb-spot-dot { animation: none; } }
 .pc-root .pb-tools :is(.pb-back, .pb-read):focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 4px; }
+/* 책 방 바탕은 더 옅게, 누를 것(발자국·나팔새)은 조금 더 진하게 — 정본 §2 「만질 수 있는 것은 더 진하게」 */
+.pc-root .pb-stage { filter: saturate(0.6); }
+.pc-root :is(.pb-back, .pb-read) > svg { filter: saturate(1.25); }

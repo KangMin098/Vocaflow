@@ -1,7 +1,7 @@
 /* apps/web/src/components/kids/papercut/game-art/game-tree.css
    영어 나무(게임 그림) — 나무 한 그루가 화면 가운데 · 나무 아래 집 넷(문) · 숫자는 종이 꼬리표 하나. 탭·카드·막대 없음(3차 지시 §3). */
 .gt-root { position: absolute; inset: 0; overflow: hidden; background: #F6E3C8; container-type: size; }
-.gt-far { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); }
+.gt-far { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7); }
 .gt-tree { position: absolute; left: 50%; bottom: 17cqh; width: min(62cqh, 52cqw); aspect-ratio: 1; translate: -50% 0; }
 .gt-tree-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; animation: gt-sway 7s ease-in-out infinite; }
 .gt-branch-sign { position: absolute; width: 13%; translate: -50% -50%; animation: gt-bob 3.4s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(90, 50, 30, 0.28)); }

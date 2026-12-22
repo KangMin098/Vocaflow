@@ -27,6 +27,14 @@ const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'
 const js = bundle.outputFiles.find((f: any) => f.path.endsWith('.js')).text
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}}</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
 
+// 개발 서버 미들웨어가 소리 파일(.wav 등)에 Supabase 환경값이 없어 500 을 낸다 — 소리는 public/ 에서 바로 내준다(측정 전용)
+const AUDIO_TYPES: Record<string, string> = { '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg' }
+const servePublicAudio = (ctx: any) => ctx.route((url: URL) => url.pathname.startsWith("/kids/") && /[.](wav|mp3|m4a|ogg)$/.test(url.pathname), (route: any) => {
+  const rel = decodeURIComponent(new URL(route.request().url()).pathname)
+  const file = path.join(web, 'public', rel)
+  if (!existsSync(file)) return route.fulfill({ status: 404, body: '' })
+  return route.fulfill({ status: 200, contentType: AUDIO_TYPES[path.extname(file)] ?? 'application/octet-stream', body: readFileSync(file) })
+})
 const VIEW = { width: 1194, height: 834 }
 const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] })
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
@@ -36,6 +44,7 @@ async function recorder(name: string, reduced: boolean) {
   const dir = path.join(OUT, `.tmp-${name}`)
   rmSync(dir, { recursive: true, force: true })
   const ctx = await browser.newContext({ viewport: VIEW, reducedMotion: reduced ? 'reduce' : 'no-preference', recordVideo: { dir, size: VIEW } })
+  await servePublicAudio(ctx)
   await ctx.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
   const page = await ctx.newPage()
   const finish = async () => {

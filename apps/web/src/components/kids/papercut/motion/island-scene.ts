@@ -57,7 +57,10 @@ void main(){
   float n = noise(q + vec2(uTime * 0.6, uTime * 0.25)) - 0.5;
   vec4 w = texture(uTexture, vTextureCoord + vec2(n * 0.0025, 0.0) * water * uAmount);
   float foam = smoothstep(0.78, 0.95, noise(q * 1.7 - vec2(uTime * 0.9, 0.0))) * 0.22;
-  finalColor = mix(c, w + vec4(vec3(foam + n * 0.08), 0.0) * w.a, water * uAmount);
+  vec4 o = mix(c, w + vec4(vec3(foam + n * 0.08), 0.0) * w.a, water * uAmount);
+  // 바탕은 누를 자리·섬보다 덜 진하게(정본 §2 「만질 수 있는 것은 더 진하게」) — 이 필터는 바탕 그림에만 붙는다
+  float luma = dot(o.rgb, vec3(0.299, 0.587, 0.114));
+  finalColor = vec4(mix(vec3(luma), o.rgb, 0.68), o.a);
 }`
 
 /** 종이 조각 그림 여덟 — 입자에 쓴다(작은 생성 텍스처, 파일 받지 않음) */
@@ -123,6 +126,10 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   // 자리
   const layer = new PIXI.Container()
   camera.addChild(layer)
+  // 누를 자리는 바탕보다 진하게(정본 §2) — 바탕은 물 셰이더에서 0.68 로 낮추고 자리는 채도를 올린다
+  const vivid = new PIXI.ColorMatrixFilter()
+  vivid.saturate(0.3)
+  layer.filters = [vivid]
   type NodeView = { node: IslandSceneNode; sprite: Sprite; squash: Spring; glow?: Sprite; flag?: Sprite; phase: number }
   const views = new Map<string, NodeView>()
   for (const node of input.nodes) {

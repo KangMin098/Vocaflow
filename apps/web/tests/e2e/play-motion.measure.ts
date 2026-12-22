@@ -32,6 +32,14 @@ const pixiOnly = await build({ stdin: { contents: "export * from 'pixi.js'", res
 const pixiBytes = pixiOnly.outputFiles[0].contents
 const bundleKB = { minKB: Math.round(pixiBytes.length / 1024), gzipKB: Math.round(gzipSync(pixiBytes).length / 1024) }
 
+// 개발 서버 미들웨어가 소리 파일(.wav 등)에 Supabase 환경값이 없어 500 을 낸다 — 소리는 public/ 에서 바로 내준다(측정 전용)
+const AUDIO_TYPES: Record<string, string> = { '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg' }
+const servePublicAudio = (ctx: any) => ctx.route((url: URL) => url.pathname.startsWith("/kids/") && /[.](wav|mp3|m4a|ogg)$/.test(url.pathname), (route: any) => {
+  const rel = decodeURIComponent(new URL(route.request().url()).pathname)
+  const file = path.join(web, 'public', rel)
+  if (!existsSync(file)) return route.fulfill({ status: 404, body: '' })
+  return route.fulfill({ status: 200, contentType: AUDIO_TYPES[path.extname(file)] ?? 'application/octet-stream', body: readFileSync(file) })
+})
 const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required'] })
 type Run = { viewport: string; cpu: number; avgFps: number; minFps: number; p5Fps: number; renderer: string; shed: string[]; ambient: string[]; initMs: number; heapMB: number | null; textures: number }
 
@@ -187,19 +195,30 @@ const reward = await (async () => {
     const rw = list.filter(x => x.t!.matches(R)), other = list.filter(x => !x.t!.matches(R)).sort((a, b) => b.end - a.end)
     return { reward: Math.max(0, ...rw.map(x => x.end)), other: other[0] ? { end: other[0].end, name: other[0].name, cls: (other[0].t!.getAttribute('class') ?? '').slice(0, 40) } : null }
   })
-  await page.waitForTimeout(150)
-  const skipMs = await page.evaluate(() => new Promise<number>(resolve => {
-    const root = document.querySelector('.pc-complete')!
-    const t0 = performance.now()
-    root.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
-    const check = () => {
-      const live = document.getAnimations().filter(a => { const t = (a.effect as KeyframeEffect)?.target as Element | null; return a.playState === 'running' && !!t && t.matches('.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star') })
-      if (live.length === 0 || performance.now() - t0 > 2000) resolve(performance.now() - t0); else requestAnimationFrame(check)
-    }
-    requestAnimationFrame(check)
-  }))
   await ctx.close()
-  return { endMs: Math.round(ends.reward), other: ends.other, skipMs: Math.round(skipMs) }
+  // 누름 → 끝 상태: 새 화면 3번(그림 풀기·첫 그리기가 가라앉은 뒤 — 보상 시간표 0.6초 시점에 누른다), 가장 느린 값으로 판정
+  const skipOnce = async () => {
+    const c = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+    const p = await c.newPage()
+    await p.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+    await p.goto(`${BASE}/__motion?play_art=default&play_gameart=on#complete`)
+    await p.waitForSelector('.pc-complete', { timeout: 15000 })
+    await p.waitForTimeout(600)
+    const ms = await p.evaluate(() => new Promise<number>(resolve => {
+      const root = document.querySelector('.pc-complete')!
+      const t0 = performance.now()
+      root.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+      const check = () => {
+        const live = document.getAnimations().filter(a => { const t = (a.effect as KeyframeEffect)?.target as Element | null; return a.playState === 'running' && !!t && t.matches('.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star') })
+        if (live.length === 0 || performance.now() - t0 > 2000) resolve(performance.now() - t0); else requestAnimationFrame(check)
+      }
+      requestAnimationFrame(check)
+    }))
+    await c.close()
+    return Math.round(ms)
+  }
+  const skips = [await skipOnce(), await skipOnce(), await skipOnce()]
+  return { endMs: Math.round(ends.reward), other: ends.other, skipMs: Math.max(...skips), skips }
 })()
 // 소리·움직임 어긋남(정본 §6 ≤ 50ms): 보상 소리 큐가 낸 시각 − 같은 시계의 움직임 시각(CSS 지연 = 시간표 at, 검사 timelines.test 가 묶음)
 const avSync = await (async () => {
@@ -217,6 +236,7 @@ const avSync = await (async () => {
 // 3차 §5: 고르기 「듣는 중」 — 실제 소리가 재생되는 동안(재생 중인 Audio 가 있는 순간)의 배경 움직임
 const chooseListen = await (async () => {
   const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  await servePublicAudio(ctx)
   const page = await ctx.newPage()
   await page.addInitScript(() => {
     const w = window as any; w.__aud = [] as HTMLMediaElement[]
@@ -244,7 +264,9 @@ const chooseListen = await (async () => {
   let during = null as Awaited<ReturnType<typeof sample>> | null
   for (let i = 0; i < 40 && !during; i++) { const v = await sample(); if (v.audio.length) during = v; else await page.waitForTimeout(100) }
   if (!during && await replay.count()) { await replay.click(); for (let i = 0; i < 40 && !during; i++) { const v = await sample(); if (v.audio.length) during = v; else await page.waitForTimeout(100) } }
-  await page.waitForTimeout(4000)
+  // 소리가 실제로 끝날 때까지(안내 소리는 9초 남짓) 기다린 뒤 0.5초 지나서 잰다
+  await page.waitForFunction(() => ((window as any).__aud as HTMLMediaElement[]).every(a => a.paused || a.ended), null, { timeout: 20000 }).catch(() => undefined)
+  await page.waitForTimeout(500)
   const after = await sample()
   await ctx.close()
   return { during, after }
@@ -298,7 +320,7 @@ const lines = [
   '', '## 바다 지도 장면 층(1194×834)', '', '| CPU | 평균 fps | 최저(1초 창) | 하위 5% | 렌더러 | 늘 움직임 |', '| --- | --- | --- | --- | --- | --- |',
   ...sea.map(r => `| ×${r.cpu} | ${r.avgFps} | ${r.minFps} | ${r.p5Fps} | ${r.renderer} | ${r.ambient.join(', ')} |`), '',
   `- 바다 프레임 기준: ${sea.map(r => `×${r.cpu} ${pass(r.avgFps >= 55 && r.minFps >= 45)}`).join(' · ')}`,
-  `- 보상 길이(책·도장·쿵·별): 마지막 보상 움직임 끝 ${reward.endMs} ms · ${pass(reward.endMs <= 2500)}${reward.other ? ` · 보상 밖 한 번 움직임 중 가장 늦은 것 ${Math.round(reward.other.end)} ms(${reward.other.name} · ${reward.other.cls})` : ''} · 누른 뒤 끝 상태까지 ${reward.skipMs} ms · ${pass(reward.skipMs <= 150)}`,
+  `- 보상 길이(책·도장·쿵·별): 마지막 보상 움직임 끝 ${reward.endMs} ms · ${pass(reward.endMs <= 2500)}${reward.other ? ` · 보상 밖 한 번 움직임 중 가장 늦은 것 ${Math.round(reward.other.end)} ms(${reward.other.name} · ${reward.other.cls})` : ''} · 누른 뒤 끝 상태까지 ${reward.skips.join(', ')} ms(3회 · 최대 ${reward.skipMs}) · ${pass(reward.skipMs <= 150)}`,
   `- 소리·움직임 어긋남(보상 소리 큐 ${avSync.cues.length}개): ${avSync.cues.map(c => `${c.id} ${c.ms}ms`).join(', ') || '없음'} · 최대 ${avSync.maxMs ?? '—'} ms · ${pass(avSync.maxMs !== null && avSync.maxMs <= 50)}`,
   '', '## 임시 SVG 화면(DOM·CSS 움직임) — 늘 움직이는 것', '', '| 화면 | 움직임 줄이기 | 그림 | 종류 수 | 요소 수 | 종류 |', '| --- | --- | --- | --- | --- | --- |',
   ...dom.map(d => `| ${d.scene} | ${d.reduced ? '켬' : '끔'} | ${d.artOn ?? '—'} | ${d.kinds.length} | ${d.elements} | ${d.kinds.join(', ')} |`), '',

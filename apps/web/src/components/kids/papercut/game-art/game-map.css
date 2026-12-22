@@ -201,3 +201,7 @@
 @keyframes gm-spray-puff { 0% { opacity: 0; scale: 0.4; translate: 0 0; } 25% { opacity: 0.9; } 100% { opacity: 0; scale: 1.1; translate: -40% -20%; } }
 @media (prefers-reduced-motion: reduce) { .gm-gull, .gm-gull img, .gm-crab img, .gm-spray img { animation: none; } .gm-gull { display: none; } .gm-spray { display: none; } }
 :root[data-reduced-motion='true'] :is(.gm-gull, .gm-spray) { display: none; }
+/* 바다·섬 바탕(그림·장면 층)은 누를 섬·자리보다 덜 진하게 — 정본 §2 「만질 수 있는 것은 더 진하게」(검사 누름 채도 > 배경) */
+.gm-stage > .gm-bg { filter: saturate(0.68); } /* 장면 층(캔버스)은 물 셰이더 안에서 같은 값으로 낮춘다 */
+/* 누를 섬 그림은 바다보다 진하게(잠긴 섬 0.85 규칙보다 앞서지 않게 열린 섬만) */
+.gm-island:not([data-ready='false']):not([data-here='true']) .gm-island-art .pc-art-raster { filter: saturate(1.3); }

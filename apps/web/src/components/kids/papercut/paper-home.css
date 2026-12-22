@@ -316,7 +316,7 @@
   background: radial-gradient(circle at 50% 100%, transparent 57%, #E8789F 57.5% 65%, #F6C34A 65.5% 73%, #74C28C 73.5% 81%, #66A9DE 81.5% 89%, transparent 89.5%);
   filter: drop-shadow(0 3px 0 rgba(120, 70, 40, 0.28)) drop-shadow(0 7px 8px rgba(120, 70, 40, 0.18));
 }
-.ph-scene[data-art-on='on'] :is(.ph-game-far, .ph-game-mid) { filter: saturate(0.8); }
+.ph-scene[data-art-on='on'] :is(.ph-game-far, .ph-game-mid) { filter: saturate(0.7); }
 
 /* 3차 §2 — 종이 그림 무지개·「지금」 고리(그림이 있을 때만) */
 .ph-scene[data-art-on='on'] img.pw-rainbow-art { background: none; height: auto; aspect-ratio: auto; border-radius: 0; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(90, 50, 30, 0.25)); }
@@ -333,3 +333,5 @@
 .pc-root .ph-book[data-open] .ph-tbook-art { animation: ph-tbook-art-pop 360ms cubic-bezier(.2, .7, .3, 1) forwards; }
 @keyframes ph-tbook-art-pop { 0% { scale: 1; } 45% { scale: 1.08; } 100% { scale: 1.02; } }
 @media (prefers-reduced-motion: reduce) { .pc-root .ph-book[data-open] .ph-tbook-art { animation: none; } }
+/* 누를 장소 그림은 바탕보다 진하게(정본 §2 「만질 수 있는 것은 더 진하게」) — 바탕 0.7 · 장소 1.2 */
+.ph-scene[data-art-on='on'] .ph-place .ph-art > .pc-art-raster { filter: saturate(1.2); }
