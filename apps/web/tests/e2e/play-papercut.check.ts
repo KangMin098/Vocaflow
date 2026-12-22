@@ -186,7 +186,8 @@ async function reach(page: any, screen: Screen | 'island' | Fixture, classic = f
       if (!await page.locator('[data-map-view=island][data-island-no="1"]').count()) return 'fixture: tapping island 1 did not open [data-map-view=island]'
       return null
     }
-    if (scene === 'tree') return await page.locator('[data-papercut-screen=home] .pc-sheet').count() ? null : 'fixture: no [data-papercut-screen=home] .pc-sheet'
+    // 게임 그림 켬이면 종이 공예 나무(.gt-root), 끔이면 옛 나무 시트(.pc-sheet)
+    if (scene === 'tree') return await page.locator('[data-papercut-screen=home] .pc-sheet, [data-papercut-screen=home] .gt-root').count() ? null : 'fixture: no [data-papercut-screen=home] .pc-sheet / .gt-root'
     if (scene === 'book') {
       // 책은 활동 안내(시작 단추)가 있으면 듣고 고르기와 같이 눌러 연다.
       const start = page.locator('[data-papercut-screen=activity] button[aria-label="안내 듣고 활동 시작"]')
@@ -444,6 +445,8 @@ function pressableSaturation(shot: { data: Buffer; width: number; height: number
 /* ---------- 원화 일치: GAME_ASSETS(생성물) · art-src/game/ledger.json(판정 원장) ---------- */
 const ASSETS_FILE = path.join(web, 'src/components/kids/papercut/game-art/assets.generated.ts')
 const LEDGER_FILE = path.resolve(web, '../../art-src/game/ledger.json')
+const WORDS_JUDGE_FILE = path.resolve(web, '../../art-src/game/W/words-judge.json')
+const WORDS_WEBP_DIR = path.join(web, 'public/kids/papercut/words')
 function loadArtSources(): { assetKeys: Set<string>; assetsNote: string | null; ledger: Map<string, string> | null; ledgerNote: string | null } {
   let assetKeys = new Set<string>(), assetsNote: string | null = null
   try {
@@ -459,6 +462,15 @@ function loadArtSources(): { assetKeys: Set<string>; assetsNote: string | null; 
     const list: any[] = Array.isArray(raw) ? raw : Array.isArray(raw?.entries) ? raw.entries : Object.entries(raw ?? {}).filter(([, v]) => v && typeof v === 'object').map(([id, v]: [string, any]) => ({ id, ...v }))
     const ledger = new Map<string, string>()
     for (const e of list) if (e && typeof e.id === 'string') ledger.set(e.id, String(e.verdict ?? 'unknown'))
+    // 3차 §1 낱말 그림: 판정은 W/words-judge.json(일곱 가지 + 헷갈림), 앱 파일은 public/kids/papercut/words/<낱말>.webp — 키 word-<낱말>
+    if (existsSync(WORDS_JUDGE_FILE)) {
+      const words = JSON.parse(readFileSync(WORDS_JUDGE_FILE, 'utf8')) as Record<string, any>
+      for (const [word, v] of Object.entries(words)) {
+        if (word === '_meta' || !v || typeof v !== 'object') continue
+        ledger.set(`word-${word}`, v.verdict === 'pass' && v.confusable === 'no' ? 'pass' : String(v.verdict ?? 'unknown'))
+        if (existsSync(path.join(WORDS_WEBP_DIR, `${word}.webp`))) assetKeys.add(`word-${word}`)
+      }
+    }
     return { assetKeys, assetsNote, ledger, ledgerNote: null }
   } catch (error) { return { assetKeys, assetsNote, ledger: null, ledgerNote: `ledger unreadable: ${String((error as Error).message).slice(0, 80)}` } }
 }

@@ -82,7 +82,7 @@ export function GameTree({ growth, onOpen, onClose }: { growth: PlayGrowth; onOp
         })}
       </div>
       {tag && (
-        <span className="gt-count" aria-hidden="true">
+        <span className="gt-count" aria-hidden="true" data-reacts="wobble" onPointerDown={e => wobble(e.currentTarget, 'paper-tick')}>
           <img src={tag.src} alt="" data-game-layer={tag.key} draggable={false} />
           <b>{words}</b>
         </span>

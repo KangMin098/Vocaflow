@@ -173,6 +173,9 @@ function PondRipples() {
 
 /** 핍의 집 문 — 누르면 안쪽 그늘이 보이게 열렸다 닫힌다(그림 좌표 = PipHouse 180×170) */
 function HouseDoor() {
+  // 게임 그림 켬: 래스터 집 그림 위에 벡터 문을 얹지 않는다(평면 조각 — 3차 §2). 집은 누름 단위의 흔들림으로 반응한다
+  const artOn = useGameArtOn()
+  if (artOn) return null
   const door = 'M88 150 L88 126 Q88 114 100 114 Q112 114 112 126 L112 150 Z'
   return (
     <svg className="ph-fx ph-door-fx" viewBox="0 0 180 170" aria-hidden="true" focusable="false">
@@ -255,11 +258,29 @@ function NextIsland() {
   )
 }
 
+/** 「지금」 고리 조각 — 타원(가로 반지름 44% · 세로 34%) 위 열 자리, 꽃과 풀을 번갈아. 뒤쪽(위)은 작고 아래에 깔린다 */
+const RING_BITS = Array.from({ length: 10 }, (_, k) => {
+  const t = (k / 10) * Math.PI * 2 + Math.PI / 10
+  const back = Math.sin(t) < 0
+  return { x: +(50 + 44 * Math.cos(t)).toFixed(2), y: +(56 + 34 * Math.sin(t)).toFixed(2), w: back ? 13 : 17, z: back ? 0 : 2, flower: k % 2 === 0 }
+})
+
 /** 지금 돌의 빛 — 오린 종이 후광 두 겹이 숨쉬듯 밝아졌다 흐려진다(SVG, 점선 고리 아님) */
 function NowRing() {
   // 게임 그림 켬: 종이 잎·꽃 고리 그림(3차 지시 §2 — CSS·벡터 후광 대신 같은 재료). 그림이 없으면 옛 후광.
   const art = useLayer('prop-ring')
+  // 고리 그림이 판정을 끝내 통과하지 못하면(임시) 판정 통과한 종이 꽃·풀 그림을 타원으로 둘러 놓는다 — 평면 후광으로 돌아가지 않는다
+  const flower = useLayer('prop-flower')
+  const grass = useLayer('prop-grass')
   if (art) return <img className="ph-ring ph-ring-art" src={art.src} width={art.w} height={art.h} alt="" aria-hidden="true" data-game-layer={art.key} draggable={false} />
+  if (flower && grass) return (
+    <span className="ph-ring ph-ring-bits" aria-hidden="true">
+      {RING_BITS.map((bit, i) => {
+        const pic = bit.flower ? flower : grass
+        return <img key={i} className="ph-ring-bit" src={pic.src} alt="" draggable={false} data-game-layer={pic.key} style={{ left: `${bit.x}%`, top: `${bit.y}%`, width: `${bit.w}%`, zIndex: bit.z }} />
+      })}
+    </span>
+  )
   return (
     <svg className="ph-ring" viewBox="0 0 200 70" width="200" height="70" aria-hidden="true" focusable="false">
       <path className="ph-halo-outer" d="M8 37 C 10 18 52 6 100 7 C 150 6 192 17 193 35 C 195 54 152 65 101 64 C 48 66 6 56 8 37 Z" fill="var(--pc-paper)" />

@@ -321,6 +321,9 @@
 /* 3차 §2 — 종이 그림 무지개·「지금」 고리(그림이 있을 때만) */
 .ph-scene[data-art-on='on'] img.pw-rainbow-art { background: none; height: auto; aspect-ratio: auto; border-radius: 0; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(90, 50, 30, 0.25)); }
 .pc-root img.ph-ring-art { height: auto; object-fit: contain; }
+/* 고리 그림이 임시일 때: 판정 통과 꽃·풀 그림 열 장을 타원으로(조각마다 바닥 가운데가 타원 위 점) */
+.pc-root .ph-ring-bits { display: block; aspect-ratio: 200 / 70; }
+.pc-root .ph-ring-bit { position: absolute; height: auto; translate: -50% -78%; filter: drop-shadow(0 0.4vmin 0.3vmin rgba(60, 40, 20, 0.28)); }
 
 /* 오늘의 책 — 게임 그림(prop-bookblank). 앞면 사각형 %는 그림을 재서 정한다(--tb-*: R3/prop-bookblank 1254px 실측 — 잘린 상자 기준 앞면 19.8·5.1·63.1·82.6% 에서 안쪽 1%). 표지 그림은 그대로 cover 로 채운다. */
 .pc-root .ph-tbook-art { position: relative; display: block; width: 100%; aspect-ratio: 0.929; --tb-x: 20.6%; --tb-y: 6%; --tb-w: 61.6%; --tb-h: 80.8%; }

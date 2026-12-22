@@ -393,7 +393,8 @@ function SeaLife() {
     <div className="gm-sea-life" aria-hidden="true">
       {gull && [0, 1].map(i => (
         <span key={i} className="gm-gull" style={{ ['--gm-g' as string]: i }}>
-          <img src={gull.src} alt="" draggable={false} data-game-layer={gull.key} />
+          {/* 누르면 날개를 크게 털고 종이 펄럭 소리(지나가는 손님도 닿으면 반응한다) */}
+          <img src={gull.src} alt="" draggable={false} data-game-layer={gull.key} data-reacts="wobble" onPointerDown={e => wobble(e.currentTarget, 'paper-flap')} />
         </span>
       ))}
       {crab && (

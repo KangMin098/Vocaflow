@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CutPaper } from './CutPaper'
 import { seedOf } from './cut-shapes'
 import { sfxStep } from '@/lib/play-content/sfx'
+import { useGameArtOn } from './game-art/context'
 
 export type LetterSound = 'stretch' | 'pop' | 'hum' | 'plain'
 
@@ -60,6 +61,7 @@ export interface PaperCutWordProps {
 }
 
 export function PaperCutWord({ word, speaking = false, position, speakMs = WORD_SPEAK_MS, standDelay = 0, standStep = 60, base = false, className }: PaperCutWordProps) {
+  const artOn = useGameArtOn()
   const seed = seedOf(word)
   const sounds = letterSoundsOf(word)
   const letters = [...word]
@@ -105,7 +107,8 @@ export function PaperCutWord({ word, speaking = false, position, speakMs = WORD_
           )
         })}
       </span>
-      {base && (
+      {/* 게임 그림 켬: 벡터 받침(평면 조각 — 3차 §2)은 빼고 오린 글자 조약돌만 선다 */}
+      {base && !artOn && (
         <svg className="pc-cutword-base" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <polygon points="3,0 97,0 100,12 0,12" fill="var(--pc-ground-deep)" />
           <path d="M2 3.5 L98 3.5" stroke="var(--pc-ink)" strokeOpacity="0.25" strokeWidth="1" vectorEffect="non-scaling-stroke" />

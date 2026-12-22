@@ -115,7 +115,7 @@
 }
 .pc-root .pb-back svg, .pc-root .pb-read svg { width: 100%; height: auto; }
 .pc-root .pb-back .pc-art { scale: -1 1; }
-.pc-root .pb-back:disabled { opacity: 0.45; cursor: default; }
+.pc-root .pb-back:is(:disabled, [aria-disabled='true']) { opacity: 0.45; cursor: default; }
 .pc-root .pb-back:focus-visible, .pc-root .pb-read:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 3px; }
 .pc-root .pb-leaves { display: flex; gap: 8px; }
 /* 다음 장면 = 발자국 하나(고르기 화면의 다음과 같은 모습 — 네모 판 없음) */

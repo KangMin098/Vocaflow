@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:11:48.778Z",
+  "generated_at": "2026-12-21T23:49:48.556Z",
   "canon": "docs/vocaflow-2.0/PLAY_GAME_ART_DESIGN.md §7 (여섯 가지 판정)",
   "note": "기준 그림(ref/)이 바뀌면 그 뒤 그림은 모두 다시 만든다.",
   "entries": [
@@ -2515,9 +2515,9 @@
     {
       "id": "prop-ring",
       "batch": "R3",
-      "file": "R3/prop-ring.png",
+      "file": "R3/prop-ring.r4.png",
       "canonical_file": "R3/prop-ring.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -2525,7 +2525,7 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A flat oval ring of small cut-paper leaves and tiny yellow paper flowers lying on the ground like a garland, seen from slightly above, the middle of the ring empty. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
-      "attempts": 1,
+      "attempts": 5,
       "verdict": "fail",
       "judgements": [
         {
@@ -2543,6 +2543,70 @@
           },
           "fix": "Wrong file: R3/prop-ring.png is a 1536x1024 copy of a six-stage tree sheet, not a garland ring. Regenerate the actual prop-ring (flat oval garland of paper leaves and small yellow flowers, empty middle, square canvas), then cut and defringe it.",
           "note": "The file shows the 3x2 tree growth sheet: six alpha components, each a tree stage, and no ring anywhere. It also carries a large green and orange low-alpha glow halo (about 137k pixels at alpha below 24, plus about 14k semi-transparent), which is clearly visible on dark backgrounds."
+        },
+        {
+          "judge_file": "batch14-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "R3/prop-ring.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false
+          },
+          "fix": "Re-cut the alpha with a soft matte (2-3px feathered antialiasing instead of the hard threshold-180 cut) and remove the baked olive/tan ground-shadow pockets under the leaves and flowers (or turn them into a true semi-transparent dark shadow), so no pale patches remain on a dark background.",
+          "note": "The ring itself is good: one connected component (236,434 px), the middle is fully transparent (0/126,002 px opaque in the central box), bbox 26-1225 x 306-938, with no stray fragments and no white fringe (6 low-saturation edge px). At 4x zoom, though, the leaf outlines are visibly stair-stepped: only 6,903 semi-alpha px, about a 1px band against 229,531 opaque px. About 2,200 opaque olive-tan shadow-remnant px (e.g. RGB 155,162,93 at 155,506) show as pale greyish halos under the leaves on dark backgrounds."
+        },
+        {
+          "judge_file": "batch15-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "R3/prop-ring.r2.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false
+          },
+          "fix": "Remove the large stray shadow field below the ring (y ~930-1254, full width): only keep contact shadow within a few px under body pixels; delete every non-body pixel not adjacent to the ring. Also remove the horizontal scanline striping in that region.",
+          "note": "Ring body is clean (center transparent, no pale halos: 0 semi pixels with lum>140; (155,506) area is now uniform dark shadow rgb(28,34,18) a~93; body edge 0->255 band median 4px, p10 1px, p90 21px). But 172,344 non-zero pixels lie below y=900 forming a huge striped dark leaf-shaped shadow mass across the bottom quarter (visible as grey stripes on #eee) - stray fragments, so edges fails."
+        },
+        {
+          "judge_file": "batch16-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "R3/prop-ring.r3.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false
+          },
+          "fix": "Recolor the baked drop-shadow under the leaves to a dark neutral (near-black RGB, alpha carrying the strength) or remove it, so it darkens any background instead of lightening dark ones; the bands under the left-side leaves (x~140-200, y~490-512) and under the bottom-right leaves (e.g. ~900-960, y~870-880) are the worst.",
+          "note": "Fixed: 0 non-transparent pixels below y=950, 1 connected component (bbox 23,303-1228,942), center empty, no boundary pixel with alpha>=128 (6210/6716 boundary pixels have alpha<64). Still failing: the shadow at (155,490-512) is a ~20px band of alpha ~141-148 olive (~100,108,62). On #123 it composites to luminance ~71 against a 31 background, so it shows as a pale olive halo with stepped lower edges at 4x."
+        },
+        {
+          "judge_file": "batch17-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "R3/prop-ring.r4.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false
+          },
+          "fix": "Re-matte the leaf contours with a smooth anti-aliased alpha (feather 1-2 px) instead of the dithered/speckled cutoff: at 4x the leaf and shadow outlines show broken dotted pixel chains (dark specks on #eee, light/dark checker speckle on grass, e.g. around x 40-160 y 560-680 and x 880-1000 y 830-900). Also tone the opaque khaki under-band (e.g. RGB 68,65,24 / 75,76,32 at (930,855-858), (600,896-902)) toward a darker leaf-green underside so it does not read as a dirty olive rim on grass.",
+          "note": "Shadow mass is fixed: one connected component, bbox 23-1228 x 303-942, shadow pixels are (12,14,10) at alpha 9-153 so they only darken, centre transparent, no pale semi-transparent pixels (0 with lum>120 and alpha<255). Edges still fail at 4x: leaf/shadow contours break into stair-stepped dotted speckle chains on all three backgrounds, and the 8-12 px opaque khaki under-band (~40k olive pixels brighter than #123) reads as an olive fringe on grass."
         }
       ]
     },

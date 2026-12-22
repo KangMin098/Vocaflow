@@ -185,6 +185,10 @@
 
 /* 3차 §4 — 바다 늘 움직임: 갈매기(가로지르기 + 날갯짓) · 게(집게 흔들기) · 배 뒤 물보라(종이 구름 조각) */
 .gm-sea-life { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+/* 갈매기는 닿으면 반응한다(바다 면의 다른 곳은 그대로 지나간다) */
+.gm-gull img { pointer-events: auto; cursor: pointer; }
+/* 잠긴 섬 구름: 누르면 그 섬 단추로 간다(구름이 잠깐 갈라진다 — data-peek). 구름이 섬 아래로 삐져나온 곳도 같은 섬 */
+.gm-island:not([data-ready='true']) .gm-cloud { pointer-events: auto; }
 .gm-gull { position: absolute; left: -8%; top: calc(14% + var(--gm-g) * 6%); width: 5.5%; animation: gm-gull-cross calc(26s + var(--gm-g) * 9s) linear infinite; animation-delay: calc(var(--gm-g) * -13s); }
 .gm-gull img { display: block; width: 100%; height: auto; transform-origin: 50% 60%; animation: gm-gull-flap 0.9s ease-in-out infinite; filter: drop-shadow(0 8px 6px rgba(20, 60, 80, 0.22)); }
 .gm-crab { position: absolute; width: 3.6%; translate: -50% -50%; }

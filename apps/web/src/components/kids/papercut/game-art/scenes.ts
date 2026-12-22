@@ -22,7 +22,8 @@ export const SCENE_ART: Record<ArtSceneName, readonly string[]> = {
     // 하늘 해·별(빈 별은 별 그림을 흐리게)·풀·꽃·달팽이·나비·책 언덕
     'prop-sun', 'prop-star', 'prop-grass', 'prop-flower', 'prop-snail', 'prop-butterfly', 'prop-bookmound',
     // 3차: 평면 조각 대신(무지개·지금 고리) · 오늘의 책 빈 책
-    'prop-rainbow', 'prop-ring', 'prop-bookblank', 'paper-grain',
+    // 지금 고리(prop-ring)는 네 번 모두 가장자리 판정 탈락(임시) — 그림이 없으면 꽃·풀 그림으로 두른다(PaperHome NowRing). 필요 목록에서 뺀다
+    'prop-rainbow', 'prop-bookblank', 'paper-grain',
   ],
   // 바다: 배경(빈 자리 일곱), 섬 여섯 + 열린 바다, 구름 셋(잠긴 섬 덮개), 배, 핍, 홈 단추의 집
   sea: [

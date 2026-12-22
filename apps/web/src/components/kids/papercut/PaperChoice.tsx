@@ -15,7 +15,7 @@ import { wordCount, wordMotion } from './motion/word-motion'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import { useRegisterActiveScene } from './game-art/active-scene'
 import { useMouthPose } from './game-art/lipsync'
-import { wordArt } from './game-art/word-art'
+import { wordArtScreen } from './game-art/word-art'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import './paper-activity.css'
 
@@ -215,12 +215,13 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
       </span>
 
       <div className="pc-choice-standees">
-        {activity.choices.map((word, i) => {
+        {/* 3차 §1: 게임 그림 켬 + 이 화면 보기가 모두 종이 공예 그림일 때만 바꾼다(하나라도 없으면 화면 전체 옛 그림 — 섞지 않는다) */}
+        {(() => { const screenArt = wordArtScreen(activity.choices.map(choice => choice.word), artOn); return activity.choices.map((word, i) => {
           const state = stateOf(word.word)
           const out = state === 'out'
           const seed = seedOf(word.word)
-          // 3차 §1: 게임 그림 켬 + 섬 1 낱말 그림 완성이면 종이 공예 물건이 흰 받침 없이 무대에 바로 선다
-          const pic = wordArt(word.word, artOn)
+          // 종이 공예 물건이 흰 받침 없이 무대에 바로 선다
+          const pic = screenArt?.[word.word.toLowerCase()] ?? null
           return (
             <span key={word.word} className="pc-standee-slot pc-stand" style={{ ['--pc-stand-i' as string]: 5 + i }}>
               <CutButton
@@ -230,12 +231,12 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
                 className={`pc-standee${state === 'hint' ? ' pc-glint' : ''}`}
                 data-choice-state={state} aria-label={word.ko} disabled={solved || out}
                 onClick={event => pick(word.word, event.currentTarget)}>
-                <span className="pc-standee-art" aria-hidden="true" style={{ ['--pc-mask' as string]: maskOf(seed) }}>{pic ? <img className="pc-word-art" data-game-layer="word" src={pic} alt="" draggable={false} decoding="async" /> : <KidsFigure word={word} size={118} />}</span>
+                <span className="pc-standee-art" aria-hidden="true" style={{ ['--pc-mask' as string]: maskOf(seed) }}>{pic ? <img className="pc-word-art" data-game-layer={`word-${word.word.toLowerCase()}`} src={pic} alt="" draggable={false} decoding="async" /> : <KidsFigure word={word} size={118} />}</span>
                 <svg className="pc-standee-base" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="12,0 88,0 100,40 0,40" fill="var(--pc-ground-deep)" /></svg>
               </CutButton>
             </span>
           )
-        })}
+        }) })()}
       </div>
 
       {/* 맞힌 낱말이 무대 위에 오린 글자로 선다 — 낱말 소리가 나는 동안 글자가 소리를 연기한다 */}
