@@ -18,7 +18,7 @@ const mediaSockets = new Set<Socket>()
 let closingMedia = false
 let script: string, css: string
 test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
-type HomeScene = { home: true; fullMap?: boolean; missionDays?: number; missionToday?: boolean; magazineDate?: string }
+type HomeScene = { home: true; fullMap?: boolean; missionDays?: number; missionToday?: boolean; magazineDate?: string; growth?: boolean }
 type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) => void }
 async function mount(page: Page, scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
 test.beforeAll(async () => {

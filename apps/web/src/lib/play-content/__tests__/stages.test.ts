@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/stages.test.ts
 import { describe, expect, it } from 'vitest'
-import { PLAY_STAGES, STAGE_INFO, readingEndPoint, stageLabelKo, stageOf, type EndPointReadAttempt } from '../stages'
+import { PLAY_STAGES, STAGE_INFO, bookPickIsland, readingEndPoint, stageLabelKo, stageOf, type EndPointReadAttempt } from '../stages'
 import { PLAY_AGE_KO } from '../scope'
 
 describe('stageOf (PLAY_METHOD_ALIGNMENT §3.1)', () => {
@@ -60,5 +60,16 @@ describe('readingEndPoint (§3.1 끝 지점)', () => {
   })
   it('no evidence → not reached', () => {
     expect(readingEndPoint([])).toEqual({ reached: false, days: 0, passedDays: 0 })
+  })
+})
+
+describe('책 고르기의 섬(7차)', () => {
+  it('섬을 모르면 섬 1(구간 가), 알면 그대로', () => {
+    expect(bookPickIsland(undefined)).toBe(1)
+    expect(bookPickIsland(null)).toBe(1)
+    expect(bookPickIsland(Number.NaN)).toBe(1)
+    expect(stageOf(bookPickIsland(undefined))).toBe('가')
+    expect(bookPickIsland(3)).toBe(3)
+    expect(bookPickIsland(6)).toBe(6)
   })
 })

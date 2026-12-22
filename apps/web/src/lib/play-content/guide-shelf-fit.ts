@@ -6,11 +6,11 @@
  * - 섬 1~2: 읽어 주기 책(단계 1~2)만, 그리고 readAloudChoice 가 되는 책만 — 배운 낱말 80% 미만은 어떤 경우에도 내지 않고,
  *   80~95%는 미리 만나기 낱말 셋 이하로 95%를 채울 때만.
  * - 이미 끝까지 읽은 책(내 책장 다시 읽기)은 거르지 않는다 — 고를 때 맞았던 책이고 다시 읽기는 새 낱말을 보태지 않는다.
- * - 아이의 섬을 모르면(유닛 없음·조회 실패) 거르지 않는다 — 오늘의 책·한 권 더와 같은 갈래(일반 갈래는 남은 것).
+ * - 아이의 섬을 모르면(island 없음) 섬 1·구간 가로 본다(7차 bookPickIsland) — 오늘의 책·한 권 더와 같다.
  * 이끎 꾸러미에는 「그림으로 이해되는 책」 표시가 없어 단계 1~2를 읽어 주기 책으로 본다(이끎 기본 방식과 같음).
  */
 import { readAloudChoice } from './read-aloud-fit'
-import { stageOf } from './stages'
+import { bookPickIsland, stageOf } from './stages'
 
 export interface GuideShelfBook {
   id: string
@@ -21,7 +21,7 @@ export interface GuideShelfBook {
 }
 
 export interface GuideShelfFitInput {
-  /** 아이의 현재 섬(1~6). 모르면 undefined. */
+  /** 아이의 현재 섬(1~6). 모르면 undefined — 섬 1로 본다. */
   island?: number
   /** 배운 낱말(마친 코스의 낱말 — 오늘의 책과 같은 learnedWordsOf) */
   learnedWords: Iterable<string>
@@ -30,11 +30,12 @@ export interface GuideShelfFitInput {
 }
 
 export function fitGuideShelf<T extends GuideShelfBook>(books: readonly T[], input: GuideShelfFitInput): T[] {
-  if (input.island === undefined || !Number.isFinite(input.island) || input.island > 3) return [...books]
-  const stage = stageOf(input.island)
+  const island = bookPickIsland(input.island)
+  if (island > 3) return [...books]
+  const stage = stageOf(island)
   const read = new Set(input.readBookIds)
   const learned = [...input.learnedWords]
-  const picture = input.island <= 2
+  const picture = island <= 2
   return books.filter(book => {
     if (read.has(book.id)) return true
     if (stageOf(book.level) !== stage) return false

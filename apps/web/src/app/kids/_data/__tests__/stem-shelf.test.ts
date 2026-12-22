@@ -65,8 +65,9 @@ describe('탐험은 책의 일반 읽기 단계와 별개로 현재 학습자 �
       expect(book.exploration).toBeUndefined()
       await expect(finishStemTrial(child, trial.bookId, response)).rejects.toThrow()
     }
+    // 7차: 교육과정을 못 읽으면 섬 1·배운 낱말 없음으로 보고 거른다 — 맞는지 모르는 새 책은 내지 않는다.
     context.mockRejectedValue(new Error('offline'))
-    expect((await loadGuideBooksFor(child))[0].exploration).toBeUndefined()
+    expect(await loadGuideBooksFor(child)).toEqual([])
     expect(save).not.toHaveBeenCalled()
   })
   it('섬 1 아이에게는 배운 낱말 80% 미만인 새 이끎 책을 내지 않는다(6차)', async () => {

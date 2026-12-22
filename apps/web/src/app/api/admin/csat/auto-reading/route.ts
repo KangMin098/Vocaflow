@@ -45,10 +45,11 @@ async function demandLines(id?: string): Promise<DemandLine[]> {
 // No client field is interpreted as a shell argument or command.
 function invoke(owner: string, data: unknown): Promise<Record<string, unknown>> {
   return new Promise((accept, reject) => {
-    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => safeEnv.test(name)))
+    // 허용 목록만 넘긴다(NODE_ENV 도 넘기지 않음) — ProcessEnv 의 필수 NODE_ENV 칸은 타입에서만 맞춘다.
+    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => safeEnv.test(name))) as NodeJS.ProcessEnv
     const child = execFile(process.platform === 'win32' ? 'python.exe' : 'python3',
-      ['-B','-X','utf8',tool,'api'], {cwd:repo, env, timeout:20000, windowsHide:true, maxBuffer:2_000_000},
-      (err, stdout) => {
+      ['-B','-X','utf8',tool,'api'], {cwd:repo, env, timeout:20000, windowsHide:true, maxBuffer:2_000_000, encoding:'utf8'},
+      (err: Error | null, stdout: string) => {
         if (err) return reject(err)
         try { accept(JSON.parse(stdout)) } catch { reject(Error('invalid response')) }
       })

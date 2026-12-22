@@ -14,7 +14,7 @@ import { createSupabaseBookReads } from './play-motto-db'
 import { isTodayBookRead } from '@/lib/play-content/reading-amount'
 import { kidsCurriculumContext } from './curriculum-server'
 import { kstDate } from './curriculum'
-import { STAGE_INFO } from '@/lib/play-content/stages'
+import { STAGE_INFO, bookPickIsland } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
@@ -136,10 +136,10 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   if (slot === 'none') return { todayBook: null, pictureWalks: [] }
   const [learnedWords, shelves] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadBookShelves('empty', now.getTime())])
   // 아이 화면으로 나가는 값 — 정답은 지운다(채점·정답 보여 주기는 서버 액션).
-  const pickIsland = island ?? (context.catalog.islands.length ? undefined : 1)
+  const pickIsland = bookPickIsland(island)
   const pick = pickTodayBook(shelves.today, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland })
   // 읽어 줄 책이 없으면 그림 산책(보완 2026-12-22 — 첫 걷기 §1). 그림 산책 책은 구간 가 책이라(섬 값 없음 · 계약 판 10) 구간 가에만 — 구간 나는 맞는 책이 없으면 자리를 비운다(§2 구간 일치).
-  // 섬 구간을 모르는 개발 기본 꾸러미는 섬 1로 본다 — 학년으로 짐작하지 않는다.
+  // 섬을 모르면(끝낸 유닛 없음 · 유닛이 섬 목록에 없음) 섬 1·구간 가로 본다(7차 bookPickIsland) — 학년으로 짐작하지 않는다.
   const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: shelves.walks, readBookIds: reads.map(read => read.bookId) })
   return { todayBook: pick ? withoutAnswers(pick) : null, pictureWalks }
 }

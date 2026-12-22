@@ -50,6 +50,16 @@ export function stageOf(placement: ScopeZone | number | null | undefined): PlayS
   return '라'
 }
 
+/**
+ * 책을 고를 때의 섬(방법 정렬 7차 · 2026-12-22 사용자 결정): 아이의 섬을 모르면(끝낸 유닛 없음 · 유닛이 섬 목록에 없음 ·
+ * 교육과정을 읽지 못함) 거르지 않는 대신 섬 1·구간 가로 본다. 오늘의 책·한 권 더·이끎 책장이 모두 이 값을 쓴다 —
+ * 같은 구간, 읽어 주기 95%(80% 미만 금지) → 없으면 그림 산책 → 없으면 책 자리 비움.
+ * 학년·나이로 짐작하지 않는다. 섬 번호가 있으면 그대로(1~6 밖은 stageOf 가 끝으로 붙인다).
+ */
+export function bookPickIsland(island: number | null | undefined): number {
+  return typeof island === 'number' && Number.isFinite(island) ? island : 1
+}
+
 /** 보호자 화면 한 줄: 「나. 글 깨치기 · 섬 2~3」 */
 export function stageLabelKo(stage: PlayStage): string {
   const info = STAGE_INFO[stage]

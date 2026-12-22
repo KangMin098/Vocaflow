@@ -12,6 +12,7 @@ import { koreanChildText } from '@/lib/play-content/scope'
 import { dictationAssisted, dictationPage, dictationSources, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 import { fitGuideShelf } from '@/lib/play-content/guide-shelf-fit'
+import { bookPickIsland } from '@/lib/play-content/stages'
 import type { GuideBook } from './guide-server'
 import type { ExplorationUnit } from '@/lib/play-factory/stem'
 import type { StemResponse, StemResult } from '@/lib/play-content/stem-view'
@@ -76,15 +77,15 @@ export async function loadGuideBooksFor(childId: string): Promise<GuideBook[]> {
   const books = (await currentShelf(childId, now, 'retry')).books
   if (!books.length) return books
   // 6차: 새 이끎 책에도 오늘의 책과 같은 구간·바닥(섬 1~2 읽어 주기 80% · 미리 만나기 셋 이하). 끝까지 읽은 책은 그대로.
-  // 섬을 모르면 거르지 않는다. 읽은 기록을 못 읽으면 읽은 책 없음으로 본다(맞지 않는 책을 새 책으로 내지 않는 쪽).
+  // 7차: 섬을 모르면(유닛 없음 · 섬 목록 밖 · 교육과정 조회 실패) 섬 1·구간 가로 본다(bookPickIsland) — 조회 실패면 배운 낱말도 없음으로.
+  // 읽은 기록을 못 읽으면 읽은 책 없음으로 본다(맞지 않는 책을 새 책으로 내지 않는 쪽).
   const { kidsCurriculumContext } = await import('./curriculum-server')
   const context = await kidsCurriculumContext(childId, now).catch(() => null)
-  if (!context?.state.unitId) return books
   const { stairOfCourse } = await import('./receipt-response')
-  const island = stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands)
-  if (island === undefined || island === null || island > 3) return books
+  const island = bookPickIsland(context?.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined)
+  if (island > 3) return books
   const { learnedWordsOf } = await import('./today-book-server')
-  const [learnedWords, readBookIds] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), Promise.resolve().then(() => store.list(childId)).then(finishedBookIds, () => [])])
+  const [learnedWords, readBookIds] = await Promise.all([context ? learnedWordsOf(context.state.completedCourseIds) : Promise.resolve([] as string[]), Promise.resolve().then(() => store.list(childId)).then(finishedBookIds, () => [])])
   return fitGuideShelf(books, { island, learnedWords, readBookIds })
 }
 

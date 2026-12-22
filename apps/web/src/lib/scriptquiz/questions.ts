@@ -70,10 +70,9 @@ export async function fetchChapterQuizSession(
   chapterIdx: number,
 ): Promise<QuizSession | null> {
   // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
-  const rpc = client.rpc.bind(client) as unknown as (
-    fn: string,
-    args?: Record<string, unknown>,
-  ) => Promise<{ data: unknown; error: { message: string } | null }>
+  // 타입 전용: Database 제네릭의 rpc 오버로드를 펼치면 tsc 가 「너무 깊음」(TS2589)으로 멈춘다 — 펼치기 전에 좁은 꼴로 본다(동작 같음).
+  type LooseRpc = (fn: string, args?: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>
+  const rpc = (client as unknown as { rpc: LooseRpc }).rpc.bind(client)
 
   const [{ data: qData, error: qErr }, { data: catData }] = await Promise.all([
     rpc('select_book_chapter_quiz_public', {
@@ -118,15 +117,11 @@ export async function fetchChapterQuizCatalog(
   client: SupabaseClient<Database>,
 ): Promise<ChapterQuizCatalogBook[]> {
   // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
-  const rpc = client.rpc.bind(client) as unknown as (
-    fn: string,
-    args?: Record<string, unknown>,
-  ) => {
-    range: (
-      from: number,
-      to: number,
-    ) => PromiseLike<{ data: unknown; error: { message: string } | null }>
+  // 타입 전용(TS2589 피하기 — 위 fetchChapterQuizSession 과 같음). 동작 같음.
+  type LooseRangeRpc = (fn: string, args?: Record<string, unknown>) => {
+    range: (from: number, to: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>
   }
+  const rpc = (client as unknown as { rpc: LooseRangeRpc }).rpc.bind(client)
 
   // RPC 도 PostgREST 의 1,000행 상한을 받는다. 이 RPC 는 **퀴즈가 있는 챕터마다 한 행**이라
   // 드레인이 진행될수록 행이 늘고, 상한을 넘는 순간 뒤쪽 도서가 카탈로그에서 조용히 사라진다

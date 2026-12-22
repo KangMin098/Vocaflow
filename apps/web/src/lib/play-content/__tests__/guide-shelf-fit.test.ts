@@ -9,10 +9,15 @@ const book = (id: string, level: number, meet: string[] = []) => ({ id, level, p
 const all = ['cat', 'dog', 'sun', 'hat', 'big']
 
 describe('이끎 책장 거르기(6차)', () => {
-  it('섬을 모르거나 섬 4 이상이면 그대로 둔다', () => {
+  it('섬 4 이상이면 그대로 둔다', () => {
     const books = [book('a', 1), book('b', 5)]
-    expect(fitGuideShelf(books, { learnedWords: [], readBookIds: [] }).map(b => b.id)).toEqual(['a', 'b'])
     expect(fitGuideShelf(books, { island: 4, learnedWords: [], readBookIds: [] }).map(b => b.id)).toEqual(['a', 'b'])
+  })
+
+  it('섬을 모르면 섬 1·구간 가로 본다(7차) — 같은 구간 · 읽어 주기 바닥', () => {
+    const books = [book('fit', 1), book('stage2', 2), book('stage5', 5)]
+    expect(fitGuideShelf(books, { learnedWords: all, readBookIds: [] }).map(b => b.id)).toEqual(['fit'])
+    expect(fitGuideShelf(books, { island: Number.NaN, learnedWords: [], readBookIds: [] })).toEqual([])
   })
 
   it('섬 1: 같은 구간(단계 1)이고 배운 낱말 95% 이상인 책만', () => {

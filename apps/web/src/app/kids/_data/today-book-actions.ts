@@ -8,6 +8,7 @@ import { learnedWordsOf, loadBookReads, loadTodayBookShelf } from './today-book-
 import { bookCoverage, rereadBooks, questionCountForIsland, storedBookMode, withoutAnswers, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { bookStorySeconds, bookWordCount, clampWay, dwellSummary, READING_LIMITS } from '@/lib/play-content/reading-amount'
 import { MORE_QUESTION_COUNT, pickMoreBooks } from '@/lib/play-content/more-books'
+import { bookPickIsland } from '@/lib/play-content/stages'
 import { kidsCurriculumContext } from './curriculum-server'
 import { kidsRewardsContext, kidsRewardsEnabled } from './rewards-server'
 import { stairOfCourse } from './receipt-response'
@@ -92,7 +93,7 @@ export async function loadMoreBooks(childId: string, afterBookId: string, bookma
   const learnedWords = await learnedWordsOf(curriculum.state.completedCourseIds)
   const island = curriculum.state.unitId ? stairOfCourse({ unitId: curriculum.state.unitId }, curriculum.catalog.islands) : undefined
   const after = shelf.find(book => book.id === afterBookId) ?? null
-  const picks = pickMoreBooks(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), after, now, island: island ?? (curriculum.catalog.islands.length ? undefined : 1), bookmarkId })
+  const picks = pickMoreBooks(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), after, now, island: bookPickIsland(island), bookmarkId })
   return { picks: picks.map(withoutAnswers), remainingSeconds }
 }
 
