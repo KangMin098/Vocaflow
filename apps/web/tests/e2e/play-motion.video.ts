@@ -7,6 +7,7 @@
 // 실행: cd apps/web && node --experimental-strip-types tests/e2e/play-motion.video.ts [--out <dir>]   (개발 서버 3100 — 주소만 빌린다)
 import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 
 const web = path.resolve(import.meta.dirname, '../..')
@@ -47,19 +48,31 @@ async function recorder(name: string, reduced: boolean) {
   await servePublicAudio(ctx)
   await ctx.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
   const page = await ctx.newPage()
+  const born = Date.now()
+  let readyAt: number | null = null
+  /** 첫 화면이 실제로 그려진 때 — 녹화 앞의 빈 페이지(about:blank·첫 읽기) 구간은 영상에서 잘라 낸다(r3: 시작 단색 프레임) */
+  const ready = () => { if (readyAt === null) readyAt = Date.now() }
   const finish = async () => {
     const video = page.video()
     await ctx.close()
     const src = video ? await video.path() : null
-    if (src) { renameSync(src, path.join(OUT, `${name}.webm`)); rmSync(dir, { recursive: true, force: true }) }
+    if (!src) return
+    const dst = path.join(OUT, `${name}.webm`)
+    const cut = readyAt === null ? 0 : Math.max(0, (readyAt - born) / 1000 - 0.05)
+    const trimmed = cut > 0.05 && spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', cut.toFixed(2), '-i', src, '-c:v', 'libvpx', '-b:v', '3M', '-deadline', 'realtime', '-cpu-used', '6', '-an', dst]).status === 0
+    if (!trimmed) renameSync(src, dst)
+    rmSync(dir, { recursive: true, force: true })
   }
-  return { page, finish }
+  return { page, finish, ready }
 }
 
-const go = (page: any, scene: string) => page.goto(`${BASE}/__motion?play_art=default&play_gameart=on&n=${Date.now()}#${scene}`)
+const go = async (page: any, scene: string) => {
+  const swapped = await page.evaluate((name: string) => { const f = (window as any).__fixtureScene; if (typeof f !== 'function') return false; f(name); return true }, scene).catch(() => false)
+  if (!swapped) await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on&n=${Date.now()}#${scene}`)
+}
 
 /** 화면에 들어가 실제로 그려진 상태가 될 때까지. 섬은 아이처럼 섬 1 을 눌러 들어간다. 무엇이 찍혔는지 돌려준다. */
-async function enter(page: any, scene: string): Promise<string> {
+async function enter(page: any, scene: string, onReady?: () => void): Promise<string> {
   if (scene === 'island') {
     await go(page, 'island')
     const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]')
@@ -68,11 +81,13 @@ async function enter(page: any, scene: string): Promise<string> {
     await page.locator('[data-map-view=island][data-island-no="1"]').waitFor({ timeout: 15000 })
   } else {
     await go(page, scene)
-    await page.locator('.kids-root').waitFor({ timeout: 15000 })
+    await page.locator(`.kids-root[data-fixture-scene="${scene}"]`).waitFor({ timeout: 15000 })
   }
+  await page.locator('[data-art-scene], .kids-root *').first().waitFor({ timeout: 15000 }).catch(() => undefined)
+  onReady?.()
   await wait(600)
   // 활동 화면은 시작 안내(초대)가 먼저 뜬다 — 아이처럼 시작을 눌러 실제 듣고 고르기 장면을 찍는다
-  if (scene === 'player' || scene === 'book') {
+  if (scene.startsWith('player') || scene === 'book') {
     const start = page.locator('button[aria-label="안내 듣고 활동 시작"]')
     if (await start.count()) { await start.first().click(); await wait(1800) }
   }
@@ -118,17 +133,19 @@ const SCREENS: { name: string; scene: string }[] = [
   { name: 'map', scene: 'map' },
   { name: 'island', scene: 'island' },
   { name: 'choose', scene: 'player' },
+  // 다른 낱말의 맞힘(r3 모션 채점) — 낱말 연기가 있고 맞히면 꽃이 피는 낱말
+  { name: 'choose-2', scene: 'player2' },
   { name: 'complete', scene: 'complete' },
   { name: 'book', scene: 'book' },
 ]
 for (const s of SCREENS) {
   const r = await recorder(s.name, false)
   const t0 = Date.now()
-  const what = await enter(r.page, s.scene).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
+  const what = await enter(r.page, s.scene, r.ready).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
   // 고르기는 안내 소리(약 9초) 동안 보기를 누를 수 없다 — 그 뒤에 누른다(보기는 듣는 동안에도 무대에 서 있다)
-  await wait(s.scene === 'player' ? 10500 : 8000)
+  await wait(s.scene.startsWith('player') ? 10500 : 8000)
   let acted = ''
-  if (s.scene === 'player') {
+  if (s.scene.startsWith('player')) {
     // 고르기: 틀린 보기 → 정답 순서로 눌러 틀림(핍 갸웃)·맞음(환호) 연기가 영상에 남게
     acted = await wrongThenRight(r.page, 3200)
   } else await pokes(r.page, 4, 1500)
@@ -141,10 +158,21 @@ for (const s of SCREENS) {
 {
   const r = await recorder('island-open', false)
   await r.page.addInitScript(() => { try { window.localStorage.setItem('everyen-play-sea-seen-ready', '0') } catch { /* 없음 */ } })
-  const what = await enter(r.page, 'map').catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
+  const what = await enter(r.page, 'map', r.ready).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
   await wait(9000)
   await r.finish()
   log.push(`| island-open.webm | map(새로 열린 섬) | ${what} | 약 10s |`)
+}
+
+// 1c) 섬 1 꽃 피기·깃발 꽂기 — 새로 마친 자리 둘(기기 기억에 앞 다섯만 본 것으로 둔다)
+{
+  const r = await recorder('island-bloom', false)
+  await r.page.addInitScript(() => { try { window.localStorage.setItem('everyen-play-island1-seen-done', JSON.stringify(['m0', 'm1', 'm2', 'm3', 'm4'])) } catch { /* 없음 */ } })
+  const what = await enter(r.page, 'motion-island', r.ready).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
+  const fresh = await r.page.evaluate(() => document.querySelectorAll('.gm-node-spot[data-fresh]').length).catch(() => -1)
+  await wait(7000)
+  await r.finish()
+  log.push(`| island-bloom.webm | motion-island(새로 마친 자리 ${fresh}) | ${what} | 약 8s |`)
 }
 
 // 2) 흐름 한 편 + 3) 움직임 줄이기로 같은 흐름
@@ -153,7 +181,7 @@ for (const reduced of [false, true]) {
   const r = await recorder(name, reduced)
   const steps: string[] = []
   for (const scene of ['home', 'map', 'island', 'player', 'complete']) {
-    const what = await enter(r.page, scene).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
+    const what = await enter(r.page, scene, r.ready).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
     steps.push(`${scene}(${what})`)
     await wait(2500)
     if (scene === 'player') {

@@ -50,7 +50,7 @@ export const SCENE_ART: Record<ArtSceneName, readonly string[]> = {
   speak: ['stage-cave-island1', 'prop-megaphone', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail'],
   write: ['stage-desk-island1', 'prop-crayon', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail'],
   // 영어 나무(3차 §3): 같은 나무의 계단 여섯 · 가지 표시 물건 넷 · 열매 · 숫자 꼬리표 · 나무 아래 집 넷 · 돌아가기 집 · 뒷배경
-  tree: ['home1-far', 'tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6', 'prop-hornbird', 'prop-megaphone', 'prop-openbook', 'prop-crayon', 'prop-fruit', 'prop-tag', 'house-friends', 'house-room', 'house-garden', 'house-market', 'home-piphouse'],
+  tree: ['home1-far', 'home1-mid', 'home1-front', 'tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6', 'prop-hornbird', 'prop-megaphone', 'prop-openbook', 'prop-crayon', 'prop-fruit', 'prop-tag', 'house-friends', 'house-room', 'house-garden', 'house-market', 'home-piphouse'],
 }
 
 const HAVE = GAME_ASSETS as Record<string, unknown>

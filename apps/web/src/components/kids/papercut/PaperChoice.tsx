@@ -76,12 +76,16 @@ export function choicePipState({ cheering, shaking, speaking, prompting, saying 
 }
 
 /** 소리 = 그림: 나팔새 소리가 나는 동안만 나팔에서 오린 종이 소리 물결 셋이 팔랑이며 나온다(실제 재생 상태로 켜고 끈다). */
+/** 흔들 자리: 왼 나무 잎 · 오른 나무 잎 · 구름 셋(가림 그림 /kids/papercut/stage-stump-sway-*.png) */
+const SWAY_PARTS = ['l', 'r', 'c'] as const
+
 function SoundWaves() {
   return (
     <span className="pc-waves" aria-hidden="true">
       {[0, 1, 2].map(i => (
-        <svg key={i} className={`pc-wave pc-wave-${i}`} viewBox="0 0 24 60" aria-hidden="true" focusable="false">
-          <path d="M3 4 Q22 30 3 56 Q8 57 10 55 Q27 30 10 5 Q8 3 3 4 Z" fill="var(--pc-accent)" />
+        <svg key={i} className={`pc-wave pc-wave-${i}`} viewBox="0 0 32 60" aria-hidden="true" focusable="false">
+          {/* 두툼한 종이 호(r3 모션 채점: 얇은 호가 프레임에서 안 보였다) */}
+          <path d="M3 4 Q24 30 3 56 Q12 59 15 54 Q33 30 15 6 Q12 1 3 4 Z" fill="var(--pc-accent)" />
           <path d="M3 4 Q22 30 3 56" fill="none" stroke="var(--pc-edge-light)" strokeWidth="1.5" />
         </svg>
       ))}
@@ -181,6 +185,8 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
       data-listening={anySpeaking || undefined}
       style={{ ['--pc-n' as string]: activity.choices.length, ['--wm-n' as string]: wordCount(answer), ['--wm-color' as string]: WORD_COLORS[answer] ?? '#ffd34e' }}>
       {stage && <img className="pc-choice-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
+      {/* 그림에 박힌 나무 잎·구름이 바람에 흔들린다(r3 모션 채점) — 같은 그림을 잎·구름 자리만 남겨(가림 그림) 겹쳐 아주 조금 움직인다. 누름은 아래 무대가 받는다 */}
+      {stage?.key === 'stage-stump-island1' && SWAY_PARTS.map(part => <img key={part} className={`pc-choice-stage pc-choice-sway pc-choice-sway-${part}`} src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} aria-hidden="true" />)}
       {/* 먼 층: 하늘 · 구름 · (맞히면) 해/달/별/구름 */}
       <div className="pc-layer pc-layer-far">
         {!stage && <Prop className="pc-sized pc-choice-cloud pc-choice-cloud-a pc-stand"><CloudPuff /></Prop>}

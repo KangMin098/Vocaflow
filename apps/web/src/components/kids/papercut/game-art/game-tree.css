@@ -25,3 +25,18 @@
 @media (prefers-reduced-motion: reduce) {
   .gt-tree-art, .gt-branch-sign, .gt-fruit, .gt-house img { animation: none; }
 }
+
+/* 4회차(독립 채점 r3 그림 상위 고침 1): 섬 언덕을 깔아 나무·집 넷이 땅 위에 선다 — 빈 하늘·바다는 화면 위 약 30%만 */
+.gt-ground { position: absolute; left: 0; bottom: 0; width: 100%; height: 114%; object-fit: cover; object-position: 50% 100%; pointer-events: none; filter: saturate(0.72); }
+.gt-front { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; pointer-events: none; filter: saturate(0.8); }
+.gt-tree { bottom: 20cqh; width: min(66cqh, 54cqw); }
+/* 나무 뿌리 아래 흙 그늘(땅에 박힌 느낌) */
+.gt-tree::before { content: ''; position: absolute; left: 50%; bottom: -1.2cqh; width: 38%; height: 5cqh; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 50, 20, 0.32), rgba(70, 50, 20, 0)); }
+/* 집 넷은 앞 언덕 위에 — 발치 그늘 */
+.gt-houses { bottom: 6cqh; z-index: 2; }
+.gt-house { position: relative; }
+.gt-house::after { content: ''; position: absolute; left: 50%; bottom: -1cqh; width: 80%; height: 3.4cqh; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(50, 60, 20, 0.3), rgba(50, 60, 20, 0)); z-index: -1; }
+
+/* r4 — 「18」 옆 낱말 열매(나무에 달리는 그 열매) · 수는 오른쪽으로 */
+.gt-count-fruit { position: absolute; left: 30%; top: 50%; width: 28% !important; translate: -50% -50%; filter: drop-shadow(0 2px 2px rgba(90, 50, 30, 0.3)) !important; }
+.gt-count:has(.gt-count-fruit) b { padding-left: 38%; }

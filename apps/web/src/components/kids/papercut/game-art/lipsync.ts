@@ -21,6 +21,17 @@ export function useMouthPose(talking: boolean): string | undefined {
   const on = useGameArtOn()
   const ready = on && mouthFramesReady()
   const [step, setStep] = useState(0)
+  // 입 그림을 미리 풀어 둔다 — 말이 시작되는 첫 프레임에 그림 해독으로 핍이 비지 않게
+  useEffect(() => {
+    if (!ready || typeof Image === 'undefined') return
+    for (const p of ['idle', 'mouth-a', 'mouth-o', 'mouth-e']) {
+      const a = gameAsset(PIP_POSE[p])
+      if (!a) continue
+      const img = new Image()
+      img.src = a.src
+      img.decode?.().catch(() => undefined)
+    }
+  }, [ready])
   useEffect(() => {
     if (!talking || !ready) { setStep(0); return }
     const id = setInterval(() => setStep(s => (s + 1) % MOUTH_CYCLE.length), MOUTH_STEP_MS)

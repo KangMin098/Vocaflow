@@ -5,7 +5,7 @@
 // 잰다: 프레임(1194×834 · 1024×768, CPU 보통 · 4배 느리게), 누름→눌림 시작, 메모리, 늘 움직이는 것의 수, 듣는 동안 크기,
 //       움직임 줄이기(입자·카메라 0), 가려졌을 때 멈춤, 묶음 크기(pixi.js 지연 묶음 min+gzip).
 import { createRequire } from 'node:module'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import path from 'node:path'
 
@@ -271,33 +271,54 @@ const chooseListen = await (async () => {
   await ctx.close()
   return { during, after }
 })()
-// 3차 §5: 화면마다 누름 → 다음 그린 프레임까지(눌림 움직임이 시작되었는지 함께)
-const pressScreens = [] as { scene: string; target: string; ms: number; started: boolean }[]
-for (const [scene, sel] of [['home', '.pc-root button, .pc-root a'], ['player', '.pc-choice button.pc-choice-card, .pc-choice button'], ['complete', '.pc-complete button, .pc-complete a'], ['map', '.gm-node, .pc-root button'], ['tree', '.gt-house, .pc-root button']] as const) {
-  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
-  const page = await ctx.newPage()
-  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
-  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#${scene}`)
-  await page.waitForTimeout(2500)
-  const start = page.locator('button[aria-label="안내 듣고 활동 시작"]')
-  if (scene === 'player' && await start.count()) { await start.first().click(); await page.waitForTimeout(1500) }
-  const v = await page.evaluate((selector: string) => new Promise<{ target: string; ms: number; started: boolean } | null>(resolve => {
-    const el = [...document.querySelectorAll<HTMLElement>(selector)].find(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight })
-    if (!el) return resolve(null)
-    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2
-    const before = new Set(document.getAnimations())
-    const t0 = performance.now()
-    el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y }))
-    requestAnimationFrame(() => requestAnimationFrame(t => {
-      const fresh = document.getAnimations().filter(a => !before.has(a))
-      const transform = getComputedStyle(el).transform !== 'none' || getComputedStyle(el).scale !== 'none'
-      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: x, clientY: y }))
-      resolve({ target: (el.getAttribute('aria-label') ?? el.className.toString()).slice(0, 28), ms: +(t - t0).toFixed(1), started: fresh.length > 0 || transform })
-    }))
-  }), sel)
-  if (v) pressScreens.push({ scene, ...v })
-  await ctx.close()
-}
+// (r4: 옛 「화면마다 합성 누름」 표는 지웠다 — 실제 마우스 누름 표(pressAll)가 같은 것을 더 바르게 잰다)
+
+// ── 섬 열림 건너뛰기: 열림이 도는 중에 누르면 끝 상태까지(≤150ms) ──
+const islandOpenSkip = await (async () => {
+  const out: number[] = []
+  let late = 0
+  for (let i = 0; i < 3; i++) {
+    const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+    await ctx.addInitScript(() => { try { localStorage.setItem('everyen-play-sea-seen-ready', '0') } catch { /* 없음 */ } })
+    const page = await ctx.newPage()
+    await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+    await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on&n=${i}#map`)
+    const cam = page.locator('.gm-sea-camera[data-opening]')
+    const opened = await cam.waitFor({ timeout: 8000 }).then(() => true, () => false)
+    if (!opened) { await ctx.close(); continue }
+    // 열림이 끝나기 전에 누른다(0.3·0.6·0.9초) — 누르는 순간에도 열림 중인지 다시 본다
+    await page.waitForTimeout(300 + i * 300)
+    if (!(await cam.count())) { late++; await ctx.close(); continue }
+    await page.evaluate(() => {
+      const w = window as any; w.__skipMs = null
+      window.addEventListener('pointerdown', () => {
+        const t0 = performance.now()
+        const check = (now: number) => {
+          const busy = document.querySelector('.gm-sea-camera[data-opening]') || document.getAnimations().some(a => a.playState === 'running' && /gm-open/.test((a as any).animationName ?? ''))
+          if (!busy) { w.__skipMs = +(now - t0).toFixed(1); return }
+          if (now - t0 > 2000) { w.__skipMs = -1; return }
+          requestAnimationFrame(check)
+        }
+        requestAnimationFrame(check)
+      }, { capture: true, once: true })
+    })
+    await page.mouse.click(597, 600)
+    await page.waitForFunction(() => (window as any).__skipMs !== null, null, { timeout: 4000 }).catch(() => undefined)
+    const ms = await page.evaluate(() => (window as any).__skipMs)
+    if (typeof ms === 'number' && ms >= 0) out.push(ms)
+    await ctx.close()
+  }
+  return { skips: out, late, maxMs: out.length ? Math.max(...out) : null }
+})()
+
+// ── 핍 사라짐·밝기 뜀: play-motion.frames.ts(합성기 프레임) 결과를 함께 싣는다 — 따로 돌린 측정이라 그 시각을 붙인다 ──
+const framesMd = (() => {
+  const f = path.join(root, 'output/play-papercut/motion/frames/now/frames.md')
+  if (!existsSync(f)) return null
+  const rows = readFileSync(f, 'utf8').split('\n').filter(l => /^\| (headless|headed) \|/.test(l))
+  return { at: statSync(f).mtime.toISOString(), rows }
+})()
+
 // ── 무거운 구간 프레임(r2 모션 채점 기준 3): 바다→섬 당기기 · 섬 들어가 핍 걷기 · 하루 마침 보상 — CPU ×1·×4 ──
 // 짧은 구간이라 「최저(1초 창)」 대신 구간 평균 · 가장 긴 한 프레임 · 하위 5% 를 함께 남긴다. 판정은 구간 평균 ≥55 · 하위 5% ≥45.
 const segOf = (dts: number[]) => {
@@ -329,7 +350,7 @@ for (const cpu of [1, 4]) {
         if (last && t0 && t > t0) (t - t0 <= 720 ? out : after).push(t - last)
         last = t
         if (t0 && t - t0 > 1600) return resolve({ dts: out, after, diveSeen, seaUnderIsland })
-        const dive = document.querySelector('.gm-dive')
+        const dive = document.querySelector('.gm-diving')
         if (dive) diveSeen = true
         if (dive && document.querySelector('[data-map-view="island"]')) seaUnderIsland = true
         if (t < end) requestAnimationFrame(loop); else resolve({ dts: out, after, diveSeen, seaUnderIsland })
@@ -338,7 +359,7 @@ for (const cpu of [1, 4]) {
     }) })
     await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
     const dive = await page.evaluate(() => (window as any).__diveP) as { dts: number[]; after: number[]; diveSeen: boolean; seaUnderIsland: boolean }
-    heavy.push({ seg: '바다→섬 당기기(0.72초)', cpu, ...segOf(dive.dts), note: `섬 화면 뒤 바다 ${dive.seaUnderIsland ? '보임' : '안 보임'}` })
+    heavy.push({ seg: '바다→섬 당기기(0.72초)', cpu, ...segOf(dive.dts), note: `당기는 동안 섬 화면 뒤에 보던 바다(물결 그리기 멈춤) ${dive.seaUnderIsland ? '그대로 있음' : '없음'}` })
     heavy.push({ seg: '당기기 뒤 장면 층 준비(0.72~1.6초 · 참고)', cpu, ...segOf(dive.after), note: '움직임이 멈춘 섬 그림 위에서 WebGL 준비 — 판정 밖, 가장 긴 프레임을 기록' })
     await page.waitForFunction(() => (window.__pcMotion?.island1?.frames ?? 0) > 0 || window.__pcMotion?.island1?.renderer === 'fallback', null, { timeout: 20000 }).catch(() => undefined)
     const walk = await frames(page, 2000)
@@ -557,7 +578,7 @@ for (const scene of ['home', 'map', 'island', 'player', 'complete', 'book', 'tre
 await browser.close()
 
 const pass = (b: boolean) => (b ? 'PASS' : 'FAIL')
-const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync, chooseListen, pressScreens, heavy, pressAll, chooseAv, islandOpenAv }
+const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync, chooseListen, heavy, pressAll, chooseAv, islandOpenAv, islandOpenSkip, framesMd }
 writeFileSync(path.join(OUT, 'measure.json'), JSON.stringify(result, null, 2))
 const lines = [
   '# 모션 측정 — 섬 안 지도 장면 층(Pixi)', '',
@@ -581,9 +602,6 @@ const lines = [
   `- 늘 움직이는 것 ≥5(홈·고르기·마침, 움직임 줄이기 끔): ${['home', 'player', 'complete'].map(n => { const d = dom.find(x => x.scene === n && !x.reduced)!; return `${n} ${d.elements} ${pass(d.elements >= 5)}` }).join(' · ')}`,
   `- 움직임 줄이기에서 홈 「지금」 고리 멈춤: ${(() => { const d = dom.find(x => x.scene === 'home' && x.reduced)!; const ring = d.kinds.filter((k: string) => /ring/i.test(k)); return `${ring.join(', ') || '고리 반복 없음'} · ${pass(ring.length === 0)}` })()}`,
   `- 고르기 듣는 중(실제 소리 재생 중): ${chooseListen.during ? `재생 ${chooseListen.during.audio.join(', ')} · data-listening=${chooseListen.during.listening} · 배경 반복 돌아감 ${chooseListen.during.bgRunning} / 멈춤 ${chooseListen.during.bgPaused} · ${pass(chooseListen.during.listening && chooseListen.during.bgRunning === 0)}` : '재생 중인 소리를 잡지 못함 · FAIL'} · 소리 뒤: 돌아감 ${chooseListen.after.bgRunning} / 멈춤 ${chooseListen.after.bgPaused}`,
-  '', '## 화면마다 누름 → 다음 그린 프레임', '', '| 화면 | 누른 것 | ms | 눌림 움직임 시작 |', '| --- | --- | --- | --- |',
-  ...pressScreens.map(p => `| ${p.scene} | ${p.target} | ${p.ms} | ${p.started ? '예' : '아니오'} |`), '',
-  `- 화면 누름 기준(≤100ms): ${pass(pressScreens.length >= 4 && pressScreens.every(p => p.ms <= 100))}`,
   '', '## 무거운 구간 프레임(바다→섬 당기기 · 핍 걷기 · 보상)', '', '| 구간 | CPU | 프레임 | 구간 평균 fps | 하위 5% | 가장 긴 프레임 ms | 비고 |', '| --- | --- | --- | --- | --- | --- | --- |',
   ...heavy.map(h => `| ${h.seg} | ×${h.cpu} | ${h.frames} | ${h.avgFps} | ${h.p5Fps} | ${h.worstMs} | ${h.note} |`), '',
   `- 무거운 구간 기준(구간 평균 55 · 하위 5% 45 · 참고 행 제외): ${heavy.filter(h => !h.seg.includes('참고')).map(h => `${h.seg.split('(')[0]}×${h.cpu} ${pass(h.avgFps >= 55 && h.p5Fps >= 45)}`).join(' · ')}`,
@@ -594,6 +612,8 @@ const lines = [
   `- 고르기 틀림: 움직임 ${chooseAv.wrong?.motionMs ?? '—'} ms · 소리 어긋남 ${chooseAv.wrong?.soundOffsetMs ?? '—'} ms · 핍 ${chooseAv.wrong?.pose ?? '—'}→${chooseAv.wrong?.poseLater ?? '—'} · ${pass(!!chooseAv.wrong && (chooseAv.wrong.soundOffsetMs ?? 999) <= 50)}`,
   `- 고르기 맞음: 움직임 ${chooseAv.right?.motionMs ?? '—'} ms · 소리 어긋남 ${chooseAv.right?.soundOffsetMs ?? '—'} ms · 핍 ${chooseAv.right?.pose ?? '—'}→${chooseAv.right?.poseLater ?? '—'} · ${pass(!!chooseAv.right && (chooseAv.right.soundOffsetMs ?? 999) <= 50)}`,
   `- 섬 열림 소리 큐: ${islandOpenAv.cues.map(c => `${c.id} ${c.ms}ms`).join(', ') || '잡지 못함'} · 최대 ${islandOpenAv.maxMs ?? '—'} ms · ${pass(islandOpenAv.maxMs !== null && islandOpenAv.maxMs <= 50)}`,
+  `- 섬 열림 건너뛰기(열림 중 누름 → 끝 상태): ${islandOpenSkip.skips.join(', ') || '잡지 못함'} ms(3회 중 잡음 ${islandOpenSkip.skips.length} · 누르기 전 이미 끝남 ${islandOpenSkip.late}) · 최대 ${islandOpenSkip.maxMs ?? '—'} ms · ${pass(islandOpenSkip.maxMs !== null && islandOpenSkip.maxMs <= 150)}`,
+  ...(framesMd ? ['', `## 핍 사라짐·밝기 뜀 · 바다→섬 빈 프레임(합성기 프레임 · play-motion.frames.ts · ${framesMd.at})`, '', '| 방식 | 구간 | 프레임 | 빈(한 색) 프레임 | 튀었다 돌아온 프레임 | 넓은 바다로 되돌아감 | 핍 사라짐 | 핍 밝기 뜀 | 비고 |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |', ...framesMd.rows, '', `- 핍 밝기 뜀 0 · 핍 사라짐 0 · 바다→섬 빈 프레임 0: ${pass(framesMd.rows.every(r => { const c = r.split('|').map(x => x.trim()); return [4, 7, 8].every(k => c[k] === '—' || /^0\b/.test(c[k])) }))}`, ''] : ['- 핍 밝기 뜀: play-motion.frames.ts 결과 없음(미실행) · FAIL']),
   `- WebGL 없음: renderer=${fallback.renderer} · data-canvas=${fallback.canvas} · DOM 배경 ${fallback.domBgVisible} · ${pass(fallback.renderer === 'fallback' && fallback.domBgVisible === 'visible')}`,
 ]
 writeFileSync(path.join(OUT, 'measure.md'), lines.join('\n') + '\n')

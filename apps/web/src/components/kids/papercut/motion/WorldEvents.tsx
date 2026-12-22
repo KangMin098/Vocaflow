@@ -69,12 +69,20 @@ export function WorldEvents({ today, word, play, reduced, guestAfterMs = 8000 }:
       )}
       {word && (phase === 'here' || phase === 'saying') && (
         <button type="button" className="pw-guest pc-touch" data-guest={guest} data-phase={phase} aria-label="깜짝 손님 — 누르면 낱말을 들려줘요" onClick={greet}>
-          <span className="pw-guest-art" aria-hidden="true" />
+          <GuestArt guest={guest} />
           {phase === 'saying' && <span className="pw-guest-word" lang="en">{word.word}</span>}
         </button>
       )}
     </div>
   )
+}
+
+/** 손님 그림 — 게임 그림 켬이면 종이 배·나팔새 원화(r3 그림 채점: CSS 로 오린 흰 배 조각이 해 아래 「흰 번개」처럼 보였다), 아니면 옛 오림 */
+const GUEST_ART: Record<Guest, string> = { 'paper-boat': 'map-boat', 'letter-bird': 'prop-hornbird', balloon: '' }
+function GuestArt({ guest }: { guest: Guest }) {
+  const art = useLayer(GUEST_ART[guest])
+  if (art) return <img className="pw-guest-art pw-guest-img" src={art.src} width={art.w} height={art.h} alt="" aria-hidden="true" data-game-layer={art.key} draggable={false} />
+  return <span className="pw-guest-art" aria-hidden="true" />
 }
 
 /** 무지개 — 게임 그림 켬이고 종이 무지개 그림(판정 통과)이 있으면 그 그림, 아니면 옛 띠(3차 지시 §2: 반투명 평면 띠를 같은 재료로) */

@@ -65,33 +65,16 @@ const SAIL_MS = 480
 export const DIVE_SCALE = 2.6
 export const DIVE_MS = 640
 
-/** 섬 화면이 막 열릴 때 그 뒤에 남는 바다 — 바다 카메라가 멈춘 그 배율에서 이어서 더 당기며 옅어진다(3차 §4 「갈아 끼우지 않는다」).
- *  누를 것 없음 · 읽지 않음. 섬 그림은 바다 화면과 같은 자리·크기(잠긴 섬은 옅게). */
-export function GameSeaDive({ index, ready }: { index: number; ready: readonly boolean[] }) {
-  const s = SEA7_SLOTS[index] ?? SEA7_SLOTS[0]
-  return (
-    <div className="gm-dive" aria-hidden="true">
-      <GameStage bg="map-sea-bg7" className="gm-sea">
-        <div className="gm-sea-camera gm-dive-camera" style={{ transformOrigin: `${s.x}% ${s.y}%` }}>
-          {ready.map((on, i) => (
-            <span key={i} className="gm-island-spot gm-dive-island" data-ready={on} style={at([SEA7_SLOTS[i].x, SEA7_SLOTS[i].y], { width: `${(SEA7_SLOTS[i].r * 2) / 0.84}%` })}>
-              <span className="gm-island-art"><IslandLandmark island={(i + 1) as IslandNo} size={200} /></span>
-            </span>
-          ))}
-        </div>
-      </GameStage>
-    </div>
-  )
-}
-
 /** 핍 걷기·뛰기 시트(4×4 · 10차 판정 통과 · sheet-prep.cjs 가 칸 313×341, 발밑 = 칸의 (0.5, 0.94)) — 걷기 여덟 칸이 위 두 줄. 몸 키 ≈ 칸의 86% */
 const PIP_SHEET = () => {
   const a = gameAsset('pip-sheet-walk')
   return a ? { url: a.src, cols: 4, rows: 4, walk: [0, 1, 2, 3, 4, 5, 6, 7], anchor: [0.5, 0.94] as const, fig: 0.865 } : undefined
 }
 
-export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, onPoke, listening = false }: {
+export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, onPoke, listening = false, paused = false }: {
   islands: readonly SeaIsland[]
+  /** 섬으로 당겨 들어가는 동안: 바다 물결 그리기를 멈춘다(섬 화면이 그 위에서 커지는 동안 프레임 예산을 섬에 준다) */
+  paused?: boolean
   openSea: boolean
   pipState: 'idle' | 'shake'
   onIsland: (index: number, el: HTMLElement) => void
@@ -119,7 +102,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
     if (reducedMotion() || !islands[index]?.ready) { onIsland(index, el); return }
     if (sail !== null) { window.clearTimeout(sailTimer.current); setSail(null); onIsland(index, el); return }
     setSail(index)
-    // 당긴 카메라는 되돌리지 않는다 — 섬 화면이 같은 배율에서 이어 받는다(GameSeaDive)
+    // 당긴 카메라는 되돌리지 않는다 — 섬 화면이 같은 배율에서 이어 받는다(PaperMap 이 이 바다를 섬 화면 뒤에 그대로 남겨 둔다)
     sailTimer.current = window.setTimeout(() => onIsland(index, el), SAIL_MS)
   }
   useEffect(() => () => window.clearTimeout(sailTimer.current), [])
@@ -154,7 +137,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
       <div className="gm-sea-camera" data-sail={sail ?? undefined} data-opening={opening ?? undefined} onPointerDownCapture={skipOpening}
         style={sail !== null ? { transformOrigin: `${slot(sail).x}% ${slot(sail).y}%` } : opening !== null ? { transformOrigin: `${slot(opening).x}% ${slot(opening).y}%` } : undefined}>
       {/* 바탕(물·빈 자리·뱃길 점)을 그리는 장면 층도 같은 카메라 안 — 당겨 들어갈 때 섬만 미끄러져 빈 자리가 남지 않는다(독립 채점 r1) */}
-      <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
+      <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} paused={paused} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
       <ol className="pm-islands gm-islands" aria-label="섬 여섯">
         {islands.map((island, index) => {
           const no = (index + 1) as IslandNo

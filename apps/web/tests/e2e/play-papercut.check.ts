@@ -1072,6 +1072,8 @@ if (browser) try {
       }
       if (screen === 'activity-fixture') entry.stage = await page.locator('[data-papercut-screen=activity] [data-choice-state], [data-papercut-screen=activity] .kids-answer').count() ? 'choices' : 'no choices'
       if (screen === 'book-fixture') entry.stage = await page.locator('[data-papercut-screen=activity] [data-papercut-book]').count() ? 'paper book' : 'no [data-papercut-book] (game art off → old book view)'
+      // 캡처에 키보드 초점 테가 남지 않게(앞 단계 누름이 남긴 초점) — 초점 검사는 아래 focusCheck 가 따로 한다
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.())
       await page.screenshot({ path: path.join(OUT, `${screen}-${key}.png`) })
       const dom = await page.evaluate(domMeasure, rootOf(screen))
       const fonts = await platformFonts(page, client)
@@ -1092,6 +1094,18 @@ if (browser) try {
         focus, contrast: { checked: contrastResult.checked, fails: contrastResult.fails.slice(0, 10), failCount: contrastResult.fails.length },
       }
       entry.viewports[key] = v
+      // 책: 본문 문장이 있는 장면까지 넘겨 그 캡처를 따로 남긴다(첫 장면은 제목 그림이라 글 띠가 없다 · 독립 채점 r3)
+      if (screen === 'book-fixture') {
+        for (let i = 0; i < 4 && !(await page.locator('[data-papercut-screen=activity] .pb-line').count()); i++) {
+          const next = page.locator('[data-papercut-screen=activity] .pb-tools .kids-next').first()
+          if (!await next.count()) break
+          await next.click().catch(() => {})
+          await settle(page, 1200)
+        }
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.())
+        v.lineShot = await page.locator('[data-papercut-screen=activity] .pb-line').count() > 0
+        if (v.lineShot) await page.screenshot({ path: path.join(OUT, `${screen}-${key}-line.png`) })
+      }
     }
     if (!missing && !args.has('--skip-taps')) {
       log(`${screen}: taps`)

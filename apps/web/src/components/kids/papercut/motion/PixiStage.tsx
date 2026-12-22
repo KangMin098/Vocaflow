@@ -48,8 +48,10 @@ const liveUrls = new Map<string, number>()
 /** 장면 정리를 미루는 시간 — 화면 넘김 움직임(바다→섬 0.72초)이 끝난 뒤 */
 const TEARDOWN_DELAY_MS = 900
 
-export function PixiStage({ name, build, reduced, onReady, onFallback, className, style }: {
+export function PixiStage({ name, build, reduced, onReady, onFallback, className, style, paused = false }: {
   name: string
+  /** 잠깐 그리기를 멈춘다(마지막 그림은 그대로 남는다) — 바다→섬 당기는 동안 뒤에 남은 바다 물결처럼 보이는 동안 다시 그릴 까닭이 없는 때 */
+  paused?: boolean
   build: (ctx: SceneContext) => Promise<SceneHandle>
   reduced: boolean
   onReady?: () => void
@@ -60,6 +62,10 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
   const host = useRef<HTMLDivElement>(null)
   const buildRef = useRef(build)
   buildRef.current = build
+  const pausedRef = useRef(paused)
+  pausedRef.current = paused
+  const applyRef = useRef<(() => void) | null>(null)
+  useEffect(() => { applyRef.current?.() }, [paused])
   const cb = useRef({ onReady, onFallback })
   cb.current = { onReady, onFallback }
 
@@ -133,12 +139,14 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
         const apply = () => {
           if (!app) return
           const idle = performance.now() - lastInput
-          const run = visible && onScreen && idle < IDLE_STOP_MS
+          const run = visible && onScreen && idle < IDLE_STOP_MS && !pausedRef.current
           const cap = idle > IDLE_30FPS_MS ? 30 : 60
           if (cap !== stats.fpsCap) { stats.fpsCap = cap; app.ticker.maxFPS = cap === 60 ? 0 : cap }
           if (run && !stats.running) { app.start(); stats.running = true }
           if (!run && stats.running) { app.stop(); stats.running = false }
         }
+        applyRef.current = apply
+        cleanups.push(() => { applyRef.current = null })
         const onVis = () => { visible = !document.hidden; apply() }
         const onInput = () => { lastInput = performance.now(); apply() }
         document.addEventListener('visibilitychange', onVis)

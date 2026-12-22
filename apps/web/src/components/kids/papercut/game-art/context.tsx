@@ -77,6 +77,14 @@ export function useArtRaster(name: string, variant?: string | number | null): Ga
   return gameAsset(key)
 }
 
+/** 같은 원화의 여러 변형을 한꺼번에(핍 입 셋처럼 번갈아 보일 것을 미리 겹쳐 둘 때). 화면 그림 꺼짐이면 빈 배열. */
+export function useArtRasters(name: string, variants: readonly string[] | undefined): GameAsset[] {
+  const on = useGameArtOn()
+  const map = ART_KEYS[name]
+  if (!on || !map || !variants?.length) return []
+  return variants.map(v => gameAsset(map[v])).filter((a): a is GameAsset => !!a)
+}
+
 /** 화면 배경·무대처럼 원화 컴포넌트가 아닌 층 — 이 화면이 새 그림일 때만. */
 export function useLayer(key: string): GameAsset | null {
   const on = useGameArtOn()

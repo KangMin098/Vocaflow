@@ -64,7 +64,7 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
       <nav className="pb-tools" aria-label="책 넘기기">
         <button type="button" className="pc-touch pb-back" aria-label="앞 장면" aria-disabled={!canBack || undefined} data-disabled={!canBack || undefined} onClick={event => { if (!canBack) { wobble(event.currentTarget, 'paper-tick'); return } wobble(event.currentTarget, 'paper-swish'); onBack() }}><Footprint size={60} /></button>
         <button type="button" className="pc-touch pb-read" aria-label="이 장면 읽어 주기" onClick={event => { wobble(event.currentTarget, 'paper-flap'); onReadAloud() }}><HornBird singing={narrating} /></button>
-        <span className="pb-leaves" role="img" aria-label={`${pageCount}장 중 ${page + 1}장`}>
+        <span className="pb-leaves" data-papercut-book="ribbon" role="img" aria-label={`${pageCount}장 중 ${page + 1}장`}>
           {Array.from({ length: pageCount }, (_, index) => <i key={index} data-active={index === page || undefined} data-read={index < page || undefined} />)}
         </span>
         {next}

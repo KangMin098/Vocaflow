@@ -285,3 +285,53 @@ html[data-reduced-motion='true'] .pc-root .pc-choice-pip[data-pip='cheer'] { ani
 /* 핍·나팔새를 그루터기 무대 위 양옆으로 — 구석의 작은 핍 대신 무대 위 배우(귀 기울이기·갸웃·환호가 보이게 · 기준 4·8) */
 .pc-root .pc-choice[data-art-on='on'] .pc-choice-pip-slot { left: 7cqw; bottom: 31cqh; width: 23vmin; }
 .pc-root .pc-choice[data-art-on='on'] .pc-choice-replay { left: auto; right: 8cqw; bottom: 32cqh; width: 17vmin; }
+
+/* r4 §4 — 고르기 그림 켬: 핍을 무대 높이의 30% 이상으로(그루터기 왼쪽 앞에 서서 귀 기울인다) · 나팔새도 키워 무대 오른쪽 앞 · 소리 물결은 크고 진한 종이 호로, 화면 안쪽에 */
+.pc-root .pc-choice[data-art-on='on'] .pc-choice-pip-slot { left: 1.5cqw; bottom: 28cqh; width: 33vmin; }
+.pc-root .pc-choice[data-art-on='on'] .pc-choice-replay { right: 13cqw; bottom: 29cqh; width: 28vmin; }
+.pc-root .pc-choice[data-art-on='on'] .pc-waves { left: 88%; top: 14%; gap: 1vmin; }
+.pc-root .pc-choice[data-art-on='on'] .pc-wave { width: 5.4vmin; filter: drop-shadow(0 2px 0 rgba(58, 42, 26, .3)) drop-shadow(0 4px 5px rgba(58, 42, 26, .18)); animation-duration: 1100ms; }
+.pc-root .pc-choice[data-art-on='on'] .pc-wave path:first-child { fill: #E8963A; }
+.pc-root .pc-choice[data-art-on='on'] .pc-wave-0 { height: 7vmin; }
+.pc-root .pc-choice[data-art-on='on'] .pc-wave-1 { height: 10vmin; }
+.pc-root .pc-choice[data-art-on='on'] .pc-wave-2 { height: 13vmin; }
+@keyframes pc-wave-on { 0% { opacity: 0; translate: -8px 0; scale: 0.8; } 20%, 70% { opacity: 1; } 100% { opacity: 0; translate: 12px 0; scale: 1.06; } }
+.pc-root .pc-choice[data-art-on='on'] .pc-wave { animation-name: pc-wave-on; }
+
+/* r4 §4 — 마침 그림 켬: 책은 두께·책등·풀밭 받침이 있는 종이 책(prop-bookblank)에 표지를 붙여 땅 위에 선다 · 도장은 표지 옆 */
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-book { --book-h: 40cqh; width: calc(var(--book-h) * 0.929); bottom: 13cqh; filter: none; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-blank { position: absolute; inset: auto 0 0 0; width: 100%; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-cover-on { border-radius: 0; box-shadow: none; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-stamp { right: -20%; bottom: 14%; width: 38%; z-index: 2; }
+/* 오늘 만난 낱말: 낱말마다 찢은 종이 띠 한 장 · 낱말 사이를 띄운다(r3: 「s u n m o o n」이 한 줄로 붙어 보였다) */
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-met { gap: 7vmin; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-met-word {
+  --pc-cut-gap: 0.06em; padding: 1.2vmin 2.6vmin 1.6vmin; background: url(/kids/papercut/paper-grain.webp) center / 220px repeat; /* 칠한 면 대신 종이결 그림 — sepia 로 크림빛 */
+  clip-path: polygon(0 8%, 6% 0, 18% 5%, 33% 0, 50% 4%, 66% 0, 82% 5%, 94% 0, 100% 9%, 98% 50%, 100% 92%, 90% 100%, 74% 95%, 56% 100%, 38% 95%, 20% 100%, 6% 95%, 0 90%, 2% 50%);
+  filter: sepia(.28) brightness(1.04) drop-shadow(0 3px 0 rgba(122, 86, 54, .32));
+}
+
+/* r4 부가 — 고르기 무대 그림의 나무 잎·구름 흔들림: 가림 그림은 무대 그림과 같은 크기 비율이라 cover·위치를 똑같이 주면 자리가 맞는다 */
+.pc-root .pc-choice-sway { pointer-events: none; z-index: 0; will-change: transform; -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: 50% 70%; mask-position: 50% 70%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.pc-root .pc-choice-sway-l { -webkit-mask-image: url(/kids/papercut/stage-stump-sway-l.png); mask-image: url(/kids/papercut/stage-stump-sway-l.png); transform-origin: 7% 32%; animation: pc-leaf-sway 4.2s ease-in-out infinite alternate; }
+.pc-root .pc-choice-sway-r { -webkit-mask-image: url(/kids/papercut/stage-stump-sway-r.png); mask-image: url(/kids/papercut/stage-stump-sway-r.png); transform-origin: 92% 34%; animation: pc-leaf-sway 4.8s ease-in-out -1.3s infinite alternate-reverse; }
+.pc-root .pc-choice-sway-c { -webkit-mask-image: url(/kids/papercut/stage-stump-sway-c.png); mask-image: url(/kids/papercut/stage-stump-sway-c.png); animation: pc-cloud-sway 9s ease-in-out infinite alternate; }
+@keyframes pc-leaf-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.7deg); } }
+@keyframes pc-cloud-sway { from { transform: translateX(-0.5%); } to { transform: translateX(0.5%); } }
+/* 영어 소리가 나는 동안은 멈춘다(배경 움직임 줄이기 규칙과 같이) · 움직임 줄이기면 없다 */
+.pc-root .pc-choice[data-listening] .pc-choice-sway { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .pc-root .pc-choice-sway { display: none; } }
+html[data-reduced-motion='true'] .pc-root .pc-choice-sway { display: none; }
+/* r4 부가 — 마침 움직임 다섯 가지 이상: 별 반짝 · 꽃 흔들 · 핍 숨 · 집 들썩에 더해, 보상이 끝난 뒤 낱말 띠가 번갈아 살짝 뜨고 「다시 읽기」 책이 책장을 펄럭인다 */
+.pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-met-word { animation: pc-strip-float 3.4s ease-in-out infinite alternate; }
+.pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-met-word:nth-child(2n) { animation-delay: -1.7s; }
+.pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-reread > svg { transform-origin: 50% 100%; animation: pc-book-flutter 2.6s ease-in-out infinite; }
+@keyframes pc-strip-float { from { transform: translateY(0) rotate(-0.6deg); } to { transform: translateY(-0.9vmin) rotate(0.6deg); } }
+@keyframes pc-book-flutter { 0%, 70%, 100% { transform: none; } 78% { transform: scaleY(1.04) rotate(-2deg); } 86% { transform: scaleY(0.98) rotate(1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .pc-root .pc-complete .pc-complete-met-word, .pc-root .pc-complete .pc-complete-reread > svg { animation: none !important; } }
+html[data-reduced-motion='true'] .pc-root .pc-complete :is(.pc-complete-met-word, .pc-complete-reread > svg) { animation: none !important; }
+/* r4 — 만짐 연기: 누르는 순간 보기를 손으로 집어 든다(들림 · 그림자가 멀어짐). 맞히면 그대로 더 높이 들린다(위 solved 규칙) */
+.pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled) .pc-standee-art { transition: translate 140ms cubic-bezier(.3, .7, .4, 1), scale 140ms cubic-bezier(.3, .7, .4, 1), filter 140ms ease; }
+.pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: 0 -2.4cqh; scale: 1.07; filter: drop-shadow(0 2.4cqh 1.2cqh rgba(58, 42, 26, .28)); }
+@media (prefers-reduced-motion: reduce) { .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: none; scale: none; } }
+html[data-reduced-motion='true'] .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: none; scale: none; }

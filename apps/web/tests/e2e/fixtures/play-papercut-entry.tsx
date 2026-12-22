@@ -11,6 +11,7 @@
 //   #motion-sea     측정 전용: GameSea 의 장면 층(물·구름 그림자) — 섬 일곱 중 둘 열림, 지금 섬 1.
 //             화면 단위 그림 스위치를 우회하는 것은 이 측정 화면뿐 — 제품 경로는 scenes.ts 그대로.
 //   #tree     PlayGrowthTree inside the home sheet (.pc-sheet), with a local growth sample (same shape as growth-tree.test.tsx)
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { KidsCoursePlayer, KidsComplete } from '../../../src/components/kids/KidsApp'
 import { PapercutRoot } from '../../../src/components/kids/papercut/PapercutRoot'
@@ -18,6 +19,8 @@ import { PaperMap } from '../../../src/components/kids/papercut/PaperMap'
 import { PaperHome } from '../../../src/components/kids/papercut/PaperHome'
 import { GameIsland1, GameSea, type IslandNode, type SeaIsland } from '../../../src/components/kids/papercut/game-art/GameMap'
 import { GameArtContext } from '../../../src/components/kids/papercut/game-art/context'
+import { sceneChangeOf } from '../../../src/components/kids/papercut/PaperChoice'
+import { wordMotion } from '../../../src/components/kids/papercut/motion/word-motion'
 import { PlayGrowthTree } from '../../../src/components/kids/PlayGrowthTree'
 import { GameTreeOr } from '../../../src/components/kids/papercut/game-art/GameTree'
 import { KIDS_COURSES, KIDS_UNITS } from '../../../src/app/kids/_data/catalog'
@@ -32,6 +35,20 @@ const first = course.activities[0]
 /** 상태 캡처가 맞는 보기·틀린 보기를 고르도록 aria-label(ko)을 표식으로 남긴다(화면에는 보이지 않는다). */
 const answerKo = first?.kind === 'listen' ? first.choices.find(word => word.word === first.target.word)?.ko ?? '' : ''
 const wrongKo = first?.kind === 'listen' ? first.choices.find(word => word.word !== first.target.word)?.ko ?? '' : ''
+/* #player2 — 다른 낱말의 맞힘(r3 모션 채점: 한 낱말만 녹화됨) — 해·달·별·구름·덤불 장면이 아닌 낱말(맞히면 꽃이 핀다)이 정답인 듣고 고르기 */
+const other = (() => {
+  // 낱말 연기(word-motion)가 있고 꽃이 피는 낱말 → 연기만 있는 낱말 → 꽃만 피는 낱말 차례로 찾는다
+  const firstWord = first?.kind === 'listen' ? first.target.word : ''
+  const tests = [(w: string) => wordMotion(w) !== 'none' && sceneChangeOf(w) === 'flowers', (w: string) => wordMotion(w) !== 'none', (w: string) => sceneChangeOf(w) === 'flowers']
+  for (const ok of tests) for (const c of KIDS_COURSES) {
+    const i = c.activities.findIndex(a => a.kind === 'listen' && a.target.word !== firstWord && ok(a.target.word))
+    if (i >= 0) return { course: c, index: i }
+  }
+  return { course, index: 0 }
+})()
+const otherAct = other.course.activities[other.index]
+const answerKo2 = otherAct?.kind === 'listen' ? otherAct.choices.find(word => word.word === otherAct.target.word)?.ko ?? '' : ''
+const wrongKo2 = otherAct?.kind === 'listen' ? otherAct.choices.find(word => word.word !== otherAct.target.word)?.ko ?? '' : ''
 const titles = ['Sound', 'Letter', 'Phonics', 'Word', 'Sentence', 'Story']
 const islands: PlayIsland[] = titles.map((title, index) => ({
   id: `${title.toLowerCase()}-island`, title, vLevel: 0,
@@ -58,7 +75,10 @@ const islandIslands: PlayIsland[] = titles.map((title, index) => ({
 const ISLAND_DONE = 7
 
 /* #book — 첫 활동이 책인 코스, 없으면 책 활동이 든 코스를 그 활동 번호에서 연다. */
-const bookCourse = KIDS_COURSES.find(item => item.activities[0]?.kind === 'book') ?? KIDS_COURSES.find(item => item.activities.some(activity => activity.kind === 'book')) ?? course
+const bookBase = KIDS_COURSES.find(item => item.activities[0]?.kind === 'book') ?? KIDS_COURSES.find(item => item.activities.some(activity => activity.kind === 'book')) ?? course
+/* 따라 읽기 글 줄은 실제로는 DB(play_read_along_lines)에서 쪽 소리 해시가 맞을 때만 붙는다 — 고정 화면에는 DB 가 없어 표시 확인용 한 줄을 붙인다(학습 자료 아님 · 그림 「낮의 해와 밤의 달」에 맞춤) */
+const FIXTURE_LINE = { text: 'The sun is up in the day. The moon is out at night.', cues: [0.2, 0.5, 0.7, 0.95, 1.2, 1.4, 1.75, 2.3, 2.6, 2.85, 3.1, 3.35, 3.6] }
+const bookCourse = { ...bookBase, activities: bookBase.activities.map(activity => activity.kind === 'book' ? { ...activity, pages: activity.pages.map(page => page.line ? page : { ...page, line: FIXTURE_LINE }) } : activity) } as typeof bookBase
 const bookIndex = Math.max(0, bookCourse.activities.findIndex(activity => activity.kind === 'book'))
 
 /* #home — 출고 목록의 첫 코스(오늘 코스 자리), 지금 활동 1 · 별 1. 길 끝 책 표지는 그 코스 책의 첫 장(KidsApp 과 같은 flatArt). */
@@ -81,7 +101,7 @@ const motionNodes: IslandNode[] = Array.from({ length: 30 }, (_, i) => {
 
 const motionSea: SeaIsland[] = Array.from({ length: 7 }, (_, i) => ({ name: `섬 ${i + 1}`, ready: i < 2, here: i === 1, peek: i === 2, peekN: i === 2 ? 1 : 0 }))
 
-function Scene() {
+function Scene({ scene }: { scene: string }) {
   if (scene === 'motion-sea') return (
     <PapercutRoot screen="map"><GameArtContext.Provider value={true}>
       <div className="pm-root pm-game" data-map-view="sea" data-art-scene="sea" data-art-on="on" style={{ position: 'fixed', inset: 0 }}>
@@ -113,9 +133,19 @@ function Scene() {
       <GameTreeOr growth={growth} onOpen={noop} onClose={noop}><div className="pc-sheet" role="dialog" aria-label="핍의 집"><PlayGrowthTree growth={growth} onNextPlay={noop} /></div></GameTreeOr>
     </PapercutRoot>
   )
+  if (scene === 'player2') return <KidsCoursePlayer course={other.course} initialProgress={other.index} />
   return <KidsCoursePlayer course={course} initialProgress={0} />
 }
 
-createRoot(document.getElementById('root')!).render(
-  <div className="kids-root" data-fixture-only="no-db" data-fixture-scene={scene} data-fixture-course={scene === 'book' ? bookCourse.id : scene === 'home' ? homeCourse.id : course.id} data-fixture-answer={answerKo} data-fixture-wrong={wrongKo}><Scene /></div>,
-)
+/** 녹화(play-motion.video.ts)의 이어 찍기는 window.__fixtureScene(이름)으로 화면을 바꾼다 — 페이지를 다시 읽으면 그 사이 흰 프레임이 찍힌다(실제 앱은 클라이언트 이동이라 흰 프레임이 없다) */
+declare global { interface Window { __fixtureScene?: (name: string) => void } }
+function App() {
+  const [current, setCurrent] = useState(scene)
+  useEffect(() => {
+    window.__fixtureScene = (name: string) => { history.replaceState(null, '', `#${name}`); setCurrent(name) }
+    return () => { delete window.__fixtureScene }
+  }, [])
+  return <div className="kids-root" data-fixture-only="no-db" data-fixture-scene={current} data-fixture-course={current === 'book' ? bookCourse.id : current === 'home' ? homeCourse.id : current === 'player2' ? other.course.id : course.id} data-fixture-answer={current === 'player2' ? answerKo2 : answerKo} data-fixture-wrong={current === 'player2' ? wrongKo2 : wrongKo} data-fixture-word={current === 'player2' && otherAct?.kind === 'listen' ? otherAct.target.word : first?.kind === 'listen' ? first.target.word : ''}><Scene key={current} scene={current} /></div>
+}
+
+createRoot(document.getElementById('root')!).render(<App />)

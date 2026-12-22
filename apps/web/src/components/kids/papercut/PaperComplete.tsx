@@ -99,6 +99,7 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
   const fresh = wordsNew !== null && wordsNew > 0 ? wordsNew : null
   const met = metWordsOf(course)
   const backdrop = useBackdrop()
+  const blank = useLayer('prop-bookblank')
   // 보상 장면(2.5초) — 그 안에 누르면 0.2초 안에 끝 상태로(건너뛰기). 끝나면 표식을 지운다.
   const [reward, setReward] = useState<'play' | 'skip' | undefined>('play')
   useEffect(() => { const t = window.setTimeout(() => setReward(r => (r === 'play' ? undefined : r)), 2500); return () => window.clearTimeout(t) }, [])
@@ -124,7 +125,13 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
       <div className="pc-complete-book" data-papercut-book="closing" aria-hidden="true" onPointerDown={react('paper-flap')}>
         <span className="pc-complete-book-open pc-sized"><OpenBook /></span>
         <span className="pc-complete-book-closed">
-          {bookCover ? <span className="pc-complete-cover" data-papercut-book="cover" style={{ backgroundImage: `url(${bookCover})` }} /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}
+          {blank
+            // 게임 그림: 홈 「오늘의 책」과 같은 두꺼운 종이 책(책등·책장 두께·풀밭 받침)에 표지를 붙인다(r4 §4 — 받침 없이 뜬 평면 카드였다)
+            ? <span className="ph-tbook-art pc-complete-blank" data-papercut-book="cover">
+                <img className="ph-tbook-blank" src={blank.src} alt="" aria-hidden="true" data-game-layer={blank.key} draggable={false} />
+                <span className="ph-tbook-art-front">{bookCover ? <span className="pc-complete-cover pc-complete-cover-on" style={{ backgroundImage: `url(${bookCover})` }} /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}</span>
+              </span>
+            : bookCover ? <span className="pc-complete-cover" data-papercut-book="cover" style={{ backgroundImage: `url(${bookCover})` }} /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}
           <span className="pc-complete-stamp pc-sized"><Stamp /></span>
         </span>
       </div>

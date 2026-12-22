@@ -22,7 +22,7 @@ import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
-import { DIVE_MS, GameIsland1, GameSea, GameSeaDive, type IslandNode } from './game-art/GameMap'
+import { DIVE_MS, GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
 import { SEA7_SLOTS } from './game-art/sea7-slots'
 import { wordArt } from './game-art/word-art'
 
@@ -472,6 +472,26 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     peekTimer.current = setTimeout(() => setPeek(null), PEEK_MS)
   }
 
+  // 게임 그림 바다 — 바다 화면 그대로와, 섬으로 당겨 들어가는 동안 섬 화면 뒤에 남는 같은 바다(key 로 같은 것이 이어진다: 다시 붙지 않아 카메라·장면 층이 2.6배 그대로)
+  // 당기는 동안 뒤에 남은 바다는 누를 수도 초점이 갈 수도 없다(inert — React 18 속성 목록에 없어 직접 붙인다)
+  const markInert = (el: HTMLDivElement | null) => { el?.setAttribute('inert', '') }
+  function seaView(diving: boolean) {
+    return (
+      <div key="sea" ref={diving ? markInert : seaRef} className={`pm-root pm-sea pm-game${diving ? ' gm-diving' : ''}`} data-map-view={diving ? 'sea-dive' : 'sea'} data-game-art="on" {...(diving ? { 'aria-hidden': true } : { ...artSceneAttrs('sea', true), role: 'region', 'aria-label': '바다 지도' })}>
+        <GameSea
+          paused={diving}
+          islands={ISLAND_NAMES.map((name, index) => ({ name, ready: isReady(islands, index), here: index === here, peek: peek === index, peekN }))}
+          openSea={openSeaBooks > 0}
+          pipState={peek !== null ? 'shake' : 'idle'}
+          onIsland={(index, el) => { if (isReady(islands, index)) { wobble(el.querySelector('.pm-island-shape'), 'paper-swish'); enter(index) } else locked(index, el) }}
+          onBoat={el => { wobble(el, 'paper-swish'); if (isReady(islands, here)) enter(here) }}
+          onHome={el => { wobble(el, 'paper-swish'); onClose() }}
+          onPoke={el => wobble(el, 'paper-flap')}
+        />
+      </div>
+    )
+  }
+
   if (inside !== null && isReady(islands, inside)) {
     const island = islands[inside]
     const no = (inside + 1) as IslandNo
@@ -492,7 +512,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         return { id, name: unitTitle.get(id) ?? id, level: li, index: ui, state, picture: pictures.get(id), seed: seedOf(id) }
       }))
       return (
-        <ArtScene name="island">{dive !== null && <GameSeaDive index={dive} ready={ISLAND_NAMES.map((_, i) => isReady(islands, i))} />}<div className={`pm-root pm-inside pm-game pm-tone-${no}${dive !== null ? ' gm-zoom-in' : ''}`} style={{ transformOrigin: `${SEA7_SLOTS[inside]?.x ?? 50}% ${SEA7_SLOTS[inside]?.y ?? 50}%` }} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
+        <ArtScene name="island">{dive !== null && seaArt && seaView(true)}<div key="island" className={`pm-root pm-inside pm-game pm-tone-${no}${dive !== null ? ' gm-zoom-in' : ''}`} style={{ transformOrigin: `${SEA7_SLOTS[inside]?.x ?? 50}% ${SEA7_SLOTS[inside]?.y ?? 50}%` }} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
           <GameIsland1
             deferCanvas={dive !== null}
             nodes={nodes}
@@ -607,17 +627,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
 
   if (seaArt) {
     return (
-      <ArtScene name="sea"><div ref={seaRef} className="pm-root pm-sea pm-game" data-map-view="sea" data-game-art="on" {...artSceneAttrs('sea', true)} role="region" aria-label="바다 지도">
-        <GameSea
-          islands={ISLAND_NAMES.map((name, index) => ({ name, ready: isReady(islands, index), here: index === here, peek: peek === index, peekN }))}
-          openSea={openSeaBooks > 0}
-          pipState={peek !== null ? 'shake' : 'idle'}
-          onIsland={(index, el) => { if (isReady(islands, index)) { wobble(el.querySelector('.pm-island-shape'), 'paper-swish'); enter(index) } else locked(index, el) }}
-          onBoat={el => { wobble(el, 'paper-swish'); if (isReady(islands, here)) enter(here) }}
-          onHome={el => { wobble(el, 'paper-swish'); onClose() }}
-          onPoke={el => wobble(el, 'paper-flap')}
-        />
-      </div></ArtScene>
+      <ArtScene name="sea">{seaView(false)}</ArtScene>
     )
   }
   const boatAt: [number, number] = [SPOTS[here][0] + 9, SPOTS[here][1] + 24]

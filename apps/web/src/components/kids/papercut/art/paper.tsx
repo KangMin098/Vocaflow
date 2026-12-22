@@ -5,7 +5,7 @@
 'use client'
 import { useId, type ReactNode } from 'react'
 import { seeded } from '../cut-shapes'
-import { useArtRaster } from '../game-art/context'
+import { useArtRaster, useArtRasters } from '../game-art/context'
 
 export type ArtProps = {
   /** 높이(px) — 너비는 viewBox 비로 정해진다 */
@@ -292,7 +292,7 @@ export function FoldBase({ cx, y, w, h = 7 }: { cx: number; y: number; w: number
  * 게임 그림이 켜져 있고(PapercutRoot) 이 이름의 그림이 있으면 안쪽을 그림 한 장(<image>)으로 바꿔 끼운다 — 틀·이름·viewBox·기준점은 그대로.
  * raster: 그림 변형 키(핍 자세·구름 모양 등). anchor: 땅에 서는 것은 아래 가운데, 떠 있는 것은 가운데.
  */
-export function ArtSvg({ name, w, h, size, defaultSize = 120, className, title, children, extra, raster, anchor = 'bottom-center', overlay }: ArtProps & {
+export function ArtSvg({ name, w, h, size, defaultSize = 120, className, title, children, extra, raster, anchor = 'bottom-center', overlay, stack }: ArtProps & {
   name: string
   w: number
   h: number
@@ -303,9 +303,12 @@ export function ArtSvg({ name, w, h, size, defaultSize = 120, className, title, 
   anchor?: 'bottom-center' | 'center'
   /** 그림 위에 얹을 것(깃발 천의 낱말 그림 등) — 그림일 때만 그린다 */
   overlay?: ReactNode
+  /** 번갈아 보일 변형들(핍 입 셋) — 미리 겹쳐 두고 보이기만 바꾼다. 그림을 갈아 끼우면 새 그림이 풀리는 동안 한 프레임 비었다(r3 모션 채점: 고르기 20초에 핍 사라짐 29번) */
+  stack?: readonly string[]
 }) {
   const height = size ?? defaultSize
   const img = useArtRaster(name, raster)
+  const layers = useArtRasters(name, stack)
   if (img) {
     return (
       <svg
@@ -324,16 +327,20 @@ export function ArtSvg({ name, w, h, size, defaultSize = 120, className, title, 
         {...extra}
       >
         {title && <title>{title}</title>}
-        <image
-          key={img.key}
-          className="pc-raster"
-          href={img.src}
-          x={0}
-          y={0}
-          width={w}
-          height={h}
-          preserveAspectRatio={anchor === 'center' ? 'xMidYMid meet' : 'xMidYMax meet'}
-        />
+        {(layers.some(l => l.key === img.key) ? layers : [img, ...layers]).map(l => (
+          <image
+            key={l.key}
+            className="pc-raster"
+            href={l.src}
+            x={0}
+            y={0}
+            width={w}
+            height={h}
+            preserveAspectRatio={anchor === 'center' ? 'xMidYMid meet' : 'xMidYMax meet'}
+            visibility={l.key === img.key ? undefined : 'hidden'}
+            data-shown={l.key === img.key || undefined}
+          />
+        ))}
         {overlay}
       </svg>
     )

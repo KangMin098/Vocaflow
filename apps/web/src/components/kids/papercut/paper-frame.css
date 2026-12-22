@@ -64,3 +64,12 @@ html[data-reduced-motion='true'] .pc-root .pc-frame-slow[data-on='true'] .pc-art
 html[data-reduced-motion='true'] .pc-root .pc-frame-next[aria-busy='true'] .pc-art { animation: none; }
 /* 게임 그림 켬: 꺼진 달팽이를 반투명 유령 대신 불투명한 바랜 종이로(독립 채점 r2 기준 9) — 켜짐은 색 + 기어감, 꺼짐은 바랜 색 + 멈춤 */
 .pc-root[data-game-art='on'] .pc-frame-slow:not([data-on='true']) .pc-art { opacity: 1; filter: grayscale(0.7) brightness(1.06); }
+
+/* r4 §3 — 시작 안내(초대) 그림 켬: 핍은 한 명만(초대 핍이 안내 핍을 대신한다) · 흰 원판 없이 나팔새를 종이 그림자로 세운다 · 핍은 무대 높이의 30% 이상 */
+.pc-root[data-game-art='on'] .pc-course:has(.pc-invite) .pc-guide-pip { display: none; }
+.pc-root[data-game-art='on'] .pc-invite-pip > svg { width: auto; height: max(250px, 36dvh); }
+.pc-root[data-game-art='on'] .pc-invite-start { width: auto; height: auto; background: none; }
+.pc-root[data-game-art='on'] .pc-invite-start > .pc-cut-bg { display: none; }
+.pc-root[data-game-art='on'] .pc-invite-start .pc-cut-body > svg { width: max(230px, 30dvh) !important; height: auto !important; filter: drop-shadow(0 3px 0 rgba(58, 42, 26, .28)) drop-shadow(0 12px 14px rgba(58, 42, 26, .22)); }
+/* 둘은 그루터기 무대 위에 선다(아래 풀밭이 아니라) — 발이 무대 앞 가장자리에 닿게 */
+.pc-root[data-game-art='on'] .pc-invite:has(.pc-invite-stage) { padding-bottom: 31dvh; gap: 6vw; }

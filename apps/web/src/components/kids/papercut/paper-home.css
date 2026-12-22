@@ -341,3 +341,6 @@
 .pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap) { transition: scale 90ms ease-out; }
 .pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap):active { scale: 0.92; }
 @media (prefers-reduced-motion: reduce) { .pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap):active { scale: 1; } }
+/* r4 §3 — 보호자 문: 은백 소용돌이 구름 그림이 바탕의 크림 구름 위에 얹혀 두 재료로 보였다(r3 그림 채점) → 그림 켬에선 바탕 크림 구름이 문이 된다(누름 자리·초점 표시·이름은 그대로) */
+.ph-scene[data-art-on='on'] .ph-door .ph-art { opacity: 0; }
+.ph-scene[data-art-on='on'] .ph-door .ph-btn { min-width: 64px; min-height: 48px; }

@@ -164,3 +164,71 @@
   border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
   filter: drop-shadow(0 2px 0 rgba(110, 70, 30, 0.35)) drop-shadow(0 4px 4px rgba(60, 40, 20, 0.22));
 }
+
+/* ── 4회차(독립 채점 r3 그림 상위 고침 1) — 게임 그림 켬에서만 ─────────────────────────── */
+/* 책: 진행 띠가 무대 위에 뜨므로 그 아래로 내리고, 천 표지(두께)·책등·겹친 종이 장 두께를 준다 */
+.pc-root .pb-scene[data-art-on='on'] { --pb-w: min(60cqw, 70cqh); --pb-top: 12cqh; }
+.pc-root .pb-scene[data-art-on='on'] .pb-book { top: var(--pb-top); width: var(--pb-w); gap: 3.6cqh; }
+.pc-root .pb-scene[data-art-on='on'] .pb-cover {
+  display: block;
+  position: absolute;
+  left: -22px;
+  top: -16px;
+  width: calc(100% + 44px);
+  aspect-ratio: auto;
+  height: calc(var(--pb-w) * 0.75 + 42px);
+  border-radius: 12px 16px 16px 12px;
+  /* 천 표지 + 왼쪽 책등(더 진한 띠와 접힌 홈) */
+  background:
+    linear-gradient(90deg, #2F5F55 0 18px, #23493F 18px 22px, transparent 22px),
+    radial-gradient(120% 90% at 60% 30%, #4C8A7A, #3B7466);
+  box-shadow: 0 10px 0 #24493F, 0 12px 0 1px rgba(0, 0, 0, 0.12), 0 26px 26px rgba(60, 40, 20, 0.3);
+}
+.pc-root .pb-scene[data-art-on='on'] .pb-page {
+  border-radius: 3px 6px 6px 3px;
+  /* 종이 여백 + 아래·오른쪽으로 겹친 종이 장 다섯 겹(두께) */
+  box-shadow: 0 0 0 8px var(--pc-paper), 1px 3px 0 8px #F2E7CF, 2px 6px 0 8px #E9DBBC, 3px 9px 0 8px #DFCDA8, 4px 12px 0 8px #D2BD94;
+}
+/* 책등 쪽 종이가 안으로 말려 드는 그늘 */
+.pc-root .pb-scene[data-art-on='on'] .pb-page::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: linear-gradient(90deg, rgba(80, 50, 20, 0.28), rgba(80, 50, 20, 0));
+  pointer-events: none;
+}
+/* 누르는 별: 그림 한가운데를 가리지 않는다 — 평소에는 숨기고 누르는 동안·고른 낱말일 때·키보드 초점일 때만 보인다 */
+.pc-root .pb-scene[data-art-on='on'] .pb-spot .pb-spot-dot { opacity: 0; scale: 0.6; animation: none; transition: opacity 120ms ease, scale 160ms var(--play-spring, ease-out); }
+.pc-root .pb-scene[data-art-on='on'] .pb-spot:is(:active, :focus-visible, [data-active]) .pb-spot-dot { opacity: 1; scale: 1.15; }
+/* 읽는 글 띠 — 종이 띠(둥근 알약 대신 오린 종이 끝) */
+.pc-root .pb-scene[data-art-on='on'] .pb-line { border-radius: 6px; clip-path: polygon(1.5% 0, 98.5% 4%, 100% 50%, 98.8% 100%, 1% 96%, 0 50%); box-shadow: none; filter: drop-shadow(0 3px 0 rgba(110, 70, 30, 0.35)); }
+
+/* 넘기기: 바닥 소품 줄에는 나팔새(다시 읽어 주기) 하나만 — 앞/다음은 책 아래 두 모서리, 쪽 표시는 책 위 리본 */
+.pc-root .pb-scene[data-art-on='on'] .pb-tools { inset: 0; translate: none; display: block; pointer-events: none; }
+.pc-root .pb-scene[data-art-on='on'] .pb-tools > * { pointer-events: auto; position: absolute; }
+.pc-root .pb-scene[data-art-on='on'] .pb-read { left: 50%; translate: -50% 0; bottom: 1.5cqh; }
+.pc-root .pb-scene[data-art-on='on'] .pb-back { left: calc(50% - var(--pb-w) / 2 - 58px); top: calc(var(--pb-top) + var(--pb-w) * 0.75 - 70px); }
+.pc-root .pb-scene[data-art-on='on'] .pb-tools .kids-next { left: calc(50% + var(--pb-w) / 2 - 34px); top: calc(var(--pb-top) + var(--pb-w) * 0.75 - 70px); }
+/* 앞 장면이 없을 때: 반투명 유령 대신 숨긴다(누를 것이 아니면 보이지 않는다) */
+.pc-root .pb-scene[data-art-on='on'] .pb-back[data-disabled] { display: none; }
+.pc-root .pb-scene[data-art-on='on'] .pb-leaves {
+  right: calc(50% - var(--pb-w) / 2 + 6%);
+  top: calc(var(--pb-top) - 22px);
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 7px 22px;
+  background: #C9503C;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  filter: drop-shadow(0 3px 0 rgba(90, 30, 20, 0.35));
+}
+.pc-root .pb-scene[data-art-on='on'] .pb-leaves i { background: #F6E3C0; }
+.pc-root .pb-scene[data-art-on='on'] .pb-leaves i[data-read] { background: #9FD18B; }
+.pc-root .pb-scene[data-art-on='on'] .pb-leaves i[data-active] { background: #FFD34E; }
+/* 글 띠는 책보다 넓게 한두 줄로(세 줄이면 나팔새에 닿는다) */
+.pc-root .pb-scene[data-art-on='on'] .pb-line { width: max-content; max-width: min(84cqw, 980px); font-size: clamp(22px, 4.4cqh, 40px); padding: 1cqh 3.2cqw 1.2cqh; }
+/* 글 띠를 책 격자 밖(절대 위치)으로 — 넓은 띠가 책 칸 너비를 끌어 늘이지 않게 */
+.pc-root .pb-scene[data-art-on='on'] .pb-book { grid-template-columns: 100%; }
+.pc-root .pb-scene[data-art-on='on'] .pb-line { position: absolute; left: 50%; translate: -50% 0; top: calc(var(--pb-w) * 0.75 + 4.2cqh); }
+.pc-root .pb-scene[data-art-on='on'] .pb-line { max-width: 64cqw; text-wrap: balance; }

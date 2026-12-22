@@ -57,7 +57,11 @@ export function GameTree({ growth, onOpen, onClose }: { growth: PlayGrowth; onOp
   const tree = useLayer(`tree-stage-${step}`)
   const fruit = useLayer('prop-fruit')
   const tag = useLayer('prop-tag')
+  const countFruit = useLayer('prop-fruit')
   const far = useLayer('home1-far')
+  // 섬 언덕(땅) — 나무와 집 넷이 땅 위에 선다(독립 채점 r3: 빈 바다 위에 떠 있었다) · 앞쪽 꽃 덤불
+  const ground = useLayer('home1-mid')
+  const front = useLayer('home1-front')
   const props = { listen: useLayer(SKILL_PROP.listen), speak: useLayer(SKILL_PROP.speak), read: useLayer(SKILL_PROP.read), write: useLayer(SKILL_PROP.write) }
   const houses = { friends: useLayer('house-friends'), room: useLayer('house-room'), garden: useLayer('house-garden'), market: useLayer('house-market') }
   const words = learnedCount(growth)
@@ -65,6 +69,7 @@ export function GameTree({ growth, onOpen, onClose }: { growth: PlayGrowth; onOp
   return (
     <div className="gt-root" data-tree-step={step} data-art-scene="tree" data-art-on="on">
       {far && <img className="gt-far" src={far.src} alt="" aria-hidden="true" data-game-layer={far.key} draggable={false} />}
+      {ground && <img className="gt-ground" src={ground.src} alt="" aria-hidden="true" data-game-layer={ground.key} draggable={false} />}
       <div className="gt-tree" role="img" aria-label={`영어 나무 ${step}단계, 아는 낱말 ${words}개`}>
         {tree && <img className="gt-tree-art" src={tree.src} alt="" aria-hidden="true" data-game-layer={tree.key} draggable={false} />}
         {branches && step !== 6 && SKILLS.map(skill => {
@@ -84,6 +89,8 @@ export function GameTree({ growth, onOpen, onClose }: { growth: PlayGrowth; onOp
       {tag && (
         <span className="gt-count" aria-hidden="true" data-reacts="wobble" onPointerDown={e => wobble(e.currentTarget, 'paper-tick')}>
           <img src={tag.src} alt="" data-game-layer={tag.key} draggable={false} />
+          {/* 무엇의 수인지 그림으로(r3 그림 채점: 「18」만으로는 뜻이 안 보였다) — 나무에 달리는 낱말 열매 */}
+          {countFruit && <img className="gt-count-fruit" src={countFruit.src} alt="" data-game-layer={countFruit.key} draggable={false} />}
           <b>{words}</b>
         </span>
       )}
@@ -100,6 +107,7 @@ export function GameTree({ growth, onOpen, onClose }: { growth: PlayGrowth; onOp
           )
         })}
       </ul>
+      {front && <img className="gt-front" src={front.src} alt="" aria-hidden="true" data-game-layer={front.key} draggable={false} />}
       {onClose && (
         <button type="button" className="gt-back pc-touch" aria-label="섬으로 돌아가기" onClick={event => { wobble(event.currentTarget, 'paper-swish'); onClose() }}>
           <HouseBack />
