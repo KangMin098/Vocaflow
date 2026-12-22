@@ -10,6 +10,7 @@ export default async function PlayFactoryPage({ searchParams }: { searchParams?:
   await requireAdmin('/admin/play')
   return (
     <>
+      <BandStock />
       {searchParams?.panel === 'worksheet' ? (
         <div id="worksheet" className="mb-6">
           <PlayPipelinePanel pipeline="worksheet" />
@@ -19,7 +20,6 @@ export default async function PlayFactoryPage({ searchParams }: { searchParams?:
           워크시트 연결 현황
         </Link>
       )}
-      <BandStock />
       <SlateProgress />
       <PlayFactory initialDraftId={searchParams?.draft ?? null} />
     </>

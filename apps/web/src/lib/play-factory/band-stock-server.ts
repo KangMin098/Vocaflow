@@ -9,7 +9,9 @@ import { openBookRightsOk, playLicenseOk } from './play-license'
 import { openSeaStage } from './open-sea-stage'
 import { readWordCount } from './book-bundle'
 import { devOpenOf, narrationStateOf, type DevOpenBook, type StockBook } from './band-stock'
-import { evalOpenBook, usageMetaOf } from './open-book-eval'
+import { evalOpenBook, sortedIlls, usageMetaOf } from './open-book-eval'
+import { meaningLemmas } from './read-aloud-words'
+import { readPremeet } from './story-words'
 import { readDevGates } from './open-book-gate'
 
 interface BundleRow { book_id: string; edition_id: string | null; revision: number; status: string; elements: Record<string, unknown> }
@@ -24,6 +26,14 @@ async function pages<T>(q: (from: number, to: number) => PromiseLike<{ data: T[]
     out.push(...data)
     if (data.length < 500) return out
   }
+}
+
+/** 읽어 주기 적합도 재료(6차 §3) — 뺀 쪽(word_count_basis.excluded)을 뺀 쪽 글의 뜻 낱말 원형 + 미리 만나기 낱말. */
+export function readAloudMaterial(elements: Record<string, unknown>, illustrations: unknown): { meaningLemmas: string[]; premeetWords: string[] } {
+  const ex = (elements as { word_count_basis?: { excluded?: unknown } }).word_count_basis?.excluded
+  const skip = new Set(Array.isArray(ex) ? ex.filter((n): n is number => typeof n === 'number') : [])
+  const texts = sortedIlls(illustrations).filter((_, i) => !skip.has(i)).map((i) => i.alt ?? '')
+  return { meaningLemmas: meaningLemmas(texts), premeetWords: readPremeet(elements).words.map((w) => w.word.toLowerCase()) }
 }
 
 export async function loadStockBooks(client = createAdminClient() as unknown as SupabaseClient): Promise<StockBook[]> {
@@ -62,6 +72,7 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
       wordCount: wc,
       open: { kind: open.kind, ok: open.ok, reasons: open.reasons },
       devGates: readDevGates(r.elements),
+      ...readAloudMaterial(r.elements, b.illustrations),
     }]
   })
 }

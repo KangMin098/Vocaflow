@@ -10,7 +10,7 @@
 // 계약 판 11(보완 2026-12-22 오전 — 관문): 개발 열림은 읽어 줄 책 관문(조건 일곱)·그림 산책 관문 판정(StockBook.open) + 그 관문의 개발 발행.
 //   운영 열림은 위 조건 넷 그대로(사람 확정·묶음 승인). 이끎 관문은 재고 조건이 아니다(책 위에 얹는 덤).
 
-import { usageHasDevUse, usageHasUse, type PlayUsage } from '@/lib/play-content/storyweaver-usage'
+import { devUsageBands, usageHasDevUse, usageHasUse, type IslandBand, type PlayUsage } from '@/lib/play-content/storyweaver-usage'
 import type { OpenSeaStage } from './open-sea-stage'
 import type { DevGate, OpenBookKind } from './open-book-gate'
 
@@ -60,6 +60,10 @@ export interface StockBook {
   open?: { kind: OpenBookKind; ok: boolean; reasons: string[] } | null
   /** elements.dev_gates(readDevGates) — 개발 발행 때 통과한 관문 */
   devGates?: DevGate[]
+  /** 쪽 글의 뜻 낱말 원형(read-aloud-words meaningLemmas · 기능어·뺀 쪽 제외) — 앱이 읽어 주기 적합도를 잰다(6차 §3) */
+  meaningLemmas?: string[]
+  /** 그 책의 「미리 만나기」 낱말 — 그 책에서는 아는 낱말로 센다 */
+  premeetWords?: string[]
 }
 
 /** 열림 조건의 낭독 — 또렷한 벌이 모든 문장에(보완 1). */
@@ -210,10 +214,45 @@ export function narrationStateOf(elements: unknown): NarrationState | null {
   return { sentences: ids.length, clearDone, storyDone }
 }
 
+export type BandGroup = BandDef['group']
+/**
+ * 개발 열림 책 — 앱이 쓰는 모양. 6차 §3(2026-12-22): 구간 밖 책을 고르지 않게 구간·쓰임 구간·뜻 낱말 원형을 싣는다.
+ * groups = 섬 단계로 정한 구간(가·나·다·라 · 열린 바다 쓰임이면 라 포함) · usageBands = 쓰임 판정 구간(확정 또는 두 AI 일치).
+ */
+export type DevOpenBook = {
+  bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk'
+  groups: BandGroup[]; usageBands: IslandBand[]; meaningLemmas: string[]; premeetWords: string[]
+}
+export function groupsOf(b: StockBook): BandGroup[] {
+  return [...new Set(bandsOf(b).map((k) => BANDS.find((d) => d.key === k)!.group))]
+}
 /** 개발에서 열리는 책(계약 판 10 §27) — 읽어 줄 책은 조건 넷, 글 없는 책은 낭독을 뺀 셋으로 그림 산책. 순수 함수(loadDevOpenBooks 가 쓴다). */
-export type DevOpenBook = { bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk' }
 export function devOpenOf(books: StockBook[]): DevOpenBook[] {
   return books
     .filter((b) => (isWordless(b) ? walkUnmet(b, 'dev') : unmet(b, 'dev')).length === 0)
-    .map((b) => ({ bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud' }))
+    .map((b) => ({
+      bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud',
+      groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [],
+    }))
+}
+
+/** 섬 번호 → 구간(가·나·다·라). 범위 밖이면 null. */
+export function groupOfIsland(island: number): BandGroup | null {
+  return BANDS.find((d) => d.islands.includes(island))?.group ?? null
+}
+const USAGE_BAND_OF_ISLAND: Record<number, IslandBand> = { 1: '1-2', 2: '1-2', 3: '3-4', 4: '3-4', 5: '5-6', 6: '5-6' }
+/**
+ * 그 섬 아이에게 고를 수 있는 개발 열림 책 — 구간이 같고, 쓰임 판정 구간에 그 섬이 든 책만. 구간 밖 대체는 하지 않는다
+ * (빈 목록이면 앱은 「오늘의 책 없음」으로 둔다 — Granddad is Sick 처럼 구간 나 책이 섬 1 아이에게 나오지 않게).
+ */
+export function devOpenForIsland(books: readonly DevOpenBook[], island: number): DevOpenBook[] {
+  const g = groupOfIsland(island), ub = USAGE_BAND_OF_ISLAND[island]
+  if (!g || !ub) return []
+  return books.filter((b) => b.groups.includes(g) && b.usageBands.includes(ub))
+}
+
+/** 구간마다 오늘 열 수 있는 것 — 읽어 줄 책·그림 산책 수(대시보드 맨 위). */
+export function devOpenCountByGroup(books: readonly DevOpenBook[], group: BandGroup): { readAloud: number; walk: number } {
+  const inG = books.filter((b) => b.groups.includes(group))
+  return { readAloud: inG.filter((b) => b.kind === 'read_aloud').length, walk: inG.filter((b) => b.kind === 'picture_walk').length }
 }
