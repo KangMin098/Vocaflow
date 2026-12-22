@@ -314,7 +314,8 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 
 ### 30. 그림 산책 층 — `elements.walk`(선택 칸)
 
-- `{ version: 1, points: { illustration, word }[], judges: AiJudge[] }` — 쪽마다(판권·제목 쪽 `word_count_basis.excluded` 제외) 가리킬 것 하나. 해시 `walkPointsSha(points)`.
+- `{ version: 1, points: { illustration, word }[], judges: AiJudge[], no_point?: number[] }` — 쪽마다(판권·제목 쪽 `word_count_basis.excluded` 제외) 가리킬 것 하나. 해시 `walkPointsSha(points)`(`no_point` 가 있으면 `walkLayerSha`, §31).
+- **앱(판 13)**: `no_point` 의 쪽(삽화 차례 번호)은 `points` 에 항목이 없는 것이 정상이다 — 그 쪽은 그림만 보여 주고(가리키기 물음·낱말 소리·정답/오답 표시 없음) 아이가 넘기면 다음 쪽으로 간다. 오답·건너뜀·진행 불능·「소리 없음」으로 다루지 않고, 가리키기 기록(맞힘·숙달)에도 넣지 않는다. `no_point` 를 모르는 앱도 `points` 에 없는 쪽을 같은 방식으로 다루면 된다. 관문이 두 AI 로 판정한 가리킬 것은 `walk.points` 이므로, 앱은 `walk` 층이 있으면 그것으로 가리킨다(2026-12-22 확인: 앱 `picture-walk.ts`@f6316fb1d 는 `wordless.scenes` 낱말로 가리키고 `walk` 를 읽지 않는다 — 「가리킬 것 없음」 쪽에도 가리키기가 나오고, 장면 낱말이 없는 쪽이 있으면 책 전체가 빠진다).
 
 ### 31. 관문 — 읽어 줄 책 · 그림 산책
 
@@ -362,3 +363,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 10 | 2026-12-21 | 개발 열림 목록 `kind`(read_aloud · picture_walk) — 글 없는 책은 그림 산책으로 연다(낭독 조건 없음) · 선택 칸 |
 | 11 | 2026-12-22 | 관문 나눔 — 읽어 줄 책 층 `read_aloud`(내용 질문·두 AI 판정·가리키기만) · 그림 산책 층 `walk` · 개발 발행 `dev_gates`(칸 없음 = 이끎) · `loadDevOpenBooks()` 새 관문 · 이끎 관문·운영 관문 그대로 — 모두 선택 칸 |
 | 12 | 2026-12-22 | 개발 열림 `groups`·`usageBands`·`meaningLemmas`·`premeetWords` · 앱 고르기 `devOpenForIsland`(구간 밖 대체 금지) · 그림 산책 `walk.no_point`(「가리킬 것 없음」) — 모두 선택 칸 |
+| 13 | 2026-12-22 | 앱의 그림 산책 「가리킬 것 없음」 쪽 다루기(§30) — 그림만 보여 주고 넘기기, 가리키기 물음·소리·기록 없음 · 칸 변경 없음, 앞 판 그대로 |
