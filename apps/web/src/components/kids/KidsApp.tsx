@@ -212,7 +212,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   </main>
 }
 
-export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin }: { course: KidsCourse; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void> } & BookBindings) {
+export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin, renderComplete }: { course: KidsCourse; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void>; /** 코스를 마친 뒤 완료 화면(없으면 기본 KidsComplete) — 오늘의 책 자리를 붙일 때 */ renderComplete?: () => React.ReactNode } & BookBindings) {
   const [session, setSession] = useState<Session>({ courseId: course.id, revision: course.revision, index: 0, attempts: [] })
   const [loaded, setLoaded] = useState(false)
   const [exit, setExit] = useState(false)
@@ -277,7 +277,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     const again = onceMoreWords(course, session.attempts)
     if (again.words.length) return <PlayOnceMore words={again.words} pool={again.pool} play={src => void play(src)} stop={stop} onDone={() => setOnceMoreDone(true)} />
   }
-  if (!activity) return <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
+  if (!activity) return renderComplete ? <>{renderComplete()}</> : <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind} data-combo={comboOf(session.attempts) >= 5 ? 'hot' : comboOf(session.attempts) >= 3 ? 'warm' : undefined}>
     <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span className="kids-course-combo"><PlayCombo count={comboOf(session.attempts)} /></span>{(() => { const moment = begun ? runMoment(session.index, course.activities.length) : null; return moment ? <span key={session.index} className="play-run-moment play-course-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null })()}</header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>

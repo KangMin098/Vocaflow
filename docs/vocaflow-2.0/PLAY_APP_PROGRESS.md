@@ -1420,3 +1420,31 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 
 - 읽어 주기 걷기: 어드민이 섬 1 자체 이야기를 연 뒤(12-22 확인: manual 꾸러미 22 · 모두 draft · 열림 0 · 낭독 0).
 - main 통합·배치 평가 기록 삭제: 하지 않음.
+
+### 8차 — 첫날 코스 완료 뒤 첫 책 · 코스 화면 안의 완료에 책 자리 (2026-12-22)
+
+**걷기(사용자 승인: 검사 아이 나 `777b3f51`로 섬 1 첫 유닛 — 코스 완료 행과 그에 따른 기록 행)**
+
+- 홈의 시작 단추는 배치 평가 기록이 없는 아이를 `/assessment?kind=placement`로 보낸다. 배치 평가 기록은 이번 승인 밖이라 코스 주소(`/everyen/play/course`)로 바로 들어갔다(`walk-explore.mjs` `START`·`NO_ASSESS`).
+- 유닛은 코스 다섯(하루 하나)이라 오늘은 첫 유닛의 첫날 코스 `sun-moon-v0-01`만 끝냈다(`kids_curriculum_progress` ordinal 0 · activity_index 5 · 완료 12-22). 활동 다섯·한 번 더, 103초.
+- **고치기 전 완료 화면: 빈 자리.** 코스 화면 안의 완료(막 마친 플레이어 · 오늘 마친 코스를 다시 연 `/course`)는 오늘의 책을 받지 않았다 — 책은 `/complete` 주소에만 있었고 웹 흐름에서 그 주소로 가는 곳이 없었다. 캡처 `output/play-walk/r8-course/step-58.png`.
+- 같은 아이의 `/complete`·홈(오늘 코스를 마쳐 책 첫 순서)은 그림 산책 「Dog's Day」를 냈다 — 섬 1·구간 가, 승인 꾸러미는 단계 2~3뿐이라 읽어 주기 책은 없고 그림 산책이 대신 온다(규칙대로).
+
+**고침**
+
+- `loadCourseFinishBook(childId, courseId)` 서버 액션(보호자 소유 확인) — `/complete`와 같은 `loadDayBookFor('complete')` 결과 + 처음 만난 낱말.
+- `PlayCourseFinish` — 코스 화면 안의 완료에 그 책 자리를 붙인다: 읽어 주기 책 → 없으면 그림 산책 → 둘 다 없을 때만 비움. 받기 전·실패면 지금처럼 완료 화면만. `KidsCoursePlayer`에 `renderComplete`, `PlayCourseView`의 complete·player 둘 다 사용. `/complete`와 같은 `completeBookSlot`을 쓴다(화면 모양은 `/complete`와 같다).
+- **고친 뒤**: 같은 아이의 `/course` 완료에 「Picture walk」(Dog's Day)와 「New 2」가 붙는다. 캡처 `output/play-walk/r8-after-fix/complete.png`(1194×834). 개발 서버에서 책 칸은 서버 액션 응답 뒤(약 6초) 나타난다.
+
+**검증**: tsc 0 · 바뀐 파일 eslint 0 · 새 시험 `play-course-finish.test.tsx` 5(그림 산책 · 읽어 주기 먼저 · 둘 다 없으면 비움 · 실패해도 완료 · 막 마친 플레이어) · vitest related 11파일 117 통과.
+
+**다음 확인 — 쓰기 전에 멈춤(계획)**
+
+- 아직 보지 못한 것: 코스를 **막 마친** 플레이어 경로(`renderComplete`)의 실제 화면. 오늘 마친 코스를 다시 연 경로는 확인했다.
+- 하루 한 코스라 같은 아이가 다음 코스를 하려면 날을 넘겨야 한다. 계획: 이 아이 행만 하루 당기기(`shift-day.sql`처럼 `child_id = 777b3f51…` 한 아이로 좁힌 SQL과 되돌리기를 먼저 보임) → 첫 유닛 둘째 날 코스 완료 1행 → 막 마친 완료 화면 캡처.
+- 다음 **유닛**(섬 1 둘째 유닛)까지는 남은 코스 넷 + 유닛 퀴즈가 필요해 당기기 4번·완료 4행·퀴즈 기록이 생긴다. 사용자가 범위를 정하면 그만큼만.
+
+**남은 것**
+
+- 읽어 주기 걷기: 어드민이 섬 1 자체 이야기를 연 뒤.
+- main 통합·배치 평가 기록 삭제: 하지 않음.

@@ -10,8 +10,8 @@ const envOf = file => Object.fromEntries(fs.readFileSync(file, 'utf8').split(/\r
 }))
 const qa = envOf('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local')
 export const BASE = 'http://localhost:3130'
-export const CHILD = '5146a57f-f1a9-4806-8ddc-8296e66c376c'
-export const CHILD_NAME = '검사2차-가5세'
+export const CHILD = process.env.CHILD ?? '5146a57f-f1a9-4806-8ddc-8296e66c376c'
+export const CHILD_NAME = process.env.CHILD_NAME ?? '검사2차-가5세'
 
 export async function open() {
   if (!qa.VFC_STORY_DEV_LEARNER_A_EMAIL || !qa.VFC_STORY_DEV_LEARNER_A_PASSWORD) throw new Error('보호자 검사 계정 설정 없음(값 비출력)')

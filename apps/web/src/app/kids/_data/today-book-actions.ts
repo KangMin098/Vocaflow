@@ -4,7 +4,9 @@
 // 정답 여부·적합도는 클라이언트 값을 믿지 않고 서버가 책 열쇠와 아이 낱말로 다시 판정한다.
 import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadKidsCurriculum } from './curriculum-server'
-import { learnedWordsOf, loadBookReads, loadTodayBookShelf } from './today-book-server'
+import { learnedWordsOf, loadBookReads, loadDayBookFor, loadTodayBookShelf } from './today-book-server'
+import { wordsMetBefore } from './complete-view'
+import type { PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { bookCoverage, rereadBooks, questionCountForIsland, storedBookMode, withoutAnswers, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { bookStorySeconds, bookWordCount, clampWay, dwellSummary, READING_LIMITS } from '@/lib/play-content/reading-amount'
 import { MORE_QUESTION_COUNT, pickMoreBooks } from '@/lib/play-content/more-books'
@@ -95,6 +97,18 @@ export async function loadMoreBooks(childId: string, afterBookId: string, bookma
   const after = shelf.find(book => book.id === afterBookId) ?? null
   const picks = pickMoreBooks(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), after, now, island: bookPickIsland(island), bookmarkId })
   return { picks: picks.map(withoutAnswers), remainingSeconds }
+}
+
+/**
+ * 코스 화면 안에서 코스를 마친 뒤(완료 화면) 둘 오늘의 책 — 방법 정렬 8차. 완료 주소(/complete)와 같은 loadDayBookFor('complete') 결과다.
+ * 구간 가에서 읽어 줄 책이 없으면 그림 산책 후보가 오고, 둘 다 없을 때만 비운다. 정답은 지운 채로 나간다.
+ */
+export async function loadCourseFinishBook(childId: string, courseId: string): Promise<{ todayBook: TodayBookPick | null; pictureWalks: PictureWalkBook[]; metBefore: string[] }> {
+  if (!UUID.test(childId) || typeof courseId !== 'string' || courseId.length > 120) throw new Error('잘못된 요청이에요.')
+  const { db, guardianId } = await guardianClient()
+  await ownedChild(db, guardianId, childId)
+  const [day, curriculum] = await Promise.all([loadDayBookFor('complete', childId, new Date()), loadKidsCurriculum(childId)])
+  return { ...day, metBefore: wordsMetBefore(curriculum.completedCourseIds, courseId) }
 }
 
 /**
