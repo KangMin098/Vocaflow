@@ -16,6 +16,7 @@ import { responseTooLarge } from '@/lib/play-content/response-limits'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { recordBookReadByServer } from './server-record-rpc'
+import { alreadyRecordedRead } from '@/lib/play-content/book-read-outbox'
 
 /** 서버 함수 쓰기용(service_role). 소유 확인은 보호자 세션으로 먼저 한다(승인 ③ · 2026-12-22). */
 const serverWriter = () => createAdminClient() as unknown as SupabaseClient
@@ -37,7 +38,7 @@ export async function checkTodayBookAnswer(childId: string, bookId: string, inde
 }
 
 /** 읽은 양(§3.4)을 재는 클라이언트 값 — 어디서 열었는지와 쪽마다 머문 초. 낱말 수·낭독 길이·쪽 수는 서버가 책에서 정한다. */
-export interface TodayBookReading { source?: 'today' | 'more' | 'shelf'; pageSeconds?: number[] }
+export interface TodayBookReading { source?: 'today' | 'more' | 'shelf'; pageSeconds?: number[]; /** 기기 보낼 함이 다시 보낼 때 — 기기에서 다 읽은 시각(같은 날 중복 거르기에만) */ readAt?: string }
 
 /** 이 출처에서 받을 질문 수 — 오늘의 책은 섬별, 한 권 더는 하나, 내 책장 다시 읽기는 없음. */
 function questionLimit(level: number, source: 'today' | 'more' | 'shelf'): number {
@@ -48,6 +49,7 @@ export async function recordTodayBookRead(childId: string, bookId: string, mode:
   if (!UUID.test(childId) || responseTooLarge(responses) || responseTooLarge(reading) || !Array.isArray(responses) || responses.length > 10) throw new Error('잘못된 요청이에요.')
   const source = reading?.source ?? 'today'
   if (!['today', 'more', 'shelf'].includes(source) || (reading?.pageSeconds !== undefined && (!Array.isArray(reading.pageSeconds) || reading.pageSeconds.length > READING_LIMITS.pageCount))) throw new Error('잘못된 요청이에요.')
+  if (reading?.readAt !== undefined && (typeof reading.readAt !== 'string' || reading.readAt.length > 40 || !Number.isFinite(Date.parse(reading.readAt)))) throw new Error('잘못된 요청이에요.')
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
   const book = (await loadTodayBookShelf()).find(item => item.id === bookId)
@@ -55,6 +57,8 @@ export async function recordTodayBookRead(childId: string, bookId: string, mode:
   const questionFirstResponses = responses.map(({ index, choice }) => ({ index: Number(index), choice: String(choice), correct: book.questions[Number(index)]?.answer === choice }))
   // 섬 기본보다 쉬운 방식은 「도움 받아 함」. 같이 읽기는 DB CHECK(alone·aloud)에 맞춰 aloud 로 저장한다(혼자 읽기 근거가 아님).
   const now = new Date()
+  // 보낼 함의 다시 보내기(응답을 못 받은 앞선 보내기가 이미 들어감)는 두 번 쓰지 않는다(보완 2026-12-22 — 첫 걷기 §3).
+  if (alreadyRecordedRead(await createSupabaseBookReads(db, guardianId).list(childId), { bookId, source, readAt: reading?.readAt, now })) return { recorded: true }
   const coverage = bookCoverage(book, await learnedWordsOf((await loadKidsCurriculum(childId)).completedCourseIds), now)
   // 읽은 양 칸: 방식은 섬 기본을 넘지 못하게, 낱말 수·낭독 길이·쪽 수는 서버의 책 자료로(클라이언트 값을 믿지 않는다).
   const way = clampWay(mode, book.level)

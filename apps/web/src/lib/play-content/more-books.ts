@@ -2,12 +2,15 @@
 /**
  * 한 권 더(PLAY_METHOD_ALIGNMENT_DESIGN §3.3) — 오늘의 책을 마친 뒤 보여 줄 표지 셋(순수 함수).
  * - 읽지 않은 책 가운데 쉬운 책만: 섬 3 이상은 아는 낱말 98%(COVERAGE.independent) 이상, 섬 1~2 는 오늘의 책과 같은 「그림으로 이해되는 책」(읽어 주기).
+ * - 섬 1~3(구간 가·나)은 아이와 같은 구간의 책만. 섬 1~2 읽어 주기도 오늘의 책과 같은 바닥(readAloudChoice — 80% 미만 없음, 80~95%는 미리 만나기 셋 이하)을 지난 책만(5차 §1).
  * - 같은 묶음(꾸러미 series — 계약 판 8 §22, 두 AI 일치 id)의 다음 차례 책을 먼저. series 가 없으면 같은 글쓴이·같은 단계로 대신한다.
  * - 책갈피를 꽂아 둔 책(어제 예산이 다 되어 멈춘 책)은 맨 앞.
  * - 더 읽은 책의 질문은 하나(moreQuestionCount). 금화·별은 여기서 다루지 않는다(권수에 비례하지 않음).
  */
 import { COVERAGE } from './motto'
 import { bookCoverage, defaultModeForIsland, type TodayBook, type TodayBookPick } from './book-reads'
+import { readAloudChoice } from './read-aloud-fit'
+import { stageOf } from './stages'
 
 export const MORE_BOOK_COUNT = 3
 /** 더 읽은 책에는 내용 질문을 하나만 묻는다. */
@@ -52,8 +55,10 @@ export function pickMoreBooks(books: readonly TodayBook[], input: MoreBooksInput
   if (input.after) read.add(input.after.id)
   const learned = [...input.learnedWords]
   const picture = input.island !== undefined && input.island <= 2
+  const stage = input.island !== undefined && input.island <= 3 ? stageOf(input.island) : null
   const scored = books.filter(book => !read.has(book.id)).flatMap(book => {
-    if (picture && !(book.pictureLed && book.level <= 2)) return []
+    if (stage && stageOf(book.level) !== stage) return []
+    if (picture && !(book.pictureLed && book.level <= 2 && readAloudChoice(book.pages, learned, book.premeet ?? []).eligible)) return []
     const coverage = bookCoverage(book, learned, input.now)
     if (!picture && coverage < COVERAGE.independent) return []
     return [{ book, coverage, rank: moreBookRank(book, input.after, input.bookmarkId) }]

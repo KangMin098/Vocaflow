@@ -168,7 +168,7 @@ export function kstRange(from: string, to: string): (at: string) => boolean {
 }
 
 /** 보호자 리포트용: 기간의 읽은 양과 그 앞 같은 길이 기간의 읽은 양. 혼자 읽은 비율(0~1, 책이 없으면 null). */
-export interface ReadingWeek { week: ReadingTotals; before: ReadingTotals }
+export interface ReadingWeek { week: ReadingTotals; before: ReadingTotals; /** 리포트 주 다음 월요일~오늘(이번 주 지금까지). 오늘을 모르면 없다. */ now?: ReadingTotals }
 export function aloneShare(totals: ReadingTotals): number | null {
   return totals.books > 0 ? totals.byWay.alone / totals.books : null
 }
@@ -178,8 +178,11 @@ export function shiftDay(day: string, days: number): string {
   return new Date(Date.parse(`${day}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10)
 }
 
-export function readingWeek(records: readonly ReadingRecord[], from: string, to: string): ReadingWeek {
-  return { week: readingTotals(records, kstRange(from, to)), before: readingTotals(records, kstRange(shiftDay(from, -7), shiftDay(to, -7))) }
+export function readingWeek(records: readonly ReadingRecord[], from: string, to: string, today?: string): ReadingWeek {
+  const out: ReadingWeek = { week: readingTotals(records, kstRange(from, to)), before: readingTotals(records, kstRange(shiftDay(from, -7), shiftDay(to, -7))) }
+  // 이번 주 지금까지(5차 §3) — 첫 주에도 읽은 양이 보이게. 리포트 주 바로 다음 날부터 오늘까지.
+  if (today && today > to) out.now = readingTotals(records, kstRange(shiftDay(to, 1), today))
+  return out
 }
 
 /** 이 기록이 하루 순서의 「오늘의 책」 완독인가(옛 기록은 모두 오늘의 책). 한 권 더·다시 읽기·듣기만은 아니다. */

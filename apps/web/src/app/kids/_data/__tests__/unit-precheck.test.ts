@@ -30,9 +30,10 @@ describe('precheckUnitFor', () => {
     expect(precheckUnitFor(bundle, 'i2-l06-u1', 'test')).toBeNull()
   })
   it('두 AI 가 모두 승인한 유닛(dev_unit_ids)만 — 목록 밖 유닛·없는 유닛·깨진 묶음은 null', () => {
-    expect(bundle.dev_unit_ids).not.toContain('i2-l06-u2')
-    expect(bundle.units.some(u => u.unit_id === 'i2-l06-u2')).toBe(true)
-    expect(precheckUnitFor(bundle, 'i2-l06-u2', 'development')).toBeNull()
+    // 승인 목록은 검수 회차마다 늘어난다 — 묶음에 있지만 목록 밖인 유닛을 그때그때 고른다.
+    const outside = bundle.units.find(u => !bundle.dev_unit_ids.includes(u.unit_id))?.unit_id
+    expect(outside).toBeTruthy()
+    expect(precheckUnitFor(bundle, outside!, 'development')).toBeNull()
     expect(precheckUnitFor(bundle, 'no-such-unit', 'development')).toBeNull()
     expect(precheckUnitFor({ ...bundle, schema: 'other' }, 'i2-l06-u1', 'development')).toBeNull()
     expect(precheckUnitFor(null, 'i2-l06-u1', 'development')).toBeNull()

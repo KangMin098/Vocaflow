@@ -1,0 +1,5 @@
+shift#1 applied 2026-12-22T01:02Z sha 3f9f9e91 CUTOFF=2026-12-21 01:03:00+00 verified usage_kids -89d other unchanged
+shift#2 attempt 1 refused by unique per-KST-day (rolled back, verified unchanged); SQL v2 ordered
+shift#2 applied 2026-12-22T01:26Z sha ff4de702 CUTOFF=2026-12-21 01:27:00+00 verified others unchanged, assess unchanged
+rollback v3 (per-column CASE, jsonb at-key guard) after independent review
+rollback v3 (per-column CASE, jsonb at-key guard) after independent review

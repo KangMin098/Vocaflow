@@ -8,7 +8,8 @@ import { analyzeTextFit } from '@/lib/textfit/coverage'
 import type { KidsWord } from '@/components/kids/contracts'
 import { COVERAGE, GRADUATION, type BookMaterials, type BookQuestion, type MottoSkill } from './motto'
 import type { ReadSource, ReadWay } from './reading-amount'
-import { readAloudFit } from './read-aloud-fit'
+import { readAloudChoice } from './read-aloud-fit'
+import { stageOf } from './stages'
 
 /** 읽기 방식 — 쉬운 순: aloud(읽어 주기) < together(같이 읽기: 줄을 누르면 소리) < alone(혼자 읽기). */
 export type TodayBookMode = 'alone' | 'together' | 'aloud'
@@ -74,6 +75,8 @@ export interface TodayBook {
   series?: TodayBookSeries
   /** library_books.author — series 가 없을 때 같은 글쓴이로 대신한다. */
   author?: string
+  /** 꾸러미 elements.premeet 의 가르치는 미리 만나기 낱말(소문자) — 구간 가·나 읽어 주기 적합도에서 아는 것으로 본다(보완 2026-12-22 — 첫 걷기 §1). */
+  premeet?: string[]
 }
 
 export type RereadBook = Pick<TodayBook, 'id' | 'revision' | 'title' | 'level' | 'cover' | 'pages'>
@@ -219,35 +222,45 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
   const read = new Set(input.readBookIds)
   const learned = [...input.learnedWords]
   const unread = books.filter(book => !read.has(book.id))
-  // §8.3 보완: 섬 1~2 아이는 낱말 비율 대신 「그림으로 이해되는 책」 표시로 고른다 — 읽어 주기, 근거 아님, 부족은 재고 수로만.
-  // 보완 2026-12-22 §1: 그 가운데 뜻 낱말 95%를 넘는 책을 먼저(없으면 지금처럼 가장 쉬운 그림 책 — 책은 사라지지 않는다).
-  if (input.island !== undefined && input.island <= 2) {
-    const picture = rankAloud(unread.filter(book => book.pictureLed && book.level <= 2), learned)[0]
-    return picture ? { book: picture.book, coverage: bookCoverage(picture.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: false, aloudFit: picture.fit.ratio } : null
+  // 보완 2026-12-22 — 첫 걷기 §1·§2: 구간 가·나(섬 1~3)는 아이와 같은 구간의 책만. 읽어 줄 책은 readAloudChoice 가 되는 책만
+  // (배운 낱말 95% 이상, 또는 80~95%를 미리 만나기 낱말 셋 이하로 채움 — 80% 미만은 어떤 경우에도 내지 않는다).
+  // 맞는 책이 없으면 null — 그 자리는 그림 산책(pictureWalkOffer), 그것도 없으면 비운다(하루는 코스로 끝난다).
+  const stage = input.island !== undefined ? stageOf(input.island) : null
+  if (stage === '가' || stage === '나') {
+    const own = unread.filter(book => stageOf(book.level) === stage)
+    if (input.island! <= 2) {
+      const picture = rankAloud(own.filter(book => book.pictureLed && book.level <= 2), learned)[0]
+      return picture ? { book: picture.book, coverage: bookCoverage(picture.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: false, aloudFit: picture.fit.ratio } : null
+    }
+    const scoredOwn = own.map(book => ({ book, coverage: bookCoverage(book, learned, input.now) }))
+      .sort((a, b) => b.coverage - a.coverage || a.book.id.localeCompare(b.book.id))
+    const top = scoredOwn[0]
+    if (top && top.coverage >= COVERAGE.today) {
+      const mode = defaultModeForIsland(top.book.level)
+      return { book: top.book, coverage: top.coverage, mode, independentEligible: mode === 'alone' && top.coverage >= COVERAGE.independent, levelShortage: false }
+    }
+    // 구간 나(섬 3)에서 모든 낱말 95%에 맞는 책이 없으면 읽어 주기 — 부족 표시는 그대로(어드민 재고 신호, 독립 검토 4차).
+    const aloud = rankAloud(own, learned, 'ratio')[0]
+    return aloud ? { book: aloud.book, coverage: bookCoverage(aloud.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: true, aloudFit: aloud.fit.ratio } : null
   }
   const scored = unread.map(book => ({ book, coverage: bookCoverage(book, learned, input.now) }))
     .sort((a, b) => b.coverage - a.coverage || a.book.id.localeCompare(b.book.id))
   const best = scored[0]
   if (!best) return null
   const fits = best.coverage >= COVERAGE.today
-  // 구간 나(섬 3)에서 모든 낱말 95%에 맞는 책이 없으면 읽어 주기 — 그 책은 뜻 낱말 적합도로 고른다(보완 2026-12-22 §1).
-  if (!fits && input.island !== undefined && input.island <= 3) {
-    const aloud = rankAloud(unread, learned, 'ratio')[0]
-    // 부족 표시는 지금처럼 「모든 낱말 95%에 맞는 책 없음」 — 어드민 재고 신호를 바꾸지 않는다(독립 검토 4차).
-    return { book: aloud.book, coverage: bookCoverage(aloud.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: true, aloudFit: aloud.fit.ratio }
-  }
   const mode = fits ? defaultModeForIsland(best.book.level) : 'aloud'
   return { book: best.book, coverage: best.coverage, mode, independentEligible: mode === 'alone' && best.coverage >= COVERAGE.independent, levelShortage: !fits }
 }
 
 /**
- * 읽어 주기 후보 순서: 뜻 낱말 95% 넘는 책 먼저. 그다음
+ * 읽어 주기 후보: readAloudChoice 가 되는 책만(80% 바닥 · 80~95%는 미리 만나기 셋 이하). 순서는 미리 만나기가 덜 드는 책 먼저. 그다음
  * - 'level'(섬 1~2 그림 책): 지금처럼 쉬운 섬 → id(비율로 순서를 바꾸지 않는다).
  * - 'ratio'(섬 3 읽어 주기): 지금처럼 가장 잘 맞는 책 — 뜻 낱말 비율 → id(쉬운 섬 책으로 내려가지 않는다).
  */
 function rankAloud(books: readonly TodayBook[], learned: readonly string[], order: 'level' | 'ratio' = 'level') {
-  return books.map(book => ({ book, fit: readAloudFit(book.pages, learned) }))
-    .sort((a, b) => Number(b.fit.fits) - Number(a.fit.fits)
+  return books.map(book => ({ book, fit: readAloudChoice(book.pages, learned, book.premeet ?? []) }))
+    .filter(item => item.fit.eligible)
+    .sort((a, b) => (a.fit.premeetNeeded ?? 0) - (b.fit.premeetNeeded ?? 0)
       || (order === 'level' ? a.book.level - b.book.level : b.fit.ratio - a.fit.ratio)
       || a.book.id.localeCompare(b.book.id))
 }

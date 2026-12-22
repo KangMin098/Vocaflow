@@ -45,23 +45,35 @@ export function weeklyReportRows(report: KidsGuardianReport, reviews: readonly P
   }
 }
 
-const diff = (now: number, before: number, unit: string) => now === before ? '그 전 주와 같아요' : `그 전 주보다 ${now > before ? '+' : '−'}${Math.abs(now - before).toLocaleString('ko-KR')}${unit}`
+const diff = (now: number, before: number, unit: string, than = '그 전 주') => now === before ? `${than}와 같아요` : `${than}보다 ${now > before ? '+' : '−'}${Math.abs(now - before).toLocaleString('ko-KR')}${unit}`
 const minutesOf = (seconds: number) => Math.round(seconds / 60)
 
+type ReadingTotalsView = NonNullable<KidsGuardianReport['reading']>['week']
+const hasReading = (t: ReadingTotalsView) => t.books > 0 || t.words > 0 || t.listenedSeconds > 0
+
+/** 한 기간의 네 줄. 비교 문구는 비교할 기간에 값이 있을 때만(없으면 null — 빈 기간과의 「+4권」은 그리지 않는다). */
+function periodRows(now: ReadingTotalsView, base: ReadingTotalsView, than: string) {
+  const compare = hasReading(base)
+  const share = aloneShare(now), shareBase = aloneShare(base)
+  return [
+    { label: '읽은 책', value: `${now.books}권`, note: compare ? diff(now.books, base.books, '권', than) : null, detail: now.books ? `혼자 ${now.byWay.alone} · 같이 ${now.byWay.together} · 읽어 주기 ${now.byWay.aloud}` : null },
+    { label: '읽은 낱말', value: `${now.words.toLocaleString('ko-KR')}개`, note: compare ? diff(now.words, base.words, '개', than) : null, detail: '혼자 읽기·같이 읽기로 끝까지 읽은 책만' },
+    { label: '들은 시간', value: `${minutesOf(now.listenedSeconds)}분`, note: compare ? diff(minutesOf(now.listenedSeconds), minutesOf(base.listenedSeconds), '분', than) : null, detail: '읽어 주기·듣기만' },
+    { label: '혼자 읽은 비율', value: share === null ? '기록 없음' : `${Math.round(share * 100)}%`, note: shareBase === null ? null : `${than} ${Math.round(shareBase * 100)}%`, detail: null },
+  ]
+}
+
 /**
- * 읽은 양(PLAY_METHOD_ALIGNMENT §3.4) — 리포트 주의 읽은 책·읽은 낱말·들은 시간·방식 비율과 그 전 주와의 차이.
+ * 읽은 양(PLAY_METHOD_ALIGNMENT §3.4 · 5차 §3) — 「이번 주 지금까지」를 먼저, 리포트 주(지난주)를 그 아래에.
+ * 이번 주는 지난주에 값이 있을 때만 지난주와, 지난주는 그 전 주에 값이 있을 때만 그 전 주와 비교한다.
  * 다른 아이와 비교하지 않고, 목표·남은 수를 적지 않는다. 기록이 없으면 null(칸을 그리지 않는다).
  */
 export function readingRows(reading: KidsGuardianReport['reading']) {
   if (!reading) return null
-  const { week, before } = reading
-  const share = aloneShare(week), shareBefore = aloneShare(before)
-  return [
-    { label: '읽은 책', value: `${week.books}권`, note: diff(week.books, before.books, '권'), detail: week.books ? `혼자 ${week.byWay.alone} · 같이 ${week.byWay.together} · 읽어 주기 ${week.byWay.aloud}` : null },
-    { label: '읽은 낱말', value: `${week.words.toLocaleString('ko-KR')}개`, note: diff(week.words, before.words, '개'), detail: '혼자 읽기·같이 읽기로 끝까지 읽은 책만' },
-    { label: '들은 시간', value: `${minutesOf(week.listenedSeconds)}분`, note: diff(minutesOf(week.listenedSeconds), minutesOf(before.listenedSeconds), '분'), detail: '읽어 주기·듣기만' },
-    { label: '혼자 읽은 비율', value: share === null ? '기록 없음' : `${Math.round(share * 100)}%`, note: shareBefore === null ? '그 전 주 기록 없음' : `그 전 주 ${Math.round(shareBefore * 100)}%`, detail: null },
-  ]
+  return {
+    thisWeek: reading.now ? periodRows(reading.now, reading.week, '지난주') : null,
+    lastWeek: periodRows(reading.week, reading.before, '그 전 주'),
+  }
 }
 
 /**
@@ -99,7 +111,8 @@ export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name:
     <dl className="play-weekly-stats">{rows.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>
     {reading && <>
       <h4>읽은 양</h4>
-      <dl className="play-weekly-stats play-weekly-reading-amount" aria-label="읽은 양">{reading.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd><dd className="play-weekly-note">{row.note}{row.detail && ` · ${row.detail}`}</dd></div>)}</dl>
+      {reading.thisWeek && <ReadingAmount title="이번 주 지금까지" rows={reading.thisWeek} />}
+      <ReadingAmount title="지난주" rows={reading.lastWeek} />
       <p className="play-weekly-note">같은 책은 하루 한 번만 세고, 쪽을 너무 빨리 넘긴 책(쪽당 2초 미만이 절반 이상)은 세지 않습니다. 읽은 양은 별·계단과 상관없습니다.</p>
     </>}
     <h4>첫 퀴즈에서 스스로 고른 낱말 {rows.independent.length}개</h4>
@@ -116,6 +129,13 @@ export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name:
     {growth && (() => { const skill = nextSkillToGrow(growth); return skill ? <p className="play-weekly-coach" data-skill={skill}><b>{SKILL_LABEL[skill]}</b>가 이번 주 가장 적었어요. {SKILL_COACHING[skill]}</p> : null })()}
     <p className="play-weekly-note">스스로 고른 낱말은 도움 없이 첫 응답으로 맞힌 것만 셉니다. 보거나 재생한 기록은 「만난 낱말」로만 표시하며 숙달로 보지 않습니다.</p>
   </section>
+}
+
+function ReadingAmount({ title, rows }: { title: string; rows: ReturnType<typeof periodRows> }) {
+  return <>
+    <p className="play-weekly-reading-period">{title}</p>
+    <dl className="play-weekly-stats play-weekly-reading-amount" aria-label={`읽은 양 ${title}`}>{rows.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd>{(row.note || row.detail) && <dd className="play-weekly-note">{[row.note, row.detail].filter(Boolean).join(' · ')}</dd>}</div>)}</dl>
+  </>
 }
 
 const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }

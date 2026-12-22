@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { READ_ALOUD_FIT, READ_ALOUD_FUNCTION_WORDS, readAloudFit } from '../read-aloud-fit'
+import { READ_ALOUD_FIT, READ_ALOUD_FUNCTION_WORDS, readAloudChoice, readAloudFit } from '../read-aloud-fit'
 import { bookCoverage, pickTodayBook, type TodayBook } from '../book-reads'
 
 const now = new Date('2026-12-22T01:00:00Z')
@@ -15,6 +15,10 @@ const book = (id: string, level: number, texts: string[], extra: Partial<TodayBo
 const known19 = Array.from({ length: 19 }, (_, index) => `q${String.fromCharCode(97 + index)}x`)
 const at95 = [`I see a ${known19.join(' ')} the my zzz`]
 const below = [`I see a ${known19.slice(0, 18).join(' ')} zzz yyy`]
+// 숫자 없는 낱말(토큰은 [a-z]+): 0 → wbax …
+const letterWord = (i: number) => `w${String.fromCharCode(98 + Math.floor(i / 26))}${String.fromCharCode(97 + (i % 26))}x`
+// 15/20 = 75% — 읽어 줄 책 바닥(80%) 아래
+const below80 = [`I see a ${known19.slice(0, 15).join(' ')} zzz yyy www vvv uuu`]
 
 describe('readAloudFit — 뜻 낱말 비율', () => {
   it('목록은 40개 이내이고 뜻 낱말(동사·부사)이 섞이지 않았다', () => {
@@ -51,24 +55,52 @@ describe('readAloudFit — 뜻 낱말 비율', () => {
 })
 
 describe('고르기 — 구간 가·나 읽어 주기만', () => {
-  it('섬 1: 그림 책 가운데 뜻 낱말 95%를 넘는 책을 먼저(쉬운 섬·id 순보다 앞)', () => {
-    const unfit = book('a-unfit', 1, below, { pictureLed: true })
-    const fit = book('b-fit', 2, at95, { pictureLed: true })
-    const pick = pickTodayBook([unfit, fit], { learnedWords: known19, readBookIds: [], now, island: 1 })!
+  it('섬 1: 같은 구간(섬 1) 그림 책 가운데 뜻 낱말 95% 책 — 섬 2(구간 나) 책은 맞아도 고르지 않는다', () => {
+    const unfit = book('a-unfit', 1, below80, { pictureLed: true })
+    const fit = book('b-fit', 1, at95, { pictureLed: true })
+    const otherStage = book('a-stage-na', 2, at95, { pictureLed: true })
+    const pick = pickTodayBook([unfit, otherStage, fit], { learnedWords: known19, readBookIds: [], now, island: 1 })!
     expect(pick.book.id).toBe('b-fit')
     expect(pick).toMatchObject({ mode: 'aloud', independentEligible: false, levelShortage: false })
     expect(pick.aloudFit).toBeCloseTo(0.95)
     // coverage 는 모든 낱말(bookCoverage) 그대로 — 적합도가 기록·근거로 새지 않는다
     expect(pick.coverage).toBe(bookCoverage(fit, known19, now))
+    expect(pickTodayBook([otherStage], { learnedWords: known19, readBookIds: [], now, island: 1 })).toBeNull()
   })
-  it('섬 1: 맞는 책이 없으면 지금처럼 쉬운 섬 → id(비율로 순서를 바꾸지 않는다)', () => {
-    const lower = pickTodayBook([book('a', 1, below, { pictureLed: true }), book('b', 1, [`${known19.slice(0, 18).join(' ')} zzz`], { pictureLed: true })], { learnedWords: known19, readBookIds: [], now, island: 1 })!
-    expect(lower.book.id).toBe('a')
+  it('섬 1: 맞는 책이 없으면 null(그 자리는 그림 산책, 그것도 없으면 비운다) — 책은 사라질 수 있다', () => {
+    expect(pickTodayBook([book('a', 1, below80, { pictureLed: true }), book('b', 1, below, { pictureLed: true })], { learnedWords: known19, readBookIds: [], now, island: 1 })).toBeNull()
   })
-  it('섬 1: 맞는 책이 없으면 가장 쉬운 그림 책(책은 사라지지 않는다)', () => {
-    const pick = pickTodayBook([book('b', 2, below, { pictureLed: true }), book('a', 1, below, { pictureLed: true })], { learnedWords: known19, readBookIds: [], now, island: 1 })!
-    expect(pick.book.id).toBe('a')
-    expect(pick.aloudFit).toBeCloseTo(0.9)
+  it('경계: 80% 바로 아래(15/20 = 75%)·79%는 미리 만나기로 채울 수 있어도 내지 않는다', () => {
+    const pre = ['zz1', 'zz2', 'zz3', 'zz4', 'zz5']
+    const b75 = book('b75', 1, [`${known19.slice(0, 15).join(' ')} ${pre.join(' ')}`], { pictureLed: true, premeet: pre })
+    expect(readAloudChoice(b75.pages, known19, pre)).toMatchObject({ eligible: false, premeetNeeded: null })
+    expect(pickTodayBook([b75], { learnedWords: known19, readBookIds: [], now, island: 1 })).toBeNull()
+    // 79/100 — 80% 바로 아래
+    const k79 = Array.from({ length: 79 }, (_, i) => letterWord(i))
+    const p79 = [`${k79.join(' ')} ${Array.from({ length: 21 }, () => 'mmx').join(' ')}`]
+    expect(readAloudChoice(p79.map(text => ({ text })), k79, ['mmx'])).toMatchObject({ eligible: false })
+  })
+  it('경계: 80% 바로 위(16/20)는 미리 만나기 셋 이하로 95%에 닿을 때만', () => {
+    // 16/20 — 모르는 4개 중 3개를 미리 만나기로 덮으면 19/20 = 95%
+    const pages80 = [`${known19.slice(0, 16).join(' ')} mma mmb mmc mmd`]
+    const ok = book('ok80', 1, pages80, { pictureLed: true, premeet: ['mma', 'mmb', 'mmc'] })
+    expect(readAloudChoice(ok.pages, known19, ok.premeet)).toMatchObject({ eligible: true, premeetNeeded: 3 })
+    expect(pickTodayBook([ok], { learnedWords: known19, readBookIds: [], now, island: 1 })!.book.id).toBe('ok80')
+    // 미리 만나기가 둘뿐이면 18/20 = 90% — 내지 않는다
+    const short = book('short80', 1, pages80, { pictureLed: true, premeet: ['mma', 'mmb'] })
+    expect(pickTodayBook([short], { learnedWords: known19, readBookIds: [], now, island: 1 })).toBeNull()
+    // 82/98 ≈ 84% — 미리 만나기 낱말 하나가 토큰 셋을 덮어 95%(94/98)에 닿으려면 넷이 든다 → 거절
+    const k82 = Array.from({ length: 82 }, (_, i) => letterWord(i))
+    const four = [`${k82.join(' ')} ${['ma', 'mb', 'mc', 'md', 'me'].map(w => `${w}x ${w}x ${w}x`).join(' ')} xx`]
+    const choice = readAloudChoice(four.map(text => ({ text })), k82, ['max', 'mbx', 'mcx', 'mdx', 'mex'])
+    expect(choice.base.ratio).toBeGreaterThanOrEqual(0.8)
+    expect(choice).toMatchObject({ eligible: false, premeetNeeded: 4 })
+  })
+  it('배운 낱말로 95%인 책이 미리 만나기가 드는 책보다 먼저', () => {
+    const pages80 = [`${known19.slice(0, 16).join(' ')} mma mmb mmc mmd`]
+    const withPre = book('a-pre', 1, pages80, { pictureLed: true, premeet: ['mma', 'mmb', 'mmc'] })
+    const plain = book('z-plain', 1, at95, { pictureLed: true })
+    expect(pickTodayBook([withPre, plain], { learnedWords: known19, readBookIds: [], now, island: 1 })!.book.id).toBe('z-plain')
   })
   it('섬 3(나): 모든 낱말 95% 책이 없을 때만 뜻 낱말로 읽어 줄 책을 고르고, 그래도 없으면 부족 표시', () => {
     // 기능어가 많아 모든 낱말로는 95% 미만이지만 뜻 낱말로는 95%
@@ -94,9 +126,10 @@ describe('고르기 — 구간 가·나 읽어 주기만', () => {
     expect(pick.aloudFit).toBeUndefined()
     expect(pick.independentEligible).toBe(pick.mode === 'alone' && pick.coverage >= 0.98)
   })
-  it('한 권 더는 이 비율을 쓰지 않는다(more-books 에 aloudFit 이 없다)', () => {
+  it('한 권 더: 혼자 읽기 기준은 모든 낱말 98% 그대로 — 읽어 주기 바닥(readAloudChoice)은 섬 1~2 읽어 주기에만(5차 §1)', () => {
     const source = fs.readFileSync(path.resolve(__dirname, '../more-books.ts'), 'utf8')
-    expect(source).not.toMatch(/readAloudFit|aloudFit|read-aloud-fit/)
-    expect(source).toMatch(/bookCoverage\(/)
+    expect(source).not.toMatch(/readAloudFit|aloudFit/)
+    expect(source).toMatch(/!picture && coverage < COVERAGE\.independent/)
+    expect(source).toMatch(/picture && !\(book\.pictureLed && book\.level <= 2 && readAloudChoice\(/)
   })
 })

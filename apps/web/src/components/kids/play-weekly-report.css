@@ -14,6 +14,7 @@
 .play-weekly-stats dt { font-size:14px; color:#5b6b78; }
 .play-weekly-stats dd { margin:2px 0 0; font-size:22px; font-weight:800; }
 .play-weekly-note { margin-top:14px !important; font-size:14px; color:#5b6b78; }
+.play-weekly-reading-period { margin:14px 0 0; font-size:15px; font-weight:700; color:#3a3560; }
 
 /* 인쇄: 본문 아래 복사본(#play-print-root.vf-sheet) 한 장만 — 숨김·흑백은 globals.css 공용 인쇄 규칙이 맡는다. */
 #play-print-root { display:none; }

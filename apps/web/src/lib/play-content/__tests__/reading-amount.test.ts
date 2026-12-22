@@ -80,6 +80,11 @@ describe('읽은 양 세기', () => {
     const week = readingWeek([rec({ at: '2026-12-15T01:00:00Z' }), rec({ at: '2026-12-08T01:00:00Z', bookId: 'z' }), rec({ at: '2026-12-22T01:00:00Z' })], '2026-12-14', '2026-12-20')
     expect(week.week.books).toBe(1)
     expect(week.before.books).toBe(1)
+    expect(week.now).toBeUndefined()
+    // 이번 주 지금까지: 리포트 주 다음 날~오늘
+    const withNow = readingWeek([rec({ at: '2026-12-22T01:00:00Z', bookId: 'n' }), rec({ at: '2026-12-15T01:00:00Z' })], '2026-12-14', '2026-12-20', '2026-12-22')
+    expect(withNow.now?.books).toBe(1)
+    expect(withNow.week.books).toBe(1)
     expect(shiftDay('2026-03-01', -7)).toBe('2026-02-22')
     expect(aloneShare(week.week)).toBe(1)
     expect(aloneShare(readingTotals([]))).toBeNull()

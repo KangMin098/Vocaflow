@@ -1,0 +1,41 @@
+// 걷기 공용: 자격(값 비출력)·로그인·보호자 문·버튼 목록. 개발 서버 3130 전용.
+import fs from 'node:fs'
+import { createRequire } from 'node:module'
+const require = createRequire('D:/workspace/Vocaflow-play-method/apps/web/package.json')
+export const { webkit, chromium } = require('@playwright/test')
+
+const envOf = file => Object.fromEntries(fs.readFileSync(file, 'utf8').split(/\r?\n/).flatMap(line => {
+  const m = line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*?)\s*$/)
+  return m ? [[m[1], m[2].replace(/^["']|["']$/g, '')]] : []
+}))
+const qa = envOf('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local')
+export const BASE = 'http://localhost:3130'
+export const CHILD = '5146a57f-f1a9-4806-8ddc-8296e66c376c'
+export const CHILD_NAME = '검사2차-가5세'
+
+export async function open() {
+  if (!qa.VFC_STORY_DEV_LEARNER_A_EMAIL || !qa.VFC_STORY_DEV_LEARNER_A_PASSWORD) throw new Error('보호자 검사 계정 설정 없음(값 비출력)')
+  const browser = process.env.BROWSER === 'chromium' ? await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }) : await webkit.launch()
+  const context = await browser.newContext({ viewport: { width: 1194, height: 834 }, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+  const page = await context.newPage()
+  page.setDefaultTimeout(30_000)
+  await page.goto(`${BASE}/login?next=%2Feveryen%2Fplay`, { timeout: 180_000 })
+  await page.locator('input[type=email]').fill(qa.VFC_STORY_DEV_LEARNER_A_EMAIL)
+  await page.locator('input[type=password]').fill(qa.VFC_STORY_DEV_LEARNER_A_PASSWORD)
+  await page.locator('button[type=submit]').click()
+  await page.waitForURL('**/everyen/play', { timeout: 180_000 })
+  return { browser, context, page }
+}
+
+export async function passGate(page) {
+  const gate = page.getByRole('dialog', { name: '보호자 확인' })
+  const words = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉']
+  const text = await gate.getByTestId('kids-gate-instruction').innerText()
+  const seq = text.split(' 순서로')[0].split(', ').map(w => words.indexOf(w))
+  for (const d of seq) await gate.getByRole('button', { name: `숫자 ${d}`, exact: true }).click()
+  await gate.waitFor({ state: 'hidden' })
+}
+
+export async function buttons(page) {
+  return page.locator('button:visible, a:visible, [role=button]:visible').evaluateAll(els => els.map(e => (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(Boolean))
+}

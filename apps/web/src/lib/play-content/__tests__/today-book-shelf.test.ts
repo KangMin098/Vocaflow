@@ -85,7 +85,12 @@ describe('bundleToTodayBook', () => {
 describe('pickTodayBook on islands 1–2 (§8.3 picture-led)', () => {
   const shelf = todayBookShelf([row({ elements: elements({ level: 1, picture_led: true }) })], [book])
   it('gives a picture-led book read aloud with no word-ratio shortage', () => {
-    expect(pickTodayBook(shelf, { learnedWords: [], readBookIds: [], now: NOW, island: 1 })).toMatchObject({ mode: 'aloud', independentEligible: false, levelShortage: false, book: { id: 'b1' } })
+    // 읽어 줄 책은 뜻 낱말을 아는 아이에게만(보완 2026-12-22 — 첫 걷기 §1) — 책의 낱말을 모두 배운 아이
+    const learned = shelf[0].pages.flatMap(p => p.text.toLowerCase().match(/[a-z]+/g) ?? [])
+    expect(pickTodayBook(shelf, { learnedWords: learned, readBookIds: [], now: NOW, island: 1 })).toMatchObject({ mode: 'aloud', independentEligible: false, levelShortage: false, book: { id: 'b1' } })
+  })
+  it('does not read aloud a picture-led book whose meaning words are unknown (no fallback)', () => {
+    expect(pickTodayBook(shelf, { learnedWords: [], readBookIds: [], now: NOW, island: 1 })).toBeNull()
   })
   it('returns null (skip the slot) when no picture-led book is left', () => {
     expect(pickTodayBook(shelf, { learnedWords: [], readBookIds: ['b1'], now: NOW, island: 2 })).toBeNull()
@@ -112,6 +117,10 @@ describe('계약 판 8·9 꾸러미 값 — 낱말 수·묶음·듣기 벌', () 
   ]
   const make = (over: Record<string, unknown>) => bundleToTodayBook(row({ elements: elements(over) }), book)!
   const v2 = (story: [boolean, boolean]) => ({ schema: 'vocaflow/play-narration@2', direction: {}, sentences: sentences(story) })
+  it('미리 만나기 낱말(premeet.words, 가르치는 여덟까지)을 소문자로 싣는다 — 없으면 칸이 없다', () => {
+    expect(make({ premeet: { words: [{ word: 'Cat', page: 1 }, { word: 'runs', page: 2 }] } }).premeet).toEqual(['cat', 'runs'])
+    expect(make({}).premeet).toBeUndefined()
+  })
   const urls = (b: ReturnType<typeof make>) => b.pages.flatMap(p => p.voice ?? []).map(v => [v.story?.url ?? null, v.clear?.url ?? null])
 
   it('word_count 는 readWordCount 로 — 0(글 없는 책)도 꾸러미 값, 꼴이 틀리면 없음', () => {

@@ -20,11 +20,12 @@ import { createPageClock, type PageClock } from '@/lib/play-content/reading-amou
 import { MORE_QUESTION_COUNT } from '@/lib/play-content/more-books'
 import { clearBookmark, readBookmark, saveBookmark } from '@/lib/play-device/more-bookmark'
 import { PlayMoreBooks, type MoreBooksLoad } from './PlayMoreBooks'
+import { flushBookReads, pushBookRead } from '@/lib/play-content/book-read-outbox'
 import './today-book.css'
 
 type Answer = { index: number; choice: string }
 /** reading: 어디서 연 책인지(오늘의 책·한 권 더)와 쪽마다 머문 초(읽은 양 §3.4 — 서버가 다시 정리한다). */
-export type TodayBookRecorder = (bookId: string, mode: TodayBookMode, responses: Answer[], reading: { source: 'today' | 'more'; pageSeconds: number[] }) => Promise<unknown>
+export type TodayBookRecorder = (bookId: string, mode: TodayBookMode, responses: Answer[], reading: { source?: 'today' | 'more' | 'shelf'; pageSeconds?: number[]; readAt?: string }) => Promise<unknown>
 /** 한 권 더(§3.3) 표지 셋을 묻는다 — 시간 문을 넘었으면 빈 목록. */
 export type TodayBookMore = (afterBookId: string, bookmarkId: string | null) => Promise<{ picks: TodayBookPick[]; remainingSeconds: number | null }>
 /** 고른 뒤 정답 그림을 서버에 묻는다 — 아이 화면 값에는 정답이 없다(withoutAnswers). 없으면(미리보기) 책 값의 정답을 쓴다. */
@@ -51,6 +52,15 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<TodayBookMode>(pick.mode)
   const turn = useRef(0)
+  // 다 읽은 기록은 기기 보낼 함에 먼저 담고 보낸다(보완 2026-12-22 — 첫 걷기 §3). 끝 화면은 응답을 기다리지 않는다.
+  // 보내기가 끊기거나 실패하면 함에 남아 다음 실행(홈 PlayHomeView)에서 다시 보낸다. 기기 저장이 막혔으면 한 번만 보낸다.
+  const keepRecord = (bookId: string, recordMode: TodayBookMode, responses: Answer[], reading: { source: 'today' | 'more'; pageSeconds: number[] }) => {
+    if (!onRecord) return
+    const item = { bookId, mode: recordMode, responses, reading, readAt: new Date().toISOString() }
+    const id = childId ? (() => { try { return pushBookRead(localStorage, childId, item, `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`) } catch { return null } })() : null
+    if (!childId || !id) { void onRecord(bookId, recordMode, responses, { ...reading, readAt: item.readAt }).catch(() => { /* 기기 저장도 없음 — 잃는다 */ }); return }
+    void flushBookReads(localStorage, childId, next => onRecord(next.bookId, next.mode, next.responses, { ...next.reading, readAt: next.readAt })).catch(() => { /* 함에 남아 다음에 다시 */ })
+  }
   const pending = useRef(false)
   useEffect(() => {
     const active = turn
@@ -106,7 +116,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     stopBudget()
     pageSeconds.current = clock.current?.finish() ?? []
     if (source === 'more' && childId) clearBookmark(childId, book.id)
-    if (!questions.length) { void onRecord?.(book.id, mode, [], { source, pageSeconds: pageSeconds.current }).catch(() => {}); setStep('done'); return }
+    if (!questions.length) { keepRecord(book.id, mode, [], { source, pageSeconds: pageSeconds.current }); setStep('done'); return }
     setStep('ask'); void play(questions[0].promptAudio)
   }
   function choose(choice: string) {
@@ -119,7 +129,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     track({ name: 'kids_action', props: { action: 'answer', activity: 'read-alone' } })
     const reveal = onCheck ? onCheck(book.id, answers.length, choice).then(result => result.answer, () => null) : Promise.resolve(question.answer || null)
     void reveal.then(answer => { if (turn.current === request) setShown(answer) })
-    if (next.length >= questions.length) void onRecord?.(book.id, mode, next, { source, pageSeconds: pageSeconds.current }).catch(() => {})
+    if (next.length >= questions.length) keepRecord(book.id, mode, next, { source, pageSeconds: pageSeconds.current })
     window.setTimeout(() => {
       if (turn.current !== request) return
       turn.current++

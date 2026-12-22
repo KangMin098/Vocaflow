@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/PlayHomeView.tsx
 'use client'
-import { useMemo, useState, useRef } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
+import { flushBookReads } from '@/lib/play-content/book-read-outbox'
 import { KidsHome } from './KidsApp'
 import { bindHome, type PlayHomeData } from '@/lib/play-port/home'
 import type { PlayCommands } from '@/lib/play-port/contract'
@@ -36,6 +37,16 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   const todayBook = data.mode === 'curriculum' && data.todayBook ? data.todayBook : null
   const actions = useMemo(() => childId ? guideActions(childId) : null, [childId])
   const [readVersion, setReadVersion] = useState(0)
+  // 지난 실행에서 못 보낸 읽기 기록(기기 보낼 함)을 다시 보낸다 — 같은 날 같은 기록은 서버 액션이 두 번 쓰지 않는다(5차 §2).
+  useEffect(() => {
+    if (!childId) return
+    let live = true
+    try {
+      void flushBookReads(localStorage, childId, item => recordTodayBookRead(childId, item.bookId, item.mode, item.responses, { ...item.reading, readAt: item.readAt }))
+        .then(result => { if (live && result.sent) setReadVersion(n => n + 1) }, () => { /* 함에 남아 다음에 다시 */ })
+    } catch { /* 기기 저장 불가 */ }
+    return () => { live = false }
+  }, [childId])
   const todaySlot = useRef<HTMLDivElement>(null)
   const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} readVersion={readVersion}
     today={todayBook ? { book: todayBook.book, start: () => todaySlot.current?.querySelector<HTMLButtonElement>('[data-destination="today-book"]')?.click() } : undefined} /> : null

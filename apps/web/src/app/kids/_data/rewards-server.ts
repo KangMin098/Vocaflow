@@ -2,6 +2,7 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { kidsCurriculumContext } from './curriculum-server'
+import { kstDate } from './curriculum'
 import { KIDS_COURSES } from './catalog'
 import { KIDS_UNIT_QUIZZES } from './quiz-catalog'
 import { catalogCourse } from './bundles'
@@ -91,7 +92,7 @@ export async function kidsRewardsContext(childId: string, now = new Date()) {
   const mottoEvents = motto?.events
   const state = projectKidsRewards({ courses: resolvedCourses, progress: curriculum.progress, quizzes: curriculum.quizzes, books, purchases: purchasesResult.data as KidsPurchaseReceipt[], usage, starts, settings, curriculum: curriculum.state, quizKeys, ...(mottoEvents ? { mottoEvents } : {}), day: { stage: currentStage(curriculum.state.unitId, catalog?.islands), schoolGrade } }, now)
   // 읽은 양(§3.4) — 보호자 리포트에만. 별·시간 문·계단 계산(projectKidsRewards)에는 넣지 않는다.
-  if (motto) state.report.reading = readingWeek(motto.bookReads, week.from, week.to)
+  if (motto) state.report.reading = readingWeek(motto.bookReads, week.from, week.to, kstDate(now))
   return { ...curriculum, books, usage, starts, state, curriculumState: curriculum.state }
 }
 

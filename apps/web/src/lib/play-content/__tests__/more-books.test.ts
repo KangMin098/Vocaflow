@@ -35,10 +35,21 @@ describe('한 권 더 고르기', () => {
     expect(picks[0].book.id).toBe('mark')
     expect(picks[0].mode).toBe('together')
   })
-  it('섬 1~2 아이는 그림 책(읽어 주기)만', () => {
-    const books = [book('p', 'The zebra jumps.', { level: 1, pictureLed: true }), book('q', easy, { level: 1 })]
-    const picks = pickMoreBooks(books, { learnedWords: [], readBookIds: [], after: null, island: 2, now })
+  it('섬 1~2 아이는 그림 책(읽어 주기)만 — 같은 구간 · 적합도 바닥(80%)을 지난 책만(5차 §1)', () => {
+    const books = [
+      book('p', easy, { level: 2, pictureLed: true }),
+      book('zero', 'The zebra jumps.', { level: 2, pictureLed: true }),
+      book('ga', easy, { level: 1, pictureLed: true }),
+      book('q', easy, { level: 2 }),
+    ]
+    const picks = pickMoreBooks(books, { learnedWords: learned, readBookIds: [], after: null, island: 2, now })
     expect(picks.map(p => [p.book.id, p.mode, p.independentEligible])).toEqual([['p', 'aloud', false]])
+    // 아는 낱말이 없으면(0%) 읽어 줄 책도 없다 — 대체로 맞지 않는 책을 내지 않는다
+    expect(pickMoreBooks(books, { learnedWords: [], readBookIds: [], after: null, island: 2, now })).toEqual([])
+  })
+  it('섬 3 아이에게 구간 다(단계 4~5) 책은 98%여도 내지 않는다', () => {
+    const books = [book('na', easy, { level: 3 }), book('da', easy, { level: 5 })]
+    expect(pickMoreBooks(books, { learnedWords: learned, readBookIds: [], after: null, island: 3, now }).map(p => p.book.id)).toEqual(['na'])
   })
   it('같은 묶음 안에서는 바로 다음 차례부터, 앞 차례는 뒤로(계약 판 8 §22)', () => {
     const s = (order: number) => ({ series: { id: 'hero:pip', order } })

@@ -9,6 +9,7 @@ import { bundleMaterials, checkWordlessLayer, readSeries, readWordCount, type Pl
 import spreads from './biryani-spreads.json'
 import { listenVoiceSet, readNarrationV2 } from './narration'
 import { materialReadiness } from './motto'
+import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
 import type { ReaderClip, TodayBook } from './book-reads'
 
 export interface ShelfBundleRow {
@@ -75,6 +76,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   if (level! <= 2 && v2?.sentences.length && pages.some(page => !page?.voice || page.voice.some(s => !s.clear))) return null
   const wordCount = readWordCount(e)
   const series = readSeries(e)
+  const premeet = readPremeetSplit(e).words.map(word => word.word).filter(Boolean).slice(0, 20)
   return {
     id: row.book_id,
     revision: row.revision ?? 1,
@@ -88,6 +90,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     ...(wordCount !== null && wordCount <= 100000 ? { wordCount } : {}),
     ...(series && series.id.length <= 120 ? { series: { id: series.id, order: series.order } } : {}),
     ...(typeof book.author === 'string' && book.author.trim() ? { author: book.author.trim() } : {}),
+    ...(premeet.length ? { premeet } : {}),
   }
 }
 

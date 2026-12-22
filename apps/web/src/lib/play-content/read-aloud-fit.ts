@@ -54,3 +54,51 @@ export function readAloudFit(pages: readonly { text: string }[], learned: Iterab
   const ratio = total ? known / total : 0
   return { ratio, total, known, fits: total > 0 && ratio >= READ_ALOUD_FIT }
 }
+
+/** 읽어 줄 책의 바닥(보완 2026-12-22 — 첫 걷기 §1): 미리 만나기 전 뜻 낱말 아는 비율이 이보다 낮으면 어떤 경우에도 읽어 주지 않는다. */
+export const READ_ALOUD_FLOOR = 0.8
+/** 80~95% 책은 미리 만나기 낱말을 이만큼까지만 써서 95%를 채울 수 있을 때만 읽어 준다. */
+export const PREMEET_FILL_MAX = 3
+
+export interface ReadAloudChoice {
+  /** 배운 낱말만으로 본 비율(바닥 80% 판정에 쓴다) */
+  base: ReadAloudFit
+  /** 미리 만나기 낱말을 아는 것으로 본 비율 */
+  ratio: number
+  /** 95%를 채우는 데 든 미리 만나기 낱말 수(배운 낱말만으로 맞으면 0). 채우지 못하면 null. */
+  premeetNeeded: number | null
+  /** 읽어 줄 책으로 낼 수 있는가 */
+  eligible: boolean
+}
+
+/**
+ * 구간 가·나 읽어 주기 책 판정(보완 2026-12-22 — 첫 걷기 §1):
+ * - 배운 낱말만으로 95% 이상 → 됨.
+ * - 80% 미만 → 안 됨(미리 만나기로도 내지 않는다).
+ * - 80~95% → 아직 모르는 미리 만나기 낱말을 뜻 낱말 토큰을 많이 덮는 것부터 더해, 셋 이하로 95%에 닿으면 됨.
+ * premeet 은 꾸러미의 가르치는 미리 만나기 낱말(elements.premeet.words). 낱말 나누기·원형은 readAloudFit 과 같다.
+ */
+export function readAloudChoice(pages: readonly { text: string }[], learned: Iterable<string>, premeet: Iterable<string> = [], functionWords: ReadonlySet<string> = READ_ALOUD_FUNCTION_WORDS): ReadAloudChoice {
+  const knownSet = new Set([...learned].map(word => word.toLowerCase()))
+  const base = readAloudFit(pages, knownSet, functionWords)
+  if (!base.total || base.ratio < READ_ALOUD_FLOOR) return { base, ratio: base.ratio, premeetNeeded: null, eligible: false }
+  if (base.fits) return { base, ratio: base.ratio, premeetNeeded: 0, eligible: true }
+  // 모르는 뜻 낱말 토큰을 미리 만나기 낱말마다 몇 개 덮는지 센다.
+  const unknown: string[] = []
+  for (const page of pages) for (const word of tokens(page.text)) if (!functionWords.has(word) && !isKnown(word, knownSet)) unknown.push(word)
+  const gains = [...new Set([...premeet].map(word => word.toLowerCase()))]
+    .filter(word => !knownSet.has(word))
+    .map(word => ({ word, covers: unknown.filter(token => isKnown(token, new Set([word]))).length }))
+    .filter(item => item.covers > 0)
+    .sort((a, b) => b.covers - a.covers || a.word.localeCompare(b.word))
+  let known = base.known
+  let used = 0
+  for (const gain of gains) {
+    if (known / base.total >= READ_ALOUD_FIT) break
+    known += gain.covers
+    used += 1
+  }
+  const allPremeet = base.known + gains.reduce((sum, gain) => sum + gain.covers, 0)
+  const reached = known / base.total >= READ_ALOUD_FIT
+  return { base, ratio: allPremeet / base.total, premeetNeeded: reached ? used : null, eligible: reached && used <= PREMEET_FILL_MAX }
+}
