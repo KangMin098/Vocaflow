@@ -11,7 +11,7 @@ import { requestBody } from './assemble.mjs'
 import { HERE, ROOT } from './config.mjs'
 import { canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, stopFor429 } from './queue.mjs'
 import { cutForTexts, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromTimes, slice, timesPrompt } from './split.mjs'
-import { parseNumbered, transcribePrompt, verifyRequest } from './verify.mjs'
+import { confirmSingles, parseNumbered, transcribePrompt, verifyRequest } from './verify.mjs'
 
 const API = 'https://generativelanguage.googleapis.com/v1beta'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -136,7 +136,17 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
     }
     lines.forEach((l, i) => { heard[at + i] = l })
   }
-  const verdicts = verifyRequest(item, pieces, rate, heard, cfg, bookCorpus(q, item))
+  let verdicts = verifyRequest(item, pieces, rate, heard, cfg, bookCorpus(q, item))
+  // 이웃 문장 섞임(3차 §3): 여러 조각 요청의 통과 조각은 하나씩 다시 받아 적어 이웃 낱말이 붙지 않았는지 본다. 걸리면 실패(고침).
+  if (cfg.single_confirm && n > 1) {
+    const single = new Array(n).fill(undefined)
+    for (let i = 0; i < n; i++) {
+      if (!verdicts[i].pass) continue
+      d.listen_calls++
+      single[i] = (await heardOrEmpty(generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: toWav(floatToPcm(pieces[i]), rate).wav.toString('base64') } }, { text: LISTEN_ONE }], key))) || null
+    }
+    verdicts = confirmSingles(item, verdicts, single, bookCorpus(q, item))
+  }
   const failed = []
   const made = now().toISOString().slice(0, 10)
   verdicts.forEach((v, i) => {
@@ -150,7 +160,7 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   })
   d.passed += verdicts.length - failed.length
   d.failed += failed.length
-  item.verdicts = verdicts.map((v) => ({ id: v.id, pass: v.pass, reasons: v.reasons, heard: v.heard ?? null }))
+  item.verdicts = verdicts.map((v) => ({ id: v.id, pass: v.pass, reasons: v.reasons, heard: v.heard ?? null, ...(v.heard_single !== undefined ? { heard_single: v.heard_single } : {}) }))
   item.state = failed.length ? 'fix' : 'done'
   if (failed.length) { enqueueFixes(q, failed, cfg, now().toISOString()); markApproved(q, item) }
   // 쪽 소리: 한 쪽의 문장이 여러 요청(문장 상한으로 잘림·인물 목소리·고침 요청)에 갈릴 수 있으므로 두 벌 모두

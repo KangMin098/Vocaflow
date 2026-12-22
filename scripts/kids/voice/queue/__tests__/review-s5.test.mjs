@@ -45,7 +45,7 @@ function audioFor(texts) {
 }
 
 /** 가짜 fetch: 호출을 세고, TTS 는 요청 글로 소리를 만든다. mishear = 받아 적기에서 틀리게 들을 글. */
-function fakeFetch({ status = 200, mishear = new Set(), listenStatus = 200 } = {}) {
+function fakeFetch({ status = 200, mishear = new Set(), listenStatus = 200, bleed = new Set() } = {}) {
   const calls = { tts: 0, listen: 0, models: 0 }
   const fn = async (url, init) => {
     const u = String(url)
@@ -61,7 +61,16 @@ function fakeFetch({ status = 200, mishear = new Set(), listenStatus = 200 } = {
     if (u.includes(':generateContent')) {
       calls.listen++
       if (listenStatus !== 200) return reply(listenStatus, { error: { code: listenStatus } })
-      const k = JSON.parse(init.body).contents[0].parts.filter((p) => p.inlineData).length
+      const parts = JSON.parse(init.body).contents[0].parts
+      const k = parts.filter((p) => p.inlineData).length
+      // 통과 조각 하나씩 다시 듣기(single_confirm · 3차 §3): 묶음 글이 아니면 통과한 조각을 차례대로 돌려준다(bleed 에 든 글은 뒤 문장 머리를 붙여 들린다).
+      if (k === 1 && !parts.some((p) => /^You will hear/.test(p.text ?? ''))) {
+        const ok = calls.lastTexts.map((t, i) => [t, i]).filter(([t]) => !mishear.has(t))
+        const [t, i] = ok[calls.single ?? 0] ?? ['', -1]
+        calls.single = (calls.single ?? 0) + 1
+        const next = calls.lastTexts[i + 1]
+        return reply(200, { candidates: [{ content: { parts: [{ text: bleed.has(t) && next ? `${t} ${next.split(' ')[0]}` : t }] } }] })
+      }
       const said = calls.lastTexts.slice(calls.offset ?? 0, (calls.offset ?? 0) + k)
       calls.offset = (calls.offset ?? 0) + k
       const text = said.map((t, i) => `${i + 1}: ${mishear.has(t) ? 'something else entirely here' : t}`).join('\n')
@@ -74,7 +83,7 @@ function fakeFetch({ status = 200, mishear = new Set(), listenStatus = 200 } = {
 
 async function withFetch(fake, f) {
   const real = globalThis.fetch
-  globalThis.fetch = async (u, i) => { const r = await fake.fn(u, i); if (String(u).endsWith('/interactions')) fake.calls.offset = 0; return r }
+  globalThis.fetch = async (u, i) => { const r = await fake.fn(u, i); if (String(u).endsWith('/interactions')) { fake.calls.offset = 0; fake.calls.single = 0 } return r }
   try { return await f() } finally { globalThis.fetch = real }
 }
 
@@ -134,6 +143,24 @@ test('§5-2: 검증 실패 조각은 파일·장부·쪽·올리기 어디에도
   const fix = q.items.find((i) => i.lane === 'fix')
   assert.ok(fix && fix.state === 'queued' && fix.approved === true)
   assert.deepEqual(fix.segments.map((s) => s.key), [s2.key])
+})
+
+test('3차 §3: 하나씩 다시 들었을 때 뒤 문장 머리가 붙은 통과 조각은 실패(고침)로 돌린다', async () => {
+  const q = emptyQueue()
+  const s1 = seg('p01s1', 0), s2 = seg('p01s2', 1)
+  enqueue(q, [req('r1', [s1, s2])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const ledger = { clips: {}, pages: {} }
+  const fake = fakeFetch({ bleed: new Set([TEXTS.p01s1]) })
+  await withFetch(fake, () => run(q, ledger))
+  assert.equal(ledger.clips[s1.key], undefined, '이웃이 섞인 조각은 장부에 없다')
+  assert.ok(ledger.clips[s2.key], '깨끗한 조각은 통과')
+  assert.equal(fs.existsSync(path.join(TMP_DIR, 'p01s1.wav')), false)
+  const v = q.items.find((i) => i.id === 'r1').verdicts[0]
+  assert.deepEqual(v.reasons, ['neighbour_sentence:next'])
+  assert.equal(v.heard_single, `${TEXTS.p01s1} The`)
+  assert.equal(fake.calls.listen, 3, '묶음 한 번 + 통과 조각 둘 하나씩')
+  assert.deepEqual(q.items.find((i) => i.lane === 'fix').segments.map((s) => s.key), [s1.key])
 })
 
 test('§5-2 결함 회귀: 두 요청에 갈린 또렷한 낭독 쪽은 문장이 다 모일 때만, 빠짐없이 잇는다', async () => {

@@ -1,0 +1,13 @@
+{
+  "$comment": "읽어 주기 적합도에서 빼는 기능어(정본 PLAY_METHOD_ALIGNMENT_DESIGN.md 보완 2026-12-22 · 40개 이내 · 한 번 정함). 대명사·한정사·지시어·be/조동사·전치사·접속사만 넣고 뜻 낱말(동사 like·look·have·go, 부사 up·down 등)은 넣지 않는다. see 는 정본 보완 절이 기능어 보기로 든 낱말이라 넣는다. 혼자 읽기·같이 읽기·「한 권 더」 적합도는 이 목록을 쓰지 않고 모든 낱말로 본다.",
+  "decided": "2026-12-22",
+  "words": [
+    "i", "me", "my", "you", "your", "we", "our", "it", "its", "he", "his", "she", "her", "they", "their",
+    "a", "an", "the", "this", "that",
+    "here", "there",
+    "is", "am", "are", "was", "can", "do", "does",
+    "and", "but", "or",
+    "in", "on", "at", "to", "of", "with",
+    "see"
+  ]
+}

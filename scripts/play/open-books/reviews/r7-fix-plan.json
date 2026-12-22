@@ -1,0 +1,227 @@
+{
+ "band": "가",
+ "candidates": 19,
+ "planned_books": 19,
+ "requests": 19,
+ "segments": 40,
+ "max_segments_per_request": 4,
+ "books": [
+  "Animal Sounds · 남은 1문장 · 요청 1",
+  "Big Small · 남은 1문장 · 요청 1",
+  "Everyday Review · 남은 1문장 · 요청 1",
+  "Feet Go · 남은 1문장 · 요청 1",
+  "Garden Trip · 남은 1문장 · 요청 1",
+  "Move Together · 남은 1문장 · 요청 1",
+  "My school uniform · 남은 1문장 · 요청 1",
+  "Breakfast · 남은 2문장 · 요청 1",
+  "Color Room · 남은 2문장 · 요청 1",
+  "Hands Help · 남은 2문장 · 요청 1",
+  "Look Listen · 남은 2문장 · 요청 1",
+  "Together Review · 남은 2문장 · 요청 1",
+  "We Play to Learn · 남은 2문장 · 요청 1",
+  "Count Picnic · 남은 3문장 · 요청 1",
+  "Island Review · 남은 3문장 · 요청 1",
+  "Warm Cold · 남은 3문장 · 요청 1",
+  "Animal Homes · 남은 4문장 · 요청 1",
+  "Feelings · 남은 4문장 · 요청 1",
+  "I Lost My Puppy · 남은 4문장 · 요청 1"
+ ],
+ "not_planned": [],
+ "skipped": [
+  "Body Friends: 연출표 없음"
+ ],
+ "supersede": [
+  "524985ddf25c6a88(fix/1조각)",
+  "578b93e593785858(fix/1조각)",
+  "871d7d4e00b32f71(fix/1조각)",
+  "ed5e61ed2dfade20(fix/2조각)",
+  "c128b3528227de5e(fix/2조각)",
+  "db139d64a3f22326(fix/1조각)",
+  "3362335f284d16a3(fix/2조각)",
+  "5bfc0f6d209c0f11(fix/1조각)",
+  "8c24de04671ae15a(fix/3조각)",
+  "098f166ed0983505(fix/3조각)",
+  "9f69f49252d8a4d4(fix/1조각)",
+  "204cb4cb4418d618(fix/4조각)",
+  "5c1427d6807ba35d(fix/1조각)",
+  "0f9646dc5ae8d23f(fix/2조각)",
+  "96dc29640fdafaea(fix/1조각)",
+  "92a0a7ae0e114574(fix/2조각)",
+  "00f527531435cda7(fix/3조각)",
+  "1e7d6e9570be026a(fix/1조각)"
+ ],
+ "supersede_partial": [],
+ "shared_key_elsewhere": [
+  "narr/af4dab62-3c86-4172-902b-da1b9488bbcd/p01s1-clear ← 4ecd9093bd26f95b",
+  "narr/fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160/p01s1-clear ← 6b4428235b50a012",
+  "narr/fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160/p03s1-clear ← 6b4428235b50a012",
+  "narr/93a184a0-5730-4649-8bd9-a29f92e60057/p01s1-clear ← 4ecd9093bd26f95b",
+  "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p01s1-clear ← 2d847095e835c015",
+  "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p03s1-clear ← 2d847095e835c015",
+  "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p04s1-clear ← 2d847095e835c015"
+ ],
+ "trim": [
+  "6b4428235b50a012: 2조각 뺌",
+  "2d847095e835c015: 3조각 뺌",
+  "4ecd9093bd26f95b: 1조각 뺌"
+ ],
+ "plan_sha": "5ab7b954f0bfe4aa466799e8d622e541603e85d8a7521a8d736890a7d380046b",
+ "request_ids": [
+  "950faa39eea6c8ed",
+  "a5126282be05a4c7",
+  "d0d503839bdc0209",
+  "648cb56853462f9f",
+  "b244c4948efb996a",
+  "39b19bc923aa23e5",
+  "b2bd2d8369ea2d6f",
+  "5828ae9ae4a6faea",
+  "44468a3722826ab4",
+  "1765b91a3be1d4ca",
+  "140ae5bc68f609f2",
+  "95ced940f7a409c0",
+  "940eb68a9782a07d",
+  "66162af6462f2981",
+  "1e0dffd6592fddc3",
+  "fa15cb20936a0cc0",
+  "46aed09324c72c6e",
+  "51bb39d9cc71ae0e",
+  "c81a187994dde342"
+ ],
+ "request_segments": [
+  {
+   "id": "950faa39eea6c8ed",
+   "segments": [
+    "narr/0e5d5e97-072d-4c3c-9629-4596ab8cdf77/p06s2-clear"
+   ]
+  },
+  {
+   "id": "a5126282be05a4c7",
+   "segments": [
+    "narr/b56d7db9-b15d-463a-b23a-eac262a5b493/p01s1-clear"
+   ]
+  },
+  {
+   "id": "d0d503839bdc0209",
+   "segments": [
+    "narr/025bcea7-9654-4489-8d80-7d54ddad576c/p05s1-clear"
+   ]
+  },
+  {
+   "id": "648cb56853462f9f",
+   "segments": [
+    "narr/bd130160-34f9-4f7c-a852-5d6c71c4049f/p06s1-clear"
+   ]
+  },
+  {
+   "id": "b244c4948efb996a",
+   "segments": [
+    "narr/af4dab62-3c86-4172-902b-da1b9488bbcd/p01s1-clear"
+   ]
+  },
+  {
+   "id": "39b19bc923aa23e5",
+   "segments": [
+    "narr/529a89a3-4c6d-4d34-8997-25966c02695c/p06s2-clear"
+   ]
+  },
+  {
+   "id": "b2bd2d8369ea2d6f",
+   "segments": [
+    "narr/fd2d88a0-8df9-41e9-bbef-c523b15b3963/p03s2-clear"
+   ]
+  },
+  {
+   "id": "5828ae9ae4a6faea",
+   "segments": [
+    "narr/148ddec6-7fa8-489d-94fe-2b8792e4430a/p01s1-clear",
+    "narr/148ddec6-7fa8-489d-94fe-2b8792e4430a/p01s2-clear"
+   ]
+  },
+  {
+   "id": "44468a3722826ab4",
+   "segments": [
+    "narr/9eabc6f9-d32d-46a9-8b28-17bb5039ca71/p02s1-clear",
+    "narr/9eabc6f9-d32d-46a9-8b28-17bb5039ca71/p06s1-clear"
+   ]
+  },
+  {
+   "id": "1765b91a3be1d4ca",
+   "segments": [
+    "narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p02s1-clear",
+    "narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p07s2-clear"
+   ]
+  },
+  {
+   "id": "140ae5bc68f609f2",
+   "segments": [
+    "narr/fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160/p01s1-clear",
+    "narr/fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160/p03s1-clear"
+   ]
+  },
+  {
+   "id": "95ced940f7a409c0",
+   "segments": [
+    "narr/b5af451b-f361-4ecc-b4b5-ff2d89fd76af/p01s1-clear",
+    "narr/b5af451b-f361-4ecc-b4b5-ff2d89fd76af/p06s1-clear"
+   ]
+  },
+  {
+   "id": "940eb68a9782a07d",
+   "segments": [
+    "narr/655bb0f3-2072-4b2c-90f0-cd9bcd181d57/p02s1-clear",
+    "narr/655bb0f3-2072-4b2c-90f0-cd9bcd181d57/p03s1-clear"
+   ]
+  },
+  {
+   "id": "66162af6462f2981",
+   "segments": [
+    "narr/89213c1d-9ef3-4c19-a902-49a047063608/p05s1-clear",
+    "narr/89213c1d-9ef3-4c19-a902-49a047063608/p06s1-clear",
+    "narr/89213c1d-9ef3-4c19-a902-49a047063608/p06s2-clear"
+   ]
+  },
+  {
+   "id": "1e0dffd6592fddc3",
+   "segments": [
+    "narr/93a184a0-5730-4649-8bd9-a29f92e60057/p01s1-clear",
+    "narr/93a184a0-5730-4649-8bd9-a29f92e60057/p02s2-clear",
+    "narr/93a184a0-5730-4649-8bd9-a29f92e60057/p03s2-clear"
+   ]
+  },
+  {
+   "id": "fa15cb20936a0cc0",
+   "segments": [
+    "narr/baf4745b-d959-4e49-8951-172818239f9b/p01s1-clear",
+    "narr/baf4745b-d959-4e49-8951-172818239f9b/p02s1-clear",
+    "narr/baf4745b-d959-4e49-8951-172818239f9b/p02s2-clear"
+   ]
+  },
+  {
+   "id": "46aed09324c72c6e",
+   "segments": [
+    "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p01s1-clear",
+    "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p03s1-clear",
+    "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p04s1-clear",
+    "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p06s1-clear"
+   ]
+  },
+  {
+   "id": "51bb39d9cc71ae0e",
+   "segments": [
+    "narr/7ba74557-3f55-4fb1-b5b7-44be0508a459/p05s1-clear",
+    "narr/7ba74557-3f55-4fb1-b5b7-44be0508a459/p06s1-clear",
+    "narr/7ba74557-3f55-4fb1-b5b7-44be0508a459/p06s2-clear",
+    "narr/7ba74557-3f55-4fb1-b5b7-44be0508a459/p07s1-clear"
+   ]
+  },
+  {
+   "id": "c81a187994dde342",
+   "segments": [
+    "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p02s1-clear",
+    "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p09s2-clear",
+    "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p11s2-clear",
+    "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p12s2-clear"
+   ]
+  }
+ ]
+}

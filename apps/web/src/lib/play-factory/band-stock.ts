@@ -7,9 +7,12 @@
 //   4 관문·검수 통과(운영 = 승인, 개발 = 승인 또는 개발 발행 표시)
 // 채우는 차례(보완 3) = 아이가 지금 있는 곳부터: 가 → 나 → 다 → 라(섬 6 → 열린 바다). focus 가 그 차례의 첫 모자란 구간이다.
 // 숫자는 세 줄: 운영에서 열림 / 개발에서 열림 / 초안(꾸러미는 있으나 개발에서도 아직 안 열림).
+// 계약 판 11(보완 2026-12-22 오전 — 관문): 개발 열림은 읽어 줄 책 관문(조건 일곱)·그림 산책 관문 판정(StockBook.open) + 그 관문의 개발 발행.
+//   운영 열림은 위 조건 넷 그대로(사람 확정·묶음 승인). 이끎 관문은 재고 조건이 아니다(책 위에 얹는 덤).
 
-import { usageHasDevUse, usageHasUse, type PlayUsage } from '@/lib/play-content/storyweaver-usage'
+import { devUsageBands, usageHasDevUse, usageHasUse, type IslandBand, type PlayUsage } from '@/lib/play-content/storyweaver-usage'
 import type { OpenSeaStage } from './open-sea-stage'
+import type { DevGate, OpenBookKind } from './open-book-gate'
 
 export type BandKey = 'ga' | 'na' | 'da' | 'ra_island' | 'ra_sea'
 export interface BandDef { key: BandKey; group: '가' | '나' | '다' | '라'; label: string; islands: number[]; min: number; easyMin: number | null }
@@ -23,9 +26,16 @@ export const BANDS: readonly BandDef[] = [
   { key: 'ra_sea', group: '라', label: '라 · 열린 바다', islands: [], min: 150, easyMin: 100 },
 ]
 
-export const CONDITIONS = ['kids_rights', 'narration', 'usage', 'gate'] as const
+export const CONDITIONS = ['kids_rights', 'pages', 'narration', 'usage', 'question', 'premeet', 'text_picture', 'walk_points', 'gate'] as const
 export type Condition = (typeof CONDITIONS)[number]
-export const CONDITION_KO: Record<Condition, string> = { kids_rights: '아이용·권리', narration: '낭독 전 문장(또렷한 벌)', usage: '쓰임 판정', gate: '관문·검수' }
+export const CONDITION_KO: Record<Condition, string> = { kids_rights: '아이용·권리', pages: '쪽 글·그림', narration: '낭독 전 문장(또렷한 벌)', usage: '쓰임 판정', question: '내용 질문(두 AI)', premeet: '미리 만나기 클립·가리키기', text_picture: '글·그림 대조(두 AI)', walk_points: '가리킬 것(두 AI)', gate: '관문·검수' }
+
+/** 읽어 줄 책·그림 산책 관문 사유(open-book-gate) → 재고 조건. */
+export function conditionOfReason(reason: string): Condition {
+  const head = reason.split('.')[0]
+  if (head === 'walk') return 'walk_points'
+  return (CONDITIONS as readonly string[]).includes(head) ? (head as Condition) : 'gate'
+}
 
 export interface NarrationState { sentences: number; clearDone: number; storyDone: number }
 
@@ -43,6 +53,17 @@ export interface StockBook {
   /** 열린 바다 단계(1~4) — 열린 바다 분포용 */
   seaStage: OpenSeaStage | null
   wordCount: number | null
+  /**
+   * 계약 판 11 — 읽어 줄 책·그림 산책 관문 판정(서버가 evalOpenBook 로 셈 · 파일 해시는 보지 않음).
+   * 있으면 개발 열림은 이 관문 통과 + 그 관문으로 개발 발행(dev_gates)된 책. 없으면 옛 조건 넷(시험·옛 입력).
+   */
+  open?: { kind: OpenBookKind; ok: boolean; reasons: string[] } | null
+  /** elements.dev_gates(readDevGates) — 개발 발행 때 통과한 관문 */
+  devGates?: DevGate[]
+  /** 쪽 글의 뜻 낱말 원형(read-aloud-words meaningLemmas · 기능어·뺀 쪽 제외) — 앱이 읽어 주기 적합도를 잰다(6차 §3) */
+  meaningLemmas?: string[]
+  /** 그 책의 「미리 만나기」 낱말 — 그 책에서는 아는 낱말로 센다 */
+  premeetWords?: string[]
 }
 
 /** 열림 조건의 낭독 — 또렷한 벌이 모든 문장에(보완 1). */
@@ -67,8 +88,18 @@ export function usesOpenSea(u: PlayUsage | null): boolean {
   return Object.values(u).some((e) => !!e && typeof e === 'object' && Array.isArray((e as { bands?: unknown }).bands) && (e as { bands: string[] }).bands.includes('open'))
 }
 
-/** 조건 넷 중 채우지 못한 것(env 기준). */
+/** 채우지 못한 조건(env 기준). 운영은 옛 조건 넷 그대로. 개발은 open 이 있으면 새 관문(계약 판 11). */
 export function unmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
+  if (env === 'dev' && b.open) {
+    if (unmetLegacy(b, 'prod').length === 0) return []
+    const out = [...new Set(b.open.reasons.map(conditionOfReason))]
+    if (!(b.devGates ?? []).includes(b.open.kind)) out.push('gate')
+    return [...new Set(out)]
+  }
+  return unmetLegacy(b, env)
+}
+
+function unmetLegacy(b: StockBook, env: 'prod' | 'dev'): Condition[] {
   const out: Condition[] = []
   if (!(b.ageBand === 'kids' && b.licenseOk)) out.push('kids_rights')
   if (!narrationComplete(b.narration)) out.push('narration')
@@ -80,12 +111,13 @@ export function unmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
 
 /** 글 없는 그림책(낱말 수 0) — 「그림 산책」으로 열고 읽어 줄 책에는 세지 않는다(보완 2026-12-21 저녁 2). 낱말 수를 모르면 글 있는 책으로 본다. */
 export function isWordless(b: StockBook): boolean {
-  return b.wordCount === 0
+  return b.open ? b.open.kind === 'picture_walk' : b.wordCount === 0
 }
 
 /** 그림 산책 열림 조건 — 낭독은 해당 없음(아이용·권리 · 쓰임 판정 · 관문). */
 export function walkUnmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
-  return unmet(b, env).filter((c) => c !== 'narration')
+  if (env === 'dev' && b.open) return unmet(b, env)
+  return unmetLegacy(b, env).filter((c) => c !== 'narration')
 }
 
 /** 책이 드는 구간 — 섬 구간 하나 + (열린 바다 쓰임이면) 열린 바다. 한 책이 두 줄에 셀 수 있다. */
@@ -182,10 +214,45 @@ export function narrationStateOf(elements: unknown): NarrationState | null {
   return { sentences: ids.length, clearDone, storyDone }
 }
 
+export type BandGroup = BandDef['group']
+/**
+ * 개발 열림 책 — 앱이 쓰는 모양. 6차 §3(2026-12-22): 구간 밖 책을 고르지 않게 구간·쓰임 구간·뜻 낱말 원형을 싣는다.
+ * groups = 섬 단계로 정한 구간(가·나·다·라 · 열린 바다 쓰임이면 라 포함) · usageBands = 쓰임 판정 구간(확정 또는 두 AI 일치).
+ */
+export type DevOpenBook = {
+  bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk'
+  groups: BandGroup[]; usageBands: IslandBand[]; meaningLemmas: string[]; premeetWords: string[]
+}
+export function groupsOf(b: StockBook): BandGroup[] {
+  return [...new Set(bandsOf(b).map((k) => BANDS.find((d) => d.key === k)!.group))]
+}
 /** 개발에서 열리는 책(계약 판 10 §27) — 읽어 줄 책은 조건 넷, 글 없는 책은 낭독을 뺀 셋으로 그림 산책. 순수 함수(loadDevOpenBooks 가 쓴다). */
-export type DevOpenBook = { bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk' }
 export function devOpenOf(books: StockBook[]): DevOpenBook[] {
   return books
     .filter((b) => (isWordless(b) ? walkUnmet(b, 'dev') : unmet(b, 'dev')).length === 0)
-    .map((b) => ({ bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud' }))
+    .map((b) => ({
+      bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud',
+      groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [],
+    }))
+}
+
+/** 섬 번호 → 구간(가·나·다·라). 범위 밖이면 null. */
+export function groupOfIsland(island: number): BandGroup | null {
+  return BANDS.find((d) => d.islands.includes(island))?.group ?? null
+}
+const USAGE_BAND_OF_ISLAND: Record<number, IslandBand> = { 1: '1-2', 2: '1-2', 3: '3-4', 4: '3-4', 5: '5-6', 6: '5-6' }
+/**
+ * 그 섬 아이에게 고를 수 있는 개발 열림 책 — 구간이 같고, 쓰임 판정 구간에 그 섬이 든 책만. 구간 밖 대체는 하지 않는다
+ * (빈 목록이면 앱은 「오늘의 책 없음」으로 둔다 — Granddad is Sick 처럼 구간 나 책이 섬 1 아이에게 나오지 않게).
+ */
+export function devOpenForIsland(books: readonly DevOpenBook[], island: number): DevOpenBook[] {
+  const g = groupOfIsland(island), ub = USAGE_BAND_OF_ISLAND[island]
+  if (!g || !ub) return []
+  return books.filter((b) => b.groups.includes(g) && b.usageBands.includes(ub))
+}
+
+/** 구간마다 오늘 열 수 있는 것 — 읽어 줄 책·그림 산책 수(대시보드 맨 위). */
+export function devOpenCountByGroup(books: readonly DevOpenBook[], group: BandGroup): { readAloud: number; walk: number } {
+  const inG = books.filter((b) => b.groups.includes(group))
+  return { readAloud: inG.filter((b) => b.kind === 'read_aloud').length, walk: inG.filter((b) => b.kind === 'picture_walk').length }
 }

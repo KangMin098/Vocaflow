@@ -1,0 +1,136 @@
+{
+ "$comment": "앱 영어 한마디 GUIDE_CUES(apps/web/src/lib/play-content/guide-cue.ts) 녹음 대상 — 색인 키 cue/<id>(voice-g1 guide 맵). 앱 가지 feat/play-method 에서 그대로 옮김. 한국어(ko)는 스크린리더용이라 소리로 만들지 않는다.",
+ "source": "feat/play-method@9d2135193:apps/web/src/lib/play-content/guide-cue.ts",
+ "cues": [
+  {
+   "id": "listen-tap",
+   "en": "Listen and tap.",
+   "ko": "듣고 눌러요."
+  },
+  {
+   "id": "listen-move",
+   "en": "Listen and move it.",
+   "ko": "듣고 옮겨요."
+  },
+  {
+   "id": "listen-order",
+   "en": "Listen. Tap in order.",
+   "ko": "듣고 차례대로 눌러요."
+  },
+  {
+   "id": "listen",
+   "en": "Listen.",
+   "ko": "들어요."
+  },
+  {
+   "id": "trace",
+   "en": "Trace it.",
+   "ko": "따라 그려요."
+  },
+  {
+   "id": "first-sound",
+   "en": "First sound?",
+   "ko": "첫소리를 골라요."
+  },
+  {
+   "id": "last-sound",
+   "en": "Last sound?",
+   "ko": "끝소리를 골라요."
+  },
+  {
+   "id": "small-letter",
+   "en": "Find the small letter.",
+   "ko": "작은 글자를 찾아요."
+  },
+  {
+   "id": "say-with-me",
+   "en": "Say it with me.",
+   "ko": "같이 말해요."
+  },
+  {
+   "id": "your-turn",
+   "en": "Your turn. Say it.",
+   "ko": "혼자 말해요."
+  },
+  {
+   "id": "lets-read",
+   "en": "Let's read.",
+   "ko": "같이 읽어요."
+  },
+  {
+   "id": "read-it",
+   "en": "Read it.",
+   "ko": "혼자 읽어요."
+  },
+  {
+   "id": "read-tap",
+   "en": "Read and tap.",
+   "ko": "읽고 눌러요."
+  },
+  {
+   "id": "make-word",
+   "en": "Make the word.",
+   "ko": "낱말을 만들어요."
+  },
+  {
+   "id": "make-sentence",
+   "en": "Make the sentence.",
+   "ko": "문장을 만들어요."
+  },
+  {
+   "id": "in-order",
+   "en": "Put them in order.",
+   "ko": "차례대로 놓아요."
+  },
+  {
+   "id": "pop-word",
+   "en": "Pop the word.",
+   "ko": "낱말 방울을 터뜨려요."
+  },
+  {
+   "id": "sort",
+   "en": "Sort them.",
+   "ko": "나눠 담아요."
+  },
+  {
+   "id": "different",
+   "en": "Which one is different?",
+   "ko": "다른 하나를 골라요."
+  },
+  {
+   "id": "rhyme",
+   "en": "Find the rhyme.",
+   "ko": "끝소리가 같은 낱말을 찾아요."
+  },
+  {
+   "id": "same-different",
+   "en": "Same or different?",
+   "ko": "같은지 다른지 골라요."
+  },
+  {
+   "id": "tap-listen",
+   "en": "Tap and listen.",
+   "ko": "눌러서 들어요."
+  },
+  {
+   "id": "color",
+   "en": "Color it.",
+   "ko": "색칠해요."
+  },
+  {
+   "id": "well-done",
+   "en": "Well done!",
+   "ko": "잘했어요!"
+  },
+  {
+   "id": "try-again",
+   "en": "Try again.",
+   "ko": "다시 해 봐요."
+  },
+  {
+   "id": "see-you",
+   "en": "All done for today. See you tomorrow!",
+   "ko": "오늘은 여기까지. 내일 또 만나요!"
+  }
+ ]
+}

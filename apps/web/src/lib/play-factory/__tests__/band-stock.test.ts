@@ -123,3 +123,25 @@ describe('devOpenOf — 개발에서 열리는 책(계약 판 10 §27)', () => {
     expect(open.map((b) => [b.bookId, b.kind])).toEqual([['r', 'read_aloud'], ['w', 'picture_walk']])
   })
 })
+
+describe('계약 판 11 — 개발 열림은 읽어 줄 책·그림 산책 관문 + 그 관문의 개발 발행', () => {
+  const draft = book({ status: 'draft', release: 'dev' })
+  it('관문 통과 + dev_gates 에 그 관문이면 열린다(이끎 관문 없이)', () => {
+    expect(unmet({ ...draft, open: { kind: 'read_aloud', ok: true, reasons: [] }, devGates: ['read_aloud'] }, 'dev')).toEqual([])
+  })
+  it('옛 이끎 관문 발행(dev_gates 칸 없음 = guide)만으로는 읽어 줄 책으로 세지 않는다', () => {
+    expect(unmet({ ...draft, open: { kind: 'read_aloud', ok: false, reasons: ['question.none', 'text_picture'] }, devGates: ['guide'] }, 'dev')).toEqual(['question', 'text_picture', 'gate'])
+  })
+  it('관문은 통과했지만 아직 개발 발행 전이면 gate 하나만 남는다', () => {
+    expect(unmet({ ...draft, release: 'prod', open: { kind: 'read_aloud', ok: true, reasons: [] }, devGates: [] }, 'dev')).toEqual(['gate'])
+  })
+  it('그림 산책은 그림 산책 관문으로 — 낭독 없이', () => {
+    const w = { ...draft, wordCount: 0, narration: null, open: { kind: 'picture_walk' as const, ok: true, reasons: [] }, devGates: ['picture_walk' as const] }
+    expect(walkUnmet(w, 'dev')).toEqual([])
+    expect(devOpenOf([w])[0].kind).toBe('picture_walk')
+    expect(walkUnmet({ ...w, open: { kind: 'picture_walk', ok: false, reasons: ['walk.ai_agree'] } }, 'dev')).toEqual(['walk_points'])
+  })
+  it('운영 열림은 옛 조건 넷 그대로(새 관문이 운영을 느슨하게 하지 않는다)', () => {
+    expect(unmet({ ...draft, open: { kind: 'read_aloud', ok: true, reasons: [] }, devGates: ['read_aloud'] }, 'prod')).toEqual(['gate'])
+  })
+})

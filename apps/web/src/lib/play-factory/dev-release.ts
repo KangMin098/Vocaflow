@@ -14,6 +14,7 @@
 import { createHash } from 'node:crypto'
 import { guidePublishGate, type GateInput, type GateResult, type GuideReview, type PageNotes, type PlayGuidePack, type ReviewRole } from './guide-pack'
 import type { PlayRelease } from './release-marker'
+import { modelFamily } from './model-family'
 
 import { narrationComplete, type NarrationState } from './band-stock'
 export { bundleRelease, type PlayRelease } from './release-marker'
@@ -62,15 +63,7 @@ export function pageNotesSha(n: PageNotes): string {
   return createHash('sha256').update(JSON.stringify(canon(body))).digest('hex')
 }
 
-/** 모델 계열 — 'claude-opus-4' → claude · 'gpt-5-codex'/'codex'/'o3' → openai · 'gemini-…' → google · 그 밖은 첫 토막. 모르면 ''. */
-export function modelFamily(model: string | undefined): string {
-  const m = (model ?? '').trim().toLowerCase()
-  if (!m) return ''
-  if (m.includes('claude') || m.includes('anthropic')) return 'claude'
-  if (/(^|[^a-z])(gpt|codex|openai|o\d)/.test(m)) return 'openai'
-  if (m.includes('gemini') || m.includes('google')) return 'google'
-  return m.split(/[^a-z0-9]+/).find(Boolean) ?? ''
-}
+export { modelFamily } from './model-family'
 
 export interface DevReleaseInput extends GateInput {
   requiredClipIds: readonly string[]

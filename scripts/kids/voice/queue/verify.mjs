@@ -1,7 +1,7 @@
 // scripts/kids/voice/queue/verify.mjs
 // Q3 검증(설계 §2.2·§4): 조각마다 받아 적기(묶어서)·길이·크기·높이, 같은 요청 앞 조각과 견준 흔들림, 낱말 끝 기울기 → 통과·고침.
 // 순수 함수. 받아 적기 호출은 run.mjs 가 하고 여기서는 묶음 글 만들기·번호 읽기·판정만 한다.
-import { properNouns, sameSpeech } from '../gemini-tts.mjs'
+import { normalizeWords, properNouns, sameSpeech } from '../gemini-tts.mjs'
 import { endingRise, medianPitch, pitchTrack, semitones, speechLoudness } from '../tts-checks.mjs'
 import { speedApplies, wordCount } from '../voice-rules.mjs'
 import { textWeight } from './split.mjs'
@@ -79,10 +79,10 @@ export function parseNumbered(text, k) {
 }
 
 /** 조각 판정. kind 가 word 면 끝 올림을 본다. names = 그 요청 대본의 고유명사(properNouns) — 이름만 자음 뼈대로 견준다. 반환 { pass, reasons }. */
-export function judgeSegment({ text, kind, m, heard, driftReasons = [], names = null }, cfg) {
+export function judgeSegment({ text, kind, m, heard, driftReasons = [], names = null, neighbours = null }, cfg) {
   const reasons = []
   if (heard == null) reasons.push('transcript_missing')
-  else if (!sameSpeech(text, heard, 'en', { names })) reasons.push('transcript_mismatch')
+  else if (!sameSpeech(text, heard, 'en', { names })) { reasons.push('transcript_mismatch'); reasons.push(...neighbourBleed(text, heard, neighbours?.prev, neighbours?.next)) }
   if (m.seconds < 0.25) reasons.push('too_short')
   if (speedApplies(text)) { if (m.perWord < 0.25 || m.perWord > 0.9) reasons.push(`pace:${m.perWord.toFixed(2)}s/word`) }
   else if (m.seconds > 2.5) reasons.push('single_word_too_long')
@@ -102,5 +102,56 @@ export function verifyRequest(req, pieces, rate, heard, cfg, corpus = null) {
   const names = properNouns([...req.segments.map((s) => s.text), ...(corpus ?? [])])
   const base = req.segments.map((s, i) => judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], names }, cfg).pass)
   const dr = drift(ms, cfg, base, req.segments.map((s) => s.voice ?? null))
-  return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i], names }, cfg) }))
+  return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i], names, neighbours: { prev: req.segments[i - 1]?.text, next: req.segments[i + 1]?.text } }, cfg) }))
+}
+
+const wordsOf = (t) => normalizeWords(t).filter(Boolean)
+const indexOfRun = (hay, needle) => {
+  outer: for (let i = 0; i + needle.length <= hay.length; i++) { for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer; return i }
+  return -1
+}
+
+/**
+ * 이웃 문장 섞임(열리는 책 3차 · 2026-12-21): 자르기가 어긋난 조각은 제 문장에 앞 문장 끝·뒤 문장 머리가 붙어 들린다.
+ * heard 에서 제 문장 낱말 줄을 찾고, 그 앞에 남은 낱말이 앞 문장의 끝과, 뒤에 남은 낱말이 뒤 문장의 머리와 맞으면 섞임이다.
+ * 제 문장 줄이 없으면(잘림) 앞·뒤 문장의 낱말 둘 이상 이어진 줄이 들리는지 본다(제 문장에도 있는 줄은 세지 않는다).
+ * 반환 사유 배열 — ['neighbour_sentence:prev'] · ['neighbour_sentence:next'] · 둘 다 · [].
+ */
+export function neighbourBleed(text, heard, prev = null, next = null) {
+  if (heard == null) return []
+  const h = wordsOf(heard), e = wordsOf(text)
+  if (!h.length || !e.length) return []
+  const p = prev ? wordsOf(prev) : [], n = next ? wordsOf(next) : []
+  const out = new Set()
+  const at = indexOfRun(h, e)
+  if (at >= 0) {
+    const before = h.slice(0, at), after = h.slice(at + e.length)
+    if (before.length && p.length && before.every((w, i) => w === p[p.length - before.length + i])) out.add('neighbour_sentence:prev')
+    if (after.length && n.length && after.every((w, i) => w === n[i])) out.add('neighbour_sentence:next')
+  } else {
+    const runIn = (src) => { for (let i = 0; i + 2 <= src.length; i++) { const r = src.slice(i, i + 2); if (indexOfRun(h, r) >= 0 && indexOfRun(e, r) < 0) return true } return false }
+    if (runIn(p)) out.add('neighbour_sentence:prev')
+    if (runIn(n)) out.add('neighbour_sentence:next')
+  }
+  return [...out]
+}
+
+/**
+ * 통과 조각 다시 듣기(3차 대기열 §3): 묶음 받아 적기는 번호를 나누며 조각 끝에 붙은 이웃 낱말을 이웃 번호로 옮겨 적을 수 있다.
+ * 여러 조각 요청에서 통과한 조각만 하나씩 다시 받아 적은 글(single[i] — 안 들은 조각은 undefined)로 같은 글인지·이웃 섞임이 없는지 본다.
+ * 걸리면 통과를 거둔다(실패 = 고침 대기열). 반환 새 판정 배열(입력은 고치지 않는다).
+ */
+export function confirmSingles(req, verdicts, single, corpus = null) {
+  const names = properNouns([...req.segments.map((s) => s.text), ...(corpus ?? [])])
+  return verdicts.map((v, i) => {
+    if (!v.pass || single[i] === undefined) return v
+    const s = req.segments[i]
+    const reasons = []
+    if (single[i] == null) reasons.push('single_transcript_missing')
+    else {
+      reasons.push(...neighbourBleed(s.text, single[i], req.segments[i - 1]?.text ?? null, req.segments[i + 1]?.text ?? null))
+      if (!reasons.length && !sameSpeech(s.text, single[i], 'en', { names })) reasons.push('single_transcript_mismatch')
+    }
+    return reasons.length ? { ...v, pass: false, reasons, heard_single: single[i] } : { ...v, heard_single: single[i] }
+  })
 }

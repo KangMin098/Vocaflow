@@ -1,7 +1,7 @@
 // apps/web/src/app/admin/play/BandStock.tsx
 // 구간별 재고 — 네 구간(가·나·다·라)의 아이에게 열리는 책 수(조건 넷), 최소값과의 차이, 단계별 분포, 가장 모자란 구간의 다음 후보 스무 권.
 import Link from 'next/link'
-import { bandStock, BANDS, CONDITIONS, CONDITION_KO } from '@/lib/play-factory/band-stock'
+import { bandStock, BANDS, CONDITIONS, CONDITION_KO, devOpenCountByGroup, devOpenOf } from '@/lib/play-factory/band-stock'
 import { loadStockBooks } from '@/lib/play-factory/band-stock-server'
 import { hubHref } from '@/lib/play-factory/curation-board'
 
@@ -10,8 +10,12 @@ export async function BandStock() {
   if (!books) return <p role="alert">구간별 재고를 읽지 못했습니다. 새로고침해 주세요.</p>
   const s = bandStock(books)
   const focus = BANDS.find((d) => d.key === s.focus)!
+  const ga = devOpenCountByGroup(devOpenOf(books), '가')
   return (
     <section aria-labelledby="band-stock" className="my-4 space-y-3 break-keep text-sm">
+      <p className="text-base font-semibold" aria-live="polite">
+        구간 가(섬 1) · 오늘 열 수 있는 것: 읽어 줄 책 {ga.readAloud}권 · 그림 산책 {ga.walk}권 <span className="font-normal">(개발 관문 통과 · 개발 발행 기준)</span>
+      </p>
       <h2 id="band-stock" className="text-lg font-semibold">구간별 재고 · 아이에게 열리는 책</h2>
       <p>조건 넷을 모두 채운 책만 셉니다: {CONDITIONS.map((c) => CONDITION_KO[c]).join(' · ')}. 낭독은 또렷한 벌이 모든 문장에 있어야 합니다(이야기 벌은 열린 뒤 채움). 쓰임 판정은 운영에서 사용자 확정만, 개발에서는 확정 또는 서로 다른 AI 둘의 일치를 셉니다. 한 책이 섬 구간과 열린 바다에 함께 셀 수 있습니다. 꾸러미 {s.books}권 기준.</p>
       <div className="overflow-x-auto">

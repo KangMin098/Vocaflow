@@ -1,0 +1,564 @@
+{
+ "$comment": "열리는 책 6차 §1 — 다음 날(12-23) 고침 몫 20요청으로 채울 또렷한 벌 문장. 한 요청 = 한 책의 남은 문장. 한두 문장 남은 책 먼저(같으면 구간 가 먼저). 12-22 09시대 개발 DB 꾸러미 기준 — 17시 실행 결과가 나오면 다시 뽑는다. 대기열에 넣지 않았다(실행자 몫).",
+ "made_at": "2026-12-22",
+ "basis": "play_book_bundles 최신 revision narration_v2 · direction.sentences 중 clear 없음(되풀이는 원 문장 클립으로 셈)",
+ "requests": [
+  {
+   "order": 1,
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "title": "Let's Count Legs",
+   "groups": [
+    "가",
+    "라"
+   ],
+   "left": 1,
+   "of": 8,
+   "sentences": [
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Spider has eight legs.",
+     "refrain_of": null,
+     "queue": "queued_production"
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "book_id": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+   "title": "My school clothes",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 1,
+   "of": 10,
+   "sentences": [
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "They fit me very well.",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+   "title": "Counting animals",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 1,
+   "of": 10,
+   "sentences": [
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "One lion roars.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+   "title": "Farm animals",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 1,
+   "of": 10,
+   "sentences": [
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Cat",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "book_id": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+   "title": "Cow with one horn",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 1,
+   "of": 10,
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Heeeee!",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "title": "How Do You Sleep?",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 1,
+   "of": 23,
+   "sentences": [
+    {
+     "id": "p11s1",
+     "page": 11,
+     "text": "How do you sleep, Pula?",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "book_id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 1,
+   "of": 10,
+   "sentences": [
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "My aunt sells 10 fish.",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "book_id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+   "title": "I love forests",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 1,
+   "of": 9,
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I love forests!",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "book_id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "groups": [
+    "나"
+   ],
+   "left": 1,
+   "of": 12,
+   "sentences": [
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Do you want fried eggs, Luzuko?",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "book_id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "title": "Water",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 2,
+   "of": 9,
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Water is life.",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Water is life.",
+     "refrain_of": "p01s1",
+     "queue": "refrain"
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "book_id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+   "title": "Abby and Layla",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 2,
+   "of": 10,
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Abby and Layla are two dogs who live in Johannesburg.",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Shush, Abby and Layla are sleeping!",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "book_id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+   "title": "How Do You Feel?",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 2,
+   "of": 10,
+   "sentences": [
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Sad?",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "How are you feeling today?",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "book_id": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+   "title": "Animals we saw",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 2,
+   "of": 11,
+   "sentences": [
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "On the bus was my aunty, my mother, my brother, my two sisters (who always dress the same), and me!",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "We saw an elephant.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "title": "Muna and Milan's Game",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 3,
+   "of": 11,
+   "sentences": [
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I am a monkey now.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Mother turned off the lights and went.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "Muna opened her eye wide and said \"Now, am I an owl.\"",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    }
+   ]
+  },
+  {
+   "order": 15,
+   "book_id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+   "title": "Turtle Dove",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 3,
+   "of": 8,
+   "sentences": [
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Turtle Dove can walk.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "But Turtle Dove cannot crawl.",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Turtle Dove can sit on a tree branch.",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    }
+   ]
+  },
+  {
+   "order": 16,
+   "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 3,
+   "of": 19,
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is a helicopter.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This is a canoe.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p12s1",
+     "page": 12,
+     "text": "Who is in the plane?",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    }
+   ]
+  },
+  {
+   "order": 17,
+   "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 3,
+   "of": 31,
+   "sentences": [
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "1.",
+     "refrain_of": null,
+     "queue": "not_in_queue"
+    },
+    {
+     "id": "p05s4",
+     "page": 5,
+     "text": "2.",
+     "refrain_of": null,
+     "queue": "not_in_queue"
+    },
+    {
+     "id": "p05s5",
+     "page": 5,
+     "text": "3.",
+     "refrain_of": null,
+     "queue": "not_in_queue"
+    }
+   ]
+  },
+  {
+   "order": 18,
+   "book_id": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+   "title": "I Can Smell...",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 3,
+   "of": 12,
+   "sentences": [
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Mm m m …",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Ohhh!",
+     "refrain_of": null,
+     "queue": "queued_fix"
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "Ma is making kheer.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    }
+   ]
+  },
+  {
+   "order": 19,
+   "book_id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+   "title": "Maggy and Doris the Cat",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 3,
+   "of": 12,
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is Maggy's cat.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Maggy loves cats!",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "They brought a present for Doris.",
+     "refrain_of": null,
+     "queue": "failed_needs_requeue"
+    }
+   ]
+  },
+  {
+   "order": 20,
+   "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+   "title": "Can Duck Jump?",
+   "groups": [
+    "나",
+    "라"
+   ],
+   "left": 3,
+   "of": 8,
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Duck can swim, but it cannot jump.",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Butterfly can fly, but it cannot run.",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Between them all, these animals can swim, jump, fly, run, slither, walk, and crawl.",
+     "refrain_of": null,
+     "queue": "done_unpublished"
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "requests": 20,
+  "sentences": 38,
+  "books_complete_if_all_pass": 20,
+  "next_after": [
+   "Is it salt or sugar 3",
+   "Rain 4",
+   "Put it Here 4",
+   "Our home 4",
+   "Fire 4",
+   "Tikky! Boom! Tish! 5"
+  ]
+ },
+ "queue_status": {
+  "at": "2026-12-22T00:44:29.169Z",
+  "runner_queue": "D:/workspace/Vocaflow-main-serving/scripts/kids/voice/queue/queue.json",
+  "tally": {
+   "queued_production": 1,
+   "done_unpublished": 10,
+   "failed_needs_requeue": 13,
+   "queued_fix": 10,
+   "refrain": 1,
+   "not_in_queue": 3
+  },
+  "meaning": {
+   "done_unpublished": "클립 통과·장부 있음 — TTS 없이 publish 만으로 찬다",
+   "queued_fix": "이미 고침 길 대기 — 실행자가 내일 고침 몫으로 보낸다",
+   "queued_production": "생산 길 대기",
+   "failed_needs_requeue": "실패 기록만 — 고침 길로 다시 넣어야 한다(enqueueFixes)",
+   "not_in_queue": "대기열 연출표에 없는 문장 — 연출표를 먼저 내보내야 한다"
+  }
+ }
+}

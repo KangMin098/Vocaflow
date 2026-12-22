@@ -14,7 +14,7 @@
 //
 // 실행(apps/web 에서):
 //   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/bundle/bundle-drain.mts measure
-//   … export --n 30 --size 6 --dir ../../scripts/play/bundle/drain [--ids <id 또는 앞 8자리,…>]
+//   … export --n 30 --size 6 --dir ../../scripts/play/bundle/drain [--ids <id 또는 앞 8자리,…>] [--no-slate — 슬레이트 밖 책, 전체 id · 단계 0]
 //   … import --dir ../../scripts/play/bundle/drain [--commit --actor <제작자 uid>]
 import fs from 'node:fs'
 import path from 'node:path'
@@ -51,6 +51,12 @@ async function slateBooks(): Promise<Book[]> {
     if (!data || data.length < 200) break
   }
   return out.filter((b) => b.curation_metadata.play_slate_p500 && !('excluded' in b.curation_metadata.play_slate_p500!))
+}
+async function booksById(ids: string[]): Promise<Book[]> {
+  if (!ids.length || ids.some((x) => x.length !== 36)) throw new Error('--no-slate 에는 --ids <전체 id,…>')
+  const { data, error } = await db.from('library_books').select('id,title,status,age_band,illustrations,curation_metadata').in('id', ids)
+  if (error) throw new Error(error.message)
+  return ((data ?? []) as Book[]).map((b) => ({ ...b, curation_metadata: { ...b.curation_metadata, play_slate_p500: b.curation_metadata?.play_slate_p500 ?? { stage: 0, type: 'story', stem: false } } }))
 }
 const pagesOf = (b: Book) => [...(Array.isArray(b.illustrations) ? b.illustrations : [])].sort((a, c) => (a.idx ?? 0) - (c.idx ?? 0)).map((i) => (i.alt ?? '').trim())
 
@@ -94,7 +100,9 @@ function firstPages(pages: string[]): Map<string, number> {
 async function exportChunks() {
   const N = Number(arg('n') ?? 30)
   const SIZE = Number(arg('size') ?? 6)
-  const books = await slateBooks()
+  // --no-slate --ids <전체 id,…> — 슬레이트 밖 책(열리는 책 5차: 자체 이야기·섬 1 새 본문). 단계는 0(섬 1)으로 둔다.
+  const NO_SLATE = args.includes('--no-slate')
+  const books = NO_SLATE ? await booksById(arg('ids')?.split(',').map((x) => x.trim()).filter(Boolean) ?? []) : await slateBooks()
   const bundles = await latestBundles()
   // --ids a,b — 고른 책만(앞 8자리도 됨, 2026-12-21 섬 1 후보). 슬레이트·kids·꾸러미 없음 조건은 그대로.
   const IDS = arg('ids')?.split(',').map((x) => x.trim()).filter(Boolean) ?? null

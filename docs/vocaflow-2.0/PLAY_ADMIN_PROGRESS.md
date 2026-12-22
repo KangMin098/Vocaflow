@@ -1,7 +1,217 @@
 # everyEn Play — 어드민 세션 진행 기록
 
-**2026-12-21 · 요청 90(생산 70·고침 20) · 통과 조각 76%(409/535) · 남은 요청 174 · 예상 끝 12-29 · 개발 열림 누계 가 읽어 줄 책 0(그림 산책 13 중 0) · 나 16 · 다 0 · 라 섬6 0 · 라 열린 바다 16** — 매일 `cli.mjs status` 첫 줄이 같은 꼴로 낸다(main 통합 뒤).
-**하루 낭독 완성 책 수(두 벌·모든 문장): 아직 0** · 또렷한 벌만 끝난 책 7권(12-17 2 · 12-18 3 · 12-19 2). 열림 조건은 이제 또렷한 벌이다(보완 1).
+**2026-12-22 오늘 열린 책 11권 — 읽어 줄 책 7(구간 가 처음) · 그림 산책 4(3회차) · 구간 가 개발 열림 = 읽어 줄 책 7 · 그림 산책 12** (7차는 DB 쓰기 0 · 새로 연 책 0)
+
+## 열리는 책 7차(2026-12-22 밤) — 실패 원인·내일 몫·계약·코스 기준
+
+- **결정(사용자)**: 6차 범위 밖 올리기 38권은 되돌리지 않는다. **publish 는 책 목록 없으면 거절** — main `917a9ca9b`(`publish()` bookIds 비면 예외 · cli `--book a,b` · `--books <파일>` · 시험 97/97). 목록 없이 `cli.mjs publish` → exit 1 「올리기 거절」 확인.
+- **§1 12-22 실패 284 사유**(`reviews/r7-fail-284.json` · 분류 `reviews/r7-classify-284.mjs`, 대기열 판정 기록의 받아 적기 글로 다시 셈 · 소리는 다시 듣지 않음):
+
+  | 사유 | 조각 | 판단 | 내용 |
+  | --- | ---: | --- | --- |
+  | 자르기 어긋남·이웃 문장 섞임 | 107 | 클립 나쁨 | 고침 길 또렷한 벌 79(Angry Akku·Akku 연작·도형/기계 목록) · 수 세기 `count/1-n` 17 · 이야기 벌 7 · 다시 듣기 섞임 3 · 낱말 1. 들은 말이 한 칸 앞/뒤 문장. 판정 사유에 이웃 섞임이 찍힌 것 38 |
+  | 받아 적기 불일치(제 문장) | 26 | 나쁨 19 · 엄격 4 · 모호 3 | 나쁨: 낱말 더함(「A spider…」「Hmm, are…」)·말소리 없음 3·흉내말 다르게(「Taka dimi tai」). 엄격: 붙여 쓴 셈 기호 `1 +1 … =6` 1 · 한 낱말 다시 듣기의 소리 같은 말(wear/where · high/hi · hear/here) 3 |
+  | 길이(pace) | 31 | 엄격 7 · 모호 17 · 나쁨 7 | 엄격: 셈 기호(+ =)를 낱말로 안 세서 느리게 잼(「1 + 2 = 3 snails」 → 말한 낱말로 0.65~0.79s) · 모호: 또렷한 벌 두세 낱말 문장 0.9~1.2s(「2 orange.」「0 Zero cats.」) |
+  | 흔들림(높이·빠르기·크기) | 103 | 모호(소리 확인 필요) | 낱말 목록 31(한 낱말 높이 ±5~15반음) · 또렷한 벌 68 · 물음 억양(「How many fish?」) |
+  | 낱말 끝 올림 | 17 | 클립 나쁨 | 목록 읽기 억양(lot·stop 8~12반음) |
+
+  - **어제(12-21) 기준으로 다시 판정**: 오늘 새로 들어간 「통과 조각 하나씩 다시 듣기」(confirmSingles)에서만 걸린 9개가 통과 → 366/641(57%). 이웃 섞임 사유는 받아 적기 불일치와 함께만 붙으므로 통과/실패를 바꾸지 않는다.
+  - **통과율이 떨어진 까닭 = 몫의 구성**: 생산 또렷한 벌 203/259(78%, 어제 300/394 76%)는 그대로다. 오늘은 고침 길이 206조각(또렷한 벌 46/187 = 25% · 수 세기 2/19)이고 낱말 클립 131(78 통과)이 처음 섞였다. 검사가 갑자기 엄격해진 것은 아니다(엄격 판정 확실분 11 + 어제 기준 9).
+  - **고칠 안 — 검사**(제안 · 아직 안 고침): ① `normalizeWords` N5 셈 기호를 숫자에 붙은 것(`+1`·`=6`)까지 ② 속도 낱말 수를 말한 낱말(셈 기호 포함)로 ③ 낱말 클립 다시 듣기에 소리 같은 말 짝 허용(대본 낱말과 짝일 때만) ④ 흔들림 103은 표본 듣기 뒤 결정(낱말 목록은 한 낱말 높이 잣대가 맞는지).
+  - **고칠 안 — 연출표·요청 묶음**: ① 고침 요청은 문장 6 이하(오늘 고침 요청 최대 19문장 · 자르기 어긋남 79/187) ② 목록 번호(「1.」「SQUARE 3.」)는 다음 항목 앞에 붙여 한 문장으로(번호 홀로 문장 금지) ③ 흉내말만 있는 문장(「CRAANKK!」「SHOOO!」)은 say_text 를 읽을 철자로 주고 앞 문장에 붙임 ④ 수 세기 `count/1-n` 은 요청당 5 이하 ⑤ 같은 조각이 두 번 자르기 어긋나면 한 조각 요청으로.
+- **§2 내일(12-23) 17시 고침 몫 계획**(`scripts/play/open-books/fix-plan-r7.mts` · `reviews/r7-fix-plan.json`): 구간 가 읽어 줄 책 중 걸림이 또렷한 벌뿐인 **19권**(20번째 Body Friends 는 연출표 없음) · 남은 1문장 7권 → 2문장 6 → 3문장 3 → 4문장 3 · **19요청 · 40문장 · 요청당 최대 4문장** · 우선순위 0(재고 파일 없음 → 옛 차례 = 우선순위 먼저) · 옛 대기 고침 항목 18개는 막고(superseded) · 다른 책과 열쇠가 같은 6조각은 그 옛 항목에서만 뺌. **대기열 넣기 계획 sha `5ab7b954f0bfe4aa466799e8d622e541603e85d8a7521a8d736890a7d380046b`** — 넣지 않고 멈춤(넣기 = `--enqueue --confirm-sha <sha> --by <누가>`, 대기열 잠금 · 17시 전에).
+- **§3 「가리킬 것 없음」**: 계약 §31 에 관문 쪽 규칙만 있었다. 계약 §30 에 앱 규칙 한 줄 + **판 13**(그 쪽은 그림만 보여 주고 넘기기 · 가리키기 물음·소리·기록 없음 · 칸 변경 없음). 확인: 앱 `picture-walk.ts`@f6316fb1d 는 `walk` 층을 읽지 않고 `wordless.scenes` 낱말로 가리킨다 — 지금 앱은 「가리킬 것 없음」 쪽에도 가리키기를 내고, 관문이 판정한 `walk.points` 와 다른 낱말을 가리킬 수 있다(앱 세션 몫).
+- **§4 섬 1~2 코스 기준(읽기만)**: `scripts/play/open-books/course-baseline.mjs` → `reviews/course-baseline-20261222.json` — 운영 채널 발행 묶음 `colors-race-01-release@1`(묶음 sha `2d2784836db0…` · 섬 1 · 단원 31 · 코스 155 · 퀴즈 31 각각 정규 JSON sha256) · 운영 승인 책 꾸러미 23 `elements_sha256` · main 파일 5(island-one · guide-words · voice-g1 · narration-directions · today-book-shelf; picture-walk 는 main 에 없음 = null). 대조 `--check <기준>`(다르면 exit 1) — 자기 대조 「같음」.
+- **남은 것**: 내일 고침 몫 넣기 승인(sha 위) · 검사/연출표 고칠 안 결정 · 흔들림 표본 듣기 · Body Friends 연출표 · 운영 후보 묶음(가 읽어 줄 책 10권 되면).
+- **모름**: 흔들림 103이 실제 소리 문제인지(듣지 않음) · 앱이 `walk` 층을 언제 읽게 되는지.
+
+## 열리는 책 6차(2026-12-22 저녁) — 낭독을 받아 섬 1을 연다
+
+- **실행자 돌았다**: 사용자가 이 세션에 명령을 직접 보내(`VOICE_GEN_APPROVED=1 … cli.mjs run`, 17:11 시작 · 이번 한 번 이 세션이 실행) 12-22 몫 90요청(생산 70·고침 20) · 통과 조각 357 · 실패 284 · 남은 요청 207 · 실행자 어림 끝 2027-01-01. 판정은 오늘 main 에 들어간 이웃 문장 검사(`verify.mjs neighbourBleed`) 포함.
+- **올리기**(사용자 지시 「통과한 책을 읽어 줄 책 관문에 올린다」): 연출표 99권(narration-directions 12 · stem 10 · own-story 30 · asb-r5 5 · na-partial 54)으로 `publish.mjs` → 꾸러미 **64 씀**(모두 draft · 그중 8은 옛 이끎 개발 발행본) · 빠진 쪽 35(page_sentence_mismatch). 앞 모습 scratchpad `r6/publish-backup-before.json`. 운영(approved 23) 꾸러미 교집합 0.
+- **읽어 줄 책 관문 → 개발 발행 7**(`scripts/play/open-books/read-aloud-release-r6.mts`, 계획 sha `5be9744b…`, `devGateFor` 파일 sha 대조 포함): Family Trip · Snack Party · My Family · Opposite Play · Day with my doll · I like · Pip Snack. 남은 후보 20권은 `narration.clear_all`(또렷한 벌 문장 모자람)만.
+- **그림 산책 3회차**(승인 sha `5b4a2b34…`): I know colours(1쪽 girl) · Lost Toy(6쪽 bus) 새로 열림 · The Little Red String(3쪽 tree · 5쪽 「가리킬 것 없음」) · I Am a Girl(0쪽 girl) 다시 발행. 앞 모습 `r6/walk-r3-backup.json`.
+- **구간 가 재고**(대시보드 `devOpenCountByGroup`): 개발 열림 읽어 줄 책 7 · 그림 산책 12 / 초안 읽어 줄 책 20(낭독만 남음) / 운영: approved 꾸러미 23(구간별로 나눠 세지 않음 — 오늘 건드린 것 0).
+- **운영 후보 묶음**: 구간 가 읽어 줄 책 개발 7 < 10 → 아직 요청 안 함. 그림 산책 12는 따로 한 묶음 후보.
+- **12-31 어림**: 남은 20권은 또렷한 벌 문장만 남음 · 내일(12-23) 고침 몫 20(`scripts/kids/voice/fix-list-20261223.json`, 한두 문장 남은 책 먼저) + 생산 몫 → 실측 통과율(오늘 357/641 ≈ 56%, 어제 ≈76%) 기준 12-24~12-26 에 구간 가 읽어 줄 책 10권 넘김 어림. 실행이 하루 밀리면 하루씩.
+- **다음 음성 범위(준비만)**: sha `c8acf2b0…` 15요청(이끎 영어 · 영어 한마디 26 · 구간 나 일부 찬 책 45문장) — 섬 1 낭독이 끝난 날 다시 세어 승인 요청.
+- **독립 검토**(Codex gpt-6.3-astra ai_review + Claude 직접 측정):
+  1. 7권 문장 클립 53/53 내려받아 sha256 일치 · 무작위 20조각을 실행자(gemini-3.8-flash)와 다른 `gemini-transcribe-1` 로 받아 적어 20/20 일치 · 이웃 문장 섞임 0. Codex: 발행 표시·page_words·질문 해시·두 AI 동의·미리 만나기 PASS, 권리·쓰임·원본 삽화는 elements 밖이라 **UNKNOWN**(관문 `devGateFor` 는 DB 원본으로 통과). 표본에 Day with my doll 없음.
+  2. main 통합 e41ceb5a5 = `scripts/kids/voice/**` 14파일뿐 **PASS**.
+  3. 쓰기 범위 — 산책 4 · 발행 7 **PASS** · 올리기 64 **FAIL(범위 넘음)**: 후보 27 밖 38권(옛 이끎·구간 나 일부 찬 책 등)도 누적 장부 통과 클립으로 갱신됨(올리기 스크립트에 책 제한을 두지 않음). 영향 확인: 모두 draft 이거나 옛 이끎 개발 발행 8권 — 그 8권은 올리기 전후 관문 결과가 같거나 나아짐(How Do You Sleep? 낭독 다 참) · 운영 0. 되돌리기는 DB 쓰기라 하지 않음 — 사용자 판단 대기.
+  4. 운영 꾸러미 23 교집합 0 · 옛 녹음 색인(voice-g1.json) 바뀐 해시 0(더함만) · 기존 문장 녹음 해시 449 유지 · **쪽 녹음 1개 참조 바뀜**: Where is my bat? 6쪽 clear(꾸러미 10a12e6a, draft, 새 통과 클립으로 교체 · 옛 파일 지우지 않음). 섬 1~2 코스 전후 대조 자료 없음 → UNKNOWN.
+- **남은 것**: 구간 가 20권 또렷한 벌 · 고침 몫 실패 기록 다시 넣기(enqueueFixes) · 운영 후보 묶음(10권 되면) · 다음부터 올리기는 책 목록으로 제한.
+- **모름**: 앱이 「가리킬 것 없음」 쪽을 그림만으로 다루는지 · 섬 1~2 코스 불변(전후 자료 없음) · 오늘 통과율이 어제보다 낮은 까닭(실패 284 사유 분석 전).
+
+**실행자(12-22 08:00 KST)**: 오늘 몫(17:00 시작) 아직 안 돎 · 마지막 실행 12-21 몫 90요청(통과 409쪽/실패 126 ≈76%) · 대기 승인 항목 r4 53(자체 이야기 또렷한 벌) · 이 세션 `run` 0 · 17:30 에 다시 봄(안 돌았으면 「오늘 몫이 쓰이지 않았다」+ 아래 명령).
+
+## 열리는 책 5차(2026-12-22 아침) — 관문 나눔 · 두 AI 판정 · 쓰기 계획
+
+- **승인 뒤 적용(08:10)**: 쓰기 sha `1fb36977…` — 꾸러미 37 저장(읽어 줄 책 27 r1 · 그림 산책 10 r1→r2, 앞 모습 scratchpad `backup-r5-before.json`) · 새 본문 5 `play_usage` · **그림 산책 10권 개발 발행**(`dev_gates ['picture_walk']`). 카탈로그 새 행 22는 `library_seed_catalog_source_check` 에 manual 이 없어 첫 행에서 거절(쓰인 것 0) → 같은 sha 의 부분집합으로 그 22행만 빼고 적용(`--except catalog_insert`). 음성 sha `b9916ea7…` 9요청 대기열·승인 표시(실행 0).
+- **자체 이야기 쓰임 자리**: 스키마를 바꾸지 않고 책 행 `curation_metadata.play_usage` 에서 읽게 함(`usageMetaOf`, 40c1e1c84). 쓰기 `own-usage-r5.mts` 계획 sha `4f22825f…`(22편, 키 하나) — **승인 대기**.
+- **독립 검토 (1)(4)(Codex GPT-6, ai_review)**: (4) PASS — 계획 sha 재계산 일치, 쓰기 = 꾸러미 37·쓰임 5·개발 발행 10, 카탈로그 새 행 0, 승인 밖 쓰기 증거 없음. (1) 기계 조건(아이용·권리·쪽 그림·쓰임 두 AI·쪽마다 하나·walkPointsSha 결속) 10권 모두 PASS, 표본 4권 그림 실물에서 2권 지적 — The Little Red String 3·5쪽 balloon(나무보다 작음) · I Am a Girl 0쪽 ball(팔에 일부 가림). 제작 쪽(Claude)이 그림을 다시 열어 봄: 풍선은 흰 바탕에 빨간 줄로 또렷하고 이야기 주제 물건, 공도 흑백 무늬로 알아볼 수 있어 가리키기는 가능하다고 봄 — 다만 「가장 크게」 기준엔 못 미침. 발행은 그대로 두고 두 권 세 쪽을 3회차(갈린 2권과 함께)에 다시 맞춘다. 발행 해제는 DB 쓰기라 하지 않음.
+- 낭독 올리기: 연출표 `asb-r5-directions.json`·`own-story-directions.json` 은 이 가지에 있다 — 실행자 몫이 끝나면 `publish` 에 이 연출표를 넘겨야 한다(main-serving 에는 없음).
+
+- **관문 나눔**(144b20b4a · 계약 판 11): 읽어 줄 책 관문 일곱 · 그림 산책 관문 · 이끎은 읽어 줄 책 통과 위에만(`dev_gates`). 재고·대시보드·`loadDevOpenBooks`(guide-server `guideReadable`)·개발 발행이 같은 판정을 쓴다. 권리는 `openBookRightsOk`(CC BY 또는 manual 자체 저작물 정확한 표기, c105bb300) — 이끎 권리는 그대로.
+- **두 AI 판정**(ai_review, Claude claude-opus-5-5 · Codex GPT-6): 1회차 따로(아이용·쓰임 aloud 1-2·글그림 대조·질문 둘·가리킬 것) → 2회차 교차(Codex 가 Claude 질문을 정답 모른 채 풀기 54문항 · 서로의 가리킬 것 71쪽 확인).
+  - 자체 이야기 30 → **22 통과**. 탈락 8: Animals·Colors·Things(쪽마다 같은 그림 → Claude 쓰임 disagree) · Numbers(컵 수 어긋남, 둘 다 reject) · Dress Up·First Picnic·My Room·Outside Review(Codex 글그림 reject — 이유 글이 깨져 다시 판정 필요).
+  - 새 본문 16 → **5 통과**(I like · My school uniform · Day with my doll · We Play to Learn · I Lost My Puppy). 11권은 두 AI 모두 글그림 reject(그중 5권 쓰임 disagree) → 낭독 몫 안 씀.
+  - 그림 산책 12(My parents 제외) → **10 통과**. 한 쪽씩 갈린 2권: I know colours(1쪽 hand/arm) · Lost Toy(6쪽 watermelon/market) — 3회차 감.
+- **쓰기 계획**(`scripts/play/open-books/build-r5.mts` dry-run, 실제 `checkBundleAgainstBook`·`evalOpenBook`): 꾸러미 37(읽어 줄 책 27 새 꾸러미 + 산책 10 새 revision) 모두 검사 통과 · 읽어 줄 책 남은 조건 = 낭독(또렷한 벌)뿐 · 산책 10 관문 통과 · 카탈로그 새 행 22(자체 이야기 쓰임) + play_usage 5(새 본문) · 산책 개발 발행 10. 계획 sha `1fb36977…` — **승인 대기, 쓰기 0**. 산책 10권은 저장 RPC 가 r1 행을 UPDATE(새 행 아님) — 앞 모습을 파일로 남긴 뒤 고친다.
+- **독립 검토(Codex GPT-6, ai_review)**: (2) 운영 관문·이끎 권리 PASS, 이끎 관문 표시 FAIL 3건 · (3) 무작위 10권 질문 근거 PASS · (5) 섬 1~2 코스·옛 녹음 해시 PASS · 쓰기 경로 FAIL 2건(산책 행 덮어쓰기 보호·발행 결속) → 46928836e 에서 모두 고침(테스트 113 통과). (1)(4)는 쓰기 뒤.
+  - 미리 만나기: 자체 이야기 9편(go·look·like·have·drink·moo)은 클립이 없어 `point_only`(가리키기만)로 연다. 다음 음성 범위에 `word/{drink,go,have,like,look,moo}` 포함.
+  - 낱말 수: 두 셈 일치 26권, We Play to Learn 만 13/11 로 갈려 `word_count` 비움.
+- **새 음성 범위**(`voice-scope-r5.mts --only` 5권): 9요청(낭독 6 · 이끎 영어 2 = 7권 21클립 · 낱말 1 = 6클립) · 약 5.2분 · 약 $0.07 · sha `b9916ea7…` — **승인 대기, 대기열 넣기 0**.
+- **12-31 어림**(하루 생산 70요청 기준, 실측 통과율 76~80%): r4 53 + r5 9 = 63요청이 하루 몫 안 → 실행자가 12-22 17시 몫을 쓰면 12-23 고침 몫까지 자체 이야기 22·새 본문 5의 또렷한 벌 대부분, 12-24 안팎 개발 발행 가능. 12-31 까지 남는 몫 ≈ 6일 × 70. 실행이 하루 밀릴 때마다 하루씩 밀린다.
+- **main 겹침**: 이 가지가 고친 `scripts/kids/voice/queue/**` 10파일·`gemini-tts.mjs`(+테스트)·`own-story-directions.json` — main 은 merge-base 91717328 이후 `scripts/kids/voice` 를 고치지 않음 → 작은 가지로 깨끗이 합칠 수 있음(`loadOrder` 는 main 에 `scripts/play/stock` 이 없으면 null). 합치지 않음.
+- **구간 가**: 읽어 줄 책 개발 열림 0(낭독 대기) · 그림 산책은 승인 뒤 10.
+- 실행자 예약 명령(사용자가 돌림, main-serving): `VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run` (한국 17시 뒤).
+
+
+**2026-12-22 아침 · 4차(답 받음): 마 적용(자체 이야기 30권 DB·쪽 그림 165객체) · 다 대기열 53항목 승인(sha 0ef2a0b0, 사용자 실행자가 보냄) · 라 16권 들여옴 · 나 막힘(그림 산책 이끎 꾸러미·소리 없음) · 바 보류 · 개발 열림 가 읽어 줄 책 0**
+**하루 낭독 완성 책 수(두 벌·모든 문장): 0** (12-22 이 세션 TTS 0) · 또렷한 벌만 끝난 책 7권(12-17 2 · 12-18 3 · 12-19 2).
+
+## 열리는 책 4차 — 답 받은 뒤(2026-12-22 아침)
+
+### 받은 답과 한 일
+
+| # | 답 | 한 일 |
+| --- | --- | --- |
+| 가 | 실행자 pid 22812·144항목은 사용자가 건 것 · 그 하나만, 이 세션은 돌리지 않음 | 이 세션 `run` 0. 대기열은 main-serving `scripts/kids/voice/queue/queue.json`(사용자 실행자 자리). 12-22 확인 때 pid 22812 는 떠 있지 않음 · `.run.lock` 없음 |
+| 나 | 승인 · 개발 제작자·검수 계정을 개발 DB 에만 | **막힘 — 쓰지 않음.** 그림 산책 13권 모두 개발 발행 관문 사유 `guide`(이끎 꾸러미 없음). 이끎을 넣어도 관문의 「소리 완비」(이끎 영어 클립)가 새 음성 생성이라 승인 다 범위 밖 · 서로 다른 검수 행위자 셋 필요. 계정 설정은 키 이름만 확인(값·비밀번호 읽지 않음, 로그인 0). 자체 이야기 30편 꾸러미도 같은 관문 재료(이끎·미리 만나기 premeet)가 먼저라 넣지 않음 |
+| 다 | 승인 · 섬 1 세 권 남은 문장 + 자체 이야기 30편 또렷한 벌 · plan sha 한 번 보여 주고 진행 | `narration-scope.mts` 로 범위 고정 **sha `0ef2a0b07141b4ae9407ecaa42bf9b8d7c086c7b01e2f983e8390508094c6c35`** = 54요청 · 225문장 · 15분 · $0.20(세 권 24요청·39문장 — Cats 는 요청당 1문장 / 자체 이야기 30요청·186문장 · 장부 재사용 56). 사용자 실행자 대기열에 priority 0 으로 **53 넣음(1 은 이미 대기 중) · 그 53 만 approved** · `q.approvals` 한 줄(by user-chat-20261222-approval-da). 넣기 전 대기열 사본은 스크래치. 자체 이야기 연출표 `scripts/kids/voice/own-story-directions.json` |
+| 라 | 승인 · 5권 먼저, 이어서 14권 | `import-r4-asb.mts`(뒷표지 라이선스 asbLicense → 카탈로그·library_books queued → `reprocess-book --commit`). **5권: ASB 4권 ready**(I Lost My Puppy 14쪽 · Can you see them? 11 · What Is Green 4 · What Colors Do You Like? 12 — 모두 CC BY 4.0 「Creative Commons: Attribution 4.0」, 그림 모두 book-reader-assets 보관) · **Let's Count Birds(Bloom) 못 함 — `BLOOM_API_KEY` 없음**. **14권: 12 ready**, 2권(My Picture Reading Book 9761 · Domestic Birds 9733)은 뒷표지에 글 작가가 없어 처리기가 출처를 만들지 못함 → `failed` 표시. Friends(49583)는 3차 중복 판정대로 넣지 않음. 결과 `scripts/play/sourcing/import-r4-asb.result.json`. 두 AI 아이용·쓰임 판정·이끎 10권은 아직(꾸러미 초안부터 필요) |
+| 마 | 승인 · insert.sql(a447162a…) + 쪽 그림 190장 | sha 일치 확인 → 쪽 그림 190장(내용 주소 165객체, 같은 그림 재사용 25) 해시 대조 뒤 `own-stories/` 에 올림(`upload-pages.mjs`, 재확인 190/190 있음) → insert.sql 그대로 적용(관리 API). DB: own-island1 30행 · 190쪽 · status ready |
+| 바 | 보류 | 하지 않음. 섬 2 꾸러미 세션이 끝나면 다시 묻는다 |
+
+### 보완 (2026-12-22 아침) 반영
+1. 미리 만나기 낱말 `scripts/play/own-stories/premeet-teach-words.json` — **고침: 4차 앞 기록의 「19편 통과 · 11편 밑」은 잘못 셌다. 실제 18편 통과 · 12편 밑**(핍 간식 88.9% 를 빠뜨림). 12편 모두 모르는 뜻 낱말 원형이 하나(have·like·go·look·drink·moo) → 편당 한 낱말 미리 만나기 · `readAloudRatio(…, premeet≤3)` 로 30편 모두 100%. 고쳐 쓸 편 0.
+2·3. 빈칸 규칙·DB 쓰기 사전 승인 — 이 차례의 DB·Storage 쓰기는 모두 위 답(라·마)의 범위다.
+
+### 구간 가 읽어 줄 책 수(운영 · 개발 · 초안)
+- 운영 0 · 개발 0 · 초안: 자체 이야기 30(DB ready · 또렷한 벌 대기열 승인) + 섬 1 글 있는 책 3(남은 문장 대기열 승인) + 새 본문 16(들여옴 · 판정 전).
+- 10권 미만이라 「검수 한 장」 운영 후보 묶음 없음.
+
+### main
+- 앞서 잡혀 있던 잠금(pid 15392)이 풀린 것을 확인하고 잠금을 잡아 ① 문서 43개만 한 커밋 **`e21628871`**(모두 `docs/vocaflow-2.0/*.md`, 내용 변경 없음) → 잠금 해제.
+- ② 다른 세션 추적 변경 33개가 그대로라 **통합하지 않음**(목록은 아래 앞 기록과 같음). push 없음.
+
+### 남은 것
+- 나: 그림 산책 13권 이끎 꾸러미(찾기·세기) → 두 AI 쪽 주석 확정·역할 검수 → 이끎 영어 소리(새 음성 승인 필요) → 개발 발행. 자체 이야기 30편 꾸러미(미리 만나기 포함).
+- 라: 16권 꾸러미 초안 → 쓰임 초안 → 두 AI 아이용·쓰임 판정 → 이끎 10권. Let's Count Birds 는 Bloom 열쇠가 있어야 한다.
+- 다: 사용자 실행자가 다음 몫(한국 17시 뒤)에 보내면 publish(또렷한 벌) — main-serving 의 대기열 코드에는 이 브랜치의 이웃 문장 검사·한 조각 다시 받아 적기가 아직 없다(통합 전).
+- main: ② 정리 뒤 이 브랜치 통합.
+
+### 모름
+- pid 15392(앞서 main 잠금) 주인 · ② 파일 대부분의 소유 세션 · 사용자 실행자가 언제 다시 도는지.
+
+## 열리는 책 4차 — 답 빈칸 때(2026-12-22 새벽 · CLAUDE_CODE_PLAY_OPEN_BOOKS_ROUND4_INSTRUCTION)
+
+### 받은 답과 한 일
+
+사용자 메시지 「승인 답: 가 __ / 나 __ / 다 __ / 라 __ / 마 __ / 바 __」 — **여섯 모두 빈칸이라 답이 없는 것으로 보았다.** 지시문 0 「이 지시문 자체는 승인이 아니다」대로 가~바 아무것도 하지 않았다(마 SQL·Storage 190장·바 DDL·큐 실행·들여오기·개발 발행 0). 준비물은 3차 표 그대로(sha 변경 없음).
+
+DB 확인(읽기만 · 12-22): `own-island1-%` 행 0 · `play_bundle_releases` check `channel = 'default'` · 발행 행 1 · `play_book_bundles` 마지막 갱신 2026-12-20 08:53 UTC — 이 차례 DB 쓰기 0.
+
+### 정한 것 반영(보완 2026-12-22)
+
+1. **읽어 주기 기능어 목록** `scripts/play/own-stories/read-aloud-function-words.json` — 39개(대명사·한정사·지시어·be/조동사·전치사·접속사 + 정본이 보기로 든 `see`). like·look·have·go·up·down 같은 뜻 낱말은 넣지 않았다. `known-ratio.mjs` 에 `readAloudRatio`(기능어 뺀 뜻 낱말 비율) 추가 · `--file` 출력에 함께 표시. 혼자 읽기 `knownRatio`(모든 낱말)는 그대로. 회귀 `__tests__/read-aloud-ratio.test.mjs` 3/3.
+   - 자체 이야기 30편 읽어 주기 적합도: **95% 이상 19편** · 밑 11편 — 뜻 낱말 have(첫 소풍 65.0% · 세는 소풍 73.7%) · like(가족 61.5% · 간식 파티 64.3%) · go(함께 움직이기 81.8% · 발 68.8% · 가족 나들이 86.7% · 반대말 놀이 90.5%) · look(정원 77.8% · 섬 복습 75.0%) · drink(핍 간식 88.9%) · moo(동물 소리 90.9%). 이 동사들은 섬 1 에서 가르치지 않는 뜻 낱말이라 목록에 넣지 않았다. 11편은 그 낱말을 빼고 고쳐 써 두 AI 재검수하거나, 섬 1 뒤 구간으로 둘지 정해야 한다(미정).
+2. 탈락 2편(핍 소풍 · 밤낮)은 버렸다(통과 파일에 없음 · 되살리지 않음).
+3. 앞 단계 DB 쓰기(낱말 수 597 · 묶음 223 · 그림 산책 13행)는 그대로 둔다. **「삭제 외 쓰기 자동 승인」 메모의 자리**: Claude Code 자동 메모리 `C:\Users\kille\.claude\projects\d--workspace-Vocaflow-main-serving\memory\auto-approve-recommended.md`(2026-12-08 다른 Claude 세션 `905db383…` 이 사용자 지시를 받아 적음 — 「같은 날 후속 지시: DB 작업도 삭제 외에는 자동 승인」). 저장소 문서가 아니라 이 PC 의 Claude 메모리다. 12-22 이 메모를 고쳐 「DB 쓰기는 종류 무관 쓰기 전 승인」으로 바꿨다(인덱스 MEMORY.md 한 줄도).
+
+### 구간 가 읽어 줄 책 수
+
+| 출처 | 운영 | 개발 | 초안 |
+| --- | --- | --- | --- |
+| 섬 1 자체 이야기 | 0 | 0 | 30(DB 밖 · 읽어 주기 적합 19 · 낭독 0) |
+| 기존 섬 1 글 있는 책 | 0 | 0 | 3(낭독 미완) |
+| 그림 산책(글 없음 · 읽어 줄 책 아님) | 0 | 0 | 13 |
+| 새 본문(라) | 0 | 0 | 0(들여오지 않음) |
+
+10권이 안 돼 운영 후보 묶음·「검수 한 장」 맨 위 올림은 하지 않았다.
+
+### main 통합 — 못 함
+
+- `Vocaflow-main-serving` 잠금: `claude` pid 15392(살아 있음 · 2026-12-22 02:56 KST 시작 · 이 세션 프로세스 아님) → 남의 잠금이라 읽기 전용. **① 문서 커밋도 하지 않았다.**
+- ① 조율 세션 문서 43개(대기): 수정 `PLAY_EXPANSION_DESIGN.md` · `PLAY_GROWTH_DESIGN.md` + 미추적 `CLAUDE_CODE_PLAY_*_INSTRUCTION.md` 26 · `PLAY_*_DESIGN.md` 14 · `PLAY_GAME_ART_PROMPTS.md`.
+- ② 그 밖(건드리지 않음): 추적 수정 33 — `apps/web/src/app/(main)/library/books/page.tsx`·`lib/library/{genres,catalog/rights-apply,__tests__/recommend-books.test}`(도서관 · 소유 모름) · `lib/textbook/range/*` 4 + `scripts/textbook/full-review.py`(교재 범위 · 모름) · `scripts/lcp/sourcing/**` 4(LCP 소싱 세션) · `scripts/kids/letter-island/{letter-island-release.bundle.json,review-request.json}`(섬 2 꾸러미 고치는 세션 · 모름) · `apps/web/src/lib/play-content/voice-g1.json` · `apps/web/tsconfig.json` · `docs/proposals/segment-design.inbox.md`(구간 설계 세션) · `docs/reports/vcb-compose-*.md` 2 · `docs/vocaflow-2.0/{PLAY_CONTRACT_HANDOFF,PLAY_VISUAL_STYLE,PLAY_VOICE}.md` · `output/claude-team/**` 8 · `scripts/audit/*.result.json` 2. 미추적 약 29,300개(`.local/` · `output/codex/**` · `.vfc-runs/**` 등).
+- `PLAY_CONTRACT_HANDOFF.md` 겹침: main 미커밋 13줄(판 4 `elements.next_app` · 12-16 요청 두 행 · 판 기록 4행)은 **이 브랜치에 이미 커밋된 내용의 일부 사본**이다(판 4 를 넣은 커밋 `af44456be` · 이 브랜치 판에 판 4·next_app·두 요청 행 모두 있음, 그 뒤 판 6~7·§28 까지 더 있음). **맞는 판 = 이 브랜치(feat/play-method-admin)**. main 미커밋 사본은 병합 때 같은 줄 충돌을 낼 수 있어 그 주인이 버리거나 커밋해야 한다. push 없음.
+
+### 독립 검토 4차(Codex GPT-6 · ai_review · 커밋 e02355de9)
+
+1 PASS(기능어 39개 · see 는 정본 보기 · 뜻 낱말 없음 · knownRatio 본문 변경 0) · 2 PASS(대상 없음 — 읽어 줄 책 운영·개발 0) · 3 PASS(diff 에 DB·계정·내려받기·음성 없음 · DB 읽기 확인과 일치) · 4 PASS(letter-island·play-content·public/kids/media 변경 0) · 5 해당 없음(main-serving 문서 커밋 안 함 · 그 사이 main 에 다른 세션 커밋 9e20f5f14·566dafdaa).
+
+### 남은 것
+- 승인 여섯의 실제 답(가~바). 마 → 다 → 라 → 나 → 가 → 바 차례(지시 2).
+- 읽어 주기 95% 밑 자체 이야기 11편 처리 결정.
+- main 잠금(pid 15392) 풀림 + ② 정리 뒤 ① 문서 커밋·통합.
+
+### 모름
+- pid 15392(main 잠금)·pid 22812(대기열 실행자)·승인 sha `e016f72a…` 를 누가 걸었는지.
+- ② 파일 대부분의 소유 세션.
+
+
+## 열리는 책 3차(2026-12-21 밤 · CLAUDE_CODE_PLAY_OPEN_BOOKS_ROUND3_INSTRUCTION)
+
+### 승인 여섯 — 답과 한 일
+
+같은 메시지로 여섯을 물었다(23:2x KST). **답 아직 없음 → 여섯 모두 아무것도 하지 않았다**(DB·Storage·계정·열쇠·음성·내려받기 0).
+
+| # | 무엇 | 답 | 한 일 · 준비물 |
+| --- | --- | --- | --- |
+| 가 | 실행자 pid 22812 · 승인 sha `e016f72a…` 144항목이 사용자가 건 것인지 | 모름(대기) | 항목 144(12-19·12-21 추가) · 보냄 70+70 · 상태 고침 77 · 끝 61 · 갈림 2 · 대기 4 · 68권. 대기열 `approved` 기록은 sha `1ff1d8cd…`(18요청 · 12-16) 하나뿐 — e016f72a 의 승인 기록은 저장소에서 못 찾음 |
+| 나 | 개발 제작자·검수 계정으로 꾸러미 쓰기 | 대기 | 계정 설정 파일은 읽지 않았다 |
+| 다 | 새 음성 범위(섬 1 세 권 남은 문장 · 자체 이야기 30편) | 대기 | 추정 약 71요청(자체 이야기 245문장 ≈32 · 세 권 39문장 문장당 1) · 지금 값 약 $0.64(12-31 뒤 두 배). 자체 이야기는 DB 밖이라 `cli.mjs plan` sha 는 마 적용 뒤 고정 |
+| 라 | 새 본문 들여오기(5권 → 14권) | 대기 | 5권 = I Lost My Puppy · Can you see them? · What Is Green · What Colors Do You Like?(ASB, 「You are free to download, copy, translate or adapt…」 CC BY 4.0) · Let's Count Birds(Bloom, 「Copyright © 2022, SIL LEAD, Inc. CC BY 4.0」). 파일 크기 모름(내려받지 않음) |
+| 마 | 자체 이야기를 꾸러미로(DB 쓰기) | 대기 | `scripts/play/own-stories/approval-ma/insert.sql` sha256 `a447162a…2fd62b`(30행 · status ready) · 되돌리기 `rollback.sql` `c01f0b84…04bd00` · 올릴 쪽 그림 190장 4.9MB `uploads.json` |
+| 바 | 개발 전용 꾸러미에 섬 2 | 대기 | `scripts/play/bundle/dev-channel/ddl.sql` `fd4857d5…c20ae6`(채널 check 에 'dev') · 넣기 틀 · 되돌리기 `3a6e2192…f1b235`. 섬 2 꾸러미(61유닛 = 섬 1 31 + 섬 2 30)는 **다른 세션이 main 에서 고치는 중**(manifest sha 3e69e9e6… → 147cac07…, 미커밋)이고 검수자 ≠ claude 검수 기록이 없다 — 그 둘이 끝나야 SQL 의 sha 를 고정한다 |
+
+### 1. 섬 1 자체 이야기 — 두 AI 통과 30편
+
+- 33편 중 32편 글을 썼다(해와 달은 그림 한 장 — 쓰지 않음). 쪽마다 그림 칸을 열어 보고 1~2문장 · 4~8쪽 · 되풀이 문형.
+- 검수: Claude(claude-opus-5-5) · Codex(GPT-6) 따로, 그림을 열어서. 1차 일치 17편 → 걸린 15편을 한 번 고쳐 다시 검수 → 13편 더 통과. **통과 30편**, 탈락 2편(핍 소풍 — 그림에 덥고 추운 기색 없음 · 밤낮 — 해·달과 화살표가 따로인 카드). 두 번째 고침 뒤 멈춤(같은 원인 두 사이클 규칙).
+- 가장 많이 걸린 까닭: 따로 놓인 두 카드 사이 관계(in · on · 손에 듦)를 글로 말함 — 고친 판은 카드마다 보이는 것만 말한다.
+- 아는 낱말 비율(그 유닛을 마친 섬 1 아이 · 선언한 사이트 워드 포함): 28편 100% · 핍 간식 95.7% · 동물 소리 96.6%. **사이트 워드를 빼면 26~63%** — 섬 1 은 사이트 워드를 가르치지 않는다(`sight-words.json` 비어 있음). 편마다 넷까지 선언한 사이트 워드(i · see · a · the · my · is · here …)를 섬 1 에서 언제 가르칠지는 사용자 결정 거리.
+- 파일: `scripts/play/own-stories/stories-passed-20261221.json` · 검수 답 `answers/r1|r2/` · 비율 `known-ratio.mjs` · 쪽 그림·SQL `build-books.mts`.
+- 옛 SAPI 녹음·발행 코스 이야기 활동은 건드리지 않았다. 아직 DB 밖·낭독 없음이라 **읽어 줄 책으로 세지 않는다**.
+
+### 구간 가 읽어 줄 책 수(원천별)
+
+| 원천 | 운영 | 개발 | 초안(낭독 남음) |
+| --- | --- | --- | --- |
+| 이미 들여온 그림책(섬 1 쓰임) | 0 | 0 | 3 |
+| 새 본문 후보(라) | 0 | 0 | 0(들여오기 대기) |
+| 자체 이야기(마·다) | 0 | 0 | 0(30편 글 통과 · DB 밖) |
+| 합계 | **0** | **0** | 3 |
+
+### 재고 표(23:1x KST 재측정 · `band-stock.mts`)
+
+| 구간 | 최소 | 읽어 줄 책 운영 · 개발 · 초안 | 그림 산책 운영 · 개발 · 전체 | 막힘(낭독 · 쓰임 · 관문) |
+| --- | --- | --- | --- | --- |
+| 가 섬 1 | 30 | 0 · 0 · 3 | 0 · 0 · 13 | 3 · 0 · 0 |
+| 나 섬 2~3 | 40 | 0 · 16 · 341 | 0 · 0 · 0 | 334 · 288 · 326 |
+| 다 섬 4~5 | 80 | 0 · 0 · 223 | — | 223 · 223 · 223 |
+| 라 섬 6 | 60 | 0 · 0 · 0 | — | — |
+| 라 열린 바다 | 150 | 0 · 16 · 449 | — | 444 · 393 · 433 |
+
+### 3. 대기열 — 이웃 문장 섞임 검사
+
+- `verify.mjs` `neighbourBleed` · `confirmSingles`, `run.mjs` `single_confirm`(기본 켬): 여러 조각 요청에서 통과한 조각을 하나씩 다시 받아 적어, 앞 문장 끝·뒤 문장 머리가 붙었거나 글이 다르면 실패(고침 대기열). 묶음 받아 적기 불일치에도 `neighbour_sentence:prev|next` 사유를 함께 단다. 음성 테스트 127/127. 커밋 `feat(voice): 대기열 통과 조건에 이웃 문장 섞임 검사`.
+- 받아 적기 호출이 통과 조각 수만큼 는다(TTS 요청 수는 그대로). 실행자는 승인 가의 답 전까지 돌리지 않았다 — 오늘 이 세션의 TTS·받아 적기 호출 0.
+
+### 4. main 통합 — 막힘
+
+- 시험 병합(`git merge-tree`)은 충돌 없음. 그러나 main-serving 에 다른 세션의 미커밋 변경 35파일이 있고 그 가운데 `PLAY_CONTRACT_HANDOFF.md` 가 이 브랜치와 겹친다 — 정책(깨끗한 main · 다른 세션 소유 없음)에 맞지 않아 병합하지 않았다. 차례는 계약 문서 「통합 차례」에 적었다. push 없음.
+
+### 독립 검토(Codex · ai_review)
+
+- 전문 `reviews/play-open-books-r3-ai-review-20261221.md`(Codex). **1 PASS**(무작위 10편 59쪽 그림 열어 대조 · 씨앗 20261221 · 두 편 손계산 95.7%·96.6% 일치) · **2 PASS**(구간 가 읽어 줄 책 0권 — 자체 이야기를 세지 않음) · **3 FAIL/모름**: 3차에는 무단 사용 증거 없음 · 비밀값 커밋 없음 · 마·바는 준비물. 그러나 같은 날 앞 단계 커밋에 DB 쓰기(word_count 597 · series 223 · 그림 산책 13행 재작성·ai_agreement)와 자체 저장소 그림 받기가 있어 「오늘 쓰기 0」은 아니다 — 이것들은 2차까지의 승인(삭제 외 DB 쓰기 자동 승인 메모 · 2차 진행 기록)으로 한 것이고 승인 e016f72a·pid 22812 는 여전히 모름. 마·바 미적용은 DB 로 직접 확인(23:3x: own-island1 행 0 · 채널 check `channel = 'default'` · 발행 행 1) · **4 PASS**(운영 꾸러미 파일·녹음 1,208개 변경 0 · play-content 는 storyweaver-usage.ts 판정 함수 추가뿐, 코스 정의 변경 0) · **5 모름**(받아 적기는 Gemini 호출 — 승인 가 뒤).
+
+### 남은 것 · 모름
+
+- 남은 것: 승인 여섯 답 · 섬 2 꾸러미 확정과 검수(다른 세션) · main 정리 뒤 통합 · 자체 이야기 낭독(다) · 들여오기 뒤 판정·이끎(라).
+- 모름: e016f72a 승인자 · 실행자 pid 22812 주인 · 새 본문 파일 크기 · 섬 1 사이트 워드 교육 시점.
 
 ## 열리는 책 2차(2026-12-21 저녁 · CLAUDE_CODE_PLAY_OPEN_BOOKS_ROUND2_INSTRUCTION)
 
