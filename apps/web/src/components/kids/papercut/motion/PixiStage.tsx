@@ -56,8 +56,18 @@ export function pauseStagesIn(root: Element | null): void {
   if (!root) return
   for (const [host, stop] of stages) if (root.contains(host)) stop()
 }
+/** 멈춘 채 한 장만 다시 그리는 함수(장면 상자 → 그리기) */
+const redrawers = new Map<HTMLElement, () => void>()
+/**
+ * root 안의 장면 층을 멈춘 채 이 프레임에 한 장 그린다 — 화면 밖에 숨겨 데운 장면 층은 그 사이 그림을 잃어(투명) 보일 때 비었다
+ * (r5 후속 녹화: 바다→섬 당기기 동안 크림 바탕에 깃발만). 당기기 시작 프레임에 부른다.
+ */
+export function redrawStagesIn(root: Element | null): void {
+  if (!root) return
+  for (const [host, draw] of redrawers) if (root.contains(host)) draw()
+}
 
-export function PixiStage({ name, build, reduced, onReady, onFallback, className, style, paused = false }: {
+export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, className, style, paused = false }: {
   name: string
   /** 잠깐 그리기를 멈춘다(마지막 그림은 그대로 남는다) — 바다→섬 당기는 동안 뒤에 남은 바다 물결처럼 보이는 동안 다시 그릴 까닭이 없는 때 */
   paused?: boolean
@@ -65,6 +75,8 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
   reduced: boolean
   onReady?: () => void
   onFallback?: (reason: string) => void
+  /** 돌기 시작한(처음·멈춤이 풀린) 뒤 두 프레임을 실제로 그렸다 — 그 전에는 화면의 캔버스가 비어 있을 수 있다 */
+  onDrawn?: () => void
   className?: string
   style?: CSSProperties
 }) {
@@ -74,9 +86,11 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
   const pausedRef = useRef(paused)
   pausedRef.current = paused
   const applyRef = useRef<(() => void) | null>(null)
-  useEffect(() => { applyRef.current?.() }, [paused])
-  const cb = useRef({ onReady, onFallback })
-  cb.current = { onReady, onFallback }
+  // 돌기 시작한 뒤 남은 프레임 수(0 = 알렸음)
+  const drawnWait = useRef(2)
+  useEffect(() => { if (!paused) drawnWait.current = 2; applyRef.current?.() }, [paused])
+  const cb = useRef({ onReady, onFallback, onDrawn })
+  cb.current = { onReady, onFallback, onDrawn }
 
   useEffect(() => {
     const el = host.current
@@ -142,6 +156,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
           const dt = Math.min(ticker.deltaMS / 1000, 0.1)
           clock += dt
           stats.frames++
+          if (drawnWait.current > 0 && --drawnWait.current === 0) cb.current.onDrawn?.()
           stats.dts.push(ticker.deltaMS)
           if (stats.dts.length > 600) stats.dts.shift()
           if (stats.fpsCap >= 60) {
@@ -173,6 +188,8 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, className
         cleanups.push(() => { applyRef.current = null })
         stages.set(el, () => { pausedRef.current = true; apply() })
         cleanups.push(() => { stages.delete(el) })
+        redrawers.set(el, () => { try { app?.render() } catch { /* 다음 그리기에서 */ } })
+        cleanups.push(() => { redrawers.delete(el) })
         const onVis = () => { visible = !document.hidden; apply() }
         const onInput = () => { lastInput = performance.now(); apply() }
         document.addEventListener('visibilitychange', onVis)

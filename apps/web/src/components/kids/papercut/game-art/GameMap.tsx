@@ -6,7 +6,7 @@
 // 자료 의미·누름 동작은 PaperMap 이 정하고 여기는 그리기만 한다.
 'use client'
 import './game-map.css'
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfxStep } from '@/lib/play-content/sfx'
 import { PixiStage, pauseStagesIn } from '../motion/PixiStage'
 import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene'
@@ -23,15 +23,50 @@ import { PathFollower } from '../motion/core'
 
 const at = ([x, y]: readonly [number, number], extra?: CSSProperties): CSSProperties => ({ ...extra, left: `${x}%`, top: `${y}%` })
 
+/**
+ * 장면 층 상태 — 'on' 이면 DOM 바탕 그림을 숨긴다. 돌아가는 장면 층은 준비(onReady) 뒤 화면에서 두 프레임 그린 다음에 'on'
+ * (r5 후속 녹화: 바탕을 먼저 숨기면 섬 안 첫 0.3~0.4초가 크림 바탕에 깃발만 떴다). 멈춘 채 세운 장면 층은 준비 0.5초 뒤 'on'.
+ */
+function useCanvasShown(paused: boolean, hasStage = true) {
+  const [ready, setReady] = useState<'on' | 'fallback' | undefined>(undefined)
+  // 장면 층을 떼면(당기는 동안 deferCanvas) 준비 상태도 지운다 — 캔버스 없는 판의 바탕을 숨기면 크림 바탕에 깃발만 뜬다
+  useEffect(() => { if (!hasStage) setReady(undefined) }, [hasStage])
+  const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
+  const [drawn, setDrawn] = useState(false)
+  useEffect(() => { if (paused) setDrawn(false) }, [paused])
+  useEffect(() => {
+    if (ready !== 'on') { setCanvas(ready); return }
+    // 멈춘 채 세운 장면 층(숨겨 데운 섬)은 준비 0.5초 뒤 바탕을 숨긴다 — 당기기 시작 프레임에 redrawStagesIn 이 한 장 다시 그린다.
+    // 바탕을 계속 보이면 당기는 첫 프레임에 큰 그림을 풀어 그려 ×4 에서 당기기가 51.6 프레임으로 떨어졌고, 막 세운 장면 층(그림이 아직
+    // 올라가지 않음)에서 바로 숨기면 당기는 동안 크림 바탕에 깃발만 떴다(바다에 오자마자 누름).
+    if (paused) {
+      setCanvas(undefined)
+      const t = window.setTimeout(() => setCanvas('on'), 500)
+      return () => window.clearTimeout(t)
+    }
+    // 돌아가는 장면 층은 화면에서 실제로 두 프레임 그린 뒤(onDrawn)에 바탕을 숨긴다 — 그 전 캔버스는 비어 있을 수 있다
+    setCanvas(drawn ? 'on' : undefined)
+  }, [ready, paused, drawn])
+  return { canvas, onReady: () => setReady('on'), onFallback: () => setReady('fallback'), onDrawn: () => setDrawn(true) }
+}
+
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 /** 그림 비율을 지키며 화면을 덮는 무대(가운데 맞춤). 안쪽 좌표는 그림 기준 % */
 export function GameStage({ bg, className, children, label, canvas }: { bg: string; className?: string; children: ReactNode; label?: string; canvas?: 'on' | 'fallback' }) {
   const a = gameAsset(bg)
+  // 바탕 그림이 아직 읽히지 않았으면 판 전체를 숨긴다(r5 후속 녹화: 막 붙은 바탕 img 가 미리 풀어 둔 같은 그림이어도 0.1~0.3초 늦게
+  // 읽혀, 섬 판이 크림 바탕에 깃발만 떴다). 숨긴 동안은 아래 화면(당기는 바다)이 그대로 비친다. 읽기 실패도 보인다(DOM 그림 그대로).
+  const img = useRef<HTMLImageElement>(null)
+  const [loaded, setLoaded] = useState(false)
+  useIsoLayoutEffect(() => { if (img.current?.complete) setLoaded(true) }, [a?.src])
   if (!a) return null
   return (
     <div className="gm-host">
-      <div className={`gm-stage${className ? ` ${className}` : ''}`} style={{ ['--gm-ar' as string]: `${a.w} / ${a.h}`, ['--gm-arn' as string]: a.w / a.h }} data-game-bg={bg} data-canvas={canvas} role="group" aria-label={label}>
+      <div className={`gm-stage${className ? ` ${className}` : ''}`} style={{ ['--gm-ar' as string]: `${a.w} / ${a.h}`, ['--gm-arn' as string]: a.w / a.h }} data-game-bg={bg} data-canvas={canvas} data-bg-wait={loaded ? undefined : 'true'} role="group" aria-label={label}>
+        {/* 동기 그리기: 바탕이 늦게 풀려 크림 바탕에 깃발만 뜨는 프레임이 없게(r5 후속 녹화 — 섬 안 첫 0.3초) */}
         {/* eslint-disable-next-line @next/next/no-img-element -- 배경 그림 한 장(정적 webp, 크기 고정) */}
-        <img className="gm-bg" src={a.src} alt="" aria-hidden="true" draggable={false} />
+        <img ref={img} className="gm-bg" src={a.src} alt="" aria-hidden="true" draggable={false} decoding="sync" onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} />
         {children}
       </div>
     </div>
@@ -87,7 +122,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
   /** 영어 소리가 나는 중 — 배경 움직임 절반 */
   listening?: boolean
 }) {
-  const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
+  const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused)
   const listeningRef = useRef(listening)
   useEffect(() => {
     const a = gameAsset('island1-path-map')
@@ -161,7 +196,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
       <div className="gm-sea-camera" ref={camera} data-opening={opening ?? undefined} onPointerDownCapture={skipOpening}
         style={opening !== null ? { transformOrigin: `${slot(opening).x}% ${slot(opening).y}%` } : undefined}>
       {/* 바탕(물·빈 자리·뱃길 점)을 그리는 장면 층도 같은 카메라 안 — 당겨 들어갈 때 섬만 미끄러져 빈 자리가 남지 않는다(독립 채점 r1) */}
-      <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} paused={paused} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
+      <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} paused={paused} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />
       <ol className="pm-islands gm-islands" aria-label="섬 여섯">
         {islands.map((island, index) => {
           const no = (index + 1) as IslandNo
@@ -321,7 +356,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   const summit = onPath ? ISLAND1_PATH_SUMMIT : ISLAND1_SUMMIT
   const spot = (n: IslandNode) => spots[Math.min(n.level, 4)][Math.min(n.index, 5)]
   // 장면 층(Pixi) — 되면 배경·자리·핍을 캔버스가 그리고 DOM 단추는 같은 좌표에서 누름만 받는다. WebGL 이 없으면 아래 DOM 그림 그대로.
-  const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
+  const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused, !deferCanvas)
   const scene = useRef<IslandSceneHandle | null>(null)
   // 장면 카메라를 따라가는 DOM 층(깃발 줄·종이배·자리 단추) — 매 프레임 React 를 거치지 않고 변수만 바꾼다
   const camLayer = useRef<HTMLDivElement | null>(null)
@@ -401,7 +436,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   }, [bg, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
     <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
-      {!deferCanvas && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />}
+      {!deferCanvas && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}

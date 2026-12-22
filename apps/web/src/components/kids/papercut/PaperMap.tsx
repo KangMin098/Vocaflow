@@ -7,6 +7,7 @@
 'use client'
 import './paper-map.css'
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import type { PaperMapProps } from './contracts'
 import type { PlayLevel } from '@/app/kids/_data/bundles'
 import { activityWords, type KidsCourse, type KidsUnit, type KidsWord } from '../contracts'
@@ -23,7 +24,8 @@ import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
 import { DIVE_MS, GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
-import { pauseStagesIn } from './motion/PixiStage'
+import { pauseStagesIn, redrawStagesIn } from './motion/PixiStage'
+import { holdLeaving, releaseHold } from './game-art/hold'
 import { SEA7_SLOTS } from './game-art/sea7-slots'
 import { wordArt } from './game-art/word-art'
 
@@ -475,7 +477,8 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   function enter(index: number) {
     if (!isReady(islands, index) || diving.current) return
     if (seaArt && island1Art && index === 0 && !reducedMotion()) {
-      const warmEl = warm ? document.querySelector<HTMLElement>('[data-map-view="island-warm"]') : null
+      // 배가 당기는 동안 섬이 데워졌을 수 있다(이 함수는 누른 순간의 값으로 불린다) — 지금 화면에서 찾는다
+      const warmEl = document.querySelector<HTMLElement>('[data-map-view="island-warm"]')
       const sea = seaRef.current
       if (diveTimer.current) clearTimeout(diveTimer.current)
       if (warmEl && sea) {
@@ -483,6 +486,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         // (측정 ×4: 당기는 중 React 조각·바다 장면 층이 프레임마다 33ms), 끝난 뒤 한 번에 섬 안 화면으로 넘긴다.
         // 소리는 누른 섬의 흔들림(wobble)이 이미 냈다 — 같은 소리를 겹쳐 내지 않는다.
         pauseStagesIn(sea)
+        redrawStagesIn(warmEl)
         // 바다 소품 움직임은 배가 떠날 때(GameSea) 이미 멈췄다 — 보이는 채로 카메라와 함께 커지며 옅어진다
         // 누름은 .gm-diving 의 pointer-events 가 막고 Esc 는 diving 이 막는다 — inert 는 붙이지 않는다(바다 전체 스타일을 다시 계산했다 · 측정 ×4 23ms)
         sea.classList.add('gm-diving')
@@ -497,13 +501,29 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         }, DIVE_MS + 80)
         return
       }
+      // 아직 데우지 못한 섬(바다에 오자마자 누름): 섬 그림이 풀리기 전에 당기면 섬 판이 크림 빈 바탕에 깃발만 보인다
+      // (r5 독립 채점 flow 14.6s 0.7초). 당긴 바다를 그대로 둔 채 섬 그림이 풀리길 기다렸다가(최대 0.7초) 들어간다.
       sfx('paper-swish')
-      setInside(index)
-      setDive(index)
-      diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80)
+      diving.current = true
+      const go = () => { if (!diving.current) return; diving.current = false; setInside(index); setDive(index); diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80) }
+      const bg = gameAsset('island1-path-map')
+      if (bg && typeof Image !== 'undefined') {
+        const img = new Image()
+        img.src = bg.src
+        void Promise.race([img.decode().catch(() => undefined), new Promise(r => setTimeout(r, 700))]).then(go)
+      } else go()
       return
     }
     sfx('paper-swish')
+    // 움직임 줄이기(당기기 없음)의 게임 그림 섬 1: 바다를 섬 그림이 풀릴 때까지 붙잡아 둔다(r5 후속 녹화 — 새로 붙은 섬 바탕이
+    // 0.1초 남짓 늦게 읽혀 크림 바탕에 빈 자리 고리만 보였다). 붙잡기는 바다가 떨어지는 같은 커밋에 걸고, 섬이 선 직후 풀기를 건다.
+    const sea = seaRef.current
+    if (seaArt && island1Art && index === 0 && sea) {
+      holdLeaving(sea)
+      flushSync(() => setInside(index))
+      releaseHold(document.querySelector<HTMLElement>('[data-map-view="island"]'))
+      return
+    }
     playTransition(() => setInside(index))
   }
   function back() {

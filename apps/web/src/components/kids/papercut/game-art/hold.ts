@@ -2,7 +2,8 @@
 // 장면 붙잡기(r5 §1) — 한 장면이 떠날 때 그 모습을 그대로 베껴 같은 자리에 남겨 두고,
 // 다음 장면의 그림이 다 풀린(decode) 뒤 한 프레임에 걷어 낸다. 그 사이 단색 바탕·빈 화면이 화면에 나오지 않는다.
 // 4회차 녹화: 홈→바다 청록 단색 4프레임, 섬→고르기·마침 시작 크림 빈 화면, 시작 단추 뒤 빈 그루터기 0.2~0.3초.
-// 장면 층(WebGL 캔버스)은 DOM 베끼기로는 비어 나오므로, 캔버스마다 등록한 찍개(그리기 → 2D 캔버스로 복사)로 같은 프레임 그림을 넣는다.
+// 떠나는 DOM 을 베끼지 않고 그대로 다시 붙인다(베낀 그림은 다시 풀어 그리느라 비어 보였다). 장면 층(WebGL 캔버스)은 곧 지워지므로,
+// 캔버스마다 등록한 찍개(그리기 → 2D 캔버스로 복사)로 같은 프레임 그림을 옆에 둔다.
 // 핍 이어 걷기: 베낀 장면의 핍 자리에서 새 장면의 핍 자리로 같은 핍이 옮겨 가 보이게(FLIP) — 핍이 0 마리·두 마리인 프레임이 없다.
 'use client'
 import { useLayoutEffect, type RefObject } from 'react'
@@ -17,7 +18,7 @@ export function registerSnapshot(canvas: HTMLCanvasElement, snap: () => HTMLCanv
 type Held = { el: HTMLElement; source: HTMLElement; pip: DOMRect | null; timer: number; born: number }
 let held: Held | null = null
 /** 다음 장면이 오지 않아도 이만큼 뒤에는 걷는다(앱 밖으로 나갈 때) */
-const HOLD_MAX_MS = 900
+const HOLD_MAX_MS = 1300
 /** 그림 풀기를 이만큼까지만 기다린다 */
 const DECODE_MAX_MS = 700
 
@@ -43,55 +44,110 @@ function biggestPip(root: ParentNode): Element | null {
   return best
 }
 
+let styled = false
+function ensureHeldStyle() {
+  if (styled || typeof document === 'undefined') return
+  styled = true
+  const st = document.createElement('style')
+  st.dataset.pcHold = 'true'
+  // 떼었다 다시 붙인 요소는 CSS 움직임이 처음부터 다시 돈다(등장 움직임 — 홈 층이 아래서 올라오며 크림 바탕이 드러났다).
+  // 음수 지연 = 이미 한참 지난 것으로(한 번 움직임은 끝 상태 · 되풀이는 어느 한 때) · 전환은 끈다
+  st.textContent = '[data-pc-held],[data-pc-held] *{animation-delay:-60s!important;transition:none!important}'
+  document.head.appendChild(st)
+}
+
 function drop(h: Held) {
   window.clearTimeout(h.timer)
   h.el.remove()
+  h.source.remove()
   if (held === h) held = null
 }
 
+/** 베낀 장면은 읽기·찾기에서 빠진다(같은 이름의 단추·검사 표식이 둘이 되지 않게) */
+const STRIP = ['id', 'data-testid', 'aria-label', 'aria-current', 'role', 'href', 'data-art-scene', 'data-papercut-screen', 'data-map-view', 'data-control']
+
 /**
  * 떠나는 장면을 붙잡는다 — 레이아웃 효과 정리(DOM 이 아직 붙어 있을 때)에서 부른다.
- * 베낀 장면은 원래 부모의 같은 자리(같은 선택자가 맞는다)에 고정 위치로 남고, 누름·읽기에서 빠진다.
+ * 베끼지 않고 떠나는 그 DOM 을 그대로 다시 붙인다(r5 독립 채점 후속): cloneNode 로 베낀 그림(img)은 새 요소라 크롬이
+ * 큰 그림을 다시 풀어 그리는 0.4~0.5초 동안 비어 그려졌다(flow 6.2s 홈 → 크림 바탕에 꼬리표만). 원래 요소는 이미 풀린
+ * 그림·진행 중인 움직임을 그대로 가진다. React 는 이 정리가 끝난 뒤 그 요소를 떼어 내므로, 같은 커밋이 끝난 직후(마이크로태스크)
+ * 떨어졌는지 보고 같은 자리에 고정 위치로 다시 붙인다. 떨어지지 않았으면(개발 모드 효과 재실행 등) 붙잡지 않는다.
  */
 export function holdLeaving(el: HTMLElement | null): void {
   if (!el?.isConnected || typeof window === 'undefined') return
   const rect = el.getBoundingClientRect()
   if (rect.width < 2 || rect.height < 2) return
-  // 바깥 장면과 안쪽 장면이 함께 떠나면(바깥이 먼저 불린다) 바깥 베낌을 지킨다
+  // 바깥 장면과 안쪽 장면이 함께 떠나면(바깥이 먼저 불린다) 바깥 붙잡기를 지킨다
   if (held && held.source !== el && held.source.contains(el) && performance.now() - held.born < 50) return
   if (held) drop(held)
   const pipEl = biggestPip(el)
-  const clone = el.cloneNode(true) as HTMLElement
-  // 캔버스(장면 층)는 지금 그림을 찍어 넣는다
-  const from = el.querySelectorAll('canvas')
-  const to = clone.querySelectorAll('canvas')
-  from.forEach((c, i) => {
+  // 장면 층(WebGL 캔버스)은 곧 장면 층 정리가 지운다 — 지금 그림을 찍어 두었다가 캔버스 바로 뒤에 같은 모양으로 둔다
+  const shots: { c: HTMLCanvasElement; copy: HTMLCanvasElement; parent: Node | null; next: Node | null }[] = []
+  el.querySelectorAll('canvas').forEach(c => {
     const copy = snappers.get(c)?.() ?? null
-    const target = to[i]
-    if (!target) return
-    if (copy) {
-      copy.className = target.className
-      copy.setAttribute('style', target.getAttribute('style') ?? '')
-      target.replaceWith(copy)
-    } else target.remove()
+    if (!copy) return
+    copy.className = c.className
+    copy.setAttribute('style', c.getAttribute('style') ?? '')
+    shots.push({ c, copy, parent: c.parentNode, next: c.nextSibling })
   })
-  clone.setAttribute('aria-hidden', 'true')
-  clone.setAttribute('inert', '')
-  clone.removeAttribute('id')
-  clone.dataset.pcHeld = 'true'
-  // 베낀 장면은 읽기·찾기에서 빠진다(같은 이름의 단추·검사 표식이 둘이 되지 않게)
-  const STRIP = ['id', 'data-testid', 'aria-label', 'aria-current', 'role', 'href', 'data-art-scene', 'data-papercut-screen', 'data-map-view', 'data-control']
-  for (const n of [clone, ...clone.querySelectorAll('*')]) for (const a of STRIP) n.removeAttribute(a)
-  Object.assign(clone.style, {
-    position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`,
-    margin: '0', zIndex: '2147483000', pointerEvents: 'none', translate: 'none', transform: 'none', inset: 'auto',
-  })
-  ;(el.parentElement ?? document.body).appendChild(clone)
-  const h: Held = { el: clone, source: el, pip: pipEl ? pipEl.getBoundingClientRect() : null, timer: 0, born: performance.now() }
+  // 붙일 곳: 바로 위 부모는 같은 커밋에 함께 떠날 수 있다(시작 → 고르기: 활동 틀이 갈아 끼워진다 — r5 독립 채점 모션).
+  // 오래 남는 종이 공예 뿌리(.pc-root)에 붙이고, 그 사이 조상은 상자 없는 껍데기(display: contents)로 다시 세워
+  // 조상에 기댄 모양 규칙이 그대로 맞게 한다.
+  const anchor = (el.classList.contains('pc-root') ? null : el.parentElement?.closest<HTMLElement>('.pc-root')) ?? el.parentElement ?? document.body
+  const chain: HTMLElement[] = []
+  for (let p = el.parentElement; p && p !== anchor; p = p.parentElement) chain.unshift(p)
+  let host: HTMLElement = anchor
+  let top: HTMLElement | null = null
+  for (const a of chain) {
+    const shell = a.cloneNode(false) as HTMLElement
+    for (const n of STRIP) shell.removeAttribute(n)
+    shell.removeAttribute('style')
+    shell.style.display = 'contents'
+    shell.setAttribute('aria-hidden', 'true')
+    shell.setAttribute('inert', '')
+    shell.dataset.pcHeld = 'shell'
+    host.appendChild(shell)
+    top ??= shell
+    host = shell
+  }
+  const h: Held = { el: top ?? el, source: el, pip: pipEl ? pipEl.getBoundingClientRect() : null, timer: 0, born: performance.now() }
   h.timer = window.setTimeout(() => drop(h), HOLD_MAX_MS)
   held = h
-  const s = stats()
-  if (s) s.held++
+  queueMicrotask(() => {
+    if (held !== h) return
+    if (el.isConnected) {
+      // 떠나지 않았다 — 껍데기만 걷는다
+      if (top) top.remove()
+      window.clearTimeout(h.timer)
+      held = null
+      return
+    }
+    ensureHeldStyle()
+    el.setAttribute('aria-hidden', 'true')
+    el.setAttribute('inert', '')
+    el.dataset.pcHeld = 'true'
+    // 안쪽 id 와 SVG 그림 주소(image·use 의 href)는 남긴다 — 핍·나팔새·하트는 SVG <image href> 로 그려지고 clipPath·filter 는
+    // url(#id) 로 걸려 있어, 지우면 붙잡은 장면에 그림이 통째로 안 그려졌다(r5 후속 녹화: 시작 → 고르기 빈 그루터기 0.25초).
+    // 겹치는 id 는 붙잡는 동안(≤1.3초)뿐이다. 지우는 href 는 링크(a)의 것이다.
+    for (const n of [el, ...el.querySelectorAll('*')]) {
+      const svgRef = n instanceof SVGElement && n.tagName.toLowerCase() !== 'a'
+      for (const a of STRIP) if (!(a === 'id' && n !== el) && !(a === 'href' && svgRef)) n.removeAttribute(a)
+    }
+    // inset 을 먼저 비우고 left/top 을 쓴다 — 뒤에 inset: auto 를 쓰면 left/top 이 덮여 원래 흐름 자리(새 장면 아래, 화면 밖)로 밀렸다
+    el.style.inset = 'auto'
+    Object.assign(el.style, {
+      position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`,
+      margin: '0', zIndex: '2147483000', pointerEvents: 'none', translate: 'none', transform: 'none',
+    })
+    // 장면 층 정리가 이미 캔버스를 뗐으면(같은 커밋 끝에 정리가 먼저 돌 수 있다) 원래 자리에 넣는다
+    for (const { c, copy, parent, next } of shots) {
+      if (c.parentNode) c.after(copy)
+      else if (parent) parent.insertBefore(copy, next && next.parentNode === parent ? next : null)
+    }
+    host.appendChild(el)
+    const s = stats()
+    if (s) s.held++
+  })
 }
 
 /** 장면 안 그림 주소(img · svg image · 배경 그림 변수 없이 보이는 것만) */
@@ -113,10 +169,30 @@ function imageUrls(root: HTMLElement): string[] {
 export function releaseHold(el: HTMLElement | null): void {
   const h = held
   if (!h || !el || typeof window === 'undefined') return
-  const urls = imageUrls(el)
-  const decode = Promise.all(urls.map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => undefined) }))
+  // 새 장면의 그림은 그 요소 자체로 풀고(따로 만든 Image 로 풀면 화면의 그 요소는 크롬이 나중에 풀어 그려 0.3초 남짓 비었다 — r5 후속 녹화),
+  // 동기 그리기로 바꿔 걷는 프레임에 이미 그려져 있게 한다
+  const imgs = [...el.querySelectorAll('img')]
+  for (const i of imgs) if (i.decoding !== 'sync') i.decoding = 'sync'
+  const urls = imageUrls(el).filter(u => !imgs.some(i => (i.currentSrc || i.src) === u))
+  const decode = Promise.all([
+    ...imgs.map(i => i.decode().catch(() => undefined)),
+    ...urls.map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => undefined) }),
+  ])
   const cap = new Promise(res => window.setTimeout(res, DECODE_MAX_MS))
-  void Promise.race([decode, cap]).then(() => {
+  // 붙잡은 장면에 핍이 있었으면 새 장면에 핍이 실제로 설 때까지(최대 0.6초) 더 붙잡는다 — 새 장면의 핍·보기는 한 박자 늦게 붙어
+  // 그 사이 핍 없는 빈 그루터기가 0.2초 남짓 보였다(r5 독립 채점 모션 · 시작 → 고르기). 선 핍의 그림도 풀고 걷는다.
+  const pipReady = (): Promise<unknown> => new Promise(res => {
+    if (!h.pip) { res(undefined); return }
+    const t0 = performance.now()
+    const tick = () => {
+      const p = biggestPip(el)
+      if (p) { void Promise.race([Promise.all([...p.querySelectorAll('img')].map(i => i.decode().catch(() => undefined))), new Promise(r => window.setTimeout(r, 200))]).then(res); return }
+      if (performance.now() - t0 > 600) { res(undefined); return }
+      requestAnimationFrame(tick)
+    }
+    tick()
+  })
+  void Promise.race([decode, cap]).then(pipReady).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (held !== h) return
       const pipEl = h.pip && !reduced() ? biggestPip(el) : null
