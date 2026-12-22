@@ -6,7 +6,7 @@
 //   node scripts/kids/voice/queue/cli.mjs status                   오늘 한 줄 기록 + 하루 낭독 완성 책 수(A4).
 //   run·status 는 재고 파일(--stock <json>, 기본 scripts/play/stock/band-stock.latest.json)이 있으면 그 차례(모자란 구간·일부 통과 책 먼저)로 몫을 쓴다.
 //   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run  승인 항목만 그날 몫만 보낸다(한국 17시 뒤).
-//   node scripts/kids/voice/queue/cli.mjs publish [--set clear] [--book <id>]   통과 쪽 소리 올리기·꾸러미 낭독 칸 쓰기 계획(DRY-RUN).
+//   node scripts/kids/voice/queue/cli.mjs publish [--set clear] --book <id[,id…]> | --books <파일>   통과 쪽 소리 올리기·꾸러미 낭독 칸 쓰기 계획(DRY-RUN). 책 목록 없으면 거절(7차).
 //     실제 쓰기는 --commit 과 VOICE_PUBLISH_APPROVED=1 둘 다 있어야 한다(publish.mjs). 연출표가 있는 책은 문장 클립·narration_v2·page_words 도.
 //   node scripts/kids/voice/queue/cli.mjs publish --index [--commit]   색인 voice-g1.json 의 sha256 맵 채우기(장부 통과 클립).
 import crypto from 'node:crypto'
@@ -91,6 +91,21 @@ export function bookDirections(directions, bookId) {
   return [direction]
 }
 
+/**
+ * 올리기 책 목록(7차): --book <id[,id…]> 와 --books <파일>(줄마다 id 또는 JSON 배열) 을 합친다. 비면 거절 — 목록 없이 장부 전체를 올리지 않는다.
+ */
+export function publishBookIds(book, booksFile, read = (f) => fs.readFileSync(f, 'utf8')) {
+  const ids = []
+  if (book) ids.push(...String(book).split(','))
+  if (booksFile) {
+    const raw = read(booksFile).trim()
+    ids.push(...(raw.startsWith('[') ? JSON.parse(raw) : raw.split(/\r?\n/)))
+  }
+  const out = [...new Set(ids.map((x) => String(x).trim()).filter(Boolean))]
+  if (!out.length) throw new Error('올리기 거절: 책 목록이 없다 — --book <id[,id…]> 또는 --books <파일>')
+  return out
+}
+
 function load() {
   const { cast, cfg } = loadConfig()
   const directions = JSON.parse(fs.readFileSync(DIRECTIONS_FILE, 'utf8')).directions
@@ -169,7 +184,8 @@ async function main() {
       }
       return
     }
-    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds: val('book') ? [val('book')] : null, commit: flag('commit'), directions: bookDirections(ctx.directions, val('book')) })
+    const bookIds = publishBookIds(val('book'), val('books'))
+    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds, commit: flag('commit'), directions: bookIds.length === 1 ? bookDirections(ctx.directions, bookIds[0]) : bookDirections(ctx.directions, null) })
     return
   }
   if (cmd === 'run') {

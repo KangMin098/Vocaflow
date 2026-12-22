@@ -298,6 +298,8 @@ async function loadBundles(db, bookIds) {
 
 /** cli.mjs publish. deps 로 클라이언트·파일 해시·로그를 바꿔 끼운다(시험). */
 export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false, directions = [] }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, tailNoise = tailNoiseOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
+  // 7차(2026-12-22 사용자 결정): 책 목록이 없으면 거절한다 — 6차에 목록 없이 돌려 장부의 쌓인 통과분이 승인 범위 밖 38권에 올라갔다.
+  if (!Array.isArray(bookIds) || !bookIds.length || bookIds.some((b) => typeof b !== 'string' || !b)) throw new Error('올리기 거절: 책 목록(bookIds)이 없다 — cli 는 --book <id[,id…]> 또는 --books <파일>')
   const { pages, skipped } = selectPages(ledger, queue, { set, bookIds, fileSha, tailNoise, directions })
   const latest = latestBySegment(queue)
   const v2 = new Map(), clipSkipped = []
