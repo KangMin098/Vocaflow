@@ -69,14 +69,15 @@ export function enqueue(q, requests, at) {
 
 export const remaining = (q, key, lane, cfg) => cfg.budget[lane] - day(q, key).tts_calls[lane]
 
-/** 오늘 보낼 차례(보내기 전 계획). 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록. */
-export function pickToday(q, key, cfg) {
+/** 오늘 보낼 차례(보내기 전 계획). order(선택)로 재고 차례를 먼저 건다. 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록. */
+export function pickToday(q, key, cfg, order = null) {
   const d = day(q, key)
   if (d.stopped) return []
   const left = Object.fromEntries(LANES.map((l) => [l, Math.max(0, remaining(q, key, l, cfg))]))
   const gLeft = {}
   const out = []
-  for (const it of q.items.filter((i) => i.state === 'queued').sort((a, b) => a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
+  // order(선택) = stock-order.mjs stockComparator — 재고 차이가 큰 구간·일부 통과 책 먼저(A4). 없으면 옛 차례 그대로.
+  for (const it of q.items.filter((i) => i.state === 'queued').sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
     gLeft[it.group] ??= Math.max(0, groupLeft(q, key, it.group, cfg))
     if (left[it.lane] > 0 && gLeft[it.group] > 0) { out.push(it); left[it.lane]--; gLeft[it.group]-- }
   }
