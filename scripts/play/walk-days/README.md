@@ -19,6 +19,7 @@
 | `walk-review.mjs` | 홈의 「… 다시 만나기」 한 번 |
 | `walk-book.mjs` | 오늘의 책 읽기(Chromium, 서버 액션 응답까지 기다림) |
 | `walk-report2.mjs` | 보호자 리포트의 읽은 양(이번 주 지금까지 · 지난주) |
+| `walk-first-day.mjs` | 7차: 진행 0인 검사 아이(`CHILD_NAME`, 기본 검사2차-나7세)로 첫날 홈 → 캡처·글·그림 목록. 서버는 `PLAY_DEV_GUIDE_CHILD_IDS` 에 그 아이 id 를 넣어 띄운다 |
 | `outbox-dup-check.mjs` | 6차: 보낼 함으로 같은 기록을 두 번(보내는 중 새로고침)·두 탭 동시에 보내 `play_book_reads` 가 한 행인지(서버 함수 직접, 검사 아이 가 · 출처 shelf 에 오늘 행 하나를 남긴다). 브라우저 없이 `node` |
 
 ## 날짜 당기기 (개발 DB, 사용자 승인 2026-12-22 — 검사용 아이 셋의 행에만)
