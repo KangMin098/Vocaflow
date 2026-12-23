@@ -245,15 +245,17 @@
 .pm-root.gm-diving ~ .gm-zoom-in > .gm-host {
   -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
   -webkit-mask-position: 50% 50%; mask-position: 50% 50%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  animation: gm-zoom-mask 640ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation: gm-zoom-mask 640ms linear both;
 }
 @keyframes gm-zoom-in-soft {
   from { transform: scale(0.385); opacity: 0; }
   45% { opacity: 1; }
   to { transform: none; opacity: 1; }
 }
+/* r6 채점 후속 — 가림을 커짐과 같은 곡선으로 넓히면 판이 화면의 56% 일 때 이미 변 가운데가 드러나 곧은 네모 판이 0.28초 보였다(flow 15.80s).
+   가림은 판 상자 안 둥근 모양(100%)으로 머물다가, 판이 화면을 거의 다 채운 뒤(시간 82% · 커짐 99%)에만 넓어진다 — 그때 판 변은 화면 끝이다. */
 @keyframes gm-zoom-mask {
-  from { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  0%, 82% { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
   to { -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
 }
 @media (prefers-reduced-motion: reduce) { .pm-root.gm-diving ~ .gm-zoom-in { animation-name: pc-fade; } .pm-root.gm-diving ~ .gm-zoom-in > .gm-host { -webkit-mask-image: none; mask-image: none; animation: none; } }
