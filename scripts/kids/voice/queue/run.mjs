@@ -9,7 +9,7 @@ import path from 'node:path'
 import { loadKey, riffPcm, toWav } from '../gemini-tts.mjs'
 import { requestBody } from './assemble.mjs'
 import { HERE, ROOT } from './config.mjs'
-import { canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, stopFor429 } from './queue.mjs'
+import { LANES, budgetLane, canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, remaining, stopFor429 } from './queue.mjs'
 import { cutForTexts, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromTimes, slice, timesPrompt } from './split.mjs'
 import { confirmSingles, parseNumbered, transcribePrompt, verifyRequest } from './verify.mjs'
 
@@ -58,28 +58,43 @@ const LISTEN_ONE = 'Transcribe ALL speech in this English clip verbatim from sta
  * 대기열 한 날 돌리기. deps 로 시계·저장·로그를 주입한다.
  * 승인(item.approved === true)이 없는 항목은 보내지 않는다. VOICE_GEN_APPROVED=1 이 없으면 시작하지 않는다.
  */
-export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, order = null } = {}) {
+export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, order = null, share = false, retryMax = 0, orderLabel = null } = {}) {
   if (env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
   const key = loadKey()
   if (!key) throw new Error('Gemini 키 없음')
   const qd = quotaDay(now(), cfg.reset_hour_kst)
   const listenName = await listenModel(key)
-  const todo = pickToday(q, qd, cfg, order).filter((i) => i.approved === true)
-  log(`한도 날 ${qd} · 보낼 차례 ${todo.length} · 받아 적기 ${listenName}`)
+  const todo = pickToday(q, qd, cfg, order, { share }).filter((i) => i.approved === true)
+  log(`한도 날 ${qd} · 보낼 차례 ${todo.length} · 받아 적기 ${listenName}${orderLabel ? ` · 차례 ${orderLabel}` : ''}${share ? ' · 생산·고침 몫 한 줄' : ''}${retryMax ? ` · 같은 날 다시 ${retryMax}회까지` : ''}`)
   if (day(q, qd).listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 검증할 수 없어 보내지 않는다`); todo.length = 0 }
+  // 같은 날 다시 보내기(10차): 조각 열쇠별 오늘 보낸 수(이미 보낸 요청에서 센다).
+  const sentToday = new Map()
+  const countSent = (it) => { for (const s of it.segments ?? []) if (s.key) sentToday.set(s.key, (sentToday.get(s.key) ?? 0) + 1) }
+  for (const it of q.items) if ((it.history ?? []).some((h) => h.event === 'sent' && h.day === qd)) countSent(it)
+  const lefts = () => Object.fromEntries(LANES.map((l) => [l, remaining(q, qd, l, cfg)]))
   let first = true
-  for (const item of todo) {
-    if (!canSend(q, qd, item.lane, cfg, item.group)) continue
+  for (let i = 0; i < todo.length; i++) {
+    const item = todo[i]
+    const lane = budgetLane(lefts(), item.lane, share)
+    if (!lane || !canSend(q, qd, lane, cfg, item.group)) continue
     if (!first) await sleep(cfg.spacing_ms)
     first = false
-    recordCall(q, qd, item.lane, cfg, item.group) // 실제 호출 직전에 한 번 — 요청 수 = 실제 호출 수
+    recordCall(q, qd, lane, cfg, item.group) // 실제 호출 직전에 한 번 — 요청 수 = 실제 호출 수
     item.state = 'sent'
-    item.history.push({ at: now().toISOString(), event: 'sent', day: qd })
+    item.history.push({ at: now().toISOString(), event: 'sent', day: qd, ...(lane !== item.lane ? { budget: lane } : {}) })
+    countSent(item)
+    const before = q.items.length
+    const retryNow = () => {
+      // 이 요청에서 새로 생긴 다시 보낼 항목(고침 묶음·반 쪼개기)을 바로 뒤에 — 같은 문장 하루 retryMax 번까지(한도 안 · 몫이 없으면 위에서 건너뜀).
+      if (!retryMax || day(q, qd).stopped || day(q, qd).listen_stopped) return
+      const fresh = q.items.slice(before).filter((it) => it.state === 'queued' && it.approved === true && (it.segments ?? []).every((s) => (sentToday.get(s.key) ?? 0) < retryMax))
+      if (fresh.length) { todo.splice(i + 1, 0, ...fresh); for (const it of fresh) it.history.push({ at: now().toISOString(), event: 'retry_same_day', day: qd, from: item.id }) }
+    }
     let res
     try { res = await postOnce(`${API}/interactions`, requestBody(item, cfg), key) } catch (e) { res = { status: 0, detail: String(e.message ?? e) } }
     if (res.status === 429) { stopFor429(q, qd, item); save(); log(`429 — ${qd} 멈춤`); break }
     const audio = res.status === 200 ? decodeAudio(res.json) : null
-    if (!audio) { halve(q, item, `HTTP ${res.status} ${res.detail ?? ''}`.trim(), now().toISOString()); save(); continue }
+    if (!audio) { halve(q, item, `HTTP ${res.status} ${res.detail ?? ''}`.trim(), now().toISOString()); retryNow(); save(); continue }
     try {
       await finishItem(q, ledger, cfg, item, audio, { key, listenName, qd, now })
     } catch (e) {
@@ -92,6 +107,7 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
       break
     }
     if (item.unverified) delete item.unverified
+    retryNow()
     save()
   }
   const line = dailyLine(q, qd, cfg)

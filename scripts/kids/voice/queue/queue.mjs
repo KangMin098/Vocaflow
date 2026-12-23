@@ -69,17 +69,28 @@ export function enqueue(q, requests, at) {
 
 export const remaining = (q, key, lane, cfg) => cfg.budget[lane] - day(q, key).tts_calls[lane]
 
-/** 오늘 보낼 차례(보내기 전 계획). order(선택)로 재고 차례를 먼저 건다. 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록. */
-export function pickToday(q, key, cfg, order = null) {
+/** 생산·고침 몫을 한 줄로 쓸 때 같이 쓰는 길(시험 몫은 따로). */
+export const SHARED_LANES = ['production', 'fix']
+/** 이 요청이 쓸 몫의 길(10차 share): 제 길 몫이 있으면 제 길, share 면 생산↔고침 다른 길, 없으면 null. left = 길별 남은 몫. */
+export function budgetLane(left, lane, share = false) {
+  if (left[lane] > 0) return lane
+  if (share && SHARED_LANES.includes(lane)) { const other = SHARED_LANES.find((l) => l !== lane); if (left[other] > 0) return other }
+  return null
+}
+
+/** 오늘 보낼 차례(보내기 전 계획). order(선택)로 차례를 먼저 건다. 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록.
+ * share(10차 책 끝내기 차례): 생산·고침 몫을 한 줄로 — 차례 앞 요청이 제 길 몫이 없으면 다른 길(생산↔고침) 몫을 쓴다. 하루 합은 그대로. */
+export function pickToday(q, key, cfg, order = null, { share = false } = {}) {
   const d = day(q, key)
   if (d.stopped) return []
   const left = Object.fromEntries(LANES.map((l) => [l, Math.max(0, remaining(q, key, l, cfg))]))
   const gLeft = {}
   const out = []
-  // order(선택) = stock-order.mjs stockComparator — 재고 차이가 큰 구간·일부 통과 책 먼저(A4). 없으면 옛 차례 그대로.
+  // order(선택) = stock-order.mjs stockComparator(재고 차례) 또는 book-order.mjs bookOrderComparator(책 끝내기 차례). 없으면 옛 차례 그대로.
   for (const it of q.items.filter((i) => i.state === 'queued').sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
     gLeft[it.group] ??= Math.max(0, groupLeft(q, key, it.group, cfg))
-    if (left[it.lane] > 0 && gLeft[it.group] > 0) { out.push(it); left[it.lane]--; gLeft[it.group]-- }
+    const lane = budgetLane(left, it.lane, share)
+    if (lane && gLeft[it.group] > 0) { out.push(it); left[lane]--; gLeft[it.group]-- }
   }
   return out
 }
@@ -126,7 +137,23 @@ export function halve(q, item, why, at) {
 export function enqueueFixes(q, failedSegments, cfg, at) {
   if (!failedSegments.length) return { added: 0 }
   const segs = failedSegments.map(({ n, ...s }) => ({ ...s, lane: s.lane === 'test' ? 'test' : 'fix', group: s.group === 'narration' ? 'narration' : s.group, priority: s.priority }))
-  return enqueue(q, assemble(segs, cfg), at)
+  return enqueue(q, retryIds(q, assemble(segs, cfg)), at)
+}
+
+/**
+ * 고침 요청 id 는 조각 열쇠로 정해진다 — 같은 문장이 고침에서 또 실패하면 같은 id 가 되어 enqueue 가 「이미 있음」으로 버렸다
+ * (10차 2026-12-23 확인: 그 문장은 대기열에서 영영 빠졌다). 이미 있는 id 면 시도 번호를 붙인다(`<id>-t2`, `-t3` …).
+ */
+export function retryIds(q, requests) {
+  const have = new Set(q.items.map((i) => i.id))
+  return requests.map((r) => {
+    if (!have.has(r.id)) { have.add(r.id); return r }
+    let n = 2
+    while (have.has(`${r.id}-t${n}`)) n++
+    const id = `${r.id}-t${n}`
+    have.add(id)
+    return { ...r, id }
+  })
 }
 
 /** 남은 일과 예상 끝나는 날. 생산·고침·시험 길마다 남은 요청 ÷ 하루 몫, 가장 늦은 날. */

@@ -14,8 +14,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { assemble, dedupe, totals } from './assemble.mjs'
-import { ROOT, VOICE_DIR, loadConfig } from './config.mjs'
+import { assemble, dedupe, segmentKey, totals } from './assemble.mjs'
+import { HERE, ROOT, VOICE_DIR, loadConfig } from './config.mjs'
 import { INBOX_FILE, LEDGER_FILE, QUEUE_FILE, dailyLine, emptyQueue, enqueue, quotaDay, readJsonFile, scopeOf, writeJsonFile } from './queue.mjs'
 import { checkTargets, guideTargets, narrationTargets, numberTargets, textCheck } from './targets.mjs'
 
@@ -25,6 +25,23 @@ const GUIDE_FILE = path.join(VOICE_DIR, 'book-guide-lines.json')
 const STEM_DIRECTIONS_FILE = path.join(VOICE_DIR, 'stem-ten-directions.json')
 const STOCK_FILE = path.join(ROOT, 'scripts/play/stock/band-stock.latest.json')
 const OPEN_HISTORY_FILE = path.join(ROOT, 'scripts/play/stock/open-history.json')
+
+/** 책 끝내기 차례 파일(10차) — 대기열 옆 런타임 자료(queue.json 처럼 git 밖). 쓰기는 공식 계획 도구의 --commit(대기열 잠금)만. */
+export const BOOK_ORDER_FILE = path.join(HERE, 'book-order.json')
+
+/** run 차례: --stock 을 주면 재고 차례, 아니면 책 끝내기 차례 파일(있고 모양이 맞을 때), 둘 다 없으면 옛 차례. */
+export async function runOrder(stockFile, read = (f) => readJsonFile(f, null)) {
+  if (!stockFile) {
+    const bo = read(BOOK_ORDER_FILE)
+    if (bo) {
+      const { bookOrderComparator, bookOrderProblem } = await import('./book-order.mjs')
+      const why = bookOrderProblem(bo)
+      if (why) throw new Error(`책 차례 파일이 틀렸다(${why}) — ${BOOK_ORDER_FILE}`)
+      return { order: bookOrderComparator(bo), share: bo.share_lanes === true, retryMax: bo.retry_same_day ?? 0, orderLabel: `책 끝내기(${bo.rule ?? 'book-order'} · ${bo.sha?.slice(0, 12) ?? ''})` }
+    }
+  }
+  return { order: await loadOrder(stockFile) }
+}
 
 /** 재고 차례(A4) — 파일이 없으면 null(옛 차례). */
 async function loadOrder(file) {
@@ -77,6 +94,31 @@ function summarize(scope, cfg) {
     per_book_requests: books ? Math.round(scope.requests.filter((r) => r.book_id).length / books * 10) / 10 : 0,
     groups: Object.fromEntries(Object.entries(groups).sort().map(([k, v]) => [k, { ...v, minutes: Math.round(v.seconds / 6) / 10 }])),
     scope_sha: scopeSha(scope.requests.filter((r) => r.lane !== 'fix').map((r) => r.id)),
+  }
+}
+
+/**
+ * 올리기 연출표(10차 · 2026-12-23): 대기열에 넣을 때 쓴 연출표 파일 전부. 예전 올리기는 narration-directions·stem-ten 만 읽어
+ * 자체 이야기(own-story)·ASB(asb-r5)·유닛 맞춤(unit-fit) 책의 문장 클립이 꾸러미 narration_v2 에 들어가지 않았다(관문 narration.clear_all).
+ * 같은 책이 둘이면 앞 파일. 대기열 넣기(buildScope)는 그대로 — 이 목록은 올리기만 쓴다.
+ */
+export const PUBLISH_DIRECTION_FILES = ['stem-ten-directions.json', 'own-story-directions.json', 'asb-r5-directions.json', 'unit-fit-directions.json']
+export function publishDirections(directions, read = (f) => readJsonFile(path.join(VOICE_DIR, f), { directions: [] }).directions ?? []) {
+  const out = [...directions]
+  const known = new Set(out.map((d) => d.book_id))
+  for (const f of PUBLISH_DIRECTION_FILES) for (const d of read(f)) if (!known.has(d.book_id)) { known.add(d.book_id); out.push(d) }
+  return out
+}
+
+/** 연출표 → 문장 id 별 { clear, story } 열쇠(담기와 같은 계산 — 장부 열쇠로 같은 소리를 찾는다). */
+export function directionKeys(cfg) {
+  return (d) => {
+    const m = new Map()
+    for (const s of narrationTargets([d], { model: cfg.model, perSegmentStyle: cfg.per_segment_style })) {
+      if (!m.has(s.sentence)) m.set(s.sentence, {})
+      m.get(s.sentence)[s.set] = segmentKey(s)
+    }
+    return m
   }
 }
 
@@ -185,7 +227,7 @@ async function main() {
       return
     }
     const bookIds = publishBookIds(val('book'), val('books'))
-    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds, commit: flag('commit'), directions: bookIds.length === 1 ? bookDirections(ctx.directions, bookIds[0]) : bookDirections(ctx.directions, null) })
+    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds, commit: flag('commit'), directions: publishDirections(ctx.directions), keysOf: directionKeys(ctx.cfg) })
     return
   }
   if (cmd === 'run') {
@@ -196,7 +238,7 @@ async function main() {
       // 잠금을 잡은 뒤 대기열·장부를 다시 읽는다(앞선 run 이 쓴 것을 덮지 않게)
       const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
       const { runDay } = await import('./run.mjs')
-      await runDay(fresh, ledger, ctx.cfg, { order: await loadOrder(val('stock')), save: () => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) } })
+      await runDay(fresh, ledger, ctx.cfg, { ...(await runOrder(val('stock'))), save:() => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) } })
       console.log(await completion(ledger))
     } finally { lock.release() }
     return

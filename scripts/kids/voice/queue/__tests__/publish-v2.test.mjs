@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { bundleSha256, clipPath, indexSha256, nextElementsV2, numberIndexClips, planPublish, publish, selectPages, selectSentenceClips } from '../publish.mjs'
+import { bundleSha256, clipPath, indexSha256, nextElementsV2, numberIndexClips, planPublish, publish, sameDirection, selectPages, selectSentenceClips } from '../publish.mjs'
 import { NUMBER_WORDS } from '../../voice-rules.mjs'
 
 test('V5 수 클립 색인: 통과 count/1-<n>(1~20)만 항목으로, 기존 차례 유지, 같은 sha 는 다시 안 씀', () => {
@@ -142,4 +142,30 @@ test('색인 sha256 맵: 기존 맵 + 색인 clips + 장부 통과 클립, 실�
   assert.deepEqual(Object.keys(sha256), ['expansion/blue', 'narr/B/p01s1-clear', 'narr/B/p01s2-clear', 'old/x'])
   assert.equal(added, 3)
   assert.equal(indexSha256({ ...index, sha256 }, ledgerOf(), queue).added, 0)
+})
+
+test('10차: 별칭 없이 다른 책에서 만든 같은 열쇠 클립을 쓴다 — 최신 시도가 실패면 쓰지 않는다', () => {
+  const other = { id: 'narr/A/p09s1-clear', aliases: [], out: '/kids/media/narr/A/p09s1-clear.wav', sha256: H('e'), seconds: 1.2, model: 'm', voice: 'Sulafat', style: 'S', made: '2026-12-23', request: 'RA', book_id: 'A', set: 'clear', sentence: 'p09s1' }
+  const L = { clips: { ...ledgerOf().clips, KEYX: other }, pages: {} }
+  delete L.clips.b // p01s2 는 이 책 클립이 없다
+  const keys = new Map([['p01s2', { clear: 'KEYX' }]])
+  assert.equal(selectSentenceClips(L, { items: [] }, direction).clips.get('p01s2'), undefined)
+  const got = selectSentenceClips(L, { items: [] }, direction, { keys }).clips.get('p01s2').clear
+  assert.equal(got.sha256, H('e'))
+  assert.equal(got.path, `B/clear/${H('e')}.wav`) // 이 책 주소로 올린다
+  const failed = { items: [{ id: 'RA2', state: 'fix', segments: [{ id: 'narr/A/p09s1-clear' }], verdicts: [{ id: 'narr/A/p09s1-clear', pass: false }] }] }
+  assert.equal(selectSentenceClips(L, failed, direction, { keys }).clips.get('p01s2'), undefined)
+})
+
+test('10차: 꾸러미 연출표와 문장이 다르면 narration_v2 를 쓰지 않는다(없으면 쓴다)', () => {
+  assert.equal(sameDirection(undefined, direction), true)
+  assert.equal(sameDirection({ sentences: [] }, direction), true)
+  assert.equal(sameDirection({ sentences: direction.sentences.map((s) => ({ ...s, speaker: 'x' })) }, direction), true)
+  assert.equal(sameDirection({ sentences: [{ ...direction.sentences[0], text: 'Other.' }, ...direction.sentences.slice(1)] }, direction), false)
+  assert.equal(sameDirection({ sentences: direction.sentences.slice(0, 2) }, direction), false)
+  const { clips } = selectSentenceClips(ledgerOf(), { items: [] }, direction)
+  const row = (dir) => { const elements = { narration: [], ...(dir ? { narration_v2: { direction: dir } } : {}) }; return { id: 'X', book_id: 'B', revision: 1, status: 'draft', elements, elements_sha256: bundleSha256(elements) } }
+  const v2 = new Map([['B', { direction, clips }]])
+  assert.equal(planPublish([], [row({ sentences: [{ id: 'p01s1', page: 1, text: 'Changed.' }] })], 'o', { v2 })[0].skip, 'direction_mismatch')
+  assert.equal(planPublish([], [row(null)], 'o', { v2 })[0].skip, undefined)
 })
