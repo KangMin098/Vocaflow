@@ -122,7 +122,21 @@ export function rereadBooks(books: readonly TodayBook[], reads: readonly Pick<Bo
  * 화면은 고른 뒤 checkTodayBookAnswer 로 정답 그림을 받아 보여 준다.
  */
 export function withoutAnswers(pick: TodayBookPick): TodayBookPick {
-  return { ...pick, book: { ...pick.book, questions: pick.book.questions.map(question => ({ ...question, answer: '' })) } }
+  return { ...pick, book: { ...pick.book, questions: pick.book.questions.map(question => { const out = { ...question, answer: '' }; delete out.layer; return out }) } }
+}
+
+/**
+ * 16차: 읽어 주기 층 질문의 첫 응답을 서버 함수(play_record_book_read) 모양으로 — index = read_aloud.questions 위치, choice = 고른 그림의 원래 삽화 번호(글자).
+ * 보기에 없는 그림은 빈 글자(DB 가 오답으로 기록). 층 위치가 없는 질문의 응답은 뺀다.
+ */
+export function layerResponses(questions: readonly BookQuestion[], responses: readonly { index: number; choice: string }[]): { index: number; choice: string }[] {
+  return responses.flatMap(({ index, choice }) => {
+    const question = questions[index]
+    if (!question?.layer) return []
+    const at = question.choices.findIndex(item => item.image === choice)
+    const picture = at >= 0 ? question.layer.choices[at] : undefined
+    return [{ index: question.layer.index, choice: Number.isInteger(picture) ? String(picture) : '' }]
+  })
 }
 
 /** 질문에 낸 첫 응답 — 다시 고른 것은 세지 않는다(§1 「스스로」). */

@@ -176,7 +176,7 @@ export function readAloudLayerQuestions(e: unknown, sorted: readonly { url?: str
   if (!layer) return []
   const clean = (text: string) => text.trim().replace(/\s+/g, ' ').toLowerCase()
   const out: BookQuestion[] = []
-  for (const q of layer.questions) {
+  for (const [index, q] of layer.questions.entries()) {
     if (!q || !Array.isArray(q.choices) || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) continue
     const quote = typeof q.evidence?.quote === 'string' ? clean(q.evidence.quote) : ''
     const evidencePage = Number.isInteger(q.evidence?.illustration) ? q.evidence.illustration + 1 : null
@@ -185,7 +185,8 @@ export function readAloudLayerQuestions(e: unknown, sorted: readonly { url?: str
     if (!clips.length || choices.length < 2 || choices.length > 4 || choices.some(choice => !choice)) continue
     // 근거가 두 문장이면 마지막 문장 클립을 질문 소리로 쓴다(근거 쪽에만 있는 문장 — 같은 글의 다른 쪽 문장은 위에서 뺐다).
     const ok = choices as { image: string; imageAlt: string }[]
-    out.push({ promptAudio: clips[clips.length - 1], choices: ok, answer: ok[q.answer].image })
+    // 16차: 앱이 질문을 빼면 앱 번호와 층 위치가 달라진다 — 서버 함수 판정용으로 층 위치와 원래 삽화 번호를 싣는다.
+    out.push({ promptAudio: clips[clips.length - 1], choices: ok, answer: ok[q.answer].image, layer: { index, choices: [...q.choices] } })
   }
   return out
 }
