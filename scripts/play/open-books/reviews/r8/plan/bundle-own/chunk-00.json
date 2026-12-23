@@ -1,0 +1,877 @@
+{
+ "items": [
+  {
+   "bookId": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+   "title": "Is It a Bird?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see an orange cat."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a brown dog."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a yellow bird."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a black and white cow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Is it a bird?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "It is a fish!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "And here is my brown bear!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "bear",
+    "bird",
+    "black",
+    "brown",
+    "cat",
+    "cow",
+    "dog",
+    "fish",
+    "here",
+    "i",
+    "is",
+    "it",
+    "orange",
+    "see",
+    "white",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "bear",
+    "bird",
+    "black",
+    "brown",
+    "cat",
+    "cow",
+    "dog",
+    "fish",
+    "here",
+    "i",
+    "it",
+    "orange",
+    "see",
+    "white",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+   "title": "The Sun and the Moon",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see the yellow sun."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a tree and a cow."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is a brown horse."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see blue rain."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see my arm and my hand."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see my leg."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see the moon and a star."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I sleep in my bed."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "arm",
+    "bed",
+    "blue",
+    "brown",
+    "cow",
+    "hand",
+    "here",
+    "horse",
+    "i",
+    "in",
+    "is",
+    "leg",
+    "moon",
+    "rain",
+    "see",
+    "sleep",
+    "star",
+    "sun",
+    "the",
+    "tree",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "arm",
+    "bed",
+    "blue",
+    "brown",
+    "cow",
+    "hand",
+    "here",
+    "horse",
+    "i",
+    "in",
+    "leg",
+    "moon",
+    "rain",
+    "see",
+    "sleep",
+    "star",
+    "sun",
+    "the",
+    "tree",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "arm",
+     "page": 5
+    },
+    {
+     "word": "bed",
+     "page": 8
+    },
+    {
+     "word": "hand",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 8
+    },
+    {
+     "word": "leg",
+     "page": 6
+    },
+    {
+     "word": "moon",
+     "page": 7
+    },
+    {
+     "word": "rain",
+     "page": 4
+    },
+    {
+     "word": "sleep",
+     "page": 8
+    },
+    {
+     "word": "star",
+     "page": 7
+    },
+    {
+     "word": "sun",
+     "page": 1
+    },
+    {
+     "word": "tree",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "title": "The Sun, the Moon, and My Egg",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see the sun."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see the moon."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a star."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see blue rain."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is my red cup."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is my book."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Is it the moon?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "It is my egg!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "blue",
+    "book",
+    "cup",
+    "egg",
+    "here",
+    "i",
+    "is",
+    "it",
+    "moon",
+    "rain",
+    "red",
+    "see",
+    "star",
+    "sun",
+    "the"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "blue",
+    "book",
+    "cup",
+    "egg",
+    "here",
+    "i",
+    "it",
+    "moon",
+    "rain",
+    "red",
+    "see",
+    "star",
+    "sun",
+    "the"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "book",
+     "page": 6
+    },
+    {
+     "word": "cup",
+     "page": 5
+    },
+    {
+     "word": "egg",
+     "page": 8
+    },
+    {
+     "word": "moon",
+     "page": 2
+    },
+    {
+     "word": "rain",
+     "page": 4
+    },
+    {
+     "word": "star",
+     "page": 3
+    },
+    {
+     "word": "sun",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "1008b391-6cb1-412f-b054-974939c418f7",
+   "title": "The Sun and the Moon",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see the sun and the moon."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is the sun, and I can run."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see the sun and my leg."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see the moon and a star."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is my bed."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is the moon, and I sleep."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "bed",
+    "can",
+    "here",
+    "i",
+    "is",
+    "leg",
+    "moon",
+    "run",
+    "see",
+    "sleep",
+    "star",
+    "sun",
+    "the"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bed",
+    "can",
+    "here",
+    "i",
+    "leg",
+    "moon",
+    "run",
+    "see",
+    "sleep",
+    "star",
+    "sun",
+    "the"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bed",
+     "page": 5
+    },
+    {
+     "word": "leg",
+     "page": 3
+    },
+    {
+     "word": "moon",
+     "page": 1
+    },
+    {
+     "word": "run",
+     "page": 2
+    },
+    {
+     "word": "sleep",
+     "page": 6
+    },
+    {
+     "word": "star",
+     "page": 4
+    },
+    {
+     "word": "sun",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "title": "One, Two, Three",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see one sun."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see two stars."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see three cups."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here are two green hats."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is one egg."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here are two eggs!"
+    }
+   ],
+   "playWordsInBook": [
+    "are",
+    "cup",
+    "egg",
+    "green",
+    "hat",
+    "here",
+    "i",
+    "is",
+    "one",
+    "see",
+    "star",
+    "sun",
+    "three",
+    "two"
+   ],
+   "storyWordsInBook": [
+    "cups",
+    "egg",
+    "eggs",
+    "green",
+    "hats",
+    "here",
+    "i",
+    "one",
+    "see",
+    "stars",
+    "sun",
+    "three",
+    "two"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "cups",
+     "page": 3
+    },
+    {
+     "word": "egg",
+     "page": 5
+    },
+    {
+     "word": "eggs",
+     "page": 6
+    },
+    {
+     "word": "hats",
+     "page": 4
+    },
+    {
+     "word": "stars",
+     "page": 2
+    },
+    {
+     "word": "sun",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "16ff4a10-01c5-4130-92b1-3de7bf91489d",
+   "title": "Is This My Leg?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my eye."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is my ear."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This is my leg."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "This is my arm."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Is this my leg?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "It is my foot!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here are my leg and my foot!"
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "are",
+    "arm",
+    "eye",
+    "foot",
+    "here",
+    "i",
+    "is",
+    "it",
+    "leg",
+    "this"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "arm",
+    "ear",
+    "eye",
+    "foot",
+    "here",
+    "it",
+    "leg",
+    "this"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "arm",
+     "page": 4
+    },
+    {
+     "word": "ear",
+     "page": 2
+    },
+    {
+     "word": "eye",
+     "page": 1
+    },
+    {
+     "word": "foot",
+     "page": 6
+    },
+    {
+     "word": "leg",
+     "page": 3
+    },
+    {
+     "word": "this",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "20d4f869-2729-45d6-8137-ca3a167b3242",
+   "title": "I Can Run",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I can run!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a red car."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a brown horse."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a yellow bird."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see my leg and a blue shoe."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see two yellow shoes."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I can run, and I see a star!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "bird",
+    "blue",
+    "brown",
+    "can",
+    "car",
+    "horse",
+    "i",
+    "leg",
+    "red",
+    "run",
+    "see",
+    "shoe",
+    "star",
+    "two",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bird",
+    "blue",
+    "brown",
+    "can",
+    "car",
+    "horse",
+    "i",
+    "leg",
+    "red",
+    "run",
+    "see",
+    "shoe",
+    "shoes",
+    "star",
+    "two",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "car",
+     "page": 2
+    },
+    {
+     "word": "leg",
+     "page": 5
+    },
+    {
+     "word": "run",
+     "page": 1
+    },
+    {
+     "word": "shoe",
+     "page": 5
+    },
+    {
+     "word": "shoes",
+     "page": 6
+    },
+    {
+     "word": "star",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "title": "I Run and I Sit",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Up, up, up!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I run and run!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Down, down, down!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I sit down."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I eat my bread."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is Mom, and I sleep."
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "down",
+    "eat",
+    "here",
+    "i",
+    "is",
+    "mom",
+    "run",
+    "sit",
+    "sleep",
+    "up"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "bread",
+    "down",
+    "eat",
+    "here",
+    "i",
+    "mom",
+    "run",
+    "sit",
+    "sleep",
+    "up"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bread",
+     "page": 5
+    },
+    {
+     "word": "down",
+     "page": 3
+    },
+    {
+     "word": "eat",
+     "page": 5
+    },
+    {
+     "word": "mom",
+     "page": 6
+    },
+    {
+     "word": "run",
+     "page": 2
+    },
+    {
+     "word": "sit",
+     "page": 4
+    },
+    {
+     "word": "sleep",
+     "page": 6
+    },
+    {
+     "word": "up",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

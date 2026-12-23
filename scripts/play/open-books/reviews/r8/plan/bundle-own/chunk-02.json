@@ -1,0 +1,873 @@
+{
+ "items": [
+  {
+   "bookId": "6b4a9585-8d1d-455c-8b3c-1317dac9b938",
+   "title": "My Happy Family",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here are Mom and Dad."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here are my brother and my sister."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is the baby."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I can run!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is my leg."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I can sit."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "We are a happy family!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "baby",
+    "brother",
+    "can",
+    "dad",
+    "family",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "leg",
+    "mom",
+    "run",
+    "sister",
+    "sit",
+    "the",
+    "we"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "baby",
+    "brother",
+    "can",
+    "dad",
+    "family",
+    "happy",
+    "here",
+    "i",
+    "leg",
+    "mom",
+    "run",
+    "sister",
+    "sit",
+    "the",
+    "we"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "baby",
+     "page": 3
+    },
+    {
+     "word": "brother",
+     "page": 2
+    },
+    {
+     "word": "dad",
+     "page": 1
+    },
+    {
+     "word": "family",
+     "page": 7
+    },
+    {
+     "word": "happy",
+     "page": 7
+    },
+    {
+     "word": "leg",
+     "page": 5
+    },
+    {
+     "word": "mom",
+     "page": 1
+    },
+    {
+     "word": "run",
+     "page": 4
+    },
+    {
+     "word": "sister",
+     "page": 2
+    },
+    {
+     "word": "sit",
+     "page": 6
+    },
+    {
+     "word": "we",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "6de8fc8b-615f-4365-85ce-5b49615ee3a6",
+   "title": "Bread and Milk",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is the bread."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Milk is in the cup."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "They eat bread with their hands."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "They are happy!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I eat bread!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see milk, and I am happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "am",
+    "and",
+    "are",
+    "cup",
+    "eat",
+    "hand",
+    "happy",
+    "here",
+    "i",
+    "in",
+    "is",
+    "see",
+    "the",
+    "they",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "bread",
+    "cup",
+    "eat",
+    "hands",
+    "happy",
+    "here",
+    "i",
+    "in",
+    "milk",
+    "see",
+    "the",
+    "they",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bread",
+     "page": 1
+    },
+    {
+     "word": "cup",
+     "page": 2
+    },
+    {
+     "word": "eat",
+     "page": 3
+    },
+    {
+     "word": "hands",
+     "page": 3
+    },
+    {
+     "word": "happy",
+     "page": 4
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "milk",
+     "page": 2
+    },
+    {
+     "word": "they",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "81014e84-5d18-4303-9261-3d179c7b71aa",
+   "title": "My Yellow Shoe",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my brown door."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is my bed."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is my green bag."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is my green hat."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is my yellow shoe."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is my red cup."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see my leg and a blue shoe!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "bag",
+    "bed",
+    "blue",
+    "brown",
+    "cup",
+    "door",
+    "green",
+    "hat",
+    "here",
+    "i",
+    "is",
+    "leg",
+    "red",
+    "see",
+    "shoe",
+    "this",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bag",
+    "bed",
+    "blue",
+    "brown",
+    "cup",
+    "door",
+    "green",
+    "hat",
+    "here",
+    "i",
+    "leg",
+    "red",
+    "see",
+    "shoe",
+    "this",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bag",
+     "page": 3
+    },
+    {
+     "word": "bed",
+     "page": 2
+    },
+    {
+     "word": "cup",
+     "page": 6
+    },
+    {
+     "word": "door",
+     "page": 1
+    },
+    {
+     "word": "hat",
+     "page": 4
+    },
+    {
+     "word": "leg",
+     "page": 7
+    },
+    {
+     "word": "shoe",
+     "page": 5
+    },
+    {
+     "word": "this",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+   "title": "My Yellow Shoe",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a tree, and I am happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a tree and a bird."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The bird is yellow."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The sun is yellow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "My shoe is yellow!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is my shoe, and I am happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "bird",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "see",
+    "shoe",
+    "sun",
+    "the",
+    "tree",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bird",
+    "happy",
+    "here",
+    "i",
+    "see",
+    "shoe",
+    "sun",
+    "the",
+    "tree",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "shoe",
+     "page": 5
+    },
+    {
+     "word": "sun",
+     "page": 4
+    },
+    {
+     "word": "tree",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "9d6fd43a-4c8a-4a61-ac77-5fd9af58de45",
+   "title": "I See a Mouse and My Shoe",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a bird and a tree."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a fish and water."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a dog and a box."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a cat and a bed."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here are my two yellow shoes."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a mouse and my shoe!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "bed",
+    "bird",
+    "cat",
+    "dog",
+    "fish",
+    "here",
+    "i",
+    "see",
+    "shoe",
+    "tree",
+    "two",
+    "water",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bed",
+    "bird",
+    "box",
+    "cat",
+    "dog",
+    "fish",
+    "here",
+    "i",
+    "mouse",
+    "see",
+    "shoe",
+    "shoes",
+    "tree",
+    "two",
+    "water",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bed",
+     "page": 4
+    },
+    {
+     "word": "box",
+     "page": 3
+    },
+    {
+     "word": "shoe",
+     "page": 5
+    },
+    {
+     "word": "shoes",
+     "page": 5
+    },
+    {
+     "word": "tree",
+     "page": 1
+    },
+    {
+     "word": "water",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "title": "A Hot Cup",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "My red cup is hot."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I am cold in my blue hat."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see the sun and a hot cup."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see the moon, and I am cold."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see two hot cups."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see Mom and a hot cup!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "blue",
+    "cup",
+    "hat",
+    "i",
+    "in",
+    "is",
+    "mom",
+    "moon",
+    "red",
+    "see",
+    "sun",
+    "the",
+    "two"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "blue",
+    "cold",
+    "cup",
+    "cups",
+    "hat",
+    "hot",
+    "i",
+    "in",
+    "mom",
+    "moon",
+    "red",
+    "see",
+    "sun",
+    "the",
+    "two"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "cold",
+     "page": 2
+    },
+    {
+     "word": "cup",
+     "page": 1
+    },
+    {
+     "word": "cups",
+     "page": 5
+    },
+    {
+     "word": "hat",
+     "page": 2
+    },
+    {
+     "word": "hot",
+     "page": 1
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "mom",
+     "page": 6
+    },
+    {
+     "word": "moon",
+     "page": 4
+    },
+    {
+     "word": "sun",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "title": "Here Is My Box",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is my door."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is my bed."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is my green bag."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is my box."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see my box and a cat!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "It is my orange cat!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "bag",
+    "bed",
+    "cat",
+    "door",
+    "green",
+    "here",
+    "i",
+    "is",
+    "it",
+    "orange",
+    "see"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bag",
+    "bed",
+    "box",
+    "cat",
+    "door",
+    "green",
+    "here",
+    "i",
+    "it",
+    "orange",
+    "see"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bag",
+     "page": 3
+    },
+    {
+     "word": "bed",
+     "page": 2
+    },
+    {
+     "word": "box",
+     "page": 4
+    },
+    {
+     "word": "door",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "title": "Pip Is Pink",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see red, blue, and yellow."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see green, orange, and pink."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see brown, black, and white."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The sun is yellow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "My hat is green."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "My egg is white."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "And Pip is pink!"
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "black",
+    "blue",
+    "brown",
+    "egg",
+    "green",
+    "hat",
+    "i",
+    "is",
+    "orange",
+    "pink",
+    "red",
+    "see",
+    "sun",
+    "the",
+    "white",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "black",
+    "blue",
+    "brown",
+    "egg",
+    "green",
+    "hat",
+    "i",
+    "orange",
+    "pink",
+    "red",
+    "see",
+    "sun",
+    "the",
+    "white",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "egg",
+     "page": 6
+    },
+    {
+     "word": "hat",
+     "page": 5
+    },
+    {
+     "word": "sun",
+     "page": 4
+    }
+   ]
+  }
+ ]
+}

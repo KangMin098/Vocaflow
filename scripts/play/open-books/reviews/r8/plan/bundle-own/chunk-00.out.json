@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "bookId": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+   "opening": { "illustration": 0, "word": "cat" },
+   "words": ["cat", "dog", "bird", "cow", "fish", "bear"],
+   "questions": [
+    { "prompt_ko": "고양이가 있는 그림은 어느 것일까요?", "choices": [0, 1, 2], "answer": 0 },
+    { "prompt_ko": "물고기가 있는 그림은 어느 것일까요?", "choices": [3, 5, 6], "answer": 1 },
+    { "prompt_ko": "곰이 있는 그림은 어느 것일까요?", "choices": [1, 6, 2], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "새 그림과 물고기 그림을 찾아 짚으며 이름을 말해 보아요." },
+   "home_mission_ko": "집에 있는 동물 그림이나 인형을 보며 동물 이름을 영어로 말해 보기",
+   "talk_card": { "question_ko": "어떤 동물이 보이니?", "answer_en": "I see a brown dog." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["sun", "moon", "star", "rain", "tree", "horse"],
+   "questions": [
+    { "prompt_ko": "말이 있는 그림은 어느 것일까요?", "choices": [1, 2, 3], "answer": 1 },
+    { "prompt_ko": "달이 있는 그림은 어느 것일까요?", "choices": [0, 6, 5], "answer": 1 },
+    { "prompt_ko": "다리가 있는 그림은 어느 것일까요?", "choices": [3, 5, 0], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "해가 있는 첫 그림부터 달과 별이 있는 그림까지 차례대로 짚어 보아요." },
+   "home_mission_ko": "창밖 하늘을 보며 sun, moon, rain 중 무엇이 보이는지 말해 보기",
+   "talk_card": { "question_ko": "밤하늘에 무엇이 보이니?", "answer_en": "I see the moon and a star." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["sun", "moon", "star", "cup", "book", "egg"],
+   "questions": [
+    { "prompt_ko": "컵이 있는 그림은 어느 것일까요?", "choices": [4, 5, 2], "answer": 0 },
+    { "prompt_ko": "책이 있는 그림은 어느 것일까요?", "choices": [3, 5, 1], "answer": 1 },
+    { "prompt_ko": "알이 있는 그림은 어느 것일까요?", "choices": [7, 0, 4], "answer": 0 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "컵 그림과 책 그림을 찾아 짚으며 이름을 말해 보아요." },
+   "home_mission_ko": "집에 있는 컵과 책을 찾아 cup, book 하고 말해 보기",
+   "talk_card": { "question_ko": "무엇이 보이니?", "answer_en": "I see a red cup." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "1008b391-6cb1-412f-b054-974939c418f7",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["sun", "moon", "star", "run", "bed", "sleep"],
+   "questions": [
+    { "prompt_ko": "침대가 있는 그림은 어느 것일까요?", "choices": [4, 1, 3], "answer": 0 },
+    { "prompt_ko": "별이 있는 그림은 어느 것일까요?", "choices": [2, 3, 4], "answer": 1 },
+    { "prompt_ko": "다리가 있는 그림은 어느 것일까요?", "choices": [2, 4, 3], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "해가 있는 낮 그림에서 달이 있는 밤 그림까지 차례대로 짚어 보아요." },
+   "home_mission_ko": "잠자리에 들 때 창밖을 보며 moon 하고 말해 보기",
+   "talk_card": { "question_ko": "해가 뜨면 무엇을 할 수 있니?", "answer_en": "I can run." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "opening": { "illustration": 0, "word": "one" },
+   "words": ["one", "two", "three", "star", "cup", "hat"],
+   "questions": [
+    { "prompt_ko": "모자가 있는 그림은 어느 것일까요?", "choices": [3, 0, 4], "answer": 0 },
+    { "prompt_ko": "컵이 있는 그림은 어느 것일까요?", "choices": [1, 2, 5], "answer": 1 },
+    { "prompt_ko": "별이 있는 그림은 어느 것일까요?", "choices": [4, 1, 3], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "그림 속 물건을 손가락으로 하나씩 짚으며 one, two, three 를 따라 세어 보아요." },
+   "home_mission_ko": "집에 있는 컵이나 신발을 one, two, three 로 세어 보기",
+   "talk_card": { "question_ko": "알이 몇 개 보이니?", "answer_en": "I see one egg." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "16ff4a10-01c5-4130-92b1-3de7bf91489d",
+   "opening": { "illustration": 0, "word": "eye" },
+   "words": ["eye", "ear", "leg", "arm", "foot"],
+   "questions": [
+    { "prompt_ko": "눈이 있는 그림은 어느 것일까요?", "choices": [0, 1, 3], "answer": 0 },
+    { "prompt_ko": "팔이 있는 그림은 어느 것일까요?", "choices": [2, 3, 1], "answer": 1 },
+    { "prompt_ko": "귀가 있는 그림은 어느 것일까요?", "choices": [0, 5, 1], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "눈·귀·다리·팔·발을 손으로 짚으며 낱말을 따라 말해 보아요." },
+   "home_mission_ko": "씻을 때 몸을 하나씩 짚으며 영어 이름을 말해 보기",
+   "talk_card": { "question_ko": "(다리를 가리키며) 이건 무엇이니?", "answer_en": "This is a leg." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "20d4f869-2729-45d6-8137-ca3a167b3242",
+   "opening": { "illustration": 0, "word": "run" },
+   "words": ["run", "car", "horse", "bird", "shoe", "star"],
+   "questions": [
+    { "prompt_ko": "자동차가 있는 그림은 어느 것일까요?", "choices": [1, 2, 3], "answer": 0 },
+    { "prompt_ko": "새가 있는 그림은 어느 것일까요?", "choices": [2, 3, 4], "answer": 1 },
+    { "prompt_ko": "신발이 있는 그림은 어느 것일까요?", "choices": [4, 5, 1], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "말 그림과 새 그림을 찾아 짚으며 이름을 말해 보아요." },
+   "home_mission_ko": "신발을 신고 나갈 때 shoe 하고 말해 보기",
+   "talk_card": { "question_ko": "무엇이 보이니?", "answer_en": "I see a red car." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "opening": { "illustration": 0, "word": "up" },
+   "words": ["up", "down", "run", "sit", "eat", "sleep"],
+   "questions": [
+    { "prompt_ko": "앉는 모습이 있는 그림은 어느 것일까요?", "choices": [3, 1, 4], "answer": 0 },
+    { "prompt_ko": "먹는 모습이 있는 그림은 어느 것일까요?", "choices": [2, 4, 0], "answer": 1 },
+    { "prompt_ko": "엄마가 있는 그림은 어느 것일까요?", "choices": [5, 0, 3], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "up 에서 두 팔을 올리고 down 에서 내리며 따라 말해 보아요." },
+   "home_mission_ko": "잠자리에 들기 전 sleep 하고 말해 보기",
+   "talk_card": { "question_ko": "지금 무엇을 하니?", "answer_en": "I sit down." },
+   "taught": [],
+   "names": []
+  }
+ ]
+}
