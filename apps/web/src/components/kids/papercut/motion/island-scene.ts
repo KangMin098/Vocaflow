@@ -98,6 +98,17 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   const unique = [...new Set(urls)]
   await PIXI.Assets.load(unique)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)
+  // r8 — 그림을 프레임마다 하나씩 미리 GPU 에 올린다. 걷기 시트 등은 처음 쓰는 프레임에 한꺼번에 올라가 섬 들어간 뒤 0.2~0.3초
+  //   한 번 크게 멈췄다(차가운 길 측정 ×1). 세울 때 한꺼번에 올리면 그 멈춤이 데우는 프레임으로 옮겨 갈 뿐이라 한 프레임에 하나씩.
+  void (async () => {
+    for (const u of unique) {
+      await new Promise(r => requestAnimationFrame(r))
+      const texSys = (ctx.app.renderer as unknown as { texture?: { initSource?: (s: unknown) => void } } | null)?.texture
+      const src = PIXI.Assets.cache.has(u) ? tex(u)?.source : null
+      if (!texSys?.initSource || !src || (src as { destroyed?: boolean }).destroyed) return
+      texSys.initSource(src)
+    }
+  })()
   const rnd = seeded(7)
   const off = new Set<Feature>()
   const ambient: string[] = []
@@ -139,8 +150,14 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   //   지금 자리: 원화 그대로 + 진하게 필터 · 다음 자리: 크림 원화에 금색을 곱하되 진하게 필터 밖 층 · 잠긴 자리: 채도를 낮춘 모래색, 진하게 필터 밖
   //   (진하게 필터 안에 두면 주황 원반이 되어 지금 자리보다 진했다 — r7 측정 지금 0.71 · 다음 0.81, 필터를 빼고 채도를 내리면 길과 같은 크림이 되어 안 보였다)
   const NOW_TINT = 0xffa630
-  const NEXT_TINT = 0xffe29e
+  // r8 — 밝기로도 띄운다(r7 그림 채점: 다음 자리 돌이 크림 길과 밝기가 같아 묻히고, 어두운 잠긴 돌이 더 눈에 띄었다).
+  //   다음 자리: 더 진한 금색 + 뒤에 짙은 밤색 테(같은 돌 그림을 조금 크게) → 크림 길 위에서 밝기 차가 생긴다.
+  //   잠긴 자리: 반쯤 비치게 해 길 색으로 물러나게 한다(자물쇠 결은 그대로 보인다).
+  const NEXT_TINT = 0xffc24a
+  const NEXT_RIM_TINT = 0x6e3a12
+  const NEXT_RIM_GROW = 1.16
   const LOCKED_TINT = 0xf0c890
+  const LOCKED_ALPHA = 0.42
   // 잠긴 자리는 진하게 필터를 받지 않는 따로 층 — 같은 층에 두면 필터가 모래색까지 다시 진하게 만든다
   const lockedLayer = new PIXI.Container()
   camera.addChild(lockedLayer)
@@ -152,19 +169,25 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   const vivid = new PIXI.ColorMatrixFilter()
   vivid.saturate(0.6)
   layer.filters = [vivid]
-  type NodeView = { node: IslandSceneNode; sprite: Sprite; squash: Spring; glow?: Sprite; flag?: Sprite; phase: number; tint: number }
+  type NodeView = { node: IslandSceneNode; sprite: Sprite; squash: Spring; glow?: Sprite; rim?: Sprite; flag?: Sprite; phase: number; tint: number }
   const views = new Map<string, NodeView>()
   for (const node of input.nodes) {
     const sprite = new PIXI.Sprite(tex(input.nodeArt[node.state]))
     sprite.anchor.set(0.5, 0.62)
     // 곱하기 색이라 돌 그림의 결·그늘·자물쇠는 그대로다. 잠긴 자리는 모래색으로 눌러 지금 > 다음 > 잠김 순으로 눈이 간다
     // (r6 의 복숭아·개나리·산호 셋은 잠긴 돌을 가장 진하게 만들었다).
-    if (node.state === 'locked') sprite.tint = LOCKED_TINT
+    if (node.state === 'locked') { sprite.tint = LOCKED_TINT; sprite.alpha = LOCKED_ALPHA }
     else if (node.state === 'next') sprite.tint = NEXT_TINT
     // 지금 자리는 핍이 올라서서 돌이 발밑에 가려진다 — 진한 주황 금색을 곱해 발밑 테두리라도 가장 진하게 보이게 한다
     else if (node.state === 'now') sprite.tint = NOW_TINT
     ;(node.state === 'locked' ? lockedLayer : node.state === 'next' ? nextLayer : layer).addChild(sprite)
     const view: NodeView = { node, sprite, squash: new Spring(1, SPRINGS.pop), phase: rnd() * Math.PI * 2, tint: sprite.tint as number }
+    if (node.state === 'next') {
+      const rim = new PIXI.Sprite(tex(input.nodeArt.next))
+      rim.anchor.set(0.5, 0.62); rim.tint = NEXT_RIM_TINT
+      nextLayer.addChildAt(rim, nextLayer.getChildIndex(sprite))
+      view.rim = rim
+    }
     if (node.state === 'now') {
       const glow = new PIXI.Sprite(tex(input.nodeArt.now))
       glow.anchor.set(0.5, 0.62); glow.tint = 0xfff0a0; glow.alpha = 0.0; glow.blendMode = 'add'
@@ -320,6 +343,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
       const k = nodePx * nodeGrow(v.node) / v.sprite.texture.height
       v.sprite.scale.set(k); v.sprite.position.set((v.node.x / 100) * w, (v.node.y / 100) * h)
       if (v.glow) { v.glow.scale.set(k * 1.15); v.glow.position.copyFrom(v.sprite.position) }
+      if (v.rim) { v.rim.scale.set(k * NEXT_RIM_GROW); v.rim.position.copyFrom(v.sprite.position) }
       if (v.flag) { const fk = (nodePx * 1.5) / v.flag.texture.height; v.flag.scale.set(fk); v.flag.position.set(v.sprite.x + nodePx * 0.05, v.sprite.y - nodePx * 0.12) }
     }
     for (const m of memoryFlowers) {
@@ -440,6 +464,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
         const k = v.squash.step(dt)
         const baseScale = (input.nodeSize / 100) * H * nodeGrow(v.node) / v.sprite.texture.height
         v.sprite.scale.set(baseScale * Math.sqrt(Math.max(0.5, 2 - k)), baseScale * k)
+        if (v.rim) v.rim.scale.set(v.sprite.scale.x * NEXT_RIM_GROW, v.sprite.scale.y * NEXT_RIM_GROW)
         if (v.glow) v.glow.alpha = reduced ? 0.35 : 0.25 + 0.25 * (0.5 + 0.5 * Math.sin(now * 2.8)) * amb + 0.1
         if (v.flag) v.flag.rotation = reduced ? 0 : Math.sin(now * 1.75 + v.phase) * 0.05 * amb
       }

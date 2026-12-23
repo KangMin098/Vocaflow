@@ -6,7 +6,7 @@
 // 자료 의미는 옛 지도(PlayExpansionHub)와 같다: 섬 n 이 열렸다 = islands[n-1] 에 유닛이 있다(발행 꾸러미의 섬 순서).
 'use client'
 import './paper-map.css'
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { startTransition, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import type { PaperMapProps } from './contracts'
 import type { PlayLevel } from '@/app/kids/_data/bundles'
@@ -481,6 +481,15 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
       if (idle) { if (w.cancelIdleCallback) w.cancelIdleCallback(idle); else window.clearTimeout(idle) }
     }
   }, [warm, inside, canWarm])
+  // r8 — 차가운 길: 데우기 전에 섬 1 을 누르면 배가 당겨 가는 0.48초 동안 섬 화면을 데우기 시작한다(누른 프레임 다음 프레임에).
+  //   예전(r7)에는 배가 도착한 뒤에야 데우기를 시작해 「세우기 → 그림 풀기 → 당기기」가 한 줄로 이어졌다(측정 ×1 가장 긴 프레임 267ms · ×4 평균 32).
+  //   섬 화면 그리기는 전환(startTransition)으로 나눠 그려 배가 가는 프레임을 막지 않는다. 배가 도착할 때 이미 데워졌으면 데운 길 그대로 당긴다.
+  const warmAsked = useRef(false)
+  const warmSoon = (index: number) => {
+    if (index !== 0 || warm || !canWarm || inside !== null || reducedMotion()) return
+    warmAsked.current = true
+    requestAnimationFrame(() => window.setTimeout(() => { sfxContext(); warmPlaySounds(); startTransition(() => setWarm(true)) }, 0))
+  }
   // 데워 둔 섬으로 당기는 중(React 는 아직 바다) — 누름·Esc 를 받지 않는다
   const diving = useRef(false)
   function enter(index: number, warmed = false) {
@@ -490,6 +499,16 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
       const warmEl = document.querySelector<HTMLElement>('[data-map-view="island-warm"]')
       const sea = seaRef.current
       if (diveTimer.current) clearTimeout(diveTimer.current)
+      // 배가 당기는 동안 데운 섬이면 그 그림이 다 풀렸는지 본다 — 덜 풀렸으면(최대 0.4초) 기다렸다가 당긴다(당기는 섬 판이 크림으로 비지 않게)
+      const unready = warmEl && !warmed ? [...warmEl.querySelectorAll('img')].filter(i => !i.complete) : []
+      if (warmEl && sea && unready.length) {
+        diving.current = true
+        void Promise.race([Promise.all(unready.map(i => i.decode().catch(() => undefined))), new Promise(r => setTimeout(r, 400))]).then(() => requestAnimationFrame(() => {
+          diving.current = false
+          enter(index, true)
+        }))
+        return
+      }
       if (warmEl && sea) {
         // 데워 둔 섬 화면: 이 프레임에는 줄(class)만 바꿔 당기기를 바로 시작한다. 당기는 0.72초 동안 React 는 그리지 않고
         // (측정 ×4: 당기는 중 React 조각·바다 장면 층이 프레임마다 33ms), 끝난 뒤 한 번에 섬 안 화면으로 넘긴다.
@@ -515,6 +534,21 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
       // 나타났고(r6 모션 채점 「차가운 길 정지」), 새로 붙은 화면의 가장자리 가림이 늦게 걸려 네모 판이 보였다(r6 그림 채점).
       // 이제는 누른 섬의 흔들림이 한 프레임 그려진 뒤 섬 화면을 바다 뒤에 숨긴 채 세우고(데우기와 같은 것), 그 그림이 풀리면
       // 데운 길의 당기기를 그대로 돈다 — 당기는 동안 React 는 그리지 않고 둥근 가림이 처음부터 걸린다.
+      // 배가 떠날 때 시작한 데우기(전환)가 아직 끝나지 않았다 — 같은 그리기를 처음부터 다시 하지 않도록(flushSync 는 나눠 그리던 것을 버리고
+      // 한 번에 다시 그린다 · ×4 에서 누름→섬 2초) 섬 화면이 설 때까지(최대 1.5초) 프레임마다 보고 이어 간다
+      if (canWarm && sea && !warmed && warmAsked.current) {
+        diving.current = true
+        const t0 = performance.now()
+        const wait = () => {
+          const ready = !!document.querySelector('[data-map-view="island-warm"]')
+          if (!ready && performance.now() - t0 < 1500) { requestAnimationFrame(wait); return }
+          diving.current = false
+          warmAsked.current = false
+          enter(index)
+        }
+        requestAnimationFrame(wait)
+        return
+      }
       if (canWarm && sea && !warmed) {
         diving.current = true
         const start = () => {
@@ -588,7 +622,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
           openSea={openSeaBooks > 0}
           pipState={peek !== null ? 'shake' : 'idle'}
           // 배 출발 소리는 녹음 파일이 있는 swish — 합성 paper-swish 는 소리 마디를 그 자리에서 만들어 누른 프레임이 무거웠다(측정 ×4: 30ms)
-          onSailStart={(_, el) => wobble(el.querySelector('.pm-island-shape'), 'swish', true)}
+          onSailStart={(index, el) => { wobble(el.querySelector('.pm-island-shape'), 'swish', true); warmSoon(index) }}
           onIsland={(index, el, sailed) => { if (isReady(islands, index)) { if (!sailed) wobble(el.querySelector('.pm-island-shape'), 'paper-swish'); enter(index) } else locked(index, el) }}
           onBoat={el => { wobble(el, 'paper-swish'); if (isReady(islands, here)) enter(here) }}
           onHome={el => { wobble(el, 'paper-swish'); onClose() }}

@@ -432,6 +432,40 @@ function groupSaturation(shot: { data: Buffer; width: number; height: number }, 
   return r.pressable
 }
 
+/**
+ * 밝기 띄움(r8 · r7 그림 채점 「다음 자리 돌이 크림 길과 밝기가 같아 묻힌다」) — 자리마다 돌 안쪽(상자 가운데 50%×40%)의 평균 L*(CIE)와
+ * 같은 높이 양옆 길 띠(상자 밖 좌우 0.35~0.85 상자 너비 · 가운데 높이 ±15%)의 평균 L* 를 재고, 자리별 |차|를 평균한다.
+ * 돌·길 평균 L* 와 밝기 차 ΔL* 를 돌려준다. 상자가 없으면 null.
+ */
+function groupLuma(shot: { data: Buffer; width: number; height: number }, boxes: { x: number; y: number; w: number; h: number }[]) {
+  if (!boxes.length) return null
+  const W = shot.width, H = shot.height
+  const lin = (c: number) => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
+  const lstar = (i: number) => {
+    const Y = 0.2126 * lin(shot.data[i]!) + 0.7152 * lin(shot.data[i + 1]!) + 0.0722 * lin(shot.data[i + 2]!)
+    return Y > 216 / 24389 ? 116 * Math.cbrt(Y) - 16 : (24389 / 27) * Y
+  }
+  const mean = (x0: number, y0: number, x1: number, y1: number) => {
+    let t = 0, n = 0
+    for (let y = Math.max(0, Math.floor(y0)); y < Math.min(H, Math.ceil(y1)); y++) for (let x = Math.max(0, Math.floor(x0)); x < Math.min(W, Math.ceil(x1)); x++) { t += lstar((y * W + x) * 3); n++ }
+    return n ? t / n : null
+  }
+  let st = 0, pa = 0, d = 0, n = 0
+  for (const b of boxes) {
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2
+    const stone = mean(cx - b.w * 0.25, cy - b.h * 0.2, cx + b.w * 0.25, cy + b.h * 0.2)
+    // 돌 그림(테 포함)은 누름 상자보다 넓다(상자 68px · 그림 ~1.45배) — 길 띠는 상자 가장자리에서 0.35~0.85 상자 너비 밖
+    const left = mean(b.x - b.w * 0.85, cy - b.h * 0.15, b.x - b.w * 0.35, cy + b.h * 0.15)
+    const right = mean(b.x + b.w * 1.35, cy - b.h * 0.15, b.x + b.w * 1.85, cy + b.h * 0.15)
+    const sides = [left, right].filter((v): v is number => v !== null)
+    if (stone === null || !sides.length) continue
+    const path = sides.reduce((a, c) => a + c, 0) / sides.length
+    st += stone; pa += path; d += Math.abs(stone - path); n++
+  }
+  if (!n) return null
+  return { stone: +(st / n).toFixed(1), path: +(pa / n).toFixed(1), dL: +(d / n).toFixed(1), boxes: n, boxW: Math.round(boxes[0]!.w), boxH: Math.round(boxes[0]!.h) }
+}
+
 function pressableSaturation(shot: { data: Buffer; width: number; height: number }, boxes: { el: string; x: number; y: number; w: number; h: number }[]) {
   const sat = (i: number) => {
     const r = shot.data[i]! / 255, g = shot.data[i + 1]! / 255, b = shot.data[i + 2]! / 255
@@ -1109,6 +1143,7 @@ if (browser) try {
         now: groupSaturation(shot, g.now),
         next: groupSaturation(shot, g.next),
         locked: groupSaturation(shot, g.locked),
+        luma: { now: groupLuma(shot, g.now), next: groupLuma(shot, g.next), locked: groupLuma(shot, g.locked) },
       }
       const art = artConsistency(dom.rasters, dom.tempSvgs, dom.flats)
       const contrastResult = await contrast(page, dom.texts)
@@ -1365,10 +1400,11 @@ const satMd = [
   '## 누름 채도 — 원인 나누기(1194×834)', '',
   '- Δ = 누름 상자 안 평균 채도 − 화면 전체 평균 채도. 「앞풀을 그대로 셌다면」 = r6 에서 누름 단위에서 뺀 홈 앞풀(.ph-game-front · pointer-events:none 이라 실제로 누를 수 없음)을 다시 더한 Δ — 이 값도 > 0 이면 PASS 는 그림(색종이 이름표·물들임)으로 얻은 것이고, ≤ 0 이면 잰 대상을 바꿔 얻은 것이다.',
   '- 길 안내 순서 = 지금 자리 > 다음 자리 > 잠긴 자리 채도인가(r6 그림 채점 「잠긴 돌이 지금/다음보다 진함」). 바다 뒤에 숨겨 데운 섬 1(data-map-view=island-warm)의 자리는 보이지 않으므로 세지 않는다.', '',
-  '| 화면 | Δ(지금 누름 단위) | 앞풀을 그대로 셌다면 Δ | 원인 | 지금 자리 채도 | 다음 자리 채도 | 잠긴 자리 채도 | 길 안내 순서(지금 > 다음 > 잠김) |', '| --- | --- | --- | --- | --- | --- | --- | --- |',
+  '- 밝기 순서(r8) = 자리 돌 안쪽 L* 와 같은 높이 양옆 길 띠 L* 의 차 ΔL*(자리별 평균). 다음 자리 ΔL* ≥ 12 이고 잠긴 자리 ΔL* 보다 크면 PASS — 다음 자리가 길·잠긴 돌보다 밝기로도 띈다. 지금 자리는 핍이 올라서 있어 참고값이다.', '',
+  '| 화면 | Δ(지금 누름 단위) | 앞풀을 그대로 셌다면 Δ | 원인 | 지금 자리 채도 | 다음 자리 채도 | 잠긴 자리 채도 | 길 안내 순서(지금 > 다음 > 잠김) | 밝기 ΔL*(돌/길) 지금 · 다음 · 잠김 | 밝기 순서(다음 ≥ 12 · 다음 > 잠김) |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...picks.map(p => {
     const sat = report.screens[p.key]?.viewports['1194x834']?.saturation
-    if (!sat || sat.pressable === null) return `| ${p.row} | — | — | — | — | — | — | — |`
+    if (!sat || sat.pressable === null) return `| ${p.row} | — | — | — | — | — | — | — | — | — |`
     const d = +(sat.pressable - sat.background).toFixed(3)
     const sp = sat.split ?? {}
     const g = sp.withFormerFrontGrass
@@ -1377,7 +1413,10 @@ const satMd = [
       : d > 0 ? `잰 대상을 바꿔 얻은 PASS(앞풀을 세면 Δ ${g} FAIL)` : 'FAIL'
     const nums = [sp.now, sp.next, sp.locked]
     const order = nums.some(v => v === null || v === undefined) ? (sp.locked == null ? '—' : 'FAIL(지금·다음 자리 없음)') : sp.now > sp.next && sp.next > sp.locked ? 'PASS' : 'FAIL'
-    return `| ${p.row} | ${d} | ${g ?? '—'} | ${why} | ${sp.now ?? '—'} | ${sp.next ?? '—'} | ${sp.locked ?? '—'} | ${order} |`
+    const L = sp.luma ?? {}
+    const lc = (v: any) => v ? `${v.dL}(${v.stone}/${v.path})` : '—'
+    const lumaOrder = !L.next ? (L.locked ? 'FAIL(다음 자리 없음)' : '—') : L.next.dL >= 12 && (!L.locked || L.next.dL > L.locked.dL) ? 'PASS' : 'FAIL'
+    return `| ${p.row} | ${d} | ${g ?? '—'} | ${why} | ${sp.now ?? '—'} | ${sp.next ?? '—'} | ${sp.locked ?? '—'} | ${order} | ${lc(L.now)} · ${lc(L.next)} · ${lc(L.locked)} | ${lumaOrder} |`
   }),
 ]
 

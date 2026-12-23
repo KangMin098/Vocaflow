@@ -38,10 +38,11 @@ function biggestPip(root: ParentNode): Element | null {
   return biggest(root, 'PipFigure')
 }
 
-/** 이어 옮기는 인물: 핍 — 앞 장면 자리에서 새 장면 자리로 옮겨 가 보인다.
- *  나팔새(HornBird)도 넣어 봤으나(r7) 새 장면 첫 프레임에 이미 끝 자리에 있다가 가운데로 돌아가 2배로 커진 채 날아가 「두 번 순간 이동」이 되었다
- *  (r7 독립 모션 채점) — 새는 붙잡기를 걷기 전 같은 프레임에 걸 수 있을 때 다시 넣는다. */
-const CAST = ['PipFigure'] as const
+/** 이어 옮기는 인물: 핍 · 나팔새 — 앞 장면 자리에서 새 장면 자리로 옮겨 가 보인다.
+ *  나팔새는 r7 에서 핍과 같은 때(걷는 프레임)에 옮김을 걸어 새 장면 첫 프레임에 이미 끝 자리에 있다가 가운데로 돌아가 2배로 커진 채 날아가고,
+ *  도착 뒤 서는 움직임(.pc-stand)에 눌려 있다가 툭 섰다(r7 독립 모션 채점 「두 번 순간 이동」). r8: 새 장면이 서는 그 레이아웃 효과에서
+ *  (첫 그리기 전, 붙잡기를 걷기 전) 시작 자리에 멈춘 옮김을 걸고 걷는 프레임에 흘린다 · 크기는 너비 비율로 0.75~1.33 · 서는 움직임은 끝 상태로. */
+const CAST = ['PipFigure', 'HornBird'] as const
 type CastKind = (typeof CAST)[number]
 
 function biggest(root: ParentNode, kind: CastKind): Element | null {
@@ -199,6 +200,8 @@ function imageUrls(root: HTMLElement): string[] {
 export function releaseHold(el: HTMLElement | null): void {
   const h = held
   if (!h || !el || typeof window === 'undefined') return
+  // 나팔새는 지금(첫 그리기 전) 시작 자리에 멈춰 둔다 — 걷는 프레임에 걸면 그 전 한두 프레임 끝 자리가 먼저 보였다(r7)
+  const bird = carryBird(h, el)
   // 새 장면의 그림은 그 요소 자체로 풀고(따로 만든 Image 로 풀면 화면의 그 요소는 크롬이 나중에 풀어 그려 0.3초 남짓 비었다 — r5 후속 녹화),
   // 동기 그리기로 바꿔 걷는 프레임에 이미 그려져 있게 한다
   const imgs = [...el.querySelectorAll('img')]
@@ -231,15 +234,17 @@ export function releaseHold(el: HTMLElement | null): void {
   })
   void Promise.all([Promise.race([decode, cap]), bigReady]).then(pipReady).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
+      // 나팔새 옮김은 붙잡기를 걷는 이 프레임에 흘린다(붙잡기가 이미 걷혔어도 멈춘 채 남지 않게)
+      if (bird) stallSafe(bird)
       if (held !== h) return
       if (!reduced()) for (const kind of CAST) {
+        if (kind === 'HornBird') continue
         const from = h.cast[kind]
         const found = from ? biggest(el, kind) : null
         if (!from || !found) continue
         // 옮기는 것은 그 인물만 담은 가장 바깥 껍데기(자식이 하나뿐인 조상) — 마침 화면은 들어온 뒤 핍 자세 그림을 갈아 끼워,
         // 그림 요소 자체에 건 옮김이 3프레임 만에 끊기고 큰 핍이 제자리로 순간 이동했다(r6 그림 채점 flow 35.88s).
-        let target = found as HTMLElement
-        while (target.parentElement && target.parentElement !== el && target.parentElement.childElementCount === 1) target = target.parentElement
+        const target = shellOf(found, el)
         const to = found.getBoundingClientRect()
         const dx = from.left + from.width / 2 - (to.left + to.width / 2)
         const dy = from.bottom - to.bottom
@@ -269,13 +274,64 @@ export function releaseHold(el: HTMLElement | null): void {
           anim.addEventListener('cancel', back)
         }
         const st = stats()
-        if (st) { st.flips++; if (kind === 'HornBird') st.birdFlips = (st.birdFlips ?? 0) + 1 }
+        if (st) st.flips++
       }
       const s = stats()
       if (s) { s.released++; s.lastMs = Math.round(performance.now() - h.born) }
       drop(h)
     }))
   })
+}
+
+/** 옮기는 껍데기: 그 인물만 담은 가장 바깥 조상(자식이 하나뿐인 조상) */
+function shellOf(found: Element, root: HTMLElement): HTMLElement {
+  let target = found as HTMLElement
+  while (target.parentElement && target.parentElement !== root && target.parentElement.childElementCount === 1) target = target.parentElement
+  return target
+}
+
+/**
+ * 나팔새 이어 옮기기(r8) — 새 장면이 서는 레이아웃 효과 안(첫 그리기 전)에서 부른다. 앞 장면 새 자리에서 시작하는 옮김을 걸고 시작 모습에 멈춰 둔다.
+ * 위치·크기는 낱개 변환 속성(translate · scale)으로 건다 — transform 에 얹으면 그 순간의 서는 움직임(rotateX 로 눌린 모습)이 옮기는 내내 굳었다(r7 「눌림」).
+ * 서는 움직임(.pc-stand: 접힌 채 투명 → 섬)은 끝 상태로 보낸다 — 앞 장면에서 이미 서 있던 새가 다시 접혀 나타나지 않는다.
+ */
+function carryBird(h: Held, el: HTMLElement): Animation | null {
+  const from = h.cast.HornBird
+  if (!from || reduced()) return null
+  const found = biggest(el, 'HornBird')
+  if (!found) return null
+  const target = shellOf(found, el)
+  for (const a of [target, ...target.querySelectorAll('*')].flatMap(n => n.getAnimations?.() ?? [])) {
+    if ((a as CSSAnimation).animationName === 'pc-stand') a.finish()
+  }
+  const to = found.getBoundingClientRect()
+  const dx = from.left + from.width / 2 - (to.left + to.width / 2)
+  const dy = from.bottom - to.bottom
+  const k = Math.max(0.75, Math.min(1.33, from.width / Math.max(1, to.width)))
+  if (Math.hypot(dx, dy) <= 4 && Math.abs(k - 1) <= 0.04) return null
+  const anim = target.animate?.(
+    [{ translate: `${dx}px ${dy}px`, scale: `${k}` }, { translate: '0px 0px', scale: '1' }],
+    { duration: 420, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'backwards' },
+  )
+  if (!anim) return null
+  anim.pause()
+  anim.currentTime = 0
+  // 옮겨 가는 동안 새는 보기 카드 위에 선다(핍과 같은 까닭)
+  let stack: HTMLElement | null = null
+  for (let e: HTMLElement | null = target; e && e !== el; e = e.parentElement) {
+    const cs = getComputedStyle(e)
+    if (cs.position !== 'static' && cs.zIndex !== 'auto') { stack = e; break }
+  }
+  if (stack) {
+    const was = stack.style.zIndex
+    stack.style.zIndex = '40'
+    const back = () => { stack!.style.zIndex = was }
+    anim.addEventListener('finish', back)
+    anim.addEventListener('cancel', back)
+  }
+  const st = stats()
+  if (st) { st.flips++; st.birdFlips = (st.birdFlips ?? 0) + 1 }
+  return anim
 }
 
 /**

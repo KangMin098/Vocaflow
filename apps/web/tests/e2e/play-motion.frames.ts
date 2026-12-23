@@ -26,6 +26,9 @@ const BASE = 'http://localhost:3100'
 // --ref <커밋>: 종이 공예 화면 소스(components/kids/papercut)만 그 커밋 것으로 읽는다 — 고치기 전·후를 같은 잣대로
 const argv = process.argv.slice(2)
 const ref = argv.includes('--ref') ? argv[argv.indexOf('--ref') + 1] : null
+// --only dive,start,complete,cold,camera: 그 구간만(빠른 되풀이 · 결과는 같은 frames.md 에 그 줄만)
+const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1]!.split(',') : null
+const want = (seg: string) => !only || only.includes(seg)
 const OUT = path.join(root, 'output/play-papercut/motion/frames', ref ? `ref-${ref}` : 'now')
 const fromRef = ref ? [{
   name: 'papercut-at-ref',
@@ -85,8 +88,30 @@ async function screencast(page: any, dir: string, ms: number, fn: () => Promise<
   return times
 }
 
+/**
+ * 나팔새 이어 옮기기 판정(r8) — 첫 자리에서 끝 자리까지 거리 D, 프레임 사이 가장 큰 걸음 S, 끝 자리까지 거리가 앞 프레임보다 10px 넘게 늘어난 횟수(되돌아감).
+ * S ≤ 0.5·D(한 번에 절반 넘게 뛰지 않음) · 되돌아감 0 · 높이 변화가 처음·끝 높이 범위 밖 15% 를 넘지 않음(커진 채 날기 없음)이면 PASS. 움직임이 없으면(D < 8) 해당 없음.
+ */
+function birdVerdict(track: { x: number; y: number; h: number }[]): string {
+  if (track.length < 3) return '새 기록 없음'
+  const a = track[0]!, z = track[track.length - 1]!
+  const dist = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.hypot(p.x - q.x, p.y - q.y)
+  const D = dist(a, z)
+  if (D < 8) return `새 이동 없음(${Math.round(D)}px)`
+  let S = 0, back = 0
+  for (let i = 1; i < track.length; i++) {
+    S = Math.max(S, dist(track[i]!, track[i - 1]!))
+    if (dist(track[i]!, z) > dist(track[i - 1]!, z) + 10) back++
+  }
+  const lo = Math.min(a.h, z.h), hi = Math.max(a.h, z.h)
+  const over = Math.max(...track.map(p => p.h)) > hi * 1.15 || Math.min(...track.map(p => p.h)) < lo * 0.85
+  const ok = S <= D * 0.5 && back === 0 && !over
+  return `새 거리 ${Math.round(D)}px · 최대 한 걸음 ${Math.round(S)}px(${(S / D).toFixed(2)}) · 되돌아감 ${back} · 높이 ${Math.round(a.h)}→${Math.round(z.h)} 범위 밖 ${over ? '있음' : '없음'} → 새 ${ok ? 'PASS' : 'FAIL'}`
+}
+
 const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][] }[] = []
 for (const mode of ['headless', 'headed'] as const) {
+  if (want('dive')) {
   const { browser, page } = await open(mode === 'headless')
   // 1) 바다→섬
   await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
@@ -135,8 +160,9 @@ for (const mode of ['headless', 'headed'] as const) {
   poses.push(...await posesP)
   rows.push({ mode, seg: 'pip-react', dir: reactDir, box: reactBox ? [reactBox.x, reactBox.y, reactBox.width, reactBox.height] : undefined, note: `${poses.join('→')} · 누른 보기 ${tapped.join(', ')}` })
   await browser.close()
+  }
   // 5) 활동 시작 전환 — 고르기 두 화면(시작 화면을 2.5초 둔 뒤 누른다)
-  for (const scene of ['player', 'player2']) {
+  if (want('start')) for (const scene of ['player', 'player2']) {
     const { browser: b3, page: p3 } = await open(mode === 'headless')
     await p3.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
     await p3.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
@@ -157,17 +183,36 @@ for (const mode of ['headless', 'headed'] as const) {
     })
     const before = await pipBox()
     const startDir = path.join(OUT, mode, `start-${scene}`)
-    await screencast(p3, startDir, 2000, async () => { await go.click() })
+    // r8 나팔새 이어 옮기기: 프레임마다 보이는 새(붙잡은 장면이 있으면 그 새, 없으면 새 장면의 새) 가운데·높이를 rAF 로 적는다
+    const birdP = p3.evaluate(() => new Promise<{ t: number; x: number; y: number; h: number; held: boolean }[]>(resolve => {
+      const out: { t: number; x: number; y: number; h: number; held: boolean }[] = []
+      const end = performance.now() + 2600
+      // 읽기는 그 프레임 rAF 들이 다 돈 뒤(작업 하나 뒤) — 같은 프레임의 옮김 시계 보정(stallSafe)보다 먼저 읽으면 그려지지 않은 자리를 적는다
+      const read = () => {
+        const birds = [...document.querySelectorAll('[data-papercut-art="HornBird"]')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 8 && getComputedStyle(e).visibility !== 'hidden' })
+        const heldB = birds.filter(e => e.closest('[data-pc-held]'))
+        const live = birds.filter(e => !e.closest('[data-pc-held]'))
+        const pick = (list: Element[]) => list.map(e => e.getBoundingClientRect()).sort((a, b) => b.width * b.height - a.width * a.height)[0]
+        const r = heldB.length ? pick(heldB) : pick(live)
+        if (r) out.push({ t: performance.now(), x: r.left + r.width / 2, y: r.bottom, h: r.height, held: heldB.length > 0 })
+        if (performance.now() < end) requestAnimationFrame(loop); else resolve(out)
+      }
+      const loop = () => { setTimeout(read, 0) }
+      requestAnimationFrame(loop)
+    }))
+    await screencast(p3, startDir, 2700, async () => { await go.click() })
+    const birdTrack = await birdP
+    writeFileSync(path.join(startDir, 'bird.json'), JSON.stringify(birdTrack))
     const after = await pipBox()
     const union = before && after
       ? [Math.min(before[0], after[0]), Math.min(before[1], after[1]), Math.max(before[0] + before[2], after[0] + after[2]) - Math.min(before[0], after[0]), Math.max(before[1] + before[3], after[1] + after[3]) - Math.min(before[1], after[1])]
       : (before ?? after)
     const hold = await p3.evaluate(() => (window as any).__pcHold ?? null)
-    rows.push({ mode, seg: 'start', dir: startDir, box: header ? [header.x, header.y, header.width, header.height] : undefined, pip: union ?? undefined, note: `${scene} · 붙잡기 ${hold ? `${hold.held}회·마지막 ${hold.lastMs}ms` : '—'}` })
+    rows.push({ mode, seg: 'start', dir: startDir, box: header ? [header.x, header.y, header.width, header.height] : undefined, pip: union ?? undefined, note: `${scene} · 붙잡기 ${hold ? `${hold.held}회·마지막 ${hold.lastMs}ms · 새 옮김 ${hold.birdFlips ?? 0}회` : '—'} · ${birdVerdict(birdTrack)}` })
     await b3.close()
   }
   // 5b) 하루 마침 들어가기(r7) — 고르기 화면에서 마침 화면으로 바꿀 때 큰 핍이 작은 핍 자리로 옮겨 가는가(r6 그림 채점: 3프레임 크기 뜀)
-  {
+  if (want('complete')) {
     const { browser: b5, page: p5 } = await open(mode === 'headless')
     await p5.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
     await p5.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
@@ -197,7 +242,7 @@ for (const mode of ['headless', 'headed'] as const) {
     await b5.close()
   }
   // 6) 차가운 길 바다→섬 — 홈에서 바다로 고정 화면을 바꾼 직후(데우기 전) 섬 1 누름
-  {
+  if (want('cold')) {
     const { browser: b4, page: p4 } = await open(mode === 'headless')
     await p4.goto(`${BASE}/__motion?play_art=default&play_gameart=on#home`)
     await p4.waitForTimeout(3000)
@@ -225,7 +270,7 @@ for (const mode of ['headless', 'headed'] as const) {
     await b4.close()
   }
   // 3) 섬 카메라: 새로 마친 자리 5개로 꽃 피기(카메라 당김·돌아옴)를 일으킨다
-  {
+  if (want('camera')) {
     const { browser: b2, page: p2 } = await open(mode === 'headless')
     await p2.addInitScript(() => { try { window.localStorage.setItem('everyen-play-island1-seen-done', JSON.stringify(['m0', 'm1', 'm2', 'm3', 'm4'])) } catch { /* 없음 */ } })
     const camDir = path.join(OUT, mode, 'island-camera')
