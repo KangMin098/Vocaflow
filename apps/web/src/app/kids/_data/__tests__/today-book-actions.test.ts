@@ -96,6 +96,14 @@ describe('승인 ③ — 서버 함수로만 쓰기', () => {
     expect(record).not.toHaveBeenCalled()
     expect(byServer).toHaveBeenCalledWith({ admin: true }, expect.objectContaining({ guardianId: 'g1', childId: CHILD, bookId: book.id, way: 'alone', source: 'more', responses: [{ index: 0, choice }], pageSeconds: [3, 0] }))
   })
+  it('15차: 읽어 주기 층 질문 책은 서버 함수에 응답 없이 보낸다(motto_questions 로만 판정해 응답이 있으면 기록 전체를 거절)', async () => {
+    byServer.mockClear(); byServer.mockResolvedValueOnce('saved')
+    shelf.extra = [{ ...book, id: 'layer-book', layerQuestions: true }]
+    const { recordTodayBookRead } = await import('../today-book-actions')
+    await expect(recordTodayBookRead(CHILD, 'layer-book', 'aloud', [{ index: 0, choice: book.questions[0]?.answer ?? 'a' }])).resolves.toEqual({ recorded: true })
+    expect(byServer).toHaveBeenCalledWith({ admin: true }, expect.objectContaining({ bookId: 'layer-book', responses: [] }))
+    shelf.extra = []
+  })
   it('서버 함수가 거절하면 직접 쓰기로 우회하지 않는다', async () => {
     record.mockClear(); byServer.mockRejectedValueOnce(new Error('Book read not saved'))
     const { recordTodayBookRead } = await import('../today-book-actions')

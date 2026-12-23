@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/__tests__/play-reading-amount-ui.test.ts
 // 보호자 주간 리포트의 읽은 양 줄과 아이 나무의 이정표 글 — 재촉·목표·남은 수가 없는지.
 import { describe, expect, it } from 'vitest'
-import { readingRows, walkCounts, walkOnlyNote } from '../PlayWeeklyReport'
+import { listenedText, readingRows, walkCounts, walkOnlyNote } from '../PlayWeeklyReport'
 import { milestoneLabel } from '../PlayReadShelf'
 
 const totals = (books: number, alone: number, words: number, seconds: number, rereads = 0) => ({ books, rereads, byWay: { alone, together: books - alone, aloud: 0 }, words, listenedSeconds: seconds })
@@ -24,7 +24,7 @@ describe('주간 리포트 읽은 양', () => {
   it('첫 주: 이번 주 지금까지가 먼저 보이고, 지난주가 비었으면 비교 문구가 없다', () => {
     const rows = readingRows({ now: totals(1, 0, 81, 31), week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) })!
     expect(rows.thisWeek!.map(row => [row.label, row.value, row.note])).toEqual([
-      ['읽은 책', '1권', null], ['읽은 낱말', '81개', null], ['들은 시간', '1분', null], ['혼자 읽은 비율', '0%', null],
+      ['읽은 책', '1권', null], ['읽은 낱말', '81개', null], ['들은 시간', '31초', null], ['혼자 읽은 비율', '0%', null],
     ])
     expect(rows.lastWeek.every(row => row.note === null)).toBe(true)
   })
@@ -38,6 +38,20 @@ describe('주간 리포트 읽은 양', () => {
     const rows = readingRows({ week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) })!
     expect(rows.lastWeek.map(row => row.label)).toEqual(['읽은 책', '읽은 낱말', '들은 시간'])
     expect(JSON.stringify(rows)).not.toMatch(/남았|목표|더 읽으면|다른 아이|기록 없음/)
+  })
+})
+
+describe('들은 시간 글(15차)', () => {
+  it('1분이 안 되면 초로, 없으면 0분, 넘으면 분', () => {
+    expect(listenedText(20)).toBe('20초')
+    expect(listenedText(0)).toBe('0분')
+    expect(listenedText(60)).toBe('1분')
+    expect(listenedText(600)).toBe('10분')
+  })
+  it('읽어 주기로만 읽은 주는 혼자 읽은 비율 줄이 없다', () => {
+    const aloud = { books: 1, rereads: 0, byWay: { alone: 0, together: 0, aloud: 1 }, words: 0, listenedSeconds: 20 }
+    const rows = readingRows({ now: aloud, week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) })!
+    expect(rows.thisWeek!.map(row => [row.label, row.value])).toEqual([['읽은 책', '1권'], ['읽은 낱말', '0개'], ['들은 시간', '20초']])
   })
 })
 

@@ -70,6 +70,11 @@ export interface TodayBook {
   guardian?: BookMaterials['guardian']
   /** 큐레이터 표시: 그림으로 이해되는 책(섬 1~2 의 고르기 기준, §8.3). */
   pictureLed?: boolean
+  /**
+   * 15차: 질문이 꾸러미 motto_questions 가 아니라 읽어 주기 층(read_aloud.questions)에서 왔다. 서버 기록 함수(play_record_book_read)는
+   * motto_questions 로만 응답을 판정해 이 책의 응답을 받지 않는다 — 기록은 응답 없이 보낸다(today-book-actions).
+   */
+  layerQuestions?: true
   /** 꾸러미 elements.word_count(계약 판 8 §21 본문 낱말 수, 글 없는 책 0) — 없으면 쪽 글에서 센다(reading-amount bookWordCount). */
   wordCount?: number
   /** 꾸러미 elements.series(계약 판 8 §22 — 두 AI 가 일치한 묶음 id·묶음 안 차례) — 한 권 더 순서(§3.3). */

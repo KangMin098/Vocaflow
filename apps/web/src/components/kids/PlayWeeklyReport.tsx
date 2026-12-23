@@ -48,6 +48,8 @@ export function weeklyReportRows(report: KidsGuardianReport, reviews: readonly P
 
 const diff = (now: number, before: number, unit: string, than = '그 전 주') => now === before ? `${than}와 같아요` : `${than}보다 ${now > before ? '+' : '−'}${Math.abs(now - before).toLocaleString('ko-KR')}${unit}`
 const minutesOf = (seconds: number) => Math.round(seconds / 60)
+/** 들은 시간 글(15차) — 1분이 안 되면 초로. 20초가 「0분」으로 보여 들은 것이 없는 것처럼 읽혔다. */
+export const listenedText = (seconds: number) => seconds > 0 && seconds < 60 ? `${Math.round(seconds)}초` : `${minutesOf(seconds)}분`
 
 type ReadingTotalsView = NonNullable<KidsGuardianReport['reading']>['week']
 const rereadsOf = (t: ReadingTotalsView) => t.rereads ?? 0
@@ -66,11 +68,12 @@ function periodRows(now: ReadingTotalsView, base: ReadingTotalsView | null, than
   const rows = [
     { label: '읽은 책', value: `${now.books}권`, note: compare ? diff(now.books, base!.books, '권', than) : null, detail: now.books ? `혼자 ${now.byWay.alone} · 같이 ${now.byWay.together} · 읽어 주기 ${now.byWay.aloud}` : null },
     { label: '읽은 낱말', value: `${now.words.toLocaleString('ko-KR')}개`, note: compare ? diff(now.words, base!.words, '개', than) : null, detail: '혼자 읽기·같이 읽기로 끝까지 읽은 책만' },
-    { label: '들은 시간', value: `${minutesOf(now.listenedSeconds)}분`, note: compare ? diff(minutesOf(now.listenedSeconds), minutesOf(base!.listenedSeconds), '분', than) : null, detail: '읽어 주기·듣기만' },
+    { label: '들은 시간', value: listenedText(now.listenedSeconds), note: compare ? diff(minutesOf(now.listenedSeconds), minutesOf(base!.listenedSeconds), '분', than) : null, detail: '읽어 주기·듣기만' },
     { label: '혼자 읽은 비율', value: share === null ? '기록 없음' : `${Math.round(share * 100)}%`, note: shareBase === null ? null : `${than} ${Math.round(shareBase * 100)}%`, detail: null },
   ]
   if (rereadsOf(now) > 0) rows.splice(1, 0, { label: '다시 읽은 책', value: `${rereadsOf(now)}권`, note: null, detail: '앞서 읽은 책을 다른 날 다시 읽은 것 · 읽은 책 수에는 넣지 않아요' })
-  const out = now.books > 0 ? rows : rows.filter(row => row.label !== '혼자 읽은 비율')
+  // 15차: 읽어 주기로만 읽었으면(혼자·같이 0) 비율도 그리지 않는다 — 섬 1 아이의 「0%」는 아직 열리지 않은 방식을 모자람처럼 보였다.
+  const out = now.books > 0 && now.byWay.alone + now.byWay.together > 0 ? rows : rows.filter(row => row.label !== '혼자 읽은 비율')
   if (walks !== null && walks > 0) out.push({ label: '그림 산책', value: `${walks}권`, note: null, detail: '글 없는 그림책 · 이 기기에서 본 것만' })
   return out
 }

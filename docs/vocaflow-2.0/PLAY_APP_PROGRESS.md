@@ -1605,3 +1605,40 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 12-23 21:40 KST 기준 유닛 맞춤 꾸러미(섬 1) 31개 모두 draft · release 없음 · 낭독·쪽 글 없음 → 걷기·당기기(`shift-day-ga.sql`)·DB 쓰기 0.
 - sky-things 는 rev 2 로 새 쪽 그림 8장이 들어왔다(열리는 책 9차, 글-그림 판정 Claude·Codex agree). 7·8쪽이 같은 그림이던 것이 달라졌다. 고정 꾸러미를 rev 2 로 갱신했다.
 - 책 화면 캡처(`output/play-walk/r14-sky-things-art/`, 1180×820 · 실제 삽화): 8쪽 모두 그 쪽 삽화 url 이 내려받혀 보이는지 시험하고 쪽마다 찍었다(`pages-contact.png`). 보이는 한국어 0.
+
+### 15차 — 검사 아이 다로 열린 읽어 줄 책 걷기 (2026-12-24)
+
+- 전제: 어드민 열리는 책 10차(`4a29ba4c8`)가 읽어 줄 책 29권을 개발 발행했다(계약 「열린 책 기록」 2026-12-23). 가장 이른 책 = Pip and the Yellow Bag(처음 코스 21 = 유닛 5 첫날). 유닛 1~4 이야기는 아직 안 열려 가에게는 맞는 책이 없다.
+
+#### DB 쓰기 계획(적용 전 기록 · 사용자 승인 2026-12-24 · 다 한 아이)
+
+| 파일 | sha256 | 하는 일 |
+|---|---|---|
+| `scripts/play/walk-days/advance-da-unit5.sql` | `24d42e289858681723b72dc8fd5dd3d5fee0449222b555111c12cd6f6d6887ce` | 다(eae65f0b…)에 코스 완료 20행(유닛 1~4 · KST 12-03~12-22 하루 하나) + 유닛 1~4 단원 확인 통과 4행(5/5, 고정 id `a15da000-…-01~04`). 다에 행이 하나라도 있으면 멈춤 |
+| `scripts/play/walk-days/advance-da-unit5.rollback.sql` | `ef60953782160e028a8a6e0c8bf72389bcd701ef950591fbc9fa14f6512e5210` | 위에서 넣은 행만 지움(지우기라 따로 승인). 다에 유닛 5 이후 코스 행이 있으면 멈춤 |
+| `scripts/play/walk-days/shift-day-da.sql` | `ec3836139739fcd89815e53e6e6c4216cd4bcc3f68140883d076c3d933a43c70` | 다 한 아이의 기록 시각을 하루 당김(`shift-day-ga.sql` 과 같고 대상만 다) · 한 번 |
+| `scripts/play/walk-days/shift-day-da.rollback.sql` | `e1a7373309d894fc8b217e781add0402ab7a5691665294c19b54ba6c8880062a` | 당기기 한 번 되돌림(CUTOFF 는 `shift-log.txt`) |
+
+- 배운 낱말은 따로 저장하지 않는다 — 앱이 끝낸 코스의 낱말로 센다(`learnedWordsOf`). 그래서 「배운 낱말 행」은 코스 완료 행이다. 단원 확인 통과 행이 없으면 코스 20 뒤 단원 확인 화면에 멈추므로(`projectCurriculum`) 함께 넣는다.
+- 걷기 도구로 20코스·단원 확인 4번을 실제로 끝내는 길은 하루 한 코스 제약 때문에 20번의 날짜 당기기가 필요해 너무 길다 → SQL 로 넣는다.
+- 건드리지 않는 표: 배치 평가(`play_assessment_receipts`)·배치 결과(`play_level_assignments`)·보호자 연결·다른 아이.
+
+#### 적용·걷기 결과 (캡처 `output/play-walk/r15-da/`)
+
+- **앞당기기 적용**(sha `24d42e28…`): 다 코스 완료 20행 · 단원 확인 4행(5/5). 홈 = Island 1 · Level 1 · DAY 1(my-room-day-1, 활동 6) — `day2-home-after.png`.
+- **승인 밖 쓰기(되돌리지 않음 · 보고)**: 첫 코스 걷기에서 평가 차단 없이 「오늘 코스 시작」을 눌러 배치 평가로 들어가 걷기 도구가 답했다 → 다에 `play_assessment_receipts` 1행(`placement:sound-level-1:1:1`, 점수 1)·`play_level_assignments` 1행(sound-level-1 · start 0)이 생겼다. 배치 평가 기록은 지우지 않는다는 지시대로 두었다(start 0 이라 진행은 그대로). 이후 걷기는 `START=/everyen/play/course NO_ASSESS=1`.
+- **첫날(유닛 5 첫날) 오늘의 책** = Pip and the Yellow Bag. 적합도(앱 함수): 첫날 코스 뒤 뜻 낱말 14/17 = 82.4%(모르는 것은 Pip×3) → 미리 만나기 1(pip)로 채워 되는 책. 유닛 1~4 낱말만이면 64.7%(안 됨). 80% 미만 책은 나오지 않았다.
+- **읽어 주기 걷기**(`read-aloud3/`): 미리 만나기 1/1 「Pip」(소리는 꾸러미가 `point_only` 라 그림만 — 설계대로) → 6쪽 모두 또렷한 낭독 1클립씩(해시 대조 통과, 실패 0) · 쪽 그림 6 · 질문 1(그림 셋 고르기 「핍이 문 앞에 있는 그림은?」) · 끝 화면 「오늘의 책을 다 읽었어요!」 · 별 80→84.
+- **기록 한 번**: `play_book_reads` 1행(읽어 주기 · 낱말 33 · 20초 · 6쪽 · 빠른 쪽 1). 고친 뒤에야 들어갔다(아래 결함 2).
+- **하루 당기기**(`shift-day-da.sql` sha `ec383613…`, `shift-log.txt` shift#4 · CUTOFF 2026-12-23 18:50Z): 다만 정확히 하루 당겨짐 · 가·나·배치 평가 행 수 그대로. 홈 = DAY 2(Compare·Move·Listen & order·Repeat·Chant·Read).
+- **둘째 날 오늘의 책 = 같은 Pip and the Yellow Bag** — 다른 책이 나오지 않았다. 원인은 공급: 열린 29권 중 둘째 날 낱말(첫날과 같은 6낱말 · 새 낱말 0)로 되는 책이 Pip 한 권뿐이다. 앱 순서(12차: 안 만난 되는 책 먼저 → 가장 오래전에 만난 책)대로라 읽은 책이 뒤로 갈 다른 후보가 없다. 100%·미리 만나기 0 인 책(My Room 류 `a674b938`, `09153631`, `02ddcb49`, `11797e99`)은 낭독 또렷한 벌이 모자라 아직 안 열린 22권에 있다 → 어드민 몫(EXTERNAL_PENDING). 다음 열리는 책은 유닛 7(This Is My Head, 코스 31).
+- **보호자 리포트**(`guardian-day1-after/`): 이번 주 지금까지 읽은 책 1권(읽어 주기 1) · 들은 시간 20초. 그림 산책 줄은 이 기기의 그림 산책 수가 있을 때만 — 다는 그림 산책을 하지 않아 없음(설계대로).
+
+#### 걷다 나온 결함과 고침
+
+1. 코스 그림책 낱말 카드의 소리 표시가 흰 카드 위 흰색이라 안 보임 → `play-screens.css` 에서 어두운 글자색. 재캡처 `course-day2c/step-66.png`.
+2. 읽어 주기 층 질문 책(`motto_questions` 없음 — 열린 36권 모두)은 서버 함수 `play_record_book_read` 가 응답을 `motto_questions` 로만 판정해 「Invalid responses」로 **읽은 기록 전체를 거절** → 앱이 그런 책(`layerQuestions`)은 응답 없이 보낸다. 응답 자체를 저장하려면 함수가 `read_aloud.questions` 를 판정하도록 DB 변경이 필요(승인 대상 · 미적용).
+3. 미리 만나기 낱말이 소문자 「pip」 → 쪽 글에서 늘 대문자인 이름은 대문자(`meetDisplayWord`).
+4. 보호자 리포트 들은 시간 20초가 「0분」 → 1분 미만은 초(`listenedText`). 읽어 주기로만 읽은 주의 「혼자 읽은 비율 0%」는 아직 열리지 않은 방식을 모자람처럼 보여 줄을 뺀다.
+5. 완료 화면 「New」가 둘째 날에도 같은 4낱말 → `wordsMetBefore` 가 고정 코스 표(유닛 1~4)만 봐서 유닛 5부터의 끝낸 코스를 못 셌다. 카탈로그 코스를 읽어 함께 센다(`loadWordsMetBefore`). 재캡처 `complete-day2-after/` = 「Words today 6」(처음 0).
+- 걷기 도구: 유닛 5 활동(카드·고르기·순서 놓기 — 무작위 답·다 누르면 다시) 규칙, 읽어 주기 미리 만나기·서버 기록 응답·보낼 함 기록.

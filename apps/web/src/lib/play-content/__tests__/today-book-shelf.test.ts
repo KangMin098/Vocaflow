@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/today-book-shelf.test.ts
 import { describe, expect, it } from 'vitest'
-import { bundleToTodayBook, todayBookShelf, type ShelfBook, type ShelfBundleRow } from '../today-book-shelf'
+import { bundleToTodayBook, meetDisplayWord, todayBookShelf, type ShelfBook, type ShelfBundleRow } from '../today-book-shelf'
 import { pickTodayBook } from '../book-reads'
 import spreads from '../biryani-spreads.json'
 
@@ -163,6 +163,8 @@ describe('읽어 주기 층(계약 판 11 §29) — 섬 1 읽어 줄 책(9차)',
     const b = bundleToTodayBook(own(), book, { devOpen })!
     expect(b.questions).toEqual([{ promptAudio: clip('c2').url, choices: [{ image: '/i/1.webp', imageAlt: 'a cat' }, { image: '/i/2.webp', imageAlt: 'cat running' }], answer: '/i/2.webp' }])
     expect(b.pictureLed).toBe(true)
+    // 15차: 층 질문 표시 — 기록 함수가 motto_questions 로만 판정하므로 응답 없이 보낸다
+    expect(b.layerQuestions).toBe(true)
   })
   it('쪽 낭독(옛 칸)이 빠진 쪽은 그 쪽 문장 낭독이 글을 다 덮으면 첫 문장 클립을 쪽 소리로 쓴다', () => {
     expect(bundleToTodayBook(own(), book, { devOpen })!.pages[1].audio).toBe(clip('c2').url)
@@ -173,5 +175,21 @@ describe('읽어 주기 층(계약 판 11 §29) — 섬 1 읽어 줄 책(9차)',
   })
   it('문장 낭독이 쪽 글과 다르면(낭독 없는 쪽) 오르지 않는다', () => {
     expect(bundleToTodayBook(own({ narration_v2: { ...v2, sentences: [v2.sentences[0]] } }), book, { devOpen })).toBeNull()
+  })
+})
+
+describe('미리 만나기 낱말 꼴(15차)', () => {
+  const texts = ['I see the sun.', 'Here is Pip with a yellow bag.', 'Pip can see the rain.', 'One, two, three, four, and one yellow bag!']
+  it('문장 중간에도 대문자로 나오는 이름은 그 꼴로 보인다', () => {
+    expect(meetDisplayWord('pip', texts)).toBe('Pip')
+    expect(meetDisplayWord('PIP', texts)).toBe('Pip')
+  })
+  it('문장 첫머리에서만 대문자인 낱말·소문자로도 나오는 낱말은 소문자(늘 대문자인 I 는 I)', () => {
+    expect(meetDisplayWord('One', texts)).toBe('one')
+    expect(meetDisplayWord('bag', texts)).toBe('bag')
+    expect(meetDisplayWord('I', ['I see. Then I run.'])).toBe('I')
+  })
+  it('쪽 글에 없는 낱말은 소문자', () => {
+    expect(meetDisplayWord('Moon', texts)).toBe('moon')
   })
 })

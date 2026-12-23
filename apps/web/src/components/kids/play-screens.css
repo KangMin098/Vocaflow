@@ -263,6 +263,8 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],h
 .kids-root .play-choice-active .kids-response-dock .kids-button,.kids-root .play-choice-active .kids-tools .kids-button{min-width:72px;min-height:72px;border-radius:22px;background:#ffd23f;color:#2a2070;box-shadow:0 5px 0 #c99a12}
 .kids-root .play-choice-active .kids-response-dock .kids-button:disabled,.kids-root .play-choice-active .kids-tools .kids-button:disabled{background:#4a4378;color:rgba(255,255,255,.5);box-shadow:none}
 .kids-root .kids-book-hotspot:not(.kids-book-word-card){width:56px!important;height:56px!important;min-width:56px;min-height:56px;border-radius:50%!important;background:rgba(255,255,255,.88)!important;color:#2a2070!important;border:3px solid #ffd23f!important;box-shadow:0 4px 10px rgba(0,0,0,.25)!important}
+/* 15차: 그림 낱말 카드(코스 그림책)의 소리 표시 — 밝은 카드 위에서 어두운 화면 색(흰색)을 물려받아 보이지 않던 것 */
+.kids-root .kids-book-hotspot.kids-book-word-card{color:#2a2070}
 .kids-root .kids-parent-gate .kids-gate-digits button{font:900 28px/1 ui-rounded,'Arial Rounded MT Bold',sans-serif;color:#2a2070}
 .kids-root .kids-parent-gate .kids-gate-progress span{width:18px;height:18px}
 .kids-root .play-library-record{align-items:center}

@@ -89,12 +89,13 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const premeet = premeetSplit.words.map(word => word.word).filter(Boolean).slice(0, 20)
   // 미리 만나기 재료(10차): 장면 쪽 = 그 쪽 글 번호(page_words.page)의 pages 위치. 판 11 §29 point_only 낱말은 소리 없이 그림만.
   const pageNumbers = [...(e.page_words ?? [])].sort((a, b) => a.page - b.page).map(item => item.page)
+  const pageTexts = (e.page_words ?? []).map(item => item.text ?? '')
   const pointOnly = new Set((readReadAloudLayer(e)?.point_only ?? []).map(word => word.toLowerCase()))
   const meetWords = premeetSplit.words.flatMap(w => {
     const page = pageNumbers.indexOf(w.page)
     if (!w.word || page < 0) return []
     const sound = pointOnly.has(w.word.toLowerCase()) ? null : w.read_as ? wordClipSrc(w.clips?.[1]) : (wordClipSrc(w.clips?.[0]) ?? wordClipSrc(w.clips?.[1]))
-    return [{ word: w.word.toLowerCase(), page, sound }]
+    return [{ word: meetDisplayWord(w.word, pageTexts), page, sound }]
   }).slice(0, 20)
   return {
     id: row.book_id,
@@ -104,6 +105,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     cover: book.cover_image_url || pages[0]!.image,
     pages: pages as TodayBook['pages'],
     questions: layerQuestions.length ? layerQuestions : e.motto_questions!,
+    ...(layerQuestions.length && !Array.isArray(e.motto_questions) ? { layerQuestions: true as const } : {}),
     ...(e.guardian ? { guardian: e.guardian } : {}),
     // 읽어 주기 층은 관문 ⑦(글·그림 대조 두 AI 일치)을 지났다 — 섬 1~2 「그림으로 이해되는 책」과 같은 자격.
     ...(e.picture_led === true || layerQuestions.length ? { pictureLed: true } : {}),
@@ -119,6 +121,24 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
  * 개발에서 열리는 책의 승인 전 최신 개정 행을 승인 행 앞에 둔다 — 열림 판정(loadDevOpenBooks)이 본 개정과 같은 판을 쓰게.
  * devRows 가운데 devOpen 에 없는 책·승인 개정보다 옛 행은 버린다. 같은 책의 최신 개정만(개정 번호가 큰 것).
  */
+/**
+ * 미리 만나기에 보일 낱말 꼴(15차): 쪽 글에서 늘 대문자로 시작하고 문장 첫머리가 아닌 자리에도 그렇게 나오면 이름(예: Pip)으로 보고 그 꼴을 쓴다.
+ * 그 밖에는 소문자 — 아는 낱말 대조는 planStoryMeet 가 소문자로 한다.
+ */
+export function meetDisplayWord(word: string, pageTexts: readonly string[]): string {
+  const lower = word.toLowerCase()
+  let capitalMidSentence = false
+  for (const text of pageTexts) {
+    for (const match of text.matchAll(/[A-Za-z]+(?:'[A-Za-z]+)?/g)) {
+      if (match[0].toLowerCase() !== lower) continue
+      if (match[0][0] !== match[0][0].toUpperCase()) return lower
+      const before = text.slice(0, match.index).trimEnd()
+      if (before && !/[.!?]["')\]]?$/.test(before)) capitalMidSentence = true
+    }
+  }
+  return capitalMidSentence ? lower[0].toUpperCase() + lower.slice(1) : lower
+}
+
 export function withDevOpenRows(rows: readonly ShelfBundleRow[], devRows: readonly ShelfBundleRow[], devOpen: ReadonlySet<string>): ShelfBundleRow[] {
   // 승인 개정보다 옛 개발 행은 쓰지 않는다(승인 판이 더 새것이면 그것이 최신).
   const approvedRevision = new Map<string, number>()

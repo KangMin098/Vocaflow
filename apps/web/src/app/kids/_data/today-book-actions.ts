@@ -5,7 +5,7 @@
 import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadKidsCurriculum } from './curriculum-server'
 import { learnedWordsOf, loadBookReads, loadDayBookFor, loadTodayBookShelf } from './today-book-server'
-import { wordsMetBefore } from './complete-view'
+import { loadWordsMetBefore } from './complete-view'
 import type { PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { bookCoverage, rereadBooks, questionCountForIsland, storedBookMode, withoutAnswers, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { bookStorySeconds, bookWordCount, clampWay, dwellSummary, READING_LIMITS } from '@/lib/play-content/reading-amount'
@@ -69,7 +69,9 @@ export async function recordTodayBookRead(childId: string, bookId: string, mode:
   const dwell = dwellSummary(book.pages.length, reading?.pageSeconds)
   // 승인 ③: 서버 함수(play_record_book_read)가 낱말 수·낭독 길이·정답·빠른 쪽을 꾸러미로 다시 정해 쓴다. 함수가 아직 없는 DB 에서만 지금처럼 직접 쓴다.
   const pageSeconds = Array.isArray(reading?.pageSeconds) ? reading.pageSeconds.map(value => (typeof value === 'number' && Number.isFinite(value) ? value : 0)) : null
-  const byServer = await recordBookReadByServer(serverWriter(), { guardianId, childId, bookId, way: mode, source, responses: questionFirstResponses.map(({ index, choice }) => ({ index, choice })), pageSeconds, coverage })
+  // 15차: 읽어 주기 층 질문(motto_questions 없음)의 응답은 서버 함수가 판정하지 못해 기록 전체를 거절한다 — 응답 없이 읽은 기록만 남긴다.
+  const rpcResponses = book.layerQuestions ? [] : questionFirstResponses.map(({ index, choice }) => ({ index, choice }))
+  const byServer = await recordBookReadByServer(serverWriter(), { guardianId, childId, bookId, way: mode, source, responses: rpcResponses, pageSeconds, coverage })
   if (byServer !== 'missing') return { recorded: true }
   await createSupabaseBookReads(db, guardianId).record({ childId, bookId, mode: storedBookMode(mode, book.level), questionFirstResponses, at: now.toISOString(), coverage,
     way, source, wordCount: bookWordCount(book), ...(listened !== null ? { listenedSeconds: listened } : {}), ...dwell })
@@ -109,7 +111,7 @@ export async function loadCourseFinishBook(childId: string, courseId: string): P
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
   const [day, curriculum] = await Promise.all([loadDayBookFor('complete', childId, new Date(), courseId), loadKidsCurriculum(childId)])
-  return { ...day, metBefore: wordsMetBefore(curriculum.completedCourseIds, courseId) }
+  return { ...day, metBefore: await loadWordsMetBefore(curriculum.completedCourseIds, courseId) }
 }
 
 /**

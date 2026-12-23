@@ -25,6 +25,7 @@ const t0 = Date.now()
 const log = []
 let prev = ''
 let blank = 0
+const tapped = new Set()
 for (let step = 0; step < Number(process.env.STEPS ?? 25); step++) {
   await page.waitForTimeout(1200)
   await quiet()
@@ -53,7 +54,18 @@ for (let step = 0; step < Number(process.env.STEPS ?? 25); step++) {
   const hit = order.find(n => bs.includes(n)) ?? (process.env.BOOK ? bs.find(n => /^오늘의 책 .+ 읽기$/.test(n)) : undefined)
   if (hit) { await page.locator(`[aria-label="${hit}"]:visible, a:visible:text-is("${hit}"), button:visible:text-is("${hit}")`).first().click({ timeout: 8000, force: true }).catch(e => console.log('  click retry', hit)); continue }
   const ans = page.locator('.kids-choices:visible .kids-answer:enabled')
-  if (await ans.count()) { await ans.first().click({ timeout: 8000, force: true }).catch(() => console.log('  answer retry')); continue }
+  // 15차: 첫 답만 누르면 순서 놓기(틀리면 처음부터)가 맴돈다 — 남은 답 중 무작위
+  if (await ans.count()) { await ans.nth(Math.floor(Math.random() * await ans.count())).click({ timeout: 8000, force: true }).catch(() => console.log('  answer retry')); continue }
+  // 15차: 아직 누르지 않은 「… 듣기」 카드(그림 낱말 카드 등) — 화면 안내·속도·다시 듣기 단추는 빼고 한 번씩
+  const card = bs.find(n => /^.+ 듣기$/.test(n) && !/안내|천천히|다시 듣기|이 쪽/.test(n) && !tapped.has(`${sig}|${n}`))
+  if (card) { tapped.add(`${sig}|${card}`); await page.locator(`[aria-label="${card}"]:visible`).first().click({ timeout: 8000, force: true }).catch(() => console.log('  card retry', card)); continue }
+  // 15차: 코스 안 고르기(낱말 이름 단추) — 화면 틀 단추를 뺀 것 중 이 화면에서 아직 누르지 않은 첫 단추
+  const frame = /^(코스 나가기 확인|핍 안내 다시 듣기|천천히 듣기 (켜기|끄기)|문제 소리 다시 듣기|보호자와 프로필 보기|홈으로)$/
+  // 15차: 순서 놓기처럼 틀리면 처음부터 다시 하는 활동 — 남은 것 중 아무거나 고르고, 다 눌렀으면 이 화면의 눌림을 비워 다른 순서로 다시
+  const left = page.url().includes('/course') ? bs.filter(n => !frame.test(n) && !/듣기$/.test(n) && !tapped.has(`${sig}|${n}`)) : []
+  if (page.url().includes('/course') && !left.length && bs.some(n => !frame.test(n) && !/듣기$/.test(n))) for (const k of [...tapped]) if (k.startsWith(`${sig}|`)) tapped.delete(k)
+  const choice = left.length ? left[Math.floor(Math.random() * left.length)] : undefined
+  if (choice) { tapped.add(`${sig}|${choice}`); console.log('  choose', choice); await page.locator(`[aria-label="${choice}"]:visible, button:visible:text-is("${choice}")`).first().click({ timeout: 8000, force: true }).catch(() => console.log('  choice retry', choice)); continue }
   if (sig === prev) { console.log('  (멈춤 — 같은 화면)'); break }
   prev = sig
   console.log('  (규칙 없음)'); break
