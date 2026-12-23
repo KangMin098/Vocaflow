@@ -1839,6 +1839,644 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-TITLE"
+  },
+  {
+   "item_id": "2014A#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "①의 'Fences' 는 14번 'Simply adjust the fences' 의 목적어를 그대로 가져왔고, 'Move … Closer' 는 'adjust … so that it seems easier'(쉬워 보이도록 조정) 를 '가깝게'라는 방향으로 환언한 것이다. 'Your' 는 12번 'Consider your work' 의 2인칭에서 온다. 옮길 대상이 물리적 담장이 아니라 인식된 거리라는 점은 11번 'not the actual distance … but what our brains recognize' 가 받쳐 준다.",
+     "confirmed_at": {
+      "note": "10번 문장은 42번 빈칸 자리(원문 'our' 뒤 낱말이 비어 있음)라 근거로 쓰지 않았다. 원문 낱말 미확인 — 추측해 채우지 않음.",
+      "sentence_index": [
+       11,
+       12,
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "선수가 팀을 옮겼다는 문장이 있다.",
+     "how_to_reject": "제목의 행동을 필자가 결론에서 권하는지 보면, 협업 서술은 없고 개인의 목표 지각만 말한다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "28·60퍼센트 수치가 통계 이야기처럼 보인다.",
+     "how_to_reject": "제목의 범위를 보면 수치는 한 단락의 사례이고 답은 목표 지각에서 나온다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "팀을 옮긴 선수가 홈런을 더 쳤다는 사례가 있다.",
+     "how_to_reject": "필자는 원인을 실제 거리가 아니라 뇌가 받아들이는 거리로 바로잡아, 팀을 바꾸라는 처방을 권하지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "구장 크기와 바람이 나란히 놓인다.",
+     "how_to_reject": "그 단락은 구장 조건이 다르다는 전제만 세우고, 무엇이 더 중요한지 견주지 않는다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2014B#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "늘 연결되기를 바란다는 문장이 그대로 있다.",
+     "how_to_reject": "그것은 통념 인용이고 필자는 결론에서 사람 목소리를 그리워한다고 해 방향이 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "온라인 친분이 소재로 나온다.",
+     "how_to_reject": "옳고 그름이나 공동체 규범을 재는 서술은 지문에 없다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "로봇이 세 번 나온다.",
+     "how_to_reject": "제목의 범위를 보면 로봇은 한 사례이고 결론은 가상 전체와 현실을 다룬다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "Connected 는 8번 our many hours of typing(그리고 3번 always in touch)을, yet Detached 는 같은 8번 we miss the human voice 를 받는다 — 접속해 있는데도 사람과 멀어져 있다는 양보 관계가 yet 으로 옮겨졌다. in Virtuality 는 12번 the virtual 을 명사로 바꾼 것이다.",
+     "confirmed_at": {
+      "note": "8번이 연결과 단절을, 12번이 그 무대(the virtual)를 준다. 7번은 낱말이 빠진 채 실려 근거로 쓰지 않았다.",
+      "sentence_index": [
+       8,
+       12
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "기술이 더 많은 것을 준다는 문장이 있다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면 결론은 가상이 우리를 현실에서 떼어 놓게 두지 말라고 한다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2015#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "①의 'the Number of Group Members' 는 근거 문장 'groups with an even number of members differ from groups with an odd number of members' 의 'number of members' 를 그대로 받은 말이고, 'Counts'(중요하다)는 그 문장의 differ 와 1문장 'Increased size affects group life in a number of ways' 의 affects 에 대응한다. 이 제목만이 세 대목을 함께 덮는다 — 2~7문장(크기), 8~11문장(짝수·홀수), 12문장 이후('the number five has special significance'). 셋 다 '구성원 수' 를 변수로 삼는다는 점이 공통이다.",
+     "confirmed_at": {
+      "note": "8문장에서 논점이 크기에서 수의 홀짝으로 갈아타므로 1문장만으로는 제목이 확정되지 않는다",
+      "sentence_index": [
+       1,
+       8,
+       12
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "Larger groups also put more pressure on their members to conform.",
+     "why_tempting": "큰 집단이 동조 압력을 준다는 문장이 있다.",
+     "how_to_reject": "직장 장면이나 개인 편의 평가는 지문에 없고 압력은 한 문장뿐이다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "it is harder for everyone to take part equally in discussions",
+     "why_tempting": "고른 참여와 만족 낱말이 나온다.",
+     "how_to_reject": "제목의 범위를 보면 짝·홀 논의가 빠진 한 대목뿐이고 처방도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "The former disagree more than the latter and suffer more deadlocks",
+     "why_tempting": "교착·의견 불일치가 실제로 나온다.",
+     "how_to_reject": "지문은 갈등이 어느 집단에서 더 생기는지만 말하고 대처법은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "although they seem to reach less agreement",
+     "why_tempting": "agreement 가 지문에 그대로 있다.",
+     "how_to_reject": "지문의 합의는 구성원 의견이 모이는 것이고 크기를 정하는 합의가 아니다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2016#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "①의 'Basic Science' 는 1문장 'basic science or basic research' 의 낱말 그대로이고, 'Bring to Us' 가 받는 답이 지문에 둘 있다 — 8문장 'Basic scientific research provides the raw materials that technology and engineering use to solve problems' 와 근거 문장 'Science tells us where we are and what we are, and that knowledge is beyond value'. 9문장 'has yet one more important use that is so valuable it seems an insult to refer to it as merely functional' 이 둘째 답을 첫째보다 위에 두므로, 제목은 실용 하나로 좁혀지지 않고 두 답을 함께 받는 물음이어야 한다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "비용을 들일 값이 없다는 문장이 있다.",
+     "how_to_reject": "그 문장은 반박 대상이고 바로 뒤 문장이 무엇이 쓸모 있을지 미리 알 수 없다고 받는다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "기술과 공학이 지문에 나란히 나온다.",
+     "how_to_reject": "기술은 기초연구가 준 재료를 쓰는 쪽이고 둘의 공동 목표 서술은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "실용 산물 목록이 기술 산물이다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면 실용 쓰임만 보는 것을 모욕이라 하고 앎을 더 높인다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "패러데이와 전자 시대가 그대로 있다.",
+     "how_to_reject": "제목의 범위를 보면 그 일화는 한 단락의 근거일 뿐이다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2017#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "①의 세 조각이 각각 지문 낱말에 걸린다 — 'How Long' 은 1문장 'Duration refers to the time that events last', 'How Fast' 는 2문장 'if we think of tempo as the speed of events', 'Time Perception' 은 근거 문장 뒤 'it is this usually (A) psychological clock, as opposed to the time on one's watch, that creates the perception of duration that people experience' 의 perception 이다. 근거 문장 'In the realm of psychological experience, however, quantifying units of time is a considerably clumsier operation' 의 however 가 앞 세 문장(물리학의 정확한 초)을 밀어내고 글의 대상을 재는 사람의 감각으로 옮겨 놓기 때문에, 제목의 축이 물리량이 아니라 perception 이 된다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "Imagine, for example, that baseballs are pitched to two different batters.",
+     "why_tempting": "물리학과 야구가 둘 다 나온다.",
+     "how_to_reject": "야구는 예시이지 과학과 맞서는 축이 아니고 둘을 비교하는 서술은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "it doesn’t take long before their time sense breaks down",
+     "why_tempting": "초 정의가 숫자까지 자세하다.",
+     "how_to_reject": "제목의 범위를 보면 물리학은 한 단락의 대조항이고 새 방향 제안은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "the duration of a “second” is precise and unambiguous",
+     "why_tempting": "precise 와 duration 이 그대로 있다.",
+     "how_to_reject": "precise 는 duration 을 꾸미는 말이라 두 낱말은 맞서는 항이 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "be it the sun, bodily fatigue, or timepieces themselves",
+     "why_tempting": "timepieces 가 나오고 시계가 시간을 준다는 상식과 맞다.",
+     "how_to_reject": "시계는 치웠을 때 무슨 일이 생기는지 보려고 없앤 단서여서 방향이 다르다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2022#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "슈퍼마켓 구체어가 앞부분을 차지한다.",
+     "how_to_reject": "제목의 범위를 보면 슈퍼마켓은 But 앞에서 닫히는 예시 단락뿐이다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지의 Classification 은 5번 a ready-made system of classification 을, An Inherent Characteristic of Language(언어의 본래 속성)는 5번 embodied in our language 와 11번 lies at the core of our language 를 환언한 것이다. ready-made(이미 만들어진)가 Inherent(타고난)로, embodied in·at the core of 가 Characteristic of 로 바뀌었다.",
+     "confirmed_at": {
+      "note": "5번이 언어 속 분류의 존재를, 11번이 그것이 언어의 핵심 구조임을 확정한다.",
+      "sentence_index": [
+       5,
+       11
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "분류·언어 핵심어를 다 바꿔 담았다.",
+     "how_to_reject": "지문은 분류가 언어에 들어 있다고만 하고 언어 문제를 탐구하지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "근거 문장 낱말을 그대로 옮겼다.",
+     "how_to_reject": "지문은 기성 체계가 있다고만 하고 더 낫다는 우열은 재지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "말을 배우는 아이 장면이 있다.",
+     "how_to_reject": "그 장면은 체계를 이미 익혔다는 근거이고 교수법·딜레마 서술은 없다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 1번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M1809#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "제목의 Giving Land Back to Nature 는 뒤쪽 농업 사례의 'A proportion of agricultural land is left completely uncultivated so that species can gradually colonise it' 에서, for Ecological Balance 는 앞쪽 개념 구간의 'bringing the ecosystem back towards the biome state' 와 첫 문장 'will be out of balance with the biome for that area' 에서 온다. 뒤는 방법이고 앞은 목적이라 제목이 그 둘을 잇는다 — 한쪽만 읽으면 제목의 한 자리가 빈다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "colonisation 이 세 번 나온다.",
+     "how_to_reject": "지문의 낱말은 종이 퍼지는 것을 정의하는 말이고 부끄러움 같은 평가가 없다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "첫 문장이 훼손된 생태계로 시작한다.",
+     "how_to_reject": "그것은 회복을 설명하기 위한 전제이고 책임자를 지목하지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "휴경지와 경제성이 한 문장에 있다.",
+     "how_to_reject": "제목의 범위를 보면 그 문장은 사례 단락의 덧붙인 이유 하나다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "친환경 농업이 지문 낱말이다.",
+     "how_to_reject": "지문은 다양성이 늘어난다는 순방향 서술이라 역설이 될 상충이 없다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 4번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2106#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "제목의 세 자리가 2문장 'water rights have become separated from land, and may be sold at auction' 에 하나씩 붙는다 — Water Rights=water rights, No Longer=have become separated, Tied to Land=from land. 앞 문장의 옛 상태 'land and water rights were (a) combined' 를 However 가 뒤집어 글의 방향을 정하고, 뒤쪽 예멘 사례의 'this traditional allocation per unit of land has been bypassed' 가 같은 분리를 되풀이하므로 제목이 안데스·페루·예멘 세 사례 전체를 덮는다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "경매·매수 낱말이 지문에 있다.",
+     "how_to_reject": "지문은 팔릴 수 있다는 가능성과 전통 배분이 무너지는 것을 말할 뿐 거래 자체를 다루지 않는다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "산악 지역과 홍수를 모은다는 대목이 저장을 떠올린다.",
+     "how_to_reject": "저장이나 사막을 말한 문장은 없고 세 지역 모두 권리 배분 사례다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "불확실한 수원이라는 말이 실제로 있다.",
+     "how_to_reject": "제목의 범위를 보면 그 대목은 한 지역 사례의 법 적용 설명일 뿐이다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "This crop is harvested throughout the year",
+     "why_tempting": "끝 세 문장이 한 작물 이야기다.",
+     "how_to_reject": "작물은 전통 배분이 무너진 사례로 들어왔을 뿐이다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2109#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "현실이 사라지고 허구가 들어선다는 문장이 그대로 있다.",
+     "how_to_reject": "그것은 잘 쓴 글의 한 장면이고 두 세계 사이에 벽을 세운다는 서술은 없다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "독자의 능동성을 기리는 제목은 흔하다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면 지문은 독자가 글쓴이 뜻을 따라가는 것을 좋은 상태로 둔다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "the reader can read it with a (a) minimum of effort and struggle",
+     "why_tempting": "독자와 경험이 지문 전반에 깔려 있다.",
+     "how_to_reject": "참조 틀을 대는 임자는 글쓴이인데 독자 경험으로 바꿨다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "첫 문장의 To the extent that sufficient context has been provided, the reader can come to a well-crafted text ... and come away with a good approximation of what has been intended 와 마지막 문장의 supplying the right frame of reference is a critical part of the task of writing 이 같은 변수 하나를 각각 독자 쪽 결과와 글쓴이 쪽 과업으로 놓는다 — 선지 ④의 Context in Writing 이 그 변수와 임자를, A Lighthouse for Understanding Texts 가 그 변수가 독자의 이해에 하는 일을 받는다. Now consider the other extreme 뒤의 badly crafted text 구간도 context and content are not happily joined 로 같은 변수의 결핍만 말한다.",
+     "confirmed_at": {
+      "note": "lighthouse 는 지문에 없는 비유다 — 대응은 sufficient context 가 있을 때와 없을 때의 결과가 정반대로 갈린다는 구조에서 선다.",
+      "sentence_index": [
+       1,
+       6,
+       9
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "has (e) mistakenly assumed that his picture of the world is shared",
+     "why_tempting": "실패한 글쓴이 구절이 마지막에 있다.",
+     "how_to_reject": "제목의 범위를 보면 대비의 한쪽만 옮겼다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2206#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "저장·인터넷 같은 기술 낱말이 뒤에 몰려 있다.",
+     "how_to_reject": "그 기술은 위협 쪽에 놓여 있고 보호 기술의 역효과 서술은 없다."
+    },
+    {
+     "n": 2,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "첫 두 문장이 권리 충돌을 다룬다.",
+     "how_to_reject": "제목의 범위를 보면 앞 두 문장만 덮고 세 물음과 재해석이 빠진다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "넷째 문장의 it can adapt to meet changing expectations and technological advances 와 마지막 문장의 The right to privacy is now being reinterpreted to meet those challenges 가 같은 변화 축을 두 번 놓아 선지 ③의 Evolving 에 대응하고, Historically, privacy was protected by restricting circulation of the damaging material 에서 시작해 현재로 옮겨 오는 보호 방식이 Practices 에 대응한다. 개념 쪽은 The concept includes a claim that we should be unobserved 가 Concepts 를 채우며, 선지의 주어 The Right to Privacy 는 지문 첫 문장·마지막 문장의 주어와 같은 말이다.",
+     "confirmed_at": {
+      "note": "세 자문 가운데 하나만 붙잡으면 부분 제목이 남는다. Concepts 와 Practices 두 낱말이 각각 다른 자문에 대응하므로 두 자리를 따로 확인해야 한 선지만 선다.",
+      "sentence_index": [
+       4,
+       11,
+       13
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "권력자가 불쾌해했다는 구절이 있다.",
+     "how_to_reject": "그 구절은 개념이 생긴 계기이고 규제 완화 서술은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "protect the family, home, and correspondence from arbitrary (d) interference",
+     "why_tempting": "자의적 간섭 표현이 국가 개입을 떠올린다.",
+     "how_to_reject": "지문은 간섭으로부터 보호해야 한다는 쪽이라 개입 축소를 주장하는 방향과 다르다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 2번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2209#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "some of the pitfalls inherent in an experiment of this kind",
+     "why_tempting": "함정·아무것도 증명 못 한다는 낱말이 있다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면 지문은 함정을 피하는 조건을 늘어놓는다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "일곱째 문장의 results reflect the treatment and not factors that might influence the grouping of subjects 에서 not ~ factors that might influence 가 선지 ②의 Don’t Let Irrelevant Factors Influence the Results 와 부정·행위주(factors)·대상(results)까지 자리를 맞춰 대응한다. 넷째 문장의 the pitfalls inherent in an experiment of this kind and ways to avoid them 이 무작위 배정·집단 동질성·식단 통제 세 절차를 하나로 묶는 상위 자리를 만들어, 제목이 절차 하나가 아니라 절차 전체를 덮는다.",
+     "confirmed_at": {
+      "note": "irrelevant 라는 낱말은 지문에 없다 — 대응은 not factors that might influence the grouping 이 '처치와 무관한 요인'을 가리키는 자리에 있다는 데서 선다.",
+      "sentence_index": [
+       4,
+       7
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "researchers typically divide the subjects into two groups",
+     "why_tempting": "subjects 가 여러 번 나온다.",
+     "how_to_reject": "피험자는 배정 대상일 뿐이고 보호·동의 서술은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "비타민 C 와 감기가 여러 번 나온다.",
+     "how_to_reject": "제목의 범위를 보면 그것은 예시 틀이고 글은 실험을 어떻게 짜는지를 말한다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "영양소·식단 낱말이 뒤에 몰려 있다.",
+     "how_to_reject": "식단은 통제 조건으로 나올 뿐 영양과 건강을 다루지 않는다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 4번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2406#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지의 Myth of the Fixed Pie 는 3번 the mythical fixed pie 의 형용사를 명사로 바꾼 환언이고, Wake Up from(깨어나라)은 11번 common misperception 이 함의하는 「잘못된 인식에서 벗어나야 한다」를 명령형으로 옮긴 것이다. 부르는 상대 Negotiators 는 1·2번과 9·10번 문장의 주어 Negotiators 그대로다.",
+     "confirmed_at": {
+      "note": "3번은 고정 파이 신념을 mythical 이라 수식해 Myth 의 근거가 되고, 11번은 그 믿음을 this common misperception 으로 다시 불러 Wake Up from 의 근거가 된다.",
+      "sentence_index": [
+       3,
+       11
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "zero-sum 과 고정 파이가 지문 핵심어다.",
+     "how_to_reject": "지문 낱말이지만 지문은 그 접근을 잘못이라 서술해 관계가 다르다."
+    },
+    {
+     "n": 2,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "연봉 수치가 눈에 띈다.",
+     "how_to_reject": "제목의 범위를 보면 수치는 한 사례 재료이고 결론은 다른 쟁점도 있다는 쪽이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "실험에 형량과 공정이 나온다.",
+     "how_to_reject": "실험 결과는 가치에 초점을 둔 쪽이 고정 파이로 덜 본다는 것이라 결론 방향과 맞지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "효과를 키우는 조건 문장이 있다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면 그 문장은 오인을 키운다고 경고할 뿐이다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 2번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2609#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "Which Channel(어느 채널인가)이 choose the right container 를, What Matters 가 그 선택이 좋은 소통을 가른다는 마지막 문장의 요구를 담는다. 지문이 채널을 우열로 줄 세우다가 '맞는 것'으로 닫는 구조를 그대로 옮긴 유일한 선지다."
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "container 가 마지막에 두 번 나온다.",
+     "how_to_reject": "지문의 채널은 모두 오래된 수단이고 새롭다는 서술은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "successful managers would choose rich media",
+     "why_tempting": "즉각 피드백과 관리자가 실제로 나온다.",
+     "how_to_reject": "제목의 범위를 보면 즉각 피드백은 풍부함을 재는 한 눈금일 뿐이다."
+    },
+    {
+     "n": 4,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "첫 문장에 여러 번 바뀌어 왔다는 말이 있다.",
+     "how_to_reject": "첫 문장의 주절은 연결된 느낌이 지속됐다는 쪽이라 변천과 방향이 다르다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Videoconferencing would be considered richer than the phone",
+     "why_tempting": "채널 풍부함을 차례로 올려 놓았다.",
+     "how_to_reject": "제목의 행동을 필자가 권하는지 보면 지문은 일상 전달엔 간단한 이메일을 들어 맞는 그릇을 권한다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 4번 방향·극성 뒤집기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2706#41",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "Unsolved Mystery 가 still struggle to comprehend 를, Nature of Glass 가 why glass behaves the way it does 를 각각 바꿔 말한 것이다. 마지막 문장 glass is not a material; it's a state. 도 '무엇인지 규정되지 않았다'는 같은 방향이다."
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "고체·액체 두 이름이 눈에 남는다.",
+     "how_to_reject": "용도를 말한 문장은 없고 창유리 이야기는 모양을 설명할 뿐이다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "스테인드글라스 이야기가 가장 길다.",
+     "how_to_reject": "제목의 범위를 보면 그것은 한 단락의 오해 바로잡기 일화다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "유리는 잘 깨진다는 상식이 있다.",
+     "how_to_reject": "깨짐·강도 낱말은 지문에 한 번도 없다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "Flat glass was only developed in the nineteenth century",
+     "why_tempting": "판유리 개발 시기가 실제로 나온다.",
+     "how_to_reject": "그 문장은 시기만 말하고 기법은 없으며 한 단락의 일화다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
   }
  ]
 }

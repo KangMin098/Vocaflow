@@ -41,6 +41,7 @@ import { navigationPrefetch } from './navigation-prefetch'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
+import { CastEntryScene } from '@/components/csat/nav/CastEntryScene'
 import { LogoMark } from '@/components/marketing/site/LogoMark'
 import { SearchButton } from '@/components/marketing/site/SearchDialog'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
@@ -480,7 +481,9 @@ function Feature({
         {feature.title}
       </span>
       <span className="mt-1.5 block break-keep font-body text-[12.5px] leading-snug opacity-90">{feature.body}</span>
-      {feature.art && (
+      {feature.item.href === '/csat' ? (
+        <CastEntryScene />
+      ) : feature.art && (
         <Image
           loading="eager"
           src={`${ILLO}/${feature.art}.webp`}

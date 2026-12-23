@@ -8,7 +8,8 @@
 // `/api/csat/bundle/[id]/*` 가 보낸다(`load.ts`). 이 파일은 모양과 판정 규칙만 안다.
 
 import type { LectureCue } from '@/lib/csat/lecture/types'
-import { makeLureNames } from '../method/lure-names-core'
+import { makeLureNames, OTHER_BRANCH } from '../method/lure-names-core'
+import lureSayTable from '../method/lure-say.json'
 import type { CriteriaSlice, LureBundle } from '../method/ledger-core'
 
 // ── 묶음 정의(서버 원본) ─────────────────────────────────────────────
@@ -251,12 +252,24 @@ export interface ItemReveal {
   ledger?: LureBundle | null
 }
 
+const LURE_SAY = (lureSayTable as { say: Record<string, string> }).say
+/** 오답 갈래 이름 → 소리 내어 부르는 말(강의 조각이 부르는 말과 같다 · `method/lure-say.json`). 표에 없으면 받은 이름 그대로 */
+export const lureSay = (branch: string): string => LURE_SAY[branch] ?? branch
+
 /** 화면에 찍을 함정 이름 — 도장 없는 묶음이면 비운다 */
 export function stampedTraps(reveal: Pick<ItemReveal, 'noStamp' | 'ledger'> | null | undefined, traps: Record<string, string>): Record<string, string> {
   // 도장 이름은 원장 오답 갈래 한 벌로(함정 이름 한 벌) — 이름표는 공개 뒤 reveal.ledger.names 로 온다(#16). 없으면 받은 이름 그대로
   if (reveal?.noStamp) return {}
   const label = reveal?.ledger?.names ? makeLureNames(reveal.ledger.names).trapLabel : null
-  return Object.fromEntries(Object.entries(traps).map(([k, v]) => [k, (label ? label(v) : null) ?? v]))
+  // 갈래 이름은 다시 부르는 말로 바꿔 찍는다 — 강의가 부르는 말과 도장이 같아야 한다(2026-12-23)
+  // 갈래가 「기타」인 이름은 도장을 찍지 않는다 — 강의도 그 오답은 이름 없이 풀어서 말한다(「기타」라는 도장은 아무것도 가르치지 않는다)
+  return Object.fromEntries(
+    Object.entries(traps).flatMap(([k, v]) => {
+      if (!label) return [[k, v]]
+      const branch = label(v) ?? v
+      return branch === OTHER_BRANCH ? [] : [[k, lureSay(branch)]]
+    }),
+  )
 }
 
 export interface ContrastReveal {

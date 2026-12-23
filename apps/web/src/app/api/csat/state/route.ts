@@ -18,6 +18,7 @@ import { correctnessItemIds, mergeDissection, withoutHeldCorrectness } from '@/l
 import type { DissectionRecord } from '@/lib/csat/dissect'
 import { itemRevealDecision, revealHeldResponse } from '@/lib/csat/embargo-gate'
 import { authoredNoteBindingOk } from '@/lib/csat/authored/server'
+import { isImprintMap } from '@/lib/csat/imprint/board'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
@@ -64,7 +65,9 @@ function looksLikeRecord(value: unknown): value is Record<string, unknown> {
     Array.isArray(r.queue) &&
     Array.isArray(r.completed) &&
     typeof r.seed === 'number' &&
-    typeof r.onboarded === 'boolean'
+    typeof r.onboarded === 'boolean' &&
+    // 각인판(seq 12 A4) — 있으면 유형 키 · { fills, lastAt, due } 꼴만(한 줄 글자 · 원문이 실릴 자리 없음)
+    (r.imprint === undefined || isImprintMap(r.imprint))
   )
 }
 

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기출분석 · 학습지도 모션 다이어그램</title>
+<meta name="claude:search" content="기출분석과 학습지도 두 시스템을 따로 보여 주는 움직이는 다이어그램. 기출분석은 문항 하나가 판단, 장면, 한 줄, 새 문항, 다시 떠올리기를 지나는 길을, 학습지도는 시험 결과에서 목표까지 길이 그려지는 지도를 단계별로 재생한다. 어두운 무대 위에 남색 선과 주황 점이 움직이며, 단계 단추와 재생 단추로 조작한다. 수능 영어 학습 플랫폼의 시스템 설명용 모션 도해.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 한 세계(어두운 무대) · 두 시스템은 탭으로 완전히 갈라 따로 그린다 · 무대 하나 + 아래 자막 한 줄 + 단계 단추 */
+:root{color-scheme:dark;--bg:#0c0c11;--panel:#13131a;--ink:#f3f2ee;--sub:#9c9cab;--line:#2b2b38;--ask:#8f86ff;--twist:#ff8a4c;--font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ask);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 56px;display:flex;flex-direction:column;gap:14px}
+.sys{display:flex;gap:8px}
+.sys button{flex:1;min-height:56px;padding:8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:left;transition:border-color .25s,background .25s}
+.sys button b{display:block;font-size:18px;letter-spacing:-.01em}
+.sys button span{display:block;font-size:13px;color:var(--sub)}
+.sys button[aria-pressed="true"]{border-color:var(--ask);background:#1a1930}
+.stage{border:1px solid var(--line);border-radius:22px;background:radial-gradient(120% 90% at 20% 0%,#1b1a33 0%,#101017 55%,#0d0d12 100%);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.cap{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.cap p{flex:1;margin:0;font-size:clamp(16px,2.2vw,20px);font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.cap button{flex:none;min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:14px;font-weight:600;padding:0 14px}
+.cap button:hover{border-color:var(--sub)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--sub);font-size:14px;font-weight:600;transition:all .25s}
+.steps button[aria-current="step"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.note{margin:0;font-size:13px;color:var(--sub)}
+svg text{font-family:var(--font);fill:var(--ink)}
+.lbl{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.small{font-size:15px;fill:var(--sub)}
+</style>
+<div class="wrap">
+  <div class="sys" role="group" aria-label="시스템 고르기">
+    <button type="button" id="tabKice" aria-pressed="true"><b>기출분석</b><span>문항을 분석해 방법을 몸에 붙이는 곳</span></button>
+    <button type="button" id="tabMap" aria-pressed="false"><b>학습지도</b><span>내 시험 결과로 목표까지의 길을 보는 지도</span></button>
+  </div>
+  <div class="stage"><svg id="svg" viewBox="0 0 900 600" role="img" aria-labelledby="capText"></svg></div>
+  <div class="cap"><p id="capText" aria-live="polite"></p><button type="button" id="prev" aria-label="앞 단계">←</button><button type="button" id="play">멈춤</button><button type="button" id="next" aria-label="다음 단계">→</button></div>
+  <div class="steps" id="steps"></div>
+  <p class="note">두 시스템은 서로 다른 시스템이라 따로 그렸습니다. 그림 속 점 · 주차 수는 설명용 예시입니다.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(MotionPathPlugin)
+const svg=document.getElementById('svg'),$=s=>svg.querySelector(s),$$=s=>[...svg.querySelectorAll(s)]
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const DEFS=`<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff10"/></pattern>
+<linearGradient id="flow" x1="0" x2="1"><stop offset="0" stop-color="#8f86ff"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><rect width="900" height="600" fill="url(#dots)"/>`
+const pt=(p,f)=>p.getPointAtLength(p.getTotalLength()*f)
+const node=(id,x,y,n)=>`<g id="${id}" transform="translate(${x} ${y})"><circle r="22" fill="#15151d" stroke="#3a3a4a" stroke-width="1.5"/><circle class="ring" r="22" fill="none" stroke="#8f86ff" stroke-width="2.5" opacity="0"/><text text-anchor="middle" y="6" style="font-size:17px;font-weight:700">${n}</text></g>`
+const lit=(path,f,dur=1)=>{const L=path.getTotalLength();return gsap.to(path,{strokeDashoffset:L*(1-f),duration:dur,ease:'power2.inOut'})}
+const hot=id=>gsap.timeline().to(`#${id} .ring`,{opacity:1,duration:.3},0).fromTo(`#${id}`,{scale:1},{scale:1.18,duration:.35,yoyo:true,repeat:1,transformOrigin:'50% 50%',ease:'power2.out'},0)
+
+/* ───────── 기출분석 — 문항 하나가 지나가는 길 ───────── */
+const KICE={
+ steps:[
+  ['손 넷','유형은 많아 보여도 푸는 손은 넷입니다. 옮긴다 · 방향부터 · 이음 · 맞댐.'],
+  ['먼저 판단','해설보다 먼저, 내가 답을 고릅니다.'],
+  ['장면','근거가 정답으로 건너가는 장면을 봅니다.'],
+  ['한 줄','그 유형에서 가져갈 한 줄을 직접 채웁니다.'],
+  ['새 문항','새 문항에 혼자 써 봅니다.'],
+  ['다시 떠올림','며칠 뒤 한 줄을 다시 떠올립니다. 간격은 점점 멀어집니다.'],
+ ],
+ F:[.03,.27,.5,.73,.97],
+ build(){
+  const names=['옮긴다','방향부터','이음','맞댐']
+  const glyph=[
+   '<rect x="-34" y="-8" width="22" height="16" rx="5" fill="#ffffff22"/><rect class="g" x="8" y="-8" width="22" height="16" rx="5" fill="#8f86ff"/>',
+   '<path class="g" d="M-26 0H22M10 -10l12 10-12 10" fill="none" stroke="#8f86ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+   '<circle cx="-28" cy="8" r="5" fill="#ffffff33"/><circle cx="28" cy="-8" r="5" fill="#8f86ff"/><path class="g" d="M-22 8C-6 8 6 -8 22 -8" fill="none" stroke="#8f86ff" stroke-width="3" stroke-linecap="round"/>',
+   '<rect x="-32" y="4" width="18" height="7" rx="2.5" fill="#ffffff22"/><rect x="-9" y="4" width="18" height="7" rx="2.5" fill="#ffffff22"/><rect x="14" y="4" width="18" height="7" rx="2.5" fill="#ffffff22"/><g class="g"><rect x="-32" y="-9" width="18" height="7" rx="2.5" fill="#8f86ff"/><rect x="-9" y="-9" width="18" height="7" rx="2.5" fill="#ff8a4c"/><rect x="14" y="-9" width="18" height="7" rx="2.5" fill="#8f86ff"/></g>']
+  svg.innerHTML=DEFS+`
+  <g id="hands">${names.map((n,i)=>`<g class="hand" transform="translate(${132+i*212} 74)"><rect x="-92" y="-34" width="184" height="68" rx="18" fill="#ffffff08" stroke="#ffffff1f"/><g transform="translate(-44 0)">${glyph[i]}</g><text x="12" y="7" style="font-size:19px;font-weight:700">${n}</text></g>`).join('')}</g>
+  <path id="route" d="M70 400C190 400 200 300 320 300S470 400 590 400S730 300 830 300" fill="none" stroke="#2f2f3d" stroke-width="3" stroke-linecap="round"/>
+  <path id="lit" d="M70 400C190 400 200 300 320 300S470 400 590 400S730 300 830 300" fill="none" stroke="url(#flow)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+  <path id="back" fill="none" stroke="#8f86ff" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity="0"/>
+  <g id="layer"></g>
+  <circle id="tok" r="9" fill="#fff" filter="url(#glow)" opacity="0"/>`
+  const r=$('#route'),L=r.getTotalLength(),P=this.F.map(f=>pt(r,f)),lay=$('#layer')
+  gsap.set('#lit',{strokeDasharray:L,strokeDashoffset:L})
+  const lab=['먼저 판단','장면','한 줄','새 문항','다시 떠올림']
+  P.forEach((p,i)=>{const up=p.y<350
+   lay.insertAdjacentHTML('beforeend',node('n'+i,p.x,p.y,i+1)+`<text class="lbl" text-anchor="middle" x="${p.x}" y="${up?p.y-40:p.y+58}">${lab[i]}</text>`)})
+  const sc=(i,html)=>{const p=P[i],up=p.y<350;lay.insertAdjacentHTML('beforeend',`<g id="s${i}" opacity="0" transform="translate(${p.x-75} ${up?p.y+52:p.y-128})">${html}</g>`)}
+  sc(0,[0,1,2,3,4].map(k=>`<g class="c" transform="translate(${15+k*30} 40)"><circle r="12" fill="none" stroke="#ffffff55" stroke-width="1.5"/><text text-anchor="middle" y="5" style="font-size:13px">${k+1}</text></g>`).join('')+'<circle id="mine" cx="75" cy="40" r="12" fill="#ffffff" opacity="0"/><text id="mineT" text-anchor="middle" x="75" y="45" style="font-size:13px;fill:#0c0c11;font-weight:700" opacity="0">3</text>')
+  sc(1,'<rect x="0" y="12" width="58" height="6" rx="3" fill="#ffffff22"/><rect x="0" y="26" width="58" height="6" rx="3" fill="#ffffff22"/><rect x="0" y="40" width="40" height="6" rx="3" fill="#ffffff22"/><rect id="src" x="12" y="24" width="34" height="10" rx="4" fill="#8f86ff"/><rect x="98" y="20" width="46" height="18" rx="6" fill="none" stroke="#8f86ff" stroke-width="1.5" stroke-dasharray="4 4"/><rect id="frag" x="12" y="24" width="34" height="10" rx="4" fill="#8f86ff" filter="url(#glow)"/>')
+  sc(2,'<rect x="0" y="20" width="44" height="8" rx="4" fill="#ffffff33"/><rect x="50" y="16" width="38" height="16" rx="5" fill="none" stroke="#8f86ff" stroke-dasharray="4 4" stroke-width="1.5"/><rect x="94" y="20" width="56" height="8" rx="4" fill="#ffffff33"/><rect x="0" y="46" width="30" height="8" rx="4" fill="#ffffff33"/><rect x="36" y="42" width="38" height="16" rx="5" fill="none" stroke="#8f86ff" stroke-dasharray="4 4" stroke-width="1.5"/><rect x="80" y="46" width="50" height="8" rx="4" fill="#ffffff33"/><rect class="chip" x="50" y="16" width="38" height="16" rx="5" fill="#8f86ff"/><rect class="chip" x="36" y="42" width="38" height="16" rx="5" fill="#8f86ff"/>')
+  sc(3,'<rect id="dia" x="61" y="22" width="28" height="28" rx="6" fill="none" stroke="#fff" stroke-width="2.5" transform="rotate(45 75 36)"/><circle id="alone" cx="75" cy="36" r="30" fill="none" stroke="#8f86ff" stroke-width="2.5" stroke-dasharray="189" stroke-dashoffset="189"/>')
+  const a=P[4],b=P[2];$('#back').setAttribute('d',`M${a.x} ${a.y+24}C${a.x} 560 ${b.x} 590 ${b.x} ${b.y+24}`)
+  const bk=$('#back'),gaps=['1일','3일','7일','21일']
+  gaps.forEach((g,k)=>{const q=pt(bk,.2+k*.2);lay.insertAdjacentHTML('beforeend',`<g class="gap" opacity="0" transform="translate(${q.x} ${q.y})"><rect x="-26" y="-15" width="52" height="30" rx="15" fill="#15151d" stroke="#8f86ff"/><text text-anchor="middle" y="6" style="font-size:15px;font-weight:700">${g}</text></g>`)})
+  gsap.set('.hand',{opacity:.35});gsap.set('#frag',{opacity:0});gsap.set('.chip',{opacity:0,y:-26})
+ },
+ make(i){
+  const tl=gsap.timeline(),F=this.F,r=$('#route'),P=F.map(f=>pt(r,f))
+  if(i===0){tl.to('.hand',{opacity:1,duration:.5,stagger:.45},0)
+   $$('.hand').forEach((h,k)=>{const g=h.querySelector('.g'),at=.1+k*.45
+    if(k===0)tl.from(g,{x:-42,duration:.7,ease:'power3.inOut'},at)
+    if(k===1)tl.from(g,{rotation:-180,transformOrigin:'50% 50%',duration:.7,ease:'power3.inOut'},at)
+    if(k===2){const l=g.getTotalLength();tl.fromTo(g,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:.7},at)}
+    if(k===3)tl.from(g,{y:-12,opacity:.2,duration:.7,ease:'power3.inOut'},at)})
+   return tl}
+  const k=i-1,prev=k===0?0:F[k-1]
+  tl.set('#tok',{opacity:1},0).to('#tok',{motionPath:{path:'#route',align:'#route',alignOrigin:[.5,.5],start:prev,end:F[k]},duration:1,ease:'power2.inOut'},0)
+    .add(lit($('#lit'),F[k],1),0).add(hot('n'+k),.8).to('#s'+k,{opacity:1,duration:.3},.9)
+  if(k===0)tl.from('#s0 .c',{scale:0,transformOrigin:'50% 50%',stagger:.08,duration:.35,ease:'back.out(2)'},1).to(['#mine','#mineT'],{opacity:1,duration:.25},1.7).from('#mine',{scale:1.8,transformOrigin:'50% 50%',duration:.35,ease:'back.out(2)'},1.7)
+  if(k===1)tl.set('#frag',{opacity:1},1.2).to('#frag',{x:92,y:-1,duration:.9,ease:'power3.inOut'},1.2).to('#src',{fill:'#ffffff33',duration:.3},1.3).to('.hand',{opacity:.35,duration:.3},1.2).to($$('.hand')[0],{opacity:1,duration:.3},1.2)
+  if(k===2)tl.to('#s2 .chip',{opacity:1,y:0,duration:.5,stagger:.35,ease:'bounce.out'},1.1)
+  if(k===3)tl.from('#dia',{scale:0,transformOrigin:'50% 50%',duration:.45,ease:'back.out(2)'},1).to('#alone',{strokeDashoffset:0,duration:.8,ease:'power2.inOut'},1.3)
+  if(k===4){const bk=$('#back');tl.to(bk,{opacity:1,duration:.3},1).to('.gap',{opacity:1,duration:.3,stagger:.3},1.1).from('.gap',{scale:.4,transformOrigin:'50% 50%',duration:.35,stagger:.3,ease:'back.out(2)'},1.1).add(hot('n2'),2.4)}
+  return tl}
+}
+
+/* ───────── 학습지도 — 목표까지 길이 그려지는 지도 ───────── */
+const MAP={
+ steps:[
+  ['결과 넣기','시험은 밖에서 보고, 결과만 넣습니다.'],
+  ['지금 자리','내 응답이 모여 지금 자리가 찍힙니다.'],
+  ['목표','가고 싶은 등급과 시험일을 정합니다.'],
+  ['길','지금 자리에서 목표까지, 주 단위 길이 그려집니다.'],
+  ['교재','주마다 필요한 교재가 놓입니다.'],
+  ['실행','계획대로 걸으면 지나온 주가 채워집니다.'],
+  ['다음 시험','다음 시험 결과가 지도를 다시 그립니다.'],
+ ],
+ W:[.25,.5,.75],
+ build(){
+  const d='M90 500C230 500 230 380 360 380S500 480 620 410S700 210 810 140'
+  const cont=[0,1,2,3].map(k=>`<path d="M${-40+k*30} ${360-k*70}C${260} ${240-k*60} ${520} ${520-k*80} ${940} ${300-k*70}" fill="none" stroke="#ffffff0d" stroke-width="1.5"/>`).join('')
+  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647
+  const dots=Array.from({length:28},(_,k)=>{const x=60+rnd()*170,y=330+rnd()*90,w=k%5===2;return `<circle class="ans" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="5" ${w?'fill="none" stroke="#ff8a4c" stroke-width="2"':'fill="#ffffffcc"'}/>`}).join('')
+  svg.innerHTML=DEFS+cont+`
+  <path id="route" d="${d}" fill="none" stroke="#ffffff14" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0"/>
+  <path id="lit" d="${d}" fill="none" stroke="url(#flow)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+  <path id="walked" d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <g id="layer"></g>${dots}
+  <g id="pin" opacity="0"><circle r="26" fill="none" stroke="#8f86ff" stroke-width="2" class="halo"/><circle r="11" fill="#fff" filter="url(#glow)"/></g>
+  <g id="flag" opacity="0"><circle r="30" fill="#ff8a4c22" stroke="#ff8a4c" stroke-width="2"/><path d="M-6 14V-16l18 8-18 8" fill="#ff8a4c" stroke="#ff8a4c" stroke-width="2.5" stroke-linejoin="round"/></g>
+  <text id="tPin" class="lbl" text-anchor="middle" opacity="0">지금 자리</text><text id="tFlag" class="lbl" text-anchor="middle" opacity="0">목표</text>
+  <circle id="tok" r="9" fill="#fff" filter="url(#glow)" opacity="0"/>`
+  const r=$('#route'),L=r.getTotalLength(),a=pt(r,0),z=pt(r,1),lay=$('#layer')
+  gsap.set(['#lit','#walked'],{strokeDasharray:L,strokeDashoffset:L})
+  gsap.set('#pin',{x:a.x,y:a.y});gsap.set('#flag',{x:z.x,y:z.y});gsap.set('#tPin',{attr:{x:a.x,y:a.y+62}});gsap.set('#tFlag',{attr:{x:z.x,y:z.y-48}})
+  this.W.forEach((f,k)=>{const p=pt(r,f)
+   lay.insertAdjacentHTML('beforeend',`<g class="wk" opacity="0" transform="translate(${p.x} ${p.y})"><circle class="wkd" r="10" fill="#15151d" stroke="#fff" stroke-width="2"/><text class="small" text-anchor="middle" y="36">${k+1}주</text><g class="book" opacity="0" transform="translate(0 -44)"><rect x="-17" y="-10" width="34" height="24" rx="5" fill="#15151d" stroke="#ffffff66" transform="rotate(-8)"/><rect x="-17" y="-12" width="34" height="24" rx="5" fill="#8f86ff"/><rect x="-10" y="-5" width="20" height="3" rx="1.5" fill="#ffffffcc"/><rect x="-10" y="2" width="13" height="3" rx="1.5" fill="#ffffff88"/></g></g>`)})
+  gsap.set('.ans',{opacity:0,y:-120})
+ },
+ make(i){
+  const tl=gsap.timeline(),r=$('#route'),L=r.getTotalLength(),a=pt(r,0),W=this.W
+  if(i===0)tl.to('.ans',{opacity:1,y:0,duration:.6,stagger:{each:.04,from:'random'},ease:'bounce.out'},0)
+  if(i===1)tl.to('.ans',{attr:{cx:a.x,cy:a.y},duration:.9,stagger:{each:.015,from:'random'},ease:'power3.in'},0).to('.ans',{opacity:0,duration:.2},1.2).to(['#pin','#tPin'],{opacity:1,duration:.3},1.1).from('#pin',{scale:2.2,transformOrigin:'50% 50%',duration:.5,ease:'back.out(2)'},1.1)
+  if(i===2)tl.to(['#flag','#tFlag'],{opacity:1,duration:.3},0).from('#flag',{scale:0,transformOrigin:'50% 50%',duration:.6,ease:'back.out(2.4)'},0)
+  if(i===3)tl.to('#route',{opacity:1,duration:.3},0).add(lit($('#lit'),1,1.8),0).to('.wk',{opacity:1,duration:.3,stagger:.4},.5).from('.wk',{scale:0,transformOrigin:'50% 50%',duration:.4,stagger:.4,ease:'back.out(2)'},.5)
+  if(i===4)tl.to('.book',{opacity:1,duration:.3,stagger:.25},0).from('.book',{y:-70,duration:.55,stagger:.25,ease:'bounce.out'},0)
+  if(i===5)tl.set('#tok',{opacity:1},0).to('#tok',{motionPath:{path:'#route',align:'#route',alignOrigin:[.5,.5],start:0,end:W[1]},duration:2.2,ease:'power1.inOut'},0).to('#walked',{strokeDashoffset:L*(1-W[1]),duration:2.2,ease:'power1.inOut'},0).to($$('.wkd').slice(0,2),{fill:'#fff',duration:.25,stagger:1},1)
+  if(i===6){const p=pt(r,W[1])
+   tl.to('.ans',{attr:{cx:k=>p.x+Math.cos(k)*(30+k%4*14),cy:k=>p.y+Math.sin(k)*(30+k%4*14)},opacity:1,y:0,duration:.01},0).from('.ans',{scale:0,transformOrigin:'50% 50%',duration:.4,stagger:.02},0)
+    .to('.ans',{attr:{cx:p.x,cy:p.y},opacity:0,duration:.6,ease:'power3.in'},.9)
+    .to('#pin',{x:p.x,y:p.y,duration:.7,ease:'power3.inOut'},1.3).to('#tPin',{attr:{x:p.x,y:p.y+62},duration:.7,ease:'power3.inOut'},1.3).to('#tok',{opacity:0,duration:.2},1.3)
+    .set('#lit',{strokeDashoffset:L*(1-W[1])},1.6).to('#lit',{strokeDashoffset:0,duration:1.3,ease:'power2.inOut'},1.6).to('#pin .halo',{attr:{r:44},opacity:0,duration:.9,repeat:1},1.6)}
+  return tl}
+}
+
+/* ───────── 조작 ───────── */
+let D=KICE,at=0,cur=null,auto=true,wait=null
+const capText=document.getElementById('capText'),stepsEl=document.getElementById('steps'),playBtn=document.getElementById('play')
+function go(i){
+  if(cur)cur.kill();if(wait)wait.kill()
+  gsap.globalTimeline.getChildren(true,true,true).forEach(t=>t.kill());D.build();at=(i+D.steps.length)%D.steps.length
+  for(let j=0;j<at;j++)D.make(j).progress(1).kill()
+  capText.textContent=D.steps[at][1]
+  ;[...stepsEl.children].forEach((b,k)=>k===at?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))
+  cur=D.make(at);if(calm)cur.progress(1)
+  cur.eventCallback('onComplete',()=>{if(auto&&!calm)wait=gsap.delayedCall(1.6,()=>go(at+1))})
+}
+function pick(d){D=d
+  document.getElementById('tabKice').setAttribute('aria-pressed',d===KICE);document.getElementById('tabMap').setAttribute('aria-pressed',d===MAP)
+  stepsEl.innerHTML=d.steps.map((s,k)=>`<button type="button" data-k="${k}">${k+1}. ${s[0]}</button>`).join('')
+  ;[...stepsEl.children].forEach(b=>b.onclick=()=>{setAuto(false);go(+b.dataset.k)});go(0)}
+function setAuto(v){auto=v;playBtn.textContent=v?'멈춤':'재생';if(!v&&wait)wait.kill()}
+playBtn.onclick=()=>{setAuto(!auto);if(auto)go(at+1)}
+document.getElementById('prev').onclick=()=>{setAuto(false);go(at-1)}
+document.getElementById('next').onclick=()=>{setAuto(false);go(at+1)}
+document.getElementById('tabKice').onclick=()=>pick(KICE)
+document.getElementById('tabMap').onclick=()=>pick(MAP)
+if(calm)setAuto(false)
+pick(KICE)
+</script>
+</body>
+</html>

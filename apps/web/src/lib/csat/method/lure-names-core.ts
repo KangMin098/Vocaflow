@@ -10,6 +10,8 @@ export const OTHER_BRANCH = '기타'
 /** 대응표 — 원장 오답 갈래 목록 + 체계별 옛 키 → 갈래 */
 export interface LureNameTable {
   branches: readonly string[]
+  /** 원장 물음 묶음에 없는 갈래 → 거르는 물음 */
+  added?: Record<string, string>
   systems: Partial<Record<LureSystem, Record<string, string | null>>>
 }
 
@@ -33,6 +35,9 @@ export function makeLureNames(table: LureNameTable) {
       const v = SYSTEMS[sys]?.[k]
       if (v) return v
     }
+    // 「지시어 선행사 절단 (this area)」처럼 뒤에 괄호 설명이 붙은 이름 — 설명을 떼고 한 번 더 찾는다
+    const bare = k.replace(/\s*[(（].*[)）]\s*$/, '')
+    if (bare && bare !== k) return lureName(bare, fallback)
     return fallback
   }
   const lureKeysOf = (system: LureSystem): string[] => Object.keys(SYSTEMS[system] ?? {})

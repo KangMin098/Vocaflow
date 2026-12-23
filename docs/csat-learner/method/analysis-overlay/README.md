@@ -2,7 +2,7 @@
 
 > M5 틀(INBOX 2026-12-06 15:45 §4). 원본 분석(DB `csat_item_analyses`)은 고치지 않고, 고친 칸만 여기 줄로 둔다.
 > 화면은 overlay 를 먼저 읽고 없으면 원본을 쓴다 — 로더 `apps/web/src/lib/csat/method/overlay.ts :: withOverlay`.
-> 아직 어느 화면에도 연결하지 않았다. 지금은 빈 틀이다(M4b 진단 ⓐ「열쇠가 좁다」 판정이 첫 재료).
+> 2026-12-23 확인: 학습자 해설 로더(`apps/web/src/lib/csat/learner.ts`)가 이 overlay 를 먼저 읽는다 — 화면의 오답 도장 이름은 DB 가 아니라 여기 값이다. 오답 이름을 고칠 때는 DB 가 아니라 여기 줄을 더하고 `node scripts/csat/method/m5/build-ledger.mjs` 를 돌린다. 강의가 부르는 이름과 어긋나면 `lecture-stamp-say.test.ts` 가 막는다.
 
 ## 형식
 

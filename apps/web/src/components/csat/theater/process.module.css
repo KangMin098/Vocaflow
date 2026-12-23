@@ -37,3 +37,57 @@
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* ── 각인 층 A3(seq 12) — 걸음 띠 · 짚기 반응 · 원문 줄. 색은 셋(남색 근거 · 회색 놓인 말 · 주황 바뀐 곳) · 정오 색 없음 ── */
+.band { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bandStep { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px 4px 6px; border: 1.5px solid var(--bd); border-radius: 999px; background: var(--bg); font-size: 13px; color: var(--t2); }
+.bandNum { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg2); font-family: var(--font-mono), monospace; font-size: 11px; }
+.bandStep[data-state='current'] { border-color: var(--t1); background: var(--t1); color: var(--bg); font-weight: 700; }
+.bandStep[data-state='current'] .bandNum { background: var(--bg); color: var(--t1); }
+/* 마친 걸음 — 번호 동그라미만 남기고 왼쪽에 겹쳐 쌓인다 */
+.bandStep[data-state='done'] { padding: 4px; margin-right: -14px; background: var(--bg2); border-color: var(--bd); box-shadow: 2px 0 0 var(--bg); }
+.bandStep[data-state='done'] + .bandStep:not([data-state='done']) { margin-left: 18px; }
+.bandSay[data-folded='true'] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.picks { position: relative; }
+.picks[data-root='R3'] { padding-left: 18px; }
+.link { position: absolute; left: 0; width: 18px; overflow: visible; pointer-events: none; }
+.linkPath { fill: none; stroke: var(--csat-ask, #3d32c8); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: pr-draw .7s ease-out forwards; }
+@keyframes pr-draw { to { stroke-dashoffset: 0; } }
+.pick { position: relative; }
+.pickBody { display: flex; flex: 1; min-width: 0; align-items: center; }
+.pickText { flex: 1 1 auto; padding: 8px 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-size: 14px; line-height: 1.6; color: var(--t1); text-align: left; }
+.pick[aria-pressed='true'] .pickText { color: var(--csat-ask, #3d32c8); }
+.pickGlyph { flex: none; width: 34px; --im-ask: var(--csat-ask, #3d32c8); --im-past: var(--bd); --im-twist: #d9480f; }
+/* 짚기 반응 — 뿌리 동작 한 번(맞고 틀림 없음) */
+.pickBody[data-react='R1'] { animation: pr-fly .5s cubic-bezier(.6, 0, .2, 1); }
+.pickBody[data-react='R2'] { animation: pr-flip .5s cubic-bezier(.6, 0, .2, 1); transform-origin: center; }
+.pickBody[data-react='R3'] { animation: pr-fade .4s ease-out; }
+.pickBody[data-react='R4'] { animation: pr-snap .45s cubic-bezier(.6, 0, .2, 1); }
+@keyframes pr-fly { from { transform: translateX(-24px); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes pr-flip { from { transform: rotateX(180deg); } to { transform: none; } }
+@keyframes pr-snap { from { transform: translateY(-8px); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes pr-fade { from { opacity: .4; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pickBody[data-react] { animation: pr-fade .3s ease-out; }
+  .linkPath { animation: pr-fade .3s ease-out; stroke-dashoffset: 0; }
+}
+
+/* 공개 직후 「내가 짚은 곳 ↔ 근거 자리」 — 두 줄을 선으로 잇고 근거 줄이 한 박자에 열린다 */
+.cmpLines { position: relative; grid-column: 1 / -1; display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0 0 0 22px; list-style: none; }
+.cmpRow { display: flex; align-items: center; gap: 8px; min-height: 14px; font-size: 12px; color: var(--t3); }
+.cmpNo { flex: none; width: 1.6rem; font-family: var(--font-mono), monospace; font-size: 11px; }
+.cmpBar { height: 5px; border-radius: 3px; background: var(--bd); }
+.cmpRow[data-mine='true'] .cmpBar { background: var(--t2); }
+.cmpRow[data-mine='true'] .cmpNo { color: var(--t1); font-weight: 700; }
+.cmpTag { flex: none; font-size: 11px; color: var(--t2); }
+.cmpRow[data-evidence='true'] { align-items: flex-start; padding: 6px 8px; border: 1.5px solid var(--csat-ask, #3d32c8); border-radius: 8px; background: var(--csat-ask-bg, #e9e7fb); color: var(--csat-ask, #3d32c8); animation: pr-open .6s cubic-bezier(.6, 0, .2, 1) .5s both; transform-origin: top; }
+.cmpRow[data-evidence='true'] .cmpBar { height: 8px; background: var(--csat-ask, #3d32c8); }
+.cmpText { flex: 1; min-width: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-size: 14px; line-height: 1.6; color: var(--t1); }
+.cmpLink { position: absolute; left: 0; top: 0; width: 22px; overflow: visible; pointer-events: none; }
+.cmpLinkPath { fill: none; stroke: var(--csat-ask, #3d32c8); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: pr-draw .6s ease-out forwards; }
+@keyframes pr-open { from { opacity: 0; transform: scaleY(.4); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cmpRow[data-evidence='true'] { animation: pr-fade .4s ease-out both; }
+  .cmpLinkPath { animation: pr-fade .3s ease-out; stroke-dashoffset: 0; }
+}

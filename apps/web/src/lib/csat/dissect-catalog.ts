@@ -13,6 +13,8 @@ import { loadLecture } from './lecture/store'
 import { firstSentences } from './session/text'
 import { DISSECTION_METADATA } from './dissect-metadata'
 import { HAKPYEONG_ID_PREFIX } from './exam-id'
+import { OTHER_BRANCH, trapLabel, trapSay } from './method/lure-names'
+import { analysisWithOverlay } from './method/overlay'
 import { hashTag, readyItem, type DissectionCatalog, type DissectionItem } from './dissect'
 
 interface Analysis {
@@ -22,6 +24,8 @@ interface Analysis {
 }
 interface RawRows { items: { id: string; type_id: string; answer: number | null }[]; analyses: Analysis[]; hakAnalyses: Analysis[] }
 const clean = (s: string | null | undefined) => (s ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()
+/** 화면이 부르는 함정 이름 — 문항 화면 도장과 같은 말. 이름이 없거나 갈래 밖(기타)이면 빈 문자열 */
+const nameOf = (trap: string | null | undefined): string => (trapLabel(trap) === OTHER_BRANCH ? '' : trapSay(trap) ?? '')
 let cachedRaw: { at: number; value: RawRows } | null = null
 
 async function readRawRows(db: SupabaseClient): Promise<RawRows> {
@@ -44,7 +48,8 @@ async function readRawRows(db: SupabaseClient): Promise<RawRows> {
       return query
     }, (row) => ({ itemId: row.item_id, version: row.version }), '해부 분석(학평)'),
   ])
-  return { items, analyses, hakAnalyses }
+  // 오답 이름 · 버리는 까닭은 문항 화면과 같은 값(분석 overlay → DB)이어야 한다 — 퀴즈 정답이 도장과 어긋나지 않게
+  return { items, analyses: analyses.map((a) => analysisWithOverlay(a.item_id, a)), hakAnalyses }
 }
 
 export async function loadDissectionCatalog(options: { db?: SupabaseClient; fresh?: boolean } = {}): Promise<DissectionCatalog> {
@@ -72,15 +77,20 @@ export async function loadDissectionCatalog(options: { db?: SupabaseClient; fres
   }
   const typeOf = new Map(items.map(i => [i.id, i.type_id]))
   const frequency = new Map<string, Map<string, number>>()
+  const overall = new Map<string, number>()
   for (const a of latest.values()) {
     // 함정 빈도(선지 후보 순위)는 평가원 분석으로만 — 학평이 평가원 통계를 흔들지 않게
     if (a.item_id.startsWith(HAKPYEONG_ID_PREFIX)) continue
     const type = typeOf.get(a.item_id)
     if (!type) continue
     const counts = frequency.get(type) ?? new Map<string, number>()
-    for (const d of a.choice_analysis ?? []) if (d.verdict === 'distractor' && clean(d.trap)) counts.set(clean(d.trap), (counts.get(clean(d.trap)) ?? 0) + 1)
+    for (const d of a.choice_analysis ?? []) if (d.verdict === 'distractor' && nameOf(d.trap)) {
+      counts.set(nameOf(d.trap), (counts.get(nameOf(d.trap)) ?? 0) + 1)
+      overall.set(nameOf(d.trap), (overall.get(nameOf(d.trap)) ?? 0) + 1)
+    }
     frequency.set(type, counts)
   }
+  const byCount = (m: Map<string, number>) => [...m].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([name]) => name)
   const fields: Record<string, number> = {}
   const excluded: DissectionCatalog['audit']['excluded'] = []
   const built: DissectionItem[] = []
@@ -92,8 +102,9 @@ export async function loadDissectionCatalog(options: { db?: SupabaseClient; fres
     const metadata = DISSECTION_METADATA[row.id]
     const wrapup = clean(loadLecture(row.id)?.cues.filter(c => c.role === 'wrapup').flatMap(c => c.segments.filter(s => s.lang === 'ko-KR').map(s => s.text)).join(' '))
     const anchors = sk?.anchors.map(anchor => ({ ...anchor, from: anchor.from ?? null, quotes: sk.sentences.flatMap(s => s.reveals.filter(r => r.anchorId === anchor.id).map(r => r.text)) })) ?? []
-    const d = (a?.choice_analysis ?? []).find(c => c.verdict === 'distractor' && clean(c.trap) && clean(c.how_to_reject) && anchors.some(x => x.id === `reject:${c.n}` && x.sentences.length))
-    const ranked = [...(frequency.get(row.type_id) ?? [])].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([name]) => name)
+    const d = (a?.choice_analysis ?? []).find(c => c.verdict === 'distractor' && nameOf(c.trap) && clean(c.how_to_reject) && anchors.some(x => x.id === `reject:${c.n}` && x.sentences.length))
+    // 보기는 그 유형에서 잦은 이름부터, 모자라면 전체에서 채운다(이름이 열 갈래라 유형 하나로는 넷이 안 될 수 있다)
+    const ranked = [...new Set([...byCount(frequency.get(row.type_id) ?? new Map()), ...byCount(overall)])]
     const intent = clean(a?.design_intent)
     // 설계 의도 대안(오답 보기)도 같은 집합 안에서 고른다 — 평가원 문항엔 평가원, 학평엔 학평
     const sameSet = (x: Analysis) => x.item_id.startsWith(HAKPYEONG_ID_PREFIX) === row.id.startsWith(HAKPYEONG_ID_PREFIX)
@@ -121,8 +132,8 @@ export async function loadDissectionCatalog(options: { db?: SupabaseClient; fres
       ...baseItems.get(row.id)!, ...metadata,
       answer: row.answer!, formulaTag: hashTag(metadata.formula), wrapup, intent,
       intentOptions: [intent, ...alternatives], evidence: firstSentences(clean(a?.answer_locus?.reasoning), 3).text,
-      distractor: { n: d.n, family: clean(d.trap), line: firstSentences(clean(d.how_to_reject), 1).text },
-      trapOptions: [clean(d.trap), ...ranked.filter(t => t !== clean(d.trap)).slice(0, 3)],
+      distractor: { n: d.n, family: nameOf(d.trap), line: firstSentences(clean(d.how_to_reject), 1).text },
+      trapOptions: [nameOf(d.trap), ...ranked.filter(t => t !== nameOf(d.trap)).slice(0, 3)],
       skeleton: { sentences: sk.sentences.map(s => s.chars), anchors }, history,
     }
     if (readyItem(item)) built.push(item)

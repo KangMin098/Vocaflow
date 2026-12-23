@@ -21,7 +21,7 @@
 // 한 글자도 안 들어간다 — 그래서 이 훈련은 저작권 경계를 건드리지 않는다.
 //
 // ── 고르는 규칙 ───────────────────────────────────────────────────────
-//   · 범용 함정 9종만 (유형에 매인 것까지 넣으면 외울 것이 다시 32가지가 된다)
+//   · 범용 함정(`trap-atlas.ts` 의 UNIVERSAL)만 (유형에 매인 것까지 넣으면 외울 것이 다시 32가지가 된다)
 //   · 해설이 너무 짧은 것 제외 (찍기가 된다)
 //   · 해설이 **정답 이름을 품은 것** 제외 (읽기 검사가 된다 — 실측 3건)
 //   · 함정마다 최대 `PER_TRAP` — 파일이 커지는 것을 막고, 흔한 함정이 풀을 먹지 않게
@@ -40,6 +40,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { isKiceExam } from './lib-exam-id.mjs'
+import { screenChoices } from './lib-lure-overlay.mjs'
 
 for (const f of ['apps/web/.env.local', '.env.local']) {
   try {
@@ -68,7 +69,8 @@ const atlas = JSON.parse(fs.readFileSync(path.resolve('apps/web/src/lib/csat/tra
 // (`ERR_IMPORT_ATTRIBUTE_MISSING` — 번들러가 없으면 `with { type: 'json' }` 이 필요하다 · 실측).
 // 그래서 값을 여기 다시 적는다. 두 값이 어긋나면 회귀가 잡는다(`trap-drill-pool.test.ts`).
 const UNIVERSAL_MIN_TYPES = 10
-const UNIVERSAL = atlas.traps.filter((t) => t.types >= UNIVERSAL_MIN_TYPES)
+const WIDE_MIN_N = 4 // trap-atlas.ts 의 WIDE_MIN_N 과 같다 — 한 유형에서 네 번 이상 나온 유형만 센다
+const UNIVERSAL = atlas.traps.filter((t) => Object.values(t.by_type).filter((n) => n >= WIDE_MIN_N).length >= UNIVERSAL_MIN_TYPES)
 const { buildOptions, leaksAnswer } = await import('../../apps/web/src/lib/csat/trap-drill.ts')
 const { toItemSlug } = await import('../../apps/web/src/lib/csat/item-slug.ts')
 
@@ -123,7 +125,8 @@ for (const item of items) {
   if (!item.type_id) continue
   const a = latest.get(item.id)
   if (!a || !Array.isArray(a.choice_analysis)) continue
-  for (const ch of a.choice_analysis) {
+  // 화면 도장과 같은 이름이 정답이어야 한다(overlay → DB → 원장 갈래)
+  for (const ch of screenChoices(item.id, a.choice_analysis)) {
     const trap = typeof ch?.trap === 'string' ? ch.trap.trim() : ''
     if (!universal.has(trap)) continue
     const tempting = typeof ch.why_tempting === 'string' ? ch.why_tempting.trim() : ''

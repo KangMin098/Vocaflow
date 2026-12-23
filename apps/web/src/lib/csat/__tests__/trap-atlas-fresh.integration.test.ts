@@ -20,6 +20,8 @@
 import { createClient } from '@supabase/supabase-js'
 import { describe, expect, it } from 'vitest'
 
+import { OTHER_BRANCH, trapLabel } from '../method/lure-names'
+import { analysisWithOverlay } from '../method/overlay'
 import { BUILT_AT, CORPUS, RAW_TRAPS as TRAPS } from '../trap-atlas'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -65,13 +67,15 @@ describe.skipIf(skip)('구운 오답 지도가 DB 와 맞는가 (실 DB)', () =>
     const byTrap = new Map<string, number>()
     for (const [itemId, a] of latest) {
       if (!typeOf.get(itemId)) continue
-      for (const ch of Array.isArray(a.choice_analysis) ? a.choice_analysis : []) {
+      // 빌더와 같은 순서 — 분석 overlay 가 있으면 그것, 없으면 DB. 이름은 원장 갈래로 읽는다
+      const choices = analysisWithOverlay(itemId, { choice_analysis: a.choice_analysis }).choice_analysis
+      for (const ch of Array.isArray(choices) ? choices : []) {
         // 오답 선지만 — 빌더와 같은 기준. 선택≠참거짓 유형(V14 · 2026-10-11)은 함정 라벨이 **정답** 선지(바뀐 성분)에 있어 세면 안 된다
         if ((ch as { verdict?: unknown }).verdict !== 'distractor') continue
-        const trap = typeof (ch as { trap?: unknown }).trap === 'string' ? String((ch as { trap: string }).trap).trim() : ''
+        const trap = trapLabel((ch as { trap?: string | null }).trap)
         if (!trap) continue
         distractors += 1
-        byTrap.set(trap, (byTrap.get(trap) ?? 0) + 1)
+        if (trap !== OTHER_BRANCH) byTrap.set(trap, (byTrap.get(trap) ?? 0) + 1)
       }
     }
 

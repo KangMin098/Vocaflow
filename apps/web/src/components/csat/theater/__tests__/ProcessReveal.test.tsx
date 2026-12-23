@@ -41,6 +41,16 @@ describe('내가 짚은 곳 ↔ 근거 자리(b)', () => {
     expect(h).toContain('겹친 문장: 4번째')
     expect(h).not.toMatch(/%|정답률|점수|\d+개 중/)
   })
+  it('문장 길이가 오면 줄 그림 — 짚은 줄 · 근거 줄 표시, 근거 줄은 기기 원문으로 열린다(정오 글자 없음)', () => {
+    const h = renderToStaticMarkup(<PickVsEvidence mine={[1]} evidence={[3]} sentences={[10, 20, 30, 40]} lines={[null, 'mine text', null, 'Evidence line here.']} />)
+    expect(h).toContain('data-testid="process-compare-lines"')
+    expect(h).toMatch(/data-testid="process-compare-row-1"[^>]*|data-mine="true"/)
+    expect(h).toContain('Evidence line here.')
+    // 근거 아닌 줄의 원문은 열지 않는다
+    expect(h).not.toContain('mine text')
+    expect(h).not.toMatch(/정답|오답|맞았|틀렸/)
+    expect(renderToStaticMarkup(<PickVsEvidence mine={[1]} evidence={[3]} />)).not.toContain('process-compare-lines')
+  })
 })
 
 describe('조건 밖 띠(c)', () => {

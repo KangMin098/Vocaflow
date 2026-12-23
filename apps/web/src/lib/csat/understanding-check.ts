@@ -13,7 +13,7 @@ import { distractorsAreTrue } from './teaching-contract'
 import { LURE_BRANCHES, lureAskAny, lureKeysOf, lureName } from './method/lure-names'
 
 /** 선지가 문장 · 구인 유형의 함정 라벨 — 원장 오답 갈래(함정 이름 한 벌 · `method/lure-names`) */
-export const PROPOSITION_TRAPS = ['방향·극성 뒤집기', '없는 서술 얹기', '지문 밖에서 끌어오기', '한 성분 바꾸기', '부분을 전체로 올리기', '겉모양으로 낚기'] as const
+export const PROPOSITION_TRAPS = ['방향·극성 뒤집기', '없는 서술 얹기', '지문 밖에서 끌어오기', '한 성분 바꾸기', '부분을 전체로 올리기', '전체를 부분으로 줄이기', '겉모양으로 낚기'] as const
 /** 선지가 위치 · 순열 기호인 유형의 함정 라벨 — 원장 오답 갈래 */
 export const POSITION_TRAPS = ['받을 말 없이 잇기', '차례 거꾸로 놓기', '덩이 가르기', '겉모양으로 낚기'] as const
 

@@ -32,7 +32,7 @@ export function sceneRenderable(scene: unknown): scene is TypeScene {
   return typeof s.kind === 'string'
 }
 
-export function TypeAnswerScene({ scene, answer, beat = null, caption = null }: { scene: TypeScene; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
+export function TypeAnswerScene({ scene, answer, beat = null, caption }: { scene: TypeScene; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
   if (!sceneRenderable(scene)) return null
   if (scene.kind === 'vocab' && 'rows' in scene) return <VocabRowsScene scene={scene} answer={answer} beat={beat} caption={caption} />
   if (scene.kind === 'blank2' || scene.kind === 'chain') return <BlankOrderScene scene={scene} answer={answer} beat={beat} caption={caption} />

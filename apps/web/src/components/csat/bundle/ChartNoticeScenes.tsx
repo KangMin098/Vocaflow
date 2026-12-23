@@ -18,7 +18,7 @@ import styles from './scenes.module.css'
 /** 값이 하나도 정해지지 않은 장면 — 방법만 보인다 */
 export const methodOnly = (scene: CalcScene) => scene.rows.every((r) => r.value == null)
 
-export function CalcTypeScene({ scene, answer, beat = null, caption = null }: { scene: CalcScene; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
+export function CalcTypeScene({ scene, answer, beat = null, caption }: { scene: CalcScene; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
   const [replay, setReplay] = useState(0)
   const total = TYPE_SCENE_BEATS
   const shown = useBeats(total, beat, replay)

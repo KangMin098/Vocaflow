@@ -1,6 +1,6 @@
 // apps/web/src/components/csat/home/TodayTopV3.tsx
 'use client'
-// 메뉴 v3 「오늘」 맨 위 — ① 오늘 할 한 가지 ② 오늘 다시 볼 것 ③ 이어서 하던 문항 ④ 두 대문의 띠.
+// 메뉴 v3 「오늘」 맨 위 — ① 오늘 할 한 가지 ② 오늘 다시 볼 것 ③ 이어서 하던 문항 ④ 학습지도 대문 띠(기출분석 대문은 각인 층 ImprintGate).
 // 지금 있는 값(기기 + 서버 기록의 다시 볼 수 · 하다 만 문항)만 쓴다. 학습지도의 오늘 꼭지는 엔진 자료라 다음 차수에 잇는다(README).
 // 아래의 옛 홈 블록은 그대로 이 밑에 이어진다.
 import Link from 'next/link'
@@ -44,7 +44,8 @@ export function TodayTopV3({ due, itemResume }: { due: number | null; itemResume
           </div>
         </section>
       </div>
-      <div className={flows.bands}><FlowBand kind="map" /><FlowBand kind="kice" /></div>
+      {/* 기출분석 대문 띠는 각인 층 대문(ImprintGate)이 맡는다(seq 12 A1) */}
+      <div className={flows.bands}><FlowBand kind="map" /></div>
     </div>
   )
 }

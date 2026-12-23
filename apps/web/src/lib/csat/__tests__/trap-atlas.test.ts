@@ -22,10 +22,12 @@ import {
   UNIVERSAL,
   UNIVERSAL_MIN_TYPES,
   baselineShare,
+  isUniversal,
   liftOf,
   rankFor,
   standoutFor,
   universalCoverage,
+  wideTypes,
 } from '../trap-atlas'
 
 describe('오답 지도 — 구운 값의 정합', () => {
@@ -75,8 +77,8 @@ describe('오답 지도 — 「가로지른다」는 주장', () => {
   it('범용 함정과 유형특화 함정 사이에 아직 틈이 있다', () => {
     // 이 화면의 이야기 전체가 이 틈 위에 서 있다. 틈이 사라지면 「아홉 가지」라는 말도
     // 근거를 잃으므로, 임계값을 조용히 옮기는 대신 **여기서 빨개져야** 한다.
-    const universalMin = Math.min(...UNIVERSAL.map((t) => t.types))
-    const boundMax = Math.max(...TRAPS.filter((t) => t.types < UNIVERSAL_MIN_TYPES).map((t) => t.types))
+    const universalMin = Math.min(...UNIVERSAL.map(wideTypes))
+    const boundMax = Math.max(...TRAPS.filter((t) => !isUniversal(t)).map(wideTypes))
     expect(universalMin).toBeGreaterThanOrEqual(UNIVERSAL_MIN_TYPES)
     expect(boundMax).toBeLessThan(UNIVERSAL_MIN_TYPES)
     // 틈이 실제로 벌어져 있는가 — 붙어 있으면 경계가 임의가 된다
@@ -158,7 +160,8 @@ describe('배수 — 분모를 맞춰 견준다', () => {
     // R-BLANK(오답 460개 전부 이름 있음 · 그 밖 0)에서 **여섯 줄이 모두 ×1.3 이상**으로 떴다.
     // 전체는 24%가 「그 밖」이라 분모가 그만큼 크기 때문이다 — 전부 유난하면 아무것도 유난하지 않다.
     const base = baselineShare()
-    const dense = ATLAS_TYPES.filter((t) => rankFor(t.id).other.n === 0 && t.distractors >= 50)
+    // 수법이 서넛뿐인 유형(도표 — 세 가지)은 뺀다: 없는 이름의 몫이 0 이라 있는 것이 전부 유난한 것이 맞다
+    const dense = ATLAS_TYPES.filter((t) => rankFor(t.id).other.n === 0 && t.distractors >= 50 && rankFor(t.id).rows.length >= 5)
     expect(dense.length, '「그 밖」이 0인 유형이 없어 이 검사가 아무것도 안 지킨다').toBeGreaterThan(0)
 
     for (const t of dense) {
