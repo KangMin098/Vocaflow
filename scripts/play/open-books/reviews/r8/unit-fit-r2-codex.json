@@ -1,0 +1,222 @@
+{
+    "model":  "GPT-6",
+    "reviewed_at":  "2026-12-23T04:07:24.1771141Z",
+    "stories":  [
+                    {
+                        "id":  "unit-fit-my-room",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "3쪽 가방은 청록빛이 도는 초록색이고 6쪽 고양이는 주황색이다. 침대·가방·상자와 고양이 중 5쪽에만 고양이가 있다."
+                    },
+                    {
+                        "id":  "unit-fit-body-friends",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "2쪽은 눈 한 개씩 두 장이고 7쪽은 손과 발을 각각 보여 준다. 귀·입·발 중 발은 6쪽뿐이다."
+                    },
+                    {
+                        "id":  "unit-fit-move-together",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "위아래 화살표와 달리기·앉기·먹기 그림이 차례로 맞는다. 5쪽만 빵을 입에 대고 있고 6쪽에는 자는 아이와 엄마가 각각 보인다."
+                    },
+                    {
+                        "id":  "unit-fit-big-small",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "4쪽은 빨간 소형차이고 5~6쪽은 비교용 상자와 점선으로 크기를 보여 준다. 말·나무·쥐 중 3쪽만 쥐다."
+                    },
+                    {
+                        "id":  "unit-fit-everyday-review",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "달리는 아이와 빵을 먹는 아이가 보이고 마지막에는 초승달과 잠든 아이가 따로 보인다. 나무·말·빨간 차 중 말은 4쪽뿐이다."
+                    },
+                    {
+                        "id":  "unit-fit-dress-up",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "갈색 머리와 초록 모자에 이어 3쪽은 노란 운동화 한 짝, 4쪽은 두 짝이다. 보기 중 신발은 3쪽에만 있다."
+                    },
+                    {
+                        "id":  "unit-fit-animal-homes",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "2쪽은 물고기와 물 한 잔을 각각 보여 주며 물고기의 위치를 말하지 않는다. 나머지 보기는 새와 나무, 개와 상자다."
+                    },
+                    {
+                        "id":  "unit-fit-warm-cold",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "빨간 컵 위에 김이 보이고 5쪽에는 그런 컵이 두 개다. 보기 중 2쪽에만 눈송이와 파란 모자를 쓴 아이가 있다."
+                    },
+                    {
+                        "id":  "unit-fit-feelings",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "보기 중 3쪽에만 빗방울이 떨어지는 구름이 있다. 눈물 흘리는 얼굴에서 마지막 쪽의 케이크와 활짝 웃는 얼굴로 바뀐다."
+                    },
+                    {
+                        "id":  "unit-fit-garden-trip",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "새와 해, 운동화가 모두 노란색이다. 나무와 웃는 얼굴, 해, 운동화 중 신발은 5쪽뿐이다."
+                    },
+                    {
+                        "id":  "unit-fit-outside-review",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "2쪽 초록 모자는 3쪽 노란 신발, 4쪽 비구름과 구별된다. 비와 눈물 뒤에 달리는 모습과 웃는 얼굴로 끝난다."
+                    },
+                    {
+                        "id":  "unit-fit-hands-help",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "3쪽은 팔꿈치를 굽혀 손을 위로 든 모습이다. 2·4·5쪽의 팔과 짝을 이룬 그림은 각각 손·컵·케이크라 5쪽만 맞다."
+                    },
+                    {
+                        "id":  "unit-fit-feet-go",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "3쪽 다리에 파란 신발이 보이고 4쪽은 실제로 달리는 아이를 보여 준다. 보기 중 5쪽에만 네 다리가 모두 보이는 말이 있다."
+                    },
+                    {
+                        "id":  "unit-fit-look-listen",
+                        "picture_match":  true,
+                        "language_ok":  false,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "fail",
+                        "why":  "7쪽 “Here is my leg and my foot!”은 다리와 발 두 가지를 함께 소개하므로 표준 문어에서는 “Here are my leg and my foot!”이 적절하다. 5쪽 발 그림에 던진 질문은 6쪽에서 바로 답하며 귀는 보기 중 2쪽뿐이다."
+                    },
+                    {
+                        "id":  "unit-fit-night-day",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "1쪽 왼편에 해, 오른편에 초승달이 있다. 보기 중 4쪽에만 달과 별이 있고 6쪽에는 달과 잠든 아이가 보인다."
+                    },
+                    {
+                        "id":  "unit-fit-snack-party",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "2쪽에만 주전자에서 컵으로 흰 우유가 흘러 들어간다. 3쪽에는 셋이 손에 빵 조각을 들고 있고 4쪽에는 모두 웃고 있다."
+                    },
+                    {
+                        "id":  "unit-fit-together-review",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "부모와 남매를 각각 소개하고 마지막에 웃는 가족이 보인다. 부모·아기·다리 중 3쪽에만 연두색 포대기에 싸인 아기가 있다."
+                    },
+                    {
+                        "id":  "unit-fit-color-room",
+                        "picture_match":  true,
+                        "language_ok":  false,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "fail",
+                        "why":  "7쪽 “Here is my leg in a blue shoe!”에서 신발 안에 들어가는 부위는 발이므로 leg in a blue shoe는 어색하다. 그림에 보이는 다리와 신발을 “I see my leg and a blue shoe!”로 소개하면 자연스럽다. 노란 신발은 보기 중 5쪽뿐이다."
+                    },
+                    {
+                        "id":  "unit-fit-count-picnic",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "3쪽 돗자리 위쪽과 왼쪽 아래, 오른쪽 아래에 컵이 하나씩 있다. 다른 보기는 케이크 두 개와 다리 두 개다."
+                    },
+                    {
+                        "id":  "unit-fit-family-trip",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "3쪽은 아빠와 빨간 차가 보인다고만 한다. 2쪽에는 차만, 4쪽에는 엄마와 아기가 있어 아빠는 3쪽에서만 찾을 수 있다."
+                    },
+                    {
+                        "id":  "unit-fit-animal-sounds",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "갈색 귀의 개, 주황색 고양이, 둥글고 큰 귀의 회색 쥐가 구별된다. 4쪽만 쥐이고 뒤의 갈색 말과 노란 새도 색이 맞다."
+                    },
+                    {
+                        "id":  "unit-fit-opposite-play",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "상자 크기 차이와 눈송이·김으로 표현한 온도 차이가 보인다. 보기 중 4쪽에만 김이 나는 빨간 컵이 있고 마지막은 웃는 얼굴이다."
+                    },
+                    {
+                        "id":  "unit-fit-island-review",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "노란 해, 파란 빗방울, 달과 별 중 비는 4쪽에만 있다. 8쪽 한 그림에 베개를 베고 이불을 덮은 채 잠든 아이가 보인다."
+                    },
+                    {
+                        "id":  "unit-fit-colors-race-01",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "question_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "1쪽 달리는 아이의 신발은 남색이고 5쪽 다리에는 파란 신발 한 짝이 있다. 6쪽에만 노란 신발 두 짝이 보이며 7쪽은 달리는 아이와 별을 각각 보여 준다."
+                    }
+                ]
+}

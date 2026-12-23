@@ -2,6 +2,43 @@
 
 **2026-12-22 오늘 열린 책 11권 — 읽어 줄 책 7(구간 가 처음) · 그림 산책 4(3회차) · 구간 가 개발 열림 = 읽어 줄 책 7 · 그림 산책 12** (7차는 DB 쓰기 0 · 새로 연 책 0)
 
+## 열리는 책 8차(2026-12-23) — 유닛 맞춤 이야기 31편·코스 표·검사 고칠 안
+
+- **까닭(앱 9차)**: 12-22 연 읽어 줄 책 7권이 섬 1 아이에게 나오지 않는다. 새 규칙 — 구간 가 읽어 줄 책은 섬 1 유닛 낱말 순서에 맞춰 쓴다.
+- **§1 27권 처음 나오는 코스**(`scripts/play/open-books/course-fit.mts` · 판정 = 앱 `readAloudChoice` 를 그대로 import · 배운 낱말 = 운영 채널 묶음 manifest 의 코스 차례 155·유닛 31 + 앱 `activityWords` · 전량 `reviews/r8/course-fit-27.json`): **15권이 섬 1 안에서 나오고 가장 이른 것이 41번째 코스** → 1~40 코스에 읽어 줄 책 0.
+
+  | 처음 코스 | 책 |
+  | --- | --- |
+  | 41 (유닛 9) | Breakfast |
+  | 46 (10) | Move Together(미리 1) |
+  | 51 (11) | Animal Sounds(미리 1) · Big Small · Everyday Review |
+  | 61 (13) | Animal Homes · Color Room · Look Listen |
+  | 71 (15) | Opposite Play ★(미리 1) · Warm Cold |
+  | 76 (16) | Family Trip ★ · Pip Snack ★(미리 1) · Feelings |
+  | 91 (19) · 96 (20) | Hands Help · Together Review |
+  | 안 나옴 12 | Count Picnic(have) · Feet Go(go) · Garden Trip·Island Review(look) · My Family ★·Snack Party ★(like) · Body Friends(쪽 글 없음) · I like ★ · Day with my doll ★ · I Lost My Puppy · My school uniform · We Play to Learn(섬 1 밖 낱말) |
+
+  (★ = 12-22 개발 연 책. 7권 중 섬 1 안에서 나오는 것 3권, 모두 71~76번째)
+- **§2 유닛 맞춤 이야기 31편**(유닛마다 한 편 · 4~8쪽 · 쪽마다 한 문장 · 그 유닛까지 배운 낱말+기능어 39 · 새 낱말 셋까지 · 질문 하나): 글쓴이 하위 에이전트 4(claude-opus-5-5, 병렬) · 지시 `own-stories/_UNIT_FIT_WRITE_PROMPT.md` · 검사기 `own-stories/unit-fit-check.mts`(앱 판정 그대로, 쪽·문장·낱말·그림·질문 모양·처음 코스) · 쪽 그림 = 기존 자체 이야기와 같은 방식(섬 낱말 그림 칸 1~2 나란히 또는 장면 그림 · 새 그림 생성 0). 새 낱말은 Pip 하나(유닛 2·6, 미리 만나기).
+- **§3 두 AI 판정**(ai_review · 아이용·글그림 대조·질문 · `_UNIT_FIT_REVIEW_PROMPT.md`): Claude 서브에이전트(claude-sonnet-5-5) + Codex CLI(GPT-6) 따로.
+  - 1회차 31: Claude 23 통과 · Codex 7 통과 → **둘 다 통과 7**. 탈락 까닭 대부분 「따로 놓인 두 카드 사이 관계(in/on)·그림에 없는 동작(말이 달린다)·개수(다리 하나에 legs)」 → 쓰기 지시에 「두 카드는 둘 다 보인다만」 규칙 추가, 24편 고쳐 씀(하위 에이전트 3).
+  - 2회차 24: 둘 다 통과 20 · 탈락 4(「small red car」 크기 단서 없음 2 · 「Here is my leg and my foot」 → are · 「leg in a blue shoe」) → 문장 넷만 고침. 3회차 4: 둘 다 통과.
+  - **최종 31/31 두 AI 통과** · 고정본 `own-stories/unit-fit-passed-20261223.json` · 판정 원문 `reviews/r8/unit-fit-r{1,2,3}-{claude,codex}.json`.
+  - **처음 나오는 코스 다시 계산**: 낱말을 더하는 유닛 15개(1·2·3·4·5·7·8·9·10·11·13·15·16·19·20)는 **15/15 그 유닛 1일째**(코스 2·6·11·16·21·31·36·41·46·51·61·71·76·91·96 — 유닛 1은 2번째 코스, 「첫 유닛 끝 5번째 코스 안」 충족). 낱말을 더하지 않는 유닛 16개(6·12·14·17·18·21~31)는 **구조상 그 유닛 번호와 맞출 수 없다** — 앱 판정이 배운 낱말만 보므로 새 낱말이 없는 유닛의 이야기는 마지막으로 낱말이 늘어난 유닛에서 열린다. 가장 늦게(바로 앞 새 낱말 유닛) 열리게 썼다: 6→21(유닛 5) · 12→51 · 14→61 · 17·18·23→76 · 21·22·24~31→96. 1~40 코스 빈 곳은 메워짐(코스 2부터 유닛마다).
+- **§4 쓰기 계획(쓰기 0 · 승인 대기)** — `own-stories/build-unit-fit.mts`, 사본 `reviews/r8/plan/`:
+  - ① `library_books` 31행(source manual · source_id `own-unitfit-<unit>` · status ready · 발행 아님 · id 는 이야기 id 에서 정한 고정 uuid — 낭독 조각 id 를 넣기 전에 고정하려고) · `insert.sql` sha256 **`2a24bd0a6723f6e84065381477cb0e2b6d474ea40ed439a73def2dc46042e974`** · 되돌리기 `rollback.sql` `6bd0b973…5b00`(삭제 — 따로 승인) · DB 확인: own-unitfit 행 0 · 고정 id 충돌 0.
+  - ② 쪽 그림 208장 3.37MB → Storage `book-reader-assets/own-stories/unit-fit-*/<sha>.webp` · `uploads.json` 목록 sha `a54a35cd…f9ce8`.
+  - ③ 또렷한 벌 낭독(요청당 문장 4 이하): **50요청 · 149문장 · 12분 · 약 $0.16** · 장부 재사용 59문장(같은 글 클립) · 글 검사 걸림 0 · 범위 sha **`6d72bd315e9940f837483e808baf431711570e3fc04fe43328ff8fa2564fd8e5`**(요청 목록 `plan/narration-requests.json`). 하루 생산 70 몫 안.
+  - ④ ①·② 적용 뒤(책 행이 있어야 검사가 돈다): 꾸러미 31(판 1 · level 1 · read_aloud 층 = 질문 하나 + 두 AI 기록 · 미리 만나기 Pip 은 낱말 클립 없어 `point_only`) + 카탈로그 쓰임 31 — build-r5 와 같은 길로 계획·sha 를 다시 내고 승인 받음. 개발 발행은 낭독 통과 뒤 관문(read-aloud-release-r6 길)으로.
+- **§5 검사 고칠 안**(main):
+  - ①②③ `6b0ec9f56` — 숫자에 붙인 `+ =`(「1 +1 =6」「1+1=2」)도 plus·equals · 속도 낱말 수 = 말한 낱말(`spokenWordCount`, + = 한 낱말) · 낱말 클립 다시 듣기에서 소리 같은 말 짝 표(wear/where·high/hi·hear/here 등 29짝)만 같은 말로(문장 클립·묶음 받아 적기는 그대로).
+  - ④ 흔들림 103(12-22 흔들림만 걸린 조각) 표본 20(낱말 6·또렷한 벌 11·이야기 1·이끎 2)을 원본 소리에서 운영과 같게 다시 자르고 **다른 모델 gemini-3.5-transcribe** 로 받아 적고(운영 받아 적기 gemini-3.8-flash · 2.5-pro 는 404) 높이 곡선(10칸·같은 요청 통과 조각 기준 반음)을 잼 — `reviews/r8/drift-sample-20.json`.
+    - 다른 모델도 같은 말 14 · 소리 같은 말 1(whole→hole) · **다른 말 2(「7.」→six, 7.8반음 · 이끎 「Which birds are different?」→「Are the birds the same?」 -7.3반음 — 실제 문제)** · 429 2 · 다시 자르기 기준 없음 1.
+    - 낱말 클립 높이 ±5~15반음은 한 낱말 억양(곡선 폭이 기준 폭 안) · 느낌·물음 문장 3.4~4.7반음은 곡선 모양 정상 · 크기 3.1~3.8dB 는 모두 받아 적기 일치.
+    - **잣대(`6d5085c90`)**: 낱말 클립은 크기만 6dB · 문장 크기 3→4.5dB · 높이 3→5반음(중앙·아래 4분위 둘 다) · 말한 낱말 4 미만은 빠르기 안 봄. 12-22 사유로 다시 세면 흔들림 103 → 35(실제 문제 표본 둘은 여전히 걸림). 테스트 136/136.
+- **17시 뒤**: 통과 책 올리기는 `--books` 목록을 준다(7차 결정) · 읽어 줄 책 관문 → 개발 열기. (결과는 아래 한 줄로 덧붙인다)
+- **남은 것**: ①②③ 승인 · ④ 꾸러미 계획 · Body Friends 쪽 글 · 낱말을 더하지 않는 유닛 16개는 유닛 번호와 맞출 수 없음(코스 쪽에서 새 낱말을 더하거나, 그 유닛 활동 낱말을 판정에 넣는 앱 결정이 필요 — 이 세션 범위 밖).
+
 ## 열리는 책 7차(2026-12-22 밤) — 실패 원인·내일 몫·계약·코스 기준
 
 - **결정(사용자)**: 6차 범위 밖 올리기 38권은 되돌리지 않는다. **publish 는 책 목록 없으면 거절** — main `917a9ca9b`(`publish()` bookIds 비면 예외 · cli `--book a,b` · `--books <파일>` · 시험 97/97). 목록 없이 `cli.mjs publish` → exit 1 「올리기 거절」 확인.
