@@ -43,7 +43,7 @@ const six = ['paper', 'match', 'pip', 'no-text', 'original', 'edges']
 const pass = six.every((x) => c[x] === true) && c.sentence === true
 const verdict = pass ? 'pass' : 'fail'
 const key = pass ? id : `${id}.r${k}`
-const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', judged_verdict: v.verdict }, _meta: { judge: 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10) } }
+const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), judged_verdict: v.verdict }, _meta: { judge: 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10) } }
 fs.writeFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), JSON.stringify(out, null, 2) + '\n')
 if (pass) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, `story/${sid}/p${n}.png`))
 // 8회차: 새 낱말 원화의 원본 쪽이 통과하면 원화로 복사(얼린 원화는 건드리지 않는다)

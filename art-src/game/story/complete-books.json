@@ -1,5 +1,5 @@
 {
-  "note": "8회차 분할 마감(2026-12-24): 모든 쪽이 독립 판정(codex ai_review) 통과한 책만 complete. incomplete 는 9회차가 이어 그린다.",
+  "note": "9회차(2026-12-24): manifest.json 에서 다시 만듦. 모든 쪽이 독립 판정(codex ai_review) 통과한 책만 complete.",
   "generated_from": "art-src/game/story/manifest.json",
   "complete": [
     {
@@ -143,9 +143,9 @@
         {
           "page": 3,
           "png": "art-src/game/story/unit-fit-numbers/p3.png",
-          "png_sha256": "0bf4027ae34d37dcb994c6fc5f0bf480b71e6f10917d7dde2d96d6c59ee3a21e",
+          "png_sha256": "8e2e625bfc4c4345fd564864e4b3d263913ba363ba068a61a69f7987719db7e5",
           "webp": "art-src/game/story/unit-fit-numbers/p3.webp",
-          "webp_sha256": "50daf6de2c147a33a46cbf4a40b1da012b749e345aacf1f1ed53a02c40ad5884"
+          "webp_sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010"
         },
         {
           "page": 4,
@@ -262,16 +262,16 @@
         {
           "page": 5,
           "png": "art-src/game/story/unit-fit-my-room/p5.png",
-          "png_sha256": "83e993fc57a5b7baf7f7daeac9435be2c48f7fd23fc7f93fde561a3642ec6ab9",
+          "png_sha256": "86b4992f348c046852f66f2ad17e32b67ba228a977149a1d4918516977214864",
           "webp": "art-src/game/story/unit-fit-my-room/p5.webp",
-          "webp_sha256": "2c9904e52df31193287ae120cf78564cb3b379ee9cdc083dd9003323f64118a6"
+          "webp_sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd"
         },
         {
           "page": 6,
           "png": "art-src/game/story/unit-fit-my-room/p6.png",
-          "png_sha256": "fe1a81eafd6b9eff61724904089f6519fbdda490b1bdf37b1e457c4dd2f7358e",
+          "png_sha256": "aa6ea450903621f4f396ccaace18b8da040939729e355313ca519d5531d383fc",
           "webp": "art-src/game/story/unit-fit-my-room/p6.webp",
-          "webp_sha256": "4f44f0c6cf1977131d9102eb904de9e5ee126372280cf8b433cb1ef40212acef"
+          "webp_sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084"
         }
       ]
     },
@@ -311,9 +311,9 @@
         {
           "page": 5,
           "png": "art-src/game/story/unit-fit-body-friends/p5.png",
-          "png_sha256": "fcbdde298b52b7a8483ad0d2fc4e5e7f29177c76555e3fe66f7ee2587d268846",
+          "png_sha256": "6207dccb9c106ed0e9a51c03a698dd454d71a4b20db58591a5b2d8725f85a4b9",
           "webp": "art-src/game/story/unit-fit-body-friends/p5.webp",
-          "webp_sha256": "4905ee4f39bb90eac9da49383bbc917d80223687502bb350ae220f966da0e64c"
+          "webp_sha256": "25d28d141445dec759e3716d89dda8e0bc9a8dfe251db7a50c8b41d13647e72d"
         },
         {
           "page": 6,
@@ -325,9 +325,9 @@
         {
           "page": 7,
           "png": "art-src/game/story/unit-fit-body-friends/p7.png",
-          "png_sha256": "cfb6785fc20ad977376e06444a80d94eacd622aa5a5ad5e769b008a2d73c615c",
+          "png_sha256": "199bf9ebb2e5f4e4cd0ed5fc97eadeadf8c4c51030231c792d4d01be4eb40f44",
           "webp": "art-src/game/story/unit-fit-body-friends/p7.webp",
-          "webp_sha256": "af68b63b9ecf4768a5b5f747552746bf3ceb527bc0b83b18686f92d953f416a4"
+          "webp_sha256": "be84cece7d8e696fc3b0afb594486ec2d6b3976558df698cd2afb2e3974b9fe7"
         }
       ]
     },
@@ -458,9 +458,9 @@
         {
           "page": 3,
           "png": "art-src/game/story/unit-fit-move-together/p3.png",
-          "png_sha256": "f08037deb4a0560eac050887df1ee7b1741b20c313797f48d35d0dce87d75d3b",
+          "png_sha256": "0c128abbd6527ac545901ca787ec8dd59ba55cbecc3201098afce309acdc30c3",
           "webp": "art-src/game/story/unit-fit-move-together/p3.webp",
-          "webp_sha256": "74f3315f4a6c9b6d60993303d0b881d70b2afb1627989a8ca753360c4e9301b3"
+          "webp_sha256": "e5faa6ab7e2e073b4d29bdbb08de9f4e28c7ac58daafbf006516c3101228c944"
         },
         {
           "page": 4,
@@ -549,9 +549,9 @@
         {
           "page": 1,
           "png": "art-src/game/story/unit-fit-dress-up/p1.png",
-          "png_sha256": "65c1bf0782c4eed7be419ac7e5246b240c8fb5ddbe8ac403252bb22e4ae4805b",
+          "png_sha256": "c8ba3d0daf4168de8349e902c701a03dc1ab4b55ebc265b5ca8a1d3af51ba9c4",
           "webp": "art-src/game/story/unit-fit-dress-up/p1.webp",
-          "webp_sha256": "b0a1bb40e101161d6c658e848b804f8ea41a7647c4c894720d16b0834861a042"
+          "webp_sha256": "51c3b618fa83d23a433dcd84beef8c53cc5343cc104a72cdc1797ecacb64f5a8"
         },
         {
           "page": 2,
@@ -570,9 +570,9 @@
         {
           "page": 4,
           "png": "art-src/game/story/unit-fit-dress-up/p4.png",
-          "png_sha256": "72793431678cdf54262a4516679d947fee09dc82010d13dd82440c0cd02779da",
+          "png_sha256": "dacf903bf9c07822284aa340535a65f4d756c62eb2422679cc5b24ad694c58d6",
           "webp": "art-src/game/story/unit-fit-dress-up/p4.webp",
-          "webp_sha256": "a1d289a1e0c00099c835306e55b60122e11447fc47825d6617e88da66b80956f"
+          "webp_sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a"
         },
         {
           "page": 5,
@@ -619,9 +619,9 @@
         {
           "page": 4,
           "png": "art-src/game/story/unit-fit-warm-cold/p4.png",
-          "png_sha256": "656e850c83b26b0a4ced9df08a372300078a97d2a611d8f09650455e82b6eba0",
+          "png_sha256": "306508f4302afdd550fd9192c597fc898c40e00f5692badf9ef0d91cb41c715e",
           "webp": "art-src/game/story/unit-fit-warm-cold/p4.webp",
-          "webp_sha256": "1651126577b8364c852ed11816294904ed5b556e6c6c79fc7cc4aa9250ca926b"
+          "webp_sha256": "073866420aa5d2ca58eff7ab2fe7ae7d628562cb7ae261c288af04ea7ecd1b02"
         },
         {
           "page": 5,
@@ -687,26 +687,53 @@
           "webp_sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e"
         }
       ]
-    }
-  ],
-  "incomplete": [
+    },
     {
       "story_id": "unit-fit-hands-help",
       "unitNo": 19,
       "page_count": 6,
-      "passed": 4,
-      "remaining": [
+      "pages": [
+        {
+          "page": 1,
+          "png": "art-src/game/story/unit-fit-hands-help/p1.png",
+          "png_sha256": "aab68ceded6954b5537eaaa93315f2120847e4ac32dc40235899cb2e1aa67ffb",
+          "webp": "art-src/game/story/unit-fit-hands-help/p1.webp",
+          "webp_sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30"
+        },
         {
           "page": 2,
-          "text": "I see my arm and my hand.",
-          "verdict": "pending",
-          "attempts": 0
+          "png": "art-src/game/story/unit-fit-hands-help/p2.png",
+          "png_sha256": "6d2f13532a30d995ce0a288edf046ee6371a557618430de0b8d73a52448e203d",
+          "webp": "art-src/game/story/unit-fit-hands-help/p2.webp",
+          "webp_sha256": "4d3e86b3c68dd13b3fe16b78bf6b931b9b28a86b3db1682c0d1f96a5ca23544e"
+        },
+        {
+          "page": 3,
+          "png": "art-src/game/story/unit-fit-hands-help/p3.png",
+          "png_sha256": "23e9df2bc43e0a046cf15f278f1913a8e653fc8d7fd6f3243feae901396ae679",
+          "webp": "art-src/game/story/unit-fit-hands-help/p3.webp",
+          "webp_sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f"
+        },
+        {
+          "page": 4,
+          "png": "art-src/game/story/unit-fit-hands-help/p4.png",
+          "png_sha256": "15be8129ff803afe3ee3bb5087ead8c0a81bbdb4062d0e72b5dce61299023782",
+          "webp": "art-src/game/story/unit-fit-hands-help/p4.webp",
+          "webp_sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f"
         },
         {
           "page": 5,
-          "text": "I see my arm and a cake.",
-          "verdict": "pending",
-          "attempts": 0
+          "png": "art-src/game/story/unit-fit-hands-help/p5.png",
+          "png_sha256": "284cad114903b7854a63d087efcaf6a75cec3c5fec0c9bd9116ebab2bb844a2e",
+          "webp": "art-src/game/story/unit-fit-hands-help/p5.webp",
+          "webp_sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c"
+        },
+        {
+          "page": 6,
+          "png": "art-src/game/story/unit-fit-hands-help/p6.png",
+          "png_sha256": "a456f93c9a0bb8296053460cf9e9969c4d7a9423d6ea953d4f02a0f033d18c4f",
+          "webp": "art-src/game/story/unit-fit-hands-help/p6.webp",
+          "webp_sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1"
         }
       ]
     },
@@ -714,15 +741,51 @@
       "story_id": "unit-fit-feet-go",
       "unitNo": 20,
       "page_count": 6,
-      "passed": 5,
-      "remaining": [
+      "pages": [
+        {
+          "page": 1,
+          "png": "art-src/game/story/unit-fit-feet-go/p1.png",
+          "png_sha256": "ab2581fc37979b2fb52aa07f8d849ce85dc936089192a30e5921fb5c9a096b91",
+          "webp": "art-src/game/story/unit-fit-feet-go/p1.webp",
+          "webp_sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103"
+        },
+        {
+          "page": 2,
+          "png": "art-src/game/story/unit-fit-feet-go/p2.png",
+          "png_sha256": "93dd05f09caa8681a60477e1c4b53686c51b3ab80f753e29fdf13446a7178375",
+          "webp": "art-src/game/story/unit-fit-feet-go/p2.webp",
+          "webp_sha256": "90f8c061dd2a9d0b31d1bf01e04632aa8b9402d76b7cae5d77f0d1397384ecd7"
+        },
         {
           "page": 3,
-          "text": "My shoe is blue.",
-          "verdict": "pending",
-          "attempts": 0
+          "png": "art-src/game/story/unit-fit-feet-go/p3.png",
+          "png_sha256": "6d9d1c758b0471631592ea87abd73f6eafff305ee06a14b9e31c5fd89637fad3",
+          "webp": "art-src/game/story/unit-fit-feet-go/p3.webp",
+          "webp_sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c"
+        },
+        {
+          "page": 4,
+          "png": "art-src/game/story/unit-fit-feet-go/p4.png",
+          "png_sha256": "352aba07782055c046af616fc6fe3cf7ca06458fdfb6780a342705dfa1f5440a",
+          "webp": "art-src/game/story/unit-fit-feet-go/p4.webp",
+          "webp_sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212"
+        },
+        {
+          "page": 5,
+          "png": "art-src/game/story/unit-fit-feet-go/p5.png",
+          "png_sha256": "0b1f835b82394431c3b4dc35927409f6056de5ef3409cbfaa40f71cd0347562e",
+          "webp": "art-src/game/story/unit-fit-feet-go/p5.webp",
+          "webp_sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc"
+        },
+        {
+          "page": 6,
+          "png": "art-src/game/story/unit-fit-feet-go/p6.png",
+          "png_sha256": "853add299878095f30470349d205b5ea27c860a55b637b7490385c7210329b96",
+          "webp": "art-src/game/story/unit-fit-feet-go/p6.webp",
+          "webp_sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754"
         }
       ]
     }
-  ]
+  ],
+  "incomplete": []
 }
