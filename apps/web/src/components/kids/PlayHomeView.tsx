@@ -54,7 +54,7 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   // 구간 가: 읽어 줄 책이 없을 때만 그림 산책(계약 판 10). 기록은 기기의 「본 책」에만.
   const walks = data.mode === 'curriculum' && !todayBook ? data.pictureWalks ?? [] : []
   if (!todayBook && walks.length) return <>
-    <div className="kids-today-book-first" data-slot="first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}><PlayPictureWalk key={childId} walks={walks} /></div>
+    <div className="kids-today-book-first" data-slot="first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}><PlayPictureWalk key={childId} childId={childId} walks={walks} /></div>
     {home}
   </>
   if (!todayBook) return home

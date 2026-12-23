@@ -688,7 +688,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         </li>
       })}
     </ul>
-    {growth.readingShelf && <PlayReadShelf shelf={growth.readingShelf} />}
+    {growth.readingShelf && <PlayReadShelf shelf={growth.readingShelf} childId={childId} />}
     <div className="play-growth-ladder">
       <p className="play-growth-words"><EnKo en="Words I know" ko="기억한 낱말" /> <b>{learned}</b><span className="kids-sr">개</span></p>
       <div className="play-growth-bar" role="progressbar" aria-label="낱말 사다리" aria-valuemin={previous} aria-valuemax={next} aria-valuenow={learned}><span style={{ width: `${ladder}%` }} /></div>

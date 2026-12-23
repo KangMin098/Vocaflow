@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { bundleToPictureWalk, pickPictureWalk, pictureWalkOffer, pictureWalkShelf, pointWordOf, PICTURE_WALK_OFFER, type PictureWalkBook } from '../picture-walk'
+import { bundleToPictureWalk, pickPictureWalk, pictureWalkOffer, pictureWalkShelf, pointWordOf, PICTURE_WALK_OFFER, walksFirst, type PictureWalkBook } from '../picture-walk'
 import { todayBookShelf, type ShelfBook, type ShelfBundleRow } from '../today-book-shelf'
 import { parseWalkSeen, seenWalkIds } from '@/lib/play-device/walk-seen'
 import { readingTotals, readShelfIds } from '../reading-amount'
@@ -122,5 +122,17 @@ describe('본 책 기록(기기) — 읽은 양 밖', () => {
     // 기록이 없으니 읽은 양 계산에는 나타날 수 없다.
     expect(readingTotals([])).toEqual({ books: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 })
     expect(readShelfIds([])).toEqual([])
+  })
+})
+
+describe('walksFirst — 개발 확인용 앞세우기(10차)', () => {
+  const w = (id: string) => ({ id }) as unknown as PictureWalkBook
+  const all = [w('a'), w('b'), w('c'), w('d'), w('e')]
+  it('지정한 책을 그 순서대로 앞에, 나머지 순서는 그대로', () => {
+    expect(walksFirst(all, ['e', 'c']).map(x => x.id)).toEqual(['e', 'c', 'a', 'b', 'd'])
+  })
+  it('없는 id 는 무시하고, 빈 목록이면 그대로', () => {
+    expect(walksFirst(all, ['zz']).map(x => x.id)).toEqual(['a', 'b', 'c', 'd', 'e'])
+    expect(walksFirst(all, []).map(x => x.id)).toEqual(['a', 'b', 'c', 'd', 'e'])
   })
 })

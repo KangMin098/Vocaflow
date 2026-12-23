@@ -5,6 +5,7 @@
  * 섬별 기본 방식: 1~2 읽어 주기 · 3~4 같이 읽기(줄을 누르면 소리) · 5~6 혼자 읽기. 언제든 더 쉬운 방식으로 바꿀 수 있고,
  * 바꾸면 도움 받아 함으로 기록한다(서버 storedBookMode). 끝에 질문 — 섬 1~2 그림 고르기 1개, 3~6 3개.
  * 첫 선택만 기록한다(다시 고른 것은 세지 않음). 시간 문(자유 활동)에서 면제.
+ * 읽어 주기 책에 미리 만나기 낱말(pick.meet)이 있으면 책 앞에서 그림과 함께 먼저 만난다(10차 — 채점·기록 없음, 소리 없는 낱말은 그림만).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
@@ -15,6 +16,7 @@ import { flatArt } from '@/lib/play-content/flat-art'
 import { useKidsAudio } from './useKidsAudio'
 import { rememberArtRatio } from './guide/ReaderArt'
 import { TodayBookReader } from './guide/TodayBookReader'
+import { GuideStoryMeet } from './guide/GuideStoryMeet'
 import { TodayChoiceArt } from './TodayChoiceArt'
 import { createPageClock, type PageClock } from '@/lib/play-content/reading-amount'
 import { MORE_QUESTION_COUNT } from '@/lib/play-content/more-books'
@@ -66,7 +68,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     const active = turn
     return () => { active.current++ }
   }, [])
-  const [step, setStep] = useState<'read' | 'ask' | 'done' | 'bookmark'>('read')
+  const [step, setStep] = useState<'meet' | 'read' | 'ask' | 'done' | 'bookmark'>('read')
   const [answers, setAnswers] = useState<Answer[]>([])
   const [picked, setPicked] = useState<string | null>(null)
   const [shown, setShown] = useState<string | null>(null)
@@ -89,8 +91,10 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
   }
   function begin() {
     turn.current++
-    startClock(book.pages.length)
-    setOpen(true); setStep('read'); setAnswers([]); setPicked(null); setShown(null)
+    const meet = todayPick.meet?.length ? 'meet' : 'read'
+    // 쪽 시간(읽은 양)은 책을 펼칠 때부터 — 미리 만나기는 세지 않는다.
+    if (meet === 'read') startClock(book.pages.length)
+    setOpen(true); setStep(meet); setAnswers([]); setPicked(null); setShown(null)
     track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'read-alone' } })
   }
   /** 한 권 더 — 고른 책을 연다. 책갈피 책이면 그 쪽부터. 하루 예산이 남은 만큼만 읽고, 다 되면 책갈피를 꽂는다. */
@@ -149,6 +153,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
 
   return <section className="kids-today-book play-guide-flow" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-step={step} data-mode={mode}>
     <button type="button" className="play-guide-close" aria-label="오늘의 책 닫기" onClick={close}><X size={32} /></button>
+    {step === 'meet' && <GuideStoryMeet words={todayPick.meet ?? []} pages={book.pages} play={src => { void play(src) }} onDone={() => { startClock(book.pages.length); setStep('read') }} />}
     {step === 'read' && <TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage}
       onFinish={finishReading} />}
     {step === 'ask' && question && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 820, width: '100%' }}>

@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/__tests__/play-reading-amount-ui.test.ts
 // 보호자 주간 리포트의 읽은 양 줄과 아이 나무의 이정표 글 — 재촉·목표·남은 수가 없는지.
 import { describe, expect, it } from 'vitest'
-import { readingRows } from '../PlayWeeklyReport'
+import { readingRows, walkCounts, walkOnlyNote } from '../PlayWeeklyReport'
 import { milestoneLabel } from '../PlayReadShelf'
 
 const totals = (books: number, alone: number, words: number, seconds: number) => ({ books, byWay: { alone, together: books - alone, aloud: 0 }, words, listenedSeconds: seconds })
@@ -32,10 +32,40 @@ describe('주간 리포트 읽은 양', () => {
     const rows = readingRows({ now: totals(3, 1, 300, 120), week: totals(2, 2, 200, 120), before: totals(0, 0, 0, 0) })!
     expect(rows.thisWeek!.map(row => row.note)).toEqual(['지난주보다 +1권', '지난주보다 +100개', '지난주와 같아요', '지난주 100%'])
   })
-  it('책이 없으면 비율은 「기록 없음」', () => {
+  it('책이 없으면 비율 줄을 그리지 않는다(10차 — 「기록 없음」이 모자람처럼 읽혔다)', () => {
     const rows = readingRows({ week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) })!
-    expect(rows.lastWeek[3]).toMatchObject({ value: '기록 없음', note: null })
-    expect(JSON.stringify(rows)).not.toMatch(/남았|목표|더 읽으면|다른 아이/)
+    expect(rows.lastWeek.map(row => row.label)).toEqual(['읽은 책', '읽은 낱말', '들은 시간'])
+    expect(JSON.stringify(rows)).not.toMatch(/남았|목표|더 읽으면|다른 아이|기록 없음/)
+  })
+})
+
+describe('읽어 준 책 0 · 그림 산책 n(10차)', () => {
+  const reading = { now: totals(0, 0, 0, 0), week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) }
+  const report = { lastWeek: { from: '2026-12-14', to: '2026-12-20' }, today: { from: '2026-12-23', to: '2026-12-23' } } as unknown as Parameters<typeof walkCounts>[1]
+  const seen = [
+    { bookId: 'red-string', at: '2026-12-22T03:00:00Z', childId: 'na' },
+    { bookId: 'red-string', at: '2026-12-22T05:00:00Z', childId: 'na' }, // 같은 날 같은 책은 한 번
+    { bookId: 'dogs-day', at: '2026-12-23T01:00:00Z', childId: 'na' },
+    { bookId: 'my-street', at: '2026-12-16T01:00:00Z', childId: 'na' },
+    { bookId: 'josias', at: '2026-12-22T01:00:00Z', childId: 'sibling' }, // 형제 기록은 세지 않는다
+    { bookId: 'abcd', at: '2026-12-22T01:00:00Z' }, // 아이를 모르는 옛 줄도 세지 않는다
+  ]
+  it('그림 산책 줄을 기간별로, 이 아이 것만 센다', () => {
+    const walks = walkCounts('na', report, seen)!
+    expect(walks).toEqual({ lastWeek: 1, thisWeek: 2 })
+    const rows = readingRows(reading, walks)!
+    expect(rows.thisWeek!.find(row => row.label === '그림 산책')).toMatchObject({ value: '2권', detail: '글 없는 그림책 · 이 기기에서 본 것만' })
+    expect(rows.thisWeek!.find(row => row.label === '읽은 책')).toMatchObject({ value: '0권', detail: null })
+    expect(walkCounts(null, report, seen)).toBeNull()
+  })
+  it('읽어 준 책이 없을 때의 한 줄은 재촉·모자람 없이 지금 하는 것과 열리는 때만', () => {
+    const note = walkOnlyNote(reading, { lastWeek: 1, thisWeek: 2 })!
+    expect(note).toContain('그림 산책')
+    expect(note).not.toMatch(/아직|못|부족|모자|늦|서둘|더 해|해야|목표|남았|다른 아이|!/)
+    // 읽어 준 책이 있거나 그림 산책도 없으면 그리지 않는다.
+    expect(walkOnlyNote({ ...reading, week: totals(1, 0, 0, 60) }, { lastWeek: 1, thisWeek: 0 })).toBeNull()
+    expect(walkOnlyNote(reading, { lastWeek: 0, thisWeek: 0 })).toBeNull()
+    expect(walkOnlyNote(reading, null)).toBeNull()
   })
 })
 

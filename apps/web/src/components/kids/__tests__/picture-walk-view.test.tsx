@@ -48,7 +48,9 @@ describe('그림 산책 화면', () => {
     await click(/^다음 쪽$/)
     // 섬 낱말 소리가 없으면 가리키기만 — 새 소리 없음
     expect(played).toEqual(['/red.wav'])
-    expect(control(/^dog$/)?.disabled).toBe(true)
+    // 소리 없는 낱말은 꺼진(흐린) 단추가 아니라 또렷한 글자(10차) — 누를 것이 없다.
+    expect(control(/^dog$/)).toBeUndefined()
+    expect(host.querySelector('.picture-walk-word[data-silent]')?.textContent).toBe('dog')
     await click(/^그림 산책 마치기$/)
     expect(done).toHaveBeenCalledWith('walk-1')
     expect(JSON.parse(localStorage.getItem(WALK_SEEN_KEY)!)).toEqual([{ bookId: 'walk-1', at: '2026-12-22T01:00:00.000Z', title: 'Dog Day', cover: '/c.png' }])
@@ -63,11 +65,24 @@ describe('그림 산책 화면', () => {
     expect(host.querySelector('.picture-walk-point')).toBeNull()
     expect(played).toEqual(['/red.wav'])
     await click(/^다음 쪽$/)
-    expect(control(/^dog$/)).toBeTruthy()
+    expect(host.querySelector('.picture-walk-point')?.textContent).toBe('dog')
   })
   it('오늘 이미 걸었으면 책 자리를 그리지 않는다', async () => {
     localStorage.setItem(WALK_SEEN_KEY, JSON.stringify([{ bookId: 'other', at: '2026-12-21T16:00:00Z' }]))
     await render(<PlayPictureWalk walks={[book]} now={now} />)
+    expect(control(/그림 산책/)).toBeUndefined()
+  })
+  it('하루 한 권은 아이별 — 형제가 오늘 본 책은 막지 않고, 끝낸 기록에 아이를 적는다(10차)', async () => {
+    localStorage.setItem(WALK_SEEN_KEY, JSON.stringify([{ bookId: 'other', at: '2026-12-21T16:00:00Z', childId: 'sibling' }]))
+    await render(<PlayPictureWalk walks={[book]} childId="na" now={now} />)
+    await click(/^그림 산책 Dog Day 보기$/)
+    await click(/^다음 쪽$/)
+    await click(/^그림 산책 마치기$/)
+    const stored = JSON.parse(localStorage.getItem(WALK_SEEN_KEY)!) as { bookId: string; childId?: string }[]
+    expect(stored.at(-1)).toMatchObject({ bookId: 'walk-1', childId: 'na' })
+    // 아이를 모르는 옛 줄(10차 전)은 하루 한 권 판정에 함께 본다.
+    localStorage.setItem(WALK_SEEN_KEY, JSON.stringify([{ bookId: 'other', at: '2026-12-21T16:00:00Z' }]))
+    await render(<PlayPictureWalk key="again" walks={[book]} childId="na" now={now} />)
     expect(control(/그림 산책/)).toBeUndefined()
   })
   it('보이는 글에 한글이 없다(한국어는 aria·kids-sr 만)', async () => {

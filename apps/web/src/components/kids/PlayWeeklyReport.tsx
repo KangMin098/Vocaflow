@@ -1,13 +1,14 @@
 // apps/web/src/components/kids/PlayWeeklyReport.tsx
 'use client'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Printer } from 'lucide-react'
 import type { KidsGuardianReport } from '@/app/kids/_data/rewards'
 import type { PlayReviewWeekItem } from '@/app/kids/_data/word-memory-server'
 import { track } from '@/lib/analytics/client'
 import { learnedCount, nextSkillToGrow, SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { MOTTO_SKILLS, type MottoSkill } from '@/lib/play-content/motto'
-import { aloneShare } from '@/lib/play-content/reading-amount'
+import { aloneShare, shiftDay } from '@/lib/play-content/reading-amount'
+import { readWalkSeen, walkCountIn } from '@/lib/play-device/walk-seen'
 import './play-weekly-report.css'
 
 /** §7.4 첫 줄 네 칸 — 비교·등급 없이 수만. 근거 출처가 없으면 「아직 재지 않아요」. */
@@ -51,16 +52,42 @@ const minutesOf = (seconds: number) => Math.round(seconds / 60)
 type ReadingTotalsView = NonNullable<KidsGuardianReport['reading']>['week']
 const hasReading = (t: ReadingTotalsView) => t.books > 0 || t.words > 0 || t.listenedSeconds > 0
 
-/** 한 기간의 네 줄. 비교 문구는 비교할 기간에 값이 있을 때만(없으면 null — 빈 기간과의 「+4권」은 그리지 않는다). */
-function periodRows(now: ReadingTotalsView, base: ReadingTotalsView, than: string) {
+/**
+ * 한 기간의 줄. 비교 문구는 비교할 기간에 값이 있을 때만(없으면 null — 빈 기간과의 「+4권」은 그리지 않는다).
+ * walks: 이 기기에서 이 아이가 끝까지 넘긴 그림 산책 수(10차) — 모르면 null(줄 없음). 읽은 책·낱말·들은 시간에는 넣지 않는다.
+ * 읽은 책이 0권이면 「혼자 읽은 비율」은 그리지 않는다(나눌 책이 없다 — 「기록 없음」이 모자람처럼 읽혔다).
+ */
+function periodRows(now: ReadingTotalsView, base: ReadingTotalsView, than: string, walks: number | null = null) {
   const compare = hasReading(base)
   const share = aloneShare(now), shareBase = aloneShare(base)
-  return [
+  const rows = [
     { label: '읽은 책', value: `${now.books}권`, note: compare ? diff(now.books, base.books, '권', than) : null, detail: now.books ? `혼자 ${now.byWay.alone} · 같이 ${now.byWay.together} · 읽어 주기 ${now.byWay.aloud}` : null },
     { label: '읽은 낱말', value: `${now.words.toLocaleString('ko-KR')}개`, note: compare ? diff(now.words, base.words, '개', than) : null, detail: '혼자 읽기·같이 읽기로 끝까지 읽은 책만' },
     { label: '들은 시간', value: `${minutesOf(now.listenedSeconds)}분`, note: compare ? diff(minutesOf(now.listenedSeconds), minutesOf(base.listenedSeconds), '분', than) : null, detail: '읽어 주기·듣기만' },
     { label: '혼자 읽은 비율', value: share === null ? '기록 없음' : `${Math.round(share * 100)}%`, note: shareBase === null ? null : `${than} ${Math.round(shareBase * 100)}%`, detail: null },
   ]
+  const out = now.books > 0 ? rows : rows.filter(row => row.label !== '혼자 읽은 비율')
+  if (walks !== null && walks > 0) out.push({ label: '그림 산책', value: `${walks}권`, note: null, detail: '글 없는 그림책 · 이 기기에서 본 것만' })
+  return out
+}
+
+/** 이 기기의 그림 산책 수(이번 주 지금까지 · 지난주). 아이를 모르거나 저장소를 못 읽으면 null. */
+export function walkCounts(childId: string | null | undefined, report: Pick<KidsGuardianReport, 'lastWeek' | 'today'>, seen = readWalkSeen()) {
+  if (!childId) return null
+  const { from, to } = report.lastWeek
+  const today = report.today.to
+  return { lastWeek: walkCountIn(seen, childId, from, to), thisWeek: today > to ? walkCountIn(seen, childId, shiftDay(to, 1), today) : 0 }
+}
+
+/**
+ * 읽어 준 책이 아직 없고 그림 산책만 했을 때의 한 줄(10차) — 재촉·모자람으로 읽히지 않게 지금 하는 것과 다음에 열리는 때만 쓴다.
+ * 읽어 준 책이 있거나 그림 산책도 없으면 null.
+ */
+export function walkOnlyNote(reading: KidsGuardianReport['reading'], walks: { lastWeek: number; thisWeek: number } | null): string | null {
+  if (!reading || !walks || walks.lastWeek + walks.thisWeek === 0) return null
+  const books = reading.week.books + (reading.now?.books ?? 0)
+  if (books > 0) return null
+  return '지금은 그림을 넘기며 그림 속 낱말을 짚는 그림 산책으로 책을 만나고 있어요. 코스에서 만난 낱말이 책 글의 대부분이 되면 읽어 주는 책이 함께 열려요.'
 }
 
 /**
@@ -68,11 +95,11 @@ function periodRows(now: ReadingTotalsView, base: ReadingTotalsView, than: strin
  * 이번 주는 지난주에 값이 있을 때만 지난주와, 지난주는 그 전 주에 값이 있을 때만 그 전 주와 비교한다.
  * 다른 아이와 비교하지 않고, 목표·남은 수를 적지 않는다. 기록이 없으면 null(칸을 그리지 않는다).
  */
-export function readingRows(reading: KidsGuardianReport['reading']) {
+export function readingRows(reading: KidsGuardianReport['reading'], walks: { lastWeek: number; thisWeek: number } | null = null) {
   if (!reading) return null
   return {
-    thisWeek: reading.now ? periodRows(reading.now, reading.week, '지난주') : null,
-    lastWeek: periodRows(reading.week, reading.before, '그 전 주'),
+    thisWeek: reading.now ? periodRows(reading.now, reading.week, '지난주', walks?.thisWeek ?? null) : null,
+    lastWeek: periodRows(reading.week, reading.before, '그 전 주', walks?.lastWeek ?? null),
   }
 }
 
@@ -87,9 +114,13 @@ export function coachingTip(rows: ReturnType<typeof weeklyReportRows>, activeSec
   return '스스로 고른 낱말로 집 안 물건 찾기 놀이를 해 보세요. 아이가 영어로 말하면 그대로 따라 말해 주는 것만으로 충분해요.'
 }
 
-export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name: string; report: KidsGuardianReport; reviews?: readonly PlayReviewWeekItem[]; growth?: PlayGrowth | null }) {
+export function PlayWeeklyReport({ name, report, reviews = [], growth, childId = null }: { name: string; report: KidsGuardianReport; reviews?: readonly PlayReviewWeekItem[]; growth?: PlayGrowth | null; childId?: string | null }) {
   const rows = weeklyReportRows(report, reviews)
-  const reading = readingRows(report.reading)
+  // 그림 산책은 기기 기록이라 화면에 붙은 뒤에 읽는다(서버 그림과 어긋나지 않게).
+  const [walks, setWalks] = useState<{ lastWeek: number; thisWeek: number } | null>(null)
+  useEffect(() => { setWalks(walkCounts(childId, report)) }, [childId, report])
+  const reading = readingRows(report.reading, walks)
+  const walkNote = walkOnlyNote(report.reading, walks)
   const section = useRef<HTMLElement>(null)
   function print() {
     track({ name: 'kids_action', props: { action: 'guardian_report', activity: 'none' } })
@@ -113,6 +144,7 @@ export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name:
       <h4>읽은 양</h4>
       {reading.thisWeek && <ReadingAmount title="이번 주 지금까지" rows={reading.thisWeek} />}
       <ReadingAmount title="지난주" rows={reading.lastWeek} />
+      {walkNote && <p className="play-weekly-note" data-walk-only="">{walkNote}</p>}
       <p className="play-weekly-note">같은 책은 하루 한 번만 세고, 쪽을 너무 빨리 넘긴 책(쪽당 2초 미만이 절반 이상)은 세지 않습니다. 읽은 양은 별·계단과 상관없습니다.</p>
     </>}
     <h4>첫 퀴즈에서 스스로 고른 낱말 {rows.independent.length}개</h4>

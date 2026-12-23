@@ -104,8 +104,16 @@ export function pictureWalkOffer(input: { stageIsGa: boolean; slotOpen: boolean;
   return input.walks.filter(walk => !read.has(walk.id)).slice(0, PICTURE_WALK_OFFER)
 }
 
+/** 개발 확인용(10차): 지정한 책을 그 순서대로 앞에 세운다. 없는 id 는 무시하고 나머지 순서는 그대로. */
+export function walksFirst(walks: readonly PictureWalkBook[], ids: readonly string[]): PictureWalkBook[] {
+  if (!ids.length) return [...walks]
+  const front = ids.map(id => walks.find(walk => walk.id === id)).filter((walk): walk is PictureWalkBook => !!walk)
+  return [...front, ...walks.filter(walk => !front.includes(walk))]
+}
+
 /** 이 기기에서 본 그림 산책 기록 한 줄. */
-export interface WalkSeen { bookId: string; at: string; title?: string; cover?: string }
+/** childId: 본 아이(10차 — 한 기기를 형제가 같이 써도 아이별로 센다). 없는 줄 = 10차 전 기록(아이를 모른다). */
+export interface WalkSeen { bookId: string; at: string; title?: string; cover?: string; childId?: string }
 
 const kstDay = (at: string | Date) => new Date(new Date(at).getTime() + 9 * 3600000).toISOString().slice(0, 10)
 

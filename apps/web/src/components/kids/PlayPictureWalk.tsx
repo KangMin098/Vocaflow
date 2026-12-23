@@ -7,16 +7,17 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Check, ChevronLeft, ChevronRight, Footprints, Pointer, Volume2, X } from 'lucide-react'
 import { pickPictureWalk, type PictureWalkBook } from '@/lib/play-content/picture-walk'
-import { markWalkSeen, readWalkSeen } from '@/lib/play-device/walk-seen'
+import { markWalkSeen, readWalkSeen, walkSeenOf } from '@/lib/play-device/walk-seen'
 import './picture-walk.css'
 
-export function PlayPictureWalk({ walks, now = () => new Date(), onDone }: { walks: readonly PictureWalkBook[]; now?: () => Date; onDone?: (bookId: string) => void }) {
+export function PlayPictureWalk({ walks, childId = null, now = () => new Date(), onDone }: { walks: readonly PictureWalkBook[]; childId?: string | null; now?: () => Date; onDone?: (bookId: string) => void }) {
   // 기기 기록으로 고르므로 화면에 붙은 뒤에 정한다(서버 그림과 어긋나지 않게).
   const [book, setBook] = useState<PictureWalkBook | null>(null)
   const [open, setOpen] = useState(false)
   const [page, setPage] = useState(0)
   const audio = useRef<HTMLAudioElement | null>(null)
-  useEffect(() => { setBook(pickPictureWalk(walks, readWalkSeen(), now())) }, [walks]) // eslint-disable-line react-hooks/exhaustive-deps -- now 는 주입 시계(바뀌어도 다시 고르지 않는다)
+  // 하루 한 권은 아이별(10차) — 형제가 본 책은 세지 않는다. 아이를 모르는 옛 줄은 함께 본다.
+  useEffect(() => { setBook(pickPictureWalk(walks, childId ? walkSeenOf(readWalkSeen(), childId, true) : readWalkSeen(), now())) }, [walks, childId]) // eslint-disable-line react-hooks/exhaustive-deps -- now 는 주입 시계(바뀌어도 다시 고르지 않는다)
   const current = book && open ? book.pages[page] : null
   const say = (src: string | null) => {
     audio.current?.pause()
@@ -31,7 +32,7 @@ export function PlayPictureWalk({ walks, now = () => new Date(), onDone }: { wal
   const last = page === book.pages.length - 1
   const close = () => { audio.current?.pause(); setOpen(false); setPage(0) }
   const finish = () => {
-    markWalkSeen(book.id, now().toISOString(), { title: book.title, cover: book.cover })
+    markWalkSeen(book.id, now().toISOString(), { title: book.title, cover: book.cover, childId })
     close()
     setBook(null)
     onDone?.(book.id)
@@ -49,10 +50,12 @@ export function PlayPictureWalk({ walks, now = () => new Date(), onDone }: { wal
       {/* 「가리킬 것 없음」 쪽(계약 판 13): 그림만 — 가리키는 손·낱말·소리 없이 넘긴다. */}
       {current.point && <figcaption className="picture-walk-point">
         <span className="picture-walk-hand" aria-hidden="true"><Pointer size={52} strokeWidth={2.2} /></span>
-        <button type="button" className="kids-button picture-walk-word" lang="en" onClick={() => say(current.sound)} disabled={!current.sound}
-          aria-label={current.sound ? `${current.point} 다시 듣기` : current.point}>
-          {current.point}{current.sound && <Volume2 size={28} aria-hidden="true" />}
-        </button>
+        {/* 낱말 소리가 없으면(클립 0개 — 계약 판 3 §7 글자만) 꺼진 단추 대신 또렷한 글자로 — 꺼진 단추는 흐리게 보여 가리키는 낱말이 읽히지 않는다(10차). */}
+        {current.sound
+          ? <button type="button" className="kids-button picture-walk-word" lang="en" onClick={() => say(current.sound)} aria-label={`${current.point} 다시 듣기`}>
+              {current.point}<Volume2 size={28} aria-hidden="true" />
+            </button>
+          : <span className="kids-button picture-walk-word" lang="en" data-silent="">{current.point}</span>}
       </figcaption>}
     </figure>}
     <nav className="picture-walk-turn" aria-label="쪽 넘기기">

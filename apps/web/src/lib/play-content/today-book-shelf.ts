@@ -12,6 +12,7 @@ import { materialReadiness, type BookQuestion } from './motto'
 import { readReadAloudLayer } from '@/lib/play-factory/open-book-gate'
 import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
 import type { ReaderClip, TodayBook } from './book-reads'
+import { wordClipSrc } from './voice'
 
 export interface ShelfBundleRow {
   book_id: string
@@ -84,7 +85,17 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   if (level! <= 2 && v2?.sentences.length && pages.some(page => !page?.voice || page.voice.some(s => !s.clear))) return null
   const wordCount = readWordCount(e)
   const series = readSeries(e)
-  const premeet = readPremeetSplit(e).words.map(word => word.word).filter(Boolean).slice(0, 20)
+  const premeetSplit = readPremeetSplit(e)
+  const premeet = premeetSplit.words.map(word => word.word).filter(Boolean).slice(0, 20)
+  // 미리 만나기 재료(10차): 장면 쪽 = 그 쪽 글 번호(page_words.page)의 pages 위치. 판 11 §29 point_only 낱말은 소리 없이 그림만.
+  const pageNumbers = [...(e.page_words ?? [])].sort((a, b) => a.page - b.page).map(item => item.page)
+  const pointOnly = new Set((readReadAloudLayer(e)?.point_only ?? []).map(word => word.toLowerCase()))
+  const meetWords = premeetSplit.words.flatMap(w => {
+    const page = pageNumbers.indexOf(w.page)
+    if (!w.word || page < 0) return []
+    const sound = pointOnly.has(w.word.toLowerCase()) ? null : w.read_as ? wordClipSrc(w.clips?.[1]) : (wordClipSrc(w.clips?.[0]) ?? wordClipSrc(w.clips?.[1]))
+    return [{ word: w.word.toLowerCase(), page, sound }]
+  }).slice(0, 20)
   return {
     id: row.book_id,
     revision: row.revision ?? 1,
@@ -100,6 +111,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     ...(series && series.id.length <= 120 ? { series: { id: series.id, order: series.order } } : {}),
     ...(typeof book.author === 'string' && book.author.trim() ? { author: book.author.trim() } : {}),
     ...(premeet.length ? { premeet } : {}),
+    ...(meetWords.length ? { meetWords } : {}),
   }
 }
 

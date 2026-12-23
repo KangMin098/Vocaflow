@@ -18,8 +18,18 @@ import { STAGE_INFO, bookPickIsland } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
-import { pictureWalkOffer, pictureWalkShelf, type PictureWalkBook } from '@/lib/play-content/picture-walk'
+import { pictureWalkOffer, pictureWalkShelf, walksFirst, type PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { wordClipSrc } from '@/lib/play-content/voice'
+import { devGuideBranchOpen } from './guide-server'
+
+/**
+ * 개발 확인용 그림 산책 앞세우기(10차 — 실제 화면 확인): 개발 가지가 열린 자녀(devGuideBranchOpen)에게만 PLAY_DEV_WALK_FIRST 의 책 id 를 앞에 세운다.
+ * 운영에서는 늘 빈 목록(devGuideBranchOpen 이 거짓). DB 는 쓰지 않는다.
+ */
+export function devWalkFirstIds(childId: string, env: Record<string, string | undefined> = process.env): string[] {
+  if (!devGuideBranchOpen(childId, env)) return []
+  return (env.PLAY_DEV_WALK_FIRST ?? '').split(',').map(id => id.trim()).filter(Boolean)
+}
 
 /** 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app). */
 export function readableBundleRows<T extends { elements?: unknown }>(rows: readonly T[], env: ReleaseEnv): T[] {
@@ -142,6 +152,6 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   const pick = pickTodayBook(shelves.today, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland })
   // 읽어 줄 책이 없으면 그림 산책(보완 2026-12-22 — 첫 걷기 §1). 그림 산책 책은 구간 가 책이라(섬 값 없음 · 계약 판 10) 구간 가에만 — 구간 나는 맞는 책이 없으면 자리를 비운다(§2 구간 일치).
   // 섬을 모르면(끝낸 유닛 없음 · 유닛이 섬 목록에 없음) 섬 1·구간 가로 본다(7차 bookPickIsland) — 학년으로 짐작하지 않는다.
-  const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: shelves.walks, readBookIds: reads.map(read => read.bookId) })
+  const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: walksFirst(shelves.walks, devWalkFirstIds(childId)), readBookIds: reads.map(read => read.bookId) })
   return { todayBook: pick ? withoutAnswers(pick) : null, pictureWalks }
 }
