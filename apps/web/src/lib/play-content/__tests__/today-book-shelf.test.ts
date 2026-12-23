@@ -149,3 +149,29 @@ describe('계약 판 8·9 꾸러미 값 — 낱말 수·묶음·듣기 벌', () 
     expect(urls(make({ narration_v2: v2([true, true]), narration_sets: ['clear', 'story'] })).every(([story]) => story !== null)).toBe(true)
   })
 })
+
+describe('읽어 주기 층(계약 판 11 §29) — 섬 1 읽어 줄 책(9차)', () => {
+  const clip = (name: string) => ({ url: `https://example.org/${name}.wav`, sha256: 'c'.repeat(64), seconds: 1 })
+  const v2 = { schema: 'vocaflow/play-narration@2', direction: {}, sentences: [
+    { id: '1', page: 1, text: 'A cat.', speaker: 'n', clear: clip('c1') },
+    { id: '2', page: 2, text: 'The cat runs.', speaker: 'n', clear: clip('c2') },
+  ] }
+  const layer = { version: 1, question_judges: [], text_picture_judges: [], questions: [{ prompt_ko: '고양이가 달리는 그림은?', choices: [0, 1], answer: 1, evidence: { illustration: 1, basis: 'text', quote: 'The cat runs.' } }] }
+  const own = (over: Record<string, unknown> = {}) => row({ status: 'draft', elements: elements({ level: 1, motto_questions: undefined, narration: [{ page: 1, audio: '/a/p1.wav' }], narration_v2: v2, read_aloud: layer, ...over }) })
+  const devOpen = new Set(['b1'])
+  it('내용 질문 셋이 없어도 개발 열림 책은 층 질문으로 오른다 — 근거 문장의 또렷한 클립을 듣고 그림을 고른다', () => {
+    const b = bundleToTodayBook(own(), book, { devOpen })!
+    expect(b.questions).toEqual([{ promptAudio: clip('c2').url, choices: [{ image: '/i/1.webp', imageAlt: 'a cat' }, { image: '/i/2.webp', imageAlt: 'cat running' }], answer: '/i/2.webp' }])
+    expect(b.pictureLed).toBe(true)
+  })
+  it('쪽 낭독(옛 칸)이 빠진 쪽은 그 쪽 문장 낭독이 글을 다 덮으면 첫 문장 클립을 쪽 소리로 쓴다', () => {
+    expect(bundleToTodayBook(own(), book, { devOpen })!.pages[1].audio).toBe(clip('c2').url)
+  })
+  it('개발 열림이 아니거나 근거 문장 클립이 없으면 오르지 않는다', () => {
+    expect(bundleToTodayBook(own(), book)).toBeNull()
+    expect(bundleToTodayBook(own({ read_aloud: { ...layer, questions: [{ ...layer.questions[0], evidence: { illustration: 1, basis: 'picture' } }] } }), book, { devOpen })).toBeNull()
+  })
+  it('문장 낭독이 쪽 글과 다르면(낭독 없는 쪽) 오르지 않는다', () => {
+    expect(bundleToTodayBook(own({ narration_v2: { ...v2, sentences: [v2.sentences[0]] } }), book, { devOpen })).toBeNull()
+  })
+})

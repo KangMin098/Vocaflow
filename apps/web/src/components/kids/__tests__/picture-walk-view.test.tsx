@@ -54,6 +54,17 @@ describe('그림 산책 화면', () => {
     expect(JSON.parse(localStorage.getItem(WALK_SEEN_KEY)!)).toEqual([{ bookId: 'walk-1', at: '2026-12-22T01:00:00.000Z', title: 'Dog Day', cover: '/c.png' }])
     expect(control(/그림 산책/)).toBeUndefined()
   })
+  it('가리킬 것 없음 쪽(계약 판 13)은 그림만 — 손·낱말·소리 없이 다음 쪽으로 넘긴다(9차)', async () => {
+    const withBlank: PictureWalkBook = { ...book, pages: [book.pages[0], { image: '/2.png', imageAlt: 'A quiet hill.', point: null, sound: null }, book.pages[1]] }
+    await render(<PlayPictureWalk walks={[withBlank]} now={now} />)
+    await click(/^그림 산책 Dog Day 보기$/)
+    await click(/^다음 쪽$/)
+    expect(host.querySelector('.picture-walk-art')?.getAttribute('src')).toBe('/2.png')
+    expect(host.querySelector('.picture-walk-point')).toBeNull()
+    expect(played).toEqual(['/red.wav'])
+    await click(/^다음 쪽$/)
+    expect(control(/^dog$/)).toBeTruthy()
+  })
   it('오늘 이미 걸었으면 책 자리를 그리지 않는다', async () => {
     localStorage.setItem(WALK_SEEN_KEY, JSON.stringify([{ bookId: 'other', at: '2026-12-21T16:00:00Z' }]))
     await render(<PlayPictureWalk walks={[book]} now={now} />)

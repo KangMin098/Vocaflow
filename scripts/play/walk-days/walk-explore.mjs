@@ -17,18 +17,21 @@ await context.addInitScript(() => {
 await page.getByRole('button', { name: '보호자와 프로필 보기' }).click()
 await passGate(page)
 await page.locator('.kids-profile-list button').filter({ hasText: CHILD_NAME }).click()
-await page.waitForTimeout(4000)
+await page.waitForTimeout(Number(process.env.WAIT ?? 4000))
 // START: 홈 대신 바로 열 주소(예 /everyen/play/course — 배치 평가로 가지 않게, 8차)
-if (process.env.START) await page.goto(new URL('/' + process.env.START.split('/').filter(Boolean).join('/'), page.url()).href); else await page.reload()
+if (process.env.START) await page.goto(new URL('/' + process.env.START.split('/').filter(Boolean).join('/'), page.url()).href, { timeout: 180_000 }); else await page.reload({ timeout: 180_000 })
 const quiet = async () => { const t = Date.now(); while (Date.now() - t < 60_000) { const p = await page.evaluate(() => window.__walkAudio?.playing ?? 0).catch(() => 0); if (!p) return; await page.waitForTimeout(300) } }
 const t0 = Date.now()
 const log = []
 let prev = ''
+let blank = 0
 for (let step = 0; step < Number(process.env.STEPS ?? 25); step++) {
   await page.waitForTimeout(1200)
   await quiet()
   if (process.env.NO_ASSESS && page.url().includes('/assessment')) { console.log('  (평가 화면 — 승인 밖이라 멈춤)'); break }
   const bs = await buttons(page)
+  // 화면이 아직 그려지는 중(단추 0)이면 기다렸다 다시 본다(9차 — 첫 열기가 느린 개발 서버).
+  if (!bs.length && blank++ < 20) { await page.waitForTimeout(3000); step--; continue }
   const text = (await page.locator('body').innerText()).slice(0, 300).replace(/\n+/g, ' | ')
   const sig = JSON.stringify(bs)
   log.push({ step, s: Math.round((Date.now() - t0) / 1000), url: page.url().replace('http://localhost:3130', ''), bs, text })

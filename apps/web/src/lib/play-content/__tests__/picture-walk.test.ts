@@ -52,6 +52,29 @@ describe('그림 산책 책 만들기(계약 판 10)', () => {
   })
 })
 
+describe('그림 산책 walk 층(계약 판 11 §30 · 판 13 「가리킬 것 없음」) — 9차', () => {
+  const four = book({ illustrations: [0, 1, 2, 3].map(idx => ({ idx, url: `https://img.test/${idx}.png`, alt: '' })) })
+  const scenes4 = [...scenes, { illustration: 3, describe_en: 'A cat naps.', words: ['cat'] }]
+  const walkRow = (layer: Record<string, unknown>) => row({}, { wordless: { ...wordless, scenes: scenes4 }, walk: { version: 1, judges: [], ...layer } })
+  it('walk 층이 있으면 그 가리킬 것으로 가리킨다(장면 낱말이 아니라)', () => {
+    const w = bundleToPictureWalk(walkRow({ points: [{ illustration: 0, word: 'girl' }, { illustration: 1, word: 'car' }, { illustration: 2, word: 'sky' }, { illustration: 3, word: 'cat' }] }), four, clipOf)!
+    expect(w.pages.map(page => page.point)).toEqual(['girl', 'car', 'sky', 'cat'])
+  })
+  it('가리킬 것 없음 쪽은 그림만(point null · 소리 없음) — 책은 빠지지 않는다', () => {
+    const w = bundleToPictureWalk(walkRow({ points: [{ illustration: 0, word: 'red' }, { illustration: 1, word: 'dog' }, { illustration: 3, word: 'cat' }], no_point: [2] }), four, clipOf)!
+    expect(w.pages).toHaveLength(4)
+    expect(w.pages[2]).toMatchObject({ image: 'https://img.test/2.png', point: null, sound: null })
+    expect(w.pages[0].point).toBe('red')
+  })
+  it('판권·제목 쪽(word_count_basis.excluded)은 넘기는 쪽에서 뺀다', () => {
+    const w = bundleToPictureWalk(row({}, { wordless: { ...wordless, scenes: scenes4 }, word_count_basis: { excluded: [0] }, walk: { version: 1, judges: [], points: [{ illustration: 1, word: 'dog' }, { illustration: 2, word: 'sun' }, { illustration: 3, word: 'cat' }] } }), four, clipOf)!
+    expect(w.pages.map(page => page.image)).toEqual(['https://img.test/1.png', 'https://img.test/2.png', 'https://img.test/3.png'])
+  })
+  it('가리킬 쪽이 하나도 없으면 받지 않는다', () => {
+    expect(bundleToPictureWalk(walkRow({ points: [], no_point: [0, 1, 2, 3] }), four, clipOf)).toBeNull()
+  })
+})
+
 const walk = (id: string): PictureWalkBook => ({ id, revision: 1, title: id, cover: 'c', pages: [] })
 
 describe('구간 가 책 자리 — 읽어 줄 책이 먼저', () => {

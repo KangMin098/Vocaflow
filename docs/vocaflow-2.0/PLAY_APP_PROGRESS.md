@@ -1458,3 +1458,18 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 되돌리기: `scripts/play/walk-days/shift-day-na.rollback.sql` (sha256 `123f9d3e1df36a56cc13c4343fee719076768294bb68fe40534ff2574fb81360`) — `'CUTOFF'` 를 `shift-log.txt` 의 9차 값으로 바꿔 한 번.
 - 적용 뒤 확인: 가·다 행(개수·시각 합)과 배치 평가 기록 시각이 그대로인지, 나의 코스 완료가 하루 앞(KST 12-21)인지.
 - 그 뒤 쓰는 것: 첫 유닛 둘째 날 코스 하나(코스 완료 1행 + 그에 따른 기록·사용 시간 행). 둘째 당기기·다음 유닛은 하지 않는다.
+- 적용 결과(2026-12-22 14:07Z): 가·다 행·배치 평가 기록 그대로, 나 코스 완료 12-22→12-21(KST), 사용 시간 31행이 정확히 하루씩. `shift-log.txt` shift#3.
+- 둘째 날 코스 걷기(`output/play-walk/r9-na-day2c/`): sky-things-v0-02 완료 — 저장 시각 12-22 15:00:18Z(= KST 12-23 00:00, 걷기 도중 자정을 넘김). 코스 하나·완료 1행. 앞선 두 번(day2·day2b)은 개발 PC의 Supabase DNS 일시 실패(ENOTFOUND)로 「이어할 위치 다시 저장」에서 멈췄고, 연결 회복 뒤 이어서 끝냈다.
+- 「막 마친」 완료 화면(step-61): Words today 10 · New 8 · 오늘 자란 것(Listen +2 · Speak +1 · Read +1 · Write +1). 책 칸 「그림 산책 Dog's Day 보기」가 완료 화면 첫 스냅숏(마지막 활동 뒤 약 1.5초)에 이미 있다 — 나는 읽어 줄 책 80% 미만이라 그림 산책.
+
+#### 1) 가 읽어 주기 걷기 — 일곱 권 진열·적합도
+
+- 일곱 권은 관리 브랜치의 계약 판 11~13(새 관문 `loadDevOpenBooks`) 병합 + 앱 쪽 두 가지로 모두 개발 진열에 오른다: ① `motto_questions` 가 없는 개발 공개 책은 `elements.read_aloud.questions`(근거 쪽의 또렷한 문장 소리를 질문 소리로)를 쓴다 ② 쪽 낭독이 일부 쪽만 있으면 그 쪽 또렷한 문장 소리로 채운다.
+- 가(배운 낱말 10: sun moon rain star book cup hat egg red blue)의 적합도는 일곱 권 모두 20% 미만(My Family 0 · Snack Party 7.1 · Day with my doll 0 · Opposite Play 19 · I like 2.9 · Pip Snack 11.1 · Family Trip 6.7) → 오늘의 책 없음, 홈은 「그림 산책 Dog's Day」. 80% 미만 책은 나오지 않았다(결함 없음). 그래서 문장별 낭독·질문 캡처는 실제 화면으로 하지 못했다.
+- 언제 오르나(섬 1 코스 순서대로 끝냈다고 가정한 계산): breakfast-day-5(45코스)까지는 없음 · feelings-day-5(80코스, 72낱말)에서 Opposite Play 90.5(미리 만나기 1낱말로 100) · Pip Snack 88.9 · Family Trip 86.7 이 오르고 고르기는 Pip Snack. My Family 61.5 · Snack Party 64.3 · Day with my doll 17.4 · I like 11.4 는 섬 1 전부를 끝내도 80% 미만(80% 바닥은 미리 만나기 전 기준).
+- 질문: 일곱 권 모두 `read_aloud.questions` 가 1개이고 섬 ≤2 는 1문항이라 「질문 둘」은 지금 자료로 나올 수 없다.
+- 「가리킬 것 없음」: `elements.walk.no_point` 가 있는 책은 The Little Red String 한 권([5])뿐이고 가의 그림 산책 넷(Dog's Day · Josias · My Street · ABCD)에 들지 않아 앱 화면에서는 만나지 못했다. 그 쪽은 그림만(손·낱말·소리·기록 없음) 보이도록 구현하고 단위·컴포넌트 시험으로만 확인했다.
+
+#### 3) 완료 화면 책 칸 미리 받기
+
+- 코스 플레이어가 마지막 활동에 들어가면 `onLastActivity` → `prefetchCourseFinish(child, course)` 가 그 코스를 마친 셈으로 책 칸을 받아 둔다. 완료 화면은 받아 둔 값으로 첫 그림부터 책 칸을 그리고, 진행 중이면 그 요청을 기다리며, 실패하면 다시 요청한다(커밋 `dd0bd7d9e`).

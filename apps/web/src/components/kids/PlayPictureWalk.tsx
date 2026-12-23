@@ -46,13 +46,14 @@ export function PlayPictureWalk({ walks, now = () => new Date(), onDone }: { wal
     <button type="button" className="play-guide-close" aria-label="그림 산책 닫기" onClick={close}><X size={32} /></button>
     {current && <figure className="picture-walk-page">
       <Image src={current.image} alt={current.imageAlt} width={900} height={620} unoptimized className="picture-walk-art" />
-      <figcaption className="picture-walk-point">
+      {/* 「가리킬 것 없음」 쪽(계약 판 13): 그림만 — 가리키는 손·낱말·소리 없이 넘긴다. */}
+      {current.point && <figcaption className="picture-walk-point">
         <span className="picture-walk-hand" aria-hidden="true"><Pointer size={52} strokeWidth={2.2} /></span>
         <button type="button" className="kids-button picture-walk-word" lang="en" onClick={() => say(current.sound)} disabled={!current.sound}
           aria-label={current.sound ? `${current.point} 다시 듣기` : current.point}>
           {current.point}{current.sound && <Volume2 size={28} aria-hidden="true" />}
         </button>
-      </figcaption>
+      </figcaption>}
     </figure>}
     <nav className="picture-walk-turn" aria-label="쪽 넘기기">
       <button type="button" className="kids-button" aria-label="앞 쪽" disabled={page === 0} onClick={() => setPage(p => Math.max(0, p - 1))}><ChevronLeft size={40} /></button>

@@ -8,7 +8,8 @@
 import { bundleMaterials, checkWordlessLayer, readSeries, readWordCount, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
 import spreads from './biryani-spreads.json'
 import { listenVoiceSet, readNarrationV2 } from './narration'
-import { materialReadiness } from './motto'
+import { materialReadiness, type BookQuestion } from './motto'
+import { readReadAloudLayer } from '@/lib/play-factory/open-book-gate'
 import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
 import type { ReaderClip, TodayBook } from './book-reads'
 
@@ -39,10 +40,15 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const e = row.elements ?? {}
   const level = e.level
   if (!Number.isInteger(level) || level! < 1 || level! > 6) return null
-  if (!materialReadiness(bundleMaterials(e)).today) return null
   const sorted = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
   // V2 연출표는 글 없는 삽화를 빼고 낭독 쪽을 매긴다. 기존 판은 원서 순번 그대로다.
   const v2 = readNarrationV2(e)
+  // 계약 판 11 §29(9차): 내용 질문 셋(motto_questions)이 없는 읽어 줄 책은 관문을 통과한 읽어 주기 층 질문을 쓴다(개발 열림 책만).
+  const layerQuestions = !e.motto_questions && options.devOpen?.has(row.book_id) ? readAloudLayerQuestions(e, sorted, v2?.sentences ?? []) : []
+  const materials = bundleMaterials(e)
+  const readiness = materialReadiness(materials)
+  const ready = layerQuestions.length ? !readiness.missing.includes('narration') && !readiness.missing.includes('page_words') : readiness.today
+  if (!ready) return null
   let ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted
   if (v2 && e.wordless) {
     if (checkWordlessLayer(e.wordless, { pageCount: sorted.length, bookTexts: sorted.map(i => i.alt ?? '') }).length) return null
@@ -63,13 +69,15 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const narration = new Map((e.narration ?? []).map(item => [item.page, item.audio]))
   const pages = [...(e.page_words ?? [])].sort((a, b) => a.page - b.page).map(item => {
     const ill = ills[item.page - 1]
-    const audio = narration.get(item.page)
-    if (!ill?.url || !audio) return null
+    if (!ill?.url) return null
     const voice = v2?.sentences.filter(s => s.page === item.page).map(s => ({ text: s.text, story: storyOk ? clip(s.story) : null, clear: clip(s.clear) }))
     // 문장 내용이 다르거나 누락된 낭독을 이어 붙여 다른 본문을 들려주지 않는다.
     const clean = (text: string) => text.trim().replace(/\s+/g, ' ')
     const complete = voice?.length && voice.every(v => v.story || v.clear) &&
       clean(voice.map(v => v.text).join(' ')) === clean(item.text)
+    // 쪽 낭독(옛 칸)이 없어도 문장 낭독이 그 쪽 글을 다 덮으면 읽어 줄 수 있다(9차 — 자체 이야기는 쪽 낭독이 일부 쪽만 있다). 그 쪽 소리 = 첫 문장 클립.
+    const audio = narration.get(item.page) ?? (complete ? (voice![0].clear ?? voice![0].story)?.url : undefined)
+    if (!audio) return null
     return { image: ill.url, imageAlt: ill.alt?.trim() || `${book.title} ${item.page}쪽`, text: item.text, audio, ...(complete ? { voice } : {}) }
   })
   if (!pages.length || pages.some(page => !page)) return null
@@ -84,9 +92,10 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     level: level!,
     cover: book.cover_image_url || pages[0]!.image,
     pages: pages as TodayBook['pages'],
-    questions: e.motto_questions!,
+    questions: layerQuestions.length ? layerQuestions : e.motto_questions!,
     ...(e.guardian ? { guardian: e.guardian } : {}),
-    ...(e.picture_led === true ? { pictureLed: true } : {}),
+    // 읽어 주기 층은 관문 ⑦(글·그림 대조 두 AI 일치)을 지났다 — 섬 1~2 「그림으로 이해되는 책」과 같은 자격.
+    ...(e.picture_led === true || layerQuestions.length ? { pictureLed: true } : {}),
     ...(wordCount !== null && wordCount <= 100000 ? { wordCount } : {}),
     ...(series && series.id.length <= 120 ? { series: { id: series.id, order: series.order } } : {}),
     ...(typeof book.author === 'string' && book.author.trim() ? { author: book.author.trim() } : {}),
@@ -122,6 +131,29 @@ export function todayBookShelf(rows: readonly ShelfBundleRow[], books: readonly 
     // 승인 전(개발 열림) 행이 재료 부족으로 빠지면 그 책의 승인 행으로 지금처럼 이어 본다. 승인 행은 앞과 같이 처음 것만.
     if (book || row.status === 'approved') seen.add(row.book_id)
     if (book) out.push(book)
+  }
+  return out
+}
+
+/**
+ * 읽어 주기 층(§29) 질문 → 오늘의 책 그림 고르기. 질문 한국어 글은 소리로 만들지 않으므로(보호자·화면용) 아이에게는
+ * 근거 문장(evidence.quote)의 또렷한 벌 클립을 들려주고 그 문장의 그림을 고르게 한다. 근거 문장 클립·삽화가 없으면 그 질문은 뺀다.
+ */
+export function readAloudLayerQuestions(e: unknown, sorted: readonly { url?: string; alt?: string }[], sentences: readonly { page?: number; text: string; clear?: { url: string } | null }[]): BookQuestion[] {
+  const layer = readReadAloudLayer(e)
+  if (!layer) return []
+  const clean = (text: string) => text.trim().replace(/\s+/g, ' ').toLowerCase()
+  const out: BookQuestion[] = []
+  for (const q of layer.questions) {
+    if (!q || !Array.isArray(q.choices) || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) continue
+    const quote = typeof q.evidence?.quote === 'string' ? clean(q.evidence.quote) : ''
+    const evidencePage = Number.isInteger(q.evidence?.illustration) ? q.evidence.illustration + 1 : null
+    const clips = quote ? sentences.filter(sentence => (sentence.page === undefined || sentence.page === evidencePage) && quote.includes(clean(sentence.text)) && sentence.clear?.url).map(sentence => sentence.clear!.url) : []
+    const choices = q.choices.map(index => sorted[index]).map((ill, i) => ill?.url ? { image: ill.url, imageAlt: ill.alt?.trim() || `picture ${i + 1}` } : null)
+    if (!clips.length || choices.length < 2 || choices.length > 4 || choices.some(choice => !choice)) continue
+    // 근거가 두 문장이면 마지막 문장 클립을 질문 소리로 쓴다(근거 쪽에만 있는 문장 — 같은 글의 다른 쪽 문장은 위에서 뺐다).
+    const ok = choices as { image: string; imageAlt: string }[]
+    out.push({ promptAudio: clips[clips.length - 1], choices: ok, answer: ok[q.answer].image })
   }
   return out
 }

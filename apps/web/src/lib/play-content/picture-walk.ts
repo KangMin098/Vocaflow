@@ -7,14 +7,15 @@
  */
 import { checkWordlessLayer, readWordCount, type WordlessLayer } from '@/lib/play-factory/book-bundle'
 import { ISLAND_WORDS } from '@/lib/play-factory/guide-words'
+import { readWalkLayer } from '@/lib/play-factory/open-book-gate'
 import type { ShelfBook, ShelfBundleRow, ShelfOptions } from './today-book-shelf'
 
 export interface PictureWalkPage {
   image: string
   /** 그림 설명(영어) — 스크린리더용. 화면에는 가리키는 낱말 하나만 보인다. */
   imageAlt: string
-  /** 핍이 가리키는 낱말(소문자) */
-  point: string
+  /** 핍이 가리키는 낱말(소문자). null = 「가리킬 것 없음」 쪽(계약 판 13 — 그림만 보여 주고 넘긴다, 물음·소리·기록 없음) */
+  point: string | null
   /** 낱말 클립 주소 — 섬 1~2 낱말이고 클립이 있을 때만. 없으면 null(가리키기만). */
   sound: string | null
 }
@@ -48,6 +49,24 @@ export function bundleToPictureWalk(row: ShelfBundleRow, book: ShelfBook | undef
   const sorted = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
   if (checkWordlessLayer(e.wordless, { pageCount: sorted.length, bookTexts: sorted.map(ill => ill.alt ?? '') }).length) return null
   const pages: PictureWalkPage[] = []
+  // 계약 판 11 §30·판 13: 관문이 두 AI 로 판정한 가리킬 것은 walk 층이다 — 있으면 그것으로 가리키고, 그 층에 없는 쪽(no_point)은 그림만.
+  const walk = readWalkLayer(e)
+  if (walk) {
+    const excluded = new Set(((e as { word_count_basis?: { excluded?: unknown } }).word_count_basis?.excluded as unknown[] | undefined ?? []).filter((n): n is number => Number.isInteger(n)))
+    const points = new Map(walk.points.filter(p => Number.isInteger(p?.illustration) && typeof p?.word === 'string').map(p => [p.illustration, p.word]))
+    const scenes = new Map(e.wordless.scenes.map(scene => [scene.illustration, scene.describe_en.trim()]))
+    for (let i = 0; i < sorted.length; i++) {
+      if (excluded.has(i)) continue
+      const image = sorted[i]?.url
+      if (!image || !/^(https?:\/\/|\/)/.test(image)) return null
+      const word = points.get(i)
+      const point = word === undefined ? null : pointWordOf([word])
+      if (word !== undefined && !point) return null
+      pages.push({ image, imageAlt: scenes.get(i) ?? sorted[i].alt?.trim() ?? `${book.title} ${i + 1}`, point, sound: point && isEarlyIslandWord(point) ? clipOf(point) : null })
+    }
+    if (pages.length < 3 || !pages.some(page => page.point)) return null
+    return { id: row.book_id, revision: row.revision ?? 1, title: book.title, cover: book.cover_image_url || pages[0].image, pages }
+  }
   for (const scene of [...e.wordless.scenes].sort((a, b) => a.illustration - b.illustration)) {
     const image = sorted[scene.illustration]?.url
     const point = pointWordOf(scene.words ?? [])
