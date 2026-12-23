@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-my-family-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "5",
+    "fix": null,
+    "note": "앞 쪽과 동일한 엄마, 아빠, 오빠, 여동생에 흰옷을 입은 아기가 더해져 정확히 다섯 명이다. 엄마의 원화와 종이 공예 질감이 일치하며 핍이나 불필요한 대상은 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

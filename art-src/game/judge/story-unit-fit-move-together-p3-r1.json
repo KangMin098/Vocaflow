@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-move-together-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 아가미 세 쌍과 의상, 나침반이 기준 원화와 일치하며 종이의 결과 두께가 자연스럽다. 위로 휘날리는 아가미와 아래로 뻗은 발, 지면 가까이 드리운 그림자가 착지 직전의 하강 동작을 분명하게 보여 준다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

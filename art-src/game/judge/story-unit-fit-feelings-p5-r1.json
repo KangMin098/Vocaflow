@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-feelings-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "엄마의 연보라색 원피스와 흰 꽃, 케이크의 분홍색 장식과 노란 시트가 원화와 일치한다. 엄마와 케이크만 분명하게 보이며 종이 질감과 조명도 기준에 부합한다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

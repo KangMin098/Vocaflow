@@ -17,6 +17,31 @@ http
     res.setHeader('Access-Control-Allow-Private-Network', 'true')
     if (req.method === 'OPTIONS') return res.end()
     const u = new URL(req.url, 'http://x')
+    // 8회차: 쪽마다 다음 할 일을 디스크에서 한 번에 계산해 돌려준다(탭이 다리 창으로 파일을 하나씩 확인하면 한 바퀴에 몇 분 걸렸다).
+    //   통과 pass · 5번 실패 fail5 · 시도 그림만 있고 판정 없음 judging · 원화/앞 쪽 없음 refmiss · 생성 차례 gen(k, fix)
+    if (req.method === 'GET' && u.pathname === '/file' && u.searchParams.get('path') === 'story/__state8.json') {
+      const items = JSON.parse(fs.readFileSync(path.join(GAME, 'story/_prompts8.json'), 'utf8'))
+      const out = {}
+      for (const it of items) {
+        let st = { s: 'gen', k: it.k0, fix: '' }
+        for (let k = it.k0; k < it.k0 + 5; k++) {
+          const jf = path.join(GAME, 'judge', `story-${it.sid}-p${it.n}-r${k}.json`)
+          if (fs.existsSync(jf)) {
+            const v = Object.entries(JSON.parse(fs.readFileSync(jf, 'utf8'))).find(([x]) => x !== '_meta')[1]
+            if (v.verdict === 'pass') { st = { s: 'pass', k }; break }
+            st = { s: 'fail5', k, fix: v.fix || '' }
+            continue
+          }
+          if (fs.existsSync(path.join(GAME, 'story', it.sid, `p${it.n}.r${k}.png`))) { st = { s: 'judging', k }; break }
+          const miss = it.refs.slice(3).find((r) => !fs.existsSync(path.join(GAME, r)))
+          st = miss ? { s: 'refmiss', k, miss } : { s: 'gen', k, fix: st.fix || '' }
+          break
+        }
+        out[it.id] = st
+      }
+      res.setHeader('Content-Type', 'application/json')
+      return res.end(JSON.stringify(out))
+    }
     if (req.method === 'GET' && u.pathname === '/file') {
       const p = path.resolve(GAME, u.searchParams.get('path') ?? '')
       if (!p.startsWith(GAME + path.sep) || !fs.existsSync(p)) { res.statusCode = 404; return res.end('nf') }

@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { STYLE } from '../tools/prompts.mjs'
+import { R8_PAGES, refs8, storyPrompt8 } from './story-r8.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 
@@ -78,6 +79,13 @@ export function storyPrompt([sid, , n, text, scene], fix = '') {
 }
 
 export const pageId = (p) => `story-${p[0]}-p${p[2]}`
+
+// 8회차: 다시 그린 쪽(13)과 새 열 편(63)은 story-r8.mjs 의 장면·원화 첨부를 쓴다. 7회차 그대로인 쪽은 7회차 프롬프트 그대로(원장 기록 보존).
+const R8_KEYS = new Set(R8_PAGES.map((p) => pageId(p)))
+export const isR8 = (p) => R8_KEYS.has(pageId(p))
+export const ALL_PAGES = [...STORY_PAGES.filter((p) => !isR8(p)), ...R8_PAGES].sort((a, b) => a[1] - b[1] || a[2] - b[2])
+export const refsFor = (p) => (isR8(p) ? refs8(p) : CHAIN[`${p[0]}-p${p[2]}`] ? [...REFS, `story/${CHAIN[`${p[0]}-p${p[2]}`]}.png`] : REFS)
+export const promptFor = (p, fix = '') => (isR8(p) ? storyPrompt8(R8_PAGES.find((x) => pageId(x) === pageId(p)), fix) : storyPrompt(p, fix))
 export const pageFile = (p) => `story/${p[0]}/p${p[2]}.png`
 
 /** ledger.mjs 용 — manifest.json 에서 판정 통과(pass)한 쪽만 */
@@ -85,12 +93,12 @@ export function storyItems() {
   const mf = path.join(HERE, 'manifest.json')
   if (!fs.existsSync(mf)) return []
   const passed = new Set(JSON.parse(fs.readFileSync(mf, 'utf8')).filter((m) => m.verdict === 'pass').map((m) => `story-${m.story_id}-p${m.page}`))
-  return STORY_PAGES.filter((p) => passed.has(pageId(p))).map((p) => {
+  return ALL_PAGES.filter((p) => passed.has(pageId(p))).map((p) => {
     // 통과한 시도에 실제로 붙인 고침 = 바로 앞 실패 판정의 fix(판정 파일에서 읽는다)
     const m = JSON.parse(fs.readFileSync(mf, 'utf8')).find((x) => `story-${x.story_id}-p${x.page}` === pageId(p))
     const k = m?.passed_attempt ?? 1
     const prev = path.join(HERE, '..', 'judge', `story-${p[0]}-p${p[2]}-r${k - 1}.json`)
     const fix = k > 1 && fs.existsSync(prev) ? (JSON.parse(fs.readFileSync(prev, 'utf8'))[`${pageId(p)}.r${k - 1}`]?.fix ?? '') : ''
-    return { id: pageId(p), batch: 'S', file: pageFile(p), prompt: storyPrompt(p, fix), refs: CHAIN[`${p[0]}-p${p[2]}`] ? [...REFS, `story/${CHAIN[`${p[0]}-p${p[2]}`]}.png`] : REFS }
+    return { id: pageId(p), batch: 'S', file: pageFile(p), prompt: promptFor(p, fix), refs: refsFor(p) }
   })
 }

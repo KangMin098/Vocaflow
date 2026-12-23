@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-breakfast-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 노란 케이크에 분홍색 물결 장식과 붉은 구슬 장식이 일치하며, 종이의 결과 따뜻한 조명도 자연스럽다. 단순한 식탁과 벽을 배경으로 케이크 하나만 중앙에 보여 문장에 부합한다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

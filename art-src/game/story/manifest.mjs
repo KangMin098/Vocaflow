@@ -7,7 +7,8 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { STORY_PAGES } from './story-prompts.mjs'
+import { ALL_PAGES, STORY_PAGES, isR8 } from './story-prompts.mjs'
+import { MASTERS, masterFile } from './story-r8.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const GAME = path.resolve(HERE, '..')
@@ -16,13 +17,21 @@ const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest
 const judgeDir = path.join(GAME, 'judge')
 
 const out = []
-for (const [sid, unitNo, n, text] of STORY_PAGES) {
+for (const p of ALL_PAGES) {
+  const [sid, unitNo, n, text] = p
   const id = `story-${sid}-p${n}`
   const files = fs.readdirSync(judgeDir).filter((f) => f.startsWith(`story-${sid}-p${n}-r`)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
   const verdicts = files.map((f) => { const d = JSON.parse(fs.readFileSync(path.join(judgeDir, f), 'utf8')); const k = Object.keys(d).find((x) => x !== '_meta'); return { file: f, attempt: Number(f.match(/-r(\d+)\.json$/)[1]), ...d[k] } })
   const last = verdicts[verdicts.length - 1]
   const png = path.join(HERE, sid, `p${n}.png`)
-  const row = { story_id: sid, unitNo, page: n, text, attempts: verdicts.length }
+  // 시도 횟수(8회차 정정): 판정 파일 수가 아니라 실제 시도 번호 — 그림만 받고 판정 전에 버린 시도·저장 실패로 다시 받은 시도도 번호를 먹는다.
+  //   7회차 목록은 판정 파일 수를 적어 sky-things p5 · colors p2 가 「시도 1 · 통과 2」로 어긋났다.
+  const imgKs = (fs.existsSync(path.join(HERE, sid)) ? fs.readdirSync(path.join(HERE, sid)) : []).map((f) => f.match(new RegExp(`^p${n}\\.r(\\d+)\\.png$`))).filter(Boolean).map((m) => Number(m[1]))
+  const attempts = Math.max(0, ...imgKs, ...verdicts.map((v) => v.attempt))
+  const wasR7 = STORY_PAGES.some((q) => q[0] === sid && q[2] === n)
+  const r7pass = isR8(p) && wasR7 ? verdicts.filter((v) => v.verdict === 'pass').sort((a, b) => a.attempt - b.attempt)[0] : null
+  const row = { story_id: sid, unitNo, page: n, text, attempts, judged: verdicts.length, round: isR8(p) ? (wasR7 ? 'r8-redraw' : 'r8') : 'r7' }
+  if (r7pass) row.redraw_from_attempt = r7pass.attempt + 1
   if (last?.verdict === 'pass' && fs.existsSync(png)) {
     const webp = path.join(HERE, sid, `p${n}.webp`)
     await sharp(png).webp({ quality: 82 }).toFile(webp)
@@ -34,6 +43,9 @@ for (const [sid, unitNo, n, text] of STORY_PAGES) {
   out.push(row)
 }
 fs.writeFileSync(path.join(HERE, 'manifest.json'), JSON.stringify(out, null, 2) + '\n')
+// 원화 목록 — 낱말 · 원본 쪽 · 얼림 여부 · sha256 (원화 파일이 아직 없으면 pending)
+const masters = Object.entries(MASTERS).map(([word, m]) => { const f = path.join(GAME, masterFile(word)); return { word, from: m.from, frozen_r7: m.frozen, file: `art-src/game/${masterFile(word)}`, sha256: fs.existsSync(f) ? sha(f) : null } })
+fs.writeFileSync(path.join(HERE, 'masters', 'masters.json'), JSON.stringify(masters, null, 2) + '\n')
 const pass = out.filter((r) => r.verdict === 'pass').length
 console.log(`manifest: ${pass}/${out.length} pass`)
 for (const r of out.filter((r) => r.verdict !== 'pass')) console.log(`  ${r.verdict.padEnd(7)} ${r.story_id} p${r.page} (시도 ${r.attempts})`)
