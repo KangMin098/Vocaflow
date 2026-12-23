@@ -38,8 +38,10 @@ function biggestPip(root: ParentNode): Element | null {
   return biggest(root, 'PipFigure')
 }
 
-/** 이어 옮기는 인물(r7): 핍과 나팔새 — 앞 장면 자리에서 새 장면 자리로 옮겨 가 보인다(r6 모션 채점 「나팔새가 한 프레임에 순간 이동」) */
-const CAST = ['PipFigure', 'HornBird'] as const
+/** 이어 옮기는 인물: 핍 — 앞 장면 자리에서 새 장면 자리로 옮겨 가 보인다.
+ *  나팔새(HornBird)도 넣어 봤으나(r7) 새 장면 첫 프레임에 이미 끝 자리에 있다가 가운데로 돌아가 2배로 커진 채 날아가 「두 번 순간 이동」이 되었다
+ *  (r7 독립 모션 채점) — 새는 붙잡기를 걷기 전 같은 프레임에 걸 수 있을 때 다시 넣는다. */
+const CAST = ['PipFigure'] as const
 type CastKind = (typeof CAST)[number]
 
 function biggest(root: ParentNode, kind: CastKind): Element | null {
