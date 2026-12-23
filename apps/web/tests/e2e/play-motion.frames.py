@@ -249,8 +249,12 @@ for row in rows:
         lines.append(f"| {row['mode']} | 활동 시작 전환 2초 | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | {len(r['gone'])} {r['gone'][:6]} | — | — | — | {row.get('note', '')} · 핍 {'상자 안' if row.get('pip') else '화면 전체'} 분홍 · 하트 띠 가려짐 {len(r['strip'])} {r['strip'][:6]} (띠 종이 비율 처음 {r['paper0']}) · 분홍 중앙값 {r['pink_median']} · 시트 {name}.png |")
     elif row['seg'] == 'complete-enter':
         r = complete_enter(row)
-        verdict = 'PASS' if r['share'] <= 0.6 else 'FAIL(뜀)'
-        lines.append(f"| {row['mode']} | 하루 마침 들어가기 1.6초 | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | {len(r['gone'])} {r['gone'][:6]} | — | — | {len(r['gaps'])} {r['gaps'][:6]} | 보이는 핍 높이 {r['h0']}→{r['h1']}(100칸 기준) · 한 프레임 최대 변화 몫 {r['share']} {verdict} · 높이가 바뀐 프레임 {r['moving']} · {row.get('note', '')} · 시트 complete-enter.png |")
+        # r9: 판정선 0.6 → 0.4(r8 모션 채점) · 창 안에 마침 화면이 서지 않았거나 핍 높이가 안 바뀌었으면 판정 불가(PASS 가 아니다)
+        if not row.get('changed') or not r['h0'] or not r['h1'] or abs(r['h0'] - r['h1']) < 3:
+            verdict = '판정 불가(장면이 안 바뀜)'
+        else:
+            verdict = 'PASS' if r['share'] <= 0.4 else 'FAIL(뜀)'
+        lines.append(f"| {row['mode']} | 하루 마침 들어가기 3초 | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | {len(r['gone'])} {r['gone'][:6]} | — | — | {len(r['gaps'])} {r['gaps'][:6]} | 보이는 핍 높이 {r['h0']}→{r['h1']}(100칸 기준) · 한 프레임 최대 변화 몫 {r['share']} {verdict} · 높이가 바뀐 프레임 {r['moving']} · {row.get('note', '')} · 시트 {os.path.basename(row['dir'])}.png |")
     elif row['seg'] == 'cold-dive':
         r = cold(row)
         name = os.path.basename(row['dir'])

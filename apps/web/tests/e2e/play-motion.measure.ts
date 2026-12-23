@@ -8,6 +8,7 @@ import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import path from 'node:path'
+import { spawnSync } from 'node:child_process'
 
 const web = path.resolve(import.meta.dirname, '../..')
 const root = path.resolve(web, '../..')
@@ -313,10 +314,16 @@ const islandOpenSkip = await (async () => {
   return { skips: out, late, noOpen, stuck, maxMs: out.length ? Math.max(...out) : null }
 })()
 
-// ── 핍 사라짐·밝기 뜀: play-motion.frames.ts(합성기 프레임) 결과를 함께 싣는다 — 따로 돌린 측정이라 그 시각을 붙인다 ──
+// ── 핍 사라짐·밝기 뜀: play-motion.frames.ts(합성기 프레임)를 이 측정 안에서 새로 돌려 싣는다 ──
+// r9: 예전에는 따로 돌린 frames/now/frames.md 를 그대로 붙여, 고치기 전 표가 새 측정처럼 실렸다(r8 모션 채점). 이번 측정 폴더에 새로 재고,
+// 이 측정이 시작된 뒤 쓴 파일이 아니면 싣지 않는다(미실행 = FAIL). --no-frames 면 돌리지 않고 「미실행」으로 적는다.
 const framesMd = (() => {
-  const f = path.join(root, 'output/play-papercut/motion/frames/now/frames.md')
-  if (!existsSync(f)) return null
+  if (process.argv.includes('--no-frames')) return null
+  const dir = path.join(OUT, 'frames')
+  const f = path.join(dir, 'frames.md')
+  const started = Date.now()
+  const r = spawnSync(process.execPath, ['--experimental-strip-types', path.join(import.meta.dirname, 'play-motion.frames.ts'), '--out', dir, '--only', 'dive,start,complete,cold'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 20 * 60 * 1000 })
+  if (r.status !== 0 || !existsSync(f) || statSync(f).mtimeMs < started) return null
   const rows = readFileSync(f, 'utf8').split('\n').filter(l => /^\| (headless|headed) \|/.test(l))
   return { at: statSync(f).mtime.toISOString(), rows }
 })()
@@ -360,11 +367,11 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
       const out: number[] = []; const after: number[] = []; let last = 0; let diveSeen = false; let seaUnderIsland = false
       let t0 = 0
       window.addEventListener('pointerdown', () => { t0 = performance.now() }, { capture: true, once: true })
-      const end = performance.now() + 2600
+      const end = performance.now() + 4200
       const loop = (t: number) => {
         if (last && t0 && t > t0) (t - t0 <= 720 ? out : after).push(t - last)
         last = t
-        if (t0 && t - t0 > 1600) return resolve({ dts: out, after, diveSeen, seaUnderIsland })
+        if (t0 && t - t0 > 3000) return resolve({ dts: out, after, diveSeen, seaUnderIsland })
         const dive = document.querySelector('.gm-diving')
         if (dive) diveSeen = true
         if (dive && document.querySelector('[data-map-view="island"], .gm-zoom-in')) seaUnderIsland = true
@@ -375,7 +382,9 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
     await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
     const dive = await page.evaluate(() => (window as any).__diveP) as { dts: number[]; after: number[]; diveSeen: boolean; seaUnderIsland: boolean }
     heavy.push({ seg: '바다→섬 당기기(0.72초)', cpu, ...segOf(dive.dts), note: `당기는 동안 섬 화면 뒤에 보던 바다(물결 그리기 멈춤) ${dive.seaUnderIsland ? '그대로 있음' : '없음'}` })
-    heavy.push({ seg: '당기기 뒤 장면 층 준비(0.72~1.6초 · 참고)', cpu, ...segOf(dive.after), note: '움직임이 멈춘 섬 그림 위에서 WebGL 준비 — 판정 밖, 가장 긴 프레임을 기록' })
+    // r9: 판정 안으로(r8 모션 채점 — 이 구간은 둥근 가림이 걷히고 섬 판이 자리 잡는 중이다). 누른 뒤 3초 통째 행도 둔다.
+    heavy.push({ seg: '당기기 뒤 섬 자리 잡기(0.72~3초)', cpu, ...segOf(dive.after), note: '둥근 가림 걷힘 · 장면 층 다시 돌기' })
+    heavy.push({ seg: '데운 길 누른 뒤 3초 통째', cpu, ...segOf([...dive.dts, ...dive.after]), note: '' })
     await page.waitForFunction(() => (window.__pcMotion?.island1?.frames ?? 0) > 0 || window.__pcMotion?.island1?.renderer === 'fallback', null, { timeout: 20000 }).catch(() => undefined)
     const drawn0 = await page.evaluate(() => window.__pcMotion?.island1?.frames ?? 0)
     const walk = await frames(page, 2000)

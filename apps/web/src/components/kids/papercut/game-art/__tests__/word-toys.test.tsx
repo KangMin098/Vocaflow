@@ -6,7 +6,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('@/lib/play-content/sfx', () => ({ sfx: vi.fn() }))
+vi.mock('@/lib/play-content/sfx', () => ({ sfx: vi.fn(), sfxContext: vi.fn(() => null) }))
 vi.mock('../../PapercutRoot', () => ({ wobble: vi.fn(), fold: vi.fn() }))
 
 import { WordToys, type WordToySpec } from '../WordToys'

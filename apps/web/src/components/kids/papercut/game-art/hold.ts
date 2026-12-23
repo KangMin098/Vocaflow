@@ -17,11 +17,16 @@ export function registerSnapshot(canvas: HTMLCanvasElement, snap: () => HTMLCanv
 
 type Held = { el: HTMLElement; source: HTMLElement; pip: DOMRect | null; cast: Partial<Record<CastKind, DOMRect>>; timer: number; born: number }
 let held: Held | null = null
-/** 다음 장면이 오지 않아도 이만큼 뒤에는 걷는다(앱 밖으로 나갈 때) */
-const HOLD_MAX_MS = 1300
 /** 그림 풀기를 이만큼까지만 기다린다 */
 const DECODE_MAX_MS = 700
 const DECODE_BIG_MAX_MS = 2000
+/** 새 핍이 설 때까지 더 붙잡는 상한 */
+const PIP_WAIT_MAX_MS = 600
+/**
+ * 다음 장면이 오지 않아도 이만큼 뒤에는 걷는다(앱 밖으로 나갈 때). r9: 예전 1.3초는 바탕 그림 기다림(2초)보다 짧아, 그림이 늦으면
+ * 붙잡기가 먼저 떨어져 핍이 옮김 없이 큰 핍 → 작은 핍으로 바뀌었다(r8 모션 채점 「붙잡기 상한 < 그림 기다림」). 걷기 쪽 기다림을 다 더한 것보다 길게 둔다.
+ */
+const HOLD_MAX_MS = DECODE_BIG_MAX_MS + PIP_WAIT_MAX_MS + 300
 
 declare global { interface Window { __pcHold?: { held: number; released: number; lastMs: number; flips: number; birdFlips?: number } } }
 function stats() {
@@ -64,7 +69,11 @@ function ensureHeldStyle() {
   st.dataset.pcHold = 'true'
   // 떼었다 다시 붙인 요소는 CSS 움직임이 처음부터 다시 돈다(등장 움직임 — 홈 층이 아래서 올라오며 크림 바탕이 드러났다).
   // 음수 지연 = 이미 한참 지난 것으로(한 번 움직임은 끝 상태 · 되풀이는 어느 한 때) · 전환은 끈다
-  st.textContent = '[data-pc-held],[data-pc-held] *{animation-delay:-60s!important;transition:none!important}'
+  // r9: 붙잡는 동안에도 되풀이 움직임은 돈다(animation-play-state) — 「듣는 중 멈춤」 같은 앞 장면의 멈춤 줄이 남아 누른 뒤 0.3~0.9초 굳어 보였다(r8 모션 채점)
+  st.textContent = '[data-pc-held],[data-pc-held] *{animation-delay:-60s!important;animation-play-state:running!important;transition:none!important}'
+  // 붙잡은 장면은 거의 불투명(0.999)하게 둔다 — 완전히 불투명하면 크롬이 그 밑에 가려진 새 장면의 타일을 그리지(래스터) 않고 미뤄,
+  // 걷는 순간 큰 그림을 한꺼번에 그리느라 화면이 0.2초 남짓 멈췄다(r8 모션 채점: 마침 들어가기 큰 핍 다음 프레임이 217~230ms 뒤 끝 자리).
+  st.textContent += '[data-pc-held="true"]{opacity:.999!important}'
   document.head.appendChild(st)
 }
 
@@ -227,7 +236,7 @@ export function releaseHold(el: HTMLElement | null): void {
     const tick = () => {
       const p = biggestPip(el)
       if (p && shown(p)) { void Promise.race([Promise.all([...p.querySelectorAll('img')].map(i => i.decode().catch(() => undefined))), new Promise(r => window.setTimeout(r, 200))]).then(res); return }
-      if (performance.now() - t0 > 600) { res(undefined); return }
+      if (performance.now() - t0 > PIP_WAIT_MAX_MS) { res(undefined); return }
       requestAnimationFrame(tick)
     }
     tick()
@@ -253,11 +262,18 @@ export function releaseHold(el: HTMLElement | null): void {
         // 껍데기의 제 모양 변환(위치 잡기 translate 등) 위에 옮김을 얹는다 — 덮어쓰면 끝나는 순간 제자리로 튄다
         const base = getComputedStyle(target).transform
         const own = base && base !== 'none' ? ` ${base}` : ''
-        // 껍데기 기준점(아래 가운데)에서 늘리고 줄인다 — 핍 그림 바닥 = 껍데기 바닥으로 본다
+        // 껍데기 기준점(아래 가운데)에서 늘리고 줄인다 — 핍 그림 바닥 = 껍데기 바닥으로 본다.
+        // r9: 기준점은 요소 줄로 두고 키프레임은 transform·opacity 만 — transform-origin 을 키프레임에 넣으면 합성기가 돌리지 못하고
+        // 메인 스레드 움직임이 되어, 새 장면이 화면에 실제로 나오기(래스터·활성화) 전에 시계가 흘러 첫 화면에 이미 끝 자리였다.
+        // 합성기 움직임은 합성기가 실제로 시작한 때가 시작 시각이다.
+        const wasOrigin = target.style.transformOrigin
+        target.style.transformOrigin = '50% 100%'
         const anim = target.animate?.(
-          [{ transform: `translate(${dx}px, ${dy}px) scale(${k})${own}`, transformOrigin: '50% 100%', opacity: 1 }, { transform: own.trim() || 'none', transformOrigin: '50% 100%', opacity: 1 }],
+          [{ transform: `translate(${dx}px, ${dy}px) scale(${k})${own}`, opacity: 1 }, { transform: own.trim() || 'none', opacity: 1 }],
           { duration: 420, easing: 'cubic-bezier(.2,.8,.25,1)' },
         )
+        if (anim) { const back = () => { target.style.transformOrigin = wasOrigin }; anim.addEventListener('finish', back); anim.addEventListener('cancel', back) }
+        else target.style.transformOrigin = wasOrigin
         if (anim) stallSafe(anim)
         // 옮겨 가는 동안 인물은 보기 카드 위에 선다 — 앞 장면 핍 자리(그루터기 가운데)는 새 장면의 첫 카드 자리라, 카드 밑에서 빠져나오며
         // 한두 프레임 핍이 0 마리로 보였다(r6 프레임 start-player2). 인물을 담은 쌓임 칸(z-index 가 있는 조상)만 잠시 올린다.

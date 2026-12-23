@@ -29,7 +29,8 @@ const ref = argv.includes('--ref') ? argv[argv.indexOf('--ref') + 1] : null
 // --only dive,start,complete,cold,camera: 그 구간만(빠른 되풀이 · 결과는 같은 frames.md 에 그 줄만)
 const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1]!.split(',') : null
 const want = (seg: string) => !only || only.includes(seg)
-const OUT = path.join(root, 'output/play-papercut/motion/frames', ref ? `ref-${ref}` : 'now')
+// --out <dir>: 결과 폴더(measure.ts 가 매번 새로 재어 싣는다 — r9)
+const OUT = argv.includes('--out') ? path.resolve(argv[argv.indexOf('--out') + 1]!) : path.join(root, 'output/play-papercut/motion/frames', ref ? `ref-${ref}` : 'now')
 const fromRef = ref ? [{
   name: 'papercut-at-ref',
   setup(b: any) {
@@ -109,7 +110,7 @@ function birdVerdict(track: { x: number; y: number; h: number }[]): string {
   return `새 거리 ${Math.round(D)}px · 최대 한 걸음 ${Math.round(S)}px(${(S / D).toFixed(2)}) · 되돌아감 ${back} · 높이 ${Math.round(a.h)}→${Math.round(z.h)} 범위 밖 ${over ? '있음' : '없음'} → 새 ${ok ? 'PASS' : 'FAIL'}`
 }
 
-const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][] }[] = []
+const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][]; pip?: number[]; changed?: boolean }[] = []
 for (const mode of ['headless', 'headed'] as const) {
   if (want('dive')) {
   const { browser, page } = await open(mode === 'headless')
@@ -212,7 +213,8 @@ for (const mode of ['headless', 'headed'] as const) {
     await b3.close()
   }
   // 5b) 하루 마침 들어가기(r7) — 고르기 화면에서 마침 화면으로 바꿀 때 큰 핍이 작은 핍 자리로 옮겨 가는가(r6 그림 채점: 3프레임 크기 뜀)
-  if (want('complete')) {
+  // r9: 실제 창(headed)은 3회(r8 모션 채점 — 래스터 멈춤은 3회 중 2회 나왔다)
+  if (want('complete')) for (let rep = 0; rep < (mode === 'headed' ? 3 : 1); rep++) {
     const { browser: b5, page: p5 } = await open(mode === 'headless')
     await p5.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
     await p5.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
@@ -231,14 +233,23 @@ for (const mode of ['headless', 'headed'] as const) {
       return best
     })
     const before5 = await box5()
-    const dir5 = path.join(OUT, mode, 'complete-enter')
-    await screencast(p5, dir5, 1600, async () => { await p5.evaluate(() => (window as any).__fixtureScene?.('complete')) })
+    const dir5 = path.join(OUT, mode, rep ? `complete-enter-${rep + 1}` : 'complete-enter')
+    // r9: 창 3초(r8 모션 채점 — 1.6초 창 안에 마침 화면이 아예 오지 않아도 PASS 를 냈다). 마침 화면이 서고 붙잡기가 걷힌 때를 쪽에서 잰다.
+    const released0 = await p5.evaluate(() => (window as any).__pcHold?.released ?? 0)
+    await p5.evaluate(() => {
+      const w = window as any
+      w.__cEnter = { asked: performance.now(), shown: 0 }
+      new MutationObserver(() => { if (!w.__cEnter.shown && document.querySelector('[data-art-scene="complete"]') && !document.querySelector('[data-pc-held="true"]')) w.__cEnter.shown = performance.now() })
+        .observe(document.body, { subtree: true, childList: true, attributes: true })
+    })
+    await screencast(p5, dir5, 3000, async () => { await p5.evaluate(() => (window as any).__fixtureScene?.('complete')) })
+    const enter5 = await p5.evaluate(() => { const c = (window as any).__cEnter; return { changed: !!document.querySelector('[data-art-scene="complete"]'), shownMs: c?.shown ? Math.round(c.shown - c.asked) : null, released: (window as any).__pcHold?.released ?? 0 } })
     const after5 = await box5()
     const union5 = before5 && after5
       ? [Math.min(before5[0], after5[0]), Math.min(before5[1], after5[1]), Math.max(before5[0] + before5[2], after5[0] + after5[2]) - Math.min(before5[0], after5[0]), Math.max(before5[1] + before5[3], after5[1] + after5[3]) - Math.min(before5[1], after5[1])]
       : (before5 ?? after5)
     const hold5 = await p5.evaluate(() => (window as any).__pcHold ?? null)
-    rows.push({ mode, seg: 'complete-enter', dir: dir5, pip: union5 ?? undefined, note: `핍 높이 ${before5 ? Math.round(before5[3]) : '?'}→${after5 ? Math.round(after5[3]) : '?'}px · 옮김 ${hold5?.flips ?? 0}회` })
+    rows.push({ mode, seg: 'complete-enter', dir: dir5, pip: union5 ?? undefined, changed: enter5.changed && enter5.released > released0, note: `핍 높이 ${before5 ? Math.round(before5[3]) : '?'}→${after5 ? Math.round(after5[3]) : '?'}px · 옮김 ${hold5?.flips ?? 0}회 · 마침 화면 ${enter5.changed ? `섬(붙잡기 걷힘 ${enter5.shownMs ?? '?'}ms)` : '안 옴'}` })
     await b5.close()
   }
   // 6) 차가운 길 바다→섬 — 홈에서 바다로 고정 화면을 바꾼 직후(데우기 전) 섬 1 누름

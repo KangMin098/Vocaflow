@@ -12,12 +12,14 @@ import { seedOf } from './cut-shapes'
 import { ArtSvg, Piece, blob, capsule, C, type ArtProps } from './art/paper'
 import { Crayon, HornBird, Megaphone, OpenBook, PipFigure } from './art'
 import type { KidsActivity } from '../contracts'
-import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { ArtScene, artSceneAttrs, gameAsset, useGameArtOn, useLayer } from './game-art/context'
 import { useRegisterActiveScene } from './game-art/active-scene'
 import type { ArtSceneName } from './game-art/scenes'
 import { press } from './PaperChoice'
-import { useRef } from 'react'
+import { startTransition, useRef } from 'react'
 import { useHoldScene } from './game-art/hold'
+import { usePrewarm } from './game-art/prewarm'
+import { wordArtScreen } from './game-art/word-art'
 
 /** 활동 종류 → 그 활동의 물건(듣기=나팔새 · 말하기=확성기 · 쓰기=크레용 · 읽기=펼친 책). */
 export function activityArtOf(kind: KidsActivity['kind']): ComponentType<ArtProps> {
@@ -82,6 +84,10 @@ function InvitationScene({ activity, onStart, busy, scene }: { activity: KidsAct
   // 시작을 누르면 이 시작 화면을 활동 화면 그림이 풀릴 때까지 붙잡고, 핍은 같은 핍이 제자리로 옮겨 간다(r5 §1·§3)
   const self = useRef<HTMLDivElement>(null)
   useHoldScene(self)
+  // r9: 시작을 누르기 전에 활동 화면 그림(그루터기 무대 · 보기 낱말 원화)을 받아 풀어 둔다 — 누른 뒤 앞 화면을 붙잡는 시간이 짧아진다
+  const choiceWords = 'choices' in activity && Array.isArray(activity.choices) ? (activity.choices as readonly { word?: string }[]).map(c => c?.word) : []
+  const nextArt = wordArtScreen(choiceWords, artOn)
+  usePrewarm(artOn ? [gameAsset('stage-stump-island1')?.src, ...Object.values(nextArt ?? {})] : [])
   return (
     <div ref={self} className="pc-invite" data-kind={activity.kind} data-testid="kids-activity-invitation" {...(scene ? artSceneAttrs(scene, artOn) : {})}>
       {stage && <img className="pc-invite-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
@@ -91,7 +97,7 @@ function InvitationScene({ activity, onStart, busy, scene }: { activity: KidsAct
       <CutButton kind="pebble" seed={seedOf(activity.id)} fill="var(--pc-paper)" aspect={1.25} lift={3}
         className={`pc-invite-start pc-stand${busy ? '' : ' pc-glint'}`} style={{ ['--pc-stand-i' as string]: 1 }}
         aria-label="안내 듣고 활동 시작" aria-busy={busy} disabled={busy}
-        onClick={e => { wobble(e.currentTarget, 'paper-swish'); onStart() }}>
+        onClick={e => { wobble(e.currentTarget, 'paper-swish'); startTransition(() => onStart()) }}>
         {activity.kind === 'trace'
           ? <span className="pc-word pc-invite-letter" aria-hidden="true">{activity.letter}</span>
           : <Art size={128} className="pc-breathe" />}

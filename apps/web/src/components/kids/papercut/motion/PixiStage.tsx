@@ -105,11 +105,20 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
     const stats: MotionStats = { renderer: 'none', frames: 0, dts: [], shed: [], running: false, fpsCap: 60, textures: 0, initMs: 0, ambient: [], ambientScale: 1, particles: 0, pressAt: [] }
     window.__pcMotion = { ...(window.__pcMotion ?? {}), [name]: stats }
 
+    // r9: 멈춘 채 세우는 장면 층(숨겨 데우는 섬)은 큰 한 덩어리 일(WebGL 준비 · 장면 짓기)을 한가한 틈에 한다 — 배가 당겨 가는 프레임
+    //   사이에 끼어 67~233ms 프레임을 냈다(r8 모션 채점 차가운 길). 늦어도 timeout 뒤에는 한다.
+    const gate = (timeout: number) => new Promise<void>(res => {
+      if (!pausedRef.current) { res(); return }
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+      if (w.requestIdleCallback) w.requestIdleCallback(() => res(), { timeout }); else window.setTimeout(res, 0)
+    })
     ;(async () => {
       try {
         PIXI = await import('pixi.js')
         if (cancelled) return
         if (!PIXI.isWebGLSupported()) throw new Error('webgl-unsupported')
+        await gate(600)
+        if (cancelled) return
         app = new PIXI.Application()
         await app.init({
           preference: ['webgl'] as unknown as 'webgl',
@@ -142,6 +151,8 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         }
         stats.renderer = app.renderer.name
         const size = () => ({ w: el.clientWidth, h: el.clientHeight })
+        await gate(600)
+        if (cancelled) { app.destroy(true, { children: true }); app = null; return }
         handle = await buildRef.current({ PIXI, app, root: app.stage, size, reduced })
         if (cancelled) return
         held = [...handle.urls]

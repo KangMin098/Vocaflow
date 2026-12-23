@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as R
 import { createPortal } from 'react-dom'
 import { wobble, fold } from '../PapercutRoot'
 import { gameAsset } from './context'
-import { sfx } from '@/lib/play-content/sfx'
+import { sfx, sfxContext } from '@/lib/play-content/sfx'
 
 export type WordToySpec = {
   /** 영어 낱말(꼬리표 글 · 짝 맞추기 열쇠) */
@@ -33,9 +33,48 @@ export type WordToySpec = {
 }
 
 let voice: HTMLAudioElement | null = null
+/**
+ * 미리 풀어 둔 낱말 녹음(r9 — r8 모션 채점: 숨은 audio 의 play() 는 꼬리표와 맞지만 실제 재생 시작 `playing` 이 48~167ms 늦었다.
+ * 파일 받기·풀기가 누른 뒤에 일어났다). 바다에 들어올 때 기존 녹음 파일을 받아 효과음과 같은 소리 장치의 AudioBuffer 로 풀어 두고,
+ * 누르면 그 버퍼를 바로 튼다. 새 음성 생성 없음 — 같은 녹음 파일이다.
+ */
+const buffers = new Map<string, AudioBuffer>()
+const loading = new Set<string>()
+export function warmWords(srcs: readonly string[]): void {
+  const ctx = sfxContext()
+  if (!ctx || typeof fetch === 'undefined') return
+  for (const src of srcs) {
+    if (!src || buffers.has(src) || loading.has(src)) continue
+    loading.add(src)
+    void fetch(src).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then(b => ctx.decodeAudioData(b))
+      .then(buf => { buffers.set(src, buf) })
+      .catch(() => undefined)
+      .finally(() => loading.delete(src))
+  }
+}
+let source: AudioBufferSourceNode | null = null
+/** 풀어 둔 버퍼로 바로 낸다 — 장치가 깨어 있지 않거나 버퍼가 없으면 false(숨은 audio 로 낸다) */
+function sayBuffer(src: string): boolean {
+  const buf = buffers.get(src)
+  const ctx = sfxContext()
+  if (!buf || !ctx) return false
+  if (ctx.state !== 'running') { void ctx.resume().catch(() => undefined); return false }
+  try {
+    source?.stop()
+    const node = ctx.createBufferSource()
+    node.buffer = buf
+    node.connect(ctx.destination)
+    node.start()
+    source = node
+    node.onended = () => { if (source === node) source = null }
+    return true
+  } catch { return false }
+}
 /** 낱말 소리 — 앞 낱말이 나는 중이면 끊고 새로 낸다 */
 export function sayWord(src: string): void {
   if (typeof document === 'undefined') return
+  const quick = sayBuffer(src)
   if (!voice) {
     voice = document.createElement('audio')
     voice.preload = 'auto'
@@ -47,6 +86,8 @@ export function sayWord(src: string): void {
     voice.pause()
     if (!voice.src.endsWith(src)) voice.src = src
     voice.currentTime = 0
+    // 버퍼로 냈으면 숨은 audio 는 소리 없이(음량 0) 같은 길이로 돈다 — 효과음 낮추기(speechPlaying)가 「말소리 중」을 이 요소로 안다
+    voice.volume = quick ? 0 : 1
     void voice.play().catch(() => undefined)
   } catch { /* 소리를 못 내도 놀이는 이어진다 */ }
 }
@@ -94,6 +135,9 @@ export function WordToys({ toys, match, seed = 7, className, onSay }: { toys: re
   const stripArt = gameAsset('prop-ribbon')
   const all = toys.filter(t => match?.includes(t.word))
   const done = all.length > 0 && all.every(t => pinned.includes(t.word))
+  // 앱 목소리로 내지 않는 놀잇감(바다)은 들어올 때 녹음을 미리 풀어 둔다
+  const audioKey = onSay ? '' : toys.map(t => t.audio).join('|')
+  useEffect(() => { if (audioKey) warmWords(audioKey.split('|')) }, [audioKey])
 
   function say(spec: WordToySpec, el: Element | null) {
     wobble(el, 'paper-tick')

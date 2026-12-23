@@ -126,23 +126,28 @@ await wait(800)
 for (const w of targets) { await page.locator(`.wt-toy[data-word-target="${w}"]`).first().click(); await wait(1700) }
 await wait(500)
 const logs = await page.evaluate(() => (window as any).__toyLog) as { kind: string; at: number; src?: string }[]
+// 소리 장치 지연(장치 → 스피커): 버퍼 재생 시작에 더해 「실제 소리 시작」으로 본다
+const latMs = await page.evaluate(() => { const C = (window as any).AudioContext; try { const c = new C(); const v = ((c.baseLatency ?? 0) + (c.outputLatency ?? 0)) * 1000; void c.close(); return Math.round(v) } catch { return 0 } }) as number
 await rec.finish()
 
 // 꼬리표 커짐(data-saying) 마다 그 뒤 첫 낱말 소리(audio-play) 까지
 const sayRows = logs.filter(l => l.kind === 'tag-saying' && l.at >= t0).map(s => {
   const snd = logs.find(l => l.kind === 'audio-play' && Math.abs(l.at - s.at) < 600)
   const on = snd ? logs.find(l => l.kind === 'audio-playing' && l.at >= snd.at && l.at - snd.at < 1000) : undefined
+  // r9: 미리 풀어 둔 버퍼로 내면 AudioBufferSourceNode.start(+ 장치 지연)가 실제 소리 시작이다. 없으면 미디어 playing.
+  const buf = logs.find(l => l.kind === 'webaudio-start' && Math.abs(l.at - s.at) < 600)
   const d = snd ? Math.round(snd.at - s.at) : null
-  const dOn = on ? Math.round(on.at - s.at) : null
-  return `| ${s.src} | ${Math.round(s.at - t0)} | ${snd ? `${snd.src} · ${Math.round(snd.at - t0)}` : '없음'} | ${d === null ? 'FAIL(소리 없음)' : `${d} ms ${Math.abs(d) <= 100 ? 'PASS' : 'FAIL'}`} | ${dOn === null ? '—' : `${dOn} ms`} |`
+  const real = buf ? buf.at + latMs : on?.at
+  const dOn = real === undefined ? null : Math.round(real - s.at)
+  return `| ${s.src} | ${Math.round(s.at - t0)} | ${snd ? `${snd.src} · ${Math.round(snd.at - t0)}` : '없음'} | ${d === null ? '—' : `${d} ms`} | ${dOn === null ? 'FAIL(소리 없음)' : `${dOn} ms ${buf ? '(버퍼)' : '(playing)'} ${Math.abs(dOn) <= 50 ? 'PASS' : 'FAIL'}`} |`
 })
 const md = [
   '# 바다 낱말 놀잇감 — 끌기·소리 증거', '',
   `- 녹화: \`toys-sea.webm\`(1194×834 · 고정 화면 · DB·로그인 없음) · 카드 ${words.join(', ')} · 그림 ${targets.join(', ')}`, '',
   '| 동작 | 결과 |', '| --- | --- |', ...rows, '',
   '## 꼬리표 커짐과 낱말 소리 시각(기준: 맞는 끌기 시작, ms)', '',
-  '- 꼬리표 커짐 = `data-saying` 이 붙은 때 · 소리 = 녹음 낱말 파일의 `play()` 호출 시각(새 음성 생성 없음, 기존 녹음). 판정 |차이| ≤ 100ms. 「실제 재생 시작」 = 미디어 `playing` 이벤트(파일을 받아 소리가 나기 시작한 때 · 참고).', '',
-  '| 낱말 | 꼬리표 커짐 | 소리 play() (파일 · 시각) | 차이 | 실제 재생 시작(playing) 차이 |', '| --- | --- | --- | --- | --- |', ...sayRows, '',
+  `- 꼬리표 커짐 = \`data-saying\` 이 붙은 때 · 판정 = **실제 소리 시작** |차이| ≤ 50ms(r9 — r8 채점 제안). 실제 소리 시작 = 미리 풀어 둔 버퍼의 \`AudioBufferSourceNode.start\` + 장치 지연 ${latMs}ms, 버퍼가 없으면 미디어 \`playing\`. \`play()\` 호출 차이는 참고(버퍼로 낼 때 숨은 audio 는 음량 0 으로 말소리 신호만 낸다). 새 음성 생성 없음, 기존 녹음.`, '',
+  '| 낱말 | 꼬리표 커짐 | 숨은 audio play() (파일 · 시각) | play() 차이(참고) | 실제 소리 시작 차이 · 판정 |', '| --- | --- | --- | --- | --- |', ...sayRows, '',
 ]
 writeFileSync(path.join(OUT, 'toys.md'), md.join('\n') + '\n')
 console.log(md.join('\n'))
