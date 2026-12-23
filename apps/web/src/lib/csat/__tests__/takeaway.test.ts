@@ -11,7 +11,7 @@ import { bankOf } from '@/components/csat/bundle/Takeaway'
 import { criterionViewOf } from '../criteria/my-criteria'
 import { TEACHING_MODELS } from '../teaching-contract'
 import built from '../method/ledger/criteria.json'
-import { endingLines, isProvisionalTakeaway, isTakeawayLine, LEGACY_V1_LINES, LEGACY_V2_DRAFT_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
+import { endingLines, isProvisionalTakeaway, isTakeawayLine, LEGACY_V1_LINES, LEGACY_V2_DRAFT_LINES, RETIRED_V2_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
 
 import blank from '../bundles/blank-01.lecture.json'
 import gist from '../bundles/gist-01.lecture.json'
@@ -84,7 +84,7 @@ describe('가져갈 한 줄 — 정본', () => {
 
   it('후렴 = 한 줄 — 모든 묶음 강의의 후렴 · 맺음이 그 유형의 새 한 줄, 문항 강의의 맺음은 새 한 줄 또는 조건 갈래 맺음(core + but)이고 옛 v1 글자는 남지 않는다', () => {
     const dir = path.resolve(__dirname, '..')
-    const legacy = new Set([...Object.keys(LEGACY_V1_LINES), ...Object.keys(LEGACY_V2_DRAFT_LINES)])
+    const legacy = new Set([...Object.keys(LEGACY_V1_LINES), ...Object.keys(LEGACY_V2_DRAFT_LINES), ...Object.keys(RETIRED_V2_LINES)])
     // 본질만 따로 쓴 자리도 옛 글자가 남지 않는다 — 18:15 고침에서 그대로 둔 본질은 제외
     const nowCores = new Set(Object.values(TAKEAWAYS).map((t) => t.core))
     const legacyCores = new Set([...legacy].map((l) => l.slice(0, l.indexOf('. ') + 1)).filter((c) => !nowCores.has(c)))

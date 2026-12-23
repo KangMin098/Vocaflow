@@ -132,6 +132,12 @@ export const LEGACY_V2_DRAFT_LINES: Readonly<Record<string, readonly string[]>> 
   '장문 제목은 글 전체의 축을 하나로 줄인 말. 끝 단락 결론으로 요점을 잡고 비유는 풀어 맞댄다.': ['X-TITLE'],
 }
 
+/** 고쳐서 물러난 v2 한 줄 → 유형. 그 글자로 저장된 「내 기준」을 같은 유형으로 읽기 위한 표 — 한 줄을 고칠 때 옛 글자를 여기 더한다. */
+export const RETIRED_V2_LINES: Readonly<Record<string, readonly string[]>> = {
+  // 2026-12-24 — 내용 낱말이 들어가는 두 칸(2014B#36 · 2017#42)에 맞지 않아 원장 본질(관계 말)에 맞춤
+  '두 빈칸에는 However · For example 같은 이음말이 빠졌다. 칸 앞뒤가 같은 쪽인지 반대인지, 예인지 결론인지 본다.': ['R-BLANK2', 'X-BLANK2'],
+}
+
 export function takeawayOf(typeId: string | null | undefined): Takeaway | null {
   const base = typeId ? (TAKEAWAYS[typeId] ?? null) : null
   if (!base) return null
@@ -143,7 +149,7 @@ export function takeawayOf(typeId: string | null | undefined): Takeaway | null {
 export function takeawayTypesOfLine(text: string): string[] {
   const t = text.trim()
   const now = Object.entries(TAKEAWAYS).flatMap(([id, x]) => (x.line === t ? [id] : []))
-  return now.length ? now : [...(LEGACY_V1_LINES[t] ?? LEGACY_V2_DRAFT_LINES[t] ?? [])]
+  return now.length ? now : [...(LEGACY_V1_LINES[t] ?? LEGACY_V2_DRAFT_LINES[t] ?? RETIRED_V2_LINES[t] ?? [])]
 }
 
 /** 묶음에서 저장한 기준인가 — 저장 글이 26유형 가져갈 한 줄(지금 또는 옛 v1)과 같다(지시문 7 §5: 재확인에서 판단 뒤에만 보인다) */
