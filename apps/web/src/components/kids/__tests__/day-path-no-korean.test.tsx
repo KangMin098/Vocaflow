@@ -12,6 +12,9 @@ import type { KidsActivity, KidsCourse, KidsWord } from '../contracts'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import type { TodayBookPick } from '@/lib/play-content/book-reads'
 import type { GuideBook } from '../guide/guide-types'
+import { COURSE_2_TO_5, openedSky, skyIlls, skyShelf } from '@/lib/play-content/__fixtures__/sky-things-open'
+import { pickTodayBook, withoutAnswers } from '@/lib/play-content/book-reads'
+import type { PictureWalkBook } from '@/lib/play-content/picture-walk'
 
 const mocks = vi.hoisted(() => ({ play: vi.fn(), stop: vi.fn(), retry: vi.fn(), track: vi.fn(), refresh: vi.fn(), push: vi.fn() }))
 vi.mock('../useKidsAudio', () => ({ useKidsAudio: () => ({ ...mocks, failed: false, playing: false, activeSrc: null, position: () => 0 }) }))
@@ -200,5 +203,60 @@ describe('하루의 길 — 아이 화면에 보이는 한국어·남은 수 문
     await render(<PlayGrowthTree growth={value} childId="kid" levelOrder={1} recallCorrect={4} onNextPlay={() => undefined} />)
     for (const details of host.querySelectorAll('details')) details.open = true
     expectChildText('growth-tree')
+  })
+})
+
+// ── 13차: 유닛 맞춤 이야기 sky-things 의 책 자리(완료 · 홈 · 책 안) — 시험 안 열린 판(실제 꾸러미 + 낭독 자리) ──
+/** 비교·재촉(아이 화면 · 화면 읽기 글까지): 다른 아이·평균·또래·서두르기 */
+const COMPARE = [/다른 (아이|친구)|친구들(보다|은)|평균|또래|빨리|서둘러|늦었|\bfaster\b|\bhurry\b|\baverage\b|\bother (kids|children)\b|\bbetter than\b|\bbehind\b/i]
+function compareWords(root: Element): string[] {
+  const text = textNodes(root).filter(node => !node.parentElement?.closest('script, style, template')).map(node => node.data)
+  const labels = [...root.querySelectorAll('[aria-label]')].map(el => el.getAttribute('aria-label') ?? '')
+  return [...text, ...labels].filter(line => COMPARE.some(rule => rule.test(line)))
+}
+function expectBookSlot(label: string) {
+  expectChildText(label)
+  expect({ screen: label, compare: compareWords(host) }).toEqual({ screen: label, compare: [] })
+}
+const skyPick = () => withoutAnswers(pickTodayBook(skyShelf(), { learnedWords: COURSE_2_TO_5, readBookIds: [], now: new Date('2026-12-23T03:00:00Z'), island: 1 })!)
+const skyMeetPick = () => withoutAnswers(pickTodayBook(skyShelf(openedSky({ premeetBlue: true })), { learnedWords: COURSE_2_TO_5.filter(word => word !== 'blue'), readBookIds: [], now: new Date('2026-12-23T03:00:00Z'), island: 1 })!)
+const walkBook: PictureWalkBook = { id: 'walk-1', revision: 1, title: 'Sky', cover: '/kids/media/test/cover.webp', pages: [{ image: '/kids/media/test/p1.webp', imageAlt: 'A sun.', point: 'sun', sound: null }] } as unknown as PictureWalkBook
+
+describe('13차 책 자리 — sky-things(완료 · 홈 · 책 안) 아이 화면 한국어 0 · 재촉·비교 0', () => {
+  it('완료 화면: 오늘의 책 입구(sky-things) · 그림 산책 입구', async () => {
+    await render(<KidsComplete course={firstCourse} metBefore={['sun']} todayBook={<PlayTodayBook childId="kid" pick={skyPick()} />} />)
+    expect(host.querySelector('[data-destination="today-book"]')).not.toBeNull()
+    expectBookSlot('complete-sky')
+    const { PlayPictureWalk } = await import('../PlayPictureWalk')
+    await render(<KidsComplete course={firstCourse} metBefore={['sun']} todayBook={<PlayPictureWalk childId="kid" walks={[walkBook]} />} />)
+    expectBookSlot('complete-walk')
+  })
+  it('홈: 내 책장의 오늘의 책 자리(sky-things)', async () => {
+    const actions = { books: async () => [], readBooks: async () => [], mail: async () => [], rereads: async () => [], check: vi.fn(), save: vi.fn(), explore: vi.fn(), linkDone: vi.fn().mockResolvedValue(undefined) } as unknown as GuideHomeActions
+    await render(<GuideHomeShelf childId="kid" actions={actions} readVersion={0} today={{ book: skyPick().book, start: () => undefined }} />)
+    await settle()
+    expectBookSlot('home-sky')
+  })
+  it('책 안: 미리 만나기(point_only) → 8쪽 → 질문 하나 → 다 읽음', async () => {
+    const pick = skyMeetPick()
+    await render(<PlayTodayBook childId="kid" pick={pick} onRecord={async () => undefined} onCheck={async () => ({ answer: skyIlls[4].url })} />)
+    expectBookSlot('sky-cover')
+    await click(host.querySelector('[data-destination="today-book"]'))
+    await settle()
+    expect(host.querySelector('section[aria-label="책 낱말 미리 만나기"]')).not.toBeNull()
+    expectBookSlot('sky-meet')
+    await click([...host.querySelectorAll('section[aria-label="책 낱말 미리 만나기"] button')].find(button => button.textContent?.includes('책 읽으러 가기')))
+    await settle()
+    for (let n = 1; n <= 8; n++) {
+      expectBookSlot(`sky-page-${n}`)
+      await click(host.querySelector(`button[aria-label="${n < 8 ? '다음 쪽' : '질문으로'}"]`))
+      await settle()
+    }
+    expect(host.querySelector('[aria-label="그림 고르기"]')).not.toBeNull()
+    expectBookSlot('sky-ask')
+    await click(host.querySelectorAll('[aria-label="그림 고르기"] button')[1])
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 950)) })
+    expect(host.querySelector('.kids-today-book')?.getAttribute('data-step')).toBe('done')
+    expectBookSlot('sky-done')
   })
 })

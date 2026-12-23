@@ -28,9 +28,11 @@ describe('주간 리포트 읽은 양', () => {
     ])
     expect(rows.lastWeek.every(row => row.note === null)).toBe(true)
   })
-  it('지난주에 값이 있으면 이번 주를 지난주와 비교한다', () => {
-    const rows = readingRows({ now: totals(3, 1, 300, 120), week: totals(2, 2, 200, 120), before: totals(0, 0, 0, 0) })!
-    expect(rows.thisWeek!.map(row => row.note)).toEqual(['지난주보다 +1권', '지난주보다 +100개', '지난주와 같아요', '지난주 100%'])
+  it('이번 주 지금까지는 지난주에 값이 있어도 비교하지 않는다(13차 — 끝나지 않은 주의 「지난주보다 −1권」은 모자람으로 읽힌다)', () => {
+    const rows = readingRows({ now: totals(0, 0, 0, 0), week: totals(1, 0, 0, 60), before: totals(0, 0, 0, 0) })!
+    expect(rows.thisWeek!.map(row => row.note)).toEqual([null, null, null])
+    const more = readingRows({ now: totals(3, 1, 300, 120), week: totals(2, 2, 200, 120), before: totals(0, 0, 0, 0) })!
+    expect(more.thisWeek!.map(row => row.note)).toEqual([null, null, null, null])
   })
   it('책이 없으면 비율 줄을 그리지 않는다(10차 — 「기록 없음」이 모자람처럼 읽혔다)', () => {
     const rows = readingRows({ week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) })!
@@ -89,4 +91,23 @@ describe('이정표 글', () => {
     expect(milestoneLabel(1000)).toEqual({ en: '1,000 words', ko: '읽은 낱말 천 개를 지났어요' })
     expect(milestoneLabel(100000).ko).toBe('읽은 낱말 십만 개를 지났어요')
   })
+})
+
+describe('책 자리 문구 다시 훑기(13차) — 재촉·다른 아이 비교 없음', () => {
+  // 비교는 끝난 지난주를 이 아이의 그 전 주와만 한다(「그 전 주보다 +1권」). 이번 주 지금까지는 비교하지 않는다. 다른 아이·평균·또래·목표·남은 수·서두르기는 어느 경우에도 없다.
+  const NOT = /다른 (아이|친구)|친구들|평균|또래|상위|하위|순위|목표|남았|남은|더 읽으면|더 읽어|빨리|서둘|늦|부족|모자|못 했|안 했|기록 없음/
+  const cases = [
+    { now: totals(0, 0, 0, 0), week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) },
+    { now: totals(1, 0, 33, 60, 1), week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) },
+    { now: totals(3, 1, 300, 120, 2), week: totals(2, 2, 200, 120, 1), before: totals(4, 0, 500, 300) },
+    { week: totals(0, 0, 0, 120, 2), before: totals(3, 1, 90, 60) },
+  ]
+  for (const [i, reading] of cases.entries()) for (const walks of [null, { lastWeek: 0, thisWeek: 0 }, { lastWeek: 2, thisWeek: 1 }]) {
+    it(`경우 ${i + 1} · 그림 산책 ${walks ? walks.thisWeek + walks.lastWeek : '모름'}`, () => {
+      const text = JSON.stringify([readingRows(reading, walks), walkOnlyNote(reading, walks)])
+      expect(text).not.toMatch(NOT)
+      // 다른 기간과의 차이 문구는 이 아이의 지난 기간만 가리킨다.
+      for (const note of text.match(/[^"]*보다[^"]*/g) ?? []) expect(note).toMatch(/^그 전 주보다 /)
+    })
+  }
 })

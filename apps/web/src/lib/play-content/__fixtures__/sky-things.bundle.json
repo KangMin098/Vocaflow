@@ -1,0 +1,57 @@
+{
+ "_made_from": "13차: dev DB play_book_bundles(book_id 09153631-171d-4fcd-9961-f96d77b0f49c, revision 1, status draft, updated_at 2026-12-23 07:29:44.648988+00) + library_books 같은 id 를 읽기만 해 그대로 옮김. 낭독(narration_v2)·쪽 글(page_words)·개발 관문(dev_gates)·release 는 이 시점 DB 에 없다.",
+ "bundle": {
+  "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+  "revision": 1,
+  "status": "draft",
+  "elements": {
+   "try": { "kind": "hidden_picture", "note_ko": "컵 그림과 책 그림을 찾아 짚으며 이름을 말해 보아요." },
+   "level": 1,
+   "story": { "source": "original" },
+   "words": ["sun", "moon", "star", "cup", "book", "egg"],
+   "schema": "vocaflow/play-book-bundle@1",
+   "series": { "id": "theme:island-1-units", "kind": "theme", "name": "Sound Island unit stories", "order": 1, "judged": [] },
+   "opening": { "word": "sun", "illustration": 0 },
+   "premeet": { "met": ["book", "cup", "egg", "moon", "rain", "star", "sun"], "names": [], "words": [] },
+   "questions": [
+    { "answer": 0, "choices": [4, 5, 2], "prompt_ko": "컵이 있는 그림은 어느 것일까요?" },
+    { "answer": 1, "choices": [3, 5, 1], "prompt_ko": "책이 있는 그림은 어느 것일까요?" },
+    { "answer": 0, "choices": [7, 0, 4], "prompt_ko": "알이 있는 그림은 어느 것일까요?" }
+   ],
+   "talk_card": { "answer_en": "I see a red cup.", "question_ko": "무엇이 보이니?" },
+   "read_aloud": {
+    "version": 1,
+    "questions": [
+     { "answer": 1, "choices": [3, 4, 5], "evidence": { "basis": "text", "quote": "Here is my red cup.", "illustration": 4 }, "prompt_ko": "빨간 컵은 어느 그림에 있었나요?" }
+    ],
+    "question_judges": [
+     { "at": "2026-12-23T03:58:58.588Z", "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d", "kind": "ai_review", "note": "열리는 책 8차 1회차 질문 판정(question_ok)", "actor": "claude-r8-unitfit-r1", "model": "claude-sonnet-5-5", "verdict": "agree" },
+     { "at": "2026-12-23T03:59:01.000Z", "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d", "kind": "ai_review", "note": "열리는 책 8차 1회차 질문 판정(question_ok)", "actor": "codex-r8-unitfit-r1", "model": "GPT-6", "verdict": "agree" }
+    ],
+    "text_picture_judges": [
+     { "at": "2026-12-23T03:58:58.588Z", "sha": "0ef409359247376e7a48ad38c6e6e02d1de4a29b60bb1bd8f273b819f6290449", "kind": "ai_review", "actor": "claude-r8-unitfit-r1", "model": "claude-sonnet-5-5", "verdict": "agree" },
+     { "at": "2026-12-23T03:59:01.000Z", "sha": "0ef409359247376e7a48ad38c6e6e02d1de4a29b60bb1bd8f273b819f6290449", "kind": "ai_review", "actor": "codex-r8-unitfit-r1", "model": "GPT-6", "verdict": "agree" }
+    ]
+   },
+   "word_count": 33,
+   "home_mission_ko": "집에 있는 컵과 책을 찾아 cup, book 하고 말해 보기",
+   "word_count_basis": { "pages": 8, "counts": [33, 33], "method": "pages@1", "excluded": [], "counted_at": "2026-12-23T12:00:00.000Z" }
+  }
+ },
+ "book": {
+  "id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+  "title": "The Sun, the Moon, and My Egg",
+  "author": "Vocaflow",
+  "cover_image_url": null,
+  "illustrations": [
+   { "alt": "I see the sun.", "idx": 0, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7.webp", "words": ["sun"], "sha256": "415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7" },
+   { "alt": "I see the moon.", "idx": 1, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/e76f5dd3fdbd2dd8d1769f9524d319d0db82adb268fbeba18ee055ed358aa62d.webp", "words": ["moon"], "sha256": "e76f5dd3fdbd2dd8d1769f9524d319d0db82adb268fbeba18ee055ed358aa62d" },
+   { "alt": "I see a star.", "idx": 2, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/a40745f441e918ffd927da7d8e781c310b0778064296846d103623f55f89e89c.webp", "words": ["star"], "sha256": "a40745f441e918ffd927da7d8e781c310b0778064296846d103623f55f89e89c" },
+   { "alt": "I see blue rain.", "idx": 3, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/5541cb36015d829429ac28070bb1e540d9f1daa0b8155efd68605d8b1b90d9ae.webp", "words": ["rain"], "sha256": "5541cb36015d829429ac28070bb1e540d9f1daa0b8155efd68605d8b1b90d9ae" },
+   { "alt": "Here is my red cup.", "idx": 4, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/31d43955ef6b06ced64354a42908791118d3b374544975e061553219c2edada5.webp", "words": ["cup"], "sha256": "31d43955ef6b06ced64354a42908791118d3b374544975e061553219c2edada5" },
+   { "alt": "Here is my book.", "idx": 5, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/2b79aa78e537e6c7c0e49ab67206c16187ee44361d71d0d5212fdc2596985a31.webp", "words": ["book"], "sha256": "2b79aa78e537e6c7c0e49ab67206c16187ee44361d71d0d5212fdc2596985a31" },
+   { "alt": "Is it the moon?", "idx": 6, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1.webp", "words": ["egg"], "sha256": "65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1" },
+   { "alt": "It is my egg!", "idx": 7, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1.webp", "words": ["egg"], "sha256": "65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1" }
+  ]
+ }
+}

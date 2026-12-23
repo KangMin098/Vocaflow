@@ -58,14 +58,15 @@ const hasReading = (t: ReadingTotalsView) => t.books > 0 || rereadsOf(t) > 0 || 
  * walks: 이 기기에서 이 아이가 끝까지 넘긴 그림 산책 수(10차) — 모르면 null(줄 없음). 읽은 책·낱말·들은 시간에는 넣지 않는다.
  * 읽은 책이 0권이면 「혼자 읽은 비율」은 그리지 않는다(나눌 책이 없다 — 「기록 없음」이 모자람처럼 읽혔다).
  * 다시 읽은 책(12차)은 읽은 책에 넣지 않고 있을 때만 따로 한 줄(비교 문구 없음).
+ * base 가 null 이면 비교 문구를 쓰지 않는다(13차 — 아직 끝나지 않은 주).
  */
-function periodRows(now: ReadingTotalsView, base: ReadingTotalsView, than: string, walks: number | null = null) {
-  const compare = hasReading(base)
-  const share = aloneShare(now), shareBase = aloneShare(base)
+function periodRows(now: ReadingTotalsView, base: ReadingTotalsView | null, than: string, walks: number | null = null) {
+  const compare = !!base && hasReading(base)
+  const share = aloneShare(now), shareBase = base && compare ? aloneShare(base) : null
   const rows = [
-    { label: '읽은 책', value: `${now.books}권`, note: compare ? diff(now.books, base.books, '권', than) : null, detail: now.books ? `혼자 ${now.byWay.alone} · 같이 ${now.byWay.together} · 읽어 주기 ${now.byWay.aloud}` : null },
-    { label: '읽은 낱말', value: `${now.words.toLocaleString('ko-KR')}개`, note: compare ? diff(now.words, base.words, '개', than) : null, detail: '혼자 읽기·같이 읽기로 끝까지 읽은 책만' },
-    { label: '들은 시간', value: `${minutesOf(now.listenedSeconds)}분`, note: compare ? diff(minutesOf(now.listenedSeconds), minutesOf(base.listenedSeconds), '분', than) : null, detail: '읽어 주기·듣기만' },
+    { label: '읽은 책', value: `${now.books}권`, note: compare ? diff(now.books, base!.books, '권', than) : null, detail: now.books ? `혼자 ${now.byWay.alone} · 같이 ${now.byWay.together} · 읽어 주기 ${now.byWay.aloud}` : null },
+    { label: '읽은 낱말', value: `${now.words.toLocaleString('ko-KR')}개`, note: compare ? diff(now.words, base!.words, '개', than) : null, detail: '혼자 읽기·같이 읽기로 끝까지 읽은 책만' },
+    { label: '들은 시간', value: `${minutesOf(now.listenedSeconds)}분`, note: compare ? diff(minutesOf(now.listenedSeconds), minutesOf(base!.listenedSeconds), '분', than) : null, detail: '읽어 주기·듣기만' },
     { label: '혼자 읽은 비율', value: share === null ? '기록 없음' : `${Math.round(share * 100)}%`, note: shareBase === null ? null : `${than} ${Math.round(shareBase * 100)}%`, detail: null },
   ]
   if (rereadsOf(now) > 0) rows.splice(1, 0, { label: '다시 읽은 책', value: `${rereadsOf(now)}권`, note: null, detail: '앞서 읽은 책을 다른 날 다시 읽은 것 · 읽은 책 수에는 넣지 않아요' })
@@ -95,13 +96,14 @@ export function walkOnlyNote(reading: KidsGuardianReport['reading'], walks: { la
 
 /**
  * 읽은 양(PLAY_METHOD_ALIGNMENT §3.4 · 5차 §3) — 「이번 주 지금까지」를 먼저, 리포트 주(지난주)를 그 아래에.
- * 이번 주는 지난주에 값이 있을 때만 지난주와, 지난주는 그 전 주에 값이 있을 때만 그 전 주와 비교한다.
+ * 13차: 이번 주 지금까지는 비교하지 않는다 — 끝나지 않은 주를 지난주 전체와 견주면 주 중반마다 「지난주보다 −1권」처럼 모자람으로 읽힌다.
+ * 끝난 지난주만, 그 전 주에 값이 있을 때 그 전 주와 비교한다.
  * 다른 아이와 비교하지 않고, 목표·남은 수를 적지 않는다. 기록이 없으면 null(칸을 그리지 않는다).
  */
 export function readingRows(reading: KidsGuardianReport['reading'], walks: { lastWeek: number; thisWeek: number } | null = null) {
   if (!reading) return null
   return {
-    thisWeek: reading.now ? periodRows(reading.now, reading.week, '지난주', walks?.thisWeek ?? null) : null,
+    thisWeek: reading.now ? periodRows(reading.now, null, '지난주', walks?.thisWeek ?? null) : null,
     lastWeek: periodRows(reading.week, reading.before, '그 전 주', walks?.lastWeek ?? null),
   }
 }
