@@ -1,6 +1,6 @@
 # everyEn Play — 어드민 세션 진행 기록
 
-**2026-12-23 오늘 열린 책 0권 — 음성 대기열 1회(83요청 · 통과 조각 310 · 실패 66) · publish 꾸러미 49 · 관문 통과 0/51(전부 narration.clear_all) · 유닛 1~5 낭독 쪽 15/34 — 개발 발행 없음** (구간 가 개발 열림 = 읽어 줄 책 7 · 그림 산책 12 그대로)
+**2026-12-23 오늘 열린 책 29권(개발) — 10차 원인 고침(publish 연출표 모음·열쇠 재사용) 뒤 publish 꾸러미 46 · 관문 통과 29/51(유닛 맞춤 15 · 구간 가 14) · 개발 발행 29 · 클립 점검 59/59 · 남은 22권(유닛 1~5 다섯 편 포함)은 12-24부터 책 끝내기 차례** (구간 가 개발 열림 = 읽어 줄 책 7 + 오늘 14 · 그림 산책 12)
 
 ## 열리는 책 10차(2026-12-23 밤) — 책을 끝내는 순서·같은 날 다시·올리기 연출표 모음
 
@@ -81,6 +81,16 @@
     - course-fit: 155코스 · 31유닛 · 58책 · 나옴 47.
   - course-baseline --check: 같음(섬 1~2 코스 불변).
   - **승인 대기**: (c) 개발 발행 적용 `read-aloud-release-r6.mts --commit --confirm-sha 08eff4b9…4785`.
+- **사용자 「승인 세 가지」(조건부 (c))**:
+  - (a)(b)는 앞 「승인」 때 이미 적용돼 다시 쓰지 않았다. queue.json 은 적용 뒤 모습(`4aab2337…`) 그대로이고, 꾸러미는 publish 뒤 그대로다.
+  - (c) 계획을 다시 냈다: 통과 29 · sha `08eff4b9…4785` 그대로. 통과 책은 유닛 맞춤 15 · 구간 가 14 · **다른 구간 0** 이라 바로 적용했다.
+    - 앞 모습은 scratchpad `r10/backup-r10-release-before.json`(29행).
+    - `--commit --confirm-sha` → **개발 발행 29/29**(release 'dev' · dev_gates read_aloud).
+  - **적용 뒤 확인**:
+    - 문장 클립 점검(쓰기 0 · scratchpad `r10/clip-audit-out.json`). 표본 8권은 열쇠 재사용 10권에서 4권, 나머지 19권에서 4권을 sha256(`r10-audit:`+bookId) 차례로 골랐다: This Is My Arm · This Is My Head · My school uniform · Bread and Milk / I See a Mouse and My Shoe · Animal Homes · Big Small · Rain or Sun, I Am Happy.
+    - 결과: 모든 문장 59개를 쪽·문장 차례로 내려받아 sha 59/59 일치. 러너(gemini-3.8-flash)와 다른 모델(gemini-pro-latest)로 하나씩 받아 적어 글과 일치 **59/59**.
+    - course-baseline --check: 같음.
+    - 처음 코스 표와 열린 책 목록은 계약 문서 `PLAY_CONTRACT_HANDOFF.md` 「열린 책 기록 2026-12-23」에 두었다(앱 세션용 · 칸 변경 없음).
 
 ## 열리는 책 9차(2026-12-23 오후) — 대기열 차례·④ 계획 다시 내기·17시 뒤 단계
 

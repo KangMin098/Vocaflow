@@ -333,6 +333,51 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - `loadDevOpenBooks()`(§27) 는 이제 새 관문을 쓴다: 개발 열림 = 운영 열림 또는 (관문 통과 + 그 관문으로 개발 발행). 옛 이끎 관문 개발 발행만으로는 읽어 줄 책에 세지 않는다. 반환 모양은 그대로.
 - `DevOpenBook` 더한 칸(6차 §3 · 2026-12-22): `groups`(가·나·다·라, 섬 단계로) · `usageBands`(쓰임 판정 구간) · `meaningLemmas`(쪽 글 뜻 낱말 원형 — 기능어 39낱말·뺀 쪽 제외, `read-aloud-words.ts`) · `premeetWords`. **앱은 `devOpenForIsland(books, island)` 로 고른다** — 같은 구간 + 쓰임 구간 안 책만, 없으면 「오늘의 책 없음」(구간 밖 대체 금지 · Granddad is Sick 일). 읽어 주기 적합도는 `meaningKnownRatio(lemmas, 아는 낱말, premeet)`.
 
+## 열린 책 기록 (날짜별 · 칸 변경 없음 · 판 그대로)
+
+> 앱은 지금처럼 `loadDevOpenBooks()`(§27·§32)와 `devOpenForIsland` 로 고른다. 이 표는 그 결과를 사람이 확인하는 사본이다(DB 가 정본).
+
+### 2026-12-23 개발 열림 — 읽어 줄 책 29권(열리는 책 10차)
+
+- 관문 `readAloudGate` 통과 29/51 · 개발 발행 계획 sha `08eff4b94a9134160f79765827f8dd7f3e02f34354bad1d92522fa70e0464785` · 모두 `kind:'read_aloud'` · `dev_gates:['read_aloud']`(이끎 없음 — 앱 이끎은 읽지 않는다, §32).
+- 유닛 맞춤 이야기 15 · 구간 가 14 · 다른 구간 0.
+- 「처음 코스」 = 섬 1 코스 표(course-fit 155코스·31유닛)에서 그 책이 처음 나오는 코스 번호(유닛 첫날). 「섬 1 안 나옴」 = 구간 가 책이지만 지금 섬 1 코스의 낱말로는 처음 나오는 코스가 잡히지 않는 책이다. 구간 가 아이에게 `devOpenForIsland` 로는 열린다.
+- 문장 클립 점검(적용 뒤 · 표본 8권 59문장, 열쇠 재사용 책 4 포함): 내려받은 바이트 sha 59/59 일치 · 러너(gemini-3.8-flash)와 다른 모델(gemini-pro-latest)로 받아 적어 글과 일치 59/59.
+
+| 책 | bookId | 출처 | 처음 코스 |
+| --- | --- | --- | --- |
+| Pip and the Yellow Bag | `382995f1-ff44-4ffe-b7db-eeb8ca39c182` | 유닛 맞춤 | 21(유닛 5) |
+| This Is My Head | `25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6` | 유닛 맞춤 | 31(유닛 7) |
+| Breakfast | `148ddec6-7fa8-489d-94fe-2b8792e4430a` | 구간 가 | 41(유닛 9) |
+| I Run and I Sit | `22883fe3-65d2-4bc6-96df-6c9d6515cb1c` | 유닛 맞춤 | 46(유닛 10) |
+| A Horse and a Mouse | `b5f483d0-292d-4297-be6d-2c16bd661f02` | 유닛 맞춤 | 51(유닛 11) |
+| Animal Sounds | `0e5d5e97-072d-4c3c-9629-4596ab8cdf77` | 구간 가 | 51(유닛 11) |
+| Big Small | `b56d7db9-b15d-463a-b23a-eac262a5b493` | 구간 가 | 51(유닛 11) |
+| Everyday Review | `025bcea7-9654-4489-8d80-7d54ddad576c` | 구간 가 | 51(유닛 11) |
+| The Sun and the Moon | `47c13874-25ba-431a-8309-dd16425f4881` | 유닛 맞춤 | 51(유닛 11) |
+| Animal Homes | `f002e755-5ab0-4b01-9c58-96f370e257c4` | 구간 가 | 61(유닛 13) |
+| Color Room | `9eabc6f9-d32d-46a9-8b28-17bb5039ca71` | 구간 가 | 61(유닛 13) |
+| I See a Mouse and My Shoe | `9d6fd43a-4c8a-4a61-ac77-5fd9af58de45` | 유닛 맞춤 | 61(유닛 13) |
+| Look Listen | `fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160` | 구간 가 | 61(유닛 13) |
+| My Hat and My Shoe | `c40d48bb-ce9c-45f9-968b-bddc945ef124` | 유닛 맞춤 | 61(유닛 13) |
+| A Hot Cup | `9ddd2935-7d35-46c0-93f0-87e5cafca759` | 유닛 맞춤 | 71(유닛 15) |
+| Bread and Milk | `6de8fc8b-615f-4365-85ce-5b49615ee3a6` | 유닛 맞춤 | 76(유닛 16) |
+| Rain or Sun, I Am Happy | `c0617b0c-42ad-476f-8770-0495faa7c6ab` | 유닛 맞춤 | 76(유닛 16) |
+| This Is My Arm | `ec2cae6b-8b2c-4d5d-bc47-a65641ac8525` | 유닛 맞춤 | 91(유닛 19) |
+| Is This My Leg? | `16ff4a10-01c5-4130-92b1-3de7bf91489d` | 유닛 맞춤 | 96(유닛 20) |
+| My Family and Our Car | `350419bc-c3f1-4ebd-95d9-b83973d5bc91` | 유닛 맞춤 | 96(유닛 20) |
+| My Happy Family | `6b4a9585-8d1d-455c-8b3c-1317dac9b938` | 유닛 맞춤 | 96(유닛 20) |
+| My Leg and Me | `e1e03e3a-30b4-465b-9bce-c0317c4d7422` | 유닛 맞춤 | 96(유닛 20) |
+| Together Review | `b5af451b-f361-4ecc-b4b5-ff2d89fd76af` | 구간 가 | 96(유닛 20) |
+| Feet Go | `bd130160-34f9-4f7c-a852-5d6c71c4049f` | 구간 가 | 섬 1 안 나옴 |
+| Garden Trip | `af4dab62-3c86-4172-902b-da1b9488bbcd` | 구간 가 | 섬 1 안 나옴 |
+| I Lost My Puppy | `46ea5250-0d41-4b94-ac0c-5fd7f416864f` | 구간 가 | 섬 1 안 나옴 |
+| Island Review | `93a184a0-5730-4649-8bd9-a29f92e60057` | 구간 가 | 섬 1 안 나옴 |
+| My school uniform | `fd2d88a0-8df9-41e9-bbef-c523b15b3963` | 구간 가 | 섬 1 안 나옴 |
+| We Play to Learn | `655bb0f3-2072-4b2c-90f0-cd9bcd181d57` | 구간 가 | 섬 1 안 나옴 |
+
+- 아직 안 열린 후보 22권(유닛 1~5 다섯 편 포함)은 낭독 또렷한 벌이 모자라 관문에서 걸렸다(narration.clear_all). 12-24 몫부터 책 끝내기 차례로 채운다.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |

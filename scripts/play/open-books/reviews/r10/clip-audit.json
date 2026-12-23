@@ -1,0 +1,660 @@
+{
+ "runner_model": "gemini-3.8-flash",
+ "audit_model": "gemini-pro-latest",
+ "books": [
+  {
+   "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "title": "This Is My Arm",
+   "group": "key",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is my arm.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This is my arm.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see my arm and my hand.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see my arm and my hand.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Up, up, my arm is up!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Up, up! My arm is up.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see my arm and a cup.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see my arm and a cup.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see my arm and a cake.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see my arm and a cake.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is my arm, and I am happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is my arm and I am happy.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 6
+  },
+  {
+   "book_id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+   "title": "This Is My Head",
+   "group": "key",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is my head.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This is my head.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here are my two eyes.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here are my two eyes.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This is my ear.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This is my ear.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "This is my mouth.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This is my mouth.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This is my hand.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This is my hand.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "This is my foot.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This is my foot.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I see my hand and my foot!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see my hand and my foot.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 7
+  },
+  {
+   "book_id": "fd2d88a0-8df9-41e9-bbef-c523b15b3963",
+   "title": "My school uniform",
+   "group": "key",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "My sister's dress is too big for me!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "My sister's dress is too big for me.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "My brother's jersey is also too big for me.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "My brother's jersey is also too big for me.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "My school bag is big.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "My school bag is big.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "But it is not too bad!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "But it is not too bad.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "This old belt, is very small.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This old belt is very small.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This hat is literally for my doll.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This hat is literally for my doll.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My socks are a perfect fit.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "My socks are a perfect fit.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "The only problem is the color!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The only problem is the color.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "These are my new pair of shoes.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "These are my new pair of shoes.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "They fit me perfectly.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "They fit me perfectly.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 10
+  },
+  {
+   "book_id": "6de8fc8b-615f-4365-85ce-5b49615ee3a6",
+   "title": "Bread and Milk",
+   "group": "key",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is the bread.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is the bread.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Milk is in the cup.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Milk is in the cup.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "They eat bread with their hands.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "They eat bread with their hands.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "They are happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "They are happy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I eat bread!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I eat bread.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see milk, and I am happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see milk, and I am happy.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 6
+  },
+  {
+   "book_id": "9d6fd43a-4c8a-4a61-ac77-5fd9af58de45",
+   "title": "I See a Mouse and My Shoe",
+   "group": "own",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a bird and a tree.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a bird and a tree.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a fish and water.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a fish and water.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a dog and a box.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a dog and a box.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a cat and a bed.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a cat and a bed.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here are my two yellow shoes.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here are my two yellow shoes.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a mouse and my shoe!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a mouse and my shoe.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 6
+  },
+  {
+   "book_id": "f002e755-5ab0-4b01-9c58-96f370e257c4",
+   "title": "Animal Homes",
+   "group": "own",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a cat.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a cat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I see a box.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a box.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a bird.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a bird.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I see a tree.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a tree.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a fish.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a fish.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I see water.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see water.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a dog.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a dog.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I see a bed.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a bed.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see a mouse.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a mouse.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I see a shoe.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a shoe.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "A cow and a horse!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "A cow and a horse.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 11
+  },
+  {
+   "book_id": "b56d7db9-b15d-463a-b23a-eac262a5b493",
+   "title": "Big Small",
+   "group": "own",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "The horse is big.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The horse is big.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "The mouse is small.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The mouse is small.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "The tree is big.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The tree is big.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "The car is red.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The car is red.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This box is big.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This box is big.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "This box is small.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This box is small.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Big horse, small mouse!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Big horse, small mouse.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 7
+  },
+  {
+   "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "title": "Rain or Sun, I Am Happy",
+   "group": "own",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I am happy.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I am happy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see the sun, and I am happy.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see the sun and I am happy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see rain, and I am sad.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see rain and I am sad.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Mom, I am sad.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Mom, I am sad.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see Mom and a cake!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see mom and a cake.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a cake, and I am happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a cake, and I am happy.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 6
+  }
+ ]
+}
