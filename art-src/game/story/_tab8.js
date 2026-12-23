@@ -274,5 +274,72 @@
     } finally { if (W.__runTok === tok) W.__state = { s: 'done' } }
     return 'done'
   }
+  // __run9 (9회차): 책 한 권 = 대화 하나. 기준 그림·원화는 그 대화에서 한 번만 올리고, 같은 대화에서 그 책의 쪽을 차례로(다시 그리기 포함) 이어 그린다.
+  //   끝 판단은 화면 캡처가 아니라 받은 파일(recv 저장 → __state9.json 의 judging/pass)로 한다. 한 탭에 한 흐름(토큰).
+  const userTurns = () => document.querySelectorAll('[data-message-author-role="user"]').length
+  W.__sendIn = async (text) => {
+    W.__prev = new Set(W.__imgs().map((i) => i.src))
+    const n0 = userTurns()
+    const e = ed(); e.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, text)
+    const t0 = Date.now()
+    let tries = 0
+    while (Date.now() - t0 < 300000) {
+      await sleep(2000)
+      if (userTurns() > n0) return 'sent'
+      if (document.querySelector('[role="progressbar"], circle[stroke-dasharray]')) continue
+      if (W.__busy()) continue
+      const b = sendBtn()
+      if (b && !b.disabled) b.click()
+      else if (++tries % 3 === 0) { const x = ed(); x.focus(); x.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })) }
+    }
+    return 'send-stuck'
+  }
+  const refNote = (refs) => `Reference images uploaded in this conversation (by file name): ${refs.map((r) => r.split('/').pop()).join(', ')}. "The first attached reference" means ref-pip.png (PIP); ref-pip.png, ref-island1.r2.png and ref-props.png are the style references; a "<word> master" is the file <word>.png; p<N>.png is page N of this same book. `
+  W.__run9 = async (sids) => {
+    const tok = (W.__runTok = Math.random())
+    W.__P = await readJson('story/_prompts9.json')
+    try {
+      for (const sid of sids) {
+        const pages = W.__P.filter((x) => x.sid === sid)
+        const up = new Set() // 이 대화에 이미 올린 첨부
+        let inChat = false
+        let idle = 0
+        for (let loop = 0; loop < 3000 && W.__runTok === tok; loop++) {
+          const st = await readJson('story/__state9.json')
+          if (!st) { await sleep(10000); continue }
+          const mine = pages.map((p) => [p, st[p.id]])
+          if (mine.every(([, s]) => s.s === 'pass' || s.s === 'fail5')) { log({ sid, s: 'book-done' }); break }
+          const pick = mine.find(([, s]) => s.s === 'gen')
+          if (!pick) { idle = mine.some(([, s]) => s.s === 'judging') ? 0 : idle + 1; if (idle > 60) { log({ sid, s: 'stalled-refmiss' }); break } await sleep(15000); continue }
+          idle = 0
+          const [p, s] = pick
+          const img = `story/${p.sid}/p${p.n}.r${s.k}.png`
+          let saved = false
+          for (let g = 0; g < 3 && !saved && W.__runTok === tok; g++) {
+            W.__state = { sid, id: p.id, k: s.k, g, s: inChat ? 'continue' : 'newchat', at: new Date().toISOString().slice(11, 19) }
+            if (!inChat) { if (!(await W.__newChat())) { log({ id: p.id, k: s.k, g, s: 'newchat-fail' }); continue } up.clear() }
+            const need = p.refs.filter((r) => !up.has(r))
+            if (need.length) { W.__state.s = 'attach'; await W.__attachC(need) }
+            W.__state.s = 'send'
+            const body = p.prompt + (s.fix ? ' FIX FROM REVIEW: ' + s.fix : '')
+            const text = inChat ? `NEXT PAGE of the same picture book — create ONE NEW separate image for this page only (do not edit the previous image). ${refNote(p.refs)}\n\n${body}` : body
+            const r = inChat ? await W.__sendIn(text) : await W.__send(text)
+            if (r !== 'sent') { log({ id: p.id, k: s.k, g, s: r }); inChat = false; continue }
+            need.forEach((x) => up.add(x))
+            inChat = true
+            W.__state.s = 'wait'
+            const im = await W.__waitImg(900000)
+            if (!im) { log({ id: p.id, k: s.k, g, s: 'no-image' }); inChat = false; continue } // 이 대화가 막히면 새 대화로
+            const now = (await readJson('story/__state9.json'))?.[p.id]
+            if (!now || now.s !== 'gen' || now.k !== s.k) { log({ id: p.id, k: s.k, s: 'dup-skip' }); saved = true; break }
+            saved = await W.__saveImg(im, img)
+            log({ id: p.id, k: s.k, g, s: saved ? 'saved' : 'save-fail', chat: location.pathname.slice(3, 11) })
+          }
+          if (!saved) { log({ id: p.id, k: s.k, s: 'gave-up-generation' }); await sleep(60000) }
+        }
+      }
+    } finally { if (W.__runTok === tok) W.__state = { s: 'done' } }
+    return 'done'
+  }
   return 'tab8 ok'
 })()

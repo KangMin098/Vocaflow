@@ -7,16 +7,21 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { R8_PAGES, MASTERS, refs8, storyPrompt8 } from './story-r8.mjs'
-import { pageId } from './story-prompts.mjs'
+import { refs8, storyPrompt8 } from './story-r8.mjs'
+import { pageId, ALL_PAGES, ALL_MASTERS as MASTERS, isR8 } from './story-prompts.mjs'
+// 9회차: `--round 9` 이면 새 형식 쪽(8·9회차) 가운데 아직 통과 판정이 없는 쪽만 _prompts9.json 으로(같은 책은 쪽 차례대로)
+const R9 = process.argv.includes('--round') && process.argv[process.argv.indexOf('--round') + 1] === '9'
+const OUT = R9 ? '_prompts9.json' : '_prompts8.json'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const GAME = path.resolve(HERE, '..')
 const judged = fs.readdirSync(path.join(GAME, 'judge'))
 // 이미 만든 차례표의 k0 는 지킨다(진행 중 장면을 고쳐 다시 만들 때 시도 번호가 밀리지 않게)
-const prevK0 = (() => { try { return Object.fromEntries(JSON.parse(fs.readFileSync(path.join(HERE, '_prompts8.json'), 'utf8')).map((x) => [x.id, x.k0])) } catch { return {} } })()
+const prevK0 = (() => { try { return Object.fromEntries(JSON.parse(fs.readFileSync(path.join(HERE, OUT), 'utf8')).map((x) => [x.id, x.k0])) } catch { return {} } })()
 
-const items = R8_PAGES.map((p) => {
+const passedJ = (sid, n) => judged.some((f) => f.startsWith(`story-${sid}-p${n}-r`) && Object.entries(JSON.parse(fs.readFileSync(path.join(GAME, 'judge', f), 'utf8'))).some(([x, v]) => x !== '_meta' && v?.verdict === 'pass'))
+const SRC = ALL_PAGES.filter(isR8).filter((p) => !R9 || !passedJ(p[0], p[2]))
+const items = SRC.map((p) => {
   const [sid, , n, text, , masters = []] = p
   const dir = path.join(HERE, sid)
   const ks = [
@@ -27,6 +32,6 @@ const items = R8_PAGES.map((p) => {
   return { id: pageId(p), sid, n, text, prompt: storyPrompt8(p), refs: refs8(p), k0: prevK0[pageId(p)] ?? Math.max(0, ...ks) + 1, masterOf, needs: masters.length }
 })
 const rank = (x) => (x.masterOf ? 0 : x.needs === 0 && !x.refs.some((r) => r.startsWith('story/unit-')) ? 1 : 2)
-items.sort((a, b) => rank(a) - rank(b))
-fs.writeFileSync(path.join(HERE, '_prompts8.json'), JSON.stringify(items, null, 2) + '\n')
-console.log(`_prompts8.json: ${items.length} · 원화 원본 ${items.filter((x) => x.masterOf).length} · k0>1 ${items.filter((x) => x.k0 > 1).length}`)
+if (!R9) items.sort((a, b) => rank(a) - rank(b))
+fs.writeFileSync(path.join(HERE, OUT), JSON.stringify(items, null, 2) + '\n')
+console.log(`${OUT}: ${items.length} · 원화 원본 ${items.filter((x) => x.masterOf).length} · k0>1 ${items.filter((x) => x.k0 > 1).length}`)

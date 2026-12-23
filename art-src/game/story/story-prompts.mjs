@@ -6,7 +6,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { STYLE } from '../tools/prompts.mjs'
-import { R8_PAGES, refs8, storyPrompt8 } from './story-r8.mjs'
+import { R8_PAGES as R8_ONLY, MASTERS as R8_MASTERS, refs8, storyPrompt8 } from './story-r8.mjs'
+import { R9_PAGES, R9_MASTERS } from './story-r9.mjs'
+// 9회차 쪽도 8회차와 같은 형식·프롬프트(storyPrompt8)를 쓴다 — 「새 형식」 목록에 합친다
+const R8_PAGES = [...R8_ONLY, ...R9_PAGES]
+export const ALL_MASTERS = { ...R8_MASTERS, ...R9_MASTERS }
+export const isR9 = (p) => R9_PAGES.some((x) => x[0] === p[0] && x[2] === p[2])
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 

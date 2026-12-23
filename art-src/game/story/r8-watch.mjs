@@ -10,7 +10,20 @@ import { fileURLToPath } from 'node:url'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const GAME = path.resolve(HERE, '..')
 const CONC = Number(process.argv[2] ?? 3)
-const items = JSON.parse(fs.readFileSync(path.join(HERE, '_prompts8.json'), 'utf8'))
+// 9회차: PROMPTS=_prompts9.json 으로 남은 쪽 차례표를 감시. 판정 모델은 JUDGE_MODEL 환경값(예 gpt-6-luna)이 judge.mjs 로 넘어간다.
+const items = JSON.parse(fs.readFileSync(path.join(HERE, process.env.PROMPTS || '_prompts8.json'), 'utf8'))
+// 판정도 Codex 사용량을 쓴다 — 세션 기록의 rate_limits 가 한도 도달이거나 주간 JUDGE_WEEK_STOP%(기본 90) 이상이면 새 판정을 멈춘다
+const CX = process.env.CODEX_HOME || path.join(process.env.USERPROFILE || '', '.codex')
+const WEEK_STOP = Number(process.env.JUDGE_WEEK_STOP ?? 90)
+const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : [])
+function weekUsage() {
+  const fl = walk(path.join(CX, 'sessions')).filter((f) => f.endsWith('.jsonl')).map((f) => ({ f, t: fs.statSync(f).mtimeMs })).sort((a, b) => b.t - a.t).slice(0, 3)
+  for (const { f } of fl) {
+    const m = [...fs.readFileSync(f, 'utf8').matchAll(/"rate_limits":(\{"limit_id".*?"rate_limit_reached_type":[^}]*\})/g)].pop()
+    if (m) { try { const r = JSON.parse(m[1]); return { week: [r.primary, r.secondary].find((x) => x?.window_minutes >= 10000)?.used_percent ?? null, reached: r.rate_limit_reached_type } } catch { /* 다음 */ } }
+  }
+  return null
+}
 const running = new Set()
 const tries = new Map()
 const log = (s) => { const line = `${new Date().toISOString().slice(11, 19)} ${s}`; console.log(line); fs.appendFileSync(path.join(HERE, '.r8-watch.log'), line + '\n') }
@@ -32,6 +45,8 @@ function judge(it, k) {
 log(`watch start · ${items.length} 쪽 · 동시 ${CONC}`)
 for (;;) {
   if (items.every(finished) && running.size === 0) { log('모든 쪽 끝(통과 또는 5번 실패)'); break }
+  const wu = weekUsage()
+  if (wu && (wu.reached || (wu.week ?? 0) >= WEEK_STOP)) { log(`Codex 한도로 판정 멈춤: ${wu.reached ? `도달 ${wu.reached}` : `주간 ${wu.week}% ≥ ${WEEK_STOP}%`}`); break }
   for (const it of items) {
     if (running.size >= CONC) break
     for (let k = it.k0; k < it.k0 + 5; k++) {

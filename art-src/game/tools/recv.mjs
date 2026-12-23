@@ -19,8 +19,10 @@ http
     const u = new URL(req.url, 'http://x')
     // 8회차: 쪽마다 다음 할 일을 디스크에서 한 번에 계산해 돌려준다(탭이 다리 창으로 파일을 하나씩 확인하면 한 바퀴에 몇 분 걸렸다).
     //   통과 pass · 5번 실패 fail5 · 시도 그림만 있고 판정 없음 judging · 원화/앞 쪽 없음 refmiss · 생성 차례 gen(k, fix)
-    if (req.method === 'GET' && u.pathname === '/file' && u.searchParams.get('path') === 'story/__state8.json') {
-      const items = JSON.parse(fs.readFileSync(path.join(GAME, 'story/_prompts8.json'), 'utf8'))
+    // 9회차: story/__state9.json 은 _prompts9.json(남은 쪽 차례표)으로 같은 계산을 한다
+    const stm = u.pathname === '/file' && /^story\/__state(\d+)\.json$/.exec(u.searchParams.get('path') ?? '')
+    if (req.method === 'GET' && stm) {
+      const items = JSON.parse(fs.readFileSync(path.join(GAME, `story/_prompts${stm[1]}.json`), 'utf8'))
       const out = {}
       for (const it of items) {
         let st = { s: 'gen', k: it.k0, fix: '' }
