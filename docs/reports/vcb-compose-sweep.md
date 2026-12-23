@@ -40,20 +40,20 @@
 | exam-list | 목록 kcurr2022_0 | 500 | 23 | 0.93 | ✅ | ✅ | million · network · task · colleague · novel · device · predict · celebrate |  |
 | exam-list | 목록 kcurr2022_1 | 500 | 23 | 0.96 | ✅ | ✅ | come · say · know · get · like · think · make · time |  |
 | exam-list | 목록 kcurr2022_2 | 500 | 21 | 0.92 | ✅ | ✅ | mean · leave · report · let · hear · system · follow · state |  |
-| book-companion | 도서 Fables (143장) | 300 | 72 | 0.99 | ✅ | ✅ | man · day · think · jump · good · get · find · away |  |
-| unlock | 해금 Fables (143장) | 200 | 7 | 0.98 | ✅ | ✅ | pasture · crop · trade · man · long · cat · sight · make |  |
+| book-companion | 도서 Fables (143장) | 300 | 75 | 0.99 | ✅ | ✅ | man · day · jump · good · see · get · find · think |  |
+| unlock | 해금 Fables (143장) | 200 | 7 | 0.98 | ✅ | ✅ | powerful · wolf · man · long · work · cat · sight · make |  |
 | recycle | 재등장 Fables (143장) | 80 | 5 | 0.98 | ✅ | ✅ | man · day · good · see · get · find · think · away |  |
-| book-companion | 도서 Pride and Prejudice (61장) | 300 | 41 | 0.99 | ✅ | ✅ | impossible · illustration · high · know · want · sister · daughter · like |  |
-| unlock | 해금 Pride and Prejudice (61장) | 200 | 7 | 0.99 | ✅ | ✅ | impossible · conversation · manner · pleasure · gentleman · expect · object · sister |  |
+| book-companion | 도서 Pride and Prejudice (61장) | 300 | 41 | 0.99 | ✅ | ✅ | impossible · visit · design · know · want · sister · illustration · long |  |
+| unlock | 해금 Pride and Prejudice (61장) | 200 | 7 | 0.98 | ✅ | ✅ | manner · pleasure · present · impossible · visit · design · answer · know |  |
 | recycle | 재등장 Pride and Prejudice (61장) | 80 | 6 | 0.98 | ✅ | ✅ | tell · say · know · think · good · lady · sister · come |  |
-| book-companion | 도서 Pinocchio (36장) | 300 | 36 | 0.99 | ✅ | ✅ | moment · like · poor · see · door · mouth · laugh · open |  |
-| unlock | 해금 Pinocchio (36장) | 200 | 7 | 0.98 | ✅ | ✅ | tell · school · moment · mouth · finish · wall · angry · happiness |  |
+| book-companion | 도서 Pinocchio (36장) | 300 | 36 | 0.99 | ✅ | ✅ | moment · voice · mouth · laugh · open · door · room · immediately |  |
+| unlock | 해금 Pinocchio (36장) | 200 | 7 | 0.98 | ✅ | ✅ | capable · school · moment · cry · wall · happiness · little · dear |  |
 | recycle | 재등장 Pinocchio (36장) | 80 | 6 | 0.98 | ✅ | ✅ | say · little · come · like · begin · poor · see · time |  |
-| book-companion | 도서 Twenty Years After (90장) | 300 | 55 | 0.99 | ✅ | ✅ | escape · tell · cardinal · year · table · strength · say · come |  |
+| book-companion | 도서 Twenty Years After (90장) | 300 | 36 | 0.99 | ✅ | ✅ | escape · remember · surprise · reply · cardinal · tell · time · find |  |
 | unlock | 해금 Twenty Years After (90장) | 200 | 7 | 0.99 | ✅ | ✅ | escape · moment · tell · cardinal · say · king · like · little |  |
 | recycle | 재등장 Twenty Years After (90장) | 80 | 5 | 0.98 | ✅ | ✅ | reply · cardinal · moment · tell · say · man · know · come |  |
-| book-companion | 도서 Intro to Sociology (23장) | 300 | 25 | 0.99 | ✅ | ✅ | culture · different · cultural · school · interaction · inequality · explain · sociology |  |
-| unlock | 해금 Intro to Sociology (23장) | 200 | 7 | 0.98 | ✅ | ✅ | culture · different · term · school · include · difference · explain · sociology |  |
+| book-companion | 도서 Intro to Sociology (23장) | 300 | 24 | 0.99 | ✅ | ✅ | culture · different · cultural · term · school · describe · interaction · explain |  |
+| unlock | 해금 Intro to Sociology (23장) | 200 | 7 | 0.98 | ✅ | ✅ | culture · different · cultural · school · contemporary · difference · explain · sociology |  |
 | recycle | 재등장 Intro to Sociology (23장) | 80 | 4 | 0.98 | ✅ | ✅ | culture · retrieve · system · different · state · gender · social · society |  |
 | level-band | 레벨 V1-V3 | 400 | 15 | 0.97 | ✅ | ✅ | come · say · know · get · like · think · make · time |  |
 | level-band | 레벨 V4-V7 | 400 | 16 | 0.97 | ✅ | ✅ | reasoning · parenting · claim · relationship · range · quality · project · rounders |  |
@@ -62,4 +62,4 @@
 | day-pacing | 60일 × 15개 | 900 | 60 | 0.98 | ✅ | ✅ | come · say · canned · know · get · like · think · make |  |
 | day-pacing | 14일 × 30개 | 420 | 14 | 0.97 | ✅ | ✅ | come · say · canned · know · get · like · think · make |  |
 | freq-tier | 소형 100 | 100 | 4 | 0.93 | ✅ | ✅ | come · say · canned · know · get · like · think · make |  |
-| freq-tier | 대형 1000 | 1000 | 34 | 0.94 | ✅ | ✅ | come · say · canned · know · get · like · think · make |  |
+| freq-tier | 대형 1000 | 1000 | 34 | 0.95 | ✅ | ✅ | come · say · canned · know · get · like · think · make |  |
