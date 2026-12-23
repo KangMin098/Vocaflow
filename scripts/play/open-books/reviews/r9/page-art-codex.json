@@ -1,0 +1,318 @@
+{
+  "model": "GPT-6",
+  "reviewed_at": "2026-12-23T20:19:29.4175059+09:00",
+  "stories": [
+    {
+      "id": "unit-fit-sky-things",
+      "question_ok": true,
+      "consistent": true,
+      "why": "4~6쪽은 빗방울, 빨간 컵, 펼친 책으로 구별된다. 5쪽에만 컵이 있고, 7~8쪽의 흰 달걀은 위가 좁고 아래가 둥근 모양이 같다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "파란 하늘 한가운데 둥근 노란 해와 사방으로 뻗은 햇살이 보인다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "짙은 남색 밤하늘에 밝은 초승달 하나가 크게 떠 있다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "밤하늘에 꼭짓점이 다섯 개인 노란 별 하나가 선명하다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "언덕 위 하늘에 진하고 연한 파란 빗방울이 여러 줄로 떨어진다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "오른쪽에 둥근 손잡이가 달린 빨간 컵 하나가 탁자 앞쪽을 가득 채운다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "빨간 표지 위로 여러 장의 빈 종이가 펼쳐져 책 한 권이 크게 보인다."
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "밤하늘을 배경으로 언덕 위의 흰 타원에 달빛 같은 빛이 감돈다. 달인지 묻고 다음 쪽에서 정체를 밝히는 흐름에 맞는다."
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "밝은 탁자 위에 흰 달걀 하나가 크게 보여 앞쪽의 빛나던 물체를 알아볼 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-colors",
+      "question_ok": true,
+      "consistent": true,
+      "why": "4~6쪽은 노란 해, 초록 챙모자, 흰 달걀로 5쪽만 정답이다. 7쪽 Pip의 초록 털모자는 보기에 없고, 1~3쪽의 물감 통은 모양과 배열이 같다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": true,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "왼쪽부터 빨강·파랑·노랑 순서는 맞다. 둥근 물감 통 세 개가 화면을 가득 채워 색 이름을 통 이름으로 오해할 수 있다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": true,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "초록·주황·분홍이 순서대로 보인다. 통의 입구와 흘러내린 물감까지 크게 보여 색보다 물감 통 자체에 주목할 수 있다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": true,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "갈색·검정·하양이 뚜렷하다. 세 물감 통의 몸통과 테두리가 크게 부각돼 낱말을 용기 이름으로 받아들일 수 있다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "해의 둥근 중심과 햇살이 모두 노랗고 하늘과 언덕은 배경으로 구분된다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "앞에 크게 놓인 모자의 윗부분과 넓은 챙이 모두 초록색이다. 갈색 띠는 좁은 장식이다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "옅은 살구색 배경 앞에 흰 달걀 하나가 화면 높이 대부분을 차지한다."
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Pip의 얼굴과 양옆 아가미, 팔다리와 꼬리가 분홍색이다. 초록 모자와 노란 옷은 몸과 구별된다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-numbers",
+      "question_ok": true,
+      "consistent": true,
+      "why": "해 하나, 별 두 개, 컵 세 개가 서로 달라 3쪽만 정답이다. 5~6쪽 달걀은 같은 흰색과 곡선 무늬를 유지하며 수만 달라진다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "푸른 하늘에 햇살이 달린 노란 해가 하나만 보인다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "밤하늘 왼쪽과 오른쪽에 노란 별이 하나씩 있고 작은 별은 더 없다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "빨강·노랑·파랑 손잡이 컵이 서로 겹치지 않아 세 개를 따로 셀 수 있다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "진초록 띠와 연두색 챙이 있는 초록 모자 두 개가 나란히 놓여 있다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "위가 좁고 아래가 둥근 흰 달걀이 하나다. 표면의 가는 곡선은 한 윤곽 안에 있다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "같은 모양의 흰 달걀 두 개 사이에 틈이 있어 각각 구별된다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-animals",
+      "question_ok": true,
+      "consistent": true,
+      "why": "1쪽은 주황 고양이, 3쪽은 노란 새, 5쪽은 지느러미를 펼친 물고기여서 3쪽만 정답이다. 5~6쪽은 주황 비늘과 두 갈래 분홍 꼬리가 같은 물고기다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "뾰족한 귀와 수염, 둥글게 말린 줄무늬 꼬리가 있는 주황색 고양이가 보인다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "짙은 갈색 귀가 양옆으로 늘어진 갈색 개 한 마리가 앉아 있다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "노란 몸과 날개, 주황색 부리와 두 발이 뚜렷한 새 한 마리가 보인다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "흰 몸에 커다란 검은 얼룩이 있고 뿔과 발굽이 보이는 소 한 마리다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "물고기가 양쪽 지느러미를 날개처럼 활짝 펼쳐 새인지 묻는 장면에 맞는다. 비늘과 꼬리가 다음 쪽의 단서다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "옆에서 보니 비늘과 등지느러미, 갈라진 꼬리가 뚜렷해 물고기로 알아볼 수 있다."
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "둥근 귀와 밝은 발바닥이 있는 갈색 곰 인형이 앞에 크게 앉아 있다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-my-room",
+      "question_ok": true,
+      "consistent": true,
+      "why": "보기인 2·3·5쪽 중 침대와 가방 그림에는 고양이가 없고 5쪽에만 있다. 4~5쪽은 펼친 상자 덮개가 같고 5~6쪽은 고양이의 이마 줄무늬와 흰 가슴털이 같다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "윗부분이 둥글고 오른쪽에 노란 손잡이가 달린 나무 문이 정면에 크게 보인다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "머리판부터 발치까지 침대 전체가 크게 보이고 흰 베개와 파란 이불이 놓여 있다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "앞주머니와 어깨끈이 달린 초록 배낭 하나가 화면 중앙에 크게 보인다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "덮개 네 장을 바깥으로 펼친 빈 갈색 종이 상자가 앞에 크게 놓여 있다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "왼쪽의 열린 상자와 오른쪽에 앉은 고양이가 서로 가리지 않고 둘 다 크게 보인다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "상자 옆에 있던 주황색 줄무늬 고양이가 혼자 크게 보인다. 뾰족한 귀와 말린 꼬리가 선명하다."
+        }
+      ]
+    }
+  ]
+}
