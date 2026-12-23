@@ -29,8 +29,13 @@ export async function open() {
   const page = await context.newPage()
   page.setDefaultTimeout(30_000)
   await page.goto(`${BASE}/login?next=%2Feveryen%2Fplay`, { timeout: 180_000 })
-  await page.locator('input[type=email]').fill(qa.VFC_STORY_DEV_LEARNER_A_EMAIL)
-  await page.locator('input[type=password]').fill(qa.VFC_STORY_DEV_LEARNER_A_PASSWORD)
+  // 16차: 서버가 바쁘면 화면이 늦게 살아나(hydration) 먼저 채운 칸이 비워진다 — 조용해진 뒤 채우고, 단추가 안 살아나면 한 번 다시 채운다.
+  await page.waitForLoadState('networkidle', { timeout: 120_000 }).catch(() => {})
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.locator('input[type=email]').fill(qa.VFC_STORY_DEV_LEARNER_A_EMAIL)
+    await page.locator('input[type=password]').fill(qa.VFC_STORY_DEV_LEARNER_A_PASSWORD)
+    if (await page.locator('button[type=submit]:enabled').waitFor({ timeout: 20_000 }).then(() => true, () => false)) break
+  }
   await page.locator('button[type=submit]').click()
   await page.waitForURL('**/everyen/play', { timeout: 180_000 })
   guardWrites(page)
