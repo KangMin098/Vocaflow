@@ -13,6 +13,10 @@ function Evidence({row}:{row:MarketRecord}){
   {ref&&<>
    <p className="break-words"><a href={ref.url} target="_blank" rel="noopener noreferrer" className="underline">{ref.publisher} · {ref.edition}</a> · {ref.age} · {ref.checked} 확인</p>
    <p>{measured!==null&&<>자사 <b>{measured}</b> · </>}시판 <b>{ref.value}</b>{delta!==null&&<> · 차이 {delta>0?'+':''}{delta} (자사 기준)</>}</p>
+   {row.scopeNote&&<div className="rounded border p-2">
+    <b>{row.scopeNote.count===null?'동일 단위 집계 보류':'기본판 참고 수치 · 자사 '+row.scopeNote.count}</b>
+    <p>{row.scopeNote.limits}</p>
+   </div>}
    <p>{ref.basis}</p>
    <p>비교 한계 · {ref.limits}</p>
   </>}
