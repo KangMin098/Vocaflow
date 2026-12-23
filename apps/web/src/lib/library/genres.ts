@@ -66,7 +66,7 @@ const RULES: Array<{ key: GenreBucket; kws: string[] }> = [
  *    발행 도서의 genre_norm NULL 은 큐레이션 백필로 해소해야 근본 정확(프론트 한계).
  */
 export function bucketOf(genreNorm: string | null | undefined): GenreBucket {
-  if (!genreNorm) return 'literary'
+  if (typeof genreNorm !== 'string' || !genreNorm) return 'literary'
   const g = genreNorm.trim()
   for (const r of RULES) {
     if (r.kws.some((kw) => g.includes(kw))) return r.key
