@@ -12,6 +12,8 @@
 //     문장은 짧으니(대개 3초 안) 한 문장 되풀이가 「어디까지 들었지」보다 낫다
 //   · 한/영이 한 발화에 섞이면 발음이 무너진다 → 조각마다 `lang` 과 그 언어의 목소리를 따로 준다
 //   · 음성이 아예 없는 기기 → 무음 어댑터로 바꿔 하이라이트만 진행한다
+//   · 목소리는 있는데 **소리 없이 바로 끝났다고 하거나 오류를 내는** 기기 → 그 문장이 걸릴 시간만큼 조용히 기다린다.
+//     (실측 2026-12-24: 앱 안 브라우저가 `start` 없이 0ms 만에 `end` 를 줘서 강의 한 토막의 자막이 한꺼번에 지나갔다)
 
 import { koSentences } from './speakable'
 import type { LectureCue, LectureSegment, SegmentLang } from './types'
@@ -27,6 +29,8 @@ export interface CueOutcome {
    * 네트워크 음성이 흔들린 흔적이다.
    */
   recovered?: string[]
+  /** 소리가 나지 않아 시간만 흘려보낸 발화 수 — 자막은 그동안 제 박자로 넘어간다 */
+  muted?: number
   /** 읽은 발화 수 / 계획한 발화 수 */
   spoken: number
   planned: number
@@ -62,6 +66,9 @@ export function utterancePlan(segments: LectureSegment[]): LectureSegment[] {
   }
   return out
 }
+
+/** 이보다 빨리, `start` 도 없이 끝났다고 하면 소리가 나지 않은 것으로 본다 */
+const MUTE_END_MS = 200
 
 export interface VoiceLike {
   name: string
@@ -194,6 +201,8 @@ export class WebSpeechAdapter implements TtsAdapter {
     const errors: string[] = []
     const recovered: string[] = []
     let spoken = 0
+    let muted = 0
+    const letters = plan.reduce((n, g) => n + g.text.length, 0) || 1
     this.onCueStart?.(cue)
 
     for (let i = 0; i < plan.length; ) {
@@ -220,11 +229,33 @@ export class WebSpeechAdapter implements TtsAdapter {
       }
       // 멈춤으로 끊긴 문장은 **다시 읽는다** — 같은 i 로 돌아간다
       if (r === 'interrupted' && this.paused) continue
-      if (r !== 'ok' && r !== 'interrupted') errors.push(r)
+      // 소리가 안 났다(바로 끝남 · 발화 오류) — 이 문장이 걸릴 시간만큼 기다려 자막이 건너뛰지 않게 한다
+      if (r === 'mute' || r.startsWith('error:')) {
+        muted += 1
+        if (!(await this.wait((cue.est_sec * 1000 * g.text.length) / letters / this.rate, my)))
+          return this.finish(cue, { completed: false, cancelled: true, errors, spoken, planned: plan.length })
+      }
+      if (r !== 'ok' && r !== 'interrupted' && r !== 'mute') errors.push(r)
       spoken += 1
       i += 1
     }
-    return this.finish(cue, { completed: true, cancelled: false, errors, recovered, spoken, planned: plan.length })
+    return this.finish(cue, { completed: true, cancelled: false, errors, recovered, muted, spoken, planned: plan.length })
+  }
+
+  /** 조용히 ms 만큼 — 멈추면 남은 시간을 붙들고, 취소되면 false */
+  private async wait(ms: number, my: number): Promise<boolean> {
+    let left = ms
+    while (left > 0) {
+      if (my !== this.seq) return false
+      if (this.paused) {
+        await new Promise<void>((r) => (this.wake = r))
+        continue
+      }
+      const step = Math.min(100, left)
+      await new Promise((r) => setTimeout(r, step))
+      if (!this.paused) left -= step
+    }
+    return my === this.seq
   }
 
   private finish(cue: LectureCue, o: CueOutcome) {
@@ -241,6 +272,7 @@ export class WebSpeechAdapter implements TtsAdapter {
       u.rate = this.rate
       this.live.add(u)
       let settled = false
+      let started = false
       // 감시 시한: 글자 수로 어림한 시간의 세 배 + 6초. 이 안에 끝나지 않으면 잃은 것으로 친다.
       // 글자 수로 어림한 시간의 여유 있는 배수 + 바닥값. 영어는 글자당 시간이 짧다.
       const perChar = (g.lang === 'ko-KR' ? 1 : 0.4) * this.watchdog.perCharMs
@@ -255,6 +287,7 @@ export class WebSpeechAdapter implements TtsAdapter {
         resolve(why)
       }
       u.onstart = () => {
+        started = true
         const at = performance.now()
         // 큐의 첫 발화만 잰다 — 엔진이 앞당기는 것은 큐 사이 쉼이다
         if (index === 0) {
@@ -266,7 +299,7 @@ export class WebSpeechAdapter implements TtsAdapter {
       }
       u.onend = () => {
         this.onUtteranceEnd?.({ cueId, lang: g.lang, index, at: performance.now() })
-        settle('ok')
+        settle(!started && performance.now() - calledAt < MUTE_END_MS ? 'mute' : 'ok')
       }
       u.onerror = (e) => {
         const err = (e as SpeechSynthesisErrorEvent).error

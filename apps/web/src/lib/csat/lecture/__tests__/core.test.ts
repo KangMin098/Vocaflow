@@ -434,4 +434,31 @@ describe('Web Speech — 막힌 발화', () => {
     expect(o.completed).toBe(true)
     expect(o.errors).toEqual(['timeout@0:ko-KR'])
   })
+
+  // 실측 2026-12-24: 앱 안 브라우저는 목소리가 있어도 start 없이 0ms 만에 end 를 준다 → 자막이 한꺼번에 지나갔다
+  const failing = (how: 'end' | 'error') => {
+    stub(0)
+    const g = globalThis as unknown as { window: { speechSynthesis: { speak: (u: { onend?: () => void; onerror?: (e: unknown) => void }) => void } } }
+    g.window.speechSynthesis.speak = (u) => void setTimeout(() => (how === 'end' ? u.onend?.() : u.onerror?.({ error: 'synthesis-failed' })), 0)
+    return new WebSpeechAdapter({ ko: null, en: null })
+  }
+  const twoLines: LectureCue = { ...cue(1), est_sec: 0.6, segments: [{ lang: 'ko-KR', text: '자, 여기 보세요. 다음 줄이에요.' }] }
+
+  it.each(['end', 'error'] as const)('소리가 안 나면(%s) 그 큐가 걸릴 시간만큼 흐른다 — 자막이 건너뛰지 않는다', async (how) => {
+    const t0 = performance.now()
+    const o = await failing(how).speak(twoLines)
+    expect(performance.now() - t0).toBeGreaterThan(500)
+    expect(o).toMatchObject({ completed: true, muted: 2, spoken: 2 })
+  })
+
+  it('소리 없이 기다리는 중에도 취소하면 바로 놓는다', async () => {
+    const a = failing('end')
+    const run = a.speak({ ...twoLines, est_sec: 30 })
+    setTimeout(() => {
+      const g = globalThis as unknown as { window: { speechSynthesis: { cancel: () => void } } }
+      g.window.speechSynthesis.cancel = () => {}
+      a.cancel()
+    }, 50)
+    expect((await run).cancelled).toBe(true)
+  })
 })
