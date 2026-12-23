@@ -13,7 +13,7 @@ import { createSupabaseBookReads, createSupabaseOutputConfirmations } from './pl
 import { passedMilestones, readingTotals, readShelfIds } from '@/lib/play-content/reading-amount'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { kstDayStartOf, metReviewDue, sceneReviewDue, newWordsToday, REVIEW_DAILY_MIN, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
-import { computeGrowth, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { computeGrowth, independentMonthDays, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: ReceiptResponse | null; created_at: string }
@@ -263,5 +263,5 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
   // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
   // 네 모습 계단 — 말하기는 보호자 「들었어요」(play_output_confirmations)로 확인된 활동만 오른다.
   const readingShelf = await shelfRequest
-  return { ...growth, ...(readingShelf ? { readingShelf } : {}), stairs: independentStair(growthReceipts, confirmedActivityIds), selfWeek: independentWeekGain(growthReceipts, confirmedActivityIds, now), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), newToday: newWordsToday(evidence, metToday, now), ...(missing > 0 ? { degraded: { missing } } : {}) }
+  return { ...growth, ...(readingShelf ? { readingShelf } : {}), stairs: independentStair(growthReceipts, confirmedActivityIds), selfWeek: independentWeekGain(growthReceipts, confirmedActivityIds, now), selfMonthDays: independentMonthDays(growthReceipts, confirmedActivityIds, now), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), newToday: newWordsToday(evidence, metToday, now), ...(missing > 0 ? { degraded: { missing } } : {}) }
 }

@@ -31,6 +31,7 @@ describe('PlayGuardianScope (P1·P2·P3·P5)', () => {
     expect(text('scope-end-point')).toBe('아직 재지 않음')
     expect(host.textContent).toContain('5세~초4')
     expect(host.textContent).toContain('보통 5~6세')
+    expect(host.textContent).not.toMatch(/더 빨리|일찍 시작한 아이/) // 14차: 다른 아이와 견주지 않는다
     expect(host.textContent).not.toMatch(/초6|공교육/)
   })
   it('with records shows stage names and the measured share only', async () => {

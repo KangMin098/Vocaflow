@@ -1,41 +1,153 @@
 {
- "_made_from": "13차: dev DB play_book_bundles(book_id 09153631-171d-4fcd-9961-f96d77b0f49c, revision 1, status draft, updated_at 2026-12-23 07:29:44.648988+00) + library_books 같은 id 를 읽기만 해 그대로 옮김. 낭독(narration_v2)·쪽 글(page_words)·개발 관문(dev_gates)·release 는 이 시점 DB 에 없다.",
+ "_made_from": "14차 갱신: dev DB play_book_bundles(book_id 09153631-171d-4fcd-9961-f96d77b0f49c, revision 2, status draft, updated_at 2026-12-23 11:34:43.62624+00 — 열리는 책 9차 새 쪽 그림 8장) + library_books 같은 id 를 읽기만 해 그대로 옮김. 13차 판(revision 1, 07:29:44)에서 바뀐 것은 쪽 그림 url·sha256·art 와 text_picture_judges 뿐이다. 낭독(narration_v2)·쪽 글(page_words)·개발 관문(dev_gates)·release 는 이 시점 DB 에 없다.",
  "bundle": {
   "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
-  "revision": 1,
+  "revision": 2,
   "status": "draft",
   "elements": {
-   "try": { "kind": "hidden_picture", "note_ko": "컵 그림과 책 그림을 찾아 짚으며 이름을 말해 보아요." },
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "컵 그림과 책 그림을 찾아 짚으며 이름을 말해 보아요."
+   },
    "level": 1,
-   "story": { "source": "original" },
-   "words": ["sun", "moon", "star", "cup", "book", "egg"],
-   "schema": "vocaflow/play-book-bundle@1",
-   "series": { "id": "theme:island-1-units", "kind": "theme", "name": "Sound Island unit stories", "order": 1, "judged": [] },
-   "opening": { "word": "sun", "illustration": 0 },
-   "premeet": { "met": ["book", "cup", "egg", "moon", "rain", "star", "sun"], "names": [], "words": [] },
-   "questions": [
-    { "answer": 0, "choices": [4, 5, 2], "prompt_ko": "컵이 있는 그림은 어느 것일까요?" },
-    { "answer": 1, "choices": [3, 5, 1], "prompt_ko": "책이 있는 그림은 어느 것일까요?" },
-    { "answer": 0, "choices": [7, 0, 4], "prompt_ko": "알이 있는 그림은 어느 것일까요?" }
+   "story": {
+    "source": "original"
+   },
+   "words": [
+    "sun",
+    "moon",
+    "star",
+    "cup",
+    "book",
+    "egg"
    ],
-   "talk_card": { "answer_en": "I see a red cup.", "question_ko": "무엇이 보이니?" },
+   "schema": "vocaflow/play-book-bundle@1",
+   "series": {
+    "id": "theme:island-1-units",
+    "kind": "theme",
+    "name": "Sound Island unit stories",
+    "order": 1,
+    "judged": []
+   },
+   "opening": {
+    "word": "sun",
+    "illustration": 0
+   },
+   "premeet": {
+    "met": [
+     "book",
+     "cup",
+     "egg",
+     "moon",
+     "rain",
+     "star",
+     "sun"
+    ],
+    "names": [],
+    "words": []
+   },
+   "questions": [
+    {
+     "answer": 0,
+     "choices": [
+      4,
+      5,
+      2
+     ],
+     "prompt_ko": "컵이 있는 그림은 어느 것일까요?"
+    },
+    {
+     "answer": 1,
+     "choices": [
+      3,
+      5,
+      1
+     ],
+     "prompt_ko": "책이 있는 그림은 어느 것일까요?"
+    },
+    {
+     "answer": 0,
+     "choices": [
+      7,
+      0,
+      4
+     ],
+     "prompt_ko": "알이 있는 그림은 어느 것일까요?"
+    }
+   ],
+   "talk_card": {
+    "answer_en": "I see a red cup.",
+    "question_ko": "무엇이 보이니?"
+   },
    "read_aloud": {
     "version": 1,
     "questions": [
-     { "answer": 1, "choices": [3, 4, 5], "evidence": { "basis": "text", "quote": "Here is my red cup.", "illustration": 4 }, "prompt_ko": "빨간 컵은 어느 그림에 있었나요?" }
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       4,
+       5
+      ],
+      "evidence": {
+       "basis": "text",
+       "quote": "Here is my red cup.",
+       "illustration": 4
+      },
+      "prompt_ko": "빨간 컵은 어느 그림에 있었나요?"
+     }
     ],
     "question_judges": [
-     { "at": "2026-12-23T03:58:58.588Z", "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d", "kind": "ai_review", "note": "열리는 책 8차 1회차 질문 판정(question_ok)", "actor": "claude-r8-unitfit-r1", "model": "claude-sonnet-5-5", "verdict": "agree" },
-     { "at": "2026-12-23T03:59:01.000Z", "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d", "kind": "ai_review", "note": "열리는 책 8차 1회차 질문 판정(question_ok)", "actor": "codex-r8-unitfit-r1", "model": "GPT-6", "verdict": "agree" }
+     {
+      "at": "2026-12-23T03:58:58.588Z",
+      "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d",
+      "kind": "ai_review",
+      "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+      "actor": "claude-r8-unitfit-r1",
+      "model": "claude-sonnet-5-5",
+      "verdict": "agree"
+     },
+     {
+      "at": "2026-12-23T03:59:01.000Z",
+      "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d",
+      "kind": "ai_review",
+      "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+      "actor": "codex-r8-unitfit-r1",
+      "model": "GPT-6",
+      "verdict": "agree"
+     }
     ],
     "text_picture_judges": [
-     { "at": "2026-12-23T03:58:58.588Z", "sha": "0ef409359247376e7a48ad38c6e6e02d1de4a29b60bb1bd8f273b819f6290449", "kind": "ai_review", "actor": "claude-r8-unitfit-r1", "model": "claude-sonnet-5-5", "verdict": "agree" },
-     { "at": "2026-12-23T03:59:01.000Z", "sha": "0ef409359247376e7a48ad38c6e6e02d1de4a29b60bb1bd8f273b819f6290449", "kind": "ai_review", "actor": "codex-r8-unitfit-r1", "model": "GPT-6", "verdict": "agree" }
+     {
+      "at": "2026-12-23T11:13:42.000Z",
+      "sha": "daa0312cc10e6c32139c52da523aaae76636a2eb81f0f15942b7f2ef2d7177c2",
+      "kind": "ai_review",
+      "actor": "claude-r9-page-art",
+      "model": "claude-sonnet-5-5",
+      "verdict": "agree"
+     },
+     {
+      "at": "2026-12-23T11:19:29.417Z",
+      "sha": "daa0312cc10e6c32139c52da523aaae76636a2eb81f0f15942b7f2ef2d7177c2",
+      "kind": "ai_review",
+      "actor": "codex-r9-page-art",
+      "model": "GPT-6",
+      "verdict": "agree"
+     }
     ]
    },
    "word_count": 33,
    "home_mission_ko": "집에 있는 컵과 책을 찾아 cup, book 하고 말해 보기",
-   "word_count_basis": { "pages": 8, "counts": [33, 33], "method": "pages@1", "excluded": [], "counted_at": "2026-12-23T12:00:00.000Z" }
+   "word_count_basis": {
+    "pages": 8,
+    "counts": [
+     33,
+     33
+    ],
+    "method": "pages@1",
+    "excluded": [],
+    "counted_at": "2026-12-23T12:00:00.000Z"
+   }
   }
  },
  "book": {
@@ -44,14 +156,126 @@
   "author": "Vocaflow",
   "cover_image_url": null,
   "illustrations": [
-   { "alt": "I see the sun.", "idx": 0, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7.webp", "words": ["sun"], "sha256": "415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7" },
-   { "alt": "I see the moon.", "idx": 1, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/e76f5dd3fdbd2dd8d1769f9524d319d0db82adb268fbeba18ee055ed358aa62d.webp", "words": ["moon"], "sha256": "e76f5dd3fdbd2dd8d1769f9524d319d0db82adb268fbeba18ee055ed358aa62d" },
-   { "alt": "I see a star.", "idx": 2, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/a40745f441e918ffd927da7d8e781c310b0778064296846d103623f55f89e89c.webp", "words": ["star"], "sha256": "a40745f441e918ffd927da7d8e781c310b0778064296846d103623f55f89e89c" },
-   { "alt": "I see blue rain.", "idx": 3, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/5541cb36015d829429ac28070bb1e540d9f1daa0b8155efd68605d8b1b90d9ae.webp", "words": ["rain"], "sha256": "5541cb36015d829429ac28070bb1e540d9f1daa0b8155efd68605d8b1b90d9ae" },
-   { "alt": "Here is my red cup.", "idx": 4, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/31d43955ef6b06ced64354a42908791118d3b374544975e061553219c2edada5.webp", "words": ["cup"], "sha256": "31d43955ef6b06ced64354a42908791118d3b374544975e061553219c2edada5" },
-   { "alt": "Here is my book.", "idx": 5, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/2b79aa78e537e6c7c0e49ab67206c16187ee44361d71d0d5212fdc2596985a31.webp", "words": ["book"], "sha256": "2b79aa78e537e6c7c0e49ab67206c16187ee44361d71d0d5212fdc2596985a31" },
-   { "alt": "Is it the moon?", "idx": 6, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1.webp", "words": ["egg"], "sha256": "65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1" },
-   { "alt": "It is my egg!", "idx": 7, "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1.webp", "words": ["egg"], "sha256": "65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1" }
+   {
+    "alt": "I see the sun.",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "0cdf9a13c7fe69a6252deee83b92b4b6b4c4abfd6dd9281013c3df007cd1ee9c"
+    },
+    "idx": 0,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708.webp",
+    "words": [
+     "sun"
+    ],
+    "sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708"
+   },
+   {
+    "alt": "I see the moon.",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "48f21aa90707f1173ce8600ed9fe6b81066901908cd7b0a162aae80eed6fea12"
+    },
+    "idx": 1,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895.webp",
+    "words": [
+     "moon"
+    ],
+    "sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895"
+   },
+   {
+    "alt": "I see a star.",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "7620dc97757c7a5d6b2f0a750f59586214bcef7d46911c6caf81f82c15b8453d"
+    },
+    "idx": 2,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790.webp",
+    "words": [
+     "star"
+    ],
+    "sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790"
+   },
+   {
+    "alt": "I see blue rain.",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "7484e10ecee25b9ef5b18e19b96becb936db0531cebfd715ce32bcc2c08f3302"
+    },
+    "idx": 3,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/ded5f8da96551cbf97e25064f89333bb0747aaef44aab931c3624b448fc1adf9.webp",
+    "words": [
+     "rain"
+    ],
+    "sha256": "ded5f8da96551cbf97e25064f89333bb0747aaef44aab931c3624b448fc1adf9"
+   },
+   {
+    "alt": "Here is my red cup.",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "fc80af4188f8c3f14632933b367b6046935c38e957f855ef2a39aab95d73d06b"
+    },
+    "idx": 4,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/776e9a2b537f83bf4c11532538dfbe90ec2230d06cb908211d97af8a0c366923.webp",
+    "words": [
+     "cup"
+    ],
+    "sha256": "776e9a2b537f83bf4c11532538dfbe90ec2230d06cb908211d97af8a0c366923"
+   },
+   {
+    "alt": "Here is my book.",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "c297e997015bb80d54aa77998839d4a832b0c7b34109300da9b60416ed43e486"
+    },
+    "idx": 5,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/d1861ba8a643467d4552d42f5a4c4633168fc43ea3e4680229b1fd69a4d3720a.webp",
+    "words": [
+     "book"
+    ],
+    "sha256": "d1861ba8a643467d4552d42f5a4c4633168fc43ea3e4680229b1fd69a4d3720a"
+   },
+   {
+    "alt": "Is it the moon?",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "980e00a3dc5dd7065dd2a2dedac7b2482688c0c95cac8b898014da4f070d2886"
+    },
+    "idx": 6,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65.webp",
+    "words": [
+     "egg"
+    ],
+    "sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65"
+   },
+   {
+    "alt": "It is my egg!",
+    "art": {
+     "kind": "scene",
+     "round": "열리는 책 9차",
+     "source": "Vocaflow-play-papercut art-src/game/story",
+     "png_sha256": "abbf6dfe40d24d4006b3eec1dc0264a9d4c17dce3ea0a79d245d2558d3943973"
+    },
+    "idx": 7,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/4a1c5ac2aeeebd1bddd368b1346dfccbe9ad0a99c7b74eafee966e594e01d82f.webp",
+    "words": [
+     "egg"
+    ],
+    "sha256": "4a1c5ac2aeeebd1bddd368b1346dfccbe9ad0a99c7b74eafee966e594e01d82f"
+   }
   ]
  }
 }

@@ -1544,7 +1544,7 @@ test('reading themes preview the selected sentence and persist after closing the
 
 // 13차: 유닛 맞춤 이야기 sky-things 의 책 자리 캡처(패드 1180×820) — 입구 · 미리 만나기(point_only) · 쪽 · 질문 · 다 읽음. 보이는 한국어 0.
 // 그림은 공개 저장소 실제 삽화, 낭독은 시험 주소(play-audio.test)에 1초 무음 wav 를 채운다(실제 소리 아님).
-test('sky-things 책 자리 · 미리 만나기 → 8쪽 → 질문 → 다 읽음(13차 캡처)', async ({ page }) => {
+test('sky-things 책 자리 · 미리 만나기 → 8쪽 → 질문 → 다 읽음(13차 캡처 · 14차 새 쪽 그림)', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   const silent = (() => { const rate = 8000, n = rate, b = Buffer.alloc(44 + n); b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40); b.fill(128, 44); return b })()
@@ -1560,7 +1560,9 @@ test('sky-things 책 자리 · 미리 만나기 → 8쪽 → 질문 → 다 읽�
   })
   await page.goto('/?fixture=sky-meet')
   await page.addScriptTag({ content: script })
-  const dir = path.join(root, 'output/play-walk/r13-sky-things-slot')
+  const dir = path.join(root, process.env.SKY_SHOT_DIR ?? 'output/play-walk/r13-sky-things-slot')
+  // 14차: 쪽마다 그 쪽의 새 그림(고정한 실제 꾸러미의 삽화 url)이 실제로 내려받혀 보이는지
+  const ills = (JSON.parse(readFileSync(path.join(web, 'src/lib/play-content/__fixtures__/sky-things.bundle.json'), 'utf8')) as { book: { illustrations: { url: string }[] } }).book.illustrations
   mkdirSync(dir, { recursive: true })
   const shot = async (name: string) => { await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0), undefined, { timeout: 15000 }); await page.waitForTimeout(600); await page.screenshot({ path: path.join(dir, `${name}.png`) }) }
   const entry = page.locator('[data-destination="today-book"]')
@@ -1577,7 +1579,8 @@ test('sky-things 책 자리 · 미리 만나기 → 8쪽 → 질문 → 다 읽�
     await expect(page.locator('[data-folio-page]')).toHaveAttribute('data-folio-page', `${n} / 8`)
     expect(await visibleHangul(page), `${n}쪽`).toEqual([])
     await expect(page.locator('[data-interrupted]')).toHaveCount(0)
-    if (n === 1 || n === 5 || n === 8) await shot(`03-page-${n}`)
+    await expect.poll(() => page.evaluate(url => [...document.images].some(image => image.src === url && image.complete && image.naturalWidth > 0), ills[n - 1].url), { message: `${n}쪽 그림` }).toBe(true)
+    await shot(`03-page-${n}`)
     await page.getByRole('button', { name: n < 8 ? '다음 쪽' : '질문으로', exact: true }).click()
   }
   await expect(page.getByRole('group', { name: '그림 고르기' })).toBeVisible()

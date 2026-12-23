@@ -38,7 +38,7 @@ export function PlayGuardianScope({ load, exportCarry, saveGrade }: { load: () =
   useEffect(() => { let live = true; load().then(r => { if (live) setReport(r) }).catch(() => { if (live) setFailed(true) }); return () => { live = false } }, [load])
   return <section className="kids-guardian-scope" aria-labelledby="kids-scope-heading" data-testid="guardian-scope">
     <h3 id="kids-scope-heading" className="break-keep">어디까지 가나요</h3>
-    <p className="break-keep">Play는 {PLAY_AGE_KO} 아이가 그림책으로 영어를 만나는 곳이에요. 나이는 보통 아이의 때이고, 일찍 시작한 아이는 더 빨리 가요.</p>
+    <p className="break-keep">Play는 {PLAY_AGE_KO} 아이가 그림책으로 영어를 만나는 곳이에요. 나이는 흔히 만나는 때일 뿐이고, 아이마다 자기 속도로 가요.</p>
     <table className="kids-guardian-scope-zones">
       <thead><tr><th scope="col">구역</th><th scope="col">수준</th><th scope="col">나이대</th></tr></thead>
       <tbody>{ZONES.map(zone => <tr key={String(zone.zone)} data-zone={zone.zone}><th scope="row" className="break-keep">{zone.nameKo}</th><td>{zone.level}</td><td className="break-keep">{zoneAgeLine(zone.zone)}</td></tr>)}</tbody>

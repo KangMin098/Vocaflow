@@ -61,6 +61,8 @@ export interface PlayGrowth {
   stairs?: Record<Skill, SkillStair>
   /** 지난 7일 동안 기능마다 늘어난 「스스로」 수(계단과 같은 기준) — 보호자 리포트용. */
   selfWeek?: Record<Skill, number>
+  /** 이번 달(한국 시간) 기능마다 「스스로」 한 날의 수(계단과 같은 기준) — 보호자 성장 단계 표의 「지금까지 한 것」. 서버 기록에서 왔을 때만. */
+  selfMonthDays?: Record<Skill, number>
   /** 읽은 양(PLAY_METHOD_ALIGNMENT §3.4): Read 가지의 책장 한 줄(최근 읽은 책)과 지나온 낱말 이정표. 계단·보상 조건이 아니다. 서버 기록에서 왔을 때만. */
   readingShelf?: { books: { id: string; title: string; cover: string | null }[]; milestones: number[] }
 }
@@ -408,21 +410,10 @@ export function independentStair(receipts: readonly GrowthReceipt[], confirmed?:
     const stair = receipt.stair
     if (!skill || !Number.isInteger(stair) || stair! < 1 || stair! > 6) continue
     reached[skill] = Math.max(reached[skill], stair!)
-    if (!countsAsIndependent({ independent: receipt.independent, unseen: receipt.unseen })) continue
-    const output = skill === 'speak' || skill === 'write'
-    let tally: { tasks: number; right: number }
-    if (output) {
-      // 말하기 확인 두 길(§7.3): 1) 기기 인식기가 첫 시도에 알아들음(heard) 2) 보호자 「들었어요」.
-      const confirmedHere = receiptConfirmKeys(receipt).some(key => confirmedSet.has(key))
-      const ok = skill === 'speak' ? receipt.heard === true || confirmedHere : receipt.correct === true || confirmedHere
-      if (!ok) continue
-      tally = perStair[skill].get(stair!) ?? { tasks: 0, right: 0 }
-      tally.tasks++; tally.right++
-    } else {
-      if (receipt.correct === null) continue
-      tally = perStair[skill].get(stair!) ?? { tasks: 0, right: 0 }
-      tally.tasks++; if (receipt.correct) tally.right++
-    }
+    const right = independentHit(receipt, skill, confirmedSet)
+    if (right === null) continue
+    const tally = perStair[skill].get(stair!) ?? { tasks: 0, right: 0 }
+    tally.tasks++; if (right) tally.right++
     perStair[skill].set(stair!, tally)
     counts[skill]++
   }
@@ -449,6 +440,41 @@ export function independentStair(receipts: readonly GrowthReceipt[], confirmed?:
     result[skill] = { stair, ready: isReadyStair(skill, stair), measured: counts[skill] > 0, independentCount: counts[skill], nextNeed }
   }
   return result
+}
+
+/**
+ * 영수증 하나가 「스스로」 근거로 세어지는지(계단과 같은 기준). 세지 않으면 null, 세면 맞았는지.
+ * 말하기·쓰기는 확인된 산출만 세고(맞음으로), 듣기·읽기는 정답이 있는 첫 응답만 센다.
+ */
+function independentHit(receipt: GrowthReceipt, skill: Skill, confirmedSet: ReadonlySet<string>): boolean | null {
+  if (!countsAsIndependent({ independent: receipt.independent, unseen: receipt.unseen })) return null
+  if (skill === 'speak' || skill === 'write') {
+    // 말하기 확인 두 길(§7.3): 1) 기기 인식기가 첫 시도에 알아들음(heard) 2) 보호자 「들었어요」.
+    const confirmedHere = receiptConfirmKeys(receipt).some(key => confirmedSet.has(key))
+    const ok = skill === 'speak' ? receipt.heard === true || confirmedHere : receipt.correct === true || confirmedHere
+    return ok ? true : null
+  }
+  return receipt.correct === null ? null : receipt.correct
+}
+
+/**
+ * 이번 달(한국 시간 달력 달, now 기준) 기능마다 「스스로」 근거가 하나라도 있었던 날의 수 — 보호자 성장 단계 표의
+ * 「지금까지 한 것」. 계단과 같은 기준·같은 확인으로 세고, 남은 수나 목표는 만들지 않는다.
+ */
+export function independentMonthDays(receipts: readonly GrowthReceipt[], confirmed: OutputConfirmations | undefined, now: Date): Record<Skill, number> {
+  const confirmedSet = new Set(confirmed ?? [])
+  const month = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 7)
+  const days = Object.fromEntries(SKILLS.map(skill => [skill, new Set<number>()])) as Record<Skill, Set<number>>
+  for (const receipt of receipts) {
+    if (receipt.at.getTime() > now.getTime()) continue
+    if (new Date(receipt.at.getTime() + 9 * 3600000).toISOString().slice(0, 7) !== month) continue
+    const skill = mottoSkillOf(receipt.kind)
+    const stair = receipt.stair
+    if (!skill || !Number.isInteger(stair) || stair! < 1 || stair! > 6) continue
+    if (independentHit(receipt, skill, confirmedSet) === null) continue
+    days[skill].add(seoulDay(receipt.at))
+  }
+  return Object.fromEntries(SKILLS.map(skill => [skill, days[skill].size])) as Record<Skill, number>
 }
 
 /** 지난 7일(now 기준) 동안 늘어난 「스스로」 수 — 지금 수에서 7일 전까지의 기록만으로 센 수를 뺀다(같은 기준·같은 확인). */

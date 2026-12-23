@@ -113,7 +113,7 @@ export function readingRows(reading: KidsGuardianReport['reading'], walks: { las
  * 가르칠 때 효과가 크다(PLAY_GROWTH_DESIGN §4·§6). 효과를 약속하지 않고 할 일 하나만 제안한다.
  */
 export function coachingTip(rows: ReturnType<typeof weeklyReportRows>, activeSeconds: number, finishedBooks: number): string {
-  if (activeSeconds <= 0) return '이번 주는 하루 10분, 매일 같은 시간에 아이 옆에서 함께 시작해 보세요. 쉬는 날이 있어도 괜찮아요.'
+  if (activeSeconds <= 0) return '이번 주는 하루 10분, 정해 둔 시간에 아이 옆에서 함께 시작해 보세요. 쉬는 날이 있어도 괜찮아요.'
   if (finishedBooks > 0) return '아이가 끝까지 읽은 책을 한 번 소리 내어 읽어 달라고 하고, 틀려도 고치지 말고 끝까지 들어 준 뒤 「무슨 이야기였어?」 하고 물어보세요.'
   if (rows.exposed.length > rows.independent.length) return '만난 낱말 하나를 골라 「이건 영어로 뭐였지?」 하고 물어보세요. 맞혔는지보다 떠올리려고 한 노력을 칭찬해 주세요.'
   return '스스로 고른 낱말로 집 안 물건 찾기 놀이를 해 보세요. 아이가 영어로 말하면 그대로 따라 말해 주는 것만으로 충분해요.'
@@ -163,7 +163,7 @@ export function PlayWeeklyReport({ name, report, reviews = [], growth, childId =
     {growth && <GrowthStages growth={growth} />}
     <h4>이번 주 함께 해 볼 것</h4>
     <p className="play-weekly-coach">{coachingTip(rows, report.lastWeek.activeSeconds, report.lastWeek.finishedBooks)}</p>
-    {growth && (() => { const skill = nextSkillToGrow(growth); return skill ? <p className="play-weekly-coach" data-skill={skill}><b>{SKILL_LABEL[skill]}</b>가 이번 주 가장 적었어요. {SKILL_COACHING[skill]}</p> : null })()}
+    {growth && (() => { const skill = nextSkillToGrow(growth); return skill ? <p className="play-weekly-coach" data-skill={skill}><b>{SKILL_LABEL[skill]}</b>도 함께 해 볼 수 있어요. {SKILL_COACHING[skill]}</p> : null })()}
     <p className="play-weekly-note">스스로 고른 낱말은 도움 없이 첫 응답으로 맞힌 것만 셉니다. 보거나 재생한 기록은 「만난 낱말」로만 표시하며 숙달로 보지 않습니다.</p>
   </section>
 }
@@ -177,16 +177,34 @@ function ReadingAmount({ title, rows }: { title: string; rows: ReturnType<typeof
 
 const SKILL_LABEL: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
 
-/** 보호자용 4기능 성장 단계: 단계·누적 횟수·다음 단계까지. 시험 레벨이 아니라 기록 단계임을 밝힌다. */
+/** 「이번 달 스스로 ○ 날」의 동사(관형형). */
+const SKILL_DID: Record<Skill, string> = { listen: '들은', speak: '말한', read: '읽은', write: '쓴' }
+
+/**
+ * 다음 단계 한 줄 설명(단계 번호 2~5). 남은 수·목표·효과를 말하지 않고 그 단계가 어떤 모습인지만 적는다.
+ * 듣기 꽃·열매는 횟수만으로 오르지 않으므로(LISTEN_STAGE_GATE) 그 모습을 따로 적는다.
+ */
+export function nextStageLine(skill: Skill, stage: number): string {
+  if (skill === 'listen' && stage >= 4) return '처음 듣고 바로 알아듣는 일이 잦은 모습'
+  return ['', '', '활동이 하나둘 쌓인 모습', '활동이 제법 쌓인 모습', '활동이 많이 쌓인 모습', '활동이 아주 많이 쌓인 모습'][stage] ?? ''
+}
+
+/** 지금까지 한 것 한 칸: 이번 달 스스로 한 날(서버 기록이 있을 때) · 모두 해 본 활동 수. */
+export function doneSoFar(skill: Skill, growth: PlayGrowth): string[] {
+  const days = growth.selfMonthDays?.[skill]
+  return [...(typeof days === 'number' ? [`이번 달 스스로 ${SKILL_DID[skill]}\u00a0날\u00a0${days}일`] : []), `해 본 활동 모두\u00a0${growth.skills[skill].total}번`]
+}
+
+/** 보호자용 4기능 성장 단계: 지금 단계 · 지금까지 한 것 · 다음 단계(이름과 한 줄 설명만). 남은 수·목표는 보이지 않는다. */
 export function GrowthStages({ growth }: { growth: PlayGrowth }) {
   return <>
     <h4>영어 4기능 성장 단계</h4>
     <table className="play-weekly-stages">
-      <thead><tr><th scope="col">기능</th><th scope="col">단계</th><th scope="col">모두</th><th scope="col">다음 단계까지</th></tr></thead>
+      <thead><tr><th scope="col">기능</th><th scope="col">지금 단계</th><th scope="col">지금까지 한 것</th><th scope="col">다음 단계</th></tr></thead>
       <tbody>{SKILLS.map(skill => {
-        const stage = skillStage(skill, growth), total = growth.skills[skill].total
-        return <tr key={skill}><th scope="row">{SKILL_LABEL[skill]}</th><td>{stage.stage}단계 · {stage.name}</td><td>{total}번</td>
-          <td>{stage.gated ? '처음 듣고 바로 맞히기 70% 이상' : stage.next === null ? '마지막 단계' : `${stage.next - total}번 더 · ${STAGE_NAMES[stage.stage]}`}</td></tr>
+        const stage = skillStage(skill, growth)
+        return <tr key={skill}><th scope="row">{SKILL_LABEL[skill]}</th><td>{stage.stage}단계 · {stage.name}</td><td>{doneSoFar(skill, growth).map(fact => <span key={fact} className="play-weekly-stage-fact">{fact}</span>)}</td>
+          <td>{stage.stage >= STAGE_NAMES.length ? '마지막 단계예요' : <><b className="play-weekly-stage-fact">{STAGE_NAMES[stage.stage]}</b><span className="play-weekly-stage-fact">{nextStageLine(skill, stage.stage + 1)}</span></>}</td></tr>
       })}</tbody>
     </table>
     {growth.weeks && <GrowthTrend weeks={growth.weeks} />}
@@ -203,12 +221,12 @@ export function readingLine(growth: Pick<PlayGrowth, 'reading'>): string | null 
   return `읽기 한 번에 맞힘(도움 없이 첫 응답): ${parts.join(' · ')}`
 }
 
-/** 낱말 한 줄: 보상·목표는 한 번이라도 기억한 낱말(쉬어도 줄지 않음) 기준, 지금 바로 떠올리는 수와 다시 만날 수를 함께 밝힌다. */
+/** 낱말 한 줄: 한 번이라도 기억한 낱말(쉬어도 줄지 않음) 기준, 지금 바로 떠올리는 수와 다시 만날 수를 함께 밝힌다. 다음 목표·남은 수는 쓰지 않는다. */
 export function wordsLine(growth: Pick<PlayGrowth, 'words'>): string {
   const learned = learnedCount(growth), known = Math.max(0, Math.floor(growth.words.known))
   const fading = Math.max(0, Math.floor(growth.words.fading ?? 0))
   const detail = learned !== known ? `(지금 바로 떠올리는 낱말 ${known}개${fading > 0 ? ` · 다시 만날 낱말 ${fading}개` : ''})` : ''
-  return `기억한 낱말 ${learned}개${detail} · 다음 목표 ${growth.words.next}개.`
+  return `기억한 낱말 ${learned}개${detail}.`
 }
 
 /** 최근 4주 추이: 주마다 기능별 활동 수(막대 + 숫자 — 색만으로 알리지 않음)와 듣기 첫 시도 정답률. */
@@ -226,7 +244,7 @@ export function GrowthTrend({ weeks }: { weeks: readonly GrowthWeek[] }) {
   </>
 }
 
-/** 이번 주 가장 적은 기능에 맞춘 보호자 행동 한 줄(설계 7-4 P1'). 효과를 약속하지 않고 할 일만 적는다. */
+/** 이번 주 활동이 가장 적은 기능에 맞춘 보호자 행동 한 줄(설계 7-4 P1'). 화면에는 「적었다」는 비교 없이 할 일만 적고, 효과를 약속하지 않는다. */
 export const SKILL_COACHING: Record<Skill, string> = {
   listen: '그림책 한 쪽을 함께 듣고, 들린 낱말 하나를 아이가 그림에서 손가락으로 짚게 해 보세요.',
   speak: '아이가 영어 낱말을 말하면 고치지 말고 그대로 따라 말해 주세요. 하루 한 낱말이면 충분해요.',
