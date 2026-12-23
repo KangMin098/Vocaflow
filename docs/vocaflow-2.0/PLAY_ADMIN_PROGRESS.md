@@ -62,6 +62,25 @@
   - (c) 그 뒤 관문 개발 발행 계획 · 적용
 
   셋 다 하지 않고 멈춤.
+- **사용자 「승인」 — (a)(b) 적용, (c) 계획만**:
+  - (a) `order-r10.mjs --commit --confirm-sha 4684d253…0c6`:
+    - queue.json sha 를 계획과 같은 것으로 확인했다(`5b5d6f54…`).
+    - 앞 모습은 scratchpad `r10/queue-before-r10.json`.
+    - 22요청을 덧붙여 항목 805 · 대기 226(고침 212 · 생산 13 · 시험 1).
+    - 대기열 폴더의 `book-order.json` 내용이 계획 사본과 같다(sha 7731c4cc…).
+    - 12-24 몫 미리 보기(쓰기 0): 91요청(고침 83 · 생산 7 · 시험 1)이 책 차례로 고른다. 몫 한 줄이 켜져 있고 같은 날 다시는 2회다.
+  - (b) publish(새 코드 · 후보 51 · `--books`):
+    - 쓰기 전 꾸러미 앞 모습은 scratchpad `r10/backup-r10-bundles-before.json`(51행).
+    - dry-run: 올릴 쪽 217 · 빠진 쪽 21(page_sentence_mismatch) · 문장 클립 책 51 · 빠진 클립 0.
+    - 첫 `--commit` 은 첫 책 파일 올리기에서 `fetch failed` 로 멈췄다. 꾸러미는 0개 썼고, 파일 주소가 내용 해시라 다시 돌려도 안전하다.
+    - 다시 돌린 결과: **꾸러미 46 씀 · 변화 없음 5 · 건너뜀 0**. 어제 `no_editable_bundle` 이던 두 권도 이번에는 걸리지 않았다.
+  - (c) 관문 개발 발행 계획(쓰기 0 · `reviews/r10-release-plan.json`):
+    - **후보 51 · 통과 29** · 실패는 narration.clear_all 22.
+    - **plan sha `08eff4b94a9134160f79765827f8dd7f3e02f34354bad1d92522fa70e0464785`**(두 번 같음).
+    - 통과 29 중 처음 코스가 있는 책: Pip and the Yellow Bag 21(유닛 5) · This Is My Head 31 · Breakfast 41 · I Run and I Sit 46 · The Sun and the Moon / A Horse and a Mouse 51 · Look Listen / My Hat and My Shoe / I See a Mouse and My Shoe 61 · A Hot Cup 71 · This Is My Arm 91 · Together Review 96 등. 섬 1 에 안 나오는 책도 있다(Island Review · My school uniform · I Lost My Puppy · We Play to Learn 등).
+    - course-fit: 155코스 · 31유닛 · 58책 · 나옴 47.
+  - course-baseline --check: 같음(섬 1~2 코스 불변).
+  - **승인 대기**: (c) 개발 발행 적용 `read-aloud-release-r6.mts --commit --confirm-sha 08eff4b9…4785`.
 
 ## 열리는 책 9차(2026-12-23 오후) — 대기열 차례·④ 계획 다시 내기·17시 뒤 단계
 
