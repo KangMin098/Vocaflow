@@ -33,8 +33,10 @@ export const FALLBACK = Object.freeze({
   page_gap_seconds: 0.35,
   tokens_per_second: 25,
   dollars_per_million: 9,
-  drift_db: 3, // 같은 요청 앞 조각 중앙값과 크기 차
-  drift_semitones: 3, // 같은 요청 앞 조각 중앙값과 음높이 차
+  drift_db: 4.5, // 같은 요청 앞 조각 중앙값과 크기 차(8차 ④ 표본 20: 3~3.8dB 는 모두 들리는 문제 없음 → 4.5)
+  drift_semitones: 5, // 같은 요청 앞 조각 중앙값과 음높이 차(8차 ④: 느낌·물음 억양 3.4~4.7반음은 정상, 실제 문제 표본은 7.3·7.8반음 → 5)
+  drift_word_loudness_db: 6, // 낱말 클립(kind word)은 높이·빠르기 흔들림을 보지 않고 크기만 이 값으로(한 낱말 높이 ±5~15반음은 낱말 억양)
+  drift_pace_min_words: 4, // 말한 낱말이 이보다 적은 문장은 빠르기 흔들림을 보지 않는다(「Eat, eat!」「My family!」)
   drift_pace_ratio: 1.35, // 낱말당 길이 비
   word_end_rise_semitones: 1, // 낱말 끝이 이만큼 오르면 고침
   min_loudness_db: -35,

@@ -31,7 +31,7 @@ export function metrics(samples, rate, text) {
  * 낱말 길이 구성만으로 1.35배를 넘고, 중앙 높이 하나는 물음·느낌 억양만으로 3반음을 넘는다 — 목소리 자체가 바뀌거나
  * 빨라지면 두 잣대가 함께 움직인다. 문턱 값은 그대로다.
  */
-export function drift(list, cfg, ok = null, voices = null) {
+export function drift(list, cfg, ok = null, voices = null, segs = null) {
   const good = list.map((_, i) => (ok ? !!ok[i] : true))
   const same = (i, j) => !voices || voices[i] === voices[j]
   return list.map((m, i) => {
@@ -40,6 +40,9 @@ export function drift(list, cfg, ok = null, voices = null) {
     if (!base.length) return []
     const out = []
     const dl = m.loudness - median(base.map((p) => p.loudness))
+    // J3(2026-12-23 8차 ④): 낱말 클립은 크기만(drift_word_loudness_db) · 짧은 문장(말한 낱말 drift_pace_min_words 미만)은 빠르기를 보지 않는다.
+    const isWord = segs?.[i]?.kind === 'word'
+    if (isWord) { const lim = cfg.drift_word_loudness_db ?? cfg.drift_db; if (Math.abs(dl) > lim) out.push(`drift_loudness:${dl.toFixed(1)}dB`); return out }
     if (Math.abs(dl) > cfg.drift_db) out.push(`drift_loudness:${dl.toFixed(1)}dB`)
     const p0 = median(base.map((p) => p.pitch))
     if (Number.isFinite(m.pitch) && Number.isFinite(p0)) {
@@ -49,8 +52,9 @@ export function drift(list, cfg, ok = null, voices = null) {
       if (Math.abs(st) > cfg.drift_semitones && lowAgrees) out.push(`drift_pitch:${st.toFixed(1)}st`)
     }
     const off = (r) => r > cfg.drift_pace_ratio || r < 1 / cfg.drift_pace_ratio
+    const shortLine = segs?.[i] && cfg.drift_pace_min_words && spokenWordCount(segs[i].text) < cfg.drift_pace_min_words
     const pw = median(base.map((p) => p.perWord))
-    if (Number.isFinite(pw) && pw > 0) {
+    if (!shortLine && Number.isFinite(pw) && pw > 0) {
       const r = m.perWord / pw
       const ww = median(base.map((p) => p.perWeight))
       const weightAgrees = !(Number.isFinite(m.perWeight) && Number.isFinite(ww) && ww > 0) || off(m.perWeight / ww)
@@ -101,7 +105,7 @@ export function verifyRequest(req, pieces, rate, heard, cfg, corpus = null) {
   const ms = pieces.map((p, i) => metrics(p, rate, req.segments[i].text))
   const names = properNouns([...req.segments.map((s) => s.text), ...(corpus ?? [])])
   const base = req.segments.map((s, i) => judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], names }, cfg).pass)
-  const dr = drift(ms, cfg, base, req.segments.map((s) => s.voice ?? null))
+  const dr = drift(ms, cfg, base, req.segments.map((s) => s.voice ?? null), req.segments)
   return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i], names, neighbours: { prev: req.segments[i - 1]?.text, next: req.segments[i + 1]?.text } }, cfg) }))
 }
 
