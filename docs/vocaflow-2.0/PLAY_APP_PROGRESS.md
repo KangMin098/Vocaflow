@@ -1662,6 +1662,50 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - `walk-explore.mjs` 의 배치 평가 답하기 규칙(「평가 소리 듣기 시작」·「다음 평가 소리」·「소리 여행 홈으로」)을 뺐다.
 - 확인: 다로 `/everyen/play/assessment?kind=placement` 를 열게 하자 「(멈춤) 승인 밖 화면」·종료 3 · 다의 배치 평가 1행·배치 결과 1행 그대로(`output/play-walk/r16-guard/`).
 
+#### 3) 통합 시범 — `feat/play-integration` (작업 공간 `Vocaflow-play-integration`, main·push 없음)
+
+- 바탕 `feat/play-method` `799b2e2ab` → `eec02c41b` 에 `feat/play-papercut` `7d050d17a`(25커밋) 합침 → `2686dd520` 에 `feat/play-method-admin` `a74dffb7b`(16커밋, 93파일) 합침. `pnpm install --frozen-lockfile` 통과.
+- 합친 뒤 papercut 작업 공간은 `a4acd8f8c` 로 더 나아갔다 — 이 시범은 `7d050d17a` 까지다.
+
+**충돌과 해결** (papercut 합침에서만 7곳, admin 합침은 충돌 없음)
+
+| 파일 · 곳 | 방법 쪽 | papercut 쪽 | 해결 |
+|---|---|---|---|
+| `KidsApp.tsx` 가져오기 | `autoCueSrc`·`replayCueSrc`·`startCueSrc` · `PipDemoLayer` | `usePlayArt` · `Paper*` 화면들 | 둘 다 둠 |
+| `KidsApp.tsx` 홈 | `boardDay` 「Quiz」 | `startHref`·`overlays`·종이 홈 분기 | 둘 다 둠 |
+| `KidsApp.tsx` 홈 아래 | 끝인사 `sayGoodbye()` | 같은 `overlays` | 방법 쪽 + `{overlays}`. 종이 홈의 끝인사 소리 직접 재생 2곳도 `sayGoodbye()` 로 맞춤 |
+| `KidsApp.tsx` 하루 마침 | `renderComplete` | `paper`·`courseMain`·`PaperTrail` 머리 | 둘 다 둠 |
+| `KidsApp.tsx` 코스 안내 | `replayCueSrc(activity)` | `PaperCourseGuide` · `activity.instructionAudio` | papercut 틀 + 안내 소리는 `replayCueSrc(activity)` |
+| `KidsJourney.tsx` 나가기 | 영어 `Hold` 표기 | `PipHouse` 아이콘 · `pc-sr` | papercut 아이콘 + 영어 `Hold` + 두 클래스 |
+| 이 문서 | 16차 | 아트 디렉션 절 | 둘 다 둠(방법 → papercut 순) |
+
+**검사** (통합 가지 `2686dd520` + 걷기 도구, `apps/web`)
+
+| 검사 | 결과 |
+|---|---|
+| `tsc --noEmit -p .` | **실패 11건** — `papercut/game-art/hold.ts` 2 · `tests/e2e/play-motion.frames.ts` 2 · `tests/e2e/play-motion.toys.ts` 7. 세 파일 모두 papercut `7d050d17a` 와 같은 내용(합침이 바꾸지 않음) |
+| `tsc -p tsconfig.scripts.json` | 통과 |
+| `next lint` | **실패 1건**(경고 다수) — `(app)/csat/bundle/[id]/page.tsx:70` `bound` 미사용. 이 파일은 바탕 `799b2e2ab` 와 같다(합침과 무관) |
+| `vitest run` 전체 | **실패 44파일 · 72건** / 통과 2,059파일 · 23,616건 / 건너뜀 51파일 · 343건 |
+| 실패 44파일만 다시(통합 · 바탕 각각) | 바탕 `feat/play-method` 에서도 **같은 43파일 · 71건이 실패**(도서관·기출·관리자·규칙 검사 — 이 가지가 main 과 벌어진 기존 실패). **합침으로 생긴 실패는 1건**: `papercut/__tests__/paper-frame.test.tsx` — papercut 시험은 나가기 꼬리표 「길게 눌러요」를 기대하나, 방법 쪽(한국어 없는 길)을 따라 영어 `Hold` 로 합쳤다. 어느 쪽을 정본으로 할지 17차에 정하고 시험이나 꼬리표를 맞춘다 |
+
+**걷기** — `scripts/play/walk-days/walk-integration.mjs`, 다(검사2차-다초2) · 1194×834 · 종이 화면(개발 기본) · 캡처 16장 `output/play-walk/r16/integration/`(커밋 안 함).
+홈 → 바다 → 섬 1 → 코스 → 하루 마침의 책 자리 → 읽어 주기 책(만나기 · 6쪽 · 질문 · 끝) → 보호자 리포트 읽은 양. 다는 오늘 코스를 이미 마쳐 코스 주소도 하루 마침 장면이 나왔다 — **코스 한 활동은 이번에 찍지 못했다**(다른 아이나 다음 날 필요).
+쓰기: 다의 오늘의 책 읽은 기록(리포트 「이번 주 읽은 책 1권 · 들은 시간 20초」)과 사용 시간 — 15차 승인 범위.
+
+**새 그래픽 화면에서 방법 정렬 기능이 빠진 곳** (고치는 것은 17차)
+
+| # | 화면 | 빠진 것 · 어긋난 것 | 근거 |
+|---|---|---|---|
+| 1 | 홈 | 「보호자 문」을 누를 수 없다 — 게임 층 그림 `home1-far`·`home1-mid` 가 포인터를 가로챈다 | 걷기 2회 모두 가림(`log.json` `blocked`) |
+| 2 | 홈 | 바다 뒤로 「불러오지 못한 책장 다시 시도」가 떠 있다 — 종이 홈 안의 책장 출처 하나가 실패한 상태로 남는다 | 02·03·15 단추 목록 |
+| 3 | 하루 마침 | 오늘 자란 것 띠(`TodayGrowthStrip`)와 만난 낱말 목록(`TodayMetWords`)이 없다 — 종이 화면은 낱말 수만 | `KidsApp.tsx` 종이 분기 · 05 |
+| 4 | 하루 마침 | 다시 읽기 소리가 `startCueSrc(book)` 가 아니라 `book.instructionAudio` | `KidsApp.tsx` `PaperComplete onBook` |
+| 5 | 하루 마침 | 가운데 책이 빈 종이로 나온다(표지 그림 없음) · 「오늘의 책」 입구가 왼쪽 아래 낱말 카드 `bed` 를 덮는다 | 04·05 |
+| 6 | 읽어 주기 책 | 만나기 · 쪽 · 질문 · 끝이 모두 옛 화면 모양(종이 틀 없음). 기능(듣기·따라 읽기·구간 되풀이·느리게·질문 듣기)은 있다 | 06~14 |
+| 7 | 코스 | 종이 코스에서 연속 맞힘(combo)과 달리기 순간(run moment)을 감춘다(`!paper`) | `KidsApp.tsx` 코스 머리 |
+| 8 | 보호자 | 리포트 읽은 양은 보인다. 다만 보호자 안내가 종이 홈 위 창으로만 열리고, 들어가는 문이 1번에 막혀 있다 | 15·16 |
+
 ## 아트 디렉션 시범 「펼치는 책 세상」 1차 (2026-12-20)
 
 정본 `PLAY_ART_DIRECTION_DESIGN.md` · 지시문 `CLAUDE_CODE_PLAY_ART_DIRECTION_INSTRUCTION.md`. 작업 공간 `Vocaflow-play-papercut`(브랜치 `feat/play-papercut`). DB 쓰기·발행 데이터·첫 응답 기록·FSRS는 건드리지 않았다.
