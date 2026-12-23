@@ -383,6 +383,39 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
     heavy.push({ seg: '섬 들어가 핍 걷기(2초 — 걷기 1.6초)', cpu, ...segOf(walk), note: `장면 층 ${await page.evaluate(() => window.__pcMotion?.island1?.renderer ?? 'none')} · 장면 층이 그린 프레임 ${drawn}${drawn < 60 ? ' FAIL(멈춤)' : ''} · 페이지 오류 ${pageErrors.length}${pageErrors.length ? ` FAIL(${pageErrors[0]})` : ''}` })
     await ctx.close()
   }
+  // 차가운 길 바다→섬(r7) — 섬 화면을 데우기 전에 바로 누른다(앱을 막 연 아이). 누름→당기기 시작 · 누름→섬 안 화면 · 그 사이 프레임
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+    await servePublicAudio(ctx)
+    const page = await ctx.newPage()
+    await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+    await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#island`)
+    const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]')
+    await island1.first().waitFor({ timeout: 20000 })
+    const warmAtTap = await page.evaluate(() => !!document.querySelector('[data-map-view="island-warm"]'))
+    const cdp = await ctx.newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
+    const box = await island1.first().boundingBox()
+    await page.evaluate(() => { (window as any).__coldP = new Promise<{ dts: number[]; zoomMs: number | null; insideMs: number | null }>(resolve => {
+      const dts: number[] = []; let last = 0; let t0 = 0; let zoomMs: number | null = null; let insideMs: number | null = null
+      window.addEventListener('pointerdown', () => { t0 = performance.now() }, { capture: true, once: true })
+      const loop = (t: number) => {
+        if (t0 && t > t0) {
+          if (last) dts.push(t - last)
+          if (zoomMs === null && document.querySelector('.pm-inside.gm-zoom-in, .gm-zoom-in')) zoomMs = Math.round(t - t0)
+          if (insideMs === null && document.querySelector('[data-map-view="island"]')) insideMs = Math.round(t - t0)
+          if (t - t0 > 3000) return resolve({ dts, zoomMs, insideMs })
+        }
+        last = t
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    }) })
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
+    const cold = await page.evaluate(() => (window as any).__coldP) as { dts: number[]; zoomMs: number | null; insideMs: number | null }
+    heavy.push({ seg: '차가운 길 바다→섬(누른 뒤 3초)', cpu, ...segOf(cold.dts), note: `누를 때 섬 화면 데워짐 ${warmAtTap} · 누름→당기기 시작 ${cold.zoomMs ?? '없음'}ms · 누름→섬 안 화면 ${cold.insideMs ?? '없음'}ms` })
+    await ctx.close()
+  }
   // 하루 마침 보상(0~2.6초)
   {
     const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })

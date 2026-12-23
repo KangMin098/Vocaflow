@@ -135,23 +135,35 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   }
 
   // 자리
-  const LOCKED_TINTS = [0xffb080, 0xffe070, 0xffa070] as const
+  // r7 — 길 안내 순서대로 진하게(r6 그림 채점 상위 2: 잠긴 돌이 지금·다음 자리보다 진했다).
+  //   지금 자리: 원화 그대로 + 진하게 필터 · 다음 자리: 크림 원화에 금색을 곱하되 진하게 필터 밖 층 · 잠긴 자리: 채도를 낮춘 모래색, 진하게 필터 밖
+  //   (진하게 필터 안에 두면 주황 원반이 되어 지금 자리보다 진했다 — r7 측정 지금 0.71 · 다음 0.81, 필터를 빼고 채도를 내리면 길과 같은 크림이 되어 안 보였다)
+  const NOW_TINT = 0xffa630
+  const NEXT_TINT = 0xffe29e
+  const LOCKED_TINT = 0xf0c890
+  // 잠긴 자리는 진하게 필터를 받지 않는 따로 층 — 같은 층에 두면 필터가 모래색까지 다시 진하게 만든다
+  const lockedLayer = new PIXI.Container()
+  camera.addChild(lockedLayer)
+  const nextLayer = new PIXI.Container()
+  camera.addChild(nextLayer)
   const layer = new PIXI.Container()
   camera.addChild(layer)
   // 누를 자리는 바탕보다 진하게(정본 §2) — 바탕은 물 셰이더에서 0.68 로 낮추고 자리는 채도를 올린다
   const vivid = new PIXI.ColorMatrixFilter()
-  vivid.saturate(0.3)
+  vivid.saturate(0.6)
   layer.filters = [vivid]
   type NodeView = { node: IslandSceneNode; sprite: Sprite; squash: Spring; glow?: Sprite; flag?: Sprite; phase: number; tint: number }
   const views = new Map<string, NodeView>()
   for (const node of input.nodes) {
     const sprite = new PIXI.Sprite(tex(input.nodeArt[node.state]))
     sprite.anchor.set(0.5, 0.62)
-    // r6 §3 — 접힌 자리 돌(회색 종이)은 따뜻한 펠트색 셋(복숭아·개나리·산호)을 돌아가며 입힌다: 누를 수 있는 자리가
-    // 회색으로 바탕에 묻히지 않게(검사 「누름 채도 > 배경」 섬 FAIL). 곱하기 색이라 돌 그림의 결·그늘·자물쇠는 그대로다.
-    // 다음 자리 돌은 원화가 이미 따뜻한 크림이라 그대로 둔다(파랑·초록을 곱하면 오히려 잿빛이 됐다 — 채도 0.77 → 0.10~0.42).
-    if (node.state === 'locked') sprite.tint = LOCKED_TINTS[views.size % LOCKED_TINTS.length]!
-    layer.addChild(sprite)
+    // 곱하기 색이라 돌 그림의 결·그늘·자물쇠는 그대로다. 잠긴 자리는 모래색으로 눌러 지금 > 다음 > 잠김 순으로 눈이 간다
+    // (r6 의 복숭아·개나리·산호 셋은 잠긴 돌을 가장 진하게 만들었다).
+    if (node.state === 'locked') sprite.tint = LOCKED_TINT
+    else if (node.state === 'next') sprite.tint = NEXT_TINT
+    // 지금 자리는 핍이 올라서서 돌이 발밑에 가려진다 — 진한 주황 금색을 곱해 발밑 테두리라도 가장 진하게 보이게 한다
+    else if (node.state === 'now') sprite.tint = NOW_TINT
+    ;(node.state === 'locked' ? lockedLayer : node.state === 'next' ? nextLayer : layer).addChild(sprite)
     const view: NodeView = { node, sprite, squash: new Spring(1, SPRINGS.pop), phase: rnd() * Math.PI * 2, tint: sprite.tint as number }
     if (node.state === 'now') {
       const glow = new PIXI.Sprite(tex(input.nodeArt.now))
@@ -296,6 +308,8 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   let gateRelease = 0
 
   let W = 1, H = 1
+  // 지금 자리 돌은 핍이 올라서 가린다 — 다른 돌보다 크게 깔아 금빛 테두리가 핍 발밑 밖으로 보이게 한다(r7 강조 순서)
+  const nodeGrow = (n: IslandSceneNode) => (n.state === 'now' ? 1.45 : 1)
   let lastCam: [number, number, number] = [1, 0, 0]
   const layout = (w: number, h: number) => {
     W = w; H = h
@@ -303,7 +317,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
     bg.position.set(-w * 0.015, -h * 0.015)
     const nodePx = (input.nodeSize / 100) * h
     for (const v of views.values()) {
-      const k = nodePx / v.sprite.texture.height
+      const k = nodePx * nodeGrow(v.node) / v.sprite.texture.height
       v.sprite.scale.set(k); v.sprite.position.set((v.node.x / 100) * w, (v.node.y / 100) * h)
       if (v.glow) { v.glow.scale.set(k * 1.15); v.glow.position.copyFrom(v.sprite.position) }
       if (v.flag) { const fk = (nodePx * 1.5) / v.flag.texture.height; v.flag.scale.set(fk); v.flag.position.set(v.sprite.x + nodePx * 0.05, v.sprite.y - nodePx * 0.12) }
@@ -424,7 +438,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
       // 자리: 지금 자리 빛 숨쉬기 · 누름 스프링 · 깃발 흔들림
       for (const v of views.values()) {
         const k = v.squash.step(dt)
-        const baseScale = (input.nodeSize / 100) * H / v.sprite.texture.height
+        const baseScale = (input.nodeSize / 100) * H * nodeGrow(v.node) / v.sprite.texture.height
         v.sprite.scale.set(baseScale * Math.sqrt(Math.max(0.5, 2 - k)), baseScale * k)
         if (v.glow) v.glow.alpha = reduced ? 0.35 : 0.25 + 0.25 * (0.5 + 0.5 * Math.sin(now * 2.8)) * amb + 0.1
         if (v.flag) v.flag.rotation = reduced ? 0 : Math.sin(now * 1.75 + v.phase) * 0.05 * amb

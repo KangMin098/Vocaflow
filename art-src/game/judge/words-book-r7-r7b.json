@@ -1,0 +1,23 @@
+{
+  "book": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "두꺼운 빨간 종이 표지와 오려 붙인 꽃무늬, 오른쪽 크림색 쪽 단면, 리본 책갈피 하나가 선명하다. 기준 재료의 종이 질감과 시점에 부합하며 다른 낱말과 혼동할 가능성이 낮다.",
+    "attempt_file": "W/try-r7/book.r7b.512.png",
+    "source_file": "W/try-r7/book.r7b.png"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "words-r7-r7b",
+    "date": "2026-12-23"
+  }
+}

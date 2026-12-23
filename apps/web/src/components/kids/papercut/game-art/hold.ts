@@ -15,14 +15,15 @@ export function registerSnapshot(canvas: HTMLCanvasElement, snap: () => HTMLCanv
   return () => { if (snappers.get(canvas) === snap) snappers.delete(canvas) }
 }
 
-type Held = { el: HTMLElement; source: HTMLElement; pip: DOMRect | null; timer: number; born: number }
+type Held = { el: HTMLElement; source: HTMLElement; pip: DOMRect | null; cast: Partial<Record<CastKind, DOMRect>>; timer: number; born: number }
 let held: Held | null = null
 /** 다음 장면이 오지 않아도 이만큼 뒤에는 걷는다(앱 밖으로 나갈 때) */
 const HOLD_MAX_MS = 1300
 /** 그림 풀기를 이만큼까지만 기다린다 */
 const DECODE_MAX_MS = 700
+const DECODE_BIG_MAX_MS = 2000
 
-declare global { interface Window { __pcHold?: { held: number; released: number; lastMs: number; flips: number } } }
+declare global { interface Window { __pcHold?: { held: number; released: number; lastMs: number; flips: number; birdFlips?: number } } }
 function stats() {
   if (typeof window === 'undefined') return null
   return (window.__pcHold ??= { held: 0, released: 0, lastMs: 0, flips: 0 })
@@ -34,9 +35,17 @@ function reduced(): boolean {
 
 /** 화면에 보이는 가장 큰 핍(DOM 그림) 상자 */
 function biggestPip(root: ParentNode): Element | null {
+  return biggest(root, 'PipFigure')
+}
+
+/** 이어 옮기는 인물(r7): 핍과 나팔새 — 앞 장면 자리에서 새 장면 자리로 옮겨 가 보인다(r6 모션 채점 「나팔새가 한 프레임에 순간 이동」) */
+const CAST = ['PipFigure', 'HornBird'] as const
+type CastKind = (typeof CAST)[number]
+
+function biggest(root: ParentNode, kind: CastKind): Element | null {
   let best: Element | null = null
   let area = 0
-  for (const el of root.querySelectorAll('[data-papercut-art="PipFigure"]')) {
+  for (const el of root.querySelectorAll(`[data-papercut-art="${kind}"]`)) {
     const r = el.getBoundingClientRect()
     const a = r.width * r.height
     if (a > area && r.width > 8 && !el.closest('.gm-warm') && getComputedStyle(el).visibility !== 'hidden') { area = a; best = el }
@@ -98,7 +107,9 @@ export function holdLeaving(el: HTMLElement | null): void {
     ancestors.push(p)
     if (p.classList.contains('pc-root')) break
   }
-  const h: Held = { el, source: el, pip: pipEl ? pipEl.getBoundingClientRect() : null, timer: 0, born: performance.now() }
+  const cast: Partial<Record<CastKind, DOMRect>> = {}
+  for (const k of CAST) { const c = biggest(el, k); if (c) cast[k] = c.getBoundingClientRect() }
+  const h: Held = { el, source: el, pip: pipEl ? pipEl.getBoundingClientRect() : null, cast, timer: 0, born: performance.now() }
   h.timer = window.setTimeout(() => drop(h), HOLD_MAX_MS)
   held = h
   queueMicrotask(() => {
@@ -196,6 +207,11 @@ export function releaseHold(el: HTMLElement | null): void {
     ...urls.map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => undefined) }),
   ])
   const cap = new Promise(res => window.setTimeout(res, DECODE_MAX_MS))
+  // 화면을 덮는 바탕 그림(화면의 30% 이상)은 2초까지 더 기다린다 — 그림 응답이 늦으면 0.7초 상한에 걸려 바탕 없는 크림 화면이
+  // 0.3~1.4초 보였다(r7 흐름 녹화 마침 화면 들어가기). 앞 장면을 조금 더 붙잡는 편이 빈 화면보다 낫다.
+  const area = window.innerWidth * window.innerHeight
+  const big = imgs.filter(i => { const r = i.getBoundingClientRect(); return r.width * r.height >= area * 0.3 })
+  const bigReady = Promise.race([Promise.all(big.map(i => i.decode().catch(() => undefined))), new Promise(res => window.setTimeout(res, DECODE_BIG_MAX_MS))])
   // 붙잡은 장면에 핍이 있었으면 새 장면에 핍이 실제로 설 때까지(최대 0.6초) 더 붙잡는다 — 새 장면의 핍·보기는 한 박자 늦게 붙어
   // 그 사이 핍 없는 빈 그루터기가 0.2초 남짓 보였다(r5 독립 채점 모션 · 시작 → 고르기). 선 핍의 그림도 풀고 걷는다.
   const pipReady = (): Promise<unknown> => new Promise(res => {
@@ -211,43 +227,75 @@ export function releaseHold(el: HTMLElement | null): void {
     }
     tick()
   })
-  void Promise.race([decode, cap]).then(pipReady).then(() => {
+  void Promise.all([Promise.race([decode, cap]), bigReady]).then(pipReady).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (held !== h) return
-      const pipEl = h.pip && !reduced() ? biggestPip(el) : null
-      if (pipEl && h.pip) {
-        const to = pipEl.getBoundingClientRect()
-        const dx = h.pip.left + h.pip.width / 2 - (to.left + to.width / 2)
-        const dy = h.pip.bottom - to.bottom
-        const k = Math.max(0.5, Math.min(2, h.pip.height / Math.max(1, to.height)))
-        if (Math.hypot(dx, dy) > 4 || Math.abs(k - 1) > 0.04) {
-          const anim = (pipEl as HTMLElement).animate?.(
-            [{ transform: `translate(${dx}px, ${dy}px) scale(${k})`, transformOrigin: '50% 100%', opacity: 1 }, { transform: 'none', transformOrigin: '50% 100%', opacity: 1 }],
-            { duration: 420, easing: 'cubic-bezier(.2,.8,.25,1)' },
-          )
-          // 옮겨 가는 동안 핍은 보기 카드 위에 선다 — 앞 장면 핍 자리(그루터기 가운데)는 새 장면의 첫 카드 자리라, 카드 밑에서 빠져나오며
-          // 한두 프레임 핍이 0 마리로 보였다(r6 프레임 start-player2). 핍을 담은 쌓임 칸(z-index 가 있는 조상)만 잠시 올린다.
-          let stack: HTMLElement | null = null
-          for (let e = pipEl.parentElement; e && e !== el; e = e.parentElement) {
-            const cs = getComputedStyle(e)
-            if (cs.position !== 'static' && cs.zIndex !== 'auto') { stack = e; break }
-          }
-          if (stack && anim) {
-            const was = stack.style.zIndex
-            stack.style.zIndex = '40'
-            const back = () => { stack!.style.zIndex = was }
-            anim.addEventListener('finish', back)
-            anim.addEventListener('cancel', back)
-          }
-          const s = stats()
-          if (s) s.flips++
+      if (!reduced()) for (const kind of CAST) {
+        const from = h.cast[kind]
+        const found = from ? biggest(el, kind) : null
+        if (!from || !found) continue
+        // 옮기는 것은 그 인물만 담은 가장 바깥 껍데기(자식이 하나뿐인 조상) — 마침 화면은 들어온 뒤 핍 자세 그림을 갈아 끼워,
+        // 그림 요소 자체에 건 옮김이 3프레임 만에 끊기고 큰 핍이 제자리로 순간 이동했다(r6 그림 채점 flow 35.88s).
+        let target = found as HTMLElement
+        while (target.parentElement && target.parentElement !== el && target.parentElement.childElementCount === 1) target = target.parentElement
+        const to = found.getBoundingClientRect()
+        const dx = from.left + from.width / 2 - (to.left + to.width / 2)
+        const dy = from.bottom - to.bottom
+        const k = Math.max(0.5, Math.min(2, from.height / Math.max(1, to.height)))
+        if (Math.hypot(dx, dy) <= 4 && Math.abs(k - 1) <= 0.04) continue
+        // 껍데기의 제 모양 변환(위치 잡기 translate 등) 위에 옮김을 얹는다 — 덮어쓰면 끝나는 순간 제자리로 튄다
+        const base = getComputedStyle(target).transform
+        const own = base && base !== 'none' ? ` ${base}` : ''
+        // 껍데기 기준점(아래 가운데)에서 늘리고 줄인다 — 핍 그림 바닥 = 껍데기 바닥으로 본다
+        const anim = target.animate?.(
+          [{ transform: `translate(${dx}px, ${dy}px) scale(${k})${own}`, transformOrigin: '50% 100%', opacity: 1 }, { transform: own.trim() || 'none', transformOrigin: '50% 100%', opacity: 1 }],
+          { duration: 420, easing: 'cubic-bezier(.2,.8,.25,1)' },
+        )
+        if (anim) stallSafe(anim)
+        // 옮겨 가는 동안 인물은 보기 카드 위에 선다 — 앞 장면 핍 자리(그루터기 가운데)는 새 장면의 첫 카드 자리라, 카드 밑에서 빠져나오며
+        // 한두 프레임 핍이 0 마리로 보였다(r6 프레임 start-player2). 인물을 담은 쌓임 칸(z-index 가 있는 조상)만 잠시 올린다.
+        let stack: HTMLElement | null = null
+        for (let e = found.parentElement; e && e !== el; e = e.parentElement) {
+          const cs = getComputedStyle(e)
+          if (cs.position !== 'static' && cs.zIndex !== 'auto') { stack = e; break }
         }
+        if (stack && anim) {
+          const was = stack.style.zIndex
+          stack.style.zIndex = '40'
+          const back = () => { stack!.style.zIndex = was }
+          anim.addEventListener('finish', back)
+          anim.addEventListener('cancel', back)
+        }
+        const st = stats()
+        if (st) { st.flips++; if (kind === 'HornBird') st.birdFlips = (st.birdFlips ?? 0) + 1 }
       }
       const s = stats()
       if (s) { s.released++; s.lastMs = Math.round(performance.now() - h.born) }
       drop(h)
     }))
   })
+}
+
+/**
+ * 장면이 바뀐 직후 그리기가 멈추면(마침 화면: 오린 글자·보상 소리를 붙이는 0.2초 남짓 — r7 흐름 녹화 32.5s) 옮김 시계는 흐르는데 화면은 그대로라,
+ * 멈춤이 풀릴 때 옮김이 이미 끝나 큰 핍이 작은 핍으로 한 번에 튀었다. 처음 0.5초 동안 프레임 사이가 50ms 를 넘으면 그만큼 옮김 시계를 되돌린다.
+ */
+function stallSafe(anim: Animation): void {
+  // 새 장면이 처음 그려지는 프레임은 바꿔 끼우기 멈춤(0.2~0.3초) 뒤에 온다 — 그동안 시계가 흐르면 첫 프레임에 이미 60% 옮겨 간 핍이 보였다
+  // (r7 프레임 complete-enter). 시작 모습에 멈춰 두었다가 새 장면이 두 프레임 그려진 뒤 흘린다.
+  anim.pause()
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (anim.playState === 'paused') anim.play() }))
+  let last = performance.now()
+  const t0 = last
+  const tick = (now: number) => {
+    if (anim.playState === 'paused') { last = now; requestAnimationFrame(tick); return }
+    if (anim.playState !== 'running') return
+    const gap = now - last
+    last = now
+    if (gap > 50 && typeof anim.currentTime === 'number') anim.currentTime = Math.max(0, anim.currentTime - (gap - 16))
+    if (now - t0 < 500 + 400) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
 }
 
 /** 붙잡기를 거는 장면: 설 때 앞 장면을 걷고(그림이 풀린 뒤), 떠날 때 제 모습을 붙잡는다 */

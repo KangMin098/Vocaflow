@@ -304,6 +304,20 @@ function domMeasure(screen: string) {
     const x0 = Math.max(0, r.left), y0 = Math.max(0, r.top), x1 = Math.min(vw, r.right), y1 = Math.min(vh, r.bottom)
     return { el: label(el), x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
   }).filter(b => b.w >= 2 && b.h >= 2)
+  // 9b 채도 원인 나누기(r7 · r6 그림 채점 「PASS 가 그림을 고쳐서인가, 잰 대상을 바꿔서인가」) — 상자 묶음만 모은다
+  const boxOf = (sel: string) => all.filter(el => el.matches(sel) && visible(el) && !el.closest('[data-map-view="island-warm"]')).map(el => {
+    const r = el.getBoundingClientRect()
+    const x0 = Math.max(0, r.left), y0 = Math.max(0, r.top), x1 = Math.min(vw, r.right), y1 = Math.min(vh, r.bottom)
+    return { el: label(el), x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
+  }).filter(b => b.w >= 2 && b.h >= 2)
+  const satGroups = {
+    // r6 에서 누름 단위에서 뺀 홈 앞풀(pointer-events:none 이라 실제로 누를 수 없었다) — 그대로 셌다면의 값
+    formerFrontGrass: boxOf('.ph-game-front'),
+    // 길 안내 순서: 지금·다음 자리 vs 잠긴 자리
+    now: boxOf('.gm-node[data-node=now]'),
+    next: boxOf('.gm-node[data-node=next]'),
+    locked: boxOf('.gm-node[data-node=locked]'),
+  }
   // 10 원화 일치 — 쓰는 래스터(이름표)와 아직 임시 SVG 인 자리
   const rasters: { key: string; kind: 'svg' | 'layer'; visible: boolean }[] = [
     ...[...document.querySelectorAll('svg.pc-art-raster[data-raster]')].map(el => ({ key: el.getAttribute('data-raster') ?? '', kind: 'svg' as const, visible: visible(el) })),
@@ -338,7 +352,7 @@ function domMeasure(screen: string) {
   }
   return {
     present: !!root, parallax: root?.dataset.parallax ?? null,
-    rects, lucide, hangul, numerals, texts, pictures, pressables, rasters, tempSvgs, flats,
+    rects, lucide, hangul, numerals, texts, pictures, pressables, satGroups, rasters, tempSvgs, flats,
     touch: { total: interactive.length, small },
     tabbable: interactive.filter(el => (el as HTMLElement).tabIndex >= 0).length,
   }
@@ -411,6 +425,13 @@ function dominantColors(shot: { data: Buffer; width: number; height: number }) {
  * 누름 단위가 배경보다 채도가 높은가 — 보이는 누름 상자들(겹침은 한 번만) 안 평균 HSL 채도 vs 화면 전체 평균 채도.
  * 화면 절반을 넘는 상자(화면을 덮는 누름 틀)는 배경과 같아 비교가 무의미하므로 빼고 그 수를 남긴다. 누름 상자가 없으면 판정하지 않는다(null).
  */
+/** 상자 묶음 안 평균 채도(누름 채도와 같은 식) — 원인 나누기용 */
+function groupSaturation(shot: { data: Buffer; width: number; height: number }, boxes: { x: number; y: number; w: number; h: number }[]) {
+  if (!boxes.length) return null
+  const r = pressableSaturation(shot, boxes as any)
+  return r.pressable
+}
+
 function pressableSaturation(shot: { data: Buffer; width: number; height: number }, boxes: { el: string; x: number; y: number; w: number; h: number }[]) {
   const sat = (i: number) => {
     const r = shot.data[i]! / 255, g = shot.data[i + 1]! / 255, b = shot.data[i + 2]! / 255
@@ -1080,7 +1101,15 @@ if (browser) try {
       const fonts = await platformFonts(page, client)
       const shot = await rawShot(page)
       const colors = dominantColors(shot)
-      const saturation = pressableSaturation(shot, dom.pressables)
+      const saturation: any = pressableSaturation(shot, dom.pressables)
+      // 원인 나누기: 지금 누름 단위 + 예전에 셌던 앞풀을 더한 Δ · 지금/다음 자리와 잠긴 자리 각각의 채도
+      const g = dom.satGroups
+      saturation.split = {
+        withFormerFrontGrass: g.formerFrontGrass.length ? (() => { const r = pressableSaturation(shot, [...dom.pressables, ...g.formerFrontGrass]); return r.pressable === null ? null : +(r.pressable - r.background).toFixed(3) })() : null,
+        now: groupSaturation(shot, g.now),
+        next: groupSaturation(shot, g.next),
+        locked: groupSaturation(shot, g.locked),
+      }
       const art = artConsistency(dom.rasters, dom.tempSvgs, dom.flats)
       const contrastResult = await contrast(page, dom.texts)
       const focus = await focusCheck(page, rootOf(screen))
@@ -1331,6 +1360,27 @@ const artMd = [
   }),
 ]
 
+// 누름 채도 원인 나누기(r7) — PASS 가 그림(화소)을 바꿔서인지, 잰 대상(누름 상자)을 바꿔서인지
+const satMd = [
+  '## 누름 채도 — 원인 나누기(1194×834)', '',
+  '- Δ = 누름 상자 안 평균 채도 − 화면 전체 평균 채도. 「앞풀을 그대로 셌다면」 = r6 에서 누름 단위에서 뺀 홈 앞풀(.ph-game-front · pointer-events:none 이라 실제로 누를 수 없음)을 다시 더한 Δ — 이 값도 > 0 이면 PASS 는 그림(색종이 이름표·물들임)으로 얻은 것이고, ≤ 0 이면 잰 대상을 바꿔 얻은 것이다.',
+  '- 길 안내 순서 = 지금 자리 > 다음 자리 > 잠긴 자리 채도인가(r6 그림 채점 「잠긴 돌이 지금/다음보다 진함」). 바다 뒤에 숨겨 데운 섬 1(data-map-view=island-warm)의 자리는 보이지 않으므로 세지 않는다.', '',
+  '| 화면 | Δ(지금 누름 단위) | 앞풀을 그대로 셌다면 Δ | 원인 | 지금 자리 채도 | 다음 자리 채도 | 잠긴 자리 채도 | 길 안내 순서(지금 > 다음 > 잠김) |', '| --- | --- | --- | --- | --- | --- | --- | --- |',
+  ...picks.map(p => {
+    const sat = report.screens[p.key]?.viewports['1194x834']?.saturation
+    if (!sat || sat.pressable === null) return `| ${p.row} | — | — | — | — | — | — | — |`
+    const d = +(sat.pressable - sat.background).toFixed(3)
+    const sp = sat.split ?? {}
+    const g = sp.withFormerFrontGrass
+    const why = g === null || g === undefined ? '잰 대상 바뀜 없음 — 화소(그림) 변화만'
+      : d > 0 && g > 0 ? `PASS 는 그림(앞풀을 세도 Δ ${g}) · 여유 중 +${(d - g).toFixed(3)} 은 잰 대상을 바꾼 몫`
+      : d > 0 ? `잰 대상을 바꿔 얻은 PASS(앞풀을 세면 Δ ${g} FAIL)` : 'FAIL'
+    const nums = [sp.now, sp.next, sp.locked]
+    const order = nums.some(v => v === null || v === undefined) ? (sp.locked == null ? '—' : 'FAIL(지금·다음 자리 없음)') : sp.now > sp.next && sp.next > sp.locked ? 'PASS' : 'FAIL'
+    return `| ${p.row} | ${d} | ${g ?? '—'} | ${why} | ${sp.now ?? '—'} | ${sp.next ?? '—'} | ${sp.locked ?? '—'} | ${order} |`
+  }),
+]
+
 // 소리 표
 const sound = report.sound
 const soundMd = sound ? [
@@ -1361,6 +1411,7 @@ const md = [
   `동영상: ${report.video ? `${report.video.file} — ${report.video.flow.join(' → ')}` : '생략'}`,
   `게임 그림 켬|끔 비교: ${gameartCompares.length ? gameartCompares.map(f => path.join(OUT_ROOT, f)).join(' · ') : OUT !== OUT_ROOT ? '다른 쪽(gameart-on/off) 실행이 아직 없다' : '해당 없음(--gameart 없이 실행)'}`,
   '', ...artMd,
+  '', ...satMd,
   '', ...soundMd,
   '', '상세(위반 목록)는 checks.json 의 screens.<화면>.viewports.<크기> · 소리는 checks.json 의 sound.',
 ].join('\n')

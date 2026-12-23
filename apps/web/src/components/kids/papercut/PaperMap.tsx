@@ -457,6 +457,15 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   // 당길 때는 같은 것(key="island")의 숨김만 풀린다 — 당기기 끝 무렵의 큰 그리기(측정 ×4: 타이머 50~138ms + 렌더 180~264ms)가 사라진다.
   const canWarm = !!(seaArt && island1Art && isReady(islands, 0) && fitsGameIsland1(islands[0]))
   const [warm, setWarm] = useState(false)
+  // r7 — 바다에 들어오면 섬 1 길 그림을 바로 풀어 둔다(데우기 전에 눌러도 섬 판 첫 그림이 기다리지 않게 · r6 모션 채점 상위 1)
+  useEffect(() => {
+    if (!canWarm || inside !== null) return
+    const bg = gameAsset('island1-path-map')
+    if (!bg || typeof Image === 'undefined') return
+    const img = new Image()
+    img.src = bg.src
+    img.decode?.().catch(() => undefined)
+  }, [canWarm, inside])
   useEffect(() => {
     if (warm || inside !== null || !canWarm || reducedMotion()) return
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
@@ -474,7 +483,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   }, [warm, inside, canWarm])
   // 데워 둔 섬으로 당기는 중(React 는 아직 바다) — 누름·Esc 를 받지 않는다
   const diving = useRef(false)
-  function enter(index: number) {
+  function enter(index: number, warmed = false) {
     if (!isReady(islands, index) || diving.current) return
     if (seaArt && island1Art && index === 0 && !reducedMotion()) {
       // 배가 당기는 동안 섬이 데워졌을 수 있다(이 함수는 누른 순간의 값으로 불린다) — 지금 화면에서 찾는다
@@ -501,12 +510,30 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         }, DIVE_MS + 80)
         return
       }
-      // 아직 데우지 못한 섬(바다에 오자마자 누름): 섬 그림이 풀리기 전에 당기면 섬 판이 크림 빈 바탕에 깃발만 보인다
-      // (r5 독립 채점 flow 14.6s 0.7초). 당긴 바다를 그대로 둔 채 섬 그림이 풀리길 기다렸다가(최대 0.7초) 들어간다.
+      // 아직 데우지 못한 섬(바다에 오자마자 누름) — r7: 데운 길과 같은 길로 합친다.
+      // 예전에는 바다를 붙잡고(hold) 당기는 섬 화면을 새로 붙였다: 붙잡은 바다가 0.7~1초 멈춘 채 서 있다가 섬 판이 이미 반쯤 커진 채
+      // 나타났고(r6 모션 채점 「차가운 길 정지」), 새로 붙은 화면의 가장자리 가림이 늦게 걸려 네모 판이 보였다(r6 그림 채점).
+      // 이제는 누른 섬의 흔들림이 한 프레임 그려진 뒤 섬 화면을 바다 뒤에 숨긴 채 세우고(데우기와 같은 것), 그 그림이 풀리면
+      // 데운 길의 당기기를 그대로 돈다 — 당기는 동안 React 는 그리지 않고 둥근 가림이 처음부터 걸린다.
+      if (canWarm && sea && !warmed) {
+        diving.current = true
+        const start = () => {
+          sfxContext(); warmPlaySounds()
+          flushSync(() => setWarm(true))
+          const el = document.querySelector<HTMLElement>('[data-map-view="island-warm"]')
+          const imgs = el ? [...el.querySelectorAll('img')] : []
+          const decoded = Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => undefined) : undefined)))
+          void Promise.race([decoded, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => {
+            diving.current = false
+            enter(index, true)
+          }))
+        }
+        requestAnimationFrame(() => { window.setTimeout(start, 0) })
+        return
+      }
+      // 섬 화면을 데울 수 없는 경우(그림 판정이 다른 섬 모양): 바다를 붙잡고 새 섬 화면을 붙인다
       sfx('paper-swish')
       diving.current = true
-      // 바다 화면 → 당기는 섬 화면은 새로 붙는다 — 실제 크롬 창에서 새 화면의 첫 그림이 한 프레임 늦어 그 사이 바탕색(청록) 한 장이 보였다(r6 프레임 cold-dive).
-      // 떠나는 바다를 붙잡아 두고 새 섬 화면의 그림이 풀린 뒤에 걷는다(움직임 줄이기 길과 같은 붙잡기).
       const go = () => {
         if (!diving.current) return
         diving.current = false

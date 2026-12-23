@@ -145,11 +145,56 @@ for (const mode of ['headless', 'headed'] as const) {
     await go.waitFor({ timeout: 20000 })
     await p3.waitForTimeout(2500)
     const header = await p3.locator('.kids-course-header .pc-trail').first().boundingBox().catch(() => null)
+    // r7: 핍 사라짐은 화면 전체 분홍이 아니라 핍 상자(누르기 전 핍 ∪ 다 선 뒤 핍) 안 분홍으로 잰다 — 화면 분홍의 53~62%가 하트 띠·하늘이었다(r6 모션 채점)
+    const pipBox = () => p3.evaluate(() => {
+      let best: number[] | null = null
+      let area = 0
+      for (const el of document.querySelectorAll('[data-papercut-art="PipFigure"]')) {
+        const r = el.getBoundingClientRect()
+        if (r.width * r.height > area && r.width > 8 && getComputedStyle(el).visibility !== 'hidden') { area = r.width * r.height; best = [r.x, r.y, r.width, r.height] }
+      }
+      return best
+    })
+    const before = await pipBox()
     const startDir = path.join(OUT, mode, `start-${scene}`)
     await screencast(p3, startDir, 2000, async () => { await go.click() })
+    const after = await pipBox()
+    const union = before && after
+      ? [Math.min(before[0], after[0]), Math.min(before[1], after[1]), Math.max(before[0] + before[2], after[0] + after[2]) - Math.min(before[0], after[0]), Math.max(before[1] + before[3], after[1] + after[3]) - Math.min(before[1], after[1])]
+      : (before ?? after)
     const hold = await p3.evaluate(() => (window as any).__pcHold ?? null)
-    rows.push({ mode, seg: 'start', dir: startDir, box: header ? [header.x, header.y, header.width, header.height] : undefined, note: `${scene} · 붙잡기 ${hold ? `${hold.held}회·마지막 ${hold.lastMs}ms` : '—'}` })
+    rows.push({ mode, seg: 'start', dir: startDir, box: header ? [header.x, header.y, header.width, header.height] : undefined, pip: union ?? undefined, note: `${scene} · 붙잡기 ${hold ? `${hold.held}회·마지막 ${hold.lastMs}ms` : '—'}` })
     await b3.close()
+  }
+  // 5b) 하루 마침 들어가기(r7) — 고르기 화면에서 마침 화면으로 바꿀 때 큰 핍이 작은 핍 자리로 옮겨 가는가(r6 그림 채점: 3프레임 크기 뜀)
+  {
+    const { browser: b5, page: p5 } = await open(mode === 'headless')
+    await p5.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
+    await p5.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
+    await p5.evaluate(() => (window as any).__fixtureScene?.('player'))
+    const go5 = p5.locator('button[aria-label="안내 듣고 활동 시작"]').first()
+    await go5.waitFor({ timeout: 20000 })
+    await go5.click()
+    await p5.waitForTimeout(2500)
+    const box5 = () => p5.evaluate(() => {
+      let best: number[] | null = null
+      let area = 0
+      for (const el of document.querySelectorAll('[data-papercut-art="PipFigure"]')) {
+        const r = el.getBoundingClientRect()
+        if (r.width * r.height > area && r.width > 8 && getComputedStyle(el).visibility !== 'hidden') { area = r.width * r.height; best = [r.x, r.y, r.width, r.height] }
+      }
+      return best
+    })
+    const before5 = await box5()
+    const dir5 = path.join(OUT, mode, 'complete-enter')
+    await screencast(p5, dir5, 1600, async () => { await p5.evaluate(() => (window as any).__fixtureScene?.('complete')) })
+    const after5 = await box5()
+    const union5 = before5 && after5
+      ? [Math.min(before5[0], after5[0]), Math.min(before5[1], after5[1]), Math.max(before5[0] + before5[2], after5[0] + after5[2]) - Math.min(before5[0], after5[0]), Math.max(before5[1] + before5[3], after5[1] + after5[3]) - Math.min(before5[1], after5[1])]
+      : (before5 ?? after5)
+    const hold5 = await p5.evaluate(() => (window as any).__pcHold ?? null)
+    rows.push({ mode, seg: 'complete-enter', dir: dir5, pip: union5 ?? undefined, note: `핍 높이 ${before5 ? Math.round(before5[3]) : '?'}→${after5 ? Math.round(after5[3]) : '?'}px · 옮김 ${hold5?.flips ?? 0}회` })
+    await b5.close()
   }
   // 6) 차가운 길 바다→섬 — 홈에서 바다로 고정 화면을 바꾼 직후(데우기 전) 섬 1 누름
   {
@@ -162,8 +207,21 @@ for (const mode of ['headless', 'headed'] as const) {
     const warm = await p4.evaluate(() => !!document.querySelector('[data-map-view="island-warm"]'))
     const ib = await isl.boundingBox()
     const coldDir = path.join(OUT, mode, 'cold-dive')
-    await screencast(p4, coldDir, 1800, async () => { await p4.mouse.click(ib.x + ib.width / 2, ib.y + ib.height / 2) })
-    rows.push({ mode, seg: 'cold-dive', dir: coldDir, note: `누를 때 섬 화면 데워짐 ${warm}` })
+    // r7: 창 3.5초(누름 → 섬 다 섬까지 2~3초 걸렸다 · r6 모션 채점) · 누름부터 당기기 시작·섬 안 화면까지 걸린 시간을 쪽에서 잰다
+    await p4.evaluate(() => {
+      const w = window as any
+      w.__cold = { tap: 0, zoom: 0, inside: 0 }
+      new MutationObserver(() => {
+        const t = performance.now()
+        if (!w.__cold.zoom && document.querySelector('.pm-inside.gm-zoom-in')) w.__cold.zoom = t
+        if (!w.__cold.inside && document.querySelector('[data-map-view="island"]')) w.__cold.inside = t
+      }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'data-map-view'] })
+      document.addEventListener('pointerdown', () => { if (!w.__cold.tap) w.__cold.tap = performance.now() }, { capture: true })
+    })
+    await screencast(p4, coldDir, 3500, async () => { await p4.mouse.click(ib.x + ib.width / 2, ib.y + ib.height / 2) })
+    const c = await p4.evaluate(() => (window as any).__cold)
+    const ms = (t: number) => (t && c.tap ? `${Math.round(t - c.tap)}ms` : '—')
+    rows.push({ mode, seg: 'cold-dive', dir: coldDir, note: `누를 때 섬 화면 데워짐 ${warm} · 누름→당기기 시작 ${ms(c.zoom)} · 누름→섬 안 화면 ${ms(c.inside)}` })
     await b4.close()
   }
   // 3) 섬 카메라: 새로 마친 자리 5개로 꽃 피기(카메라 당김·돌아옴)를 일으킨다
