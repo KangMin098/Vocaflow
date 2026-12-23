@@ -169,6 +169,16 @@ elements.premeet?
 
 - `PlayGuidePack.names?: string[]` — 여기 **명시한 이름만** 섬 1~3 영어 검사(`islandEnglishCheck`)에서 뺀다(소유격 's 포함). 대문자 추측은 하지 않는다. 앱은 읽지 않아도 된다.
 
+## 판 4 (2026-12-16 · 범위 재설계 S5)
+
+판 1~3 칸은 하나도 바꾸지 않았다. 아래는 **선택 칸**이고 지금은 비어 있다.
+
+### 14. 다음 앱 층 — `elements.next_app`
+
+- 겹치는 수준(StoryWeaver 2~3단계) 책은 꾸러미를 한 번 만들어 Play 층(이끎·두 벌 낭독·확인 활동)과 다음 앱 층(다시 읽기·줄여 쓰기 모범·낱말)을 같이 둔다(`PLAY_SCOPE_KR_DESIGN.md` §6.3).
+- 타입 `NextAppLayer`(`lib/play-factory/book-bundle.ts`) = `{ schema?: string, …다음 앱 설계가 더할 키 }`. 읽기 `readNextAppLayer(elements)` — 없으면 `null`.
+- **내용은 정하지 않았다.** 다음 앱 설계가 정한다. Play 앱은 이 칸을 읽지 않고, 발행 관문·해시(`bundleTemplate`)에도 넣지 않는다.
+
 ## 판 5 (2026-12-16 · 요청 표 처리: 수 클립 · sha256 · book_count)
 
 판 1~4 칸은 하나도 바꾸지 않았다. 아래는 모두 **선택 칸**이다 — 없으면 앞 판 그대로 읽는다(회귀: `premeet-book-count.test.ts` 「옛 판 견본은 그대로 읽힌다」 · `handoff-fixtures.test.ts`).
@@ -234,6 +244,8 @@ elements.wordless?
 | 2026-12-15 | 낭독·이끎 소리 항목에 `sha256`(파일 바이트) 칸 | 앱이 받은 클립을 해시로 대조해 어긋나면 「소리 없음」으로 다룸(B5·독립 검토 5) — 지금 계약에 칸이 없어 대조 불가 | 계약 반영(판 3 §7 색인 `sha256` 맵) · 값 채우기 도구 판 5 §16(`publish --index`, `narration_v2` 클립 sha256) — 실제 기록은 run 뒤 |
 | 2026-12-15 | (완료 알림) 요청-to-app `today-book-server` 개발 발행 거르기 | `readableBundleRows` 로 넣음 — 운영·테스트에서 release:'dev' 제외(테스트 포함) | 앱 완료 |
 | 2026-12-16 | `premeet.words[]` 에 발행 책 등장 권수(`book_count`, 선택) | STEM §3.4 「발행 책 3권 이상 낱말만 복습」(앱 D5) — 지금 칸이 없어 미리 만난 낱말은 복습에 하나도 올리지 않음. 칸이 오면 `planStoryMeet` review 로 연결 | 계약 판 5 §17 반영(`book_count?`, `readPremeet`·`withBookCounts`) — 꾸러미 값 채우기는 premeet 를 쓸 때 |
+| 2026-12-16 | (앱 지시 2 대기) 낭독 `narration_v2` 가 실린 꾸러미 한 권 이상 · 색인 `clips['count/1-<n>']` 항목 · `premeet.words` 가 실린 꾸러미 | S1 두 벌 연결·S3 실제 소리 걷기·S4 사람 걸음 시간은 낭독 꾸러미, S2 수 소리는 색인 항목, S5 미리 만나기·복습은 premeet(`book_count` 읽기는 앱에 넣음)이 와야 한다 — 12-16 DB 꾸러미 13권 중 narration_v2 0 · premeet 0 | 대기 |
+| 2026-12-16 | (앱 지시 2 P3·P2) 열린 바다 쓸 책 수(쓰임 판정 열린 바다 열의 발행 책)와 책의 StoryWeaver 단계(1~4)를 앱이 읽을 칸 | 지도의 열린 바다는 책 수 0이면 「곧 열려요」로 닫힘(지금 0으로 고정) · 보호자 「읽는 책의 단계」는 단계 이름만 보이고 책 단계 수는 비움 | 대기 |
 | | | | |
 
 ## 판 기록
@@ -243,6 +255,7 @@ elements.wordless?
 | 1 | 2026-12-15 | 꾸러미 모양(guide·loop·page_notes), 판정 함수 위치(loop-check.ts), 이끎 소리 id 규칙, 개발 발행 표시(release), 견본 3권 |
 | 2 | 2026-12-16 | 책 낭독 두 벌 `elements.narration_v2`(story·clear, 연출표 direction), 소리 주소·sha256·길이·모델, 내려받기 규칙, pickClip(다시 듣기·따라 읽기·받아쓰기 = clear), 견본 narration-two-voice.json — 선택 칸, 판 1·3 견본 그대로 읽힘 |
 | 3 | 2026-12-15 | 미리 만날 낱말 `elements.premeet`(readPremeet), 낱말 클립 id `word/<w>`·`word/<w>@<bookId>`, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names` 인물 이름 — 모두 선택 칸, 판 1 견본 그대로 읽힘 |
+| 4 | 2026-12-16 | 다음 앱 층 `elements.next_app` 빈 자리(`readNextAppLayer`) — 선택 칸, 내용 미정, Play 는 읽지 않음 |
 | 5 | 2026-12-16 | 수 이어 세기 클립 `count/1-<n>`(1~20) 색인 항목, 색인 `sha256` 맵·`narration_v2` 해시 채우기 도구, `premeet.words[].book_count`(발행 책 권수) — 모두 선택 칸, 앞 판 견본 그대로 읽힘 |
 | 6 | 2026-12-16 | 탐험 유닛 `library_books.curation_metadata.play_stem_unit`(`ExplorationUnit` v1 · `readStemUnit`) — 다섯 걸음·보호자 칸·개정·관문, 견본 exploration-unit.json. 꾸러미 칸 변경 없음, 판 1~5 견본 그대로 읽힘 |
 | 7 | 2026-12-17 | 글 없는 그림책 그림 설명 `elements.wordless`(scenes·judged, `isWordlessBook`·`checkWordlessLayer`) — 낱말 근거 = 그림 설명, 선택 칸, 앞 판 그대로 |

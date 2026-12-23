@@ -3,6 +3,8 @@
 > 배역·말투 정본: `scripts/kids/voice/cast.json` · 생성: `node scripts/kids/voice/gemini-tts.mjs` · 재생 색인: `apps/web/src/lib/play-content/voice-g1.json`
 > 2026-12-10 사용자 지시: Google AI Studio(유료) Gemini TTS 로 원어 음성을 재미있게. 기존 Windows SAPI 녹음을 대체한다.
 
+> **2026-12-15**: 모델을 `gemini-3.8-flash-tts`로 옮기고 책 낭독 공정을 세우는 설계는 [PLAY_TTS_DESIGN](./PLAY_TTS_DESIGN.md)이 정본이다(2.5·3.1 미리보기 TTS는 종료 대상, 입력은 `text` + `speech_metadata.style`).
+
 ## 1. 무엇이 가장 중요한가
 
 학습자는 초등 저학년. 소리는 **① 정확한 원어 모델 → ② 캐릭터의 친근함 → ③ 재미 순간** 순서로 중요하다.

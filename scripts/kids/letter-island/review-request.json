@@ -2,7 +2,7 @@
   "release": {
     "id": "letter-island-release",
     "revision": "1",
-    "manifest_sha256": "3e69e9e67e4aa74fefab1d503dbdb2434eda8a9f6ed44c3cf0f8a5f19f12906a"
+    "manifest_sha256": "147cac071c23a213ce03733be53fe97de8c0bdbf939e9f0e4485c933dea7cac6"
   },
   "base": {
     "id": "colors-race-01-release",
