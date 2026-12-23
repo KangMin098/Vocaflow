@@ -15,7 +15,8 @@ export type MarketRecord={
  units:number;practice:number;audioScripts:number;headwords:number;publication:false;marketWin:null
 }
 
-const miniDigest='REPLACE93'
+// 34번 독해 미니 14회 원고(mini34.ts · 37번 재구성)의 해시 — 원고나 출처 문구가 바뀌면 비교는 「판본 재확인」으로 돌아간다.
+const miniDigest='befc392b4170ed0a3ffc3c761ea5aba76485e3638c75dd29aa50e2289e5ae62e'
 const wordCount=(t:Unit['a'])=>t.text.match(/[a-z]+(?:['’-][a-z]+)*/gi)?.length??0
 export function publisherCheck(kind:number,units:Unit[],digest:string,headwords:number,valid:boolean):MarketRecord{
  const profile=catalog[kind-1]!
