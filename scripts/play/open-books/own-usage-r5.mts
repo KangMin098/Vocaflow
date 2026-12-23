@@ -19,11 +19,11 @@ if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 DB 가 아니
 const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
 
 type Judge = { model: string; at: string }
-const dec = JSON.parse(fs.readFileSync(need('decisions'), 'utf8')) as { made_at: string; read_aloud: { group: string; bookId: string; title: string; text_picture_judges: Judge[] }[] }
+const dec = JSON.parse(fs.readFileSync(need('decisions'), 'utf8')) as { made_at: string; round?: string; read_aloud: { group: string; bookId: string; title: string; text_picture_judges: Judge[] }[] }
 const AT = dec.made_at
 const own = dec.read_aloud.filter((d) => d.group === 'own')
 const usageFor = (judges: Judge[]): PlayUsage => ({
-  aloud: { bands: ['1-2'], status: 'draft', reason: '열리는 책 5차 두 AI 일치(ai_review) — 운영 확정 아님' },
+  aloud: { bands: ['1-2'], status: 'draft', reason: `${dec.round ?? '열리는 책 5차'} 두 AI 일치(ai_review) — 운영 확정 아님` },
   drafted_at: AT,
   ai_agreement: { kind: 'ai_review', judges: judges.map((j) => ({ model: j.model, at: j.at })), entries: { aloud: { bands: ['1-2'] } }, drafted_at: AT, at: AT },
 })

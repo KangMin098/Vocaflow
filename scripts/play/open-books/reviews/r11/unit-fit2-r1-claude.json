@@ -1,0 +1,276 @@
+{
+  "model": "claude-opus-5-5 (Claude Opus 5.5)",
+  "reviewed_at": "2026-12-23T19:36:47.054Z",
+  "stories": [
+    {
+      "id": "unit-fit2-i2-l06-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "아들·하늘(해·구름)·파도·모래(삽)·샐러드·숟가락·눈사람·빨강노랑 스키 두 짝 모두 글과 맞음. 눈은 6쪽뿐이라 답 하나."
+    },
+    {
+      "id": "unit-fit2-i2-l06-u2",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "4쪽 \"I see two animals. It is a cat and a dog!\" — 둘을 It is 로 받아 틀림(They are). 2·6쪽 \"I ask my aunt\" 인데 그림은 말풍선 든 남자아이뿐이고 이모가 없음."
+    },
+    {
+      "id": "unit-fit2-i2-l06-u3",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "노란 택시·빨강파랑 기차·검은 타이어·노란 텐트·주황 꼬리·갈색 곰 인형 모두 그림과 맞음. 택시는 1쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l06-u4",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "8쪽 그림은 page(펼친 책)와 pencil 두 장뿐인데 글이 \"Pencil, paper, park and pizza! Potato, piano and pilot!\" — 종이·공원·피자·감자·피아노·조종사가 그림에 없음."
+    },
+    {
+      "id": "unit-fit2-i2-l06-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "간호사·파란 공책·신문과 공책·코·상자·상자 안 고양이(코 보임)·간호사와 고양이 모두 그림과 맞음. 신문은 2쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l06-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "하늘에 해 있음·노란 택시·바다와 모래·노란 텐트·피자와 빨간 사과·곰 인형·상자·상자 속 고양이 모두 맞음. 텐트는 3쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "왕·파란 코트·파란 카메라·분홍노랑 사탕·하트 카드·노란 열쇠·부엌·케이크·모닥불 캠프 모두 맞음. 열쇠는 5쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "5쪽 \"The elephant is at the end!\" — 그림은 코끼리 한 장뿐, 결승 깃발이 없어 \"at the end\" 관계가 안 보임. 3쪽 \"I run to the end!\" 도 달리는 아이뿐이고 깃발 없음."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u3",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "7쪽 그림은 빨간 하트뿐인데 \"My dad is my hero!\" — 아빠도 영웅도 그 쪽 그림에 없음. 나머지(집·영웅·파란 헬멧·초록 언덕·병원·햄버거·장바구니 든 남자)는 맞음."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u4",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "0쪽 \"the road to my house\" — 그림은 길뿐, 집 없음. 3쪽 \"Her mail is a ring.\" — her 가 가리킬 여자가 앞에 없음(2쪽은 토끼 it), 그림도 반지뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "엄마와 딸·분홍 드레스·춤추는 소녀·빨강노랑 북·작은 주황 책상·갈색 도넛·저녁·의사 모두 맞음. 북은 3쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "두 장 쪽은 \"I see A and B\" 나열만 하고 관계를 말하지 않음. 원숭이와 반지·메달 맞음. 코끼리는 3쪽뿐(선택지 2·4쪽엔 없음)."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "소녀·정원·풀·땅(새싹)·포도·물 컵·노란 기타·금괴 모두 맞음. 기타는 6쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "몸·남백 축구공·영웅 만화·빨강파랑 비행기 모형·물병·빨간 시계·아래 화살표 상자·그림 그리는 취미(해·언덕) 맞음. 시계는 5쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u3",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "삼촌·빨간 트럭·빵과 노란 버터·분홍 큰 단추·작은 솔·강아지 모두 맞음. 단추는 3쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "편지·빨간 농장·숙녀·파란 호수·불·밥과 달걀 있는 음식·사자·얼굴 모두 맞음. 불은 5쪽뿐(1·4쪽 아님)."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "벌·소년·빨간 공·빨간 자전거·갈색 벨트·물결 위 배·은행·뼈·개 모두 맞음. 배는 5쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "삼촌·강아지·빨강흰 트럭·풀 있는 정원·소녀와 기타·포도와 버터·공과 벌·사자·빨간 시계·강아지와 뼈 맞음. 기타는 4쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "동물원 문·파란 재킷·사자·코끼리·뛰는 아이·손잡은 세 아이·오렌지 주스·잼과 빵·원숭이 맞음. \"at the zoo\" 는 장소 배경으로 허용. 주스는 6쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "창밖 하늘·파란 바람·벽돌 벽·갈색 나무·빨강초록 채소·여자·바이올린·물뿌리개 든 여자 맞음. 바이올린은 6쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u3",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "여왕·여우·달리는 토끼·여우와 토끼·쉿 하는 소년·갈색 상자·렌치 맞음. 토끼는 선택지 중 2쪽뿐(3쪽은 선택지 밖)."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "초록 산·엄마·아이를 목말 태운 아빠(Up)·바나나·당근·쿠키·포크·손가락과 쿠키 한 개 맞음. 바나나는 3쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u5",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "9쪽 그림은 로봇과 호랑이 두 장인데 \"Soup!\" — 수프가 그 쪽 그림에 없음. 나머지(강·돌·빨간 장미·라디오·김나는 수프·흰 소금)는 맞음."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "동물원·호랑이·여우와 여왕·여자와 바이올린·파랑흰 재킷·주스와 바나나·로봇과 라디오·창·달리는 토끼·엄마와 아빠 모두 나열로 맞음. 바이올린은 3쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "남자·지도·빨강파랑 모자·파란 밴·화난 아이·시무룩한 아이·선풍기·박쥐 맞음. 밴은 선택지 중 3쪽뿐(4쪽은 선택지 밖)."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "아이·공과 방망이·트로피·물 붓기·분홍 돼지·빨간 입술·엄마가 소녀에 뽀뽀 맞음. 분홍 돼지는 선택지 중 4쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u3",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "파란 양말·인형·바위·팽이·렌치 든 아이·양말 두 장 맞음. 돌은 2쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "노란 버스·노란 오리(장난감)·가위·분홍 풍선껌·시소 두 아이·버스와 오리 맞음. 노란 버스는 선택지 중 0쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "주스 파는 소년·파란 펜·노란 종·기린 목·귓속말·비 맞는 아이 맞음(\"sell a neck\" 은 장난스러운 표현으로 허용). 종은 2쪽뿐."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "화난 아이·모자(주로 빨강)·지도·파란 밴·노란 오리·돼지와 팽이·펜과 종·인형과 양말·분홍 껌·노는 두 아이 맞음. 노란 오리는 4쪽뿐."
+    }
+  ]
+}

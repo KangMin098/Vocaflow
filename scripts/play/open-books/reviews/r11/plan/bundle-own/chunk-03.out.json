@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "bookId": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+      "opening": { "illustration": 0, "word": "blue" },
+      "words": ["sock", "doll", "rock", "top", "helmet", "two"],
+      "questions": [
+        { "prompt_ko": "인형이 나오는 쪽은 어디일까요?", "choices": [1, 2, 3], "answer": 0 },
+        { "prompt_ko": "돌이 나오는 쪽은 어디일까요?", "choices": [1, 2, 3], "answer": 1 },
+        { "prompt_ko": "양말 두 짝이 나오는 쪽은 어디일까요?", "choices": [0, 5, 4], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'Is it my sock?' 을 함께 묻고, 그림 낱말을 영어로 말해 보세요." },
+      "home_mission_ko": "집에서 양말 두 짝을 찾아 짝 맞추며 two 말해 보기",
+      "talk_card": { "question_ko": "헬멧은 무슨 색인가요?", "answer_en": "It is yellow." },
+      "taught": ["sock", "doll", "rock", "top", "kid", "helmet", "socks", "happy"],
+      "names": []
+    },
+    {
+      "bookId": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
+      "opening": { "illustration": 0, "word": "aunt" },
+      "words": ["aunt", "album", "apple", "animals", "sea", "sand"],
+      "questions": [
+        { "prompt_ko": "빨간 사과가 나오는 쪽은 어디일까요?", "choices": [3, 1, 5], "answer": 0 },
+        { "prompt_ko": "바다와 모래가 나오는 쪽은 어디일까요?", "choices": [4, 5, 1], "answer": 1 },
+        { "prompt_ko": "고양이와 개가 나오는 쪽은 어디일까요?", "choices": [5, 3, 4], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "앨범 그림에서 파란색을 찾아 짚으며 blue 라고 말해 보세요." },
+      "home_mission_ko": "집에서 사진첩을 함께 보며 동물을 찾아 영어로 말해 보기",
+      "talk_card": { "question_ko": "무슨 동물이 보이나요?", "answer_en": "I see a cat and a dog." },
+      "taught": ["aunt", "album", "apple", "animals", "ask", "sea", "sand", "happy"],
+      "names": []
+    },
+    {
+      "bookId": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+      "opening": { "illustration": 2, "word": "dance" },
+      "words": ["daughter", "dance", "dress", "drum", "doughnut", "doctor"],
+      "questions": [
+        { "prompt_ko": "분홍 드레스가 나오는 쪽은 어디일까요?", "choices": [1, 3, 4], "answer": 0 },
+        { "prompt_ko": "북이 나오는 쪽은 어디일까요?", "choices": [2, 3, 5], "answer": 1 },
+        { "prompt_ko": "갈색 도넛이 나오는 쪽은 어디일까요?", "choices": [4, 6, 5], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "책상 그림을 찾아 짚으며 small, orange 를 말해 보세요." },
+      "home_mission_ko": "집에서 신나게 춤추며 dance 라고 말해 보기",
+      "talk_card": { "question_ko": "딸은 무엇을 할 수 있나요?", "answer_en": "She can dance." },
+      "taught": ["daughter", "dance", "dress", "drum", "desk", "doughnut", "dinner", "doctor"],
+      "names": []
+    },
+    {
+      "bookId": "e92773ab-a612-4b87-a91f-926d6a265eba",
+      "opening": { "illustration": 7, "word": "window" },
+      "words": ["zoo", "tiger", "fox", "violin", "robot", "rabbit"],
+      "questions": [
+        { "prompt_ko": "호랑이가 나오는 쪽은 어디일까요?", "choices": [1, 2, 6], "answer": 0 },
+        { "prompt_ko": "로봇과 라디오가 나오는 쪽은 어디일까요?", "choices": [5, 6, 3], "answer": 1 },
+        { "prompt_ko": "토끼가 나오는 쪽은 어디일까요?", "choices": [7, 4, 8], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "재킷 그림에서 파란색과 하얀색을 찾아 짚어 보세요." },
+      "home_mission_ko": "집 창문으로 하늘을 보며 window, sky 말해 보기",
+      "talk_card": { "question_ko": "호랑이는 어떤가요?", "answer_en": "It is happy." },
+      "taught": ["zoo", "fox", "queen", "violin", "jacket", "robot", "radio", "sky"],
+      "names": []
+    },
+    {
+      "bookId": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+      "opening": { "illustration": 0, "word": "nurse" },
+      "words": ["nurse", "notebook", "newspaper", "nose", "box", "cat"],
+      "questions": [
+        { "prompt_ko": "신문이 나오는 쪽은 어디일까요?", "choices": [1, 2, 3], "answer": 1 },
+        { "prompt_ko": "큰 코가 나오는 쪽은 어디일까요?", "choices": [3, 0, 4], "answer": 0 },
+        { "prompt_ko": "고양이가 나오는 쪽은 어디일까요?", "choices": [4, 6, 2], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "공책 그림에서 파란색을 찾아 짚으며 blue 라고 말해 보세요." },
+      "home_mission_ko": "집에서 상자를 찾아 big 또는 small 로 말해 보기",
+      "talk_card": { "question_ko": "고양이는 어떤가요?", "answer_en": "The cat is happy." },
+      "taught": ["nurse", "notebook", "newspaper", "nose", "box", "inside", "happy", "she"],
+      "names": []
+    }
+  ]
+}

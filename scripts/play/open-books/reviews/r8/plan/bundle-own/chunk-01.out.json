@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "bookId": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+   "opening": { "illustration": 0, "word": "head" },
+   "words": ["head", "eye", "mouth", "hand", "foot"],
+   "questions": [
+    { "prompt_ko": "입이 있는 그림은 어느 것일까요?", "choices": [3, 0, 2], "answer": 0 },
+    { "prompt_ko": "발이 있는 그림은 어느 것일까요?", "choices": [1, 5], "answer": 1 },
+    { "prompt_ko": "귀가 있는 그림은 어느 것일까요?", "choices": [4, 2, 0], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "마지막 그림에서 손과 발을 찾아 하나씩 짚어 보세요." },
+   "home_mission_ko": "거울 앞에서 머리·눈·입을 짚으며 영어로 말해 보세요.",
+   "talk_card": { "question_ko": "마지막 그림에서 무엇이 보이니?", "answer_en": "I see a hand and a foot." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "350419bc-c3f1-4ebd-95d9-b83973d5bc91",
+   "opening": { "illustration": 1, "word": "car" },
+   "words": ["family", "car", "dad", "mom", "baby", "run"],
+   "questions": [
+    { "prompt_ko": "아기가 있는 그림은 어느 것일까요?", "choices": [3, 4, 5], "answer": 0 },
+    { "prompt_ko": "다리가 있는 그림은 어느 것일까요?", "choices": [2, 5], "answer": 1 },
+    { "prompt_ko": "아빠가 있는 그림은 어느 것일까요?", "choices": [4, 2, 6], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "가족 → 빨간 차 → 아빠와 차, 그림 순서를 함께 맞춰 보세요." },
+   "home_mission_ko": "가족을 한 명씩 가리키며 mom, dad 하고 불러 보세요.",
+   "talk_card": { "question_ko": "가족의 차는 무슨 색이니?", "answer_en": "I see the red car." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["sun", "bag", "cup", "rain", "door", "yellow"],
+   "questions": [
+    { "prompt_ko": "비가 내리는 그림은 어느 것일까요?", "choices": [3, 0], "answer": 0 },
+    { "prompt_ko": "컵 세 개가 있는 그림은 어느 것일까요?", "choices": [1, 2, 4], "answer": 1 },
+    { "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것일까요?", "choices": [2, 4], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "컵 그림에서 컵 세 개를 하나씩 짚으며 세어 보세요." },
+   "home_mission_ko": "집에서 노란 물건을 하나 찾아 yellow 하고 말해 보세요.",
+   "talk_card": { "question_ko": "핍의 주머니는 무슨 색이니?", "answer_en": "It is a yellow bag." },
+   "taught": ["pip"],
+   "names": []
+  },
+  {
+   "bookId": "47c13874-25ba-431a-8309-dd16425f4881",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["sun", "tree", "horse", "car", "moon", "sleep"],
+   "questions": [
+    { "prompt_ko": "말이 있는 그림은 어느 것일까요?", "choices": [2, 3, 5], "answer": 1 },
+    { "prompt_ko": "달이 있는 그림은 어느 것일까요?", "choices": [0, 7], "answer": 1 },
+    { "prompt_ko": "자동차가 있는 그림은 어느 것일까요?", "choices": [4, 1, 6], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "해 그림과 달 그림 중 어느 것이 먼저 나왔는지 순서를 맞춰 보세요." },
+   "home_mission_ko": "잠자기 전에 달을 보며 moon 하고 말해 보세요.",
+   "talk_card": { "question_ko": "그림에서 무엇이 보이니?", "answer_en": "I see a big tree." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "opening": { "illustration": 3, "word": "egg" },
+   "words": ["egg", "water", "bread", "milk", "rice", "cake"],
+   "questions": [
+    { "prompt_ko": "우유가 있는 그림은 어느 것일까요?", "choices": [2, 4], "answer": 0 },
+    { "prompt_ko": "밥이 있는 그림은 어느 것일까요?", "choices": [0, 1, 3], "answer": 1 },
+    { "prompt_ko": "달걀이 있는 그림은 어느 것일까요?", "choices": [4, 3], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "그림마다 Here is my 다음 낱말을 함께 따라 말해 보세요." },
+   "home_mission_ko": "아침 식탁에서 달걀이나 물을 가리키며 영어로 말해 보세요.",
+   "talk_card": { "question_ko": "이건 무엇이니?", "answer_en": "It is an egg." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008",
+   "opening": { "illustration": 0, "word": "big" },
+   "words": ["big", "small", "cup", "sad", "happy", "arm"],
+   "questions": [
+    { "prompt_ko": "팔이 있는 그림은 어느 것일까요?", "choices": [5, 4], "answer": 0 },
+    { "prompt_ko": "기뻐하는 그림은 어느 것일까요?", "choices": [4, 6], "answer": 1 },
+    { "prompt_ko": "뜨거운 것이 있는 그림은 어느 것일까요?", "choices": [2, 3], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "슬픈 얼굴과 기쁜 얼굴을 흉내 내며 sad, happy 를 따라 말해 보세요." },
+   "home_mission_ko": "큰 상자와 작은 상자를 찾아 big, small 로 말해 보세요.",
+   "talk_card": { "question_ko": "지금 기분이 어떠니?", "answer_en": "I am happy." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["sun", "hat", "shoe", "rain", "happy"],
+   "questions": [
+    { "prompt_ko": "모자가 있는 그림은 어느 것일까요?", "choices": [1, 2], "answer": 0 },
+    { "prompt_ko": "신발이 있는 그림은 어느 것일까요?", "choices": [2, 6, 5], "answer": 0 },
+    { "prompt_ko": "비가 오는 그림은 어느 것일까요?", "choices": [0, 3], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "첫 그림에서 해를 찾아 짚어 보세요." },
+   "home_mission_ko": "창밖 날씨를 보고 sun 이나 rain 으로 말해 보세요.",
+   "talk_card": { "question_ko": "모자는 무슨 색이니?", "answer_en": "It is a green hat." },
+   "taught": [],
+   "names": []
+  },
+  {
+   "bookId": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+   "opening": { "illustration": 0, "word": "mom" },
+   "words": ["mom", "dad", "brother", "sister", "baby", "family"],
+   "questions": [
+    { "prompt_ko": "아빠가 있는 그림은 어느 것일까요?", "choices": [0, 1], "answer": 1 },
+    { "prompt_ko": "아기가 있는 그림은 어느 것일까요?", "choices": [5, 2, 3], "answer": 0 },
+    { "prompt_ko": "누나(언니)가 있는 그림은 어느 것일까요?", "choices": [2, 3], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "마지막 그림에서 아기를 찾아 짚어 보세요." },
+   "home_mission_ko": "가족 사진을 보며 mom, dad, baby 를 찾아 말해 보세요.",
+   "talk_card": { "question_ko": "마지막 그림에서 누가 보이니?", "answer_en": "I see the baby." },
+   "taught": [],
+   "names": []
+  }
+ ]
+}

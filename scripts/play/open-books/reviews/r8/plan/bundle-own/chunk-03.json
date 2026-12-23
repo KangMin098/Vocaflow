@@ -1,0 +1,736 @@
+{
+ "items": [
+  {
+   "bookId": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+   "title": "A Horse and a Mouse",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a big horse."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a big tree."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a small mouse."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a red car."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is a big box."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is a small box."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a horse and a mouse!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "car",
+    "here",
+    "horse",
+    "i",
+    "is",
+    "red",
+    "see",
+    "small",
+    "tree"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "box",
+    "car",
+    "here",
+    "horse",
+    "i",
+    "mouse",
+    "red",
+    "see",
+    "small",
+    "tree"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "box",
+     "page": 5
+    },
+    {
+     "word": "car",
+     "page": 4
+    },
+    {
+     "word": "tree",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+   "title": "One, Two, Three",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see one white egg."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see two cakes."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see three cups."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see two fish."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see two arms."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see two legs."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I eat my bread!"
+    }
+   ],
+   "playWordsInBook": [
+    "arm",
+    "cup",
+    "eat",
+    "egg",
+    "fish",
+    "i",
+    "leg",
+    "one",
+    "see",
+    "three",
+    "two",
+    "white"
+   ],
+   "storyWordsInBook": [
+    "arms",
+    "bread",
+    "cakes",
+    "cups",
+    "eat",
+    "egg",
+    "fish",
+    "i",
+    "legs",
+    "one",
+    "see",
+    "three",
+    "two",
+    "white"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "arms",
+     "page": 5
+    },
+    {
+     "word": "bread",
+     "page": 7
+    },
+    {
+     "word": "cakes",
+     "page": 2
+    },
+    {
+     "word": "cups",
+     "page": 3
+    },
+    {
+     "word": "eat",
+     "page": 7
+    },
+    {
+     "word": "egg",
+     "page": 1
+    },
+    {
+     "word": "legs",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "title": "Rain or Sun, I Am Happy",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I am happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see the sun, and I am happy."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see rain, and I am sad."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Mom, I am sad."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see Mom and a cake!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is a cake, and I am happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "mom",
+    "rain",
+    "sad",
+    "see",
+    "sun",
+    "the"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "cake",
+    "happy",
+    "here",
+    "i",
+    "mom",
+    "rain",
+    "sad",
+    "see",
+    "sun",
+    "the"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "cake",
+     "page": 5
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "mom",
+     "page": 4
+    },
+    {
+     "word": "rain",
+     "page": 3
+    },
+    {
+     "word": "sad",
+     "page": 3
+    },
+    {
+     "word": "sun",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "title": "My Hat and My Shoe",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my brown hair."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is my green hat."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This is my yellow shoe."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see two yellow shoes."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "This is my green bag."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here are my hat and my shoe!"
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "are",
+    "bag",
+    "brown",
+    "green",
+    "hair",
+    "hat",
+    "here",
+    "i",
+    "is",
+    "see",
+    "shoe",
+    "this",
+    "two",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "bag",
+    "brown",
+    "green",
+    "hair",
+    "hat",
+    "here",
+    "i",
+    "see",
+    "shoe",
+    "shoes",
+    "this",
+    "two",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bag",
+     "page": 5
+    },
+    {
+     "word": "hair",
+     "page": 1
+    },
+    {
+     "word": "hat",
+     "page": 2
+    },
+    {
+     "word": "shoe",
+     "page": 3
+    },
+    {
+     "word": "shoes",
+     "page": 4
+    },
+    {
+     "word": "this",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "e12bf339-936a-45e5-8c8a-a910649e7423",
+   "title": "My Ear",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my ear."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a dog with brown ears."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see an orange cat."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a mouse with big ears."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a brown horse."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a yellow bird."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here are my ear and my leg!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "are",
+    "big",
+    "bird",
+    "brown",
+    "cat",
+    "dog",
+    "here",
+    "horse",
+    "i",
+    "is",
+    "leg",
+    "orange",
+    "see",
+    "this",
+    "with",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "big",
+    "bird",
+    "brown",
+    "cat",
+    "dog",
+    "ear",
+    "ears",
+    "here",
+    "horse",
+    "i",
+    "leg",
+    "mouse",
+    "orange",
+    "see",
+    "this",
+    "with",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 3
+    },
+    {
+     "word": "ear",
+     "page": 1
+    },
+    {
+     "word": "ears",
+     "page": 2
+    },
+    {
+     "word": "leg",
+     "page": 7
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+   "title": "My Leg and Me",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my leg."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see my leg and my foot."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "My shoe is blue."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is my leg, and I can run!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is a horse with four legs."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I sit down."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "blue",
+    "can",
+    "down",
+    "foot",
+    "four",
+    "here",
+    "horse",
+    "i",
+    "is",
+    "leg",
+    "run",
+    "see",
+    "shoe",
+    "sit",
+    "this",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "blue",
+    "can",
+    "down",
+    "foot",
+    "four",
+    "here",
+    "horse",
+    "i",
+    "leg",
+    "legs",
+    "run",
+    "see",
+    "shoe",
+    "sit",
+    "this",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "down",
+     "page": 6
+    },
+    {
+     "word": "foot",
+     "page": 2
+    },
+    {
+     "word": "leg",
+     "page": 1
+    },
+    {
+     "word": "legs",
+     "page": 5
+    },
+    {
+     "word": "run",
+     "page": 4
+    },
+    {
+     "word": "shoe",
+     "page": 3
+    },
+    {
+     "word": "sit",
+     "page": 6
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "title": "This Is My Arm",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my arm."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see my arm and my hand."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Up, up, my arm is up!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see my arm and a cup."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see my arm and a cake."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Here is my arm, and I am happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "arm",
+    "cup",
+    "hand",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "see",
+    "this",
+    "up"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "arm",
+    "cake",
+    "cup",
+    "hand",
+    "happy",
+    "here",
+    "i",
+    "see",
+    "this",
+    "up"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "arm",
+     "page": 1
+    },
+    {
+     "word": "cake",
+     "page": 5
+    },
+    {
+     "word": "cup",
+     "page": 4
+    },
+    {
+     "word": "hand",
+     "page": 2
+    },
+    {
+     "word": "happy",
+     "page": 6
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "up",
+     "page": 3
+    }
+   ]
+  }
+ ]
+}
