@@ -91,6 +91,44 @@ const scope = buildScope({ cfg: { ...cfg, sentences_per_request_max: 4 }, cast, 
 const ids = scope.requests.map((r: { id: string }) => r.id)
 const maxSentences = Math.max(...scope.requests.map((r: { segments: unknown[] }) => r.segments.length))
 fs.writeFileSync(path.join(out, 'narration-requests.json'), JSON.stringify(scope.requests.map((r: { id: string; book_id?: string; segments: { id: string; text: string }[] }) => ({ id: r.id, book_id: r.book_id, segments: r.segments.map((s) => [s.id, s.text]) })), null, 1) + '\n')
+const sha8 = scopeSha(ids)
+if (args.includes('--enqueue')) {
+  // 승인(8차 ③) 뒤에만: 범위 sha 가 같을 때 대기열 잠금 안에서 넣고 그 항목만 approved.
+  // 이미 대기·보냄 중인 다른 항목과 같은 열쇠(같은 글·목소리·말투·모델)인 조각은 enqueue 가 뺀다 →
+  // 그 열쇠를 가진 조각의 aliases 에 이 문장 id 를 더해 통과 클립이 이 책 문장에도 올라가게 한다(7차 fix-plan-r7-alias 와 같은 까닭).
+  if (val('confirm-sha') !== sha8) { console.error(`범위 sha 가 다르다: 지금 ${sha8}`); process.exit(2) }
+  if (scope.rejected.length) { console.error('글 검사 걸림이 있어 넣지 않는다'); process.exit(2) }
+  const { acquireLock } = await import('../../kids/voice/queue/lock.mjs')
+  const { enqueue, writeJsonFile } = await import('../../kids/voice/queue/queue.mjs')
+  const lock = acquireLock({ file: path.join(queueDir, '.run.lock') })
+  if (!lock.ok) { console.error(`대기열 잠금 중(실행자 실행 중일 수 있음): ${JSON.stringify(lock.holder)}`); process.exit(3) }
+  try {
+    const qf = path.join(queueDir, 'queue.json')
+    const qq = readJsonFile(qf, null)
+    if (!qq?.items) throw new Error('대기열 파일 없음')
+    const at = new Date().toISOString()
+    type Seg = { id: string; key?: string; aliases?: string[] }
+    type Item = { id: string; state: string; approved?: boolean; history?: unknown[]; segments: Seg[] }
+    const holders = new Map<string, { i: Item; s: Seg }>()
+    for (const i of qq.items as Item[]) if (i.state === 'queued' || i.state === 'sent') for (const s of i.segments) if (s.key && !holders.has(s.key)) holders.set(s.key, { i, s })
+    const aliased: string[] = []
+    const requests = scope.requests.map((r: Record<string, unknown>) => ({ ...r, priority: 0, round: ROUND }))
+    for (const r of requests as { segments: Seg[] }[]) for (const s of r.segments) {
+      const h = s.key ? holders.get(s.key) : null
+      if (!h) continue
+      h.s.aliases = [...new Set([...(h.s.aliases ?? []), s.id, ...(s.aliases ?? [])])]
+      h.i.history = [...(h.i.history ?? []), { at, event: 'alias_added', id: s.id, by: ROUND }]
+      aliased.push(`${s.id} → ${h.s.id}`)
+    }
+    const res = enqueue(qq, requests, at)
+    const mine = new Set(ids)
+    let approved = 0
+    for (const it of qq.items as Item[]) if (mine.has(it.id) && it.state === 'queued' && it.approved !== true) { it.approved = true; approved++ }
+    qq.approvals = [...(qq.approvals ?? []), { sha: sha8, requests: ids.length, at, by: val('by') ?? 'user-chat', scope: '섬 1 유닛 맞춤 이야기 31편 clear · 요청당 문장 4 이하 (열리는 책 8차 ③)' }]
+    writeJsonFile(qf, qq)
+    console.log(JSON.stringify({ ...res, approved, aliased }, null, 1))
+  } finally { lock.release() }
+}
 console.log(JSON.stringify({
   books: passed.stories.length, pages: uploads.length, bytes: uploads.reduce((a, u) => a + u.bytes, 0),
   insert_sha256: sha(insert), rollback_sha256: sha(rollback), uploads_sha256: sha(JSON.stringify(uploads.map((u) => [u.object, u.sha256]))),
