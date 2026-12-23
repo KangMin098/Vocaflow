@@ -1,11 +1,11 @@
 # apps/web/tests/e2e/play-motion.frames.py
-# play-motion.frames.ts 가 받은 합성기 프레임을 센다 — 바다→섬(빈 프레임·넓은 바다로 되돌아감) · 핍 말하기(핍 사라짐·밝기 뜀).
+# play-motion.frames.ts 가 받은 합성기 프레임을 센다 — 바다→섬(빈 프레임·넓은 바다로 되돌아감) · 핍 말하기(핍 사라짐·밝기 뜀) · 활동 시작 전환 · 차가운 길 바다→섬(r6).
 # 실행: python play-motion.frames.py rows.json frames.md
 import json
 import os
 import sys
 
-from PIL import Image, ImageStat
+from PIL import Image, ImageDraw, ImageStat
 
 rows = json.load(open(sys.argv[1], encoding='utf-8'))
 out = sys.argv[2]
@@ -94,6 +94,82 @@ def camera(row):
     return {'frames': len(vals), 'base': round(base, 3), 'max': round(max(vals), 3) if vals else None, 'bare': bare}
 
 
+def wide_cream(px):
+    # r5 그림 채점의 크림 정의(#FDF0DE ±60) — 화면 대부분이 이 색이면 빈 바탕
+    r, g, b = px
+    return abs(r - 253) <= 60 and abs(g - 240) <= 60 and abs(b - 222) <= 60
+
+
+def strip_paper(px):
+    # 하트 띠 종이(밝은 회백 · 색 기 거의 없음)
+    r, g, b = px
+    return r > 215 and g > 210 and b > 205 and max(r, g, b) - min(r, g, b) < 28
+
+
+def sheet(paths, times, out, step=0.08, scale=0.2):
+    picked, want = [], times[0]
+    for p, t in zip(paths, times):
+        if t >= want - 1e-6:
+            picked.append((p, t - times[0]))
+            want = t + step
+    if not picked:
+        return
+    tiles = [Image.open(p).convert('RGB') for p, _ in picked]
+    w, h = int(tiles[0].width * scale), int(tiles[0].height * scale)
+    cols = 6
+    rows_n = (len(tiles) + cols - 1) // cols
+    canvas = Image.new('RGB', (w * cols, h * rows_n), (40, 40, 40))
+    for i, (im, (_, t)) in enumerate(zip(tiles, picked)):
+        im = im.resize((w, h))
+        ImageDraw.Draw(im).text((4, 2), f'{t:.2f}s', fill=(255, 255, 0))
+        canvas.paste(im, ((i % cols) * w, (i // cols) * h))
+    canvas.save(out)
+
+
+def blank_frame(im, data):
+    return sum(1 for q in data if wide_cream(q)) / len(data) >= 0.5 or ImageStat.Stat(im.convert('L')).stddev[0] < 12
+
+
+def start(row):
+    # 활동 시작 전환: 빈(크림 덮음 ≥0.5 또는 한 색) · 핍(화면 전체 분홍 화소)이 중앙값의 40% 밑 · 하트 띠 자리의 종이 화소가 누르기 전의 50% 밑
+    paths, times = frames(row['dir'])
+    blank, strip, pinks, papers = [], [], [], []
+    for i, p in enumerate(paths):
+        im = small(p)
+        data = list(im.getdata())
+        if blank_frame(im, data):
+            blank.append(i)
+        pinks.append(sum(1 for q in data if pink(q)) / len(data))
+        if row.get('box'):
+            full = Image.open(p).convert('RGB')
+            sx, sy = full.width / 1194, full.height / 834
+            x, y, w, h = row['box']
+            c = list(full.crop((int(x * sx), int(y * sy), int((x + w) * sx), int((y + h) * sy))).resize((80, 12)).getdata())
+            papers.append(sum(1 for q in c if strip_paper(q)) / len(c))
+    med = sorted(pinks)[len(pinks) // 2] if pinks else 0
+    gone = [i for i, v in enumerate(pinks) if med > 0 and v < med * 0.4]
+    if papers and papers[0] > 0.05:
+        strip = [i for i, v in enumerate(papers) if v < papers[0] * 0.5]
+    sheet(paths, times, row['dir'] + '.png', step=0.06)
+    return {'frames': len(paths), 'blank': blank, 'gone': gone, 'strip': strip, 'pink_median': round(med, 3), 'paper0': round(papers[0], 3) if papers else None}
+
+
+def cold(row):
+    # 차가운 길 바다→섬: 마지막 프레임(섬 다 그려짐)보다 좁은 크림 비율이 0.08 넘게 큰 프레임 = 그림 없는 크림 섬 판 · 크림 덮음 ≥0.5·한 색 = 빈 화면
+    paths, times = frames(row['dir'])
+    vals, blank = [], []
+    for i, p in enumerate(paths):
+        im = small(p)
+        data = list(im.getdata())
+        vals.append(sum(1 for q in data if cream(q)) / len(data))
+        if blank_frame(im, data):
+            blank.append(i)
+    end = vals[-1] if vals else 0
+    bare = [i for i, v in enumerate(vals) if v > end + 0.08]
+    sheet(paths, times, row['dir'] + '.png', step=0.06)
+    return {'frames': len(paths), 'blank': blank, 'bare': bare, 'end': round(end, 3), 'max': round(max(vals), 3) if vals else None}
+
+
 lines = ['# 합성기 프레임 — 녹화 전용인가, 실제 크롬 창에서도인가', '',
          '- 프레임: CDP Page.startScreencast(동영상 인코딩 없음) · 1194×834 · 고정 화면(DB·로그인 없음)',
          '- headless = 녹화·측정에 쓰던 화면 없는 크롬 · headed = 화면에 뜬 실제 크롬 창', '',
@@ -109,6 +185,14 @@ for row in rows:
     elif row['seg'] == 'pip-react':
         r = pip(row)
         lines.append(f"| {row['mode']} | 고르기 틀림→맞음 핍 | {r['frames']} ({r['seconds']}s) | — | — | — | {len(r['pip_gone'])} {r['pip_gone'][:6]} | {len(r['brightness_jumps'])} {r['brightness_jumps'][:6]} | 자세 {row.get('note', '')} · 분홍 비율 중앙값 {r['pink_median']} |")
+    elif row['seg'] == 'start':
+        r = start(row)
+        name = os.path.basename(row['dir'])
+        lines.append(f"| {row['mode']} | 활동 시작 전환 2초 | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | {len(r['gone'])} {r['gone'][:6]} | — | {row.get('note', '')} · 하트 띠 가려짐 {len(r['strip'])} {r['strip'][:6]} (띠 종이 비율 처음 {r['paper0']}) · 분홍 중앙값 {r['pink_median']} · 시트 {name}.png |")
+    elif row['seg'] == 'cold-dive':
+        r = cold(row)
+        name = os.path.basename(row['dir'])
+        lines.append(f"| {row['mode']} | 차가운 길 바다→섬 1.8초 | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | — | — | 크림 섬 판 {len(r['bare'])} {r['bare'][:6]} (크림 비율 끝 {r['end']} · 최대 {r['max']}) · {row.get('note', '')} · 시트 {name}.png |")
     else:
         r = pip(row)
         lines.append(f"| {row['mode']} | 고르기 핍 말하기 | {r['frames']} ({r['seconds']}s) | — | — | — | {len(r['pip_gone'])} {r['pip_gone'][:6]} | {len(r['brightness_jumps'])} {r['brightness_jumps'][:6]} | 분홍 비율 중앙값 {r['pink_median']} |")

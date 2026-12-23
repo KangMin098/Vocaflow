@@ -90,38 +90,42 @@ export function holdLeaving(el: HTMLElement | null): void {
     copy.setAttribute('style', c.getAttribute('style') ?? '')
     shots.push({ c, copy, parent: c.parentNode, next: c.nextSibling })
   })
-  // 붙일 곳: 바로 위 부모는 같은 커밋에 함께 떠날 수 있다(시작 → 고르기: 활동 틀이 갈아 끼워진다 — r5 독립 채점 모션).
-  // 오래 남는 종이 공예 뿌리(.pc-root)에 붙이고, 그 사이 조상은 상자 없는 껍데기(display: contents)로 다시 세워
-  // 조상에 기댄 모양 규칙이 그대로 맞게 한다.
-  const anchor = (el.classList.contains('pc-root') ? null : el.parentElement?.closest<HTMLElement>('.pc-root')) ?? el.parentElement ?? document.body
-  const chain: HTMLElement[] = []
-  for (let p = el.parentElement; p && p !== anchor; p = p.parentElement) chain.unshift(p)
-  let host: HTMLElement = anchor
-  let top: HTMLElement | null = null
-  for (const a of chain) {
-    const shell = a.cloneNode(false) as HTMLElement
-    for (const n of STRIP) shell.removeAttribute(n)
-    shell.removeAttribute('style')
-    shell.style.display = 'contents'
-    shell.setAttribute('aria-hidden', 'true')
-    shell.setAttribute('inert', '')
-    shell.dataset.pcHeld = 'shell'
-    host.appendChild(shell)
-    top ??= shell
-    host = shell
+  // 붙일 곳은 커밋이 끝난 뒤 정한다: 위 조상 가운데 같은 커밋에 함께 떠난 것(시작 → 고르기: 활동 틀이 갈아 끼워진다 — r5 독립 채점 모션)을
+  // 건너뛰고, 아직 붙어 있는 가장 가까운 조상(최대 종이 공예 뿌리 .pc-root)에 붙인다. 떠난 조상은 상자 없는 껍데기(display: contents)로
+  // 다시 세워 조상에 기댄 모양 규칙이 그대로 맞게 한다.
+  const ancestors: HTMLElement[] = []
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    ancestors.push(p)
+    if (p.classList.contains('pc-root')) break
   }
-  const h: Held = { el: top ?? el, source: el, pip: pipEl ? pipEl.getBoundingClientRect() : null, timer: 0, born: performance.now() }
+  const h: Held = { el, source: el, pip: pipEl ? pipEl.getBoundingClientRect() : null, timer: 0, born: performance.now() }
   h.timer = window.setTimeout(() => drop(h), HOLD_MAX_MS)
   held = h
   queueMicrotask(() => {
     if (held !== h) return
     if (el.isConnected) {
-      // 떠나지 않았다 — 껍데기만 걷는다
-      if (top) top.remove()
+      // 떠나지 않았다 — 붙잡지 않는다
       window.clearTimeout(h.timer)
       held = null
       return
     }
+    const at = ancestors.findIndex(a => a.isConnected)
+    const anchor = at >= 0 ? ancestors[at] : document.body
+    let host: HTMLElement = anchor
+    let top: HTMLElement | null = null
+    for (const a of (at >= 0 ? ancestors.slice(0, at) : ancestors).reverse()) {
+      const shell = a.cloneNode(false) as HTMLElement
+      for (const n of STRIP) shell.removeAttribute(n)
+      shell.removeAttribute('style')
+      shell.style.display = 'contents'
+      shell.setAttribute('aria-hidden', 'true')
+      shell.setAttribute('inert', '')
+      shell.dataset.pcHeld = 'shell'
+      host.appendChild(shell)
+      top ??= shell
+      host = shell
+    }
+    h.el = top ?? el
     ensureHeldStyle()
     el.setAttribute('aria-hidden', 'true')
     el.setAttribute('inert', '')
@@ -137,7 +141,7 @@ export function holdLeaving(el: HTMLElement | null): void {
     el.style.inset = 'auto'
     Object.assign(el.style, {
       position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`,
-      margin: '0', zIndex: '2147483000', pointerEvents: 'none', translate: 'none', transform: 'none',
+      margin: '0', zIndex: String(chromeBelow(anchor)), pointerEvents: 'none', translate: 'none', transform: 'none',
     })
     // 장면 층 정리가 이미 캔버스를 뗐으면(같은 커밋 끝에 정리가 먼저 돌 수 있다) 원래 자리에 넣는다
     for (const { c, copy, parent, next } of shots) {
@@ -148,6 +152,19 @@ export function holdLeaving(el: HTMLElement | null): void {
     const s = stats()
     if (s) s.held++
   })
+}
+
+/**
+ * 붙잡은 장면의 쌓임 순서 — 붙일 곳에 그대로 남는 윗줄(코스 머리의 하트·발자국 띠 등 header)이 있으면 그 바로 아래에 둔다.
+ * 맨 위에 두면 남아 있는 하트 띠까지 덮여 시작 → 고르기 동안 0.4초쯤 띠가 빠졌다(r5 후속 프레임).
+ */
+function chromeBelow(anchor: HTMLElement): number {
+  let z = Infinity
+  for (const c of anchor.querySelectorAll<HTMLElement>(':scope > header')) {
+    const v = Number.parseInt(getComputedStyle(c).zIndex, 10)
+    if (Number.isFinite(v)) z = Math.min(z, v)
+  }
+  return Number.isFinite(z) ? Math.max(1, z - 1) : 2147483000
 }
 
 /** 장면 안 그림 주소(img · svg image · 배경 그림 변수 없이 보이는 것만) */
@@ -184,9 +201,11 @@ export function releaseHold(el: HTMLElement | null): void {
   const pipReady = (): Promise<unknown> => new Promise(res => {
     if (!h.pip) { res(undefined); return }
     const t0 = performance.now()
+    // 새 핍이 등장 움직임으로 아직 투명하면(조상까지 곱한 불투명도 < 0.9) 선 것으로 치지 않는다 — r6 프레임: 바꿔 끼우는 한두 프레임(30~50ms) 핍이 0 마리
+    const shown = (p: Element) => { let o = 1; for (let e: Element | null = p; e && e !== el.parentElement; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity) || 0; return o >= 0.9 && p.getBoundingClientRect().height > 8 }
     const tick = () => {
       const p = biggestPip(el)
-      if (p) { void Promise.race([Promise.all([...p.querySelectorAll('img')].map(i => i.decode().catch(() => undefined))), new Promise(r => window.setTimeout(r, 200))]).then(res); return }
+      if (p && shown(p)) { void Promise.race([Promise.all([...p.querySelectorAll('img')].map(i => i.decode().catch(() => undefined))), new Promise(r => window.setTimeout(r, 200))]).then(res); return }
       if (performance.now() - t0 > 600) { res(undefined); return }
       requestAnimationFrame(tick)
     }
@@ -202,10 +221,24 @@ export function releaseHold(el: HTMLElement | null): void {
         const dy = h.pip.bottom - to.bottom
         const k = Math.max(0.5, Math.min(2, h.pip.height / Math.max(1, to.height)))
         if (Math.hypot(dx, dy) > 4 || Math.abs(k - 1) > 0.04) {
-          ;(pipEl as HTMLElement).animate?.(
-            [{ transform: `translate(${dx}px, ${dy}px) scale(${k})`, transformOrigin: '50% 100%' }, { transform: 'none', transformOrigin: '50% 100%' }],
+          const anim = (pipEl as HTMLElement).animate?.(
+            [{ transform: `translate(${dx}px, ${dy}px) scale(${k})`, transformOrigin: '50% 100%', opacity: 1 }, { transform: 'none', transformOrigin: '50% 100%', opacity: 1 }],
             { duration: 420, easing: 'cubic-bezier(.2,.8,.25,1)' },
           )
+          // 옮겨 가는 동안 핍은 보기 카드 위에 선다 — 앞 장면 핍 자리(그루터기 가운데)는 새 장면의 첫 카드 자리라, 카드 밑에서 빠져나오며
+          // 한두 프레임 핍이 0 마리로 보였다(r6 프레임 start-player2). 핍을 담은 쌓임 칸(z-index 가 있는 조상)만 잠시 올린다.
+          let stack: HTMLElement | null = null
+          for (let e = pipEl.parentElement; e && e !== el; e = e.parentElement) {
+            const cs = getComputedStyle(e)
+            if (cs.position !== 'static' && cs.zIndex !== 'auto') { stack = e; break }
+          }
+          if (stack && anim) {
+            const was = stack.style.zIndex
+            stack.style.zIndex = '40'
+            const back = () => { stack!.style.zIndex = was }
+            anim.addEventListener('finish', back)
+            anim.addEventListener('cancel', back)
+          }
           const s = stats()
           if (s) s.flips++
         }

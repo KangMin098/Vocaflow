@@ -17,6 +17,8 @@ import { Boat, CloudPuff, Flag, IslandLandmark, PipFigure, PipHouse, Stepstone, 
 import { reducedMotion, wobble } from '../PapercutRoot'
 import { gameAsset } from './context'
 import { SEA7_ASPECT, SEA7_SLOTS } from './sea7-slots'
+import { WordToys, type WordToySpec } from './WordToys'
+import { wordArt } from './word-art'
 import { ISLAND1_SPOTS, ISLAND1_SUMMIT } from './island1-spots'
 import { ISLAND1_PATH_DOCK, ISLAND1_PATH_GATES, ISLAND1_PATH_LINE, ISLAND1_PATH_SPOTS, ISLAND1_PATH_SUMMIT, ISLAND1_PATH_WIDTH_PCT } from './island1-path'
 import { PathFollower } from '../motion/core'
@@ -236,6 +238,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
         </li>
       </ol>
       <SeaLife />
+      <SeaWords />
       <button type="button" tabIndex={-1} ref={boatEl} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={at(boat)}
         onPointerDown={e => wobble(e.currentTarget.querySelector('.gm-boat-ride'), 'paper-flap')} onClick={e => onBoat(e.currentTarget.querySelector('.pm-boat-ride') as HTMLElement)}>
         <span className="pm-boat-ride gm-boat-ride">
@@ -333,6 +336,20 @@ function WalkingPip({ path, size }: { path: readonly (readonly [number, number])
   )
 }
 
+/** 그림 주소들을 모두 풀어 둔(decode) 뒤 true — 깃발(SVG 안 그림)은 화면 붙잡기(hold)가 기다리지 않아 천이 늦게 뜨면 흰 낱말 딱지만 떠 보였다(r6 §1) */
+function useImagesReady(urls: readonly string[]): boolean {
+  const key = urls.join('|')
+  const [ready, setReady] = useState(urls.length === 0)
+  useEffect(() => {
+    if (!key) { setReady(true); return }
+    let live = true
+    setReady(false)
+    void Promise.all(key.split('|').map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => undefined) })).then(() => { if (live) setReady(true) })
+    return () => { live = false }
+  }, [key])
+  return ready
+}
+
 export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = 'island1-path-map', listening = false, deferCanvas = false, active = true, paused = false }: {
   nodes: readonly IslandNode[]
   onNode: (node: IslandNode, el: HTMLElement) => void
@@ -372,6 +389,12 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
     if (flag) { flag.classList.remove('gm-flag-poke'); void flag.offsetWidth; flag.classList.add('gm-flag-poke') }
   }
   const press = (node: IslandNode, el: HTMLElement) => onNode(node, el)
+  // 마친 깃발의 천(flag-a/b/c)과 얹는 낱말 그림 — 다 풀린 뒤에 깃발을 세운다
+  const flagUrls = [...new Set([
+    ...(['flag-a', 'flag-b', 'flag-c'] as const).map(k => gameAsset(k)?.src ?? ''),
+    ...nodes.filter(n => n.state === 'done').map(n => { const p = n.picture ?? gameAsset('prop-star')?.src; return typeof p === 'string' ? p : p?.src ?? '' }),
+  ].filter(Boolean))].sort()
+  const flagsReady = useImagesReady(nodes.some(n => n.state === 'done') ? flagUrls : [])
   const now = nodes.find(n => n.state === 'now')
   // 핍이 걸어올 길: 지금 자리 앞의 마친 자리 둘(없으면 선착장)에서 지금 자리로
   const nowAt = now ? nodes.indexOf(now) : -1
@@ -440,7 +463,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
-      <ol className="pm-path gm-path" aria-label="산길" style={onPath ? { ['--gm-node-art' as string]: `${((ISLAND1_PATH_WIDTH_PCT * 1.2) / 5.4) * 100}%` } : undefined}>
+      <ol className="pm-path gm-path" aria-label="산길" data-flags-ready={flagsReady || undefined} style={onPath ? { ['--gm-node-art' as string]: `${((ISLAND1_PATH_WIDTH_PCT * 1.2) / 5.4) * 100}%` } : undefined}>
         {[0, 1, 2, 3, 4].map(level => {
           const inLevel = nodes.filter(n => n.level === level)
           if (!inLevel.length) return null
@@ -485,6 +508,21 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       </div>
     </GameStage>
   )
+}
+
+/** 바다의 낱말 놀잇감(r6 §3) — 밤하늘의 달·별, 섬 사이 물에서 뛰는 물고기. 아래 쟁반의 카드 셋을 끌어 붙이는 손 놀이.
+ *  그림은 판정 통과 원화(낱말 그림·별 소품)만 쓰고, 하나라도 없으면 놀잇감 전체를 놓지 않는다(평면 그림으로 대신하지 않는다). */
+function SeaWords() {
+  const star = gameAsset('prop-star')
+  const moon = wordArt('moon', true)
+  const fish = wordArt('fish', true)
+  if (!star || !moon || !fish) return null
+  const toys: WordToySpec[] = [
+    { word: 'moon', art: moon, layer: 'word-moon', audio: '/kids/media/expansion/moon.wav', x: 89.5, y: 17, h: '11vmin', tag: 'left', motion: 'bob' },
+    { word: 'star', art: star.src, layer: star.key, audio: '/kids/media/expansion/star.wav', x: 75, y: 13.5, h: '8vmin', tag: 'left', motion: 'bob' },
+    { word: 'fish', art: fish, layer: 'word-fish', audio: '/kids/media/expansion/fish.wav', x: 41, y: 83, h: '10vmin', tag: 'right', motion: 'hop' },
+  ]
+  return <WordToys toys={toys} match={['moon', 'star', 'fish']} seed={5} />
 }
 
 /** 바다의 늘 움직임(3차 지시 §4) — 갈매기 둘(하늘을 가로지르며 날갯짓), 섬 1 모래톱의 게(집게 흔들기). 판정 통과 그림이 있을 때만(없으면 없음 · 대신 평면을 그리지 않는다). */

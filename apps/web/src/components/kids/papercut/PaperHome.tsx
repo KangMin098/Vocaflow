@@ -22,6 +22,8 @@ import {
   type PipState,
 } from './art'
 import { ArtSvg } from './art/paper'
+import { WordToys, type WordToySpec } from './game-art/WordToys'
+import { wordArt } from './game-art/word-art'
 
 type Kind = KidsActivity['kind']
 type Thing = 'listen' | 'sound' | 'write' | 'speak' | 'read' | 'flower'
@@ -302,9 +304,11 @@ function BookMound() {
 }
 
 /** 꼬리표 글 — 처음 세 번만 물건 아래에 */
+/** 장소 이름표 색종이(r6 §3 — 누를 곳이 크림 종이로 바탕에 묻혀 「누름 채도 > 배경」 FAIL): 장소마다 옅은 색종이 한 장. 글이 장소를 말하므로 색만으로 알리지 않는다. */
+const TAG_PAPER: Readonly<Record<string, string>> = { Books: '#FFE08A', Play: '#FFC6A6', Me: '#FFC8DA', Map: '#BFE4FF', Shop: '#CDEFB0' }
 function Tag({ text, show }: { text: string; show: boolean }) {
   if (!show) return null
-  return <CutPaper kind="tag" seed={seedOf(text)} fill="var(--pc-paper)" aspect={2.6} lift={2} className="ph-tag"><span className="pc-label" lang="en">{text}</span></CutPaper>
+  return <CutPaper kind="tag" seed={seedOf(text)} fill={TAG_PAPER[text] ?? 'var(--pc-paper)'} aspect={2.6} lift={2} className="ph-tag"><span className="pc-label" lang="en">{text}</span></CutPaper>
 }
 
 /** 하늘 구름 — 둥근 오린 구름(누르면 흔들린다) */
@@ -340,6 +344,18 @@ const FRONT = 'M0 500 C 50 474 130 478 180 516 C 204 536 214 572 220 600 L0 600 
 /** 바다 물결 — 종이 띠의 흰 가장자리 */
 const WAVES = ['M800 70 q 22 -12 44 0 t 44 0 t 44 0', 'M900 190 q 22 -12 44 0 t 44 0', 'M930 330 q 18 -10 36 0 t 36 0', 'M950 470 q 16 -9 32 0 t 32 0', 'M560 40 q 22 -12 44 0 t 44 0']
 
+/** 홈 풀밭의 낱말 놀잇감 — 게임 그림이 켜져 있고 판정 통과 낱말 그림이 둘 다 있을 때만(하나라도 없으면 놓지 않는다) */
+function homeToysOf(artOn: boolean): WordToySpec[] | null {
+  if (!artOn) return null
+  const cat = wordArt('cat', true)
+  const dog = wordArt('dog', true)
+  if (!cat || !dog) return null
+  return [
+    { word: 'cat', art: cat, layer: 'word-cat', audio: '/kids/media/expansion/cat.wav', x: 60, y: 66, h: '10vmin', tag: 'right' },
+    { word: 'dog', art: dog, layer: 'word-dog', audio: '/kids/media/expansion/dog.wav', x: 87, y: 77, h: '11vmin', tag: 'left' },
+  ]
+}
+
 function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio }: PaperHomeProps) {
   const artOn = useGameArtOn()
   // 세계 이벤트(날씨·깜짝 손님) — 오늘 날짜는 여기서 한 번 읽어 넘긴다(이벤트 계산은 날짜를 받는다)
@@ -351,6 +367,7 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
   const farArt = useLayer('home1-far')
   const midArt = useLayer('home1-mid')
   const frontArt = useLayer('home1-front')
+  const homeToys = homeToysOf(artOn)
   const steps = useRef(0)
   const activities = course?.activities ?? []
   const stones = activities.map((activity, index) => ({ activity, index })).filter(entry => entry.activity.kind !== 'book')
@@ -530,7 +547,7 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
       {/* ── 앞 층: 풀·길·디딤돌·언덕 위 책·핍·금화 쓰는 곳 ── */}
       <div className="pc-layer pc-layer-near">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 2 }}>
-          {frontArt && <img className="ph-game-front" src={frontArt.src} width={frontArt.w} height={frontArt.h} alt="" draggable={false} data-react="grass" data-game-layer="home1-front" />}
+          {frontArt && <img className="ph-game-front" src={frontArt.src} width={frontArt.w} height={frontArt.h} alt="" draggable={false} data-game-layer="home1-front" />}
           <svg className="ph-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d={pathD} fill="none" stroke="var(--pc-paper)" strokeWidth="16" strokeLinecap="round" strokeDasharray="1 30" vectorEffect="non-scaling-stroke" />
           </svg>
@@ -540,6 +557,8 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
           {/* 작은 생명 — 누르면 반응만, 어디로도 가지 않는다 */}
           <span className="ph-at ph-art ph-critter" data-react="snail" style={at(40, 26, '6vmin')}><Snail /></span>
           <span className="ph-at ph-art ph-critter ph-flutter" data-react="butterfly" style={at(50, 33, '6vmin')}><Butterfly /></span>
+          {/* 낱말 놀잇감(r6 §3): 풀밭의 고양이·강아지 — 영어 꼬리표가 달려 있고 누르면 그 낱말을 들려준다(앱 목소리 · 핍이 귀 기울인다) */}
+          {homeToys && <WordToys toys={homeToys} onSay={play} />}
 
           <ol className="ph-stones" aria-label="오늘의 길">
             {stones.map((entry, i) => {

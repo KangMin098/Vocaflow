@@ -505,7 +505,16 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
       // (r5 독립 채점 flow 14.6s 0.7초). 당긴 바다를 그대로 둔 채 섬 그림이 풀리길 기다렸다가(최대 0.7초) 들어간다.
       sfx('paper-swish')
       diving.current = true
-      const go = () => { if (!diving.current) return; diving.current = false; setInside(index); setDive(index); diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80) }
+      // 바다 화면 → 당기는 섬 화면은 새로 붙는다 — 실제 크롬 창에서 새 화면의 첫 그림이 한 프레임 늦어 그 사이 바탕색(청록) 한 장이 보였다(r6 프레임 cold-dive).
+      // 떠나는 바다를 붙잡아 두고 새 섬 화면의 그림이 풀린 뒤에 걷는다(움직임 줄이기 길과 같은 붙잡기).
+      const go = () => {
+        if (!diving.current) return
+        diving.current = false
+        if (sea) holdLeaving(sea)
+        flushSync(() => { setInside(index); setDive(index) })
+        releaseHold(document.querySelector<HTMLElement>('[data-map-view="island"]'))
+        diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80)
+      }
       const bg = gameAsset('island1-path-map')
       if (bg && typeof Image !== 'undefined') {
         const img = new Image()

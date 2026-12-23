@@ -8,6 +8,8 @@
 //   2) 고르기 핍 말하기: 안내 소리 동안 8초 — 핍 자리의 분홍(핍 몸) 비율이 중앙값의 40% 아래로 떨어진 프레임 = 핍 사라짐 · 밝기 뜀
 //   3) 섬 카메라(r5 §2·§6): 섬 꽃 피기 7초 — 장면 층 카메라가 움직이는 동안 크림 빈 바탕 비율 · 깃발 줄이 섬 그림 밖(크림 위)에 있는 프레임
 //   4) 고르기 틀림→맞음(r5 §3·§6): 자세가 바뀌는 순간(듣기·갸웃·환호)에 핍 사라짐 · 밝기 뜀
+//   5) 활동 시작 전환(r6 §1 — r5 채점 「도구에 없는 구간」): 「안내 듣고 활동 시작」 누름부터 2초 · 고르기 두 화면 — 크림·한 색 프레임, 화면 안 핍(분홍) 사라짐, 위 하트 띠 가려짐
+//   6) 차가운 길 바다→섬(r6 §1): 홈 → 바다 고정 화면 교체 직후(섬 화면을 데우기 전) 섬 1 누름 1.8초 — 다 그려진 섬(마지막 프레임)보다 크림이 넓은 프레임
 // 판정 숫자는 scripts 아래 python 이 계산한다(프레임 jpg 를 읽어 픽셀을 센다).
 // 실행: cd apps/web && node tests/e2e/play-motion.frames.ts [--ref <커밋>]   (개발 서버 3100 주소만 빌린다 · DB·로그인 없음)
 import { createRequire } from 'node:module'
@@ -133,6 +135,37 @@ for (const mode of ['headless', 'headed'] as const) {
   poses.push(...await posesP)
   rows.push({ mode, seg: 'pip-react', dir: reactDir, box: reactBox ? [reactBox.x, reactBox.y, reactBox.width, reactBox.height] : undefined, note: `${poses.join('→')} · 누른 보기 ${tapped.join(', ')}` })
   await browser.close()
+  // 5) 활동 시작 전환 — 고르기 두 화면(시작 화면을 2.5초 둔 뒤 누른다)
+  for (const scene of ['player', 'player2']) {
+    const { browser: b3, page: p3 } = await open(mode === 'headless')
+    await p3.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
+    await p3.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
+    await p3.evaluate((s: string) => (window as any).__fixtureScene?.(s), scene)
+    const go = p3.locator('button[aria-label="안내 듣고 활동 시작"]').first()
+    await go.waitFor({ timeout: 20000 })
+    await p3.waitForTimeout(2500)
+    const header = await p3.locator('.kids-course-header .pc-trail').first().boundingBox().catch(() => null)
+    const startDir = path.join(OUT, mode, `start-${scene}`)
+    await screencast(p3, startDir, 2000, async () => { await go.click() })
+    const hold = await p3.evaluate(() => (window as any).__pcHold ?? null)
+    rows.push({ mode, seg: 'start', dir: startDir, box: header ? [header.x, header.y, header.width, header.height] : undefined, note: `${scene} · 붙잡기 ${hold ? `${hold.held}회·마지막 ${hold.lastMs}ms` : '—'}` })
+    await b3.close()
+  }
+  // 6) 차가운 길 바다→섬 — 홈에서 바다로 고정 화면을 바꾼 직후(데우기 전) 섬 1 누름
+  {
+    const { browser: b4, page: p4 } = await open(mode === 'headless')
+    await p4.goto(`${BASE}/__motion?play_art=default&play_gameart=on#home`)
+    await p4.waitForTimeout(3000)
+    await p4.evaluate(() => (window as any).__fixtureScene?.('island'))
+    const isl = p4.locator('.pm-island[data-island-no="1"][data-ready=true]').first()
+    await isl.waitFor({ timeout: 20000 })
+    const warm = await p4.evaluate(() => !!document.querySelector('[data-map-view="island-warm"]'))
+    const ib = await isl.boundingBox()
+    const coldDir = path.join(OUT, mode, 'cold-dive')
+    await screencast(p4, coldDir, 1800, async () => { await p4.mouse.click(ib.x + ib.width / 2, ib.y + ib.height / 2) })
+    rows.push({ mode, seg: 'cold-dive', dir: coldDir, note: `누를 때 섬 화면 데워짐 ${warm}` })
+    await b4.close()
+  }
   // 3) 섬 카메라: 새로 마친 자리 5개로 꽃 피기(카메라 당김·돌아옴)를 일으킨다
   {
     const { browser: b2, page: p2 } = await open(mode === 'headless')

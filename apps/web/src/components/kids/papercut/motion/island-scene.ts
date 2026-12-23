@@ -135,19 +135,24 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   }
 
   // 자리
+  const LOCKED_TINTS = [0xffb080, 0xffe070, 0xffa070] as const
   const layer = new PIXI.Container()
   camera.addChild(layer)
   // 누를 자리는 바탕보다 진하게(정본 §2) — 바탕은 물 셰이더에서 0.68 로 낮추고 자리는 채도를 올린다
   const vivid = new PIXI.ColorMatrixFilter()
   vivid.saturate(0.3)
   layer.filters = [vivid]
-  type NodeView = { node: IslandSceneNode; sprite: Sprite; squash: Spring; glow?: Sprite; flag?: Sprite; phase: number }
+  type NodeView = { node: IslandSceneNode; sprite: Sprite; squash: Spring; glow?: Sprite; flag?: Sprite; phase: number; tint: number }
   const views = new Map<string, NodeView>()
   for (const node of input.nodes) {
     const sprite = new PIXI.Sprite(tex(input.nodeArt[node.state]))
     sprite.anchor.set(0.5, 0.62)
+    // r6 §3 — 접힌 자리 돌(회색 종이)은 따뜻한 펠트색 셋(복숭아·개나리·산호)을 돌아가며 입힌다: 누를 수 있는 자리가
+    // 회색으로 바탕에 묻히지 않게(검사 「누름 채도 > 배경」 섬 FAIL). 곱하기 색이라 돌 그림의 결·그늘·자물쇠는 그대로다.
+    // 다음 자리 돌은 원화가 이미 따뜻한 크림이라 그대로 둔다(파랑·초록을 곱하면 오히려 잿빛이 됐다 — 채도 0.77 → 0.10~0.42).
+    if (node.state === 'locked') sprite.tint = LOCKED_TINTS[views.size % LOCKED_TINTS.length]!
     layer.addChild(sprite)
-    const view: NodeView = { node, sprite, squash: new Spring(1, SPRINGS.pop), phase: rnd() * Math.PI * 2 }
+    const view: NodeView = { node, sprite, squash: new Spring(1, SPRINGS.pop), phase: rnd() * Math.PI * 2, tint: sprite.tint as number }
     if (node.state === 'now') {
       const glow = new PIXI.Sprite(tex(input.nodeArt.now))
       glow.anchor.set(0.5, 0.62); glow.tint = 0xfff0a0; glow.alpha = 0.0; glow.blendMode = 'add'
@@ -334,7 +339,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
       const v = views.get(id)
       if (!v) return
       ;(window.__pcMotion?.island1?.pressAt ?? []).push(performance.now())
-      if (reduced) { v.sprite.tint = 0xfff3c0; window.setTimeout(() => { v.sprite.tint = 0xffffff }, 160); return }
+      if (reduced) { v.sprite.tint = 0xfff3c0; window.setTimeout(() => { v.sprite.tint = v.tint }, 160); return }
       v.squash.value = 0.82; v.squash.kick(4)
       for (let i = 0; i < 6; i++) spawn(i % 2 ? 'bitA' : 'bitB', v.sprite.x, v.sprite.y - 10, (rnd() - 0.5) * 160, -80 - rnd() * 120, 0.6)
     },
@@ -342,7 +347,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
     bloom: id => {
       const v = views.get(id)
       if (!v) return
-      if (reduced) { v.sprite.tint = 0xfff3c0; window.setTimeout(() => { v.sprite.tint = 0xffffff }, 400); return }
+      if (reduced) { v.sprite.tint = 0xfff3c0; window.setTimeout(() => { v.sprite.tint = v.tint }, 400); return }
       v.squash.value = 0.7; v.squash.kick(6)
       if (v.flag) { v.flag.scale.y = 0.01; flagGrow.set(v.flag, 0) }
       for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; spawn(i % 3 ? 'petal' : 'leaf2', v.sprite.x, v.sprite.y - 6, Math.cos(a) * 90, Math.sin(a) * 60 - 40, 0.9) }
