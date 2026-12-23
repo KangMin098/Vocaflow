@@ -1,0 +1,1048 @@
+{
+ "total": 66,
+ "yesterday_criteria_pass": 4,
+ "by_cat_verdict": {
+  "word_end_rise|clip_bad": 14,
+  "single_relisten|unclear": 4,
+  "misaligned_cut|clip_bad": 17,
+  "transcript_mismatch|clip_bad": 8,
+  "drift|unclear": 13,
+  "pace|clip_bad": 2,
+  "pace|unclear": 7,
+  "other|unclear": 1
+ },
+ "by_note": {
+  "word_end_rise|낱말 끝 올림(목록 읽기 억양)": 14,
+  "single_relisten|짧은 낱말을 다르게 받아 적음": 4,
+  "misaligned_cut|자르기 어긋남(들은 말이 제 문장이 아님)": 6,
+  "transcript_mismatch|제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)": 8,
+  "misaligned_cut|이웃 문장 섞임(판정 사유)": 11,
+  "drift|drift_pitch": 3,
+  "drift|drift_pace": 10,
+  "pace|너무 빠르거나 느림": 2,
+  "pace|또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)": 7,
+  "other|single_transcript_missing": 1
+ },
+ "by_kind_lane": {
+  "narration_clear/fix|drift": 1,
+  "narration_clear/fix|misaligned_cut": 5,
+  "narration_clear/fix|pace": 7,
+  "narration_clear/fix|transcript_mismatch": 1,
+  "narration_clear/production|drift": 10,
+  "narration_clear/production|other": 1,
+  "narration_clear/production|pace": 2,
+  "narration_clear/production|single_relisten": 3,
+  "narration_clear/production|transcript_mismatch": 4,
+  "narration_story/production|drift": 2,
+  "narration_story/production|misaligned_cut": 9,
+  "narration_story/production|transcript_mismatch": 3,
+  "word/production|misaligned_cut": 3,
+  "word/production|single_relisten": 1,
+  "word/production|word_end_rise": 14
+ },
+ "rows": [
+  {
+   "req": "6126fb692db0f959",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/draw",
+   "text": "draw",
+   "heard": "draw",
+   "single": null,
+   "reasons": [
+    "word_end_rise:1.0st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "6126fb692db0f959",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/part",
+   "text": "part",
+   "heard": "part",
+   "single": "Heart",
+   "reasons": [
+    "single_transcript_mismatch"
+   ],
+   "cat": "single_relisten",
+   "verdict": "unclear",
+   "note": "짧은 낱말을 다르게 받아 적음"
+  },
+  {
+   "req": "6126fb692db0f959",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/spend",
+   "text": "spend",
+   "heard": "spent",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "자르기 어긋남(들은 말이 제 문장이 아님)"
+  },
+  {
+   "req": "65618b5a98acd433",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/see",
+   "text": "see",
+   "heard": "See.",
+   "single": null,
+   "reasons": [
+    "word_end_rise:6.8st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "65618b5a98acd433",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/know",
+   "text": "know",
+   "heard": "No",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "자르기 어긋남(들은 말이 제 문장이 아님)"
+  },
+  {
+   "req": "65618b5a98acd433",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/back",
+   "text": "back",
+   "heard": "Back",
+   "single": null,
+   "reasons": [
+    "word_end_rise:9.7st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "74fd8a3b011cfd2f",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/cannot",
+   "text": "cannot",
+   "heard": "cannot",
+   "single": null,
+   "reasons": [
+    "word_end_rise:2.0st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "74fd8a3b011cfd2f",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/count",
+   "text": "count",
+   "heard": "count",
+   "single": null,
+   "reasons": [
+    "word_end_rise:1.4st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "74fd8a3b011cfd2f",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/hope",
+   "text": "hope",
+   "heard": "hope",
+   "single": null,
+   "reasons": [
+    "word_end_rise:1.2st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "74fd8a3b011cfd2f",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/magic",
+   "text": "magic",
+   "heard": "Magic",
+   "single": null,
+   "reasons": [
+    "word_end_rise:1.7st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "75f37b78028676ab",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/help",
+   "text": "help",
+   "heard": "help",
+   "single": null,
+   "reasons": [
+    "word_end_rise:4.5st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "85c4d367be1cc068",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/prepare",
+   "text": "prepare",
+   "heard": "prepare",
+   "single": null,
+   "reasons": [
+    "word_end_rise:2.1st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "85c4d367be1cc068",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/slow",
+   "text": "slow",
+   "heard": "slow",
+   "single": null,
+   "reasons": [
+    "word_end_rise:2.9st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "85c4d367be1cc068",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/steal",
+   "text": "steal",
+   "heard": "steel",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "자르기 어긋남(들은 말이 제 문장이 아님)"
+  },
+  {
+   "req": "85c4d367be1cc068",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/surprise",
+   "text": "surprise",
+   "heard": "surprise",
+   "single": null,
+   "reasons": [
+    "word_end_rise:5.8st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "85c4d367be1cc068",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/amaze",
+   "text": "amaze",
+   "heard": "amaze",
+   "single": null,
+   "reasons": [
+    "word_end_rise:1.4st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "85c4d367be1cc068",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/appear",
+   "text": "appear",
+   "heard": "appear",
+   "single": null,
+   "reasons": [
+    "word_end_rise:4.3st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "8635aaeb5053ae56",
+   "lane": "production",
+   "kind": "word",
+   "id": "word/notice",
+   "text": "notice",
+   "heard": "notice",
+   "single": null,
+   "reasons": [
+    "word_end_rise:3.0st"
+   ],
+   "cat": "word_end_rise",
+   "verdict": "clip_bad",
+   "note": "낱말 끝 올림(목록 읽기 억양)"
+  },
+  {
+   "req": "efa302f53eaa21a9-a",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p02s2-story",
+   "text": "A journey is fun with our family.",
+   "heard": "The journey is fun with our family.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "efa302f53eaa21a9-a",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p05s1-story",
+   "text": "If storm clouds get angry and grumble and moan, be brave, why cry?",
+   "heard": "If storm clouds get angry and grumble and moan,",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "efa302f53eaa21a9-a",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p05s2-story",
+   "text": "You’re not alone.",
+   "heard": "Be brave. Why cry?",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "efa302f53eaa21a9-a",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p06s1-story",
+   "text": "We’re walking together so we never get bored.",
+   "heard": "You're not alone. We're walking together, so we never get bored.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "efa302f53eaa21a9-a",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p06s2-story",
+   "text": "Look up!",
+   "heard": "Look up,",
+   "single": null,
+   "reasons": [
+    "drift_pitch:8.6st"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pitch"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p06s4-story",
+   "text": "See where we’ve explored!",
+   "heard": "see where we've explored.",
+   "single": null,
+   "reasons": [
+    "drift_pace:0.66"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p07s1-story",
+   "text": "If you see something that’s funny to see, I don’t want to miss it.",
+   "heard": "If you see something that's funny to see,",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p07s2-story",
+   "text": "Please share it with me!",
+   "heard": "I don't want to miss it.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev",
+    "neighbour_sentence:next"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p08s1-story",
+   "text": "If your feet start to hurt from the distance we’ve passed, don’t worry, we’ve made it!",
+   "heard": "Please share it with me.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p08s2-story",
+   "text": "Here’s the clinic at last.",
+   "heard": "If your feet start to hurt from the distance we've passed,",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p09s1-story",
+   "text": "We all need to check our throat, lungs and ears.",
+   "heard": "don't worry, we've made it.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "자르기 어긋남(들은 말이 제 문장이 아님)"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p09s2-story",
+   "text": "Get strong as you grow, it’s no reason for tears.",
+   "heard": "Here's the clinic at last.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "자르기 어긋남(들은 말이 제 문장이 아님)"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p10s1-story",
+   "text": "Do you think it’s scary?",
+   "heard": "We all need to check our throat, lungs, and ears.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "자르기 어긋남(들은 말이 제 문장이 아님)"
+  },
+  {
+   "req": "efa302f53eaa21a9-b",
+   "lane": "production",
+   "kind": "narration_story",
+   "id": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p10s2-story",
+   "text": "Here, hold my hand.",
+   "heard": "Get strong as you grow. It's no reason for tears.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "ffa0df804c44d8db",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p08s2-clear",
+   "text": "I may look very tiny to you, but I am very strong.",
+   "heard": "I may look very tiny to you, but I am very strong.",
+   "single": null,
+   "reasons": [
+    "pace:0.24s/word"
+   ],
+   "cat": "pace",
+   "verdict": "clip_bad",
+   "note": "너무 빠르거나 느림"
+  },
+  {
+   "req": "ffa0df804c44d8db",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p09s1-clear",
+   "text": "Never mind if the door is shut.",
+   "heard": "Never mind if the door is shut, I can slip through the smallest crack.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:next"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "ffa0df804c44d8db",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p09s2-clear",
+   "text": "I can slip through the smallest crack.",
+   "heard": "Believe it or not, hundreds of us live happily in a colony.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:next"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "ffa0df804c44d8db",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p10s1-clear",
+   "text": "Believe it or not, hundreds of us live happily in a colony.",
+   "heard": "Let us learn some new words.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:next"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "ffa0df804c44d8db",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s1-clear",
+   "text": "LET US LEARN SOME NEW WORDS.",
+   "heard": "Small. Big.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:next"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "ffa0df804c44d8db",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s2-clear",
+   "text": "Small - Big Slow - Fast Short - Tall Thin - Fat Hard - Soft Noisy - Quiet Here are some words with their opposites.",
+   "heard": "Slow. Fast. Short. Tall. Thin. Fat. Hard. Soft. Noisy. Quiet.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "ffa0df804c44d8db",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s3-clear",
+   "text": "Can you make a sentence for each pair of opposite words?",
+   "heard": "Here are some words with their opposites. Can you make a sentence for each pair of opposite words?",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev",
+    "pace:1.97s/word"
+   ],
+   "cat": "misaligned_cut",
+   "verdict": "clip_bad",
+   "note": "이웃 문장 섞임(판정 사유)"
+  },
+  {
+   "req": "391fce6e782a8f46-a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p01s1-clear",
+   "text": "Today Grandma turns 70.",
+   "heard": "Today, Grandma turns 70.",
+   "single": null,
+   "reasons": [
+    "drift_pace:2.27"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "391fce6e782a8f46-a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p02s1-clear",
+   "text": "Grandpa gifts Grandma a pair of glasses.",
+   "heard": "Grandpa gives Grandma a pair of glasses.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "391fce6e782a8f46-a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p03s1-clear",
+   "text": "Dad gifts Grandma a towel.",
+   "heard": "Dad gives Grandma a towel.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "391fce6e782a8f46-a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p05s1-clear",
+   "text": "Older brother gifts Grandma a Lao skirt.",
+   "heard": "Older brother gives Grandma a Lao skirt.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "391fce6e782a8f46-a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p06s1-clear",
+   "text": "Younger brother gifts Grandma a book.",
+   "heard": "Younger brother gives Grandma a book.",
+   "single": null,
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "cat": "transcript_mismatch",
+   "verdict": "clip_bad",
+   "note": "제 문장을 다르게 읽음(낱말 더함·빠뜨림·이름)"
+  },
+  {
+   "req": "391fce6e782a8f46-b",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p07s1-clear",
+   "text": "Younger sister gifts Grandma a card.",
+   "heard": "Younger sister gifts Grandma a card.",
+   "single": "Younger sister gives grandma a card.",
+   "reasons": [
+    "single_transcript_mismatch"
+   ],
+   "cat": "single_relisten",
+   "verdict": "unclear",
+   "note": "짧은 낱말을 다르게 받아 적음"
+  },
+  {
+   "req": "391fce6e782a8f46-b",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p09s1-clear",
+   "text": "I help my older sister decorate the baci tree with flowers.",
+   "heard": "I help my older sister decorate the baci tree with flowers.",
+   "single": "I help my older sister decorate the peach tree with flowers.",
+   "reasons": [
+    "single_transcript_mismatch"
+   ],
+   "cat": "single_relisten",
+   "verdict": "unclear",
+   "note": "짧은 낱말을 다르게 받아 적음"
+  },
+  {
+   "req": "391fce6e782a8f46-b",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p10s1-clear",
+   "text": "I invited Maison and Mook to Grandma’s baci.",
+   "heard": "I invited Maysan and Mook to Grandma's baci.",
+   "single": "I invited my son and Mook to Grandma's bachi.",
+   "reasons": [
+    "single_transcript_mismatch"
+   ],
+   "cat": "single_relisten",
+   "verdict": "unclear",
+   "note": "짧은 낱말을 다르게 받아 적음"
+  },
+  {
+   "req": "39b19bc923aa23e5",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/529a89a3-4c6d-4d34-8997-25966c02695c/p06s2-clear",
+   "text": "Sleep, sleep!",
+   "heard": "Sleep Sleep",
+   "single": null,
+   "reasons": [
+    "pace:1.16s/word"
+   ],
+   "cat": "pace",
+   "verdict": "unclear",
+   "note": "또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)"
+  },
+  {
+   "req": "1765b91a3be1d4ca",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p07s2-clear",
+   "text": "Eat, eat!",
+   "heard": "Eat. Eat.",
+   "single": null,
+   "reasons": [
+    "pace:0.97s/word"
+   ],
+   "cat": "pace",
+   "verdict": "unclear",
+   "note": "또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)"
+  },
+  {
+   "req": "66162af6462f2981",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/89213c1d-9ef3-4c19-a902-49a047063608/p06s1-clear",
+   "text": "One, two, three, four.",
+   "heard": "1 2 3 4",
+   "single": null,
+   "reasons": [
+    "pace:1.24s/word"
+   ],
+   "cat": "pace",
+   "verdict": "clip_bad",
+   "note": "너무 빠르거나 느림"
+  },
+  {
+   "req": "fa15cb20936a0cc0",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/baf4745b-d959-4e49-8951-172818239f9b/p01s1-clear",
+   "text": "The sun is hot.",
+   "heard": "The sun is hot.",
+   "single": null,
+   "reasons": [
+    "pace:0.97s/word"
+   ],
+   "cat": "pace",
+   "verdict": "unclear",
+   "note": "또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)"
+  },
+  {
+   "req": "fa15cb20936a0cc0",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/baf4745b-d959-4e49-8951-172818239f9b/p02s1-clear",
+   "text": "It is hot.",
+   "heard": "It is hot.",
+   "single": null,
+   "reasons": [
+    "pace:1.02s/word"
+   ],
+   "cat": "pace",
+   "verdict": "unclear",
+   "note": "또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)"
+  },
+  {
+   "req": "fa15cb20936a0cc0",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/baf4745b-d959-4e49-8951-172818239f9b/p02s2-clear",
+   "text": "Water, water!",
+   "heard": "Water, water.",
+   "single": null,
+   "reasons": [
+    "pace:0.91s/word"
+   ],
+   "cat": "pace",
+   "verdict": "unclear",
+   "note": "또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)"
+  },
+  {
+   "req": "51bb39d9cc71ae0e",
+   "lane": "fix",
+   "kind": "narration_clear",
+   "id": "narr/7ba74557-3f55-4fb1-b5b7-44be0508a459/p06s1-clear",
+   "text": "Cake!",
+   "heard": "Cake",
+   "single": null,
+   "reasons": [
+    "drift_pitch:11.7st"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pitch"
+  },
+  {
+   "req": "060b75797c32275a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/b642c367-f195-4c99-bbc3-aa9914c1c765/p06s1-clear",
+   "text": "I see two legs.",
+   "heard": "I see two legs.",
+   "single": null,
+   "reasons": [
+    "drift_pace:1.80"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "060b75797c32275a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/b642c367-f195-4c99-bbc3-aa9914c1c765/p07s1-clear",
+   "text": "I eat my bread!",
+   "heard": "I eat my bread.",
+   "single": null,
+   "reasons": [
+    "drift_pace:0.56"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "363eca7e359f8f9a",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/5e4215a7-6db1-4457-b564-73c9e8cb509f/p06s1-clear",
+   "text": "I am cold.",
+   "heard": "I am cold.",
+   "single": null,
+   "reasons": [
+    "pace:0.94s/word"
+   ],
+   "cat": "pace",
+   "verdict": "unclear",
+   "note": "또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)"
+  },
+  {
+   "req": "3edc91c971a9491b",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/4f753288-4787-40bd-84a2-6c1ce523fa5b/p05s1-clear",
+   "text": "Here is my water.",
+   "heard": "Here is my water.",
+   "single": null,
+   "reasons": [
+    "drift_pitch:5.5st"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pitch"
+  },
+  {
+   "req": "537df94a170f2e77",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/09153631-171d-4fcd-9961-f96d77b0f49c/p04s1-clear",
+   "text": "I see blue rain.",
+   "heard": "I see blue rain.",
+   "single": null,
+   "reasons": [
+    "drift_pace:1.42"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "537df94a170f2e77",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/09153631-171d-4fcd-9961-f96d77b0f49c/p07s1-clear",
+   "text": "Is it the moon?",
+   "heard": "Is it the moon?",
+   "single": null,
+   "reasons": [
+    "drift_pace:0.72"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "93b13c9e3134c4fa",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/02ddcb49-75c0-4e76-9ce9-0c4445373927/p05s1-clear",
+   "text": "Is it a bird?",
+   "heard": "Is it a bird?",
+   "single": null,
+   "reasons": [
+    "single_transcript_missing"
+   ],
+   "cat": "other",
+   "verdict": "unclear",
+   "note": "single_transcript_missing"
+  },
+  {
+   "req": "bb912e159fe182dd",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p05s1-clear",
+   "text": "One, two, three, four in my family.",
+   "heard": "1 2 3 4 in my family.",
+   "single": null,
+   "reasons": [
+    "pace:0.92s/word"
+   ],
+   "cat": "pace",
+   "verdict": "unclear",
+   "note": "또렷한 벌 짧은 문장의 느린 읽기(0.9~1.2s/word)"
+  },
+  {
+   "req": "caeb2ef03f3dd21c",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/a674b938-46e9-47fd-bc27-786ca062b036/p02s1-clear",
+   "text": "Here is my bed.",
+   "heard": "Here is my bed.",
+   "single": null,
+   "reasons": [
+    "drift_pace:1.38"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "d2cbace707627898",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/81433e16-a65d-4b86-ac04-65e7d40b7cf5/p02s1-clear",
+   "text": "I see a tree and a bird.",
+   "heard": "I see a tree and a bird.",
+   "single": null,
+   "reasons": [
+    "drift_pace:1.45"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "dc20be4b7ab9eba9",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/accd0950-b97c-4dc5-80b8-f07f67c63901/p06s1-clear",
+   "text": "My egg is white.",
+   "heard": "My egg is white.",
+   "single": null,
+   "reasons": [
+    "drift_pace:0.74"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  },
+  {
+   "req": "e3133b938ecd6c09",
+   "lane": "production",
+   "kind": "narration_clear",
+   "id": "narr/6190d0d2-5380-49ac-8a23-82cc6ab38dda/p04s1-clear",
+   "text": "My sister is in yellow.",
+   "heard": "My sister is in yellow.",
+   "single": null,
+   "reasons": [
+    "drift_pace:0.72"
+   ],
+   "cat": "drift",
+   "verdict": "unclear",
+   "note": "drift_pace"
+  }
+ ]
+}

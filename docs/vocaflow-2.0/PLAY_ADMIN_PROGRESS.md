@@ -2,6 +2,67 @@
 
 **2026-12-23 오늘 열린 책 0권 — 음성 대기열 1회(83요청 · 통과 조각 310 · 실패 66) · publish 꾸러미 49 · 관문 통과 0/51(전부 narration.clear_all) · 유닛 1~5 낭독 쪽 15/34 — 개발 발행 없음** (구간 가 개발 열림 = 읽어 줄 책 7 · 그림 산책 12 그대로)
 
+## 열리는 책 10차(2026-12-23 밤) — 책을 끝내는 순서·같은 날 다시·올리기 연출표 모음
+
+- **열린 책 0 의 실제 까닭(퍼짐보다 큼)**:
+  - (A) publish 가 낭독 문장을 꾸러미 `narration_v2` 에 쓰는 것은 연출표가 `narration-directions.json`·`stem-ten-directions.json` 에 있는 책뿐이었다. 후보 51권은 어디에도 없었다(own-story 17 · asb-r5 3 · r8 유닛 맞춤 31) → 꾸러미 32개에 narration_v2 자체가 없었다.
+  - (B) dedupe 가 다른 책 ledger 에 같은 열쇠(글+목소리+말투+모델)가 있는 문장을 건너뛰면서 별칭을 남기지 않았다 → 그 책에는 영영 클립이 생기지 않았다(예: U1 "I see the sun.").
+  - (C) 고침 요청 id = 해시(묶음+열쇠)라, 같은 문장이 고침에서 두 번째 실패하면 enqueue 가 「이미 있음」으로 버렸다 → 대기열에서 사라졌다.
+  - 모든 연출표 + 열쇠 재사용으로 다시 재면 후보 51 중 **29권은 이미 낭독 clear 가 다 있다**(10권은 열쇠 재사용으로만). 나머지 22권은 31문장이 모자란다(대기 27 · 대기열에 없음 4).
+- **main 커밋 `4b7216722`**(잠금 잡고 풂 · 음성 대기열 테스트 116/116):
+  - publish: 연출표 4파일 모음(`PUBLISH_DIRECTION_FILES` · 같은 책은 앞 것) · 별칭이 없으면 열쇠로 ledger 클립을 찾음 · 꾸러미의 기존 연출표와 문장이 다르면 `direction_mismatch` 로 건너뜀. 유닛 맞춤 연출표 사본 `scripts/kids/voice/unit-fit-directions.json`(어드민 r8 과 sha 같음).
+  - 러너: 대기열 폴더에 `book-order.json` 이 있으면 책 차례로 고름(`book-order.mjs`) · 생산·고침 몫을 한 줄로 나눠 씀(시험 길은 따로) · 같은 날 다시(`retry_same_day` 2): 실패해 새로 생긴 고침·나눔 요청을 바로 뒤에 넣는다. 문장 열쇠당 하루 두 번까지, 날 멈춤·듣기 멈춤이면 안 함.
+  - 고침 id 충돌은 `-t2`·`-t3` 를 붙여 고침.
+  - 차례 파일이 없으면 예전 그대로(재고·priority) — **내일 몫은 차례 파일을 쓰기 전까지 바뀌지 않는다.**
+- **publish dry-run(새 코드 · 쓰기 0)**: 후보 51 → 문장 클립 책 51 · 빠진 클립 0 · direction_mismatch 0. 옛 쪽 21개는 page_sentence_mismatch 라 올림에서만 빠진다.
+- **차례 규칙**(`open-books/order-r10.mjs`):
+  1. 유닛 1~5 다섯 편(유닛 순)
+  2. 구간 가 책을 남은 문장이 적은 순서로(유닛 맞춤 책 제외)
+  3. 유닛 6 이후 이야기(유닛 순)
+  4. 낱말 등 책 없는 요청
+  5. 그 밖의 책(남은 문장 순)
+
+  이야기 벌은 같은 책 clear 뒤에 둔다. 요청의 차례는 그 안 조각 중 가장 앞선 책의 차례다(다른 책 요청에 든 문장이 앞 책 열쇠면 그 책의 차례로 앞당긴다). 고침 몫도 같은 차례를 따른다.
+  - 책 103 · 열쇠 524 · 몫 한 줄 켬 · 같은 날 다시 2.
+- **다시 넣기**: 좋은 클립이 없는데 대기열에도 없는 조각을 assemble 로 다시 만든다(묶음 play-open-books-r10 · approved): 88조각 · 22요청 — 낭독 clear 80 · 이야기 2 · check7 3 · 안내 3.
+- **대기열 다시 매기기 계획(쓰기 0 · 승인 대기)**:
+  - **plan sha `4684d2532f60a1c0614d6e28ef51048c8a44717ffcaeed66e5cb6ae2b500c0c6`**(두 번 돌려 같음) · 차례 파일 sha `7731c4ccb67a8434a02bf9a308a5077527f246a5ece0461f90e838ea19e5dacf`.
+  - 앞 모습: queue.json sha256 `5b5d6f54…19cdd` · 대기 204. 계획 사본은 `reviews/r10/plan/{book-order,requeue,forecast,plan}.json`.
+  - 쓰기: `order-r10.mjs … --commit --confirm-sha <plan sha> --backup <파일>`. 대기열 잠금을 잡고, queue.json sha 가 계획과 다르면 멈춘다. 그다음 앞 모습을 --backup 에 복사하고, 22요청을 덧붙이고, 대기열 폴더에 book-order.json 을 쓴다. 되돌리기는 queue.json 을 백업으로 되돌리고 book-order.json 을 지우는 것이다(지우면 예전 차례로).
+- **어림 표**(12-22·12-23 통과율로 300회 모의 · 하루 90요청 · 중앙값). 「열림」은 낭독 clear 가 다 갖춰진 후보 책 누적이다. 실제로 열리려면 publish 쓰기와 관문 개발 발행 승인이 따로 필요하다.
+
+  | 날 | 누적 열림(후보 51) | 그날 끝나는 책 |
+  |---|---|---|
+  | 12-24 | 40 | 올리기만 29 + 12권(Here Is My Box · Big and Small · My Yellow Shoe 등) |
+  | 12-25 | 47 | The Sun, the Moon, and My Egg · Is It a Bird? · One, Two, Three · Here Is My Bread 등 9 |
+  | 12-26 | 49 | Warm Cold |
+  | 12-27 | 51 | — |
+  | 12-28~12-31 | 51 | — |
+
+  - 통과율: clear 생산 339/415 · clear 고침 77/232 · 이야기 27/50 · 낱말 210/281 · 안내 12/20 · 수 고침 2/19.
+  - 12-31까지 못 끝내는 후보: 0.
+  - 대기열 모든 책(103권) 중 못 끝내는 책 7권 · 남은 요청 25(중앙값): Angry Akku 15 · Ammachi's Amazing Machines 4 · The Red Raincoat 2 · Cube Cat, Cone Cat 1 · Esuuk Builds a Bridge 1 · Annoying mosquito 1 · One fruit, two fruits 1(전부 후보 밖 「그 밖의 책」). 12-31 남은 대기 요청 중앙값 63.
+- **오늘 실패 66조각**(어제와 같은 틀 · `r7-classify-284.mjs` · `reviews/r10/fail-66.json`):
+
+  | 사유 · 판정 | 조각 | 비고 |
+  |---|---|---|
+  | misaligned_cut · clip_bad | 17 | 이웃 문장 섞임 11 · 자르기 어긋남 6 |
+  | word_end_rise · clip_bad | 14 | 전부 낱말 |
+  | drift · unclear | 13 | 빠르기 10 · 높이 3 |
+  | pace | 9 | unclear 7(clear 벌 느린 낭독 0.9~1.2초/낱말) · clip_bad 2 |
+  | transcript_mismatch · clip_bad | 8 | |
+  | single_relisten · unclear | 4 | |
+  | single_transcript_missing | 1 | |
+
+  - 어제 기준이면 통과였을 것 4.
+  - 종류·길별: clear 생산 20 · clear 고침 14 · 이야기 생산 14 · 낱말 생산 18.
+- **승인 대기**:
+  - (a) 대기열 다시 매기기 `--commit`(위 sha)
+  - (b) 새 코드로 후보 51권 publish `--commit`(꾸러미 쓰기)
+  - (c) 그 뒤 관문 개발 발행 계획 · 적용
+
+  셋 다 하지 않고 멈춤.
+
 ## 열리는 책 9차(2026-12-23 오후) — 대기열 차례·④ 계획 다시 내기·17시 뒤 단계
 
 - **사용자 「승인」(두 번째)**: ①②③ 은 첫 「승인」 때 이미 적용돼 있어 다시 쓰지 않음 — DB 다시 확인: own-unitfit 책 31 · ready 31 · 쪽 208 · 꾸러미 0 · 카탈로그 0. 낭독 50요청 approved 그대로.
