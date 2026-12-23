@@ -14,7 +14,7 @@ const CONC = Number(process.argv[2] ?? 3)
 const items = JSON.parse(fs.readFileSync(path.join(HERE, process.env.PROMPTS || '_prompts8.json'), 'utf8'))
 // 판정도 Codex 사용량을 쓴다 — 세션 기록의 rate_limits 가 한도 도달이거나 주간 JUDGE_WEEK_STOP%(기본 90) 이상이면 새 판정을 멈춘다
 const CX = process.env.CODEX_HOME || path.join(process.env.USERPROFILE || '', '.codex')
-const WEEK_STOP = Number(process.env.JUDGE_WEEK_STOP ?? 90)
+const WEEK_STOP = Number(process.env.JUDGE_WEEK_STOP ?? 80) // 9회차 사용자 지시: Codex 는 판정에만, 주간 80% 에서 멈춤
 const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : [])
 function weekUsage() {
   const fl = walk(path.join(CX, 'sessions')).filter((f) => f.endsWith('.jsonl')).map((f) => ({ f, t: fs.statSync(f).mtimeMs })).sort((a, b) => b.t - a.t).slice(0, 3)
@@ -39,10 +39,42 @@ function judge(it, k) {
   let out = ''
   ch.stdout.on('data', (d) => { out += d })
   ch.stderr.on('data', (d) => { out += d })
-  ch.on('close', (code) => { running.delete(key); log(`${it.id} r${k} → ${code === 0 ? (verdict(it, k) ?? '?') : `error ${code}: ${out.slice(-200).replace(/\s+/g, ' ')}`}`) })
+  ch.on('close', (code) => {
+    const v = code === 0 ? verdict(it, k) : null
+    // 9회차: 작은 판정 모델(JUDGE_MODEL)이 떨어뜨린 시도는 기본 큰 모델로 한 번 더 본다 — 작은 모델이 「원화와 같아서 original 실패」처럼
+    //   서로 어긋난 까닭으로 좋은 그림을 거듭 떨어뜨렸다(dress-up p1 r2~r4). 작은 모델 판정은 judge/…-rK.small.json 으로 남긴다.
+    if (v === 'fail' && process.env.JUDGE_MODEL && process.env.JUDGE_ESCALATE !== '0' && !fs.existsSync(judgeFile(it, k).replace(/\.json$/, '.small.json'))) {
+      fs.renameSync(judgeFile(it, k), judgeFile(it, k).replace(/\.json$/, '.small.json'))
+      log(`${it.id} r${k} → fail(작은 모델) · 큰 모델로 다시`)
+      const ch2 = spawn('node', ['story/judge.mjs', it.id, String(k)], { cwd: GAME, shell: true, env: { ...process.env, JUDGE_MODEL: '' } })
+      let out2 = ''
+      ch2.stdout.on('data', (d) => { out2 += d })
+      ch2.stderr.on('data', (d) => { out2 += d })
+      ch2.on('close', (c2) => { running.delete(key); log(`${it.id} r${k} → ${c2 === 0 ? `${verdict(it, k) ?? '?'}(큰 모델)` : `error ${c2}: ${out2.slice(-200).replace(/\s+/g, ' ')}`}`) })
+      return
+    }
+    running.delete(key)
+    log(`${it.id} r${k} → ${code === 0 ? (v ?? '?') : `error ${code}: ${out.slice(-200).replace(/\s+/g, ' ')}`}`)
+  })
 }
 
 log(`watch start · ${items.length} 쪽 · 동시 ${CONC}`)
+// 시작할 때: 이번 차례의 쪽마다 마지막 판정이 작은 모델의 fail 이고 아직 큰 모델로 다시 보지 않았으면 큰 모델로 다시 본다(쪽마다 마지막 시도 하나만)
+if (process.env.JUDGE_MODEL && process.env.JUDGE_ESCALATE !== '0') {
+  for (const it of items) {
+    let last = null
+    for (let k = it.k0; k < it.k0 + 5; k++) if (fs.existsSync(judgeFile(it, k))) last = k
+    if (last === null || verdict(it, last) !== 'fail') continue
+    const meta = JSON.parse(fs.readFileSync(judgeFile(it, last), 'utf8'))._meta ?? {}
+    if (!meta.model || meta.model === 'default' || fs.existsSync(judgeFile(it, last).replace(/\.json$/, '.small.json'))) continue
+    const key = `${it.id}#${last}`
+    running.add(key)
+    fs.renameSync(judgeFile(it, last), judgeFile(it, last).replace(/\.json$/, '.small.json'))
+    log(`${it.id} r${last} → fail(작은 모델, 앞서 판정) · 큰 모델로 다시`)
+    const ch = spawn('node', ['story/judge.mjs', it.id, String(last)], { cwd: GAME, shell: true, env: { ...process.env, JUDGE_MODEL: '' } })
+    ch.on('close', (c) => { running.delete(key); log(`${it.id} r${last} → ${c === 0 ? `${verdict(it, last) ?? '?'}(큰 모델)` : `error ${c}`}`) })
+  }
+}
 for (;;) {
   if (items.every(finished) && running.size === 0) { log('모든 쪽 끝(통과 또는 5번 실패)'); break }
   const wu = weekUsage()

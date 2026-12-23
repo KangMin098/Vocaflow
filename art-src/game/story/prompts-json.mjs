@@ -20,7 +20,9 @@ const judged = fs.readdirSync(path.join(GAME, 'judge'))
 const prevK0 = (() => { try { return Object.fromEntries(JSON.parse(fs.readFileSync(path.join(HERE, OUT), 'utf8')).map((x) => [x.id, x.k0])) } catch { return {} } })()
 
 const passedJ = (sid, n) => judged.some((f) => f.startsWith(`story-${sid}-p${n}-r`) && Object.entries(JSON.parse(fs.readFileSync(path.join(GAME, 'judge', f), 'utf8'))).some(([x, v]) => x !== '_meta' && v?.verdict === 'pass'))
-const SRC = ALL_PAGES.filter(isR8).filter((p) => !R9 || !passedJ(p[0], p[2]))
+// `--only id,id` 이면 그 쪽만(이미 통과한 쪽도 다시 그림 — k0 는 기존 시도 다음 번호)
+const ONLY = process.argv.includes('--only') ? new Set(process.argv[process.argv.indexOf('--only') + 1].split(',')) : null
+const SRC = ALL_PAGES.filter(isR8).filter((p) => (ONLY ? ONLY.has(pageId(p)) : !R9 || !passedJ(p[0], p[2])))
 const items = SRC.map((p) => {
   const [sid, , n, text, , masters = []] = p
   const dir = path.join(HERE, sid)
@@ -29,7 +31,7 @@ const items = SRC.map((p) => {
     ...(fs.existsSync(dir) ? fs.readdirSync(dir) : []).map((f) => f.match(new RegExp(`^p${n}\\.r(\\d+)\\.png$`))),
   ].filter(Boolean).map((m) => Number(m[1]))
   const masterOf = Object.entries(MASTERS).find(([, m]) => !m.frozen && m.from === `${sid}/p${n}`)?.[0] ?? null
-  return { id: pageId(p), sid, n, text, prompt: storyPrompt8(p), refs: refs8(p), k0: prevK0[pageId(p)] ?? Math.max(0, ...ks) + 1, masterOf, needs: masters.length }
+  return { id: pageId(p), sid, n, text, prompt: storyPrompt8(p), refs: refs8(p), k0: (ONLY ? undefined : prevK0[pageId(p)]) ?? Math.max(0, ...ks) + 1, masterOf, needs: masters.length }
 })
 const rank = (x) => (x.masterOf ? 0 : x.needs === 0 && !x.refs.some((r) => r.startsWith('story/unit-')) ? 1 : 2)
 if (!R9) items.sort((a, b) => rank(a) - rank(b))

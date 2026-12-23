@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:14:16.106Z",
+  "generated_at": "2026-12-23T21:38:52.148Z",
   "canon": "docs/vocaflow-2.0/PLAY_GAME_ART_DESIGN.md §7 (여섯 가지 판정)",
   "note": "기준 그림(ref/)이 바뀌면 그 뒤 그림은 모두 다시 만든다.",
   "entries": [
@@ -4244,10 +4244,11 @@
       "refs_attached": [
         "ref/ref-pip.png",
         "ref/ref-island1.r2.png",
-        "ref/ref-props.png"
+        "ref/ref-props.png",
+        "story/masters/cup.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see three cups.\". SCENE: exactly THREE paper cups with round handles in a row, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Count: three cups only. Empty cups, no saucers, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the CUP MASTER: draw the cup exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see three cups.\". SCENE: exactly THREE copies of the red paper cup master (same flared red cup with the big loop handle) side by side in a row, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Count: three cups only. Empty cups, no saucers, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame. FIX FROM REVIEW: Match the cup master’s shape and proportions: use a deeper, less tapered red cup with a larger loop handle. Keep exactly three empty cups side by side on the plain tabletop.",
+      "attempts": 3,
       "verdict": "pass",
       "judgements": [
         {
@@ -4267,6 +4268,44 @@
           "count": "3",
           "fix": null,
           "note": "빨강·노랑·파랑 컵이 정확히 세 개이며, 단순한 탁자와 배경 외에 다른 대상이 없다. 종이의 결, 두께, 이음새와 따뜻한 조명이 기준 재료와 잘 어울리며 글자나 잘린 부분도 없다.",
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-numbers-p3-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p3.r2.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "3",
+          "fix": "Match the cup master’s shape and proportions: use a deeper, less tapered red cup with a larger loop handle. Keep exactly three empty cups side by side on the plain tabletop.",
+          "note": "종이 결과 두께는 보이고 컵 세 개만 있어 문장에는 맞습니다. 다만 컵 원화보다 컵 몸통이 더 짧고 좁으며 손잡이 비율도 달라 match는 false입니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-numbers-p3-r3.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "3",
+          "fix": null,
+          "note": "두꺼운 종이결과 가장자리 그림자가 보이고, 원화와 같은 빨간 고리 손잡이 컵 세 개가 나란히 있습니다. 문장에 없는 대상이나 글자는 보이지 않습니다.",
           "judged_verdict": "pass"
         }
       ]
@@ -4880,10 +4919,11 @@
         "ref/ref-pip.png",
         "ref/ref-island1.r2.png",
         "ref/ref-props.png",
-        "story/unit-fit-my-room/p4.png"
+        "story/masters/box.png",
+        "story/masters/cat.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my box and a cat!\". SCENE: the SAME open cardboard box as in the fourth attached image on the left and one ORANGE paper cat sitting on the floor next to it on the right (the cat is beside the box, not inside it), a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Only the box and the cat, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the BOX MASTER: draw the box exactly like it (same shape, proportions, details and color unless the sentence names another color). Attached image 5 is the CAT MASTER: draw the cat exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my box and a cat!\". SCENE: the SAME open cardboard box as the box master on the left and the SAME orange striped paper cat as the cat master (same sitting body and same chest fur) sitting on the floor beside it on the right (beside the box, not inside it), a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Only the box and the cat, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
         {
@@ -4904,6 +4944,25 @@
           "fix": null,
           "note": "앞 쪽과 일관된 골판지 상자와 주황색 고양이가 하나씩 나란히 있어 문장과 정확히 일치한다. 종이의 결과 두께, 따뜻한 조명도 기준에 부합하며 불필요한 대상이나 글자가 없다.",
           "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-my-room-p5-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "열린 골판지 상자와 주황색 줄무늬 종이 고양이가 원화와 같은 형태로 나란히 보입니다. 문장에 없는 대상이나 동작은 없습니다.",
+          "judged_verdict": "pass"
         }
       ]
     },
@@ -4918,10 +4977,10 @@
         "ref/ref-pip.png",
         "ref/ref-island1.r2.png",
         "ref/ref-props.png",
-        "story/unit-fit-my-room/p5.png"
+        "story/masters/cat.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"It is my orange cat!\". SCENE: the SAME ORANGE paper cat as in the fourth attached image, sitting, large and centered close-up, a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Only the cat, no box, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the CAT MASTER: draw the cat exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"It is my orange cat!\". SCENE: the SAME orange striped paper cat as the cat master (same sitting body, same face, same chest fur), sitting, large and centered close-up, a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Only the cat, no box, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
         {
@@ -4941,6 +5000,25 @@
           "count": null,
           "fix": null,
           "note": "앞쪽과 동일한 주황색 고양이 한 마리가 화면 중앙에 온전히 보이며 문장과 일치한다. 종이의 결, 겹친 가장자리와 따뜻한 조명이 기준과 잘 어울리고 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-my-room-p6-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p6.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "原画と同じ形・比率・色のオレンジ色の縞猫が、中央に大きく座っている。紙の質感と暖かな光も基準に合い、余分な対象や文字は見当たらない。",
           "judged_verdict": "pass"
         }
       ]
@@ -5109,8 +5187,8 @@
         "ref/ref-props.png",
         "story/masters/momo.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOMO MASTER: draw the momo exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"This is my hand.\". SCENE: ONE open paper HAND of the SAME monkey MOMO as the momo master (light-brown paper fur on the arm, soft rounded fingers), raised and shown large in the center, the rest of Momo small and partly visible, against a plain soft cream paper backdrop. Only one hand shown clearly. No other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOMO MASTER: draw the momo exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"This is my hand.\". SCENE: the SAME monkey MOMO as the momo master seen from the chest up, holding ONE open HAND raised beside its face; the hand is the SAME light-brown paper color and texture as Momo's arm and clearly attached to that arm, about the size of Momo's face (not bigger), the hand in the center and the clear focus, against a plain soft cream paper backdrop. No glove, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame. FIX FROM REVIEW: Place Momo’s open hand in the center as the main focus, approximately the size of its face. Make the hand seamlessly connected to the arm with matching brown paper color and texture.",
+      "attempts": 3,
       "verdict": "pass",
       "judgements": [
         {
@@ -5131,6 +5209,44 @@
           "fix": null,
           "note": "모모의 펼친 손 하나가 화면 중앙에 크게 보이며 손가락 다섯 개가 분명하다. 원화와 얼굴·색상·종이 질감이 일치하고 불필요한 대상이나 글자가 없다.",
           "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-body-friends-p5-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-body-friends/p5.r2.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Place Momo’s open hand in the center as the main focus, approximately the size of its face. Make the hand seamlessly connected to the arm with matching brown paper color and texture.",
+          "note": "모모의 외형과 종이 질감은 원화와 일치한다. 손이 화면 왼쪽에 치우치고 얼굴보다 훨씬 작으며, 팔과 색이 달라 장갑처럼 보인다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-body-friends-p5-r3.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-body-friends/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "종이 공예 질감과 빛은 기준에 맞고, 손은 팔에 자연스럽게 이어져 문장의 핵심이 분명하다. 다만 큰 둥근 귀와 얼굴·머리 비율이 모모 원화와 달라 같은 캐릭터로 보기 어렵다.",
+          "judged_verdict": "fail"
         }
       ]
     },
@@ -5183,10 +5299,11 @@
         "ref/ref-pip.png",
         "ref/ref-island1.r2.png",
         "ref/ref-props.png",
-        "story/masters/momo.png"
+        "story/masters/momo.png",
+        "story/masters/momofoot.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOMO MASTER: draw the momo exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my hand and my foot!\". SCENE: the SAME monkey MOMO as the momo master, full body, sitting on a light wooden paper floor, one HAND held up open and one FOOT stretched forward so both the hand and the foot are large and clearly visible, against a plain soft cream paper wall. No other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOMO MASTER: draw the momo exactly like it (same shape, proportions, details and color unless the sentence names another color). Attached image 5 is the MOMOFOOT MASTER: draw the momofoot exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my hand and my foot!\". SCENE: the SAME monkey MOMO as the momo master, full body, sitting on a light wooden paper floor, one HAND held up open and one FOOT stretched forward; the foot is the SAME foot as the momofoot master (same shape, same number of toes, same colors), both the hand and the foot large and clearly visible, against a plain soft cream paper wall. No other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
         {
@@ -5206,6 +5323,25 @@
           "count": null,
           "fix": null,
           "note": "모모의 얼굴, 귀, 곱슬머리와 연두색 옷이 원화와 일치하며 종이의 결과 입체적인 가장자리도 자연스럽다. 펼친 손바닥과 앞으로 내민 발바닥이 크고 분명하게 보여 문장에 잘 맞는다.",
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-body-friends-p7-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-body-friends/p7.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "모모의 얼굴과 종이 질감이 원화와 일치하며, 활짝 편 손과 앞으로 뻗은 발이 크고 분명하게 보인다. 발가락은 원화와 같은 세 개이고 손과 발 모두 몸에 자연스럽게 이어져 있다.",
           "judged_verdict": "pass"
         }
       ]
@@ -5803,8 +5939,8 @@
         "ref/ref-island1.r2.png",
         "ref/ref-props.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Down, down, down!\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, full body, coming DOWN from the air and about to land on low rolling green paper hills, feet first, gills streaming upward, small soft shadow just below, under a bright blue layered paper sky. Only Pip, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Down, down, down!\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, exactly three feathery gill stalks on EACH side of the head, full body, dropping DOWN toward the ground: Pip is LOW in the picture just above low rolling green paper hills, body tilted downward, both arms raised straight UP above the head, legs bent ready to land, gills and beanie tips blown UPWARD by the fall, three short vertical paper motion lines ABOVE Pip showing the downward path, a small soft shadow on the grass right below, under a bright blue layered paper sky. Only Pip, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
         {
@@ -5824,6 +5960,25 @@
           "count": null,
           "fix": null,
           "note": "핍의 아가미 세 쌍과 의상, 나침반이 기준 원화와 일치하며 종이의 결과 두께가 자연스럽다. 위로 휘날리는 아가미와 아래로 뻗은 발, 지면 가까이 드리운 그림자가 착지 직전의 하강 동작을 분명하게 보여 준다.",
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-move-together-p3-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-move-together/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "핍의 아가미가 양쪽에 세 가닥씩이며 원화의 의상과 종이 질감이 일치한다. 머리 위 움직임 선과 들어 올린 두 팔, 착지 직전의 자세와 발밑 그림자가 하강 동작을 분명히 보여 준다.",
           "judged_verdict": "pass"
         }
       ]
@@ -6237,8 +6392,8 @@
         "ref/ref-props.png",
         "story/masters/momo.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOMO MASTER: draw the momo exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"This is my brown hair.\". SCENE: a close-up of the SAME monkey MOMO as the momo master, framed so the curly tuft of BROWN paper hair on top of the head is large and clearly the focus in the center, against a plain soft cream paper backdrop. No hat, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOMO MASTER: draw the momo exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"This is my brown hair.\". SCENE: the SAME monkey MOMO as the momo master from the shoulders up, the WHOLE head and face visible (both eyes, smile and both ears), seen slightly from above so the curly tuft of BROWN paper hair on top of the head is large and clearly the focus, against a plain soft cream paper backdrop. No hat, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame. FIX FROM REVIEW: Show the same monkey Momo as the reference, from the shoulders up, with the whole head and face visible. Make a large, clearly focused tuft of brown paper hair on top of the head against a plain soft cream paper backdrop. No hat or other objects.",
+      "attempts": 4,
       "verdict": "pass",
       "judgements": [
         {
@@ -6258,6 +6413,63 @@
           "count": null,
           "fix": null,
           "note": "모모 원화와 같은 갈색 종이 머리카락의 나선형 모양과 질감이 화면 중앙에 크게 드러난다. 머리 윗부분만 의도적으로 확대한 구도이며 문장에 없는 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-dress-up-p1-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-dress-up/p1.r2.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Show the same monkey Momo as the master, from the shoulders up, with his whole face and both ears visible. Make the brown paper hair on top large and clearly the focus; remove all clothing and keep a plain cream paper backdrop.",
+          "note": "종이 질감과 조명은 기준 재료와 맞고, 글자나 화면 결함은 보이지 않습니다. 하지만 원화의 모모와 달리 얼굴과 귀가 원숭이 형태로 읽히지 않고, 초록 옷이 문장에 없는 대상이며 갈색 머리가 뚜렷한 초점이 아닙니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-dress-up-p1-r3.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-dress-up/p1.r3.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Show the same monkey Momo as the reference, from the shoulders up, with the whole head and face visible. Make a large, clearly focused tuft of brown paper hair on top of the head against a plain soft cream paper backdrop. No hat or other objects.",
+          "note": "종이 결·두께와 따뜻한 조명은 기준 재료와 잘 맞고 글자나 화면 결함은 보이지 않습니다. 하지만 모모의 얼굴과 머리만 크게 보여 갈색 머리카락이 분명히 읽히는 원화 맞춤 장면이어야 하는데, 현재 그림은 머리만 있고 얼굴 일부가 잘려 있으며 머리카락 초점도 뚜렷하지 않습니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-dress-up-p1-r4.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-dress-up/p1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "모모 원화와 얼굴의 형태, 비율, 색감이 일치하며 갈색 종이 머리카락이 머리 위 중앙에 크고 선명하게 보인다. 양쪽 귀와 얼굴 전체가 온전히 보이고 불필요한 대상이나 글자가 없다.",
           "judged_verdict": "pass"
         }
       ]
@@ -6350,8 +6562,8 @@
         "ref/ref-props.png",
         "story/masters/shoe.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the SHOE MASTER: draw the shoe exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see two yellow shoes.\". SCENE: exactly TWO copies of the yellow shoe master side by side as a pair, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Count: two shoes only. No feet, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the SHOE MASTER: draw the shoe exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see two yellow shoes.\". SCENE: exactly TWO yellow shoes forming ONE matching pair: a LEFT shoe and a RIGHT shoe, mirror images of each other, both the SAME rounded yellow sneaker as the shoe master, placed side by side with the toes pointing toward the viewer and slightly outward (the left shoe's toe to the left, the right shoe's toe to the right), large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Count: two shoes only. No feet, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
         {
@@ -6371,6 +6583,25 @@
           "count": "2",
           "fix": null,
           "note": "원화와 같은 노란색 운동화 두 개가 나란히 놓여 있으며, 리본과 크림색 밑창, 종이 질감이 일치한다. 단순한 배경 외에 다른 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-dress-up-p4-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-dress-up/p4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "2",
+          "fix": null,
+          "note": "종이 결과 두께, 따뜻한 조명과 시점이 기준 재료 및 신발 원화와 잘 맞습니다. 노란 신발 두 짝이 왼쪽·오른쪽 거울상 한 켤레로 보이며 다른 대상이나 글자는 없습니다.",
           "judged_verdict": "pass"
         }
       ]
@@ -6577,10 +6808,11 @@
         "ref/ref-pip.png",
         "ref/ref-island1.r2.png",
         "ref/ref-props.png",
-        "story/masters/moon.png"
+        "story/masters/moon.png",
+        "story/unit-fit-warm-cold/p2.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOON MASTER: draw the moon exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see the moon, and I am cold.\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, full body, standing on dark-green paper hills at night looking up at the SAME crescent paper moon as the moon master in a deep blue layered paper night sky, hugging itself a little because it is cold, a cold feeling shown only by a pale icy-blue paper tint in the air and two tiny paper shiver lines beside the body. Only Pip and the moon, no stars, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the MOON MASTER: draw the moon exactly like it (same shape, proportions, details and color unless the sentence names another color). Attached image 5 is the chained page from the same book: keep the same characters and objects identical to it. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see the moon, and I am cold.\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, exactly three feathery gill stalks on EACH side of the head, full body, standing on dark-green paper hills at night looking up at the SAME crescent paper moon as the moon master in a deep blue layered paper night sky, hugging itself tightly because it is cold, with a COLD UNHAPPY face like the chained page (eyebrows down, small wavy frowning mouth, NOT smiling), a few short pale-blue paper shiver lines around the body and a faint icy pale-blue tint on the cheeks. Only Pip and the moon, no stars, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
         {
@@ -6600,6 +6832,25 @@
           "count": null,
           "fix": null,
           "note": "핍의 외형과 종이 공예 질감이 기준에 부합하며, 노란 초승달도 원화와 모양과 색이 일치한다. 달을 바라보며 몸을 감싼 자세와 옅은 하늘색 떨림 선이 추위를 분명하게 표현하고, 불필요한 대상은 없다.",
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-warm-cold-p4-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-warm-cold/p4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "핍의 아가미는 양쪽 세 가닥씩이며, 원화와 같은 노란 초승달이 보인다. 팔을 꽉 감싼 자세와 떨림 선, 옅은 얼음빛 볼과 찡그린 표정으로 추위가 분명하게 표현되었다.",
           "judged_verdict": "pass"
         }
       ]
@@ -6947,6 +7198,139 @@
       ]
     },
     {
+      "id": "story-unit-fit-hands-help-p2",
+      "batch": "S",
+      "file": "story/unit-fit-hands-help/p2.png",
+      "canonical_file": "story/unit-fit-hands-help/p2.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-hands-help/p1.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the chained page from the same book: keep the same characters and objects identical to it. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my arm and my hand.\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, exactly three feathery gill stalks on EACH side of the head, upper body FULLY inside the frame with a generous margin (the whole head, all gills and the beanie visible, nothing cut off at any edge), holding ONE pink paper ARM out to the side with its open HAND (same rounded hand shape and pink color as the reference Pip, attached to the arm) large and clearly the focus; Pip's OTHER arm is tucked down behind its body so only ONE arm and ONE hand are visible. Plain soft cream paper backdrop. No other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame. FIX FROM REVIEW: Use a clearly layered paper-cut texture with visible paper thickness and edge shadows. Show only Pip’s arm and open hand as the sentence describes; remove the compass pendant, clothes details, tail, and other unrelated character features.",
+      "attempts": 6,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-hands-help-p2-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p2.r1.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Show one complete pink arm and open hand clearly in frame, with no major character features cut off at the edges. Keep the plain cream paper background and the same Pip design.",
+          "note": "종이 결·두께와 조명은 기준에 맞고, 팔과 손도 분명합니다. 하지만 핍의 얼굴과 몸이 화면 밖으로 크게 잘려 있으며, 문장에 없는 얼굴·아가미·옷이 함께 보여 장면이 팔과 손에 집중되지 않습니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p2-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p2.r2.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Show one complete pink arm ending in a clearly open hand, centered and large, with Pip only partly visible against a plain cream background. Keep the full scene inside the frame with no cropped subject.",
+          "note": "종이 결·두께와 따뜻한 조명은 기준 그림과 맞고, 핍의 정체 요소도 이어집니다. 하지만 팔과 손이 오른쪽 화면 가장자리에서 잘렸고, 문장에 없는 나침반 목걸이와 옷 등 대상이 더해져 있습니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p2-r3.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p2.r3.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Show one complete pink arm ending in one clearly open hand, centered and large, with Pip only partly visible. Keep the full scene within the frame and remove any cropped or stray fragments at the edges.",
+          "note": "종이 질감과 따뜻한 조명은 기준 그림과 잘 맞고, 핍의 분홍 팔과 열린 손도 보입니다. 하지만 손가락이 여러 갈래로 퍼진 손 모양이 문장 속 ‘my hand’를 또렷하게 읽기 어렵고, 핍의 얼굴과 아가미가 화면 가장자리에서 크게 잘려 edges와 sentence가 false입니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p2-r4.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p2.r4.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Show one complete pink paper arm ending in a clearly open hand, with all five fingers visible. Keep Pip only partly visible at the left edge without cropping the arm or hand.",
+          "note": "종이 결·두께와 핍의 디자인은 앞 쪽 및 기준 그림과 잘 맞고 글자도 보이지 않습니다. 하지만 팔과 손이 화면 오른쪽에 잘려 손 전체가 온전히 보이지 않으며, 문장에서 말한 열린 손도 분명하게 읽히지 않습니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p2-r5.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p2.r5.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": false,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Use a clearly layered paper-cut texture with visible paper thickness and edge shadows. Show only Pip’s arm and open hand as the sentence describes; remove the compass pendant, clothes details, tail, and other unrelated character features.",
+          "note": "그림은 종이 오리기보다 부드러운 점토·플라스틱 인형처럼 보입니다. 팔과 손은 분명하지만 문장에 없는 나침반 목걸이, 꼬리, 옷과 장식이 함께 나옵니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p2-r6.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "핍의 양쪽 아가미가 각각 세 가닥이며 앞쪽 그림과 의상, 색감, 종이 질감이 일치한다. 분홍색 팔과 펼친 손이 자연스럽게 이어져 크고 분명하게 보인다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
       "id": "story-unit-fit-hands-help-p3",
       "batch": "S",
       "file": "story/unit-fit-hands-help/p3.png",
@@ -7041,6 +7425,82 @@
       ]
     },
     {
+      "id": "story-unit-fit-hands-help-p5",
+      "batch": "S",
+      "file": "story/unit-fit-hands-help/p5.png",
+      "canonical_file": "story/unit-fit-hands-help/p5.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/masters/cake.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the CAKE MASTER: draw the cake exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my arm and a cake.\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, exactly three feathery gill stalks on EACH side of the head, upper body, ONE ARM reaching out toward the SAME cake as the cake master which stands on a small light wooden paper table, arm and cake both large and clear; Pip's OTHER arm is tucked down behind its body so only ONE arm and ONE hand are visible. a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Not eating, no candles. Only Pip and the cake, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame. FIX FROM REVIEW: Frame Pip from the waist up, with the lower body naturally cropped by the bottom edge. Do not show the shorts ending directly on the floor without legs.",
+      "attempts": 3,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-hands-help-p5-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p5.r1.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Show only Pip’s clearly visible arm and the cake on a simple wooden table; remove the extra visible arm and hand.",
+          "note": "종이 공예 표현과 핍, 케이크의 모양·색은 기준에 맞습니다. 문장은 팔 하나를 말하지만 양쪽 팔이 모두 보여 sentence 기준을 충족하지 않습니다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p5-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p5.r2.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false,
+            "sentence": true
+          },
+          "count": null,
+          "fix": "Frame Pip from the waist up, with the lower body naturally cropped by the bottom edge. Do not show the shorts ending directly on the floor without legs.",
+          "note": "핍의 아가미는 양쪽 세 가닥씩이며, 뻗은 팔과 원화에 맞는 케이크가 분명하다. 다만 반바지가 바닥에 직접 닿아 다리가 사라진 듯한 부자연스러운 신체 절단이 보인다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p5-r3.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "핍의 아가미는 양쪽에 세 가닥씩이며, 가운데로 뻗은 분홍색 팔과 원화와 일치하는 케이크가 분명하게 보인다. 종이 질감과 조명도 기준에 부합하며 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
       "id": "story-unit-fit-hands-help-p6",
       "batch": "S",
       "file": "story/unit-fit-hands-help/p6.png",
@@ -7127,8 +7587,8 @@
         "ref/ref-props.png",
         "story/unit-fit-feet-go/p1.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the chained page from the same book: keep the same characters and objects identical to it. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my leg and my foot.\". SCENE: a close-up of ONE pink paper LEG and its FOOT of PIP (the same character as in the chained page, navy shorts visible at the top), leg and foot large and clearly visible in the center, standing on green paper grass. No shoes, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 1,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the chained page from the same book: keep the same characters and objects identical to it. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my leg and my foot.\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, exactly three feathery gill stalks on EACH side of the head, full body standing on a simple green paper meadow under a soft paper sky with ONE pink paper LEG stepped forward so the leg and its FOOT are large and clearly the focus in the lower center; the foot is a pink axolotl foot with FOUR small rounded separate toes (not a boot, not a blob), the same pink as the leg. No shoes, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
         {
@@ -7149,6 +7609,63 @@
           "fix": null,
           "note": "앞 쪽 핍과 같은 분홍색 종이 다리와 발이 하나씩 중앙에 크게 보이며 남색 반바지와 종이 질감도 일치한다. 풀밭과 하늘 외에 불필요한 대상이나 글자가 없다.",
           "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-feet-go-p2-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-feet-go/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "핍의 양쪽 아가미가 각각 세 가닥이며 앞 쪽과 캐릭터와 종이 질감이 일치한다. 앞으로 내민 분홍색 다리와 네 발가락이 있는 발이 자연스럽게 이어지고 화면 아래 중앙에서 뚜렷하게 보인다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-feet-go-p3",
+      "batch": "S",
+      "file": "story/unit-fit-feet-go/p3.png",
+      "canonical_file": "story/unit-fit-feet-go/p3.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/masters/shoe.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the SHOE MASTER: draw the shoe exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"My shoe is blue.\". SCENE: ONE single shoe, the SAME rounded paper sneaker shape as the shoe master but colored BLUE all over (blue body, blue laces, cream sole), large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Only one shoe, no foot inside, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-feet-go-p3-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-feet-go/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "원화와 같은 둥근 신발 모양·비율에 파란색 몸체와 끈, 크림색 밑창이 보이며 신발은 한 짝뿐입니다. 문장에 없는 대상이나 동작은 없습니다.",
+          "judged_verdict": "fail"
         }
       ]
     },
@@ -7260,6 +7777,44 @@
           "count": null,
           "fix": null,
           "note": "기준 핍의 외형과 종이 공예 질감, 색감이 일치한다. 핍이 풀밭에 두 다리를 앞으로 뻗고 앉아 있는 자세가 화면 중앙에 뚜렷하며, 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-snack-party-p1",
+      "batch": "S",
+      "file": "story/unit-fit-snack-party/p1.png",
+      "canonical_file": "story/unit-fit-snack-party/p1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/masters/bread.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the BREAD MASTER: draw the bread exactly like it (same shape, proportions, details and color unless the sentence names another color). STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is the bread.\". SCENE: one single slice of the SAME golden paper toast bread as the bread master (light-brown crust), large and centered, lying flat on a plain light wooden paper tabletop in front of a plain cream paper wall. No plate, no butter, no jam, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-snack-party-p1-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-snack-party/p1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "원화와 같은 황금빛 식빵 한 장이 중앙에 크게 놓여 있고, 빵 외의 주제 대상은 보이지 않습니다. 종이 결·두께와 따뜻한 조명도 기준 재료와 일치합니다.",
           "judged_verdict": "pass"
         }
       ]

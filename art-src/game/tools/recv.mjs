@@ -44,6 +44,14 @@ http
       res.setHeader('Content-Type', 'application/json')
       return res.end(JSON.stringify(out))
     }
+    // 9회차 감시: 탭이 1분마다 story/__beat<탭이름> 을 묻는다 → story/.beat/<탭이름>.json 에 마지막 시각(끝나면 done)
+    const bm = req.method === 'GET' && u.pathname === '/file' && /^story\/__beat(done)?_?([\w-]+)$/.exec(u.searchParams.get('path') ?? '')
+    if (bm) {
+      fs.mkdirSync(path.join(GAME, 'story/.beat'), { recursive: true })
+      fs.writeFileSync(path.join(GAME, 'story/.beat', `${bm[2]}.json`), JSON.stringify({ t: Date.now(), done: !!bm[1] }))
+      res.statusCode = 404
+      return res.end('beat')
+    }
     if (req.method === 'GET' && u.pathname === '/file') {
       const p = path.resolve(GAME, u.searchParams.get('path') ?? '')
       if (!p.startsWith(GAME + path.sep) || !fs.existsSync(p)) { res.statusCode = 404; return res.end('nf') }

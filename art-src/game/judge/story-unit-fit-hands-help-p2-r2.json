@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p2.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show one complete pink arm ending in a clearly open hand, centered and large, with Pip only partly visible against a plain cream background. Keep the full scene inside the frame with no cropped subject.",
+    "note": "종이 결·두께와 따뜻한 조명은 기준 그림과 맞고, 핍의 정체 요소도 이어집니다. 하지만 팔과 손이 오른쪽 화면 가장자리에서 잘렸고, 문장에 없는 나침반 목걸이와 옷 등 대상이 더해져 있습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

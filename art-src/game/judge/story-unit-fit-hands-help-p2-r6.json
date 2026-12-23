@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 양쪽 아가미가 각각 세 가닥이며 앞쪽 그림과 의상, 색감, 종이 질감이 일치한다. 분홍색 팔과 펼친 손이 자연스럽게 이어져 크고 분명하게 보인다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r6",
+    "date": "2026-12-23"
+  }
+}

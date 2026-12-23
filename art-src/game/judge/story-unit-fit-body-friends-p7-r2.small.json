@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-body-friends-p7.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show only one clearly visible open hand and one forward-stretched foot; remove the extra visible hand and any other competing body parts. Match the foot shape and toe count to the momofoot reference.",
+    "note": "종이 결·두께와 조명은 기준에 맞고 모모도 원화와 일치합니다. 하지만 손이 든 손과 몸 옆의 손이 둘 다 보여 문장에 없는 추가 손으로 읽힐 수 있으며, 앞으로 뻗은 발의 발가락 모양도 momofoot 원화와 다릅니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

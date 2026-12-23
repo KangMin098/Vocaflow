@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p5.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Match the cake master’s shape and proportions, show Pip with exactly three feathery gill stalks on each side, and hide Pip’s other arm so only one arm and one hand are visible.",
+    "note": "종이 결·두께와 따뜻한 조명은 기준과 잘 맞고 케이크에도 글자나 표시가 없습니다. 핍의 아가미가 양쪽 모두 세 가닥보다 많아 보이며, 케이크가 원화보다 납작하고 넓습니다. 문장은 팔 하나와 케이크를 말하지만 핍의 다른 팔도 드러나 있습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r3",
+    "date": "2026-12-23"
+  }
+}
