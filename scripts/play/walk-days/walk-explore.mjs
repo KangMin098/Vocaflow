@@ -29,7 +29,7 @@ const tapped = new Set()
 for (let step = 0; step < Number(process.env.STEPS ?? 25); step++) {
   await page.waitForTimeout(1200)
   await quiet()
-  if (process.env.NO_ASSESS && page.url().includes('/assessment')) { console.log('  (평가 화면 — 승인 밖이라 멈춤)'); break }
+  // 16차: 승인 밖 화면(배치 평가 등)은 walk-lib 가 막고 멈춘다(NO_ASSESS 없이도).
   const bs = await buttons(page)
   // 화면이 아직 그려지는 중(단추 0)이면 기다렸다 다시 본다(9차 — 첫 열기가 느린 개발 서버).
   if (!bs.length && blank++ < 20) { await page.waitForTimeout(3000); step--; continue }
@@ -50,7 +50,7 @@ for (let step = 0; step < Number(process.env.STEPS ?? 25); step++) {
     for (const [x, y] of [[.45, .2], [.35, .35], [.5, .5], [.65, .65], [.55, .8], [.35, .8]]) await page.mouse.move(b.x + b.width * x, b.y + b.height * y, { steps: 8 })
     await page.mouse.up(); console.log('  drew', await pad.first().getAttribute('data-drawn')); continue
   }
-  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '평가 소리 듣기 시작', '다음 평가 소리', '소리 여행 홈으로', '안내 듣고 활동 시작', '다음 활동', '녹음 없이 소리 내어 말했어요', '한 번 더']
+  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '안내 듣고 활동 시작', '다음 활동', '녹음 없이 소리 내어 말했어요', '한 번 더']
   const hit = order.find(n => bs.includes(n)) ?? (process.env.BOOK ? bs.find(n => /^오늘의 책 .+ 읽기$/.test(n)) : undefined)
   if (hit) { await page.locator(`[aria-label="${hit}"]:visible, a:visible:text-is("${hit}"), button:visible:text-is("${hit}")`).first().click({ timeout: 8000, force: true }).catch(e => console.log('  click retry', hit)); continue }
   const ans = page.locator('.kids-choices:visible .kids-answer:enabled')

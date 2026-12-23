@@ -1642,3 +1642,22 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 4. 보호자 리포트 들은 시간 20초가 「0분」 → 1분 미만은 초(`listenedText`). 읽어 주기로만 읽은 주의 「혼자 읽은 비율 0%」는 아직 열리지 않은 방식을 모자람처럼 보여 줄을 뺀다.
 5. 완료 화면 「New」가 둘째 날에도 같은 4낱말 → `wordsMetBefore` 가 고정 코스 표(유닛 1~4)만 봐서 유닛 5부터의 끝낸 코스를 못 셌다. 카탈로그 코스를 읽어 함께 센다(`loadWordsMetBefore`). 재캡처 `complete-day2-after/` = 「Words today 6」(처음 0).
 - 걷기 도구: 유닛 5 활동(카드·고르기·순서 놓기 — 무작위 답·다 누르면 다시) 규칙, 읽어 주기 미리 만나기·서버 기록 응답·보낼 함 기록.
+
+### 16차 — 층 질문 판정 SQL(승인 대기) · 걷기 도구 쓰기 화면 차단 · 통합 시범 (2026-12-24)
+
+#### 1) `play_record_book_read` 층 질문 판정 — **적용 안 함, 승인 대기**
+
+| 파일 | sha256 | 하는 일 |
+|---|---|---|
+| `scripts/db/play-method-round16/a-book-read-layer-questions.up.sql` | `00586f71b0b457673ab68c6f4d20aee5dd565a04ad357c7d829056cbfc8cf041` | 함수 본문만 `CREATE OR REPLACE`(서명·소유자·권한 `postgres`/`service_role` 실행 그대로 · 표·색인·정책·기존 행 그대로). `motto_questions` 배열이 없고 `read_aloud.version = 1` · `read_aloud.questions` 배열이면 그 질문으로 응답을 판정·저장 |
+| `scripts/db/play-method-round16/a-book-read-layer-questions.down.sql` | `3a0bc1e50efccc04b6b3ad7774be394567f317c38ba05c535a0246579bc6d996` | round6 본문으로 되돌림 = 지금 DB 본문(`prosrc` md5 `2d75601e8e21eebdc8725fae6b55ee80`, 저장소 round6 와 대조 일치). 층 질문으로 저장된 응답 행은 지우지 않음 |
+
+- 바뀌는 곳 셋(round6 과의 차이): ① 판정 질문 `qs` = `motto_questions`(있으면 지금처럼) 없으면 `read_aloud.questions` ② 응답 `index` 범위를 `qs` 길이로 ③ `correct` — 층 질문은 `choice`(고른 삽화 번호, 글자)가 그 질문 `choices[answer]` 와 같으면 참. 모양이 틀린 응답(URL·큰 수·정답 칸 이상)은 거절하지 않고 `correct:false` — 정수 변환은 `CASE` 로 모양을 먼저 확인한 뒤에만(SQL 의 `AND` 는 평가 순서를 보장하지 않아 변환 오류가 기록 전체를 막을 수 있다).
+- 판정식 사전 확인(DDL 없이 읽기 전용 SELECT, Pip and the Yellow Bag 꾸러미): 「4」 참 · 「2」 거짓 · URL 거짓 · 「99999」 거짓.
+- 적용 뒤 같은 차례의 앱 일: 층 질문 책도 응답을 보낸다 — `index` = `read_aloud.questions` 안 위치(앱이 근거 클립·삽화 없는 질문을 빼므로 앱 질문 번호와 다를 수 있어 `BookQuestion` 에 층 위치를 실어야 한다), `choice` = 고른 삽화 번호. 그 전에는 지금(15차)처럼 응답 없이 보낸다.
+
+#### 2) 걷기 도구 — 승인 밖 화면에서 멈춤
+
+- `walk-lib.mjs` 머리에 들어갈 수 있는 쓰기 화면과 쓰는 것을 적었다: `/login` · `/everyen/play` · `/everyen/play/course` · `/everyen/play/complete` · `/kids/complete`. 그 밖(배치 평가 · 단원 확인 · 상점·방 · 기록 화면 등)은 들어가는 순간 찍고(`stopped-outside-approval.png`) 종료 코드 3. 그 화면의 서버 액션·`/api/` POST 는 막는다. 승인받은 화면만 `WALK_ALLOW` 로 그 실행에 더한다.
+- `walk-explore.mjs` 의 배치 평가 답하기 규칙(「평가 소리 듣기 시작」·「다음 평가 소리」·「소리 여행 홈으로」)을 뺐다.
+- 확인: 다로 `/everyen/play/assessment?kind=placement` 를 열게 하자 「(멈춤) 승인 밖 화면」·종료 3 · 다의 배치 평가 1행·배치 결과 1행 그대로(`output/play-walk/r16-guard/`).

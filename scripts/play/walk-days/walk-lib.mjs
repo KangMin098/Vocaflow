@@ -1,4 +1,13 @@
 // 걷기 공용: 자격(값 비출력)·로그인·보호자 문·버튼 목록. 개발 서버 3130 전용.
+//
+// ── 들어갈 수 있는 쓰기 화면(16차 · 이 목록 밖으로 가면 답하지 않고 멈춘다, 종료 코드 3) ──────────────
+// 주소(경로)            쓰는 것(승인된 검사 아이 행만)
+// /login                 없음(로그인)
+// /everyen/play          사용 시간(kids_usage_*) · 오늘의 책 읽기 기록(play_book_reads, 책 창은 이 화면 위) · 보호자 창(읽기만)
+// /everyen/play/course   코스 진행·시작(kids_curriculum_progress · kids_course_starts) · 활동 기록(play_activity_receipts)
+// /everyen/play/complete, /kids/complete   완료 화면(별·오늘의 책 자리 — 책 읽기 기록은 위와 같음)
+// 그 밖(배치 평가 /everyen/play/assessment · 단원 확인 · 상점·방 꾸미기 · 설정 등)은 승인 밖 — 들어가는 순간 찍고 멈춘다.
+// 승인을 받은 화면만 WALK_ALLOW=<경로,경로> 로 그 실행에 더한다(예: 단원 확인 승인 뒤). 멈춘 동안 서버 액션 POST 는 막는다.
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 const require = createRequire('D:/workspace/Vocaflow-play-method/apps/web/package.json')
@@ -24,7 +33,40 @@ export async function open() {
   await page.locator('input[type=password]').fill(qa.VFC_STORY_DEV_LEARNER_A_PASSWORD)
   await page.locator('button[type=submit]').click()
   await page.waitForURL('**/everyen/play', { timeout: 180_000 })
+  guardWrites(page)
   return { browser, context, page }
+}
+
+export const WRITE_SCREENS = ['/login', '/everyen/play', '/everyen/play/course', '/everyen/play/complete', '/kids/complete']
+const allowedPaths = () => [...WRITE_SCREENS, ...(process.env.WALK_ALLOW ?? '').split(',').map(p => p.trim()).filter(Boolean)]
+/** 경로가 쓰기 허용 목록에 있는지(쿼리·끝 / 무시). 시험에서도 쓴다. */
+export function writeAllowed(url, allow = allowedPaths()) {
+  let path
+  try { path = new URL(url, BASE).pathname.replace(/\/+$/, '') || '/' } catch { return false }
+  return allow.includes(path)
+}
+
+/** 승인 밖 화면에 들어가면 서버 액션을 막고 찍은 뒤 종료(3). 걷기 도구가 그 화면에서 답하지 못하게 한다. */
+function guardWrites(page) {
+  let stopped = false
+  page.context().route('**/*', route => {
+    const req = route.request()
+    if (req.method() === 'POST' && (stopped || !writeAllowed(page.url())) && (req.headers()['next-action'] || /\/api\//.test(req.url()))) {
+      console.log(`  (막음) 승인 밖 화면의 쓰기 요청 — ${new URL(page.url()).pathname}`)
+      return route.abort()
+    }
+    return route.continue()
+  })
+  page.on('framenavigated', async frame => {
+    if (stopped || frame !== page.mainFrame() || writeAllowed(frame.url())) return
+    stopped = true
+    const path = new URL(frame.url()).pathname
+    console.log(`  (멈춤) 승인 밖 화면 ${path} — 답하지 않고 멈춘다. 허용: ${allowedPaths().join(' ')}`)
+    const out = (process.env.WALK_OUT ?? 'walk-out') + '/'
+    fs.mkdirSync(out, { recursive: true })
+    await page.screenshot({ path: out + 'stopped-outside-approval.png' }).catch(() => {})
+    process.exit(3)
+  })
 }
 
 export async function passGate(page) {
