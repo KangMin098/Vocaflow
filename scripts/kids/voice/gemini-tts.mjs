@@ -189,6 +189,8 @@ export function normalizeWords(text, opts = {}) {
   // N4 수: 붙임표·띄어 쓴 두 자리 수(twenty-one·twenty one)는 통째로 21 — 「201」과는 여전히 다르다.
   t = t.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[-\s](one|two|three|four|five|six|seven|eight|nine)\b/g, (_, a, b) => String(TENS[a] + NUMBER_WORDS.indexOf(b)))
   // N5 셈 기호(2026-12-21 · 셈 그림책 「Snail + Fish」 「1 + 1 = 2」): 띄어 쓴 + = 는 소리 그대로 plus · equals.
+  // 숫자에 붙여 쓴 기호(「1 +1 … =6」「1+1=2」 · 2026-12-23 8차 ①)도 띄어 쓴 것과 같다 — 숫자 옆의 + = 만 띄운다(「C++」 같은 글은 그대로).
+  t = t.replace(/([+=])(?=\d)/g, '$1 ').replace(/(\d)([+=])/g, '$1 $2')
   t = t.replace(/(^|\s)\+(?=\s|$)/g, '$1plus').replace(/(^|\s)=(?=\s|$)/g, '$1equals')
   // N5 숫자와 그 수 낱말을 나란히 쓴 책 글(「0 Zero cats.」 「3 Three」)은 한 번으로도 두 번으로도 읽힌다.
   // opts.pairOnce 일 때만 「숫자 + 같은 값의 수 낱말」 짝을 숫자 하나로 — 대본 쪽에서만 쓴다(sameSpeech).

@@ -3,7 +3,7 @@
 // 순수 함수. 받아 적기 호출은 run.mjs 가 하고 여기서는 묶음 글 만들기·번호 읽기·판정만 한다.
 import { normalizeWords, properNouns, sameSpeech } from '../gemini-tts.mjs'
 import { endingRise, medianPitch, pitchTrack, semitones, speechLoudness } from '../tts-checks.mjs'
-import { speedApplies, wordCount } from '../voice-rules.mjs'
+import { speedApplies, spokenWordCount } from '../voice-rules.mjs'
 import { textWeight } from './split.mjs'
 
 const median = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN }
@@ -16,7 +16,7 @@ const lowQuarter = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x
 export function metrics(samples, rate, text) {
   const seconds = samples.length / rate
   const track = pitchTrack(samples, rate)
-  const w = Math.max(1, wordCount(text))
+  const w = Math.max(1, spokenWordCount(text)) // 말한 낱말(셈 기호 + = 포함 · 8차 ②)
   return { seconds: Math.round(seconds * 1000) / 1000, perWord: seconds / w, perWeight: seconds / textWeight(text), loudness: speechLoudness(samples, rate), pitch: medianPitch(track), pitchLow: lowQuarter(track.map((p) => p.hz)), endRise: endingRise(track).rise }
 }
 
@@ -137,6 +137,25 @@ export function neighbourBleed(text, heard, prev = null, next = null) {
 }
 
 /**
+ * 소리 같은 말 짝(2026-12-23 8차 ③): 낱말 클립을 맥락 없이 하나만 다시 들으면 받아 적기가 같은 소리 다른 철자를 고른다
+ * (7차 실패 wear→where · high→hi · hear→here). 낱말 클립(kind word)의 다시 듣기에서, 대본 낱말과 이 표의 짝일 때만 같은 말로 본다.
+ * 묶음 받아 적기(맥락 있음)와 문장 클립에는 쓰지 않는다 — 문장에서 철자가 바뀌면 그대로 걸린다.
+ */
+const HOMOPHONE_SETS = [
+  ['wear', 'where'], ['high', 'hi'], ['hear', 'here'], ['see', 'sea'], ['two', 'to', 'too', '2'], ['four', 'for', '4'], ['eight', 'ate', '8'],
+  ['one', 'won', '1'], ['blue', 'blew'], ['sun', 'son'], ['eye', 'i'], ['no', 'know'], ['right', 'write'], ['bear', 'bare'], ['pear', 'pair'],
+  ['tail', 'tale'], ['meet', 'meat'], ['flower', 'flour'], ['night', 'knight'], ['red', 'read'], ['by', 'buy', 'bye'], ['be', 'bee'],
+  ['deer', 'dear'], ['hole', 'whole'], ['road', 'rode'], ['week', 'weak'], ['sail', 'sale'], ['knows', 'nose'], ['their', 'there'],
+]
+const HOMOPHONE = new Map(HOMOPHONE_SETS.flatMap((set) => set.map((w) => [w, set])))
+/** 낱말 하나 대본과 받아 적은 낱말 하나가 표의 소리 같은 말 짝인가(문장부호·대소문자 무시). */
+export function homophoneOf(expected, heard) {
+  const e = String(expected ?? '').toLowerCase().match(/[a-z0-9]+/g) ?? [], h = String(heard ?? '').toLowerCase().match(/[a-z0-9]+/g) ?? []
+  if (e.length !== 1 || h.length !== 1) return false
+  return e[0] !== h[0] && !!HOMOPHONE.get(e[0])?.includes(h[0])
+}
+
+/**
  * 통과 조각 다시 듣기(3차 대기열 §3): 묶음 받아 적기는 번호를 나누며 조각 끝에 붙은 이웃 낱말을 이웃 번호로 옮겨 적을 수 있다.
  * 여러 조각 요청에서 통과한 조각만 하나씩 다시 받아 적은 글(single[i] — 안 들은 조각은 undefined)로 같은 글인지·이웃 섞임이 없는지 본다.
  * 걸리면 통과를 거둔다(실패 = 고침 대기열). 반환 새 판정 배열(입력은 고치지 않는다).
@@ -150,7 +169,7 @@ export function confirmSingles(req, verdicts, single, corpus = null) {
     if (single[i] == null) reasons.push('single_transcript_missing')
     else {
       reasons.push(...neighbourBleed(s.text, single[i], req.segments[i - 1]?.text ?? null, req.segments[i + 1]?.text ?? null))
-      if (!reasons.length && !sameSpeech(s.text, single[i], 'en', { names })) reasons.push('single_transcript_mismatch')
+      if (!reasons.length && !sameSpeech(s.text, single[i], 'en', { names }) && !(s.kind === 'word' && homophoneOf(s.text, single[i]))) reasons.push('single_transcript_mismatch')
     }
     return reasons.length ? { ...v, pass: false, reasons, heard_single: single[i] } : { ...v, heard_single: single[i] }
   })

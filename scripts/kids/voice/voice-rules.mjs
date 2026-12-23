@@ -34,6 +34,14 @@ export const riseApplies = text => questionKind(text) === CHECK_RULES.question_r
 
 export const wordCount = text => String(text).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length
 export const isSingleWord = text => wordCount(text) <= 1
+/**
+ * 말한 낱말 수(속도 잣대 · 2026-12-23 8차 ②): 셈 기호 + = 는 「plus」「equals」로 소리 나므로 한 낱말로 센다 —
+ * 「1 + 2 = 3 snails」는 글 낱말 4개지만 말은 6낱말이다. 붙여 쓴 기호(「1+1=2」)도 같다. 그 밖은 wordCount 와 같다.
+ */
+export const spokenWordCount = text => {
+  const t = String(text).replace(/<[^>]+>/g, ' ')
+  return wordCount(t.replace(/[+=]/g, ' ')) + (t.match(/[+=]/g)?.length ?? 0)
+}
 
 /** 속도 판정에 넣는가 — 한 낱말 클립은 뺀다. */
 export const speedApplies = text => !(CHECK_RULES.speed_excludes_single_word && isSingleWord(text))
