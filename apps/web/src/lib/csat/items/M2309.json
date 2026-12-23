@@ -10037,36 +10037,34 @@
           "kind": "fact",
           "rows": [
             {
+              "k": "때 · 장소",
               "choice": "①",
-              "part": "때 · 장소",
-              "text": "European summer trip",
-              "ok": true
+              "text": "European summer trip"
             },
             {
+              "k": "주체",
               "choice": "②",
-              "part": "주체",
-              "text": "Layla stated … Why don’t we take it?",
-              "ok": true
+              "text": "Layla stated … Why don’t we take it?"
             },
             {
+              "k": "때",
               "choice": "③",
-              "part": "때",
               "text": "after lunch",
-              "ok": false
+              "off": true
             },
             {
+              "k": "대상",
               "choice": "④",
-              "part": "대상",
-              "text": "Sunflowers isn’t here!",
-              "ok": true
+              "text": "Sunflowers isn’t here!"
             },
             {
+              "k": "대상",
               "choice": "⑤",
-              "part": "대상",
-              "text": "Emilia’s favorite painting",
-              "ok": true
+              "text": "Emilia’s favorite painting"
             }
-          ]
+          ],
+          "content": "점심 식사 전에 타자고 했다지만, 에밀리아는 점심 뒤에 타자고 했다",
+          "pick": "적절하지 않은 것을 찾는다 → 이 선지가 답"
         },
         "evidence": [
           19

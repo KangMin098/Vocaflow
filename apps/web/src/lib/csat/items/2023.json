@@ -3457,28 +3457,31 @@
             {
               "k": "대상",
               "choice": "①",
-              "text": "only for high school students — 모든 학생이 아니다"
+              "text": "only for high school students — 모든 학생이 아니다",
+              "off": true
             },
             {
               "k": "조건",
               "choice": "②",
-              "text": "should use the theme — 주제가 정해져 있다"
+              "text": "should use the theme — 주제가 정해져 있다",
+              "off": true
             },
             {
               "k": "조건",
               "choice": "③",
-              "text": "File type: PDF only"
+              "text": "File type: PDF only",
+              "off": true
             },
             {
               "k": "대상",
               "choice": "④",
-              "text": "Judging Criteria — Creativity 포함",
-              "off": true
+              "text": "Judging Criteria — Creativity 포함"
             },
             {
               "k": "숫자",
               "choice": "⑤",
-              "text": "limited to one poster per person"
+              "text": "limited to one poster per person",
+              "off": true
             }
           ],
           "content": "심사 기준 칸에 Creativity 가 이름 그대로 있다",

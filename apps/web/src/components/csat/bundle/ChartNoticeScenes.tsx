@@ -12,6 +12,7 @@ import { type ReactNode, useState } from 'react'
 import type { CalcScene } from '@/lib/csat/bundles/model'
 import { TYPE_SCENE_BEATS } from '@/lib/csat/bundles/model'
 
+import { calcVerdict, plainContent } from './scene-verdict'
 import { circled, Stage, useBeats, useSettled } from './Scenes'
 import styles from './scenes.module.css'
 
@@ -37,7 +38,7 @@ export function CalcTypeScene({ scene, answer, beat = null, caption }: { scene: 
           : `범주마다 단위 · 조건과 ${what} 값을 꺼냈다.`
         : onlyHow
           ? `계산 방법: ${scene.rows.map((r) => r.how).join(' / ')}. ${scene.pick}.`
-          : `${off.map((r) => r.cat).join(' · ') || '범주'}에서 계산이 어긋난다 — ${scene.content}. ${scene.pick}.`
+          : `${calcVerdict(scene.pick, scene.source === 'chart' ? 'chart' : 'notice', off.map((r) => r.cat), scene.rows.length)} — ${plainContent(scene.content)}. ${scene.pick}.`
 
   return (
     <Stage testId="bundle-transform" caption={caption} onReplay={() => setReplay((r) => r + 1)} data={{ beat: shown, total, lock, kind: 'calc' }} announce={announce} label={`선지 조건을 ${what}의 범주 · 단위 · 값에 가서 계산하는 장면`}>
@@ -92,7 +93,7 @@ export function CalcTypeScene({ scene, answer, beat = null, caption }: { scene: 
       <div className={styles.lock} data-on={lock} aria-hidden={!lock}>
         <span className={styles.ring} data-testid="bundle-answer">{lock && !onlyHow ? circled(answer) : ''}</span>
         <span className={styles.tsTwo}>
-          <span className="break-keep" data-testid="bundle-calc-content">선지 내용 — {scene.content}</span>
+          <span className="break-keep" data-testid="bundle-calc-content">선지 내용 — {plainContent(scene.content)}</span>
           <span className="break-keep" data-testid="bundle-calc-pick">발문 — {scene.pick}</span>
         </span>
       </div>

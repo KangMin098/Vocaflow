@@ -17,6 +17,7 @@ import { TYPE_SCENE_BEATS } from '@/lib/csat/bundles/model'
 import { BlankOrderScene } from './BlankOrderScenes'
 import { CalcTypeScene } from './ChartNoticeScenes'
 import { MoodTypeScene, ReferTypeScene } from './MoodReferScenes'
+import { factVerdict, plainContent } from './scene-verdict'
 import { circled, Stage, useBeats, useSettled } from './Scenes'
 import styles from './scenes.module.css'
 
@@ -148,14 +149,15 @@ function CoreScene({ scene, answer, beat, caption }: { scene: Exclude<TypeScene,
   }
 
   if (scene.kind === 'fact') {
-    const off = scene.rows.find((r) => r.off)
+    const off = scene.rows.filter((r) => r.off)
+    const content = plainContent(scene.content)
     const announce = shown === 0
       ? '선지의 누가 · 무엇 · 언제 · 얼마를 지문의 같은 자리에 맞댑니다.'
       : shown === 1
         ? `선지 성분 ${scene.rows.length}개가 지문 자리에 놓였다.`
         : shown === 2
           ? `${scene.rows.filter((r) => !r.off).map((r) => r.k).join(' · ')}은 같다.`
-          : `${off?.k ?? '성분'} 하나가 어긋난다 — ${scene.content}. ${scene.pick}.`
+          : `${factVerdict(scene.pick, off.map((r) => r.k), scene.rows.length)} — ${content}. ${scene.pick}.`
     return (
       <Stage {...common} data={data} announce={announce} label="선지 성분을 지문 성분에 맞대는 장면">
         <table className={styles.tsTable}>
@@ -194,7 +196,7 @@ function CoreScene({ scene, answer, beat, caption }: { scene: Exclude<TypeScene,
         <div className={styles.lock} data-on={lock} aria-hidden={!lock}>
           {ring}
           <span className={styles.tsTwo}>
-            <span className="break-keep" data-testid="bundle-fact-content">선지 내용 — {scene.content}</span>
+            <span className="break-keep" data-testid="bundle-fact-content">선지 내용 — {content}</span>
             <span className="break-keep" data-testid="bundle-fact-pick">발문 — {scene.pick}</span>
           </span>
         </div>

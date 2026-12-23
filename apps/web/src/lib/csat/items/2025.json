@@ -389,16 +389,22 @@
       "note": {
         "typeScene": {
           "kind": "mood",
-          "before": [
-            "was certain",
-            "absolutely sure",
-            "smiled"
-          ],
+          "before": {
+            "feel": "확신에 찬",
+            "clues": [
+              "was certain",
+              "absolutely sure",
+              "smiled"
+            ]
+          },
           "turn": "Unfortunately",
-          "after": [
-            "smile quickly disappeared",
-            "That’s too bad"
-          ]
+          "after": {
+            "feel": "실망한",
+            "clues": [
+              "smile quickly disappeared",
+              "That’s too bad"
+            ]
+          }
         },
         "evidence": [
           5
@@ -3963,28 +3969,31 @@
             {
               "k": "숫자",
               "choice": "①",
-              "text": "the 15th annual — 해마다 열린다"
+              "text": "the 15th annual — 해마다 열린다",
+              "off": true
             },
             {
               "k": "숫자",
               "choice": "②",
-              "text": "January 24th—30th (7 days)"
+              "text": "January 24th—30th (7 days)",
+              "off": true
             },
             {
               "k": "숫자",
               "choice": "③",
-              "text": "Snow Sculpture Contest: 11 teams",
-              "off": true
+              "text": "Snow Sculpture Contest: 11 teams"
             },
             {
               "k": "조건",
               "choice": "④",
-              "text": "Parking is not available"
+              "text": "Parking is not available",
+              "off": true
             },
             {
               "k": "조건",
               "choice": "⑤",
-              "text": "One-way fare: $1, cash only"
+              "text": "One-way fare: $1, cash only",
+              "off": true
             }
           ],
           "content": "선지 내용 — 참가 팀 수와 활동 이름이 안내문 그대로다",
@@ -10452,32 +10461,37 @@
       "note": {
         "typeScene": {
           "kind": "refer",
-          "rows": [
+          "marks": [
             {
-              "mark": "(a)",
-              "who": "Ethan",
-              "how": "his son — 아들을 둔 사람"
+              "n": "(a)",
+              "word": "his",
+              "act": "아들을 둔 사람",
+              "owner": "Ethan"
             },
             {
-              "mark": "(b)",
-              "who": "Ethan",
-              "how": "제안을 한 사람에게 고마워함"
+              "n": "(b)",
+              "word": "him",
+              "act": "제안을 한 사람에게 고마워함",
+              "owner": "Ethan"
             },
             {
-              "mark": "(c)",
-              "who": "Sean",
-              "how": "설득당해 망설이다 승낙",
-              "off": true
+              "n": "(c)",
+              "word": "he",
+              "act": "설득당해 망설이다 승낙",
+              "owner": "Sean",
+              "odd": true
             },
             {
-              "mark": "(d)",
-              "who": "Ethan",
-              "how": "Grace 가 바로잡아 준 사람"
+              "n": "(d)",
+              "word": "him",
+              "act": "Grace 가 바로잡아 준 사람",
+              "owner": "Ethan"
             },
             {
-              "mark": "(e)",
-              "who": "Ethan",
-              "how": "Dad 라고 부르는 상대"
+              "n": "(e)",
+              "word": "you",
+              "act": "Dad 라고 부르는 상대",
+              "owner": "Ethan"
             }
           ]
         },

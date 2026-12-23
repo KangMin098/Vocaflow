@@ -367,17 +367,23 @@
       "note": {
         "typeScene": {
           "kind": "mood",
-          "before": [
-            "far from what I had expected",
-            "dull gray rocks",
-            "could not enjoy the tour fully"
-          ],
+          "before": {
+            "feel": "실망한",
+            "clues": [
+              "far from what I had expected",
+              "dull gray rocks",
+              "could not enjoy the tour fully"
+            ]
+          },
           "turn": "However",
-          "after": [
-            "thrilled me",
-            "fascinated",
-            "What a wonderful adventure!"
-          ]
+          "after": {
+            "feel": "들뜬",
+            "clues": [
+              "thrilled me",
+              "fascinated",
+              "What a wonderful adventure!"
+            ]
+          }
         },
         "roles": [
           "before",
@@ -3343,28 +3349,31 @@
             {
               "k": "대상",
               "choice": "①",
-              "text": "purchasing new books for the children’s library"
+              "text": "purchasing new books for the children’s library",
+              "off": true
             },
             {
               "k": "숫자",
               "choice": "②",
-              "text": "Registration & Safety Instruction: 9:00 a.m. － 9:30 a.m."
+              "text": "Registration & Safety Instruction: 9:00 a.m. － 9:30 a.m.",
+              "off": true
             },
             {
               "k": "조건",
               "choice": "③",
-              "text": "choosing only one of the following courses"
+              "text": "choosing only one of the following courses",
+              "off": true
             },
             {
               "k": "조건",
               "choice": "④",
-              "text": "Lunch is not provided"
+              "text": "Lunch is not provided",
+              "off": true
             },
             {
               "k": "조건",
               "choice": "⑤",
-              "text": "Participants who complete their hike will receive a medal",
-              "on": true
+              "text": "Participants who complete their hike will receive a medal"
             }
           ],
           "content": "선지 내용 — 완주라는 조건과 메달이라는 결과가 안내문 줄과 그대로 맞는다",
