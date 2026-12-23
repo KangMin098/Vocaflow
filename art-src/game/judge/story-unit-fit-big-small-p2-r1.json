@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-big-small-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "두꺼운 종이의 결과 말린 가장자리, 따뜻한 빛과 그림자가 기준 원화와 잘 어울린다. 굵은 갈색 줄기와 풍성한 초록 수관을 가진 큰 나무 한 그루가 화면 중앙을 가득 채우며, 하늘과 풀밭 외에 다른 대상은 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

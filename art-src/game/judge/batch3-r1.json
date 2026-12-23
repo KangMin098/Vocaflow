@@ -1,0 +1,45 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 3, "date": "2026-12-21" },
+  "pip-pose-walk-b": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Pip faces right mid-stride. The near (right) leg is forward and the near arm swings back, which is correct opposition and the mirror of walk-a. There are three gill pairs per side; the right-side pairs are partly behind the head but all three are countable. The green beanie with two cream stripes and the yellow shell, the compass, the yellow sleeveless top, the navy shorts and the thick tail all match idle. Felt texture is the same. Alpha is clean on teal and white (interior alpha 241-254, the same as the passed idle). The top margin is tight (shell starts at 1.8%) and the contact shadow is very faint. Neither is a fail."
+  },
+  "pip-pose-sleepy": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Pip sits with drooping half-lid eyes and a small round yawn, and the beanie is tilted, as the brief asked. All identity items match idle: three gill pairs per side, a striped beanie with a shell, the compass, the yellow top, navy shorts and the tail. Clean alpha on white; the red/yellow specks in a raw view are RGB hidden under alpha 0 (the 7x7 isolated-speck count is 0). Margins are tight (top 2.3%, bottom 1.8%)."
+  },
+  "map-cloud-b": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Same material language as cloud-a: cotton wool with cream cut-paper scroll clouds and blue swirl accents. Warm light from the upper left. The arrangement is clearly different from cloud-a: a tall, near-square stack versus a wide low mound. It is big enough to cover an island. Clean alpha on teal; the stray dots in a raw view are hidden RGB, not visible pixels. Margins are about 8-10%."
+  },
+  "home-playground": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": false, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Draw a tiny playground beside a round blue paper pond with lily pads, including a small paper slide and a swing; no treehouse, no book roof, no house.",
+    "note": "Wrong subject. This is the treehouse library from the home-bookhouse brief: a blue house with an open-red-book roof, a ladder and swirl-leaf tree. It has no slide, no swing, no pond and no lily pads. As a picture it is on-style with clean alpha, so it could be kept as home-bookhouse.png if that file is still missing, but it cannot be the playground."
+  },
+  "prop-megaphone.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "The bird is gone. A blue felt-paper megaphone cone with a light-blue stitched rim and an inner driver tube tilts upward on a small yoke and stand. This is the same design as the megaphone in ref-props, so its consistency with the reference set is strong. The brief said 'small handle'; the stand replaces the handle exactly as in the reference, so this is acceptable. Matte, no gloss. Alpha is clean on white with a faint contact shadow. The lighting is fairly even, but the upper-left side reads slightly brighter."
+  },
+  "stage-book-island1": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A calm reading nook against a plain peach paper backdrop. A big teal striped pouf cushion frames the left; a swirl-leaf plant and three blank-spined books frame the right. A wide, empty, low oval table with a corrugated-cardboard edge and tube legs sits in the centre on a teal felt rug, which leaves a lot of placement space. A warm sunbeam comes from the upper left. Opaque, with no border. There is no text on the book spines."
+  },
+  "flag-b": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Teal twin of flag-a and flag-c: a large blank waving cloth, a spiral-wrapped rolled-paper pole and a paper grass tuft with a small contact shadow. Clean alpha on teal. Note that the cloth is close in hue to a teal sea/UI background, so placement needs contrast. It is 1024px like flag-a, while flag-c is 1254px."
+  }
+}

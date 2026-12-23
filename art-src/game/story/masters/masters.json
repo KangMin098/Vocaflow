@@ -1,0 +1,128 @@
+[
+  {
+    "word": "sun",
+    "from": "unit-fit-sky-things/p1",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/sun.png",
+    "sha256": "0cdf9a13c7fe69a6252deee83b92b4b6b4c4abfd6dd9281013c3df007cd1ee9c"
+  },
+  {
+    "word": "moon",
+    "from": "unit-fit-sky-things/p2",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/moon.png",
+    "sha256": "48f21aa90707f1173ce8600ed9fe6b81066901908cd7b0a162aae80eed6fea12"
+  },
+  {
+    "word": "star",
+    "from": "unit-fit-sky-things/p3",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/star.png",
+    "sha256": "7620dc97757c7a5d6b2f0a750f59586214bcef7d46911c6caf81f82c15b8453d"
+  },
+  {
+    "word": "cup",
+    "from": "unit-fit-sky-things/p5",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/cup.png",
+    "sha256": "fc80af4188f8c3f14632933b367b6046935c38e957f855ef2a39aab95d73d06b"
+  },
+  {
+    "word": "book",
+    "from": "unit-fit-sky-things/p6",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/book.png",
+    "sha256": "c297e997015bb80d54aa77998839d4a832b0c7b34109300da9b60416ed43e486"
+  },
+  {
+    "word": "egg",
+    "from": "unit-fit-sky-things/p8",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/egg.png",
+    "sha256": "abbf6dfe40d24d4006b3eec1dc0264a9d4c17dce3ea0a79d245d2558d3943973"
+  },
+  {
+    "word": "cat",
+    "from": "unit-fit-animals/p1",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/cat.png",
+    "sha256": "daecc9dfd7db8c9ddb7c1a6aecbb7df404e7d2700f9051f27108830013ce5428"
+  },
+  {
+    "word": "bed",
+    "from": "unit-fit-my-room/p2",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/bed.png",
+    "sha256": "badb7d468c79f26724d21ff42bb11a8e592fa8a260b9587adf439701feee6afe"
+  },
+  {
+    "word": "bag",
+    "from": "unit-fit-my-room/p3",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/bag.png",
+    "sha256": "23f0a3dcce4c30e87b53881fb8ff0d5cbdfcfe53017411866b847de4dc9a0d12"
+  },
+  {
+    "word": "box",
+    "from": "unit-fit-my-room/p4",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/box.png",
+    "sha256": "da7832215c51353cb05657e03ebacbbff4f2bf37f47d6e641c4b3d26815bf35f"
+  },
+  {
+    "word": "rain",
+    "from": "unit-fit-sky-things/p4",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/rain.png",
+    "sha256": "a4d315bd3c47042a4c45bb20c93d19cc42817b4b9f10f1ae0c9769f542a4fb97"
+  },
+  {
+    "word": "hat",
+    "from": "unit-fit-colors/p5",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/hat.png",
+    "sha256": "98563ac90abd13f4328bafd211524bc301e40449f26f6772b4a58f768a06ab53"
+  },
+  {
+    "word": "momo",
+    "from": "unit-fit-body-friends/p1",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/momo.png",
+    "sha256": "d08a7c2751e37e8fc545cd92c301eac74446ae562251be9ff7a06077daa95b6a"
+  },
+  {
+    "word": "mom",
+    "from": "unit-fit-my-family/p1",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/mom.png",
+    "sha256": "220662878fbe2142ff9e15dfe9a531fea21fbada4a96b0f87f40bd7ba26b098a"
+  },
+  {
+    "word": "bread",
+    "from": "unit-fit-breakfast/p1",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/bread.png",
+    "sha256": "774adfd3537beae97e921387d33ed0f66cda7aef3942201056737f25599b0178"
+  },
+  {
+    "word": "cake",
+    "from": "unit-fit-breakfast/p7",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/cake.png",
+    "sha256": "4e3b737681e754effe8b0d26e29d9d32af1565d94b0892b0bf61946ebfc18431"
+  },
+  {
+    "word": "horse",
+    "from": "unit-fit-big-small/p1",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/horse.png",
+    "sha256": "ece27bcaee2d2ef3f4660863858e21b2b8eed983b3630ea8c460ea825a28424e"
+  },
+  {
+    "word": "shoe",
+    "from": "unit-fit-dress-up/p3",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/shoe.png",
+    "sha256": "b4285b6353434a0f7edeab228813cea6e0296b3e36e41b34d02dc10f74524b79"
+  }
+]

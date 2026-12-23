@@ -1,0 +1,6 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 1, "date": "2026-12-21", "source": "기준 그림 판정 에이전트의 최종 보고(대화 기록)를 옮겨 적음 — 판정 당시 별도 파일 없음" },
+  "ref-pip": { "verdict": "pass", "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true }, "fix": "", "note": "6/6. 비니 골이 수박처럼 보일 수 있음 · 머리 비율 약 2.2등신(실패 아님)." },
+  "ref-island1": { "verdict": "pass", "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true }, "fix": "", "note": "6/6. 종 달린 나무가 알려진 게임을 옅게 떠올리게 함 → 이후 프롬프트는 열매로 바꿈(실패 아님)." },
+  "ref-props": { "verdict": "pass", "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true }, "fix": "", "note": "6/6. 바느질 표현이 많음 · 접지 그림자가 약함(실패 아님) → 이후 프롬프트에 '바느질 적게' 추가." }
+}

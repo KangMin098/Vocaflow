@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-move-together-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "기준 핍의 아가미 세 쌍과 의상, 나침반이 일치하며 종이의 결과 입체감이 자연스럽다. 핍이 두 팔을 벌리고 지면에서 높이 뛰어오른 모습과 아래쪽 그림자가 ‘Up, up, up!’을 분명하게 전달한다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

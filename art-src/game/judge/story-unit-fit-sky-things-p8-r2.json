@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-sky-things-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 모양·비율·색이 일치하는 흰 종이 달걀 하나가 화면 중앙에 크게 보인다. 파란 종이 하늘과 초록 언덕 외에 불필요한 대상이나 글자가 없으며 종이 질감과 조명도 자연스럽다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

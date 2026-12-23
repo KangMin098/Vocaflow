@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-numbers-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 노란 원형 몸체와 둥근 꽃잎 모양 광선을 가진 종이 해가 화면 중앙에 정확히 하나 있다. 푸른 하늘과 낮은 초록 언덕 외에 추가 대상이 없으며 종이의 결과 입체 그림자도 자연스럽다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

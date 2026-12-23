@@ -1,0 +1,359 @@
+/* apps/web/src/components/kids/papercut/paper-home.css
+ * 「펼치는 책 세상」 홈 장면 — 정본 PLAY_ART_DIRECTION_DESIGN §5.1.
+ * 자리는 장면에 대한 %(가로 왼쪽·세로 바닥 기준), 크기는 vmin — 1194×834 · 1024×768 · 1366×1024 · 960×600 가로 패드에서 넘치지 않는다.
+ * 그릇에 배경색·border-radius 를 두지 않는다(네모는 책 표지에만).
+ */
+.ph-scene {
+  --ph-sea: color-mix(in srgb, var(--pc-ground) 38%, var(--pc-sky-bottom));
+  --ph-meadow: color-mix(in srgb, var(--pc-ground) 62%, var(--pc-paper));
+  --ph-ground-front: color-mix(in srgb, var(--pc-ground) 82%, var(--pc-ink));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 층 안의 장면 한 장 — 일어서기는 이 장에 건다(층의 시차 transform 과 따로) */
+.pc-layer > .ph-sheet { position: absolute; inset: 0; pointer-events: none; }
+.ph-sheet > *, .ph-stones > * { pointer-events: auto; }
+
+/* 물건 자리: 바닥 가운데가 기준점 */
+.ph-at {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 100%;
+}
+.ph-art { display: block; line-height: 0; transform-origin: 50% 100%; }
+.ph-art > .pc-art { height: var(--h, 10vmin); width: auto; max-width: none; }
+[data-react] { cursor: pointer; }
+
+/* 누르는 장소 — 단추 그릇은 투명하다(그림이 곧 단추) */
+.ph-btn {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.4vmin;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.ph-tag { margin-top: -1.4vmin; }
+.ph-tag .pc-label { font-size: clamp(1.15rem, 2.7vmin, 1.6rem); }
+
+
+/* 하늘 구름 — 둥근 오린 구름 */
+.ph-cloud-paper { display: block; width: var(--h); height: calc(var(--h) / 2.2); }
+
+/* ── 먼 층 ───────────────────────────────────── */
+.ph-sea-wrap { position: absolute; left: 0; right: 0; top: 40%; bottom: 0; pointer-events: none; }
+.ph-sheet-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform-origin: 50% 0; }
+.ph-sea { pointer-events: auto; }
+.ph-stars {
+  position: absolute;
+  left: 50%;
+  top: 3.5%;
+  translate: -50% 0;
+  display: flex;
+  gap: 2.4vmin;
+}
+.ph-star { translate: 0 calc((1 - var(--i)) * (1 - var(--i)) * -1.2vmin); }
+.ph-star:not([data-earned]) { opacity: 0.9; }
+.ph-door { z-index: 0; }
+.ph-door-cloud { z-index: 1; }
+
+/* ── 가운데 층 ───────────────────────────────── */
+.ph-ground-wrap { position: absolute; left: 0; right: 0; top: 40%; bottom: 0; pointer-events: none; }
+.ph-ground { filter: drop-shadow(0 -2px 0 var(--pc-shadow-near)); }
+.ph-ground { pointer-events: auto; }
+.ph-boat .ph-art { animation: ph-bob 3.4s ease-in-out infinite; }
+@keyframes ph-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.7vmin; } }
+
+/* ── 앞 층: 길 ───────────────────────────────── */
+.ph-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none !important; opacity: 0.85; }
+.ph-stones { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.ph-stone { z-index: 2; }
+.ph-stone-tap, .ph-stone-glow { position: relative; display: grid; justify-items: center; min-width: 64px; min-height: 64px; }
+.ph-stone-base { position: relative; z-index: 0; }
+.ph-stone-thing { position: absolute; left: 50%; bottom: 4.6vmin; translate: -50% 0; z-index: 1; }
+.ph-stone-thing[data-singing] { animation: ph-sing 700ms ease-in-out infinite; }
+@keyframes ph-sing { 0%, 100% { scale: 1; } 50% { scale: 1.06; } }
+.ph-stone-flower { position: absolute; right: -2vmin; bottom: 2vmin; z-index: 2; }
+.ph-book-hill { z-index: 2; }
+.ph-stone[data-done] .ph-stone-thing { opacity: 0.92; }
+
+/* 지금 돌 + 핍 — 하나의 시작 단추 */
+.ph-start { align-content: end; }
+.ph-start .ph-stone-glow { z-index: 1; }
+.ph-start .ph-pip { position: absolute; left: 50%; bottom: 3.2vmin; translate: -50% 0; z-index: 2; }
+/* 핍이 돌 위에 서고, 활동 물건은 핍 옆(왼쪽)에서 기다린다 */
+.ph-start .ph-stone-thing { left: 96%; bottom: 2.4vmin; z-index: 3; animation: ph-lift 1.6s ease-in-out infinite; }
+@keyframes ph-lift { 0%, 100% { translate: -50% 0; } 50% { translate: -50% -0.8vmin; } }
+.ph-start .ph-stone-flower { z-index: 3; }
+.ph-pip-btn .ph-pip { position: relative; }
+
+/* 길 끝의 책 — 네모는 책에게만 */
+.ph-bookspot { z-index: 3; }
+.ph-book { position: relative; display: block; line-height: 0; }
+.ph-book-art { position: relative; }
+.ph-book-cover {
+  position: absolute;
+  inset: 12% 16% 16% 14%;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: inset 0 0 0 2px var(--pc-edge-light);
+}
+.ph-book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 금화 쓰는 곳 — 길 뒤 작은 가게 */
+.ph-stall { position: relative; display: grid; justify-items: center; }
+.ph-stall .pc-art { height: calc(var(--h) * 0.7); }
+.ph-awning { width: calc(var(--h) * 1.1); height: calc(var(--h) * 0.32); margin-bottom: -0.6vmin; z-index: 1; }
+
+/* 바다·땅은 흔들지 않고 출렁인다 */
+.ph-squash { animation: ph-squash 520ms var(--play-spring-bouncy, ease-out); }
+@keyframes ph-squash { 0%, 100% { scale: 1 1; } 30% { scale: 1.006 0.975; } 65% { scale: 0.998 1.01; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .ph-boat .ph-art,
+  .pc-root .ph-stone-thing,
+  .pc-root .ph-start .ph-stone-thing { animation: none; }
+  .pc-root .ph-squash { animation: pc-dim 360ms ease-out; }
+}
+
+/* ── 오늘의 책 — 표지가 25° 열린 오린 종이 책(길의 목표) ─────────────── */
+.ph-tbook {
+  position: relative;
+  display: block;
+  width: calc(var(--h) * 0.78);
+  height: var(--h);
+  perspective: 900px;
+  perspective-origin: 20% 50%;
+  filter: drop-shadow(0 3px 0 var(--pc-shadow-near)) drop-shadow(0 14px 16px var(--pc-shadow-far));
+}
+.ph-tbook > span { position: absolute; inset: 0; transform-origin: 0 50%; }
+.ph-tbook-back { background: var(--pc-accent-deep); border-radius: 3px 9px 9px 3px; }
+.ph-tbook-page { background: var(--pc-paper); inset: 2.5% 2% 2.5% 1.5% !important; border-radius: 1px 6px 6px 1px; box-shadow: inset -2px 0 0 color-mix(in srgb, var(--pc-retry) 70%, transparent); }
+.ph-tbook-page-3 { transform: rotateY(6deg); }
+.ph-tbook-page-2 { transform: rotateY(12deg); }
+.ph-tbook-page-1 { transform: rotateY(18deg); }
+.ph-tbook-cover { transform: rotateY(25deg); transform-style: preserve-3d; }
+/* 표지 두 면: 앞(표지 그림)과 안쪽(첫 장 왼쪽 그림) — 뒷면은 보이지 않게 */
+.ph-tbook-face { position: absolute; inset: 0; overflow: hidden; border-radius: 3px 9px 9px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ph-tbook-front { background: var(--pc-accent); box-shadow: inset 0 0 0 2px var(--pc-edge-light), 6px 0 10px var(--pc-shadow-far); }
+.ph-tbook-inside { transform: rotateY(180deg); background: var(--pc-paper); border-radius: 9px 3px 3px 9px; box-shadow: inset -3px 0 0 color-mix(in srgb, var(--pc-retry) 70%, transparent); }
+.ph-tbook-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-spread { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ph-tbook-plain { position: absolute; inset: 10%; border-radius: 2px 6px 6px 2px; box-shadow: inset 0 0 0 3px var(--pc-paper); opacity: 0.6; }
+.ph-tbook-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 7%; background: var(--pc-accent-deep); opacity: 0.85; }
+/* 느린 반짝임 — 길의 목표 */
+.ph-book-glint { position: relative; display: block; }
+.ph-book-glint::after {
+  content: '';
+  position: absolute;
+  inset: -9% -14%;
+  border-radius: 48% 52% 46% 54% / 52% 46% 54% 48%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pc-accent) 34%, transparent), transparent);
+  animation: pc-glint 3600ms ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+/* 누르면 책이 정말 열린다 — 표지가 150°까지 젖혀지고(450ms) 책장 두 장이 팔락 넘어간 뒤 들어간다 */
+.ph-book[data-open] .ph-tbook-cover { animation: ph-open-cover 450ms cubic-bezier(.2, .7, .3, 1) forwards; }
+.ph-book[data-open] .ph-tbook-page-1 { animation: ph-open-page-1 420ms 120ms cubic-bezier(.3, .6, .3, 1) forwards; }
+.ph-book[data-open] .ph-tbook-page-2 { animation: ph-open-page-2 420ms 230ms cubic-bezier(.3, .6, .3, 1) forwards; }
+.ph-book[data-open] .ph-tbook-page-3 { animation: ph-open-page-3 360ms 340ms ease-out forwards; }
+.ph-book[data-open]::after { animation: none; opacity: 1; }
+@keyframes ph-open-cover { from { transform: rotateY(25deg); } to { transform: rotateY(150deg); } }
+@keyframes ph-open-page-1 { 0% { transform: rotateY(18deg); } 70% { transform: rotateY(150deg); } 100% { transform: rotateY(142deg); } }
+@keyframes ph-open-page-2 { 0% { transform: rotateY(12deg); } 70% { transform: rotateY(140deg); } 100% { transform: rotateY(134deg); } }
+@keyframes ph-open-page-3 { 0% { transform: rotateY(6deg); } 60% { transform: rotateY(40deg); } 100% { transform: rotateY(2deg); } }
+
+/* ── 핍의 연기 — 누르면 콩 뛰고 시작 ───────────────── */
+.ph-hop { animation: ph-hop 420ms cubic-bezier(.3, .7, .4, 1); }
+@keyframes ph-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(0) scale(1.05, 0.94); } 55% { transform: translateY(-4vmin) scale(0.97, 1.04); } }
+
+/* 소리 물결 — 안내 소리가 나오는 동안 물건 곁에서 */
+.ph-arcs { position: absolute; left: calc(50% + 6vmin); bottom: 12vmin; width: 6vmin; height: 6vmin; z-index: 4; overflow: visible; pointer-events: none; }
+.ph-start .ph-arcs { left: calc(96% + 6vmin); }
+.ph-arc { opacity: 0; transform-box: fill-box; transform-origin: 0 50%; animation: ph-arc 1200ms ease-out infinite; }
+.ph-arc-2 { animation-delay: 300ms; }
+@keyframes ph-arc { 0% { opacity: 0; scale: 0.7; } 30% { opacity: 1; } 100% { opacity: 0; scale: 1.15; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .ph-hop, .pc-root .ph-book[data-open] .ph-tbook-page { animation: none; }
+  /* 움직임 줄이기: 표지가 빠르게 사라져 첫 장 그림이 보인다 */
+  .pc-root .ph-book[data-open] .ph-tbook-cover { animation: ph-open-fade 220ms ease-out forwards; }
+  .pc-root .ph-arc { animation: none; opacity: 0.9; }
+  .pc-root .ph-book-glint::after { animation: none; opacity: 0.8; }
+}
+
+/* ── 2차(정본 보완 2·5): 땅을 진하게, 지금 돌과 핍을 가장 크게, 만질 것은 진한 강조색 ── */
+.ph-scene {
+  --pc-ground: #4FBF7A;
+  --ph-ground-front: #2FA866;
+  --ph-meadow: color-mix(in srgb, #4FBF7A 55%, var(--pc-sky-bottom));
+  --ph-far-island: color-mix(in srgb, var(--pc-sky-top) 70%, #4FBF7A);
+}
+/* 지금 돌의 빛 고리 — 돌 발치에 또렷하게 */
+.ph-ring {
+  position: absolute;
+  left: 50%;
+  bottom: -2.4vmin;
+  width: 30vmin;
+  height: auto;
+  translate: -50% 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1.6vmin color-mix(in srgb, var(--pc-paper) 85%, transparent)) drop-shadow(0 0 0.5vmin color-mix(in srgb, var(--pc-a-yellow) 35%, transparent));
+  animation: ph-ring 2400ms ease-in-out infinite;
+}
+.ph-halo-outer { opacity: 0.5; }
+.ph-halo-inner { opacity: 0.78; }
+/* 지금 돌의 반짝임도 주황 선 대신 종이빛으로 — 후광과 한 가지 신호 */
+.ph-stone-glow.pc-glint::after { box-shadow: 0 0 2.4vmin 1vmin color-mix(in srgb, var(--pc-paper) 55%, transparent); }
+@keyframes ph-ring { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.ph-start .ph-pip { bottom: 4vmin; }
+.ph-start .ph-stone-thing { left: 100%; bottom: 1.6vmin; }
+.ph-start .ph-arcs { left: calc(100% + 9vmin); bottom: 15vmin; }
+/* 풀이 돌과 물건의 발치를 가린다 */
+.ph-stone-grass { position: absolute; left: 22%; bottom: -1.2vmin; z-index: 4; pointer-events: none; }
+/* 작은 생명 — 제자리에서만 숨쉰다 */
+.ph-critter { z-index: 3; }
+.ph-flutter .pc-art { animation: ph-hover 2.6s ease-in-out infinite; }
+@keyframes ph-hover { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1vmin; } }
+.ph-next-island { opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .ph-ring { animation: none; }
+  .pc-root .ph-flutter .pc-art { animation: none; }
+}
+/* 소라는 옆으로 긴 그림 — 다른 물건과 같은 무게로 */
+.ph-conch { display: block; line-height: 0; }
+.ph-conch > .pc-art { height: calc(var(--h) * 0.7); width: auto; }
+
+/* 지금 활동 물건 — 핍 오른쪽 앞, 맞닿은 작은 돌 위에 다 보이게 선다(CUE) */
+.ph-now-thing { position: absolute; left: calc(50% + 15vw); bottom: -8dvh; translate: -50% 0; z-index: 6; display: grid; justify-items: center; }
+.ph-now-thing .ph-mini-stone { position: relative; z-index: 0; }
+.ph-start .ph-now-thing .ph-stone-thing { left: 50%; bottom: 3.6vmin; }
+.ph-now-thing .ph-stone-grass { left: 8%; bottom: -1vmin; }
+.ph-start .ph-now-thing .ph-arcs { left: calc(50% + 11vmin); bottom: 16vmin; }
+/* 장소 꼬리표 — 그 장소의 발치에 붙는다 */
+.ph-place .ph-tag { position: absolute; left: 50%; bottom: -1.6vmin; margin: 0; translate: -50% 0; z-index: 2; }
+@keyframes ph-open-fade { to { opacity: 0; } }
+
+/* ── 물건마다의 답(누르면) — 위치는 translate 가 쥐고 있으니 몸짓은 transform 으로만 ── */
+.ph-place .ph-art { position: relative; }
+.ph-fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ph-ripple { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.ph-door-panel { transform-box: fill-box; transform-origin: 0 50%; }
+.ph-r-sun { animation: ph-r-sun 900ms cubic-bezier(.3, .7, .4, 1); }
+.ph-r-sun .pc-sun-rays { transform-box: fill-box; transform-origin: 50% 50%; animation: ph-r-spin 900ms ease-out; }
+@keyframes ph-r-sun { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-2.4vmin); } }
+@keyframes ph-r-spin { from { transform: rotate(0deg); } to { transform: rotate(45deg); } }
+.ph-r-snail .pc-snail-body { transform-box: fill-box; transform-origin: 0 100%; animation: ph-r-hide 1300ms ease-in-out; }
+@keyframes ph-r-hide { 0%, 100% { transform: scaleX(1); opacity: 1; } 18%, 55% { transform: scaleX(0.05); opacity: 0; } 75% { transform: scaleX(0.55); opacity: 1; } }
+.ph-r-fly { animation: ph-r-fly 1100ms cubic-bezier(.3, .6, .4, 1); }
+.ph-r-fly .pc-bfly-wing { transform-box: fill-box; transform-origin: 100% 50%; animation: ph-r-flap 180ms ease-in-out 6; }
+.ph-r-fly .pc-bfly-wing-r { transform-origin: 0 50%; }
+@keyframes ph-r-fly { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 35% { transform: translate(2vmin, -6vmin) rotate(8deg); } 65% { transform: translate(-1vmin, -4vmin) rotate(-6deg); } }
+@keyframes ph-r-flap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.35); } }
+.ph-r-door .ph-door-panel { animation: ph-r-door 380ms ease-in-out 2 alternate; }
+@keyframes ph-r-door { from { transform: scaleX(1); } to { transform: scaleX(0.12); } }
+.ph-r-rustle { animation: ph-r-rustle 420ms ease-in-out; }
+@keyframes ph-r-rustle { 0%, 100% { transform: rotate(0deg) skewX(0deg); } 20% { transform: rotate(-1.6deg) skewX(2deg); } 45% { transform: rotate(1.4deg) skewX(-2deg); } 70% { transform: rotate(-0.8deg) skewX(1deg); } }
+.ph-r-ripple .ph-ripple-1 { animation: ph-r-ripple 900ms ease-out; }
+.ph-r-ripple .ph-ripple-2 { animation: ph-r-ripple 900ms 260ms ease-out; }
+@keyframes ph-r-ripple { 0% { opacity: 0.95; transform: scale(0.3); } 100% { opacity: 0; transform: scale(2.2); } }
+.ph-r-rock { animation: ph-r-rock 1100ms ease-in-out; }
+@keyframes ph-r-rock { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-7deg); } 45% { transform: rotate(5deg); } 70% { transform: rotate(-3deg); } }
+.ph-r-drift { animation: ph-r-drift 1600ms ease-in-out; }
+@keyframes ph-r-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4vmin); } }
+.ph-r-twinkle { animation: ph-r-twinkle 700ms ease-out; }
+@keyframes ph-r-twinkle { 0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); } 40% { transform: scale(1.28) rotate(18deg); filter: brightness(1.2); } }
+.ph-r-bend { animation: ph-r-bend 700ms ease-in-out; }
+@keyframes ph-r-bend { 0%, 100% { transform: skewX(0deg); } 30% { transform: skewX(-14deg); } 60% { transform: skewX(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .ph-r-sun, .pc-root .ph-r-fly, .pc-root .ph-r-rustle, .pc-root .ph-r-rock, .pc-root .ph-r-drift, .pc-root .ph-r-twinkle, .pc-root .ph-r-bend { animation: ph-r-fade 420ms ease-out; }
+  .pc-root .ph-r-sun .pc-sun-rays, .pc-root .ph-r-fly .pc-bfly-wing, .pc-root .ph-r-door .ph-door-panel { animation: none; }
+  .pc-root .ph-r-snail .pc-snail-body, .pc-root .ph-r-door .ph-door-panel { animation: ph-r-fade 420ms ease-out; }
+  .pc-root .ph-r-ripple .ph-ripple-1 { animation: ph-r-ring-fade 600ms ease-out; }
+  .pc-root .ph-r-ripple .ph-ripple-2 { animation: none; }
+}
+@keyframes ph-r-fade { 0%, 100% { opacity: 1; } 45% { opacity: 0.55; } }
+@keyframes ph-r-ring-fade { 0% { opacity: 0.9; transform: scale(1.4); } 100% { opacity: 0; transform: scale(1.4); } }
+
+/* ── 게임 그림 층(game-art 스위치가 켜지고 그림이 있을 때) ── */
+.ph-game-far { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; user-select: none; }
+.ph-game-mid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; user-select: none; }
+.ph-game-front { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; object-fit: cover; object-position: 50% 100%; user-select: none; pointer-events: none !important; }
+
+/* 지금 돌 → 무대로(모션 지시 §6): 핍이 물건을 집고(0.3초) 카메라가 그 돌로 당겨 들어간다(0.52초). 다음 화면이 뜨면 장면째 바뀐다. */
+.ph-scene[data-diving] { animation: ph-dive 520ms cubic-bezier(.55, 0, .75, .9) 180ms forwards; }
+@keyframes ph-dive { to { transform: scale(1.45); opacity: 0.85; } }
+.ph-scene[data-diving] .ph-start .ph-now-thing .ph-stone-thing { animation: ph-pick 300ms cubic-bezier(.3, .7, .4, 1) forwards; }
+@keyframes ph-pick { to { left: 62%; bottom: 13vmin; scale: 0.72; rotate: -8deg; } }
+@media (prefers-reduced-motion: reduce) { .pc-root .ph-scene[data-diving], .pc-root .ph-scene[data-diving] .ph-stone-thing { animation: none; } }
+:root[data-reduced-motion='true'] .pc-root .ph-scene[data-diving], :root[data-reduced-motion='true'] .pc-root .ph-scene[data-diving] .ph-stone-thing { animation: none; }
+/* 빈 별(게임 그림) — 같은 별 그림을 빛 바랜 종이처럼(아직 못 딴 별) */
+.ph-star-empty.pc-art-raster { filter: grayscale(0.85) brightness(1.25) opacity(0.55); }
+
+/* 게임 그림 켬: 그림 바탕(home1-far·mid)에 구름·길이 이미 있다 — 평면 오린 구름·흰 점 길은 겹쳐 두 재료가 되므로 숨긴다(독립 채점 r1 기준 2) */
+.ph-scene[data-art-on='on'] .ph-cloud,
+.ph-scene[data-art-on='on'] .ph-path { display: none; }
+/* 무지개 날씨: 반투명 그라데이션 띠 → 불투명 펠트 띠(종이 그림자) */
+.ph-scene[data-art-on='on'] .pw-rainbow {
+  left: 33%; top: 2%; width: 22%; opacity: 1; mask-image: none;
+  background: radial-gradient(circle at 50% 100%, transparent 57%, #E8789F 57.5% 65%, #F6C34A 65.5% 73%, #74C28C 73.5% 81%, #66A9DE 81.5% 89%, transparent 89.5%);
+  filter: drop-shadow(0 3px 0 rgba(120, 70, 40, 0.28)) drop-shadow(0 7px 8px rgba(120, 70, 40, 0.18));
+}
+.ph-scene[data-art-on='on'] :is(.ph-game-far, .ph-game-mid) { filter: saturate(0.7); }
+
+/* 3차 §2 — 종이 그림 무지개·「지금」 고리(그림이 있을 때만) */
+.ph-scene[data-art-on='on'] img.pw-rainbow-art { background: none; height: auto; aspect-ratio: auto; border-radius: 0; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(90, 50, 30, 0.25)); }
+.pc-root img.ph-ring-art { height: auto; object-fit: contain; }
+/* 고리 그림이 임시일 때: 판정 통과 꽃·풀 그림 열 장을 타원으로(조각마다 바닥 가운데가 타원 위 점) */
+.pc-root .ph-ring-bits { display: block; aspect-ratio: 200 / 70; }
+.pc-root .ph-ring-bit { position: absolute; height: auto; translate: -50% -78%; filter: drop-shadow(0 0.4vmin 0.3vmin rgba(60, 40, 20, 0.28)); }
+
+/* 오늘의 책 — 게임 그림(prop-bookblank). 앞면 사각형 %는 그림을 재서 정한다(--tb-*: R3/prop-bookblank 1254px 실측 — 잘린 상자 기준 앞면 19.8·5.1·63.1·82.6% 에서 안쪽 1%). 표지 그림은 그대로 cover 로 채운다. */
+.pc-root .ph-tbook-art { position: relative; display: block; width: 100%; aspect-ratio: 0.929; --tb-x: 20.6%; --tb-y: 6%; --tb-w: 61.6%; --tb-h: 80.8%; }
+.pc-root .ph-tbook-blank { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(90, 50, 30, 0.28)); }
+.pc-root .ph-tbook-art-front { position: absolute; left: var(--tb-x); top: var(--tb-y); width: var(--tb-w); height: var(--tb-h); overflow: hidden; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(60, 35, 20, 0.18); }
+.pc-root .ph-tbook-art-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc-root .ph-book[data-open] .ph-tbook-art { animation: ph-tbook-art-pop 360ms cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes ph-tbook-art-pop { 0% { scale: 1; } 45% { scale: 1.08; } 100% { scale: 1.02; } }
+@media (prefers-reduced-motion: reduce) { .pc-root .ph-book[data-open] .ph-tbook-art { animation: none; } }
+/* 누를 장소 그림은 바탕보다 진하게(정본 §2 「만질 수 있는 것은 더 진하게」) — 바탕 0.7 · 장소 1.2 */
+.ph-scene[data-art-on='on'] .ph-place .ph-art > .pc-art-raster { filter: saturate(1.2); }
+/* 보호자 문 구름(펠트 래스터)을 그림 바탕의 크림 구름 색으로 — 한 종의 구름처럼(독립 채점 r2) */
+.ph-scene[data-art-on='on'] .ph-door .pc-art-raster { filter: sepia(0.35) saturate(0.55) brightness(1.08) hue-rotate(-8deg); }
+/* 누르면 반응만 하는 그림(달팽이·나비·돌…)도 손가락이 닿는 순간 눌린다 — 반응 몸짓은 손을 뗄 때(측정: 실제 누름 5곳이 눌림 없음) */
+.pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap) { transition: scale 90ms ease-out; }
+.pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap):active { scale: 0.92; }
+@media (prefers-reduced-motion: reduce) { .pc-root .ph-scene :is(.ph-at[data-react], .ph-stone-tap):active { scale: 1; } }
+/* r4 §3 — 보호자 문: 은백 소용돌이 구름 그림이 바탕의 크림 구름 위에 얹혀 두 재료로 보였다(r3 그림 채점) → 그림 켬에선 바탕 크림 구름이 문이 된다(누름 자리·초점 표시·이름은 그대로) */
+.ph-scene[data-art-on='on'] .ph-door .ph-art { opacity: 0; }
+.ph-scene[data-art-on='on'] .ph-door .ph-btn { min-width: 64px; min-height: 48px; }
+
+/* r5 §4 — 오늘의 책·마침 책의 표지 그림에 종이 결과 겹 그림자(평평한 벡터 그림이 펠트 세계에서 다른 재료로 보였다) */
+.pc-root .ph-tbook-art-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/kids/papercut/paper-grain.webp) center / 220px repeat;
+  mix-blend-mode: multiply;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 -3px 0 rgba(90, 60, 30, 0.24), inset 3px 0 0 rgba(90, 60, 30, 0.14), inset 0 0 16px rgba(90, 60, 30, 0.22);
+}
+/* 채도는 낮추지 않는다 — 누르는 책이 배경보다 옅어지면 안 된다(화면 검사 「누름 채도 > 배경」 960×600) */
+.pc-root .ph-tbook-art-front :is(img, .pc-complete-cover) { filter: contrast(0.97); }

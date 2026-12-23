@@ -1,0 +1,83 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 5, "date": "2026-12-22" },
+  "pip-pose-walk-a": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Pip walks to the right in a side three-quarter view with a clear stride. The near (right) arm swings forward across the chest and the far arm swings back. In walk-b the near arm swings back and the far arm swings forward, so the arm swing is clearly opposite and the two frames alternate as a walk cycle. The leg silhouettes of the two frames are almost the same (back leg left, front leg right), so which foot is forward is read mainly from the arm swing, not from the leg depth. That is acceptable for a 2-frame cycle. Identity is correct: three gill pairs per side, a green beanie with two cream stripes and a yellow shell, the compass pendant, the yellow sleeveless top, navy shorts and the thick tail. This frame has fewer stitch details on the shorts than walk-b, which is good. Alpha: 57.5% transparent, border 0%, margins L12.5 T1.4 R15.1 B2.6%. The top margin is tight, but the shell is not cropped."
+  },
+  "pip-pose-cheer.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This now clearly reads as a cheer, not a wave. Both arms are raised straight overhead with open hands, and Pip is mid-jump with both feet off the ground and a separate floating contact shadow below. The eyes are squeezed into happy upside-down arcs, the mouth is wide open and the gills are flared. Identity is correct: three gill pairs per side, a striped green beanie with a yellow shell, the compass, the yellow top, navy shorts with toggles, and the tail. Alpha: 54.1% transparent, border max alpha 1 (effectively clean), margins L8.7 T1.2 R8.6 B2.3%. The top margin is tight because the hands reach the top, but nothing is cropped. There is a faint reddish low-alpha fringe around the gill tips, the same as in the other Pip poses. It is not visible on light game backgrounds."
+  },
+  "home-playground.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A round grassy paper base with a corrugated-cardboard rim holds a red-and-yellow slide with a blue ladder, a teal A-frame swing with an orange seat on twisted rope, and a round blue paper pond with three notched lily pads and a pink water lily, plus grass tufts and cream daisies. Every item in the brief is present: a playground by a round blue pond with a slide, a swing and lily pads. There are no trees, so the fruit rule does not apply, and there are no bells. The material is matte cut paper/cardstock consistent with the references. The slide is a little puffy, but it does not read as plastic. Alpha: 43.0% transparent, border max alpha 1, margins L3.7 T14.5 R3.8 B8.8%. The side margins are below the 8% target but nothing is cut off."
+  },
+  "home-bookhouse.r1": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": false, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Regenerate home-bookhouse with the same composition but hang several small round red paper fruit in the curled-paper canopy (no bells), and drop the dashed stitch line on the book roof.",
+    "note": "This does show the bookhouse brief: a round curled-paper tree with a blue house among the leaves, an open red book as the roof with a yellow ribbon bookmark, a bookshelf doorway, a round window, a corrugated platform with a rope rail and a ladder leaning on the trunk. It is not misfiled. However, the tree carries no fruit at all, which breaks the round-2 rule that trees must carry small round fruit. The book roof also has a prominent dashed stitch line, against the 'less stitching' brief. The material and edges are fine: 49.7% transparent, border max alpha 1, margins L7.2 T5.7 R7.8 B5.1%. There are no bells. The sibling file E/home-bookhouse.png satisfies the fruit rule and should be preferred."
+  },
+  "home-bookhouse": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is the correct bookhouse brief: a round curled-paper tree with a light-blue house built among the leaves, an open red book as the roof with fanned cream pages and a yellow ribbon, an arched bookshelf doorway with blank book spines, a round window, a corrugated-cardboard platform and a paper ladder leaning on the trunk. The canopy carries five round orange paper fruit with leaves, so it satisfies the fruit rule. The fruit are orange rather than the reference's red and are a bit larger than 'small', but they read clearly as round fruit. There are no bells and no stitching on the roof. Alpha: 40.6% transparent, border max alpha 1, margins L6.3 T3.2 R6.0 B2.7%. The margins are tight, but the canopy and the base are not cropped."
+  },
+  "stage-cave-island1": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": false, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Regenerate stage-cave-island1 as its own landscape 1536x1024 opaque stage scene: 'the mouth of a friendly paper cave with soft echo rings made of layered paper arcs inside, an empty flat rock in front, meadow and curled-paper trees with small round red fruit framing the left and right edges, dawn light' with no footprints.",
+    "note": "The file has the wrong content and format. It is a pair of pink paper footprints on a transparent 1254x1254 square, the same subject as prop-footprint and the earlier bad prop-stamp, not a cave stage. The brief needs a landscape opaque stage with a cave mouth, layered paper echo arcs and an empty flat rock. The material is fine paper and the alpha is clean (51.8% transparent, border 0%, margins about 4-7%), so it fails only on match. This looks like another misfiled footprint output."
+  },
+  "map-island-open-sea.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A striped red-and-cream paper lighthouse with a navy cap stands on a small layered island with a winding cream path, a dock and a ring of teal paper foam. The light beam is now a solid pale-yellow folded-cardstock cone with visible fold ribs and a flat end face. It has no glow, bloom or translucency, which fixes the previous fail. Three tiny book-shaped islets (red, purple and blue covers) float around it, each topped with a curled-paper tree carrying small round red and orange fruit. There are no bells. The aurora is shown as purple and teal cut-paper ribbons, and the night feel comes from the dark blue and purple grass. The scene itself is not very dark, but it reads as the aurora island. There is no text: the lighthouse windows and door are plain. Alpha: 49.9% transparent, border max alpha 1, margins about 7-9%."
+  },
+  "ref-island1.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is the same composition as ref/try/ref-island1.r1-bells.png: the conch, the S-path with eight yellow stepping discs, the dock, the paper boat, the cliffs, the flowers, the clouds and all four trees are in the same positions. The only change is that the eight hanging yellow bells are now red round fruit hanging from the same short threads. There are no bells anywhere. The fruit are round red paper spheres with faint vertical segment lines and a small green cap, and at full size they could be read as tiny red paper lanterns. They are clearly not bells and are acceptable as 'small round red paper fruit'. This file is byte-identical to ref/ref-island1.png (same MD5), so the active reference has already been replaced. It is an opaque 1536x1024 scene with dawn sky, matte paper, cardboard cliffs and teal paper waves. The light dashed stitching on the conch and grass is unchanged from the approved original."
+  },
+  "prop-stamp.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is now a stamp, not footprints. A chunky round wooden-look handle made of layered tan/orange cardstock bands sits on a collar above a thick round coral paper base, standing upright. The blank coral face is turned slightly toward the viewer. The material is matte layered paper with visible cut edges. Alpha: 59.2% transparent, border max alpha 1, margins L14.0 T3.9 R15.5 B2.4%. The bottom margin is tight, but the base and the contact shadow are not cropped."
+  },
+  "map-boat.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is now a paper boat, not a cloud. A classic folded origami boat with a magenta outside and a white/cream inside and sail sits on a small patch of layered teal cut-paper waves with pale highlight strips, in a three-quarter view. Crisp fold creases and paper fibre are visible, matching the brief and the boat in ref-island1. Alpha: 57.9% transparent, border max alpha 1, margins L4.1 T17.9 R3.2 B13.8%. The side margins are under 8%, but the wave tips are not cut off."
+  },
+  "bellSweep": [
+    { "id": "ref-island1", "file": "ref/ref-island1.png", "bells": false, "fitsFruitRef": true, "note": "Byte-identical to ref-island1.r2. Four trees carry round red fruit, and there are no bells." },
+    { "id": "map-island-1", "file": "C/map-island-1.png", "bells": false, "fitsFruitRef": true, "note": "Three curled trees carry clusters of small round red fruit. Conch, S-path and dock match the new reference." },
+    { "id": "map-island-2", "file": "C/map-island-2.png", "bells": false, "fitsFruitRef": true, "note": "The 'trees' are giant colored pencils as briefed, and a few red and orange berries are on the ground. There are no curled trees and no bells." },
+    { "id": "map-island-3", "file": "C/map-island-3.png", "bells": false, "fitsFruitRef": false, "note": "Three curled-paper trees carry no fruit at all. There are no bells, but the round-2 fruit rule is not met." },
+    { "id": "map-island-4", "file": "C/map-island-4.png", "bells": false, "fitsFruitRef": true, "note": "Only round bushes and wheat, with no trees. The market stalls hold fruit baskets, and there are no bells." },
+    { "id": "map-island-5", "file": "C/map-island-5.png", "bells": false, "fitsFruitRef": true, "note": "Three curled trees carry round red and orange fruit. The clock tower face is blank, and there are no bells." },
+    { "id": "map-island-6", "file": "C/map-island-6.png", "bells": true, "fitsFruitRef": false, "note": "The six path lanterns are glowing yellow bell-shaped shades hanging from curled hooks and read as bells. The two curled trees (teal and navy) carry no fruit." },
+    { "id": "island1-level-map", "file": "D/island1-level-map.png", "bells": true, "fitsFruitRef": false, "note": "The brief itself asked for 'trees hung with tiny paper bells'. Five trees carry about ten yellow paper bells and no fruit. The bubble-disc path is also the old design superseded by island1-path-map." },
+    { "id": "island1-path-map", "file": "G/island1-path-map.r3.png", "bells": false, "fitsFruitRef": false, "note": "There are no bells. The middle grove trees carry red and orange fruit, but the three top-row trees and the right-edge tree have none. This is a minor deviation from 'trees carry small round fruit'." },
+    { "id": "map-sea-bg7", "file": "G/map-sea-bg7.png", "bells": false, "fitsFruitRef": true, "note": "Sea-only book background with no trees and no bells." },
+    { "id": "home1-far", "file": "E/home1-far.png", "bells": false, "fitsFruitRef": true, "note": "Sky and sea with a tiny hazy island silhouette. There are no trees and no bells." },
+    { "id": "home1-mid", "file": "E/home1-mid.png", "bells": false, "fitsFruitRef": true, "note": "Hills, a path, flowers and a sea strip. There are no trees and no bells." },
+    { "id": "home1-front", "file": "E/home1-front.png", "bells": false, "fitsFruitRef": true, "note": "Grass, flowers and a bush with round red berries. There are no trees and no bells." },
+    { "id": "home-piphouse", "file": "E/home-piphouse.png", "bells": false, "fitsFruitRef": true, "note": "A cottage with grass and flowers. There are no trees and no bells." },
+    { "id": "home-bookstand", "file": "E/home-bookstand.png", "bells": false, "fitsFruitRef": true, "note": "A grassy mound with a book stand. There are no trees and no bells." },
+    { "id": "stage-stump-island1", "file": "F/stage-stump-island1.png", "bells": false, "fitsFruitRef": false, "note": "The two framing curled-paper trees at the left and right edges carry no fruit. There are no bells." },
+    { "id": "stage-desk-island1", "file": "F/stage-desk-island1.png", "bells": false, "fitsFruitRef": true, "note": "The desk is in the foreground, with only distant hills in the backdrop and a potted plant. There are no trees with missing fruit and no bells." },
+    { "id": "stage-book-island1", "file": "F/stage-book-island1.png", "bells": false, "fitsFruitRef": true, "note": "Indoor reading nook with a potted curled plant. There are no trees and no bells." }
+  ]
+}

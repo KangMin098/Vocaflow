@@ -1,0 +1,15 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 13, "date": "2026-12-22" },
+  "map-sea-bg7.r3": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Layered cut-paper waves in an open felt-cover book with dawn-to-dusk sky; no flat discs at the 7 island spots (inner-core luminance 92-107, sd 29-36, same as the surrounding sea). All 7 check circles sit on the dotted route below the horizon (y 327-625 of 1024), clear of sky, book edge and each other (closest centre gap about 258px against 207px for two radii)."
+  },
+  "paper-grain.r3": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "512x512 3ch, mean 240.01 and sd 4.97. Wrap seams col 2.16 / row 3.63 are close to interior neighbour diffs of 1.96 / 3.02. Shifts 128/171/256/341/384 in x, y and diagonal all give an MAD of 5.46-5.57, which is the decorrelated level, so there is no internal periodicity (the earlier shift-256 diff of 0 is gone), and no repeating marks were seen."
+  }
+}

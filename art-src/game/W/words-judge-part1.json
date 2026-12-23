@@ -1,0 +1,399 @@
+{
+  "bear": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "두꺼운 갈색 펠트 곰 인형, 테두리 깨끗(발 아래 얇은 접지 그림자만). 기존 캐릭터와 닮지 않은 일반 테디형."
+  },
+  "book": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨간 표지·크림색 책등·종이 층이 보이는 닫힌 책. 기준 재료의 책과 같은 질감, 글자 없음."
+  },
+  "cup": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "청록 펠트 머그, 손잡이 구멍은 의도된 빈 공간. milk/water 로 읽힐 내용물 없음."
+  },
+  "egg": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 알이 종이띠 둥지에 놓임. 둥지 틈의 투명은 짜임 사이 공간이며 알이 주인공이라 bird 로 읽히지 않음."
+  },
+  "hat": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨간 챙 모자에 노란 띠, 바느질 패널 결이 보임. 모자 형태가 지배적이라 red 로 읽히지 않음."
+  },
+  "moon": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "노란 펠트 초승달에 잠든 얼굴(사람 얼굴 아님), 층이 진 종이 두께가 보임. sun/star 와 형태가 분명히 다름."
+  },
+  "rain": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "층진 파란 펠트 구름에 실로 매단 물방울 셋. 구름+떨어지는 방울이라 water 보다 rain 으로 읽힘."
+  },
+  "star": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "접힌 노란 카드 오각별, 능선 그림자로 두께 표현. 테두리 깨끗."
+  },
+  "sun": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "노란 원판에 주황 삼각 광선, 웃는 얼굴. 다른 섬 1 낱말(hot/happy)보다 sun 이 확실함."
+  },
+  "red": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨강 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "blue": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "파랑 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "pink": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "분홍 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "yellow": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "노랑 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "green": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "초록 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "orange": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "주황 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "brown": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "갈색 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "black": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "검정 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨."
+  },
+  "white": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false
+    },
+    "confusable": "no",
+    "fix": "Remove the baked-in grey halo and ground shadow ring around the splat and dots; keep a clean cut paper edge with only a subtle warm-grey side thickness, matching the other color splats.",
+    "note": "색 묶음 중 유일하게 얼룩·작은 점 둘레에 회색 띠(바닥 그림자 겹줄)가 구워져 있어 4배 확대 시 테두리가 지저분하고 다른 색 그림과 가장자리 처리가 다름. 색 자체는 다른 8색과 혼동 없음."
+  },
+  "one": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 1개(가운데) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "two": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 2개(1줄) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "three": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 3개(1줄) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "four": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 4개(2×2) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "five": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 5개(주사위형) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "six": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 6개(3+3) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "seven": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 7개(4+3) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "eight": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 8개(4+4) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "nine": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 9개(3×3) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "ten": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 10개(5+5) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent",
+    "round": "words-r1",
+    "date": "2026-12-22"
+  }
+}

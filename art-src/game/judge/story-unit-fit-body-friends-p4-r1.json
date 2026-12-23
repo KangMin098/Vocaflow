@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-body-friends-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화 모모와 얼굴 형태, 색감, 종이 질감이 일치하며 웃는 입이 화면 중앙에 크게 선명하게 보인다. 얼굴 일부가 잘린 것은 입을 강조하는 자연스러운 확대 구도이며 불필요한 대상이나 문자는 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

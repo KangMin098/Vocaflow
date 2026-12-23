@@ -1,0 +1,84 @@
+// apps/web/src/components/kids/papercut/PaperBook.tsx
+// 그림책 읽기 — 게임 그림 무대(읽기 쉼터 stage-book-island1) 위에 펼친 종이 책 한 권. 책은 네모가 허락된 유일한 물건이다.
+// 판정·저장·쪽 넘김·낭독 따라 읽기는 BookActivity 가 그대로 갖는다 — 이 화면은 그 상태를 받아 모습만 그린다(PaperChoice 와 같은 나눔).
+// 선 아이콘 없음: 앞 장면 = 거꾸로 선 발자국, 다시 읽어 주기 = 나팔새, 다음 = 발자국(Next). 쪽 표시는 숫자 대신 종이 잎.
+'use client'
+import { useRef, type ReactNode } from 'react'
+import { useHoldScene } from './game-art/hold'
+import { KidsFigure } from '../KidsFigure'
+import type { KidsWord } from '../contracts'
+import { wobble } from './PapercutRoot'
+import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { useRegisterActiveScene } from './game-art/active-scene'
+import { Footprint, HornBird, PipFigure } from './art'
+import './paper-book.css'
+
+export interface PaperBookSpot { x: number; y: number; word: KidsWord; active: boolean; onPress: () => void }
+
+export interface PaperBookProps {
+  image: string
+  imageAlt: string
+  page: number
+  pageCount: number
+  spots: readonly PaperBookSpot[]
+  showWordArt: boolean
+  tokens: readonly { text: string; lit: boolean }[]
+  narrating: boolean
+  credit: ReactNode
+  canBack: boolean
+  onBack: () => void
+  onReadAloud: () => void
+  next: ReactNode
+  status: ReactNode
+}
+
+function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, tokens, narrating, credit, canBack, onBack, onReadAloud, next, status }: PaperBookProps) {
+  const artOn = useGameArtOn()
+  const stage = useLayer('stage-book-island1')
+  const self = useRef<HTMLDivElement>(null)
+  useHoldScene(self)
+  return (
+    <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined}>
+      {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
+      <div className="pb-book" data-papercut-book="reading">
+        <span className="pb-cover" aria-hidden="true" />
+        <div className="pb-page" data-page={page}>
+          {/* 저자 그림은 제 비율 그대로 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="pb-picture" src={image} alt={imageAlt} />
+          {spots.map((spot, index) => (
+            <button key={index} type="button" className="pc-touch pb-spot" data-active={spot.active || undefined} data-art={showWordArt || undefined}
+              style={{ left: `${spot.x}%`, top: `${spot.y}%` }} aria-label={`${spot.word.word} 듣기`}
+              onClick={event => { wobble(event.currentTarget, 'paper-tick'); spot.onPress() }}>
+              {showWordArt ? <KidsFigure word={spot.word} size={104} /> : <span className="pb-spot-dot" aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+        {tokens.length > 0 && (
+          <p className="pb-line" lang="en" data-reading={narrating || undefined}>
+            {tokens.map((token, index) => <span key={index} data-lit={token.lit || undefined}>{token.text} </span>)}
+          </p>
+        )}
+      </div>
+      {credit}
+      <span className="pb-pip" aria-hidden="true" onPointerDown={event => wobble(event.currentTarget, 'paper-flap')}>
+        <PipFigure state={narrating ? 'listen' : 'idle'} pose={narrating ? 'listen' : 'read'} />
+      </span>
+      <nav className="pb-tools" aria-label="책 넘기기">
+        <button type="button" className="pc-touch pb-back" aria-label="앞 장면" aria-disabled={!canBack || undefined} data-disabled={!canBack || undefined} onClick={event => { if (!canBack) { wobble(event.currentTarget, 'paper-tick'); return } wobble(event.currentTarget, 'paper-swish'); onBack() }}><Footprint size={60} /></button>
+        <button type="button" className="pc-touch pb-read" aria-label="이 장면 읽어 주기" onClick={event => { wobble(event.currentTarget, 'paper-flap'); onReadAloud() }}><HornBird singing={narrating} /></button>
+        <span className="pb-leaves" data-papercut-book="ribbon" role="img" aria-label={`${pageCount}장 중 ${page + 1}장`}>
+          {Array.from({ length: pageCount }, (_, index) => <i key={index} data-active={index === page || undefined} data-read={index < page || undefined} />)}
+        </span>
+        {next}
+      </nav>
+      {status}
+    </div>
+  )
+}
+
+/** 화면 단위 그림 스위치 — book 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
+export function PaperBook(props: PaperBookProps) {
+  useRegisterActiveScene('book')
+  return <ArtScene name="book"><PaperBookScene {...props} /></ArtScene>
+}

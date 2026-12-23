@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-dress-up-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 모양·비율·색이 일치하는 초록색 종이 버킷햇이 화면 중앙에 크게 보인다. 종이의 결과 두께, 따뜻한 빛과 그림자가 자연스럽고 글자나 다른 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

@@ -9,6 +9,9 @@ import { withArt } from '@/lib/play-content/words'
 import { KidsActivityView } from './Activities'
 import { Moru } from './Moru'
 import { ACTIVITY_REGISTRY } from './activities/registry'
+import { usePaperScreen } from './papercut/screen-context'
+import { PipHouse } from './papercut/art'
+import { sfx } from '@/lib/play-content/sfx'
 
 const STOPS = [[15, 49], [31, 38], [49, 34], [65, 40], [82, 49]] as const
 
@@ -137,6 +140,8 @@ export function KidsParentGate({ onClose, onPass }: { onClose: () => void; onPas
 
 export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
   const hintId = useId()
+  // 종이 장면이면 같은 길게 누르기를 핍의 집 한 채로 그린다(글·선 아이콘 없음).
+  const paper = usePaperScreen() !== null
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const activePointer = useRef<number | null>(null)
   const [holding, setHolding] = useState(false)
@@ -144,6 +149,7 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
   function begin() {
     if (timer.current) return
     setHolding(true)
+    if (paper) sfx('paper-tick')
     timer.current = setTimeout(() => { timer.current = null; setHolding(false); onOpen() }, 800)
   }
   useEffect(() => {
@@ -151,7 +157,7 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
     window.addEventListener('blur', cancelWindowHold)
     return () => { window.removeEventListener('blur', cancelWindowHold); if (timer.current) clearTimeout(timer.current) }
   }, [])
-  return <><button type="button" className="kids-button kids-hold-exit" data-holding={holding} aria-label="코스 나가기 확인" aria-describedby={hintId}
+  return <><button type="button" className={paper ? 'pc-touch pc-frame-exit' : 'kids-button kids-hold-exit'} data-holding={holding} aria-label="코스 나가기 확인" aria-describedby={hintId}
     onPointerDown={event => { if (event.button !== 0 || activePointer.current !== null) return; activePointer.current = event.pointerId; event.currentTarget.setPointerCapture?.(event.pointerId); begin() }}
     onPointerMove={event => {
       if (activePointer.current !== event.pointerId) return
@@ -168,9 +174,9 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
     onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); cancel(); onOpen() } else if (event.key === ' ') { event.preventDefault(); if (!event.repeat) begin() } }}
     onKeyUp={event => { if (event.key === ' ') { event.preventDefault(); cancel() } }}
     onClick={event => { if (event.detail === 0) { cancel(); onOpen() } }}>
-    <ArrowLeft size={30} />
-    <span aria-hidden="true" lang="en">Hold</span>
-  </button><span id={hintId} className="kids-sr">길게 누르거나 Enter 키를 누르면 나가기 확인이 열려요.</span></>
+    {paper ? <PipHouse size={64} /> : <><ArrowLeft size={30} />
+    <span aria-hidden="true" lang="en">Hold</span></>}
+  </button><span id={hintId} className={paper ? 'pc-sr' : 'kids-sr'}>길게 누르거나 Enter 키를 누르면 나가기 확인이 열려요.</span></>
 }
 
 export function KidsBookReplay({ activity, play, stopAudio, onClose, onBookBegin, onBookPage, audioRecovery, playingAudio, audioPosition }: { playingAudio?: string | null; audioPosition?: () => number; activity: Extract<KidsActivity, { kind: 'book' }>; play: (src: string) => void; stopAudio?: () => void; onClose: () => void; onBookBegin?: (readId: string) => Promise<void | import('./contracts').KidsBookPosition>; onBookPage?: (readId: string, pageIndex: number) => Promise<void>; audioRecovery?: ReactNode }) {

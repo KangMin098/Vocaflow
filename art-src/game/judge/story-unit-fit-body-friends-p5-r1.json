@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-body-friends-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "모모의 펼친 손 하나가 화면 중앙에 크게 보이며 손가락 다섯 개가 분명하다. 원화와 얼굴·색상·종이 질감이 일치하고 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}
