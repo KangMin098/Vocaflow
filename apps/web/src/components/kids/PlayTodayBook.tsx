@@ -8,6 +8,7 @@
  * 읽어 주기 책에 미리 만나기 낱말(pick.meet)이 있으면 책 앞에서 그림과 함께 먼저 만난다(10차 — 채점·기록 없음, 소리 없는 낱말은 그림만).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { markBookShown } from '@/lib/play-device/book-shown'
 import Image from 'next/image'
 import { Bookmark, BookOpen, Check, Ear, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
@@ -33,7 +34,7 @@ export type TodayBookMore = (afterBookId: string, bookmarkId: string | null) => 
 /** 고른 뒤 정답 그림을 서버에 묻는다 — 아이 화면 값에는 정답이 없다(withoutAnswers). 없으면(미리보기) 책 값의 정답을 쓴다. */
 export type TodayBookChecker = (bookId: string, index: number, choice: string) => Promise<{ answer: string }>
 
-export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onCheck, onMore }: { pick: TodayBookPick; childId?: string | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker; onMore?: TodayBookMore }) {
+export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onCheck, onMore, now = () => new Date() }: { pick: TodayBookPick; childId?: string | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker; onMore?: TodayBookMore; now?: () => Date }) {
   // 지금 읽는 책 — 처음엔 오늘의 책, 다 읽으면 「한 권 더」에서 고른 책.
   const [current, setCurrent] = useState<{ pick: TodayBookPick; source: 'today' | 'more'; startPage: number }>({ pick: todayPick, source: 'today', startPage: 0 })
   const { pick, source } = current
@@ -46,6 +47,9 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
   const onPage = useCallback((page: number) => { lastPage.current = page; clock.current?.at(page) }, [])
   const stopBudget = useCallback(() => { if (budgetTimer.current !== null) window.clearTimeout(budgetTimer.current); budgetTimer.current = null }, [])
   useEffect(() => stopBudget, [stopBudget])
+  // 12차: 책 자리에 내보인 날을 기기에 적는다 — 섬 1~2 오늘의 책 차례(안 만난 책 먼저)에서 읽지 않고 지나간 날을 채운다.
+  const nowRef = useRef(now)
+  useEffect(() => { markBookShown(childId, todayPick.book.id, nowRef.current()) }, [childId, todayPick.book.id])
   // 부르는 쪽이 렌더마다 새 함수를 넘겨도 표지 셋을 다시 묻지 않게 마지막 값만 쥔다.
   const moreRef = useRef(onMore)
   useEffect(() => { moreRef.current = onMore }, [onMore])

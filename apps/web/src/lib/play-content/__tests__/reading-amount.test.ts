@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   bookStorySeconds, bookWordCount, clampWay, countQuickPages, createPageClock, dwellSummary, isSkimmed, isTodayBookRead, pageDwellSeconds,
-  passedMilestones, readingTotals, readingWeek, readShelfIds, shiftDay, aloneShare, type ReadingRecord,
+  passedMilestones, readingTotals, kstRange, readingWeek, readShelfIds, shiftDay, aloneShare, type ReadingRecord,
 } from '../reading-amount'
 
 const rec = (over: Partial<ReadingRecord>): ReadingRecord => ({ bookId: 'b1', at: '2026-12-21T01:00:00Z', mode: 'alone', way: 'alone', wordCount: 100, pageCount: 10, quickPages: 0, ...over })
@@ -46,13 +46,14 @@ describe('읽은 양 세기', () => {
     expect(totals.byWay).toEqual({ alone: 1, together: 1, aloud: 1 })
     expect(totals.listenedSeconds).toBe(60)
   })
-  it('같은 책은 하루(한국 날짜) 한 번 — 다음 날은 다시 센다', () => {
+  it('같은 책은 하루(한국 날짜) 한 번 — 다음 날은 다시 읽은 책으로 센다(12차)', () => {
     const totals = readingTotals([
       rec({ at: '2026-12-21T00:00:00Z' }), rec({ at: '2026-12-21T14:59:00Z' }), // 한국 21일
       rec({ at: '2026-12-21T15:00:00Z' }), // 한국 22일
     ])
-    expect(totals.books).toBe(2)
-    expect(totals.words).toBe(200)
+    expect(totals.books).toBe(1)
+    expect(totals.rereads).toBe(1)
+    expect(totals.words).toBe(100)
   })
   it('같은 날 같은 책은 가장 혼자에 가까운 방식 한 건', () => {
     const totals = readingTotals([rec({ way: 'aloud', mode: 'aloud', listenedSeconds: 30 }), rec({ way: 'alone', at: '2026-12-21T02:00:00Z' })])
@@ -61,9 +62,26 @@ describe('읽은 양 세기', () => {
     expect(totals.words).toBe(100)
     expect(totals.listenedSeconds).toBe(30)
   })
+  it('다시 읽기(12차): 앞선 날 읽은 책을 다른 날 다시 읽으면 rereads 로만 — 책·방식·낱말에 넣지 않고 들은 시간은 더한다', () => {
+    const records = [
+      rec({ at: '2026-12-10T01:00:00Z' }),
+      rec({ at: '2026-12-21T01:00:00Z', way: 'aloud', mode: 'aloud', listenedSeconds: 50 }),
+      rec({ at: '2026-12-21T03:00:00Z' }), // 같은 날 같은 책은 한 번
+      rec({ bookId: 'b2', at: '2026-12-21T04:00:00Z' }),
+      rec({ bookId: 'b2', at: '2026-12-22T04:00:00Z', source: 'shelf' }),
+    ]
+    const week = readingTotals(records, kstRange('2026-12-21', '2026-12-27'))
+    expect(week).toEqual({ books: 1, rereads: 2, byWay: { alone: 1, together: 0, aloud: 0 }, words: 100, listenedSeconds: 50 })
+    // 처음 읽은 날이 기간 안이면 그날은 읽은 책
+    expect(readingTotals(records, kstRange('2026-12-10', '2026-12-10'))).toMatchObject({ books: 1, rereads: 0 })
+    // 빨리 넘긴 첫 읽기는 처음 읽은 날이 아니다 — 다음 날 제대로 읽으면 그날이 처음
+    expect(readingTotals([rec({ at: '2026-12-20T01:00:00Z', quickPages: 9 }), rec({ at: '2026-12-21T01:00:00Z' })])).toMatchObject({ books: 1, rereads: 0 })
+    // 이정표(읽은 낱말)도 다시 읽기로 늘지 않는다
+    expect(passedMilestones(readingTotals(Array.from({ length: 20 }, (_, i) => rec({ at: new Date(Date.UTC(2026, 11, 1 + i, 1)).toISOString() }))).words)).toEqual([])
+  })
   it('빨리 넘긴 책은 책·낱말·들은 시간 모두 세지 않는다', () => {
     const totals = readingTotals([rec({ quickPages: 5 }), rec({ bookId: 'x', way: 'aloud', mode: 'aloud', listenedSeconds: 40, quickPages: 9 })])
-    expect(totals).toEqual({ books: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 })
+    expect(totals).toEqual({ books: 0, rereads: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 })
   })
   it('듣기만은 책 수에 넣지 않고 들은 시간만', () => {
     const totals = readingTotals([rec({ way: 'listen', mode: 'aloud', source: 'listen-only', listenedSeconds: 120, pageCount: undefined, quickPages: undefined }), rec({ way: 'listen', mode: 'aloud', source: 'listen-only', listenedSeconds: 120, pageCount: undefined, quickPages: undefined })])

@@ -13,6 +13,7 @@ import { todayBookShelf, type ShelfBook, type ShelfBundleRow } from '@/lib/play-
 import { pickTodayBook, withoutAnswers, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { readAloudChoice } from '@/lib/play-content/read-aloud-fit'
 import { activityWords, type KidsCourse } from '../contracts'
+import { BOOK_SHOWN_COOKIE, bookShownMeetings } from '@/lib/play-device/book-shown'
 
 const sounds = vi.hoisted(() => ({ book: [] as string[], prompt: [] as string[] }))
 // 책 소리: 재생한 주소를 적고 곧 끝난 것으로 알린다(실제 기기 재생·해시 대조는 useBookAudio 시험이 맡는다).
@@ -75,7 +76,9 @@ describe('읽어 주기 걷기 — Opposite Play(10차, 배운 낱말은 시험 
     const pick: TodayBookPick = withoutAnswers(serverPick)
     const onRecord = vi.fn(async () => ({ ok: true }))
     const onCheck = vi.fn(async (_book: string, index: number) => ({ answer: serverPick.book.questions[index].answer }))
-    await act(async () => root.render(<PlayTodayBook pick={pick} childId="child-a" onRecord={onRecord} onCheck={onCheck} />))
+    await act(async () => root.render(<PlayTodayBook pick={pick} childId="5146a57f-f1a9-4806-8ddc-8296e66c376c" onRecord={onRecord} onCheck={onCheck} now={() => now} />))
+    // 12차: 책 자리에 내보인 날을 기기에 적는다(읽기 전에도) — 다음 날 차례에서 이 책은 「만난 책」.
+    expect(bookShownMeetings(document.cookie.split('; ').find(item => item.startsWith(`${BOOK_SHOWN_COOKIE}=`))?.slice(BOOK_SHOWN_COOKIE.length + 1), '5146a57f-f1a9-4806-8ddc-8296e66c376c', [id])).toEqual([{ bookId: id, at: '2026-12-23T12:00:00+09:00', shown: true }])
     await press(byLabel('오늘의 책 Opposite Play 읽기'))
 
     // 미리 만나기: go 하나, 소리 없이(point_only) 첫 쪽 그림을 가리킨다.

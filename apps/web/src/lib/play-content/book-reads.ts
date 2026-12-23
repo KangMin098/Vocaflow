@@ -240,7 +240,33 @@ export interface TodayBookPick {
  * 읽지 않은 책이 하나도 없으면 null(부족 표시는 호출 쪽이 재고 패널로).
  * island 가 1~2 이면 그림 책 표시(pictureLed)만 보고 읽어 주기로 준다 — 맞는 책이 없으면 null(아이 화면은 오늘의 책 순서를 건너뛴다).
  */
-export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords: Iterable<string>; readBookIds: Iterable<string>; now: Date; island?: number }): TodayBookPick | null {
+/**
+ * 책을 「만난」 기록(12차): 읽은 책 기록(서버 · at = 읽은 시각)과 그날 책 자리에 내보인 기록(기기 · shown).
+ * 섬 1~2 오늘의 책 고르기의 차례에만 쓴다 — 아직 안 만난 책 먼저, 다 만났으면 가장 오래전에 만난 책.
+ */
+export interface BookMeeting { bookId: string; at: string; shown?: boolean }
+
+/**
+ * 섬 1~2 읽어 줄 책 차례(12차 — 11차 고칠 안): 읽은 책을 거르지 않고 되는 책(ranked, 앱 순서) 모두를 후보로,
+ * ① 오늘 이미 책 자리에 내보인 책이 있으면 그 책(하루 안에서는 같은 책) ② 아직 안 만난 책 ③ 가장 오래전에 만난 책.
+ */
+function rotateAloud<T extends { book: TodayBook }>(ranked: readonly T[], meetings: readonly BookMeeting[], now: Date): T | undefined {
+  const today = kstDay(now)
+  const shownToday = new Set(meetings.filter(item => item.shown && Number.isFinite(Date.parse(item.at)) && kstDay(item.at) === today).map(item => item.bookId))
+  const kept = ranked.find(item => shownToday.has(item.book.id))
+  if (kept) return kept
+  const last = new Map<string, number>()
+  for (const item of meetings) {
+    const at = Date.parse(item.at)
+    const time = Number.isFinite(at) ? at : Number.NEGATIVE_INFINITY
+    if (!last.has(item.bookId) || time > last.get(item.bookId)!) last.set(item.bookId, time)
+  }
+  const fresh = ranked.find(item => !last.has(item.book.id))
+  if (fresh) return fresh
+  return ranked.map((item, order) => ({ item, order })).sort((a, b) => last.get(a.item.book.id)! - last.get(b.item.book.id)! || a.order - b.order)[0]?.item
+}
+
+export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords: Iterable<string>; readBookIds: Iterable<string>; now: Date; island?: number; meetings?: readonly BookMeeting[] }): TodayBookPick | null {
   const read = new Set(input.readBookIds)
   const learned = [...input.learnedWords]
   const unread = books.filter(book => !read.has(book.id))
@@ -251,7 +277,10 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
   if (stage === '가' || stage === '나') {
     const own = unread.filter(book => stageOf(book.level) === stage)
     if (input.island! <= 2) {
-      const picture = rankAloud(own.filter(book => book.pictureLed && book.level <= 2), learned)[0]
+      // 12차: 읽은 책도 후보 — 안 만난 책 먼저, 다 만났으면 가장 오래전에 만난 책. 만난 기록이 없으면 읽은 책 기록(시각 모름 = 가장 오래전).
+      const meetings = input.meetings ?? [...read].map(bookId => ({ bookId, at: '' }))
+      const all = books.filter(book => stageOf(book.level) === stage && book.pictureLed && book.level <= 2)
+      const picture = rotateAloud(rankAloud(all, learned), meetings, input.now)
       return picture ? withMeet({ book: picture.book, coverage: bookCoverage(picture.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: false, aloudFit: picture.fit.ratio }, learned, input.island!) : null
     }
     const scoredOwn = own.map(book => ({ book, coverage: bookCoverage(book, learned, input.now) }))

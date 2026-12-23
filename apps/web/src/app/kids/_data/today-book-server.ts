@@ -21,6 +21,9 @@ import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEn
 import { pictureWalkOffer, pictureWalkShelf, walksFirst, type PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { devGuideBranchOpen } from './guide-server'
+import { cookies } from 'next/headers'
+import { BOOK_SHOWN_COOKIE, bookShownMeetings } from '@/lib/play-device/book-shown'
+import type { BookMeeting } from '@/lib/play-content/book-reads'
 
 /**
  * 개발 확인용 그림 산책 앞세우기(10차 — 실제 화면 확인): 개발 가지가 열린 자녀(devGuideBranchOpen)에게만 PLAY_DEV_WALK_FIRST 의 책 id 를 앞에 세운다.
@@ -105,6 +108,12 @@ export async function loadBookShelves(failure: 'empty' | 'retry' = 'empty', nowM
   }
 }
 
+/** 기기가 적은 「책 자리에 내보인 날」(12차). 요청 밖(쿠키를 못 읽는 곳)이면 빈 목록. */
+async function shownMeetingsOf(childId: string, shelfIds: readonly string[]): Promise<BookMeeting[]> {
+  try { return bookShownMeetings((await cookies()).get(BOOK_SHOWN_COOKIE)?.value, childId, shelfIds) }
+  catch { return [] }
+}
+
 /** 보호자 설정의 예산 칸(daily_limit · daily_limit_chosen). 칸이 없는 옛 DB(42703)면 daily_limit 만 다시 읽는다. 읽지 못하면 행 없음. */
 async function guardianLimitOf(childId: string): Promise<{ storedLimit: number | null; chosen: boolean | null }> {
   const { db, guardianId } = await guardianClient()
@@ -149,7 +158,9 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   const [learnedWords, shelves] = await Promise.all([learnedWordsOf(done), loadBookShelves('empty', now.getTime())])
   // 아이 화면으로 나가는 값 — 정답은 지운다(채점·정답 보여 주기는 서버 액션).
   const pickIsland = bookPickIsland(island)
-  const pick = pickTodayBook(shelves.today, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland })
+  // 12차 만남: 서버의 읽은 책 기록 먼저, 읽지 않고 지나간 날은 기기에 적힌 「책 자리에 내보인 날」(쿠키 — 못 읽으면 읽은 기록만).
+  const meetings: BookMeeting[] = [...reads.map(read => ({ bookId: read.bookId, at: read.at })), ...await shownMeetingsOf(childId, shelves.today.map(book => book.id))]
+  const pick = pickTodayBook(shelves.today, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland, meetings })
   // 읽어 줄 책이 없으면 그림 산책(보완 2026-12-22 — 첫 걷기 §1). 그림 산책 책은 구간 가 책이라(섬 값 없음 · 계약 판 10) 구간 가에만 — 구간 나는 맞는 책이 없으면 자리를 비운다(§2 구간 일치).
   // 섬을 모르면(끝낸 유닛 없음 · 유닛이 섬 목록에 없음) 섬 1·구간 가로 본다(7차 bookPickIsland) — 학년으로 짐작하지 않는다.
   const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: walksFirst(shelves.walks, devWalkFirstIds(childId)), readBookIds: reads.map(read => read.bookId) })

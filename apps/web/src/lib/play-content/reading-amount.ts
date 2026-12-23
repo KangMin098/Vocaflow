@@ -36,8 +36,10 @@ export interface ReadingRecord {
 }
 
 export interface ReadingTotals {
-  /** 읽은 책(같은 책 하루 한 번, 빨리 넘긴 책·듣기만 제외) */
+  /** 읽은 책(같은 책 하루 한 번, 빨리 넘긴 책·듣기만 제외) — 처음 읽은 날만(12차: 다시 읽기는 rereads) */
   books: number
+  /** 다시 읽은 책(12차): 앞선 날에 이미 읽은 책을 다른 날 다시 읽은 것(같은 책 하루 한 번). 읽은 책·방식·읽은 낱말·이정표에 넣지 않는다. */
+  rereads: number
   byWay: Record<'alone' | 'together' | 'aloud', number>
   /** 읽은 낱말(혼자·같이만) */
   words: number
@@ -123,9 +125,17 @@ const kstDay = (at: string) => new Date(Date.parse(at) + 9 * 3600000).toISOStrin
 /**
  * 기간 안의 읽은 양. included 는 기록 시각(at)으로 기간을 고른다.
  * 같은 책은 하루 한 번 — 그날 가장 혼자에 가까운 방식 한 건만 책·낱말로 센다. 들은 시간은 빨리 넘기지 않은 기록마다 더한다.
+ * 앞선 날에 읽은 책을 다시 읽은 날은 rereads 로만 센다(12차 — 읽은 책·방식·읽은 낱말·이정표에 넣지 않는다, 들은 시간은 더한다).
  */
 export function readingTotals(records: readonly ReadingRecord[], included: (at: string) => boolean = () => true): ReadingTotals {
-  const totals: ReadingTotals = { books: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 }
+  const totals: ReadingTotals = { books: 0, rereads: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 }
+  // 12차: 책마다 처음 읽은 날(기간 밖 기록까지 모두 본다) — 그 뒤 날의 읽기는 다시 읽기.
+  const firstDay = new Map<string, string>()
+  for (const record of records) {
+    if (!Number.isFinite(Date.parse(record.at)) || isSkimmed(record.pageCount, record.quickPages) || wayOf(record) === 'listen') continue
+    const day = kstDay(record.at)
+    if (!firstDay.has(record.bookId) || day < firstDay.get(record.bookId)!) firstDay.set(record.bookId, day)
+  }
   const best = new Map<string, ReadingRecord>()
   for (const record of records) {
     if (!Number.isFinite(Date.parse(record.at)) || !included(record.at)) continue
@@ -139,6 +149,7 @@ export function readingTotals(records: readonly ReadingRecord[], included: (at: 
   }
   for (const record of best.values()) {
     const way = wayOf(record) as 'alone' | 'together' | 'aloud'
+    if (kstDay(record.at) > firstDay.get(record.bookId)!) { totals.rereads += 1; continue }
     totals.books += 1
     totals.byWay[way] += 1
     if (way === 'alone' || way === 'together') totals.words += clampInt(record.wordCount ?? 0, READING_LIMITS.wordCount)

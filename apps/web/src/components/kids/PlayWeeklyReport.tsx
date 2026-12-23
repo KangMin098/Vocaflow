@@ -50,12 +50,14 @@ const diff = (now: number, before: number, unit: string, than = '그 전 주') =
 const minutesOf = (seconds: number) => Math.round(seconds / 60)
 
 type ReadingTotalsView = NonNullable<KidsGuardianReport['reading']>['week']
-const hasReading = (t: ReadingTotalsView) => t.books > 0 || t.words > 0 || t.listenedSeconds > 0
+const rereadsOf = (t: ReadingTotalsView) => t.rereads ?? 0
+const hasReading = (t: ReadingTotalsView) => t.books > 0 || rereadsOf(t) > 0 || t.words > 0 || t.listenedSeconds > 0
 
 /**
  * 한 기간의 줄. 비교 문구는 비교할 기간에 값이 있을 때만(없으면 null — 빈 기간과의 「+4권」은 그리지 않는다).
  * walks: 이 기기에서 이 아이가 끝까지 넘긴 그림 산책 수(10차) — 모르면 null(줄 없음). 읽은 책·낱말·들은 시간에는 넣지 않는다.
  * 읽은 책이 0권이면 「혼자 읽은 비율」은 그리지 않는다(나눌 책이 없다 — 「기록 없음」이 모자람처럼 읽혔다).
+ * 다시 읽은 책(12차)은 읽은 책에 넣지 않고 있을 때만 따로 한 줄(비교 문구 없음).
  */
 function periodRows(now: ReadingTotalsView, base: ReadingTotalsView, than: string, walks: number | null = null) {
   const compare = hasReading(base)
@@ -66,6 +68,7 @@ function periodRows(now: ReadingTotalsView, base: ReadingTotalsView, than: strin
     { label: '들은 시간', value: `${minutesOf(now.listenedSeconds)}분`, note: compare ? diff(minutesOf(now.listenedSeconds), minutesOf(base.listenedSeconds), '분', than) : null, detail: '읽어 주기·듣기만' },
     { label: '혼자 읽은 비율', value: share === null ? '기록 없음' : `${Math.round(share * 100)}%`, note: shareBase === null ? null : `${than} ${Math.round(shareBase * 100)}%`, detail: null },
   ]
+  if (rereadsOf(now) > 0) rows.splice(1, 0, { label: '다시 읽은 책', value: `${rereadsOf(now)}권`, note: null, detail: '앞서 읽은 책을 다른 날 다시 읽은 것 · 읽은 책 수에는 넣지 않아요' })
   const out = now.books > 0 ? rows : rows.filter(row => row.label !== '혼자 읽은 비율')
   if (walks !== null && walks > 0) out.push({ label: '그림 산책', value: `${walks}권`, note: null, detail: '글 없는 그림책 · 이 기기에서 본 것만' })
   return out
@@ -85,7 +88,7 @@ export function walkCounts(childId: string | null | undefined, report: Pick<Kids
  */
 export function walkOnlyNote(reading: KidsGuardianReport['reading'], walks: { lastWeek: number; thisWeek: number } | null): string | null {
   if (!reading || !walks || walks.lastWeek + walks.thisWeek === 0) return null
-  const books = reading.week.books + (reading.now?.books ?? 0)
+  const books = reading.week.books + rereadsOf(reading.week) + (reading.now ? reading.now.books + rereadsOf(reading.now) : 0)
   if (books > 0) return null
   return '지금은 그림을 넘기며 그림 속 낱말을 짚는 그림 산책으로 책을 만나고 있어요. 코스에서 만난 낱말이 책 글의 대부분이 되면 읽어 주는 책이 함께 열려요.'
 }

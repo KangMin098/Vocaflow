@@ -155,7 +155,7 @@ describe('본 책 기록(기기) — 읽은 양 밖', () => {
     const source = readFileSync(join(__dirname, '../../../components/kids/PlayPictureWalk.tsx'), 'utf8').replace(/^\s*\/\/.*$/gm, '')
     expect(source).not.toMatch(/recordTodayBookRead|recordListenOnly|today-book-actions|play_book_reads|speechSynthesis/)
     // 기록이 없으니 읽은 양 계산에는 나타날 수 없다.
-    expect(readingTotals([])).toEqual({ books: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 })
+    expect(readingTotals([])).toEqual({ books: 0, rereads: 0, byWay: { alone: 0, together: 0, aloud: 0 }, words: 0, listenedSeconds: 0 })
     expect(readShelfIds([])).toEqual([])
   })
 })

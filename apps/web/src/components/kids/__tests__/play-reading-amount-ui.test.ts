@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { readingRows, walkCounts, walkOnlyNote } from '../PlayWeeklyReport'
 import { milestoneLabel } from '../PlayReadShelf'
 
-const totals = (books: number, alone: number, words: number, seconds: number) => ({ books, byWay: { alone, together: books - alone, aloud: 0 }, words, listenedSeconds: seconds })
+const totals = (books: number, alone: number, words: number, seconds: number, rereads = 0) => ({ books, rereads, byWay: { alone, together: books - alone, aloud: 0 }, words, listenedSeconds: seconds })
 
 describe('주간 리포트 읽은 양', () => {
   it('기록이 없으면 칸을 그리지 않는다', () => {
@@ -36,6 +36,21 @@ describe('주간 리포트 읽은 양', () => {
     const rows = readingRows({ week: totals(0, 0, 0, 0), before: totals(0, 0, 0, 0) })!
     expect(rows.lastWeek.map(row => row.label)).toEqual(['읽은 책', '읽은 낱말', '들은 시간'])
     expect(JSON.stringify(rows)).not.toMatch(/남았|목표|더 읽으면|다른 아이|기록 없음/)
+  })
+})
+
+describe('다시 읽은 책(12차)', () => {
+  it('있을 때만 「읽은 책」 바로 아래 따로 한 줄 — 읽은 책 수에는 넣지 않는다', () => {
+    const rows = readingRows({ week: totals(2, 0, 0, 300, 3), before: totals(1, 0, 0, 200) })!
+    expect(rows.lastWeek.map(row => row.label).slice(0, 2)).toEqual(['읽은 책', '다시 읽은 책'])
+    expect(rows.lastWeek[0].value).toBe('2권')
+    expect(rows.lastWeek[1]).toMatchObject({ value: '3권', note: null })
+    expect(readingRows({ week: totals(2, 0, 0, 300), before: totals(1, 0, 0, 200) })!.lastWeek.some(row => row.label === '다시 읽은 책')).toBe(false)
+  })
+  it('다시 읽기만 한 주: 비교·칸은 그대로, 그림 산책만 한 줄은 쓰지 않는다', () => {
+    const reading = { week: totals(0, 0, 0, 120, 2), before: totals(0, 0, 0, 0) }
+    expect(readingRows(reading)!.lastWeek.find(row => row.label === '다시 읽은 책')?.value).toBe('2권')
+    expect(walkOnlyNote(reading, { lastWeek: 1, thisWeek: 0 })).toBeNull()
   })
 })
 
