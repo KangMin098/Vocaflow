@@ -126,6 +126,12 @@ describe('가져갈 한 줄 — 정본', () => {
     expect(endings).toBeGreaterThan(600)
   })
 
+  it('화면에 줄이 나오는 유형은 모두 빈 곳 재료가 있다 — 없으면 채우기도 다시 떠올리기도 열리지 않는다', () => {
+    expect(Object.keys(TAKEAWAYS).filter((id) => !TAKEAWAYS[id].fill)).toEqual([])
+    // 떠올리기는 본질 마디의 빈 곳 하나 — 틀린 조각이 다른 마디의 정답과 겹치면 답이 둘이 된다
+    for (const [id, t] of Object.entries(TAKEAWAYS)) expect(new Set([...t.fill!.holes, ...t.fill!.decoys.map((d) => d.text)]).size, id).toBe(2 + t.fill!.decoys.length)
+  })
+
   it('비울 두 낱말은 한 줄 안에 한 번씩만 나오고, 틀린 조각은 정답 조각과 겹치지 않으며 왜 아닌지 한 문장을 갖는다', () => {
     for (const [id, t] of Object.entries(TAKEAWAYS)) {
       if (!t.fill) continue
