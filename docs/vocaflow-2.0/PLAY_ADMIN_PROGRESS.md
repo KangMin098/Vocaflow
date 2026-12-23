@@ -2,6 +2,16 @@
 
 **2026-12-23 오늘 열린 책 29권(개발) — 10차 원인 고침(publish 연출표 모음·열쇠 재사용) 뒤 publish 꾸러미 46 · 관문 통과 29/51(유닛 맞춤 15 · 구간 가 14) · 개발 발행 29 · 클립 점검 59/59 · 남은 22권(유닛 1~5 다섯 편 포함)은 12-24부터 책 끝내기 차례** (구간 가 개발 열림 = 읽어 줄 책 7 + 오늘 14 · 그림 산책 12)
 
+## 열리는 책 11차 적용(2026-12-24 낮) — 섬 2 유닛 맞춤 26편 ①②③ · 꾸러미 계획 · 읽은 기록 판정 합의
+
+- **승인**(대화 12-24): ① library_books 26행(insert sha 228520b5…) ② 쪽 그림 231장(uploads 목록 sha e8775269… — `[object, sha256]` 목록의 sha, 파일 바이트 sha 1793ff1d… 와 다름) ③ 낭독 98요청(scope ca8fa21f…). 차례 = 섬 1 후보 22권 다 끝낸 뒤 섬 2 유닛 번호 순, 책 끝내기 차례에 섞지 않음.
+- **② 적용**: `upload-pages.mjs … --commit` 올림 222 · 이미 있음 9 · 실패 0 → 다시 확인 올릴 것 0/231.
+- **① 적용**: 미리 `own-unitfit2-%` 0행 · 고정 id 겹침 0 → insert.sql(sha 확인 뒤 Management API) → 26행 ready · 쪽 231 · 되돌리기 `rollback` sha 3acdc056…(`--store-glob 'unit-fit2-*'`).
+- **③ 적용**: 차례 파일 `order-r11.mjs`(대기열 잠금 안 · 계획 뒤 바뀜 검사 · 백업) 7731c4cc… → **b6862502…**(rule `finish-books-r10+isl2-r11` · 섬 2 = 2500+유닛 번호 2501~2530 · 섬 1 후보 최대 2024 · 책 없는 조각 3000). 넣기 98(별칭 1). 정렬 확인: 대기 320 중 섬 2 98이 25~122번째에 붙어 있고 그 사이 다른 요청 0 · 유닛 1→30 단조. 섬 2 가 책 없는 조각 39·다른 책 111 앞에 온다(지시 문자 그대로).
+- **17시 예약**: 차례 sha 가 바뀌어 예약 다시 만듦(`c4c4ffaf`, 12-24 17:07 한 번 · 10차 사슬 그대로 · 섬 2 26권은 이번 publish/관문 대상 아님).
+- **꾸러미·쓰임 계획(쓰기 0 · 승인 대기)**: `bundle-drain export --ids <26>` → 청크 4 두 서브에이전트 채움(이름 0) → `decisions.json`(read_aloud 26) → `build-r5.mts --decisions … --own …/bundle-own --plan-out …/bundles-plan.json` 두 번 같은 sha **c9c327faa96ee920ce1874cd8895b1f150b1b6067537a79bb3f6831eedca975a** — 꾸러미 26(level 2 → 구간 나 · 시리즈 `theme:island-2-units` order = 유닛 번호) · 카탈로그 넣기 26 · 개발 열기 0 · 실패 0 · 26권 검사 통과, 관문에 남은 것 `narration.clear_all` 하나. 쓰기 명령(승인 뒤): 같은 명령 + `--commit --confirm-sha c9c327fa… --actor <개발 제작 uid> --backup <파일>`.
+- **읽은 기록 층 질문 판정**(앱 15차 결함 2): `play_record_book_read` 가 `motto_questions` 로만 판정해 층 질문 책이 「Invalid responses」. 합의는 계약 문서 「합의 — 읽은 기록의 층 질문 판정」 — **작성 세션 = 앱 세션**(`scripts/db/play-method-round16/a-book-read-layer-questions.{up,down}.sql`), 어드민은 중복 SQL 을 쓰지 않는다. 어드민 확인: down 본문 = 지금 DB prosrc(md5 2d75601e…) · 개발 열린 꾸러미 64 중 층 v1 36 모양 이상 0.
+
 ## 열리는 책 11차(2026-12-24 새벽) — 구간 나(섬 2~3) 준비 · 쓰기 0
 
 쓰기 없음(DB·Storage·대기열 0). 아래 DB 쓰기 계획·낭독 범위는 사용자 승인 대기.

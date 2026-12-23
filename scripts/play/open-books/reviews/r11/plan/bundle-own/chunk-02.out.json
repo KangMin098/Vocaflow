@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "bookId": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+      "opening": { "illustration": 3, "word": "pink" },
+      "words": ["puppy", "truck", "button", "brush", "small", "big"],
+      "questions": [
+        { "prompt_ko": "트럭이 나오는 쪽은 어디일까요?", "choices": [1, 2, 4], "answer": 0 },
+        { "prompt_ko": "분홍 단추가 나오는 쪽은 어디일까요?", "choices": [2, 3, 5], "answer": 1 },
+        { "prompt_ko": "작은 강아지가 나오는 쪽은 어디일까요?", "choices": [4, 5, 1], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "빵과 버터 그림에서 노란 버터를 찾아 손가락으로 짚어 보세요." },
+      "home_mission_ko": "집에서 큰 것과 작은 것을 하나씩 찾아 big, small 로 말해 보기",
+      "talk_card": { "question_ko": "강아지는 큰가요, 작은가요?", "answer_en": "It is small." },
+      "taught": ["puppy", "uncle", "truck", "button", "brush", "bread", "butter", "happy"],
+      "names": []
+    },
+    {
+      "bookId": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+      "opening": { "illustration": 2, "word": "map" },
+      "words": ["mad", "happy", "cap", "map", "van", "duck"],
+      "questions": [
+        { "prompt_ko": "파란 승합차가 나오는 쪽은 어디일까요?", "choices": [3, 1, 4], "answer": 0 },
+        { "prompt_ko": "노란 오리가 나오는 쪽은 어디일까요?", "choices": [2, 4, 6], "answer": 1 },
+        { "prompt_ko": "분홍 껌이 나오는 쪽은 어디일까요?", "choices": [7, 8, 5], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'I see a …' 를 따라 말하며 펜, 종, 인형, 양말 그림을 차례로 짚어 보세요." },
+      "home_mission_ko": "집에서 빨간 물건을 찾아 red 라고 말해 보기",
+      "talk_card": { "question_ko": "지도는 어떤가요?", "answer_en": "It is a big map." },
+      "taught": ["mad", "happy", "cap", "map", "van", "gum", "doll", "sock"],
+      "names": []
+    },
+    {
+      "bookId": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+      "opening": { "illustration": 0, "word": "ring" },
+      "words": ["ring", "king", "monkey", "kitchen", "desk", "house"],
+      "questions": [
+        { "prompt_ko": "원숭이와 반지가 나오는 쪽은 어디일까요?", "choices": [1, 5, 3], "answer": 1 },
+        { "prompt_ko": "부엌과 토끼가 나오는 쪽은 어디일까요?", "choices": [2, 4, 0], "answer": 0 },
+        { "prompt_ko": "메달이 나오는 쪽은 어디일까요?", "choices": [6, 8, 7], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "쪽을 넘길 때마다 'Is the ring here?' 를 함께 따라 말해 보세요." },
+      "home_mission_ko": "집에서 방과 부엌을 가리키며 room, kitchen 말해 보기",
+      "talk_card": { "question_ko": "무엇이 보이나요?", "answer_en": "I see a ring." },
+      "taught": ["ring", "king", "room", "kitchen", "desk", "house", "doctor", "hero"],
+      "names": []
+    },
+    {
+      "bookId": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+      "opening": { "illustration": 1, "word": "pencil" },
+      "words": ["pencil", "paper", "pizza", "potato", "piano", "pilot"],
+      "questions": [
+        { "prompt_ko": "피자가 나오는 쪽은 어디일까요?", "choices": [3, 4, 5], "answer": 0 },
+        { "prompt_ko": "파란 피아노가 나오는 쪽은 어디일까요?", "choices": [4, 5, 6], "answer": 1 },
+        { "prompt_ko": "조종사가 나오는 쪽은 어디일까요?", "choices": [2, 6, 7], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "공원 그림에서 큰 나무를 찾아 손가락으로 짚어 보세요." },
+      "home_mission_ko": "집에서 연필과 종이를 찾아 pencil, paper 말해 보기",
+      "talk_card": { "question_ko": "연필은 무슨 색인가요?", "answer_en": "It is yellow and pink." },
+      "taught": ["pencil", "paper", "page", "pizza", "potato", "piano", "pilot", "park"],
+      "names": []
+    },
+    {
+      "bookId": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+      "opening": { "illustration": 2, "word": "train" },
+      "words": ["toy", "taxi", "train", "tent", "tire", "bear"],
+      "questions": [
+        { "prompt_ko": "노란 택시가 나오는 쪽은 어디일까요?", "choices": [1, 4, 3], "answer": 0 },
+        { "prompt_ko": "검은 타이어가 나오는 쪽은 어디일까요?", "choices": [2, 3, 6], "answer": 1 },
+        { "prompt_ko": "갈색 곰이 나오는 쪽은 어디일까요?", "choices": [5, 7], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'Is it a toy?' 를 함께 묻고, 그림 낱말을 영어로 말해 보세요." },
+      "home_mission_ko": "집에서 아끼는 장난감을 보여 주며 그 색을 영어로 말해 보기",
+      "talk_card": { "question_ko": "곰은 무슨 색인가요?", "answer_en": "It is a brown bear." },
+      "taught": ["toy", "taxi", "train", "tire", "tent", "table", "tape", "tail"],
+      "names": []
+    },
+    {
+      "bookId": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+      "opening": { "illustration": 0, "word": "mountain" },
+      "words": ["mountain", "mother", "father", "banana", "carrot", "cookie"],
+      "questions": [
+        { "prompt_ko": "노란 바나나가 나오는 쪽은 어디일까요?", "choices": [3, 4, 5], "answer": 0 },
+        { "prompt_ko": "포크가 나오는 쪽은 어디일까요?", "choices": [5, 6, 7], "answer": 1 },
+        { "prompt_ko": "엄마와 아빠가 함께 나오는 쪽은 어디일까요?", "choices": [1, 2, 8], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "당근 그림에서 주황색을 찾아 짚으며 orange 라고 말해 보세요." },
+      "home_mission_ko": "가족을 한 명씩 가리키며 mother, father 말해 보기",
+      "talk_card": { "question_ko": "산은 어떤가요?", "answer_en": "It is big and green." },
+      "taught": ["mountain", "mother", "father", "family", "banana", "carrot", "cookie", "fork"],
+      "names": []
+    },
+    {
+      "bookId": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+      "opening": { "illustration": 3, "word": "garden" },
+      "words": ["puppy", "truck", "garden", "guitar", "lion", "clock"],
+      "questions": [
+        { "prompt_ko": "기타가 나오는 쪽은 어디일까요?", "choices": [4, 6, 3], "answer": 0 },
+        { "prompt_ko": "사자가 나오는 쪽은 어디일까요?", "choices": [5, 7, 8], "answer": 1 },
+        { "prompt_ko": "강아지와 뼈다귀가 나오는 쪽은 어디일까요?", "choices": [1, 9, 6], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "시계 그림에서 빨간색을 찾아 짚으며 red 라고 말해 보세요." },
+      "home_mission_ko": "집에서 시계를 찾아 clock 이라고 말해 보기",
+      "talk_card": { "question_ko": "트럭은 무슨 색인가요?", "answer_en": "It is red and white." },
+      "taught": ["puppy", "uncle", "truck", "garden", "grass", "girl", "guitar", "clock"],
+      "names": []
+    }
+  ]
+}

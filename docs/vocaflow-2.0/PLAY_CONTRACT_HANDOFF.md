@@ -378,6 +378,18 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 
 - 아직 안 열린 후보 22권(유닛 1~5 다섯 편 포함)은 낭독 또렷한 벌이 모자라 관문에서 걸렸다(narration.clear_all). 12-24 몫부터 책 끝내기 차례로 채운다.
 
+## 합의 — 읽은 기록의 층 질문 판정 (2026-12-24 · DB 함수 · 꾸러미 칸 변경 없음)
+
+- **작성 세션: 앱 세션** — 함수 변경 SQL·되돌리기는 앱 세션이 쓰고(play-method `scripts/db/play-method-round16/a-book-read-layer-questions.{up,down}.sql`, 12-24 05:07 작성 · 미커밋), 사용자 승인 뒤 적용과 앱 응답 보내기 고침도 앱 세션이 한다. 어드민 세션은 같은 SQL 을 따로 쓰지 않고, 꾸러미 데이터 모양 점검과 이 기록만 한다.
+- 까닭(앱 15차 결함 2): `play_record_book_read` 가 응답을 `motto_questions` 로만 판정해, 그 칸이 없는 읽어 줄 책 층 책(§29)의 응답을 「Invalid responses」로 거절 → 읽은 기록 전체가 막힌다. 지금 앱은 그런 책(`layerQuestions`)의 응답을 비워 보낸다.
+- 계약(칸 변경 없음 · 저장 모양 `{ index, choice, correct }` 그대로):
+  - 판정 질문 = `motto_questions` 가 배열이면 그것(지금 그대로), 아니면 `read_aloud.version = 1` 의 `read_aloud.questions`.
+  - 층 질문 응답 `index` = **`read_aloud.questions` 안 위치**(앱 화면 질문 목록의 위치가 아니다 — 앱 `readAloudLayerQuestions` 는 근거 클립 없는 질문을 빼므로 둘이 다를 수 있다. 앱은 화면 질문에 층 위치를 실어 보낸다).
+  - `choice` = 아이가 고른 **삽화 번호**(그 질문 `choices` 안의 정수를 글자로, 예 `"3"`). 그림 주소를 보내지 않는다. `correct` = `choice` 가 `choices[answer]` 와 같을 때. `choices` 밖 값은 거절하지 않고 `correct:false`.
+  - 질문 수 한도·하루 한 번·듣기만 규칙은 그대로.
+- 차례: ① DB 함수 먼저(지금 앱 호출 — 층 책은 응답 `[]` — 은 바뀐 함수에서도 그대로 통과) → ② 앱이 층 책 응답을 보낸다. 되돌릴 때는 거꾸로: 앱 응답 보내기를 먼저 끄고 함수를 되돌린다(아니면 층 책 읽은 기록이 다시 거절된다).
+- 어드민 점검(2026-12-24, 앱 파일 읽기만): up sha256 `00586f71b0b457673ab68c6f4d20aee5dd565a04ad357c7d829056cbfc8cf041` · down `3a0bc1e50efccc04b6b3ad7774be394567f317c38ba05c535a0246579bc6d996`(미커밋이라 승인 요청 때 다시 대조) · down 본문 = 지금 DB 함수 본문(prosrc md5 `2d75601e8e21eebdc8725fae6b55ee80`) 일치 · 개발에 연 꾸러미 64 중 층 질문 36권 모양(version 1 · answer 정수 · choices 배열 · answer < choices 길이) 어긋남 0. 11차 섬 2 유닛 맞춤 꾸러미도 같은 모양으로 만든다.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |

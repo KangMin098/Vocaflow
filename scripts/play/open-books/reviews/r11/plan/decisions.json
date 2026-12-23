@@ -1,0 +1,1256 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "round": "열리는 책 11차",
+ "read_aloud": [
+  {
+   "group": "own",
+   "bookId": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "title": "The Sea and the Snow",
+   "pagesSha": "e5ec564995d412262add543e0c757b20b27ec0531e820ec7ac4298ff35809326",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "눈은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     6,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is the snow. It is cold!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
+   "title": "My Aunt and Her Album",
+   "pagesSha": "731984bcc188ad01ec5e9eca7d24296c285107a09e8c7320cd26e063cb07f3d3",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "사과는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see an apple. It is red."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+   "title": "Is It a Toy?",
+   "pagesSha": "7f9e95836b56dbd743022b6bce20a08460fb5c67b7e79396117cfc8889698a71",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "택시는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Is it a toy? It is a yellow taxi!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+   "title": "My Pencil and My Page",
+   "pagesSha": "21a735fc285f361e96296192a934b57083ce39dfa0af7da1889ec6c6800f8b60",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "피아노는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a piano. It is blue."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+   "title": "A Nose Inside the Box",
+   "pagesSha": "a96909a951857e2ec21b2fe3243f37ad2f165fe6f0e6177468739546ea7cd3c7",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "신문은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a newspaper and a notebook."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+   "title": "Is a Toy Inside?",
+   "pagesSha": "67d0627f6e7e057217e74f3ee2b0dfe8e47dec65b940baa35088841029bca881",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "텐트는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "Here is a yellow tent."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+   "title": "Is a Hero Here?",
+   "pagesSha": "04d1d5d5de9f1011f6151064a1ec20e0ce3a37fffdd749860bd722f983a9e4e5",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "헬멧은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Here is a blue helmet. Is the hero here?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+   "title": "Mail Is Here!",
+   "pagesSha": "e0589f51f50202bb08d5e61974391816c8532773b4967afd89d7de208819742b",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "반지는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a yellow ring."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+   "title": "The Daughter Can Dance",
+   "pagesSha": "47b29cf3d9d58b3252bff7d6393ab18c00308319fb42fa2702bd6ed7bad16898",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "북은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a drum."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+   "title": "Is the Ring Here?",
+   "pagesSha": "97b94a2fb8d36bdf84ef42dc32e59fa222f61b94314a9f641f1e87092f4c51f4",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "코끼리는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a desk and an elephant."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "181d4732-56b7-4ce3-853c-653ae8e84027",
+   "title": "The Girl and the Gold",
+   "pagesSha": "c9b531786a75e7824b796a200c4200acf85de80b4d61a70e9b54c251989370db",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "기타는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     6,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "I see a guitar."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "22a38682-0fd3-43bf-a6c7-a2df9290e2ae",
+   "title": "Is It My Hobby?",
+   "pagesSha": "89db9123bef78d435ccae7b33d275f8de31ca42169c9acfb71df4ad046ad9e9e",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "시계는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "It is a red clock."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+   "title": "My Uncle and a Puppy",
+   "pagesSha": "181d919f9669ab2964c0da2c7f402825e4e1f41e3480e7bb159c205068225a49",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "단추는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a pink button."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+   "title": "I Am a Bee",
+   "pagesSha": "ef90b3be27aa7016c7c07b2b0bccac4ad6ff9e116f6e6804b2091cdd99d36371",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "배는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a boat. It is on the sea."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+   "title": "Uncle and the Puppy",
+   "pagesSha": "f81dc9003cddf1b3d717927bb4cf07cd05f41f956975222bd2862931fe665730",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "기타는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see a girl and a guitar."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "94ad4fbb-039b-4a46-b794-a71817916c81",
+   "title": "Jump at the Zoo",
+   "pagesSha": "e25a06b9cd058081aeba6def735bf797e2c677e76e7df435dc3061130769bfbc",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     6,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is juice. It is orange juice."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+   "title": "The Woman at the Window",
+   "pagesSha": "26e79e19b13a7fca47bb9d91d22633db7d2aaa82cb4095a0cc4e64fb5e2acd3e",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "바이올린은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     6,
+     1
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is a violin. It is brown."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "48f6e551-59bf-42f5-b39b-22c895a327f6",
+   "title": "The Queen and the Fox",
+   "pagesSha": "72e377a8c674ff6e9ffa8f402420c18e0ffba4c516c333fe1d5580a422f1e7c1",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "토끼는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a rabbit."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+   "title": "Up the Mountain",
+   "pagesSha": "6054e189122c7eb0c9620244f3c8c731b3c2e4877a8edd607755686104ad9094",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "바나나는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a banana."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "8525f386-85ae-41a6-8ccd-531f882ee21e",
+   "title": "The Robot and the Soup",
+   "pagesSha": "42a7720058de2abc70ee033a05236b064ab12e326843833275b562d495fcec92",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "장미는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a rose."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "e92773ab-a612-4b87-a91f-926d6a265eba",
+   "title": "A Big Zoo",
+   "pagesSha": "59bf4ceb8bf58385de86267a7090f1d0b4abc5d6acabb4a507e983ef16d5b8a4",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "바이올린은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a woman and a violin."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "11043d47-c851-4943-8a6f-129660a103ec",
+   "title": "The Man and the Map",
+   "pagesSha": "e0e23ef008c221e3248d602e5640953cec4e4d3f697123e38aad9a4fe345b31a",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "밴(승합차)은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a van."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z",
+     "note": "열리는 책 11차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r11-unitfit-r2",
+     "at": "2026-12-23T19:41:35.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "8667fb2b-c736-4dab-af9c-b30e0f86026b",
+   "title": "The Kid Can Win",
+   "pagesSha": "44f31531831846f044249346ce02448f4df8f81529cf7a07898ca13abb6d32b1",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "분홍 돼지는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see a pig. It is a pink pig."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+   "title": "Is It My Sock?",
+   "pagesSha": "61f17b59a5e92d41bf189c6dc46fc63bd0ec6b2e3b7d0ebcaf3f5a4773d23923",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "돌은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Is it my sock? It is a rock!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z",
+     "note": "열리는 책 11차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r11-unitfit-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r11-unitfit-r3",
+     "at": "2026-12-23T19:48:12.557Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "71dccc33-f259-4221-9476-5aaeb37b0829",
+   "title": "The Yellow Bus",
+   "pagesSha": "986c471086881ddbdff7918e9a5fd8041e601b1e1abb52dbe1a33be3bf789d28",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "노란 버스는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     3
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 0,
+     "basis": "text",
+     "quote": "It is a yellow bus!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+   "title": "I Am Mad",
+   "pagesSha": "55e7c40560f992f8076f07993b7521a4d729d2860346a94dc2856448f114771d",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "노란 오리는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "It is a yellow duck."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z",
+     "note": "열리는 책 11차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5 (Claude Opus 5.5)",
+     "actor": "claude-r11-unitfit-r1",
+     "at": "2026-12-23T19:36:47.054Z"
+    },
+    {
+     "model": "Codex (GPT-6)",
+     "actor": "codex-r11-unitfit-r1",
+     "at": "2026-12-23T19:34:00.000Z"
+    }
+   ],
+   "title_pages": []
+  }
+ ],
+ "walk": [],
+ "failed": []
+}

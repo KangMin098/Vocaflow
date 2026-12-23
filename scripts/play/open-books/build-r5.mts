@@ -66,6 +66,10 @@ const unitIdx = (u: string) => { const i = ISLAND_ONE_THEMES.findIndex((t) => t[
 // 8차 유닛 맞춤 이야기(own-unitfit-*) — 미리 만나기 = 그 이야기의 premeet · 따로 묶음(theme:island-1-units, 차례 = 유닛 번호)
 const unitFit = new Map((JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/play/own-stories/unit-fit-passed-20261223.json'), 'utf8')).stories as { id: string; unitNo: number; premeet: string[] }[])
   .map((s) => [`own-unitfit-${s.id.replace(/^unit-fit-/, '')}`, s]))
+// 11차 섬 2 유닛 맞춤 이야기(own-unitfit2-*) — 미리 만나기 = 이야기 premeet · level 2(섬 2 → 구간 나) · 묶음 theme:island-2-units(차례 = 섬 2 유닛 번호)
+const UNIT_FIT2 = path.join(ROOT, 'scripts/play/own-stories/unit-fit2-passed-20261224.json')
+const unitFit2 = new Map((fs.existsSync(UNIT_FIT2) ? JSON.parse(fs.readFileSync(UNIT_FIT2, 'utf8')).stories as { id: string; unitNo: number; premeet: string[] }[] : [])
+  .map((s) => [`own-unitfit2-${s.id.replace(/^unit-fit2-/, '')}`, s]))
 const seriesOrder = new Map(stories.slice().sort((a, b) => unitIdx(a.unit) - unitIdx(b.unit) || a.id.localeCompare(b.id)).map((s, i) => [`own-island1-${s.id}`, i + 1]))
 
 // 낱말 수 — 두 셈(서로 다른 구현)이 같을 때만
@@ -102,7 +106,8 @@ for (const d of dec.read_aloud) {
   const tokens = countA(texts)
   // 미리 만나기 — 자체 이야기는 정한 가르치는 낱말, 새 본문은 초안의 taught
   const storyId = b.source_id.replace(/^own-island1-/, '')
-  const uf = unitFit.get(b.source_id)
+  const uf2 = unitFit2.get(b.source_id)
+  const uf = unitFit.get(b.source_id) ?? uf2
   const taught = uf ? uf.premeet : d.group === 'own' ? (teach[storyId] ?? []) : (dr.out.taught ?? [])
   const split = splitPremeet(dr.inp.premeetCandidates.map((c) => ({ ...c, layer: 'story' as const })), taught, dr.out.names ?? [], tokens, 0)
   for (const w of split.dropped) { // 기능어라 새 낱말 후보에 없는 가르치는 낱말 — 처음 나오는 쪽으로 직접 넣는다
@@ -123,9 +128,9 @@ for (const d of dec.read_aloud) {
   const elements: PlayBookBundleElements & Record<string, unknown> = {
     schema: BUNDLE_SCHEMA, opening: dr.out.opening, story: { source: 'original' }, words: dr.out.words.map((w) => w.toLowerCase()),
     questions: dr.out.questions, try: dr.out.try, home_mission_ko: dr.out.home_mission_ko, talk_card: dr.out.talk_card,
-    level: 1, premeet: premeet as PlayBookBundleElements['premeet'], read_aloud: layer,
+    level: uf2 ? 2 : 1, premeet: premeet as PlayBookBundleElements['premeet'], read_aloud: layer,
     ...(a === c ? { word_count: a, word_count_basis: { method: 'pages@1' as const, pages: texts.length, excluded: d.title_pages, counts: [a, c] as [number, number], counted_at: AT } } : {}),
-    ...(uf ? { series: { id: 'theme:island-1-units', kind: 'theme' as const, order: uf.unitNo, name: 'Sound Island unit stories', judged: [] } } : {}),
+    ...(uf2 ? { series: { id: 'theme:island-2-units', kind: 'theme' as const, order: uf2.unitNo, name: 'Letter Island unit stories', judged: [] } } : uf ? { series: { id: 'theme:island-1-units', kind: 'theme' as const, order: uf.unitNo, name: 'Sound Island unit stories', judged: [] } } : {}),
     ...(d.group === 'own' && seriesOrder.has(b.source_id) ? { series: { id: 'theme:island-1', kind: 'theme' as const, order: seriesOrder.get(b.source_id)!, name: 'Sound Island stories', judged: [] } } : {}),
   }
   const check = await checkBundleAgainstBook(d.bookId, elements, db)

@@ -19,11 +19,20 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 DB 가 아니다')
 const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }) as SupabaseClient
 const ROOT = path.resolve('../..')
-const R8 = path.join(ROOT, 'scripts/play/open-books/reviews/r8')
+// 11차: 섬 2 도 같은 도구 — 기본값 = 8차 섬 1 그대로(같은 입력이면 같은 출력).
+const val = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : null }
+const R8 = path.join(ROOT, `scripts/play/open-books/reviews/${val('reviews') ?? 'r8'}`)
+const REVIEW_PREFIX = val('review-prefix') ?? 'unit-fit'
+const PASSED = val('passed') ?? 'scripts/play/own-stories/unit-fit-passed-20261223.json'
+const SOURCE_PREFIX = val('source-prefix') ?? 'own-unitfit-'
+const STORY_PREFIX = val('story-prefix') ?? 'unit-fit-'
+const TAG = val('tag') ?? 'r8'
+const ROUND_LABEL = val('round-label') ?? '열리는 책 8차'
+const MADE_AT = val('made-at') ?? '2026-12-23T12:00:00.000Z'
 
 type Review = { model: string; reviewed_at: string; stories: { id: string; verdict: string; question_ok?: boolean; picture_match?: boolean }[]; at: string }
 const review = (round: number, who: 'claude' | 'codex'): Review => {
-  const p = path.join(R8, `unit-fit-r${round}-${who}.json`)
+  const p = path.join(R8, `${REVIEW_PREFIX}-r${round}-${who}.json`)
   const j = JSON.parse(fs.readFileSync(p, 'utf8')) as Review
   const m = fs.statSync(p).mtime
   const t = new Date(j.reviewed_at)
@@ -31,13 +40,13 @@ const review = (round: number, who: 'claude' | 'codex'): Review => {
   j.at = !Number.isFinite(t.getTime()) || t > m || /T00:00:00(\.000)?Z$/.test(j.reviewed_at) ? m.toISOString() : t.toISOString()
   return j
 }
-const passed = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/play/own-stories/unit-fit-passed-20261223.json'), 'utf8')) as {
+const passed = JSON.parse(fs.readFileSync(path.join(ROOT, PASSED), 'utf8')) as {
   stories: { id: string; title: string; question: unknown; review: { round: number } }[]
 }
 const ids = new Map<string, string>() // story id → book id
-const { data: rows, error } = await db.from('library_books').select('id,title,source_id,illustrations').like('source_id', 'own-unitfit-%')
+const { data: rows, error } = await db.from('library_books').select('id,title,source_id,illustrations').like('source_id', `${SOURCE_PREFIX}%`)
 if (error) throw new Error(error.message)
-const byStory = new Map((rows ?? []).map((r) => [String(r.source_id).replace(/^own-unitfit-/, 'unit-fit-'), r]))
+const byStory = new Map((rows ?? []).map((r) => [String(r.source_id).replace(SOURCE_PREFIX, STORY_PREFIX), r]))
 
 const read_aloud: unknown[] = []
 const failed: string[] = []
@@ -50,17 +59,17 @@ for (const s of passed.stories) {
     const r = review(round, who)
     const v = r.stories.find((x) => x.id === s.id)
     if (!v || v.verdict !== 'pass' || v.question_ok === false || v.picture_match === false) return null
-    return { who, model: r.model, actor: `${who}-r8-unitfit-r${round}`, at: r.at }
+    return { who, model: r.model, actor: `${who}-${TAG}-unitfit-r${round}`, at: r.at }
   })
   if (judges.some((j) => !j)) { failed.push(`${s.id}: ${round}회차 두 AI 통과 아님`); continue }
   const pagesSha = bookPagesSha(sortedIlls(b.illustrations).map((i) => ({ text: i.alt ?? '', url: i.url ?? '' })))
   read_aloud.push({
     group: 'own', bookId: b.id, title: b.title, pagesSha, usageDevOk: false, question: s.question,
-    question_judges: judges.map((j) => ({ model: j!.model, actor: j!.actor, at: j!.at, note: `열리는 책 8차 ${round}회차 질문 판정(question_ok)` })),
+    question_judges: judges.map((j) => ({ model: j!.model, actor: j!.actor, at: j!.at, note: `${ROUND_LABEL} ${round}회차 질문 판정(question_ok)` })),
     text_picture_judges: judges.map((j) => ({ model: j!.model, actor: j!.actor, at: j!.at })),
     title_pages: [],
   })
 }
-const made_at = '2026-12-23T12:00:00.000Z' // 계획 시각 고정 — 같은 입력이면 같은 sha
-fs.writeFileSync(out, JSON.stringify({ made_at, round: '열리는 책 8차', read_aloud, walk: [], failed }, null, 1) + '\n')
+const made_at = MADE_AT // 계획 시각 고정 — 같은 입력이면 같은 sha
+fs.writeFileSync(out, JSON.stringify({ made_at, round: ROUND_LABEL, read_aloud, walk: [], failed }, null, 1) + '\n')
 console.log(JSON.stringify({ read_aloud: read_aloud.length, failed }))
