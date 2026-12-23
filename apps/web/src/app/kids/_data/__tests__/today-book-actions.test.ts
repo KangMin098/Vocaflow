@@ -96,12 +96,20 @@ describe('승인 ③ — 서버 함수로만 쓰기', () => {
     expect(record).not.toHaveBeenCalled()
     expect(byServer).toHaveBeenCalledWith({ admin: true }, expect.objectContaining({ guardianId: 'g1', childId: CHILD, bookId: book.id, way: 'alone', source: 'more', responses: [{ index: 0, choice }], pageSeconds: [3, 0] }))
   })
-  it('15차: 읽어 주기 층 질문 책은 서버 함수에 응답 없이 보낸다(motto_questions 로만 판정해 응답이 있으면 기록 전체를 거절)', async () => {
-    byServer.mockClear(); byServer.mockResolvedValueOnce('saved')
-    shelf.extra = [{ ...book, id: 'layer-book', layerQuestions: true }]
+  it('16차: 읽어 주기 층 질문 책은 층 위치·원래 삽화 번호로 응답을 보낸다(틀린 답·보기 밖 그림도 기록 전체를 막지 않는다)', async () => {
+    const question = book.questions[0]!
+    // 앱 0번 질문 = 층 2번 질문, 보기 그림 = 삽화 [2, 3, 4]
+    const layered = { ...question, layer: { index: 2, choices: question.choices.map((_, i) => i + 2) } }
+    shelf.extra = [{ ...book, id: 'layer-book', layerQuestions: true, questions: [layered] }]
     const { recordTodayBookRead } = await import('../today-book-actions')
-    await expect(recordTodayBookRead(CHILD, 'layer-book', 'aloud', [{ index: 0, choice: book.questions[0]?.answer ?? 'a' }])).resolves.toEqual({ recorded: true })
-    expect(byServer).toHaveBeenCalledWith({ admin: true }, expect.objectContaining({ bookId: 'layer-book', responses: [] }))
+    const send = async (choice: string) => {
+      byServer.mockClear(); byServer.mockResolvedValueOnce('saved')
+      await expect(recordTodayBookRead(CHILD, 'layer-book', 'aloud', [{ index: 0, choice }])).resolves.toEqual({ recorded: true })
+      return (byServer.mock.calls[0] as unknown[])[1] as { responses: unknown }
+    }
+    expect((await send(question.choices[1]!.image)).responses).toEqual([{ index: 2, choice: '3' }])
+    expect((await send(question.choices[0]!.image)).responses).toEqual([{ index: 2, choice: '2' }])
+    expect((await send('not-a-choice.png')).responses).toEqual([{ index: 2, choice: '' }])
     shelf.extra = []
   })
   it('서버 함수가 거절하면 직접 쓰기로 우회하지 않는다', async () => {

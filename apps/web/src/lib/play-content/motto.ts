@@ -61,7 +61,11 @@ export type MottoFlags = { independent?: boolean; unseen?: boolean; stair?: Stai
 export const countsAsIndependent = (flags: MottoFlags) => flags.independent === true && flags.unseen === true
 
 /** §6 책 한 권 = 네 기능의 재료. 선택 키 — 없으면 그 재료가 없는 것. */
-export type BookQuestion = { promptAudio: string; prompt?: string; choices: { image: string; imageAlt: string }[]; answer: string }
+export type BookQuestion = {
+  promptAudio: string; prompt?: string; choices: { image: string; imageAlt: string }[]; answer: string
+  /** 읽어 주기 층 질문만(16차): read_aloud.questions 안 위치와 보기마다의 원래 삽화 번호 — 서버 함수가 이 값으로 판정한다. 화면에는 보내지 않는다. */
+  layer?: { index: number; choices: number[] }
+}
 export type BookMaterials = {
   /** 낭독 소리(자체 음성) — 쪽마다. StoryWeaver Readalong 음성 금지. */
   narration?: { page: number; audio: string; set?: 'clear' | 'story'; sha256?: string; seconds?: number; sentence_starts?: { sentence: string; start: number }[]; model?: string | null; style?: string | null }[]

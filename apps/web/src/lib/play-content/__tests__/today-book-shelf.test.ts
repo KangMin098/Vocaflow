@@ -107,6 +107,12 @@ describe('withoutAnswers — 아이 화면으로 나가는 오늘의 책', () =>
     expect(out.book.questions[0].choices).toHaveLength(2)
     expect(JSON.stringify(out)).not.toContain('"answer":"x"')
   })
+  it('16차: 층 판정 값(layer)도 화면으로 나가지 않는다', async () => {
+    const { withoutAnswers } = await import('../book-reads')
+    const pick = { mode: 'aloud', book: { id: 'b', title: 't', level: 1, cover: 'c', pages: [], questions: [{ promptAudio: 'a', choices: [{ image: 'x', imageAlt: 'x' }, { image: 'y', imageAlt: 'y' }], answer: 'x', layer: { index: 0, choices: [3, 4] } }] } } as never
+    const out = withoutAnswers(pick) as { book: { questions: Record<string, unknown>[] } }
+    expect('layer' in out.book.questions[0]).toBe(false)
+  })
 })
 
 describe('계약 판 8·9 꾸러미 값 — 낱말 수·묶음·듣기 벌', () => {
@@ -161,10 +167,16 @@ describe('읽어 주기 층(계약 판 11 §29) — 섬 1 읽어 줄 책(9차)',
   const devOpen = new Set(['b1'])
   it('내용 질문 셋이 없어도 개발 열림 책은 층 질문으로 오른다 — 근거 문장의 또렷한 클립을 듣고 그림을 고른다', () => {
     const b = bundleToTodayBook(own(), book, { devOpen })!
-    expect(b.questions).toEqual([{ promptAudio: clip('c2').url, choices: [{ image: '/i/1.webp', imageAlt: 'a cat' }, { image: '/i/2.webp', imageAlt: 'cat running' }], answer: '/i/2.webp' }])
+    expect(b.questions).toEqual([{ promptAudio: clip('c2').url, choices: [{ image: '/i/1.webp', imageAlt: 'a cat' }, { image: '/i/2.webp', imageAlt: 'cat running' }], answer: '/i/2.webp', layer: { index: 0, choices: [0, 1] } }])
     expect(b.pictureLed).toBe(true)
-    // 15차: 층 질문 표시 — 기록 함수가 motto_questions 로만 판정하므로 응답 없이 보낸다
+    // 층 질문 표시 — 기록은 서버 함수가 read_aloud.questions 로 판정(16차)
     expect(b.layerQuestions).toBe(true)
+  })
+  it('16차: 앱이 뺀 층 질문 뒤의 질문은 층 위치를 그대로 싣는다(앱 번호 ≠ 층 위치)', () => {
+    const dropped = { ...layer.questions[0], evidence: { illustration: 1, basis: 'picture' } }
+    const b = bundleToTodayBook(own({ read_aloud: { ...layer, questions: [dropped, layer.questions[0]] } }), book, { devOpen })!
+    expect(b.questions).toHaveLength(1)
+    expect(b.questions[0].layer).toEqual({ index: 1, choices: [0, 1] })
   })
   it('쪽 낭독(옛 칸)이 빠진 쪽은 그 쪽 문장 낭독이 글을 다 덮으면 첫 문장 클립을 쪽 소리로 쓴다', () => {
     expect(bundleToTodayBook(own(), book, { devOpen })!.pages[1].audio).toBe(clip('c2').url)

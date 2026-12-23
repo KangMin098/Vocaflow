@@ -7,7 +7,7 @@ import { loadKidsCurriculum } from './curriculum-server'
 import { learnedWordsOf, loadBookReads, loadDayBookFor, loadTodayBookShelf } from './today-book-server'
 import { loadWordsMetBefore } from './complete-view'
 import type { PictureWalkBook } from '@/lib/play-content/picture-walk'
-import { bookCoverage, rereadBooks, questionCountForIsland, storedBookMode, withoutAnswers, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
+import { bookCoverage, layerResponses, rereadBooks, questionCountForIsland, storedBookMode, withoutAnswers, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { bookStorySeconds, bookWordCount, clampWay, dwellSummary, READING_LIMITS } from '@/lib/play-content/reading-amount'
 import { MORE_QUESTION_COUNT, pickMoreBooks } from '@/lib/play-content/more-books'
 import { bookPickIsland } from '@/lib/play-content/stages'
@@ -69,8 +69,9 @@ export async function recordTodayBookRead(childId: string, bookId: string, mode:
   const dwell = dwellSummary(book.pages.length, reading?.pageSeconds)
   // 승인 ③: 서버 함수(play_record_book_read)가 낱말 수·낭독 길이·정답·빠른 쪽을 꾸러미로 다시 정해 쓴다. 함수가 아직 없는 DB 에서만 지금처럼 직접 쓴다.
   const pageSeconds = Array.isArray(reading?.pageSeconds) ? reading.pageSeconds.map(value => (typeof value === 'number' && Number.isFinite(value) ? value : 0)) : null
-  // 15차: 읽어 주기 층 질문(motto_questions 없음)의 응답은 서버 함수가 판정하지 못해 기록 전체를 거절한다 — 응답 없이 읽은 기록만 남긴다.
-  const rpcResponses = book.layerQuestions ? [] : questionFirstResponses.map(({ index, choice }) => ({ index, choice }))
+  // 16차: 읽어 주기 층 질문(motto_questions 없음)은 서버 함수가 read_aloud.questions 로 판정한다 — index = 층 위치, choice = 고른 그림의 원래 삽화 번호.
+  // 보기에 없는 그림을 보내면 빈 글자(오답으로 기록 — 기록 전체를 거절하지 않는다). 층 위치가 없는 질문의 응답은 보내지 않는다.
+  const rpcResponses = book.layerQuestions ? layerResponses(book.questions, questionFirstResponses) : questionFirstResponses.map(({ index, choice }) => ({ index, choice }))
   const byServer = await recordBookReadByServer(serverWriter(), { guardianId, childId, bookId, way: mode, source, responses: rpcResponses, pageSeconds, coverage })
   if (byServer !== 'missing') return { recorded: true }
   await createSupabaseBookReads(db, guardianId).record({ childId, bookId, mode: storedBookMode(mode, book.level), questionFirstResponses, at: now.toISOString(), coverage,
