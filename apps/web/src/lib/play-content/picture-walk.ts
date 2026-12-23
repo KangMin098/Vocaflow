@@ -91,17 +91,15 @@ export function pictureWalkShelf(rows: readonly ShelfBundleRow[], books: readonl
   return out.sort((a, b) => a.id.localeCompare(b.id))
 }
 
-/** 서버가 아이 화면에 넘길 그림 산책 후보 수 — 기기에서 이미 본 책을 건너뛸 여유. */
-export const PICTURE_WALK_OFFER = 4
-
 /**
  * 구간 가 책 자리(서버): 읽어 줄 책이 있으면 그림 산책은 없다. 책 자리가 아니거나 구간 가가 아니면 없다.
  * 읽은 책 기록에 있는 책은 그림 산책 후보에서도 뺀다(같은 책을 두 길로 내지 않는다).
+ * 후보는 열린 그림 산책 모두(11차 — 앞 넷으로 자르면 다섯째부터는 영영 오지 않았다). 하루 한 권은 기기가 고른다(pickPictureWalk).
  */
 export function pictureWalkOffer(input: { stageIsGa: boolean; slotOpen: boolean; hasReadAloud: boolean; walks: readonly PictureWalkBook[]; readBookIds: Iterable<string> }): PictureWalkBook[] {
   if (!input.stageIsGa || !input.slotOpen || input.hasReadAloud) return []
   const read = new Set(input.readBookIds)
-  return input.walks.filter(walk => !read.has(walk.id)).slice(0, PICTURE_WALK_OFFER)
+  return input.walks.filter(walk => !read.has(walk.id))
 }
 
 /** 개발 확인용(10차): 지정한 책을 그 순서대로 앞에 세운다. 없는 id 는 무시하고 나머지 순서는 그대로. */

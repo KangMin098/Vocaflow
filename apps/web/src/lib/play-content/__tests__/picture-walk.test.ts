@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { bundleToPictureWalk, pickPictureWalk, pictureWalkOffer, pictureWalkShelf, pointWordOf, PICTURE_WALK_OFFER, walksFirst, type PictureWalkBook } from '../picture-walk'
+import { bundleToPictureWalk, pickPictureWalk, pictureWalkOffer, pictureWalkShelf, pointWordOf, walksFirst, type PictureWalkBook } from '../picture-walk'
 import { todayBookShelf, type ShelfBook, type ShelfBundleRow } from '../today-book-shelf'
 import { parseWalkSeen, seenWalkIds } from '@/lib/play-device/walk-seen'
 import { readingTotals, readShelfIds } from '../reading-amount'
@@ -86,9 +86,44 @@ describe('구간 가 책 자리 — 읽어 줄 책이 먼저', () => {
     expect(pictureWalkOffer({ ...base, stageIsGa: false })).toEqual([])
     expect(pictureWalkOffer({ ...base, slotOpen: false })).toEqual([])
   })
-  it('읽어 줄 책이 없을 때만 후보(최대 수까지), 읽은 책 기록에 있는 책은 뺀다', () => {
+  it('읽어 줄 책이 없을 때만 후보 — 열린 그림 산책 모두(앞 넷으로 자르지 않는다, 11차), 읽은 책 기록에 있는 책은 뺀다', () => {
     const offer = pictureWalkOffer({ ...base, readBookIds: ['a'] })
-    expect(offer.map(item => item.id)).toEqual(['b', 'c', 'd', 'e'].slice(0, PICTURE_WALK_OFFER))
+    expect(offer.map(item => item.id)).toEqual(['b', 'c', 'd', 'e'])
+    const twelve = Array.from({ length: 12 }, (_, i) => walk(`w${String(i + 1).padStart(2, '0')}`))
+    expect(pictureWalkOffer({ ...base, walks: twelve })).toHaveLength(12)
+  })
+})
+
+describe('12권이 12일에 한 번씩 돈다(11차)', () => {
+  const twelve = Array.from({ length: 12 }, (_, i) => walk(`w${String(i + 1).padStart(2, '0')}`))
+  // 날마다 KST 10시에 그날 고른 책을 끝까지 넘긴다(기기 기록). 36일 = 세 바퀴.
+  const days = (count: number, skip: (day: number) => boolean = () => false) => {
+    const seen: { bookId: string; at: string }[] = []
+    const picks: (string | null)[] = []
+    for (let day = 0; day < count; day++) {
+      const now = new Date(Date.parse('2026-12-01T01:00:00Z') + day * 86400000)
+      const pick = pickPictureWalk(twelve, seen, now)
+      picks.push(pick?.id ?? null)
+      if (pick && !skip(day)) seen.push({ bookId: pick.id, at: now.toISOString() })
+      // 같은 날 다시 열면 없다(하루 한 권).
+      if (pick && !skip(day)) expect(pickPictureWalk(twelve, seen, new Date(now.getTime() + 3600000))).toBeNull()
+    }
+    return picks
+  }
+  it('안 본 책 먼저 열두 날, 그다음은 가장 오래전에 본 책부터 — 같은 책은 정확히 12일마다', () => {
+    const picks = days(36)
+    expect(picks.slice(0, 12)).toEqual(twelve.map(item => item.id))
+    for (let day = 12; day < 36; day++) expect(picks[day]).toBe(picks[day - 12])
+    for (const item of twelve) {
+      const at = picks.flatMap((id, day) => id === item.id ? [day] : [])
+      expect(at).toHaveLength(3)
+      expect(at[1] - at[0]).toBe(12); expect(at[2] - at[1]).toBe(12)
+    }
+  })
+  it('건너뛴 날(끝까지 넘기지 않음)은 그 책이 다음 날 다시 나온다 — 빠지는 책이 없다', () => {
+    const picks = days(14, day => day === 3)
+    expect(picks[3]).toBe('w04'); expect(picks[4]).toBe('w04')
+    expect(new Set(picks.slice(0, 13))).toEqual(new Set(twelve.map(item => item.id)))
   })
 })
 
