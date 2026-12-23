@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-24T00:00:00+09:00",
+  "stories": [
+    { "id": "unit-fit2-i2-l06-u1", "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "pass", "why": "son=웃는 남자아이, sky=파란 하늘, sea=파란 물결, sand=노란 모래(빨간 삽), salad=초록 잎·빨간 토마토, snow=눈사람·눈송이, ski=빨강·노랑 스키 두 짝으로 글과 맞음. 질문 보기 쪽 4·7·5 서로 다르고 눈은 7쪽(index 6)뿐, quote 가 7쪽 글과 같음." },
+    { "id": "unit-fit2-i2-l07-u1", "picture_match": false, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "fail", "why": "2~7쪽 his coat/his camera/his candy/his key/his kitchen, 특히 5쪽 'It is his card.' 는 왕 카드와 떨어진 물건 카드 사이의 소유 관계를 말하지만 그림에 보이지 않음(왕은 빨간 망토, 외투 카드는 따로 놓인 파란 외투). 색(파란 외투·사진기, 분홍·노랑 사탕, 노란 열쇠·텐트)과 질문(6쪽 열쇠 단일 정답, quote 'Here is his key.' 는 6쪽 글 앞부분과 일치)은 맞음." },
+    { "id": "unit-fit2-i2-l07-u2", "picture_match": false, "language_ok": false, "kid_ok": true, "question_ok": true, "verdict": "fail", "why": "5쪽 elephant·end 두 카드(웃는 코끼리 / 체크 결승 깃발)에 'Here is the end. The elephant is here!' — 제목·의도대로 '코끼리가 끝(결승점)에 있다'는 떨어진 두 카드 사이 위치 관계라 그림에 없음. 깃발 하나를 'the end' 로 가리키는 문장도 어색함. 나머지(팔 든 아이·달리는 아이·물 컵·잠든 아이)는 맞고, 질문 5쪽(index 4) 단일 정답·quote 일치." },
+    { "id": "unit-fit2-i2-l07-u3", "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "pass", "why": "집, 파란 헬멧, 초록 언덕, 병원, 햄버거, 망토 두른 웃는 영웅(한 팔 듦), 빨간 하트 — 단정 문장은 모두 보이고 나머지는 찾는 물음. 헬멧 질문 보기 1·2·4쪽 서로 다르고 2쪽(index 1)뿐, quote 2쪽 글과 같음." },
+    { "id": "unit-fit2-i2-l08-u3", "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "pass", "why": "손 흔들며 웃는 콧수염 남자, 빨간 앞칸·흰 짐칸 트럭, 빵·노란 버터, 분홍 단추, 작은 보라 빗, 빨간 목줄 강아지 — 글과 맞음. 단추 질문 보기 3·4·5쪽 서로 다르고 4쪽(index 3)뿐, quote 'I see a pink button.' 은 4쪽 글 앞부분과 일치." },
+    { "id": "unit-fit2-i2-l08-u4", "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "pass", "why": "편지 봉투, 빨간 헛간·초록 풀 농장, 노란 모자 웃는 여자, 파란 호수, 모닥불, 밥·달걀 접시, 웃는 사자, 웃는 얼굴 — 단정 문장 모두 보임. 불 질문 보기 2·6·5쪽 서로 다르고 6쪽(index 5)뿐, quote 6쪽 글과 같음. (10쪽 We 는 약간 막연하나 실패 사유 아님)" },
+    { "id": "unit-fit2-i2-l09-u2", "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "pass", "why": "하늘 보이는 열린 창, 파란 바람 줄기, 벽돌 벽, 갈색 통나무, 빨강·초록 포함 채소 바구니, 웃는 여자, 갈색 바이올린, 집 앞 여자·갈색 문 — 글과 맞음. 바이올린 질문 보기 4·7·2쪽 서로 다르고 7쪽(index 6)뿐(4쪽도 brown 이나 나무), quote 7쪽 글과 같음." },
+    { "id": "unit-fit2-i2-l10-u3", "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "pass", "why": "파란 양말, 인형, 회색 돌, 팽이, 노란 안전모 쓴 웃는 아이, 양말 카드 두 장 — 글과 맞음. 돌 질문 보기 2·3·4쪽 서로 다르고 3쪽(index 2)뿐, quote 3쪽 글과 같음." },
+    { "id": "unit-fit2-i2-l10-u5", "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true, "verdict": "pass", "why": "가판대에서 주스 파는 남자아이와 웃는 여자아이, 파란 펜, 노란 종, 노랑·갈색 기린 목, 귓속말하는 두 아이(파란 옷 아이 웃음), 빗속 우산 든 웃는 아이 — 글과 맞음('big neck' 은 long 이 더 자연스러우나 실패 사유 아님). 종 질문 보기 2·3·4쪽 서로 다르고 3쪽(index 2)뿐, quote 3쪽 글과 같음." }
+  ]
+}

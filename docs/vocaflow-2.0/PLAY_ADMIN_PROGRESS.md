@@ -2,6 +2,83 @@
 
 **2026-12-23 오늘 열린 책 29권(개발) — 10차 원인 고침(publish 연출표 모음·열쇠 재사용) 뒤 publish 꾸러미 46 · 관문 통과 29/51(유닛 맞춤 15 · 구간 가 14) · 개발 발행 29 · 클립 점검 59/59 · 남은 22권(유닛 1~5 다섯 편 포함)은 12-24부터 책 끝내기 차례** (구간 가 개발 열림 = 읽어 줄 책 7 + 오늘 14 · 그림 산책 12)
 
+## 열리는 책 11차(2026-12-24 새벽) — 구간 나(섬 2~3) 준비 · 쓰기 0
+
+쓰기 없음(DB·Storage·대기열 0). 아래 DB 쓰기 계획·낭독 범위는 사용자 승인 대기.
+
+### ① 섬 2·3 코스 · 유닛별 배운 낱말
+
+- 출처: 섬 1 = DB 운영 manifest `colors-race-01-release`(31유닛 · 코스 1~155) · 섬 2 = 앱 `buildLetterIsland()`(글자 섬 30유닛 · 156~305) · 섬 3 = `buildPhonicsIsland()`(파닉스 섬 30유닛 · 306~455). 배운 낱말 = 앱 `learnedWordsOf`(끝낸 코스 activityWords 합집합, 섬을 넘어 누적) — 섬 1 끝 74 · 섬 2 끝 247 · 섬 3 끝 498.
+- 표: `scripts/play/own-stories/unit-fit-steps-isl23.json`(455 코스 · 60유닛 · `course-fit-isl23.mts --steps-out`).
+- 섬 2 유닛: 1 s · 2 a · 3 t · 4 p · 5 i·n · 6 되짚기 · 7 c·k · 8 e · 9 h · 10 r·m · 11 d · 12 되짚기 · 13 g · 14 o · 15 u · 16 l·f · 17 b · 18 되짚기 · 19 j·z · 20 w·v · 21 y·x·qu · 22 글자 이름 A~M · 23 N~Z · 24 되짚기 · 25~29 짧은 a/i/o/u/e 이어 읽기 · 30 CVC 되짚기.
+
+### ② 가진 책 전부 → 섬 1~3 처음 코스(앱 판정 그대로)
+
+책 575권(쪽 글 있음: 자체 53 · 들여온 500 · 이끎 22) · 쪽 글 없는 80권(들여온 79 · 이끎 1)은 잴 수 없음. 읽어 주기 = `readAloudChoice(...).eligible`(95%) · 혼자 읽기 = `bookCoverage >= 0.98`.
+
+| 처음 코스 | 읽어 주기 95% | 혼자 읽기 98% |
+|---|---|---|
+| 섬 1 | 47 | 9 |
+| 섬 2 | 1 | 1 |
+| 섬 3 | 6 | 13 |
+| 섬 3 끝까지 안 열림 | 521 | 552 |
+
+새 읽어 줄 책이 한 권도 없는 코스 구간(빈 구간):
+
+| 구간 | 유닛 수 | 코스 |
+|---|---|---|
+| 섬2-1 ~ 섬2-28 | 28 | 156~295 |
+| 섬2-30 ~ 섬3-13 | 14 | 301~370 |
+| 섬3-15 | 1 | 376~380 |
+| 섬3-17 ~ 섬3-20 | 4 | 386~405 |
+| 섬3-23 ~ 섬3-30 | 8 | 416~455 |
+
+들어오는 책: 섬2-29 My Aunt Sells Fish · 섬3-14 Snack Party★ · My Family★ · 섬3-16 Water · 섬3-21 Feet Go★ · 섬3-22 Island Review★ · Garden Trip★(★ = 자체 이야기). 혼자 읽기만 섬3-20(I Can Run 등 5)·섬3-21(4).
+주의: 앱 `devOpenForIsland` 는 구간으로 거르므로 구간 가 책은 섬 2~3 에 대어도 보이지 않는다(위 표는 낱말 기준 가능성). 결과 `reviews/r11/course-fit-isl23.json`.
+
+### ③ 섬 2 유닛 맞춤 이야기 30편 → 두 AI 통과 26편
+
+- 규칙: 섬 1 과 같음(낱말 그림 칸 1~2 · 두 장 쪽은 「둘 다 보인다」만 · 배운 낱말+기능어 39+미리 셋까지) — 섬 2 는 6~10쪽 · 쪽마다 한두 문장 · 문장당 8낱말 이하. 검사 `unit-fit-check-isl2.mts`(앱 readAloudChoice) · 그림 꾸러미 `picture-packet-isl2.mts`(섬 1 PLAY_WORDS + 섬 2 letterIslandWordArt · 247낱말 중 그림 228).
+- 글쓴이 하위 에이전트 6 병렬(claude-opus-5-5) → 판정 두 AI 따로(Claude 서브에이전트 claude-opus-5-5 · Codex CLI GPT-6) · `ai_review`(사람 확인 아님) · 보정 2회.
+
+| 회차 | 대상 | Claude pass | Codex pass | 둘 다 pass |
+|---|---|---|---|---|
+| 1 | 30 | 24 | 13 | 13 |
+| 2(1차 고침) | 17 | 15 | 9 | 8 |
+| 3(2차 고침) | 9 | 7 | 7 | 5 |
+
+- 통과 26편 = `scripts/play/own-stories/unit-fit2-passed-20261224.json`(sha256 44b8857a…69fa9) — 모두 검사 OK · 처음 코스가 자기 유닛(되짚기 6·12·18·24·30 은 바로 앞 유닛) · 미리 낱말 0(U14 만 ball 1).
+- **보류 4편**(보정 2회 뒤 한쪽 fail — 고치지 않고 둔다): U7 c·k(왕과 떨어진 물건 카드의 소유 his) · U8 e(코끼리·깃발 두 장의 「끝에 있다」 위치 관계) · U16 l·f(얼굴 하나에 We are happy) · U29 짧은 e(big neck → long neck). 까닭 `reviews/r11/unit-fit2-held.json`.
+- 보정 중 줄어든 것: U9 husband · U20 wife · U27 job · U29 tell 낱말이 글에서 빠짐(카드에 관계·대상이 보이지 않아서) — 처음 코스는 그대로 그 유닛. 검사가 소유격('s)을 모르는 낱말로 잡아 「my mom's husband」 류는 못 씀(앱 판정과 같음 · 바꾸지 않음).
+- 넣으면 새 읽어 줄 책이 열리는 섬 2 유닛 22개(1~5 · 9~11 · 13~15 · 17 · 19~23 · 25~29) — 되짚기 6·12·18·24·30 의 책은 구조상 앞 유닛에서 열림. 새 책이 없는 섬 2 유닛: 되짚기 다섯(설계대로) + 보류 7 · 8 · 16.
+- 판정 기록: `reviews/r11/unit-fit2-r{1,2,3}-{stories,claude,codex}.json`.
+
+### ④ 구간 가 운영 후보 묶음 계획(운영 발행 안 함)
+
+개발에 열린 구간 가 48권(읽어 줄 책 36 · 그림 산책 12) · 운영 조건(`band-stock` `unmet(b,'prod')`/`walkUnmet`) 관문 앞까지 충족 0권. 모든 꾸러미 draft/dev.
+
+| 묶음 | 권 | 못 채운 조건 |
+|---|---|---|
+| 그림 산책 | 12 | 쓰임 사용자 확정 · 운영 관문 |
+| 들여온 읽어 줄 책 | 5 (Day with my doll · I like · I Lost My Puppy · My school uniform · We Play to Learn) | 쓰임 사용자 확정 · 운영 관문 |
+| 자체 이야기(유닛 맞춤 포함) | 31 | 아이용·권리(운영 `licenseOk` 가 자체 저작 라이선스를 받지 않음) · 쓰임 사용자 확정 · 운영 관문 |
+
+- 17권(산책 12 + 들여온 5)은 **사용자 쓰임 확정 + 꾸러미 승인(approved · release prod)** 만 남음 — 두 AI 쓰임 일치는 개발 전용.
+- 자체 이야기 31권은 운영 권리 판정(`licenseOk`)에 자체 저작을 넣을지가 사용자·계약 결정(코드 변경 안 함).
+- 낭독: 48권 모두 운영 낭독 조건 충족(narration 미충족 0). 결과 `reviews/r11/prod-candidates-ga.json` · 도구 `prod-candidates-r11.mts`.
+
+### DB 쓰기 계획(승인 대기 · 개발 DB jajenrevcbmrpaliomxv)
+
+- 넣기 `reviews/r11/plan/insert.sql` sha256 **228520b518b3a81b966dfcb1242cf48be90e651edc6eb6138fa687f9c1ba2a18** — library_books 26행(source manual · source_id `own-unitfit2-<unit>` · status ready · 발행 아님 · id 고정 · ON CONFLICT DO NOTHING).
+- 되돌리기 `reviews/r11/plan/rollback.sql` sha256 **3acdc056d79ba8db50f0e2ca77365749ab527456025bc98adf14467ce1b6d6b6** — 위 26행만 삭제 + Storage `own-stories/unit-fit2-*/` 231객체(삭제라 실행 전 따로 승인).
+- 쪽 그림 올리기 `uploads.json` sha256 e877526965c3081930d675b3578a2b999b6f6c67c411f4ed6b246b4ecc7565f8 — 231쪽 · 1.53MB(book-reader-assets).
+- 만든 도구: `build-unit-fit.mts --round play-open-books-r11 --island 2 --prefix own-unitfit2- --tag 11차 --store-glob 'unit-fit2-*'`(기본값 실행은 8차 출력과 바이트 같음 확인: insert 2a24bd0a… · rollback 6bd0b973…).
+
+### 낭독 범위(승인 대기 · 대기열에 넣지 않음)
+
+- clear 한 벌 · 요청당 문장 4 이하 · **요청 98 · 조각 355**(장부 재사용 54) · 약 25.7분 · 어림 $0.35 · scope_sha **ca8fa21fecc0db0b31afe8802fb05b98d6dc28493a69ff55ad658ea7e7f3235c** · 목록 `reviews/r11/plan/narration-requests.json`.
+- 넣는 명령(승인 뒤): 같은 build 명령 + `--enqueue --confirm-sha ca8fa21f…`. 오늘 몫(12-24 17시~) 차례 파일 뒤에 붙는다 — 책 끝내기 차례에 섞을지는 승인 때 정한다.
+
 ## 열리는 책 10차(2026-12-23 밤) — 책을 끝내는 순서·같은 날 다시·올리기 연출표 모음
 
 - **열린 책 0 의 실제 까닭(퍼짐보다 큼)**:

@@ -24,7 +24,13 @@ const [passedFile, packetDir, out] = args.filter((a, i) => !a.startsWith('--') &
 const queueDir = val('queue-dir')
 if (!passedFile || !packetDir || !out || !queueDir) throw new Error('사용: build-unit-fit.mts <passed.json> <packet-dir> <out-dir> --queue-dir <dir>')
 const STORAGE = 'https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets'
-const ROUND = 'play-open-books-r8'
+// 11차: 섬 2 도 같은 도구 — --round · --island · --prefix · --label 로 바꾼다(기본값 = 8차 섬 1 그대로).
+const ROUND = val('round') ?? 'play-open-books-r8'
+const ISLAND = Number(val('island') ?? 1)
+const PREFIX = val('prefix') ?? 'own-unitfit-'
+const TAG = val('tag') ?? '8차' // SQL 첫 줄 표시 — 기본값이면 8차 출력과 바이트까지 같다
+const STORE_GLOB = val('store-glob') ?? 'unit-fit-*' // 되돌리기 SQL 의 Storage 안내 줄 — 섬 2 는 'unit-fit2-*'
+const LABEL = val('label') ?? '섬 1 유닛 맞춤 이야기 31편 clear · 요청당 문장 4 이하 (열리는 책 8차 ③)'
 const sha = (b: Buffer | string) => crypto.createHash('sha256').update(b).digest('hex')
 /** 이야기 id → 고정 uuid(v4 꼴 · 이름 공간 문자열 + id 의 sha256 앞 16바이트). */
 export const fixedUuid = (id: string) => { const h = Buffer.from(sha(`vocaflow/play/unit-fit/${id}`), 'hex').subarray(0, 16); h[6] = (h[6] & 0x0f) | 0x40; h[8] = (h[8] & 0x3f) | 0x80; const x = h.toString('hex'); return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}` }
@@ -66,18 +72,18 @@ for (const s of passed.stories) {
   }
   const words = s.pages.map((p) => p.text).join(' ').match(/[A-Za-z]+(?:'[a-z]+)?/g)?.length ?? 0
   const meta = { own_story: { round: ROUND, kind: 'unit_fit', story_id: s.id, unit: s.unit, unit_no: s.unitNo, title_ko: s.title_ko ?? null, premeet: s.premeet ?? [], first_course: s.first_course ?? null, question: s.question, review: s.review ?? null, passed_file_sha256: sha(passedRaw) } }
-  rows.push(`  (${q(id)}::uuid, ${q('manual')}, ${q(`own-unitfit-${s.unit}`)}, ${q(s.title)}, 'en', ${q('Vocaflow original (own work)')}, true, 'ready', 'kids', 'Vocaflow', ${words}, ${q(JSON.stringify(ill))}::jsonb, ${q(JSON.stringify(meta))}::jsonb)`)
-  directions.push({ ...draftDirection({ id, title: s.title, pages: s.pages.map((p) => p.text), island: 1 }), island: 1, own_story: true })
+  rows.push(`  (${q(id)}::uuid, ${q('manual')}, ${q(`${PREFIX}${s.unit}`)}, ${q(s.title)}, 'en', ${q('Vocaflow original (own work)')}, true, 'ready', 'kids', 'Vocaflow', ${words}, ${q(JSON.stringify(ill))}::jsonb, ${q(JSON.stringify(meta))}::jsonb)`)
+  directions.push({ ...draftDirection({ id, title: s.title, pages: s.pages.map((p) => p.text), island: ISLAND }), island: ISLAND, own_story: true })
 }
-const insert = `-- 열리는 책 8차: 섬 1 유닛 맞춤 이야기 ${passed.stories.length}편을 library_books 에 넣는다(status ready · 발행 아님 · id 고정). 재실행 안전(ON CONFLICT DO NOTHING).
+const insert = `-- 열리는 책 ${TAG}: 섬 ${ISLAND} 유닛 맞춤 이야기 ${passed.stories.length}편을 library_books 에 넣는다(status ready · 발행 아님 · id 고정). 재실행 안전(ON CONFLICT DO NOTHING).
 insert into library_books (id, source, source_id, title, language, license, copyright_safe_in_kr, status, age_band, author, word_count, illustrations, curation_metadata)
 values
 ${rows.join(',\n')}
 on conflict (source, source_id) do nothing;
 `
-const rollback = `-- 8차 되돌리기: 위에서 넣은 행만 지운다(source_id 접두사 + round). 데이터 삭제이므로 실행 전 따로 승인.
-delete from library_books where source = 'manual' and source_id like 'own-unitfit-%' and curation_metadata->'own_story'->>'round' = '${ROUND}';
--- Storage: book-reader-assets 의 own-stories/unit-fit-*/ 아래 ${uploads.length}개 객체(uploads.json 목록)를 지운다.
+const rollback = `-- ${TAG} 되돌리기: 위에서 넣은 행만 지운다(source_id 접두사 + round). 데이터 삭제이므로 실행 전 따로 승인.
+delete from library_books where source = 'manual' and source_id like '${PREFIX}%' and curation_metadata->'own_story'->>'round' = '${ROUND}';
+-- Storage: book-reader-assets 의 own-stories/${STORE_GLOB}/ 아래 ${uploads.length}개 객체(uploads.json 목록)를 지운다.
 `
 fs.writeFileSync(path.join(out, 'insert.sql'), insert)
 fs.writeFileSync(path.join(out, 'rollback.sql'), rollback)
@@ -124,7 +130,7 @@ if (args.includes('--enqueue')) {
     const mine = new Set(ids)
     let approved = 0
     for (const it of qq.items as Item[]) if (mine.has(it.id) && it.state === 'queued' && it.approved !== true) { it.approved = true; approved++ }
-    qq.approvals = [...(qq.approvals ?? []), { sha: sha8, requests: ids.length, at, by: val('by') ?? 'user-chat', scope: '섬 1 유닛 맞춤 이야기 31편 clear · 요청당 문장 4 이하 (열리는 책 8차 ③)' }]
+    qq.approvals = [...(qq.approvals ?? []), { sha: sha8, requests: ids.length, at, by: val('by') ?? 'user-chat', scope: LABEL }]
     writeJsonFile(qf, qq)
     console.log(JSON.stringify({ ...res, approved, aliased }, null, 1))
   } finally { lock.release() }
