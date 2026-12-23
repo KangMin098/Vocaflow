@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-my-room-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "화면 중앙에 빈 상자 하나만 선명하게 보이며 문장과 일치한다. 골판지의 두께와 결, 따뜻한 조명과 그림자가 기준 재료와 잘 어울리고 글자나 불필요한 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

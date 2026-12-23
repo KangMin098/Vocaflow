@@ -6,7 +6,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ITEMS } from './prompts.mjs'
+import { ITEMS as BASE_ITEMS } from './prompts.mjs'
+import { storyItems } from '../story/story-prompts.mjs'
+
+// 7회차 ②: 이야기 쪽 그림(묶음 S)은 판정 통과한 쪽만 원장에 넣는다(story/manifest.json 기준)
+const ITEMS = [...BASE_ITEMS, ...storyItems()]
 
 const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const judgeDir = path.join(GAME, 'judge')
@@ -30,7 +34,7 @@ const entries = ITEMS.map((it) => {
     canonical_file: it.file,
     exists,
     tool: 'chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)',
-    refs_attached: it.refs === false ? [] : ['ref/ref-pip.png', 'ref/ref-island1.png', 'ref/ref-props.png'],
+    refs_attached: Array.isArray(it.refs) ? it.refs : it.refs === false ? [] : ['ref/ref-pip.png', 'ref/ref-island1.png', 'ref/ref-props.png'],
     prompt: retry?.prompt ?? it.prompt,
     attempts: Math.max(1, judgements.length),
     verdict: retry?.override ?? (last ? last.verdict : exists ? 'unjudged' : 'missing'),

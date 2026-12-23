@@ -1,0 +1,96 @@
+// art-src/game/story/story-prompts.mjs
+// 유닛 맞춤 이야기(유닛 1~5) 쪽 그림 프롬프트 정본 — 7회차 ②. 원문: Vocaflow-play-method-admin
+//   scripts/play/own-stories/unit-fit-passed-20261223.json (읽기만). 쪽 문장이 말하는 것만 한 장면에 담는다.
+// STORY_PAGES: 34쪽의 장면 설명 · storyPrompt(page, fix?) → ChatGPT 탭에 넣는 문장 · STORY_ITEMS: ledger.mjs 가 읽는 통과 쪽 목록(manifest.json 기준).
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { STYLE } from '../tools/prompts.mjs'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+
+const PIP = 'PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail), same proportions and colors'
+const SKY = 'a simple papercraft backdrop of soft layered paper sky above low rolling green paper hills'
+const NIGHT = 'a simple papercraft backdrop of deep blue layered paper night sky above low dark-green paper hills'
+const ROOM = 'a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor'
+const TABLE = 'standing on a plain light wooden paper tabletop in front of a plain cream paper wall'
+const MEADOW = 'standing on a simple green paper meadow under a soft paper sky'
+
+/** [story id, unitNo, page, text, scene] — scene 은 문장에 있는 대상·색·개수만 */
+export const STORY_PAGES = [
+  ['unit-fit-sky-things', 1, 1, 'I see the sun.', `one big round yellow paper sun high in the center of ${SKY}. No clouds, no moon, no stars, no other objects.`],
+  ['unit-fit-sky-things', 1, 2, 'I see the moon.', `one pale yellow crescent paper moon in the center of ${NIGHT}. No stars, no clouds, no other objects.`],
+  ['unit-fit-sky-things', 1, 3, 'I see a star.', `exactly ONE single yellow five-pointed paper star, large, in the center of ${NIGHT}. No moon, no other stars or sparkles, no clouds.`],
+  ['unit-fit-sky-things', 1, 4, 'I see blue rain.', `one soft blue paper cloud in the upper center with clearly BLUE paper raindrops falling from it onto ${SKY.replace('a simple papercraft backdrop of ', '')}. No sun, no umbrella, no puddle characters, no other objects.`],
+  ['unit-fit-sky-things', 1, 5, 'Here is my red cup.', `one single red paper cup with a round handle, large and centered, ${TABLE}. Empty cup, no drink, no hands, no other objects.`],
+  ['unit-fit-sky-things', 1, 6, 'Here is my book.', `one single open picture book with a red cover and completely BLANK cream pages (no writing, no pictures on the pages), large and centered, ${TABLE}. No hands, no other objects.`],
+  ['unit-fit-sky-things', 1, 7, 'Is it the moon?', `one single smooth round white paper EGG resting on top of a dark-green paper hill under ${NIGHT.replace('a simple papercraft backdrop of ', '')}, softly glowing pale so it looks a bit like a full moon from far away. There is NO moon in the sky, no stars, no nest, no other objects. Only the one egg.`],
+  ['unit-fit-sky-things', 1, 8, 'It is my egg!', `the SAME smooth white paper egg as in the fourth attached image, now clearly an egg, large and centered, ${TABLE}. Daylight. No nest, no hands, no other objects.`],
+
+  ['unit-fit-colors', 2, 1, 'I see red, blue, and yellow.', `exactly THREE round paper paint pots in a row, filled with paint: left RED, middle BLUE, right YELLOW, large and centered, ${TABLE}. No brushes, no other pots, no other objects.`],
+  ['unit-fit-colors', 2, 2, 'I see green, orange, and pink.', `exactly THREE round paper paint pots in a row, the same pots as in the fourth attached image, filled with paint: left GREEN, middle ORANGE, right PINK, large and centered, ${TABLE}. No brushes, no other pots, no other objects.`],
+  ['unit-fit-colors', 2, 3, 'I see brown, black, and white.', `exactly THREE round paper paint pots in a row, the same pots as in the fourth attached image, filled with paint: left BROWN, middle BLACK, right WHITE, large and centered, ${TABLE}. No brushes, no other pots, no other objects.`],
+  ['unit-fit-colors', 2, 4, 'The sun is yellow.', `one big round bright YELLOW paper sun in the center of ${SKY}. No clouds, no other objects.`],
+  ['unit-fit-colors', 2, 5, 'My hat is green.', `one single GREEN paper sun hat with a brown paper band, large and centered, ${TABLE}. Nobody wearing it, no hands, no other objects.`],
+  ['unit-fit-colors', 2, 6, 'My egg is white.', `one single smooth round WHITE paper egg, large and centered, ${TABLE}. No nest, no hands, no other objects.`],
+  ['unit-fit-colors', 2, 7, 'And Pip is pink!', `${PIP}, standing full body in the center and smiling happily, ${MEADOW}. Only Pip, no other characters or objects.`],
+
+  ['unit-fit-numbers', 3, 1, 'I see one sun.', `exactly ONE big round yellow paper sun in the center of ${SKY}. No clouds, no moon, no stars, no other objects.`],
+  ['unit-fit-numbers', 3, 2, 'I see two stars.', `exactly TWO yellow five-pointed paper stars side by side, large, in the center of ${NIGHT}. Count: two stars only. No moon, no other stars, sparkles or dots, no clouds.`],
+  ['unit-fit-numbers', 3, 3, 'I see three cups.', `exactly THREE paper cups with round handles in a row, large and centered, ${TABLE}. Count: three cups only. Empty cups, no saucers, no hands, no other objects.`],
+  ['unit-fit-numbers', 3, 4, 'Here are two green hats.', `exactly TWO identical GREEN paper sun hats side by side, large and centered, ${TABLE}. Count: two hats only. Nobody wearing them, no other objects.`],
+  ['unit-fit-numbers', 3, 5, 'Here is one egg.', `exactly ONE smooth round white paper egg, large and centered, ${TABLE}. No nest, no other eggs, no other objects.`],
+  ['unit-fit-numbers', 3, 6, 'Here are two eggs!', `exactly TWO smooth round white paper eggs side by side, the same egg as in the fourth attached image, large and centered, ${TABLE}. Count: two eggs only. No nest, no other objects.`],
+
+  ['unit-fit-animals', 4, 1, 'I see an orange cat.', `one ORANGE striped paper cat sitting calmly, large and centered, ${MEADOW}. Only the cat, no other animals or objects.`],
+  ['unit-fit-animals', 4, 2, 'I see a brown dog.', `one BROWN paper dog sitting calmly, large and centered, ${MEADOW}. Only the dog, no other animals or objects.`],
+  ['unit-fit-animals', 4, 3, 'I see a yellow bird.', `one small round YELLOW paper bird standing on the grass, large and centered, ${MEADOW}. Only the bird, no other animals, no nest, no other objects.`],
+  ['unit-fit-animals', 4, 4, 'I see a black and white cow.', `one BLACK AND WHITE spotted paper cow standing calmly, large and centered, ${MEADOW}. Only the cow, no fence, no other animals or objects.`],
+  ['unit-fit-animals', 4, 5, 'Is it a bird?', `one paper FISH with big wing-like fan fins, seen floating in clear light-blue layered paper water, large and centered, so for a moment it might look a little like a bird. It is a fish (no feathers, no beak, no legs). Only the fish, no bird, no bubbles, no other animals or objects.`],
+  ['unit-fit-animals', 4, 6, 'It is a fish!', `the SAME paper fish as in the fourth attached image, now clearly a fish with fins and tail, swimming calmly in clear light-blue layered paper water, large and centered. Only the fish, no other animals or objects.`],
+  ['unit-fit-animals', 4, 7, 'And here is my brown bear!', `one BROWN paper teddy bear sitting, large and centered, ${ROOM}. Only the bear, no other toys, animals or objects.`],
+
+  ['unit-fit-my-room', 5, 1, 'Here is my door.', `one single rounded-top wooden paper door with a round knob, closed, large and centered in ${ROOM.replace('a simple cozy papercraft room backdrop: ', '')}. No people, no other objects.`],
+  ['unit-fit-my-room', 5, 2, 'Here is my bed.', `one single small bed with a BLUE paper blanket and a white pillow, large and centered, ${ROOM}. Nobody in the bed, no toys, no other objects.`],
+  ['unit-fit-my-room', 5, 3, 'Here is my green bag.', `one single GREEN paper backpack bag standing on the floor, large and centered, ${ROOM}. No other objects.`],
+  ['unit-fit-my-room', 5, 4, 'Here is my box.', `one single brown cardboard box with its top flaps open, empty, large and centered, ${ROOM}. Nothing inside, no other objects.`],
+  ['unit-fit-my-room', 5, 5, 'I see my box and a cat!', `the SAME open cardboard box as in the fourth attached image on the left and one ORANGE paper cat sitting on the floor next to it on the right (the cat is beside the box, not inside it), ${ROOM}. Only the box and the cat, no other objects.`],
+  ['unit-fit-my-room', 5, 6, 'It is my orange cat!', `the SAME ORANGE paper cat as in the fourth attached image, sitting, large and centered close-up, ${ROOM}. Only the cat, no box, no other objects.`],
+]
+
+/** 넷째 첨부(같은 대상 일관) — 앞 쪽 통과 그림 */
+export const CHAIN = {
+  'unit-fit-sky-things-p8': 'unit-fit-sky-things/p7',
+  'unit-fit-colors-p2': 'unit-fit-colors/p1',
+  'unit-fit-colors-p3': 'unit-fit-colors/p1',
+  'unit-fit-numbers-p6': 'unit-fit-numbers/p5',
+  'unit-fit-animals-p6': 'unit-fit-animals/p5',
+  'unit-fit-my-room-p5': 'unit-fit-my-room/p4',
+  'unit-fit-my-room-p6': 'unit-fit-my-room/p5',
+}
+
+export const REFS = ['ref/ref-pip.png', 'ref/ref-island1.r2.png', 'ref/ref-props.png']
+
+export function storyPrompt([sid, , n, text, scene], fix = '') {
+  const chained = CHAIN[`${sid}-p${n}`]
+  const refs = chained ? 'Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical.' : 'Use the attached three images as the exact style, material, lighting and camera reference.'
+  return `Please create an image (landscape 1536x1024). ${refs} ${STYLE} PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: "${text}". SCENE: ${scene} Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.${fix ? ` FIX FROM REVIEW: ${fix}` : ''}`
+}
+
+export const pageId = (p) => `story-${p[0]}-p${p[2]}`
+export const pageFile = (p) => `story/${p[0]}/p${p[2]}.png`
+
+/** ledger.mjs 용 — manifest.json 에서 판정 통과(pass)한 쪽만 */
+export function storyItems() {
+  const mf = path.join(HERE, 'manifest.json')
+  if (!fs.existsSync(mf)) return []
+  const passed = new Set(JSON.parse(fs.readFileSync(mf, 'utf8')).filter((m) => m.verdict === 'pass').map((m) => `story-${m.story_id}-p${m.page}`))
+  return STORY_PAGES.filter((p) => passed.has(pageId(p))).map((p) => {
+    // 통과한 시도에 실제로 붙인 고침 = 바로 앞 실패 판정의 fix(판정 파일에서 읽는다)
+    const m = JSON.parse(fs.readFileSync(mf, 'utf8')).find((x) => `story-${x.story_id}-p${x.page}` === pageId(p))
+    const k = m?.passed_attempt ?? 1
+    const prev = path.join(HERE, '..', 'judge', `story-${p[0]}-p${p[2]}-r${k - 1}.json`)
+    const fix = k > 1 && fs.existsSync(prev) ? (JSON.parse(fs.readFileSync(prev, 'utf8'))[`${pageId(p)}.r${k - 1}`]?.fix ?? '') : ''
+    return { id: pageId(p), batch: 'S', file: pageFile(p), prompt: storyPrompt(p, fix), refs: CHAIN[`${p[0]}-p${p[2]}`] ? [...REFS, `story/${CHAIN[`${p[0]}-p${p[2]}`]}.png`] : REFS }
+  })
+}

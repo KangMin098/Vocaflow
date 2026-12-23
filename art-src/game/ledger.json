@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:49:48.556Z",
+  "generated_at": "2026-12-23T10:51:35.911Z",
   "canon": "docs/vocaflow-2.0/PLAY_GAME_ART_DESIGN.md §7 (여섯 가지 판정)",
   "note": "기준 그림(ref/)이 바뀌면 그 뒤 그림은 모두 다시 만든다.",
   "entries": [
@@ -3367,6 +3367,1309 @@
           },
           "fix": "",
           "note": "Registration is exact. Against B/pip-pose-idle.png the alpha mask IoU at alpha>127 is 1.0000. Only 3,677 pixels differ by more than 8 in any channel, and all of them lie inside x566-727 y481-542, the mouth region only. The bbox, gills, beanie, eyes, cheeks, vest, compass and tail are pixel-identical to idle, so there will be no jitter during lip-sync. The idle U-shaped smile is fully erased. At about 4x zoom, the pink felt fibre texture runs continuously across the patch, with no rectangle, seam, colour shift or smudge. The new mouth is a wider, nearly flat dark-brown cut-paper strip with rounded ends and a very slight upturn, and it shows no teeth. It reads as an 'ee' spread next to the idle smile, and it sits centred between the eyes at the same height. The silhouette is unchanged, so there is no edge risk (semi-transparent share 4.7% of visible pixels, the same as idle; border alpha 0)."
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p1",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p1.png",
+      "canonical_file": "story/unit-fit-sky-things/p1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see the sun.\". SCENE: one big round yellow paper sun high in the center of a simple papercraft backdrop of soft layered paper sky above low rolling green paper hills. No clouds, no moon, no stars, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p1-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "노란 해 하나가 화면 중앙에 선명하게 보이며 하늘과 풀밭 외에 다른 대상은 없다. 종이의 결과 두께, 따뜻한 왼쪽 위 조명과 그림자가 기준 재료와 잘 어울린다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p2",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p2.png",
+      "canonical_file": "story/unit-fit-sky-things/p2.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see the moon.\". SCENE: one pale yellow crescent paper moon in the center of a simple papercraft backdrop of deep blue layered paper night sky above low dark-green paper hills. No stars, no clouds, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p2-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "두꺼운 종이의 결, 가장자리 두께와 따뜻한 조명이 기준 재료와 일치한다. 밤하늘과 단순한 풀밭을 배경으로 노란 초승달 하나가 중앙에 선명하게 보여 문장과 일치한다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p3",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p3.png",
+      "canonical_file": "story/unit-fit-sky-things/p3.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see a star.\". SCENE: exactly ONE single yellow five-pointed paper star, large, in the center of a simple papercraft backdrop of deep blue layered paper night sky above low dark-green paper hills. No moon, no other stars or sparkles, no clouds. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p3-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "짙은 파란 하늘과 단순한 풀밭을 배경으로 노란 별 하나가 중앙에 선명하게 보인다. 종이의 결, 접힌 면, 두께와 가장자리 그림자가 기준 재료와 잘 어울리며 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p4",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p4.png",
+      "canonical_file": "story/unit-fit-sky-things/p4.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see blue rain.\". SCENE: one soft blue paper cloud in the upper center with clearly BLUE paper raindrops falling from it onto soft layered paper sky above low rolling green paper hills. No sun, no umbrella, no puddle characters, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame. FIX FROM REVIEW: Remove the large cloud. Show only blue paper raindrops falling against a simple pale sky and green ground.",
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p4-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p4.r1.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "count": null,
+          "fix": "Remove the large cloud. Show only blue paper raindrops falling against a simple pale sky and green ground.",
+          "note": "파란 빗방울은 분명하지만 문장에 없는 커다란 구름이 화면 상단의 주요 대상으로 등장한다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-sky-things-p4-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "파란 종이 빗방울의 접힌 면과 종이결, 가장자리 그림자가 선명하다. 단순한 하늘과 풀밭을 배경으로 파란 비만 뚜렷하게 보여 문장과 일치한다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p5",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p5.png",
+      "canonical_file": "story/unit-fit-sky-things/p5.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is my red cup.\". SCENE: one single red paper cup with a round handle, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Empty cup, no drink, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p5-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "두꺼운 종이의 결과 접합선, 따뜻한 조명과 그림자가 기준 재료와 잘 어울린다. 화면 중앙에 빨간 컵 하나만 선명하게 보이며 문장과 일치한다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p6",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p6.png",
+      "canonical_file": "story/unit-fit-sky-things/p6.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is my book.\". SCENE: one single open picture book with a red cover and completely BLANK cream pages (no writing, no pictures on the pages), large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. No hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p6-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p6.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "화면 중앙에 펼친 책 한 권만 있으며 붉은 표지와 종이의 결, 층층이 겹친 가장자리 그림자가 기준 소품과 잘 어울린다. 책장은 글자 없이 깨끗하고 문장에 없는 대상도 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p7",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p7.png",
+      "canonical_file": "story/unit-fit-sky-things/p7.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Is it the moon?\". SCENE: one single smooth round white paper EGG resting on top of a dark-green paper hill under deep blue layered paper night sky above low dark-green paper hills, softly glowing pale so it looks a bit like a full moon from far away. There is NO moon in the sky, no stars, no nest, no other objects. Only the one egg. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p7-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p7.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "짙은 밤하늘과 풀밭을 배경으로 흰 달걀 하나가 달처럼 빛나며, 실제 달이나 다른 주제 대상은 없다. 종이의 결, 겹친 가장자리와 따뜻한 조명이 기준 재료와 잘 어울린다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-sky-things-p8",
+      "batch": "S",
+      "file": "story/unit-fit-sky-things/p8.png",
+      "canonical_file": "story/unit-fit-sky-things/p8.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-sky-things/p7.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"It is my egg!\". SCENE: the SAME smooth white paper egg as in the fourth attached image, now clearly an egg, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Daylight. No nest, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-sky-things-p8-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-sky-things/p8.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "앞쪽과 같은 흰 달걀 하나가 화면 중앙에 또렷하게 보이며, 종이결과 왼쪽 위의 따뜻한 조명이 자연스럽다. 단순한 탁자와 배경 외에 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-colors-p1",
+      "batch": "S",
+      "file": "story/unit-fit-colors/p1.png",
+      "canonical_file": "story/unit-fit-colors/p1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see red, blue, and yellow.\". SCENE: exactly THREE round paper paint pots in a row, filled with paint: left RED, middle BLUE, right YELLOW, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. No brushes, no other pots, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-colors-p1-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-colors/p1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "빨강·파랑·노랑 물감통이 왼쪽부터 순서대로 선명하게 보이며 다른 주제 대상은 없다. 종이의 결과 두께, 따뜻한 조명과 구도가 기준에 부합하고 글자나 잘린 부분도 보이지 않는다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-colors-p2",
+      "batch": "S",
+      "file": "story/unit-fit-colors/p2.png",
+      "canonical_file": "story/unit-fit-colors/p2.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-colors/p1.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see green, orange, and pink.\". SCENE: exactly THREE round paper paint pots in a row, the same pots as in the fourth attached image, filled with paint: left GREEN, middle ORANGE, right PINK, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. No brushes, no other pots, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-colors-p2-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-colors/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "초록색, 주황색, 분홍색 물감통이 문장 순서대로 선명하게 보이며 앞쪽 그림과 형태와 종이 질감이 일치한다. 불필요한 대상이나 글자 없이 화면 가장자리도 깨끗하다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-colors-p3",
+      "batch": "S",
+      "file": "story/unit-fit-colors/p3.png",
+      "canonical_file": "story/unit-fit-colors/p3.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-colors/p1.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see brown, black, and white.\". SCENE: exactly THREE round paper paint pots in a row, the same pots as in the fourth attached image, filled with paint: left BROWN, middle BLACK, right WHITE, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. No brushes, no other pots, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-colors-p3-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-colors/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "왼쪽부터 갈색, 검은색, 흰색 물감통이 문장 순서대로 명확하게 구분된다. 앞 쪽과 물감통의 형태·종이 질감·조명·구도가 일관되며 불필요한 대상이나 문자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-colors-p4",
+      "batch": "S",
+      "file": "story/unit-fit-colors/p4.png",
+      "canonical_file": "story/unit-fit-colors/p4.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"The sun is yellow.\". SCENE: one big round bright YELLOW paper sun in the center of a simple papercraft backdrop of soft layered paper sky above low rolling green paper hills. No clouds, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-colors-p4-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-colors/p4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "노란 해가 화면 중앙에 선명하게 보이며 하늘과 풀밭은 단순한 배경이다. 두꺼운 종이의 결, 가장자리 그림자와 따뜻한 조명이 기준 재료와 잘 어울린다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-colors-p5",
+      "batch": "S",
+      "file": "story/unit-fit-colors/p5.png",
+      "canonical_file": "story/unit-fit-colors/p5.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"My hat is green.\". SCENE: one single GREEN paper sun hat with a brown paper band, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Nobody wearing it, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-colors-p5-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-colors/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "초록색 모자 한 개가 화면 중앙에 온전히 보이며 문장과 일치한다. 종이의 섬유질과 겹친 가장자리, 따뜻한 조명이 기준 그림과 잘 어울리고 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-colors-p6",
+      "batch": "S",
+      "file": "story/unit-fit-colors/p6.png",
+      "canonical_file": "story/unit-fit-colors/p6.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"My egg is white.\". SCENE: one single smooth round WHITE paper egg, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. No nest, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-colors-p6-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-colors/p6.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "흰 달걀 하나가 화면 중앙에 선명하게 보이며, 종이의 섬유질과 가장자리 이음선이 자연스럽다. 따뜻한 왼쪽 위 조명과 단순한 탁자 배경이 기준에 어울리며 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-colors-p7",
+      "batch": "S",
+      "file": "story/unit-fit-colors/p7.png",
+      "canonical_file": "story/unit-fit-colors/p7.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"And Pip is pink!\". SCENE: PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail), same proportions and colors, standing full body in the center and smiling happily, standing on a simple green paper meadow under a soft paper sky. Only Pip, no other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-colors-p7-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-colors/p7.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "분홍색 핍이 화면 중앙에 선명하게 보이며 아가미 세 쌍과 복장, 나침반이 기준 그림과 일치한다. 종이의 결과 입체적인 가장자리 그림자가 자연스럽고 단순한 배경 외에 문장에 없는 대상이 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-numbers-p1",
+      "batch": "S",
+      "file": "story/unit-fit-numbers/p1.png",
+      "canonical_file": "story/unit-fit-numbers/p1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see one sun.\". SCENE: exactly ONE big round yellow paper sun in the center of a simple papercraft backdrop of soft layered paper sky above low rolling green paper hills. No clouds, no moon, no stars, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-numbers-p1-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "1",
+          "fix": null,
+          "note": "화면 중앙에 노란 해가 정확히 하나 있고, 하늘과 풀밭은 단순한 배경이다. 종이의 결, 접힌 가장자리와 그림자가 기준 재료와 잘 어울리며 글자나 불필요한 대상이 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-numbers-p2",
+      "batch": "S",
+      "file": "story/unit-fit-numbers/p2.png",
+      "canonical_file": "story/unit-fit-numbers/p2.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see two stars.\". SCENE: exactly TWO yellow five-pointed paper stars side by side, large, in the center of a simple papercraft backdrop of deep blue layered paper night sky above low dark-green paper hills. Count: two stars only. No moon, no other stars, sparkles or dots, no clouds. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-numbers-p2-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "2",
+          "fix": null,
+          "note": "푸른 밤하늘에 노란 별 두 개가 또렷하게 보이며 문장과 일치한다. 종이의 결, 접힌 면과 가장자리 그림자가 자연스럽고 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-numbers-p3",
+      "batch": "S",
+      "file": "story/unit-fit-numbers/p3.png",
+      "canonical_file": "story/unit-fit-numbers/p3.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see three cups.\". SCENE: exactly THREE paper cups with round handles in a row, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Count: three cups only. Empty cups, no saucers, no hands, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-numbers-p3-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "3",
+          "fix": null,
+          "note": "빨강·노랑·파랑 컵이 정확히 세 개이며, 단순한 탁자와 배경 외에 다른 대상이 없다. 종이의 결, 두께, 이음새와 따뜻한 조명이 기준 재료와 잘 어울리며 글자나 잘린 부분도 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-numbers-p4",
+      "batch": "S",
+      "file": "story/unit-fit-numbers/p4.png",
+      "canonical_file": "story/unit-fit-numbers/p4.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here are two green hats.\". SCENE: exactly TWO identical GREEN paper sun hats side by side, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Count: two hats only. Nobody wearing them, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-numbers-p4-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "2",
+          "fix": null,
+          "note": "초록색 모자 두 개가 나란히 놓여 있으며 문장에 없는 대상은 없다. 종이의 결, 겹친 가장자리와 따뜻한 조명이 기준 재료와 일치한다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-numbers-p5",
+      "batch": "S",
+      "file": "story/unit-fit-numbers/p5.png",
+      "canonical_file": "story/unit-fit-numbers/p5.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is one egg.\". SCENE: exactly ONE smooth round white paper egg, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. No nest, no other eggs, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame. FIX FROM REVIEW: Build the egg from overlapping curved white cardstock panels with visible cut edges, paper fibers, and subtle seam shadows.",
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-numbers-p5-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p5.r1.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": false,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "1",
+          "fix": "Build the egg from overlapping curved white cardstock panels with visible cut edges, paper fibers, and subtle seam shadows.",
+          "note": "화면 중앙에 흰 달걀 한 개만 있어 문장과 일치한다. 표면에 결은 있지만 종이의 두께와 겹친 가장자리가 드러나지 않아 실제 달걀 사진처럼 보인다.",
+          "judged_verdict": "fail"
+        },
+        {
+          "judge_file": "story-unit-fit-numbers-p5-r2.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "1",
+          "fix": null,
+          "note": "화면 중앙에 흰 달걀 한 개만 선명하게 보이며 문장과 정확히 일치한다. 종이의 결과 겹친 가장자리, 따뜻한 조명과 그림자가 기준 재료에 부합하며 글자나 불필요한 대상이 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-numbers-p6",
+      "batch": "S",
+      "file": "story/unit-fit-numbers/p6.png",
+      "canonical_file": "story/unit-fit-numbers/p6.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-numbers/p5.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here are two eggs!\". SCENE: exactly TWO smooth round white paper eggs side by side, the same egg as in the fourth attached image, large and centered, standing on a plain light wooden paper tabletop in front of a plain cream paper wall. Count: two eggs only. No nest, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-numbers-p6-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-numbers/p6.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": "2",
+          "fix": null,
+          "note": "앞쪽과 같은 종이 질감과 곡선 이음새를 가진 달걀 두 개가 나란히 선명하게 보인다. 따뜻한 조명과 단순한 배경이 일관되며 글자나 불필요한 대상이 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-animals-p1",
+      "batch": "S",
+      "file": "story/unit-fit-animals/p1.png",
+      "canonical_file": "story/unit-fit-animals/p1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see an orange cat.\". SCENE: one ORANGE striped paper cat sitting calmly, large and centered, standing on a simple green paper meadow under a soft paper sky. Only the cat, no other animals or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-animals-p1-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-animals/p1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "주황색 고양이 한 마리가 화면 중앙에 온전히 보이며, 하늘과 풀밭 외에 문장에 없는 대상은 없다. 종이의 결과 겹친 가장자리의 그림자, 따뜻한 조명과 채도가 기준 재료에 부합한다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-animals-p2",
+      "batch": "S",
+      "file": "story/unit-fit-animals/p2.png",
+      "canonical_file": "story/unit-fit-animals/p2.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see a brown dog.\". SCENE: one BROWN paper dog sitting calmly, large and centered, standing on a simple green paper meadow under a soft paper sky. Only the dog, no other animals or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-animals-p2-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-animals/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "갈색 강아지 한 마리가 화면 중앙에 온전히 보이며, 하늘과 풀밭 외에 다른 대상이 없다. 종이의 결, 겹친 가장자리와 따뜻한 조명이 기준 그림과 일치한다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-animals-p3",
+      "batch": "S",
+      "file": "story/unit-fit-animals/p3.png",
+      "canonical_file": "story/unit-fit-animals/p3.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see a yellow bird.\". SCENE: one small round YELLOW paper bird standing on the grass, large and centered, standing on a simple green paper meadow under a soft paper sky. Only the bird, no other animals, no nest, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-animals-p3-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-animals/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "노란 새 한 마리가 화면 중앙에 선명하게 보이며, 하늘과 풀밭 외에 불필요한 대상이 없다. 종이의 결과 겹친 가장자리, 따뜻한 조명과 그림자가 기준 재료와 잘 어울린다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-animals-p4",
+      "batch": "S",
+      "file": "story/unit-fit-animals/p4.png",
+      "canonical_file": "story/unit-fit-animals/p4.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see a black and white cow.\". SCENE: one BLACK AND WHITE spotted paper cow standing calmly, large and centered, standing on a simple green paper meadow under a soft paper sky. Only the cow, no fence, no other animals or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-animals-p4-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-animals/p4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "흰 몸에 검은 얼룩이 있는 소 한 마리가 화면 중앙에 온전히 보이며, 하늘과 풀밭 외에 다른 대상이 없다. 종이의 결과 입체적인 가장자리, 따뜻한 조명이 기준 재료와 잘 어울린다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-animals-p5",
+      "batch": "S",
+      "file": "story/unit-fit-animals/p5.png",
+      "canonical_file": "story/unit-fit-animals/p5.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Is it a bird?\". SCENE: one paper FISH with big wing-like fan fins, seen floating in clear light-blue layered paper water, large and centered, so for a moment it might look a little like a bird. It is a fish (no feathers, no beak, no legs). Only the fish, no bird, no bubbles, no other animals or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-animals-p5-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-animals/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "물고기 한 마리의 양쪽 지느러미가 새의 날개처럼 펼쳐져 있어 질문의 의도에 잘 맞는다. 실제 새나 다른 대상은 없으며 종이의 결과 겹침, 따뜻한 조명도 기준과 일치한다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-animals-p6",
+      "batch": "S",
+      "file": "story/unit-fit-animals/p6.png",
+      "canonical_file": "story/unit-fit-animals/p6.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-animals/p5.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"It is a fish!\". SCENE: the SAME paper fish as in the fourth attached image, now clearly a fish with fins and tail, swimming calmly in clear light-blue layered paper water, large and centered. Only the fish, no other animals or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-animals-p6-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-animals/p6.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "앞 쪽과 같은 주황색 물고기 한 마리가 화면 중앙에 선명하게 보이며, 지느러미와 꼬리로 물고기의 특징이 분명하다. 종이의 결과 겹친 가장자리 그림자가 기준 재료와 잘 어울리고 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-animals-p7",
+      "batch": "S",
+      "file": "story/unit-fit-animals/p7.png",
+      "canonical_file": "story/unit-fit-animals/p7.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"And here is my brown bear!\". SCENE: one BROWN paper teddy bear sitting, large and centered, a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Only the bear, no other toys, animals or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-animals-p7-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-animals/p7.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "갈색 곰 한 마리가 화면 중앙에 온전히 보이며 문장과 정확히 일치한다. 종이의 결, 겹친 가장자리와 따뜻한 조명이 기준 재료와 잘 어울리고 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-my-room-p1",
+      "batch": "S",
+      "file": "story/unit-fit-my-room/p1.png",
+      "canonical_file": "story/unit-fit-my-room/p1.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is my door.\". SCENE: one single rounded-top wooden paper door with a round knob, closed, large and centered in plain cream paper wall and a light wooden paper floor. No people, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-my-room-p1-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "화면 중앙에 노란 손잡이가 달린 아치형 문 하나가 온전히 보이며, 벽과 바닥 외에 불필요한 대상이 없다. 종이의 결, 겹친 가장자리와 따뜻한 빛이 기준 재료와 잘 어울린다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-my-room-p2",
+      "batch": "S",
+      "file": "story/unit-fit-my-room/p2.png",
+      "canonical_file": "story/unit-fit-my-room/p2.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is my bed.\". SCENE: one single small bed with a BLUE paper blanket and a white pillow, large and centered, a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Nobody in the bed, no toys, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-my-room-p2-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "종이의 결과 골판지 단면, 따뜻한 조명과 입체적인 그림자가 기준 재료와 일치한다. 단순한 방 배경에 침대 한 대가 온전히 보이며 문장에 없는 별도 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-my-room-p3",
+      "batch": "S",
+      "file": "story/unit-fit-my-room/p3.png",
+      "canonical_file": "story/unit-fit-my-room/p3.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is my green bag.\". SCENE: one single GREEN paper backpack bag standing on the floor, large and centered, a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. No other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-my-room-p3-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "초록색 가방 하나가 화면 중앙에 선명하게 보이며 문장과 일치한다. 종이의 결과 두께, 가장자리 그림자와 따뜻한 조명이 기준 재료와 잘 어울리고 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-my-room-p4",
+      "batch": "S",
+      "file": "story/unit-fit-my-room/p4.png",
+      "canonical_file": "story/unit-fit-my-room/p4.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"Here is my box.\". SCENE: one single brown cardboard box with its top flaps open, empty, large and centered, a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Nothing inside, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-my-room-p4-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p4.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "화면 중앙에 빈 상자 하나만 선명하게 보이며 문장과 일치한다. 골판지의 두께와 결, 따뜻한 조명과 그림자가 기준 재료와 잘 어울리고 글자나 불필요한 대상이 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-my-room-p5",
+      "batch": "S",
+      "file": "story/unit-fit-my-room/p5.png",
+      "canonical_file": "story/unit-fit-my-room/p5.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-my-room/p4.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my box and a cat!\". SCENE: the SAME open cardboard box as in the fourth attached image on the left and one ORANGE paper cat sitting on the floor next to it on the right (the cat is beside the box, not inside it), a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Only the box and the cat, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-my-room-p5-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p5.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "앞 쪽과 일관된 골판지 상자와 주황색 고양이가 하나씩 나란히 있어 문장과 정확히 일치한다. 종이의 결과 두께, 따뜻한 조명도 기준에 부합하며 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
+        }
+      ]
+    },
+    {
+      "id": "story-unit-fit-my-room-p6",
+      "batch": "S",
+      "file": "story/unit-fit-my-room/p6.png",
+      "canonical_file": "story/unit-fit-my-room/p6.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.r2.png",
+        "ref/ref-props.png",
+        "story/unit-fit-my-room/p5.png"
+      ],
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference, and the fourth attached image only to keep the same object identical. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"It is my orange cat!\". SCENE: the SAME ORANGE paper cat as in the fourth attached image, sitting, large and centered close-up, a simple cozy papercraft room backdrop: plain cream paper wall and a light wooden paper floor. Only the cat, no box, no other objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes or bags). No border, no frame.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "story-unit-fit-my-room-p6-r1.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-my-room/p6.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "앞쪽과 동일한 주황색 고양이 한 마리가 화면 중앙에 온전히 보이며 문장과 일치한다. 종이의 결, 겹친 가장자리와 따뜻한 조명이 기준과 잘 어울리고 불필요한 대상이나 글자가 없다.",
+          "judged_verdict": "pass"
         }
       ]
     }
