@@ -1,0 +1,1160 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "round": "열리는 책 13차",
+ "read_aloud": [
+  {
+   "group": "own",
+   "bookId": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "title": "The King and the Camp",
+   "pagesSha": "3655db77d3dbef4b861ea5ed45908a996027717d509081416468f5039abda32d",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "열쇠는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Here is a key."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r1",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit2-rewrite-r1",
+     "at": "2026-12-24T01:29:25.396Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r1",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit2-rewrite-r1",
+     "at": "2026-12-24T01:29:25.396Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "title": "The Elephant and Me",
+   "pagesSha": "13987f86d9df2ac7550d8d19a4816e6c22cb52df0055e13f752cf9534c8c1f39",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "결승 깃발은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "picture",
+     "quote": "I see the end!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit2-rewrite-r3",
+     "at": "2026-12-24T01:34:15.336Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit2-rewrite-r3",
+     "at": "2026-12-24T01:34:15.336Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+   "title": "The Lion and the Letter",
+   "pagesSha": "3d3eeb6fe64f01ae6a9c57a2ff71eb0881f3d6b8a6aec54cff50fc5886163244",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "불은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Is the lion at the fire? The fire is hot!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-24T01:32:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-24T01:32:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "title": "Sell, Sell, Sell!",
+   "pagesSha": "98eb1520c6cbcb1d22f612f608a2d5740d2a293444340dc91d5db52a846c72bd",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "종은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a bell. It is a yellow bell."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-24T01:32:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit2-rewrite-r2",
+     "at": "2026-12-24T01:32:00.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+   "title": "Show Me a Ship!",
+   "pagesSha": "bea0d1120eb6ca0791acbc572b5d96497b3b146eff1096ee765e070827c540af",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "오리는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "It is a yellow duck."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+   "title": "Can I Choose My Lunch?",
+   "pagesSha": "2bc3dae1e3d8f6287040679314621788494ef7e0c5fafe1376c1172e2a4fd48b",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "피자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Can I choose pizza?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+   "title": "Come and Kick!",
+   "pagesSha": "f313a20fb01684c3660b9c3436c623bde64615cf0270b34f50ba58274d3d0c31",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "고양이는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Come, cat!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "3292396e-f0f6-432f-b626-ed803fae2e31",
+   "title": "Can I Pick the Gold?",
+   "pagesSha": "b605b5f09a67b8165ab413dc6d6c7bf57ea2e23b903b1e8c7ec66b7928aaa44a",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "인형은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "A doll or a red ball?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+   "title": "The Evening Song",
+   "pagesSha": "0a9b61581f46e4bf7b52c3cd1fd3690ff82bb31da940abf29871a5c7db176e74",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "반지는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "This is a ring. Is it a wedding ring?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+   "title": "Can I Draw It?",
+   "pagesSha": "25b6a00f4f20545807bbf739626939c4dcefa01e3bc1c081f7336f8d195e467c",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "장미는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Can I draw a pretty red rose?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+   "title": "Stop and Smile!",
+   "pagesSha": "3450dd15318a0c1103ada50dad9c777695f89dbefe3381b8a9bbeddde1eadda7",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "Swim, fish!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+   "title": "I Want a Kind Friend",
+   "pagesSha": "20abcea65cd6465c50e29f544bbc0c23921de404815309152617e27c269977b9",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "편지는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I want to send my friend a letter."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+   "title": "We Plan to Travel",
+   "pagesSha": "06d666289f7907c3d80ec212b818effb9b5dd0fbd0a4c03bf69915024d1bdeed",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "택시는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Stop, taxi, stop!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+   "title": "It Is Time to Hike",
+   "pagesSha": "e15a0af377dd70d45f7308294b1af2ce7291093b93befbd7391fc067dece0a65",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "물은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     1
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I decide to take water."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "df15f4d7-3724-43c5-be1a-e53c97565347",
+   "title": "I Introduce My Robot",
+   "pagesSha": "9e325aa641b8dad1608264589cc5d673a84d6a3136feabdf88f8e2ef5aecd8f7",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "카메라는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "This is a camera."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z",
+     "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r1",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r12-unitfit3-r1",
+     "at": "2026-12-24T01:34:58.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+   "title": "I Want to Play a Game",
+   "pagesSha": "1b70f37ffb10d400d56693072846a78ac4a763973281774bb40acd6b0d0d61c4",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "카드는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "This is a card."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+   "title": "Lunch at the Beach",
+   "pagesSha": "1ca9f2ee4d4c61bd0a1a2fe8f8c9e52f5fa848b9e1115c6f3b9fc1fd205d5cbf",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "고기는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see meat."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "32607d96-bfaa-43bd-8f67-26209537de32",
+   "title": "My Good Day",
+   "pagesSha": "39e577630366e63f4f0589d6ca45957805bc5cbcd3728406f71174fc618a38c3",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Look, orange juice!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "31eb1c00-f437-4559-a565-312f8244b363",
+   "title": "Is the Market Far?",
+   "pagesSha": "b30cebfc8306445af1e219af9e6a1b509bb6ae1e67b4c4ef5f80d6f7ec217ca2",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "달은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see the moon in the dark."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "eca71449-b364-4dfc-8b77-f05774bca81a",
+   "title": "My Sport at the Store",
+   "pagesSha": "bd0cdd2620fc17bb3b23e4932c596f6402b8dd0a6fc22a9a614f7990d82936ba",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "축구공은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I see a soccer ball."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "de6747d9-c597-44c6-be11-04d415c116db",
+   "title": "Hurry, Hurry!",
+   "pagesSha": "4c81db076a11ec1f6dcb7d2837ef42a4260a64ee09e90264820fe305f522ef4f",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "모자는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     7
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I need my green hat."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "69981517-a85e-4cb5-aff6-4765ca95e707",
+   "title": "I Want to Draw Autumn",
+   "pagesSha": "7d63c5c664cb5df0c6ee3432c93d1281f61dc2f79b8541191298cead1f946644",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "새는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a yellow bird."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z",
+     "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r3",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6 Codex",
+     "actor": "codex-r12-unitfit3-r3",
+     "at": "2026-12-24T01:47:18.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+   "title": "Party Day",
+   "pagesSha": "caf3fe6898c39c9f0a15ca45918c04a147126d0d5133613d6f6bcea8783fe047",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a cake."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+   "title": "An Autumn Party",
+   "pagesSha": "35b9b0a3df7c1a1e7f3a7b54252afe21187024029f32a2a347a8eb38b5bb7db8",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "토끼는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a white rabbit."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z",
+     "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r12-unitfit3-r2",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r12-unitfit3-r2",
+     "at": "2026-12-24T01:40:57.000Z"
+    }
+   ],
+   "title_pages": []
+  }
+ ],
+ "walk": [],
+ "failed": []
+}

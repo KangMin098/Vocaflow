@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-factory/band-stock.ts
 // 구간별 재고(PLAY_METHOD_ALIGNMENT_DESIGN §4 · PLAY_SCREEN_REVIEW_DESIGN §3.1) — 순수 함수(쓰기·네트워크 없음).
 // 「아이에게 열리는 책」은 조건 넷을 모두 채운 책만 센다:
-//   1 아이용·권리 통과(age_band kids · CC BY) 2 낭독이 모든 문장에서 통과(또렷한 벌 — 일부 문장만 통과한 책은 세지 않는다.
+//   1 아이용·권리 통과(age_band kids · CC BY 또는 manual 자체 저작물 — openBookRightsOk, 13차 결정) 2 낭독이 모든 문장에서 통과(또렷한 벌 — 일부 문장만 통과한 책은 세지 않는다.
 //     보완 2026-12-21: 이야기 벌은 있으면 쓰고 없으면 듣기도 또렷한 벌로 — PLAY_METHOD_ALIGNMENT_DESIGN 끝 「보완」 1)
 //   3 쓰임 판정 있음(운영 = 사용자 확정, 개발 = 확정 또는 서로 다른 AI 둘 일치 — 보완 2. 초안은 판정이 아니다)
 //   4 관문·검수 통과(운영 = 승인, 개발 = 승인 또는 개발 발행 표시)
@@ -47,6 +47,7 @@ export interface StockBook {
   status: string
   release: 'dev' | 'prod'
   ageBand: string | null
+  /** 권리 — openBookRightsOk(source, license): CC BY 계열 또는 manual 자체 저작물(13차 결정 2026-12-24) */
   licenseOk: boolean
   narration: NarrationState | null
   usage: PlayUsage | null
@@ -64,6 +65,8 @@ export interface StockBook {
   meaningLemmas?: string[]
   /** 그 책의 「미리 만나기」 낱말 — 그 책에서는 아는 낱말로 센다 */
   premeetWords?: string[]
+  /** 계약 판 14 — 그 책의 이름 낱말(elements.premeet.names · 소문자) · 모르는 낱말로 세지 않는다 */
+  nameWords?: string[]
 }
 
 /** 열림 조건의 낭독 — 또렷한 벌이 모든 문장에(보완 1). */
@@ -222,6 +225,8 @@ export type BandGroup = BandDef['group']
 export type DevOpenBook = {
   bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk'
   groups: BandGroup[]; usageBands: IslandBand[]; meaningLemmas: string[]; premeetWords: string[]
+  /** 계약 판 14(선택) — 이름 낱말(소문자). 적합도에서 뺀다(listenReadChoice). 앞 판 앱은 읽지 않아도 된다. */
+  nameWords: string[]
 }
 export function groupsOf(b: StockBook): BandGroup[] {
   return [...new Set(bandsOf(b).map((k) => BANDS.find((d) => d.key === k)!.group))]
@@ -232,7 +237,7 @@ export function devOpenOf(books: StockBook[]): DevOpenBook[] {
     .filter((b) => (isWordless(b) ? walkUnmet(b, 'dev') : unmet(b, 'dev')).length === 0)
     .map((b) => ({
       bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud',
-      groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [],
+      groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
     }))
 }
 

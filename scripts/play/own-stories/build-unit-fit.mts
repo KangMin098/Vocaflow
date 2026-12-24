@@ -57,6 +57,7 @@ const q = (s: string) => `'${s.replace(/'/g, "''")}'`
 fs.mkdirSync(path.join(out, 'pages'), { recursive: true })
 const uploads: { local: string; object: string; sha256: string; bytes: number }[] = []
 const rows: string[] = []
+const rowObjs: Record<string, unknown>[] = [] // 13차: --rows-out — 넣을 행을 JSON 으로도(DB 넣기 전 꾸러미 계획의 책 행 대신 · 쓰기 0)
 const directions: Record<string, unknown>[] = []
 for (const s of passed.stories) {
   const id = fixedUuid(s.id)
@@ -75,6 +76,7 @@ for (const s of passed.stories) {
   const words = normalizeQuotes(s.pages.map((p) => p.text).join(' ')).match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)?.length ?? 0
   const meta = { own_story: { round: ROUND, kind: 'unit_fit', story_id: s.id, unit: s.unit, unit_no: s.unitNo, title_ko: s.title_ko ?? null, premeet: s.premeet ?? [], first_course: s.first_course ?? null, question: s.question, review: s.review ?? null, passed_file_sha256: sha(passedRaw) } }
   rows.push(`  (${q(id)}::uuid, ${q('manual')}, ${q(`${PREFIX}${s.unit}`)}, ${q(s.title)}, 'en', ${q('Vocaflow original (own work)')}, true, 'ready', 'kids', 'Vocaflow', ${words}, ${q(JSON.stringify(ill))}::jsonb, ${q(JSON.stringify(meta))}::jsonb)`)
+  rowObjs.push({ id, source: 'manual', source_id: `${PREFIX}${s.unit}`, title: s.title, language: 'en', license: 'Vocaflow original (own work)', copyright_safe_in_kr: true, status: 'ready', age_band: 'kids', author: 'Vocaflow', word_count: words, illustrations: ill, curation_metadata: meta })
   directions.push({ ...draftDirection({ id, title: s.title, pages: s.pages.map((p) => p.text), island: ISLAND }), island: ISLAND, own_story: true })
 }
 const insert = `-- 열리는 책 ${TAG}: 섬 ${ISLAND} 유닛 맞춤 이야기 ${passed.stories.length}편을 library_books 에 넣는다(status ready · 발행 아님 · id 고정). 재실행 안전(ON CONFLICT DO NOTHING).
@@ -90,6 +92,7 @@ delete from library_books where source = 'manual' and source_id like '${PREFIX}%
 fs.writeFileSync(path.join(out, 'insert.sql'), insert)
 fs.writeFileSync(path.join(out, 'rollback.sql'), rollback)
 fs.writeFileSync(path.join(out, 'uploads.json'), JSON.stringify(uploads, null, 1))
+if (val('rows-out')) fs.writeFileSync(val('rows-out')!, JSON.stringify({ rows: rowObjs }, null, 1) + '\n')
 fs.writeFileSync(path.join(out, 'directions.json'), JSON.stringify({ source: `${ROUND} unit-fit (fixed ids)`, directions }, null, 1) + '\n')
 
 // 낭독 범위: 또렷한 벌 · 요청당 문장 4 이하

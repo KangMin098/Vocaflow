@@ -1,0 +1,110 @@
+[
+ {
+  "id": "unit-fit2-i2-l07-u1",
+  "unitNo": 7,
+  "ok": true,
+  "issues": [],
+  "first": {
+   "n": 186,
+   "island": 2,
+   "unitInIsland": 7,
+   "unitNo": 38,
+   "day": 1,
+   "base": 100,
+   "premeetNeeded": 0
+  },
+  "unitMatch": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "king",
+   "coat",
+   "camera",
+   "candy",
+   "card",
+   "key",
+   "kitchen",
+   "camp"
+  ],
+  "pages": 10
+ },
+ {
+  "id": "unit-fit2-i2-l07-u2",
+  "unitNo": 8,
+  "ok": true,
+  "issues": [],
+  "first": {
+   "n": 191,
+   "island": 2,
+   "unitInIsland": 8,
+   "unitNo": 39,
+   "day": 1,
+   "base": 100,
+   "premeetNeeded": 0
+  },
+  "unitMatch": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "elephant",
+   "exercise",
+   "end"
+  ],
+  "pages": 7
+ },
+ {
+  "id": "unit-fit2-i2-l08-u4",
+  "unitNo": 16,
+  "ok": true,
+  "issues": [],
+  "first": {
+   "n": 231,
+   "island": 2,
+   "unitInIsland": 16,
+   "unitNo": 47,
+   "day": 1,
+   "base": 100,
+   "premeetNeeded": 0
+  },
+  "unitMatch": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "letter",
+   "lion",
+   "farm",
+   "lady",
+   "lake",
+   "fire",
+   "food",
+   "face"
+  ],
+  "pages": 10
+ },
+ {
+  "id": "unit-fit2-i2-l10-u5",
+  "unitNo": 29,
+  "ok": true,
+  "issues": [],
+  "first": {
+   "n": 296,
+   "island": 2,
+   "unitInIsland": 29,
+   "unitNo": 60,
+   "day": 1,
+   "base": 100,
+   "premeetNeeded": 0
+  },
+  "unitMatch": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "sell",
+   "pen",
+   "bell",
+   "neck",
+   "wet"
+  ],
+  "pages": 7
+ }
+]

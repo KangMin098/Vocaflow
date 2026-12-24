@@ -1,0 +1,206 @@
+{
+  "codex": {
+    "model": "GPT-6",
+    "reviewed_at": "2026-12-24T02:52:27.437Z",
+    "stories": [
+      {
+        "id": "unit-fit3-i3-l11-u3",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "2쪽의 넓은 챙 모자, 4쪽의 파란 지퍼 재킷, 6쪽의 털 달린 코트가 날씨에 맞춰 고르는 옷과 맞는다. 덥고 추운지는 물음이며 재킷은 4쪽에만 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l11-u4",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "아이와 왕·왕비, 동물에게 차례로 노래할 수 있는지 묻고 악기와 라디오로 이어진다. Morning은 인사말이고 7쪽 기타는 오리·라디오와 구별된다."
+      },
+      {
+        "id": "unit-fit3-i3-l12-u2",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "빨간 공으로 놀 곳을 찾다가 비가 오자 열린 창문과 방, 장난감으로 이어진다. 보기 중 7쪽에만 블록 옆에 빨간 나비넥타이를 맨 곰 인형이 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l13-u1",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "주방과 재료에서 줄무늬 초를 꽂은 케이크로 이어진다. 9쪽은 강아지가 케이크를 먹었다고 단정하지 않고 10쪽에서 뼈를 권한다. 바나나는 5쪽뿐이다."
+      },
+      {
+        "id": "unit-fit3-i3-l13-u3",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "6쪽은 건물을 house라고 부르고 home은 돌아가고 싶은 곳을 뜻한다. 7쪽 강아지는 입을 벌려 웃고 있으며 집 안에 있다고 단정하지 않는다. 공은 4쪽뿐이다."
+      },
+      {
+        "id": "unit-fit3-i3-l13-u6",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "호수와 눈을 보고 스케이트를 타고 싶어 한다. 4쪽 노란 운동화는 shoe로 부르고 8쪽에도 호수가 얼었다거나 소녀가 탄다고 하지 않는다. 주스는 5쪽뿐이다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u1",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "2쪽 회색 길에서 5~6쪽 노란 해와 새를 그리고 싶은 마음으로 이어진다. 8쪽에 파란 하늘과 노란 해가 함께 보이고 연필은 4쪽에만 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u3",
+        "picture_match": true,
+        "language_ok": false,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "3쪽 “I need the sock to go.”와 4쪽 “I need the coat to go.”는 외출 준비를 말하기에 어색하다. 양말과 코트가 가야 한다는 뜻으로도 읽힌다. 파란 코트는 4쪽에만 있고 9쪽 득점은 질문이다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u4",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "6쪽 “It is hot.”은 수프 위에 피어오르는 세 줄기 김으로 표현된다. 8쪽 “I like good soup.”는 취향을 말한다. 당근은 3쪽에만 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u5",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "마을에서 눈에 띄는 것을 차례로 소개하고 9쪽에서 라디오와 꽃을 다시 짚는다. 소는 입꼬리가 올라가 웃고 있고, 보기 중 6쪽에만 회색 쥐가 있다."
+      }
+    ]
+  },
+  "claude": [
+    {
+      "review_kind": "ai_review",
+      "model": "claude-opus-5-5",
+      "reviewed_at": "2026-12-24T00:00:00+09:00",
+      "scope": "stories[0..4]",
+      "stories": [
+        {
+          "id": "unit-fit3-i3-l11-u3",
+          "picture_match": true,
+          "language_ok": false,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "6쪽(coat 그림 = 털 깃 파란 외투) 'I think it is a snow coat.' — 'snow coat' 는 자연스러운 영어 낱말이 아니고(winter coat 가 맞음) 그림에 눈도 없다. 나머지 쪽은 그림과 맞음(sun·초록 hat·바람·파란 jacket·눈사람과 눈송이). 질문: 답 3쪽(index 3) jacket 하나뿐, 인용 글자 그대로 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l11-u4",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "아이·왕·여왕·사자·돼지·오리 카드마다 'Morning, X! Can you sing?' 은 부르는 말+물음으로 단정 없음, 7쪽 기타·8쪽 라디오도 명령·물음. 질문: choices [5,6,7] 중 index 6 기타 하나뿐, 인용 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l12-u2",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "빨간 공(red 맞음)·공원·풀·비구름·창문·방·곰 인형+블록(Toys 복수 맞음)·강아지+공. 문장은 이름·물음·명령·I plan/I am glad 마음 말이고 두 카드 사이 관계 단정 없음. 질문: index 6 곰 인형이 있는 쪽 하나뿐, 인용 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l13-u1",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "부엌·버터·달걀·우유잔·바나나·시계·케이크·강아지·케이크+강아지·뼈 — 모두 이름·물음(I hope, Can I/we …?, Is …?)·부르는 명령이라 단정 없음, 강아지에게 뼈를 주며 케이크를 지키는 흐름. 질문: index 4 바나나 하나뿐, 인용 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l13-u3",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "강아지·엄마·뼈·공·인형·집 카드. 집 그림은 'A house!' 로 부르고 home 은 부사(take … home, come home)로만 씀. 7쪽 'The puppy is happy.' 는 웃는 강아지 얼굴로 보임, 집과 강아지 관계 단정 없음. 질문: index 3 공 하나뿐, 인용 일치."
+        }
+      ]
+    },
+    {
+      "review_kind": "ai_review",
+      "model": "claude-opus-5-5",
+      "reviewed_at": "2026-12-24T00:00:00+09:00",
+      "scope": "stories[5..9]",
+      "stories": [
+        {
+          "id": "unit-fit3-i3-l13-u6",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "그림 8장 확인: 호수(파란 물·나무), 눈사람+눈송이, 파란 털코트, 노란 운동화, 오렌지주스, 빨간 시계, 소녀. 'blue coat' 일치, 스케이트·시간은 hope/want/물음으로만 감쌈. 질문 4쪽 주스 유일, quote 글자 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u1",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "비구름, 회색 길(The road is gray 일치), 종이, 노란 연필, 노란 해(It is yellow 일치), 노란 새, 고양이, 파란 하늘+해+구름 확인. 그리기 바람은 want/물음. 3쪽 'Can I paint?'는 연필이라 draw가 더 자연스러우나 물음이라 허용. 질문 3쪽(종이+연필) 유일, quote는 본문 첫 문장 그대로."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u3",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "축구공, 공원(나무·벤치·길), 파란 양말, 파란 코트(A blue coat 일치), 물병, 강아지, 나무 문 확인. 골·외출은 want/need/물음으로만. 공원 가기 흐름 유지. 질문 3쪽 코트 유일, quote 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u4",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "부엌(냄비·레인지), 감자, 당근, 파란 숟가락, 시계, 김 나는 수프(It is hot — 김으로 보임), 초승달 확인. 'this afternoon'은 I want 안의 바람이라 단정 아님. 요리 흐름 일관. 질문 2쪽 당근 유일, quote 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u5",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": false,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "그림(집·하늘+구름+해·빨간 차·노란 버스·웃는 소·회색 쥐·빨간 장미·노란 라디오)과 색·사물은 맞음. 그러나 'Look, a ___!'만 이어지는 사물 나열이라 이야기 흐름이 없고, 마을 구경이라는 목적에 4쪽 소·7쪽 라디오가 맥락 없이 끼어 마지막 'A radio and a flower! I like the town!'이 앞과 이어지지 않음 → kid_ok false. (4쪽 'It is happy'는 웃는 얼굴로 허용 범위.) 질문 5쪽 쥐 유일, quote 일치."
+        }
+      ]
+    }
+  ]
+}

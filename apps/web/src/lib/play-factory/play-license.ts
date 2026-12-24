@@ -19,6 +19,7 @@ export const OWN_WORK_LICENSE = 'Vocaflow original (own work)'
 
 /**
  * 열리는 책 관문(읽어 줄 책·그림 산책, 계약 판 11)의 권리 — CC BY 계열, 또는 source manual 의 자체 저작물.
+ * 운영 재고(band-stock-server 의 licenseOk)도 이 함수다(13차 결정 2026-12-24).
  * 이끎 관문(guideGateFor)·kid-judge 는 playLicenseOk 그대로다(넓히지 않는다).
  */
 export function openBookRightsOk(source: string | null | undefined, license: string | null | undefined): boolean {

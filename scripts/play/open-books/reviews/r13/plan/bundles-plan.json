@@ -1,0 +1,4968 @@
+{
+ "sha": "9533fd52916995abbb8cd36ee65a1e1ec1f7deec2e585307c23479d90d8b2215",
+ "plan": {
+  "bundles": [
+   {
+    "op": "save",
+    "bookId": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+    "title": "The King and the Camp",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 6,
+      "word": "kitchen"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "kitchen",
+      "card",
+      "happy",
+      "blue",
+      "pink",
+      "yellow"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "파란 외투는 어느 그림에 있나요?",
+       "choices": [
+        1,
+        3,
+        5
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "사탕은 어느 그림에 있나요?",
+       "choices": [
+        4,
+        3,
+        2
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "노란 텐트는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        0,
+        8
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "카드에서 노란 것(사탕·열쇠·텐트)을 찾아 짚으며 yellow 하고 말해요."
+     },
+     "home_mission_ko": "집에서 분홍색 물건을 찾아 pink 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "왕은 기분이 어때요?",
+      "answer_en": "He is happy."
+     },
+     "level": 2,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "cake",
+       "camera",
+       "camp",
+       "candy",
+       "card",
+       "coat",
+       "happy",
+       "he",
+       "key",
+       "king",
+       "kitchen",
+       "tent"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "열쇠는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         5,
+         8
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "Here is a key."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b5b9814f63fe85e9b3499fb4b70235f60bbaf84f4de1c26886a87e0a5d9479f3",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit2-rewrite-r1",
+        "at": "2026-12-24T01:29:25.396Z",
+        "verdict": "agree",
+        "sha": "b5b9814f63fe85e9b3499fb4b70235f60bbaf84f4de1c26886a87e0a5d9479f3",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3655db77d3dbef4b861ea5ed45908a996027717d509081416468f5039abda32d"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit2-rewrite-r1",
+        "at": "2026-12-24T01:29:25.396Z",
+        "verdict": "agree",
+        "sha": "3655db77d3dbef4b861ea5ed45908a996027717d509081416468f5039abda32d"
+       }
+      ]
+     },
+     "word_count": 85,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 10,
+      "excluded": [],
+      "counts": [
+       85,
+       85
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-2-units",
+      "kind": "theme",
+      "order": 7,
+      "name": "Letter Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+    "title": "The Elephant and Me",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "happy"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "happy",
+      "run",
+      "sleep",
+      "cup",
+      "water",
+      "blue"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "물 한 컵은 어느 그림에 있나요?",
+       "choices": [
+        3,
+        5,
+        6
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "코끼리가 잠자는 모습은 어느 그림에 있나요?",
+       "choices": [
+        6,
+        1,
+        0
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "코끼리의 귀와 눈은 어느 그림에 있나요?",
+       "choices": [
+        0,
+        4,
+        2
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "카드에서 파란 물을 찾아 짚으며 blue 하고 말해요."
+     },
+     "home_mission_ko": "물 한 컵을 마시며 water 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "물은 무슨 색이에요?",
+      "answer_en": "The water is blue."
+     },
+     "level": 2,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "an",
+       "cup",
+       "ears",
+       "end",
+       "exercise",
+       "eyes",
+       "happy",
+       "he",
+       "of",
+       "run",
+       "runs",
+       "sleep",
+       "water"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "결승 깃발은 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         4,
+         5
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 4,
+         "basis": "picture",
+         "quote": "I see the end!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "1b8c77806c0bc25869cca60be8944c01fc0c4125913b16d61d4cdabe3fd27cc4",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit2-rewrite-r3",
+        "at": "2026-12-24T01:34:15.336Z",
+        "verdict": "agree",
+        "sha": "1b8c77806c0bc25869cca60be8944c01fc0c4125913b16d61d4cdabe3fd27cc4",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "13987f86d9df2ac7550d8d19a4816e6c22cb52df0055e13f752cf9534c8c1f39"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit2-rewrite-r3",
+        "at": "2026-12-24T01:34:15.336Z",
+        "verdict": "agree",
+        "sha": "13987f86d9df2ac7550d8d19a4816e6c22cb52df0055e13f752cf9534c8c1f39"
+       }
+      ]
+     },
+     "word_count": 54,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 7,
+      "excluded": [],
+      "counts": [
+       54,
+       54
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-2-units",
+      "kind": "theme",
+      "order": 8,
+      "name": "Letter Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+    "title": "The Lion and the Letter",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "letter"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "letter",
+      "hat",
+      "egg",
+      "food",
+      "happy",
+      "yellow"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "노란 모자는 어느 그림에 있나요?",
+       "choices": [
+        3,
+        2,
+        1
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "파란 호수는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        4,
+        6
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "밥과 달걀은 어느 그림에 있나요?",
+       "choices": [
+        7,
+        9,
+        6
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Is the lion here? 를 함께 따라 말하며 쪽마다 사자를 찾아요."
+     },
+     "home_mission_ko": "집에서 모자를 찾아 써 보며 hat 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "모자는 무슨 색이에요?",
+      "answer_en": "The hat is yellow."
+     },
+     "level": 2,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "an",
+       "at",
+       "egg",
+       "face",
+       "farm",
+       "fire",
+       "food",
+       "grass",
+       "happy",
+       "hat",
+       "hot",
+       "lady",
+       "lake",
+       "letter",
+       "rice"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "불은 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         5,
+         4
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "Is the lion at the fire? The fire is hot!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "17fc2efe37e57cf8180fa66c4f3a25fb91d7882d1397603432fbb63a00770edf",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-24T01:32:00.000Z",
+        "verdict": "agree",
+        "sha": "17fc2efe37e57cf8180fa66c4f3a25fb91d7882d1397603432fbb63a00770edf",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3d3eeb6fe64f01ae6a9c57a2ff71eb0881f3d6b8a6aec54cff50fc5886163244"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-24T01:32:00.000Z",
+        "verdict": "agree",
+        "sha": "3d3eeb6fe64f01ae6a9c57a2ff71eb0881f3d6b8a6aec54cff50fc5886163244"
+       }
+      ]
+     },
+     "word_count": 85,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 10,
+      "excluded": [],
+      "counts": [
+       85,
+       85
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-2-units",
+      "kind": "theme",
+      "order": 16,
+      "name": "Letter Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "52a30c16-1250-4b11-89b0-e15f45464cee",
+    "title": "Sell, Sell, Sell!",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "boy"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "boy",
+      "girl",
+      "sell",
+      "blue",
+      "yellow",
+      "happy"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "노란 종은 어느 그림에 있나요?",
+       "choices": [
+        1,
+        2,
+        4
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "파란 펜은 어느 그림에 있나요?",
+       "choices": [
+        3,
+        5,
+        1
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "비 맞는 남자아이는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        6,
+        0
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "카드에서 노란 것(종·목)을 찾아 짚으며 yellow 하고 말해요."
+     },
+     "home_mission_ko": "집에서 파란 물건을 찾아 blue 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "비에 젖은 남자아이는 기분이 어때요?",
+      "answer_en": "He is happy."
+     },
+     "level": 2,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "bell",
+       "boy",
+       "boys",
+       "but",
+       "girl",
+       "happy",
+       "he",
+       "in",
+       "juice",
+       "neck",
+       "pen",
+       "rain",
+       "sell",
+       "wet"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "종은 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         2,
+         3
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "I see a bell. It is a yellow bell."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "ab4c13b19f410a85e41793950dbb4753b4fd3f30319b714f5c8f148c3195254d",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-24T01:32:00.000Z",
+        "verdict": "agree",
+        "sha": "ab4c13b19f410a85e41793950dbb4753b4fd3f30319b714f5c8f148c3195254d",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "98eb1520c6cbcb1d22f612f608a2d5740d2a293444340dc91d5db52a846c72bd"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit2-rewrite-r2",
+        "at": "2026-12-24T01:32:00.000Z",
+        "verdict": "agree",
+        "sha": "98eb1520c6cbcb1d22f612f608a2d5740d2a293444340dc91d5db52a846c72bd"
+       }
+      ]
+     },
+     "word_count": 62,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 7,
+      "excluded": [],
+      "counts": [
+       62,
+       62
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-2-units",
+      "kind": "theme",
+      "order": 29,
+      "name": "Letter Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+    "title": "Show Me a Ship!",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 1,
+      "word": "fish"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "fish",
+      "train",
+      "shoe",
+      "boat",
+      "dad",
+      "yellow"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "노란 오리는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        5,
+        4
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "트럭은 어느 그림에 있나요?",
+       "choices": [
+        3,
+        4,
+        6
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "초콜릿 과자는 어느 그림에 있나요?",
+       "choices": [
+        7,
+        1,
+        6
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Is it a ship? 를 함께 묻고, 그림을 보며 It is a ... 로 답해요."
+     },
+     "home_mission_ko": "집에 있는 신발을 가리키며 It is a shoe. 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "마지막에 본 것은 무엇이에요?",
+      "answer_en": "It is a boat."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "boat",
+       "cookie",
+       "dad",
+       "shoe",
+       "show",
+       "train",
+       "truck",
+       "watch",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "오리는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         2,
+         4
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "It is a yellow duck."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "291a10e70134691a5330af4b6d31931d12d2d851c602ba4b267a690b441e4ee1",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "291a10e70134691a5330af4b6d31931d12d2d851c602ba4b267a690b441e4ee1",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "bea0d1120eb6ca0791acbc572b5d96497b3b146eff1096ee765e070827c540af"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "bea0d1120eb6ca0791acbc572b5d96497b3b146eff1096ee765e070827c540af"
+       }
+      ]
+     },
+     "word_count": 81,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       81,
+       81
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 1,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+    "title": "Can I Choose My Lunch?",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "lunch"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "lunch",
+      "mom",
+      "can"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "피자는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        1,
+        4
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "햄버거는 어느 그림에 있나요?",
+       "choices": [
+        6,
+        0,
+        4
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "샐러드는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        5,
+        3
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Can I choose ...? 에 음식 이름을 바꿔 넣어 함께 따라 말해요."
+     },
+     "home_mission_ko": "점심을 먹으며 lunch 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "엄마에게 뭐라고 물어요?",
+      "answer_en": "Mom, can I?"
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "cake",
+       "change",
+       "choose",
+       "cookie",
+       "hamburger",
+       "hot",
+       "lunch",
+       "mom",
+       "pizza",
+       "salad",
+       "soup",
+       "to"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "피자는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         2,
+         3
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 1,
+         "basis": "text",
+         "quote": "Can I choose pizza?"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "21c509ac04003a72897010f5a906631748ae21420c8c65557678c602efcbf765",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "21c509ac04003a72897010f5a906631748ae21420c8c65557678c602efcbf765",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "2bc3dae1e3d8f6287040679314621788494ef7e0c5fafe1376c1172e2a4fd48b"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "2bc3dae1e3d8f6287040679314621788494ef7e0c5fafe1376c1172e2a4fd48b"
+       }
+      ]
+     },
+     "word_count": 52,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       52,
+       52
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 2,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+    "title": "Come and Kick!",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "call"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "dog",
+      "cat",
+      "horse",
+      "come",
+      "call",
+      "win"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "공을 차러 온 개는 어느 그림에 있나요?",
+       "choices": [
+        1,
+        3,
+        5
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "메달은 어느 그림에 있나요?",
+       "choices": [
+        6,
+        7,
+        0
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "공을 차러 온 돼지는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        5,
+        4
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Come, dog! 처럼 동물 이름을 바꿔 가며 함께 따라 말해요."
+     },
+     "home_mission_ko": "집에서 공을 찾아 살짝 차며 kick 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "누구를 골랐어요?",
+      "answer_en": "I pick the horse."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "animals",
+       "ball",
+       "call",
+       "come",
+       "kick",
+       "medal",
+       "pick",
+       "win"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "고양이는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         2,
+         5
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "Come, cat!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "d56d25d13798967b68861e6255c2ed66a1e636a6e93dd4b16b2d38745c8c9efb",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "d56d25d13798967b68861e6255c2ed66a1e636a6e93dd4b16b2d38745c8c9efb",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "f313a20fb01684c3660b9c3436c623bde64615cf0270b34f50ba58274d3d0c31"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "f313a20fb01684c3660b9c3436c623bde64615cf0270b34f50ba58274d3d0c31"
+       }
+      ]
+     },
+     "word_count": 58,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       58,
+       58
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 5,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "3292396e-f0f6-432f-b626-ed803fae2e31",
+    "title": "Can I Pick the Gold?",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "dad"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "dad",
+      "cat",
+      "dog",
+      "red",
+      "pick",
+      "touch"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "빨간 공은 어느 그림에 있나요?",
+       "choices": [
+        1,
+        2,
+        3
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "만지고 싶은 고양이는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        0,
+        4
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "따뜻한 수프는 어느 그림에 있나요?",
+       "choices": [
+        3,
+        4,
+        0
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Can I pick the ...? 를 함께 따라 말하며 고른 카드를 짚어요."
+     },
+     "home_mission_ko": "두 물건 중 하나를 고르며 Can I pick it? 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "강아지와 고양이 중 무엇을 만져요?",
+      "answer_en": "I can touch the cat."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "ball",
+       "candy",
+       "choose",
+       "cookie",
+       "dad",
+       "doll",
+       "gold",
+       "hot",
+       "pick",
+       "pizza",
+       "soup",
+       "thing",
+       "touch"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "인형은 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         2,
+         3
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "A doll or a red ball?"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "4e74b866d19cab30855561f0e3c2ed6a0530f698e39ff4257978fa6e33f67836",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "4e74b866d19cab30855561f0e3c2ed6a0530f698e39ff4257978fa6e33f67836",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b605b5f09a67b8165ab413dc6d6c7bf57ea2e23b903b1e8c7ec66b7928aaa44a"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "b605b5f09a67b8165ab413dc6d6c7bf57ea2e23b903b1e8c7ec66b7928aaa44a"
+       }
+      ]
+     },
+     "word_count": 64,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 7,
+      "excluded": [],
+      "counts": [
+       64,
+       64
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 6,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+    "title": "The Evening Song",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "moon"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "moon",
+      "bird",
+      "ring",
+      "cup",
+      "cat",
+      "baby"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "결혼 반지는 어느 그림에 있나요?",
+       "choices": [
+        1,
+        3,
+        6
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "노래하는 고양이는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        7,
+        6
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "빨간 컵은 어느 그림에 있나요?",
+       "choices": [
+        5,
+        2,
+        0
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Can the ... sing? 을 함께 따라 말하며 카드를 하나씩 짚어요."
+     },
+     "home_mission_ko": "밤하늘의 달을 보며 moon 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "새는 무슨 색이에요?",
+      "answer_en": "This is a yellow bird."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "an",
+       "baby",
+       "climb",
+       "cup",
+       "drink",
+       "evening",
+       "fly",
+       "happy",
+       "he",
+       "king",
+       "moon",
+       "ring",
+       "sing",
+       "song",
+       "this",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "반지는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         3,
+         5
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 3,
+         "basis": "text",
+         "quote": "This is a ring. Is it a wedding ring?"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "cc9496477348a710bcfe90896ab4f476f505c94c144c0474a8ca917dc271151d",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "cc9496477348a710bcfe90896ab4f476f505c94c144c0474a8ca917dc271151d",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "0a9b61581f46e4bf7b52c3cd1fd3690ff82bb31da940abf29871a5c7db176e74"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "0a9b61581f46e4bf7b52c3cd1fd3690ff82bb31da940abf29871a5c7db176e74"
+       }
+      ]
+     },
+     "word_count": 92,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       92,
+       92
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 7,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+    "title": "Can I Draw It?",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "pencil"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "pencil",
+      "paper",
+      "sun",
+      "tree",
+      "car",
+      "baby"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "빨간 자동차는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        3,
+        6
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "예쁜 빨간 장미는 어느 그림에 있나요?",
+       "choices": [
+        4,
+        7,
+        5
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "쑥쑥 자라는 큰 나무는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        0,
+        6
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "해·나무·자동차·길 카드를 그린 순서대로 놓아 보아요."
+     },
+     "home_mission_ko": "종이에 해를 그리며 sun 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "아기는 무엇을 할 수 있어요?",
+      "answer_en": "The baby can draw."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "baby",
+       "brave",
+       "bright",
+       "car",
+       "dad",
+       "draw",
+       "drive",
+       "grow",
+       "on",
+       "paper",
+       "pencil",
+       "pretty",
+       "road",
+       "rose",
+       "sun",
+       "think",
+       "this",
+       "travel",
+       "tree",
+       "trees",
+       "try",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "장미는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         5,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "Can I draw a pretty red rose?"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "1d2a03a6a10f6797414132b08741e633852dc578eb66a9aeb663d1850aecca8a",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "1d2a03a6a10f6797414132b08741e633852dc578eb66a9aeb663d1850aecca8a",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "25b6a00f4f20545807bbf739626939c4dcefa01e3bc1c081f7336f8d195e467c"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "25b6a00f4f20545807bbf739626939c4dcefa01e3bc1c081f7336f8d195e467c"
+       }
+      ]
+     },
+     "word_count": 92,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       92,
+       92
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 9,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+    "title": "Stop and Smile!",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 1,
+      "word": "cat"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "cat",
+      "dog",
+      "fish",
+      "baby",
+      "family",
+      "happy"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "헤엄치는 물고기는 어느 그림에 있나요?",
+       "choices": [
+        3,
+        1,
+        4
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "원숭이는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        4,
+        5
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "아기는 어느 그림에 있나요?",
+       "choices": [
+        6,
+        0,
+        7
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Stop! 에 멈추고 smile! 에 함께 웃으며 따라 말해요."
+     },
+     "home_mission_ko": "가족과 사진 찍는 흉내를 내며 smile 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "강아지는 기분이 어때요?",
+      "answer_en": "The dog is happy."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "baby",
+       "camera",
+       "face",
+       "family",
+       "happy",
+       "smile",
+       "speak",
+       "stand",
+       "stay",
+       "stop",
+       "swim",
+       "this"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "물고기는 어느 그림에 있었나요?",
+        "choices": [
+         2,
+         3,
+         4
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 3,
+         "basis": "text",
+         "quote": "Swim, fish!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "0ef8d97e195e284324700e5cd20a0c7e6850f1fde03c2b3367f3d2dae1f8c771",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "0ef8d97e195e284324700e5cd20a0c7e6850f1fde03c2b3367f3d2dae1f8c771",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3450dd15318a0c1103ada50dad9c777695f89dbefe3381b8a9bbeddde1eadda7"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "3450dd15318a0c1103ada50dad9c777695f89dbefe3381b8a9bbeddde1eadda7"
+       }
+      ]
+     },
+     "word_count": 53,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       53,
+       53
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 10,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+    "title": "I Want a Kind Friend",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "friend"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "friend",
+      "kind",
+      "horse",
+      "bird",
+      "letter",
+      "girl"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "말은 어느 그림에 있나요?",
+       "choices": [
+        2,
+        1,
+        4
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "친구에게 보낼 편지는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        6,
+        0
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "사냥하는 사자는 어느 그림에 있나요?",
+       "choices": [
+        7,
+        8,
+        3
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "말·토끼·사자·오리 카드를 이야기에 나온 순서대로 놓아 보아요."
+     },
+     "home_mission_ko": "가족에게 I want a kind friend. 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "여자아이는 어떤 아이예요?",
+      "answer_en": "She is kind."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "boy",
+       "fast",
+       "find",
+       "friend",
+       "girl",
+       "hunt",
+       "kind",
+       "letter",
+       "send",
+       "she",
+       "soft",
+       "talk",
+       "think",
+       "this",
+       "to",
+       "walk",
+       "want",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "편지는 어느 그림에 있었나요?",
+        "choices": [
+         2,
+         5,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "I want to send my friend a letter."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "a9c4a7a77a4548190dfdc62e3ef42d6b8076a1a019257ef711f7d3612b6d76ea",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "a9c4a7a77a4548190dfdc62e3ef42d6b8076a1a019257ef711f7d3612b6d76ea",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "20abcea65cd6465c50e29f544bbc0c23921de404815309152617e27c269977b9"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "20abcea65cd6465c50e29f544bbc0c23921de404815309152617e27c269977b9"
+       }
+      ]
+     },
+     "word_count": 85,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       85,
+       85
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 11,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+    "title": "We Plan to Travel",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 1,
+      "word": "train"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "train",
+      "bus",
+      "boat",
+      "bike",
+      "shoe",
+      "walk"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "노란 버스는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        4,
+        1
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "배는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        3,
+        0
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "빨간 자전거는 어느 그림에 있나요?",
+       "choices": [
+        6,
+        7,
+        4
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "카드에서 탈것(기차·버스·배·자전거)을 찾아 짚으며 영어로 말해요."
+     },
+     "home_mission_ko": "밖에서 본 탈것 하나를 영어로 말해 보기",
+     "talk_card": {
+      "question_ko": "자전거는 무슨 색이에요?",
+      "answer_en": "It is red."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "bike",
+       "boat",
+       "bus",
+       "family",
+       "fast",
+       "in",
+       "plan",
+       "shoe",
+       "slow",
+       "smile",
+       "start",
+       "stop",
+       "talk",
+       "taxi",
+       "think",
+       "this",
+       "to",
+       "train",
+       "travel",
+       "try",
+       "walk",
+       "want",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "택시는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         5,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "Stop, taxi, stop!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "7da0e015168089d3e40180b3f07bf03216567361018b3fcd32f510ac8bc06267",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "7da0e015168089d3e40180b3f07bf03216567361018b3fcd32f510ac8bc06267",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "06d666289f7907c3d80ec212b818effb9b5dd0fbd0a4c03bf69915024d1bdeed"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "06d666289f7907c3d80ec212b818effb9b5dd0fbd0a4c03bf69915024d1bdeed"
+       }
+      ]
+     },
+     "word_count": 71,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       71,
+       71
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 12,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+    "title": "It Is Time to Hike",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "sun"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "sun",
+      "map",
+      "shoe",
+      "water",
+      "mountain",
+      "letter"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "노란 신발은 어느 그림에 있나요?",
+       "choices": [
+        4,
+        2,
+        6
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "지도는 어느 그림에 있나요?",
+       "choices": [
+        7,
+        5,
+        3
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "펜과 편지는 어느 그림에 있나요?",
+       "choices": [
+        9,
+        8
+       ],
+       "answer": 1
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "가방, 물, 신발, 지도 순서로 카드를 놓으며 산에 갈 준비를 해요."
+     },
+     "home_mission_ko": "가방에 넣을 물건을 고르며 영어로 이름 말해 보기",
+     "talk_card": {
+      "question_ko": "신발은 무슨 색이에요?",
+      "answer_en": "The shoe is yellow."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "arrive",
+       "bag",
+       "bright",
+       "decide",
+       "fun",
+       "hill",
+       "hope",
+       "ice",
+       "in",
+       "letter",
+       "life",
+       "like",
+       "map",
+       "mom",
+       "mountain",
+       "nice",
+       "on",
+       "pen",
+       "shoe",
+       "sun",
+       "take",
+       "this",
+       "time",
+       "to",
+       "up",
+       "want",
+       "water",
+       "we",
+       "write"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "물은 어느 그림에 있었나요?",
+        "choices": [
+         3,
+         4,
+         1
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 3,
+         "basis": "text",
+         "quote": "I decide to take water."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b45eae0503ead0beb217e952e27e5dd1cfc8823223f98afe79d81f83df0b31c2",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "b45eae0503ead0beb217e952e27e5dd1cfc8823223f98afe79d81f83df0b31c2",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e15a0af377dd70d45f7308294b1af2ce7291093b93befbd7391fc067dece0a65"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "e15a0af377dd70d45f7308294b1af2ce7291093b93befbd7391fc067dece0a65"
+       }
+      ]
+     },
+     "word_count": 96,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 10,
+      "excluded": [],
+      "counts": [
+       96,
+       96
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 14,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "df15f4d7-3724-43c5-be1a-e53c97565347",
+    "title": "I Introduce My Robot",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 3,
+      "word": "map"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "map",
+      "moon",
+      "star",
+      "friend",
+      "happy",
+      "time"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "시계는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        4,
+        0
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "사진기는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        4,
+        3
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "케이크는 어느 그림에 있나요?",
+       "choices": [
+        6,
+        8,
+        5
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "카드마다 로봇을 찾아 짚으며 robot 하고 말해요."
+     },
+     "home_mission_ko": "좋아하는 친구를 떠올리며 friend 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "로봇은 기분이 어때요?",
+      "answer_en": "It is happy."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "believe",
+       "boy",
+       "cake",
+       "camera",
+       "clock",
+       "friend",
+       "future",
+       "happy",
+       "in",
+       "like",
+       "make",
+       "map",
+       "moon",
+       "robot",
+       "star",
+       "tell",
+       "they",
+       "think",
+       "this",
+       "time",
+       "to",
+       "use",
+       "want"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "카메라는 어느 그림에 있었나요?",
+        "choices": [
+         2,
+         4,
+         5
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "This is a camera."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "290436852d52ff9eba2c407c64d4fa3ad15d9ad978e62a0bb687f455787d2af7",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "290436852d52ff9eba2c407c64d4fa3ad15d9ad978e62a0bb687f455787d2af7",
+        "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r1",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "9e325aa641b8dad1608264589cc5d673a84d6a3136feabdf88f8e2ef5aecd8f7"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 (Codex)",
+        "actor": "codex-r12-unitfit3-r1",
+        "at": "2026-12-24T01:34:58.000Z",
+        "verdict": "agree",
+        "sha": "9e325aa641b8dad1608264589cc5d673a84d6a3136feabdf88f8e2ef5aecd8f7"
+       }
+      ]
+     },
+     "word_count": 89,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       89,
+       89
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 16,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+    "title": "I Want to Play a Game",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "game"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "game",
+      "shoe",
+      "paper",
+      "card",
+      "moon",
+      "star"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "빨간 공은 어느 그림에 있나요?",
+       "choices": [
+        3,
+        0,
+        4
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "노란 신발은 어느 그림에 있나요?",
+       "choices": [
+        2,
+        5,
+        1
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "달과 별은 어느 그림에 있나요?",
+       "choices": [
+        6,
+        4,
+        7
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "Can we play the game? 를 함께 따라 말하며 카드를 넘겨요."
+     },
+     "home_mission_ko": "종이에 선을 하나 그으며 line 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "남자아이는 기분이 어때요?",
+      "answer_en": "The boy is happy."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "ball",
+       "boy",
+       "card",
+       "draw",
+       "game",
+       "girl",
+       "happy",
+       "in",
+       "line",
+       "mom",
+       "moon",
+       "on",
+       "paper",
+       "pen",
+       "play",
+       "run",
+       "shoe",
+       "side",
+       "space",
+       "star",
+       "they",
+       "this",
+       "to",
+       "want",
+       "we",
+       "write"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "카드는 어느 그림에 있었나요?",
+        "choices": [
+         0,
+         4,
+         2
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "This is a card."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e59d6af315f52974c46b3db4daeb5d007e5574b59e7feebb727f1a83eca17625",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "e59d6af315f52974c46b3db4daeb5d007e5574b59e7feebb727f1a83eca17625",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "1b70f37ffb10d400d56693072846a78ac4a763973281774bb40acd6b0d0d61c4"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "1b70f37ffb10d400d56693072846a78ac4a763973281774bb40acd6b0d0d61c4"
+       }
+      ]
+     },
+     "word_count": 84,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       84,
+       84
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 17,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+    "title": "Lunch at the Beach",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "sea"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "sea",
+      "beach",
+      "bag",
+      "green",
+      "white",
+      "eat"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "초록 가방은 어느 그림에 있나요?",
+       "choices": [
+        5,
+        2,
+        7
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "빵은 어느 그림에 있나요?",
+       "choices": [
+        3,
+        0,
+        4
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "하얀 크림이 있는 케이크는 어느 그림에 있나요?",
+       "choices": [
+        1,
+        6,
+        5
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "I see ... 를 함께 따라 말하며 바닷가에서 본 것을 하나씩 짚어요."
+     },
+     "home_mission_ko": "집에서 하얀 물건을 찾아 white 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "가방은 무슨 색이에요?",
+      "answer_en": "The bag is green."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "bag",
+       "bread",
+       "cake",
+       "cream",
+       "deep",
+       "do",
+       "eat",
+       "like",
+       "meat",
+       "meet",
+       "need",
+       "sand",
+       "sea",
+       "think",
+       "want",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "고기는 어느 그림에 있었나요?",
+        "choices": [
+         3,
+         4,
+         5
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "I see meat."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "4c1160fb6835fa010c264a297478643b7a27ef3ce7494c0e0f880c716fdb588f",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "4c1160fb6835fa010c264a297478643b7a27ef3ce7494c0e0f880c716fdb588f",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "1ca9f2ee4d4c61bd0a1a2fe8f8c9e52f5fa848b9e1115c6f3b9fc1fd205d5cbf"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "1ca9f2ee4d4c61bd0a1a2fe8f8c9e52f5fa848b9e1115c6f3b9fc1fd205d5cbf"
+       }
+      ]
+     },
+     "word_count": 63,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       63,
+       63
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 20,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "32607d96-bfaa-43bd-8f67-26209537de32",
+    "title": "My Good Day",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "door"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "door",
+      "tree",
+      "bed",
+      "green",
+      "happy",
+      "pink"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "열고 싶은 문은 어느 그림에 있나요?",
+       "choices": [
+        1,
+        0,
+        7
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "잠잘 침대는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        6,
+        7
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "분홍색과 노란색 꽃은 어느 그림에 있나요?",
+       "choices": [
+        3,
+        4,
+        2
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "카드에서 분홍 꽃과 노란 꽃을 찾아 짚으며 pink, yellow 하고 말해요."
+     },
+     "home_mission_ko": "자기 전에 침대를 가리키며 bed 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "나무는 무슨 색이에요?",
+      "answer_en": "I like the green tree."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "bed",
+       "boy",
+       "door",
+       "drink",
+       "feel",
+       "flowers",
+       "go",
+       "good",
+       "happy",
+       "juice",
+       "like",
+       "look",
+       "need",
+       "open",
+       "park",
+       "play",
+       "road",
+       "sleep",
+       "they",
+       "tree",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "주스는 어느 그림에 있었나요?",
+        "choices": [
+         4,
+         5,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "Look, orange juice!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "4d3031a081e4efa49ec07cfb2d7d6e12f67f280d215142b1f2fdd42a98587cd1",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "4d3031a081e4efa49ec07cfb2d7d6e12f67f280d215142b1f2fdd42a98587cd1",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "39e577630366e63f4f0589d6ca45957805bc5cbcd3728406f71174fc618a38c3"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "39e577630366e63f4f0589d6ca45957805bc5cbcd3728406f71174fc618a38c3"
+       }
+      ]
+     },
+     "word_count": 55,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       55,
+       55
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 24,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "31eb1c00-f437-4559-a565-312f8244b363",
+    "title": "Is the Market Far?",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "car"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "car",
+      "red",
+      "green",
+      "tree",
+      "moon",
+      "bag"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "어두운 밤의 달은 어느 그림에 있나요?",
+       "choices": [
+        1,
+        4,
+        3
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "가방은 어느 그림에 있나요?",
+       "choices": [
+        0,
+        8,
+        5
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "빨간 사과는 어느 그림에 있나요?",
+       "choices": [
+        6,
+        2,
+        7
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "자동차·언덕·나무·달 카드를 시장 가는 순서대로 놓아요."
+     },
+     "home_mission_ko": "집에서 빨간 물건을 찾아 red 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "자동차는 무슨 색이에요?",
+      "answer_en": "I see a red car."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "an",
+       "apple",
+       "at",
+       "bag",
+       "banana",
+       "car",
+       "dark",
+       "far",
+       "forest",
+       "go",
+       "hard",
+       "hill",
+       "home",
+       "in",
+       "make",
+       "market",
+       "moon",
+       "of",
+       "part",
+       "road",
+       "to",
+       "tree",
+       "up",
+       "want",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "달은 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         4,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "I see the moon in the dark."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "1d020ddcd72ca72162ab0fc105746dc84ffc819e9acb70e6a2234d05c42c6f49",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "1d020ddcd72ca72162ab0fc105746dc84ffc819e9acb70e6a2234d05c42c6f49",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b30cebfc8306445af1e219af9e6a1b509bb6ae1e67b4c4ef5f80d6f7ec217ca2"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "b30cebfc8306445af1e219af9e6a1b509bb6ae1e67b4c4ef5f80d6f7ec217ca2"
+       }
+      ]
+     },
+     "word_count": 92,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       92,
+       92
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 25,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "eca71449-b364-4dfc-8b77-f05774bca81a",
+    "title": "My Sport at the Store",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "store"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "store",
+      "sport",
+      "shoe",
+      "blue",
+      "red",
+      "far"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "축구공은 어느 그림에 있나요?",
+       "choices": [
+        1,
+        2,
+        3
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "빨간 스키는 어느 그림에 있나요?",
+       "choices": [
+        4,
+        3,
+        6
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "파란 헬멧은 어느 그림에 있나요?",
+       "choices": [
+        5,
+        0,
+        7
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "카드에서 파란 것(외투·헬멧)을 찾아 짚으며 blue 하고 말해요."
+     },
+     "home_mission_ko": "좋아하는 운동을 몸으로 흉내 내며 영어로 말해 보기",
+     "talk_card": {
+      "question_ko": "신발은 무슨 색이에요?",
+      "answer_en": "The shoe is yellow."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "ball",
+       "board",
+       "box",
+       "coat",
+       "course",
+       "far",
+       "go",
+       "helmet",
+       "inside",
+       "kick",
+       "need",
+       "of",
+       "on",
+       "play",
+       "shoe",
+       "ski",
+       "skis",
+       "soccer",
+       "sport",
+       "sports",
+       "store",
+       "to",
+       "want",
+       "warm",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "축구공은 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         3,
+         5
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 1,
+         "basis": "text",
+         "quote": "I see a soccer ball."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "1c67caf3d3ed2e8b0727815c53b555fcb887d82528efea8d298a0742e100e1d3",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "1c67caf3d3ed2e8b0727815c53b555fcb887d82528efea8d298a0742e100e1d3",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "bd0cdd2620fc17bb3b23e4932c596f6402b8dd0a6fc22a9a614f7990d82936ba"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "bd0cdd2620fc17bb3b23e4932c596f6402b8dd0a6fc22a9a614f7990d82936ba"
+       }
+      ]
+     },
+     "word_count": 87,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       87,
+       87
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 26,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "de6747d9-c597-44c6-be11-04d415c116db",
+    "title": "Hurry, Hurry!",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 2,
+      "word": "shoe"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "shoe",
+      "hat",
+      "bag",
+      "book",
+      "bus",
+      "green"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "파란 양말은 어느 그림에 있나요?",
+       "choices": [
+        1,
+        3,
+        2
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "초록 모자는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        4,
+        6
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "노란 버스는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        8,
+        7
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "양말, 신발, 재킷, 모자, 가방 순서로 카드를 놓으며 Hurry, hurry! 하고 말해요."
+     },
+     "home_mission_ko": "아침에 옷을 입으며 입는 차례대로 영어로 말해 보기",
+     "talk_card": {
+      "question_ko": "길에서 무엇을 보았어요?",
+      "answer_en": "I see a yellow bus."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "at",
+       "bag",
+       "book",
+       "bus",
+       "clock",
+       "cover",
+       "hat",
+       "hurry",
+       "jacket",
+       "look",
+       "need",
+       "remember",
+       "return",
+       "shirt",
+       "shoe",
+       "sock",
+       "to",
+       "wait"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "모자는 어느 그림에 있었나요?",
+        "choices": [
+         3,
+         4,
+         7
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "I need my green hat."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e4e76882faa93523b63f099d6cddac74506c498e3c0a212c7fa65c1e47a686e9",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "e4e76882faa93523b63f099d6cddac74506c498e3c0a212c7fa65c1e47a686e9",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "4c81db076a11ec1f6dcb7d2837ef42a4260a64ee09e90264820fe305f522ef4f"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "4c81db076a11ec1f6dcb7d2837ef42a4260a64ee09e90264820fe305f522ef4f"
+       }
+      ]
+     },
+     "word_count": 70,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 9,
+      "excluded": [],
+      "counts": [
+       70,
+       70
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 27,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "69981517-a85e-4cb5-aff6-4765ca95e707",
+    "title": "I Want to Draw Autumn",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "paper"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "paper",
+      "pencil",
+      "tree",
+      "bird",
+      "sun",
+      "autumn"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "노란 새는 어느 그림에 있나요?",
+       "choices": [
+        4,
+        3,
+        2
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "축구공은 어느 그림에 있나요?",
+       "choices": [
+        7,
+        0,
+        5
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "초록 나무는 어느 그림에 있나요?",
+       "choices": [
+        2,
+        1,
+        6
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "연필·나무·새·해 카드를 그린 순서대로 놓아 보아요."
+     },
+     "home_mission_ko": "종이에 가을 나무를 그리며 tree 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "연필은 무슨 색이에요?",
+      "answer_en": "I see a yellow pencil."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "at",
+       "ball",
+       "call",
+       "day",
+       "draw",
+       "fall",
+       "game",
+       "look",
+       "mom",
+       "paper",
+       "pencil",
+       "point",
+       "soccer",
+       "sun",
+       "to",
+       "tree",
+       "want"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "새는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         3,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 3,
+         "basis": "text",
+         "quote": "I see a yellow bird."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "0f2488decd660de7cef0242d1010ee9f44b71332cfbd3885011be063f9b6eb1b",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "0f2488decd660de7cef0242d1010ee9f44b71332cfbd3885011be063f9b6eb1b",
+        "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r3",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "7d63c5c664cb5df0c6ee3432c93d1281f61dc2f79b8541191298cead1f946644"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6 Codex",
+        "actor": "codex-r12-unitfit3-r3",
+        "at": "2026-12-24T01:47:18.000Z",
+        "verdict": "agree",
+        "sha": "7d63c5c664cb5df0c6ee3432c93d1281f61dc2f79b8541191298cead1f946644"
+       }
+      ]
+     },
+     "word_count": 80,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       80,
+       80
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 28,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+    "title": "Party Day",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 6,
+      "word": "dog"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "money",
+      "dog",
+      "brown",
+      "orange",
+      "pink",
+      "ready"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "은행은 어느 그림에 있나요?",
+       "choices": [
+        2,
+        1,
+        3
+       ],
+       "answer": 0
+      },
+      {
+       "prompt_ko": "분홍·노랑 사탕은 어느 그림에 있나요?",
+       "choices": [
+        5,
+        4,
+        0
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "오렌지 주스는 어느 그림에 있나요?",
+       "choices": [
+        3,
+        6,
+        5
+       ],
+       "answer": 2
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "은행, 케이크, 사탕, 주스 순서로 카드를 놓으며 파티 준비를 해요."
+     },
+     "home_mission_ko": "집에서 갈색 물건을 찾아 brown 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "강아지는 무슨 색이에요?",
+      "answer_en": "The dog is brown."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "bank",
+       "busy",
+       "buy",
+       "cake",
+       "candy",
+       "juice",
+       "lazy",
+       "mom",
+       "money",
+       "need",
+       "party",
+       "ready",
+       "think",
+       "want",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "케이크는 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         3,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 3,
+         "basis": "text",
+         "quote": "I see a cake."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "2aaadbedc018fe4dda01eb4b907a514a56d89632a3495722e37035e57cc205b8",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "2aaadbedc018fe4dda01eb4b907a514a56d89632a3495722e37035e57cc205b8",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "caf3fe6898c39c9f0a15ca45918c04a147126d0d5133613d6f6bcea8783fe047"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "caf3fe6898c39c9f0a15ca45918c04a147126d0d5133613d6f6bcea8783fe047"
+       }
+      ]
+     },
+     "word_count": 68,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       68,
+       68
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 29,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   },
+   {
+    "op": "save",
+    "bookId": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+    "title": "An Autumn Party",
+    "expectedRevision": 0,
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "illustration": 0,
+      "word": "sun"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "autumn",
+      "sun",
+      "bag",
+      "house",
+      "rain",
+      "orange"
+     ],
+     "questions": [
+      {
+       "prompt_ko": "파티에서 칠 기타는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        4,
+        1
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "비가 오는 모습은 어느 그림에 있나요?",
+       "choices": [
+        7,
+        3,
+        6
+       ],
+       "answer": 2
+      },
+      {
+       "prompt_ko": "하얀 토끼는 어느 그림에 있나요?",
+       "choices": [
+        5,
+        0,
+        2
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "order",
+      "note_ko": "가방·주스·피자·기타 카드를 파티 준비 순서대로 놓아요."
+     },
+     "home_mission_ko": "집에서 가방을 찾아 bag 하고 말해 보기",
+     "talk_card": {
+      "question_ko": "해는 무슨 색이에요?",
+      "answer_en": "I see a yellow sun."
+     },
+     "level": 3,
+     "premeet": {
+      "words": [],
+      "names": [],
+      "met": [
+       "an",
+       "at",
+       "bag",
+       "go",
+       "guitar",
+       "house",
+       "hurry",
+       "inside",
+       "juice",
+       "market",
+       "need",
+       "party",
+       "pizza",
+       "play",
+       "rain",
+       "ready",
+       "remember",
+       "start",
+       "store",
+       "sun",
+       "to",
+       "want",
+       "watermelon",
+       "we"
+      ]
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "토끼는 어느 그림에 있었나요?",
+        "choices": [
+         3,
+         5,
+         6
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "I see a white rabbit."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "54ce884c84ecdf281e8017198ae5e5f24329137019228086fcd035058f9688cf",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "54ce884c84ecdf281e8017198ae5e5f24329137019228086fcd035058f9688cf",
+        "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-r12-unitfit3-r2",
+        "at": "2026-12-23T15:00:00.000Z",
+        "verdict": "agree",
+        "sha": "35b9b0a3df7c1a1e7f3a7b54252afe21187024029f32a2a347a8eb38b5bb7db8"
+       },
+       {
+        "kind": "ai_review",
+        "model": "GPT-6",
+        "actor": "codex-r12-unitfit3-r2",
+        "at": "2026-12-24T01:40:57.000Z",
+        "verdict": "agree",
+        "sha": "35b9b0a3df7c1a1e7f3a7b54252afe21187024029f32a2a347a8eb38b5bb7db8"
+       }
+      ]
+     },
+     "word_count": 69,
+     "word_count_basis": {
+      "method": "pages@1",
+      "pages": 8,
+      "excluded": [],
+      "counts": [
+       69,
+       69
+      ],
+      "counted_at": "2026-12-24T12:00:00.000Z"
+     },
+     "series": {
+      "id": "theme:island-3-units",
+      "kind": "theme",
+      "order": 30,
+      "name": "Phonics Island unit stories",
+      "judged": []
+     }
+    }
+   }
+  ],
+  "catalog": [
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit2-i2-l07-u1",
+     "title": "The King and the Camp",
+     "language": "en",
+     "imported_book_id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+     "word_count": 85,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:29:25.396Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit2-i2-l07-u2",
+     "title": "The Elephant and Me",
+     "language": "en",
+     "imported_book_id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+     "word_count": 54,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 (Codex)",
+          "at": "2026-12-24T01:34:15.336Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit2-i2-l08-u4",
+     "title": "The Lion and the Letter",
+     "language": "en",
+     "imported_book_id": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+     "word_count": 85,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:32:00.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit2-i2-l10-u5",
+     "title": "Sell, Sell, Sell!",
+     "language": "en",
+     "imported_book_id": "52a30c16-1250-4b11-89b0-e15f45464cee",
+     "word_count": 62,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:32:00.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l11-u1",
+     "title": "Show Me a Ship!",
+     "language": "en",
+     "imported_book_id": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+     "word_count": 81,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l11-u2",
+     "title": "Can I Choose My Lunch?",
+     "language": "en",
+     "imported_book_id": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+     "word_count": 52,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l11-u5",
+     "title": "Come and Kick!",
+     "language": "en",
+     "imported_book_id": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+     "word_count": 58,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l11-u6",
+     "title": "Can I Pick the Gold?",
+     "language": "en",
+     "imported_book_id": "3292396e-f0f6-432f-b626-ed803fae2e31",
+     "word_count": 64,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l12-u1",
+     "title": "The Evening Song",
+     "language": "en",
+     "imported_book_id": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+     "word_count": 92,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l12-u3",
+     "title": "Can I Draw It?",
+     "language": "en",
+     "imported_book_id": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+     "word_count": 92,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 (Codex)",
+          "at": "2026-12-24T01:34:58.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l12-u4",
+     "title": "Stop and Smile!",
+     "language": "en",
+     "imported_book_id": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+     "word_count": 53,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l12-u5",
+     "title": "I Want a Kind Friend",
+     "language": "en",
+     "imported_book_id": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+     "word_count": 85,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 (Codex)",
+          "at": "2026-12-24T01:34:58.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l12-u6",
+     "title": "We Plan to Travel",
+     "language": "en",
+     "imported_book_id": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+     "word_count": 71,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 (Codex)",
+          "at": "2026-12-24T01:34:58.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l13-u2",
+     "title": "It Is Time to Hike",
+     "language": "en",
+     "imported_book_id": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+     "word_count": 96,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 (Codex)",
+          "at": "2026-12-24T01:34:58.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l13-u4",
+     "title": "I Introduce My Robot",
+     "language": "en",
+     "imported_book_id": "df15f4d7-3724-43c5-be1a-e53c97565347",
+     "word_count": 89,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 (Codex)",
+          "at": "2026-12-24T01:34:58.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l13-u5",
+     "title": "I Want to Play a Game",
+     "language": "en",
+     "imported_book_id": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+     "word_count": 84,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l14-u2",
+     "title": "Lunch at the Beach",
+     "language": "en",
+     "imported_book_id": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+     "word_count": 63,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l14-u6",
+     "title": "My Good Day",
+     "language": "en",
+     "imported_book_id": "32607d96-bfaa-43bd-8f67-26209537de32",
+     "word_count": 55,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l15-u1",
+     "title": "Is the Market Far?",
+     "language": "en",
+     "imported_book_id": "31eb1c00-f437-4559-a565-312f8244b363",
+     "word_count": 92,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:40:57.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l15-u2",
+     "title": "My Sport at the Store",
+     "language": "en",
+     "imported_book_id": "eca71449-b364-4dfc-8b77-f05774bca81a",
+     "word_count": 87,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:40:57.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l15-u3",
+     "title": "Hurry, Hurry!",
+     "language": "en",
+     "imported_book_id": "de6747d9-c597-44c6-be11-04d415c116db",
+     "word_count": 70,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:40:57.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l15-u4",
+     "title": "I Want to Draw Autumn",
+     "language": "en",
+     "imported_book_id": "69981517-a85e-4cb5-aff6-4765ca95e707",
+     "word_count": 80,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6 Codex",
+          "at": "2026-12-24T01:47:18.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l15-u5",
+     "title": "Party Day",
+     "language": "en",
+     "imported_book_id": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+     "word_count": 68,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:40:57.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   },
+   {
+    "op": "insert",
+    "row": {
+     "source": "manual",
+     "source_id": "own-unitfit3-i3-l15-u6",
+     "title": "An Autumn Party",
+     "language": "en",
+     "imported_book_id": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+     "word_count": 69,
+     "curation_meta": {
+      "play_usage": {
+       "aloud": {
+        "bands": [
+         "1-2"
+        ],
+        "status": "draft",
+        "reason": "열리는 책 13차 두 AI 일치(ai_review) — 운영 확정 아님"
+       },
+       "drafted_at": "2026-12-24T12:00:00.000Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-23T15:00:00.000Z"
+         },
+         {
+          "model": "GPT-6",
+          "at": "2026-12-24T01:40:57.000Z"
+         }
+        ],
+        "entries": {
+         "aloud": {
+          "bands": [
+           "1-2"
+          ]
+         }
+        },
+        "drafted_at": "2026-12-24T12:00:00.000Z",
+        "at": "2026-12-24T12:00:00.000Z"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "releases": []
+ }
+}

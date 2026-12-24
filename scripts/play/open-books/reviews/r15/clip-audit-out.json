@@ -1,0 +1,990 @@
+{
+ "runner_model": "gemini-3.8-flash",
+ "audit_model": "gemini-pro-latest",
+ "books": [
+  {
+   "book_id": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+   "title": "My Yellow Shoe",
+   "group": "r10-rest",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a tree, and I am happy.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a tree and I am happy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a tree and a bird.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a tree and a bird.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "The bird is yellow.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The bird is yellow.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "The sun is yellow.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The sun is yellow.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "My shoe is yellow!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "My shoe is yellow.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is my shoe, and I am happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is my shoe, and I am happy.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 6
+  },
+  {
+   "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "title": "One, Two, Three",
+   "group": "r10-rest",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see one sun.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see one sun.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see two stars.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see two stars.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see three cups.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see three cups.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here are two green hats.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here are two green hats.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is one egg.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is one egg.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here are two eggs!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here are two eggs.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 6
+  },
+  {
+   "book_id": "e12bf339-936a-45e5-8c8a-a910649e7423",
+   "title": "My Ear",
+   "group": "r10-rest",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is my ear.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "This is my ear.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a dog with brown ears.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a dog with brown ears.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see an orange cat.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see an orange cat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a mouse with big ears.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a mouse with big ears.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see a brown horse.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a brown horse.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a yellow bird.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a yellow bird.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here are my ear and my leg!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here are my ear and my leg.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 7
+  },
+  {
+   "book_id": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+   "title": "Sun, Rain, and Me",
+   "group": "r10-rest",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see the sun and a hot cup.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see the sun and a hot cup.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is my green hat.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is my green hat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is my yellow shoe.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is my yellow shoe.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see rain.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see rain.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is the rain, and I am sad.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is the rain and I am sad.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I am cold.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I am cold.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I can run!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I can run.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I am happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I am happy.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 8
+  },
+  {
+   "book_id": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+   "title": "My Pencil and My Page",
+   "group": "isl2",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a pencil and paper.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a pencil and paper.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is my pencil.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is my pencil.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It is yellow and pink.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is yellow and pink.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see the park.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see the park.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Here is a big tree.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a big tree.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is pizza.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is pizza.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is red and yellow.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is red and yellow.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a potato.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a potato.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "It is brown.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is brown.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a piano.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a piano.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "It is blue.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is blue.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a pilot.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a pilot.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "He is happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "He is happy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is a page.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a page.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "It is my page!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is my page.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "I see a page and a pencil.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a page and a pencil.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 16
+  },
+  {
+   "book_id": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+   "title": "Mail Is Here!",
+   "group": "isl2",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a big road.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a big road.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Is my mail here?",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Is my mail here?",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a white rabbit.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a white rabbit.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "Is my mail here?",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Is my mail here?",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a yellow ring.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a yellow ring.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Is my mail here?",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Is my mail here?",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a brown monkey.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a brown monkey.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is happy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see red meat.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see red meat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Is my mail here?",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Is my mail here?",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a yellow medal.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a yellow medal.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Is my mail here?",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Is my mail here?",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is my room.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is my room.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I see my bed.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see my bed.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I see a red box.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a red box.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "My mail is inside!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "My mail is inside.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 16
+  },
+  {
+   "book_id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "title": "The King and the Camp",
+   "group": "isl2",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a king.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a king.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "He is a happy king.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "He is a happy king.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a coat.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a coat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It is a blue coat.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is a blue coat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a camera.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a camera.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "It is blue.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is blue.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see candy.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see candy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is pink and yellow.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is pink and yellow.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a card.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a card.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "It is red and pink.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is red and pink.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a key.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a key.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "It is a yellow key.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is a yellow key.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I see a kitchen.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a kitchen.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Is a cake here?",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Is a cake here?",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I see the kitchen and a cake.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see the kitchen and a cake.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Here is the camp.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is the camp.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I see a yellow tent.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a yellow tent.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "I see the king and a tent.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see the king and a tent.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "He is happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "He is happy.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 19
+  },
+  {
+   "book_id": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+   "title": "A Nose Inside the Box",
+   "group": "isl2",
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a nurse.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a nurse.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "She is happy.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "She is happy.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a notebook.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a notebook.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It is blue.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is blue.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a newspaper and a notebook.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a newspaper and a notebook.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a nose.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a nose.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is a big nose!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is a big nose.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a box.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Here is a box.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Is it big or small?",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "Is it big or small?",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a nose inside the box!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see a nose inside the box.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "It is a cat!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "It is a cat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "The cat is inside the box.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The cat is inside the box.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I see the nurse and the cat.",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "I see the nurse and the cat.",
+     "match": true,
+     "result": "ok"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "The cat is happy!",
+     "http": 200,
+     "sha_ok": true,
+     "heard": "The cat is happy.",
+     "match": true,
+     "result": "ok"
+    }
+   ],
+   "ok": 14
+  }
+ ]
+}

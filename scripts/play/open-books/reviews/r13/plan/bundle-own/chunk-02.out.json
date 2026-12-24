@@ -1,0 +1,94 @@
+{
+ "items": [
+  {
+   "bookId": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+   "opening": { "illustration": 0, "word": "sea" },
+   "words": ["sea", "beach", "bag", "green", "white", "eat"],
+   "questions": [
+    { "prompt_ko": "초록 가방은 어느 그림에 있나요?", "choices": [5, 2, 7], "answer": 1 },
+    { "prompt_ko": "빵은 어느 그림에 있나요?", "choices": [3, 0, 4], "answer": 0 },
+    { "prompt_ko": "하얀 크림이 있는 케이크는 어느 그림에 있나요?", "choices": [1, 6, 5], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "I see ... 를 함께 따라 말하며 바닷가에서 본 것을 하나씩 짚어요." },
+   "home_mission_ko": "집에서 하얀 물건을 찾아 white 하고 말해 보기",
+   "talk_card": { "question_ko": "가방은 무슨 색이에요?", "answer_en": "The bag is green." },
+   "taught": ["sea", "sand", "bag", "bread", "meat", "cake", "cream", "eat"],
+   "names": []
+  },
+  {
+   "bookId": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["sun", "map", "shoe", "water", "mountain", "letter"],
+   "questions": [
+    { "prompt_ko": "노란 신발은 어느 그림에 있나요?", "choices": [4, 2, 6], "answer": 0 },
+    { "prompt_ko": "지도는 어느 그림에 있나요?", "choices": [7, 5, 3], "answer": 1 },
+    { "prompt_ko": "펜과 편지는 어느 그림에 있나요?", "choices": [9, 8], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "가방, 물, 신발, 지도 순서로 카드를 놓으며 산에 갈 준비를 해요." },
+   "home_mission_ko": "가방에 넣을 물건을 고르며 영어로 이름 말해 보기",
+   "talk_card": { "question_ko": "신발은 무슨 색이에요?", "answer_en": "The shoe is yellow." },
+   "taught": ["sun", "bag", "water", "ice", "shoe", "map", "mountain", "hill", "letter"],
+   "names": []
+  },
+  {
+   "bookId": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+   "opening": { "illustration": 0, "word": "letter" },
+   "words": ["letter", "hat", "egg", "food", "happy", "yellow"],
+   "questions": [
+    { "prompt_ko": "노란 모자는 어느 그림에 있나요?", "choices": [3, 2, 1], "answer": 0 },
+    { "prompt_ko": "파란 호수는 어느 그림에 있나요?", "choices": [5, 4, 6], "answer": 1 },
+    { "prompt_ko": "밥과 달걀은 어느 그림에 있나요?", "choices": [7, 9, 6], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "Is the lion here? 를 함께 따라 말하며 쪽마다 사자를 찾아요." },
+   "home_mission_ko": "집에서 모자를 찾아 써 보며 hat 하고 말해 보기",
+   "talk_card": { "question_ko": "모자는 무슨 색이에요?", "answer_en": "The hat is yellow." },
+   "taught": ["letter", "farm", "grass", "lady", "hat", "lake", "fire", "food", "egg", "face"],
+   "names": []
+  },
+  {
+   "bookId": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+   "opening": { "illustration": 1, "word": "train" },
+   "words": ["train", "bus", "boat", "bike", "shoe", "walk"],
+   "questions": [
+    { "prompt_ko": "노란 버스는 어느 그림에 있나요?", "choices": [2, 4, 1], "answer": 0 },
+    { "prompt_ko": "배는 어느 그림에 있나요?", "choices": [5, 3, 0], "answer": 1 },
+    { "prompt_ko": "빨간 자전거는 어느 그림에 있나요?", "choices": [6, 7, 4], "answer": 2 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "카드에서 탈것(기차·버스·배·자전거)을 찾아 짚으며 영어로 말해요." },
+   "home_mission_ko": "밖에서 본 탈것 하나를 영어로 말해 보기",
+   "talk_card": { "question_ko": "자전거는 무슨 색이에요?", "answer_en": "It is red." },
+   "taught": ["travel", "train", "fast", "bus", "slow", "boat", "bike", "taxi", "shoe", "walk"],
+   "names": []
+  },
+  {
+   "bookId": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "opening": { "illustration": 6, "word": "kitchen" },
+   "words": ["kitchen", "card", "happy", "blue", "pink", "yellow"],
+   "questions": [
+    { "prompt_ko": "파란 외투는 어느 그림에 있나요?", "choices": [1, 3, 5], "answer": 0 },
+    { "prompt_ko": "사탕은 어느 그림에 있나요?", "choices": [4, 3, 2], "answer": 1 },
+    { "prompt_ko": "노란 텐트는 어느 그림에 있나요?", "choices": [5, 0, 8], "answer": 2 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "카드에서 노란 것(사탕·열쇠·텐트)을 찾아 짚으며 yellow 하고 말해요." },
+   "home_mission_ko": "집에서 분홍색 물건을 찾아 pink 하고 말해 보기",
+   "talk_card": { "question_ko": "왕은 기분이 어때요?", "answer_en": "He is happy." },
+   "taught": ["king", "coat", "camera", "candy", "card", "key", "kitchen", "cake", "camp", "tent"],
+   "names": []
+  },
+  {
+   "bookId": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+   "opening": { "illustration": 0, "word": "game" },
+   "words": ["game", "shoe", "paper", "card", "moon", "star"],
+   "questions": [
+    { "prompt_ko": "빨간 공은 어느 그림에 있나요?", "choices": [3, 0, 4], "answer": 1 },
+    { "prompt_ko": "노란 신발은 어느 그림에 있나요?", "choices": [2, 5, 1], "answer": 0 },
+    { "prompt_ko": "달과 별은 어느 그림에 있나요?", "choices": [6, 4, 7], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "Can we play the game? 를 함께 따라 말하며 카드를 넘겨요." },
+   "home_mission_ko": "종이에 선을 하나 그으며 line 하고 말해 보기",
+   "talk_card": { "question_ko": "남자아이는 기분이 어때요?", "answer_en": "The boy is happy." },
+   "taught": ["ball", "game", "boy", "girl", "shoe", "pen", "paper", "line", "card", "moon", "star"],
+   "names": []
+  }
+ ]
+}

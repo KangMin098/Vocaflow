@@ -48,3 +48,34 @@ export function meaningKnownRatio(lemmas: readonly string[], known: ReadonlySet<
   const pm = new Set(premeet.map((w) => w.toLowerCase()))
   return lemmas.filter((l) => known.has(l) || pm.has(l)).length / lemmas.length
 }
+
+/**
+ * 계약 판 14(2026-12-24 사용자 결정) — 들으며 읽기. 섬 4부터, 또렷한 벌 낭독이 모든 문장에 있는 책은 아는 뜻 낱말 비율이
+ * 혼자 읽기 문턱(98%)에 못 미쳐도 95% 이상이면 「들으며 읽기」로 연다 — 모르는 낱말은 눌러 듣는다.
+ * 이름(그 책 premeet.names · 이름 판정 규칙)은 모르는 낱말로 세지 않는다 — 아는 낱말로 셈(분모에는 남김 · 15차 셈과 같음).
+ */
+export const LISTEN_READ_THRESHOLD = 0.95
+export const SOLO_READ_THRESHOLD = 0.98
+export const LISTEN_READ_MIN_ISLAND = 4
+
+export type ListenReadMode = 'solo' | 'listen_read'
+export interface ListenReadChoice {
+  mode: ListenReadMode | null
+  /** 아는 뜻 낱말 비율(이름은 아는 낱말 · 뜻 낱말이 없으면 null) */
+  ratio: number | null
+  /** 눌러 들을 낱말 — 모르는 뜻 낱말 원형(나온 순서). mode 가 null 이어도 채운다. */
+  pressWords: string[]
+}
+
+/** 섬 4~6 책의 읽기 모양. 섬 1~3 은 지금 읽어 주기 규칙 그대로라 mode null(이 함수로 바꾸지 않는다). */
+export function listenReadChoice(input: { lemmas: readonly string[]; known: ReadonlySet<string>; premeet?: readonly string[]; names?: readonly string[]; island: number; hasClear: boolean }): ListenReadChoice {
+  const names = new Set((input.names ?? []).flatMap((n) => { const w = n.trim().toLowerCase(); return [w, lemmaOf(w)] }))
+  const lemmas = input.lemmas
+  const pm = new Set((input.premeet ?? []).map((w) => w.toLowerCase()))
+  const pressWords = lemmas.filter((l) => !input.known.has(l) && !pm.has(l) && !names.has(l))
+  const ratio = lemmas.length ? (lemmas.length - pressWords.length) / lemmas.length : null
+  if (input.island < LISTEN_READ_MIN_ISLAND || ratio === null) return { mode: null, ratio, pressWords }
+  if (ratio >= SOLO_READ_THRESHOLD) return { mode: 'solo', ratio, pressWords }
+  if (ratio >= LISTEN_READ_THRESHOLD && input.hasClear) return { mode: 'listen_read', ratio, pressWords }
+  return { mode: null, ratio, pressWords }
+}

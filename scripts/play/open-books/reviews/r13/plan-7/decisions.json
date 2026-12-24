@@ -1,0 +1,344 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "round": "열리는 책 13차 뒤(섬 3 보류 통과 7편)",
+ "read_aloud": [
+  {
+   "group": "own",
+   "bookId": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+   "title": "Morning! Can You Sing?",
+   "pagesSha": "ceedb8587ece2ab295e435a1ee7314e470e2871894e556fd3b00c6dda974537c",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "기타는 어느 그림에 있었나요?",
+    "choices": [
+     5,
+     6,
+     7
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Bring the guitar! Can we sing?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+   "title": "A Clean Place to Play",
+   "pagesSha": "c9be59bab39b439ee4222c04de879731f7eeeb256a77642fa326a610815ad02f",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "곰 인형은 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Toys! Can we play with the toys?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+   "title": "We Make a Cake",
+   "pagesSha": "45e4a07d7e82fe81ffcd526935219b74cf104e036ae09f87db9a255a626698ac",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "바나나는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "A banana! Can I take the banana?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+   "title": "Is the Puppy Home Alone?",
+   "pagesSha": "6e04f9b4bcbbdc723df6425873997c1395954f0cddf8fcf322dbe433624a4014",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "공은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "A ball! I want to take the ball home."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "40787b43-462d-4471-be2c-217463351e79",
+   "title": "A Nice Place to Skate",
+   "pagesSha": "7000b94fb8a0721325e38ad0e16dff93378aa9d0ad231efba6d05f10effaabf0",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     2,
+     5
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Juice! Can we take the juice?"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+   "title": "A Gray Day",
+   "pagesSha": "ac7192b810ddfde75f148e81154a7b0a76bb49b9a8e77360b0704cf4952475ad",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "연필은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "Paper and a pencil!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "9636a967-908c-4cb5-8382-95941c6ecf41",
+   "title": "I Want Good Soup",
+   "pagesSha": "9431d6fa965633cd7fcc54f53986561a4358540338e29c4d354aa46753f1c54b",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "당근은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Look, a carrot!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z",
+     "note": "열리는 책 13차 4회차(보류 다시 쓰기) 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-opus-5-5",
+     "actor": "claude-r13-unitfit3-r4",
+     "at": "2026-12-23T15:00:00.000Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r13-unitfit3-r4",
+     "at": "2026-12-24T02:52:27.437Z"
+    }
+   ],
+   "title_pages": []
+  }
+ ],
+ "walk": [],
+ "failed": []
+}

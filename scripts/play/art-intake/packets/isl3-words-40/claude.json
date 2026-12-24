@@ -1,0 +1,567 @@
+{
+  "judge": "claude (ai_review · 만들지 않은 세션 · Codex 판정 안 봄)",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-24",
+  "results": [
+    {
+      "id": "ship",
+      "sha256": "da188f8f5da5abf3fa0cc0aac5516e7aa741ddadf9f721eeed537286a36259ce",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "빨간 선체에 굴뚝 하나, 돛 없음, 파란 물결 위 배. 범선과 헷갈리지 않는다."
+    },
+    {
+      "id": "choose",
+      "sha256": "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자아이가 사과 하나를 손가락으로 가리키고 옆에 바나나 하나가 놓였다. 두 과일 중 고르는 장면이 보인다."
+    },
+    {
+      "id": "lunch",
+      "sha256": "8d35fd9b0a9c16bd7ba9ac567525a51447c4b10aac5a033d3254433f6e268aa1",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "쟁반 위에 밥 한 그릇, 샌드위치 하나, 우유 한 컵이 있다."
+    },
+    {
+      "id": "weather",
+      "sha256": "7df5cc83db61d3faa2fe33f229adb532c089e58691f91b94970b9d7439983ee7",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "세 칸 날씨판에 해·구름·빗방울이 나란히 모두 보인다."
+    },
+    {
+      "id": "south",
+      "sha256": "36555fdcf9ec2f6c42ccb4eccd54a20aad887f9b90b99300de7b728ed51b63ec",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "지도 위 빨간 아래 화살표 하나, 아래쪽 모래 위 해(빛살이 위로), 지도 위쪽은 비었다."
+    },
+    {
+      "id": "north",
+      "sha256": "627cf9379eddccefe7e21f2adc6574e07922af4d97acd6c651f371238c336410",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "지도 위 파란 위 화살표 하나, 위쪽 눈 덮인 산, 아래쪽은 비었다. south 와 방향·색이 뚜렷이 대조된다."
+    },
+    {
+      "id": "sing",
+      "sha256": "636201a6c949ee6ea6967aee08c9153454c5e4ff0e471850b18f59d96b5ea8de",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "남자아이가 입을 크게 벌리고 머리 위에 음표 셋. 옆 노란 짧은 선은 작은 강조 표시라 문제없다."
+    },
+    {
+      "id": "bring",
+      "sha256": "35f00eace389c7e1b598f434b9d2d0565a0b21b01309e97e5b8be92ac33efd18",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자아이가 빵 한 덩이를 담은 접시를 두 손으로 들고 보는 쪽으로 걸어온다."
+    },
+    {
+      "id": "kick",
+      "sha256": "cb6358ae5d4a8dcb2e3b0c514d38b44e378e9efb590c16b063d5041d981b2b32",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "남자아이가 발을 차올렸고 공이 발에서 막 떨어져 날아가는 순간(움직임 선)이 보인다."
+    },
+    {
+      "id": "pick",
+      "sha256": "21c824dcd81f0e5ff64b1660acfadb7ae61899e3996e71fa3bcfb97e433f8b9a",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자아이가 나무에 달린 빨간 사과 하나를 손으로 딴다."
+    },
+    {
+      "id": "drink",
+      "sha256": "876f6dd488091f3ceb9a57376271c8fbd65f189d2987e7d2c1819f23f7153d0b",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "남자아이가 파란 컵으로 마시고 있다. 물 자체는 안 보이지만 마시는 동작이 분명하다."
+    },
+    {
+      "id": "play",
+      "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자·남자아이 둘이 풀밭에서 빨간 공 하나를 주고받는다."
+    },
+    {
+      "id": "clean",
+      "sha256": "6ef924a1aa427dbbf742af6c012f42d0f06343e1d0f59d4a1096b84d519a0897",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "정돈된 침대, 장난감(곰·공·블록)이 상자 안에 들어 있고 바닥이 비었으며 반짝 표시 셋."
+    },
+    {
+      "id": "clear",
+      "sha256": "54d995b5731352232525e4daa1c4cd7e9905c3f6cef07b16979064e40612a091",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "창문 안에 구름 0개, 해 하나, 파란 하늘. sunny 로 읽힐 여지는 있으나 장면 글 그대로이고 구름 없는 하늘이 분명하다."
+    },
+    {
+      "id": "draw",
+      "sha256": "7f0f08a231b63d2ac92a9693e54697a605c499cf41f58fa813682e1b2f22d25f",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자아이가 빨간 크레용으로 종이에 집을 그린다. write(물결 줄)와 구분된다."
+    },
+    {
+      "id": "score",
+      "sha256": "920bfdb03c537990a831a3b7cec1a01d397f5ae61aa646c118cd013c86c11b5d",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "공이 골대 그물 안에 들어가 있고 남자아이가 두 팔을 들고 기뻐한다. 공 없는 goal 과 구분된다."
+    },
+    {
+      "id": "friend",
+      "sha256": "418a2cf312842d67572f77a19cfabf8d96488175ec7eeed54d707c0af8a4e00a",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자·남자아이가 어깨동무하고 웃으며 서 있다."
+    },
+    {
+      "id": "bake",
+      "sha256": "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "엄마와 딸이 오븐 장갑을 끼고 케이크 팬을 오븐에 넣는다."
+    },
+    {
+      "id": "take",
+      "sha256": "03dce0ed6663080f6280e7b355c911b5073321894d41f0434c8904fa75f2e9ca",
+      "verdict": "fail",
+      "items": {
+        "shows": false,
+        "word_from_picture": false,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "남자아이가 빨간 책을 가방에 넣는 장면만 보이고 책이 탁자에서 들려 나오는 순간은 없다(탁자 위는 비었음). 아이는 put/pack 으로 읽기 쉽다."
+    },
+    {
+      "id": "make",
+      "sha256": "5a9ff3f31f0cda5c7ee857284ccdfc7099acea8cbcc3c53f8542ad571d553684",
+      "verdict": "fail",
+      "items": {
+        "shows": false,
+        "word_from_picture": false,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자아이가 연한 파란 두 덩이 형체를 손으로 만지는데 눈·코·단추가 없어 눈사람·찰흙으로 보이지 않고 꽃병·호리병처럼 읽힌다. 무엇을 만드는지 떠오르지 않는다."
+    },
+    {
+      "id": "write",
+      "sha256": "099a3e440bb06d1066340ecd0a91a067d95603449dad769dd4a3d1d3424ab45e",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "남자아이가 연필로 종이에 파란 물결 줄 세 줄을 쓴다. 글자 없음."
+    },
+    {
+      "id": "hike",
+      "sha256": "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "배낭 멘 여자아이가 산길을 올라간다(배경에 눈 덮인 산)."
+    },
+    {
+      "id": "alone",
+      "sha256": "cdeb96494ef3ce9d045097e504d5cad857d8d4142e0d24e16da954092587968d",
+      "verdict": "fail",
+      "items": {
+        "shows": false,
+        "word_from_picture": false,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "사람 없이 개 한 마리는 맞지만 집이 보이지 않아(울타리·풀밭만) front yard of a house 가 빠졌다. 개가 즐겁게 웃고 있어 alone 보다 dog 로 읽힌다."
+    },
+    {
+      "id": "home",
+      "sha256": "c120fbd036478ecd086798d648104670bbf3430b88d38300d26bf5eb06680e0f",
+      "verdict": "fail",
+      "items": {
+        "shows": true,
+        "word_from_picture": false,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "빨간 지붕·문 하나·노란 창 둘의 작은 집으로 장면 글은 충족한다. 다만 창의 불빛이 약하고 일반 집 아이콘이라 아이는 house 로 읽는다 — home/house 구분 단서가 부족하다."
+    },
+    {
+      "id": "note",
+      "sha256": "e084341c13ee950affd27ddb5410f41c7201bbebcdb711cd33c07f88975bfad6",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "파란 냉장고 문에 노란 쪽지, 파란 물결 줄 정확히 셋, 빨간 하트 하나, 초록 자석 하나. 글자 없음."
+    },
+    {
+      "id": "phone",
+      "sha256": "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "손에 쥔 휴대전화, 화면은 글자·아이콘 없이 밝게 빛난다. 손가락 이상 없음."
+    },
+    {
+      "id": "use",
+      "sha256": "1084c6a84f6d0bbfc2826eec26108d29a5725d68ea0247d0d01bb1b1c4627b79",
+      "verdict": "fail",
+      "items": {
+        "shows": true,
+        "word_from_picture": false,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "남자아이가 숟가락으로 그릇의 수프를 먹는 장면은 맞다. 그러나 그림만으로는 eat(섬 1~2 낱말에 이미 있음)이나 soup 이 떠오르고 use 는 떠오르지 않는다."
+    },
+    {
+      "id": "game",
+      "sha256": "9d06597e89749878b156642b600368442a3690e4a71cdccac0bf0ccd255477f1",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자·남자아이가 탁자에서 말판 놀이를 하고 주사위 하나가 놓였다."
+    },
+    {
+      "id": "skate",
+      "sha256": "b7d5b7e23c304305e65b125d44467d38471ceba1fbfdff941bbd62566a9a661c",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "여자아이가 얼음 위에서 날 달린 흰 스케이트를 신고 탄다. 운동화 아님."
+    },
+    {
+      "id": "paint",
+      "sha256": "72cc509b7de1d395dcd38aba12d24079b815b7158e9fb50473074200f7d2d7ae",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "남자아이가 붓으로 나무판을 파랗게 칠하는 중이며 반은 칠했고 반은 나무색 그대로다."
+    },
+    {
+      "id": "beach",
+      "sha256": "d51c350644fde89408a11da95b0171f589b723ec92c61a7a48443aa92e5f1e93",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "모래, 파도, 파라솔 하나."
+    },
+    {
+      "id": "goal",
+      "sha256": "410c39c9ab6e7bc2916baa6d96aaef68055e2da78441eb26e615df88389ec3af",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "흰 골대와 그물, 공 없음. score 와 구분된다."
+    },
+    {
+      "id": "tomato",
+      "sha256": "72a6fd9ee436474a99ef44a266fcaac1d93d9629b39e593246c226abcaaaa737",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "둥근 빨간 토마토에 초록 꼭지. 윤기 표현(하이라이트)은 없지만 토마토로 바로 읽힌다."
+    },
+    {
+      "id": "fruit",
+      "sha256": "4d44270ef153c87410560015fae72e3c041af58cf880cb26ba79c1ac15bacad8",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "바구니에 사과·바나나·포도 세 종류."
+    },
+    {
+      "id": "sound",
+      "sha256": "3b3acdde14a97790ebcbf7b6b3610515aa81acf4f22468ff7bc75e7958544308",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "라디오에서 곡선 소리 물결 셋과 음표 하나가 나온다."
+    },
+    {
+      "id": "market",
+      "sha256": "7c34b75b9f5fe7a14b1e6ede4b2d7f45992976ee1a84962ebaf862fd4b0610c0",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "천 차양 아래 노점 둘, 과일·채소 상자. store(건물 한 채)와 구분된다."
+    },
+    {
+      "id": "store",
+      "sha256": "71d5d01dce27c866baf0cfbe7b0840f5b774c2b2cb1ec4af419a8fcf158c3783",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "빈 간판(글자 없음), 유리문, 진열창이 있는 가게 건물 한 채."
+    },
+    {
+      "id": "shirt",
+      "sha256": "04d3d188ff63c0f5dab2ee52863b3c5b2e875354bc277bc0c0620ade2324a7fc",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "깃과 단추 셋이 있는 파란 셔츠."
+    },
+    {
+      "id": "oil",
+      "sha256": "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "노란 기름병에서 가는 기름 줄기가 프라이팬에 부어진다."
+    },
+    {
+      "id": "party",
+      "sha256": "76018896fec75a7ded898fc05dd97fd08b53f95e02eece005b0ac5592ed77ece",
+      "verdict": "pass",
+      "items": {
+        "shows": true,
+        "word_from_picture": true,
+        "no_extra": true,
+        "people_ok": true,
+        "no_text": true,
+        "style": true
+      },
+      "note": "파티 탁자 위 풍선 셋, 케이크 하나, 고깔모자 둘."
+    }
+  ]
+}

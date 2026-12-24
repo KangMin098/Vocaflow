@@ -6,6 +6,7 @@
 //             ② library_books.illustrations — 쪽마다 url·sha256 만 새 것으로, focus(옛 카드 배치 설명) 빼고, art(출처) 더함. alt·idx·words 그대로.
 //             ③ 꾸러미 새 revision(draft · 제출 안 함) — read_aloud.text_picture_judges 를 새 쪽 sha 의 두 AI 판정으로. 다른 요소 그대로.
 //   쪽 sha(bookPagesSha = 글 + url)가 바뀌므로 ③ 없이 ② 만 하면 관문 text_picture 가 걸린다 — 둘을 한 계획으로 묶는다.
+// 11차부터: --stories 로 대상만 · --round/--tag 로 회차 표시 · 개발에 열린 책은 표시 없이 새 revision 저장 → setDevRelease 로 다시 연다.
 // 기본은 계획만(쓰기 0). 쓰기: --commit --confirm-sha <sha> --actor <개발 제작자 uid> --backup <앞 모습 파일> (Storage 는 먼저 upload-pages.mjs 로).
 // 실행(apps/web):
 //   node --env-file=<.env.local> --tls-max-v1.2 <tsx> --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/own-stories/swap-pages-r9.mts \
@@ -22,6 +23,7 @@ import { evalOpenBook, sortedIlls } from '../../../apps/web/src/lib/play-factory
 import { openBookRightsOk } from '../../../apps/web/src/lib/play-factory/play-license'
 import { bookPagesSha } from '../../../apps/web/src/lib/play-factory/open-book-sha'
 import type { AiJudge } from '../../../apps/web/src/lib/play-factory/open-book-gate'
+import { setDevRelease } from '../../../apps/web/src/lib/play-factory/dev-release-server'
 
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const args = process.argv.slice(2)
@@ -31,7 +33,10 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 DB 가 아니다')
 const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }) as SupabaseClient
 const STORAGE = 'https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets'
-const ROUND = '열리는 책 9차'
+// 회차 옵션(기본값 = 9차 그대로): --round <표시 이름> --tag <판정자 actor 꼬리> --stories <이야기 id,…>(manifest 중 대상만 · 없으면 전부)
+const ROUND = val('round') ?? '열리는 책 9차'
+const TAG = val('tag') ?? 'r9'
+const ONLY = val('stories')?.split(',').filter(Boolean)
 const sha = (b: Buffer | string) => createHash('sha256').update(b).digest('hex')
 const stable = (v: unknown): string => Array.isArray(v) ? `[${v.map(stable).join(',')}]` : v && typeof v === 'object'
   ? `{${Object.keys(v as object).sort().map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`).join(',')}}` : JSON.stringify(v)
@@ -57,7 +62,9 @@ const reviews = reviewFiles.map((f) => {
 })
 if (new Set(reviews.map((r) => r.who)).size !== 2) throw new Error('두 판정이 서로 다른 AI 가 아니다')
 
-const stories = [...new Set(manifest.map((a) => a.story_id))]
+const allStories = [...new Set(manifest.map((a) => a.story_id))]
+if (ONLY?.some((s) => !allStories.includes(s))) throw new Error(`manifest 에 없는 이야기: ${ONLY.filter((s) => !allStories.includes(s)).join(',')}`)
+const stories = ONLY ?? allStories
 const { data: books, error } = await db.from('library_books').select('id,title,source,license,age_band,source_id,illustrations').in('source_id', stories.map((s) => s.replace(/^unit-fit-/, 'own-unitfit-')))
 if (error || !books) throw new Error(error?.message)
 
@@ -83,6 +90,7 @@ for (const story of stories) {
     const s = r.stories.find((x) => x.id === story)
     if (!s) { why.push(`${r.who} 판정 없음`); continue }
     if (!s.question_ok) why.push(`${r.who} question_ok 아님: ${s.why ?? ''}`)
+    if (s.consistent === false) why.push(`${r.who} consistent 아님: ${s.why ?? ''}`) // 11차: 권 전체 통과 = 쪽·질문·같은 사물 일관 모두
     for (const a of art) {
       const p = s.pages.find((x) => x.page === a.page)
       if (!p || p.verdict !== 'pass' || !p.match || p.extra || !p.kid_ok) why.push(`${r.who} p${a.page} ${p ? 'fail' : '없음'}: ${p?.why ?? ''}`)
@@ -104,15 +112,20 @@ for (const story of stories) {
   const cur = rows[0] as { revision: number; status: string; elements_sha256: string; elements: PlayBookBundleElements }
   const ra = (cur.elements as unknown as { read_aloud?: Record<string, unknown> }).read_aloud
   if (!ra) throw new Error(`읽어 줄 책 층 없음 ${book.title}`)
-  const judges: AiJudge[] = reviews.map((r) => ({ kind: 'ai_review', model: r.model, actor: `${r.who}-r9-page-art`, at: r.at, sha: pagesSha, verdict: 'agree' } as AiJudge))
-  const elements = { ...cur.elements, read_aloud: { ...ra, text_picture_judges: judges } } as PlayBookBundleElements
+  const judges: AiJudge[] = reviews.map((r) => ({ kind: 'ai_review', model: r.model, actor: `${r.who}-${TAG}-page-art`, at: r.at, sha: pagesSha, verdict: 'agree' } as AiJudge))
+  // 개발에 열린 꾸러미(elements.release = 'dev')는 표시를 새 revision 에 그대로 옮기지 않는다(관문 없이 열린 채가 된다) —
+  // 표시 없이 저장한 뒤 setDevRelease 로 관문을 다시 돌려 연다. 그래서 바꾼 그림으로 관문 걸림이 0 이어야 한다.
+  const { release: curRelease, ...curBase } = cur.elements as PlayBookBundleElements & { release?: string }
+  const redev = curRelease === 'dev'
+  const elements = { ...curBase, read_aloud: { ...ra, text_picture_judges: judges } } as PlayBookBundleElements
   const check = await checkBundleAgainstBook(book.id, elements, db)
   if (!check.passed) throw new Error(`꾸러미 검사 실패 ${book.title}: ${check.issues.join(' | ')}`)
   // 바꾼 그림으로 관문을 돌린다 — 남는 걸림이 낭독(narration.*)뿐이어야 한다(text_picture 가 새 sha 로 산다)
   const gate = evalOpenBook(elements, { license_ok: openBookRightsOk(book.source, book.license), age_band: book.age_band, illustrations: next }, true)
   const notNarr = gate.reasons.filter((r) => !r.startsWith('narration'))
   if (notNarr.length) throw new Error(`관문 걸림(낭독 밖) ${book.title}: ${notNarr.join(',')}`)
-  swaps.push({ bookId: book.id, story, title: book.title, before_illustrations_sha: sha(stable(book.illustrations)), illustrations: next, pagesSha, gate_after: gate.reasons,
+  if (redev && gate.reasons.length) throw new Error(`개발에 열린 책인데 바꾼 그림으로 관문 걸림 ${book.title}: ${gate.reasons.join(',')} — 바꾸면 닫힌다`)
+  swaps.push({ bookId: book.id, story, title: book.title, before_illustrations_sha: sha(stable(book.illustrations)), illustrations: next, pagesSha, gate_after: gate.reasons, ...(redev ? { redev: true } : {}),
     bundle: { expectedRevision: cur.revision, before_sha: cur.elements_sha256, after_sha: bundleSha256(elements), elements } })
   rollbackSql.push(`update library_books set illustrations = '${JSON.stringify(book.illustrations).replace(/'/g, "''")}'::jsonb where id = '${book.id}'::uuid;`)
 }
@@ -124,6 +137,7 @@ const rollback = [
   '-- ① 책 행 illustrations 를 앞 모습으로',
   ...rollbackSql,
   '-- ② 꾸러미: 바꾼 revision 위에 앞 revision 의 elements 를 새 revision 으로 저장(savePlayBundle · --backup 파일의 bundles[].elements). 행 삭제 없음.',
+  ...((swaps as { redev?: boolean }[]).some((x) => x.redev) ? ['--    개발에 열렸던 책(swap-plan.json redev)은 release 표시를 뺀 앞 elements 로 저장한 뒤 setDevRelease 로 관문을 다시 돌려 연다(표시를 그대로 옮기지 않는다).'] : []),
   `-- ③ Storage: book-reader-assets 의 새 객체 ${uploads.length}개(uploads.json)는 옛 객체를 덮지 않았으므로 남겨도 무해. 지우려면 따로 승인.`,
 ].join('\n') + '\n'
 fs.mkdirSync(out, { recursive: true })
@@ -146,7 +160,7 @@ if (args.includes('--commit')) {
     const miss = uploads.filter((u) => path.posix.dirname(u.object) === dir && !have.has(u.object))
     if (miss.length) throw new Error(`Storage 에 없음 ${miss.length}개 (${dir}) — upload-pages.mjs 먼저`)
   }
-  for (const s of swaps as { bookId: string; title: string; before_illustrations_sha: string; illustrations: Ill[]; bundle: { expectedRevision: number; before_sha: string; after_sha: string; elements: PlayBookBundleElements } }[]) {
+  for (const s of swaps as { bookId: string; title: string; redev?: boolean; before_illustrations_sha: string; illustrations: Ill[]; bundle: { expectedRevision: number; before_sha: string; after_sha: string; elements: PlayBookBundleElements } }[]) {
     const pb = (preBooks ?? []).find((b: { id: string }) => b.id === s.bookId) as { illustrations: unknown } | undefined
     if (!pb || sha(stable(pb.illustrations)) !== s.before_illustrations_sha) throw new Error(`계획 뒤 책 행이 바뀜 ${s.title} — 멈춤`)
     const { data: now } = await db.from('play_book_bundles').select('elements_sha256').eq('book_id', s.bookId).is('edition_id', null).eq('revision', s.bundle.expectedRevision).single()
@@ -156,5 +170,8 @@ if (args.includes('--commit')) {
     const r = await savePlayBundle(actor, s.bookId, s.bundle.expectedRevision, s.bundle.elements, false, db)
     if (!r.bundle || r.bundle.elements_sha256 !== s.bundle.after_sha) throw new Error(`꾸러미 저장 거절·다름 ${s.title}: ${r.check.issues.join(' | ')} — 멈춤(책 행은 바뀜, rollback.sql ①)`)
     console.log(`바꿈 ${s.title}: 쪽 ${s.illustrations.length} · 꾸러미 r${r.bundle.revision}`)
+    if (s.redev) { // 앞 revision 이 개발에 열려 있었으면 새 revision 을 관문을 다시 돌려 연다(우회 없음 · 파일 확인 포함)
+      try { const x = await setDevRelease(r.bundle.id, r.bundle.elements_sha256, 'release', db); console.log(`개발 다시 열기 ${s.title}: ${x.release}`) } catch (e) { console.log(`개발 다시 열기 거절 ${s.title}: ${(e as Error).message} — 닫힌 채(rollback ②)`) }
+    }
   }
 }
