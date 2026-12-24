@@ -378,7 +378,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBe
       <PapercutRoot screen="complete">
         <PaperComplete course={course} wordsToday={met.today} wordsNew={met.fresh} bookCover={book?.pages[0]?.image ? flatArt(book.pages[0].image) : null}
           onHello={() => void play(course.completeAudio)}
-          onBook={book && canFree ? () => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) } : null}
+          onBook={book && canFree ? () => { setBookOpen(true); const cue = startCueSrc(book); if (cue) void play(cue); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) } : null}
           todayBook={todayBook} praise={praiseChild ? <PlayPraiseButton childId={praiseChild} play={src => void play(src)} /> : undefined} homeHref={PLAY_APP_PATH} />
       </PapercutRoot>
       {!bookOpen && failed && <AudioRecovery onRetry={retry} />}

@@ -214,7 +214,8 @@
 .pc-root .pc-complete-action-pip { left: calc(50% - 18cqh - 24vmin); bottom: 12cqh; }
 .pc-root .pc-complete-action-read { left: calc(50% + 18cqh + 4cqw); bottom: 14cqh; }
 .pc-root .pc-complete-action-home { right: 5cqw; bottom: 9cqh; }
-.pc-root .pc-complete-action-slots { left: 3cqw; bottom: 3cqh; display: flex; gap: 12px; align-items: flex-end; }
+/* 17차: 바닥의 오린 낱말 줄과 겹치지 않게 왼쪽 위로 */
+.pc-root .pc-complete-action-slots { left: 3cqw; top: 4cqh; display: flex; gap: 12px; align-items: flex-end; }
 .pc-root .pc-complete-pip, .pc-root .pc-complete-reread, .pc-root .pc-complete-home { display: block; min-width: 96px; min-height: 96px; padding: 4px; border: 0; background: none; color: inherit; text-decoration: none; }
 .pc-root .pc-complete-pip { width: 22vmin; }
 .pc-root .pc-complete-reread { width: 17vmin; }

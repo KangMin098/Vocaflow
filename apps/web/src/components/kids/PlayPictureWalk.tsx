@@ -8,12 +8,18 @@ import Image from 'next/image'
 import { Check, ChevronLeft, ChevronRight, Footprints, Pointer, Volume2, X } from 'lucide-react'
 import { pickPictureWalk, type PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { markWalkSeen, readWalkSeen, walkSeenOf } from '@/lib/play-device/walk-seen'
+import { createPortal } from 'react-dom'
+import { usePlayArt } from '@/lib/play-device/art-mode'
+import { PapercutRoot } from './papercut/PapercutRoot'
+import { ClosedBook } from './papercut/art'
 import './picture-walk.css'
+import './papercut/paper-today-flow.css'
 
 export function PlayPictureWalk({ walks, childId = null, now = () => new Date(), onDone }: { walks: readonly PictureWalkBook[]; childId?: string | null; now?: () => Date; onDone?: (bookId: string) => void }) {
   // 기기 기록으로 고르므로 화면에 붙은 뒤에 정한다(서버 그림과 어긋나지 않게).
   const [book, setBook] = useState<PictureWalkBook | null>(null)
   const [open, setOpen] = useState(false)
+  const paper = usePlayArt() === 'papercut'
   const [page, setPage] = useState(0)
   const audio = useRef<HTMLAudioElement | null>(null)
   // 하루 한 권은 아이별(10차) — 형제가 본 책은 세지 않는다. 아이를 모르는 옛 줄은 함께 본다.
@@ -38,12 +44,18 @@ export function PlayPictureWalk({ walks, childId = null, now = () => new Date(),
     onDone?.(book.id)
   }
 
+  if (!open && paper) return <button type="button" className="pc-touch pt-entry" data-destination="picture-walk" aria-label={`그림 산책 ${book.title} 보기`} onClick={() => setOpen(true)}>
+    <span className="pt-entry-cover" aria-hidden="true"><Image src={book.cover} alt="" width={160} height={100} unoptimized /></span>
+    <span className="pt-entry-book" aria-hidden="true"><ClosedBook /></span>
+    <span className="pt-entry-tag" lang="en" aria-hidden="true">Picture walk</span>
+  </button>
+
   if (!open) return <button type="button" className="kids-button kids-complete-choice" data-destination="picture-walk" aria-label={`그림 산책 ${book.title} 보기`} onClick={() => setOpen(true)}>
     <span className="kids-complete-book-cover" aria-hidden="true"><Image src={book.cover} alt="" width={160} height={100} unoptimized /><Footprints size={40} /></span>
     <span className="break-keep" lang="en">Picture walk</span>
   </button>
 
-  return <section className="kids-today-book play-guide-flow picture-walk" role="dialog" aria-modal="true" aria-label={`그림 산책 ${book.title}`} data-page={page + 1}>
+  const walk = <section className="kids-today-book play-guide-flow picture-walk" role="dialog" aria-modal="true" aria-label={`그림 산책 ${book.title}`} data-page={page + 1}>
     <button type="button" className="play-guide-close" aria-label="그림 산책 닫기" onClick={close}><X size={32} /></button>
     {current && <figure className="picture-walk-page">
       <Image src={current.image} alt={current.imageAlt} width={900} height={620} unoptimized className="picture-walk-art" />
@@ -66,4 +78,8 @@ export function PlayPictureWalk({ walks, childId = null, now = () => new Date(),
         : <button type="button" className="kids-button" aria-label="다음 쪽" onClick={() => setPage(p => Math.min(book.pages.length - 1, p + 1))}><ChevronRight size={40} /></button>}
     </nav>
   </section>
+  if (!paper) return walk
+  // 17차: 새 그래픽 — 종이 무대 위에 같은 산책을 띄운다(완료 화면의 크기 기준 상자에 갇히지 않게 body 로).
+  const paperWalk = <div className="pt-flow pt-walk"><PapercutRoot screen="activity" className="pt-root">{walk}</PapercutRoot></div>
+  return typeof document === 'undefined' ? paperWalk : createPortal(paperWalk, document.body)
 }

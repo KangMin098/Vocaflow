@@ -15,6 +15,9 @@ import './paper-book.css'
 
 export interface PaperBookSpot { x: number; y: number; word: KidsWord; active: boolean; onPress: () => void }
 
+/** 문장별 낭독: 한 문장이 한 단추(눌러 그 문장만 다시 듣기). 읽는 중인 문장은 active, 그 낱말은 lit. */
+export interface PaperBookSentence { tokens: readonly { text: string; lit: boolean }[]; label: string; active: boolean; onPress: () => void }
+
 export interface PaperBookProps {
   image: string
   imageAlt: string
@@ -30,9 +33,11 @@ export interface PaperBookProps {
   onReadAloud: () => void
   next: ReactNode
   status: ReactNode
+  /** 있으면 글 띠를 문장 단추들로 그린다(tokens 대신). 없으면 예전처럼 tokens 한 줄. */
+  sentences?: readonly PaperBookSentence[]
 }
 
-function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, tokens, narrating, credit, canBack, onBack, onReadAloud, next, status }: PaperBookProps) {
+function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, tokens, narrating, credit, canBack, onBack, onReadAloud, next, status, sentences }: PaperBookProps) {
   const artOn = useGameArtOn()
   const stage = useLayer('stage-book-island1')
   const self = useRef<HTMLDivElement>(null)
@@ -54,7 +59,16 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
             </button>
           ))}
         </div>
-        {tokens.length > 0 && (
+        {sentences && sentences.length > 0 ? (
+          <p className="pb-line" lang="en" data-reading={narrating || undefined} data-sentences={sentences.length}>
+            {sentences.map((sentence, index) => (
+              <button key={index} type="button" className="pb-sentence" aria-label={sentence.label} data-active={sentence.active || undefined}
+                onClick={event => { wobble(event.currentTarget, 'paper-tick'); sentence.onPress() }}>
+                {sentence.tokens.map((token, at) => <span key={at} data-lit={token.lit || undefined}>{token.text} </span>)}
+              </button>
+            ))}
+          </p>
+        ) : tokens.length > 0 && (
           <p className="pb-line" lang="en" data-reading={narrating || undefined}>
             {tokens.map((token, index) => <span key={index} data-lit={token.lit || undefined}>{token.text} </span>)}
           </p>

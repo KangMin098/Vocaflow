@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { markBookShown } from '@/lib/play-device/book-shown'
 import Image from 'next/image'
+import { createPortal } from 'react-dom'
 import { Bookmark, BookOpen, Check, Ear, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import { easierModes, todayBookQuestions, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
@@ -24,7 +25,14 @@ import { MORE_QUESTION_COUNT } from '@/lib/play-content/more-books'
 import { clearBookmark, readBookmark, saveBookmark } from '@/lib/play-device/more-bookmark'
 import { PlayMoreBooks, type MoreBooksLoad } from './PlayMoreBooks'
 import { flushBookReads, pushBookRead } from '@/lib/play-content/book-read-outbox'
+import { usePlayArt } from '@/lib/play-device/art-mode'
+import { PapercutRoot } from './papercut/PapercutRoot'
+import { PaperTodayReader } from './papercut/PaperTodayReader'
+import { PaperTodayAsk, PaperTodayBookmark, PaperTodayDone } from './papercut/PaperTodayBookSteps'
+import { PaperStoryMeet } from './papercut/PaperStoryMeet'
+import { ClosedBook } from './papercut/art'
 import './today-book.css'
+import './papercut/paper-today-flow.css'
 
 type Answer = { index: number; choice: string }
 /** reading: 어디서 연 책인지(오늘의 책·한 권 더)와 쪽마다 머문 초(읽은 양 §3.4 — 서버가 다시 정리한다). */
@@ -54,7 +62,9 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
   const moreRef = useRef(onMore)
   useEffect(() => { moreRef.current = onMore }, [onMore])
   const loadMore = useCallback<MoreBooksLoad>(() => moreRef.current && childId ? moreRef.current(book.id, readBookmark(childId)?.bookId ?? null) : Promise.resolve({ picks: [], remainingSeconds: 0 }), [childId, book.id])
-  const { play, stop } = useKidsAudio()
+  const { play, stop, playing, activeSrc } = useKidsAudio()
+  // 17차: 새 그래픽(papercut)에서는 책 화면 전체(만나기·읽어 주기·질문·끝·책갈피)를 종이 무대에서 연다.
+  const paper = usePlayArt() === 'papercut'
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<TodayBookMode>(pick.mode)
   const turn = useRef(0)
@@ -148,6 +158,32 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
         track({ name: 'kids_action', props: { action: 'complete', activity: 'read-alone' } })
       } else void play(questions[next.length].promptAudio)
     }, 900)
+  }
+
+  if (!open && paper) return <button type="button" className="pc-touch pt-entry" data-destination="today-book" aria-label={`오늘의 책 ${book.title} 읽기`} onClick={begin}>
+    <span className="pt-entry-cover" aria-hidden="true"><Image src={flatArt(book.cover)} onLoad={event => rememberArtRatio(flatArt(book.cover), event.currentTarget)} alt="" width={160} height={100} /></span>
+    <span className="pt-entry-book" aria-hidden="true"><ClosedBook /></span>
+    <span className="pt-entry-tag" lang="en" aria-hidden="true">Today’s book</span>
+  </button>
+
+  if (open && paper) {
+    const moreNode = onMore && childId ? <PlayMoreBooks paper key={book.id} load={loadMore} bookmarkId={readBookmark(childId)?.bookId ?? null} onPick={startMore} /> : undefined
+    // 완료 화면의 .pc-complete 는 크기 기준(container)이라 fixed 가 그 안에 갇힌다 — 몸(body)에 띄운다.
+    const flow = <section className="kids-today-book pt-flow" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-step={step} data-mode={mode}>
+      <PapercutRoot screen="activity" className="pt-root">
+        <button type="button" className="pc-touch pt-close" aria-label="오늘의 책 닫기" onClick={close}><X size={36} aria-hidden="true" /></button>
+        {step === 'meet' && <PaperStoryMeet words={todayPick.meet ?? []} pages={book.pages} play={src => { void play(src) }} onDone={() => { startClock(book.pages.length); setStep('read') }} />}
+        {/* 읽어 주기 책은 종이 책 무대에서 문장마다 읽어 준다. 같이·혼자 읽기 방식은 옛 읽기 도구(방식 바꾸기·줄 누르기)를 종이 무대 안에서 그대로 쓴다. */}
+        {step === 'read' && (mode === 'aloud'
+          ? <PaperTodayReader key={`${source}-${book.id}`} book={book} childId={childId} onPage={onPage} startPage={current.startPage} onFinish={finishReading} />
+          : <div className="pt-classic-reader"><TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage} onFinish={finishReading} /></div>)}
+        {step === 'ask' && question && <PaperTodayAsk question={question} index={answers.length} total={questions.length} picked={picked} shown={shown}
+          speaking={playing && activeSrc === question.promptAudio} onReplay={() => void play(question.promptAudio)} onChoose={choose} />}
+        {step === 'done' && <PaperTodayDone onClose={close} more={moreNode} />}
+        {step === 'bookmark' && <PaperTodayBookmark onClose={close} />}
+      </PapercutRoot>
+    </section>
+    return typeof document === 'undefined' ? flow : createPortal(flow, document.body)
   }
 
   if (!open) return <button type="button" className="kids-button kids-complete-choice" data-destination="today-book" aria-label={`오늘의 책 ${book.title} 읽기`} onClick={begin}>

@@ -1,0 +1,112 @@
+/* apps/web/src/components/kids/papercut/paper-today-flow.css
+ * 17차: 새 그래픽(papercut)의 오늘의 책 — 화면 전체를 덮는 종이 무대와 완료 화면의 책 입구.
+ * 단계 화면(읽기·질문·끝·만나기)의 모습은 각 화면 CSS(paper-book · paper-today · paper-meet)가 갖는다. 여기는 틀만.
+ */
+
+/* 덮는 무대 — 옛 .play-guide-flow 대신. 아래 화면이 비치지 않게 종이 무대가 전부를 채운다. */
+.pt-flow {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.pt-flow > .pt-root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* 닫기 — 오른쪽 위 종이 동그라미(손가락 크기) */
+.pt-flow .pt-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pc-paper, #fffaf0);
+  color: var(--pc-ink, #26324a);
+  box-shadow: 0 5px 0 rgba(38, 50, 74, 0.22);
+  cursor: pointer;
+}
+.pt-flow .pt-close:focus-visible { outline: 4px solid #2370ce; outline-offset: 3px; }
+
+/* 같이·혼자 읽기 — 옛 읽기 도구를 종이 무대 안의 종이 판 위에 */
+.pt-flow .pt-classic-reader {
+  position: relative;
+  z-index: 2;
+  width: min(1100px, calc(100% - 32px));
+  max-height: calc(100% - 100px);
+  margin-top: 84px;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 28px;
+  background: var(--pc-paper, #fffaf0);
+  box-shadow: 0 8px 0 rgba(38, 50, 74, 0.18);
+}
+
+/* 완료 화면의 책 입구 — 서 있는 종이 책 위에 오늘의 책 표지. 낱말 카드를 덮지 않게 자리 안에서만 커진다. */
+.pt-entry {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  width: 132px;
+  min-height: 132px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pt-entry:focus-visible { outline: 4px solid #2370ce; outline-offset: 4px; border-radius: 18px; }
+.pt-entry-book { display: block; width: 116px; }
+.pt-entry-book svg { width: 100%; height: auto; display: block; }
+.pt-entry-cover {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 1;
+  width: 76px;
+  height: 76px;
+  transform: translateX(-50%) rotate(-3deg);
+  overflow: hidden;
+  border: 4px solid #fffaf0;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 rgba(38, 50, 74, 0.25);
+  background: #fffaf0;
+}
+.pt-entry-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pt-entry-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pc-paper, #fffaf0);
+  color: var(--pc-ink, #26324a);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(38, 50, 74, 0.2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-entry { transition: transform var(--dur-fast, 160ms) var(--ease-out, ease-out); }
+  .pt-entry:active { transform: translateY(3px); }
+}
+
+/* 그림 산책 — 옛 산책 화면을 종이 무대 위에 투명하게 얹는다(하늘색 그라데이션 대신 종이 무대가 보이게). */
+.pt-walk .picture-walk { position: relative; inset: auto; z-index: 2; width: 100%; height: 100%; background: none; }
+.pt-walk .play-guide-close { z-index: 5; }
+
+/* 17차: 새 그래픽 홈 — 위쪽 책 입구 칸과 접힌 책장 띠를 종이 색 띠로(옛 먹색 판 대신). */
+@media (orientation: landscape) and (min-width: 960px) {
+  .kids-root .kids-today-book-first:has(.pt-entry) { background: var(--pc-paper, #fffaf0); padding: 8px 16px !important; }
+  .kids-root .play-guide-home:has(+ .pc-root) { background: var(--pc-paper, #fffaf0); color: var(--pc-ink, #26324a); }
+  .kids-root .play-guide-home:has(+ .pc-root) .guide-more { background: #26324a; }
+}

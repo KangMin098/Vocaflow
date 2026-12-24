@@ -134,7 +134,7 @@ describe('papercut course frame pieces', () => {
   it('classic stays unchanged outside the papercut root', () => {
     act(() => root.render(<><ListenSlowToggle /><Next onClick={() => {}} /><KidsHoldExit onOpen={() => {}} /></>))
     expect(host.querySelectorAll('svg.lucide')).toHaveLength(3)
-    expect(host.querySelector('.kids-hold-exit')?.textContent).toContain('길게 눌러요')
+    expect(host.querySelector('.kids-hold-exit')?.textContent).toContain('Hold')
     expect(host.querySelector('.pc-frame-slow, .pc-frame-next, .pc-frame-exit')).toBeNull()
   })
 

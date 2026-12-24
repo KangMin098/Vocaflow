@@ -84,6 +84,24 @@
 }
 .pc-root .pb-line span { border-radius: 10px; transition: background-color var(--dur-fast, 160ms) ease; }
 .pc-root .pb-line span[data-lit] { background: var(--pc-a-yellow, #FFD34E); }
+/* 문장별 낭독 — 문장 하나가 누르는 단추(글 모양 그대로, 44px 이상, 초점 테두리 보임) */
+.pc-root .pb-sentence {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.pc-root .pb-sentence[data-active] { background: rgba(255, 211, 78, 0.28); }
+.pc-root .pb-sentence:focus-visible { outline: 4px solid var(--pc-ink, #2A2340); outline-offset: 2px; }
 .pc-root .pb-credit { position: absolute; left: 2cqw; bottom: 1cqh; margin: 0; font-family: var(--pc-font-read); font-size: 14px; color: var(--pc-ink); background: var(--pc-paper); padding: 2px 10px; border-radius: 999px; }
 
 /* 핍 — 책 옆에서 함께 읽는다 */
