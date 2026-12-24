@@ -16,7 +16,7 @@ const dry = process.argv.includes('--dry')
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 
 const moved = []
-for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP) : []) {
+for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP).filter((d) => fs.statSync(path.join(WIP, d)).isDirectory()) : []) {
   for (const f of fs.readdirSync(path.join(WIP, sid))) {
     const m = f.match(/^p(\d+)\.png$/)
     if (!m) continue
