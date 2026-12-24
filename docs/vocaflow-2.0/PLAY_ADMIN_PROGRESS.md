@@ -2,6 +2,33 @@
 
 **2026-12-24 오늘 열린 책 27권 더함(개발 · 누계 읽어 줄 책 56) — 섬 1 유닛 1~5 다섯 편 모두 열림(처음 코스 1→2 · 2→6 · 3→11 · 4→16 · 5→21) · 낭독 요청 92 → publish 꾸러미 27 · 관문 통과 27/79(유닛 맞춤 15 · 구간 가 2 · 섬 2 유닛 맞춤 10) · 개발 발행 27 · 클립 점검 92/92 · course-baseline 같음 · 섬 2·3 남은 47편은 12-25~12-31 어림** (12-23: 29권 · 10차)
 
+## 열리는 책 19차(2026-12-25) — 설계 점검 · 낭독 배치 길 · 그림 받기 Claude + Gemini
+
+### 설계 점검(PLAY_METHOD_ALIGNMENT_DESIGN 보완 10.6 · 어드민 몫 · 근거 못 대면 어긋남)
+
+- **R3**(이름 = 아는 낱말 · 미리 만나기) — 자리: `read-aloud-words.ts` listenReadChoice(names) · `band-stock-server.ts:35` · 규칙 `scripts/play/open-books/names-listen.mts:438-466` · 목록 `data/names-v14.json` · 근거: `listen-read-v14/v15.test.ts` · 계약 §33~35 · DB listen_read 59 중 premeet.names 41 · 어긋남: ① 개발 열림 읽어 줄 책 63 중 premeet.names 3 ② §33 규칙이 스크립트에만(lib·시험 없음) ③ lib `capitalizedNameWords`(premeet-split.ts:84)가 §33 과 다름(… 뒤·모두 대문자·대시) ④ checkPremeetSplit 에 「이름이 쪽 글에 있음」 검사 없음 · 처리: ②③④ 이번 · ① 넘김(DB 쓰기·개발 발행 다시 = 승인).
+- **R5**(유닛 맞춤 이야기 · 유닛마다 한 편 · 두 AI · 처음 코스 = 그 유닛) — 자리: `scripts/play/own-stories/unit-fit-check*.mts` checkStory · `decide-unit-fit.mts` · 근거: 고정본 unit-fit-passed-20261223(섬 1 31/31) · unit-fit2(섬 2 26) · unit-fit3(+r13, 섬 3 27) · 판정 기록 reviews/r8 · 어긋남: ① 섬 2 4유닛(U7·U8·U16·U29)·섬 3 3유닛(3-3·3-21·3-23) 이야기 없음 ② 낱말 더하지 않는 유닛은 앞 유닛 처음 코스 허용(`unit-fit-check.mts:64`) — 문서에 예외 없음 ③ 두 AI 통과 규칙 자동 시험 없음 ④ 다른 worktree import · scratchpad 기본 경로 · 처리: ②(기록·설계 문구는 제안)·③ 이번 · ①④ 넘김.
+- **R6**(관문 셋) — 자리: `open-book-gate.ts:136` readAloudGate(일곱 조건) · `:170` walkGate · `dev-release-server.ts:42`(이끎은 read_aloud + guide) · 근거: `open-book-gate.test.ts`(일곱 조건 각각 막음 · 다른 모델 계열 둘) · `dev-release.test.ts` · DB dev_gates read_aloud 63 · picture_walk 12 · 어긋남: 없음.
+- **R7**(낭독: 또렷한 벌 모든 문장 · 검증 통과만 · 배치면 한 책 한 길 · 10%p) — 자리: `open-book-gate.ts:148-150` · `band-stock.ts:206` narrationStateOf · main `verify.mjs` judgeSegment·neighbourBleed · `publish.mjs:81,164` · main `batch.mjs` bookLane·laneDecisions(margin 0.1) · 근거: main `neighbour-bleed`·`publish-v2`·`batch.test.mjs` · `reviews/r15/clip-audit-out.json` · 어긋남: 관문은 클립 유무·sha·글만 보고 판정 통과(verdict)는 publish 가 걸렀다고 믿음 · 처리: 넘김(main 장부를 관문 입력으로 = 두 저장소).
+- **R8**(자주 쓰는 낱말 300 → 섬 3~5 가르치는 유닛 75 × 넷 · 섬 1~2 불변) — 자리: `frequent-300-final.mts` → `reviews/r16/frequent-300-final.json` · 계약 §36 · 근거: sha 1f5238b4… 계약과 같음 · 섬마다 100 · 75×4 고르게 · 어긋남: 300낱말이 아직 어느 코스에도 안 들어감(섬 3 생성기 phonics-island.ts · 앱 known 시점 미정) · 처리: 넘김(커리큘럼 판 변경 · 앱 몫 겹침 · 섬 3 꾸러미 만들 때 함께 — 보완 10.1).
+- **R13**(발행된 섬 1~2 코스·버전·옛 녹음 해시 불변) — 자리: `course-baseline.mjs` · 기준 `reviews/course-baseline-20261222.json` · 근거: 이 기록의 「--check 같음」(마지막 12-24) · push 없음 · 어긋남: ① 18차 쓰기 뒤 --check 기록 없음 ② 기준에 옛 녹음 wav 바이트 해시 없음 ③ main 작업 트리에 다른 세션 미커밋 `voice-g1.json` 변경(섬 1 옛 녹음 경로 바꿈) · 처리: ①② 이번 · ③ 넘김(다른 세션 작업 — 손대지 않음). → **①② 고침**: `course-baseline.mjs` 에 녹음 칸(main 에 커밋된 `apps/web/public/kids/media` 소리 1,208개 바이트 sha256) 더함 · 18차 뒤 `--check`(12-22 기준) **같음**(운영 채널·승인 꾸러미 23·파일 6 · voice-g1.json 바이트도 기준과 같음 — ③ 은 「다름」을 내지 않았다) · 새 기준 `scripts/play/open-books/reviews/course-baseline-20261225.json`(녹음 1,208 · 빈 칸 0) → 다시 견줌 같음.
+- **R5 ② 예외 기록**: 낱말을 더하지 않는 유닛(섬 1 의 12·17·18·22~31 등)은 그 이야기가 앞 유닛 코스에서 처음 나와도 된다(`unit-fit-check.mts:64`) — 설계 문구 「처음 코스 = 그 유닛」에 이 예외를 적자는 것은 **제안**(설계서는 고치지 않음).
+
+### 코스 현황표(보완 10.1 · 읽기만 · DB SELECT)
+
+| 섬 | 코스 자리 | 유닛 | 책·꾸러미 | 개발 열림 | 남은 일 |
+| --- | --- | --- | --- | --- | --- |
+| 1 소리 | `island-one.ts` · DB `colors-race-01-release@1`(default) | 31(코스 155) | 코스 발행 · 오늘의 책 devOpenForIsland(1) | 운영 열림 | Trace → 선 긋기(사용자 결정 대기 10.5) |
+| 2 글자 | `letter-island.ts` buildLetterIsland · 꾸러미 파일 `scripts/kids/letter-island/letter-island-release.bundle.json` | 30(코스 150) | 꾸러미 DB 없음 · 매체 292 · 책 고름 10(57편 열리면 57) | 안 열림 | 아래 |
+| 3 파닉스 | `phonics-island.ts` buildPhonicsIsland(생성 코드뿐) | 30 | 꾸러미·DB 없음 · 자체 이야기 27 draft(page_words·narration_v2 0) | 안 열림 | 아래 |
+| 4 낱말 · 5 문장 · 6 이야기 | `curriculum-plan.ts` RAW_UNITS i4/i5/i6(계획 목록뿐) | 각 30 | 없음 | 안 열림 | 생성기·그림·소리·꾸러미 전부 · 섬 6 다시 말하기·쓰기(10.3) 설계뿐 |
+
+- 아이 화면은 섬별이 아니다(`/kids` · `/kids/course` 공통 · 내용은 꾸러미). `bundle-server.ts:18` 은 `channel='default'` 한 줄만 읽고, DB 채널 제약은 `CHECK (channel = 'default')` — 'dev' 를 넣을 수 없다.
+- **섬 2 개발 열기 남은 일**: ① DDL 채널 제약에 'dev'(`scripts/play/bundle/dev-channel/ddl.sql` sha fd4857d5… · **승인 필요**) ② 꾸러미 stable sha 가 main(ad1d5f4f2) `147cac07…` · admin 옛 판 `3e69e9e6…` 로 다름(admin 에 그 커밋 없음 — 위 기록의 「다른 세션 미커밋」은 지금 사실과 다름) ③ main 미추적 `scripts/kids/letter-island/review.json`(codex · 147cac07 · 다섯 항목 true) 확정해야 release.sql.template 고정(승인) — 같은 자리 미추적 `publish.sql` 은 **default(운영) 채널을 바꾸므로 쓰지 않는다** ④ 앱 읽기 dev 먼저 → default(계약 :300) · 개발 서버 `PLAY_BUNDLES_ENABLED=1`(확인 못함 · .env 안 읽음) ⑤ 들머리 두 AI 승인 31유닛만(나머지 27 은 막지 않음).
+- **섬 3 꾸러미 남은 일**: ① 자주 쓰는 낱말 100(섬 3 몫 · 첫 낱말 me·them·him·don't @i3-l11-u1)을 가르치는 유닛 25 에 넷씩 — 지금 i3 sightWords 0 · 형식·SPEC_CAP 20 영향 확인 못함 ② 낱말 그림 251 중 앱 매체 0(받은 35 는 papercut · 보류 5) ③ 소리(phonicsIslandAudioManifest) 없음 ④ 사전 251 중 kid_core 201 · v0 2 — 섬 2 publish 검사(v0+kid_safe)를 쓰면 걸림 → 섬 3 기준 필요 ⑤ 섬 1+2 꾸러미 뒤에 잇는 길·발행 스크립트·검수 요청 없음 → 독립 검수·DB(승인) ⑥ 자체 이야기 27 낭독·개발 발행.
+- **자주 쓰는 낱말 넣을 단계 = 섬 3~5 가르치는 유닛 75**(보완 8-4 `PLAY_METHOD_ALIGNMENT_DESIGN.md:266` · 10.1-2 :293 섬 3 꾸러미 만들 때 함께 · `PLAY_FREQUENT_WORDS_PLAN.md:7,9,124` 되짚기 15유닛 빼고 빈도 순 · 기준서 :32~34 유아 낱말 암기 금지·초1~2 파닉스·초3~4 95% 책). 지금 코드: 300낱말은 어느 코스에도 없음 · 기존 사이트 워드는 섬 4 25유닛·섬 5 14유닛 · `sight-words.json` 비어 있음. 어긋남(사용자 결정 거리): 섬 1 자체 이야기가 a·the·see·my·is 를 아는 낱말로 치는데 코스는 섬 4 에서 가르친다.
+
+
 ## 열리는 책 18차 덧(2026-12-25 아침) — 승인분 · Google TTS 호출 점검 · Batch API 시험
 
 - **승인분(사용자 「승인」)**: 눌러 들을 낱말 클립 **20요청 대기열에 넣고 approved**(59권 요청 id sha `8980827f…` 다시 계산해 같음 · 잠금 안 · 앞 모습 scratchpad `r18/queue-before-press.json`) · 판 15 값 **59권 634낱말 꾸러미에 씀**(`press-write-r18.mts` 계획 sha `7eae3569d827400501b6a3d534cc7512fffd45e505cfb9f2f0a019b88fe4dd21` 두 번 같음 · 새 revision draft · listen_read 는 해시 제외라 elements_sha256 그대로 확인 · 원형 잘못 뗀 두 곳만 쪽 글 꼴로: Different Houses til→tiled · My first pair of shoes stock→stocking — 이 둘 낱말 클립(tiled·stocking)은 아직 요청 안 함).
