@@ -107,7 +107,7 @@
   {
     "word": "cake",
     "from": "unit-fit-breakfast/p7",
-    "frozen_r7": false,
+    "frozen_r7": true,
     "file": "art-src/game/story/masters/cake.png",
     "sha256": "4e3b737681e754effe8b0d26e29d9d32af1565d94b0892b0bf61946ebfc18431"
   },
