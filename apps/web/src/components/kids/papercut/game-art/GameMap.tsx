@@ -10,6 +10,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { sfxStep } from '@/lib/play-content/sfx'
 import { PixiStage, pauseStagesIn } from '../motion/PixiStage'
 import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene'
+import { DIVE_NORMAL_MS } from '../motion/device-tier'
 import { buildSeaScene } from '../motion/sea-scene'
 import { ISLAND_OPEN } from '../motion/timelines'
 import { useTimelineSounds } from '../motion/cue-sounds'
@@ -118,7 +119,8 @@ export function freshlyOpened(ready: readonly boolean[], seenCount: number | nul
 const SAIL_MS = 480
 /** 바다 → 섬 당기기 배율(바다 카메라 끝 = 섬 화면 시작의 역수). 섬 자리 지름 13.5% × 2.6 ≈ 섬 화면 시작 크기 1/2.6 — 같은 카메라로 이어진다 */
 export const DIVE_SCALE = 2.6
-export const DIVE_MS = 640
+/** 보통 단계의 바다 → 섬 당기기 시간(느린 기기 단계는 motion/device-tier diveMs) */
+export const DIVE_MS = DIVE_NORMAL_MS
 
 /** 핍 걷기·뛰기 시트(4×4 · 10차 판정 통과 · sheet-prep.cjs 가 칸 313×341, 발밑 = 칸의 (0.5, 0.94)) — 걷기 여덟 칸이 위 두 줄. 몸 키 ≈ 칸의 86% */
 const PIP_SHEET = () => {

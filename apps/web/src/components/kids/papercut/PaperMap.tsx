@@ -23,7 +23,8 @@ import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
-import { DIVE_MS, GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
+import { GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
+import { diveMs } from './motion/device-tier'
 import { pauseStagesIn, redrawStagesIn } from './motion/PixiStage'
 import { holdLeaving, releaseHold } from './game-art/hold'
 import { SEA7_SLOTS } from './game-art/sea7-slots'
@@ -530,7 +531,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
           // 멈춰 둔 섬 안 움직임(깃발 흔들림 등)은 섬 판이 다 커진 뒤 다시 튼다
           for (const a of warmEl.getAnimations?.({ subtree: true }) ?? []) if (a.playState === 'paused') a.play()
           setInside(index)
-        }, DIVE_MS + 80)
+        }, diveMs() + 80)
         return
       }
       // 아직 데우지 못한 섬(바다에 오자마자 누름) — r7: 데운 길과 같은 길로 합친다.
@@ -578,7 +579,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         if (sea) holdLeaving(sea)
         flushSync(() => { setInside(index); setDive(index) })
         releaseHold(document.querySelector<HTMLElement>('[data-map-view="island"]'))
-        diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80)
+        diveTimer.current = setTimeout(() => setDive(null), diveMs() + 80)
       }
       const bg = gameAsset('island1-path-map')
       if (bg && typeof Image !== 'undefined') {
