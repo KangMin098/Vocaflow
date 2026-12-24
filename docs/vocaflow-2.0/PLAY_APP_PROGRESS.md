@@ -1893,3 +1893,10 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 
 - 바뀌는 표(그 아이 행의 시각만): `kids_curriculum_progress.completed_at`(이른 것부터 하나씩 — 하루 한 번 완료 제약) · `kids_course_starts` · `kids_book_reads`(+쪽 영수증 `at`) · `kids_usage_sessions`·`kids_usage_receipts` · `play_activity_receipts` · `play_book_reads` · `play_unit_checks` · `play_review_receipts` · `play_guide_moments` · `play_output_confirmations` · `kids_curriculum_quiz_receipts` · `kids_room_purchases`. 배치 평가 기록·배치 결과·보호자 연결은 그대로.
 - 차례: 다 — 걷기 직전 한 번. 가 — 오늘 첫 걷기(가는 12-22 뒤 코스가 없어 오늘 코스가 열림) 뒤 한 번 당겨 「이튿날」 걷기로 다른 책이 나오는지.
+
+**19차 이어서(2026-12-24 저녁 · 통합 가지)**
+- 남은 낱말 세기 21파일을 공용 `word-tokens` 로(`fad44b63d`) — 앎 판정은 줄임꼴 풀기(`knowledgeWords`), 길이·word_count 는 겉 낱말(`surfaceWords`). `pnpm test:play` 413파일·4,732건 통과. course-fit·build-unit-fit 실제 실행은 DB·입력이 필요해 타입 검사만.
+- 승인 SQL 러너 순서(`4b1a0bf07`): 역슬래시·굽은 따옴표 든 실행 코드 거부(달러 인용·chr() 로) → 함수 파일은 `--rollback` 필수 → 적용 직전 sha 재확인 → 적용 → `prosrc` md5 를 파일 본문 md5 와 대조 → 다르면 그 자리 되돌리기·원장 미기록·종료 2. `--check-only` · 시험 7건 통과. 17차 파일은 `E'’'` 때문에 이제 거부된다(의도). 이 기계 env 에 `SUPABASE_DB_URL` 이 없어 러너는 아직 DB 에 붙지 못한다 — 하루 당기기는 MCP 로 같은 순서를 손으로(함수 없음 → md5 단계 해당 없음, 행 수·다른 아이 불변 확인).
+- 계약 판 14(`6616df16a`, feat/play-method-admin) 확인 · 구현 계획(`c1b916b2a`, `PLAY_READING_FIT_DESIGN_R19.md` 끝 절): 6616df16a 통째 병합 권장(merge-tree 충돌 0) · 앱 15파일 · 저장은 together/aloud 로 DB 변경 없음 · 남은 질문 Q6·Q8·Q11 + 새 N1~N4 · 승인 필요: 섬 4 검사 아이 기록 쓰기, (선택) 섬 4 혼자 읽기 근거 저장 함수 변경. 구현은 20차.
+- 설계 문서의 「다 섬 4」 오기 정정(`5c04bb96f`).
+- 걷기: 브라우저 잠금을 그래픽 세션(`claude-play-papercut-r13`, 19:45~)이 쥐고 있어 대기 중.
