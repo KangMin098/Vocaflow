@@ -69,9 +69,12 @@ for (const [w, h] of sizes) {
   for (const book of books.filter(b => !only || only.includes(b.id))) {
     const ns = pagesMode === 'first' ? [1] : Array.from({ length: book.pages }, (_, i) => i + 1)
     for (const n of ns) {
-      await open(book.id, n)
+      // 실측과 찍기를 같은 화면에서 한다 — 책이 아직 안 펴진 시작 장면이면 세 번까지 다시 연다(채점 r10: 빈 장면 4장이 「문제 0」으로 적혔다)
+      for (let tries = 0; tries < 3; tries++) {
+        await open(book.id, n)
+        if (await page.locator('[data-papercut-book=reading] .pb-picture').isVisible()) break
+      }
       const file = path.join(dir, `${book.id.replace('unit-fit-', '')}-p${n}.png`)
-      await page.screenshot({ path: file })
       // 그림이 책 틀 안에 어떻게 앉는지 실측: 보이는 그림 상자 · 책 쪽 상자 · 잘린 비율 · 실제 화면 쪽(종이 책 PaperBook 인지)
       const m = await page.evaluate(() => {
         const r = (el: Element | null) => { if (!el) return null; const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) } }
@@ -90,6 +93,10 @@ for (const [w, h] of sizes) {
           lineText: line?.textContent?.trim() ?? null,
         }
       })
+      await page.screenshot({ path: file })
+      // 찍은 직후 다시 재서 그 사이 화면이 바뀌었으면(책이 닫힘·다른 쪽) 문제로 남긴다
+      const still = await page.evaluate(() => !!document.querySelector('[data-papercut-book=reading] .pb-picture') && document.querySelector('.pb-line')?.textContent?.trim())
+      if (still !== m.lineText) m.paperBook = false
       const want = (JSON.parse(readFileSync(path.join(root, 'art-src/game/story/manifest.json'), 'utf8')) as any[]).find(r => r.story_id === book.id && r.page === n)?.text
       index.push({ size: `${w}x${h}`, book: book.id, page: n, textMatches: m.lineText === want, file: path.relative(root, file).replace(/\\/g, '/'), ...m })
     }
