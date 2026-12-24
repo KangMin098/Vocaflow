@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/book-reads.test.ts
 import { describe, expect, it } from 'vitest'
-import { rereadBooks, bookCoverage, bookReadMottoEvents, createMemoryBookReads, defaultModeForIsland, easierModes, isIndependentRead, pickTodayBook, questionCountForIsland, storedBookMode, todayBookQuestions, todayBookSlot, type TodayBook } from '../book-reads'
+import { rereadBooks, bookCoverage, bookTokens, bookReadMottoEvents, createMemoryBookReads, defaultModeForIsland, easierModes, isIndependentRead, pickTodayBook, questionCountForIsland, storedBookMode, todayBookQuestions, todayBookSlot, type TodayBook } from '../book-reads'
 import { createMemoryOutputConfirmations } from '../output-confirmations'
 import { TODAY_BOOKS_FIXTURE } from '../today-books.fixture'
 import { materialReadiness } from '../motto'
@@ -146,5 +146,21 @@ describe('today book slot in the day order (PLAY_METHOD_ALIGNMENT §3.2)', () =>
     }
     // KST 12-13 23:59 — the previous KST day
     expect(todayBookSlot({ order: 'book-first', bookReadAt: [yesterday, '2026-12-13T14:59:00Z'], now }, 'home')).toBe('first')
+  })
+})
+
+describe('낱말 가르기 — 굽은 따옴표(17차)', () => {
+  it('don’t · I’m · Pip’s 는 곧은 따옴표와 같은 낱말로 센다', () => {
+    const curly = bookTokens(book('curly', ['I don’t see Pip’s hat. I‘m ok. Itʼs fun.']))
+    const straight = bookTokens(book('straight', ["I don't see Pip's hat. I'm ok. It's fun."]))
+    expect(curly).toEqual(straight)
+    expect(curly.counts["don't"]).toBe(1)
+    expect(curly.counts.don).toBeUndefined()
+    expect(curly.counts.t).toBeUndefined()
+    expect(curly.totalTokens).toBe(9)
+  })
+  it('굽은 따옴표 책도 아는 낱말로 다 덮인다', () => {
+    const b = book('cant', ['I can’t run.'])
+    expect(bookCoverage(b, ["can't", 'run'], now)).toBe(1)
   })
 })
