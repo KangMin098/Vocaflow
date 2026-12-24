@@ -61,12 +61,23 @@ let devOpenMemo: { at: number; ids: Promise<ReadonlySet<string>> } | null = null
 export async function devOpenBookIds(env: ReleaseEnv, nowMs: number, load: () => Promise<{ bookId: string }[]> = loadDevOpenBooks): Promise<ReadonlySet<string>> {
   if (env !== 'development') return new Set()
   if (devOpenMemo && nowMs - devOpenMemo.at >= 0 && nowMs - devOpenMemo.at < DEV_OPEN_TTL_MS) return devOpenMemo.ids
-  const ids = load().then(books => new Set(books.map(book => book.bookId)) as ReadonlySet<string>, () => new Set<string>() as ReadonlySet<string>)
-  devOpenMemo = { at: nowMs, ids }
-  return ids
+  // 19차 걷기: 한 번 읽지 못한 빈 집합을 TTL 동안 기억하면, 화면이 내보인 개발 책을 서버 동작(정답 확인·읽기 기록)이 「잘못된 요청」으로 거절했다.
+  // 실패는 기억하지 않고(다음 요청이 다시 읽는다) 마지막으로 읽은 목록을 쓴다. 한 번도 읽지 못했으면 빈 집합.
+  const memo = { at: nowMs, ids: Promise.resolve(new Set<string>() as ReadonlySet<string>) }
+  memo.ids = load().then(books => {
+    const set = new Set(books.map(book => book.bookId)) as ReadonlySet<string>
+    devOpenLastGood = set
+    return set
+  }, () => {
+    if (devOpenMemo === memo) devOpenMemo = null
+    return devOpenLastGood ?? (new Set<string>() as ReadonlySet<string>)
+  })
+  devOpenMemo = memo
+  return memo.ids
 }
+let devOpenLastGood: ReadonlySet<string> | null = null
 /** 시험용 — 기억한 개발 열림 목록을 지운다. */
-export function resetDevOpenBookIds(): void { devOpenMemo = null }
+export function resetDevOpenBookIds(): void { devOpenMemo = null; devOpenLastGood = null }
 
 /** 이 아이가 읽은 오늘의 책 기록(보호자 소유 확인 뒤 play_book_reads). */
 export async function loadBookReads(childId: string) {

@@ -60,6 +60,16 @@ describe('devOpenBookIds — 개발 전용 · 기억 · 실패', () => {
     const { devOpenBookIds } = await import('../today-book-server')
     expect([...await devOpenBookIds('development', 0, () => Promise.reject(new Error('down')))]).toEqual([])
   })
+  it('실패는 기억하지 않는다 — 다음 요청이 다시 읽고, 그 사이에는 마지막으로 읽은 목록을 쓴다(19차 걷기)', async () => {
+    const { devOpenBookIds, DEV_OPEN_TTL_MS } = await import('../today-book-server')
+    const good = vi.fn().mockResolvedValue([{ bookId: 'a' }])
+    expect([...await devOpenBookIds('development', 0, good)]).toEqual(['a'])
+    const down = vi.fn().mockRejectedValue(new Error('down'))
+    expect([...await devOpenBookIds('development', DEV_OPEN_TTL_MS, down)]).toEqual(['a'])
+    const again = vi.fn().mockResolvedValue([{ bookId: 'b' }])
+    expect([...await devOpenBookIds('development', DEV_OPEN_TTL_MS + 1, again)]).toEqual(['b'])
+    expect(again).toHaveBeenCalledTimes(1)
+  })
 })
 
 describe('loadTodayBookShelf — 개발에서만 열린 책 합치기', () => {
