@@ -1,0 +1,169 @@
+{
+  "sheet": "isl3-gen-5",
+  "k": 3,
+  "verdict": "fail",
+  "pass_words": [
+    "make",
+    "alone",
+    "home",
+    "use"
+  ],
+  "cells": [
+    {
+      "word": "take",
+      "pass": false,
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "남자아이 한 명",
+        "두 손에 들고 있는 빨간 책 한 권",
+        "탁자",
+        "탁자 옆의 열린 빈 가방"
+      ],
+      "note": "책의 아래쪽이 탁자에 닿아 보여 집어 올리는 순간이 분명하지 않다.",
+      "fix": "Lift the book visibly above the tabletop, leaving a clear gap between the book and the table.",
+      "must_show": [
+        "boy, 1",
+        "one book in his hand, lifted just above the tabletop",
+        "table",
+        "open school bag beside the table, empty"
+      ],
+      "must_not_show": [
+        "the book already inside the bag",
+        "a second book",
+        "other people"
+      ],
+      "why_redraw": "탁자에서 집어 드는 순간이 안 보임"
+    },
+    {
+      "word": "make",
+      "pass": true,
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "여자아이 한 명",
+        "점토에 닿은 양손",
+        "흰 점토 공 두 개를 쌓은 미완성 눈사람",
+        "파란 점토 한 덩이",
+        "작은 밀대",
+        "탁자"
+      ],
+      "note": "양손으로 눈사람을 빚는 모습과 점토 도구가 분명하다.",
+      "fix": null,
+      "must_show": [
+        "girl, 1, both hands on the dough",
+        "half-made play-dough snowman: two stacked white dough balls",
+        "one lump of blue play dough",
+        "one small rolling pin",
+        "table"
+      ],
+      "must_not_show": [
+        "real snow or outdoor scene",
+        "a finished snowman with scarf or hat",
+        "other people"
+      ],
+      "why_redraw": "빚는 것이 눈사람·점토로 안 읽힘"
+    },
+    {
+      "word": "alone",
+      "pass": true,
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "지붕과 문과 창문이 보이는 집 한 채",
+        "쓸쓸한 표정으로 앉은 강아지 한 마리",
+        "주변이 빈 잔디밭"
+      ],
+      "note": "집 앞에 강아지만 홀로 앉아 있어 외로운 상황이 잘 드러난다.",
+      "fix": null,
+      "must_show": [
+        "one small house, whole, behind",
+        "one small dog sitting by itself on the lawn, looking lonely",
+        "wide empty yard around the dog"
+      ],
+      "must_not_show": [
+        "people",
+        "a second animal",
+        "toys or other objects in the yard"
+      ],
+      "why_redraw": "집이 없고 개 한 마리만이라 「dog」으로 읽힘"
+    },
+    {
+      "word": "home",
+      "pass": true,
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "빨간 지붕의 집 한 채",
+        "커튼과 노란 불빛이 있는 창문 두 개",
+        "현관문",
+        "발매트",
+        "파란 신발 한 켤레",
+        "굴뚝과 연기"
+      ],
+      "note": "불이 켜진 창문과 현관 앞 신발이 사람이 사는 집이라는 단서를 준다.",
+      "fix": null,
+      "must_show": [
+        "one small house, red roof",
+        "two warm yellow lit windows with curtains",
+        "doormat and one pair of small shoes by the door",
+        "a little smoke from the chimney"
+      ],
+      "must_not_show": [
+        "people",
+        "a sign or any letters",
+        "other houses"
+      ],
+      "why_redraw": "「house」로 읽힘 — 사는 곳 단서(불 켜진 창·문 앞 신발)"
+    },
+    {
+      "word": "use",
+      "pass": true,
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "seen": [
+        "남자아이 한 명",
+        "손에 쥔 나무망치",
+        "나무판에 박힌 못 한 개",
+        "작은 나무판",
+        "작업대",
+        "열린 빨간 공구함"
+      ],
+      "note": "망치가 못 바로 위에 있어 도구를 사용하는 동작이 분명하다.",
+      "fix": null,
+      "must_show": [
+        "boy, 1",
+        "small wooden hammer in his hand, large and central",
+        "one nail going into a small wooden board",
+        "small open toolbox beside him"
+      ],
+      "must_not_show": [
+        "food or eating",
+        "a second tool in his hands",
+        "other people"
+      ],
+      "why_redraw": "숟가락으로 먹는 장면이 「eat」으로 읽힘 — 도구를 써서 하는 일이 중심"
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": true,
+    "no-text": true
+  },
+  "fix": "For take, show the boy actively lifting the single book off the table, with a clearly visible white gap beneath its bottom edge. Keep the open, empty school bag on the floor beside the table.",
+  "note": "5칸 중 4칸 통과. take의 책을 집어 올리는 순간만 보완해야 하며 나머지 11칸은 비어 있다.",
+  "judged_verdict": "fail",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24",
+    "image": "words-isl3/_wip/isl3-gen-5.r3.png",
+    "image_sha256": "e5029fc99c81599cab301f793d64b83f65b3fd937879604e5e4f9d1f98a7bc90",
+    "table": "r13-unified(cell checks+admin match·extra·kid_ok)"
+  }
+}
