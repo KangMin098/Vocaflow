@@ -43,8 +43,25 @@ for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP).filter((d) => fs.stat
       if (!dry) fs.copyFileSync(src, mf)
       console.log(`${dry ? '(dry) ' : ''}원화 얼림 ${w} ← ${sid} p${n}`)
     }
-    moved.push({ sid, n, k, png: path.relative(path.resolve(GAME, '../..'), dst).replace(/\\/g, '/'), judge: `art-src/game/judge/story-${sid}-p${n}-r${k}.json` })
+    // 13회차 그림 규칙 6 · 어드민 「그림 받기 규칙」(계약 문서 2026-12-24): 쪽마다 받기 모양 판정 JSON
+    //   { id, image(저장소 경로), sha256, must_show, items, verdict, _meta } — 어드민은 이것을 Codex 판정으로 받아 쓰고 Claude 하나만 더 돌린다.
+    const png = path.relative(path.resolve(GAME, '../..'), dst).replace(/\\/g, '/')
+    const jd = JSON.parse(fs.readFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), 'utf8'))
+    const intake = {
+      id: `story-${sid}-p${n}`,
+      image: png,
+      sha256: sha(src),
+      must_show: jd._meta?.list?.must ?? [],
+      must_not_show: jd._meta?.list?.not ?? [],
+      items: { ...(v.checks ?? {}), ...(v.admin ?? {}) },
+      verdict: v.verdict,
+      seen: v.seen ?? null,
+      _meta: { model: jd._meta?.model ?? null, at: jd._meta?.date ?? null, judge: 'codex-cli-independent (ai_review)', table: jd._meta?.table ?? null, source: `art-src/game/judge/story-${sid}-p${n}-r${k}.json`, question: jd._meta?.question ?? null },
+    }
+    const intakeRel = `judge/intake/story-${sid}-p${n}.json`
+    if (!dry && intake.must_show.length) { fs.mkdirSync(path.join(GAME, 'judge/intake'), { recursive: true }); fs.writeFileSync(path.join(GAME, intakeRel), JSON.stringify(intake, null, 2) + '\n') }
+    moved.push({ sid, n, k, png, judge: `art-src/game/judge/story-${sid}-p${n}-r${k}.json`, ...(intake.must_show.length ? { intake: `art-src/game/${intakeRel}` } : {}) })
   }
 }
 for (const x of moved) console.log(`${dry ? '(dry) ' : ''}옮김 ${x.sid} p${x.n} ← r${x.k}`)
-console.log(`옮김 ${moved.length}쪽 — 커밋할 경로: ${moved.flatMap((x) => [x.png, x.judge]).join(' ')}`)
+console.log(`옮김 ${moved.length}쪽 — 커밋할 경로: ${moved.flatMap((x) => [x.png, x.judge, ...(x.intake ? [x.intake] : [])]).join(' ')}`)

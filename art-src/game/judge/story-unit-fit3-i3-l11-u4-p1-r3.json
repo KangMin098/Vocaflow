@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l11-u4-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "두꺼운 종이 결과 부드러운 왼쪽 위 빛이 기준 재료와 잘 맞습니다. 분홍 아홀로틀 아이 한 명이 빨간 티셔츠를 입고 양팔을 벌린 채 웃으며 초록 들판에 서 있고, 다른 대상이나 글자는 보이지 않습니다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "hand": "stubby",
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "분홍 아홀로틀 아이 1",
+      "빨간 티셔츠 1",
+      "초록 들판",
+      "파란 하늘"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r3",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p1.r3.png",
+    "image_sha256": "47035b8fdd4b680ac96d61e6dba0d31215d611e561ce12cc4b9c9505f41ad3e5",
+    "list": {
+      "must": [
+        "axolotl child, 1, red t-shirt, both arms spread wide, big smile, on the meadow"
+      ],
+      "not": [
+        "Pip",
+        "music notes",
+        "a microphone",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}
