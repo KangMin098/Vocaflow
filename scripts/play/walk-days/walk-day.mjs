@@ -20,7 +20,7 @@ await context.addInitScript(() => {
     return nativePlay.call(el).then(() => { s.playing++; s.played.push(decodeURIComponent((el.currentSrc || el.src).split('/').pop() ?? '').slice(0, 60)); el.addEventListener('ended', done); el.addEventListener('pause', done) }, e => { s.failed.push(`${e.name}:${(el.src.split('/').pop() ?? '').slice(0, 60)}`); throw e })
   }
 })
-const posts = [], errors = [], blocked = [], steps = []
+const posts = [], errors = [], blocked = [], waits = [], steps = []
 page.on('response', res => { const req = res.request(); if (req.method() === 'POST' && req.headers()['next-action']) posts.push({ path: new URL(req.url()).pathname, status: res.status(), at: new Date().toISOString() }) })
 page.on('pageerror', e => errors.push(String(e).slice(0, 200)))
 let n = 0
@@ -37,9 +37,21 @@ const quiet = async () => { await page.waitForTimeout(600); const t = Date.now()
 async function press(locator, label) {
   const el = locator.first()
   if (!(await el.count())) { console.log('  없음', label); return false }
+  // 21차: 저장 중(disabled · aria-busy)인 단추는 누르지 않고 풀릴 때까지 기다린다 — 서버 저장이 개발 서버에서 3~10초 걸려
+  // 같은 단추를 5초씩 다시 누르다 시간 초과가 났다(앱은 저장 중 단추를 막는 것이 맞다).
+  const busyAt = Date.now()
+  while (Date.now() - busyAt < 30_000 && await el.evaluate(b => b.disabled || b.getAttribute('aria-busy') === 'true', undefined, { timeout: 2000 }).catch(() => false)) await page.waitForTimeout(300)
+  if (Date.now() - busyAt > 400) { waits.push({ target: label, ms: Date.now() - busyAt }); console.log('  (저장 기다림)', label, Date.now() - busyAt, 'ms') }
+  if (!(await el.count())) { console.log('  저장 뒤 사라짐', label); return true }
   await el.click({ timeout: 5000 }).catch(async e => {
     const cover = String(e.message).match(/<(\w+)[^>]*class="([^"]*)"[^>]*>[^\n]*intercepts pointer events/)
-    blocked.push({ target: label, cover: cover ? `${cover[1]}.${cover[2]}` : String(e.message).split(/\r?\n/)[0].slice(0, 140) })
+    // 21차: 시간 초과의 까닭을 잡는다 — 요소 자체·자리·움직이는 조상(Playwright 는 멈춘 요소만 누른다)
+    const why = await el.evaluate(b => {
+      const r = b.getBoundingClientRect(), moving = []
+      for (let n = b; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.animationName !== 'none' || (cs.transitionDuration !== '0s' && cs.transitionProperty !== 'none')) moving.push(`${n.tagName.toLowerCase()}.${String(n.className).split(' ').slice(0, 2).join('.')} anim=${cs.animationName}/${cs.animationIterationCount} tr=${cs.transitionProperty}:${cs.transitionDuration}`) }
+      return { html: b.outerHTML.slice(0, 160), box: [r.x, r.y, r.width, r.height].map(Math.round), disabled: !!b.disabled, moving: moving.slice(0, 5), url: location.pathname }
+    }, undefined, { timeout: 2000 }).catch(() => null)
+    blocked.push({ target: label, cover: cover ? `${cover[1]}.${cover[2]}` : String(e.message).split(/\r?\n/)[0].slice(0, 140), why, log: String(e.message).split(/\r?\n/).slice(1, 9).map(x => x.trim().slice(0, 140)) })
     console.log('  (가림)', label, blocked.at(-1).cover)
     await el.evaluate(b => b.click(), undefined, { timeout: 5000 }).catch(() => console.log("  (사라짐)", label))
   })
@@ -61,7 +73,7 @@ const homeRetry = await page.getByText('불러오지 못한').count()
 await page.goto(`${BASE}/everyen/play/course`, { timeout: 180_000 }); await page.waitForTimeout(6000)
 await shot('course')
 const course = { activities: 0, combo: [], run: 0, finished: false, alreadyDone: false }
-const frame = /^(코스 나가기 확인|핍 안내 다시 듣기|천천히 듣기 (켜기|끄기)|문제 소리 다시 듣기|낱말 다시 듣기|보호자와 프로필 보기|홈으로)$/
+const frame = /^(섬으로 돌아가기|코스 나가기 확인|핍 안내 다시 듣기|천천히 듣기 (켜기|끄기)|문제 소리 다시 듣기|낱말 다시 듣기|보호자와 프로필 보기|홈으로)$/
 const tapped = new Set()
 let prev = '', same = 0, blank = 0
 for (let step = 0; step < Number(process.env.STEPS ?? 160); step++) {
@@ -77,6 +89,8 @@ for (let step = 0; step < Number(process.env.STEPS ?? 160); step++) {
   if (probe.combo) course.combo.push(probe.combo)
   if (probe.run) course.run++
   if (probe.complete || /complete/.test(path())) { course.finished = step > 0; course.alreadyDone = step === 0; break }
+  // 코스 밖으로 나갔으면(홈 등) 코스 걷기를 멈춘다 — 홈의 단추를 코스 단추로 누르지 않는다
+  if (!/\/course/.test(path())) { await shot('course-left'); course.left = path(); break }
   const sig = JSON.stringify(bs)
   if (sig === prev) {
     if (++same > (bs.includes('함께 소리 듣기') ? 30 : 6)) {
@@ -97,7 +111,7 @@ for (let step = 0; step < Number(process.env.STEPS ?? 160); step++) {
     for (const [x, y] of [[.45, .2], [.35, .35], [.5, .5], [.65, .65], [.55, .8], [.35, .8]]) await page.mouse.move(b.x + b.width * x, b.y + b.height * y, { steps: 8 })
     await page.mouse.up(); continue
   }
-  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '안내 듣고 활동 시작', '다음 활동', '다음 장면', '녹음 없이 소리 내어 말했어요', '한 번 더', '다시 만나기 다음']
+  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '안내 듣고 활동 시작', '다음 활동', '다음 장면', '녹음 없이 소리 내어 말했어요', '한 번 더', '다시 만나기 다음', '소리 찾기 시작']
   const hit = order.find(x => bs.includes(x))
   if (hit) {
     if (hit === '안내 듣고 활동 시작') { course.activities++; await shot(`course-activity-${course.activities}`) }
@@ -183,7 +197,7 @@ await shot('guardian')
 const reading = page.getByText('읽은 양').first()
 if (await reading.count()) { await reading.scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(800); await shot('guardian-reading') }
 
-const result = { view: VIEW, child: CHILD_NAME, homeRetry, course, dayDone, book, outboxLeft, more, blocked, posts, errors, audio: await page.evaluate(() => window.__walkAudio).catch(() => null), steps }
+const result = { view: VIEW, child: CHILD_NAME, homeRetry, course, dayDone, book, outboxLeft, more, blocked, waits, posts, errors, audio: await page.evaluate(() => window.__walkAudio).catch(() => null), steps }
 fs.writeFileSync(SP + 'log.json', JSON.stringify(result, null, 1))
 console.log(JSON.stringify({ ...result, steps: steps.length, audio: undefined }, null, 1))
 await browser.close()

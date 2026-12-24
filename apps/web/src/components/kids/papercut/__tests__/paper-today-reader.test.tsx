@@ -156,12 +156,15 @@ describe('PaperTodayReader — listen and read: press only the unknown words (co
     expect([...host.querySelectorAll('.pb-line span.pb-sentence > span')].map(span => span.textContent?.trim())).toEqual(['The', 'is', 'big.', 'The', 'mouse', 'is'])
     expect(host.querySelector('.pb-press')?.textContent?.trim()).toBe('bear')
     expect(host.querySelector('.pb-press svg[aria-hidden="true"]')).not.toBeNull()
+    // 21차: 누를 낱말이 있는 띠는 표시를 달아 넓은 띠·옆으로 올린 발자국·비킨 나팔새 배치를 쓴다(paper-book.css data-press-line)
+    expect(host.querySelector('.pb-line')?.hasAttribute('data-press-line')).toBe(true)
   })
 
   it('without pressWords a sentence stays one button (unchanged)', () => {
     renderReader()
     expect(lineButtons()).toEqual(['The bear is big. 다시 듣기', 'The mouse is small. 다시 듣기'])
     expect(host.querySelector('.pb-press')).toBeNull()
+    expect(host.querySelector('.pb-line')?.hasAttribute('data-press-line')).toBe(false)
   })
 
   it('no word clip → that sentence clear clip, lighting just the pressed word; a word clip word/<w>@<bookId> wins when it exists', async () => {

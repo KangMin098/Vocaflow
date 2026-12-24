@@ -4,6 +4,8 @@
 // 기록(onRecord)·채점(onCheck)·한 권 더(onMore)는 넘기지 않는다 — 정답은 고정 화면 안의 꾸러미 답으로 보인다(앱의 서버 채점 대신).
 //   #complete  완료 화면 틀(PapercutRoot complete) 안의 책 자리에서 연다 — .pc-complete 크기 기준 상자에 갇히지 않는지 본다
 //   #home      홈 첫 칸처럼 그냥 띄운다
+//   #listen    21차: 섬 4+ 들으며 읽기(listen_read · together) — 쪽 글의 세 글자 이상 낱말(최대 16 — 한 문장에 단추가 많은 경우)을 눌러 들을 낱말로, 이름 Pip 을 책 앞에서 만난다
+//   #solo      21차: 섬 4+ 혼자 읽기(solo) — 입구 「Read by myself」 리본
 import { createRoot } from 'react-dom/client'
 import { PlayTodayBook } from '../../../src/components/kids/PlayTodayBook'
 import { PapercutRoot } from '../../../src/components/kids/papercut/PapercutRoot'
@@ -17,9 +19,16 @@ const book = shelf[0]
 const root = createRoot(document.getElementById('root')!)
 if (!book) root.render(<p id="no-book">책 없음</p>)
 else {
-  const pick: TodayBookPick = { book, coverage: 0, mode: 'aloud', independentEligible: false, levelShortage: false, meet: todayMeetWords(book, [], 1) }
+  const hash = location.hash
+  // 누를 낱말: 모든 쪽 글의 세 글자 이상 낱말 16개까지 — 한 문장에 누를 낱말이 몰리는 경우(앱의 판정 대신 고정 — 화면 배치만 본다)
+  const press = [...new Set(book.pages.flatMap(p => (p.text ?? '').toLowerCase().match(/[a-z]{3,}/g) ?? []))].slice(0, 16)
+  const pick: TodayBookPick = hash === '#listen'
+    ? { book, coverage: 0.96, mode: 'together', reading: 'listen_read', pressWords: press, meetNames: ['Pip'], independentEligible: false, levelShortage: false, meet: [] }
+    : hash === '#solo'
+      ? { book, coverage: 0.99, mode: 'alone', reading: 'solo', independentEligible: true, levelShortage: false, meet: [] }
+      : { book, coverage: 0, mode: 'aloud', independentEligible: false, levelShortage: false, meet: todayMeetWords(book, [], 1) }
   const slot = <PlayTodayBook pick={pick} />
-  root.render(location.hash === '#complete'
+  root.render(hash === '#complete' || hash === '#listen' || hash === '#solo'
     ? <PapercutRoot screen="complete"><div className="pc-complete" style={{ position: 'relative', width: '100vw', height: '100vh', containerType: 'size' }}><span style={{ position: 'absolute', left: 24, top: 24 }}>{slot}</span></div></PapercutRoot>
     : <div style={{ padding: 16 }}>{slot}</div>)
 }

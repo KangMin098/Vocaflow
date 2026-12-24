@@ -59,6 +59,8 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
   // 17차: 낱말이 많은 쪽(12개 넘게 — 4줄로 넘어가 새·발자국과 겹쳤다)은 글 띠를 넓히고 글자를 줄인다.
   const wordTotal = sentences && sentences.length > 0 ? sentences.reduce((sum, sentence) => sum + sentence.tokens.length, 0) : tokens.length
   const longLine = wordTotal > 12 || undefined
+  // 21차: 들으며 읽기 — 누를 낱말이 있는 쪽은 낱말마다 단추 여백이 붙어 글 띠가 세 줄로 늘었다(960×600 에서 화면 밖 · 나팔새와 겹침).
+  const pressLine = sentences?.some(sentence => sentence.tokens.some(token => token.press)) || undefined
   return (
     <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined} data-book-art={storyArt ? 'story' : undefined}>
       {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
@@ -78,7 +80,7 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
           ))}
         </div>
         {sentences && sentences.length > 0 ? (
-          <p className="pb-line" lang="en" data-reading={narrating || undefined} data-sentences={sentences.length} data-long={longLine}>
+          <p className="pb-line" lang="en" data-reading={narrating || undefined} data-sentences={sentences.length} data-long={longLine} data-press-line={pressLine ? '' : undefined}>
             {sentences.map((sentence, index) => sentence.tokens.some(token => token.press) ? (
               <span key={index} className="pb-sentence" data-press="" data-active={sentence.active || undefined}>
                 {sentence.tokens.map((token, at) => token.press ? <Fragment key={at}>

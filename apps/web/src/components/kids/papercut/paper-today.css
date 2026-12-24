@@ -166,4 +166,6 @@ html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-sc
 /* 17차 걷기 고침 — 낮은 화면(960×600)의 오늘의 책 3:2 쪽: 긴 문장이 세 줄로 접혀 나팔새에 닿았다. 글을 조금 줄이고 띠를 넓혀 두 줄로. */
 @media (max-height: 700px) {
   .pc-root.pt-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line { font-size: 20px; max-width: calc(var(--pb-w) - 150px); padding-block: 0.6cqh 0.8cqh; }
+  /* 21차: 누를 낱말이 있는 띠는 발자국을 책 옆으로 올렸으므로 핍·나팔새 사이 폭을 쓴다(paper-book.css data-press-line) */
+  .pc-root.pt-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line[data-press-line] { max-width: min(84cqw, calc(100cqw - 340px)); }
 }

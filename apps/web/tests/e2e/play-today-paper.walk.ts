@@ -70,6 +70,16 @@ const state = () => page.evaluate(() => {
     active: [...document.querySelectorAll('.pb-sentence[data-active]')].map(e => (e.textContent ?? '').trim().slice(0, 60)),
     lit: document.querySelectorAll('.pb-sentence [data-lit]').length,
     sentences: document.querySelectorAll('.pb-sentence').length,
+    // 21차 들으며 읽기: 눌러 들을 낱말·문장 귀 단추가 화면 안에 있는지, 글 띠가 넘치지 않는지, 단추끼리 겹치지 않는지
+    press: document.querySelectorAll('.pb-press').length,
+    ears: document.querySelectorAll('.pb-sentence-ear').length,
+    offscreen: [...document.querySelectorAll('.pb-press, .pb-sentence-ear, .pb-tools button')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) }).map(e => (e.getAttribute('aria-label') ?? '').slice(0, 30)),
+    small: [...document.querySelectorAll('.pb-press, .pb-sentence-ear')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 44 || r.height < 44) }).map(e => `${(e.getAttribute('aria-label') ?? '').slice(0, 20)} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`),
+    line: (() => { const e = document.querySelector('.pb-line'); if (!e) return null; const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return `${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} max=${cs.maxWidth} font=${cs.fontSize} press=${e.hasAttribute('data-press-line')}` })(),
+    lineOverflow: [...document.querySelectorAll('.pb-line')].some(e => e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2),
+    // 낱말 단추 ↔ 나팔새(.pb-read)·앞/다음 발자국 겹침 — 누를 자리를 덮는 물건
+    toolHits: (() => { const ws = [...document.querySelectorAll('.pb-press, .pb-sentence-ear')].map(e => [e, e.getBoundingClientRect()] as const).filter(([, r]) => r.width > 0); const ts = [...document.querySelectorAll('.pb-read, .pb-back, .pb-tools .kids-next')].map(e => [e, e.getBoundingClientRect()] as const).filter(([, r]) => r.width > 0); const out: string[] = []; for (const [w, a] of ws) for (const [t, b] of ts) if (a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2) out.push(`${(w.getAttribute('aria-label') ?? '').slice(0, 16)}×${t.className.toString().split(' ').find(c => c.startsWith('pb-') || c === 'kids-next')}`); return out })(),
+    overlaps: (() => { const bs = [...document.querySelectorAll('.pb-press, .pb-sentence-ear')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0); let n = 0; for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) { const a = bs[i], b = bs[j]; if (a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2) n++ } return n })(),
   }
 })
 

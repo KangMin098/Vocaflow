@@ -318,3 +318,16 @@
 /* 17차: 낱말이 많은 쪽(data-long) — 4줄로 넘어가 아래 새·발자국과 겹치지 않게 띠를 넓히고 글자를 줄인다. */
 .pc-root .pb-scene[data-art-on='on'] .pb-line[data-long] { max-width: 76cqw; font-size: clamp(18px, 3.3cqh, 30px); }
 .pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line[data-long] { max-width: calc(var(--pb-w) - 80px); }
+
+/* 21차: 들으며 읽기 — 누를 낱말이 있는 글 띠. 낱말 단추 여백 때문에 세 줄로 늘어 960×600 에서 화면 밖으로 나가고 나팔새와 겹쳤다.
+   낱말이 많은 쪽(data-long)과 같은 폭·글자 크기로 두 줄 안에 두고, 단추 안쪽 여백을 줄이고, 나팔새는 오른쪽 아래 빈 바닥으로 비킨다.
+   단추 높이는 pc-touch 의 손가락 크기를 그대로 둔다(1194×834 · 1366×1024 · 960×600 캡처로 확인).
+   960×600 에서는 책 폭(410px)의 두 발자국 사이가 330px 뿐이라 64px 낱말 단추가 세 줄(204px)로 화면 밑을 넘었다 —
+   이런 쪽만 앞/다음 발자국을 책 양옆 아래로 올리고, 글 띠는 핍과 나팔새 사이 폭(화면 − 양옆 170px)에서 두 줄로 둔다. */
+.pc-root .pb-scene[data-art-on='on'] .pb-line[data-press-line],
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line[data-press-line] { max-width: min(84cqw, calc(100cqw - 340px)); font-size: clamp(18px, 3.3cqh, 30px); line-height: 1.5; }
+.pc-root .pb-scene[data-art-on='on']:has(.pb-line[data-press-line]) .pb-back { left: calc(50% - var(--pb-w) / 2 - 92px - 14px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio, 0.75) - 92px); }
+.pc-root .pb-scene[data-art-on='on']:has(.pb-line[data-press-line]) .pb-tools .kids-next { left: calc(50% + var(--pb-w) / 2 + 14px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio, 0.75) - 92px); }
+.pc-root .pb-line[data-press-line] .pb-press { padding: 0 3px; }
+.pc-root .pb-line[data-press-line] .pb-press-ear { margin-top: 4px; }
+.pc-root .pb-scene[data-art-on='on']:has(.pb-line[data-press-line]) .pb-read { left: auto; right: 3cqw; translate: none; }
