@@ -80,14 +80,14 @@ export function budgetLane(left, lane, share = false) {
 
 /** 오늘 보낼 차례(보내기 전 계획). order(선택)로 차례를 먼저 건다. 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록.
  * share(10차 책 끝내기 차례): 생산·고침 몫을 한 줄로 — 차례 앞 요청이 제 길 몫이 없으면 다른 길(생산↔고침) 몫을 쓴다. 하루 합은 그대로. */
-export function pickToday(q, key, cfg, order = null, { share = false } = {}) {
+export function pickToday(q, key, cfg, order = null, { share = false, skip = null } = {}) {
   const d = day(q, key)
   if (d.stopped) return []
   const left = Object.fromEntries(LANES.map((l) => [l, Math.max(0, remaining(q, key, l, cfg))]))
   const gLeft = {}
   const out = []
   // order(선택) = stock-order.mjs stockComparator(재고 차례) 또는 book-order.mjs bookOrderComparator(책 끝내기 차례). 없으면 옛 차례 그대로.
-  for (const it of q.items.filter((i) => i.state === 'queued').sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
+  for (const it of q.items.filter((i) => i.state === 'queued' && !(skip && skip(i))).sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
     gLeft[it.group] ??= Math.max(0, groupLeft(q, key, it.group, cfg))
     const lane = budgetLane(left, it.lane, share)
     if (lane && gLeft[it.group] > 0) { out.push(it); left[lane]--; gLeft[it.group]-- }

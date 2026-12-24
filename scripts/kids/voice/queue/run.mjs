@@ -64,7 +64,9 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
   if (!key) throw new Error('Gemini 키 없음')
   const qd = quotaDay(now(), cfg.reset_hour_kst)
   const listenName = await listenModel(key)
-  const todo = pickToday(q, qd, cfg, order, { share }).filter((i) => i.approved === true)
+  const { bookLane } = await import('./batch.mjs')
+  // 한 책 한 길(보완 10.2): 배치 길 책의 항목은 대화형으로 보내지 않는다(그 책의 고침도 배치로).
+  const todo = pickToday(q, qd, cfg, order, { share, skip: (it) => !!it.book_id && bookLane(q, it.book_id) === 'batch' }).filter((i) => i.approved === true)
   log(`한도 날 ${qd} · 보낼 차례 ${todo.length} · 받아 적기 ${listenName}${orderLabel ? ` · 차례 ${orderLabel}` : ''}${share ? ' · 생산·고침 몫 한 줄' : ''}${retryMax ? ` · 같은 날 다시 ${retryMax}회까지` : ''}`)
   if (day(q, qd).listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 검증할 수 없어 보내지 않는다`); todo.length = 0 }
   // 같은 날 다시 보내기(10차): 조각 열쇠별 오늘 보낸 수(이미 보낸 요청에서 센다).

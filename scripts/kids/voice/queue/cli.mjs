@@ -10,6 +10,8 @@
 //     실제 쓰기는 --commit 과 VOICE_PUBLISH_APPROVED=1 둘 다 있어야 한다(publish.mjs). 연출표가 있는 책은 문장 클립·narration_v2·page_words 도.
 //   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs batch-submit [--max N] [--job-size N] [--dry]  목소리 하나 승인 대기 항목을 Batch API 로(절반 값 · 대화형 몫과 따로 · 18차).
 //   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs batch-collect   끝난 배치를 거둬 run 과 같은 검증으로 장부·파일에. batch-status 는 작업 상태만.
+//     새 책·책 아닌 항목은 배치 첫 시도 통과율 90% 이상이거나 --pilot(--max 필수)일 때만 배치로. 배치 길 책의 고침은 늘 배치(한 책 한 길 · 보완 10.2).
+//   node scripts/kids/voice/queue/cli.mjs batch-lanes [--baseline-days d1,d2] [--commit --confirm-sha <sha>]  책 길 판정(배치가 대화형보다 10%p 넘게 낮으면 대화형으로 · 배치 클립은 옆으로 옮김).
 //   node scripts/kids/voice/queue/cli.mjs publish --index [--commit]   색인 voice-g1.json 의 sha256 맵 채우기(장부 통과 클립).
 import crypto from 'node:crypto'
 import fs from 'node:fs'
@@ -248,9 +250,32 @@ async function main() {
     return
   }
   if (cmd === 'batch-status') {
-    const { batchEstimate, pickBatch } = await import('./batch.mjs')
+    const { batchEstimate, batchFirstPass, pickBatch } = await import('./batch.mjs')
     const bs = q.batches ?? []
-    console.log(JSON.stringify({ jobs: bs.length, pending: bs.filter((b) => b.state === 'pending').map((b) => `${b.display} ${b.ids.length}`), done: bs.filter((b) => b.state === 'done').length, lost: bs.filter((b) => b.state === 'lost').length, sent_items: q.items.filter((i) => i.state === 'sent' && i.batch).length, eligible: batchEstimate(pickBatch(q, { order: (await runOrder(val('stock'))).order }), ctx.cfg) }))
+    console.log(JSON.stringify({ jobs: bs.length, pending: bs.filter((b) => b.state === 'pending').map((b) => `${b.display} ${b.ids.length}`), done: bs.filter((b) => b.state === 'done').length, lost: bs.filter((b) => b.state === 'lost').length, sent_items: q.items.filter((i) => i.state === 'sent' && i.batch).length, first_pass: batchFirstPass(q), eligible_now: batchEstimate(pickBatch(q, { order: (await runOrder(val('stock'))).order, allowNew: (batchFirstPass(q).rate ?? 0) >= 0.9 }), ctx.cfg) }))
+    return
+  }
+  if (cmd === 'batch-lanes') {
+    const { applyLanes, interactiveBaseline, laneDecisions } = await import('./batch.mjs')
+    const { retryIds } = await import('./queue.mjs')
+    const days = (val('baseline-days') ?? '2026-12-23,2026-12-24').split(',')
+    const { acquireLock } = await import('./lock.mjs')
+    const lock = acquireLock()
+    if (!lock.ok) { console.error(`다른 run 이 돌고 있다(pid ${lock.holder?.pid ?? '?'}) — 멈춤`); process.exit(5) }
+    try {
+      const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
+      const base = interactiveBaseline(fresh, days)
+      const plan = laneDecisions(fresh, ledger, { baseline: base.rate, margin: 0.1 })
+      const planSha = crypto.createHash('sha256').update(JSON.stringify(plan)).digest('hex')
+      console.log(JSON.stringify({ baseline: { ...base, days }, threshold: Math.round((base.rate - 0.1) * 1000) / 1000, books: plan.length, to_interactive: plan.filter((r) => r.lane === 'interactive').map((r) => `${r.title} ${r.p}/${r.n}${r.from === 'interactive' ? ' (섞임)' : ''}`), stay_batch: plan.filter((r) => r.lane === 'batch').length, aside_clips: plan.reduce((a, r) => a + r.aside_clips.length, 0), aside_pages: plan.reduce((a, r) => a + r.aside_pages.length, 0), requeue: plan.reduce((a, r) => a + r.requeue.length, 0), plan_sha: planSha }, null, 1))
+      if (val('out')) fs.writeFileSync(val('out'), JSON.stringify({ baseline: base, days, plan, plan_sha: planSha }, null, 1))
+      if (!flag('commit')) return
+      if (val('confirm-sha') !== planSha) throw new Error(`계획 sha 가 다르다: ${planSha}`)
+      const at = new Date().toISOString()
+      const res = applyLanes(fresh, ledger, plan, ctx.cfg, { at, assembleFn: assemble, enqueueFn: enqueue, retryFn: retryIds })
+      writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger)
+      console.log(JSON.stringify(res))
+    } finally { lock.release() }
     return
   }
   if (cmd === 'batch-submit' || cmd === 'batch-collect') {
@@ -267,8 +292,12 @@ async function main() {
         console.log(await completion(ledger))
         return
       }
-      const { batchEstimate, pickBatch, submitBatches } = await import('./batch.mjs')
-      const items = pickBatch(fresh, { order: (await runOrder(val('stock'))).order, max: Number(val('max') ?? Infinity) })
+      const { batchEstimate, batchFirstPass, pickBatch, submitBatches } = await import('./batch.mjs')
+      const fp = batchFirstPass(fresh)
+      if (flag('pilot') && !val('max')) throw new Error('--pilot 은 --max 와 함께')
+      const allowNew = flag('pilot') || (fp.n >= 100 && fp.rate >= 0.9)
+      console.log(`배치 첫 시도 통과 ${fp.p}/${fp.n} · 새 책 배치 ${allowNew ? '허용' : '안 함(90% 관문)'}${flag('pilot') ? ' · 시범' : ''}`)
+      const items = pickBatch(fresh, { order: (await runOrder(val('stock'))).order, max: Number(val('max') ?? Infinity), allowNew })
       console.log(`배치 보낼 것 ${JSON.stringify(batchEstimate(items, ctx.cfg))}`)
       if (flag('dry') || !items.length) return
       if (process.env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')

@@ -24,9 +24,10 @@ test('몸통: 문장마다 part · speechMetadata.style · 마지막 빼고 쉼 
 
 test('고르기: 승인·대기·목소리 하나·잃은 횟수 상한 미만만', () => {
   const q = { items: [item('a'), item('b', { approved: null }), item('c', { voices: ['A', 'B'] }), item('d', { state: 'sent' }), item('e', { batch_tries: BATCH_TRIES_MAX }), item('f', { batch_tries: 1 })] }
-  assert.deepEqual(pickBatch(q).map((i) => i.id), ['a', 'f'])
+  assert.deepEqual(pickBatch(q, { allowNew: true }).map((i) => i.id), ['a', 'f'])
+  assert.deepEqual(pickBatch(q).map((i) => i.id), []) // 책 아닌 항목은 90% 관문(allowNew) 뒤에만
   assert.equal(batchEligible(q.items[0]), true)
-  assert.deepEqual(pickBatch(q, { max: 1 }).map((i) => i.id), ['a'])
+  assert.deepEqual(pickBatch(q, { max: 1, allowNew: true }).map((i) => i.id), ['a'])
   const e = batchEstimate([item('a', { seconds: 8000 })], cfg)
   assert.equal(e.dollars_batch * 2, e.dollars_interactive)
 })
@@ -88,4 +89,39 @@ test('소리 풀기: RIFF 는 data 덩이만', () => {
   const a = batchAudio({ candidates: [{ content: { parts: [{ inlineData: { data: Buffer.concat([wav(10), Buffer.from('LIST1234')]).toString('base64') } }] } }] })
   assert.equal(a.pcm.length, 20)
   assert.equal(batchAudio({ candidates: [] }), null)
+})
+
+test('한 책 한 길: 책 길 · 새 책은 관문 · 배치 책 고침은 배치', async () => {
+  const { bookLane } = await import('../batch.mjs')
+  const sentB = [{ event: 'batch_sent' }], sentI = [{ event: 'sent' }]
+  const q = { items: [
+    item('b1', { book_id: 'B', state: 'done', history: sentB }), item('b2', { book_id: 'B', lane: 'fix' }),
+    item('i1', { book_id: 'I', state: 'done', history: sentI }), item('i2', { book_id: 'I' }),
+    item('n1', { book_id: 'N' }), item('w1'),
+  ] }
+  assert.equal(bookLane(q, 'B'), 'batch'); assert.equal(bookLane(q, 'I'), 'interactive'); assert.equal(bookLane(q, 'N'), null)
+  assert.deepEqual(pickBatch(q).map((i) => i.id), ['b2'])
+  assert.deepEqual(pickBatch(q, { allowNew: true }).map((i) => i.id).sort(), ['b2', 'n1', 'w1'])
+})
+
+test('책 길 판정: 기준보다 10%p 넘게 낮으면 대화형 · 배치 클립·쪽 옆으로 · 문장 다시 넣음', async () => {
+  const { laneDecisions, applyLanes } = await import('../batch.mjs')
+  const v = (pass) => ({ id: 'x', pass, reasons: [] })
+  const low = item('L', { book_id: 'BL', title: 'Low', lane: 'production', state: 'fix', history: [{ event: 'batch_sent' }], verdicts: [v(true), v(false)] })
+  const ok = item('O', { book_id: 'BO', title: 'Ok', lane: 'production', state: 'done', history: [{ event: 'batch_sent' }], verdicts: [v(true), v(true)] })
+  const wait = item('W', { book_id: 'BW', lane: 'production', state: 'sent', batch: 'batches/w', history: [{ event: 'batch_sent' }] })
+  const q = { items: [low, ok, wait] }
+  const ledger = { clips: { kLa: { book_id: 'BL', request: 'L' }, kOa: { book_id: 'BO', request: 'O' } }, pages: { 'BL/clear/1': { requests: ['L'] }, 'BO/clear/1': { requests: ['O'] } } }
+  const plan = laneDecisions(q, ledger, { baseline: 0.9, margin: 0.1 })
+  assert.deepEqual(plan.map((r) => [r.book_id, r.lane]), [['BL', 'interactive'], ['BO', 'batch']])
+  assert.deepEqual(plan[0].aside_clips, ['kLa']); assert.deepEqual(plan[0].aside_pages, ['BL/clear/1'])
+  assert.deepEqual(plan[0].requeue, ['kLa', 'kLb'])
+  const added = []
+  const res = applyLanes(q, ledger, plan, cfg, { at: 'T', assembleFn: (segs) => [{ id: 'new1', segments: segs, voices: ['Sulafat'] }], retryFn: (_q, r) => r, enqueueFn: (qq, reqs) => { for (const r of reqs) { qq.items.push({ ...r, state: 'queued', history: [] }); added.push(r) } } })
+  assert.equal(res.interactive, 1); assert.equal(res.requeued, 2)
+  assert.equal(ledger.clips.kLa, undefined); assert.ok(ledger.aside_batch.kLa); assert.ok(ledger.aside_pages['BL/clear/1']); assert.ok(ledger.clips.kOa)
+  assert.equal(q.book_lanes.BL.lane, 'interactive'); assert.equal(q.book_lanes.BO.lane, 'batch')
+  assert.equal(q.items.find((i) => i.id === 'new1').approved, true)
+  assert.equal(added[0].segments.every((s) => s.lane === 'production'), true)
+  assert.equal(laneDecisions(q, ledger, { baseline: 0.9 }).length, 0) // 결정한 책은 다시 판정하지 않는다
 })
