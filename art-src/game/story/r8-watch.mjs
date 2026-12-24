@@ -75,7 +75,26 @@ if (process.env.JUDGE_MODEL && process.env.JUDGE_ESCALATE !== '0') {
     ch.on('close', (c) => { running.delete(key); log(`${it.id} r${last} → ${c === 0 ? `${verdict(it, last) ?? '?'}(큰 모델)` : `error ${c}`}`) })
   }
 }
+// 13회차 규칙 3: 쪽은 작은 모델만(JUDGE_ESCALATE=0) · 책 한 권의 모든 쪽이 통과 그림을 가지면 큰 모델로 권 판정 한 번(book-judge.mjs, 같은 sha 면 건너뜀)
+const { LOOK } = await import('./story-r13-lists.mjs')
+const { ALL_PAGES } = await import('./story-prompts.mjs')
+const booked = new Set()
+const bookReady = (sid) => ALL_PAGES.filter((p) => p[0] === sid).every((p) => [path.join(HERE, sid, `p${p[2]}.png`), path.join(HERE, '_wip', sid, `p${p[2]}.png`)].some((f) => fs.existsSync(f)))
+function bookJudge() {
+  for (const sid of Object.keys(LOOK)) {
+    if (booked.has(sid) || !bookReady(sid)) continue
+    booked.add(sid)
+    running.add(`book#${sid}`)
+    log(`${sid} 권 판정 시작(큰 모델)`)
+    const ch = spawn('node', ['story/book-judge.mjs', sid], { cwd: GAME, shell: true, env: { ...process.env, JUDGE_MODEL: '' } })
+    let o = ''
+    ch.stdout.on('data', (d) => { o += d })
+    ch.stderr.on('data', (d) => { o += d })
+    ch.on('close', (c) => { running.delete(`book#${sid}`); log(`${sid} 권 판정 → ${c === 0 ? o.trim().split('\n').pop() : `error ${c}: ${o.slice(-200).replace(/\s+/g, ' ')}`}`) })
+  }
+}
 for (;;) {
+  bookJudge()
   if (items.every(finished) && running.size === 0) { log('모든 쪽 끝(통과 또는 5번 실패)'); break }
   const wu = weekUsage()
   if (wu && (wu.reached || (wu.week ?? 0) >= WEEK_STOP)) { log(`Codex 한도로 판정 멈춤: ${wu.reached ? `도달 ${wu.reached}` : `주간 ${wu.week}% ≥ ${WEEK_STOP}%`}`); break }

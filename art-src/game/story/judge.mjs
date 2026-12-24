@@ -10,6 +10,8 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { ALL_PAGES, ALL_MASTERS as MASTERS, pageId, refsFor, isR8 } from './story-prompts.mjs'
 import { masterFile } from './story-r8.mjs'
+import crypto from 'node:crypto'
+import { listFor, QUESTION } from './story-r13-lists.mjs'
 
 const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const [id, kArg] = process.argv.slice(2)
@@ -27,7 +29,27 @@ const images = [attempt, ...refs]
 // 8회차: 다섯째 첨부부터 원화·같은 책 앞 쪽 — 판정자에게 무엇인지 알린다
 const extra = refs.slice(3).map((f, i) => `${i + 5}번째 첨부: ${f.startsWith('story/masters/') ? `원화(${path.basename(f, '.png')}) — 이 대상은 원화와 같은 모양·비율·색이어야 한다(문장이 다른 색을 말하면 그 색)` : `같은 책 앞 쪽 통과 그림 ${f} — 같은 인물·대상이 같아 보여야 한다`}`).join('\n')
 const brief = fs.readFileSync(path.join(GAME, 'story/JUDGE_BRIEF.md'), 'utf8')
-const prompt = `${brief}\n\n---\n판정할 그림: 첫째 첨부 이미지(${attempt}).\n둘째~넷째 첨부: 기준 재료 ${refs.slice(0, 3).join(', ')}.${extra ? `\n${extra}` : ''}\n이 쪽의 문장: "${text}"${isR8(page) ? `\n이 쪽의 장면 설계(무엇이 나와야 하는지 참고 — 판정 기준은 문장): ${page[4]}` : ''}\n\n명령을 실행하거나 파일을 쓰지 말고, 위 형식의 JSON 하나만 답한다.`
+// 13회차 규칙 2: 목록이 있는 쪽은 판정표 하나 — 일곱 항목 + 어드민 항목(match·extra·kid_ok·consistent·question_ok). 결과에 그림 sha·모델·항목·목록을 남긴다.
+const LIST = listFor(sid, n)
+const Q = QUESTION[sid]
+const qRole = !Q ? '' : Q.answerPage === n ? `이 쪽은 정답 쪽이다 — 「${Q.target}」가 분명히 보여야 한다` : Q.choicePages.includes(n) ? `이 쪽은 오답 보기 쪽이다 — 「${Q.target}」가 보이면 안 된다` : '이 쪽은 물음 보기가 아니다 — 물음과 어긋나는 것이 없으면 true'
+const UNIFIED = !LIST ? '' : [
+  '',
+  '## 13회차 판정표 하나(일곱 항목 + 어드민 항목)',
+  '그리기 전 목록(그림 프롬프트에 넣은 것과 같은 목록):',
+  `- 보여야 할 것: ${LIST.must.join(' / ')}`,
+  `- 없어야 할 것: ${LIST.not.join(' / ')}`,
+  `- 책 머리(같은 책의 같은 물건 색·모양): ${LIST.look.join(' / ')}`,
+  ...(Q ? [`책 물음(정본): 「${Q.prompt_ko}」 보기 쪽 ${Q.choicePages.join('·')} · 정답 ${Q.answerPage}쪽. ${qRole}.`] : []),
+  '어드민 항목(위 일곱 항목과 함께 admin 에 적는다):',
+  '- match: 그림이 문장과 목록의 「보여야 할 것」을 모두(개수·색·관계까지) 보여 주는가',
+  '- extra: 목록의 「없어야 할 것」이나 문장에 없는 대상·동작이 하나라도 있는가(있으면 true — 실패)',
+  '- kid_ok: 초등 저학년에게 무섭거나 헷갈리거나 부적절한 것이 없는가',
+  '- consistent: 책 머리의 색·모양, 원화, 앞 쪽 그림과 같은 물건이 같아 보이는가',
+  '- question_ok: 책 물음에 대해 이 쪽의 역할(위)이 맞는가',
+  '출력 JSON 에 다음을 더한다: "admin": { "match": bool, "extra": bool, "kid_ok": bool, "consistent": bool, "question_ok": bool }, "seen": ["보인 대상과 개수"]',
+].join('\n')
+const prompt = `${brief}\n\n---\n판정할 그림: 첫째 첨부 이미지(${attempt}).\n둘째~넷째 첨부: 기준 재료 ${refs.slice(0, 3).join(', ')}.${extra ? `\n${extra}` : ''}\n이 쪽의 문장: "${text}"${isR8(page) ? `\n이 쪽의 장면 설계(무엇이 나와야 하는지 참고 — 판정 기준은 문장): ${page[4]}` : ''}${UNIFIED}\n\n명령을 실행하거나 파일을 쓰지 말고, 위 형식의 JSON 하나만 답한다.`
 const tmp = path.join(GAME, 'story', `.judge-${id}-r${k}.txt`)
 // 9회차: 쪽 판정은 작은 모델(JUDGE_MODEL, 예 gpt-6-luna)로 돌릴 수 있다. 비우면 기본 모델.
 const JUDGE_MODEL = process.env.JUDGE_MODEL || ''
@@ -43,10 +65,12 @@ for (let e = raw.lastIndexOf('}'); e > raw.indexOf('{') && !v; e = raw.lastIndex
 if (!v) { console.error('판정 실패(JSON 해석 불가)'); process.exit(2) }
 const c = v.checks ?? {}
 const six = ['paper', 'match', 'pip', 'no-text', 'original', 'edges']
-const pass = six.every((x) => c[x] === true) && c.sentence === true
+const ad = v.admin ?? {}
+const adminOk = !LIST || (ad.match === true && ad.extra === false && ad.kid_ok === true && ad.consistent === true && ad.question_ok === true)
+const pass = six.every((x) => c[x] === true) && c.sentence === true && adminOk
 const verdict = pass ? 'pass' : 'fail'
 const key = pass ? id : `${id}.r${k}`
-const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict }, _meta: { judge: 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10) } }
+const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict, ...(LIST ? { admin: ad, seen: v.seen ?? null } : {}) }, _meta: { judge: 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10), ...(LIST ? { table: 'r13-unified(seven+admin)', image: attempt, image_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(GAME, attempt))).digest('hex'), list: LIST, question: Q ?? null } : {}) } }
 fs.writeFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), JSON.stringify(out, null, 2) + '\n')
 if (pass) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, wip ? `${WIPDIR}/p${n}.png` : `story/${sid}/p${n}.png`))
 // 8회차: 새 낱말 원화의 원본 쪽이 통과하면 원화로 복사(얼린 원화는 건드리지 않는다)
