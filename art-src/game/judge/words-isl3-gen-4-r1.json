@@ -1,0 +1,27 @@
+{
+  "sheet": "isl3-gen-4",
+  "k": 1,
+  "verdict": "fail",
+  "pass_words": [],
+  "cells": [
+    {
+      "word": "note",
+      "pass": true,
+      "note": "노란 메모지에 파란 물결선 정확히 3개와 빨간 하트 1개가 있고, 초록색 자석 1개로 냉장고 문에 붙어 있다.",
+      "fix": null
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": false,
+    "no-text": true
+  },
+  "fix": "For note, slightly shrink the entire illustration and center it within the first cell so the refrigerator stays above the first horizontal grid boundary with clear white padding.",
+  "note": "그림 내용과 그림체는 적합하지만 냉장고 하단이 두 번째 행의 첫 칸을 침범한다.",
+  "judged_verdict": "fail",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}

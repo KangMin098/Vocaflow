@@ -1,0 +1,69 @@
+{
+  "sheet": "isl3-gen-3",
+  "k": 1,
+  "verdict": "fail",
+  "pass_words": [],
+  "cells": [
+    {
+      "word": "tomato",
+      "pass": true,
+      "note": "둥근 빨간 토마토와 초록색 꼭지가 선명하다.",
+      "fix": null
+    },
+    {
+      "word": "fruit",
+      "pass": true,
+      "note": "바구니에 사과, 바나나, 포도가 모두 보인다.",
+      "fix": null
+    },
+    {
+      "word": "sound",
+      "pass": true,
+      "note": "라디오와 세 개의 음파 곡선, 음표 하나가 명확하다.",
+      "fix": null
+    },
+    {
+      "word": "market",
+      "pass": true,
+      "note": "천막이 있는 두 가판대와 과일·채소 상자가 보인다.",
+      "fix": null
+    },
+    {
+      "word": "store",
+      "pass": true,
+      "note": "빈 간판과 유리문, 진열창이 있는 상점이다.",
+      "fix": null
+    },
+    {
+      "word": "shirt",
+      "pass": true,
+      "note": "파란 셔츠의 깃과 단추가 분명하다.",
+      "fix": null
+    },
+    {
+      "word": "oil",
+      "pass": false,
+      "note": "기름을 붓는 장면은 정확하지만 프라이팬 아래쪽이 셋째 줄 경계를 넘는다.",
+      "fix": "Scale down the oil illustration slightly and center it within its cell."
+    },
+    {
+      "word": "party",
+      "pass": false,
+      "note": "풍선 세 개, 케이크 하나, 모자 두 개가 정확하지만 탁자 다리가 셋째 줄 경계를 넘는다.",
+      "fix": "Scale down the party illustration and keep both table legs inside the second-row cell."
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": false,
+    "no-text": true
+  },
+  "fix": "Reduce and recenter the oil and party illustrations so their entire silhouettes stay within the second row, with clear white margins below them.",
+  "note": "그림체와 장면 구성은 적합하지만 둘째 줄 하단의 칸 경계 침범을 수정해야 한다.",
+  "judged_verdict": "fail",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}
