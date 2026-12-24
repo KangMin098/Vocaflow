@@ -28,13 +28,17 @@ function useLoaded(url: string): boolean {
   return done === url
 }
 
-/** 목표 장까지 한 장씩 — 앞으로도 뒤로도 간다 */
+/** 목표 장까지 앞으로도 뒤로도 — 화면이 바빠 늦어지면 그만큼 건너뛴다(걸리는 시간은 같다) */
 function useFrame(target: number, calm: boolean, run: boolean): [number, (f: number) => void] {
   const [frame, setFrame] = useState(0)
   useEffect(() => {
+    const from = Date.now()
     if (!run || frame === target) return
     if (calm) { setFrame(target); return }
-    const id = window.setTimeout(() => setFrame((f) => f + Math.sign(target - f)), FRAME_MS)
+    const id = window.setTimeout(() => {
+      const n = Math.max(1, Math.round((Date.now() - from) / FRAME_MS))
+      setFrame((f) => f + Math.sign(target - f) * Math.min(n, Math.abs(target - f)))
+    }, FRAME_MS)
     return () => window.clearTimeout(id)
   }, [frame, target, calm, run])
   return [frame, setFrame]

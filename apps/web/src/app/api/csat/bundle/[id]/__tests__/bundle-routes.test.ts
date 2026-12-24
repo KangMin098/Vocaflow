@@ -123,8 +123,10 @@ describe('묶음 라우트 — 정답 보호', () => {
   it('과제 판정 — 보기 번호만 받고 accept · why 는 응답으로만', async () => {
     const post = (body: unknown) => taskPOST(new Request('http://x', { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json' } }), params)
     expect((await post({ pick: 9 })).status).toBe(400)
-    const b = await (await post({ pick: 1 })).json()
-    expect(b).toMatchObject({ ok: true, correct: true, accept: 1 })
-    expect((await (await post({ pick: 0 })).json()).correct).toBe(false)
+    // 보기는 화면마다 정해진 순서로 섞는다(option-order) — 자리를 못 박지 않고, 맞는 보기가 하나이며 응답의 정답 자리와 같은지 본다
+    const all = await Promise.all([0, 1].map(async (pick) => ({ pick, b: await (await post({ pick })).json() })))
+    const right = all.filter((x) => x.b.correct)
+    expect(right).toHaveLength(1)
+    expect(all.every((x) => x.b.ok === true && x.b.accept === right[0].pick)).toBe(true)
   })
 })

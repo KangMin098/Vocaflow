@@ -85,13 +85,17 @@ afterEach(() => {
 })
 
 describe('각인판', () => {
-  it('막대 상태 · 점선 · 차례 표시는 기록에서', () => {
+  it('막대 상태 · 점선 · 차례 표시는 기록에서', async () => {
     const board = $('[data-testid="imprint-board"]')!
     expect(board.getAttribute('data-due-count')).toBe('1')
     const blank = $('[data-testid="imprint-cell-R-BLANK"]')!
     expect(blank.getAttribute('data-state')).toBe('2')
     expect(blank.getAttribute('data-due')).toBe('true')
     expect($('[data-testid="imprint-cell-R-ORDER"]')!.getAttribute('data-due')).toBe('false')
+    // 만나지 않은 유형은 접혀 있고, 펼치면 26개가 다 나온다
+    expect($('[data-testid="imprint-cell-R-GIST"]')).toBeNull()
+    expect($('[data-testid="imprint-board-more"]')!.textContent).toContain('24개')
+    await act(async () => $('[data-testid="imprint-board-more"]')!.click())
     expect($('[data-testid="imprint-cell-R-GIST"]')!.getAttribute('data-state')).toBe('0')
     expect(host.querySelectorAll('[data-testid^="imprint-cell-"]').length).toBeGreaterThan(20)
     // 한 줄 글자는 홈에 실리지 않는다 — 누르기 전에는 받아 오지도 않는다
@@ -101,6 +105,7 @@ describe('각인판', () => {
   })
 
   it('만나지 않은 칸 · 차례 아닌 칸은 한 줄을 받아 오지 않는다', async () => {
+    await act(async () => $('[data-testid="imprint-board-more"]')!.click())
     await act(async () => $('[data-testid="imprint-cell-R-GIST"]')!.click())
     await act(async () => $('[data-testid="imprint-cell-R-ORDER"]')!.click())
     await flush()

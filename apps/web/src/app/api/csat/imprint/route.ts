@@ -3,7 +3,7 @@
 // **각인판 읽기 전용 경로**(seq 12 A4) — 로그인한 본인 것만. 쓰기는 없다(각인 기록은 `/api/csat/state` 사본 길로 간다).
 //   GET                     → { ok, owner, transfer: 유형 id[], recallable: 유형 id[] } — 막대 ② : 전이 문항을 독립 첫 시도에 맞힌 유형(`item-answer` 기록).
 //                             recallable = 원장 한 줄에 채우기 재료(fill)가 있는 유형 — 글자는 싣지 않고 id 만(빈 곳 없는 줄은 떠올리기를 열 수 없다).
-//                             문항 id · 선지 · 정오 목록은 내보내지 않는다(유형 id 만).
+//                             문항 id · 선지 · 정오 목록은 내보내지 않는다(유형 id 만). 정답 공개를 보류한 시험의 문항은 막대에도 세지 않는다.
 //   GET ?type=<유형 id>      → { ok, takeaway: { core, method, line, fill } } — 다시 떠올리기에 쓸 한 줄 하나.
 //                             서버 사본 기록이 그 유형의 한 줄을 이미 채웠다고 말할 때만 준다(`filledTypes`) — 아니면 403.
 //                             홈 화면 묶음에 26줄을 싣지 않으려는 자리다(한 줄은 판단 뒤에만 보인다 · §1 원칙 2).
@@ -13,6 +13,7 @@ import { NextResponse } from 'next/server'
 
 import { loadItemAnswers } from '@/lib/csat/attempts/item-answer'
 import type { DissectionRecord } from '@/lib/csat/dissect'
+import { embargoedItemIds } from '@/lib/csat/embargo-gate'
 import { filledTypes, transferCorrectTypes } from '@/lib/csat/imprint/board'
 import { itemTypeMap } from '@/lib/csat/rail-data'
 import { TAKEAWAYS } from '@/lib/csat/takeaway'
@@ -59,7 +60,10 @@ export async function GET(req: Request) {
   try {
     const [answers, itemTypes] = await Promise.all([loadItemAnswers(db, user.id), itemTypeMap()])
     if (answers.status !== 'ok') return NextResponse.json({ ok: false, error: 'unavailable' }, { status: 503, headers: NO_STORE })
-    return NextResponse.json({ ok: true, owner: user.id, transfer: transferCorrectTypes(answers.answers, (ref) => itemTypes[ref]), recallable: RECALLABLE }, { headers: NO_STORE })
+    // 정답 공개를 보류한 시험의 문항은 뺀다 — 막대 하나로도 그 문항의 정오가 드러난다(판정 실패 = 보류)
+    const held = await embargoedItemIds(answers.answers.filter((a) => a.phase === 'transfer').map((a) => a.itemRef))
+    const open = answers.answers.filter((a) => !held.has(a.itemRef))
+    return NextResponse.json({ ok: true, owner: user.id, transfer: transferCorrectTypes(open, (ref) => itemTypes[ref]), recallable: RECALLABLE }, { headers: NO_STORE })
   } catch (e) {
     console.error('[csat-imprint]', e)
     return NextResponse.json({ ok: false, error: 'unavailable' }, { status: 503, headers: NO_STORE })

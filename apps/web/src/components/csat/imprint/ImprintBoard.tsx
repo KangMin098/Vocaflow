@@ -67,6 +67,7 @@ export function ImprintBoard({ onDueCount }: { /** 차례 칸 수가 바뀔 때 
   const [server, setServer] = useState<Server | null>(null)
   const [open, setOpen] = useState<Open | null>(null)
   const [caption, setCaption] = useState<string | null>(null)
+  const [showAll, setShowAll] = useState(false)
   const recallRef = useRef<HTMLDivElement | null>(null)
   const shown = useRef(false)
 
@@ -181,6 +182,8 @@ export function ImprintBoard({ onDueCount }: { /** 차례 칸 수가 바뀔 때 
   }
 
   const openCell = open && board ? board.flatMap((c) => c.cells).find((x) => x.typeId === open.type) ?? null : null
+  // 만나지 않은 유형은 접어 둔다 — 빈 칸이 「오늘 할 한 가지」를 화면 아래로 밀지 않게(DESIGN §0 첫 화면)
+  const unmet = board ? board.flatMap((c) => c.cells).filter((c) => !c.met).length : 0
   const form = openCell?.entry ? recallFormFor(openCell.entry.fills) : 'line'
 
   return (
@@ -202,7 +205,7 @@ export function ImprintBoard({ onDueCount }: { /** 차례 칸 수가 바뀔 때 
           <li><span className={b.mini} data-n="1" aria-hidden="true"><i /><i /><i /></span>한 줄을 채움 = 받침</li>
           <li><span className={b.mini} data-n="2" aria-hidden="true"><i /><i /><i /></span>새 문항에 혼자 씀 = 움직임</li>
           <li><span className={b.mini} data-n="3" aria-hidden="true"><i /><i /><i /></span>며칠 뒤 다시 떠올림 = 등</li>
-          <li><span className={b.mini} data-n="0" aria-hidden="true"><i /><i /><i /></span>점선 = 아직 만나지 않음</li>
+          {showAll ? <li><span className={b.mini} data-n="0" aria-hidden="true"><i /><i /><i /></span>점선 = 아직 만나지 않음</li> : null}
         </ul>
         <div className={b.grid}>
           {(board ?? boardOf({ formulas: [] }, [], 0)).map((col) => {
@@ -218,7 +221,7 @@ export function ImprintBoard({ onDueCount }: { /** 차례 칸 수가 바뀔 때 
                 <p className={`${b.toolNext} break-keep`} data-testid={`tool-next-${col.root}`}>{ready ? build.say : ''}</p>
               </div>
               <ul className={b.col}>
-                {col.cells.map((cell) => (
+                {col.cells.filter((cell) => showAll || cell.met).map((cell) => (
                   <li key={cell.typeId}>
                     <button
                       type="button"
@@ -243,6 +246,11 @@ export function ImprintBoard({ onDueCount }: { /** 차례 칸 수가 바뀔 때 
             )
           })}
         </div>
+        {unmet ? (
+          <button type="button" className={`${b.more} break-keep`} aria-expanded={showAll} onClick={() => setShowAll((v) => !v)} data-testid="imprint-board-more">
+            {showAll ? '아직 만나지 않은 유형 접기' : `아직 만나지 않은 유형 ${unmet}개 보기`}
+          </button>
+        ) : null}
         {open ? (
           <div ref={recallRef} className={b.recall} tabIndex={-1} role="region" aria-label={`${typeName(open.type)} 한 줄 떠올리기`} data-testid="imprint-recall" data-type={open.type} data-status={open.status} data-form={form} data-done={open.status === 'ready' && open.done}>
             <p className={`${b.recallName} break-keep`}>{typeName(open.type)}</p>

@@ -27,6 +27,9 @@
 .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .colHead { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 15px; font-weight: 700; }
 .lead { margin: 4px 0 12px; font-size: 15px; color: var(--im-sub); }
+.more { display: block; min-height: 44px; margin: 12px auto 0; padding: 8px 16px; border: 1px solid var(--im-line); border-radius: 999px; background: var(--im-panel); color: var(--im-ink); font: inherit; font-size: 15px; cursor: pointer; }
+.more:hover { border-color: var(--im-past); }
+.more:focus-visible { outline: 2px solid var(--im-ask); outline-offset: 2px; }
 .tool { margin: 0 0 8px; padding: 6px 8px 8px; border-radius: 12px; background: var(--im-ground); }
 .toolNext { min-height: 2.9em; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--im-sub); text-align: center; }
 
@@ -71,3 +74,8 @@
 .note { margin: 0; font-size: 14px; color: var(--im-sub); }
 .close { align-self: flex-start; min-height: 44px; padding: 8px 14px; border: 1px solid var(--im-line); border-radius: 999px; background: var(--im-panel); color: var(--im-ink); font: inherit; font-size: 14px; cursor: pointer; }
 .close:focus-visible { outline: 2px solid var(--im-ask); outline-offset: 2px; }
+/* 휴대폰 — 도구 넷이 화면을 다 차지하지 않게 그림 옆에 말을 둔다 */
+@media (max-width: 520px) {
+  .tool { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .toolNext { min-height: 0; margin: 0; text-align: left; }
+}

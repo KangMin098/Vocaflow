@@ -6,6 +6,7 @@ const h = vi.hoisted(() => ({
   user: { id: 'u1' } as { id: string } | null,
   record: null as unknown,
   answers: { status: 'ok', answers: [] } as unknown,
+  held: [] as string[],
 }))
 
 vi.mock('server-only', () => ({}))
@@ -21,6 +22,7 @@ vi.mock('@/lib/supabase/admin', () => ({
   }),
 }))
 vi.mock('@/lib/csat/attempts/item-answer', () => ({ loadItemAnswers: async () => h.answers }))
+vi.mock('@/lib/csat/embargo-gate', () => ({ embargoedItemIds: async (ids: string[]) => new Set(ids.filter((x) => h.held.includes(x))) }))
 vi.mock('@/lib/csat/rail-data', () => ({ itemTypeMap: async () => ({ '2026#31': 'R-BLANK', '2026#36': 'R-ORDER' }) }))
 
 import { TAKEAWAYS } from '@/lib/csat/takeaway'
@@ -32,6 +34,7 @@ const base = { version: 1, seed: 1, onboarded: true, predictions: [], queue: [],
 
 beforeEach(() => {
   h.user = { id: 'u1' }
+  h.held = []
   h.record = { ...base, formulas: [{ tag: 'a', text: 'x', type: 'R-BLANK', sources: ['2026#31'], from: 'theater', cases: { '2026#31': 'c' } }] }
   h.answers = { status: 'ok', answers: [
     { itemRef: '2026#31', phase: 'transfer', isCorrect: true },
@@ -51,6 +54,10 @@ describe('/api/csat/imprint', () => {
     expect(j.transfer).toEqual(['R-BLANK'])
     expect(j.recallable).toContain('R-BLANK')
     expect(JSON.stringify(j)).not.toContain('2026#')
+  })
+  it('정답 공개를 보류한 시험의 문항은 막대 ② 에 세지 않는다', async () => {
+    h.held = ['2026#31']
+    expect((await (await get()).json()).transfer).toEqual([])
   })
   it('채운 유형은 한 줄 하나를 준다', async () => {
     const j = await (await get('?type=R-BLANK')).json()

@@ -67,3 +67,5 @@
   .link path { stroke-dashoffset: 0; opacity: 0; transition: opacity .4s; }
   .link[data-on='true'] path { opacity: 1; }
 }
+/* 휴대폰 — 띠의 작은 아이콘이 글자를 좁게 밀지 않게 */
+@media (max-width: 520px) { .bandGlyphs { display: none; } }
