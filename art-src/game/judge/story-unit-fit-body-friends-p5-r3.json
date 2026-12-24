@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-body-friends-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "종이 공예 질감과 빛은 기준에 맞고, 손은 팔에 자연스럽게 이어져 문장의 핵심이 분명하다. 다만 큰 둥근 귀와 얼굴·머리 비율이 모모 원화와 달라 같은 캐릭터로 보기 어렵다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r3",
+    "date": "2026-12-23"
+  }
+}

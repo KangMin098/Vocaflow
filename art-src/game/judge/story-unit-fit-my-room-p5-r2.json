@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-my-room-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "열린 골판지 상자와 주황색 줄무늬 종이 고양이가 원화와 같은 형태로 나란히 보입니다. 문장에 없는 대상이나 동작은 없습니다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

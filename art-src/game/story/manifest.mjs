@@ -7,7 +7,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { ALL_PAGES, ALL_MASTERS as MASTERS, STORY_PAGES, isR8, isR9 } from './story-prompts.mjs'
+import { ALL_PAGES, ALL_MASTERS as MASTERS, STORY_PAGES, isR8, isR9, isFix, isFix10 } from './story-prompts.mjs'
 import { masterFile } from './story-r8.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -20,7 +20,7 @@ const out = []
 for (const p of ALL_PAGES) {
   const [sid, unitNo, n, text] = p
   const id = `story-${sid}-p${n}`
-  const files = fs.readdirSync(judgeDir).filter((f) => f.startsWith(`story-${sid}-p${n}-r`)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+  const files = fs.readdirSync(judgeDir).filter((f) => f.startsWith(`story-${sid}-p${n}-r`) && !f.endsWith('.small.json')) // 9회차: 작은 모델 판정(.small.json)은 증거로만 둔다.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
   const verdicts = files.map((f) => { const d = JSON.parse(fs.readFileSync(path.join(judgeDir, f), 'utf8')); const k = Object.keys(d).find((x) => x !== '_meta'); return { file: f, attempt: Number(f.match(/-r(\d+)\.json$/)[1]), ...d[k] } })
   const last = verdicts[verdicts.length - 1]
   const png = path.join(HERE, sid, `p${n}.png`)
@@ -30,7 +30,7 @@ for (const p of ALL_PAGES) {
   const attempts = Math.max(0, ...imgKs, ...verdicts.map((v) => v.attempt))
   const wasR7 = STORY_PAGES.some((q) => q[0] === sid && q[2] === n)
   const r7pass = isR8(p) && wasR7 ? verdicts.filter((v) => v.verdict === 'pass').sort((a, b) => a.attempt - b.attempt)[0] : null
-  const row = { story_id: sid, unitNo, page: n, text, attempts, judged: verdicts.length, round: isR9(p) ? 'r9' : isR8(p) ? (wasR7 ? 'r8-redraw' : 'r8') : 'r7' }
+  const row = { story_id: sid, unitNo, page: n, text, attempts, judged: verdicts.length, round: isFix10(p) ? 'r10-fix' : isFix(p) ? 'r9-fix' : isR9(p) ? 'r9' : isR8(p) ? (wasR7 ? 'r8-redraw' : 'r8') : 'r7' }
   if (r7pass) row.redraw_from_attempt = r7pass.attempt + 1
   if (last?.verdict === 'pass' && fs.existsSync(png)) {
     const webp = path.join(HERE, sid, `p${n}.webp`)

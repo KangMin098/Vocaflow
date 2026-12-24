@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-body-friends-p5.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Show the same Momo monkey as the master, with a single attached light-brown open hand beside the face, no other characters.",
+    "note": "종이 결·두께와 따뜻한 조명은 기준 재료와 잘 맞고 손은 팔에 자연스럽게 이어져 문장도 읽힙니다. 하지만 화면의 원숭이는 모모 원화와 닮았으며, 문장에 없는 핍이 등장합니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

@@ -25,21 +25,21 @@
     "from": "unit-fit-sky-things/p5",
     "frozen_r7": true,
     "file": "art-src/game/story/masters/cup.png",
-    "sha256": "fc80af4188f8c3f14632933b367b6046935c38e957f855ef2a39aab95d73d06b"
+    "sha256": "8e5412061419a3ee392c7602e91a060a354861dc6d95ebff6df20a689eb4b135"
   },
   {
     "word": "book",
     "from": "unit-fit-sky-things/p6",
     "frozen_r7": true,
     "file": "art-src/game/story/masters/book.png",
-    "sha256": "c297e997015bb80d54aa77998839d4a832b0c7b34109300da9b60416ed43e486"
+    "sha256": "a0293289604bae883a60fc0d795371e7f5190931979140fe3659fa8f99fa012b"
   },
   {
     "word": "egg",
     "from": "unit-fit-sky-things/p8",
     "frozen_r7": true,
     "file": "art-src/game/story/masters/egg.png",
-    "sha256": "abbf6dfe40d24d4006b3eec1dc0264a9d4c17dce3ea0a79d245d2558d3943973"
+    "sha256": "289bebbdf7c15bccb57eeff6662639af07f3ddab8d44b69e42292ca495d56da4"
   },
   {
     "word": "cat",
@@ -124,5 +124,124 @@
     "frozen_r7": false,
     "file": "art-src/game/story/masters/shoe.png",
     "sha256": "b4285b6353434a0f7edeab228813cea6e0296b3e36e41b34d02dc10f74524b79"
+  },
+  {
+    "word": "door",
+    "from": "unit-fit-my-room/p1",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/door.png",
+    "sha256": "e853331f027e5fc3964558aab9820b1f3c5ed2aa65747026345ac2c7f4f39d9c"
+  },
+  {
+    "word": "family4",
+    "from": "unit-fit-my-family/p5",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/family4.png",
+    "sha256": "ba6adab2c64f20fafa225cb1c1cf220eb00c10f8cdddea295a2e8eb37a2b8399"
+  },
+  {
+    "word": "dad",
+    "from": "unit-fit-my-family/p2",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/dad.png",
+    "sha256": "2b5ff873e4e0ee2de0d4b2d4c6a92990b22cf448078d0363f0240a59b4d73ec9"
+  },
+  {
+    "word": "brother",
+    "from": "unit-fit-my-family/p3",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/brother.png",
+    "sha256": "01a74c05138cce1b8e44e7f62cd3c075e4f4d0543f5e62899df4eb27d965eae9"
+  },
+  {
+    "word": "sister",
+    "from": "unit-fit-my-family/p4",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/sister.png",
+    "sha256": "1926f8bf64e8230709df4cfc86faea56e62c86d002d76225ca06c9ddea199b71"
+  },
+  {
+    "word": "family5",
+    "from": "unit-fit-my-family/p6",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/family5.png",
+    "sha256": "71a1026686d251ff2e0d0d25a2caf1bf4e843c033cfbdabe4422ab2d6c06bc92"
+  },
+  {
+    "word": "tree",
+    "from": "unit-fit-big-small/p2",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/tree.png",
+    "sha256": "b9657e79fe2d812da9fc9bb3743bd3412343490f172d2228c0638cadff7a76f3"
+  },
+  {
+    "word": "mouse",
+    "from": "unit-fit-big-small/p3",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/mouse.png",
+    "sha256": "e293608a0c416a9078869a58c693a412d42422a73cbfbff7e1e6ac52f7fa97a1"
+  },
+  {
+    "word": "car",
+    "from": "unit-fit-big-small/p4",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/car.png",
+    "sha256": "09e9e91e2c6e69e63c05aecc6da990fbc6e826d0e57d5d6c87cef8faca1fcabc"
+  },
+  {
+    "word": "dog",
+    "from": "unit-fit-animals/p2",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/dog.png",
+    "sha256": "5dc7e7e8d477cfa7c5fdc3e00802523b16fde48c57c8a258c0f06e1ecf04dd73"
+  },
+  {
+    "word": "bird",
+    "from": "unit-fit-animals/p3",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/bird.png",
+    "sha256": "f99042fe73600b4bac71adc7cf7e831cbcd0823d6788ae25469e02ea6b5d1202"
+  },
+  {
+    "word": "cow",
+    "from": "unit-fit-animals/p4",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/cow.png",
+    "sha256": "a49dfdca6cf202d682e1ffe183e098afdcb6e3aba5dcb160c073177377e514ba"
+  },
+  {
+    "word": "fish",
+    "from": "unit-fit-animals/p6",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/fish.png",
+    "sha256": "e2a05ca70bc3bee55c5492e200701d56d11c6d492afb2e5930d4c139e75aba5f"
+  },
+  {
+    "word": "milk",
+    "from": "unit-fit-breakfast/p3",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/milk.png",
+    "sha256": "61bd1404d1adf2ccb57866393a011b2763f57efa593f8b24777496af4c4f1a2d"
+  },
+  {
+    "word": "water",
+    "from": "unit-fit-breakfast/p5",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/water.png",
+    "sha256": "d9fa3eaacc19ae1021704a479e4c7119bf4c0fff079789061770203a43ae2904"
+  },
+  {
+    "word": "momofoot",
+    "from": "unit-fit-body-friends/p6",
+    "frozen_r7": true,
+    "file": "art-src/game/story/masters/momofoot.png",
+    "sha256": "fff8a7912c7918e2c920f5193ac2aa366924fd16f5f184b51d5b9bab3890dfd0"
+  },
+  {
+    "word": "pipfoot",
+    "from": "unit-fit-feet-go/p2",
+    "frozen_r7": false,
+    "file": "art-src/game/story/masters/pipfoot.png",
+    "sha256": "1e8eed9797e94032a4bb1fb90d3013b90ebcb20f31f7df46b9314678147f1b5c"
   }
 ]

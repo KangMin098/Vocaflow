@@ -77,11 +77,14 @@
     }
     return 'send-stuck'
   }
+  // 9회차 감시 심장박동: 1분마다 recv 에 story/__beat_<탭이름> 을 묻는다(감시기가 10분 넘게 없으면 탭 묶음이 죽은 것으로 본다)
+  W.__beat = (done = false) => { try { if (W.__bw && !W.__bw.closed && Date.now() - (W.__lastBeat || 0) > 55000 || done) { W.__lastBeat = Date.now(); W.__bw.postMessage({ get: `story/__beat${done ? 'done' : ''}_${W.__bwName || 'tab'}` }, '*') } } catch { /* 다리 없음 */ } }
   W.__waitImg = async (ms) => {
     const t0 = Date.now()
     let idle = 0
     while (Date.now() - t0 < ms) {
       await sleep(2000)
+      W.__beat()
       const img = W.__imgs().filter((i) => !(W.__prev || new Set()).has(i.src)).pop()
       idle = W.__busy() ? 0 : idle + 2000
       if (img && idle >= 8000) return img
@@ -276,21 +279,25 @@
   }
   // __run9 (9회차): 책 한 권 = 대화 하나. 기준 그림·원화는 그 대화에서 한 번만 올리고, 같은 대화에서 그 책의 쪽을 차례로(다시 그리기 포함) 이어 그린다.
   //   끝 판단은 화면 캡처가 아니라 받은 파일(recv 저장 → __state9.json 의 judging/pass)로 한다. 한 탭에 한 흐름(토큰).
-  const userTurns = () => document.querySelectorAll('[data-message-author-role="user"]').length
+  // 9회차 보강: ChatGPT 화면에서 [data-message-author-role] 가 사라져(0개) 보냄을 못 알아 매번 5분 뒤 send-stuck 이 났다 —
+  //   보냄 = 보내기 단추를 누른 뒤 작성창이 비었거나 중지 단추가 보임. 심장박동은 탭 안 타이머로 1분마다(감시기 TAB_DEAD 용).
+  // 9회차 실행 중 발견: 크롬이 뒤에 깔린 탭을 몇 분씩 얼려(20:35~20:42 박동 0) 생성 흐름이 멈췄다 — Web Lock 을 쥔 쪽은 얼리지 않는다
+  if (!W.__keepLock) { W.__keepLock = true; navigator.locks?.request(`vf-keepalive-${W.__bwName || 'tab'}`, () => new Promise(() => {})) }
+  if (!W.__beatIv) W.__beatIv = setInterval(() => { try { if (W.__bw && !W.__bw.closed) W.__bw.postMessage({ get: `story/__beat${W.__state?.s === 'done' ? 'done' : ''}_${W.__bwName || 'tab'}` }, '*') } catch { /* 다리 없음 */ } }, 55000)
   W.__sendIn = async (text) => {
     W.__prev = new Set(W.__imgs().map((i) => i.src))
-    const n0 = userTurns()
+    let clicked = false
     const e = ed(); e.focus(); document.execCommand('selectAll'); document.execCommand('insertText', false, text)
     const t0 = Date.now()
     let tries = 0
     while (Date.now() - t0 < 300000) {
       await sleep(2000)
-      if (userTurns() > n0) return 'sent'
+      if (clicked && (W.__busy() || !(ed()?.innerText || '').trim())) return 'sent'
       if (document.querySelector('[role="progressbar"], circle[stroke-dasharray]')) continue
       if (W.__busy()) continue
       const b = sendBtn()
-      if (b && !b.disabled) b.click()
-      else if (++tries % 3 === 0) { const x = ed(); x.focus(); x.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })) }
+      if (b && !b.disabled) { b.click(); clicked = true }
+      else if (++tries % 3 === 0) { const x = ed(); x.focus(); x.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); clicked = true }
     }
     return 'send-stuck'
   }
@@ -305,6 +312,7 @@
         let inChat = false
         let idle = 0
         for (let loop = 0; loop < 3000 && W.__runTok === tok; loop++) {
+          W.__beat()
           const st = await readJson('story/__state9.json')
           if (!st) { await sleep(10000); continue }
           const mine = pages.map((p) => [p, st[p.id]])
@@ -338,7 +346,7 @@
           if (!saved) { log({ id: p.id, k: s.k, s: 'gave-up-generation' }); await sleep(60000) }
         }
       }
-    } finally { if (W.__runTok === tok) W.__state = { s: 'done' } }
+    } finally { if (W.__runTok === tok) { W.__state = { s: 'done' }; W.__beat(true) } }
     return 'done'
   }
   return 'tab8 ok'

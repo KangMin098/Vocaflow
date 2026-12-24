@@ -9,8 +9,16 @@ import { STYLE } from '../tools/prompts.mjs'
 import { R8_PAGES as R8_ONLY, MASTERS as R8_MASTERS, refs8, storyPrompt8 } from './story-r8.mjs'
 import { R9_PAGES, R9_MASTERS } from './story-r9.mjs'
 // 9회차 쪽도 8회차와 같은 형식·프롬프트(storyPrompt8)를 쓴다 — 「새 형식」 목록에 합친다
-const R8_PAGES = [...R8_ONLY, ...R9_PAGES]
-export const ALL_MASTERS = { ...R8_MASTERS, ...R9_MASTERS }
+import { R9_FIX, R9_FIX_MASTERS } from './story-r9fix.mjs'
+import { R10_FIX, R10_FIX_MASTERS } from './story-r10fix.mjs'
+// 9회차 ① 정리 쪽(R9_FIX)은 같은 쪽의 7·8회차 장면을 덮어쓴다
+// 10회차 정리 쪽(R10_FIX)은 9회차 정리 장면까지 덮어쓴다
+const R10_KEYS = new Set(R10_FIX.map((p) => `${p[0]}#${p[2]}`))
+const FIX_KEYS = new Set([...R9_FIX, ...R10_FIX].map((p) => `${p[0]}#${p[2]}`))
+export const isFix10 = (p) => R10_KEYS.has(`${p[0]}#${p[2]}`)
+export const isFix = (p) => FIX_KEYS.has(`${p[0]}#${p[2]}`)
+const R8_PAGES = [...R8_ONLY.filter((p) => !isFix(p)), ...R9_PAGES, ...R9_FIX.filter((p) => !isFix10(p)), ...R10_FIX]
+export const ALL_MASTERS = { ...R8_MASTERS, ...R9_MASTERS, ...R9_FIX_MASTERS, ...R10_FIX_MASTERS }
 export const isR9 = (p) => R9_PAGES.some((x) => x[0] === p[0] && x[2] === p[2])
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))

@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p2.r5": {
+    "verdict": "fail",
+    "checks": {
+      "paper": false,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Use a clearly layered paper-cut texture with visible paper thickness and edge shadows. Show only Pip’s arm and open hand as the sentence describes; remove the compass pendant, clothes details, tail, and other unrelated character features.",
+    "note": "그림은 종이 오리기보다 부드러운 점토·플라스틱 인형처럼 보입니다. 팔과 손은 분명하지만 문장에 없는 나침반 목걸이, 꼬리, 옷과 장식이 함께 나옵니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r5",
+    "date": "2026-12-23"
+  }
+}

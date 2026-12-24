@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-dress-up-p1.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show the same monkey Momo as the master, from the shoulders up, with his whole face and both ears visible. Make the brown paper hair on top large and clearly the focus; remove all clothing and keep a plain cream paper backdrop.",
+    "note": "종이 질감과 조명은 기준 재료와 맞고, 글자나 화면 결함은 보이지 않습니다. 하지만 원화의 모모와 달리 얼굴과 귀가 원숭이 형태로 읽히지 않고, 초록 옷이 문장에 없는 대상이며 갈색 머리가 뚜렷한 초점이 아닙니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

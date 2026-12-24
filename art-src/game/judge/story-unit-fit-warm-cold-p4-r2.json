@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-warm-cold-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 아가미는 양쪽 세 가닥씩이며, 원화와 같은 노란 초승달이 보인다. 팔을 꽉 감싼 자세와 떨림 선, 옅은 얼음빛 볼과 찡그린 표정으로 추위가 분명하게 표현되었다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

@@ -13,10 +13,11 @@ import { Bush, CloudPuff, Flower, HornBird, Hill, PaperMoon, PaperStar, PaperSun
 import { PaperCutWord } from './PaperCutWord'
 import './paper-word-motion.css'
 import { wordCount, wordMotion } from './motion/word-motion'
-import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { ArtScene, artSceneAttrs, gameAsset, useGameArtOn, useLayer } from './game-art/context'
 import { useRegisterActiveScene } from './game-art/active-scene'
 import { useMouthPose } from './game-art/lipsync'
 import { wordArtScreen } from './game-art/word-art'
+import { usePrewarm } from './game-art/prewarm'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import './paper-activity.css'
 
@@ -198,6 +199,8 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
   // 시작 화면·앞 화면을 이 화면 그림이 풀릴 때까지 붙잡는다 — 그 사이 빈 그루터기·크림 바탕 0(r5 §1)
   const self = useRef<HTMLDivElement>(null)
   useHoldScene(self)
+  // r9: 마침 화면 바탕(섬 1 새벽 하늘·풀밭)을 고르는 동안 받아 풀어 둔다 — 마지막 문항 뒤 앞 화면을 붙잡는 시간이 짧아진다
+  usePrewarm(artOn ? [gameAsset('home1-far')?.src, gameAsset('home1-mid')?.src] : [], 1200)
 
   return (
     <div ref={self} className="pc-choice" {...artSceneAttrs('choose', artOn)} data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}

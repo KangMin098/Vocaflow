@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p2.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show one complete pink arm and open hand clearly in frame, with no major character features cut off at the edges. Keep the plain cream paper background and the same Pip design.",
+    "note": "종이 결·두께와 조명은 기준에 맞고, 팔과 손도 분명합니다. 하지만 핍의 얼굴과 몸이 화면 밖으로 크게 잘려 있으며, 문장에 없는 얼굴·아가미·옷이 함께 보여 장면이 팔과 손에 집중되지 않습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

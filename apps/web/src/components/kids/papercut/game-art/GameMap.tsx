@@ -373,7 +373,12 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   const summit = onPath ? ISLAND1_PATH_SUMMIT : ISLAND1_SUMMIT
   const spot = (n: IslandNode) => spots[Math.min(n.level, 4)][Math.min(n.index, 5)]
   // 장면 층(Pixi) — 되면 배경·자리·핍을 캔버스가 그리고 DOM 단추는 같은 좌표에서 누름만 받는다. WebGL 이 없으면 아래 DOM 그림 그대로.
-  const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused, !deferCanvas)
+  // r9: 이미 세운 장면 층(숨겨 데운 섬)은 당기는 동안에도 떼지 않는다(멈춘 채 둔다) — 떼었다가 섬에 들어온 뒤 다시 세우느라
+  //   WebGL 준비·텍스처 올리기 동안 둥근 가림 판이 0.3~1초 굳었다(r8 모션 채점). 아직 세우지 않았을 때만 당기기 뒤로 미룬다.
+  const [stageKept, setStageKept] = useState(!deferCanvas)
+  useEffect(() => { if (!deferCanvas) setStageKept(true) }, [deferCanvas])
+  const stageOn = !deferCanvas || stageKept
+  const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused, stageOn)
   const scene = useRef<IslandSceneHandle | null>(null)
   // 장면 카메라를 따라가는 DOM 층(깃발 줄·종이배·자리 단추) — 매 프레임 React 를 거치지 않고 변수만 바꾼다
   const camLayer = useRef<HTMLDivElement | null>(null)
@@ -459,7 +464,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   }, [bg, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
     <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
-      {!deferCanvas && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
+      {stageOn && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
