@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u4-p7.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": "guitar 1; strings 5 (sound hole and body); bridge pins 5; tuning pegs 6 (3 left, 3 right)",
+    "fix": "Draw the guitar with EXACTLY SIX thin strings: six evenly spaced string lines running from six bridge pins over the round sound hole and up the fretboard to six tuning pegs (three on each side of the headstock). The bridge must show a row of exactly six round pins. Make it a full-size six-string acoustic guitar with a wider fretboard, not a small ukulele-like body.",
+    "note": "종이 질감·빛·바탕(초록 풀밭, 연한 종이 하늘)은 기준과 맞고 글자·해·음표·손·다른 물건은 없다. 그러나 확대해 세면 줄은 다섯 줄, 브리지 핀도 다섯 개이고 줄감개만 여섯 개라 「six strings」가 맞지 않으며, 줄 수 불일치로 여전히 우쿨렐레처럼 보인다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true
+    },
+    "seen": [
+      "guitar 1 (warm-brown, round sound hole, leaning upright on meadow)",
+      "strings 5",
+      "bridge pins 5",
+      "tuning pegs 6",
+      "green paper meadow",
+      "soft peach paper sky"
+    ]
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p7.r2.png",
+    "image_sha256": "88b95fffbd8da1981ec28fe77043e3db62df13ac05568997323568bce1d72e2c",
+    "list": {
+      "must": [
+        "guitar, exactly 1, warm-brown wood, round sound hole, six strings, leaning upright on the meadow"
+      ],
+      "not": [
+        "anyone playing it",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

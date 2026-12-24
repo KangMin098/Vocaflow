@@ -164,7 +164,8 @@ export function claim(slot: Slot): void {
   active = slot
   app.stage.addChild(slot.root)
   const { w, h } = sizeOf(slot.host)
-  if (app.renderer.width / app.renderer.resolution !== w || app.renderer.height / app.renderer.resolution !== h) {
+  // renderer.screen 은 CSS px(resolution 을 다시 나누지 않는다 — DPR 2 에서 장면마다 백버퍼를 다시 만들던 것)
+  if (app.renderer.screen.width !== w || app.renderer.screen.height !== h) {
     app.renderer.resize(w, h)
     slot.resize(w, h)
   }
@@ -256,15 +257,21 @@ function frame(dtMs: number): void {
 
 /* ── 그림 미리 올리기(프레임마다 한 장) ───────────────────────────── */
 const uploaded = new Set<string>()
+/** 미리 올리기로 받은 그림 — 떠난 장면의 늦춘 정리가 내리지 않는다(곧 올 섬이 쓴다) */
+const pinned = new Set<string>()
+/** 정리가 내려도 되는 그림인가(미리 받아 둔 것은 아니다) */
+export function isPinned(url: string): boolean { return pinned.has(url) }
 /** 그림을 받아 두고(Assets 캐시) 프레임마다 한 장씩 GPU 에 올린다. 전환 중이면 끝난 뒤에. 재실행 안전(올린 것은 건너뜀). */
 export function preloadTextures(urls: readonly string[]): void {
+  for (const u of urls) if (u) pinned.add(u)
   const want = [...new Set(urls.filter(Boolean))].filter(u => !uploaded.has(u))
   if (!want.length) return
   void acquireEngine().then(async ({ PIXI, app }) => {
     try {
       await PIXI.Assets.load(want)
       for (const u of want) {
-        await new Promise<void>(r => afterTransition(() => requestAnimationFrame(() => r())))
+        // 프레임을 받은 그 순간에도 전환이 아니어야 올린다(판정과 프레임 사이에 전환이 시작될 수 있다)
+        for (;;) { await new Promise<void>(r => afterTransition(() => requestAnimationFrame(() => r()))); if (!inTransition()) break }
         if (uploaded.has(u) || !PIXI.Assets.cache.has(u)) continue
         const src = PIXI.Assets.get(u)?.source
         const texSys = (app.renderer as unknown as { texture?: { initSource?: (s: unknown) => void } }).texture

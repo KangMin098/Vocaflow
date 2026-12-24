@@ -9,7 +9,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Application, Container } from 'pixi.js'
 import { FrameGovernor, type Feature } from './core'
-import { acquireEngine, afterTransition, apply, capNow, claim, drop, forgetUploaded, idle, redraw, releaseEngine, warmOffscreen, type Pixi, type Slot } from './stage-engine'
+import { acquireEngine, afterTransition, apply, capNow, claim, drop, forgetUploaded, idle, isPinned, redraw, releaseEngine, warmOffscreen, type Pixi, type Slot } from './stage-engine'
 
 export type SceneContext = {
   PIXI: Pixi
@@ -45,6 +45,8 @@ const liveUrls = new Map<string, number>()
 /** 장면 정리를 미루는 시간 — 화면 넘김 움직임(바다→섬 0.72초)이 끝난 뒤 */
 const TEARDOWN_DELAY_MS = 900
 const TEARDOWN_IDLE_MAX_MS = 4000
+/** 지금 짓고 있는 장면 수 — 짓는 동안 받은 그림은 아직 liveUrls 에 없으므로 그동안은 그림을 내리지 않는다 */
+let building = 0
 
 /** 서 있는 장면 층(장면 상자 → 곧바로 멈추기). React 갱신을 기다리지 않고 멈출 때 쓴다(바다→섬 당기기 시작 프레임). */
 const stages = new Map<HTMLElement, () => void>()
@@ -133,8 +135,10 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         if (cancelled) return
         root = new PIXI.Container()
         const size = () => ({ w: Math.max(1, el.clientWidth), h: Math.max(1, el.clientHeight) })
-        handle = await buildRef.current({ PIXI, app, root, host: el, size, reduced })
-        if (cancelled) return
+        building++
+        try { handle = await buildRef.current({ PIXI, app, root, host: el, size, reduced }) } finally { building-- }
+        // 짓는 사이 떠났으면 장면이 만든 것(generateTexture 등)을 여기서 부순다 — 맥락을 버리지 않으므로 그대로 두면 쌓인다
+        if (cancelled) { handle.destroy?.(); handle = null; return }
         held = [...handle.urls]
         for (const u of held) liveUrls.set(u, (liveUrls.get(u) ?? 0) + 1)
         stats.textures = handle.urls.length
@@ -197,10 +201,13 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
       const urls = held
       const P = PIXI
       // 그리기는 곧바로 멈추고(캔버스를 뗌), 장면 그릇 부수기·텍스처 내리기는 전환이 끝난 뒤 한가한 틈에 — 맥락은 지우지 않는다
+      let tries = 0
       const teardown = () => {
+        // 다른 장면이 짓는 중이면(같은 그림을 받고 있을 수 있다) 끝난 뒤에 — 최대 10번 미룬다
+        if (building > 0 && tries++ < 10) { window.setTimeout(() => idle(teardown, TEARDOWN_IDLE_MAX_MS), 500); return }
         deadRoot?.destroy({ children: true, texture: false, textureSource: false })
         if (P && urls.length) {
-          const cached = urls.filter(u => (liveUrls.get(u) ?? 0) === 0 && P.Assets.cache.has(u))
+          const cached = urls.filter(u => (liveUrls.get(u) ?? 0) === 0 && !isPinned(u) && P.Assets.cache.has(u))
           if (cached.length) { forgetUploaded(cached); void P.Assets.unload(cached).catch(() => undefined) }
         }
       }
