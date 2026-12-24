@@ -53,3 +53,4 @@
 - **비(rain) = 비구름 + 빗방울**: 문장이 rain 을 말하면 빗방울이 떨어져 나오는 비구름(회색·흰 종이 구름 하나)은 문장에 **있는 것**으로 본다 — 「문장에 없는 것」으로 실패시키지 않는다. 어드민 꾸러미 질문(「비구름이 있는 그림은 어느 것인가요?」)이 그 구름을 묻는다. `unit-fit-feelings` p3 은 비구름이 **보여야** 통과다(없으면 sentence 실패, fix 에 「비구름을 그려 넣기」). 구름이 화면 가장자리에서 잘리면 edges 실패로 적는다.
 - **같은 책 안 같은 물건은 같은 모양·색**: 앞 쪽(이어 붙인 쪽)과 같은 인물이 같은 물건을 쓰면 색이 같아야 한다(예: `unit-fit-warm-cold` p2·p4 의 파란 모자). 다르면 match 실패.
 - **my / our 단서**: 「my」 쪽은 그 물건이 화자 앞에 가깝게 크게, 「our」 쪽은 둘 이상이 같은 물건을 함께 나누는 모습이 보여야 sentence 통과.
+- **핍 손 모양(`pip`, 채점 r10 지적)**: 핍의 손은 첫째 기준 그림(ref-pip)처럼 **작고 뭉툭한 둥근 손**(위 가장자리에 짧은 둥근 혹 서너 개)이다. 핍의 손이 길게 갈라진 다섯 손가락·사람 손처럼 그려져 있으면 `pip` false, `fix` 에 "small rounded stubby paw like the reference Pip, only three short rounded nubs, NOT five separate fingers" 를 넣는다. 출력에 `"hand": "stubby"|"fingers"|null`(핍의 손이 안 보이면 null)을 함께 적는다.
