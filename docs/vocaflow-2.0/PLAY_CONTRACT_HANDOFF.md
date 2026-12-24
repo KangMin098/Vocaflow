@@ -6,6 +6,12 @@
 
 현재 판: **15** (판 15 = 2026-12-25 꾸러미 `listen_read`(눌러 들을 낱말) · 개발 열림 `pressWords` — 판 1~14 칸은 그대로)
 
+> **그림 판정 — 지금 쓰는 길(2026-12-25 19차 · PLAY_GAME_ART_DESIGN 보완 3 · 칸 변경 없음)**
+> - Codex 주간 한도가 풀릴 때까지(초기화 **2026-12-27 07:33 KST** · `scripts/play/open-books/reviews/r17/judge/codex/weekly.jsonl` resetsAt) 그림은 **Claude + Gemini** 로 받는다. 둘 다 pass 받음 · **Gemini 만 fail = 「Codex 대기」**(받지 않음 · 풀리면 Codex 로) · Claude fail 보류. 모두 ai_review(사람 검수 아님).
+> - **Gemini 판정기**: main `D:/workspace/Vocaflow-main-serving/scripts/play/gemini-judge/judge.mjs` — `node --env-file=D:/workspace/Vocaflow-main-serving/apps/web/.env.local <main>/scripts/play/gemini-judge/judge.mjs art-intake --packet <packet 폴더> --out <폴더>`(글그림 대조 `text-picture --input chunk-NN.json --draft chunk-NN.claude.json --out <폴더>`). 열쇠는 `--env-file` 로만 · 헤더로만 보냄 · 로그·JSON·커밋에 적지 않음. 자세히 = 아래 「그래픽 세션용 — Gemini 그림 판정기」.
+> - **받기**: `node scripts/play/art-intake/intake.mjs packet …` → Claude 판정 → Gemini 판정 → `intake.mjs merge --packet <폴더> --claude <claude.json> --gemini <gemini results.json>` → merge.json(accepted · codex_wait · held) · 장부 judge-ledger.json 에 sha 별 claude·gemini·codex_wait.
+> - 18차 일치율 기록(Claude–Gemini 75%)은 「Codex 대신 쓸 수 있는가」 판단이었다. 보완 3(사용자 설계)은 Codex 묶인 동안의 임시 길이고 Gemini 만 떨어뜨린 그림을 Codex 에 남겨 엄한 쪽 오류를 받지 않는다.
+
 ## 판 1
 
 ### 1. 꾸러미 모양

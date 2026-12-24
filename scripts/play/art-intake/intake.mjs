@@ -11,7 +11,8 @@
 //   words-isl3 형식(12회차 기존): record.json(words[w].pic_sha256·judge·from) + judge/words-<sheet>-r<k>.json(cells[] · checks) + prompts.mjs 장면 글 = 보여야 할 것.
 // 사용(어드민 작업 공간 루트에서 · 쓰기는 --out 폴더와 장부뿐 · DB 쓰기 0):
 //   node scripts/play/art-intake/intake.mjs packet --repo <그래픽 저장소> --commit <해시> --adapter words-isl3|page [--judges <커밋 안 판정 경로,…>] --out <폴더>
-//   node scripts/play/art-intake/intake.mjs merge --packet <폴더> --claude <claude 판정 json> [--ledger <장부>]
+//   node scripts/play/art-intake/intake.mjs merge --packet <폴더> --claude <claude 판정 json> [--gemini <gemini results.json>] [--ledger <장부>]
+//     --gemini 를 주면 Claude + Gemini 받기(보완 3 · Codex 주간 한도 동안): 둘 다 pass 받음 · Gemini 만 fail = Codex 대기 · Claude fail 보류.
 //   Gemini 판정(18차 · main scripts/play/gemini-judge/judge.mjs): node --env-file=<main>/apps/web/.env.local <main>/scripts/play/gemini-judge/judge.mjs art-intake --packet <폴더> --out <폴더> → <out>/results.json(claude.json 과 같은 모양) · 일치율은 judge.mjs agree.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -117,6 +118,25 @@ export function mergeVerdicts(packet, claude) {
   return { rows, accepted: rows.filter((r) => r.accept).map((r) => r.id), held: rows.filter((r) => !r.accept).map((r) => r.id), agree: rows.filter((r) => r.agree).length, of: rows.length }
 }
 
+/**
+ * Claude + Gemini 받기(PLAY_GAME_ART_DESIGN 보완 3 · 19차): Codex 가 주간 한도에 묶인 동안. 그리지 않은 두 모델이 따로 본다.
+ * 둘 다 pass(그림 sha 같음) = 받음 · Gemini 만 fail(더 엄한 쪽) = 「Codex 대기」(codex_wait — 받지 않고 Codex 풀리면 Codex 로 판정) · Claude fail = 보류.
+ * 그래픽 세션 판정(packet codex 칸)은 기록만 하고 받기 판단에 쓰지 않는다. 모두 ai_review.
+ */
+export function mergeClaudeGemini(packet, claude, gemini) {
+  const cBy = new Map((claude.results ?? []).map((r) => [r.id, r])), gBy = new Map((gemini.results ?? []).map((r) => [r.id, r]))
+  const rows = packet.entries.map((e) => {
+    const c = cBy.get(e.id), g = gBy.get(e.id)
+    const base = { id: e.id, sha256: e.sha256, claude: c?.verdict ?? null, gemini: g?.verdict ?? null, graphics: e.codex?.verdict ?? null }
+    if (!c || !g) return { ...base, accept: false, codex_wait: false, why: !c ? 'claude_missing' : 'gemini_missing' }
+    if (c.sha256 !== e.sha256 || g.sha256 !== e.sha256) return { ...base, accept: false, codex_wait: false, why: 'sha_mismatch' }
+    const accept = c.verdict === 'pass' && g.verdict === 'pass'
+    const wait = c.verdict === 'pass' && g.verdict !== 'pass'
+    return { ...base, accept, codex_wait: wait, why: accept ? null : wait ? 'gemini_only_fail' : 'claude_fail', claude_note: c.note ?? '', gemini_note: g.note ?? '' }
+  })
+  return { rule: 'claude+gemini (보완 3)', rows, accepted: rows.filter((r) => r.accept).map((r) => r.id), codex_wait: rows.filter((r) => r.codex_wait).map((r) => r.id), held: rows.filter((r) => !r.accept && !r.codex_wait).map((r) => r.id), agree: rows.filter((r) => r.claude && r.claude === r.gemini).length, of: rows.length }
+}
+
 function arg(n, rest) { const i = rest.indexOf(`--${n}`); return i >= 0 ? rest[i + 1] : null }
 
 async function main() {
@@ -146,13 +166,15 @@ async function main() {
     const dir = arg('packet', rest)
     const packet = JSON.parse(fs.readFileSync(path.join(dir, 'packet.json'), 'utf8'))
     const claude = JSON.parse(fs.readFileSync(arg('claude', rest), 'utf8'))
-    const m = mergeVerdicts(packet, claude)
+    const gemini = arg('gemini', rest) ? JSON.parse(fs.readFileSync(arg('gemini', rest), 'utf8')) : null
+    const m = gemini ? mergeClaudeGemini(packet, claude, gemini) : mergeVerdicts(packet, claude)
     const ledgerFile = arg('ledger', rest) ?? LEDGER_FILE
     const ledger = readLedger(ledgerFile)
     for (const r of m.rows) if (r.claude) { const e = (ledger.shas[r.sha256] ??= {}); e.claude ??= { verdict: r.claude, date: claude.date ?? null, model: claude.model ?? null, packet: path.basename(dir) } }
+    if (gemini) for (const r of m.rows) if (r.gemini) { const e = (ledger.shas[r.sha256] ??= {}); e.gemini ??= { verdict: r.gemini, date: gemini.date ?? null, model: gemini.model ?? null, packet: path.basename(dir) }; if (r.codex_wait) e.codex_wait = true }
     fs.writeFileSync(ledgerFile, JSON.stringify(ledger, null, 1) + '\n')
     fs.writeFileSync(path.join(dir, 'merge.json'), JSON.stringify({ commit: packet.commit, ...m }, null, 1) + '\n')
-    console.log(JSON.stringify({ agree: m.agree, of: m.of, accepted: m.accepted.length, held: m.held }))
+    console.log(JSON.stringify({ rule: m.rule ?? 'claude+codex', agree: m.agree, of: m.of, accepted: m.accepted.length, codex_wait: m.codex_wait ?? [], held: m.held }))
     return
   }
   console.error('사용: intake.mjs packet|merge …'); process.exit(1)
