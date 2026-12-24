@@ -296,6 +296,14 @@
 .ph-game-far { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; user-select: none; }
 .ph-game-mid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; user-select: none; }
 .ph-game-front { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; object-fit: cover; object-position: 50% 100%; user-select: none; pointer-events: none !important; }
+/* 17차 #1 — 바탕 그림 상자가 장면 전체를 덮어 「보호자 문」·해·별의 누름을 가로챘다(걷기 2회 `blocked`: home1-far·home1-mid).
+ * 먼 바탕은 누름을 받지 않는다(가운데 그림이 늘 위에 있어 바다 반응은 원래 닿지 않았다).
+ * 가운데 그림은 하늘이 투명하다(원본 1536×1024 실측: 37.5% 위로 불투명 0) — 땅의 눌림 반응은 남기고 누름 영역만 위 30% 를 잘라 낸다.
+ * cover · 아래 맞춤이라 가로세로 1.33~1.6 패드에서 그림 윗선은 33% 아래에 온다 → 잘라도 보이는 그림은 그대로다. */
+.ph-game-far { pointer-events: none !important; }
+.ph-game-mid { clip-path: inset(30% 0 0 0); }
+/* 그림이 꺼진 화면: 문 앞 오린 구름은 꾸밈 — 문의 누름 자리를 덮지 않는다 */
+.ph-door-cloud { pointer-events: none !important; }
 
 /* 지금 돌 → 무대로(모션 지시 §6): 핍이 물건을 집고(0.3초) 카메라가 그 돌로 당겨 들어간다(0.52초). 다음 화면이 뜨면 장면째 바뀐다. */
 .ph-scene[data-diving] { animation: ph-dive 520ms cubic-bezier(.55, 0, .75, .9) 180ms forwards; }

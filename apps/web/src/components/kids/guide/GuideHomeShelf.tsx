@@ -217,7 +217,8 @@ export function GuideHomeShelf({ childId, actions, today, readVersion = 0 }: { t
     const match = term ? shelfMatch(cover.reader, term) : null
     return !term || match ? [{ cover, match }] : []
   })
-  const sources = [catalog, history, rereads]
+  // 이름은 화면에 보이지 않는다 — 어느 책장 출처가 실패했는지 걷기·지원이 단추의 data-failed 로 가린다(17차 #2).
+  const sources = [{ name: 'catalog', ...catalog }, { name: 'history', ...history }, { name: 'rereads', ...rereads }]
   const retrying = sources.some(source => source.retry === 'retrying')
   const failed = sources.filter(source => source.retry === 'failed')
   const [moreBooks, setMoreBooks] = useState(false)
@@ -239,7 +240,7 @@ export function GuideHomeShelf({ childId, actions, today, readVersion = 0 }: { t
       aria-expanded={moreBooks} onClick={() => setMoreBooks(open => !open)}>
       <LayoutGrid aria-hidden />{moreBooks ? 'Close' : 'Reading tools'}
     </button>}
-    {showRetry && <button type="button" className="shelf-retry" aria-disabled={retrying}
+    {showRetry && <button type="button" className="shelf-retry" aria-disabled={retrying} data-failed={failed.map(source => source.name).join(' ') || undefined}
       aria-label={retrying ? '책장 불러오는 중' : '불러오지 못한 책장 다시 시도'}
       onClick={event => {
         if (retrying) return

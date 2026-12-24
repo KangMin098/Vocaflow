@@ -479,7 +479,7 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
       <div className="pc-layer pc-layer-far">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 0 }}>
           {farArt
-            ? <img className="ph-game-far" src={farArt.src} width={farArt.w} height={farArt.h} alt="" draggable={false} data-react="sea" data-game-layer="home1-far" />
+            ? <img className="ph-game-far" src={farArt.src} width={farArt.w} height={farArt.h} alt="" draggable={false} data-game-layer="home1-far" />
             : <div className="ph-sea-wrap">
                 <Sheet d={SEA} fill="var(--ph-sea)" className="ph-sea" react="sea">
                   {WAVES.map(w => <path key={w} d={w} fill="none" stroke="var(--pc-paper)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.85" />)}

@@ -113,3 +113,23 @@
   .kids-root .play-guide-home:has(+ .pc-root) { background: var(--pc-paper, #fffaf0); color: var(--pc-ink, #26324a); }
   .kids-root .play-guide-home:has(+ .pc-root) .guide-more { background: #26324a; }
 }
+
+/* 17차 #2 — 종이 홈 위 책장 띠의 「불러오지 못한 책장 다시 시도」.
+ * 실패는 숨기지 않는다: 접힌 띠에서도 종이 쪽지 모양으로 보이고(누름 64px · 초점 표시), 불러오는 중이면 잠잠히 기다린다.
+ * 지도(.pc-overlay)·놀이/핍의 집(.pc-sheet)이 홈 위에 열려 있는 동안에는 띠를 통째로 감춘다 —
+ * 바다 뒤에서 보이지 않는 채 탭 순서·보조 기술에 남던 단추(걷기 02·03·15)를 없앤다. 닫으면 그대로 돌아온다. */
+.play-guide-home:has(+ .pc-root) .shelf-retry {
+  min-width: 64px;
+  min-height: 64px;
+  padding: 8px 18px;
+  color: var(--pc-ink, #26324a);
+  background: var(--pc-paper, #fffaf0);
+  border: 0;
+  border-radius: 6px 14px 8px 12px;
+  box-shadow: 0 2px 0 rgba(90, 60, 30, 0.22), 0 6px 10px rgba(90, 60, 30, 0.16);
+  rotate: -1.5deg;
+}
+.play-guide-home:has(+ .pc-root) .shelf-retry svg:last-child { color: #b5523a; }
+.play-guide-home:has(+ .pc-root) .shelf-retry[aria-disabled='true'] svg:last-child { color: #7a6a58; }
+.play-guide-home:has(+ .pc-root) .shelf-retry:focus-visible { outline: 4px solid #2370ce; outline-offset: 4px; }
+.play-guide-home:has(+ .pc-root ~ :is(.pc-overlay, .pc-sheet)) { visibility: hidden; }
