@@ -1,0 +1,85 @@
+{
+  "rule": "2차 보정이 마지막 — 3회차 한쪽이라도 fail 이면 보류",
+  "held": [
+    {
+      "id": "unit-fit3-i3-l11-u3",
+      "unitNo": 3,
+      "unit": "i3-l11-u3",
+      "title": "I Think the Weather Is Fun",
+      "codex": "pass",
+      "claude": "그림 단정(sun·green hat·rain·yellow duck·blue coat·map·sand)은 맞고 I think 뒤는 카드 정체라 허용. 그러나 6쪽 지도 'Is the north cold?' · 7쪽 모래(삽) 'Is the south hot?' 가 카드와 무관한 북/남 방위로 갑자기 넘어가고, 3쪽 오리도 날씨 흐름 밖에 끼어 흐름이 끊김 → kid_ok false. 질문(1·2·5쪽, 정답 1쪽, 인용 일치)은 통과."
+    },
+    {
+      "id": "unit-fit3-i3-l11-u4",
+      "unitNo": 4,
+      "unit": "i3-l11-u4",
+      "title": "Can a Dog Sing?",
+      "codex": "7쪽 “Bring bread and jam! Can we sing and eat?”에서 빵과 잼은 보이지만, 누가 노래할 수 있는지 묻다가 갑자기 식사를 준비한다. 8쪽은 바로 개와 새에게 돌아가 식사 대목이 따로 논다.",
+      "claude": "pass"
+    },
+    {
+      "id": "unit-fit3-i3-l12-u2",
+      "unitNo": 8,
+      "unit": "i3-l12-u2",
+      "title": "A Clean Place to Play",
+      "codex": "9쪽 “We can play in the room!”은 화자 일행이 방에서 놀 수 있다고 단정한다. 침대와 책이 정돈된 방만 보여 놀이가 가능한지는 확인할 수 없다.",
+      "claude": "6쪽 'Rain is wet.' — 비 카드(구름+물방울)로는 젖음(촉감 성질)을 가릴 수 없음. 0쪽 'The sky is clear.' — 창문 카드 하늘에 구름이 있어 맑음 단정 불가. 8쪽 'We can play in the room!' 은 말하는 이들의 능력·가능 단정. 질문(3쪽 공, 인용 일치)은 맞음."
+    },
+    {
+      "id": "unit-fit3-i3-l13-u1",
+      "unitNo": 13,
+      "unit": "i3-l13-u1",
+      "title": "We Make a Cake",
+      "codex": "3쪽 “We can bake in the kitchen!”은 화자와 엄마가 그곳에서 구울 수 있다고 단정한다. 주방에 오븐은 보이지만 두 사람이 사용할 수 있는지는 알 수 없다.",
+      "claude": "2쪽 'We can bake in the kitchen!' — 말하는 이들의 능력·가능 단정으로 부엌 카드만으로 참·거짓을 가릴 수 없음(엄격 기준). 나머지 쪽(시계·엄마·달걀·우유·케이크·웃는 아빠·개·뼈)은 그림과 일치, 질문 9쪽 뼈 유일·인용 일치."
+    },
+    {
+      "id": "unit-fit3-i3-l13-u3",
+      "unitNo": 15,
+      "unit": "i3-l13-u3",
+      "title": "The Dog Is Home Alone",
+      "codex": "3쪽 “Is the dog alone?” 뒤 4~5쪽 “I want to take the rose home.”과 “I want to take the stone home!”으로 바뀐다. 7~8쪽 엄마에게 쓸 쪽지까지 개의 안부와 연결되지 않는다.",
+      "claude": "8쪽 'The home and the dog!' — 그림 속 집 카드를 가리키며 'the home' 은 부자연스러움('The house and the dog!'). 0쪽 'I like this home!' 도 집 그림엔 'house' 가 자연스러움. 그림(집·웃는 개·장미 빨강·돌·뼈·펜·종이·편지) 일치, 질문 4쪽 돌 유일·인용 일치."
+    },
+    {
+      "id": "unit-fit3-i3-l13-u6",
+      "unitNo": 18,
+      "unit": "i3-l13-u6",
+      "title": "A Nice Place to Skate",
+      "codex": "4쪽 “This is a shoe.”는 노란 운동화와 맞지만 “I want a skate shoe!”의 skate shoe는 보통 스케이트보드화다. 호수에서 스케이트를 타려는 문맥에는 “I want ice skates!”가 자연스럽다.",
+      "claude": "3쪽 'I want a skate shoe!' — 얼음 위 스케이트 맥락에서 'skates' 가 맞고 'skate shoe' 는 잘못된 쓰임(그림도 운동화). 6쪽 공 'Can we play a game on the lake?' 는 스케이트 목적과 상관없이 끼어 흐름이 끊김. 그림(호수·눈사람/눈송이·소녀·물/주스·시계·공) 자체는 일치, 질문 4쪽 주스 유일·인용 일치."
+    },
+    {
+      "id": "unit-fit3-i3-l14-u1",
+      "unitNo": 19,
+      "unit": "i3-l14-u1",
+      "title": "A Gray Day",
+      "codex": "1쪽 “It rains and rains.”는 비가 계속 내린다는 뜻이다. 구름 아래 빗방울 세 개로 비가 오는 모습은 확인되지만 얼마나 오래 이어지는지는 알 수 없다.",
+      "claude": "pass"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u3",
+      "unitNo": 21,
+      "unit": "i3-l14-u3",
+      "title": "The Open Box",
+      "codex": "4쪽 “I want to score a goal!” 뒤 5~7쪽 코트, 배, “Is it a tomato? It is a potato!”가 상자에서 나온 물건이라는 연결 없이 끼어들고 9쪽에 축구로 돌아간다.",
+      "claude": "8쪽 [dog, soccer] 'A dog and a ball! Go, go, goal!' — 'goal!' 은 떨어진 두 카드(개 얼굴·축구공) 사이에 개가 공을 차 골을 넣는 사건을 단정(그림에 없는 동작·사건). 나머지 쪽(열린 상자·빨간 공·축구공·파란 코트·배·감자·개)은 그림과 맞고 질문(2·4·6, 정답 4쪽 코트, quote 일치)도 맞음."
+    },
+    {
+      "id": "unit-fit3-i3-l14-u4",
+      "unitNo": 22,
+      "unit": "i3-l14-u4",
+      "title": "A Slow Cook",
+      "codex": "3쪽 수프에는 김이 보이지만 4쪽 “It is good fruit.”는 빨간 사과의 품질까지 단정한다. 4~6쪽 사과·바나나·포도 나열이 수프를 만들거나 기다리는 과정과 연결되지 않는다.",
+      "claude": "pass"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u5",
+      "unitNo": 23,
+      "unit": "i3-l14-u5",
+      "title": "I Like the Town",
+      "codex": "8쪽 “Look, a radio! I like the sound.”에서 좋아한다는 마음은 허용되지만 특정 소리가 들린다는 전제가 있다. 안테나와 스피커만 보이고 소리가 나는 표시는 없다.",
+      "claude": "pass"
+    }
+  ]
+}

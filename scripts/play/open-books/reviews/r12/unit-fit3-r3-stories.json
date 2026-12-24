@@ -1,0 +1,3159 @@
+{
+  "round": "r3",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u1",
+      "unitNo": 1,
+      "unit": "i3-l11-u1",
+      "title": "Show Me a Ship!",
+      "title_ko": "배를 보여 줘요!",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "dad"
+            ]
+          },
+          "text": "Dad, can you show me a ship? Can we watch a ship?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "fish"
+            ]
+          },
+          "text": "Is it a ship? It is a fish."
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "duck"
+            ]
+          },
+          "text": "Is it a ship? It is a yellow duck."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "train"
+            ]
+          },
+          "text": "Is it a ship? It is a train."
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "truck"
+            ]
+          },
+          "text": "Is it a ship? It is a truck."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "shoe"
+            ]
+          },
+          "text": "Is it a ship? It is a yellow shoe."
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "cookie"
+            ]
+          },
+          "text": "Is it a ship? It is a chocolate cookie."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "boat"
+            ]
+          },
+          "text": "Is it a ship? It is a boat!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "dad",
+              "boat"
+            ]
+          },
+          "text": "Dad, is a boat a ship? Can we watch it?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "오리는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "It is a yellow duck."
+        }
+      },
+      "why_pictures": "1 아빠 카드(묻는 대상, 배는 바람으로만) · 2 물고기 · 3 노란 오리 · 4 장난감 기차(길이 말 안 함) · 5 트럭 · 6 노란 운동화 · 7 초코칩 쿠키 · 8 돛단배 · 9 아빠·돛단배 두 장 — 둘 다 보인다만, 배인지는 물음",
+      "changes": "2차: 딱딱한 I wish to watch a ship!·경고로 읽히는 Watch it! → Can we watch a ship?/Can we watch it? 물음"
+    },
+    {
+      "id": "unit-fit3-i3-l11-u2",
+      "unitNo": 2,
+      "unit": "i3-l11-u2",
+      "title": "Can I Choose My Lunch?",
+      "title_ko": "점심, 내가 골라도 돼요?",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Mom, can I choose lunch?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "pizza"
+            ]
+          },
+          "text": "Pizza? Can I choose pizza?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "salad"
+            ]
+          },
+          "text": "Salad? Can I choose salad?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "soup"
+            ]
+          },
+          "text": "Hot soup? Can I choose soup?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "hamburger"
+            ]
+          },
+          "text": "A hamburger? Can I choose a hamburger?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "cookie"
+            ]
+          },
+          "text": "A chocolate cookie? Can I choose a cookie?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "cake"
+            ]
+          },
+          "text": "A cake! Can I change lunch to cake?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "mom",
+              "cake"
+            ]
+          },
+          "text": "Mom, is cake lunch? Can I choose cake?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "피자는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "Can I choose pizza?"
+        }
+      },
+      "why_pictures": "1 엄마 카드(묻는 대상) · 2 피자 조각 · 3 샐러드 · 4 김 나는 수프(hot) · 5 햄버거 · 6 초코칩 쿠키 · 7 케이크 · 8 엄마·케이크 두 장 — 둘 다 보인다만, 점심은 물음으로만",
+      "changes": "2차: 어색한 Can I change to …?·is cake a lunch? → Can I choose …? 되풀이, change 는 Can I change my lunch to cake? 한 번, 끝쪽 Mom, is cake lunch? · my 소유 표현 삭제"
+    },
+    {
+      "id": "unit-fit3-i3-l11-u3",
+      "unitNo": 3,
+      "unit": "i3-l11-u3",
+      "title": "I Think the Weather Is Fun",
+      "title_ko": "날씨는 재미있어",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "sun"
+            ]
+          },
+          "text": "It is the sun. Is the weather hot?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "hat"
+            ]
+          },
+          "text": "A green hat! I think it is a sun hat."
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "rain"
+            ]
+          },
+          "text": "Rain! Is the weather wet?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "duck"
+            ]
+          },
+          "text": "A yellow duck! Is the duck wet?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "snow"
+            ]
+          },
+          "text": "Snow! Is the weather cold?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "coat"
+            ]
+          },
+          "text": "A blue coat! Is it a snow coat?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "map"
+            ]
+          },
+          "text": "I think it is a map. Is the north cold?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "sand"
+            ]
+          },
+          "text": "It is sand. Is the south hot?"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "sun",
+              "snow"
+            ]
+          },
+          "text": "The sun and snow! Hot or cold weather?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "모자는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          5
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "A green hat! I think it is a sun hat."
+        }
+      },
+      "why_pictures": "1 해 · 2 초록 모자(챙 넓은 모자) · 3 구름·빗방울 · 4 노란 오리 · 5 눈사람·눈송이 · 6 파란 털 겉옷 · 7 지도 · 8 모래 더미 · 9 해·눈 두 장 — 날씨·방위는 모두 물음으로만, I think 뒤는 카드 이름(sun hat · map)만",
+      "changes": "2차: 날씨·방위를 단정한 생각(I think the weather is hot · the north is cold 등)·어색한 is the thing 삭제 → 날씨·방위는 Is …? 물음, I think 뒤는 카드 이름만"
+    },
+    {
+      "id": "unit-fit3-i3-l11-u4",
+      "unitNo": 4,
+      "unit": "i3-l11-u4",
+      "title": "Can a Dog Sing?",
+      "title_ko": "개도 노래할 수 있을까?",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "bird"
+            ]
+          },
+          "text": "Morning, bird! Can you sing?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "kid"
+            ]
+          },
+          "text": "A happy child! Can he sing?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Morning, Mom! Can you sing?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "dad"
+            ]
+          },
+          "text": "Morning, Dad! Can you sing?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "cat"
+            ]
+          },
+          "text": "Morning, cat! Can you sing?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "Morning, dog! Can you sing?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "bread",
+              "jam"
+            ]
+          },
+          "text": "Bring bread and jam! Can we sing and eat?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "dog",
+              "bird"
+            ]
+          },
+          "text": "A dog and a bird! Can they sing?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "빵은 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          6,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 6,
+          "basis": "text",
+          "quote": "Bring bread and jam!"
+        }
+      },
+      "why_pictures": "1 부리 벌린 노란 새 · 2 활짝 웃는 아이(happy) · 3 엄마 · 4 아빠 · 5 고양이 얼굴 · 6 개 얼굴 — 아침은 인사말 Morning! 으로만, 노래는 물음 · 7 빵·잼 두 장(샌드위치 말 안 함) · 8 개·새 두 장 — 둘 다 보인다만, 노래는 생각",
+      "changes": "2차: 끝쪽 I think they can sing(그림으로 알 수 없는 능력) → Can they sing? 물음"
+    },
+    {
+      "id": "unit-fit3-i3-l11-u5",
+      "unitNo": 5,
+      "unit": "i3-l11-u5",
+      "title": "Come and Kick!",
+      "title_ko": "와서 차 봐!",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "soccer"
+            ]
+          },
+          "text": "It is a ball. Call the animals!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "Come, dog! Can you kick the ball?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "cat"
+            ]
+          },
+          "text": "Come, cat! Can you kick the ball?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "duck"
+            ]
+          },
+          "text": "Come, duck! Can you kick the ball?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "pig"
+            ]
+          },
+          "text": "Come, pig! Can you kick the ball?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "horse"
+            ]
+          },
+          "text": "Come, horse! Can you kick the ball?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "horse"
+            ]
+          },
+          "text": "Pick the horse! Can the horse kick?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "horse",
+              "medal"
+            ]
+          },
+          "text": "A horse and a medal! Can the horse win?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "고양이는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "Come, cat!"
+        }
+      },
+      "why_pictures": "1 축구공 · 2 개 얼굴 · 3 고양이 얼굴 · 4 노란 오리 · 5 분홍 돼지 · 6·7 다리 보이는 말(차기는 물음·생각) · 8 말·메달 두 장 — 둘 다 보인다만, 이김은 물음. 부르기·고르기는 명령·물음으로만",
+      "changes": "2차: 7쪽 I think a horse can kick(능력 단정) → Pick the horse! Can the horse kick? 물음"
+    },
+    {
+      "id": "unit-fit3-i3-l11-u6",
+      "unitNo": 6,
+      "unit": "i3-l11-u6",
+      "title": "Can I Pick the Gold?",
+      "title_ko": "금을 골라도 돼요?",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "dad"
+            ]
+          },
+          "text": "Dad, can I choose one thing?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "cookie",
+              "candy"
+            ]
+          },
+          "text": "A chocolate cookie or candy? Can I pick the cookie?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "doll",
+              "ball"
+            ]
+          },
+          "text": "A doll or a red ball? Can I pick the ball?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "pizza",
+              "soup"
+            ]
+          },
+          "text": "Pizza or hot soup? Can I pick the soup?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "dog",
+              "cat"
+            ]
+          },
+          "text": "A dog or a cat? Can I touch the cat?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "gold"
+            ]
+          },
+          "text": "Gold! Dad, can I pick the gold?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "dad"
+            ]
+          },
+          "text": "Dad, can I choose? Is it the gold or the cookie?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "인형은 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "A doll or a red ball?"
+        }
+      },
+      "why_pictures": "1·7 아빠 카드(묻는 대상) · 2 초코칩 쿠키·사탕 · 3 분홍 인형·빨간 공 · 4 피자·김 나는 수프 · 5 개·고양이 얼굴 — 두 장 쪽은 「A or B?」로 둘 다 보인다만 · 6 금덩이·금화 · 끝쪽은 앞의 쿠키와 금 사이 고르기 물음",
+      "changes": "2차: 끝쪽 Dad, I think we are rich!(그림으로 알 수 없음) → Dad, can I choose? Is it the gold or the cookie? 로 앞 쪽들을 잇는 고르기 물음"
+    },
+    {
+      "id": "unit-fit3-i3-l12-u1",
+      "unitNo": 7,
+      "unit": "i3-l12-u1",
+      "title": "The Evening Song",
+      "title_ko": "저녁 노래",
+      "changes": "봄·저녁·결혼반지 단정을 물음·청하는 말로 바꾸고 동작 추측을 모두 물음으로, 아기를 the baby 로, 끝쪽을 아기에게 노래를 청하는 말로 · 2차: 끝쪽 봄 노래를 첫 쪽·제목과 같은 저녁 노래로 맞춤",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "moon"
+            ]
+          },
+          "text": "This is the moon. Can we sing an evening song?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "bird"
+            ]
+          },
+          "text": "This is a yellow bird. Can it fly and sing?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "king"
+            ]
+          },
+          "text": "This is a king. Can he sing a long song?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "ring"
+            ]
+          },
+          "text": "This is a ring. Is it a wedding ring?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "king",
+              "ring"
+            ]
+          },
+          "text": "The king and the ring! Can we sing a wedding song?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "cup"
+            ]
+          },
+          "text": "This is a red cup. Can the king drink and sing?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "cat"
+            ]
+          },
+          "text": "This is a cat. Can the cat climb and sing?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "baby"
+            ]
+          },
+          "text": "This is a happy baby. Can the baby sing a song?"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "baby",
+              "moon"
+            ]
+          },
+          "text": "The baby and the moon! Sing an evening song, baby!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "반지는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          3,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "This is a ring. Is it a wedding ring?"
+        }
+      },
+      "why_pictures": "1 달 카드(밤하늘 초승달 · 저녁 노래는 물음) · 2 노란 새(부리 벌림 — 날기·노래는 생각으로) · 3 왕관 쓴 왕(노래는 생각) · 4 보석 반지 · 5 왕·반지 두 장(둘 다 보인다만, 결혼식은 생각) · 6 붉은 컵(마시기는 생각) · 7 고양이 얼굴(오르기·노래는 생각) · 8 웃는 아기(물음·생각) · 9 아기·달 두 장"
+    },
+    {
+      "id": "unit-fit3-i3-l12-u2",
+      "unitNo": 8,
+      "unit": "i3-l12-u2",
+      "title": "A Clean Place to Play",
+      "title_ko": "놀기 좋은 깨끗한 곳",
+      "changes": "7쪽 It is rain·cold 를 Rain, rain! Rain is wet. 로, 8쪽 창문 쪽을 This is the window. 로 이어 받음 · 2차: 개 영리함·오리 느림·풀 깨끗함 짐작을 놀기 물음으로, my room 을 this/the room 으로",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "window"
+            ]
+          },
+          "text": "The sky is clear. I plan to play!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "park"
+            ]
+          },
+          "text": "This is the park. Can we play in the park?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "grass"
+            ]
+          },
+          "text": "The grass is green. Is it a clean place?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "ball"
+            ]
+          },
+          "text": "This is a red ball. Can we play ball?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "This is a dog. Can the dog play ball?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "duck"
+            ]
+          },
+          "text": "This is a yellow duck. Can the duck play?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "rain"
+            ]
+          },
+          "text": "Rain, rain! Rain is wet."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "window"
+            ]
+          },
+          "text": "This is the window. Close it, close it!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "room"
+            ]
+          },
+          "text": "This room is a clean place. We can play in the room!"
+        },
+        {
+          "n": 10,
+          "picture": {
+            "words": [
+              "dog",
+              "ball"
+            ]
+          },
+          "text": "The dog and the ball! I am glad."
+        }
+      ],
+      "question": {
+        "prompt_ko": "공은 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          3,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "This is a red ball."
+        }
+      },
+      "why_pictures": "1 열린 창(파란 하늘 · 맑음) · 2 공원(나무·의자·길) · 3 초록 풀 · 4 빨간 공 · 5 강아지 얼굴(놀기는 물음) · 6 노란 오리(놀기는 물음) · 7 비구름과 빗방울 · 8 열린 창(닫으라는 말 — 창이 실제로 열려 있다) · 9 정돈된 방 · 10 강아지·공 두 장"
+    },
+    {
+      "id": "unit-fit3-i3-l12-u3",
+      "unitNo": 9,
+      "unit": "i3-l12-u3",
+      "title": "Can I Draw It?",
+      "title_ko": "그릴 수 있을까?",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "paper",
+              "pencil"
+            ]
+          },
+          "text": "Paper and a pencil! Can I draw?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "sun"
+            ]
+          },
+          "text": "Can I draw the bright sun? I can try!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "tree"
+            ]
+          },
+          "text": "Can I draw a big tree? Trees grow and grow!"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "car"
+            ]
+          },
+          "text": "Can I draw a red car? I think Dad can drive it!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "road"
+            ]
+          },
+          "text": "Can I draw a long road? I think a car can travel on it."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "rose"
+            ]
+          },
+          "text": "Can I draw a pretty red rose? I can try!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "baby"
+            ]
+          },
+          "text": "This is a baby. Can the baby draw?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "baby",
+              "pencil"
+            ]
+          },
+          "text": "The baby and a pencil! Try it, brave baby!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "paper"
+            ]
+          },
+          "text": "I think the baby can draw the sun. We can draw and draw!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "장미는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          5,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 5,
+          "basis": "text",
+          "quote": "Can I draw a pretty red rose?"
+        }
+      },
+      "why_pictures": "1 종이·연필 두 장 · 2 노란 해(밝음) · 3 큰 나무 · 4 빨간 자동차(운전은 생각) · 5 굽은 긴 길(달리기는 생각) · 6 빨간 장미 · 7 웃는 아기 · 8 아기·연필 두 장(둘 다 보인다만) · 9 종이 묶음(아기가 그리는 것은 생각)"
+    },
+    {
+      "id": "unit-fit3-i3-l12-u4",
+      "unitNo": 10,
+      "unit": "i3-l12-u4",
+      "title": "Stop and Smile!",
+      "title_ko": "멈추고 웃어요!",
+      "changes": "4쪽 멈추라·헤엄치라 어긋남을 Swim, fish! Swim and smile! 로, 7쪽 story book 단정을 물음 Is it a story? 로 · 2차: 사진 찍기와 무관한 피자·책 쪽을 웃는 토끼·가족 쪽으로, 끝쪽 my face 단정을 This is a happy face. 로, can smile 을 그려진 표정 is happy 로, 질문 근거 글을 4쪽 그대로",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "camera"
+            ]
+          },
+          "text": "This is a camera. Stand and smile!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "cat"
+            ]
+          },
+          "text": "Stop, cat! Stay and smile."
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "Stop, dog! The dog is happy."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "fish"
+            ]
+          },
+          "text": "Swim, fish! Swim and smile!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "monkey"
+            ]
+          },
+          "text": "Stop, monkey! Stay and smile."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "rabbit"
+            ]
+          },
+          "text": "Stop, rabbit! Stand and smile."
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "family"
+            ]
+          },
+          "text": "Stop, family! Stand, stay, and smile!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "baby"
+            ]
+          },
+          "text": "Speak, baby! The baby is happy."
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "happy"
+            ]
+          },
+          "text": "Stop and smile! This is a happy face."
+        }
+      ],
+      "question": {
+        "prompt_ko": "물고기는 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "Swim, fish!"
+        }
+      },
+      "why_pictures": "1 파란 카메라 · 2 웃는 고양이 얼굴 · 3 웃는 강아지 · 4 웃는 물고기(헤엄은 시키는 말) · 5 웃으며 앉은 원숭이 · 6 웃는 흰 토끼 · 7 웃는 가족 넷 · 8 웃는 아기(is happy = 그려진 표정) · 9 활짝 웃는 아이 얼굴"
+    },
+    {
+      "id": "unit-fit3-i3-l12-u5",
+      "unitNo": 11,
+      "unit": "i3-l12-u5",
+      "title": "I Want a Kind Friend",
+      "title_ko": "착한 친구를 원해요",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "boy"
+            ]
+          },
+          "text": "I want a friend. Can I find a kind friend?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "horse"
+            ]
+          },
+          "text": "This is a horse. I think it is fast."
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "rabbit"
+            ]
+          },
+          "text": "This is a rabbit. I think it is soft."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "lion"
+            ]
+          },
+          "text": "I think the lion can hunt. I want a kind friend!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "duck"
+            ]
+          },
+          "text": "Can the duck talk? I think it can walk."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "letter"
+            ]
+          },
+          "text": "I want to send my friend a letter."
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "bird"
+            ]
+          },
+          "text": "I think the bird can find a friend!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "girl"
+            ]
+          },
+          "text": "This is a girl. I think she is kind and honest."
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "boy",
+              "girl"
+            ]
+          },
+          "text": "A boy and a girl! We can walk and talk."
+        }
+      ],
+      "question": {
+        "prompt_ko": "편지는 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          5,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 5,
+          "basis": "text",
+          "quote": "I want to send my friend a letter."
+        }
+      },
+      "why_pictures": "1 손 든 소년(바람은 마음 말) · 2 말(빠름은 생각) · 3 흰 토끼(부드러워 보임 · 생각) · 4 사자(사냥은 생각) · 5 오리(말하기는 물음, 걷기는 생각) · 6 봉투 편지(보내기는 바람) · 7 노란 새(찾기는 생각) · 8 소녀(착함은 생각) · 9 소년·소녀 두 장"
+    },
+    {
+      "id": "unit-fit3-i3-l12-u6",
+      "unitNo": 12,
+      "unit": "i3-l12-u6",
+      "title": "We Plan to Travel",
+      "title_ko": "우리는 여행할 거예요",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "family"
+            ]
+          },
+          "text": "We plan to travel. We want to start!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "train"
+            ]
+          },
+          "text": "This is a train. Is it fast?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "bus"
+            ]
+          },
+          "text": "This is a yellow bus. I think it is slow."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "boat"
+            ]
+          },
+          "text": "Can we travel in a boat? I want to try!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "bike"
+            ]
+          },
+          "text": "This is a red bike. I think it is fast!"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "taxi"
+            ]
+          },
+          "text": "Stop, taxi, stop! We want to travel!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "shoe"
+            ]
+          },
+          "text": "This is a yellow shoe. We can walk!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "family",
+              "shoe"
+            ]
+          },
+          "text": "My family and a shoe! We can walk, talk, and smile!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "택시는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          5,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 5,
+          "basis": "text",
+          "quote": "Stop, taxi, stop!"
+        }
+      },
+      "why_pictures": "1 웃는 가족 넷(계획은 마음 말) · 2 기차 · 3 노란 버스(느림은 생각) · 4 물 위 돛배(타기는 물음·바람) · 5 빨간 자전거(빠름은 생각) · 6 노란 택시 · 7 노란 운동화 한 짝 · 8 가족·운동화 두 장"
+    },
+    {
+      "id": "unit-fit3-i3-l13-u1",
+      "unitNo": 13,
+      "unit": "i3-l13-u1",
+      "title": "We Make a Cake",
+      "title_ko": "우리는 케이크를 만들어요",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "clock"
+            ]
+          },
+          "text": "Is it late? I want to bake a cake!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Mom, can we make a cake? Can we bake it?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "kitchen"
+            ]
+          },
+          "text": "This is the kitchen. We can bake in the kitchen!"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "egg"
+            ]
+          },
+          "text": "I want an egg. Can I take the egg?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "milk"
+            ]
+          },
+          "text": "I want the milk. Can I take the milk?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "cake"
+            ]
+          },
+          "text": "This is the cake! Can we take it to Dad?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "dad"
+            ]
+          },
+          "text": "Dad is happy! Dad, can you name the cake?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "This is the dog. Can we save the cake?"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "cake",
+              "dog"
+            ]
+          },
+          "text": "The cake and the dog! Is the cake safe?"
+        },
+        {
+          "n": 10,
+          "picture": {
+            "words": [
+              "bone"
+            ]
+          },
+          "text": "This is a bone. I hope the dog wants the bone!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "뼈다귀는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          4,
+          9
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 9,
+          "basis": "text",
+          "quote": "This is a bone."
+        }
+      },
+      "why_pictures": "1 clock 칸=시계(물음·바람) · 2 mom 칸=웃는 엄마(물음) · 3 kitchen 칸=오븐·냄비 있는 부엌 · 4 egg 칸=흰 달걀 한 개(바람·물음) · 5 milk 칸=우유 한 컵(바람·물음) · 6 cake 칸=초 꽂힌 케이크(물음) · 7 dad 칸=웃는 아빠(happy, 물음) · 8 dog 칸=강아지(물음) · 9 cake·dog 두 칸(둘 다 보인다만, 물음) · 10 bone 칸=뼈다귀 한 개(바람)",
+      "changes": "모든 쪽을 바람·물음으로 다시 씀: 시계 쪽 late 단정→물음, the same white 삭제, 아빠 카드에서 케이크를 가리키던 말 삭제(아빠가 웃는 것만 말하고 이름 붙이기는 물음), 강아지에게 뼈다귀 반전 유지 / 2차: 6쪽 our cake→the cake, 8쪽 I think the dog wants… 삭제하고 This is the dog. Can we save the cake? 물음으로"
+    },
+    {
+      "id": "unit-fit3-i3-l13-u2",
+      "unitNo": 14,
+      "unit": "i3-l13-u2",
+      "title": "It Is Time to Hike",
+      "title_ko": "산에 갈 시간이에요",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "sun"
+            ]
+          },
+          "text": "The sun is bright. It is time to hike!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "boy"
+            ]
+          },
+          "text": "I like to hike. It is fun!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "bag"
+            ]
+          },
+          "text": "This is my green bag. I decide to take it."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "water"
+            ]
+          },
+          "text": "I decide to take water. I like ice in my water!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "shoe"
+            ]
+          },
+          "text": "This is my shoe. It is a nice yellow shoe."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "map"
+            ]
+          },
+          "text": "This is the map. I like the map!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "mountain"
+            ]
+          },
+          "text": "This is a big mountain. I hope we arrive on time!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "hill"
+            ]
+          },
+          "text": "This is a hill. I want to hike up the hill!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "pen",
+              "letter"
+            ]
+          },
+          "text": "A pen and a letter! I want to write to Mom."
+        },
+        {
+          "n": 10,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Mom, life is nice! I like to hike."
+        }
+      ],
+      "question": {
+        "prompt_ko": "물은 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          4,
+          1
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I decide to take water."
+        }
+      },
+      "why_pictures": "1 sun 칸=노란 해(밝다) · 2 boy 칸=손 흔들며 웃는 남자아이(좋아한다는 말만) · 3 bag 칸=초록빛 가방 한 개 · 4 water 칸=파란 물 한 컵(얼음은 좋아한다는 말로만) · 5 shoe 칸=노란 신발 한 짝 · 6 map 칸=지도 · 7 mountain 칸=초록 산(제시간 도착은 바람) · 8 hill 칸=초록 언덕(오르고 싶은 바람) · 9 pen·letter 두 칸(둘 다 보인다만, 쓰고 싶은 바람) · 10 mom 칸=웃는 엄마"
+    },
+    {
+      "id": "unit-fit3-i3-l13-u3",
+      "unitNo": 15,
+      "unit": "i3-l13-u3",
+      "title": "The Dog Is Home Alone",
+      "title_ko": "강아지가 집에 혼자 있어요",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "house"
+            ]
+          },
+          "text": "I like this home! I hope the dog is home."
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "This is a dog. Is he alone?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Mom, can we phone home? Is the dog alone?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "rose"
+            ]
+          },
+          "text": "This is a red rose. I want to take the rose home."
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "stone"
+            ]
+          },
+          "text": "This is a stone. I want to take the stone home!"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "bone"
+            ]
+          },
+          "text": "This is a bone. I want to take the bone home!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "pen",
+              "paper"
+            ]
+          },
+          "text": "A pen and paper! I want to write a note."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "letter"
+            ]
+          },
+          "text": "This is a letter. I hope Mom likes the note!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "house",
+              "dog"
+            ]
+          },
+          "text": "The home and the dog! The dog is happy."
+        }
+      ],
+      "question": {
+        "prompt_ko": "돌은 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          4,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "This is a stone. I want to take the stone home!"
+        }
+      },
+      "why_pictures": "1 house 칸=빨간 지붕 집(좋아함·바람) · 2 dog 칸=강아지 얼굴(물음) · 3 mom 칸=엄마(물음) · 4 rose 칸=빨간 장미 한 송이(바람) · 5 stone 칸=회색 돌 한 개(바람) · 6 bone 칸=뼈다귀 한 개(바람) · 7 pen·paper 두 칸(둘 다 보인다만, 바람) · 8 letter 칸=편지 봉투(바람) · 9 house·dog 두 칸(둘 다 보인다만), 혀 내민 웃는 강아지(happy)",
+      "changes": "home alone 단정 2곳 삭제(alone 은 물음으로만), 개에게 쪽지 쓰는 어색한 끝 대신 집에 가져갈 것 모으기→엄마에게 쪽지→웃는 강아지로 이어지는 흐름 / 2차: our home·our dog 소유 표현을 모두 this/a/the 로, 목적을 「집에 가져갈 것 모으기」 하나로(장미·돌·뼈다귀→쪽지→웃는 강아지)"
+    },
+    {
+      "id": "unit-fit3-i3-l13-u4",
+      "unitNo": 16,
+      "unit": "i3-l13-u4",
+      "title": "I Introduce My Robot",
+      "title_ko": "내 로봇을 소개해요",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "robot"
+            ]
+          },
+          "text": "This is my robot. I want to introduce my robot!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "robot"
+            ]
+          },
+          "text": "My robot is happy. I believe it can compute!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "clock"
+            ]
+          },
+          "text": "This is a clock. I believe the robot can tell the time."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "map"
+            ]
+          },
+          "text": "This is a map. I think the robot can use the map."
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "camera"
+            ]
+          },
+          "text": "This is a camera. Can the robot use a camera?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "cake"
+            ]
+          },
+          "text": "This is a cake. Can the robot make a cake?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "moon",
+              "star"
+            ]
+          },
+          "text": "The moon and a star! I believe in the future."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "boy",
+              "robot"
+            ]
+          },
+          "text": "A boy and a robot! They are happy."
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "robot"
+            ]
+          },
+          "text": "I like my robot. It is my friend!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "카메라는 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          4,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "This is a camera."
+        }
+      },
+      "why_pictures": "1 robot 칸=웃는 로봇(소개하고 싶은 바람) · 2 robot 칸=웃는 로봇(happy, 계산은 믿음만) · 3 clock 칸=시계(믿음만) · 4 map 칸=지도(생각만) · 5 camera 칸=파란 카메라(묻는 말만) · 6 cake 칸=케이크(묻는 말만) · 7 moon·star 두 칸(둘 다 보인다만) · 8 boy·robot 두 칸(둘 다 보인다만), 둘 다 웃는 얼굴(happy) · 9 robot 칸=웃는 로봇"
+    },
+    {
+      "id": "unit-fit3-i3-l13-u5",
+      "unitNo": 17,
+      "unit": "i3-l13-u5",
+      "title": "I Want to Play a Game",
+      "title_ko": "게임하고 싶어요",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "ball"
+            ]
+          },
+          "text": "This is a red ball. I want to play a game!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "boy",
+              "girl"
+            ]
+          },
+          "text": "A boy and a girl! Can they play the game?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "shoe"
+            ]
+          },
+          "text": "This is a yellow shoe. Can I run to the base?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "pen",
+              "paper"
+            ]
+          },
+          "text": "A pen and paper! Can we draw a line?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "card"
+            ]
+          },
+          "text": "This is a card. Can I write the game date?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Mom, can you play the game? Can you play on this side?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "ball",
+              "boy"
+            ]
+          },
+          "text": "The ball and the boy! The boy is happy."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "moon",
+              "star"
+            ]
+          },
+          "text": "The moon and a star! Can we play the game in space?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "카드는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          4,
+          2
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "This is a card."
+        }
+      },
+      "why_pictures": "1 ball 칸=빨간 공 한 개(바람) · 2 boy·girl 두 칸(둘 다 보인다만, 물음) · 3 shoe 칸=노란 신발 한 짝(물음) · 4 pen·paper 두 칸(둘 다 보인다만, 물음) · 5 card 칸=하트 카드(물음) · 6 mom 칸=웃는 엄마(물음) · 7 ball·boy 두 칸(둘 다 보인다만), 웃는 남자아이(happy) · 8 moon·star 두 칸(둘 다 보인다만, 물음 반전)",
+      "changes": "쪽마다 주제가 바뀌던 나열(자전거 세일·스케이트·우주·선)을 한 공놀이 게임 준비(친구·베이스·선·날짜 카드·엄마 편)로 묶고, 끝쪽을 달·별에서 우주 게임 물음으로 반전 / 2차: my shoe→a yellow shoe, my side→this side, 7쪽 I think he likes the game→웃는 아이 The boy is happy"
+    },
+    {
+      "id": "unit-fit3-i3-l13-u6",
+      "unitNo": 18,
+      "unit": "i3-l13-u6",
+      "title": "A Nice Place to Skate",
+      "title_ko": "스케이트 타기 좋은 곳",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "lake"
+            ]
+          },
+          "text": "This is the lake. It is a nice place!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "snow"
+            ]
+          },
+          "text": "This is snow. I hope we can skate on the lake!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "girl"
+            ]
+          },
+          "text": "This is a girl. Can she skate?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "shoe"
+            ]
+          },
+          "text": "This is a shoe. I want a skate shoe!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "water",
+              "juice"
+            ]
+          },
+          "text": "Water and juice! Can we take the juice?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "clock"
+            ]
+          },
+          "text": "This is a clock. Is it time to skate?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "ball"
+            ]
+          },
+          "text": "This is a ball. Can we play a game on the lake?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "snow",
+              "lake"
+            ]
+          },
+          "text": "Snow and the lake! I hope we can skate."
+        }
+      ],
+      "question": {
+        "prompt_ko": "주스는 어느 그림에 있었나요?",
+        "choices": [
+          4,
+          6,
+          0
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "Water and juice! Can we take the juice?"
+        }
+      },
+      "why_pictures": "1 lake 칸=나무에 둘러싸인 파란 호수 · 2 snow 칸=눈사람과 눈송이(바람) · 3 girl 칸=웃는 여자아이(물음) · 4 shoe 칸=노란 신발 한 짝(바람) · 5 water·juice 두 칸(둘 다 보인다만, 물음) · 6 clock 칸=시계(물음) · 7 ball 칸=빨간 공(물음) · 8 snow·lake 두 칸(둘 다 보인다만, 바람)",
+      "changes": "2쪽 She likes the lake 단정→Can she skate? 물음(끝쪽 스케이트 바람과 이어짐), 3쪽 time to hike·7쪽 late 단정을 바람·물음으로 / 2차: my friend·my bag·my home 소유 표현 삭제, 하이킹·돌 줄·집 쪽을 빼고 「호수에서 스케이트 타고 싶다」 한 목적(눈·여자아이·스케이트 신발·주스·시계·공 게임)으로 다시 씀"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u1",
+      "unitNo": 19,
+      "unit": "i3-l14-u1",
+      "title": "A Gray Day",
+      "title_ko": "회색 날",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "rain"
+            ]
+          },
+          "text": "It rains and rains. I want to play!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "road"
+            ]
+          },
+          "text": "The road is gray. I want the sun!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "paper"
+            ]
+          },
+          "text": "Paper! I want to paint."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "paper",
+              "pencil"
+            ]
+          },
+          "text": "Paper and a pencil! Can I paint?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "sun"
+            ]
+          },
+          "text": "I want to paint the sun. It is yellow!"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "bird"
+            ]
+          },
+          "text": "I want to paint a yellow bird."
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "cat"
+            ]
+          },
+          "text": "Wait, cat! Can you paint?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "sky"
+            ]
+          },
+          "text": "A blue sky and a yellow sun! It is a fine day."
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "sun",
+              "cat"
+            ]
+          },
+          "text": "The sun and the cat! I like this day!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "연필은 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          3,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "Paper and a pencil!"
+        }
+      },
+      "why_pictures": "1 rain=파란 구름과 빗방울(it rains) / 2 road=회색 굽은 길(gray 맞음), 파란 날은 바람 / 3 paper=종이 몇 장, 그리기는 할 수 있다는 말 / 4 paper·pencil 카드 둘(둘 다 보인다만) / 5 sun=노란 해 / 6 bird=노란 새(그리고 싶은 것) / 7 cat=웃는 고양이에게 묻는 말 / 8 sky=파란 하늘에 해·흰 구름(갠 날) / 9 sun·cat 카드 둘",
+      "changes": "비문(rain, rain, rain)·I say·I wait 등 화자 동작을 없애고 바람·물음·부르는 말로 바꿈, 끝쪽을 갠 하늘과 이어지게 / 2차: I can paint·my cat·a blue day 를 물음·바람·the cat·I want the sun 으로"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u2",
+      "unitNo": 20,
+      "unit": "i3-l14-u2",
+      "title": "Lunch at the Beach",
+      "title_ko": "바닷가 점심",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "sea"
+            ]
+          },
+          "text": "I see the sea. Is it deep?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "sand"
+            ]
+          },
+          "text": "Sand, sand, sand! I like the beach."
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "bag"
+            ]
+          },
+          "text": "A green bag! I need a bag."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "bread"
+            ]
+          },
+          "text": "I see bread. I need bread!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "meat"
+            ]
+          },
+          "text": "I see meat. I think it is beef."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "cake"
+            ]
+          },
+          "text": "I see a cake. I see white cream!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "bee"
+            ]
+          },
+          "text": "I see a bee. Can we meet?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "bee"
+            ]
+          },
+          "text": "Do you want cream, bee?"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "bee",
+              "cake"
+            ]
+          },
+          "text": "A bee and a cake! Eat, bee, eat!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "고기는 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          4,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "I see meat."
+        }
+      },
+      "why_pictures": "1 sea=파란 물결(깊이는 물음) / 2 sand=모래 더미 / 3 bag=초록빛 가방 / 4 bread=빵 한 덩이 / 5 meat=붉은 고기, beef 는 I think / 6 cake=흰 크림 얹은 케이크 / 7 bee=웃는 벌, 만남은 물음 / 8 bee=바람은 I think / 9 bee·cake 카드 둘(둘 다 보인다)",
+      "changes": "I meet a bee → I see a bee. Can we meet? · 보이지 않는 치즈를 빼고 보이는 빵만 말함 · 깊이는 물음으로 / 2차: my bag 소유를 빼고, 벌의 마음 단정을 Do you want cream, bee? 물음으로"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u3",
+      "unitNo": 21,
+      "unit": "i3-l14-u3",
+      "title": "The Open Box",
+      "title_ko": "열린 상자",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "box"
+            ]
+          },
+          "text": "This is a box. It is open!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "box"
+            ]
+          },
+          "text": "I hope a toy is inside. Can I hold it?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "ball"
+            ]
+          },
+          "text": "It is a red ball. Can you hold it?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "soccer"
+            ]
+          },
+          "text": "It is a soccer ball. I want to score a goal!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "coat"
+            ]
+          },
+          "text": "It is a blue coat. Can I go in the snow?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "boat"
+            ]
+          },
+          "text": "It is a boat. I hope we can go!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "potato"
+            ]
+          },
+          "text": "Is it a tomato? It is a potato!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "Come, dog! Can you play?"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "dog",
+              "soccer"
+            ]
+          },
+          "text": "A dog and a ball! Go, go, goal!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "코트는 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          4,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "It is a blue coat."
+        }
+      },
+      "why_pictures": "1·2 box=뚜껑이 열린 상자(open 맞음), 장난감·잡기는 바람·물음 / 3 ball=빨간 공, 잡기는 물음 / 4 soccer=축구공, 골은 바람 / 5 coat=파란 털 코트, 눈은 물음 / 6 boat=돛단배, 가기는 바람 / 7 potato=감자 하나 / 8 dog=갈색 개 얼굴, 응원하는 말 / 9 dog·soccer 카드 둘(둘 다 보인다)",
+      "changes": "I hold it·hold it low·old 를 없애고 Can I/you hold it? 물음·바람으로, 제목을 The Open Box 로 / 2차: my dog 소유를 빼고 부르기·물음(Come, dog! Can you play?)으로"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u4",
+      "unitNo": 22,
+      "unit": "i3-l14-u4",
+      "title": "A Slow Cook",
+      "title_ko": "느린 요리사",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "kitchen"
+            ]
+          },
+          "text": "Look, a good kitchen! I want to cook this afternoon."
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "spoon"
+            ]
+          },
+          "text": "Look, a blue spoon! I like the spoon."
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "soup"
+            ]
+          },
+          "text": "I want good soup. Look, it is hot!"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "apple"
+            ]
+          },
+          "text": "Look, a red apple! It is good fruit."
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "banana"
+            ]
+          },
+          "text": "A banana! It is yellow fruit."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "grape"
+            ]
+          },
+          "text": "Grapes! Good, good fruit!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "moon"
+            ]
+          },
+          "text": "Look, I see the moon! I like the evening."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "moon",
+              "soup"
+            ]
+          },
+          "text": "The moon and the soup! I want the soup!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "바나나는 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          4,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "A banana!"
+        }
+      },
+      "why_pictures": "1 kitchen=싱크대·레인지·냄비 있는 부엌, 오후는 바람(this afternoon) / 2 spoon=파란 숟가락(new 는 I think) / 3 soup=김 나는 수프(hot 맞음) / 4 apple=빨간 사과 / 5 banana=노란 바나나 / 6 grape=포도 한 송이(여러 알 → grapes) / 7 moon=밤하늘 초승달, 저녁은 좋아한다는 말 / 8 moon·soup 카드 둘(둘 다 보인다) — 오후에 하려던 요리가 달 뜰 때 끝난 반전",
+      "changes": "It is the afternoon 단정을 I want to cook this afternoon 바람으로, big·good fruit 를 yellow fruit 로, It is evening 을 I like the evening 으로 / 2차: I think it is new·I am a slow cook 단정을 I like the spoon·I want the soup 바람으로"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u5",
+      "unitNo": 23,
+      "unit": "i3-l14-u5",
+      "title": "I Like the Town",
+      "title_ko": "나는 이 동네가 좋아",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "house"
+            ]
+          },
+          "text": "I like the town. Look, a house!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "sky"
+            ]
+          },
+          "text": "Look, a white cloud and the sun!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "car"
+            ]
+          },
+          "text": "Look, a red car! I want a car."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "bus"
+            ]
+          },
+          "text": "Look, a yellow bus! Can we go?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "cow"
+            ]
+          },
+          "text": "Look, a cow! The cow is happy."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "mouse"
+            ]
+          },
+          "text": "Look, a gray mouse! I like the mouse."
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "rose"
+            ]
+          },
+          "text": "Look, a red flower! I want the flower."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "radio"
+            ]
+          },
+          "text": "Look, a radio! I like the sound."
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "radio",
+              "rose"
+            ]
+          },
+          "text": "A radio and a flower! I like the town!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "쥐는 어느 그림에 있었나요?",
+        "choices": [
+          4,
+          5,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 5,
+          "basis": "text",
+          "quote": "Look, a gray mouse!"
+        }
+      },
+      "why_pictures": "1 house=빨간 지붕 집 / 2 sky=파란 하늘에 흰 구름·해 / 3 car=빨간 차, 바람 / 4 bus=노란 버스, 물음 / 5 cow=웃는 소(happy 보임) / 6 mouse=회색 쥐 / 7 rose=빨간 장미, 바람 / 8 radio=노란 라디오, 좋아하는 말 / 9 radio·rose 카드 둘(둘 다 보인다) — 동네에서 좋아하는 것 모으기",
+      "changes": "I sing and dance 를 Can we dance? 물음으로, 비교 없는 big bus·small mouse 를 뺌 / 2차: 소리 찾기(A sound!·It is the radio!)·my house·A flower is quiet 를 없애고 「동네에서 좋아하는 것」 하나의 흐름으로 다시 씀"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u6",
+      "unitNo": 24,
+      "unit": "i3-l14-u6",
+      "title": "My Good Day",
+      "title_ko": "나의 좋은 하루",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "door"
+            ]
+          },
+          "text": "Look, a door! Can I open it?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "road"
+            ]
+          },
+          "text": "Look, a gray road! Can we go?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "park"
+            ]
+          },
+          "text": "I see a park. I feel good!"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "park"
+            ]
+          },
+          "text": "Look, I see flowers! They are pink and yellow."
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "boy"
+            ]
+          },
+          "text": "I see a happy boy. Can we play?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "juice"
+            ]
+          },
+          "text": "Look, orange juice! I need a drink."
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "tree"
+            ]
+          },
+          "text": "I like the green tree."
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "bed"
+            ]
+          },
+          "text": "A bed! I need sleep."
+        }
+      ],
+      "question": {
+        "prompt_ko": "주스는 어느 그림에 있었나요?",
+        "choices": [
+          4,
+          5,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 5,
+          "basis": "text",
+          "quote": "Look, orange juice!"
+        }
+      },
+      "why_pictures": "1 door=닫힌 나무 문, 열기는 물음 / 2 road=회색 굽은 길, 가기는 물음 / 3·4 park=나무·벤치·분홍·노랑 꽃 두 송이 있는 공원 / 5 boy=손 든 웃는 남자아이, 만남은 물음 / 6 juice=주황 주스 한 잔 / 7 tree=초록 나무 / 8 bed=파란 이불 침대 — 하루 끝에 잠이 필요하다는 맺음",
+      "changes": "I open the door·I go·I meet 화자 동작을 물음으로, cool drink 를 a drink 로, 꽃 색을 pink and yellow 로, new day·was 단정 쪽을 뺌 / 2차: street→road, Can we meet?→Can we play?, my bed→A bed!"
+    },
+    {
+      "id": "unit-fit3-i3-l15-u1",
+      "unitNo": 25,
+      "unit": "i3-l15-u1",
+      "title": "Is the Market Far?",
+      "title_ko": "시장은 멀까?",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "car"
+            ]
+          },
+          "text": "I see a red car. Can we go to the market?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "road"
+            ]
+          },
+          "text": "I see a gray road. Is the market far?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "hill"
+            ]
+          },
+          "text": "I see a green hill. Is it hard to go up?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "tree"
+            ]
+          },
+          "text": "I see a green tree. Is it part of a forest?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "moon"
+            ]
+          },
+          "text": "I see the moon in the dark. Is the market far?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "bag"
+            ]
+          },
+          "text": "I see a bag. Can we go to the market?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "apple"
+            ]
+          },
+          "text": "I see a red apple. I want it!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "banana"
+            ]
+          },
+          "text": "I see a yellow banana. I want a banana!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "apple",
+              "banana"
+            ]
+          },
+          "text": "An apple and a banana! Can we make a market at home?"
+        }
+      ],
+      "question": {
+        "prompt_ko": "달은 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          4,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "I see the moon in the dark."
+        }
+      },
+      "why_pictures": "1 빨간 자동차(시장은 물음으로만) · 2 회색 길(거리는 물음) · 3 초록 언덕(오르기 어려움은 물음) · 4 초록 나무(숲은 물음) · 5 짙은 남색 원 속 초승달(in the dark) · 6 가방(시장은 물음) · 7 빨간 사과 · 8 노란 바나나 · 9 사과+바나나 두 카드(관계 말 없음, 집 시장은 물음)",
+      "changes": "거리·장소 단정(The market is far · I think it is the market)을 모두 물음(Is the market far? · Can we go…?)으로 바꾸고, 크기 형용사(large)를 빼고, 끝쪽을 앞의 사과·바나나를 잇는 「집에서 시장 놀이?」 물음으로 바꿈."
+    },
+    {
+      "id": "unit-fit3-i3-l15-u2",
+      "unitNo": 26,
+      "unit": "i3-l15-u2",
+      "title": "My Sport at the Store",
+      "title_ko": "가게에서 찾는 내 운동",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "door"
+            ]
+          },
+          "text": "Can we go to the sports store? I want to play!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "soccer"
+            ]
+          },
+          "text": "I see a soccer ball. Is soccer my sport?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "ball"
+            ]
+          },
+          "text": "I see a red ball. Can I kick it far?"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "ski"
+            ]
+          },
+          "text": "I see red skis. Can I ski?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "coat"
+            ]
+          },
+          "text": "I see a blue coat. I need a warm coat to ski."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "box"
+            ]
+          },
+          "text": "I see a box. Is a board inside?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "shoe"
+            ]
+          },
+          "text": "I see a yellow shoe. Can I skate?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "helmet"
+            ]
+          },
+          "text": "I see a blue helmet. I need it, of course!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "box",
+              "helmet"
+            ]
+          },
+          "text": "A box and a helmet! I want to skate on a board!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "축구공은 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          3,
+          5
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "I see a soccer ball."
+        }
+      },
+      "why_pictures": "1 나무 문(가게는 물음·바람) · 2 남색 무늬 축구공 · 3 빨간 공(차기는 물음) · 4 노란 줄 빨간 스키 두 짝 · 5 털 달린 파란 외투(따뜻한 외투는 필요로) · 6 열린 상자(보드는 물음) · 7 노란 운동화 한 짝(스케이트는 물음) · 8 파란 헬멧 · 9 상자+헬멧 두 카드(관계 말 없음, 보드 타기는 바람)",
+      "changes": "어색한 「I want a sport / a warm sport」와 장소가 끊기는 바다 쪽을 빼고, 가게 안 물건마다 「Is … my sport? / Can I …?」 물음으로 이어 끝에 상자 속 보드로 스케이트를 바라는 흐름으로 다시 씀 · large·I can skate 단정 제거."
+    },
+    {
+      "id": "unit-fit3-i3-l15-u3",
+      "unitNo": 27,
+      "unit": "i3-l15-u3",
+      "title": "Hurry, Hurry!",
+      "title_ko": "서둘러, 서둘러!",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "clock"
+            ]
+          },
+          "text": "Look at the clock! I need to hurry."
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "sock"
+            ]
+          },
+          "text": "First, I need my blue sock. Hurry, hurry!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "shoe"
+            ]
+          },
+          "text": "I need my yellow shoe. Hurry, hurry!"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "jacket"
+            ]
+          },
+          "text": "I need my blue jacket. Hurry, hurry!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "hat"
+            ]
+          },
+          "text": "I need my green hat. Hurry, hurry!"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "bag"
+            ]
+          },
+          "text": "I need my green bag. I remember the book!"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "book"
+            ]
+          },
+          "text": "I need to return the book. Look at the green cover!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "bus"
+            ]
+          },
+          "text": "I see a yellow bus. Hurry, hurry!"
+        },
+        {
+          "n": 9,
+          "picture": {
+            "words": [
+              "door"
+            ]
+          },
+          "text": "Wait! I need my shirt first!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "모자는 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          4,
+          7
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "I need my green hat."
+        }
+      },
+      "why_pictures": "1 빨간 테 시계 · 2 파란 양말 한 짝 · 3 노란 운동화 한 짝 · 4 파란 점퍼 · 5 초록 모자 · 6 청록 가방(책은 기억으로) · 7 펼친 책의 청록 표지 · 8 노란 버스(번호 말 없음) · 9 나무 문(셔츠는 필요한 것으로만 — 서두르다 셔츠를 잊은 반전)",
+      "changes": "버스 번호 생각(number ten)을 빼고, 모든 쪽을 「I need my <색> <물건>. Hurry, hurry!」 차례로 통일해 하루 준비 흐름을 잇고 끝에 셔츠를 잊은 반전으로 맺음(number 대신 cover·return·remember·first·shirt·hurry)."
+    },
+    {
+      "id": "unit-fit3-i3-l15-u4",
+      "unitNo": 28,
+      "unit": "i3-l15-u4",
+      "title": "I Want to Draw Autumn",
+      "title_ko": "가을을 그리고 싶어",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "paper"
+            ]
+          },
+          "text": "I see paper. I want to draw autumn!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "pencil"
+            ]
+          },
+          "text": "I see a yellow pencil. Look at the point!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "tree"
+            ]
+          },
+          "text": "I see a green tree. I want to draw a tall tree."
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "bird"
+            ]
+          },
+          "text": "I see a yellow bird. I want to draw the bird."
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "sun"
+            ]
+          },
+          "text": "I see a yellow sun. I want to draw the sun."
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "soccer"
+            ]
+          },
+          "text": "I see a soccer ball. I want to draw a football game."
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Mom, can I call autumn fall?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "paper",
+              "pencil"
+            ]
+          },
+          "text": "Paper and a pencil! I want to draw a fall day."
+        }
+      ],
+      "question": {
+        "prompt_ko": "새는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          3,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see a yellow bird."
+        }
+      },
+      "why_pictures": "1 파란 종이 몇 장(그리기는 바람) · 2 노란 연필, 뾰족한 끝이 보임 · 3 초록 나무(키 큰 나무는 그리고 싶은 것) · 4 노란 새 · 5 노란 해 · 6 축구공(축구 경기는 그리고 싶은 것) · 7 엄마 얼굴(fall 은 물음으로만) · 8 종이+연필 두 카드(관계 말 없음)",
+      "changes": "2차: 목적(가을 그리기)과 어긋난 박쥐·야구 쪽과 어색한 「draw its voice」를 빼고 해 쪽으로 바꿔 모든 쪽을 「I see … I want to draw …」 한 흐름으로 묶음 · 끝의 「Autumn and fall are the same」 단정을 엄마에게 묻는 물음(Mom, can I call autumn fall?)과 「I want to draw a fall day」 바람으로 바꿈 · 질문을 새(4쪽)로."
+    },
+    {
+      "id": "unit-fit3-i3-l15-u5",
+      "unitNo": 29,
+      "unit": "i3-l15-u5",
+      "title": "Party Day",
+      "title_ko": "파티 날",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "kitchen"
+            ]
+          },
+          "text": "I want a party! Are we ready?"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "mom"
+            ]
+          },
+          "text": "Mom, are you busy? I want a party!"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "bank"
+            ]
+          },
+          "text": "I see a bank. We need money!"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "cake"
+            ]
+          },
+          "text": "I see a cake. Can we buy the cake?"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "candy"
+            ]
+          },
+          "text": "I see pink and yellow candy. Can we buy it?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "juice"
+            ]
+          },
+          "text": "I see orange juice. Can we buy it?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "dog"
+            ]
+          },
+          "text": "I see a brown dog. Is the dog lazy?"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "dog",
+              "cake"
+            ]
+          },
+          "text": "A dog and a cake! I think we are ready."
+        }
+      ],
+      "question": {
+        "prompt_ko": "케이크는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          3,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see a cake."
+        }
+      },
+      "why_pictures": "1 부엌(파티는 바람, 준비는 물음) · 2 웃는 엄마 얼굴(바쁨은 물음) · 3 동전 달린 은행(돈은 필요로) · 4 초 하나 케이크(사기는 물음) · 5 분홍·노랑 사탕 · 6 오렌지 주스 한 잔 · 7 갈색 강아지 얼굴(게으름은 물음) · 8 강아지+케이크 두 카드(관계 말 없음)",
+      "changes": "엄마 바쁨 단정을 물음(Mom, are you busy?)으로, 파티와 끊기던 역사책·도서관 쪽과 어색한 「buy twenty」를 빼고 주스 사기로 바꿔 「파티 준비 장보기」 하나로 이음 · 끝쪽은 앞의 강아지·케이크를 모아 준비 끝."
+    },
+    {
+      "id": "unit-fit3-i3-l15-u6",
+      "unitNo": 30,
+      "unit": "i3-l15-u6",
+      "title": "An Autumn Party",
+      "title_ko": "가을 파티",
+      "premeet": [],
+      "pages": [
+        {
+          "n": 1,
+          "picture": {
+            "words": [
+              "sun"
+            ]
+          },
+          "text": "I see a yellow sun. I want an autumn party!"
+        },
+        {
+          "n": 2,
+          "picture": {
+            "words": [
+              "bag"
+            ]
+          },
+          "text": "First, I need a bag. Can we go to the market?"
+        },
+        {
+          "n": 3,
+          "picture": {
+            "words": [
+              "juice"
+            ]
+          },
+          "text": "I want orange juice and a watermelon!"
+        },
+        {
+          "n": 4,
+          "picture": {
+            "words": [
+              "pizza"
+            ]
+          },
+          "text": "I want pizza. I remember the pizza store!"
+        },
+        {
+          "n": 5,
+          "picture": {
+            "words": [
+              "guitar"
+            ]
+          },
+          "text": "I see a guitar. Can we play it at the party?"
+        },
+        {
+          "n": 6,
+          "picture": {
+            "words": [
+              "rabbit"
+            ]
+          },
+          "text": "I see a white rabbit. Is it ready?"
+        },
+        {
+          "n": 7,
+          "picture": {
+            "words": [
+              "rain"
+            ]
+          },
+          "text": "I see rain. Hurry, hurry!"
+        },
+        {
+          "n": 8,
+          "picture": {
+            "words": [
+              "house"
+            ]
+          },
+          "text": "I see a house. Our party can start inside!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "토끼는 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          5,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 5,
+          "basis": "text",
+          "quote": "I see a white rabbit."
+        }
+      },
+      "why_pictures": "1 노란 해(가을 파티는 바람) · 2 청록 가방(시장은 물음) · 3 오렌지 주스(수박은 바람) · 4 피자 한 조각(가게는 기억) · 5 기타(연주는 물음) · 6 흰 토끼(준비는 물음) · 7 비구름과 빗방울(I see rain) · 8 집 한 채(안에서 시작은 가능 — 비가 와서 파티를 집 안으로 옮기는 반전)",
+      "changes": "숲·거리 단정(The forest is far)과 피자 한 조각에 붙은 귀가·파티 단정을 빼고, 첫 쪽부터 「가을 파티를 하고 싶다」 바람으로 준비물을 모으다 비가 와서 집 안에서 시작하는 흐름으로 다시 씀 · It is rain/Look at the rain → I see rain."
+    }
+  ]
+}
