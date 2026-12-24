@@ -191,7 +191,7 @@ export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, lis
  * 배치 거두기(batch.mjs collectBatches) — 대화형 run 과 같은 검증(finishItem)·쪼개기(halve)를 쓴다. 받아 적기 429 면 그날 받아 적기 멈춤(대화형과 같음).
  * 배치는 대화형 몫(tts_calls)을 쓰지 않는다. VOICE_GEN_APPROVED=1 필요(장부·파일을 쓴다).
  */
-export async function batchCollect(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, fetchImpl = fetch } = {}) {
+export async function batchCollect(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, fetchImpl = fetch, maxItems = Infinity } = {}) {
   if (env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
   const key = loadKey()
   if (!key) throw new Error('Gemini 키 없음')
@@ -200,7 +200,7 @@ export async function batchCollect(q, ledger, cfg, { now = () => new Date(), sav
   const listenName = await listenModel(key)
   const { collectBatches } = await import('./batch.mjs')
   const out = await collectBatches(q, {
-    key, resetHour: cfg.reset_hour_kst, now, save, log, fetchImpl,
+    key, resetHour: cfg.reset_hour_kst, now, save, log, fetchImpl, maxItems,
     finish: (it, audio) => finishItem(q, ledger, cfg, it, audio, { key, listenName, qd, now }),
     halve: (it, why) => halve(q, it, why, now().toISOString()),
     isStop: (e) => { if (e instanceof Listen429) { day(q, qd).listen_stopped = '429'; return true } return false },

@@ -287,7 +287,7 @@ async function main() {
       const save = () => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) }
       if (cmd === 'batch-collect') {
         const { batchCollect } = await import('./run.mjs')
-        console.log(JSON.stringify(await batchCollect(fresh, ledger, ctx.cfg, { save })))
+        console.log(JSON.stringify(await batchCollect(fresh, ledger, ctx.cfg, { save, maxItems: Number(val('max-items') ?? Infinity) })))
         console.log(dailyLine(fresh, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg))
         console.log(await completion(ledger))
         return

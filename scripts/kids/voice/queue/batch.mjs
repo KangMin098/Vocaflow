@@ -108,8 +108,9 @@ function returnItem(it, why, at) {
  * finish 가 'stop'(받아 적기 429)을 던지면 그 항목은 sent 그대로 두고 멈춘다 — 다음 거두기가 같은 작업에서 이어 간다.
  * deps: finish(item, audio) · halve(item, why) · isStop(e).
  */
-export async function collectBatches(q, { key, resetHour = 17, now = () => new Date(), save = () => {}, log = console.log, fetchImpl = fetch, finish, halve, isStop = () => false } = {}) {
-  const out = { pending: 0, done: 0, lost: 0, collected: 0, no_audio: 0, stopped: false }
+export async function collectBatches(q, { key, resetHour = 17, maxItems = Infinity, now = () => new Date(), save = () => {}, log = console.log, fetchImpl = fetch, finish, halve, isStop = () => false } = {}) {
+  const out = { pending: 0, done: 0, lost: 0, collected: 0, no_audio: 0, stopped: false, more: false }
+  let handled = 0
   for (const rec of (q.batches ?? []).filter((b) => b.state === 'pending')) {
     const r = await call(fetchImpl, `${API}/${rec.name}`, key)
     if (r.status !== 200) { log(`배치 ${rec.display} 조회 HTTP ${r.status} — 다음에`); out.pending++; continue }
@@ -125,6 +126,9 @@ export async function collectBatches(q, { key, resetHour = 17, now = () => new D
     const qd = quotaDay(now(), resetHour)
     for (const id of rec.ids) {
       if (rec.collected.includes(id)) continue
+      // 한 번에 거둘 수 상한 — 잠금을 오래 잡지 않게(다른 명령이 사이에 들어올 수 있게). 남은 것은 다음 거두기가 같은 작업에서 이어 간다.
+      if (handled >= maxItems) { out.more = true; out.pending++; return out }
+      handled++
       const it = q.items.find((i) => i.id === id)
       if (!it || it.state !== 'sent' || it.batch !== rec.name) { rec.collected.push(id); continue }
       const row = rows.find((x) => x.key === id)

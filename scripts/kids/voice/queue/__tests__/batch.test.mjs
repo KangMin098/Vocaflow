@@ -125,3 +125,15 @@ test('책 길 판정: 기준보다 10%p 넘게 낮으면 대화형 · 배치 클
   assert.equal(added[0].segments.every((s) => s.lane === 'production'), true)
   assert.equal(laneDecisions(q, ledger, { baseline: 0.9 }).length, 0) // 결정한 책은 다시 판정하지 않는다
 })
+
+test('거두기 상한: maxItems 만큼만 거두고 more · 다음 거두기가 이어 감', async () => {
+  const ok = { candidates: [{ content: { parts: [{ inlineData: { data: wav().toString('base64') } }] } }] }
+  const its = ['p', 'r', 's'].map((id) => item(id, { state: 'sent', batch: 'batches/m' }))
+  const q = { items: its, days: {}, batches: [{ name: 'batches/m', display: 'm', ids: ['p', 'r', 's'], state: 'pending', collected: [] }] }
+  const f = async () => reply(200, { done: true, metadata: { state: 'BATCH_STATE_SUCCEEDED' }, response: { inlinedResponses: { inlinedResponses: its.map((i) => ({ metadata: { key: i.id }, response: ok })) } } })
+  const fin = async (it) => { it.state = 'done' }
+  const a = await collectBatches(q, { key: 'K', now, fetchImpl: f, log: () => {}, finish: fin, halve: () => {}, maxItems: 2 })
+  assert.equal(a.more, true); assert.equal(a.collected, 2); assert.equal(q.batches[0].state, 'pending')
+  const b = await collectBatches(q, { key: 'K', now, fetchImpl: f, log: () => {}, finish: fin, halve: () => {}, maxItems: 2 })
+  assert.equal(b.collected, 1); assert.equal(q.batches[0].state, 'done')
+})
