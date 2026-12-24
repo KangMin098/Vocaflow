@@ -142,24 +142,55 @@ export function claim(slot: Slot): void {
   if (!e || !slot.built) return
   const { app } = e
   if (active === slot) {
+    claimToken++ // 기다리던 넘겨주기가 있으면 그친다(지금 장면이 다시 가져감)
     if (app.canvas.parentNode !== slot.host) slot.host.appendChild(app.canvas)
     return
   }
   const prev = active
-  if (prev) {
-    if (prev.host.isConnected && app.canvas.parentNode === prev.host) {
-      const copy = copyNow(app)
-      if (copy) {
-        copy.setAttribute('aria-hidden', 'true')
-        copy.dataset.pixiStill = prev.name
-        copy.style.cssText = app.canvas.style.cssText
-        prev.host.appendChild(copy)
-        prev.still?.remove()
-        prev.still = copy
-      }
-    }
-    app.stage.removeChild(prev.root)
+  // r15: 앞 장면이 보이는 채 넘겨주면 그 그림을 GPU 쪽에서 떠 둔다(createImageBitmap → bitmaprenderer — WebGL→2D drawImage 동기 읽기 없음).
+  //      뜬 그림이 준비될 때까지 캔버스는 앞 자리에 그대로 둔다(멈춘 캔버스는 마지막 그림을 계속 보인다) — 빈 프레임 없음.
+  if (prev && prev.host.isConnected && app.canvas.parentNode === prev.host && typeof createImageBitmap === 'function') {
+    const token = ++claimToken
+    try {
+      app.render()
+      const pending = createImageBitmap(app.canvas)
+      void pending.then(bmp => {
+        if (token !== claimToken || active !== prev) { bmp.close(); return }
+        const copy = document.createElement('canvas')
+        copy.width = bmp.width; copy.height = bmp.height
+        const ctx = copy.getContext('bitmaprenderer')
+        if (ctx) ctx.transferFromImageBitmap(bmp); else { copy.getContext('2d')?.drawImage(bmp, 0, 0); bmp.close() }
+        placeStill(prev, copy, app)
+        finishClaim(slot, prev)
+      }, () => { if (token === claimToken && active === prev) finishClaim(slot, prev) })
+      return
+    } catch { /* 아래 동기 길 */ }
   }
+  if (prev && prev.host.isConnected && app.canvas.parentNode === prev.host) {
+    const copy = copyNow(app)
+    if (copy) placeStill(prev, copy, app)
+  }
+  finishClaim(slot, prev)
+}
+
+/** 뜬 그림을 앞 장면 자리에 남긴다 */
+function placeStill(prev: Slot, copy: HTMLCanvasElement, app: Application): void {
+  copy.setAttribute('aria-hidden', 'true')
+  copy.dataset.pixiStill = prev.name
+  copy.style.cssText = app.canvas.style.cssText
+  prev.host.appendChild(copy)
+  prev.still?.remove()
+  prev.still = copy
+}
+
+/** 넘겨받기 차례(나중 claim 이 앞 것을 이긴다) */
+let claimToken = 0
+
+function finishClaim(slot: Slot, prev: Slot | null): void {
+  const e = live
+  if (!e || !slot.built) return
+  const { app } = e
+  if (prev) app.stage.removeChild(prev.root)
   stats().claims++
   active = slot
   app.stage.addChild(slot.root)
@@ -180,6 +211,7 @@ export function claim(slot: Slot): void {
 
 /** 장면을 떼어 낸다(그 장면이 사라짐) — 캔버스를 가졌으면 그리기를 멈추고 캔버스를 뗀다. 맥락은 그대로. */
 export function drop(slot: Slot): void {
+  if (active === slot) claimToken++
   slot.still?.remove()
   slot.still = null
   const e = live
