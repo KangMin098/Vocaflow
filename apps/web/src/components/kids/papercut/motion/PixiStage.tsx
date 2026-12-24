@@ -67,10 +67,12 @@ export function redrawStagesIn(root: Element | null): void {
   for (const [host, draw] of redrawers) if (root.contains(host)) draw()
 }
 
-export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, className, style, paused = false }: {
+export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, className, style, paused = false, lazy = false }: {
   name: string
   /** 잠깐 그리기를 멈춘다(마지막 그림은 그대로 남는다) — 바다→섬 당기는 동안 뒤에 남은 바다 물결처럼 보이는 동안 다시 그릴 까닭이 없는 때 */
   paused?: boolean
+  /** 돌면서 세울 때도 큰 한 덩어리 일(WebGL 준비 · 장면 짓기)을 한가한 틈에 한다(r10 — 바다에서 막 들어온 섬: 핍이 걷는 프레임 사이에 끼지 않게) */
+  lazy?: boolean
   build: (ctx: SceneContext) => Promise<SceneHandle>
   reduced: boolean
   onReady?: () => void
@@ -85,6 +87,8 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
   buildRef.current = build
   const pausedRef = useRef(paused)
   pausedRef.current = paused
+  const lazyRef = useRef(lazy)
+  lazyRef.current = lazy
   const applyRef = useRef<(() => void) | null>(null)
   // 돌기 시작한 뒤 남은 프레임 수(0 = 알렸음)
   const drawnWait = useRef(2)
@@ -108,7 +112,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
     // r9: 멈춘 채 세우는 장면 층(숨겨 데우는 섬)은 큰 한 덩어리 일(WebGL 준비 · 장면 짓기)을 한가한 틈에 한다 — 배가 당겨 가는 프레임
     //   사이에 끼어 67~233ms 프레임을 냈다(r8 모션 채점 차가운 길). 늦어도 timeout 뒤에는 한다.
     const gate = (timeout: number) => new Promise<void>(res => {
-      if (!pausedRef.current) { res(); return }
+      if (!pausedRef.current && !lazyRef.current) { res(); return }
       const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
       if (w.requestIdleCallback) w.requestIdleCallback(() => res(), { timeout }); else window.setTimeout(res, 0)
     })

@@ -159,6 +159,11 @@
 .gm-stage[data-canvas='on'] .gm-node-art { visibility: hidden; }
 .gm-stage[data-canvas='on'] .gm-node-art,
 .gm-stage[data-canvas='on'] .gm-node-art * { animation: none !important; filter: none !important; }
+/* r10: 처음 돌기 시작한 캔버스는 한 프레임에 바꾸지 않는다 — 두 프레임 그릴 때까지 감췄다가 DOM 그림 위로 0.28초 겹쳐 나타난 뒤에 DOM 그림을 숨긴다
+   (차가운 길에서 캔버스가 켜지는 프레임의 「툭」 · r9 모션 채점). 투명도만 — 합성기에서 돈다. 움직임 줄이기는 겹침 없이 바로('on'). */
+.gm-stage[data-canvas='wait'] [data-pixi-host] { opacity: 0; }
+.gm-stage[data-canvas='fade'] [data-pixi-host] { animation: gm-canvas-in 280ms ease-out both; }
+@keyframes gm-canvas-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ── 바다: 카메라 층 · 배 타고 들어가기 · 섬 열림(그림 보완 지시 §3 · 모션 정본 §3.3) ── */
 .gm-sea-camera { position: absolute; inset: 0; transition: transform 480ms cubic-bezier(0.3, 0.7, 0.3, 1); will-change: transform; }

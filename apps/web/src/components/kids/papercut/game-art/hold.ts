@@ -22,14 +22,28 @@ const DECODE_MAX_MS = 700
 const DECODE_BIG_MAX_MS = 2000
 /** 새 핍이 설 때까지 더 붙잡는 상한 */
 const PIP_WAIT_MAX_MS = 600
+/** 선 핍의 그림을 풀기 기다리는 상한 */
+const PIP_IMG_MAX_MS = 200
+/** 걷기 전 두 프레임(느린 기기에서 한 프레임 100ms 로 잡는다) */
+const RELEASE_FRAMES_MS = 200
 /**
- * 다음 장면이 오지 않아도 이만큼 뒤에는 걷는다(앱 밖으로 나갈 때). r9: 예전 1.3초는 바탕 그림 기다림(2초)보다 짧아, 그림이 늦으면
- * 붙잡기가 먼저 떨어져 핍이 옮김 없이 큰 핍 → 작은 핍으로 바뀌었다(r8 모션 채점 「붙잡기 상한 < 그림 기다림」). 걷기 쪽 기다림을 다 더한 것보다 길게 둔다.
+ * 걷기 쪽이 기다릴 수 있는 시간을 다 더한 것 — 그림 풀기(큰 바탕 그림 상한) → 새 핍 서기 → 핍 그림 → 두 프레임.
+ * 붙잡기 상한은 이 값에서 끌어낸다(r10: 예전 2900ms 는 이 합 ≈2830ms 와 70ms 차이라, 새 장면을 그리는 일이 길면 상한이 먼저 와
+ * 옮김 없이 떨어졌다 — r9 모션 채점 · 실측 느린 그림 4회 중 1회 「붙잡기 3 · 걷힘 2」).
  */
-const HOLD_MAX_MS = DECODE_BIG_MAX_MS + PIP_WAIT_MAX_MS + 300
+export const RELEASE_WAIT_MAX_MS = DECODE_BIG_MAX_MS + PIP_WAIT_MAX_MS + PIP_IMG_MAX_MS + RELEASE_FRAMES_MS
+/** 상한 여유 — 기다림 합 위에 더 둔다(느린 기기에서 rAF·타이머가 늦는 몫) */
+export const HOLD_MARGIN_MS = 800
+/**
+ * 붙잡기 상한. 두 번 건다: 떠날 때(다음 장면이 오지 않으면 — 앱 밖으로 나갈 때)와, 새 장면이 서서 걷기 기다림을 시작할 때
+ * 그 순간부터 다시(새 장면을 그리는 데 걸린 시간이 기다림 몫을 깎지 않게).
+ */
+export const HOLD_MAX_MS = RELEASE_WAIT_MAX_MS + HOLD_MARGIN_MS
 
-declare global { interface Window { __pcHold?: { held: number; released: number; lastMs: number; flips: number; birdFlips?: number } } }
-function stats() {
+/** 측정용(값만) — 마지막 걷기의 기다림 나눔: 그림 풀기 · 새 핍 · 늦은 바탕 그림 수 · 상한으로 떨어진 수 */
+type HoldStats = { held: number; released: number; lastMs: number; flips: number; birdFlips?: number; dropped?: number; waits?: { decodeMs: number; pipMs: number; late: number }; lateIn?: number; regated?: number }
+declare global { interface Window { __pcHold?: HoldStats } }
+function stats(): HoldStats | null {
   if (typeof window === 'undefined') return null
   return (window.__pcHold ??= { held: 0, released: 0, lastMs: 0, flips: 0 })
 }
@@ -84,6 +98,12 @@ function drop(h: Held) {
   if (held === h) held = null
 }
 
+/** 상한에 걸려 떨어짐(옮김 없이) — 측정에 센다 */
+function timeUp(h: Held) {
+  if (held === h) { const s = stats(); if (s) s.dropped = (s.dropped ?? 0) + 1 }
+  drop(h)
+}
+
 /** 베낀 장면은 읽기·찾기에서 빠진다(같은 이름의 단추·검사 표식이 둘이 되지 않게) */
 const STRIP = ['id', 'data-testid', 'aria-label', 'aria-current', 'role', 'href', 'data-art-scene', 'data-papercut-screen', 'data-map-view', 'data-control']
 
@@ -122,7 +142,7 @@ export function holdLeaving(el: HTMLElement | null): void {
   const cast: Partial<Record<CastKind, DOMRect>> = {}
   for (const k of CAST) { const c = biggest(el, k); if (c) cast[k] = c.getBoundingClientRect() }
   const h: Held = { el, source: el, pip: pipEl ? pipEl.getBoundingClientRect() : null, cast, timer: 0, born: performance.now() }
-  h.timer = window.setTimeout(() => drop(h), HOLD_MAX_MS)
+  h.timer = window.setTimeout(() => timeUp(h), HOLD_MAX_MS)
   held = h
   queueMicrotask(() => {
     if (held !== h) return
@@ -155,7 +175,7 @@ export function holdLeaving(el: HTMLElement | null): void {
     el.dataset.pcHeld = 'true'
     // 안쪽 id 와 SVG 그림 주소(image·use 의 href)는 남긴다 — 핍·나팔새·하트는 SVG <image href> 로 그려지고 clipPath·filter 는
     // url(#id) 로 걸려 있어, 지우면 붙잡은 장면에 그림이 통째로 안 그려졌다(r5 후속 녹화: 시작 → 고르기 빈 그루터기 0.25초).
-    // 겹치는 id 는 붙잡는 동안(≤1.3초)뿐이다. 지우는 href 는 링크(a)의 것이다.
+    // 겹치는 id 는 붙잡는 동안(≤HOLD_MAX_MS)뿐이다. 지우는 href 는 링크(a)의 것이다.
     for (const n of [el, ...el.querySelectorAll('*')]) {
       const svgRef = n instanceof SVGElement && n.tagName.toLowerCase() !== 'a'
       for (const a of STRIP) if (!(a === 'id' && n !== el) && !(a === 'href' && svgRef)) n.removeAttribute(a)
@@ -209,6 +229,10 @@ function imageUrls(root: HTMLElement): string[] {
 export function releaseHold(el: HTMLElement | null): void {
   const h = held
   if (!h || !el || typeof window === 'undefined') return
+  // r10: 상한을 지금부터 다시 건다 — 새 장면을 그리는 데 걸린 시간(느린 기기·큰 장면 0.3~1.3초)이 걷기 기다림 몫을 깎지 않게
+  window.clearTimeout(h.timer)
+  h.timer = window.setTimeout(() => timeUp(h), HOLD_MAX_MS)
+  const t0 = performance.now()
   // 나팔새는 지금(첫 그리기 전) 시작 자리에 멈춰 둔다 — 걷는 프레임에 걸면 그 전 한두 프레임 끝 자리가 먼저 보였다(r7)
   const bird = carryBird(h, el)
   // 새 장면의 그림은 그 요소 자체로 풀고(따로 만든 Image 로 풀면 화면의 그 요소는 크롬이 나중에 풀어 그려 0.3초 남짓 비었다 — r5 후속 녹화),
@@ -235,21 +259,31 @@ export function releaseHold(el: HTMLElement | null): void {
     const shown = (p: Element) => { let o = 1; for (let e: Element | null = p; e && e !== el.parentElement; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity) || 0; return o >= 0.9 && p.getBoundingClientRect().height > 8 }
     const tick = () => {
       const p = biggestPip(el)
-      if (p && shown(p)) { void Promise.race([Promise.all([...p.querySelectorAll('img')].map(i => i.decode().catch(() => undefined))), new Promise(r => window.setTimeout(r, 200))]).then(res); return }
+      if (p && shown(p)) { void Promise.race([Promise.all([...p.querySelectorAll('img')].map(i => i.decode().catch(() => undefined))), new Promise(r => window.setTimeout(r, PIP_IMG_MAX_MS))]).then(res); return }
       if (performance.now() - t0 > PIP_WAIT_MAX_MS) { res(undefined); return }
       requestAnimationFrame(tick)
     }
     tick()
   })
-  void Promise.all([Promise.race([decode, cap]), bigReady]).then(pipReady).then(() => {
+  let decodeMs = 0
+  void Promise.all([Promise.race([decode, cap]), bigReady]).then(() => { decodeMs = performance.now() - t0 }).then(pipReady).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
+      // r10 — 상한까지 오지 않은 큰 바탕 그림(느린 응답): 지금 걷으면 그 그림이 옮기는 도중에 도착해 큰 그림을 그리느라 합성기가 0.2초
+      // 멈췄고, 그 사이 옮김 시계가 흘러 핍이 끝 자리로 뛰었다(r9 모션 채점 느린 그림 2/2). 늦은 그림은 풀릴 때까지 숨겨 두고(그리기에서 빠진다),
+      // 풀린 뒤 살짝 나타나게 하며, 그 순간 돌고 있는 옮김은 두 프레임 멈췄다가(새 그림이 그려진 뒤) 이어 간다.
+      const late = big.filter(i => !i.complete || i.naturalWidth === 0)
+      const flips: Animation[] = []
+      if (bird) flips.push(bird)
       // 나팔새 옮김은 붙잡기를 걷는 이 프레임에 흘린다(붙잡기가 이미 걷혔어도 멈춘 채 남지 않게)
       if (bird) stallSafe(bird)
+      lateIn(late, flips)
+      const st0 = stats()
+      if (st0) st0.waits = { decodeMs: Math.round(decodeMs), pipMs: Math.round(performance.now() - t0 - decodeMs), late: late.length }
       if (held !== h) return
       if (!reduced()) for (const kind of CAST) {
         if (kind === 'HornBird') continue
         const from = h.cast[kind]
-        const found = from ? biggest(el, kind) : null
+        const found: Element | null = from ? biggest(el, kind) : null
         if (!from || !found) continue
         // 옮기는 것은 그 인물만 담은 가장 바깥 껍데기(자식이 하나뿐인 조상) — 마침 화면은 들어온 뒤 핍 자세 그림을 갈아 끼워,
         // 그림 요소 자체에 건 옮김이 3프레임 만에 끊기고 큰 핍이 제자리로 순간 이동했다(r6 그림 채점 flow 35.88s).
@@ -274,11 +308,11 @@ export function releaseHold(el: HTMLElement | null): void {
         )
         if (anim) { const back = () => { target.style.transformOrigin = wasOrigin }; anim.addEventListener('finish', back); anim.addEventListener('cancel', back) }
         else target.style.transformOrigin = wasOrigin
-        if (anim) stallSafe(anim)
+        if (anim) { stallSafe(anim); flips.push(anim) }
         // 옮겨 가는 동안 인물은 보기 카드 위에 선다 — 앞 장면 핍 자리(그루터기 가운데)는 새 장면의 첫 카드 자리라, 카드 밑에서 빠져나오며
         // 한두 프레임 핍이 0 마리로 보였다(r6 프레임 start-player2). 인물을 담은 쌓임 칸(z-index 가 있는 조상)만 잠시 올린다.
         let stack: HTMLElement | null = null
-        for (let e = found.parentElement; e && e !== el; e = e.parentElement) {
+        for (let e: HTMLElement | null = found.parentElement; e && e !== el; e = e.parentElement) {
           const cs = getComputedStyle(e)
           if (cs.position !== 'static' && cs.zIndex !== 'auto') { stack = e; break }
         }
@@ -297,6 +331,35 @@ export function releaseHold(el: HTMLElement | null): void {
       drop(h)
     }))
   })
+}
+
+/** 늦게 온 바탕 그림이 나타나는 시간 */
+const LATE_FADE_MS = 240
+
+/**
+ * 늦은 바탕 그림(r10) — 걷는 순간 아직 받지 못한 큰 그림은 숨겨 두고 동기 그리기를 푼다. 그림이 풀리면(decode) 그 프레임에 돌고 있는
+ * 옮김을 멈추고, 다음 프레임에 그림을 보이며 살짝 나타나게 한 뒤 옮김을 두 프레임 뒤 이어 간다(stallSafe) — 새 그림을 처음 그리는 멈춤
+ * 동안 옮김 시계가 흐르지 않는다. 다 옮긴 뒤 도착하면 멈출 것이 없다(핍은 이미 제자리).
+ */
+function lateIn(imgs: HTMLImageElement[], flips: Animation[]): void {
+  if (!imgs.length) return
+  const s = stats()
+  if (s) s.lateIn = (s.lateIn ?? 0) + imgs.length
+  for (const i of imgs) {
+    i.decoding = 'async'
+    const was = i.style.visibility
+    i.style.visibility = 'hidden'
+    void i.decode().catch(() => undefined).then(() => {
+      const live = flips.filter(a => a.playState === 'running')
+      for (const a of live) a.pause()
+      if (live.length) { const st = stats(); if (st) st.regated = (st.regated ?? 0) + 1 }
+      requestAnimationFrame(() => {
+        i.style.visibility = was
+        if (!reduced()) i.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: LATE_FADE_MS, easing: 'ease-out' })
+        for (const a of live) stallSafe(a)
+      })
+    })
+  }
 }
 
 /** 옮기는 껍데기: 그 인물만 담은 가장 바깥 조상(자식이 하나뿐인 조상) */
@@ -354,14 +417,19 @@ function carryBird(h: Held, el: HTMLElement): Animation | null {
  * 장면이 바뀐 직후 그리기가 멈추면(마침 화면: 오린 글자·보상 소리를 붙이는 0.2초 남짓 — r7 흐름 녹화 32.5s) 옮김 시계는 흐르는데 화면은 그대로라,
  * 멈춤이 풀릴 때 옮김이 이미 끝나 큰 핍이 작은 핍으로 한 번에 튀었다. 처음 0.5초 동안 프레임 사이가 50ms 를 넘으면 그만큼 옮김 시계를 되돌린다.
  */
+const watching = new WeakMap<Animation, object>()
 function stallSafe(anim: Animation): void {
   // 새 장면이 처음 그려지는 프레임은 바꿔 끼우기 멈춤(0.2~0.3초) 뒤에 온다 — 그동안 시계가 흐르면 첫 프레임에 이미 60% 옮겨 간 핍이 보였다
   // (r7 프레임 complete-enter). 시작 모습에 멈춰 두었다가 새 장면이 두 프레임 그려진 뒤 흘린다.
   anim.pause()
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (anim.playState === 'paused') anim.play() }))
+  // 같은 옮김에 다시 걸면(늦은 그림 — lateIn) 앞 감시는 그만둔다(두 감시가 같은 공백을 두 번 되감지 않게)
+  const token = {}
+  watching.set(anim, token)
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (anim.playState === 'paused' && watching.get(anim) === token) anim.play() }))
   let last = performance.now()
   const t0 = last
   const tick = (now: number) => {
+    if (watching.get(anim) !== token) return
     if (anim.playState === 'paused') { last = now; requestAnimationFrame(tick); return }
     if (anim.playState !== 'running') return
     const gap = now - last

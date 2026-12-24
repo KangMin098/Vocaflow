@@ -457,6 +457,10 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   // 당길 때는 같은 것(key="island")의 숨김만 풀린다 — 당기기 끝 무렵의 큰 그리기(측정 ×4: 타이머 50~138ms + 렌더 180~264ms)가 사라진다.
   const canWarm = !!(seaArt && island1Art && isReady(islands, 0) && fitsGameIsland1(islands[0]))
   const [warm, setWarm] = useState(false)
+  // r10 — 누른 뒤에야 데우는 섬(차가운 길): 장면 층(WebGL 준비·장면 짓기·텍스처)을 당기기 뒤로 미룬다. 당기는 동안 그 일이 메인 스레드를
+  //   0.75초 붙잡아 둥근 가림(mask-size)이 넓어지지 못했고, 섬 안으로 넘길 때 흐린 둥근 판이 완성 판으로 한 프레임에 바뀌었다(r9 모션 채점 「툭」 3/3).
+  //   섬 판은 DOM 그림(바탕·자리·깃발·핍)으로 완성된 모습이라 당기기·자리 잡기 내내 그대로 보이고, 장면 층은 들어온 뒤 한가할 때 세워 겹쳐 나타난다.
+  const [warmCold, setWarmCold] = useState(false)
   // r7 — 바다에 들어오면 섬 1 길 그림을 바로 풀어 둔다(데우기 전에 눌러도 섬 판 첫 그림이 기다리지 않게 · r6 모션 채점 상위 1)
   useEffect(() => {
     if (!canWarm || inside !== null) return
@@ -488,7 +492,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   const warmSoon = (index: number) => {
     if (index !== 0 || warm || !canWarm || inside !== null || reducedMotion()) return
     warmAsked.current = true
-    requestAnimationFrame(() => window.setTimeout(() => { sfxContext(); warmPlaySounds(); startTransition(() => setWarm(true)) }, 0))
+    requestAnimationFrame(() => window.setTimeout(() => { sfxContext(); warmPlaySounds(); startTransition(() => { setWarmCold(true); setWarm(true) }) }, 0))
   }
   // 데워 둔 섬으로 당기는 중(React 는 아직 바다) — 누름·Esc 를 받지 않는다
   const diving = useRef(false)
@@ -553,7 +557,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         diving.current = true
         const start = () => {
           sfxContext(); warmPlaySounds()
-          flushSync(() => setWarm(true))
+          flushSync(() => { setWarmCold(true); setWarm(true) })
           const el = document.querySelector<HTMLElement>('[data-map-view="island-warm"]')
           const imgs = el ? [...el.querySelectorAll('img')] : []
           const decoded = Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => undefined) : undefined)))
@@ -660,7 +664,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         <GameIsland1
           active={live}
           paused={mode !== 'live'}
-          deferCanvas={mode === 'dive'}
+          deferCanvas={mode === 'dive' || (mode === 'warm' && warmCold)}
           nodes={nodes}
           currentHref={startHref ?? undefined}
           onBack={back}

@@ -15,7 +15,8 @@ const root = path.resolve(web, '../..')
 const requireWeb = createRequire(path.join(web, 'package.json'))
 const { chromium } = requireWeb('@playwright/test')
 const { build } = requireWeb(requireWeb.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
-const BASE = 'http://localhost:3100'
+// 그림·소리 주소를 빌릴 서버(기본 개발 서버 3100 · PLAY_MOTION_BASE 로 바꾼다 — 다른 세션이 3100 을 쓸 때)
+const BASE = process.env.PLAY_MOTION_BASE ?? 'http://localhost:3100'
 const outArg = process.argv.indexOf('--out')
 const OUT = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(root, 'output/play-papercut/motion')
 mkdirSync(OUT, { recursive: true })
@@ -393,12 +394,17 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
     await ctx.close()
   }
   // 차가운 길 바다→섬(r7) — 섬 화면을 데우기 전에 바로 누른다(앱을 막 연 아이). 누름→당기기 시작 · 누름→섬 안 화면 · 그 사이 프레임
-  {
+  // r10: 「홈 → 바다 → 바로 누름」도 잰다(r9 모션 채점 — 홈 화면을 3초 본 뒤 바다로 바꾸고 섬이 서자마자 누른다. 홈 그림이 이미 받아져 있다)
+  for (const fromHome of [false, true]) {
     const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
     await servePublicAudio(ctx)
     const page = await ctx.newPage()
     await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
-    await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#island`)
+    if (fromHome) {
+      await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#home`)
+      await page.waitForTimeout(3000)
+      await page.evaluate(() => (window as any).__fixtureScene?.('island'))
+    } else await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#island`)
     const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]')
     await island1.first().waitFor({ timeout: 20000 })
     const warmAtTap = await page.evaluate(() => !!document.querySelector('[data-map-view="island-warm"]'))
@@ -422,7 +428,7 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
     }) })
     await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
     const cold = await page.evaluate(() => (window as any).__coldP) as { dts: number[]; zoomMs: number | null; insideMs: number | null }
-    heavy.push({ seg: '차가운 길 바다→섬(누른 뒤 3초)', cpu, ...segOf(cold.dts), note: `누를 때 섬 화면 데워짐 ${warmAtTap} · 누름→당기기 시작 ${cold.zoomMs ?? '없음'}ms · 누름→섬 안 화면 ${cold.insideMs ?? '없음'}ms` })
+    heavy.push({ seg: fromHome ? '홈 → 바다 → 바로 누름(누른 뒤 3초)' : '차가운 길 바다→섬(누른 뒤 3초)', cpu, ...segOf(cold.dts), note: `누를 때 섬 화면 데워짐 ${warmAtTap} · 누름→당기기 시작 ${cold.zoomMs ?? '없음'}ms · 누름→섬 안 화면 ${cold.insideMs ?? '없음'}ms` })
     await ctx.close()
   }
   // 하루 마침 보상(0~2.6초)
@@ -661,6 +667,23 @@ for (const scene of ['home', 'map', 'island', 'player', 'complete', 'book', 'tre
 await browser.close()
 
 const pass = (b: boolean) => (b ? 'PASS' : 'FAIL')
+/** frames.md 줄 요약(r10): 빈·밝기 뜀·사라짐·크림 0 판정 + 하루 마침 들어가기 판정(줄마다) + 100ms+ 멈춤 수. 칸: 1 방식 · 2 구간 · 4 빈 · 7 사라짐 · 8 밝기 뜀 · 10 멈춤 · 11 비고 */
+function framesSummary(rows: string[]): string[] {
+  const cells = rows.map(r => r.split('|').map(x => x.trim()))
+  const zero = cells.every(c => [4, 7, 8].every(k => c[k] === '—' || /^(크림 드러남 )?0\b/.test(c[k] ?? '')))
+  const enter = cells.filter(c => (c[2] ?? '').startsWith('하루 마침 들어가기')).map(c => {
+    const v = /판정 불가[^·]*|FAIL\(뜀\)|PASS/.exec(c[11] ?? '')?.[0] ?? '판정 없음'
+    return `${c[1]} ${c[2].replace('하루 마침 들어가기 ', '')} ${v.trim()}`
+  })
+  const enterPass = enter.length > 0 && enter.every(e => / PASS$/.test(e))
+  const stalls = cells.map(c => ({ seg: `${c[1]} ${c[2]}`, n: Number(/^(\d+)/.exec(c[10] ?? '')?.[1] ?? 0) })).filter(x => x.n > 0)
+  const stallTotal = stalls.reduce((a, x) => a + x.n, 0)
+  return [
+    `- 핍 밝기 뜀 0 · 핍 사라짐 0 · 바다→섬 빈 프레임 0 · 섬 카메라 크림 드러남 0: ${pass(zero)}`,
+    `- 하루 마침 들어가기(한 프레임 최대 변화 몫 ≤0.4): ${enter.join(' · ') || '줄 없음'} · ${enter.length ? (enterPass ? 'PASS' : 'FAIL(판정 불가·뜀 포함)') : 'FAIL(미실행)'}`,
+    `- 100ms+ 멈춤(합성기가 새 프레임을 내지 않은 틈): 모두 ${stallTotal}회${stalls.length ? ` — ${stalls.map(x => `${x.seg} ${x.n}`).join(' · ')}` : ''} · ${stallTotal === 0 ? 'PASS' : 'FAIL'}`,
+  ]
+}
 const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync, chooseListen, heavy, pressAll, chooseAv, islandOpenAv, islandOpenSkip, framesMd }
 writeFileSync(path.join(OUT, 'measure.json'), JSON.stringify(result, null, 2))
 const lines = [
@@ -696,7 +719,7 @@ const lines = [
   `- 고르기 맞음(3회 중앙값 · 각 회 움직임/어긋남 ${chooseAv.right?.runs ?? '—'}): 움직임 ${chooseAv.right?.motionMs ?? '—'} ms · 소리 어긋남 ${chooseAv.right?.soundOffsetMs ?? '—'} ms · 핍 ${chooseAv.right?.pose ?? '—'}→${chooseAv.right?.poseLater ?? '—'} · ${pass(!!chooseAv.right && (chooseAv.right.soundOffsetMs ?? 999) <= 50)}`,
   `- 섬 열림 소리 큐: ${islandOpenAv.cues.map(c => `${c.id} ${c.ms}ms`).join(', ') || '잡지 못함'} · 최대 ${islandOpenAv.maxMs ?? '—'} ms · ${pass(islandOpenAv.maxMs !== null && islandOpenAv.maxMs <= 50)}`,
   `- 섬 열림 건너뛰기(열림 중 누름 → 끝 상태): ${islandOpenSkip.skips.join(', ') || '잡지 못함'} ms(3회 중 잡음 ${islandOpenSkip.skips.length} · 누르기 전 이미 끝남 ${islandOpenSkip.late} · 열림 안 뜸 ${islandOpenSkip.noOpen} · 2초 뒤에도 열림 중 ${islandOpenSkip.stuck}) · 최대 ${islandOpenSkip.maxMs ?? '—'} ms · ${pass(islandOpenSkip.maxMs !== null && islandOpenSkip.maxMs <= 150)}`,
-  ...(framesMd ? ['', `## 핍 사라짐·밝기 뜀 · 바다→섬 빈 프레임(합성기 프레임 · play-motion.frames.ts · ${framesMd.at})`, '', '| 방식 | 구간 | 프레임 | 빈(한 색) 프레임 | 튀었다 돌아온 프레임 | 넓은 바다로 되돌아감 | 핍 사라짐 | 핍 밝기 뜀 | 비고 |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |', ...framesMd.rows, '', `- 핍 밝기 뜀 0 · 핍 사라짐 0 · 바다→섬 빈 프레임 0 · 섬 카메라 크림 드러남 0: ${pass(framesMd.rows.every(r => { const c = r.split('|').map(x => x.trim()); return [4, 7, 8].every(k => c[k] === '—' || /^(크림 드러남 )?0\b/.test(c[k])) }))}`, ''] : ['- 핍 밝기 뜀: play-motion.frames.ts 결과 없음(미실행) · FAIL']),
+  ...(framesMd ? ['', `## 핍 사라짐·밝기 뜀 · 바다→섬 빈 프레임(합성기 프레임 · play-motion.frames.ts · ${framesMd.at})`, '', '| 방식 | 구간 | 프레임 | 빈(한 색) 프레임 | 튀었다 돌아온 프레임 | 넓은 바다로 되돌아감 | 핍 사라짐 | 핍 밝기 뜀 | 곧은 가장자리 판 | 100ms+ 멈춤 | 비고 |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |', ...framesMd.rows, '', ...framesSummary(framesMd.rows), ''] : ['- 핍 밝기 뜀: play-motion.frames.ts 결과 없음(미실행) · FAIL']),
   `- WebGL 없음: renderer=${fallback.renderer} · data-canvas=${fallback.canvas} · DOM 배경 ${fallback.domBgVisible} · ${pass(fallback.renderer === 'fallback' && fallback.domBgVisible === 'visible')}`,
 ]
 writeFileSync(path.join(OUT, 'measure.md'), lines.join('\n') + '\n')
