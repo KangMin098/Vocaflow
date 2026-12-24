@@ -55,12 +55,24 @@ const UNIFIED = !LIST ? '' : [
   '출력 JSON 에 다음을 더한다: "admin": { "match": bool, "extra": bool, "kid_ok": bool, "consistent": bool, "question_ok": bool }, "seen": ["보인 대상과 개수"]',
 ].join('\n')
 const prompt = `${brief}\n\n---\n판정할 그림: 첫째 첨부 이미지(${attempt}).\n둘째~넷째 첨부: 기준 재료 ${refs.slice(0, 3).join(', ')}.${extra ? `\n${extra}` : ''}\n이 쪽의 문장: "${text}"${isR8(page) ? `\n이 쪽의 장면 설계(무엇이 나와야 하는지 참고 — 판정 기준은 문장): ${page[4]}` : ''}${UNIFIED}\n\n명령을 실행하거나 파일을 쓰지 말고, 위 형식의 JSON 하나만 답한다.`
+// 14회차: Codex 를 쓰지 않는 동안 — JUDGE_ENGINE=prepare 는 같은 프롬프트·첨부 목록을 판정 요청 파일로 쓰고 끝낸다,
+//   JUDGE_ENGINE=ingest 는 그림을 그리지 않은 판정자(Claude 하위 에이전트 등)가 쓴 답(JSON)을 읽어 아래와 같은 채점·파일 모양으로 남긴다.
+//   판정자 이름은 JUDGE_BY, 모델은 JUDGE_MODEL 로 _meta 에 적는다(ai_review).
+const ENGINE = process.env.JUDGE_ENGINE || 'codex'
+const QDIR = path.join(GAME, 'story/_wip/_judgeq')
+const qBase = path.join(QDIR, `story-${sid}-p${n}-r${k}`)
+if (ENGINE === 'prepare') {
+  fs.mkdirSync(QDIR, { recursive: true })
+  fs.writeFileSync(`${qBase}.req.json`, JSON.stringify({ id, k, attempt, images: images.map((f) => path.join(GAME, f).split(path.sep).join('/')), prompt: prompt.replace('명령을 실행하거나 파일을 쓰지 말고, 위 형식의 JSON 하나만 답한다.', '위 형식의 JSON 하나만 답한다.') }, null, 2) + '\n')
+  console.log(`요청 ${qBase}.req.json`)
+  process.exit(0)
+}
 const tmp = path.join(GAME, 'story', `.judge-${id}-r${k}.txt`)
 // 9회차: 쪽 판정은 작은 모델(JUDGE_MODEL, 예 gpt-6-luna)로 돌릴 수 있다. 비우면 기본 모델.
 const JUDGE_MODEL = process.env.JUDGE_MODEL || ''
 const args = ['exec', '--skip-git-repo-check', '-s', 'read-only', ...(JUDGE_MODEL ? ['-m', JUDGE_MODEL] : []), '-C', GAME, '-o', tmp, ...images.flatMap((f) => ['-i', path.join(GAME, f)]), '-']
-const r = spawnSync('codex', args, { input: prompt, encoding: 'utf8', shell: true, maxBuffer: 64 * 1024 * 1024, timeout: 900000 })
-const raw = fs.existsSync(tmp) ? fs.readFileSync(tmp, 'utf8') : ''
+const r = ENGINE === 'ingest' ? { status: 0, stderr: '' } : spawnSync('codex', args, { input: prompt, encoding: 'utf8', shell: true, maxBuffer: 64 * 1024 * 1024, timeout: 900000 })
+const raw = ENGINE === 'ingest' ? (fs.existsSync(`${qBase}.ans.json`) ? fs.readFileSync(`${qBase}.ans.json`, 'utf8') : '') : fs.existsSync(tmp) ? fs.readFileSync(tmp, 'utf8') : ''
 try { fs.rmSync(tmp, { force: true }) } catch {} // Windows: 끝난 직후 잠깐 잠겨 EPERM — 판정은 계속(임시 파일만 남음)
 const m = raw.match(/\{[\s\S]*\}/)
 if (!m) { console.error(`판정 실패(출력 없음) exit ${r.status}\n${(r.stderr || '').slice(-800)}`); process.exit(2) }
@@ -75,7 +87,7 @@ const adminOk = !LIST || (ad.match === true && ad.extra === false && ad.kid_ok =
 const pass = six.every((x) => c[x] === true) && c.sentence === true && adminOk
 const verdict = pass ? 'pass' : 'fail'
 const key = pass ? id : `${id}.r${k}`
-const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict, ...(LIST ? { admin: ad, seen: v.seen ?? null } : {}) }, _meta: { judge: 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10), ...(LIST ? { table: 'r13-unified(seven+admin)', image: attempt, image_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(GAME, attempt))).digest('hex'), list: LIST, question: Q ?? null } : {}) } }
+const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict, ...(LIST ? { admin: ad, seen: v.seen ?? null } : {}) }, _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10), ...(LIST ? { table: 'r13-unified(seven+admin)', image: attempt, image_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(GAME, attempt))).digest('hex'), list: LIST, question: Q ?? null } : {}) } }
 fs.writeFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), JSON.stringify(out, null, 2) + '\n')
 if (pass) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, wip ? `${WIPDIR}/p${n}.png` : `story/${sid}/p${n}.png`))
 // 8회차: 새 낱말 원화의 원본 쪽이 통과하면 원화로 복사(얼린 원화는 건드리지 않는다)
