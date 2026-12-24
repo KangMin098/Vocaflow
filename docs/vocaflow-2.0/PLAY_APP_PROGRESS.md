@@ -1316,3 +1316,32 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 대응표 `isl2-extra.json`: 낱말 → `{ src, x, y, columns: 4, rows: 4 }`(LetterIslandPicture 와 같은 모양). `lib/play-content` 는 이 가지에서 고치지 않는다 — 앱 세션이 `PLAY_WORDS[w].picture` 나 그림 꾸러미에 붙인다.
 - 생성 ChatGPT 웹(한 대화) · 판정 Codex CLI(만들지 않은 세션, ai_review) 두 시트 모두 r1 통과(16칸·3칸, 별 개수 센 값 일치). 프롬프트·sha256 은 `art-src/game/words-isl2/record.json`.
 - 참고: `public/kids/papercut/words/` 에는 게임 종이 공예 그림체의 낱말 한 장 그림(red.webp · one.webp …)도 이미 있다 — 이번 19칸은 섬 1~2 카드 그림체 요청이라 따로 만들었다.
+
+## 12회차 (2026-12-24) — 섬 3 급한 낱말 그림 40 · 섬 3 이야기 계획 · 모션 r11 · 섬 2 지도 계획
+
+### 섬 3 급한 낱말 그림 40 — 커밋 `ada624976`
+- 근거: 어드민 `scripts/play/open-books/reviews/r13/isl3-urgent-art-40.json`(13차 요청). 그림체는 섬 1~2 카드와 같은 글(점 눈 학령기 아이 · 외곽선 없는 납작한 벡터)이고, 기준 그림으로 섬 2 시트 두 장을 붙였다.
+- 생성 ChatGPT 웹 4장(16·16·8칸 + note 다시 그리기) → Codex 독립 판정(ai_review, 칸마다) → **40/40 통과**. note 는 r1 물결 줄이 둘이라 떨어졌고, 다시 그린 시트에서 셋이 되었다. 시트 3·note 시트는 r1 그림이 통과하고 grid(칸 경계 넘음)만 떨어져, `relayout.py` 로 그림은 그대로 둔 채 칸 안에 다시 놓은 r2 가 다시 판정을 통과했다.
+- 칸 규칙 `phonicsIslandWordArt`: 낱말 i → `words-{floor(i/16)+1}.webp`(x=i%4, y=floor(i%16/4)) + `pics/<낱말>.webp`. 시트 15장(06 없음) · 그림 40장 · 나머지 칸은 비어 있다. 옆 칸 조각은 `publish.py` 가 지운다(눈 확인 완료).
+- 위치: 이 가지 편집 범위 때문에 `apps/web/public/kids/papercut/phonics-island/` 에 있다. **앱 세션이 `/kids/media/phonics-island/` 로 옮긴다**(PHONICS_ISLAND_MEDIA 는 바꾸지 않았다). 출처·판정·sha 는 `art-src/game/words-isl3/record.json`.
+
+### 섬 3 유닛 맞춤 이야기 첫 다섯 편 — 쪽 그림 계획(그리는 것은 계획 확인 뒤)
+근거: 어드민 `scripts/play/open-books/reviews/r12/unit-fit3-r3-stories.json`(30편 최종본) 유닛 1~5. 쪽 그림 규칙은 섬 1~2 이야기와 같다(종이 공예 · 핍 세계 · 사람 대신 아홀로틀 가족 · 1536×1024 · 쪽마다 독립 판정 · `_wip` → 커밋 → 목록).
+
+| 편 | 쪽 | 쪽 낱말 | 원화 있음 | 새 원화 |
+|---|---|---|---|---|
+| u1 Show Me a Ship! | 9 | dad·fish·duck·train·truck·shoe·cookie·boat | dad·fish·shoe | duck·train·truck·cookie·boat |
+| u2 Can I Choose My Lunch? | 8 | mom·pizza·salad·soup·hamburger·cookie·cake | mom·cake | pizza·salad·soup·hamburger (cookie 는 u1) |
+| u3 I Think the Weather Is Fun | 9 | sun·hat·rain·duck·snow·coat·map·sand | sun·hat·rain | snow·coat·map·sand (duck 은 u1) |
+| u4 Can a Dog Sing? | 8 | bird·kid·mom·dad·cat·dog·bread·jam | bird·mom·dad·cat·dog·bread | kid(아홀로틀 아이)·jam |
+| u5 Come and Kick! | 8 | soccer·dog·cat·duck·pig·horse·medal | dog·cat·horse | soccer(공)·pig·medal |
+| 합계 | **42쪽** | | 13종 재사용 | **18종** |
+
+- 차례: 새 원화의 원본 쪽(18쪽)을 먼저 그려 원화로 얼리고, 나머지 24쪽은 원화를 붙여 그린다(8회차 방식 그대로).
+- 어림 시간: 지난 회차 쪽당 시도 ≈1.6번 · ChatGPT 한 장 3~4분 → 생성 ≈67장 ≈ **4~5시간**, 판정(작은 모델 먼저 → 실패만 큰 모델)은 생성과 겹쳐 돈다. Codex 판정 ≈70~80회. 한 회차(≈5~6시간)로 본다. 주간 80%에 닿으면 멈춘다.
+- 섬 3 낱말 그림(아래 40)이 생기면 어드민이 쪽 그림을 그 낱말로 바꾸는 대조를 다시 한다고 했다(요청 표 알림 줄) — 다섯 편 그리기는 그 대조 결과를 받은 뒤가 다시 그리기를 줄인다.
+
+### 섬 2 바다 지도 · 섬 안 지도 — 그림 계획(6회차 계획서 요약 · 정본 `PLAY_PAPERCUT_ISLAND2_PLAN.md`)
+- 새 그림: **안 지도 `island2-level-map` 1**(1536×1024, 글자 모양 언덕·종이 글자 조각 구역 5색 — `tools/spots.cjs` 로 자리 30·문 5·꼭대기 1 재기) · **길 지도 `island2-path-map` 1**(바다→섬 착륙). 지도 둘레의 섬 2 소품 6~8(글자 블록·종이 알파벳 깃발·우체통 — 낱말 놀잇감과 겹치게). 활동 무대 6(`stage-*-island2`)은 지도와 별개 묶음이다.
+- 다시 쓰는 것: 바다 지도는 새로 그리지 않는다 — `map-sea-bg7`·`map-island-2`(바다 지도의 섬 2는 이미 있음)·구름·배 · 자리 돌 5종 `node-*`(앞 자리 물들임 그대로) · 깃발 a/b/c · 핍 자세 11 · 종이 결 · `GameMap` 다이빙 · `motion/island-scene.ts`(자리 데이터만 `island2-spots.ts` 로 갈아 끼움).
+- 어림 회차: 지도 2 + 소품 6~8 생성·판정 + 자리 재기 + 섬 2 고정 장면·다이빙 녹화 = **1회차**, 무대 6까지 넣으면 1.5회차. 계획서의 「7회차」 자리는 이야기 그림(7~11회차)이 먼저 써서 밀렸다 — 확인 뒤 13회차 이후. 글자 섬 특수 위험(그림 속 읽히는 글자 금지)은 계획서 §4 그대로.
