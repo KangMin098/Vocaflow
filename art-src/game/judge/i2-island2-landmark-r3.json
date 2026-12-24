@@ -1,0 +1,24 @@
+{
+  "island2-landmark.r3": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "fit": false,
+    "counts": "5-block tower; 8 crayons; 0 island bases",
+    "fix": "Keep the five-block color stack and surrounding crayons, but make the crayons taller and slimmer to match the map reference; preserve clean transparent edges.",
+    "note": "두꺼운 종이 공예 질감과 색감은 기준 그림에 잘 맞고, 인물·글자·잘린 물체도 보이지 않는다. 다만 단독 소품의 크레용이 지도 기준보다 짧고 굵어 보여 물건 구성이 충분히 맞지 않는다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "attempt": "I2/_wip/island2-landmark.r3.png",
+    "date": "2026-12-24"
+  }
+}
