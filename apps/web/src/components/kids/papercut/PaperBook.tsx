@@ -48,6 +48,9 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
   // 한 책의 쪽 그림은 비율이 같으므로 마지막으로 읽은 비율을 다음 쪽까지 이어 쓴다(쪽마다 4:3 으로 튀었다 돌아오지 않게).
   const [wide, setWide] = useState(false)
   const storyArt = image.startsWith('/kids/papercut/story/') || wide
+  // 17차: 낱말이 많은 쪽(12개 넘게 — 4줄로 넘어가 새·발자국과 겹쳤다)은 글 띠를 넓히고 글자를 줄인다.
+  const wordTotal = sentences && sentences.length > 0 ? sentences.reduce((sum, sentence) => sum + sentence.tokens.length, 0) : tokens.length
+  const longLine = wordTotal > 12 || undefined
   return (
     <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined} data-book-art={storyArt ? 'story' : undefined}>
       {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
@@ -67,7 +70,7 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
           ))}
         </div>
         {sentences && sentences.length > 0 ? (
-          <p className="pb-line" lang="en" data-reading={narrating || undefined} data-sentences={sentences.length}>
+          <p className="pb-line" lang="en" data-reading={narrating || undefined} data-sentences={sentences.length} data-long={longLine}>
             {sentences.map((sentence, index) => (
               <button key={index} type="button" className="pb-sentence" aria-label={sentence.label} data-active={sentence.active || undefined}
                 onClick={event => { wobble(event.currentTarget, 'paper-tick'); sentence.onPress() }}>
@@ -76,7 +79,7 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
             ))}
           </p>
         ) : tokens.length > 0 && (
-          <p className="pb-line" lang="en" data-reading={narrating || undefined}>
+          <p className="pb-line" lang="en" data-reading={narrating || undefined} data-long={longLine}>
             {tokens.map((token, index) => <span key={index} data-lit={token.lit || undefined}>{token.text} </span>)}
           </p>
         )}

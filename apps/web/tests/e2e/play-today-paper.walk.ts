@@ -58,7 +58,8 @@ page.on('request', (req: any) => { if (/[.](wav|mp3|m4a|ogg)(\?|$)/.test(req.url
 const errors: string[] = []
 page.on('pageerror', (e: any) => errors.push(String(e).slice(0, 300)))
 let n = 0
-const shot = async (name: string) => { n++; await page.screenshot({ path: path.join(outDir, `${String(n).padStart(2, '0')}-${name}.png`), timeout: 90_000, ...(process.env.PLAY_SHOT_STILL ? { animations: 'disabled' as const } : {}) }); console.log(`#${n} ${name}`) }
+// 찍기가 가끔 멈춘다(글꼴을 다 받은 뒤에도 30~90초) — 한 번 더 찍어 본다. 두 번째도 멈추면 그대로 실패한다.
+const shot = async (name: string) => { n++; const file = path.join(outDir, `${String(n).padStart(2, '0')}-${name}.png`); const opts = { path: file, ...(process.env.PLAY_SHOT_STILL ? { animations: 'disabled' as const } : {}) }; try { await page.screenshot({ ...opts, timeout: 40_000 }) } catch { await page.waitForTimeout(1500); await page.screenshot({ ...opts, timeout: 90_000, animations: 'disabled' }) } console.log(`#${n} ${name}`) }
 const labels = () => page.locator('button:visible, a:visible').evaluateAll((els: any[]) => els.map(e => (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(Boolean))
 const state = () => page.evaluate(() => {
   const flow = document.querySelector('.pt-flow')
@@ -82,10 +83,11 @@ const pages: any[] = []
 const seen = new Map<number, any>()
 let picked: any = null
 let asked = false
+const answers: any[] = []
 for (let i = 0; i < 80; i++) {
   const bs = await labels()
   if (bs.includes('책 읽으러 가기')) { await shot('meet'); await page.locator('.guide-next:visible').first().click(); for (let t = 0; t < 60; t++) { const s = await state(); if (s.active.length) { seen.set(1, { active: s.active, lit: s.lit }); break } await page.waitForTimeout(150) } await page.waitForTimeout(1500); continue }
-  if (bs.includes('다음 낱말')) { if (!pages.length && !asked) await shot('meet'); await page.locator('[aria-label="다음 낱말"]:visible').first().click(); await page.waitForTimeout(1800); continue }
+  if (bs.includes('다음 낱말')) { if (!pages.length && !asked) await shot('meet'); await page.locator('.guide-next:visible').first().click() /* 「다음 낱말」은 aria-label 이 아니라 숨은 글(kids-sr)이다 */; await page.waitForTimeout(1800); continue }
   if (bs.includes('다음 쪽') || bs.includes('질문으로')) {
     await page.waitForTimeout(500)
     const early = await state()
@@ -100,18 +102,23 @@ for (let i = 0; i < 80; i++) {
     continue
   }
   const pick = page.locator('[aria-label="그림 고르기"] button:enabled')
-  if (!picked && await pick.count()) {
-    if (!asked) { await page.waitForTimeout(1500); await shot('question'); asked = true }
+  // 질문마다 한 번씩 고른다(질문이 여럿이면 다음 질문의 단추가 다시 켜진다) — 끝 화면까지 간다.
+  if (await pick.count()) {
+    const q = answers.length + 1
+    await page.waitForTimeout(1500); await shot(`question-${q}`); asked = true
     const target = pick.nth(Math.min(PICK, (await pick.count()) - 1))
     picked = { label: await target.getAttribute('aria-label'), of: await pick.count() }
-    await target.click(); await page.waitForTimeout(700); await shot('picked'); await page.waitForTimeout(1500); continue
+    await target.click(); await page.waitForTimeout(700)
+    picked.correct = await page.locator('[aria-label="그림 고르기"] [data-picked="true"][data-correct="true"]').count() > 0
+    answers.push(picked)
+    await shot(`picked-${q}`); await page.waitForTimeout(1500); continue
   }
   if (await page.getByText('오늘의 책을 다 읽었어요!').count()) { await page.waitForTimeout(2600); await shot('done'); break }
   await page.waitForTimeout(900)
 }
 const done = await page.getByText('오늘의 책을 다 읽었어요!').count() > 0
 const audioLog = await page.evaluate(() => (window as any).__audioLog)
-const result = { audioLog, where, pick: PICK, picked, pages, sentenceLitAfterTurn: Object.fromEntries(seen), done, audioRequests: audio.length, audio: [...new Set(audio)].slice(0, 30), writes, errors }
+const result = { audioLog, where, pick: PICK, picked, answers, pages, sentenceLitAfterTurn: Object.fromEntries(seen), done, audioRequests: audio.length, audio: [...new Set(audio)].slice(0, 30), writes, errors }
 writeFileSync(path.join(outDir, 'log.json'), JSON.stringify(result, null, 1))
 console.log(JSON.stringify({ ...result, audio: result.audio.slice(0, 8) }, null, 1))
 await browser.close()

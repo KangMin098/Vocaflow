@@ -103,6 +103,9 @@
 /* 그림 산책 — 옛 산책 화면을 종이 무대 위에 투명하게 얹는다(하늘색 그라데이션 대신 종이 무대가 보이게). */
 .pt-walk .picture-walk { position: relative; inset: auto; z-index: 2; width: 100%; height: 100%; background: none; }
 .pt-walk .play-guide-close { z-index: 5; }
+/* 18차: 마치기·닫기 뒤 장면 붙잡기(game-art/hold.ts)가 떠난 산책 무대를 다음 장면이 없어 ~2.8초 그대로 남겼다(누를 수 없는 멈춘 화면).
+ * 산책 아래 화면은 이미 그려져 있어 붙잡을 까닭이 없다 — 붙잡힌 산책 무대만 숨긴다. */
+.pt-walk[data-pc-held] > [data-pc-held] { display: none; }
 
 /* 17차: 새 그래픽 홈 — 위쪽 책 입구 칸과 접힌 책장 띠를 종이 색 띠로(옛 먹색 판 대신). */
 @media (orientation: landscape) and (min-width: 960px) {
