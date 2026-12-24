@@ -1,0 +1,1401 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+   "title": "Visiting grandmother",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u1 d5 (#790)",
+   "via": "listen",
+   "pagesSha": "af1b74cba8a024a9fe2e6e172c54c2cd026cdcd60b5cb10143393fa54da08b66",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [],
+    "names": []
+   },
+   "nameCandidates": [
+    "Odongo",
+    "Apiyo"
+   ],
+   "pressWords": [
+    "blessed",
+    "drove",
+    "graze",
+    "rest",
+    "splash",
+    "stall",
+    "traditional"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Odongo and Apiyo waited for the school holidays to come.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "It was time for them to visit their grandmother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "They drove past mountains, wild animals and farms.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "After a while, Odongo and Apiyo fell asleep.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "They found their grandmother resting under a tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Grandmother danced and sang. The children gave her presents.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Grandmother blessed Odongo and Apiyo in a traditional way.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Odongo and Apiyo played with butterflies and birds.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "They climbed trees. They splashed in the water of the lake.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "They were tired. They fell asleep before finishing their dinner.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "They helped grandmother. They collected eggs and picked vegetables.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Grandmother taught Odongo and Apiyo how to cook different foods.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Odongo took grandmother's cows to graze. They ate a neighbour's crops.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "They went to their grandmother’s stall at the market.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "In the evening, they helped grandmother to count her money.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "Soon, the holidays were over. Grandmother packed food for their journey.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "The children did not want to leave. \"Grandmother, come with us.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "Odongo and Apiyo hugged grandmother. \"Goodbye, grandmother,\" they said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\17.png"
+    },
+    {
+     "illustration": 18,
+     "text": "What is better, city life or village life?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\022d4269\\18.png"
+    }
+   ]
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u1 d5 (#760)",
+   "via": "listen",
+   "pagesSha": "b1cdf07f4e1c9275edc76aa93784f30ce398588ed183a582019b5140d748d0d4",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [
+     0
+    ],
+    "premeetWords": [
+     {
+      "word": "bed",
+      "page": 1
+     },
+     {
+      "word": "night",
+      "page": 2
+     },
+     {
+      "word": "under",
+      "page": 1
+     },
+     {
+      "word": "light",
+      "page": 7
+     },
+     {
+      "word": "sleep",
+      "page": 6
+     },
+     {
+      "word": "water",
+      "page": 2
+     },
+     {
+      "word": "tigers",
+      "page": 12
+     },
+     {
+      "word": "dream",
+      "page": 12
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Anupa",
+    "Lal",
+    "Suvidha",
+    "Mistry"
+   ],
+   "pressWords": [
+    "darling",
+    "god",
+    "illustrated",
+    "scare",
+    "shine",
+    "slipper",
+    "towards"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Under My Bed Written by Anupa Lal Illustrated by: Suvidha Mistry",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "I wake up at night feeling thirsty. I want to get some water. I start looking for my slippers under the bed.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Oh my God! There is a tiger under my bed.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Now what should I do?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Should I call Ma? What if the tiger roars?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Should I just go back to sleep? But I am not sleepy any more.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Then someone turns on the light. Ma is standing at the door.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "\"What happened darling? Did you call me?\" asks Ma.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "I point towards the tiger. Ma bends and pulls the tiger out from under the bed!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Hey, this is no tiger. This is my thick yellow and black sweater. Its buttons shine like a tiger's eyes.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I got scared for nothing! Ma gets me some water.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Now I will sleep. And dream about real tigers in a jungle!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24021eb1\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
+   "title": "I’m the Colour of Honey",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u3 d5 (#860)",
+   "via": "listen",
+   "pagesSha": "7a0e0715bc64b51f2b8761db2e43b77a5b031706a7e93428716bbc81dae69c1f",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "colour",
+      "page": 1
+     },
+     {
+      "word": "hair",
+      "page": 9
+     },
+     {
+      "word": "heart",
+      "page": 12
+     },
+     {
+      "word": "smile",
+      "page": 11
+     },
+     {
+      "word": "people",
+      "page": 3
+     },
+     {
+      "word": "paint",
+      "page": 10
+     },
+     {
+      "word": "face",
+      "page": 10
+     },
+     {
+      "word": "teacher",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Amanda",
+     "Porsha"
+    ]
+   },
+   "nameCandidates": [
+    "Amanda",
+    "Porsha"
+   ],
+   "pressWords": [
+    "daddy",
+    "dimple",
+    "painting",
+    "smear",
+    "stare",
+    "sunset",
+    "swing"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "My name is Amanda. I live with my Mummy, my Daddy and my dog Porsha. My Daddy says I’m the colour of honey. My Mummy says I look like a beautiful sunset.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "But I don’t look like either of them. Only Porsha is brown like me!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "When we go out some people stare at us, or ask us lots of questions.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“Is that your Aunty?” asks the woman at the store. It’s my Mummy!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“Is that your Teacher?” asks the man in the park. It’s my Daddy!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "“Why don’t you look like them?” “Because I’m the colour of honey. And I look like a beautiful sunset.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "“But your Daddy is like a night sky,” says the woman at the store. “And your Mummy is as white as the blank pages in a book,” says the man in the park.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "The next day I wrap a towel on my head and swing it around just like Mummy does with her hair. “Is that your Aunty?” asks the woman at the store. “No, that’s my Mummy!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "I run home and get some black paint. I smear it on my face. “Nice face painting!” says the man in the park. He points to Dad and asks, “Is that your teacher?” My tears wash the paint away.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“Amanda, show me that smile, that’s just like your Daddy’s.” I don’t feel like smiling. “Come on Amanda, look at your dimple. It’s so pretty, just like your Mummy’s!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Mummy and Daddy make me smile. And I make them smile too! “Look!” I say, “My teeth are white, just like yours.” “Yes, and your heart is red, just like ours.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "How many colours are you?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\294f4ba2\\13.png"
+    }
+   ]
+  },
+  {
+   "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+   "title": "Just Like Me",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u1 d5 (#820)",
+   "via": "listen",
+   "pagesSha": "0b3fdf51ec293f233b0e6189d4535e90fb5ba049044d97abd968da416d1708ea",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "birthday",
+      "page": 1
+     },
+     {
+      "word": "party",
+      "page": 1
+     },
+     {
+      "word": "invite",
+      "page": 2
+     },
+     {
+      "word": "friends",
+      "page": 1
+     },
+     {
+      "word": "dance",
+      "page": 4
+     },
+     {
+      "word": "music",
+      "page": 4
+     },
+     {
+      "word": "special",
+      "page": 11
+     },
+     {
+      "word": "kittens",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Rahah",
+     "Zerina",
+     "Sikelele",
+     "Susheela",
+     "Yongnam"
+    ]
+   },
+   "nameCandidates": [
+    "Rahah",
+    "Zerina",
+    "Sikelele",
+    "Susheela",
+    "Yongnam"
+   ],
+   "pressWords": [
+    "ah",
+    "ballerina",
+    "choir",
+    "cupcakes",
+    "fluffy",
+    "she'll",
+    "you've"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "It’s Rahah’s birthday next week. She’s excited about inviting her new friends to her party.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "“Who will you invite?” asks Mum. “You’ve only been at school a few months. The kids all seem so very different, don’t they?” “No, Mum. I have lots of new friends,” says Rahah.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“I want to invite Zerina. She wants to be a ballerina, just like me!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“Oh lovely,” says Mum. “Let’s play some dance music then.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“I hope that Sikelele can come too. He sings in the school choir, just like me.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "“Oh that’s good - we’ll all have fun singing too.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "“Can we invite Susheela? She’s got fluffy kittens, just like me.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“Yes, let’s. She’ll have fun playing with our kittens too.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“And we must invite Yongnam. She loves pink cupcakes even more than I do.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“It’s lucky I’m making cupcakes then,” says Mum. “She can have the pink ones.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“Ah thanks, Mum! I can’t wait.” “Oh Rahah! I’m so excited to meet all your friends. They sound so special - just like you!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "“But what about you? You love books, don’t you… just like me! Would you like to come to my party too?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\dfd35186\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+   "title": "Animals of Uganda",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u5 d5 (#840)",
+   "via": "listen",
+   "pagesSha": "f1478f4e2497c6786dc973815a7d5f81a9758099acddfd529b2d4f20f6d777d0",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "giraffe",
+      "page": 1
+     },
+     {
+      "word": "elephants",
+      "page": 2
+     },
+     {
+      "word": "crocodile",
+      "page": 3
+     },
+     {
+      "word": "lions",
+      "page": 4
+     },
+     {
+      "word": "legs",
+      "page": 5
+     },
+     {
+      "word": "warthog",
+      "page": 8
+     },
+     {
+      "word": "grasses",
+      "page": 2
+     },
+     {
+      "word": "trunks",
+      "page": 2
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Uganda"
+   ],
+   "pressWords": [
+    "antelope",
+    "crane",
+    "crest",
+    "mane",
+    "strip",
+    "symbol",
+    "tusk"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "These are giraffes. They have very long necks. They eat leaves from tall trees. What colour is a giraffe?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "This is an elephant. The males have white tusks. They have large ears. Elephants have long trunks. They use their trunks to pick leaves off the tall trees. Elephants eat grasses and leaves. What colour is the elephant?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "This is a crocodile. It lives in the rivers and lakes. It has a long tail. It has a wide mouth and many sharp teeth. It eats fish and other animals. What colour is the crocodile?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "This is a lion. It has big, sharp teeth. Male lions have a mane. Where is the mane on this lion?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "This is the crested crane. It is the symbol of Uganda. It has long legs and a crown. What are the colours of the crested crane?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "These are water buffalo. They eats grasses and live near rivers and lakes. What does a water buffalo have growing on its head?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "These animals are called zebras. They have black and white stripes. What other animal do you know that looks like a zebra?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Here are two different types of animals. There is a mother warthog with her babies. Warthogs have tusks too. How many warthogs can you count in the picture? The other animals are antelopes. They eat grasses. What colour is the antelope?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "What types of animals do you see? Where do they live? Which one would you eat?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f1dba5bd\\8.png"
+    }
+   ]
+  },
+  {
+   "bookId": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+   "title": "The Bounce",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "c06f13213986f343aa3c10cff3b56a58b13ac64ee6021518b94e8781a82abd93",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bounce",
+      "page": 1
+     },
+     {
+      "word": "garden",
+      "page": 4
+     },
+     {
+      "word": "girl",
+      "page": 3
+     },
+     {
+      "word": "lady",
+      "page": 6
+     },
+     {
+      "word": "house",
+      "page": 1
+     },
+     {
+      "word": "human",
+      "page": 2
+     },
+     {
+      "word": "game",
+      "page": 11
+     },
+     {
+      "word": "lucky",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Black Dog"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "couch",
+    "curl",
+    "rub",
+    "she'd",
+    "spotty",
+    "tummy",
+    "unhappy",
+    "yelped"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "In a little yellow house lived a big black dog. The big black dog loved to bounce.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "He had everything he could ever need, but Black Dog was unhappy. His human worked most of the day, so they could only play late in the afternoon.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "In the big house next door lived a little girl and her two spotty dogs. One morning when Black Dog’s human left for work, he heard the little girl laughing. “It would be fun to have someone to play with,” Black Dog sighed. So, he started to bounce. He bounced . . . and bounced . . . and bounced . . .",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": ". . . until he bounced so high that he landed in the little girl’s garden. At first Black Dog had loads of fun.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "But then the little girl started pulling tails and twisting ears. “This is no fun!” Black Dog yelped. So he started to bounce. He bounced . . . and bounced . . . and bounced . . .",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": ". . . until he bounced so high that he landed back in his own garden. In the big house on the other side lived an old lady with a little yellow dog. “I’m sure she won’t pull my tail or twist my ears. It would be great to play with her,” sighed Black Dog.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "So he started to bounce. He bounced . . . and bounced . . . and bounced . . . . . . until he bounced so high that he landed in the old lady’s garden.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "At first, the lady scratched Black Dog behind his ears and rubbed his tummy. But after a while, the old lady sat down in her rocking chair and Black Dog got really bored.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "So he started to bounce. He bounced . . . and bounced . . . and bounced . . .",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": ". . . until he bounced so high that he landed in his own garden again. When Black Dog’s human came home she didn’t pull his tail or sit in a chair scratching his ears.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "They played his favourite game and she told him how much she’d missed him all day long.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "“I love her and she loves me. I am a lucky dog after all!” Black Dog sighed happily, as they curled up on the couch together.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\1e608cea\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+   "title": "Akadeli's Lucky Day",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "b0774fd75d56036d21f595b6a94fe0f196af293aee5a02a392b233b00c78c681",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "fruits",
+      "page": 1
+     },
+     {
+      "word": "ripe",
+      "page": 2
+     },
+     {
+      "word": "basket",
+      "page": 6
+     },
+     {
+      "word": "feather",
+      "page": 10
+     },
+     {
+      "word": "river",
+      "page": 1
+     },
+     {
+      "word": "cry",
+      "page": 7
+     },
+     {
+      "word": "alone",
+      "page": 6
+     },
+     {
+      "word": "lucky",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Akadeli",
+     "Lucy",
+     "Acharait",
+     "Mary"
+    ]
+   },
+   "nameCandidates": [
+    "Akadeli",
+    "Lucy",
+    "Acharait",
+    "Mary"
+   ],
+   "pressWords": [
+    "bull",
+    "dancer",
+    "grab",
+    "hawk",
+    "relative",
+    "snatch",
+    "traditional",
+    "unripe"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One day Akadeli, Lucy, Acharait and Mary went to pick wild fruits. They held hands to cross the big river.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "The girls found a tree full of ripe fruits. They agreed to pick the fruits with their eyes closed.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Lucy, Acharait and Mary did not close their eyes. Only Akadeli closed hers.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "When they opened their eyes, only Akadeli had picked unripe fruits.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Lucy, Acharait and Mary laughed at Akadeli. They left for home. Akadeli threw away the unripe fruits. She began picking ripe ones.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Soon, Akadeli filled her basket with ripe fruits. She set off alone, crossing the big river.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Half way across the river, Akadeli's fruits fell into the water. She was angry and began to cry.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Akadeli saw a big fish and grabbed it.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "As Akadeli walked home, a hawk snatched the fish. He flew away with it.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "The hawk left behind a feather from its tail. Akadeli picked up the feather and continued walking home.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "She came across a traditional wedding. Dancers were wearing grass on their heads instead of feathers as was the tradition. They took her feather and gave her a big bull!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Akadeli reached home with her bull. Her parents and relatives were so happy. Lucy, Acharait and Mary wished they had not lied to Akadeli. It was a lucky day for Akadeli!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ae50013a\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+   "title": "What If?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "62005879715faee0bc09970fb0ac8e6a02289e547c247272dbffef36e07e79e4",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "arms",
+      "page": 5
+     },
+     {
+      "word": "legs",
+      "page": 4
+     },
+     {
+      "word": "trees",
+      "page": 4
+     },
+     {
+      "word": "ears",
+      "page": 8
+     },
+     {
+      "word": "belly",
+      "page": 7
+     },
+     {
+      "word": "neck",
+      "page": 3
+     },
+     {
+      "word": "brush",
+      "page": 2
+     },
+     {
+      "word": "bounce",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Shyam",
+     "Amma"
+    ]
+   },
+   "nameCandidates": [
+    "Shyam",
+    "Waking"
+   ],
+   "pressWords": [
+    "amma",
+    "belly",
+    "bold",
+    "dosa",
+    "floppy",
+    "skinny",
+    "tough",
+    "wander"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "My name is Shyam, I am ten years old. I am a little skinny, but very bold! Waking up for school is no fun at all I am so sleepy as I get up, I think I will fall.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "My eyes close as I begin to brush, I hear Amma making dosas in a rush. My mind slowly begins to wander away, And many, many ideas come into play.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "What if my neck was ten times as long? Half in school, half at home, where would I belong?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "What if my legs were as tall as trees? My school building would only come up to my knees!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "What if my arms were strong enough? Then, lifting Amma would not be tough!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "What if there was nothing too hard for my teeth? Think of all the things I could eat!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "What if my belly was as round as could be? All my friends could jump and bounce off me!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "What if I had big and floppy ears? I could hear everything, far and near!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "What if - I begin, but Amma shouts, \"Shyam, you'll be late, what are you thinking about?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "I find myself still standing with my brush in my hand, And I smile and think of my secret little land.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e1f57771\\9.png"
+    }
+   ]
+  },
+  {
+   "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "title": "Why Hippos Have No Hair",
+   "source": "lets_read",
+   "license": "CC BY 3.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u3 d5 (#860)",
+   "via": "listen",
+   "pagesSha": "b4243540aae6dec7564069ef891ac428a6f272a73cedb0494dff3f55a06c0e2d",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "fire",
+      "page": 5
+     },
+     {
+      "word": "hippo",
+      "page": 2
+     },
+     {
+      "word": "grass",
+      "page": 2
+     },
+     {
+      "word": "burn",
+      "page": 5
+     },
+     {
+      "word": "river",
+      "page": 6
+     },
+     {
+      "word": "hair",
+      "page": 6
+     },
+     {
+      "word": "cry",
+      "page": 7
+     },
+     {
+      "word": "fear",
+      "page": 8
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "accidentally",
+    "apologise",
+    "flame",
+    "forgive",
+    "riverside",
+    "someday",
+    "stroll",
+    "whoosh",
+    "wouldn't"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One day, Rabbit was walking by the riverside.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Hippo was there too, going for a stroll and eating some nice green grass.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Hippo didn’t see that Rabbit was there and she accidentally stepped on Rabbit’s foot. Rabbit started screaming at Hippo, \"You Hippo! Can’t you see that you’re stepping on my foot?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Hippo apologised to Rabbit, \"I’m so sorry. I didn’t see you. Please forgive me!\" But Rabbit wouldn’t listen and he shouted at Hippo, \"You did that on purpose! Someday, you’ll see! You’re going to pay!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Rabbit went to find Fire and said, \"Go, burn Hippo when she comes out of the water to eat grass. She stepped on me!\" Fire answered, \"No problem, Rabbit, my friend. I’ll do just what you ask.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Later, Hippo was eating grass far from the river when, \"Whoosh!\" Fire burst into flame. The flames began to burn Hippo’s hair.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Hippo started to cry and ran for the water. All her hair was burned off by the fire. Hippo kept crying, \"My hair has burned in the fire! My hair is all gone! My beautiful hair!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Rabbit was happy that Hippo's hair was burned. And to this day, for fear of fire, the hippo never goes far from the water.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\98f28883\\7.png"
+    }
+   ]
+  },
+  {
+   "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+   "title": "Ah! Football!",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u4 d5 (#775)",
+   "via": "listen",
+   "pagesSha": "8d9f03a73ed916ae3f6369968aa2bc310c5e891b45d2f6c07803e93e967c3820",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "play",
+      "page": 5
+     },
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "shop",
+      "page": 3
+     },
+     {
+      "word": "grandmother",
+      "page": 3
+     },
+     {
+      "word": "money",
+      "page": 12
+     },
+     {
+      "word": "dirty",
+      "page": 13
+     },
+     {
+      "word": "ask",
+      "page": 6
+     },
+     {
+      "word": "ball",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Chuma"
+    ]
+   },
+   "nameCandidates": [
+    "Chuma"
+   ],
+   "pressWords": [
+    "able",
+    "ah",
+    "keeper",
+    "ourselves",
+    "permission",
+    "post",
+    "reply",
+    "warn",
+    "without"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I like playing with my friend Chuma.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "We are good friends. When either one of us is sent somewhere, we go together.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "One day, my grandmother sent me to the shop to buy salt and cooking oil. I went with Chuma.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "On the way, we saw our friends playing football.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "\"Ah! Football!\" I said. I wanted to play too.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "I said to Chuma, \"Let's ask if we can play with them. I like playing football very much.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Chuma replied, \"Let us go to the shop first, then we can come to play.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "But I replied, \"Let us play first! Grandmother will not allow us to return.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "We joined our friends to play. I was the goal keeper. The goal posts were made of two big stones.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "I worked hard to catch the ball. My friends were not able to score any goals.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "We played until the field was full of sand.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Then we went to the shop. Grandmother's money was gone! I started to cry. Chuma shouted, \"Stop crying. You wanted to play first.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "We returned home without salt or cooking oil. We were very dirty and worried.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Grandmother was annoyed when we got home. The first question she asked us was, \"Where were you all this time?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "We had to tell her the truth. She warned, \"You should never go to play without permission.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "We went to feed the ducks. Later on, we cleaned ourselves.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ef9e7c8\\15.png"
+    }
+   ]
+  }
+ ]
+}

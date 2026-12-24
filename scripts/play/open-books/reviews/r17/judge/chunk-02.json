@@ -1,0 +1,1458 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+   "title": "Going to the city",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "0138ee204201d9fb2afc3872c091c8ee8974a8f6434ba1f3273967ca30a91955",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bus",
+      "page": 1
+     },
+     {
+      "word": "city",
+      "page": 2
+     },
+     {
+      "word": "journey",
+      "page": 4
+     },
+     {
+      "word": "window",
+      "page": 5
+     },
+     {
+      "word": "money",
+      "page": 8
+     },
+     {
+      "word": "brother",
+      "page": 13
+     },
+     {
+      "word": "uncle",
+      "page": 16
+     },
+     {
+      "word": "asleep",
+      "page": 14
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "asleep",
+    "conductor",
+    "driver",
+    "gradually",
+    "hawkers",
+    "passenger"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "The bus stop in my town was full of people.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "The bus conductor shouted, \"Going to the city! Leaving now!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "People pushed to get on the bus.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Women with children sat down. The journey was going to be long.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "I sat at the window, next to a man.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "I thought, \"I am going to the big city! I will miss home.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "There were many hawkers selling their goods.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Some passengers bought things. I had no money to buy anything.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Suddenly, the driver blew the horn. It was time to leave.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "The hawkers pushed each other to get out of the bus.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“When will I return?\" I asked myself.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "It was hot inside the bus. I closed my eyes.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "I thought about my mother and brother at home.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Gradually, I fell fast asleep.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "Many hours later, I woke up. Almost everyone had left.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "It was time to find my uncle’s house.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e596178a\\15.png"
+    }
+   ]
+  },
+  {
+   "bookId": "e94651f3-ed43-46c3-a581-8acded2a547c",
+   "title": "Baby Talk",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "99352cfc67532a042afce7714bbcf051f00d5cf043c398c9b5d653e844c32d07",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "sister",
+      "page": 1
+     },
+     {
+      "word": "family",
+      "page": 8
+     },
+     {
+      "word": "friends",
+      "page": 8
+     },
+     {
+      "word": "noisy",
+      "page": 3
+     },
+     {
+      "word": "quiet",
+      "page": 8
+     },
+     {
+      "word": "hungry",
+      "page": 5
+     },
+     {
+      "word": "tooth",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Tayo",
+     "Tinu"
+    ]
+   },
+   "nameCandidates": [
+    "Tayo",
+    "Tinu"
+   ],
+   "pressWords": [
+    "even",
+    "horrible",
+    "seem",
+    "tummy",
+    "worse",
+    "you've"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Tayo can’t wait to meet his baby sister. Hurry up Mama! Let her out of your tummy.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "But Tinu isn’t what Tayo expects. She looks funny. She smells horrible! And even worse…",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "She’s too noisy, Mama! Tinu won’t stop crying.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "She’s trying to tell you something, Tayo. What do you think she’s saying? I don’t know, says Tayo.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Well, I think she’s just hungry. Mama feeds Tinu. But…",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Tinu cries again. You’ve fed her, why is she still crying? Because sometimes, babies need a good…",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Friends and family want to meet her, but Tinu has never been around so many people. Mama takes Tinu to her room for some quiet time.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "As time goes by, Tayo learns what Tinu’s cries mean. And she doesn’t seem so bad after all. They even play together.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "No, Tinu. Planes are for flying, not chewing. But sometimes, Tinu cries and Tayo doesn’t know what she wants.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Tinu cries through the day... and through the night. Why won’t she stop crying?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Wait, what’s that? Look Mama, Tinu’s got her first tooth!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e94651f3\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+   "title": "Grandpa’s Gold",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "165d1fb78b172509fc7e7e86659faa6e896155878cb41f7ff832a7771b186b46",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "gold",
+      "page": 6
+     },
+     {
+      "word": "mouth",
+      "page": 6
+     },
+     {
+      "word": "cook",
+      "page": 5
+     },
+     {
+      "word": "climb",
+      "page": 4
+     },
+     {
+      "word": "feast",
+      "page": 5
+     },
+     {
+      "word": "birthday",
+      "page": 5
+     },
+     {
+      "word": "enough",
+      "page": 11
+     },
+     {
+      "word": "everyone",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Giraffe",
+     "Cheetah",
+     "Mountain Goat",
+     "Elephant",
+     "Monkey"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "cheetah",
+    "feast",
+    "president",
+    "skyscraper",
+    "soak",
+    "tallest",
+    "waaah"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "The children were talking about their Grandpas.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "My Grandpa can build a tower to the sky, said Giraffe. Once he built a skyscraper for a king.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "My Grandpa can fish for anything in the sea, said Cheetah. Once he caught a whale and kept it in his bath.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "My Grandpa can climb to the clouds in the sky, said Mountain Goat. He climbed the tallest mountain in the world, in just four hours.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "My Grandpa can cook a feast, said Elephant. Once he cooked a meal for a president’s birthday party. All by himself.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Well my Grandpa doesn’t build or fish or climb or cook, said Monkey. But he owns gold! He hides it in his mouth. And at night he soaks it in a glass of water.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "No, he doesn’t! Yes, he does! No, he doesn’t! Well, come and see if you don’t believe me, said Monkey.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "So the children went to see Monkey’s Grandpa.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "You see? said Monkey. And he can take them out.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "No, he can’t! cried the animals.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Waaah! said Grandpa Monkey. And there are enough …",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "… for everyone!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2be49e60\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
+   "title": "Alidu's family visits the zoo",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u4 d5 (#715)",
+   "via": "listen",
+   "pagesSha": "5562a032829785fd51f158e2522731c29e64f5a243325d145690cbc5ff2f019d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "animals",
+      "page": 2
+     },
+     {
+      "word": "zoo",
+      "page": 3
+     },
+     {
+      "word": "family",
+      "page": 1
+     },
+     {
+      "word": "visit",
+      "page": 3
+     },
+     {
+      "word": "elephants",
+      "page": 6
+     },
+     {
+      "word": "lions",
+      "page": 6
+     },
+     {
+      "word": "school",
+      "page": 2
+     },
+     {
+      "word": "teacher",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Alidu",
+     "Mary",
+     "Alima",
+     "Abu"
+    ]
+   },
+   "nameCandidates": [
+    "Manguli",
+    "Alidu",
+    "Mary",
+    "Alima",
+    "Abu",
+    "Kumasi"
+   ],
+   "pressWords": [
+    "dada",
+    "drove",
+    "excitement",
+    "get",
+    "guide",
+    "reply",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "In a village named Manguli, lived Alidu's family. Alidu and his wife, Mary, had two children, named Alima and Abu.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78e1b240\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Alima was six years old, and her brother Abu was nine. One day, Alima told her father about the animals she had learned about in school. \"Dada, our teacher told us there is a place where we can see animals.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78e1b240\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Father replied, \"Yes, there is a zoo in Kumasi, a place where animals are kept for people to visit and see.\" Alima was happy to hear that and said, \"I want to go there.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78e1b240\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Abu added, \"Yes, Dada, take us to the Zoo.\" Their father agreed. He drove the whole family to the zoo in Kumasi.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78e1b240\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "When they arrived at the zoo, Alidu paid the tour guide to take his family around. He also bought Alima and Abu ice cream.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78e1b240\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "During the tour, Alima and Abu saw elephants, lions and many other animals they had learned about in school. They were very happy to see the animals.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78e1b240\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "After touring the zoo, they got back in their car and returned home with excitement and beautiful memories. Alima said, \"Dada, I would love to come back again one day to visit.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78e1b240\\6.png"
+    }
+   ]
+  },
+  {
+   "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+   "title": "Snail Speeds Up!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u4 d5 (#715)",
+   "via": "listen",
+   "pagesSha": "b7f7661800e8f28eb28fd469314bfff55f0f4aa8981df60746bbf5c6398d040c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "birthday",
+      "page": 1
+     },
+     {
+      "word": "cousin",
+      "page": 1
+     },
+     {
+      "word": "hurry",
+      "page": 1
+     },
+     {
+      "word": "faster",
+      "page": 5
+     },
+     {
+      "word": "deer",
+      "page": 12
+     },
+     {
+      "word": "buffalo",
+      "page": 9
+     },
+     {
+      "word": "cake",
+      "page": 16
+     },
+     {
+      "word": "party",
+      "page": 1
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Paladam"
+   ],
+   "pressWords": [
+    "brrrrmmmm",
+    "calf",
+    "cheer",
+    "pace",
+    "rush",
+    "towards",
+    "whooooshh"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Little Snail is in a hurry. He doesn't want to miss his cousin's birthday party!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "\"I must hurry to my uncle's house,\" he tells frog. \"But I am so slow!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "The frog puts the snail on his back and off they go!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Whooooshh… who rushes past them?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "It's rat! The snail climbs on her back and says, \"Can you please go faster than frog?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Brrrrmmmm... Who is that? He is faster than rat!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "It's rabbit! She hops the snail towards home.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Paladam Paladam Paladam! Another animal rushes past the rabbit.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "It's buffalo calf! Now, she carries the snail.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Look! Who is that?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Now who is... carrying snail?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "It's deer! \"Your pace is perfect!\" cheers the snail.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "The deer has to leave. \"Good bye, Snail.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "The snail finds one last quick friend. She waves to deer.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "\"Horse, thank you for helping me reach home!\" says snail.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "\"I'm so happy to see you,\" snail's cousin says. \"You are just in time for cake.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3cb09564\\15.png"
+    }
+   ]
+  },
+  {
+   "bookId": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+   "title": "Little Ant's Big Plan",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "39a78ce4e580bc505fa509c7c5f94d4fb70a6ee6a34b1fb18231970039a7a7c6",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "ants",
+      "page": 1
+     },
+     {
+      "word": "collect",
+      "page": 1
+     },
+     {
+      "word": "read",
+      "page": 1
+     },
+     {
+      "word": "queen",
+      "page": 7
+     },
+     {
+      "word": "store",
+      "page": 3
+     },
+     {
+      "word": "march",
+      "page": 9
+     },
+     {
+      "word": "underground",
+      "page": 3
+     },
+     {
+      "word": "hugs",
+      "page": 15
+     }
+    ],
+    "names": [
+     "Ant"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bun",
+    "burger",
+    "cheer",
+    "get",
+    "he'd",
+    "hug",
+    "tease",
+    "underground"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Little Ant loved to read. Little Ant was often teased. “Ants don’t read. Ants must feed. Ants collect the food they need.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Little Ant would read all day, he’d read and read the day away.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "The other ants took what they found to store for winter underground.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "His mum and dad got really mad, and Little Ant felt really bad.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "In autumn when the leaves fall down.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "The ants must keep food underground.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "The Queen wants food to fill the store, so all the ants must work some more.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Little Ant begins to shout about a place he read about. “A restaurant is what we need, a place where people go to feed. It says so in the books I read.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "The ants go marching one by one. They march into the setting sun.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "And Little Ant said “Hey, there’s one!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "The ants go marching one by one, carrying a burger, carrying a bun.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "When they return the Queen is glad. The stores are full. They cheer like mad.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "Ant gets hugs from mum and dad.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "His baby sister takes his hand “Now I think I understand.” “The way you love to read a book … Makes me want to take a look.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f294b56c\\17.png"
+    }
+   ]
+  },
+  {
+   "bookId": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+   "title": "Let's Play Cricket",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u5 d5 (#720)",
+   "via": "listen",
+   "pagesSha": "355b66a1376171f311be08da5097493b09e69bc39f504bd78dc3bb544de68d70",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "team",
+      "page": 1
+     },
+     {
+      "word": "cricket",
+      "page": 1
+     },
+     {
+      "word": "need",
+      "page": 1
+     },
+     {
+      "word": "find",
+      "page": 1
+     },
+     {
+      "word": "make",
+      "page": 1
+     },
+     {
+      "word": "ready",
+      "page": 7
+     },
+     {
+      "word": "win",
+      "page": 7
+     },
+     {
+      "word": "people",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Rohan",
+     "Milli",
+     "Meera",
+     "Haseena",
+     "Suraj",
+     "Husain",
+     "Albert",
+     "Pinto",
+     "Mohsin",
+     "Maya"
+    ]
+   },
+   "nameCandidates": [
+    "Rohan",
+    "Milli",
+    "Meera",
+    "Haseena",
+    "Sneezy",
+    "Suraj",
+    "Husain",
+    "Albert",
+    "Mohsin"
+   ],
+   "pressWords": [
+    "f",
+    "ive",
+    "keeper",
+    "nobody",
+    "pinto",
+    "player",
+    "wicket",
+    "younger"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Rohan, wake up. We have work to do. We have to make a cricket team in one hour. We are playing a match against Tall Towers School tomorrow. We need to find 11 players.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6200e80a\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "We need five people who can bowl. We need five people who can bat. Five plus five is ten. 5 + 5 = 10 I know a cricket team has 11 players. You have forgotten the wicket keeper. Ten and one make eleven. 10 + 1 = 11",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6200e80a\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "I can call my three friends — Quick Milli, Funny Meera and Hungry Haseena. You can call your two friends — Sneezy Suraj and Happy Husain. How many is that? Three plus two is five. 3 +2 = 5",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6200e80a\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "We can ask those two tall boys, Albert and Pinto, who study all the time. We can ask Haseena’s elder brother, Mohsin and Meera’s younger sister, Maya. How many is that? Two and one and one make four. 2 + 1 + 1 = 4",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6200e80a\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "First we had five. Then we had four. F ive plus four is nine. 5 + 4 = 9",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6200e80a\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "What do you mean we have no one else? I am part of the team. Nobody can bat as well as I. Nine and one make ten. 9 + 1 =10 Aren’t you going to be part of the team? Ten and one make eleven. 10 + 1 = 11",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6200e80a\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Our cricket team is ready. Now practise your bowling. We have to win.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6200e80a\\6.png"
+    }
+   ]
+  },
+  {
+   "bookId": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+   "title": "Every Minute Counts",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u3 d5 (#680)",
+   "via": "listen",
+   "pagesSha": "08bc909ed68023f593f3d6b391b4486c91fcba0ac79d8fb76cd350049876651c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "late",
+      "page": 1
+     },
+     {
+      "word": "minute",
+      "page": 1
+     },
+     {
+      "word": "school",
+      "page": 1
+     },
+     {
+      "word": "teacher",
+      "page": 1
+     },
+     {
+      "word": "friend",
+      "page": 2
+     },
+     {
+      "word": "hour",
+      "page": 4
+     },
+     {
+      "word": "ready",
+      "page": 4
+     },
+     {
+      "word": "time",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Adil",
+     "Paro",
+     "Rupal"
+    ]
+   },
+   "nameCandidates": [
+    "Adil",
+    "Rupal",
+    "Paro",
+    "Hindi",
+    "Bittu"
+   ],
+   "pressWords": [
+    "difference",
+    "extra",
+    "get",
+    "groans",
+    "maths",
+    "scold",
+    "sharpen",
+    "sleepy"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Adil is always late to school. His class teacher, Miss Rupal, is angry. “You missed 15 minutes of maths class today,” she scolds him. “You missed 15 minutes of art yesterday.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Adil feels terrible. “Why am I never on time?” he asks his best friend Paro. “Where do all the minutes go?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Paro decides to help Adil find the lost minutes. “At what time do you wake up?” she asks. “Ma wakes me up at 8am,” Adil says. “If I’m feeling lazy, I lie in bed for five more minutes.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“What do you do next?” Paro asks. “I take 25 minutes to get ready and 15 minutes to eat breakfast. It takes 20 minutes to walk to school. \"Together, that is one hour. I should reach school by 9am.” Paro writes, 25 + 15 + 20 = 60. 60 minutes make an hour.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“Do you always get ready on time?” Paro asks. “Sometimes I have to sharpen my pencil,” Adil says. \"Sometimes my milk is too hot to drink. “Sometimes I have to find my Hindi book. But those things take seconds.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "“If you add all the seconds, you will get four or five minutes,” Paro laughs. “Maybe three minutes,” Adil agrees. 60 seconds make a minute. 180 seconds make three minutes.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "“I have seen you playing with Bittu’s puppies and buying sweets on the way to school,” Paro says. “I play with the puppies for five minutes,” Adil says.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“And spend less than two minutes buying sweets. That makes no difference.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“Every minute makes a difference,” Paro says. “If you add the extra time in bed, the time to sharpen pencils and everything else, you take 75 minutes to get to school.” 5 minutes extra in bed 3 minutes extra while getting ready 5 minutes playing with the puppies 2 minutes buying sweets",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "= 15 minutes “That is not one hour,” Paro says. “That is one hour and 15 minutes. Do you know what that means?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“Yes,” Adil groans. “It means that I will have to wake up 15 minutes early — at 7.45am. \"It means Miss Rupal will be happy, and I will be sleepy and sad.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\30bb63a7\\10.png"
+    }
+   ]
+  },
+  {
+   "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u4 d5 (#745)",
+   "via": "listen",
+   "pagesSha": "b639655b5376d8bd87aad87d06be6b417ea90a41bdc4b935e36e740428e3f2c8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bike",
+      "page": 1
+     },
+     {
+      "word": "bicycle",
+      "page": 2
+     },
+     {
+      "word": "race",
+      "page": 1
+     },
+     {
+      "word": "doctor",
+      "page": 9
+     },
+     {
+      "word": "friends",
+      "page": 9
+     },
+     {
+      "word": "help",
+      "page": 8
+     },
+     {
+      "word": "rest",
+      "page": 9
+     },
+     {
+      "word": "finish",
+      "page": 16
+     }
+    ],
+    "names": [
+     "Nula",
+     "Xay"
+    ]
+   },
+   "nameCandidates": [
+    "Nula",
+    "Xay"
+   ],
+   "pressWords": [
+    "competition",
+    "hooray",
+    "participate",
+    "pedal",
+    "preparation",
+    "recover",
+    "rest",
+    "temporarily",
+    "yard"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Children were practicing riding bikes in the front yard in preparation for a race. Nula only got to watch them. She wanted to join them, but she didn’t have a bike.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Xay saw Nula watching them. He asked, “Do you want to bike together?” Nula answered, “I want to go, but I don’t have a bicycle.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“Oh! It’s alright! You can use my bicycle. We can take turns using the bicycle and practicing!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Xay helped Nula practice biking.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "They practiced biking every day after school.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "One evening as they were practicing, Xay hit a rock and fell down.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Everyone stopped their bikes and hurried to help Xay.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "The friends took Xay to the doctor who said, \"You have to rest and temporarily stop biking!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Nula said, “Don’t worry. You’ll recover very soon.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Nula borrowed Xay’s bicycle for her practice.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "She practiced and practiced every day.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "On the day of the competition, both Nula and Xay joined. Everyone was surprised to see Xay participate in the competition along with Nula.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Nula tried to pedal the bike quickly.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "Nula didn’t give up. She tried to bike as fast as she could. Everyone cheered her on.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "They finally reached the finish line. “Hooray!” Nula and Xay were very happy!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\01f46367\\15.png"
+    }
+   ]
+  },
+  {
+   "bookId": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+   "title": "Chameleon Races Rabbit",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "e4ec4bf5808dcd2a674d91fdbbe0e467d240c4b84f79ea89a24b6b1871a03d78",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "race",
+      "page": 1
+     },
+     {
+      "word": "tail",
+      "page": 5
+     },
+     {
+      "word": "faster",
+      "page": 1
+     },
+     {
+      "word": "stop",
+      "page": 2
+     },
+     {
+      "word": "start",
+      "page": 2
+     },
+     {
+      "word": "catch",
+      "page": 2
+     },
+     {
+      "word": "signal",
+      "page": 4
+     },
+     {
+      "word": "prize",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Chameleon",
+     "Rabbit"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "amazed",
+    "approached",
+    "boast",
+    "invite",
+    "prize",
+    "rage",
+    "signal",
+    "skidded",
+    "storm"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One day, Chameleon challenged Rabbit to a race to see who was faster.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Rabbit accepted and said, \"You are so slow! You start with one foot, then stop and start with the other.\" He boasted, \"I'm going to leave you far behind. You'll never catch me!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "They invited all the animals to come and watch the race.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Chameleon and Rabbit lined up and waited for the signal.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "As the race began, Chameleon jumped onto Rabbit's tail.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "The animals laughed and laughed. Rabbit did not realise that Chameleon was on his tail.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Hearing the noise, Rabbit skidded to a stop. Chameleon jumped off Rabbit's tail. \"Hey, watch where you're going! It's about time you got here,\" Chameleon shouted at Rabbit.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Rabbit was amazed. He started running again. He did not know that Chameleon had once again jumped onto his tail.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "As Rabbit approached the finish line, the animals saw that Chameleon was still on Rabbit's tail. They clapped and laughed. Rabbit heard the noise and thought that Chameleon had already arrived ahead of him.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "When they arrived at the finish line, Chameleon jumped off Rabbit's tail. \"Don't step on me! I got here first!\" Chameleon shouted at Rabbit.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Rabbit stormed off in a rage. Chameleon stayed to receive the prize, and Rabbit lost.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\05848fcb\\10.png"
+    }
+   ]
+  }
+ ]
+}

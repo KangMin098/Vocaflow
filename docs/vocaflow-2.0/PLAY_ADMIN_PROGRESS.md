@@ -2,6 +2,20 @@
 
 **2026-12-24 오늘 열린 책 27권 더함(개발 · 누계 읽어 줄 책 56) — 섬 1 유닛 1~5 다섯 편 모두 열림(처음 코스 1→2 · 2→6 · 3→11 · 4→16 · 5→21) · 낭독 요청 92 → publish 꾸러미 27 · 관문 통과 27/79(유닛 맞춤 15 · 구간 가 2 · 섬 2 유닛 맞춤 10) · 개발 발행 27 · 클립 점검 92/92 · course-baseline 같음 · 섬 2·3 남은 47편은 12-25~12-31 어림** (12-23: 29권 · 10차)
 
+## 열리는 책 17차(2026-12-24 밤) — 낭독 80권 대기열 · 남은 관문 두 AI 판정 · 쓰기 계획 · 구간 나 다시 셈
+
+- **사용자 결정 둘**: 섬 3 낱말 그림 = 섬 1~2 카드와 같은 납작한 그림체(종이 공예 질감은 이야기 쪽 그림만) · 경로 정본 `/kids/media/phonics-island/` → 계약 요청 표 「결정 대기」 닫음. 보류 5장(take·make·alone·home·use)은 Claude 판정 까닭 그대로 요청 표에 적음(17-3).
+- **낭독 80권 대기열(사용자 승인)** `enqueue-r17.mts`: 책 목록 sha b2956cc1… · 범위 sha d5826681… 다시 계산해 같음 → **266요청 넣고 approved**(request id sha ffd44a57…) · 차례 `book-order.json` 섬 2·3 자체 이야기 57편(최대 2630) 바로 뒤 — 구간 다 35 = 2701~2735 → 라 섬6 45 = 2801~2845(책 없는 조각 3000 앞) · 본문 sha 25af4bdd → **99a69c22…**(파일 a88eadc8…) · 백업 scratchpad `r17/enqueue-backup/`. 임시 연출표 main `scripts/kids/voice/narration80-directions.json` 을 올리기 연출표 목록에 더함(main 커밋). 17:07 예약은 새 차례 sha 로 다시 걸었다.
+- **남은 관문 판정(17-1)** — 자료 `export-r17.mts`(80권 · 1,060쪽) → **Claude 8청크 병렬**(청크마다 하위 에이전트 · 쪽 그림 모두 열어 봄) → **Codex 한 책에 한 번**(`codex-r17.mjs` · Claude 가 이미 fail/부적합으로 본 13권은 부르지 않음 · 67권 · 주간 사용량을 부르기 전마다 `codex app-server` 로 읽어 80% 에서 멈춤 — 시작 78% → 끝 79% · 7일 창).
+  - 판정 기록 `reviews/r17/judge/`(Claude `chunk-NN.claude.json` · Codex `codex/<bookId>.json` · `runs.jsonl` · `weekly.jsonl`). Codex 본 쪽 수 = 그림 수(67권 모두).
+- **쓰기 계획(17-2 · 계획만 · 쓰기 0)** `build-r17.mts` → `reviews/r17/build-plan.{json,md}` — **통과 60권(다 26 · 라 섬6 34)** · 남은 관문 = 낭독(또렷한 벌)뿐.
+  - **구간 다 계획 sha `f55d5bfd…`**(꾸러미 26 · 쓰임 26) · 전체 sha `8b4f13a4…`(60 · 60) · 다시 돌려 같음.
+  - 꾸러미 = 지금 draft 행 위에 read_aloud 층(질문 하나·두 AI 기록·point_only) · premeet 는 두 AI 가 가리킬 쪽에 일치한 263낱말만(198 뺌 — 낱말 클립 없어 가리키기만) · premeet.names = Claude 최종(Codex agree) · 뺀 쪽. 쓰임 = 카탈로그 play_usage 에 ai_agreement(read · 섬 4→3-4, 섬 5·6→5-6, 바다면 open) 만 더함.
+  - 못 넘은 20: Claude 글그림 fail 10·부적합 2(Three Gifts · Adun) — Codex 안 씀 · Codex 글그림 fail 3(Snail Speeds Up! · Waiting for baby · The Soil) · 질문 reject 2(Let's Play Cricket · The Storybook Princess) · 쓰임 reject 1(Why Hippos Have No Hair) · 이미 개발 발행 행 1(Visiting grandmother).
+  - 눌러 들을 낱말: 꾸러미에 넣지 않고 칸 제안만(`elements.listen_read.press_words` · 계약 판 15 후보) — 60권 661낱말(중앙 9 · 최대 38).
+- **구간 나 다시 셈(17-4)** `na-stock-r17.mts` → `reviews/r17/na-stock.{json,md}`: 16차 「8」은 15차 「가진 책」 셈(개발 열림 아님). 개발 열림 지금 **10**(오늘 섬 2 10편) → 57편 모두 열리면 **57(≥40)**. 다만 섬 3 유닛 이야기 27편 쓰임이 `1-2` 뿐이라 **섬 3 아이 선반은 열린 뒤에도 0** · 0권 유닛 3(3-3 th · 3-21 긴 o · 3-23 ou·ow).
+- 알림: 80권 안에 같은 책 둘(Sister! Sister! … 출처만 다름 · 둘 다 통과) · Let's Play Cricket 쪽 글 「F ive」 깨짐(낭독 요청에도 들어감) · 이름 판정에서 지명·사전 낱말 이름 해석이 청크마다 조금 다름(Codex agree 일 때만 씀).
+
 ## 열리는 책 16차(2026-12-24 밤) — 그림 받기 규칙 · 계약 판 14 · 낭독 80권 계획 · 자주 쓰는 낱말 300 확정안
 
 - **그림 받기 규칙(사용자 결정)** `scripts/play/art-intake/intake.mjs`(+ 테스트 6): 커밋 안 바이트만(`git show`) · 판정 JSON sha256 = 그림 바이트 · `must_show` 없으면 거절 · 그래픽 세션 판정을 Codex 판정으로 받아 `judge-ledger.json` 에 sha 마다 한 번(덮지 않음) · Claude 만 더 돌려 둘 다 pass 만 받음. 계약 [「그림 받기 규칙」](./PLAY_CONTRACT_HANDOFF.md).

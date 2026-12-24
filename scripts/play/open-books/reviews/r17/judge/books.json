@@ -1,0 +1,6640 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "eb60526d302a35c4467bbf61d1cb4f1d64a46aa2fac7e3211da1676deb7c6f7a",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sea",
+      "page": 1
+     },
+     {
+      "word": "cold",
+      "page": 6
+     },
+     {
+      "word": "come",
+      "page": 8
+     },
+     {
+      "word": "eat",
+      "page": 8
+     },
+     {
+      "word": "look",
+      "page": 5
+     },
+     {
+      "word": "wait",
+      "page": 3
+     },
+     {
+      "word": "day",
+      "page": 12
+     },
+     {
+      "word": "good",
+      "page": 12
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "eeee"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+   "title": "Who's That Baby?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u4 d5 (#715)",
+   "via": "listen",
+   "pagesSha": "2b69febd02407acba75648115f80f27521a83cfd617dc900ca82ed721b0c93ef",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [
+     0
+    ],
+    "premeetWords": [
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "cute",
+      "page": 10
+     },
+     {
+      "word": "face",
+      "page": 11
+     },
+     {
+      "word": "funny",
+      "page": 11
+     },
+     {
+      "word": "hands",
+      "page": 6
+     },
+     {
+      "word": "nose",
+      "page": 10
+     },
+     {
+      "word": "toes",
+      "page": 3
+     },
+     {
+      "word": "walk",
+      "page": 2
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "wiggly"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "469c59e5-a452-4d51-ae6f-398794bade2b",
+   "title": "Come stay with me",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "eeba38129af5d55dfc26fe6041876f7f9920e5d7e31321c2d39f1ae9ba5d220b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "tree",
+      "page": 1
+     },
+     {
+      "word": "water",
+      "page": 1
+     },
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "play",
+      "page": 5
+     },
+     {
+      "word": "sleep",
+      "page": 7
+     },
+     {
+      "word": "stay",
+      "page": 3
+     },
+     {
+      "word": "night",
+      "page": 7
+     },
+     {
+      "word": "help",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Tendai",
+     "Busi"
+    ]
+   },
+   "nameCandidates": [
+    "Tendai",
+    "Busi"
+   ],
+   "pressWords": [
+    "bunny",
+    "flute"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+   "title": "Billy to the Rescue",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "c8020c572158844e379751243e669bcc33972bdd97195029c35350ee4257cbe8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "clean",
+      "page": 4
+     },
+     {
+      "word": "dirty",
+      "page": 4
+     },
+     {
+      "word": "animals",
+      "page": 5
+     },
+     {
+      "word": "plants",
+      "page": 6
+     },
+     {
+      "word": "people",
+      "page": 7
+     },
+     {
+      "word": "need",
+      "page": 5
+     },
+     {
+      "word": "fire",
+      "page": 1
+     },
+     {
+      "word": "thank",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Billy"
+    ]
+   },
+   "nameCandidates": [
+    "Billy"
+   ],
+   "pressWords": [
+    "engine",
+    "firefighter"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l21-u2 d5 (#615)",
+   "via": "listen",
+   "pagesSha": "bcd4adb90782a68b4a9f79a2c2f512c1cce5d988e114a511ce3b10d1192ef961",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "afraid",
+      "page": 3
+     },
+     {
+      "word": "alone",
+      "page": 1
+     },
+     {
+      "word": "dark",
+      "page": 2
+     },
+     {
+      "word": "mother",
+      "page": 9
+     },
+     {
+      "word": "sister",
+      "page": 7
+     },
+     {
+      "word": "well",
+      "page": 5
+     },
+     {
+      "word": "sound",
+      "page": 6
+     },
+     {
+      "word": "hear",
+      "page": 8
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "creak",
+    "drawing",
+    "footsteps"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "title": "What's Ameena Up To?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l22-u2 d5 (#645)",
+   "via": "listen",
+   "pagesSha": "a4fcb519cffdb825a33914be8c8c702969c01119a60e069f1dccead4cede0f32",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "alien",
+      "page": 7
+     },
+     {
+      "word": "buttons",
+      "page": 4
+     },
+     {
+      "word": "coconut",
+      "page": 1
+     },
+     {
+      "word": "magic",
+      "page": 4
+     },
+     {
+      "word": "needle",
+      "page": 4
+     },
+     {
+      "word": "newspaper",
+      "page": 3
+     },
+     {
+      "word": "puzzle",
+      "page": 3
+     },
+     {
+      "word": "quiet",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Baba",
+     "Aapa",
+     "Ammi",
+     "Daadi",
+     "Ameena"
+    ]
+   },
+   "nameCandidates": [
+    "Aapa",
+    "Ammi",
+    "Daadi",
+    "Ameena"
+   ],
+   "pressWords": [
+    "chutney",
+    "crossword",
+    "huh",
+    "magic"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "title": "Funny story",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u5 d5 (#720)",
+   "via": "listen",
+   "pagesSha": "42297889bbff4cd2cb508b11a73864fd7848a3a1c14b371773ebe5d57ee6f121",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "donkey",
+      "page": 1
+     },
+     {
+      "word": "grandmother",
+      "page": 2
+     },
+     {
+      "word": "bucket",
+      "page": 3
+     },
+     {
+      "word": "grass",
+      "page": 3
+     },
+     {
+      "word": "milk",
+      "page": 3
+     },
+     {
+      "word": "pot",
+      "page": 2
+     },
+     {
+      "word": "strong",
+      "page": 4
+     },
+     {
+      "word": "sing",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Khotso",
+     "Thabo",
+     "Neo",
+     "Ntate Phakane",
+     "Thabang"
+    ]
+   },
+   "nameCandidates": [
+    "Khotso",
+    "Thabo",
+    "Neo",
+    "Ntate",
+    "Phakane",
+    "Thabang"
+   ],
+   "pressWords": [
+    "get",
+    "plough",
+    "poop",
+    "sweetest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 6
+  },
+  {
+   "bookId": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+   "title": "My cat is hiding",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l22-u2 d5 (#645)",
+   "via": "listen",
+   "pagesSha": "759c59be3fc6a8a5fad982d619029431b00a912fb86f13920078dc35a8fcbba1",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "cupboard",
+      "page": 3
+     },
+     {
+      "word": "basket",
+      "page": 6
+     },
+     {
+      "word": "box",
+      "page": 6
+     },
+     {
+      "word": "curtain",
+      "page": 7
+     },
+     {
+      "word": "bed",
+      "page": 2
+     },
+     {
+      "word": "behind",
+      "page": 4
+     },
+     {
+      "word": "window",
+      "page": 5
+     },
+     {
+      "word": "under",
+      "page": 2
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bin",
+    "couch",
+    "cupboard",
+    "yard"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+   "title": "Do and don't",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "bb8019c4b2e337d7d18958a1a579d227d23fd60f7cc7f7319dbe1cbabc739d53",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "morning",
+      "page": 1
+     },
+     {
+      "word": "wake",
+      "page": 1
+     },
+     {
+      "word": "brush",
+      "page": 3
+     },
+     {
+      "word": "bath",
+      "page": 3
+     },
+     {
+      "word": "breakfast",
+      "page": 3
+     },
+     {
+      "word": "school",
+      "page": 4
+     },
+     {
+      "word": "class",
+      "page": 5
+     },
+     {
+      "word": "zoo",
+      "page": 5
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "hmm",
+    "idli",
+    "oops",
+    "urgent"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "3a7104b1088e670e6ced3675180b41cda8a58927e3d75c7d34903c9aa568ef64",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "star",
+      "page": 1
+     },
+     {
+      "word": "sky",
+      "page": 1
+     },
+     {
+      "word": "shine",
+      "page": 1
+     },
+     {
+      "word": "sleep",
+      "page": 2
+     },
+     {
+      "word": "tomorrow",
+      "page": 2
+     },
+     {
+      "word": "together",
+      "page": 4
+     },
+     {
+      "word": "make",
+      "page": 5
+     },
+     {
+      "word": "happy",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Matsa",
+     "Ali"
+    ]
+   },
+   "nameCandidates": [
+    "Matsa",
+    "Ali"
+   ],
+   "pressWords": [
+    "attention",
+    "beautifully",
+    "mold",
+    "reply",
+    "shine"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+   "title": "Going to the city",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "0138ee204201d9fb2afc3872c091c8ee8974a8f6434ba1f3273967ca30a91955",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bus",
+      "page": 1
+     },
+     {
+      "word": "city",
+      "page": 2
+     },
+     {
+      "word": "journey",
+      "page": 4
+     },
+     {
+      "word": "window",
+      "page": 5
+     },
+     {
+      "word": "money",
+      "page": 8
+     },
+     {
+      "word": "brother",
+      "page": 13
+     },
+     {
+      "word": "uncle",
+      "page": 16
+     },
+     {
+      "word": "asleep",
+      "page": 14
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "asleep",
+    "conductor",
+    "driver",
+    "gradually",
+    "hawkers",
+    "passenger"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "e94651f3-ed43-46c3-a581-8acded2a547c",
+   "title": "Baby Talk",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "99352cfc67532a042afce7714bbcf051f00d5cf043c398c9b5d653e844c32d07",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "sister",
+      "page": 1
+     },
+     {
+      "word": "family",
+      "page": 8
+     },
+     {
+      "word": "friends",
+      "page": 8
+     },
+     {
+      "word": "noisy",
+      "page": 3
+     },
+     {
+      "word": "quiet",
+      "page": 8
+     },
+     {
+      "word": "hungry",
+      "page": 5
+     },
+     {
+      "word": "tooth",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Tayo",
+     "Tinu"
+    ]
+   },
+   "nameCandidates": [
+    "Tayo",
+    "Tinu"
+   ],
+   "pressWords": [
+    "even",
+    "horrible",
+    "seem",
+    "tummy",
+    "worse",
+    "you've"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+   "title": "Grandpa’s Gold",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "165d1fb78b172509fc7e7e86659faa6e896155878cb41f7ff832a7771b186b46",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "gold",
+      "page": 6
+     },
+     {
+      "word": "mouth",
+      "page": 6
+     },
+     {
+      "word": "cook",
+      "page": 5
+     },
+     {
+      "word": "climb",
+      "page": 4
+     },
+     {
+      "word": "feast",
+      "page": 5
+     },
+     {
+      "word": "birthday",
+      "page": 5
+     },
+     {
+      "word": "enough",
+      "page": 11
+     },
+     {
+      "word": "everyone",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Giraffe",
+     "Cheetah",
+     "Mountain Goat",
+     "Elephant",
+     "Monkey"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "cheetah",
+    "feast",
+    "president",
+    "skyscraper",
+    "soak",
+    "tallest",
+    "waaah"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
+   "title": "Alidu's family visits the zoo",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u4 d5 (#715)",
+   "via": "listen",
+   "pagesSha": "5562a032829785fd51f158e2522731c29e64f5a243325d145690cbc5ff2f019d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "animals",
+      "page": 2
+     },
+     {
+      "word": "zoo",
+      "page": 3
+     },
+     {
+      "word": "family",
+      "page": 1
+     },
+     {
+      "word": "visit",
+      "page": 3
+     },
+     {
+      "word": "elephants",
+      "page": 6
+     },
+     {
+      "word": "lions",
+      "page": 6
+     },
+     {
+      "word": "school",
+      "page": 2
+     },
+     {
+      "word": "teacher",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Alidu",
+     "Mary",
+     "Alima",
+     "Abu"
+    ]
+   },
+   "nameCandidates": [
+    "Manguli",
+    "Alidu",
+    "Mary",
+    "Alima",
+    "Abu",
+    "Kumasi"
+   ],
+   "pressWords": [
+    "dada",
+    "drove",
+    "excitement",
+    "get",
+    "guide",
+    "reply",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+   "title": "Snail Speeds Up!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u4 d5 (#715)",
+   "via": "listen",
+   "pagesSha": "b7f7661800e8f28eb28fd469314bfff55f0f4aa8981df60746bbf5c6398d040c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "birthday",
+      "page": 1
+     },
+     {
+      "word": "cousin",
+      "page": 1
+     },
+     {
+      "word": "hurry",
+      "page": 1
+     },
+     {
+      "word": "faster",
+      "page": 5
+     },
+     {
+      "word": "deer",
+      "page": 12
+     },
+     {
+      "word": "buffalo",
+      "page": 9
+     },
+     {
+      "word": "cake",
+      "page": 16
+     },
+     {
+      "word": "party",
+      "page": 1
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Paladam"
+   ],
+   "pressWords": [
+    "brrrrmmmm",
+    "calf",
+    "cheer",
+    "pace",
+    "rush",
+    "towards",
+    "whooooshh"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+   "title": "Little Ant's Big Plan",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "39a78ce4e580bc505fa509c7c5f94d4fb70a6ee6a34b1fb18231970039a7a7c6",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "ants",
+      "page": 1
+     },
+     {
+      "word": "collect",
+      "page": 1
+     },
+     {
+      "word": "read",
+      "page": 1
+     },
+     {
+      "word": "queen",
+      "page": 7
+     },
+     {
+      "word": "store",
+      "page": 3
+     },
+     {
+      "word": "march",
+      "page": 9
+     },
+     {
+      "word": "underground",
+      "page": 3
+     },
+     {
+      "word": "hugs",
+      "page": 15
+     }
+    ],
+    "names": [
+     "Ant"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bun",
+    "burger",
+    "cheer",
+    "get",
+    "he'd",
+    "hug",
+    "tease",
+    "underground"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": 18
+  },
+  {
+   "bookId": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+   "title": "Let's Play Cricket",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u5 d5 (#720)",
+   "via": "listen",
+   "pagesSha": "355b66a1376171f311be08da5097493b09e69bc39f504bd78dc3bb544de68d70",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "team",
+      "page": 1
+     },
+     {
+      "word": "cricket",
+      "page": 1
+     },
+     {
+      "word": "need",
+      "page": 1
+     },
+     {
+      "word": "find",
+      "page": 1
+     },
+     {
+      "word": "make",
+      "page": 1
+     },
+     {
+      "word": "ready",
+      "page": 7
+     },
+     {
+      "word": "win",
+      "page": 7
+     },
+     {
+      "word": "people",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Rohan",
+     "Milli",
+     "Meera",
+     "Haseena",
+     "Suraj",
+     "Husain",
+     "Albert",
+     "Pinto",
+     "Mohsin",
+     "Maya"
+    ]
+   },
+   "nameCandidates": [
+    "Rohan",
+    "Milli",
+    "Meera",
+    "Haseena",
+    "Sneezy",
+    "Suraj",
+    "Husain",
+    "Albert",
+    "Mohsin"
+   ],
+   "pressWords": [
+    "f",
+    "ive",
+    "keeper",
+    "nobody",
+    "pinto",
+    "player",
+    "wicket",
+    "younger"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+   "title": "Every Minute Counts",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u3 d5 (#680)",
+   "via": "listen",
+   "pagesSha": "08bc909ed68023f593f3d6b391b4486c91fcba0ac79d8fb76cd350049876651c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "late",
+      "page": 1
+     },
+     {
+      "word": "minute",
+      "page": 1
+     },
+     {
+      "word": "school",
+      "page": 1
+     },
+     {
+      "word": "teacher",
+      "page": 1
+     },
+     {
+      "word": "friend",
+      "page": 2
+     },
+     {
+      "word": "hour",
+      "page": 4
+     },
+     {
+      "word": "ready",
+      "page": 4
+     },
+     {
+      "word": "time",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Adil",
+     "Paro",
+     "Rupal"
+    ]
+   },
+   "nameCandidates": [
+    "Adil",
+    "Rupal",
+    "Paro",
+    "Hindi",
+    "Bittu"
+   ],
+   "pressWords": [
+    "difference",
+    "extra",
+    "get",
+    "groans",
+    "maths",
+    "scold",
+    "sharpen",
+    "sleepy"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u4 d5 (#745)",
+   "via": "listen",
+   "pagesSha": "b639655b5376d8bd87aad87d06be6b417ea90a41bdc4b935e36e740428e3f2c8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bike",
+      "page": 1
+     },
+     {
+      "word": "bicycle",
+      "page": 2
+     },
+     {
+      "word": "race",
+      "page": 1
+     },
+     {
+      "word": "doctor",
+      "page": 9
+     },
+     {
+      "word": "friends",
+      "page": 9
+     },
+     {
+      "word": "help",
+      "page": 8
+     },
+     {
+      "word": "rest",
+      "page": 9
+     },
+     {
+      "word": "finish",
+      "page": 16
+     }
+    ],
+    "names": [
+     "Nula",
+     "Xay"
+    ]
+   },
+   "nameCandidates": [
+    "Nula",
+    "Xay"
+   ],
+   "pressWords": [
+    "competition",
+    "hooray",
+    "participate",
+    "pedal",
+    "preparation",
+    "recover",
+    "rest",
+    "temporarily",
+    "yard"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+   "title": "Chameleon Races Rabbit",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "e4ec4bf5808dcd2a674d91fdbbe0e467d240c4b84f79ea89a24b6b1871a03d78",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "race",
+      "page": 1
+     },
+     {
+      "word": "tail",
+      "page": 5
+     },
+     {
+      "word": "faster",
+      "page": 1
+     },
+     {
+      "word": "stop",
+      "page": 2
+     },
+     {
+      "word": "start",
+      "page": 2
+     },
+     {
+      "word": "catch",
+      "page": 2
+     },
+     {
+      "word": "signal",
+      "page": 4
+     },
+     {
+      "word": "prize",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Chameleon",
+     "Rabbit"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "amazed",
+    "approached",
+    "boast",
+    "invite",
+    "prize",
+    "rage",
+    "signal",
+    "skidded",
+    "storm"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+   "title": "Elders",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "c56c756be3a9372111ea9d662ee162a342e6bb7ed6e6ed9187ceedb8ddad9d61",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "meat",
+      "page": 2
+     },
+     {
+      "word": "father",
+      "page": 2
+     },
+     {
+      "word": "mother",
+      "page": 1
+     },
+     {
+      "word": "family",
+      "page": 1
+     },
+     {
+      "word": "food",
+      "page": 1
+     },
+     {
+      "word": "old",
+      "page": 2
+     },
+     {
+      "word": "child",
+      "page": 2
+     },
+     {
+      "word": "piece",
+      "page": 3
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "eldest",
+    "even",
+    "forgiveness",
+    "mistake",
+    "portion",
+    "tiny",
+    "upon",
+    "usual",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+   "title": "The Biscuit Jar Must Fall",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "cb252a3791962b9212899e80a102c29257dfa8134fde02bf19bdfdbced699351",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "jar",
+      "page": 5
+     },
+     {
+      "word": "reach",
+      "page": 5
+     },
+     {
+      "word": "shelf",
+      "page": 5
+     },
+     {
+      "word": "climb",
+      "page": 6
+     },
+     {
+      "word": "rope",
+      "page": 8
+     },
+     {
+      "word": "push",
+      "page": 10
+     },
+     {
+      "word": "idea",
+      "page": 12
+     },
+     {
+      "word": "together",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Micki",
+     "Lolo",
+     "Unathi",
+     "Prudence",
+     "Jonathan",
+     "Sakhi"
+    ]
+   },
+   "nameCandidates": [
+    "Micki",
+    "Lolo",
+    "Unathi",
+    "Jonathan",
+    "Sakhi"
+   ],
+   "pressWords": [
+    "afterwards",
+    "dangerous",
+    "instead",
+    "none",
+    "ourselves",
+    "prudence",
+    "stretch",
+    "tidy",
+    "yay"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+   "title": "Bheema, the Sleepyhead",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "49220f80179945374f0f275becee673335b693494bde1ce17a6542c2e82adf26",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sleep",
+      "page": 1
+     },
+     {
+      "word": "early",
+      "page": 1
+     },
+     {
+      "word": "morning",
+      "page": 2
+     },
+     {
+      "word": "wake",
+      "page": 2
+     },
+     {
+      "word": "fly",
+      "page": 6
+     },
+     {
+      "word": "crow",
+      "page": 4
+     },
+     {
+      "word": "rooster",
+      "page": 4
+     },
+     {
+      "word": "nose",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Bheema",
+     "Ramu",
+     "Gauri",
+     "Moti",
+     "Cheenu",
+     "Kalu"
+    ]
+   },
+   "nameCandidates": [
+    "Bheema",
+    "Ramu",
+    "Gauri",
+    "Moti",
+    "Cheenu",
+    "Kalu"
+   ],
+   "pressWords": [
+    "aaah",
+    "ahchhoo",
+    "bark",
+    "chhoooo",
+    "get",
+    "loud",
+    "moo",
+    "scold",
+    "washerman"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+   "title": "We Are All Nepali",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "4a0c0779814b3e2e445d46635fdda3c3274fb35a863aaf0087cb6df8604008e7",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "brother",
+      "page": 1
+     },
+     {
+      "word": "celebrate",
+      "page": 4
+     },
+     {
+      "word": "festivals",
+      "page": 5
+     },
+     {
+      "word": "languages",
+      "page": 3
+     },
+     {
+      "word": "friends",
+      "page": 2
+     },
+     {
+      "word": "important",
+      "page": 12
+     },
+     {
+      "word": "understand",
+      "page": 12
+     },
+     {
+      "word": "special",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Aliza"
+    ]
+   },
+   "nameCandidates": [
+    "Aliza",
+    "Namaste",
+    "Tashi",
+    "Lhosar",
+    "Jwajalapa",
+    "Newars",
+    "Yomari",
+    "Punhi",
+    "Pranam",
+    "Maithils",
+    "Chhath",
+    "Fyafulla",
+    "Tamangs",
+    "Sonam",
+    "Tharus",
+    "Nepal",
+    "Nepali"
+   ],
+   "pressWords": [
+    "alike",
+    "community",
+    "dalek",
+    "difference",
+    "maghi",
+    "ram",
+    "reason",
+    "sadly",
+    "sherpa",
+    "though"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+   "title": "Abel and his sister's doll",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u2 d5 (#705)",
+   "via": "listen",
+   "pagesSha": "ccb04bf494ca51c0122729368236ddf2e0ecd357155229abbc7d51dfe2f208a7",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "arm",
+      "page": 2
+     },
+     {
+      "word": "doctor",
+      "page": 4
+     },
+     {
+      "word": "car",
+      "page": 6
+     },
+     {
+      "word": "clean",
+      "page": 6
+     },
+     {
+      "word": "pay",
+      "page": 6
+     },
+     {
+      "word": "sorry",
+      "page": 11
+     },
+     {
+      "word": "angry",
+      "page": 2
+     },
+     {
+      "word": "sister",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Abel",
+     "Meri"
+    ]
+   },
+   "nameCandidates": [
+    "Abel",
+    "Meri"
+   ],
+   "pressWords": [
+    "able",
+    "badly",
+    "behave",
+    "cart",
+    "delight",
+    "driver",
+    "dusty",
+    "ee",
+    "get",
+    "grab",
+    "ill",
+    "reply"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "title": "When Will Amma Be Back?",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u5 d5 (#750)",
+   "via": "listen",
+   "pagesSha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "back",
+      "page": 1
+     },
+     {
+      "word": "time",
+      "page": 2
+     },
+     {
+      "word": "morning",
+      "page": 2
+     },
+     {
+      "word": "sad",
+      "page": 1
+     },
+     {
+      "word": "school",
+      "page": 6
+     },
+     {
+      "word": "buy",
+      "page": 4
+     },
+     {
+      "word": "milk",
+      "page": 3
+     },
+     {
+      "word": "evening",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Roja",
+     "Amma",
+     "Appa",
+     "Thaatha",
+     "Paati",
+     "Akka",
+     "Selvi"
+    ]
+   },
+   "nameCandidates": [
+    "Roja",
+    "Appa",
+    "Thaatha",
+    "Paati",
+    "Akka",
+    "Selvi"
+   ],
+   "pressWords": [
+    "amma",
+    "ammmaaaa",
+    "bedtime",
+    "brinjal",
+    "dosai",
+    "excitedly",
+    "honk",
+    "kannamma",
+    "pappadam",
+    "reply",
+    "wide",
+    "yell"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "80bd46bd-8071-477f-b051-0295c1e1a014",
+   "title": "The Drawing Game",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u1 d5 (#730)",
+   "via": "listen",
+   "pagesSha": "59bc01ff8a2285cbf8f8f4eaa080f683a48b940cac14743845e01009f68eea1e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "circle",
+      "page": 2
+     },
+     {
+      "word": "draw",
+      "page": 2
+     },
+     {
+      "word": "shape",
+      "page": 2
+     },
+     {
+      "word": "face",
+      "page": 2
+     },
+     {
+      "word": "square",
+      "page": 8
+     },
+     {
+      "word": "guess",
+      "page": 2
+     },
+     {
+      "word": "paint",
+      "page": 9
+     },
+     {
+      "word": "activity",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Jeenu",
+     "Ajji"
+    ]
+   },
+   "nameCandidates": [
+    "Jeenu",
+    "Ajji"
+   ],
+   "pressWords": [
+    "ah",
+    "bore",
+    "chalk",
+    "drawing",
+    "excited",
+    "exclaims",
+    "get",
+    "hmmm",
+    "length",
+    "painting",
+    "shout",
+    "silly",
+    "smiley"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+   "title": "This is How You Count Eggs",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "94538839427ed1cda796824a72da9325e959a29cd63da2fba67b64316689aa39",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "basket",
+      "page": 4
+     },
+     {
+      "word": "baskets",
+      "page": 6
+     },
+     {
+      "word": "collect",
+      "page": 2
+     },
+     {
+      "word": "count",
+      "page": 2
+     },
+     {
+      "word": "eggs",
+      "page": 2
+     },
+     {
+      "word": "group",
+      "page": 9
+     },
+     {
+      "word": "groups",
+      "page": 9
+     },
+     {
+      "word": "chicken",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Kavya",
+     "Raghu",
+     "Seena",
+     "Puneet",
+     "Ajji"
+    ]
+   },
+   "nameCandidates": [
+    "Kavya",
+    "Raghu",
+    "Oi",
+    "Seena",
+    "Puneet",
+    "Ajji"
+   ],
+   "pressWords": [
+    "aiyo",
+    "aloud",
+    "chase",
+    "crore",
+    "cycle",
+    "easier",
+    "fifteen",
+    "fifty",
+    "fourteen",
+    "frrrrr",
+    "sambar",
+    "sixteen",
+    "slipper",
+    "spicy",
+    "sunday"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+   "title": "Three Gifts",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "76c055d903ba719dbbe4bdc88e821a581e79295563fa95c62db602156fe11856",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "daughters",
+      "page": 1
+     },
+     {
+      "word": "house",
+      "page": 1
+     },
+     {
+      "word": "rice",
+      "page": 1
+     },
+     {
+      "word": "gold",
+      "page": 1
+     },
+     {
+      "word": "books",
+      "page": 1
+     },
+     {
+      "word": "learn",
+      "page": 6
+     },
+     {
+      "word": "village",
+      "page": 6
+     },
+     {
+      "word": "wise",
+      "page": 1
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "ability",
+    "able",
+    "eldest",
+    "even",
+    "ever",
+    "honour",
+    "include",
+    "jewelry",
+    "magical",
+    "nobody",
+    "probably",
+    "since",
+    "spread",
+    "sprout",
+    "stream",
+    "stumble",
+    "upon",
+    "wisdom",
+    "wise",
+    "wiser",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 6
+  },
+  {
+   "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "title": "Waiting for baby",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "9f8d3a5cd094e135ce62128f23cc561b9d8c45e23ed88f166037444f0abdbd5f",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "hospital",
+      "page": 1
+     },
+     {
+      "word": "letter",
+      "page": 8
+     },
+     {
+      "word": "surprise",
+      "page": 2
+     },
+     {
+      "word": "tummy",
+      "page": 2
+     },
+     {
+      "word": "brave",
+      "page": 5
+     },
+     {
+      "word": "chair",
+      "page": 4
+     },
+     {
+      "word": "count",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Thabi",
+     "Zodwa",
+     "Brenda"
+    ]
+   },
+   "nameCandidates": [
+    "Thabi",
+    "Zodwa",
+    "Brenda"
+   ],
+   "pressWords": [
+    "alike",
+    "apart",
+    "april",
+    "centimetres",
+    "comfort",
+    "daddy",
+    "daydream",
+    "excited",
+    "february",
+    "get",
+    "height",
+    "hoot",
+    "least",
+    "lift",
+    "saturday",
+    "since",
+    "softly",
+    "sweetheart",
+    "taller",
+    "tummy",
+    "twin",
+    "wander",
+    "wednesday",
+    "whole",
+    "wipe"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T22:16:19.852Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+   "title": "The Birthday Present",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "0da0d54e7c1cc6a8101e7b5308f94f8d6d469e3966ed493acc18eea4e83d4c4a",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "tortoise",
+      "page": 2
+     },
+     {
+      "word": "bicycle",
+      "page": 1
+     },
+     {
+      "word": "birthday",
+      "page": 2
+     },
+     {
+      "word": "teacher",
+      "page": 6
+     },
+     {
+      "word": "late",
+      "page": 4
+     },
+     {
+      "word": "school",
+      "page": 1
+     },
+     {
+      "word": "wheels",
+      "page": 25
+     },
+     {
+      "word": "shoes",
+      "page": 25
+     }
+    ],
+    "names": [
+     "Maya"
+    ]
+   },
+   "nameCandidates": [
+    "Kachuwo",
+    "Fewa",
+    "English",
+    "Pokhara"
+   ],
+   "pressWords": [
+    "beat",
+    "burst",
+    "cheer",
+    "classroom",
+    "contain",
+    "disrupts",
+    "duckling",
+    "enter",
+    "even",
+    "ever",
+    "exam",
+    "grateful",
+    "happiness",
+    "hesitated",
+    "hooray",
+    "malpua",
+    "meanwhile",
+    "nobody",
+    "package",
+    "principal",
+    "purpose",
+    "seem",
+    "selroti",
+    "since",
+    "surely",
+    "tiny",
+    "towards",
+    "treat",
+    "upcoming",
+    "whole",
+    "wrap",
+    "yummy"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 27
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "-ra_island",
+    "da"
+   ],
+   "island": 4,
+   "course": "섬4 i4-l18-u2 d5 (#525)",
+   "via": "listen",
+   "pagesSha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "box",
+      "page": 2
+     },
+     {
+      "word": "cool",
+      "page": 6
+     },
+     {
+      "word": "fruit",
+      "page": 3
+     },
+     {
+      "word": "vegetables",
+      "page": 3
+     },
+     {
+      "word": "play",
+      "page": 4
+     },
+     {
+      "word": "want",
+      "page": 4
+     },
+     {
+      "word": "wow",
+      "page": 6
+     },
+     {
+      "word": "dad",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Andi",
+     "Max",
+     "Asanda",
+     "Paul",
+     "Niki"
+    ]
+   },
+   "nameCandidates": [
+    "Andi",
+    "Max",
+    "Asanda",
+    "Paul",
+    "Niki"
+   ],
+   "pressWords": [
+    "bore",
+    "only"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "11838814-3021-46a5-a0f4-d3933d683743",
+   "title": "What Am I?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "-ra_island",
+    "da"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u1 d5 (#700)",
+   "via": "listen",
+   "pagesSha": "1eaa1a268a4c75c9306e9dd4f6b4f0516f815685adb814286a71ba7ff7cf39bc",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "water",
+      "page": 15
+     },
+     {
+      "word": "clean",
+      "page": 1
+     },
+     {
+      "word": "wash",
+      "page": 2
+     },
+     {
+      "word": "swim",
+      "page": 10
+     },
+     {
+      "word": "float",
+      "page": 9
+     },
+     {
+      "word": "grow",
+      "page": 11
+     },
+     {
+      "word": "thirsty",
+      "page": 6
+     },
+     {
+      "word": "plants",
+      "page": 11
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "float",
+    "wilt",
+    "without"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "title": "Who is Faster?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u5 d5 (#690)",
+   "via": "listen",
+   "pagesSha": "21c426799cb17344160d3555354e20328460c7fc4106e413f0ab6189cb9c1ab3",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "faster",
+      "page": 3
+     },
+     {
+      "word": "know",
+      "page": 1
+     },
+     {
+      "word": "leopard",
+      "page": 23
+     },
+     {
+      "word": "lizard",
+      "page": 8
+     },
+     {
+      "word": "tortoise",
+      "page": 2
+     },
+     {
+      "word": "than",
+      "page": 3
+     },
+     {
+      "word": "who",
+      "page": 3
+     },
+     {
+      "word": "world",
+      "page": 1
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "jackal",
+    "leopard",
+    "slowest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 23
+  },
+  {
+   "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+   "title": "Is There Anyone Like Me?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "-ra_island",
+    "da"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u4 d5 (#685)",
+   "via": "listen",
+   "pagesSha": "e538d1310c308a4e6c23495bf2e0d23bb5c687c2da5613fe96b53bd75bd4497e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "another",
+      "page": 1
+     },
+     {
+      "word": "find",
+      "page": 7
+     },
+     {
+      "word": "only",
+      "page": 11
+     },
+     {
+      "word": "special",
+      "page": 11
+     },
+     {
+      "word": "world",
+      "page": 1
+     },
+     {
+      "word": "everywhere",
+      "page": 7
+     },
+     {
+      "word": "somewhere",
+      "page": 1
+     },
+     {
+      "word": "laugh",
+      "page": 4
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "curl",
+    "even",
+    "wonder"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+   "title": "Playtime",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u5 d5 (#870)",
+   "via": "listen",
+   "pagesSha": "2e69bf1d37aa6a44513a96f83baace2cd52da392f8c8d6e6a069aa8e040f9af7",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "ball",
+      "page": 1
+     },
+     {
+      "word": "drum",
+      "page": 1
+     },
+     {
+      "word": "cotton",
+      "page": 1
+     },
+     {
+      "word": "coconut",
+      "page": 7
+     },
+     {
+      "word": "leap",
+      "page": 3
+     },
+     {
+      "word": "shower",
+      "page": 7
+     },
+     {
+      "word": "game",
+      "page": 2
+     },
+     {
+      "word": "land",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Golu",
+     "Chhotu"
+    ]
+   },
+   "nameCandidates": [
+    "Golu",
+    "Chhotu"
+   ],
+   "pressWords": [
+    "cotton",
+    "mighty",
+    "thud",
+    "thump"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+   "title": "Different Houses",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u3 d5 (#860)",
+   "via": "listen",
+   "pagesSha": "4eb7b0ddf3e459a8025a49ffd652a481788afcfb3eff9f54eeba1ec3175d8d4d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bamboo",
+    "cement",
+    "grocery",
+    "tailor",
+    "til"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "69985581-b57e-4f1a-ac58-04895ecb524d",
+   "title": "The best thing ever",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u5 d5 (#900)",
+   "via": "listen",
+   "pagesSha": "7189a8c874f8a18db2d17e3118bcdabf6294c5c3b69f83f6ebfa48c366950816",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "build",
+      "page": 1
+     },
+     {
+      "word": "building",
+      "page": 1
+     },
+     {
+      "word": "bridge",
+      "page": 3
+     },
+     {
+      "word": "house",
+      "page": 12
+     },
+     {
+      "word": "things",
+      "page": 1
+     },
+     {
+      "word": "toys",
+      "page": 2
+     },
+     {
+      "word": "new",
+      "page": 5
+     },
+     {
+      "word": "visit",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Muzi",
+     "uGogo",
+     "Gogo"
+    ]
+   },
+   "nameCandidates": [
+    "Muzi"
+   ],
+   "pressWords": [
+    "gogo",
+    "pointy",
+    "riverside",
+    "travellers",
+    "ugogo"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+   "title": "Alake loves visitors",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u5 d5 (#840)",
+   "via": "listen",
+   "pagesSha": "de6adc57f93e28b914987ce84fc70f5c197290f43303ea93579bdf1f03d37a3f",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "knock",
+      "page": 1
+     },
+     {
+      "word": "loud",
+      "page": 1
+     },
+     {
+      "word": "door",
+      "page": 1
+     },
+     {
+      "word": "mummy",
+      "page": 2
+     },
+     {
+      "word": "drink",
+      "page": 5
+     },
+     {
+      "word": "welcome",
+      "page": 4
+     },
+     {
+      "word": "proud",
+      "page": 7
+     },
+     {
+      "word": "perfect",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Alake",
+     "Hassan"
+    ]
+   },
+   "nameCandidates": [
+    "Alake",
+    "Hassan"
+   ],
+   "pressWords": [
+    "grin",
+    "hostess",
+    "loud",
+    "rap",
+    "respond",
+    "visitor"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+   "title": "Secret Owner",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u2 d5 (#855)",
+   "via": "listen",
+   "pagesSha": "c2c4b836af8b8c5778d58e7e9aad9eed33dc5b94325e3c600104e3b5a954bc8b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bag",
+      "page": 1
+     },
+     {
+      "word": "rooster",
+      "page": 1
+     },
+     {
+      "word": "tree",
+      "page": 1
+     },
+     {
+      "word": "stream",
+      "page": 5
+     },
+     {
+      "word": "cut",
+      "page": 6
+     },
+     {
+      "word": "catch",
+      "page": 9
+     },
+     {
+      "word": "trick",
+      "page": 12
+     },
+     {
+      "word": "lesson",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Abaron",
+     "Aaron",
+     "Baaron",
+     "Arachchi"
+    ]
+   },
+   "nameCandidates": [
+    "Abaron",
+    "Aaron",
+    "Baaron",
+    "Abaran",
+    "Arachchi",
+    "Sri",
+    "Lanka"
+   ],
+   "pressWords": [
+    "assistant",
+    "certainly",
+    "official",
+    "thieves",
+    "tumbling",
+    "winked"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+   "title": "Visiting grandmother",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u1 d5 (#790)",
+   "via": "listen",
+   "pagesSha": "af1b74cba8a024a9fe2e6e172c54c2cd026cdcd60b5cb10143393fa54da08b66",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [],
+    "names": []
+   },
+   "nameCandidates": [
+    "Odongo",
+    "Apiyo"
+   ],
+   "pressWords": [
+    "blessed",
+    "drove",
+    "graze",
+    "rest",
+    "splash",
+    "stall",
+    "traditional"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 19
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u1 d5 (#760)",
+   "via": "listen",
+   "pagesSha": "b1cdf07f4e1c9275edc76aa93784f30ce398588ed183a582019b5140d748d0d4",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [
+     0
+    ],
+    "premeetWords": [
+     {
+      "word": "bed",
+      "page": 1
+     },
+     {
+      "word": "night",
+      "page": 2
+     },
+     {
+      "word": "under",
+      "page": 1
+     },
+     {
+      "word": "light",
+      "page": 7
+     },
+     {
+      "word": "sleep",
+      "page": 6
+     },
+     {
+      "word": "water",
+      "page": 2
+     },
+     {
+      "word": "tigers",
+      "page": 12
+     },
+     {
+      "word": "dream",
+      "page": 12
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Anupa",
+    "Lal",
+    "Suvidha",
+    "Mistry"
+   ],
+   "pressWords": [
+    "darling",
+    "god",
+    "illustrated",
+    "scare",
+    "shine",
+    "slipper",
+    "towards"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
+   "title": "I’m the Colour of Honey",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u3 d5 (#860)",
+   "via": "listen",
+   "pagesSha": "7a0e0715bc64b51f2b8761db2e43b77a5b031706a7e93428716bbc81dae69c1f",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "colour",
+      "page": 1
+     },
+     {
+      "word": "hair",
+      "page": 9
+     },
+     {
+      "word": "heart",
+      "page": 12
+     },
+     {
+      "word": "smile",
+      "page": 11
+     },
+     {
+      "word": "people",
+      "page": 3
+     },
+     {
+      "word": "paint",
+      "page": 10
+     },
+     {
+      "word": "face",
+      "page": 10
+     },
+     {
+      "word": "teacher",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Amanda",
+     "Porsha"
+    ]
+   },
+   "nameCandidates": [
+    "Amanda",
+    "Porsha"
+   ],
+   "pressWords": [
+    "daddy",
+    "dimple",
+    "painting",
+    "smear",
+    "stare",
+    "sunset",
+    "swing"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 14
+  },
+  {
+   "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+   "title": "Just Like Me",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u1 d5 (#820)",
+   "via": "listen",
+   "pagesSha": "0b3fdf51ec293f233b0e6189d4535e90fb5ba049044d97abd968da416d1708ea",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "birthday",
+      "page": 1
+     },
+     {
+      "word": "party",
+      "page": 1
+     },
+     {
+      "word": "invite",
+      "page": 2
+     },
+     {
+      "word": "friends",
+      "page": 1
+     },
+     {
+      "word": "dance",
+      "page": 4
+     },
+     {
+      "word": "music",
+      "page": 4
+     },
+     {
+      "word": "special",
+      "page": 11
+     },
+     {
+      "word": "kittens",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Rahah",
+     "Zerina",
+     "Sikelele",
+     "Susheela",
+     "Yongnam"
+    ]
+   },
+   "nameCandidates": [
+    "Rahah",
+    "Zerina",
+    "Sikelele",
+    "Susheela",
+    "Yongnam"
+   ],
+   "pressWords": [
+    "ah",
+    "ballerina",
+    "choir",
+    "cupcakes",
+    "fluffy",
+    "she'll",
+    "you've"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+   "title": "Animals of Uganda",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u5 d5 (#840)",
+   "via": "listen",
+   "pagesSha": "f1478f4e2497c6786dc973815a7d5f81a9758099acddfd529b2d4f20f6d777d0",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "giraffe",
+      "page": 1
+     },
+     {
+      "word": "elephants",
+      "page": 2
+     },
+     {
+      "word": "crocodile",
+      "page": 3
+     },
+     {
+      "word": "lions",
+      "page": 4
+     },
+     {
+      "word": "legs",
+      "page": 5
+     },
+     {
+      "word": "warthog",
+      "page": 8
+     },
+     {
+      "word": "grasses",
+      "page": 2
+     },
+     {
+      "word": "trunks",
+      "page": 2
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Uganda"
+   ],
+   "pressWords": [
+    "antelope",
+    "crane",
+    "crest",
+    "mane",
+    "strip",
+    "symbol",
+    "tusk"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 9
+  },
+  {
+   "bookId": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+   "title": "The Bounce",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "c06f13213986f343aa3c10cff3b56a58b13ac64ee6021518b94e8781a82abd93",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bounce",
+      "page": 1
+     },
+     {
+      "word": "garden",
+      "page": 4
+     },
+     {
+      "word": "girl",
+      "page": 3
+     },
+     {
+      "word": "lady",
+      "page": 6
+     },
+     {
+      "word": "house",
+      "page": 1
+     },
+     {
+      "word": "human",
+      "page": 2
+     },
+     {
+      "word": "game",
+      "page": 11
+     },
+     {
+      "word": "lucky",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Black Dog"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "couch",
+    "curl",
+    "rub",
+    "she'd",
+    "spotty",
+    "tummy",
+    "unhappy",
+    "yelped"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+   "title": "Akadeli's Lucky Day",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "b0774fd75d56036d21f595b6a94fe0f196af293aee5a02a392b233b00c78c681",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "fruits",
+      "page": 1
+     },
+     {
+      "word": "ripe",
+      "page": 2
+     },
+     {
+      "word": "basket",
+      "page": 6
+     },
+     {
+      "word": "feather",
+      "page": 10
+     },
+     {
+      "word": "river",
+      "page": 1
+     },
+     {
+      "word": "cry",
+      "page": 7
+     },
+     {
+      "word": "alone",
+      "page": 6
+     },
+     {
+      "word": "lucky",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Akadeli",
+     "Lucy",
+     "Acharait",
+     "Mary"
+    ]
+   },
+   "nameCandidates": [
+    "Akadeli",
+    "Lucy",
+    "Acharait",
+    "Mary"
+   ],
+   "pressWords": [
+    "bull",
+    "dancer",
+    "grab",
+    "hawk",
+    "relative",
+    "snatch",
+    "traditional",
+    "unripe"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+   "title": "What If?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "62005879715faee0bc09970fb0ac8e6a02289e547c247272dbffef36e07e79e4",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "arms",
+      "page": 5
+     },
+     {
+      "word": "legs",
+      "page": 4
+     },
+     {
+      "word": "trees",
+      "page": 4
+     },
+     {
+      "word": "ears",
+      "page": 8
+     },
+     {
+      "word": "belly",
+      "page": 7
+     },
+     {
+      "word": "neck",
+      "page": 3
+     },
+     {
+      "word": "brush",
+      "page": 2
+     },
+     {
+      "word": "bounce",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Shyam",
+     "Amma"
+    ]
+   },
+   "nameCandidates": [
+    "Shyam",
+    "Waking"
+   ],
+   "pressWords": [
+    "amma",
+    "belly",
+    "bold",
+    "dosa",
+    "floppy",
+    "skinny",
+    "tough",
+    "wander"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "title": "Why Hippos Have No Hair",
+   "source": "lets_read",
+   "license": "CC BY 3.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u3 d5 (#860)",
+   "via": "listen",
+   "pagesSha": "b4243540aae6dec7564069ef891ac428a6f272a73cedb0494dff3f55a06c0e2d",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "fire",
+      "page": 5
+     },
+     {
+      "word": "hippo",
+      "page": 2
+     },
+     {
+      "word": "grass",
+      "page": 2
+     },
+     {
+      "word": "burn",
+      "page": 5
+     },
+     {
+      "word": "river",
+      "page": 6
+     },
+     {
+      "word": "hair",
+      "page": 6
+     },
+     {
+      "word": "cry",
+      "page": 7
+     },
+     {
+      "word": "fear",
+      "page": 8
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "accidentally",
+    "apologise",
+    "flame",
+    "forgive",
+    "riverside",
+    "someday",
+    "stroll",
+    "whoosh",
+    "wouldn't"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+   "title": "Ah! Football!",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u4 d5 (#775)",
+   "via": "listen",
+   "pagesSha": "8d9f03a73ed916ae3f6369968aa2bc310c5e891b45d2f6c07803e93e967c3820",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "play",
+      "page": 5
+     },
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "shop",
+      "page": 3
+     },
+     {
+      "word": "grandmother",
+      "page": 3
+     },
+     {
+      "word": "money",
+      "page": 12
+     },
+     {
+      "word": "dirty",
+      "page": 13
+     },
+     {
+      "word": "ask",
+      "page": 6
+     },
+     {
+      "word": "ball",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Chuma"
+    ]
+   },
+   "nameCandidates": [
+    "Chuma"
+   ],
+   "pressWords": [
+    "able",
+    "ah",
+    "keeper",
+    "ourselves",
+    "permission",
+    "post",
+    "reply",
+    "warn",
+    "without"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+   "title": "Elephant's nose",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u4 d5 (#835)",
+   "via": "listen",
+   "pagesSha": "842b1906bee5a76743c16f93eb39b0c68a66593df380a710bb622e1fe7b53764",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "curious",
+      "page": 3
+     },
+     {
+      "word": "nose",
+      "page": 1
+     },
+     {
+      "word": "river",
+      "page": 7
+     },
+     {
+      "word": "baby",
+      "page": 3
+     },
+     {
+      "word": "eat",
+      "page": 6
+     },
+     {
+      "word": "strong",
+      "page": 13
+     },
+     {
+      "word": "suddenly",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Giraffe",
+     "Rhino",
+     "Crocodile",
+     "Crow"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "curious",
+    "dufff",
+    "grab",
+    "jaws",
+    "lower",
+    "reed",
+    "sharp",
+    "snap",
+    "useful"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "59654648-761a-4d26-b9c4-b1a053b2749d",
+   "title": "Curious baby elephant",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u5 d5 (#840)",
+   "via": "listen",
+   "pagesSha": "d4e8676e1f5d883c7facf500ee8a2bb04b37e19fb5a95a011216c1c8de13f88e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "curious",
+      "page": 3
+     },
+     {
+      "word": "nose",
+      "page": 1
+     },
+     {
+      "word": "neck",
+      "page": 4
+     },
+     {
+      "word": "horn",
+      "page": 5
+     },
+     {
+      "word": "trunks",
+      "page": 20
+     },
+     {
+      "word": "stone",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Crocodile",
+     "Crow"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "curious",
+    "jaws",
+    "lower",
+    "reed",
+    "snap",
+    "squawked",
+    "sunk",
+    "thud",
+    "useful"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 20
+  },
+  {
+   "bookId": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+   "title": "Thato’s Birthday Surprise",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u2 d5 (#825)",
+   "via": "listen",
+   "pagesSha": "0403d0d75c6f3a98d9e06dfcd344f901476cdbe96d46fe2b0c9efaa3ef464f92",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "birthday",
+      "page": 1
+     },
+     {
+      "word": "surprise",
+      "page": 2
+     },
+     {
+      "word": "brother",
+      "page": 10
+     },
+     {
+      "word": "cake",
+      "page": 4
+     },
+     {
+      "word": "fly",
+      "page": 3
+     },
+     {
+      "word": "swim",
+      "page": 6
+     },
+     {
+      "word": "moon",
+      "page": 5
+     },
+     {
+      "word": "magic",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Thato",
+     "Kudzai"
+    ]
+   },
+   "nameCandidates": [
+    "Thato",
+    "Kudzai"
+   ],
+   "pressWords": [
+    "boot",
+    "fin",
+    "friday",
+    "monday",
+    "saturday",
+    "sunday",
+    "thursday",
+    "tuesday",
+    "wednesday",
+    "whizz"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:42:19.376Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+   "title": "The Big Game: Friendship and Football",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u5 d5 (#900)",
+   "via": "listen",
+   "pagesSha": "34e40afd680cce7114379a1f63b2673116fcea4280e574853ccf4c1f9ef21f48",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "match",
+      "page": 1
+     },
+     {
+      "word": "ball",
+      "page": 7
+     },
+     {
+      "word": "kick",
+      "page": 5
+     },
+     {
+      "word": "score",
+      "page": 6
+     },
+     {
+      "word": "crowd",
+      "page": 5
+     },
+     {
+      "word": "field",
+      "page": 4
+     },
+     {
+      "word": "celebrate",
+      "page": 2
+     },
+     {
+      "word": "delicious",
+      "page": 8
+     }
+    ],
+    "names": [
+     "Mandeiya",
+     "Suhuyini",
+     "Danaa"
+    ]
+   },
+   "nameCandidates": [
+    "Ghana",
+    "Kanvilli",
+    "Tuunayili",
+    "Mandeiya",
+    "Suhuyini",
+    "Danaa"
+   ],
+   "pressWords": [
+    "colorful",
+    "defenders",
+    "dribbled",
+    "excitement",
+    "friendly",
+    "friendship",
+    "northern",
+    "organize",
+    "player",
+    "referee",
+    "tamale"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "4cd652fa-d087-4bfa-9169-36f58ab38957",
+   "title": "Amara and animals",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "0814b2a93b0109d0e9d739da4495835717f1c97f321972b6936bf5697e958fce",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "animals",
+      "page": 1
+     },
+     {
+      "word": "dogs",
+      "page": 4
+     },
+     {
+      "word": "mother",
+      "page": 2
+     },
+     {
+      "word": "happy",
+      "page": 5
+     },
+     {
+      "word": "sad",
+      "page": 4
+     },
+     {
+      "word": "keep",
+      "page": 4
+     },
+     {
+      "word": "food",
+      "page": 6
+     },
+     {
+      "word": "school",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Amara",
+     "Margy",
+     "Mbisa",
+     "Simba",
+     "Kerema"
+    ]
+   },
+   "nameCandidates": [
+    "Amara",
+    "Kerema",
+    "English",
+    "Margy",
+    "Mbisa",
+    "Simba"
+   ],
+   "pressWords": [
+    "afterwards",
+    "apologise",
+    "hardworking",
+    "helpful",
+    "mistreat",
+    "obedient",
+    "primary",
+    "saturday",
+    "social",
+    "stranger",
+    "visitor"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 9
+  },
+  {
+   "bookId": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+   "title": "The Great Cake Contest",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u4 d5 (#805)",
+   "via": "listen",
+   "pagesSha": "a5211a43f62b8bfb7363c64f6cd4e3f97e11310211ea26512ddb15fe08e0d6fd",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "cake",
+      "page": 1
+     },
+     {
+      "word": "bake",
+      "page": 1
+     },
+     {
+      "word": "idea",
+      "page": 2
+     },
+     {
+      "word": "happy",
+      "page": 1
+     },
+     {
+      "word": "family",
+      "page": 8
+     },
+     {
+      "word": "help",
+      "page": 8
+     },
+     {
+      "word": "share",
+      "page": 2
+     },
+     {
+      "word": "great",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Lucky",
+     "Pontsho",
+     "Nini",
+     "Kima",
+     "Nthabi",
+     "Linda",
+     "Zola",
+     "Musa",
+     "Mama",
+     "Papa"
+    ]
+   },
+   "nameCandidates": [
+    "Pontsho",
+    "Nini",
+    "Kima",
+    "Nthabi",
+    "Linda",
+    "Zola",
+    "Musa"
+   ],
+   "pressWords": [
+    "beat",
+    "chomp",
+    "christmas",
+    "contestants",
+    "mousse",
+    "munch",
+    "pancake",
+    "poly",
+    "roly",
+    "winner",
+    "wobble"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+   "title": "Baby Giraffe and the Sun",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u3 d5 (#770)",
+   "via": "listen",
+   "pagesSha": "42a5b7bf946a31ea533c4f7de5e2b890952a6f89b63308af7523efc687a1f8ae",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "giraffe",
+      "page": 1
+     },
+     {
+      "word": "sun",
+      "page": 5
+     },
+     {
+      "word": "oranges",
+      "page": 4
+     },
+     {
+      "word": "chairs",
+      "page": 7
+     },
+     {
+      "word": "dark",
+      "page": 12
+     },
+     {
+      "word": "bread",
+      "page": 16
+     },
+     {
+      "word": "umbrella",
+      "page": 17
+     }
+    ],
+    "names": [
+     "Baby Giraffe",
+     "Mr. Bear",
+     "Uncle Bear"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "amazing",
+    "bakery",
+    "burst",
+    "gather",
+    "grove",
+    "hooray",
+    "huge",
+    "loaf",
+    "marmalade",
+    "overjoyed",
+    "wide"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 20
+  },
+  {
+   "bookId": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+   "title": "We Are All Animals",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "f745eef5e3eb1a5185a84dc20a9cf846bfb681e796fc98ddaadf0fef72e4a440",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "animals",
+      "page": 2
+     },
+     {
+      "word": "human",
+      "page": 2
+     },
+     {
+      "word": "humans",
+      "page": 26
+     },
+     {
+      "word": "hear",
+      "page": 9
+     },
+     {
+      "word": "dance",
+      "page": 11
+     },
+     {
+      "word": "ears",
+      "page": 9
+     },
+     {
+      "word": "eyes",
+      "page": 3
+     },
+     {
+      "word": "claws",
+      "page": 19
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "aha",
+    "claw",
+    "definitely",
+    "dirt",
+    "hiee",
+    "nail",
+    "parade",
+    "plait",
+    "prettier",
+    "sharp",
+    "uh"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 28
+  },
+  {
+   "bookId": "416602f2-dedd-45af-9269-b917f83817fc",
+   "title": "Adun, the Beautiful",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u4 d5 (#895)",
+   "via": "listen",
+   "pagesSha": "ae71254a7364d0966f56f76c294e6579e272d5e0982bc9206d5b97c0874eaead",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "horn",
+      "page": 6
+     },
+     {
+      "word": "escape",
+      "page": 6
+     },
+     {
+      "word": "beautiful",
+      "page": 1
+     },
+     {
+      "word": "cakes",
+      "page": 10
+     },
+     {
+      "word": "delicious",
+      "page": 12
+     },
+     {
+      "word": "owner",
+      "page": 4
+     },
+     {
+      "word": "soak",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Adun",
+     "Tortoise"
+    ]
+   },
+   "nameCandidates": [
+    "Adun"
+   ],
+   "pressWords": [
+    "advised",
+    "appearance",
+    "consulted",
+    "determined",
+    "diviner",
+    "eventually",
+    "instructions",
+    "oily",
+    "owner",
+    "palm",
+    "seeing",
+    "soak"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+   "title": "My first pair of shoes",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u4 d5 (#805)",
+   "via": "listen",
+   "pagesSha": "ced48fa2a360982a31dfabab1974e32c1fe5e2177e3855eb5c1a856f41ada96f",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "amazement",
+    "arrange",
+    "christmas",
+    "earlier",
+    "excited",
+    "fetch",
+    "gaped",
+    "gently",
+    "lace",
+    "neatly",
+    "settle",
+    "stock",
+    "strutted",
+    "usual"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "b9ef7bdf-6fb9-4262-a104-174222254081",
+   "title": "The blacksmith's dilemma",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u2 d5 (#855)",
+   "via": "listen",
+   "pagesSha": "54bea81aef1a1a0ce48cca9bff2bfa992ebd9abee923e8d6b52d17024c17926c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "shop",
+      "page": 2
+     },
+     {
+      "word": "sleep",
+      "page": 7
+     },
+     {
+      "word": "night",
+      "page": 7
+     },
+     {
+      "word": "hair",
+      "page": 11
+     },
+     {
+      "word": "water",
+      "page": 11
+     },
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "tears",
+      "page": 6
+     },
+     {
+      "word": "palace",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Ratshipi",
+     "Kgosi Mogale",
+     "Rapule"
+    ]
+   },
+   "nameCandidates": [
+    "African",
+    "Ratshipi",
+    "Kgosi",
+    "Mogale",
+    "Rapule"
+   ],
+   "pressWords": [
+    "advisors",
+    "blacksmith",
+    "bleed",
+    "displeased",
+    "eventually",
+    "headman",
+    "headmen",
+    "honour",
+    "impossible",
+    "mountainous",
+    "servants",
+    "shaved",
+    "strengthen",
+    "task",
+    "wisest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "title": "Little mouse with fur",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u5 d5 (#780)",
+   "via": "listen",
+   "pagesSha": "05f9d8cfa9215a38774827488d0668f13d86b52a644b7779decc63bf68e031fc",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "naughty",
+      "page": 1
+     },
+     {
+      "word": "cake",
+      "page": 5
+     },
+     {
+      "word": "click",
+      "page": 6
+     },
+     {
+      "word": "desk",
+      "page": 7
+     },
+     {
+      "word": "pencil",
+      "page": 7
+     },
+     {
+      "word": "picture",
+      "page": 6
+     },
+     {
+      "word": "table",
+      "page": 2
+     },
+     {
+      "word": "tail",
+      "page": 3
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Zwane"
+   ],
+   "pressWords": [
+    "bark",
+    "behave",
+    "cable",
+    "crack",
+    "even",
+    "fright",
+    "impress",
+    "log",
+    "meow",
+    "mess",
+    "naughtiness",
+    "pressed",
+    "sprung",
+    "squeak",
+    "stumps",
+    "terrified"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T22:16:19.852Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u1 d5 (#880)",
+   "via": "listen",
+   "pagesSha": "5e7df29f371233817fe39b1285ea1ad795e57509efd51078ce3d20f88fab8318",
+   "bundle": {
+    "revision": 3,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bigger",
+      "page": 4
+     },
+     {
+      "word": "biggest",
+      "page": 4
+     },
+     {
+      "word": "greedy",
+      "page": 9
+     },
+     {
+      "word": "cream",
+      "page": 6
+     },
+     {
+      "word": "bicycle",
+      "page": 6
+     },
+     {
+      "word": "horn",
+      "page": 6
+     },
+     {
+      "word": "soup",
+      "page": 1
+     },
+     {
+      "word": "stool",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Aku",
+     "Abena",
+     "Ajua",
+     "Akwasi"
+    ]
+   },
+   "nameCandidates": [
+    "Abena",
+    "Ajua",
+    "Akwasi",
+    "Aku",
+    "Ajiish"
+   ],
+   "pressWords": [
+    "angrily",
+    "disobey",
+    "fufu",
+    "greedy",
+    "happiness",
+    "harder",
+    "mmmm",
+    "pii",
+    "shone",
+    "smallest",
+    "spat",
+    "spoilt",
+    "stool",
+    "unhappy",
+    "wail",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+   "title": "How Ant Saved Dove",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u5 d5 (#780)",
+   "via": "listen",
+   "pagesSha": "331fb117c33318d694d76de1821fec73ff7dc42de01c16788513fc93322d4e2d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "drink",
+      "page": 2
+     },
+     {
+      "word": "river",
+      "page": 5
+     },
+     {
+      "word": "water",
+      "page": 3
+     },
+     {
+      "word": "summer",
+      "page": 1
+     },
+     {
+      "word": "tree",
+      "page": 22
+     },
+     {
+      "word": "boy",
+      "page": 18
+     },
+     {
+      "word": "foot",
+      "page": 25
+     },
+     {
+      "word": "hot",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Little Ant",
+     "White Dove",
+     "Wise Squirrel"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "dew",
+    "even",
+    "extremely",
+    "flow",
+    "grab",
+    "kill",
+    "ouch",
+    "quench",
+    "relieve",
+    "safety",
+    "sip",
+    "slingshots",
+    "splash",
+    "startled",
+    "sweep",
+    "tiny",
+    "tufts"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 29
+  },
+  {
+   "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+   "title": "Bohlale's adventure",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u1 d5 (#790)",
+   "via": "listen",
+   "pagesSha": "ff312df6d62092b10f95731b96eaf08968575b8b0c82eca788b316cb63643773",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "mountain",
+      "page": 3
+     },
+     {
+      "word": "river",
+      "page": 3
+     },
+     {
+      "word": "tree",
+      "page": 8
+     },
+     {
+      "word": "drink",
+      "page": 5
+     },
+     {
+      "word": "cave",
+      "page": 11
+     },
+     {
+      "word": "map",
+      "page": 5
+     },
+     {
+      "word": "brave",
+      "page": 3
+     },
+     {
+      "word": "climb",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Bohlale",
+     "Gogo"
+    ]
+   },
+   "nameCandidates": [
+    "Bohlale"
+   ],
+   "pressWords": [
+    "able",
+    "bravery",
+    "bravest",
+    "gogo",
+    "goodnight",
+    "guide",
+    "mooooorning",
+    "nor",
+    "oldest",
+    "raft",
+    "scary",
+    "sibling",
+    "sip",
+    "total",
+    "whisper",
+    "without",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+   "title": "The Adventures of Mboza and her Rooster",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u5 d5 (#870)",
+   "via": "listen",
+   "pagesSha": "86ee9f316bc0a5c2fbed44a44e1dfa9198657ca71e60b53ff42b033e863f3e69",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "rooster",
+      "page": 3
+     },
+     {
+      "word": "mango",
+      "page": 8
+     },
+     {
+      "word": "chase",
+      "page": 5
+     },
+     {
+      "word": "climb",
+      "page": 9
+     },
+     {
+      "word": "stick",
+      "page": 7
+     },
+     {
+      "word": "branch",
+      "page": 9
+     },
+     {
+      "word": "rope",
+      "page": 13
+     },
+     {
+      "word": "bush",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Mboza",
+     "Grandma"
+    ]
+   },
+   "nameCandidates": [
+    "Mboza",
+    "Kho",
+    "Shiih",
+    "Tiing"
+   ],
+   "pressWords": [
+    "aaagh",
+    "chuckled",
+    "consider",
+    "crafty",
+    "dive",
+    "eagerly",
+    "headscarves",
+    "leapt",
+    "ouch",
+    "outsmarting",
+    "scarves",
+    "shiiih",
+    "slaughter",
+    "thorny",
+    "warmly",
+    "whatever",
+    "wouldn't"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 18
+  },
+  {
+   "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+   "title": "A Book for Puchku",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "book",
+      "page": 5
+     },
+     {
+      "word": "read",
+      "page": 5
+     },
+     {
+      "word": "library",
+      "page": 8
+     },
+     {
+      "word": "school",
+      "page": 5
+     },
+     {
+      "word": "bed",
+      "page": 5
+     },
+     {
+      "word": "bus",
+      "page": 2
+     },
+     {
+      "word": "food",
+      "page": 1
+     },
+     {
+      "word": "help",
+      "page": 14
+     }
+    ],
+    "names": [
+     "Puchku",
+     "Boltu",
+     "Dodla"
+    ]
+   },
+   "nameCandidates": [
+    "Puchku",
+    "Boltu",
+    "Dodla"
+   ],
+   "pressWords": [
+    "ahhhhhhhh",
+    "bookshelf",
+    "cartoon",
+    "chapter",
+    "delight",
+    "helpful",
+    "hiss",
+    "librarian",
+    "nods",
+    "rasgulla",
+    "sari",
+    "shelves",
+    "shh",
+    "sunny",
+    "though",
+    "wail",
+    "whisper",
+    "whoosh"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 20
+  },
+  {
+   "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
+   "title": "Goodnight, Tinku!",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u5 d5 (#780)",
+   "via": "listen",
+   "pagesSha": "b98d22b3a86fc790c39dff65d7ac77407e6f969eec0b2e3f9b789d87140acc18",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "night",
+      "page": 1
+     },
+     {
+      "word": "moon",
+      "page": 3
+     },
+     {
+      "word": "friend",
+      "page": 4
+     },
+     {
+      "word": "dark",
+      "page": 4
+     },
+     {
+      "word": "sleep",
+      "page": 2
+     },
+     {
+      "word": "owl",
+      "page": 7
+     },
+     {
+      "word": "fox",
+      "page": 6
+     },
+     {
+      "word": "firefly",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Tinku",
+     "Mangu"
+    ]
+   },
+   "nameCandidates": [
+    "Mangu",
+    "Tinku",
+    "Snuggling"
+   ],
+   "pressWords": [
+    "asleep",
+    "calm",
+    "chirp",
+    "chirrrrrp",
+    "except",
+    "few",
+    "lonely",
+    "moonlit",
+    "murmured",
+    "nocturnal",
+    "reply",
+    "rest",
+    "shone",
+    "stroll",
+    "tiny",
+    "toss",
+    "tummy",
+    "upside",
+    "yawned"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+   "title": "A Tiny Seed",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u5 d5 (#810)",
+   "via": "listen",
+   "pagesSha": "6747e09d7e386185183b1454f4d6f01433e55c2601959f50fee517c385195628",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [
+     13
+    ],
+    "premeetWords": [
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "girl",
+      "page": 1
+     },
+     {
+      "word": "garden",
+      "page": 2
+     },
+     {
+      "word": "school",
+      "page": 4
+     },
+     {
+      "word": "trees",
+      "page": 6
+     },
+     {
+      "word": "seeds",
+      "page": 2
+     },
+     {
+      "word": "family",
+      "page": 2
+     },
+     {
+      "word": "mother",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Wangari"
+    ]
+   },
+   "nameCandidates": [
+    "Kenya",
+    "Africa",
+    "Wangari",
+    "America",
+    "American",
+    "Kenyan",
+    "African",
+    "Nobel",
+    "Dunlop"
+   ],
+   "pressWords": [
+    "audiobook",
+    "dash",
+    "excited",
+    "flow",
+    "million",
+    "mount",
+    "narrow",
+    "persuade",
+    "powerful",
+    "prize",
+    "published",
+    "realized",
+    "slope",
+    "soil",
+    "spade",
+    "storybook",
+    "stretch",
+    "sunset",
+    "tiny",
+    "volunteer"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 14
+  },
+  {
+   "bookId": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+   "title": "Anansi and Vulture",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u4 d5 (#865)",
+   "via": "listen",
+   "pagesSha": "30ee2c579ba698f1ac6e967e68b9d1d1bad06ed6cf2d442c8cdd256b857e196d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "basket",
+      "page": 3
+     },
+     {
+      "word": "money",
+      "page": 3
+     },
+     {
+      "word": "thief",
+      "page": 11
+     },
+     {
+      "word": "hole",
+      "page": 6
+     },
+     {
+      "word": "farm",
+      "page": 1
+     },
+     {
+      "word": "market",
+      "page": 3
+     },
+     {
+      "word": "clever",
+      "page": 2
+     },
+     {
+      "word": "vegetables",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Anansi",
+     "Rabbit",
+     "Vulture"
+    ]
+   },
+   "nameCandidates": [
+    "Anansi"
+   ],
+   "pressWords": [
+    "claim",
+    "decision",
+    "downpour",
+    "drizzle",
+    "eventually",
+    "furious",
+    "generously",
+    "heavily",
+    "homeless",
+    "jealous",
+    "judgement",
+    "least",
+    "maize",
+    "owner",
+    "peaceful",
+    "precious",
+    "summon",
+    "theft",
+    "unguarded",
+    "unhappy"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+   "title": "The Grand Patch Up",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "45979e2b0cd96f3693ed06a332fc6bfa2aa33f3cbd34cf4f6ed4584bda615fda",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bridge",
+      "page": 15
+     },
+     {
+      "word": "bamboo",
+      "page": 6
+     },
+     {
+      "word": "rope",
+      "page": 11
+     },
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "train",
+      "page": 5
+     },
+     {
+      "word": "track",
+      "page": 5
+     },
+     {
+      "word": "smile",
+      "page": 14
+     },
+     {
+      "word": "shoulders",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Mary",
+     "Josana",
+     "Samuel",
+     "Caroline"
+    ]
+   },
+   "nameCandidates": [
+    "Mary",
+    "Sangma",
+    "Josana",
+    "Marak",
+    "Caroline",
+    "Samuel"
+   ],
+   "pressWords": [
+    "bamboo",
+    "cane",
+    "concrete",
+    "curry",
+    "direction",
+    "easier",
+    "excitedly",
+    "flute",
+    "kirrrrick",
+    "messy",
+    "opposite",
+    "phew",
+    "scramble",
+    "she'll",
+    "simplest",
+    "stumble",
+    "thinner",
+    "usual",
+    "waistband",
+    "yard"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+   "title": "May Searches for the Sea",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u2 d5 (#855)",
+   "via": "listen",
+   "pagesSha": "59ac1c61b81c76e24a41db42929a5f60a092a698bac7ee84bc80c12eba13fa32",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sea",
+      "page": 2
+     },
+     {
+      "word": "teacher",
+      "page": 1
+     },
+     {
+      "word": "book",
+      "page": 13
+     },
+     {
+      "word": "boat",
+      "page": 15
+     },
+     {
+      "word": "river",
+      "page": 14
+     },
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "hill",
+      "page": 6
+     },
+     {
+      "word": "rock",
+      "page": 8
+     }
+    ],
+    "names": [
+     "May"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "alphabet",
+    "blossoms",
+    "cherry",
+    "chilly",
+    "coal",
+    "graze",
+    "hm",
+    "magical",
+    "meantime",
+    "ng",
+    "none",
+    "sail",
+    "simply",
+    "sparkling",
+    "sunshine",
+    "terrace",
+    "th",
+    "tiptoe",
+    "waterfall",
+    "wooden"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+   "title": "Brushing Is No Fun!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u5 d5 (#900)",
+   "via": "listen",
+   "pagesSha": "d04661a041cc673831047471d05901b7c41a767e948b17b074e5ed694f796796",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "wash",
+      "page": 3
+     },
+     {
+      "word": "hands",
+      "page": 3
+     },
+     {
+      "word": "brush",
+      "page": 1
+     },
+     {
+      "word": "clean",
+      "page": 7
+     },
+     {
+      "word": "bath",
+      "page": 6
+     },
+     {
+      "word": "song",
+      "page": 11
+     },
+     {
+      "word": "fingers",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Rohan",
+     "Riya",
+     "Jimmy",
+     "Germy"
+    ]
+   },
+   "nameCandidates": [
+    "Rohan",
+    "Jimmy",
+    "Riya",
+    "Germy"
+   ],
+   "pressWords": [
+    "apply",
+    "bathe",
+    "bedtime",
+    "eeeeeeek",
+    "hum",
+    "mucky",
+    "nodded",
+    "nudged",
+    "ouch",
+    "palm",
+    "properly",
+    "proudly",
+    "psst",
+    "rid",
+    "rinse",
+    "rub",
+    "scrub",
+    "superclean",
+    "tease",
+    "ticklish",
+    "tidy",
+    "yawned",
+    "yucky"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+   "title": "My first day at the market",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "d0209674281fb1c3ce395486fa707b14609c157fcaa6c334894cb40aa66a91cd",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "market",
+      "page": 1
+     },
+     {
+      "word": "helicopter",
+      "page": 5
+     },
+     {
+      "word": "aunt",
+      "page": 3
+     },
+     {
+      "word": "apple",
+      "page": 7
+     },
+     {
+      "word": "bus",
+      "page": 2
+     },
+     {
+      "word": "city",
+      "page": 2
+     },
+     {
+      "word": "stall",
+      "page": 6
+     },
+     {
+      "word": "fruit",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Etabo"
+    ]
+   },
+   "nameCandidates": [
+    "Kakuma",
+    "Etabo",
+    "Eldoret"
+   ],
+   "pressWords": [
+    "beard",
+    "e",
+    "eagerly",
+    "entrance",
+    "excited",
+    "excitement",
+    "flesh",
+    "grain",
+    "harder",
+    "hardly",
+    "helicopter",
+    "lap",
+    "led",
+    "nowhere",
+    "reply",
+    "rise",
+    "slender",
+    "sob",
+    "stall",
+    "t",
+    "ta",
+    "thorny",
+    "transport",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": 14
+  },
+  {
+   "bookId": "b0041690-5994-46aa-b46f-eff9bf36173b",
+   "title": "Is This My Home?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u3 d5 (#830)",
+   "via": "listen",
+   "pagesSha": "f6ac3597ab1c6b178d4e1a1f735ea283cf607e8432a1bddb1a3f0789bb00d90a",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "garden",
+      "page": 5
+     },
+     {
+      "word": "mountain",
+      "page": 9
+     },
+     {
+      "word": "desert",
+      "page": 10
+     },
+     {
+      "word": "ocean",
+      "page": 12
+     },
+     {
+      "word": "country",
+      "page": 18
+     },
+     {
+      "word": "creatures",
+      "page": 19
+     },
+     {
+      "word": "hope",
+      "page": 21
+     },
+     {
+      "word": "journey",
+      "page": 15
+     }
+    ],
+    "names": [
+     "Nat"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bedroom",
+    "benefit",
+    "creepy",
+    "darkness",
+    "goodnight",
+    "gosh",
+    "graze",
+    "hi",
+    "hotter",
+    "leopard",
+    "lizardy",
+    "melting",
+    "nat",
+    "nodded",
+    "nowhere",
+    "ocean",
+    "pigeon",
+    "rainforest",
+    "sail",
+    "sort",
+    "wettest",
+    "whisper",
+    "windy",
+    "you've"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 21
+  },
+  {
+   "bookId": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+   "title": "The Storybook Princess",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u1 d5 (#790)",
+   "via": "listen",
+   "pagesSha": "49841eb11d35df0476a4f4f4bd29664983ee38c9a4bbbd892a4352187f0c25e5",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "story",
+      "page": 1
+     },
+     {
+      "word": "stories",
+      "page": 1
+     },
+     {
+      "word": "book",
+      "page": 7
+     },
+     {
+      "word": "question",
+      "page": 11
+     },
+     {
+      "word": "questions",
+      "page": 13
+     },
+     {
+      "word": "father",
+      "page": 1
+     },
+     {
+      "word": "curious",
+      "page": 11
+     },
+     {
+      "word": "strange",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Chomnan",
+     "Little Finger"
+    ]
+   },
+   "nameCandidates": [
+    "Chomnan"
+   ],
+   "pressWords": [
+    "bet",
+    "bore",
+    "bother",
+    "choppers",
+    "curious",
+    "curse",
+    "even",
+    "excitedly",
+    "firewood",
+    "gestures",
+    "ignore",
+    "index",
+    "interrupt",
+    "normal",
+    "pebbles",
+    "pond",
+    "reply",
+    "respond",
+    "sibling",
+    "storybook",
+    "though",
+    "thumb",
+    "upon",
+    "witch",
+    "wouldn't",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 22
+  },
+  {
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u1 d5 (#760)",
+   "via": "listen",
+   "pagesSha": "729e5dd3a3b48c93cef6d67d3779858b4c9bd4a7cff2e52e303d3ef65b574be9",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "earth",
+      "page": 5
+     },
+     {
+      "word": "night",
+      "page": 1
+     },
+     {
+      "word": "sky",
+      "page": 2
+     },
+     {
+      "word": "dark",
+      "page": 9
+     },
+     {
+      "word": "light",
+      "page": 6
+     },
+     {
+      "word": "sea",
+      "page": 6
+     },
+     {
+      "word": "morning",
+      "page": 3
+     },
+     {
+      "word": "evening",
+      "page": 6
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Mumbai"
+   ],
+   "pressWords": [
+    "bathe",
+    "darkest",
+    "darkness",
+    "dawn",
+    "demon",
+    "depths",
+    "dusk",
+    "frolic",
+    "fuss",
+    "glorious",
+    "mermaids",
+    "mystery",
+    "ocean",
+    "ourselves",
+    "saturday",
+    "shine",
+    "shrugs",
+    "shush",
+    "slower",
+    "snore",
+    "soundlessly",
+    "stain",
+    "sunset",
+    "towards",
+    "undersea",
+    "underwater",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u1 d5 (#760)",
+   "via": "listen",
+   "pagesSha": "f6bcc2cb5fbc876e85dd690922401561c904bc4ffb6355b2d3b82d183fe39da3",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sun",
+      "page": 1
+     },
+     {
+      "word": "night",
+      "page": 1
+     },
+     {
+      "word": "think",
+      "page": 1
+     },
+     {
+      "word": "wonder",
+      "page": 1
+     },
+     {
+      "word": "sister",
+      "page": 1
+     },
+     {
+      "word": "brother",
+      "page": 1
+     },
+     {
+      "word": "earth",
+      "page": 5
+     },
+     {
+      "word": "day",
+      "page": 5
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Mumbai"
+   ],
+   "pressWords": [
+    "bathe",
+    "darkest",
+    "darkness",
+    "dawn",
+    "demon",
+    "depths",
+    "dusk",
+    "frolic",
+    "fuss",
+    "glorious",
+    "mermaids",
+    "mystery",
+    "ocean",
+    "ourselves",
+    "saturday",
+    "shine",
+    "shrugs",
+    "shush",
+    "slower",
+    "snore",
+    "soundlessly",
+    "stain",
+    "sunset",
+    "towards",
+    "undersea",
+    "underwater",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "lizard",
+      "page": 10
+     },
+     {
+      "word": "cookies",
+      "page": 10
+     },
+     {
+      "word": "blanket",
+      "page": 14
+     },
+     {
+      "word": "bedtime",
+      "page": 12
+     },
+     {
+      "word": "protect",
+      "page": 15
+     },
+     {
+      "word": "grumpy",
+      "page": 11
+     },
+     {
+      "word": "tummy",
+      "page": 15
+     },
+     {
+      "word": "pretend",
+      "page": 8
+     }
+    ],
+    "names": [
+     "Marty"
+    ]
+   },
+   "nameCandidates": [
+    "German",
+    "Marty"
+   ],
+   "pressWords": [
+    "able",
+    "ballet",
+    "bathroom",
+    "bedtime",
+    "blur",
+    "blurry",
+    "bookshelf",
+    "chapter",
+    "crinkle",
+    "declare",
+    "dot",
+    "eyeballs",
+    "fuzzy",
+    "gaaaabby",
+    "grab",
+    "laundry",
+    "least",
+    "marshmallows",
+    "mommy",
+    "mushy",
+    "ooh",
+    "polka",
+    "poodle",
+    "protect",
+    "scare",
+    "scritch",
+    "shepherd",
+    "shhh",
+    "slimy",
+    "swamp",
+    "teeny",
+    "though",
+    "til",
+    "tiny",
+    "tummy",
+    "whole",
+    "wide",
+    "yell"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": 18
+  },
+  {
+   "bookId": "5c25657f-f52d-4e96-be8b-175c5df6c546",
+   "title": "The Soil",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "959717b24b14466d2a31120658c0cb27da511f06d02b241c714aeb859dd9fafd",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "soil",
+      "page": 1
+     },
+     {
+      "word": "grow",
+      "page": 3
+     },
+     {
+      "word": "nest",
+      "page": 5
+     },
+     {
+      "word": "eggs",
+      "page": 7
+     },
+     {
+      "word": "crocodile",
+      "page": 7
+     },
+     {
+      "word": "mud",
+      "page": 5
+     },
+     {
+      "word": "flowers",
+      "page": 2
+     },
+     {
+      "word": "elephants",
+      "page": 9
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "dauber",
+    "wasp",
+    "wheat"
+   ],
+   "usage": {
+    "present": false,
+    "devOk": false,
+    "drafted_at": null
+   },
+   "pages": 11
+  }
+ ]
+}

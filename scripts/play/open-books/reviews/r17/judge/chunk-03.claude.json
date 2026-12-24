@@ -1,0 +1,258 @@
+{
+  "chunk": "03",
+  "model": "claude-opus-5-5",
+  "actor": "claude-r17-c03",
+  "at": "2026-12-24T13:00:00.000Z",
+  "items": [
+    {
+      "bookId": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+      "pagesSha": "c56c756be3a9372111ea9d662ee162a342e6bb7ed6e6ed9187ceedb8ddad9d61",
+      "pages_seen": 8,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "8쪽 모두 식탁의 가족·고기 나누기·늙은 부모 돌보기·용서 장면이 본문과 일치한다. 4쪽은 자란 자식들이 늙은 부모를 부축하고 물을 먹이는 모습으로 본문과 맞는다." },
+      "question": {
+        "prompt_ko": "자식들이 늙은 엄마 아빠를 돌봐 드리는 그림은 어느 것인가요?",
+        "choices": [4, 0, 3],
+        "answer": 0,
+        "evidence": { "illustration": 4, "basis": "text", "quote": "The children looked after their old mother and father." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "가족 식사와 공평함·용서를 다룬 짧은 이야기로 폭력·공포 요소가 없다. 문장이 길고 forgiveness 등 어려운 낱말이 있어 함께 읽기가 맞다." },
+      "premeet": [
+        { "word": "meat", "point_illustration": 0 },
+        { "word": "father", "point_illustration": 0 },
+        { "word": "mother", "point_illustration": 0 },
+        { "word": "family", "point_illustration": 0 },
+        { "word": "food", "point_illustration": 0 },
+        { "word": "old", "point_illustration": 4 },
+        { "word": "child", "point_illustration": 0 },
+        { "word": "piece", "point_illustration": 1 }
+      ],
+      "names": { "final": [], "note": "본문에 고유 이름이 없다." }
+    },
+    {
+      "bookId": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+      "pagesSha": "cb252a3791962b9212899e80a102c29257dfa8134fde02bf19bdfdbced699351",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "의자·어깨 올라타기·밧줄·탁자 밀기·공·마지막 탑 쌓기 장면이 본문과 일치한다. 0쪽은 아이들 없이 방과 책만 보이는 장면 그림이지만 모순은 아니다." },
+      "question": {
+        "prompt_ko": "아이들이 다 함께 힘을 모아 과자 병에 손이 닿은 그림은 어느 것인가요?",
+        "choices": [5, 11, 6],
+        "answer": 1,
+        "evidence": { "illustration": 11, "basis": "text", "quote": "And that is how, together, they reached the biscuit jar!" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together_to_alone", "bands": ["5-6", "open"], "note": "\"could not reach the biscuit jar\"와 \"this is dangerous\"가 되풀이되는 짧은 구조라 함께 읽은 뒤 혼자 읽기로 넘어가기 좋다. 위험 표현은 안전 경고일 뿐이다." },
+      "premeet": [
+        { "word": "jar", "point_illustration": 4 },
+        { "word": "reach", "point_illustration": 6 },
+        { "word": "shelf", "point_illustration": 4 },
+        { "word": "climb", "point_illustration": 5 },
+        { "word": "rope", "point_illustration": 7 },
+        { "word": "push", "point_illustration": 9 },
+        { "word": "idea", "point_illustration": null },
+        { "word": "together", "point_illustration": null }
+      ],
+      "names": { "final": ["Micki", "Lolo", "Unathi", "Prudence", "Jonathan", "Sakhi"], "note": "nameCandidates에 없는 Prudence를 더했다. 사전 낱말이기도 하지만 여기서는 어른 인물의 이름으로 쓰였다." }
+    },
+    {
+      "bookId": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+      "pagesSha": "49220f80179945374f0f275becee673335b693494bde1ce17a6542c2e82adf26",
+      "pages_seen": 7,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "당나귀 베마와 소·개·수탉·까마귀·파리가 차례로 나오는 장면이 각 쪽 본문과 일치한다. 0쪽에 빨래꾼 라무는 그려지지 않았지만 모순은 없다." },
+      "question": {
+        "prompt_ko": "베마를 마침내 잠에서 깨운 친구가 나오는 그림은 어느 것인가요?",
+        "choices": [3, 5, 1],
+        "answer": 1,
+        "evidence": { "illustration": 5, "basis": "text", "quote": "a fly came and sat on his nose" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "동물들이 차례로 깨우려 하는 반복 구조의 유쾌한 이야기다. 한 쪽의 문장이 길고 대화가 많아 함께 읽기가 맞다." },
+      "premeet": [
+        { "word": "sleep", "point_illustration": 1 },
+        { "word": "early", "point_illustration": null },
+        { "word": "morning", "point_illustration": null },
+        { "word": "wake", "point_illustration": null },
+        { "word": "fly", "point_illustration": 5 },
+        { "word": "crow", "point_illustration": 4 },
+        { "word": "rooster", "point_illustration": 3 },
+        { "word": "nose", "point_illustration": 0 }
+      ],
+      "names": { "final": ["Bheema", "Ramu", "Gauri", "Moti", "Cheenu", "Kalu"], "note": "후보와 같다. 모두 사람이나 동물의 고유 이름이다." }
+    },
+    {
+      "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+      "pagesSha": "4a0c0779814b3e2e445d46635fdda3c3274fb35a863aaf0087cb6df8604008e7",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "학교 축제, 오빠와의 만남, 민족별 전통 옷을 입은 아이들의 인사, 언덕 위 대화 장면이 본문과 일치한다. 10쪽의 '모두 똑같다면' 상상은 그림에 없지만 모순은 아니다." },
+      "question": {
+        "prompt_ko": "알리자가 조용히 앉아 생각에 잠긴 그림은 어느 것인가요?",
+        "choices": [8, 11, 1],
+        "answer": 0,
+        "evidence": { "illustration": 8, "basis": "text", "quote": "Why are you so quiet?" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "다양성을 다룬 문화 소개 이야기이며 축제 이름이 나오지만 포교는 아니다. 낯선 고유어 인사말이 많아 함께 읽기가 맞다." },
+      "premeet": [
+        { "word": "brother", "point_illustration": 1 },
+        { "word": "celebrate", "point_illustration": null },
+        { "word": "festivals", "point_illustration": null },
+        { "word": "languages", "point_illustration": null },
+        { "word": "friends", "point_illustration": 3 },
+        { "word": "important", "point_illustration": null },
+        { "word": "understand", "point_illustration": null },
+        { "word": "special", "point_illustration": null }
+      ],
+      "names": { "final": ["Aliza", "Nepal"], "note": "지명 Nepal을 더했다. 인사말(Namaste, Tashi Dalek, Jwajalapa, Pranam, Fyafulla), 축제 이름(Lhosar, Yomari Punhi, Chhath, Sonam Lhosar), 민족 이름(Newars, Maithils, Tamangs, Tharus), 형용사 Nepali는 사람·동물·장소의 이름이 아니어서 뺐다. 민족 이름은 사전에 없을 수 있으니 따로 확인하는 것이 좋다." }
+    },
+    {
+      "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+      "pagesSha": "ccb04bf494ca51c0122729368236ddf2e0ecd357155229abbc7d51dfe2f208a7",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "인형 잡아당기기, 엄마와 의사의 대화, 인형 고치기, 더러운 차 앞의 아벨, 화해 장면이 본문과 일치한다." },
+      "question": {
+        "prompt_ko": "아벨이 의사 선생님께 돈 대신 일을 해서 갚으려는 그림은 어느 것인가요?",
+        "choices": [9, 1, 7],
+        "answer": 0,
+        "evidence": { "illustration": 9, "basis": "text", "quote": "Clean my car and that is how you will pay me." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "형제 다툼과 책임지기를 다룬 생활 이야기로 부적절한 요소가 없다. 대화가 길어 함께 읽기가 맞다." },
+      "premeet": [
+        { "word": "arm", "point_illustration": 1 },
+        { "word": "doctor", "point_illustration": 3 },
+        { "word": "car", "point_illustration": 9 },
+        { "word": "clean", "point_illustration": 9 },
+        { "word": "pay", "point_illustration": null },
+        { "word": "sorry", "point_illustration": null },
+        { "word": "angry", "point_illustration": 1 },
+        { "word": "sister", "point_illustration": 0 }
+      ],
+      "names": { "final": ["Abel", "Meri"], "note": "후보와 같다." }
+    },
+    {
+      "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+      "pagesSha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+      "pages_seen": 15,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "시각마다 보이는 시계와 우유, 시장, 파파담, 스쿨버스, 공원, 개 셀비에게 도사이 주기, 이야기 듣기, 엄마의 귀가 장면이 본문과 일치한다. 13~14쪽은 독후 활동 쪽(My Day)이며 그림과 문장이 맞는다." },
+      "question": {
+        "prompt_ko": "밤에 집에 돌아온 엄마가 로자를 꼭 안아 주는 그림은 어느 것인가요?",
+        "choices": [12, 0, 5],
+        "answer": 0,
+        "evidence": { "illustration": 12, "basis": "picture", "quote": "" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "엄마를 기다리는 하루를 시각과 함께 보여 주는 따뜻한 이야기다. 'Tick tock'이 반복되지만 이름과 인도 음식 낱말이 많아 함께 읽기가 맞다. 13~14쪽은 이야기가 아닌 활동 쪽이므로 낭독 범위에서 뺄지 확인이 필요하다." },
+      "premeet": [
+        { "word": "back", "point_illustration": null },
+        { "word": "time", "point_illustration": null },
+        { "word": "morning", "point_illustration": null },
+        { "word": "sad", "point_illustration": null },
+        { "word": "school", "point_illustration": null },
+        { "word": "buy", "point_illustration": 3 },
+        { "word": "milk", "point_illustration": 2 },
+        { "word": "evening", "point_illustration": null }
+      ],
+      "names": { "final": ["Roja", "Amma", "Appa", "Thaatha", "Paati", "Akka", "Selvi"], "note": "Amma를 더했다. 타밀어 호칭(Amma·Appa·Thaatha·Paati·Akka)이 대문자 이름처럼 쓰여 이름으로 두었다. Selvi는 집의 개 이름이다. 소문자 애칭 kannamma는 뺐다. pressWords에 amma가 들어 있어 이름 목록과 겹친다." }
+    },
+    {
+      "bookId": "80bd46bd-8071-477f-b051-0295c1e1a014",
+      "pagesSha": "59bc01ff8a2285cbf8f8f4eaa080f683a48b940cac14743845e01009f68eea1e",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "원, 웃는 얼굴, 세모, 세모로 만든 별, 원과 세모로 만든 새, 네모 창문, 나무, 완성된 그림이 각 쪽 본문과 일치한다. 9쪽에 지누가 그림을 든 모습은 없지만 모순은 아니다." },
+      "question": {
+        "prompt_ko": "할머니가 처음 그린 모양을 보고 지누가 시시하다며 얼굴을 찡그린 그림은 어느 것인가요?",
+        "choices": [1, 2, 7],
+        "answer": 0,
+        "evidence": { "illustration": 1, "basis": "text", "quote": "Jeenu makes a face. She does not like this silly game." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "도형으로 그림을 만드는 놀이 이야기로 부적절한 요소가 없다. 'Activity' 질문이 본문 중간에 섞여 있어 함께 읽기가 맞다." },
+      "premeet": [
+        { "word": "circle", "point_illustration": 1 },
+        { "word": "draw", "point_illustration": 1 },
+        { "word": "shape", "point_illustration": 1 },
+        { "word": "face", "point_illustration": 0 },
+        { "word": "square", "point_illustration": 7 },
+        { "word": "guess", "point_illustration": null },
+        { "word": "paint", "point_illustration": 10 },
+        { "word": "activity", "point_illustration": null }
+      ],
+      "names": { "final": ["Jeenu", "Ajji"], "note": "후보와 같다. Ajji(할머니 호칭)는 이름처럼 쓰였다. 'Mr. Giraffe'의 giraffe는 사전 낱말이어서 넣지 않았다." }
+    },
+    {
+      "bookId": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+      "pagesSha": "94538839427ed1cda796824a72da9325e959a29cd63da2fba67b64316689aa39",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "fail", "note": "0쪽 그림은 야자수와 하늘만 있는 빈 배경이어서 본문의 카비야, 새 쫓기, 소가 전혀 보이지 않는다(이 장면은 1쪽 그림에 들어 있다). 4쪽도 바구니 하나만 있어 카비야와 라구의 대화가 보이지 않는다." },
+      "question": {
+        "prompt_ko": "라구가 달걀을 열 개씩 여러 바구니에 나누어 담은 그림은 어느 것인가요?",
+        "choices": [6, 2, 9],
+        "answer": 0,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "Raghu counted ten eggs and put them in one basket." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "농장에서 열 개씩 묶어 세는 수학 이야기로 내용은 알맞다. 숫자와 대화가 많고 10~11쪽은 수학 부록이므로 함께 읽기가 맞다. 쪽 표기 '4/13', '10/13'이 본문에 섞여 있어 낭독 전에 지워야 한다." },
+      "premeet": [
+        { "word": "basket", "point_illustration": 2 },
+        { "word": "baskets", "point_illustration": 5 },
+        { "word": "collect", "point_illustration": null },
+        { "word": "count", "point_illustration": null },
+        { "word": "eggs", "point_illustration": 2 },
+        { "word": "group", "point_illustration": null },
+        { "word": "groups", "point_illustration": null },
+        { "word": "chicken", "point_illustration": 1 }
+      ],
+      "names": { "final": ["Kavya", "Raghu", "Seena", "Puneet", "Ajji"], "note": "감탄사 Oi는 이름이 아니어서 nameCandidates에서 뺐다." }
+    },
+    {
+      "bookId": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+      "pagesSha": "76c055d903ba719dbbe4bdc88e821a581e79295563fa95c62db602156fe11856",
+      "pages_seen": 6,
+      "title_pages": [],
+      "text_picture": { "verdict": "fail", "note": "5쪽 본문은 책의 집 둘레에 마을이 생기고 막내딸이 마을 사람을 가르치는 장면인데, 그림은 아버지와 세 딸, 세 집을 보여 주며 뒤표지처럼 옆에 띠가 있다. 0쪽도 아버지가 세 집을 설명하는 본문과 달리 책을 든 소녀가 아버지를 떠올리는 표지형 그림이라 그림이 어긋나 있다." },
+      "question": {
+        "prompt_ko": "첫째 딸이 너무 커져서 집 밖으로 나오지 못하게 된 그림은 어느 것인가요?",
+        "choices": [2, 3, 4],
+        "answer": 0,
+        "evidence": { "illustration": 2, "basis": "text", "quote": "she got so big that she could not get out of the house" }
+      },
+      "usage": { "verdict": "unsuitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "한 쪽 본문이 길게는 170낱말에 이를 만큼 빽빽해 들으며 읽기 1~4학년에게 너무 길다. 아버지의 죽음(\"I will die\", \"passed away\")이 나오고, 많이 먹어 뚱뚱해진 딸을 조롱하듯 그린 장면도 있다." },
+      "premeet": [
+        { "word": "daughters", "point_illustration": 1 },
+        { "word": "house", "point_illustration": 1 },
+        { "word": "rice", "point_illustration": null },
+        { "word": "gold", "point_illustration": 5 },
+        { "word": "books", "point_illustration": 0 },
+        { "word": "learn", "point_illustration": null },
+        { "word": "village", "point_illustration": null },
+        { "word": "wise", "point_illustration": null }
+      ],
+      "names": { "final": [], "note": "본문에 고유 이름이 없다." }
+    },
+    {
+      "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+      "pagesSha": "9f8d3a5cd094e135ce62128f23cc561b9d8c45e23ed88f166037444f0abdbd5f",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "달력, 엄마와의 작별, 아빠 어깨 위, 의자 위에 선 탈비, 편지 쓰기, 쌍둥이 상상, 아기를 안고 돌아온 부모 장면이 본문과 일치한다." },
+      "question": {
+        "prompt_ko": "엄마가 쌍둥이 아기를 데리고 집에 돌아온 그림은 어느 것인가요?",
+        "choices": [11, 2, 1],
+        "answer": 0,
+        "evidence": { "illustration": 11, "basis": "text", "quote": "Her mother has come home with twins!" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "동생을 기다리는 따뜻한 가족 이야기로 부적절한 요소가 없다. 다만 키·시간·달 세기 같은 수학 질문이 본문 곳곳에 섞여 있고 쪽마다 문장이 길어 함께 읽기가 맞다." },
+      "premeet": [
+        { "word": "baby", "point_illustration": 9 },
+        { "word": "hospital", "point_illustration": null },
+        { "word": "letter", "point_illustration": 8 },
+        { "word": "surprise", "point_illustration": null },
+        { "word": "tummy", "point_illustration": 2 },
+        { "word": "brave", "point_illustration": null },
+        { "word": "chair", "point_illustration": 3 },
+        { "word": "count", "point_illustration": null }
+      ],
+      "names": { "final": ["Thabi", "Zodwa", "Brenda"], "note": "후보와 같다." }
+    }
+  ]
+}
