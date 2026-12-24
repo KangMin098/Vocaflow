@@ -153,3 +153,10 @@
 
 §3의 셈을 고친다. 12권 두 벌 낭독 + 수 클립의 실제 계획: 요청 33, 56분, 약 $0.76, 생산 몫 70 안에서 하루. 책당 요청 2.6.
 
+## 배치 길 (2026-12-25 · 열리는 책 18차 · 사용자 「비용 효율을 고려하여 배치로」)
+
+- **무엇**: `scripts/kids/voice/queue/batch.mjs` + `cli.mjs batch-submit | batch-collect | batch-status`. Gemini Batch API(`models/<tts>:batchGenerateContent`, 안에 든 요청) — 값은 대화형의 **절반**, 한도는 대화형 하루 100회와 **따로**(`day.batch` 에 셈 · `tts_calls` 안 씀). 끝나기까지 실측 2~3분(목표 24시간 안).
+- **요청 모양**(가이드 검토 · `reviews/r18/tts-batch/ab2`): 문장마다 part 하나, 말투는 part 의 `speechMetadata.style`(정본 말투 전문 그대로), 마지막 빼고 끝에 `<long pause>`. 3.8 TTS 는 글을 그대로 읽으므로 말투 지시를 글에 넣지 않는다(넣으면 소리로 읽는다 — 첫 시험 11% 의 까닭). 같은 4요청 대조 41/55 · 따옴표가 조각난 한 책 빼면 38/41(93%) = 대화형 92~96% 급.
+- **검증은 대화형과 같다**: 거둔 소리를 `run.mjs finishItem`(무음 자르기 → 받아 적기 → 하나씩 다시 받아 적기 → 검증 → 고침 묶음 · 쪽 잇기)에 그대로 넣는다. 소리 없는 결과는 `halve`. 받아 적기 429 면 그날 받아 적기 멈춤(`listen_stopped`) — 그 항목은 `sent` 그대로, 다음 거두기가 같은 작업에서 이어 간다.
+- **비용 전략**: 목소리 하나인 승인 대기 항목은 모두 배치 · 목소리 둘(generateContent 에 speaker 주석 확인 안 됨)만 대화형 · 작업 실패·만료는 대기로 되돌리고 `batch_tries` 2 면 대화형으로 · 한 작업 20요청(결과 소리가 한 응답에 와서 크기를 묶음) · 제출 전 예상 초·금액(배치/대화형) 출력. 하루 차례: `batch-collect` → `batch-submit`(고침 묶음도 배치) → 대화형 `run` 은 남은 것만.
+- **상태**: 보낸 항목 `state: sent` + `item.batch`(대화형 `pickToday` 는 queued 만 고르므로 겹치지 않음) · `q.batches[]` = {name, display, day, ids, state pending|done|lost, collected}. 같은 run 잠금(`.run.lock`)을 쓴다.
