@@ -13,6 +13,7 @@ import { CutPaper } from './CutPaper'
 import { seedOf } from './cut-shapes'
 import { reducedMotion, useFirstTimes } from './PapercutRoot'
 import { WorldEvents } from './motion/WorldEvents'
+import { prewarmStageWhenIdle } from './motion/stage-pool'
 import { activityWords } from '../contracts'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import { sfxDawnBird, sfxStep, type SfxName } from '@/lib/play-content/sfx'
@@ -396,6 +397,9 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
     }, 5000)
     return () => { timers.forEach(t => window.clearTimeout(t)); window.clearInterval(loop) }
   }, [finished])
+  // r13 — 섬 장면 층(WebGL 앱 초기화·기본 셰이더)을 홈에서 한가할 때 미리 세워 둔다: 바다에서 섬을 누르면(차가운 길) 텍스처만 올린다
+  //   (느린 기기 ×4 차가운 길 33.8fps — 누른 뒤 WebGL 준비가 당기기 프레임을 막았다). 게임 그림이 꺼졌거나 움직임 줄이기면 하지 않는다.
+  useEffect(() => (artOn && !reducedNow ? prewarmStageWhenIdle('island1') : undefined), [artOn, reducedNow])
   // 섬의 새벽 새: 들어서면 한두 번, 그 뒤 20~28초마다 작게(효과음 설정·한도를 따른다)
   useEffect(() => {
     const timers: number[] = []
