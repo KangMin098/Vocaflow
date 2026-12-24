@@ -400,7 +400,8 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
   // r13: 느린 기기 단계(device-tier) — 「처음부터 느림」(CPU 를 페이지를 열기 전에 늦춰 첫 장면 프레임으로 단계를 고르게 한다) · 「낮은 단계 고정」(?play_motion_tier=low)
   type ColdVariant = { fromHome: boolean; slowStart?: boolean; tierQ?: string }
   const coldVariants: ColdVariant[] = [{ fromHome: false }, { fromHome: true }]
-  if (cpu > 1) coldVariants.push({ fromHome: true, slowStart: true }, { fromHome: true, tierQ: '&play_motion_tier=low' })
+  // r14: 낮은 단계(device-tier)는 효과가 없어 뺐다 — 「낮은 단계 고정」 행도 뺀다
+  if (cpu > 1) coldVariants.push({ fromHome: true, slowStart: true })
   for (const { fromHome, slowStart, tierQ = '' } of coldVariants) {
     const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
     await servePublicAudio(ctx)

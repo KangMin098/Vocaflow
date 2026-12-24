@@ -23,9 +23,9 @@ import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
-import { GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
-import { diveMs } from './motion/device-tier'
+import { DIVE_MS, GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
 import { pauseStagesIn, redrawStagesIn } from './motion/PixiStage'
+import { beginTransition } from './motion/stage-engine'
 import { holdLeaving, releaseHold } from './game-art/hold'
 import { SEA7_SLOTS } from './game-art/sea7-slots'
 import { wordArt } from './game-art/word-art'
@@ -518,7 +518,10 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         // 데워 둔 섬 화면: 이 프레임에는 줄(class)만 바꿔 당기기를 바로 시작한다. 당기는 0.72초 동안 React 는 그리지 않고
         // (측정 ×4: 당기는 중 React 조각·바다 장면 층이 프레임마다 33ms), 끝난 뒤 한 번에 섬 안 화면으로 넘긴다.
         // 소리는 누른 섬의 흔들림(wobble)이 이미 냈다 — 같은 소리를 겹쳐 내지 않는다.
+        // 당기기 + 자리 잡기 동안은 전환 — 그리기 층의 미룰 수 있는 일(떠난 장면 정리 등)은 그 뒤로
+        beginTransition(DIVE_MS + 80 + 400)
         pauseStagesIn(sea)
+        // 숨겨 세운 섬 장면이 그리기 층의 캔버스를 넘겨받는다 — 바다는 지금 그림 한 장(2D)으로 제자리에 남는다(stage-engine claim)
         redrawStagesIn(warmEl)
         // 바다 소품 움직임은 배가 떠날 때(GameSea) 이미 멈췄다 — 보이는 채로 카메라와 함께 커지며 옅어진다
         // 누름은 .gm-diving 의 pointer-events 가 막고 Esc 는 diving 이 막는다 — inert 는 붙이지 않는다(바다 전체 스타일을 다시 계산했다 · 측정 ×4 23ms)
@@ -531,7 +534,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
           // 멈춰 둔 섬 안 움직임(깃발 흔들림 등)은 섬 판이 다 커진 뒤 다시 튼다
           for (const a of warmEl.getAnimations?.({ subtree: true }) ?? []) if (a.playState === 'paused') a.play()
           setInside(index)
-        }, diveMs() + 80)
+        }, DIVE_MS + 80)
         return
       }
       // 아직 데우지 못한 섬(바다에 오자마자 누름) — r7: 데운 길과 같은 길로 합친다.
@@ -579,7 +582,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         if (sea) holdLeaving(sea)
         flushSync(() => { setInside(index); setDive(index) })
         releaseHold(document.querySelector<HTMLElement>('[data-map-view="island"]'))
-        diveTimer.current = setTimeout(() => setDive(null), diveMs() + 80)
+        diveTimer.current = setTimeout(() => setDive(null), DIVE_MS + 80)
       }
       const bg = gameAsset('island1-path-map')
       if (bg && typeof Image !== 'undefined') {

@@ -55,11 +55,15 @@ const js = bundle.outputFiles.find((f: any) => f.path.endsWith('.js')).text
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}}</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
 const AUDIO_TYPES: Record<string, string> = { '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg' }
 
+// r14: 진단 스크립트 방식 — 모드마다 브라우저 하나를 띄우고 구간마다 새 맥락(newContext)만 연다. 구간마다 브라우저를 새로 띄우면
+//   첫 브라우저가 가끔 멈췄다(r13: goto·reload·waitFor 시간 초과, 페이지 오류 없음 · headed 5회 중 4회). 진단 스크립트(같은 브라우저 · 새 맥락)는 12/12 열렸다.
+const shared: Record<string, any> = {}
 async function open(headless: boolean) {
+  const key = headless ? 'headless' : 'headed'
   // r13: 실제 창(headed)이 다른 창 뒤로 가려지면 크롬이 숨은 창으로 보고 rAF·타이머를 늦춰 섬 준비가 20초 안에 끝나지 않았다 — 가림·배경 늦춤을 끈다
   const keepAwake = headless ? [] : ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling']
-  const browser = await chromium.launch({ headless, args: [...keepAwake, '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required', `--window-size=${VIEW.width + 16},${VIEW.height + 140}`] })
-  const ctx = await browser.newContext({ viewport: VIEW })
+  shared[key] ??= await chromium.launch({ headless, args: [...keepAwake, '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required', `--window-size=${VIEW.width + 16},${VIEW.height + 140}`] })
+  const ctx = await shared[key].newContext({ viewport: VIEW })
   await ctx.route((url: URL) => /[.](wav|mp3|m4a|ogg)$/.test(url.pathname), (route: any) => {
     const file = path.join(web, 'public', decodeURIComponent(new URL(route.request().url()).pathname))
     if (!existsSync(file)) return route.fulfill({ status: 404, body: '' })
@@ -69,8 +73,10 @@ async function open(headless: boolean) {
   page.on('pageerror', (e: any) => console.log('페이지 오류', String(e).slice(0, 300)))
   page.on('crash', () => console.log('페이지 멈춤(crash)'))
   await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
-  return { browser, page }
+  // 부르는 쪽의 browser.close() 는 이 맥락만 닫는다(브라우저는 모드가 끝날 때 closeShared)
+  return { browser: { close: () => ctx.close() }, page }
 }
+async function closeShared() { for (const k of Object.keys(shared)) { await shared[k].close().catch(() => undefined); delete shared[k] } }
 
 /** fn 을 하는 동안 합성기 프레임을 받아 dir 에 jpg 로 둔다. 프레임 시각(초)을 돌려준다 */
 async function screencast(page: any, dir: string, ms: number, fn: () => Promise<void>) {
@@ -353,6 +359,7 @@ for (const mode of ['headless', 'headed'] as const) {
     rows.push({ mode, seg: 'island-camera', dir: camDir, spots, note: `DOM 층 카메라 값이 바뀐 프레임 ${cam.moved}/${cam.frames}` })
     await b2.close()
   }
+  await closeShared()
 }
 
 console.log(`섬 준비 다시 읽기 ${readyReloads}회`)
