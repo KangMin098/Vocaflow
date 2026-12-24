@@ -8,11 +8,15 @@ import { bookPagesSha } from '../../../apps/web/src/lib/play-factory/open-book-s
 import { sortedIlls } from '../../../apps/web/src/lib/play-factory/open-book-eval'
 
 const dir = process.argv[2]
-if (!dir) throw new Error('사용: decisions-r13.mts <plan-dir>')
+if (!dir) throw new Error('사용: decisions-r13.mts <plan-dir> [--sets <passed.json>:<rows.json>,… --round <표시>]')
+// 13차 뒤(섬 3 보류 통과 7편): --sets 로 통과본·넣을 행 짝을, --round 로 표시 회차를 바꾼다. 없으면 13차 24권 그대로.
+const opt = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : null }
+const SETS = opt('sets')?.split(',').map((x) => x.split(':') as [string, string]) ?? [['passed-isl2-rewrite.json', 'isl2/rows.json'], ['passed-isl3.json', 'isl3/rows.json']]
+const ROUND = opt('round') ?? '열리는 책 13차'
 const j = (f: string) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
 const judges = j('judges.json').judges as Record<string, { model: string; actor: string; at: string; note: string }[]>
 const read_aloud = []
-for (const [passed, rows] of [['passed-isl2-rewrite.json', 'isl2/rows.json'], ['passed-isl3.json', 'isl3/rows.json']]) {
+for (const [passed, rows] of SETS) {
   const stories = j(passed).stories as { id: string; title: string; question: unknown }[]
   const rs = j(rows).rows as { id: string; title: string; illustrations: unknown; curation_metadata: { own_story: { story_id: string } } }[]
   for (const s of stories) {
@@ -22,6 +26,6 @@ for (const [passed, rows] of [['passed-isl2-rewrite.json', 'isl2/rows.json'], ['
     read_aloud.push({ group: 'own', bookId: r.id, title: r.title, pagesSha, usageDevOk: false, question: s.question, question_judges: judges[s.id], text_picture_judges: judges[s.id].map(({ note: _n, ...x }) => x), title_pages: [] })
   }
 }
-const out = { made_at: '2026-12-24T12:00:00.000Z', round: '열리는 책 13차', read_aloud, walk: [], failed: [] }
+const out = { made_at: '2026-12-24T12:00:00.000Z', round: ROUND, read_aloud, walk: [], failed: [] }
 fs.writeFileSync(path.join(dir, 'decisions.json'), JSON.stringify(out, null, 1) + '\n')
 console.log(`decisions read_aloud ${read_aloud.length}`)

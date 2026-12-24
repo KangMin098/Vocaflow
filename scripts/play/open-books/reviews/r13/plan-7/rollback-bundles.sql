@@ -1,0 +1,4 @@
+-- 열리는 책 13차 뒤(섬 3 보류 통과 7편) ③ 되돌리기: 이번 7권의 꾸러미(책 원문 꾸러미 · edition 없음)와 책 행 play_usage 키만 지운다. 13차 24권은 건드리지 않는다. 데이터 삭제이므로 실행 전 따로 승인.
+-- 책 행 되돌리기(isl3/rollback.sql)보다 먼저 실행한다(꾸러미가 책을 가리킨다).
+delete from play_book_bundles where edition_id is null and book_id in ('e0662d8c-4d75-4224-ae01-6e21121ad271', 'ed1a000e-35b3-40ec-83ef-581bc3ed638a', 'bfbbd246-7fab-4c23-bd12-b22eb1cde318', '0a9fbe85-4087-4036-a9a3-dd8586f58edd', '40787b43-462d-4471-be2c-217463351e79', '01f5718c-2de3-424f-b3c8-25c207db09f5', '9636a967-908c-4cb5-8382-95941c6ecf41');
+update library_books set curation_metadata = curation_metadata - 'play_usage' where source = 'manual' and id in ('e0662d8c-4d75-4224-ae01-6e21121ad271', 'ed1a000e-35b3-40ec-83ef-581bc3ed638a', 'bfbbd246-7fab-4c23-bd12-b22eb1cde318', '0a9fbe85-4087-4036-a9a3-dd8586f58edd', '40787b43-462d-4471-be2c-217463351e79', '01f5718c-2de3-424f-b3c8-25c207db09f5', '9636a967-908c-4cb5-8382-95941c6ecf41');

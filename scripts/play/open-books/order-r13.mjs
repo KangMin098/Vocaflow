@@ -16,7 +16,7 @@ import { ISL2_BASE, fixedUuid } from './order-r11.mjs'
 export const ISL3_BASE = 2600
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex')
 
-export function withR13(order, isl2, isl3) {
+export function withR13(order, isl2, isl3, ruleTag = 'isl2isl3-r13') {
   const { sha: _old, ...body } = order
   const ranks = { ...body.ranks }
   const add = (stories, base) => { for (const s of stories) { const id = fixedUuid(s.id); if (ranks[id] != null) throw new Error(`이미 차례가 있다: ${s.id}`); ranks[id] = base + s.unitNo } }
@@ -24,25 +24,28 @@ export function withR13(order, isl2, isl3) {
   add(isl3, ISL3_BASE)
   const taken = Object.values(ranks).filter((r) => r > ISL2_BASE && r < (body.nonbook_rank ?? 3000))
   if (new Set(taken).size !== taken.length) throw new Error('섬 2·3 차례가 겹친다')
-  return { ...body, rule: `${body.rule}+isl2isl3-r13`, ranks, groups: { ...(body.groups ?? {}), isl3: ISL3_BASE } }
+  return { ...body, rule: `${body.rule}+${ruleTag}`, ranks, groups: { ...(body.groups ?? {}), isl3: ISL3_BASE } }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2)
   const val = (n) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : null }
   const queueDir = val('queue-dir'), out = val('out')
-  if (!val('isl2') || !val('isl3') || !queueDir || !out) throw new Error('사용: order-r13.mjs --isl2 <json> --isl3 <json> --queue-dir <dir> --out <file>')
+  // 13차 뒤(섬 3 보류 통과 7편): --isl3-only 면 --isl2 없이 섬 3 만 더하고, --rule-tag 로 rule 꼬리를 바꾼다(없으면 13차 그대로).
+  const ISL3_ONLY = args.includes('--isl3-only')
+  const RULE_TAG = val('rule-tag') ?? 'isl2isl3-r13'
+  if ((!val('isl2') && !ISL3_ONLY) || !val('isl3') || !queueDir || !out) throw new Error('사용: order-r13.mjs --isl2 <json> | --isl3-only, --isl3 <json> --queue-dir <dir> --out <file> [--rule-tag <꼬리>]')
   const orderFile = path.join(queueDir, 'book-order.json')
   const raw = fs.readFileSync(orderFile, 'utf8')
   const cur = JSON.parse(raw)
   const { sha: curSha, ...curBody } = cur
   if (sha(JSON.stringify(curBody)) !== curSha) throw new Error('지금 차례 파일 sha 가 본문과 다르다')
-  const isl2 = JSON.parse(fs.readFileSync(val('isl2'), 'utf8')).stories
+  const isl2 = ISL3_ONLY ? [] : JSON.parse(fs.readFileSync(val('isl2'), 'utf8')).stories
   const isl3 = JSON.parse(fs.readFileSync(val('isl3'), 'utf8')).stories
-  const body = withR13(cur, isl2, isl3)
+  const body = withR13(cur, isl2, isl3, RULE_TAG)
   const newSha = sha(JSON.stringify(body))
   fs.writeFileSync(out, JSON.stringify({ ...body, sha: newSha }, null, 1) + '\n')
-  console.log(JSON.stringify({ from_sha: curSha, from_file_sha256: sha(raw), to_sha: newSha, rule: body.rule, added: isl2.length + isl3.length, isl2_ranks: isl2.map((s) => ISL2_BASE + s.unitNo), isl3_ranks: [ISL3_BASE + Math.min(...isl3.map((s) => s.unitNo)), ISL3_BASE + Math.max(...isl3.map((s) => s.unitNo))], nonbook_rank: body.nonbook_rank, out }, null, 1))
+  console.log(JSON.stringify({ from_sha: curSha, from_file_sha256: sha(raw), to_sha: newSha, rule: body.rule, added: isl2.length + isl3.length, isl2_ranks: isl2.map((s) => ISL2_BASE + s.unitNo), isl3_ranks: ISL3_ONLY ? isl3.map((s) => ISL3_BASE + s.unitNo) : [ISL3_BASE + Math.min(...isl3.map((s) => s.unitNo)), ISL3_BASE + Math.max(...isl3.map((s) => s.unitNo))], nonbook_rank: body.nonbook_rank, out }, null, 1))
   if (args.includes('--commit')) {
     if (val('confirm-sha') !== newSha) { console.error(`새 차례 sha 가 다르다 — 지금 ${newSha}`); process.exit(2) }
     const backup = val('backup')
