@@ -7,7 +7,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { ALL_PAGES, ALL_MASTERS as MASTERS, STORY_PAGES, isR8, isR9, isFix, isFix10 } from './story-prompts.mjs'
+import { ALL_PAGES, ALL_MASTERS as MASTERS, STORY_PAGES, isR8, isR9, isFix, isFix10, isFix11 } from './story-prompts.mjs'
 import { masterFile } from './story-r8.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -26,11 +26,11 @@ for (const p of ALL_PAGES) {
   const png = path.join(HERE, sid, `p${n}.png`)
   // 시도 횟수(8회차 정정): 판정 파일 수가 아니라 실제 시도 번호 — 그림만 받고 판정 전에 버린 시도·저장 실패로 다시 받은 시도도 번호를 먹는다.
   //   7회차 목록은 판정 파일 수를 적어 sky-things p5 · colors p2 가 「시도 1 · 통과 2」로 어긋났다.
-  const imgKs = (fs.existsSync(path.join(HERE, sid)) ? fs.readdirSync(path.join(HERE, sid)) : []).map((f) => f.match(new RegExp(`^p${n}\\.r(\\d+)\\.png$`))).filter(Boolean).map((m) => Number(m[1]))
+  const imgKs = [path.join(HERE, sid), path.join(HERE, '_wip', sid)].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d) : [])).map((f) => f.match(new RegExp(`^p${n}\\.r(\\d+)\\.png$`))).filter(Boolean).map((m) => Number(m[1]))
   const attempts = Math.max(0, ...imgKs, ...verdicts.map((v) => v.attempt))
   const wasR7 = STORY_PAGES.some((q) => q[0] === sid && q[2] === n)
   const r7pass = isR8(p) && wasR7 ? verdicts.filter((v) => v.verdict === 'pass').sort((a, b) => a.attempt - b.attempt)[0] : null
-  const row = { story_id: sid, unitNo, page: n, text, attempts, judged: verdicts.length, round: isFix10(p) ? 'r10-fix' : isFix(p) ? 'r9-fix' : isR9(p) ? 'r9' : isR8(p) ? (wasR7 ? 'r8-redraw' : 'r8') : 'r7' }
+  const row = { story_id: sid, unitNo, page: n, text, attempts, judged: verdicts.length, round: isFix11(p) ? 'r11-fix' : isFix10(p) ? 'r10-fix' : isFix(p) ? 'r9-fix' : isR9(p) ? 'r9' : isR8(p) ? (wasR7 ? 'r8-redraw' : 'r8') : 'r7' }
   if (r7pass) row.redraw_from_attempt = r7pass.attempt + 1
   if (last?.verdict === 'pass' && fs.existsSync(png)) {
     const webp = path.join(HERE, sid, `p${n}.webp`)

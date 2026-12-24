@@ -321,7 +321,7 @@
           if (!pick) { idle = mine.some(([, s]) => s.s === 'judging') ? 0 : idle + 1; if (idle > 60) { log({ sid, s: 'stalled-refmiss' }); break } await sleep(15000); continue }
           idle = 0
           const [p, s] = pick
-          const img = `story/${p.sid}/p${p.n}.r${s.k}.png`
+          const img = `${p.adir || 'story/' + p.sid}/p${p.n}.r${s.k}.png`
           let saved = false
           for (let g = 0; g < 3 && !saved && W.__runTok === tok; g++) {
             W.__state = { sid, id: p.id, k: s.k, g, s: inChat ? 'continue' : 'newchat', at: new Date().toISOString().slice(11, 19) }

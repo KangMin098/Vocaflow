@@ -34,7 +34,7 @@ http
             st = { s: 'fail5', k, fix: v.fix || '' }
             continue
           }
-          if (fs.existsSync(path.join(GAME, 'story', it.sid, `p${it.n}.r${k}.png`))) { st = { s: 'judging', k }; break }
+          if (fs.existsSync(path.join(GAME, it.adir ?? path.join('story', it.sid), `p${it.n}.r${k}.png`))) { st = { s: 'judging', k }; break }
           const miss = it.refs.slice(3).find((r) => !fs.existsSync(path.join(GAME, r)))
           st = miss ? { s: 'refmiss', k, miss } : { s: 'gen', k, fix: st.fix || '' }
           break

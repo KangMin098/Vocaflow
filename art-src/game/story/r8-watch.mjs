@@ -84,7 +84,7 @@ for (;;) {
     for (let k = it.k0; k < it.k0 + 5; k++) {
       const key = `${it.id}#${k}`
       if (running.has(key) || fs.existsSync(judgeFile(it, k)) || (tries.get(key) ?? 0) >= 3) continue
-      const img = path.join(HERE, it.sid, `p${it.n}.r${k}.png`)
+      const img = path.join(GAME, it.adir ?? path.join('story', it.sid), `p${it.n}.r${k}.png`) // 11회차: 작업 중 그림은 adir(story/_wip/<sid>)
       // 받는 중인 파일을 읽지 않도록 크기가 멈춘 뒤에 판정
       if (!fs.existsSync(img) || Date.now() - fs.statSync(img).mtimeMs < 5000) continue
       judge(it, k)
