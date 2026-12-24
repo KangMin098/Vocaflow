@@ -66,6 +66,10 @@ export interface PaperCompleteProps {
   wordsToday: number
   wordsNew: number | null
   bookCover: string | null
+  /** 가운데 책 표지가 없거나 그림을 못 읽을 때 차례로 쓸 다른 실제 표지(오늘의 책 · 그림 산책 · 코스 책의 다른 쪽) — 16차 표 5 */
+  coverFallbacks?: readonly string[]
+  /** 앞서 끝낸 코스의 낱말(소문자) — 있으면 오늘 처음 만난 낱말을 앞에 두고 표시한다(TodayMetWords 와 같은 셈) */
+  metBefore?: readonly string[]
   onHello: () => void
   /** 그림책 다시 읽기(없으면 null) */
   onBook: (() => void) | null
@@ -85,4 +89,6 @@ export interface PaperCourseGuideProps {
   onReplay: () => void
   /** 느리게 듣기 토글(기존 그대로) */
   slow: React.ReactNode
+  /** 핍 단추를 그린다(기본 켬). 장면이 제 핍 단추를 가진 때(듣고 고르기)는 끈다 — 같은 이름 단추가 둘이 되지 않게(16차 표 10). */
+  pip?: boolean
 }

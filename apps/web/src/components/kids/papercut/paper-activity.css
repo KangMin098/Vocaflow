@@ -325,7 +325,7 @@ html[data-reduced-motion='true'] .pc-root .pc-choice-pip[data-pip='cheer'] { ani
 html[data-reduced-motion='true'] .pc-root .pc-choice-sway { display: none; }
 /* r4 부가 — 마침 움직임 다섯 가지 이상: 별 반짝 · 꽃 흔들 · 핍 숨 · 집 들썩에 더해, 보상이 끝난 뒤 낱말 띠가 번갈아 살짝 뜨고 「다시 읽기」 책이 책장을 펄럭인다 */
 .pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-met-word { animation: pc-strip-float 3.4s ease-in-out infinite alternate; }
-.pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-met-word:nth-child(2n) { animation-delay: -1.7s; }
+.pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-met-slot:nth-child(2n) > .pc-complete-met-word { animation-delay: -1.7s; }
 .pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-reread > svg { transform-origin: 50% 100%; animation: pc-book-flutter 2.6s ease-in-out infinite; }
 @keyframes pc-strip-float { from { transform: translateY(0) rotate(-0.6deg); } to { transform: translateY(-0.9vmin) rotate(0.6deg); } }
 @keyframes pc-book-flutter { 0%, 70%, 100% { transform: none; } 78% { transform: scaleY(1.04) rotate(-2deg); } 86% { transform: scaleY(0.98) rotate(1.5deg); } }
@@ -342,10 +342,10 @@ html[data-reduced-motion='true'] .pc-root .pc-choice[data-art-on='on'] .pc-stand
 .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { transform-origin: 50% 100%; animation: pc-book-land 560ms var(--play-spring, ease-out) 120ms both; }
 @keyframes pc-book-land { from { transform: translateY(-10cqh) rotate(-5deg) scale(0.92); } 70% { transform: translateY(0.6cqh) rotate(0.6deg) scale(1.01); } to { transform: none; } }
 .pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word { animation: pc-strip-in 320ms var(--play-spring, ease-out) both; }
-.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(1) { animation-delay: 1250ms; }
-.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(2) { animation-delay: 1370ms; }
-.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(3) { animation-delay: 1490ms; }
-.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word:nth-child(4) { animation-delay: 1610ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-slot:nth-child(1) > .pc-complete-met-word { animation-delay: 1250ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-slot:nth-child(2) > .pc-complete-met-word { animation-delay: 1370ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-slot:nth-child(3) > .pc-complete-met-word { animation-delay: 1490ms; }
+.pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-slot:nth-child(4) > .pc-complete-met-word { animation-delay: 1610ms; }
 .pc-root .pc-complete[data-art-on='on'][data-reward='skip'] .pc-complete-met-word { animation-delay: 0s !important; animation-duration: 1ms !important; }
 @keyframes pc-strip-in { from { opacity: 0; transform: translateY(1.5vmin) scale(0.7); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
@@ -355,3 +355,37 @@ html[data-reduced-motion='true'] .pc-root .pc-choice[data-art-on='on'] .pc-stand
 html[data-reduced-motion='true'] .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { animation-name: pc-fade; }
 /* r5 §3 — 시작 화면 핍이 그대로 옮겨 와 선다(장면 붙잡기 FLIP) — 핍 칸은 다시 일어서지 않는다(빈 그루터기 뒤 핍이 툭 나타나던 것) */
 .pc-root .pc-choice[data-art-on='on'] .pc-choice-pip-slot { animation: none; }
+
+/* ── 16차 표 9 — 나팔새(낱말 다시 듣기)는 보기 카드를 가리지 않는다 ──────────────────
+   보기 줄의 아래 끝(--standee-b, 보기 줄 bottom 과 같은 식)보다 낮은 앞 풀밭 왼쪽에 앉힌다. 너비는 그 높이 안에 들도록 묶는다
+   (나팔새 그림 가로:세로 = 3:2 → 너비 ≤ (보기 아래 끝 − 앞 여백 − 10px) × 1.5). 보기가 2·3·4개, 1194×834 · 1366×1024 · 960×600 에서
+   나팔새 위 끝 < 보기 아래 끝(시험 paper-choice-layout). 소리 물결은 나팔 오른쪽(보기 아래 빈 땅)으로 나온다. 핍은 그 위(28cqh)에 그대로 선다. */
+.pc-root .pc-choice { --standee-b: calc(var(--stump-b) + var(--stump-w) * 0.4 + 12px); }
+/* 그림 끔(임시 SVG): 자리는 그대로(그루터기 왼쪽 13cqh) — 너비만 같은 식으로 묶는다 */
+.pc-root .pc-choice .pc-choice-replay { width: max(72px, min(19vmin, calc((var(--standee-b) - 13cqh - 10px) * 1.5))); }
+/* 그림 켬: 핍(28cqh 위) 발아래 앞 풀밭 */
+.pc-root .pc-choice[data-art-on='on'] .pc-choice-replay { left: 2cqw; right: auto; bottom: 3cqh; width: max(72px, min(28vmin, calc((var(--standee-b) - 3cqh - 10px) * 1.5))); }
+
+/* 16차 표 3 — 오늘 만난 낱말: 낱말마다 자리(slot) 하나. 처음 만난 낱말에는 오린 별이 띠 위 귀퉁이에 꽂힌다(색만이 아니라 모양으로) */
+.pc-root .pc-complete-met-slot { position: relative; display: block; }
+.pc-root .pc-complete-met-new { position: absolute; top: -2.4vmin; right: -2vmin; z-index: 1; width: max(28px, 4.6vmin); pointer-events: none; animation: pc-fade 320ms ease-out 1700ms both; }
+.pc-root .pc-complete[data-reward='skip'] .pc-complete-met-new { animation-delay: 0s; animation-duration: 1ms; }
+
+/* 16차 표 3 — 오늘 자란 것: 오른쪽 위 오린 꼬리표 줄(오늘의 책 자리는 왼쪽 위 · 별은 가운데 위 · 집은 오른쪽 아래) */
+.pc-root .pc-growth { position: absolute; z-index: 4; right: 3cqw; top: 4cqh; pointer-events: none; }
+.pc-root .pc-growth-list { display: grid; gap: 1.2cqh; margin: 0; padding: 0; list-style: none; justify-items: end; }
+.pc-root .pc-growth-item { display: block; pointer-events: auto; animation: pc-fade 360ms ease-out both; }
+.pc-root .pc-growth-item:nth-child(2) { animation-delay: 120ms; }
+.pc-root .pc-growth-item:nth-child(3) { animation-delay: 240ms; }
+.pc-root .pc-growth-item:nth-child(4) { animation-delay: 360ms; }
+.pc-root .pc-growth-tag { display: block; cursor: pointer; }
+.pc-root .pc-growth-row { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 26px; }
+.pc-root .pc-growth-art { display: block; width: clamp(34px, 5.6vmin, 48px); }
+.pc-root .pc-growth-en { font-weight: 700; font-size: clamp(1rem, 2.2vmin, 1.25rem); line-height: 1; color: var(--pc-ink); white-space: nowrap; }
+.pc-root .pc-growth-dots { display: flex; gap: 4px; }
+/* 한 번에 종이 점 하나 — 강조색 동그라미 + 진한 테(색 없이도 점으로 보인다) */
+.pc-root .pc-growth-dot { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--pc-accent); box-shadow: inset 0 0 0 2px var(--pc-accent-deep), 0 1px 0 var(--pc-shadow-near); }
+@media (prefers-reduced-motion: reduce) { .pc-root .pc-growth-item { animation-duration: 200ms; } }
+/* 16차 표 5 — 가운데 책 표지는 그림(img)으로: 못 읽으면 onError 로 다음 실제 표지 */
+.pc-root .pc-complete-cover { overflow: hidden; }
+.pc-root .pc-complete-cover-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; user-select: none; }

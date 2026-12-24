@@ -73,3 +73,14 @@ html[data-reduced-motion='true'] .pc-root .pc-frame-next[aria-busy='true'] .pc-a
 .pc-root[data-game-art='on'] .pc-invite-start .pc-cut-body > svg { width: max(230px, 30dvh) !important; height: auto !important; filter: drop-shadow(0 3px 0 rgba(58, 42, 26, .28)) drop-shadow(0 12px 14px rgba(58, 42, 26, .22)); }
 /* 둘은 그루터기 무대 위에 선다(아래 풀밭이 아니라) — 발이 무대 앞 가장자리에 닿게 */
 .pc-root[data-game-art='on'] .pc-invite:has(.pc-invite-stage) { padding-bottom: 31dvh; gap: 6vw; }
+
+/* 16차 표 11 — 시작 단추 상자는 멈춰 있다. 서기·반짝임은 바깥 자리(.pc-invite-start-slot), 숨쉬기는 안 그림(.pc-breathe)에만.
+   움직임 줄이기: 서기는 페이드, 반짝임·숨쉬기는 멈춤(낮추기 — 반짝임 테는 그대로 보인다). 앱이 다는 html[data-reduced-motion] 도 같게. */
+.pc-root .pc-invite-start-slot { display: block; transform-origin: 50% 100%; }
+.pc-root .pc-invite-start { animation: none; }
+html:is([data-reduced-motion='on'], [data-reduced-motion='true']) .pc-root .pc-invite-start-slot { animation: pc-fade 280ms ease-out both; animation-delay: 0ms; transform: none; }
+html:is([data-reduced-motion='on'], [data-reduced-motion='true']) .pc-root .pc-invite .pc-breathe { animation: none; }
+html:is([data-reduced-motion='on'], [data-reduced-motion='true']) .pc-root .pc-invite .pc-glint::after { animation: none; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .pc-invite .pc-breathe { animation: none; }
+}

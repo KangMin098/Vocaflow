@@ -50,6 +50,7 @@ import { PaperMap } from './papercut/PaperMap'
 import { PaperTrail } from './papercut/PaperTrail'
 import { PaperComplete } from './papercut/PaperComplete'
 import { PaperCourseGuide } from './papercut/PaperCourseGuide'
+import { PaperCombo, PaperRunMoment } from './papercut/PaperCombo'
 import { PapercutRoot } from './papercut/PapercutRoot'
 import { PaperCompleteFallback } from './papercut/PaperFrame'
 
@@ -203,7 +204,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     // 「펼치는 책 세상」 홈 — 장면 한 장. 놀이·성장·지도는 그 위에 겹쳐 연다(기록·이동 경로는 위 기존 화면과 같다).
     const blocked = () => { if (timeBlocked) sayGoodbye(); else if (complete) openBook(); else openAdult() }
     return <>
-      <PapercutRoot screen="home">
+      <PapercutRoot screen="home" inert={paperMap || paperHub || (!!growth && showGrowth) || undefined}>
         <PaperHome course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
           todayBookCover={book?.pages[0]?.image ? flatArt(book.pages[0].image) : null}
           onTodayBook={() => { const today = document.querySelector<HTMLButtonElement>('[data-destination="today-book"]'); if (today) today.click(); else openBook() }}
@@ -322,13 +323,15 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   }
   if (!activity) return renderComplete ? <>{renderComplete()}</> : <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   const paper = art === 'papercut'
-  const courseMain = <main className={`kids-world kids-course${paper ? ' pc-course' : ''}`} aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind} data-combo={comboOf(session.attempts) >= 5 ? 'hot' : comboOf(session.attempts) >= 3 ? 'warm' : undefined}>
-    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} />{paper ? <PaperTrail activities={course.activities} index={session.index} /> : <KidsActivityTrail activities={course.activities} index={session.index} />}{!paper && <span className="kids-course-combo"><PlayCombo count={comboOf(session.attempts)} /></span>}{!paper && (() => { const moment = begun ? runMoment(session.index, course.activities.length) : null; return moment ? <span key={session.index} className="play-run-moment play-course-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null })()}</header>
+  const combo = comboOf(session.attempts)
+  const moment = begun ? runMoment(session.index, course.activities.length) : null
+  const courseMain = <main className={`kids-world kids-course${paper ? ' pc-course' : ''}`} aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind} data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}>
+    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} />{paper ? <PaperTrail activities={course.activities} index={session.index} /> : <KidsActivityTrail activities={course.activities} index={session.index} />}{paper ? <PaperCombo count={combo} /> : <span className="kids-course-combo"><PlayCombo count={combo} /></span>}{paper ? <PaperRunMoment key={session.index} moment={moment} /> : moment ? <span key={session.index} className="play-run-moment play-course-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null}</header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <PlayClipCourseProvider courseId={course.id} revision={course.revision}><KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} /></PlayClipCourseProvider>}
       {begun && <PipDemoLayer key={activity.id} kind={activity.kind} />}
     </section>
-    {paper ? <PaperCourseGuide feedback={feedback} speaking={playing && activeSrc === replayCueSrc(activity)} disabled={capturing} onReplay={() => void play(replayCueSrc(activity))} slow={<ListenSlowToggle />} /> : <aside className="kids-guide" data-speaking={playing && activeSrc === replayCueSrc(activity)} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === replayCueSrc(activity)} onClick={() => void play(replayCueSrc(activity))}><Ear size={40} /></button><ListenSlowToggle /></aside>}
+    {paper ? <PaperCourseGuide pip={!(begun && activity.kind === 'listen')} feedback={feedback} speaking={playing && activeSrc === replayCueSrc(activity)} disabled={capturing} onReplay={() => void play(replayCueSrc(activity))} slow={<ListenSlowToggle />} /> : <aside className="kids-guide" data-speaking={playing && activeSrc === replayCueSrc(activity)} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === replayCueSrc(activity)} onClick={() => void play(replayCueSrc(activity))}><Ear size={40} /></button><ListenSlowToggle /></aside>}
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
     {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
     {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
@@ -361,7 +364,7 @@ function TodayMetWords({ course, metBefore }: { course: KidsCourse; metBefore?: 
   </section>
 }
 
-export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBefore }: { course: KidsCourse; /** 오늘의 책 입구(코스 밖, 시간 문 면제) */ todayBook?: React.ReactNode; /** 앞서 끝낸 코스의 낱말(소문자) — 있으면 「처음」을 센다 */ metBefore?: readonly string[] } & BookBindings) {
+export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBefore, coverFallbacks }: { course: KidsCourse; /** 오늘의 책 입구(코스 밖, 시간 문 면제) */ todayBook?: React.ReactNode; /** 앞서 끝낸 코스의 낱말(소문자) — 있으면 「처음」을 센다 */ metBefore?: readonly string[]; /** 종이 마침 가운데 책: 코스 책 표지가 없거나 못 읽을 때 쓸 다른 실제 표지(오늘의 책·그림 산책) */ coverFallbacks?: readonly string[] } & BookBindings) {
   const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const usage = useKidsUsage()
   const canFree = !usage.enabled || (!usage.failed && !!usage.budget?.mayStartFreeActivity)
@@ -376,7 +379,8 @@ export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBe
     const met = metWordCounts(course, metBefore)
     return <>
       <PapercutRoot screen="complete">
-        <PaperComplete course={course} wordsToday={met.today} wordsNew={met.fresh} bookCover={book?.pages[0]?.image ? flatArt(book.pages[0].image) : null}
+        <PaperComplete course={course} wordsToday={met.today} wordsNew={met.fresh} metBefore={metBefore} bookCover={book?.pages[0]?.image ? flatArt(book.pages[0].image) : null}
+          coverFallbacks={[...(coverFallbacks ?? []), ...(book?.pages.slice(1).map(page => page.image).filter(Boolean).map(image => flatArt(image)) ?? [])]}
           onHello={() => void play(course.completeAudio)}
           onBook={book && canFree ? () => { setBookOpen(true); const cue = startCueSrc(book); if (cue) void play(cue); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) } : null}
           todayBook={todayBook} praise={praiseChild ? <PlayPraiseButton childId={praiseChild} play={src => void play(src)} /> : undefined} homeHref={PLAY_APP_PATH} />

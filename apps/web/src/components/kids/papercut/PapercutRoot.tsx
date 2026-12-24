@@ -107,7 +107,7 @@ export function useFirstTimes(key: string, limit = 3): boolean {
 }
 
 /** 화면 루트. data-papercut-screen 은 자동 검사가 화면을 찾는 표식이다. */
-export function PapercutRoot({ screen, island = 1, children, className }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; children: ReactNode; className?: string }) {
+export function PapercutRoot({ screen, island = 1, children, className, inert }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; children: ReactNode; className?: string; /** 위에 겹 화면(지도·놀이·핍의 집)이 떠 있으면 이 화면을 초점 순서·보조 기술에서 뺀다 */ inert?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const parallax = usePaperParallax(ref)
   // 화면이 바뀔 때 앞 화면을 다음 화면 그림이 풀릴 때까지 붙잡는다(빈 바탕 프레임 0 — r5 §1)
@@ -119,7 +119,9 @@ export function PapercutRoot({ screen, island = 1, children, className }: { scre
   // 활동 틀(집 단추·발자국·달팽이·안내 핍)은 지금 떠 있는 게임 그림 화면(듣고 고르기·책·그 시작)을 따른다 — 한 화면에 두 스타일이 섞이지 않게
   const activeScene = useActiveScene()
   return (
-    <div ref={ref} className={`pc-root pc-stage${className ? ` ${className}` : ''}`} data-island={String(island)} data-papercut-screen={screen} data-parallax={parallax ? 'on' : 'off'} data-game-art={gameArt ? 'on' : 'off'} style={backdrop ? { ['--gm-backdrop' as string]: `url(${backdrop.src})` } : undefined}>
+    <div ref={ref} className={`pc-root pc-stage${className ? ` ${className}` : ''}`} data-island={String(island)} data-papercut-screen={screen} data-parallax={parallax ? 'on' : 'off'} data-game-art={gameArt ? 'on' : 'off'} style={backdrop ? { ['--gm-backdrop' as string]: `url(${backdrop.src})` } : undefined}
+      /* React 18 은 inert 를 불리언 속성으로 모른다 — 빈 문자열로 달고, 꺼지면 속성을 뺀다 */
+      {...(inert ? ({ inert: '' } as unknown as { inert: boolean }) : {})}>
       <PaperDefs />
       <GameArtSwitchContext.Provider value={gameArt}>
         <PaperScreenContext.Provider value={screen}><FollowScene name={screen === 'activity' ? activeScene : null}>{children}</FollowScene></PaperScreenContext.Provider>

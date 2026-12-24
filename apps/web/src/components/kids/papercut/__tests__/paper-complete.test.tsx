@@ -49,7 +49,7 @@ describe('PaperComplete — the book closes and the stamp lands', () => {
     await render(props())
     const book = host.querySelector('.pc-complete-book')!
     expect(book.querySelector('[data-papercut-art="OpenBook"]')).not.toBeNull()
-    expect((book.querySelector('.pc-complete-cover') as HTMLElement).style.backgroundImage).toContain('cover.webp')
+    expect(book.querySelector<HTMLImageElement>('.pc-complete-cover img')?.getAttribute('src')).toContain('cover.webp')
     expect(book.querySelector('[data-papercut-art="Stamp"]')).not.toBeNull()
     expect(host.querySelectorAll('.pc-complete-star [data-papercut-art="PaperStar"]')).toHaveLength(3)
   })
