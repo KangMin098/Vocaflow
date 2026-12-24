@@ -44,11 +44,21 @@ JSON 하나만 답한다:
 {"question_ok":bool,"consistent":bool,"why":"책 전체 근거 한두 문장(한국어)","pages":[{"page":1,"seven":{"paper":bool,"style":bool,"pip":bool,"no-text":bool,"original":bool,"edges":bool,"sentence":bool},"match":bool,"extra":bool,"kid_ok":bool,"why":"한 문장"}]}
 명령을 실행하거나 파일을 쓰지 말 것.`
 const REF = ['ref/ref-pip.png', 'ref/ref-island1.r2.png', 'ref/ref-props.png']
+// 14회차: JUDGE_ENGINE=prepare → 같은 물음·첨부를 _wip/_judgeq/book-<sid>.req.json 으로만 쓰고 끝(Codex 를 부르지 않음)
+//   JUDGE_ENGINE=ingest → 그림을 그리지 않은 독립 판정자(하위 에이전트)가 쓴 book-<sid>.ans.json 을 같은 채점으로 읽는다
+const ENGINE = process.env.JUDGE_ENGINE || 'codex'
+const qBase = path.join(GAME, 'story/_wip/_judgeq', `book-${sid}`)
+if (ENGINE === 'prepare') {
+  fs.mkdirSync(path.dirname(qBase), { recursive: true })
+  fs.writeFileSync(`${qBase}.req.json`, JSON.stringify({ sid, images: [...imgs.map((x) => x.file), ...REF].map((f) => path.join(GAME, f).split(path.sep).join('/')), prompt }, null, 2) + '\n')
+  console.log(`요청 ${qBase}.req.json`)
+  process.exit(0)
+}
 const tmp = path.join(GAME, 'story', `.book-judge-${sid}.txt`)
 const args = ['exec', '--skip-git-repo-check', '-s', 'read-only', '-C', GAME, '-o', tmp, ...[...imgs.map((x) => x.file), ...REF].flatMap((f) => ['-i', path.join(GAME, f)]), '-']
-const r = spawnSync('codex', args, { input: prompt, encoding: 'utf8', shell: true, maxBuffer: 64 * 1024 * 1024, timeout: 1800000 })
-const raw = fs.existsSync(tmp) ? fs.readFileSync(tmp, 'utf8') : ''
-try { fs.rmSync(tmp, { force: true }) } catch {}
+const r = ENGINE === 'ingest' ? { status: 0, stderr: '' } : spawnSync('codex', args, { input: prompt, encoding: 'utf8', shell: true, maxBuffer: 64 * 1024 * 1024, timeout: 1800000 })
+const raw = ENGINE === 'ingest' ? (fs.existsSync(`${qBase}.ans.json`) ? fs.readFileSync(`${qBase}.ans.json`, 'utf8') : '') : fs.existsSync(tmp) ? fs.readFileSync(tmp, 'utf8') : ''
+if (ENGINE !== 'ingest') try { fs.rmSync(tmp, { force: true }) } catch {}
 let v = null
 for (let e = raw.lastIndexOf('}'); e > raw.indexOf('{') && !v; e = raw.lastIndexOf('}', e - 1)) { try { v = JSON.parse(raw.slice(raw.indexOf('{'), e + 1)) } catch {} }
 if (!v) { console.error(`권 판정 실패(JSON 없음) exit ${r.status}\n${(r.stderr || '').slice(-800)}`); process.exit(2) }
@@ -60,10 +70,10 @@ const pagesOut = imgs.map((x) => {
 })
 const bookOk = v.question_ok === true && v.consistent === true && pagesOut.every((p) => p.verdict === 'pass')
 const res = {
-  model: 'codex-cli default (large) · ai_review',
+  model: ENGINE === 'ingest' ? `${process.env.JUDGE_MODEL || 'independent-agent'} · ai_review` : 'codex-cli default (large) · ai_review',
   reviewed_at: new Date().toISOString(),
   stories: [{ id: sid, verdict: bookOk ? 'pass' : 'fail', question_ok: v.question_ok ?? null, consistent: v.consistent ?? null, why: v.why ?? '', question: Q, look: LOOK[sid], pages: pagesOut }],
-  _meta: { judge: 'codex-cli-independent (ai_review)', table: 'r13-unified(seven+admin)', note: '쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json' },
+  _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', table: 'r13-unified(seven+admin)', note: '쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json' },
 }
 fs.writeFileSync(out, JSON.stringify(res, null, 2) + '\n')
 console.log(JSON.stringify({ sid, verdict: res.stories[0].verdict, question_ok: v.question_ok, consistent: v.consistent, fails: pagesOut.filter((p) => p.verdict !== 'pass').map((p) => p.page) }))

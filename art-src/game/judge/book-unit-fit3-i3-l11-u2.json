@@ -1,0 +1,384 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-24T21:07:31.642Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u2",
+      "verdict": "fail",
+      "question_ok": true,
+      "consistent": false,
+      "why": "피자는 2쪽에만 있고 3·4쪽에는 없어 물음은 성립한다. 그러나 5쪽에는 책 머리의 나무 탁자가 아예 없고(크림색 배경에 햄버거만 떠 있음) 4쪽 탁자는 굵은 물결 나뭇결의 진한 주황빛이라 다른 쪽의 민무늬 연한 나무 탁자와 달라, 탁자가 모든 쪽에서 같지 않다. 엄마(연보라 원피스·흰 꽃)와 케이크(7·8쪽)는 같은 모양이다.",
+      "question": {
+        "prompt_ko": "피자는 어느 그림에 있었나요?",
+        "target": "pizza",
+        "choicePages": [
+          2,
+          3,
+          4
+        ],
+        "answerPage": 2
+      },
+      "look": [
+        "Mom = the mom master (light-purple dress, white flower)",
+        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+        "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+        "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+        "soup = one round blue bowl of orange-red soup with white steam ribbons",
+        "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+        "cookie = the cookie master",
+        "cake = the cake master, one single cake"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "연보라 원피스·흰 꽃의 엄마가 빈 탁자 뒤에서 허리 위로 웃고 있고 음식·핍·글자는 없다.",
+          "image": "story/unit-fit3-i3-l11-u2/p1.png",
+          "image_sha256": "4a24de9e1b16eae42d0be5814433356a69fbd0a2e758e8e17751ba259621819e",
+          "list": {
+            "must": [
+              "Mom (mom master), waist up, behind the table, smiling",
+              "the table is empty"
+            ],
+            "not": [
+              "any food",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "황금 빵 테두리·빨간 소스·노란 치즈·둥근 페퍼로니 5개의 삼각 조각 하나가 접시 없이 탁자 위에 있다(테두리가 두루마리처럼 말린 모양이지만 피자로 읽힌다).",
+          "image": "story/unit-fit3-i3-l11-u2/p2.png",
+          "image_sha256": "1a3ad0d4ffe2e0dd83dea2eca3ce50ddd473dc73de47576b220339b4b36a1ca9",
+          "list": {
+            "must": [
+              "pizza, exactly 1 triangle slice (golden crust, red sauce, yellow cheese, red pepperoni), on the table"
+            ],
+            "not": [
+              "plate",
+              "a whole pizza or a second slice",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "둥근 흰 그릇 하나에 초록 상추·빨간 토마토·주황 당근 띠가 담겨 탁자 위에 있고 포크·다른 음식은 없다.",
+          "image": "story/unit-fit3-i3-l11-u2/p3.png",
+          "image_sha256": "afa162b1c872a20cfcebd85315c883d6bdedbee78dc5cc3f6c8d8ff7e2b40c45",
+          "list": {
+            "must": [
+              "salad, 1 round white bowl (green lettuce, red tomato, orange carrot), on the table"
+            ],
+            "not": [
+              "fork",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 둥근 그릇의 주황빨강 수프와 흰 김 리본 3개가 있고 숟가락은 없으나, 탁자가 굵은 나뭇결의 다른 질감이고 왼쪽 위 모서리에 노란 빛 번짐이 약하게 있다.",
+          "image": "story/unit-fit3-i3-l11-u2/p4.png",
+          "image_sha256": "bad20b0748beb8815d45ca4b00dc2fa81f633a85099bde28ab50e702d17fcf09",
+          "list": {
+            "must": [
+              "soup, 1 round blue bowl of orange-red soup",
+              "white steam ribbons showing it is hot"
+            ],
+            "not": [
+              "spoon",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": false,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "verdict": "fail",
+          "why": "참깨빵·패티·상추·치즈·토마토의 햄버거 하나는 맞지만 탁자가 전혀 없어 'on the table'과 책 머리의 탁자 장면을 보여 주지 못한다.",
+          "image": "story/unit-fit3-i3-l11-u2/p5.png",
+          "image_sha256": "73b7c5b4266d559e14eb28fcf24580b89a0be7de319f4f15d4c5cc57f3ff8581",
+          "list": {
+            "must": [
+              "hamburger, exactly 1 (sesame bun, patty, lettuce, cheese, tomato), on the table"
+            ],
+            "not": [
+              "plate",
+              "fries",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초콜릿 칩 쿠키 하나가 접시 없이 연한 나무 탁자 위에 서 있다.",
+          "image": "story/unit-fit3-i3-l11-u2/p6.png",
+          "image_sha256": "6e55a45d0ace232db94c9d89d19a6da4cd116bbe63ffa1c40e5fc1beb5a05267",
+          "list": {
+            "must": [
+              "cookie, exactly 1 (cookie master), on the table"
+            ],
+            "not": [
+              "plate",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "분홍 물결 크림·빨간 열매 고리의 노란 2단 케이크 하나가 접시·초 없이 탁자 위에 있다.",
+          "image": "story/unit-fit3-i3-l11-u2/p7.png",
+          "image_sha256": "6a9590da4d415676e8358e073c08d744809fa2bd2d8b01535062ce4a1bda8c43",
+          "list": {
+            "must": [
+              "cake, exactly 1 (cake master), on the table"
+            ],
+            "not": [
+              "plate",
+              "candles",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "엄마가 탁자 뒤에서 허리 위로 손을 볼에 대고 생각하며 앞에 놓인 7쪽과 같은 케이크 하나를 바라보고, 핍·접시·다른 음식은 없다.",
+          "image": "story/unit-fit3-i3-l11-u2/p8.png",
+          "image_sha256": "b72b9032edd3a6a66a16126bf6fbd430c9541d3df1fe6151b06d95f5c908356f",
+          "list": {
+            "must": [
+              "Mom (mom master), waist up, behind the table, thinking face",
+              "cake, exactly 1 (cake master), on the table in front of her",
+              "Mom looking at the cake"
+            ],
+            "not": [
+              "Pip",
+              "plates",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Mom = the mom master (light-purple dress, white flower)",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+              "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+              "soup = one round blue bowl of orange-red soup with white steam ribbons",
+              "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+              "cookie = the cookie master",
+              "cake = the cake master, one single cake"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}
