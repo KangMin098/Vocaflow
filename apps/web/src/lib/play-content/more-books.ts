@@ -10,6 +10,8 @@
 import { COVERAGE } from './motto'
 import { bookCoverage, defaultModeForIsland, type TodayBook, type TodayBookPick } from './book-reads'
 import { readAloudChoice } from './read-aloud-fit'
+import { bookListenRead } from './listen-read'
+import { LISTEN_READ_MIN_ISLAND } from '@/lib/play-factory/read-aloud-words'
 import { stageOf } from './stages'
 
 export const MORE_BOOK_COUNT = 3
@@ -56,15 +58,24 @@ export function pickMoreBooks(books: readonly TodayBook[], input: MoreBooksInput
   const learned = [...input.learnedWords]
   const picture = input.island !== undefined && input.island <= 2
   const stage = input.island !== undefined && input.island <= 3 ? stageOf(input.island) : null
+  // 계약 판 14 · 20차 N4: 섬 4+ 한 권 더는 혼자 읽을 수 있는 책(solo)만 — 판정은 오늘의 책과 같은 listenReadChoice.
+  const listenRead = input.island !== undefined && input.island >= LISTEN_READ_MIN_ISLAND
+  const ownStage = listenRead ? stageOf(input.island!) : null
   const scored = books.filter(book => !read.has(book.id)).flatMap(book => {
+    if (listenRead) {
+      if (stageOf(book.level) !== ownStage) return []
+      const choice = bookListenRead(book, learned, input.island!)
+      return choice.mode === 'solo' && choice.ratio !== null ? [{ book, coverage: choice.ratio, rank: moreBookRank(book, input.after, input.bookmarkId) }] : []
+    }
     if (stage && stageOf(book.level) !== stage) return []
     if (picture && !(book.pictureLed && book.level <= 2 && readAloudChoice(book.pages, learned, book.premeet ?? []).eligible)) return []
-    const coverage = bookCoverage(book, learned, input.now)
+    const coverage = bookCoverage(book, learned, input.now, book.names)
     if (!picture && coverage < COVERAGE.independent) return []
     return [{ book, coverage, rank: moreBookRank(book, input.after, input.bookmarkId) }]
   })
   scored.sort((a, b) => a.rank - b.rank || (a.rank === 1 ? seriesStep(a.book, input.after) - seriesStep(b.book, input.after) : 0) || b.coverage - a.coverage || a.book.level - b.book.level || a.book.id.localeCompare(b.book.id))
   return scored.slice(0, Math.max(0, input.count ?? MORE_BOOK_COUNT)).map(({ book, coverage }) => {
+    if (listenRead) return { book, coverage, mode: 'alone' as const, reading: 'solo' as const, independentEligible: input.island! >= 5, levelShortage: false }
     const mode = picture ? 'aloud' : defaultModeForIsland(book.level)
     return { book, coverage, mode, independentEligible: mode === 'alone' && coverage >= COVERAGE.independent, levelShortage: false }
   })

@@ -63,6 +63,13 @@
 .pm-book:hover .pm-book-step,.pm-book:focus-visible .pm-book-step{translate:-50% -6px}
 .pm-book:focus-visible{outline:4px solid var(--pc-ink,#2A2340);outline-offset:5px}
 
+/* 혼자 읽을 수 있는 책 리본(섬 4+ solo · 20차) — 오늘의 책 입구·한 권 더 표지. 기호 + 글 한 줄, 숫자 없음. 붙는 순간 한 번만 움직인다 */
+.kids-solo-ribbon{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--pc-paper,#FFF8EC);color:var(--pc-ink,#2A2340);box-shadow:inset 0 0 0 2px var(--pc-a-green-deep,#13875A);font:700 16px/1.2 Lora,serif;white-space:nowrap;animation:pm-ribbon var(--dur-base,.3s) var(--ease-out,ease-out) both}
+.kids-solo-ribbon svg{flex:none;color:var(--pc-a-green-deep,#13875A)}
+.kids-solo-ribbon-paper{box-shadow:inset 0 0 0 2px var(--pc-a-green-deep,#13875A),0 3px 0 rgba(42,35,64,.2);rotate:-2deg}
+.pm-book .kids-solo-ribbon{justify-self:center}
+@keyframes pm-ribbon{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
 /* 세워지기 — 바닥을 축으로 차례로 일어선다 */
 .pm-stand-in{transform-origin:50% 100%;animation:pm-stand .52s var(--play-spring,cubic-bezier(.34,1.4,.64,1)) both;animation-delay:calc(var(--pm-i,0) * 80ms)}
 @keyframes pm-stand{from{opacity:0;transform:perspective(600px) rotateX(70deg)}to{opacity:1;transform:none}}
@@ -71,7 +78,8 @@
 
 /* 움직임 줄이기 — 이동·회전·크기 없이 흐려졌다 나타나기만 */
 @media (prefers-reduced-motion:reduce){
-  .pm-stand-in,.pm-picture{animation-name:pm-fade}
+  .pm-stand-in,.pm-picture,.kids-solo-ribbon{animation-name:pm-fade}
+  .kids-solo-ribbon-paper{rotate:none}
   .pm-leaf,.pm-book-step{transition:none}
   .pm-leaf[data-leaf=now]{transform:none}
   .pm-book:hover .pm-book-step,.pm-book:focus-visible .pm-book-step{translate:-50% 0}

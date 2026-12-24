@@ -95,6 +95,38 @@
   white-space: nowrap;
   box-shadow: 0 3px 0 rgba(38, 50, 74, 0.2);
 }
+/* 20차: 혼자 읽을 수 있는 책 리본(모양은 paper-meet.css .kids-solo-ribbon) — 입구 너비 안에 한 줄로 */
+.pt-entry .kids-solo-ribbon { font-size: 14px; padding: 3px 10px; margin-top: 2px; }
+.kids-complete-choice .kids-solo-ribbon { margin-top: 4px; }
+
+/* 20차: 옛 읽기 도구(같은 오늘의 책 무대)의 들으며 읽기 — 문장은 글, 모르는 낱말만 점선 밑줄 + 귀 단추(64px), 문장 끝 귀 = 다시 듣기 */
+.kids-today-book .guide-reader .reader-prose-press { cursor: text; }
+.kids-today-book .guide-reader-press,
+.kids-today-book .guide-reader-sentence-ear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 64px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.kids-today-book .guide-reader-press { text-decoration: underline dotted currentColor; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+.kids-today-book .guide-reader-press-ear { flex: none; align-self: flex-start; margin-top: 8px; opacity: 0.75; }
+.kids-today-book .guide-reader-press[data-word-lit] { background: var(--reader-hover, #fff1b8); box-shadow: inset 0 -3px var(--reader-edge, #c99a2e); }
+.kids-today-book .guide-reader-sentence-ear { border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+.kids-today-book .guide-reader-sentence-ear:disabled { opacity: 0.45; cursor: default; }
+.kids-today-book .guide-reader-press:focus-visible,
+.kids-today-book .guide-reader-sentence-ear:focus-visible { outline: 4px solid #2370ce; outline-offset: 2px; border-radius: 10px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .pt-entry { transition: transform var(--dur-fast, 160ms) var(--ease-out, ease-out); }
   .pt-entry:active { transform: translateY(3px); }

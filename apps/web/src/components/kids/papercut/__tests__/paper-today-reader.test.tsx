@@ -16,7 +16,10 @@ vi.mock('../../guide/useBookAudio', () => ({
     stop: sound.stop, readerControls: undefined, playing: false, activeSrc: null, position: () => 0,
   }),
 }))
-vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
+const analytics = vi.hoisted(() => ({ track: vi.fn() }))
+vi.mock('@/lib/analytics/client', () => analytics)
+const index = vi.hoisted(() => ({ words: {} as Record<string, string> }))
+vi.mock('@/lib/play-content/voice', async importOriginal => ({ ...(await importOriginal<object>()), wordClipSrc: (id?: string) => (id && index.words[id]) || null }))
 vi.mock('@/lib/play-content/sfx', async importOriginal => ({ ...(await importOriginal<object>()), sfx: vi.fn(), sfxStep: vi.fn() }))
 import { PapercutRoot } from '../PapercutRoot'
 import { PaperTodayReader } from '../PaperTodayReader'
@@ -38,7 +41,7 @@ const book: RereadBook = {
 
 let root: Root, host: HTMLDivElement
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-beforeEach(() => { sound.calls.length = 0; sound.stop.mockClear(); host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
+beforeEach(() => { index.words = {}; analytics.track.mockClear(); sound.calls.length = 0; sound.stop.mockClear(); host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
 afterEach(async () => { await act(async () => root.unmount()); host.remove() })
 
 const button = (name: string) => {
@@ -138,5 +141,62 @@ describe('PaperTodayReader — sentence-by-sentence read-aloud in the paper book
     await act(async () => root.unmount())
     expect(sound.stop.mock.calls.length).toBeGreaterThan(stops)
     root = createRoot(host)
+  })
+})
+
+describe('PaperTodayReader — listen and read: press only the unknown words (contract v14 §35)', () => {
+  const lineButtons = () => [...host.querySelectorAll<HTMLButtonElement>('.pb-line button')].map(b => b.getAttribute('aria-label'))
+
+  it('makes only the press words buttons (named 「<word> 들어 보기」), keeps the rest plain text, puts the sentence ear after its sentence and never nests buttons', () => {
+    renderReader({ pressWords: ['bear', 'small'] })
+    // 글 순서 = Tab 차례: 첫 문장 낱말 단추 → 첫 문장 귀 → 둘째 문장 낱말 단추 → 둘째 문장 귀
+    expect(lineButtons()).toEqual(['bear 들어 보기', 'The bear is big. 다시 듣기', 'small 들어 보기', 'The mouse is small. 다시 듣기'])
+    expect(host.querySelector('button button')).toBeNull()
+    expect(host.querySelector('button.pb-sentence')).toBeNull()
+    expect([...host.querySelectorAll('.pb-line span.pb-sentence > span')].map(span => span.textContent?.trim())).toEqual(['The', 'is', 'big.', 'The', 'mouse', 'is'])
+    expect(host.querySelector('.pb-press')?.textContent?.trim()).toBe('bear')
+    expect(host.querySelector('.pb-press svg[aria-hidden="true"]')).not.toBeNull()
+  })
+
+  it('without pressWords a sentence stays one button (unchanged)', () => {
+    renderReader()
+    expect(lineButtons()).toEqual(['The bear is big. 다시 듣기', 'The mouse is small. 다시 듣기'])
+    expect(host.querySelector('.pb-press')).toBeNull()
+  })
+
+  it('no word clip → that sentence clear clip, lighting just the pressed word; a word clip word/<w>@<bookId> wins when it exists', async () => {
+    renderReader({ pressWords: ['bear', 'small'] })
+    end(0); end(1)
+    await press(button('small 들어 보기'))
+    expect(srcs().at(-1)).toBe('s2-clear.mp3')
+    expect(host.querySelector('.pb-press[data-lit]')?.textContent?.trim()).toBe('small.')
+    expect(litWords()).toEqual([])
+    expect(analytics.track).toHaveBeenLastCalledWith({ name: 'kids_action', props: { action: 'read_aloud_replay', activity: 'listen-read' } })
+    end(2)
+    expect(host.querySelector('.pb-press[data-lit]')).toBeNull()
+    index.words = { 'word/bear@book-1': '/kids/media/test/word-bear.mp3' }
+    await press(button('bear 들어 보기'))
+    expect(srcs().at(-1)).toBe('word-bear.mp3')
+  })
+
+  it('pressing a word during the read-through stops the earlier sound and ignores its late end', async () => {
+    renderReader({ pressWords: ['bear', 'small'] })
+    expect(srcs()).toEqual(['s1-story.mp3'])
+    const late = sound.calls[0].onEnd
+    const stops = sound.stop.mock.calls.length
+    await press(button('small 들어 보기'))
+    expect(sound.stop.mock.calls.length).toBeGreaterThan(stops)
+    expect(srcs()).toEqual(['s1-story.mp3', 's2-clear.mp3'])
+    act(() => late?.(true))
+    // 앞 이어 읽기의 늦은 끝 알림이 둘째 문장 story 를 잇지 않는다
+    expect(srcs()).toEqual(['s1-story.mp3', 's2-clear.mp3'])
+  })
+
+  it('the sentence ear replays the sentence clear clip', async () => {
+    renderReader({ pressWords: ['bear'] })
+    end(0); end(1)
+    await press(button('The bear is big. 다시 듣기'))
+    expect(srcs().at(-1)).toBe('s1-clear.mp3')
+    expect(litWords()).toEqual(['The', 'is', 'big.'])
   })
 })

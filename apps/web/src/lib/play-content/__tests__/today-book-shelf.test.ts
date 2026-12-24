@@ -127,7 +127,18 @@ describe('계약 판 8·9 꾸러미 값 — 낱말 수·묶음·듣기 벌', () 
     expect(make({ premeet: { words: [{ word: 'Cat', page: 1 }, { word: 'runs', page: 2 }] } }).premeet).toEqual(['cat', 'runs'])
     expect(make({}).premeet).toBeUndefined()
   })
-  const urls = (b: ReturnType<typeof make>) => b.pages.flatMap(p => p.voice ?? []).map(v => [v.story?.url ?? null, v.clear?.url ?? null])
+  it('계약 판 14 §34 — premeet.names 를 이름으로 싣는다(공백 뺌 · 같은 이름 한 번 · 칸 없거나 비면 없음)', () => {
+    expect(make({ premeet: { words: [], names: [' Pip ', 'pip', 'Mo', '', 3] } }).names).toEqual(['Pip', 'Mo'])
+    expect(make({ premeet: { words: [] } }).names).toBeUndefined()
+    expect(make({}).names).toBeUndefined()
+  })
+  it('계약 판 14 §35 hasClear — 모든 쪽 모든 문장에 또렷한 벌이 있을 때만 clearComplete', () => {
+    expect(make({ narration_v2: v2([true, true]) }).clearComplete).toBe(true)
+    const missing = sentences([true, true]).map((s, i) => i === 1 ? { ...s, clear: null } : s)
+    expect(make({ narration_v2: { schema: 'vocaflow/play-narration@2', direction: {}, sentences: missing } }).clearComplete).toBeUndefined()
+    expect(make({}).clearComplete).toBeUndefined()
+  })
+  const urls =(b: ReturnType<typeof make>) => b.pages.flatMap(p => p.voice ?? []).map(v => [v.story?.url ?? null, v.clear?.url ?? null])
 
   it('word_count 는 readWordCount 로 — 0(글 없는 책)도 꾸러미 값, 꼴이 틀리면 없음', () => {
     expect(make({ word_count: 37 }).wordCount).toBe(37)

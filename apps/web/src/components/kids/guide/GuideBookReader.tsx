@@ -9,6 +9,8 @@ import { rememberPage } from './reading-place'
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, ListMusic, Pilcrow, Image as PictureIcon, EyeOff, Mic, Play, Pointer, Repeat, Snail, Square, Users } from 'lucide-react'
 import { wordClipSrc } from '@/lib/play-content/voice'
+import { pressTokens } from '@/lib/play-content/listen-read'
+import { track } from '@/lib/analytics/client'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 import { activeSentence, defaultReadMode, echoPauseMs, sentenceWords, type SentenceTiming } from '@/lib/play-content/sentences'
 import { useVoiceRecorder } from '../useVoiceRecorder'
@@ -98,6 +100,11 @@ export type GuideBookReaderProps = GuideReaderProps & {
   sentenceTimings?: Record<number, SentenceTiming[]>
   position?: () => number
   onHelp?: (page: number, word: string) => void
+  /**
+   * 들으며 읽기(계약 판 14 §35 · 20차): 눌러 들을 모르는 낱말(원형 — 정답 아님). 오면 혼자 읽기가 아닌 방식에서 문장 단추를
+   * 글(span) + 누를 낱말 단추 + 문장 끝 귀 단추로 나눈다. 낱말 소리 = word/<w>@<bookId> 클립, 없으면 그 문장 clear.
+   */
+  pressWords?: readonly string[]
 }
 
 /** 소리 길이(초) — 메타데이터만 읽는다. 못 읽으면 null(낱말 수로 어림). */
@@ -121,7 +128,7 @@ function useClipSeconds(src: string | null): number | null {
 type EchoScope = 'selection' | 'page' | 'book'
 type EchoStep = { page: number; index: number; until: number; scope: EchoScope }
 
-export function GuideBookReader({ book, island, play, stop, reread = false, shelfMode, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity }: GuideBookReaderProps) {
+export function GuideBookReader({ book, island, play, stop, reread = false, shelfMode, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity, pressWords }: GuideBookReaderProps) {
   const audioMode = readerModes(book, island)
   const { place, remember } = useListeningPlace(book, controls?.childId)
   const lastIncomplete = useMemo(() => lastIncompletePage(book.pages), [book.pages])
@@ -413,6 +420,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       retry()
     } else sequence(clips(true), 'voice')
   }
+  /** 들으며 읽기 낱말 누름 — 낱말 클립(word/<w>@<bookId>), 없으면 그 문장 clear 를 그 낱말에 불을 켜고 튼다. 앞 소리는 sequence 가 끊는다. */
+  function pressWord(lemma: string, surface: string, sentence: number, index: number) {
+    track({ name: 'kids_action', props: { action: 'read_aloud_replay', activity: 'listen-read' } })
+    const url = wordClipSrc(`word/${lemma}@${book.id}`) ?? (aligned && voice ? voice[sentence]?.clear?.url : null)
+    if (url) sequence([{ url, index }], 'word')
+    else tapText(surface, sentence)
+  }
   const target = aligned ? sentences[selected] ?? '' : current?.text ?? ''
   const model = aligned ? voice?.[selected]?.clear?.url : voice ? null : audio
   function advanceEcho(next: EchoStep) {
@@ -641,7 +655,20 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       {partialClear && aligned && retryClip?.index !== s && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
     </>
     return <span key={s} className="guide-reader-sentence" data-quick-echo={quickEcho && !oneVisible || undefined} data-speaking={practicing && turn ? true : undefined} data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
-      {mode !== 'alone' ? <button type="button" className="reader-prose" disabled={!playable}
+      {mode !== 'alone' && pressWords?.length ? <span className="reader-prose reader-prose-press">
+        {hint}
+        {pressTokens(sentence, pressWords).map((token, w) => <Fragment key={w}>
+          {w > 0 && ' '}
+          {token.press
+            ? <button type="button" className="guide-reader-press" data-word-lit={wordAt === starts[s] + w || undefined}
+              aria-label={`${token.text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') || token.text} 들어 보기`}
+              onClick={() => pressWord(token.press!, token.text, s, starts[s] + w)}>{token.text}<Ear className="guide-reader-press-ear" size={16} aria-hidden /></button>
+            : <span data-word-lit={wordAt === starts[s] + w || undefined}>{token.text}</span>}
+        </Fragment>)}{' '}
+        <button type="button" className="guide-reader-sentence-ear" disabled={!playable}
+          aria-label={playable ? sentence + (aligned ? ' 다시 듣기' : ' 이 쪽 다시 듣기') : sentence}
+          onClick={() => tapText(sentence, s)}><Ear size={26} aria-hidden /></button>
+      </span> : mode !== 'alone' ? <button type="button" className="reader-prose" disabled={!playable}
         aria-label={playable ? sentence + (aligned ? ' 다시 듣기' : ' 이 쪽 다시 듣기') : sentence}
         onClick={() => tapText(sentence, s)}>
         {hint}

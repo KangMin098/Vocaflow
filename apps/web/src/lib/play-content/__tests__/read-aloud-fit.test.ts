@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { READ_ALOUD_FIT, READ_ALOUD_FUNCTION_WORDS, readAloudChoice, readAloudFit } from '../read-aloud-fit'
+import { bookListenRead } from '../listen-read'
 import { bookCoverage, pickTodayBook, type TodayBook } from '../book-reads'
 
 const now = new Date('2026-12-22T01:00:00Z')
@@ -124,11 +125,14 @@ describe('고르기 — 구간 가·나 읽어 주기만', () => {
     expect(pick.mode).toBe('together')
     expect(pick.aloudFit).toBeUndefined()
   })
-  it('섬 5(다): 혼자 읽기 기준은 모든 낱말 그대로 — 뜻 낱말 비율을 쓰지 않는다', () => {
-    const pick = pickTodayBook([book('x', 5, at95)], { learnedWords: known19, readBookIds: [], now, island: 5 })!
-    expect(pick.coverage).toBe(bookCoverage(book('x', 5, at95), known19, now))
-    expect(pick.aloudFit).toBeUndefined()
-    expect(pick.independentEligible).toBe(pick.mode === 'alone' && pick.coverage >= 0.98)
+  it('섬 5(다): 계약 판 14 — 판정은 listenReadChoice(뜻 낱말 원형 비율) · 읽어 주기 비율(aloudFit)은 쓰지 않는다', () => {
+    const choice = bookListenRead(book('x', 5, at95), known19, 5)
+    const pick = pickTodayBook([book('x', 5, at95)], { learnedWords: known19, readBookIds: [], now, island: 5 })
+    if (!choice.mode) { expect(pick).toBeNull(); return }
+    expect(pick!.coverage).toBe(choice.ratio)
+    expect(pick!.reading).toBe(choice.mode)
+    expect(pick!.aloudFit).toBeUndefined()
+    expect(pick!.independentEligible).toBe(choice.mode === 'solo')
   })
   it('한 권 더: 혼자 읽기 기준은 모든 낱말 98% 그대로 — 읽어 주기 바닥(readAloudChoice)은 섬 1~2 읽어 주기에만(5차 §1)', () => {
     const source = fs.readFileSync(path.resolve(__dirname, '../more-books.ts'), 'utf8')

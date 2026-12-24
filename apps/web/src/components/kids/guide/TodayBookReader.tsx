@@ -36,15 +36,21 @@ interface Props {
   onPage?: (page: number) => void
   /** 책갈피로 이어 읽을 쪽 */
   startPage?: number
+  /** 들으며 읽기(계약 판 14 §35): 눌러 들을 모르는 낱말 — 오면 처음 이어 듣기(글 보임)로 열고 낱말 단추를 그린다. */
+  pressWords?: readonly string[]
 }
 
-export function TodayBookReader({ book, childId, reread, shelfMode, initial, onMode, onFinish, onPage, startPage }: Props) {
+export function TodayBookReader({ book, childId, reread, shelfMode, initial, onMode, onFinish, onPage, startPage, pressWords }: Props) {
   const reader = useMemo(() => todayReaderBook(book), [book])
   const audio = useBookAudio(reader, childId ?? '')
+  const listenRead = !!pressWords
   const change = useCallback((mode: BookReadMode) => {
-    if (mode !== 'alone') onMode?.(mode === 'together' ? 'together' : 'aloud')
-  }, [onMode])
-  return <GuideBookReader book={reader} shelfMode={shelfMode} reread={reread} island={book.level} todayMode={initial === 'aloud' ? 'listen' : initial}
+    if (mode === 'alone') return
+    // 들으며 읽기는 이어 듣기로 시작하는 같이 읽기다(기록 together) — 시작 방식 그 자체를 도움으로 내리지 않는다.
+    if (listenRead && mode === 'listen') return
+    onMode?.(mode === 'together' ? 'together' : 'aloud')
+  }, [onMode, listenRead])
+  return <GuideBookReader book={reader} shelfMode={shelfMode} reread={reread} island={book.level} todayMode={initial === 'aloud' || listenRead ? 'listen' : initial} pressWords={pressWords}
     controls={audio.readerControls} stop={audio.stop} playingAudio={audio.playing ? audio.activeSrc : null} position={audio.position}
     play={(src, options) => {
       // 혼자 읽기 중 낱말·문장·낱말 순차 듣기도 도움이다.

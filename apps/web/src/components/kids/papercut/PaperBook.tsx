@@ -2,8 +2,10 @@
 // 그림책 읽기 — 게임 그림 무대(읽기 쉼터 stage-book-island1) 위에 펼친 종이 책 한 권. 책은 네모가 허락된 유일한 물건이다.
 // 판정·저장·쪽 넘김·낭독 따라 읽기는 BookActivity 가 그대로 갖는다 — 이 화면은 그 상태를 받아 모습만 그린다(PaperChoice 와 같은 나눔).
 // 선 아이콘 없음: 앞 장면 = 거꾸로 선 발자국, 다시 읽어 주기 = 나팔새, 다음 = 발자국(Next). 쪽 표시는 숫자 대신 종이 잎.
+// 예외 하나(20차 들으며 읽기): 누를 낱말·문장 다시 듣기 단추의 작은 귀 기호 — 누를 수 있음을 색만으로 알리지 않게.
 'use client'
-import { useRef, useState, type ReactNode } from 'react'
+import { Fragment, useRef, useState, type ReactNode } from 'react'
+import { Ear } from 'lucide-react'
 import { useHoldScene } from './game-art/hold'
 import { KidsFigure } from '../KidsFigure'
 import type { KidsWord } from '../contracts'
@@ -15,8 +17,14 @@ import './paper-book.css'
 
 export interface PaperBookSpot { x: number; y: number; word: KidsWord; active: boolean; onPress: () => void }
 
-/** 문장별 낭독: 한 문장이 한 단추(눌러 그 문장만 다시 듣기). 읽는 중인 문장은 active, 그 낱말은 lit. */
-export interface PaperBookSentence { tokens: readonly { text: string; lit: boolean }[]; label: string; active: boolean; onPress: () => void }
+/** 문장 속 낱말. press 가 있으면 눌러 듣는 낱말(들으며 읽기 — 계약 판 14 §35) · pressLabel 은 그 단추의 이름. */
+export interface PaperBookToken { text: string; lit: boolean; press?: () => void; pressLabel?: string }
+
+/**
+ * 문장별 낭독: 한 문장이 한 단추(눌러 그 문장만 다시 듣기). 읽는 중인 문장은 active, 그 낱말은 lit.
+ * 누를 낱말이 있는 문장은 단추로 감싸지 않는다(단추 안 단추 금지) — 낱말 단추들 + 문장 끝 귀 단추(label = 문장 다시 듣기).
+ */
+export interface PaperBookSentence { tokens: readonly PaperBookToken[]; label: string; active: boolean; onPress: () => void }
 
 export interface PaperBookProps {
   image: string
@@ -71,7 +79,16 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
         </div>
         {sentences && sentences.length > 0 ? (
           <p className="pb-line" lang="en" data-reading={narrating || undefined} data-sentences={sentences.length} data-long={longLine}>
-            {sentences.map((sentence, index) => (
+            {sentences.map((sentence, index) => sentence.tokens.some(token => token.press) ? (
+              <span key={index} className="pb-sentence" data-press="" data-active={sentence.active || undefined}>
+                {sentence.tokens.map((token, at) => token.press ? <Fragment key={at}>
+                  <button type="button" className="pc-touch pb-press" aria-label={token.pressLabel} data-lit={token.lit || undefined}
+                    onClick={event => { wobble(event.currentTarget, 'paper-tick'); token.press?.() }}>{token.text}<Ear className="pb-press-ear" size={16} aria-hidden="true" /></button>{' '}
+                </Fragment> : <span key={at} data-lit={token.lit || undefined}>{token.text} </span>)}
+                <button type="button" className="pc-touch pb-sentence-ear" aria-label={sentence.label}
+                  onClick={event => { wobble(event.currentTarget, 'paper-tick'); sentence.onPress() }}><Ear size={26} aria-hidden="true" /></button>{' '}
+              </span>
+            ) : (
               <button key={index} type="button" className="pb-sentence" aria-label={sentence.label} data-active={sentence.active || undefined}
                 onClick={event => { wobble(event.currentTarget, 'paper-tick'); sentence.onPress() }}>
                 {sentence.tokens.map((token, at) => <span key={at} data-lit={token.lit || undefined}>{token.text} </span>)}

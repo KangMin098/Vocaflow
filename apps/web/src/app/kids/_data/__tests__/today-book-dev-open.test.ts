@@ -89,7 +89,7 @@ describe('loadTodayBookShelf — 개발에서만 열린 책 합치기', () => {
   it('개발: 열린 책의 승인 전 개발 발행 판이 후보가 된다 · 개발 발행 표시가 없는 승인 전 판은 아니다', async () => {
     vi.stubEnv('NODE_ENV', 'development')
     const { loadDevOpenBooks } = await import('@/lib/play-factory/band-stock-server')
-    vi.mocked(loadDevOpenBooks).mockResolvedValue([{ bookId: 'd', title: 'd', island: 3, bands: [], narrationSets: ['clear'], kind: 'read_aloud', groups: [], usageBands: [], meaningLemmas: [], premeetWords: [] }, { bookId: 'n', title: 'n', island: 3, bands: [], narrationSets: ['clear'], kind: 'read_aloud', groups: [], usageBands: [], meaningLemmas: [], premeetWords: [] }])
+    vi.mocked(loadDevOpenBooks).mockResolvedValue([{ bookId: 'd', title: 'd', island: 3, bands: [], narrationSets: ['clear'], kind: 'read_aloud', groups: [], usageBands: [], meaningLemmas: [], premeetWords: [], nameWords: [] }, { bookId: 'n', title: 'n', island: 3, bands: [], narrationSets: ['clear'], kind: 'read_aloud', groups: [], usageBands: [], meaningLemmas: [], premeetWords: [], nameWords: [] }])
     const { createAdminClient } = await import('@/lib/supabase/admin')
     const fake = client([row('a', 'approved', 1)], [row('d', 'draft', 2, { release: 'dev' }), row('n', 'draft', 2)], [shelfBook('a'), shelfBook('d'), shelfBook('n')])
     vi.mocked(createAdminClient).mockReturnValue(fake.client as never)

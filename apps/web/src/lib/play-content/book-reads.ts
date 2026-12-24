@@ -11,6 +11,8 @@ import type { ReadSource, ReadWay } from './reading-amount'
 import { readAloudChoice } from './read-aloud-fit'
 import { stageOf } from './stages'
 import { knowledgeWords } from './word-tokens'
+import { bookListenRead } from './listen-read'
+import { LISTEN_READ_MIN_ISLAND } from '@/lib/play-factory/read-aloud-words'
 import { planStoryMeet, type StoryMeetWord } from './story-meet'
 
 /** 읽기 방식 — 쉬운 순: aloud(읽어 주기) < together(같이 읽기: 줄을 누르면 소리) < alone(혼자 읽기). */
@@ -84,6 +86,10 @@ export interface TodayBook {
   author?: string
   /** 꾸러미 elements.premeet 의 가르치는 미리 만나기 낱말(소문자) — 구간 가·나 읽어 주기 적합도에서 아는 것으로 본다(보완 2026-12-22 — 첫 걷기 §1). */
   premeet?: string[]
+  /** 꾸러미 elements.premeet.names(계약 판 14 §34) — 이 책의 이름(원래 글꼴 · 셈은 소문자로). 모르는 낱말로 세지 않는다(§33). 없으면 이름 없음. */
+  names?: string[]
+  /** 모든 쪽에 문장 낭독이 있고 모든 문장에 또렷한 벌(clear)이 있다 — 들으며 읽기(§35 hasClear) 조건. */
+  clearComplete?: boolean
   /**
    * 책 앞 미리 만나기 재료(계약 판 3 §6 · 판 11 §29 point_only) — 낱말·장면 쪽(pages 위치, 0부터)·낱말 소리. sound 가 null 이면 소리 없이 그림만 가리킨다.
    * 아이마다 이미 아는 낱말을 빼는 것은 고를 때(todayMeetWords).
@@ -230,8 +236,9 @@ export function bookWordBases(word: string): string[] {
 }
 
 /** 배운 낱말을 known 으로 넣은 TextFit 적합도. 복수·3인칭 어미는 원형으로도 본다. */
-export function bookCoverage(book: Pick<TodayBook, 'pages'>, learned: Iterable<string>, now: Date): number {
-  const known = new Set([...learned].map(word => word.toLowerCase()))
+export function bookCoverage(book: Pick<TodayBook, 'pages'>, learned: Iterable<string>, now: Date, names: readonly string[] = []): number {
+  // 계약 판 14 §33: 이름은 아는 낱말로 센다(분모는 그대로).
+  const known = new Set([...learned, ...names].map(word => word.trim().toLowerCase()))
   const { counts, totalTokens } = bookTokens(book)
   const familiarity = new Map<string, 'known' | 'unknown'>()
   for (const word of Object.keys(counts)) if (bookWordBases(word).some(base => known.has(base))) familiarity.set(word, 'known')
@@ -254,6 +261,12 @@ export interface TodayBookPick {
   aloudFit?: number
   /** 읽어 주기 책 앞에서 만날 낱말(todayMeetWords) — 없으면 바로 책. */
   meet?: StoryMeetWord[]
+  /** 섬 4+ (계약 판 14): solo = 혼자 읽을 수 있는 책(98%) · listen_read = 들으며 읽기(95% + 또렷한 벌). 섬 1~3 은 없음. */
+  reading?: 'solo' | 'listen_read'
+  /** 섬 4+ : 눌러 들을 수 있는 모르는 낱말(원형) — 정답이 아니다. 이름·미리 만나기 낱말·아는 낱말은 빠진다. */
+  pressWords?: string[]
+  /** 책 앞에서 미리 만날 이름(꾸러미 premeet.names 원래 글꼴) — 이름은 아는 낱말로 세므로 책 앞에서 한 번 만난다. */
+  meetNames?: string[]
 }
 
 /**
@@ -304,7 +317,7 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
       const picture = rotateAloud(rankAloud(all, learned), meetings, input.now)
       return picture ? withMeet({ book: picture.book, coverage: bookCoverage(picture.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: false, aloudFit: picture.fit.ratio }, learned, input.island!) : null
     }
-    const scoredOwn = own.map(book => ({ book, coverage: bookCoverage(book, learned, input.now) }))
+    const scoredOwn = own.map(book => ({ book, coverage: bookCoverage(book, learned, input.now, book.names) }))
       .sort((a, b) => b.coverage - a.coverage || a.book.id.localeCompare(b.book.id))
     const top = scoredOwn[0]
     if (top && top.coverage >= COVERAGE.today) {
@@ -315,13 +328,38 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
     const aloud = rankAloud(own, learned, 'ratio')[0]
     return aloud ? withMeet({ book: aloud.book, coverage: bookCoverage(aloud.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: true, aloudFit: aloud.fit.ratio }, learned, input.island!) : null
   }
-  const scored = unread.map(book => ({ book, coverage: bookCoverage(book, learned, input.now) }))
+  // 계약 판 14 §35 · 20차 N2: 섬 4+ 는 같은 구간의 읽지 않은 책 중 solo 먼저(비율 높은 순 → id), 없으면 listen_read, 없으면 null(자리 비움).
+  if (input.island !== undefined && input.island >= LISTEN_READ_MIN_ISLAND) return pickListenRead(unread.filter(book => stageOf(book.level) === stage), learned, input.island)
+  const scored = unread.map(book => ({ book, coverage: bookCoverage(book, learned, input.now, book.names) }))
     .sort((a, b) => b.coverage - a.coverage || a.book.id.localeCompare(b.book.id))
   const best = scored[0]
   if (!best) return null
   const fits = best.coverage >= COVERAGE.today
   const mode = fits ? defaultModeForIsland(best.book.level) : 'aloud'
   return { book: best.book, coverage: best.coverage, mode, independentEligible: mode === 'alone' && best.coverage >= COVERAGE.independent, levelShortage: !fits }
+}
+
+/**
+ * 섬 4+ 오늘의 책(계약 판 14). solo → 섬 기본 혼자 읽기(mode alone — 섬 4 는 기록 때 서버가 같이 읽기로 내린다, N3) ·
+ * listen_read → together + 이어 듣기 화면. coverage = 판정 비율(N1 — 리본을 보인 책과 기록 비율이 어긋나지 않게).
+ * 혼자 읽은 책 근거는 섬 5+ 의 solo 만(섬 4 는 서버 함수가 근거로 저장하지 않는다 — 함수 변경은 승인 사항).
+ */
+export function pickListenRead(books: readonly TodayBook[], learned: readonly string[], island: number): TodayBookPick | null {
+  const rank = { solo: 0, listen_read: 1 } as const
+  const scored = books.flatMap(book => {
+    const choice = bookListenRead(book, learned, island)
+    return choice.mode && choice.ratio !== null ? [{ book, mode: choice.mode, ratio: choice.ratio, pressWords: choice.pressWords }] : []
+  }).sort((a, b) => rank[a.mode] - rank[b.mode] || b.ratio - a.ratio || a.book.id.localeCompare(b.book.id))
+  const top = scored[0]
+  if (!top) return null
+  const solo = top.mode === 'solo'
+  const meetNames = [...new Set((top.book.names ?? []).map(name => name.trim()).filter(Boolean))]
+  return {
+    book: top.book, coverage: top.ratio, mode: solo ? 'alone' : 'together', reading: top.mode,
+    independentEligible: solo && island >= 5, levelShortage: false,
+    ...(top.pressWords.length ? { pressWords: top.pressWords } : {}),
+    ...(meetNames.length ? { meetNames } : {}),
+  }
 }
 
 /** 읽어 주기 고르기에 미리 만나기를 붙인다 — 적합도에 미리 만나기 낱말을 아는 것으로 셌으므로 책 앞에서 그 낱말을 만난다. */

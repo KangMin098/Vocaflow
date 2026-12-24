@@ -88,6 +88,11 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const series = readSeries(e)
   const premeetSplit = readPremeetSplit(e)
   const premeet = premeetSplit.words.map(word => word.word).filter(Boolean).slice(0, 20)
+  // 계약 판 14 §34: 이름 = premeet.names(칸 없거나 비면 이름 없음) · 앞뒤 공백 뺌 · 같은 이름 한 번 · 원래 글꼴은 미리 만나기에, 셈은 소문자로.
+  const seenNames = new Set<string>()
+  const names = premeetSplit.names.map(name => name.trim()).filter(name => name && name.length <= 40 && !seenNames.has(name.toLowerCase()) && seenNames.add(name.toLowerCase())).slice(0, 12)
+  // §35 hasClear: 모든 쪽에 문장 낭독이 있고 모든 문장의 또렷한 벌(clear)이 쓸 수 있는 클립이다.
+  const clearComplete = pages.every(page => page!.voice?.length && page!.voice.every(sentence => sentence.clear !== null))
   // 미리 만나기 재료(10차): 장면 쪽 = 그 쪽 글 번호(page_words.page)의 pages 위치. 판 11 §29 point_only 낱말은 소리 없이 그림만.
   const pageNumbers = [...(e.page_words ?? [])].sort((a, b) => a.page - b.page).map(item => item.page)
   const pageTexts = (e.page_words ?? []).map(item => item.text ?? '')
@@ -114,6 +119,8 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     ...(series && series.id.length <= 120 ? { series: { id: series.id, order: series.order } } : {}),
     ...(typeof book.author === 'string' && book.author.trim() ? { author: book.author.trim() } : {}),
     ...(premeet.length ? { premeet } : {}),
+    ...(names.length ? { names } : {}),
+    ...(clearComplete ? { clearComplete: true } : {}),
     ...(meetWords.length ? { meetWords } : {}),
   }
 }
