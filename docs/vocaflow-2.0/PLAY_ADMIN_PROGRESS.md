@@ -14,6 +14,20 @@
 - **R13**(발행된 섬 1~2 코스·버전·옛 녹음 해시 불변) — 자리: `course-baseline.mjs` · 기준 `reviews/course-baseline-20261222.json` · 근거: 이 기록의 「--check 같음」(마지막 12-24) · push 없음 · 어긋남: ① 18차 쓰기 뒤 --check 기록 없음 ② 기준에 옛 녹음 wav 바이트 해시 없음 ③ main 작업 트리에 다른 세션 미커밋 `voice-g1.json` 변경(섬 1 옛 녹음 경로 바꿈) · 처리: ①② 이번 · ③ 넘김(다른 세션 작업 — 손대지 않음). → **①② 고침**: `course-baseline.mjs` 에 녹음 칸(main 에 커밋된 `apps/web/public/kids/media` 소리 1,208개 바이트 sha256) 더함 · 18차 뒤 `--check`(12-22 기준) **같음**(운영 채널·승인 꾸러미 23·파일 6 · voice-g1.json 바이트도 기준과 같음 — ③ 은 「다름」을 내지 않았다) · 새 기준 `scripts/play/open-books/reviews/course-baseline-20261225.json`(녹음 1,208 · 빈 칸 0) → 다시 견줌 같음.
 - **R5 ② 예외 기록**: 낱말을 더하지 않는 유닛(섬 1 의 12·17·18·22~31 등)은 그 이야기가 앞 유닛 코스에서 처음 나와도 된다(`unit-fit-check.mts:64`) — 설계 문구 「처음 코스 = 그 유닛」에 이 예외를 적자는 것은 **제안**(설계서는 고치지 않음).
 
+### 낭독 배치 길(보완 10.2)
+
+- **시범 순서를 못 지킴(사실대로)**: 19차 지시 전에 18차 「비용 효율을 고려하여 배치로」에 따라 승인 대기 요청 중 목소리 하나 **663요청**(5,234문장 · 26,952초)을 한 번에 배치로 보냄(34작업 · 예상 $3.03 = 대화형 $6.06 의 절반 · 상한 $15 안). 19차 지시 때 서버에서 이미 모두 성공 → 취소할 수 없어 받아 적기 값만 들여 거두는 중.
+- **통과율**: 배치 첫 시도 1,067/1,543(**69.2%** · 283/663 요청 거둠 · 08:19) vs 대화형 기준 290/317(**91.5%** · 12-23 87.5% · 12-24 95.5%) → **90% 미만 → 새 책·책 아닌 항목은 배치로 보내지 않음**(대화형). 섬 2·3 자체 이야기만 보면 557/636(87.6%). 걸림 까닭: 받아 적은 글 다름 · 이웃 문장 붙음 · 빠르기 흔들림 순.
+- **만든 것(main)**: `batch.mjs`(문장마다 part + speechMetadata.style + `<long pause>` · 제출·거두기 · 검증은 run.mjs finishItem 그대로) · cli `batch-submit [--pilot --max] · batch-collect [--max-items] · batch-status · batch-lanes [--plan --commit --confirm-sha]` · 한 책 한 길(배치 책 항목은 대화형 run 에서 뺌) · 90% 관문 · 시험 125 통과.
+- **책 길 판정(로컬 대기열·장부 파일만 · DB 아님)** 계획 `reviews/r19/lanes-plan-1.json` sha `529fb8c75bc2eed7007b5aab3dff8a34f83f14fe7dde51249b1b29275bc869ba` · 문턱 81.5%(대화형 − 10%p) · 다 거둔 책 78 → **배치 유지 44 · 대화형으로 34**(그 책 배치 클립 385·쪽 116 은 장부 옆칸 `aside_batch`·`aside_pages` 로 옮김 · 지우지 않음 · 문장 385 대화형 생산으로 다시 넣음 approved). 앞 모습 scratchpad `r18/queue-before-lanes.json`·`ledger-before-lanes.json`. 섬 2·3 자체 이야기 판정 46 = 배치 34 · 대화형 12.
+- **올리기 계획(DB 쓰기 · 멈춤)** `reviews/r19/publish-plan-19.json`: 대기 없는 또렷한 벌 책 121 dry-run → 꾸러미 바뀜 **12권**(섬 2·3 자체 이야기 10 · 나머지 2 · 배치 길 11 · 대화형 1 · 모두 한 길) · 변화 없음 80 · 건너뜀 27(no_editable_bundle 26 · stored_sha_mismatch 1) · **계획 sha `4c0b5f9d37ab7ace317abdc5f4da20158805f127eb317d6b8cc008c080f94c12`** · 책 id sha `18b421fb…`. 승인 뒤 `VOICE_PUBLISH_APPROVED=1 cli.mjs publish --set clear --books <12> --commit` → 관문(유닛 맞춤·가·나만 바로) → 문장 클립 점검.
+- **4번**: 구간 다·라 책은 판정·질문·낭독 준비까지만 — 그 섬 코스가 개발에 서기 전 개발 발행 안 함(관문 적용은 유닛 맞춤·가·나만).
+
+### 그림 받기(PLAY_GAME_ART_DESIGN 보완 3)
+
+- Codex 주간 초기화 **2026-12-27 07:33 KST**(codex weekly.jsonl resetsAt)까지 Claude + Gemini: `intake.mjs merge --gemini` — 둘 다 pass 받음 · Gemini 만 fail = codex_wait · Claude fail 보류 · 시험 7 통과 · 계약 문서 맨 위에 판정기 자리·사용법.
+- **R3·R5 이번 고침(admin 커밋)**: `name-words.ts`(§33 규칙 lib) · `checkPremeetSplit(elements, pages?)` 이름 쪽 글 검사 · `unit-fit-judges.mjs`(두 AI · 다른 계열) — vitest 47 · node 9 통과 · names-v14 다시 셈 1,298꼴 같음 · decide-unit-fit 출력 바이트 같음. 남음: book-bundle 이 아직 쪽 글을 넘기지 않음(넘기면 기존 꾸러미가 걸릴 수 있어 따로) · names-listen.mts 는 play-method 작업 공간 코드가 바뀌어 「12차 원래 셈」 확인에서 멈춤.
+
 ### 코스 현황표(보완 10.1 · 읽기만 · DB SELECT)
 
 | 섬 | 코스 자리 | 유닛 | 책·꾸러미 | 개발 열림 | 남은 일 |
