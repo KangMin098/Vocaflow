@@ -184,3 +184,128 @@
 - 앱 코드만으로 끝나는 것: 이름 칸 읽기(칸 없을 때 대체 출처) · 들으며 읽기 고르기·화면 · 낱말 단추(클립 없으면 문장 clear) · 리본. **DB 마이그레이션 없음**(way 새 값을 고르면 예외 — ⚠ CHECK 변경 승인).
 - 어드민 세션 몫(⚠ 데이터 쓰기 승인 경로): 꾸러미 `elements.names` 채우기 · 낱말 클립 음성 요청·publish · (Q1) `known-ratio.mjs` 묶기.
 - 권하는 구현 차례(판 14 뒤): 기능 1(셈 공유 기반) → 기능 4(표시만) → 기능 2(고르기+화면) → 기능 3(단추 · 클립 들어오면 자동으로 낱말 소리).
+
+## 판 14 반영 구현 계획(20차)
+
+> 2026-12-24 · 계획만(코드·DB 변경 없음). 근거 = 계약 판 14 §33~36(`6616df16a:docs/vocaflow-2.0/PLAY_CONTRACT_HANDOFF.md`, 브랜치 `feat/play-method-admin`) + 같은 커밋의 `read-aloud-words.ts`·`band-stock.ts`·`band-stock-server.ts`·`listen-read-v14.test.ts` + 통합 가지 `4b1a0bf07` 코드. 위 §1~§8 의 권고 가운데 판 14 와 다른 것은 이 절이 우선이다.
+
+### A. 합치기 선행
+
+- 통합 가지(`4b1a0bf07`)와 `6616df16a` 의 공통 조상 = `a74dffb7b`(앞선 합침 `2686dd520`). 관리 가지 쪽 9커밋 · 143파일이고, 앱 코드는 `lib/play-factory/` 의 `band-stock.ts` · `band-stock-server.ts` · `read-aloud-words.ts` · `play-license.ts` · 시험 2(`listen-read-v14.test.ts` · `band-stock-server-rights.test.ts`)뿐이다. 나머지는 `scripts/play/**` · `docs/vocaflow-2.0/**`.
+- 두 쪽이 다 고친 파일 = `apps/web/src/lib/play-factory/read-aloud-words.ts`(통합 쪽은 `knowledgeWords` 가져오기 몇 줄 · 관리 쪽은 끝에 `listenReadChoice` 31줄 — 다른 자리) · `scripts/play/own-stories/build-unit-fit.mts`. `git merge-tree --write-tree HEAD 6616df16a` 결과 **충돌 없음**(트리 id 만 나옴).
+- **권장안 = 전체 병합** `git merge --no-ff 6616df16a`(메시지 예 `merge: feat/play-method-admin(6616df16a) — 계약 판 14 · listenReadChoice · nameWords`). 이유: ① 앞선 합침도 가지 통째였다(`2686dd520` · `78472b2f6`) ② 파일만 가져오면(`git checkout 6616df16a -- <path>`) 계약 문서(판 14)·`names-v14.json`·`play-license.ts`(`openBookRightsOk` 한 줄)가 빠지고, 다음 합침 때 같은 파일이 두 번 바뀐 꼴이 된다 ③ 충돌 0. 병합 직후 `pnpm --filter web test:play` 로 `listen-read-v14.test.ts` 와 통합 쪽 `word-tokens` 시험이 함께 통과하는지 먼저 본다.
+- 주의: 통합 작업 공간에 다른 세션의 미커밋 파일(`output/claude-team/**` · `scripts/audit/*.result.json`)이 있다. 병합이 바꾸는 경로와 겹치지 않으나, 병합 전 `git status` 로 겹침 0 을 다시 확인하고 그 파일들은 건드리지 않는다.
+
+### B. 판 14 가 답한 질문 ↔ §7 대조
+
+| §7 | 판 14 의 답 | 상태 | 이 문서 권고와 다른 점 |
+|---|---|---|---|
+| Q1 묶기 규칙 | 앱 판정은 `listenReadChoice(lemmas: meaningLemmas …)` — 원형은 `lemmaOf` 규칙만(-s·-es·-ies·'s · 불규칙·-ed·-ing 없음) | 답함 | 15차 「기본형 묶기」는 앱에 넣지 않음 → 15차 표(다 46 · 라 38 …)는 앱에서 그대로 재현되지 않는다(차이는 걷기에서 기록) |
+| Q2 300 시점 | 커리큘럼 판이 정함 · 그 전 꾸러미 칸 변경 없음(§36) | 답함 | 같음 |
+| Q3 이름 칸 | 새 칸 없음 — 판 3 칸 `elements.premeet.names` 값 채우기(§34) · 칸 없거나 비면 이름 없음 · 판정 규칙 §33(사전 낱말이면 이름 아님 → Bear 는 낱말) | 답함 | `elements.names` 새 칸 · `guide.names`/연출표 인물 대체는 **쓰지 않음** |
+| Q4 문턱·시작 섬·셈 | 0.95 / 0.98 / 섬 4 · 셈 = 뜻 낱말 원형(기능어 39 뺌 · 고유 낱말 기준) | 답함 | 「혼자 읽기 셈(기능어 42 분모 · 토큰)」이 아님 → 아래 N1 |
+| Q5 낭독 있는 책 · 한 권 더 | 낭독 = `hasClear`(또렷한 벌이 모든 문장에) | 반만 | 한 권 더는 답 없음 → N4 |
+| Q6 기록 way/mode | 답 없음 | 남음 | 권고 그대로(아래 D) |
+| Q7 95~98% · clear 없음 | `mode: null` = 열지 않음(다른 구간 대체 금지) | 답함 | 「섬 기본 유지」가 아니라 열지 않는다 |
+| Q8 혼자 읽기 중 누르면 | 답 없음 | 남음 | 지금 규칙(같이 읽기로 내림) 유지 |
+| Q9 낱말 클립 자리 | 클립 이름 `word/<w>@<bookId>` · 없으면 **문장 클립**(§35) | 반만 | 자리(전역 색인 vs 꾸러미 해시)·만들 낱말 집합은 답 없음 · `word/<w>`·코스 소리 단계는 계약에 없어 쓰지 않음 |
+| Q10 섬 범위 · 섬 4 기본 방식 | `solo` 는 섬 4부터 | 반만 | 섬 4 를 혼자 읽기 근거로 저장할지는 답 없음 → N3 |
+| Q11 이끎 책장·바다 | 답 없음 | 남음 | 이번엔 오늘의 책·한 권 더만 |
+
+**새로 생긴 남은 질문**(판 15 또는 사용자 결정 · 20차는 권고안으로 진행):
+
+- **N1 비율 둘** — 판정 비율(`listenReadChoice.ratio`, 고유 뜻 낱말)과 기록 비율(`bookCoverage`, 토큰 · 기능어 42 분모 · `play_book_reads.coverage`)이 다르다. `isIndependentRead`(book-reads.ts 190–194)는 기록 비율 ≥ 0.98 을 본다 → 리본을 보인 책이 근거가 안 될 수 있다. 권고: 섬 4+ 에서 고른 책은 **기록 비율 자리에 판정 비율을 보낸다**(앱 `coverage` 값만 — RPC `p_coverage` 는 0~1 검사뿐이라 DB 변경 없음). 섬 1~3 은 `bookCoverage` 그대로. 계약 §33 「셈 모두 같다」에 따라 `bookCoverage` 에도 이름을 아는 낱말로 더한다.
+- **N2 섬 4+ 에 맞는 책이 없을 때** — 지금은 가장 높은 책을 읽어 주기 + `levelShortage`(book-reads.ts 318–324). 판 14 §35 「그 밖 null(열지 않음)」. 권고: 섬 4+ 는 `solo`·`listen_read` 책만 내고 없으면 `null`(오늘의 책 자리 비움 — 구간 가·나와 같은 처리). 부족은 어드민 재고 패널이 보인다.
+- **N3 섬 4 의 혼자 읽기 근거** — 서버 함수 `play_record_book_read`(최신 `scripts/db/play-method-round17/a-book-read-curly-apostrophe.up.sql` 103–105)가 섬 3~4 기본을 `together` 로 두고 그보다 어려운 방식을 내린다(앱 `clampWay` reading-amount.ts 115–118 · `storedBookMode` book-reads.ts 40–43 도 같은 규칙). 섬 4 `solo` 를 `alone` 근거로 저장하려면 **함수 본문 변경 = ⚠ DB 승인 필요**. 승인 전 20차: 섬 4 `solo` 는 혼자 읽기 화면으로 열되 기록은 `together`/`aloud`(근거 아님), `independentEligible` 거짓.
+- **N4 한 권 더** — 섬 4+ 에서 `listen_read` 책을 「한 권 더」에 낼지. 권고: 20차는 `solo` 만(지금 98% 규칙과 같은 뜻) — 판정 함수만 `listenReadChoice` 로 바꾼다.
+
+### C. 바뀔 함수와 화면(파일:줄은 `4b1a0bf07` 기준)
+
+**셈 · 고르기(순수 함수 · 서버)**
+
+| 파일:줄 | 지금 | 바뀜 |
+|---|---|---|
+| (병합) `lib/play-factory/read-aloud-words.ts` | `meaningLemmas` · `meaningKnownRatio` 만 | `listenReadChoice` · 상수 셋이 들어옴(고치지 않음 — 정본) |
+| `lib/play-content/listen-read.ts`(새 · 순수) | — | `bookListenRead(book, learned, island)` = `listenReadChoice({ lemmas: meaningLemmas(쪽 글), known: learned 와 그 lemmaOf 원형, premeet: book.premeet, names: book.names, island, hasClear: book.clearComplete })` · `pressTokens(text, pressWords)` = 쪽 글 겉 낱말마다 `knowledgeWords`→`lemmaOf` 가 `pressWords` 에 드는지(줄임꼴 `don't` 의 `not` 이 들면 겉 낱말 하나를 단추로) |
+| `lib/play-content/book-reads.ts` 61–92 `TodayBook` | 이름·문장 clear 정보 없음 | `names?: string[]`(소문자) · `clearComplete?: boolean` |
+| `book-reads.ts` 241–257 `TodayBookPick` | `mode` · `independentEligible` · `aloudFit` · `meet` | `reading?: 'solo' / 'listen_read'` · `pressWords?: string[]`(정답 아님 — `withoutAnswers` 125 를 그대로 통과) |
+| `book-reads.ts` 233–239 `bookCoverage` | 배운 낱말만 known | 인자 `names: readonly string[] = []` 를 known 에 더함(분모 그대로 · 기본값으로 호출 호환) |
+| `book-reads.ts` 318–324 `pickTodayBook` 섬 4+ 갈래 | 95% 이상 최고 책을 섬 기본 방식 · 미달은 읽어 주기 + 부족 | 같은 구간(`stageOf`) 읽지 않은 책마다 `bookListenRead` → `solo` 먼저(비율 높은 순 → id), 없으면 `listen_read`(비율 순), 없으면 `null`(N2). `solo` → `mode: 'alone'`(섬 4 는 기록 때 서버가 내림 — N3) · `listen_read` → `mode: 'together'` + `reading: 'listen_read'` · `coverage` = 판정 비율(N1) · `independentEligible` = `solo` 이고 섬 ≥ 5(N3 승인 뒤 섬 4 포함) |
+| `book-reads.ts` 27–29 `defaultModeForIsland` · 32–34 `easierModes` · 40–43 `storedBookMode` | 섬 3~4 together · 5~6 alone | **바꾸지 않음**(섬 1~3 · 서버 함수와 같은 규칙 유지) |
+| `lib/play-content/today-book-shelf.ts` 89–90 · 101–118 `bundleToTodayBook` | `readPremeetSplit(e).words` 만 실음 | `names` = `premeetSplit.names`(`story-words.ts` `readPremeet` 163–180 이 이미 읽음)를 소문자·앞뒤 공백 뺌·중복 없이(`readAloudMaterial` 과 같은 규칙) · `clearComplete` = 모든 쪽에 `voice` 가 있고 모든 문장 `clear`(72–86 의 `clip()` 통과 값) |
+| `lib/play-content/more-books.ts` 53–70 `pickMoreBooks` | 섬 3+ 는 `bookCoverage` ≥ 98% | 섬 4+ 는 `bookListenRead(...).mode === 'solo'` 만(N4) · `coverage`·`independentEligible` 은 `pickTodayBook` 와 같은 규칙 · 섬 1~3 그대로 |
+| `app/kids/_data/today-book-actions.ts` 64–77 `recordTodayBookRead` | `coverage = bookCoverage(book, learned, now)` | 섬 4+ 책은 `bookListenRead(...).ratio`(N1) · 섬 1~3 은 `bookCoverage(book, learned, now, book.names)` · `way: mode` 그대로 |
+| `lib/analytics/events.ts` 36 · 1029 | activity 닫힌 열거에 `listen-read` 없음 | `'listen-read'` 를 두 곳에 더함(D3) — 진입 `read_aloud_open` · 낱말 누름 `read_aloud_replay`(D2 같은 커밋) |
+
+**화면**
+
+| 파일:줄 | 지금 | 바뀜 |
+|---|---|---|
+| `components/kids/PlayTodayBook.tsx` 163–167(종이 입구) · 189–192(옛 입구) | 「Today’s book」 꼬리표 · `aria-label="오늘의 책 <제목> 읽기"` | `pick.reading === 'solo'` 이면 종이 리본 한 줄 — `BookOpen` 기호 + 「혼자 읽을 수 있어요」(`break-keep` · **숫자 없음** · 색만으로 뜻 전하지 않음) · 접근 이름 끝에 「 · 혼자 읽을 수 있어요」 · 다시 읽기에는 없음 |
+| `PlayTodayBook.tsx` 177–179 | `mode === 'aloud'` 만 `PaperTodayReader` | `mode === 'aloud'` 또는 `reading === 'listen_read'` → `PaperTodayReader`(이어 읽기 + 불빛이 이미 있음) · `pressWords` 넘김 |
+| `PlayTodayBook.tsx` 197 · `guide/TodayBookReader.tsx` 44–51 | `initial === 'aloud' ? 'listen' : initial` | `listen_read` 는 `todayMode: 'listen'`(처음 이어 듣기 · 글 보임 — `hideText` 466 은 그림 보기에서만) + 새 prop `pressWords` |
+| `components/kids/papercut/PaperBook.tsx` 19 `PaperBookSentence` · 75–78 | 문장 하나 = 단추 하나(낱말은 `span`) | `tokens[]` 에 `press?: () => void` · 누를 낱말이 있는 문장은 단추로 감싸지 않고 `span` 으로 두고 ① 누를 낱말 = 단추(`pc-touch` · 높이·너비 44px 이상, 권장 64px · 점선 밑줄 + 작은 귀 기호 · `aria-label="<낱말> 들어 보기"`) ② 문장 끝 귀 단추 = 문장 다시 듣기(단추 안 단추 금지) · Tab 차례 = 글 순서 |
+| `papercut/PaperTodayReader.tsx` 104–113 | `tokens: words(line.text)…` · 문장 누름 = clear 다시 듣기 | `pressTokens` 로 표시 · 낱말 누름 = `wordClipSrc('word/<w>@<bookId>')` 가 있으면 그 소리, 없으면 **그 문장 clear 클립**(`line.clear`)을 `run([{ url, index }])` 로 틀고 그 낱말에 불 · 이어 읽기 중 누르면 앞 소리 끊음(`ticket` 그대로) |
+| `guide/GuideBookReader.tsx` 643–655 · 395–416 `tapText` | 혼자 읽기 = 낱말마다 단추(문장 clear) · 그 밖 = 문장 단추 | `pressWords` 가 오면 643–650 문장 단추를 `span` + 누를 낱말 단추 + 문장 귀 단추로 나눔 · 낱말 누름 = 위와 같은 소리 차례(`tapText` 에 낱말 클립 먼저) · 혼자 읽기 갈래(652–655)는 그대로(Q8) |
+| `components/kids/PlayMoreBooks.tsx` 29 `labelOf` · 35–38 · 50–55 | 표지 · 제목 | `reading === 'solo'` 표지에 같은 리본 · 접근 이름 더함 |
+| `papercut/paper-today-flow.css` · `paper-book.css` · `paper-meet.css` | — | 리본(토큰 색 · 붙는 순간 한 번 `--dur-*`, 줄인 움직임은 페이드만) · 누를 낱말 단추 모양 |
+
+- 학습 화면 원칙: 들으며 읽기는 불 켜진 글을 따라가다 **모르는 낱말만 골라 누르는** 판단이 행동이다 — 설명 글 상자·안내 문단을 더하지 않는다(리본 한 줄이 유일한 새 글). 누름은 도움 기록뿐이고 숙달·채점에 넣지 않는다. 책 끝 질문 셋은 그대로.
+- 바뀔 파일 수: 앱 **15** = 새 1(`listen-read.ts`) + lib·서버 5(`book-reads.ts` · `today-book-shelf.ts` · `more-books.ts` · `events.ts` · `today-book-actions.ts`) + 컴포넌트 6(`PlayTodayBook` · `PlayMoreBooks` · `TodayBookReader` · `GuideBookReader` · `PaperTodayReader` · `PaperBook`) + CSS 3. 시험은 E. 병합으로 들어오는 `lib/play-factory/*` 는 고치지 않는다.
+
+### D. 저장 way/mode 매핑 — DB 변경 없음
+
+| 읽기 | 앱 `mode`(보내는 `p_way`) | 서버가 저장하는 `way` | `mode` 칸 | 근거 |
+|---|---|---|---|---|
+| 섬 5~6 `solo` | `alone` | `alone` | `alone` | 섬 기본 alone → 내리지 않음(round17 103–105) |
+| 섬 4 `solo` | `alone` | `together`(내림) | `aloud` | 섬 3~4 기본 together — 근거 아님(N3) |
+| 섬 4~6 `listen_read` | `together` | `together` | `aloud` | CHECK `way IN ('alone','together','aloud','listen')`(`supabase/migrations/20261221100000_play_method_alignment.sql` 15) 안 · 낱말 수에 셈(`reading-amount.ts` 157) |
+| 섬 1~3 | 지금 그대로 | | | |
+
+- 새 way 값(`listen_read`)은 **쓰지 않는다** — 쓰려면 CHECK 와 함수의 `p_way` 검사(round17 42) 변경 = ⚠ 마이그레이션 승인. 지금 매핑으로 기록·읽은 양·보호자 네 칸이 모두 기존 의미 안에 든다(들으며 읽기 = 「도움 받아 함」).
+- 기록 비율(`p_coverage`)만 N1 대로 바뀐다 — 함수는 0~1 검사(round17 45)만 하므로 DB 변경 없음.
+
+### E. 시험 계획
+
+**단위(vitest)**
+
+- `lib/play-content/__tests__/listen-read.test.ts`(새): 이름은 아는 낱말(분모 유지 — `Pip` · `Pip's`) · 이름 목록 비었을 때 = 이름 없는 셈 · learned 복수꼴 원형 대조 · `hasClear` 거짓 95% → `null` · 98% 경계(0.9799 / 0.98) · 95% 경계 · 섬 3 → 늘 `null` · `pressTokens`(같은 낱말 여러 번 모두 · 줄임꼴 겉 낱말 하나 · 이름·기능어는 단추 아님 · 굽은 따옴표).
+- `book-reads.test.ts`(늘림): 섬 4 에서 98% 책과 95% 책이 함께면 `solo` 먼저 · `listen_read` 의 `mode`='together' · `pressWords` · 맞는 책 없음 → `null`(N2) · 섬 3 결과 불변(회귀 고정값) · `bookCoverage` names 인자 · `independentEligible` 섬 4 거짓 / 섬 5 참 · `withoutAnswers` 가 `pressWords` 를 남김.
+- `today-book-shelf.test.ts`(늘림): `premeet.names` → `names`(소문자·중복·공백) · 칸 없음 → 없음 · `clearComplete`(clear 하나 빠짐 → 거짓).
+- `more-books.test.ts`(늘림): 섬 4+ 는 `solo` 만 · 섬 1~3 불변.
+- `reading-amount.test.ts`(늘림): `clampWay('alone', 4)` = together · `clampWay('together', 5)` = together(매핑 표 고정).
+- 병합으로 오는 `lib/play-factory/__tests__/listen-read-v14.test.ts` 는 그대로 통과.
+
+**컴포넌트(vitest + Testing Library)**
+
+- `components/kids/papercut/__tests__/paper-today-reader.test.tsx`: 누를 낱말만 단추 · `aria-label` · Tab 차례(글 순서 · 문장 귀 단추가 그 문장 뒤) · 단추 안 단추 없음 · 낱말 클립 없음 → 문장 clear 클립 · 있음 → 낱말 클립 · 이어 읽기 중 누름 → 앞 소리 끊김.
+- `components/kids/guide/__tests__/guide-reader-words.test.tsx`: `pressWords` 있을 때 같은 사례 · 혼자 읽기 갈래 불변.
+- `components/kids/__tests__/paper-today-steps.test.tsx`: `listen_read` → `PaperTodayReader` · `solo` 리본과 접근 이름 · 리본에 숫자 없음 · 다시 읽기에 리본 없음.
+- `components/kids/__tests__/play-once-more.test.tsx`: 한 권 더 표지 리본.
+- 이벤트: `read_aloud_open` + `listen-read` 가 닫힌 열거 검사(`events.ts` 1029)를 통과.
+
+**묶음**: `pnpm --filter web test:play`(`vitest.play.config.ts` — kids · play-* · app/kids 포함) · `pnpm --filter web exec tsc --noEmit -p .` · `eslint <바뀐 파일>` · `node scripts/design/ai-slop-scan.mjs --changed`(리본·단추 CSS).
+
+**실제 화면 걷기**
+
+- 섬 4 이상 검사 아이가 없다(다 = 섬 1 · 가 = 유닛 1). 섬 4 아이를 만들거나 올리는 기록 쓰기는 **별도 DB 승인(SQL·되돌리기 먼저)** 이 필요하다 — 승인 전에는 들으며 읽기·리본을 단위·컴포넌트 시험으로만 본다.
+- 승인 없이 걸을 수 있는 것: 다·가(섬 1)로 오늘의 책·한 권 더가 **바뀌지 않았는지**(섬 1~3 회귀) — 종이·옛 화면 둘 다 1180×820 가로.
+- 승인 뒤: 섬 4 아이로 ① 입구 리본(98% 책) ② 95~98% + clear 책이 들으며 읽기로 열림 · 누를 낱말 Tab · 소리(클립 0개 → 문장 clear) ③ 질문 셋 뒤 `way`='together' · `mode`='aloud' · `coverage` 값 확인(읽기 조회).
+
+### F. 위험 · 엣지
+
+- **섬 1~3 은 바꾸지 않는다** — `listenReadChoice` 는 섬 3 이하에서 늘 `null` 이고, 앱도 섬 4+ 갈래(book-reads.ts 318–324 · more-books 섬 4+)만 바꾼다. `bookCoverage` 에 이름을 더하는 것만 섬 3 고르기에 닿는데, 이름 칸이 채워진 책에서만(§34 값 채우기는 어드민 발행 때) 결과가 바뀐다.
+- **이름 목록이 비었을 때** — 칸 없음 · 빈 배열 · 문자열 아님 → 이름 없음(지금 셈과 같음). 꾸러미 값 채우기 전이라 첫 통합 때는 대부분 책이 비어 있다 → 리본·들으며 읽기 책 수가 15차 표보다 적다(정상 · 걷기 기록에 적는다).
+- **hasClear 거짓** — 95~98% 책은 열지 않는다(Q7 답). 98% 이상은 `hasClear` 와 무관하게 `solo`. 클립 URL·초가 깨져 `clip()` 이 `null` 이면 `clearComplete` 거짓으로 떨어진다.
+- **98% 와 95% 책이 함께** — `solo` 책 먼저(혼자 읽기 근거가 되는 쪽) · 같은 비율은 id 순. 같은 날 다시 고르면 같은 결과(고를 때 값만 씀 — 코스를 더 마쳐 비율이 올라도 그날 기록은 그날 방식).
+- 원형 차이: 앱 `bookWordBases`(-s·-es·-ies)와 `lemmaOf`(+ `'s` · `NO_S_STRIP`)가 다르다 — 섬 4+ 는 `lemmaOf` 하나만 쓰고 known 쪽도 `lemmaOf` 를 거쳐 대조한다(`buses→buse` 같은 한계를 known 쪽 원형으로 맞춤).
+- 기능어 목록이 둘(`play-content/read-aloud-fit.ts` · `play-factory/read-aloud-words.ts`, 같은 39)이다 — 새 코드는 `play-factory` 정본만 가져다 쓴다.
+- 섬 4 `solo` 는 혼자 읽기로 열리지만 근거가 아니다(N3) — 리본 글은 「혼자 읽을 수 있어요」(가능 안내)라 약속과 어긋나지 않는다. 보호자 화면 근거 수는 섬 4 에서 늘지 않는다.
+
+### G. 승인이 필요한 것
+
+- ⚠ 섬 4 검사 아이 만들기/올리기(걷기용 기록 쓰기) — SQL·되돌리기 먼저.
+- ⚠ 섬 4 `solo` 를 혼자 읽기 근거로 저장(N3) — `play_record_book_read` 본문 변경.
+- ⚠ 새 way 값 `listen_read` 를 쓰기로 할 때만 — CHECK·함수 변경(권고는 쓰지 않음).
+- 어드민 세션 몫(앱 20차 범위 밖 · 데이터 쓰기 승인 경로): 꾸러미 `premeet.names` 값 채우기 · 낱말 클립 `word/<w>@<bookId>` 만들기·올리기.
+- 승인 없이 20차에서 끝나는 것: 병합 · 셈·고르기 · 들으며 읽기 화면 · 누를 낱말 단추(클립 없으면 문장 clear) · 리본 · 시험.
