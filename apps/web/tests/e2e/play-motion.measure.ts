@@ -21,13 +21,15 @@ const outArg = process.argv.indexOf('--out')
 const OUT = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(root, 'output/play-papercut/motion')
 mkdirSync(OUT, { recursive: true })
 
+// React 묶음(r13): 기본은 개발판(검사·경고가 돌아 실제보다 무겁다). 학습자가 받는 것은 production 이다 — PLAY_MOTION_REACT=production 으로 같은 측정을 그 묶음으로 한다.
+const REACT_MODE = process.env.PLAY_MOTION_REACT === 'production' ? 'production' : 'development'
 const shim = path.join(import.meta.dirname, 'fixtures/kids-curriculum-shims.tsx')
 const aliases = Object.fromEntries(['guide', 'scope', 'output-confirmation', 'monthly-collection', 'today-book'].map(name => [`@/app/kids/_data/${name}-actions`, path.join(import.meta.dirname, 'fixtures/play-server-actions.ts')]))
-const bundle = await build({ entryPoints: [path.join(import.meta.dirname, 'fixtures/play-papercut-entry.tsx')], outfile: 'p.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', loader: { '.woff2': 'dataurl', '.woff': 'dataurl' }, alias: { ...aliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'silent' })
+const bundle = await build({ entryPoints: [path.join(import.meta.dirname, 'fixtures/play-papercut-entry.tsx')], outfile: 'p.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', loader: { '.woff2': 'dataurl', '.woff': 'dataurl' }, alias: { ...aliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': JSON.stringify(REACT_MODE) }, logLevel: 'silent' })
 const kidsCss = ['kids.css', 'kids-tablet.css', 'play-motion.css'].map(n => path.join(web, 'src/components/kids', n)).filter(existsSync).map(f => readFileSync(f, 'utf8')).join('\n')
 const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + kidsCss + bundle.outputFiles.filter((f: any) => f.path.endsWith('.css')).map((f: any) => f.text).join('\n')
 const js = bundle.outputFiles.find((f: any) => f.path.endsWith('.js')).text
-const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}}</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
+const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'${REACT_MODE}'}}</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
 
 // 묶음 크기: pixi.js 를 따로 묶었을 때(지연 import 로 지도 화면에서만 받는다)
 const pixiOnly = await build({ stdin: { contents: "export * from 'pixi.js'", resolveDir: web }, bundle: true, minify: true, write: false, format: 'esm', logLevel: 'silent', platform: 'browser' })
@@ -395,21 +397,26 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
   }
   // 차가운 길 바다→섬(r7) — 섬 화면을 데우기 전에 바로 누른다(앱을 막 연 아이). 누름→당기기 시작 · 누름→섬 안 화면 · 그 사이 프레임
   // r10: 「홈 → 바다 → 바로 누름」도 잰다(r9 모션 채점 — 홈 화면을 3초 본 뒤 바다로 바꾸고 섬이 서자마자 누른다. 홈 그림이 이미 받아져 있다)
-  for (const fromHome of [false, true]) {
+  // r13: 느린 기기 단계(device-tier) — 「처음부터 느림」(CPU 를 페이지를 열기 전에 늦춰 첫 장면 프레임으로 단계를 고르게 한다) · 「낮은 단계 고정」(?play_motion_tier=low)
+  type ColdVariant = { fromHome: boolean; slowStart?: boolean; tierQ?: string }
+  const coldVariants: ColdVariant[] = [{ fromHome: false }, { fromHome: true }]
+  if (cpu > 1) coldVariants.push({ fromHome: true, slowStart: true }, { fromHome: true, tierQ: '&play_motion_tier=low' })
+  for (const { fromHome, slowStart, tierQ = '' } of coldVariants) {
     const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
     await servePublicAudio(ctx)
     const page = await ctx.newPage()
     await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+    const cdp = await ctx.newCDPSession(page)
+    if (slowStart) await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
     if (fromHome) {
-      await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#home`)
+      await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on${tierQ}#home`)
       await page.waitForTimeout(3000)
       await page.evaluate(() => (window as any).__fixtureScene?.('island'))
     } else await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#island`)
     const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]')
     await island1.first().waitFor({ timeout: 20000 })
     const warmAtTap = await page.evaluate(() => !!document.querySelector('[data-map-view="island-warm"]'))
-    const cdp = await ctx.newCDPSession(page)
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
+    if (!slowStart) await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
     const box = await island1.first().boundingBox()
     await page.evaluate(() => { (window as any).__coldP = new Promise<{ dts: number[]; zoomMs: number | null; insideMs: number | null }>(resolve => {
       const dts: number[] = []; let last = 0; let t0 = 0; let zoomMs: number | null = null; let insideMs: number | null = null
@@ -428,7 +435,11 @@ for (let run = 0; run < HEAVY_RUNS; run++) for (const cpu of [1, 4]) {
     }) })
     await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2)
     const cold = await page.evaluate(() => (window as any).__coldP) as { dts: number[]; zoomMs: number | null; insideMs: number | null }
-    heavy.push({ seg: fromHome ? '홈 → 바다 → 바로 누름(누른 뒤 3초)' : '차가운 길 바다→섬(누른 뒤 3초)', cpu, ...segOf(cold.dts), note: `누를 때 섬 화면 데워짐 ${warmAtTap} · 누름→당기기 시작 ${cold.zoomMs ?? '없음'}ms · 누름→섬 안 화면 ${cold.insideMs ?? '없음'}ms` })
+    const pt = await page.evaluate(() => ({ pool: (window as any).__pcPool?.island1 ?? null, tier: (window as any).__pcTier ?? null })) as { pool: { state: string; ms: number } | null; tier: { tier: string; fps: number; long: number; forced: boolean } | null }
+    const ptNote = ` · 미리 세운 장면 층 ${pt.pool ? `${pt.pool.state}${pt.pool.ms ? `(${pt.pool.ms}ms)` : ''}` : '없음'} · 기기 단계 ${pt.tier ? `${pt.tier.tier}${pt.tier.forced ? '(주소 고정)' : `(첫 장면 ${pt.tier.fps}fps · 긴 프레임 ${pt.tier.long})`}` : '안 잼'}`
+    const base = fromHome ? '홈 → 바다 → 바로 누름' : '차가운 길 바다→섬'
+    const seg = slowStart ? `${base} · 처음부터 느림(누른 뒤 3초)` : tierQ ? `${base} · 낮은 단계 고정(누른 뒤 3초)` : `${base}(누른 뒤 3초)`
+    heavy.push({ seg, cpu, ...segOf(cold.dts), note: `누를 때 섬 화면 데워짐 ${warmAtTap} · 누름→당기기 시작 ${cold.zoomMs ?? '없음'}ms · 누름→섬 안 화면 ${cold.insideMs ?? '없음'}ms${ptNote}` })
     await ctx.close()
   }
   // 하루 마침 보상(0~2.6초)
@@ -688,6 +699,7 @@ const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu:
 writeFileSync(path.join(OUT, 'measure.json'), JSON.stringify(result, null, 2))
 const lines = [
   '# 모션 측정 — 섬 안 지도 장면 층(Pixi)', '',
+  `- React 묶음: ${REACT_MODE}${REACT_MODE === 'production' ? '(학습자가 받는 것과 같음)' : '(개발판 — 검사·경고로 실제보다 무겁다)'}`, '',
   `- ${result.at} · ${result.pixi} · ${result.gpu}`,
   `- 묶음: pixi.js 지연 묶음 ${bundleKB.minKB}KB min · ${bundleKB.gzipKB}KB gzip (지도 화면에 들어갈 때만 받는다)`, '',
   '| 크기 | CPU | 평균 fps | 최저(1초 창) | 하위 5% | 렌더러 | 자동으로 끈 것 | 늘 움직임 | 준비 ms | JS 힙 MB |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',

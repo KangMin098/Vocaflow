@@ -49,6 +49,7 @@ const IDLE_STOP_MS = 120_000
 const liveUrls = new Map<string, number>()
 /** 장면 정리를 미루는 시간 — 화면 넘김 움직임(바다→섬 0.72초)이 끝난 뒤 */
 const TEARDOWN_DELAY_MS = 900
+const TEARDOWN_IDLE_MAX_MS = 4000
 
 /** 서 있는 장면 층(장면 상자 → 곧바로 멈추기). React 갱신을 기다리지 않고 멈출 때 쓴다(바다→섬 당기기 시작 프레임). */
 const stages = new Map<HTMLElement, () => void>()
@@ -251,7 +252,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
       app = null
       dead?.ticker?.stop()
       const urls = held
-      window.setTimeout(() => {
+      const teardown = () => {
         // 첫 인자를 true 로 주면 Pixi 가 전역 자원(모든 장면이 함께 쓰는 묶음 그리기 풀)까지 비워, 아직 살아 있는 다른 장면 층
         // (바다 뒤에 데워 둔 섬 — r5 §5)이 다음 그리기에서 던지고 멈춘다(측정: 섬 들어간 뒤 40프레임에서 멈춤 · 크기 바꾸면 잘린 그림).
         dead?.destroy({ removeView: true }, { children: true, texture: false, textureSource: false })
@@ -260,6 +261,12 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
           const cached = urls.filter(u => (liveUrls.get(u) ?? 0) === 0 && PIXI!.Assets.cache.has(u))
           if (cached.length) void PIXI.Assets.unload(cached).catch(() => undefined)
         }
+      }
+      // r13: 늦춘 뒤에도 한가한 틈을 기다린다 — 차가운 길(×4)에서 0.9초 뒤 바로 정리하면 섬 장면 짓기·텍스처 올리기와 겹쳐
+      //   WebGL 문맥 해제(loseContext)만 30~54ms 한 프레임을 냈다(r13 프로파일). 늦어도 TEARDOWN_IDLE_MAX_MS 안에는 정리한다.
+      window.setTimeout(() => {
+        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+        if (w.requestIdleCallback) w.requestIdleCallback(teardown, { timeout: TEARDOWN_IDLE_MAX_MS }); else teardown()
       }, TEARDOWN_DELAY_MS)
       stats.running = false
       stats.textures = 0
