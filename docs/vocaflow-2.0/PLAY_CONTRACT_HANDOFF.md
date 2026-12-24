@@ -402,6 +402,11 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-16 | `premeet.words[]` 에 발행 책 등장 권수(`book_count`, 선택) | STEM §3.4 「발행 책 3권 이상 낱말만 복습」(앱 D5) — 지금 칸이 없어 미리 만난 낱말은 복습에 하나도 올리지 않음. 칸이 오면 `planStoryMeet` review 로 연결 | 계약 판 5 §17 반영(`book_count?`, `readPremeet`·`withBookCounts`) — 꾸러미 값 채우기는 premeet 를 쓸 때 |
 | 2026-12-16 | (앱 지시 2 대기) 낭독 `narration_v2` 가 실린 꾸러미 한 권 이상 · 색인 `clips['count/1-<n>']` 항목 · `premeet.words` 가 실린 꾸러미 | S1 두 벌 연결·S3 실제 소리 걷기·S4 사람 걸음 시간은 낭독 꾸러미, S2 수 소리는 색인 항목, S5 미리 만나기·복습은 premeet(`book_count` 읽기는 앱에 넣음)이 와야 한다 — 12-16 DB 꾸러미 13권 중 narration_v2 0 · premeet 0 | 대기 |
 | 2026-12-16 | (앱 지시 2 P3·P2) 열린 바다 쓸 책 수(쓰임 판정 열린 바다 열의 발행 책)와 책의 StoryWeaver 단계(1~4)를 앱이 읽을 칸 | 지도의 열린 바다는 책 수 0이면 「곧 열려요」로 닫힘(지금 0으로 고정) · 보호자 「읽는 책의 단계」는 단계 이름만 보이고 책 단계 수는 비움 | 대기 |
+| 2026-12-24 | (어드민 → 그래픽 세션) **unit-fit-breakfast**(Here Is My Bread) **p6** 「Is it my cake?」: 케이크가 탁자 뒤에 작게 놓여 「my」(앞에 크게) 단서가 약함 · **p7** 「It is our cake!」: 케이크만 확대돼 함께 먹는·나누는 단서가 없어 my/our 구별 불가 — 두 쪽 다시 그림 | 열리는 책 11차 두 AI 글그림 대조(`reviews/r11/page-art-{claude,codex}.json` · papercut `d45ddeed9`)에서 Codex(gpt-6.3-astra) fail · Claude 는 pass. 한 쪽이라도 fail 이면 그 책은 바꾸지 않는다 → 카드 그림 그대로 | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션) **unit-fit-move-together**(I Run and I Sit) **p3** 「Down, down, down!」: Pip 이 공중에서 팔을 올리고 모자 떨어지는 선만 작아 1쪽 「Up」과 구도가 비슷 — 아래로 내려가는 방향이 한눈에 보이게 다시 그림 | 같은 대조에서 Claude(claude-sonnet-5-5) fail · Codex pass | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션) **unit-fit-warm-cold**(A Hot Cup) 편 일관: 같은 방울·흰 줄 모자가 **p2 파랑(「I am cold in my blue hat.」) · p4 초록(「I see the moon, and I am cold.」)**으로 바뀜 — 질문이 파란 모자 쪽(p2)을 묻으므로 p4 도 같은 모자로 보이게(또는 다른 모자임이 분명하게) | Codex consistent false(Claude 도 같은 점을 적었으나 의도로 봄). consistent 도 통과 조건 | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션) **unit-fit-feelings**(Rain or Sun, I Am Happy) **p3**: 질문 「비구름이 있는 그림은 어느 것인가요?」의 정답 쪽인데 빗방울만 있고 구름이 없음 — p3 에 비구름을 그려 넣기(질문 글은 꾸러미 정본이라 그림이 맞춘다) | Codex question_ok false · Claude 는 비 있는 쪽이 3쪽뿐이라 pass | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션 · 알림) 11차에 바꾼 7권은 papercut **`d45ddeed9` 커밋 본** 그대로다. 그 뒤 작업 트리에서 다시 그린 **dress-up p1 · hands-help p2 · feet-go p2** 는 적용본과 다름 — 새 그림으로 바꾸려면 커밋 뒤 두 AI 대조를 다시 한다 | 미커밋 그림은 해시가 움직여 계획 sha 에 묶을 수 없음 | 알림 |
 | | | | |
 
 ## 판 기록

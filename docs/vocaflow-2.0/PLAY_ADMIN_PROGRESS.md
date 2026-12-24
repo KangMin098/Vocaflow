@@ -2,6 +2,14 @@
 
 **2026-12-23 오늘 열린 책 29권(개발) — 10차 원인 고침(publish 연출표 모음·열쇠 재사용) 뒤 publish 꾸러미 46 · 관문 통과 29/51(유닛 맞춤 15 · 구간 가 14) · 개발 발행 29 · 클립 점검 59/59 · 남은 22권(유닛 1~5 다섯 편 포함)은 12-24부터 책 끝내기 차례** (구간 가 개발 열림 = 읽어 줄 책 7 + 오늘 14 · 그림 산책 12)
 
+## 열리는 책 11차 쪽 그림 바꾸기 적용(2026-12-24 낮)
+
+- **승인**(대화): 계획 sha a2d91f00… · 올리기 목록 sha 9a3cf5c5… · 열려 있던 다섯 권은 저장 뒤 관문을 다시 돌려 연다.
+- **적용 전 다시 계획 → sha 다름(ec2d1a2a…)**: 그래픽 세션이 papercut 작업 트리에서 다시 그리는 중(미커밋 — dress-up p1 · hands-help p2 · feet-go p2 png/webp · manifest.json 바뀜). 작업 트리로는 승인 sha 를 못 만들어 쓰기 멈춤. 대조에 쓴 그림이 커밋 `d45ddeed9` 본과 같음을 확인하려고 그 커밋을 `git archive`(읽기만)로 scratchpad `r11/art/papercut-d45dd` 에 풀어 계획 → **승인 sha a2d91f00… 와 바이트 같음** · 올리기 목록 sha 9a3cf5c5… 같음 → 그 고정본으로 적용(작업 트리의 새 그림은 쓰지 않음).
+- **적용**: `upload-pages.mjs --commit` 올림 45 · 실패 0(다시 대조: 이미 있음 45) → `swap-pages-r9.mts --art <d45dd 고정본> … --commit --confirm-sha a2d91f00…`(제작자 `cc8cf2ed…` · 앞 모습 scratchpad `r11/art/backup-r11-swap-before.json`) — 7권 책 행 쪽 그림 + 꾸러미 r2(draft) · 다섯 권(This Is My Head · A Horse and a Mouse · My Hat and My Shoe · This Is My Arm · My Leg and Me) `setDevRelease` 관문 다시 → 모두 dev.
+- **확인**: 7권 DB 쪽 주소 = 계획 7/7 · 쪽 그림 주소 45/45 HTTP 200 image/webp · 개발 열린 책 수 적용 전 64 → 뒤 64(꾸러미 dev 행 64 그대로) · Pip Is Pink · We Are a Family 는 r2 draft(낭독 기다림, 열림 아님 그대로).
+- **그대로 둔 4권 탈락 까닭**은 계약 문서 요청 표에 그래픽 세션 앞으로 쪽 번호와 함께(breakfast p6·p7 · move-together p3 · warm-cold p2/p4 모자 · feelings p3 비구름) + 미커밋 다시 그림 3쪽은 적용본과 다르다는 알림.
+
 ## 열리는 책 11차 이어서(2026-12-24 낮) — 섬 2 꾸러미·쓰임 적용 · 유닛 맞춤 쪽 그림 11권 대조
 
 - **꾸러미·쓰임 적용(사용자 승인 sha c9c327fa…)**: 카탈로그 쓰임이 첫 행에서 `library_seed_catalog_source_check` 로 거절(쓰인 것 0) → 승인 문장대로 같은 sha 의 부분집합 `--except catalog_insert` 로 꾸러미 26 저장(draft r1 · level 2 · 발행 표시 0 · 제작자 `cc8cf2ed…` · 앞 모습 scratchpad `r11/backup-r11-bundles-before2.json` = 0행). 쓰임은 책 행 방식 `own-usage-r5.mts` 계획 두 번 같은 **sha `b31ea041d86bd6e212b892f08728d34bc2ce035b43ba1ded77c05dd525cbfa3e`** → 적용 26(`curation_metadata.play_usage` aloud 1-2 draft · 앞 모습 `r11/backup-r11-usage-before.json`). DB 확인: 꾸러미 26권 모두 draft/r1/level 2 · 쓰임 26.
