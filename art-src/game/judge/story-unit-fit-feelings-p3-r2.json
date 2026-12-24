@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-feelings-p3.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Remove the grey cloud entirely. Keep only sad Pip with one small tear and the blue folded-paper raindrops from the rain master.",
+    "note": "핍의 아가미는 양쪽 세 가닥씩이며 둥근 발과 빗방울은 기준 원화에 부합한다. 문장에 없는 회색 구름이 추가되었고 구름 윗부분이 화면 경계에서 잘렸다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r2",
+    "date": "2026-12-24"
+  }
+}
