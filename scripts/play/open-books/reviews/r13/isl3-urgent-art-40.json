@@ -1,0 +1,1160 @@
+{
+ "made_at": "2026-12-24",
+ "round": 13,
+ "island": 3,
+ "review_kind": "ai_review",
+ "made_by": "claude-opus-5-5",
+ "purpose": "섬 3(파닉스 섬) 낱말 그림 0장 — 12차 유닛 맞춤 이야기에서 그림이 없어 바람·물음으로 감싼 낱말 중 가장 급한 40개를 그래픽 세션에 요청",
+ "sources": {
+  "units": "scripts/play/own-stories/unit-fit-steps-isl23.json",
+  "stories": "scripts/play/open-books/reviews/r12/unit-fit3-r3-stories.json (30편 최종본 · r1~r2 는 all_rounds 참고)",
+  "held": "scripts/play/open-books/reviews/r12/unit-fit3-held.json",
+  "art_order": "apps/web/src/lib/play-content/phonics-island.ts PHONICS_ISLAND_ART_ORDER (curriculum-plan.ts 섬 3 유닛 newWords 순서, 중복 제거 251)"
+ },
+ "scoring": {
+  "representative": "0~3 — 그 유닛 파닉스 규칙의 대표·이야기 중심 낱말일수록 높음(규칙 밖 낱말 0)",
+  "held_reason": "3 = 12차 보류 10편의 까닭(codex·claude 판정문)에 직접 걸린 낱말 · 1 = 보류 편 본문에만 나옴 · 0 = 없음",
+  "drawable": "2 = 구체 명사·보이는 동작 · 1 = 대비로 그릴 수 있는 모양·상태 · 0 = 추상어(think·believe·future·hope·want 등) — 0 이면 후보에서 뺌",
+  "early_unit": "(31 − 섬 안 유닛 번호) ÷ 10 — 앞 유닛일수록 높음(0.2~3.0)",
+  "wish_question_uses": "12차 최종 30편에서 그 낱말이 바람·물음 문장(?·I want/wish/hope/think/like·Can/Let's/Is/Do 시작)에 쓰인 횟수 ÷ 2, 최대 3",
+  "selection": "되짚기 5유닛 제외 25유닛마다 총점 1위 1개(unit_top) → 남은 15개는 전체 총점 순(overall_top)"
+ },
+ "art_rule": "앱 phonicsIslandWordArt(): 낱말 i(PHONICS_ISLAND_ART_ORDER 위치, 0부터) → /kids/media/phonics-island/words-{floor(i/16)+1 두 자리}.webp 4×4 시트의 열 x = i % 4 · 행 y = floor((i % 16)/4) (0부터) · 같은 그림을 낱말별 /kids/media/phonics-island/pics/<낱말>.webp 로도 자름(phonicsPictureFile)",
+ "not_in_scope": "held 까닭의 rain(섬 1 그림 있음)·house·kitchen(섬 3 새 낱말 아님)은 이 요청에 넣지 않음 — kitchen 은 bake 장면에, house 는 home 장면에 함께 그림",
+ "words": [
+  {
+   "word": "ship",
+   "unit": "i3-l11-u1",
+   "unit_no": 1,
+   "unit_title": "sh 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 3,
+    "wish_question_uses": 3,
+    "total": 11
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 10,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-01.webp",
+    "x": 1,
+    "y": 2,
+    "order_index": 9,
+    "pic": "/kids/media/phonics-island/pics/ship.webp"
+   },
+   "scene": "파란 바다 위 빨간 큰 배 한 척(굴뚝 하나 · 돛 없음 — 섬 1 돛단배 카드와 구별)"
+  },
+  {
+   "word": "choose",
+   "unit": "i3-l11-u2",
+   "unit_no": 2,
+   "unit_title": "ch 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 0,
+    "drawable": 1,
+    "early_unit": 2.9,
+    "wish_question_uses": 3,
+    "total": 8.9
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 9,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-02.webp",
+    "x": 0,
+    "y": 0,
+    "order_index": 16,
+    "pic": "/kids/media/phonics-island/pics/choose.webp"
+   },
+   "scene": "아이(여) 한 명이 앞에 놓인 사과 하나·바나나 하나 중 사과를 손가락으로 가리켜 고름"
+  },
+  {
+   "word": "lunch",
+   "unit": "i3-l11-u2",
+   "unit_no": 2,
+   "unit_title": "ch 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 2.9,
+    "wish_question_uses": 1.5,
+    "total": 8.4
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 3,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-02.webp",
+    "x": 2,
+    "y": 1,
+    "order_index": 22,
+    "pic": "/kids/media/phonics-island/pics/lunch.webp"
+   },
+   "scene": "쟁반 하나에 점심 한 상: 밥 한 그릇·샌드위치 하나·우유 한 컵"
+  },
+  {
+   "word": "weather",
+   "unit": "i3-l11-u3",
+   "unit_no": 3,
+   "unit_title": "th 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 2.8,
+    "wish_question_uses": 2,
+    "total": 10.8
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 4,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l11-u3 p1: Is the weather hot?",
+    "i3-l11-u3 p3: Is the weather wet?",
+    "i3-l11-u3 p5: Is the weather cold?",
+    "i3-l11-u3 p9: Hot or cold weather?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-02.webp",
+    "x": 3,
+    "y": 2,
+    "order_index": 27,
+    "pic": "/kids/media/phonics-island/pics/weather.webp"
+   },
+   "scene": "해·구름·비 세 칸이 나란히 그려진 날씨판 한 장(세 칸 모두 보임)"
+  },
+  {
+   "word": "south",
+   "unit": "i3-l11-u3",
+   "unit_no": 3,
+   "unit_title": "th 낱말",
+   "score": {
+    "representative": 1,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 2.8,
+    "wish_question_uses": 0.5,
+    "total": 8.3
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l11-u3 p8: Is the south hot?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-02.webp",
+    "x": 0,
+    "y": 3,
+    "order_index": 28,
+    "pic": "/kids/media/phonics-island/pics/south.webp"
+   },
+   "scene": "지도 한 장: 아래쪽을 가리키는 빨간 화살표 하나와 그 아래 해·모래밭(위쪽은 비움)"
+  },
+  {
+   "word": "north",
+   "unit": "i3-l11-u3",
+   "unit_no": 3,
+   "unit_title": "th 낱말",
+   "score": {
+    "representative": 1,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 2.8,
+    "wish_question_uses": 0.5,
+    "total": 8.3
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l11-u3 p7: Is the north cold?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-02.webp",
+    "x": 1,
+    "y": 3,
+    "order_index": 29,
+    "pic": "/kids/media/phonics-island/pics/north.webp"
+   },
+   "scene": "지도 한 장: 위쪽을 가리키는 파란 화살표 하나와 그 위 눈 덮인 산(아래쪽은 비움)"
+  },
+  {
+   "word": "sing",
+   "unit": "i3-l11-u4",
+   "unit_no": 4,
+   "unit_title": "두 글자 섞기 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 2.7,
+    "wish_question_uses": 3,
+    "total": 13.7
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 15,
+   "r3_stated_count": 1,
+   "held_lines": [
+    "i3-l11-u4 p1: Can you sing?",
+    "i3-l11-u4 p2: Can he sing?",
+    "i3-l11-u4 p3: Can you sing?",
+    "i3-l11-u4 p4: Can you sing?",
+    "i3-l11-u4 p5: Can you sing?",
+    "i3-l11-u4 p6: Can you sing?",
+    "i3-l11-u4 p7: Can we sing and eat?",
+    "i3-l11-u4 p8: Can they sing?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-03.webp",
+    "x": 3,
+    "y": 0,
+    "order_index": 35,
+    "pic": "/kids/media/phonics-island/pics/sing.webp"
+   },
+   "scene": "아이(남) 한 명이 입을 크게 벌려 노래하고 머리 위에 음표 셋"
+  },
+  {
+   "word": "bring",
+   "unit": "i3-l11-u4",
+   "unit_no": 4,
+   "unit_title": "두 글자 섞기 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 2.7,
+    "wish_question_uses": 0,
+    "total": 8.7
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 0,
+   "r3_stated_count": 1,
+   "held_lines": [
+    "i3-l11-u4 p7: Bring bread and jam!"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-03.webp",
+    "x": 1,
+    "y": 1,
+    "order_index": 37,
+    "pic": "/kids/media/phonics-island/pics/bring.webp"
+   },
+   "scene": "아이(여) 한 명이 빵 접시 하나를 두 손에 들고 보는 사람 쪽으로 걸어옴"
+  },
+  {
+   "word": "kick",
+   "unit": "i3-l11-u5",
+   "unit_no": 5,
+   "unit_title": "k 소리 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 2.6,
+    "wish_question_uses": 3,
+    "total": 10.6
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 7,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-03.webp",
+    "x": 3,
+    "y": 3,
+    "order_index": 47,
+    "pic": "/kids/media/phonics-island/pics/kick.webp"
+   },
+   "scene": "아이(남) 한 명이 축구공을 발로 차는 순간 — 공이 발에서 떠나 날아감"
+  },
+  {
+   "word": "pick",
+   "unit": "i3-l11-u5",
+   "unit_no": 5,
+   "unit_title": "k 소리 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 2.6,
+    "wish_question_uses": 2,
+    "total": 8.6
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 4,
+   "r3_stated_count": 1,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-04.webp",
+    "x": 0,
+    "y": 0,
+    "order_index": 48,
+    "pic": "/kids/media/phonics-island/pics/pick.webp"
+   },
+   "scene": "아이(여) 한 명이 나무에서 빨간 사과 하나를 손으로 땀"
+  },
+  {
+   "word": "drink",
+   "unit": "i3-l12-u1",
+   "unit_no": 7,
+   "unit_title": "ng·nk 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 2.4,
+    "wish_question_uses": 1,
+    "total": 8.4
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 2,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-04.webp",
+    "x": 2,
+    "y": 2,
+    "order_index": 58,
+    "pic": "/kids/media/phonics-island/pics/drink.webp"
+   },
+   "scene": "아이(남) 한 명이 파란 컵으로 물을 마심"
+  },
+  {
+   "word": "play",
+   "unit": "i3-l12-u2",
+   "unit_no": 8,
+   "unit_title": "l 이어 소리 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 2.3,
+    "wish_question_uses": 3,
+    "total": 13.3
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 15,
+   "r3_stated_count": 2,
+   "held_lines": [
+    "i3-l12-u2 p1: I plan to play!",
+    "i3-l12-u2 p2: Can we play in the park?",
+    "i3-l12-u2 p4: Can we play ball?",
+    "i3-l12-u2 p5: Can the dog play ball?",
+    "i3-l12-u2 p6: Can the duck play?",
+    "i3-l12-u2 p9: We can play in the room!",
+    "i3-l13-u6 p7: Can we play a game on the lake?",
+    "i3-l14-u1 p1: I want to play!",
+    "i3-l14-u3 p8: Can you play?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-05.webp",
+    "x": 3,
+    "y": 0,
+    "order_index": 67,
+    "pic": "/kids/media/phonics-island/pics/play.webp"
+   },
+   "scene": "아이 둘(여·남)이 마당에서 빨간 공 하나를 주고받으며 놂"
+  },
+  {
+   "word": "clean",
+   "unit": "i3-l12-u2",
+   "unit_no": 8,
+   "unit_title": "l 이어 소리 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 2.3,
+    "wish_question_uses": 0.5,
+    "total": 9.8
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 1,
+   "held_lines": [
+    "i3-l12-u2 p3: Is it a clean place?",
+    "i3-l12-u2 p9: This room is a clean place."
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-05.webp",
+    "x": 1,
+    "y": 1,
+    "order_index": 69,
+    "pic": "/kids/media/phonics-island/pics/clean.webp"
+   },
+   "scene": "정돈된 방: 이불 반듯한 침대·장난감은 상자 안·바닥은 비었고 반짝임 표시 셋"
+  },
+  {
+   "word": "clear",
+   "unit": "i3-l12-u2",
+   "unit_no": 8,
+   "unit_title": "l 이어 소리 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 2.3,
+    "wish_question_uses": 0,
+    "total": 8.3
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 0,
+   "r3_stated_count": 1,
+   "held_lines": [
+    "i3-l12-u2 p1: The sky is clear."
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-05.webp",
+    "x": 3,
+    "y": 2,
+    "order_index": 75,
+    "pic": "/kids/media/phonics-island/pics/clear.webp"
+   },
+   "scene": "창 하나 너머 구름 한 점 없는 파란 하늘과 해 하나(구름 없음이 핵심)"
+  },
+  {
+   "word": "draw",
+   "unit": "i3-l12-u3",
+   "unit_no": 9,
+   "unit_title": "r 이어 소리 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 2.2,
+    "wish_question_uses": 3,
+    "total": 10.2
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 15,
+   "r3_stated_count": 1,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-05.webp",
+    "x": 0,
+    "y": 3,
+    "order_index": 76,
+    "pic": "/kids/media/phonics-island/pics/draw.webp"
+   },
+   "scene": "아이(여) 한 명이 크레용으로 종이에 집 하나를 그리는 중"
+  },
+  {
+   "word": "score",
+   "unit": "i3-l12-u4",
+   "unit_no": 10,
+   "unit_title": "s 이어 소리 낱말",
+   "score": {
+    "representative": 1,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 2.1,
+    "wish_question_uses": 0.5,
+    "total": 8.6
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l14-u3 p4: I want to score a goal!"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-07.webp",
+    "x": 3,
+    "y": 0,
+    "order_index": 99,
+    "pic": "/kids/media/phonics-island/pics/score.webp"
+   },
+   "scene": "공 하나가 축구 골대 그물 안에 들어가 있고 아이(남)가 두 팔을 올려 기뻐함"
+  },
+  {
+   "word": "friend",
+   "unit": "i3-l12-u5",
+   "unit_no": 11,
+   "unit_title": "끝 이어 소리 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 2,
+    "wish_question_uses": 2.5,
+    "total": 8.5
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 5,
+   "r3_stated_count": 1,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-07.webp",
+    "x": 3,
+    "y": 2,
+    "order_index": 107,
+    "pic": "/kids/media/phonics-island/pics/friend.webp"
+   },
+   "scene": "아이 둘(여·남)이 어깨동무하고 웃음"
+  },
+  {
+   "word": "bake",
+   "unit": "i3-l13-u1",
+   "unit_no": 13,
+   "unit_title": "a_e 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 1.8,
+    "wish_question_uses": 1,
+    "total": 10.8
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 2,
+   "r3_stated_count": 1,
+   "held_lines": [
+    "i3-l13-u1 p1: I want to bake a cake!",
+    "i3-l13-u1 p2: Can we bake it?",
+    "i3-l13-u1 p3: We can bake in the kitchen!"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-08.webp",
+    "x": 0,
+    "y": 0,
+    "order_index": 112,
+    "pic": "/kids/media/phonics-island/pics/bake.webp"
+   },
+   "scene": "엄마와 아이(여)가 부엌 오븐 앞에서 장갑을 끼고 케이크 틀을 오븐에 넣음(부엌·오븐·굽기 셋이 한 장에)"
+  },
+  {
+   "word": "take",
+   "unit": "i3-l13-u1",
+   "unit_no": 13,
+   "unit_title": "a_e 낱말",
+   "score": {
+    "representative": 1,
+    "held_reason": 1,
+    "drawable": 2,
+    "early_unit": 1.8,
+    "wish_question_uses": 3,
+    "total": 8.8
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 7,
+   "r3_stated_count": 2,
+   "held_lines": [
+    "i3-l13-u1 p4: Can I take the egg?",
+    "i3-l13-u1 p5: Can I take the milk?",
+    "i3-l13-u1 p6: Can we take it to Dad?",
+    "i3-l13-u3 p4: I want to take the rose home.",
+    "i3-l13-u3 p5: I want to take the stone home!",
+    "i3-l13-u3 p6: I want to take the bone home!",
+    "i3-l13-u6 p5: Can we take the juice?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-08.webp",
+    "x": 1,
+    "y": 0,
+    "order_index": 113,
+    "pic": "/kids/media/phonics-island/pics/take.webp"
+   },
+   "scene": "아이(남) 한 명이 탁자 위 책 한 권을 들어 가방에 넣음"
+  },
+  {
+   "word": "make",
+   "unit": "i3-l13-u1",
+   "unit_no": 13,
+   "unit_title": "a_e 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 1,
+    "drawable": 2,
+    "early_unit": 1.8,
+    "wish_question_uses": 1.5,
+    "total": 8.3
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 3,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l13-u1 p2: Mom, can we make a cake?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-08.webp",
+    "x": 0,
+    "y": 1,
+    "order_index": 116,
+    "pic": "/kids/media/phonics-island/pics/make.webp"
+   },
+   "scene": "아이(여) 한 명이 점토로 눈사람 모양 하나를 손으로 빚는 중"
+  },
+  {
+   "word": "write",
+   "unit": "i3-l13-u2",
+   "unit_no": 14,
+   "unit_title": "i_e 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 1,
+    "drawable": 2,
+    "early_unit": 1.7,
+    "wish_question_uses": 1.5,
+    "total": 9.2
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 3,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l13-u3 p7: I want to write a note."
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-08.webp",
+    "x": 0,
+    "y": 3,
+    "order_index": 124,
+    "pic": "/kids/media/phonics-island/pics/write.webp"
+   },
+   "scene": "아이(남) 한 명이 연필로 종이에 글자 줄을 씀"
+  },
+  {
+   "word": "hike",
+   "unit": "i3-l13-u2",
+   "unit_no": 14,
+   "unit_title": "i_e 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 1.7,
+    "wish_question_uses": 1.5,
+    "total": 8.2
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 3,
+   "r3_stated_count": 1,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-09.webp",
+    "x": 2,
+    "y": 0,
+    "order_index": 130,
+    "pic": "/kids/media/phonics-island/pics/hike.webp"
+   },
+   "scene": "배낭을 멘 아이(여) 한 명이 산길을 걸어 오름"
+  },
+  {
+   "word": "alone",
+   "unit": "i3-l13-u3",
+   "unit_no": 15,
+   "unit_title": "o_e 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 1.6,
+    "wish_question_uses": 1,
+    "total": 8.6
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 2,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l13-u3 p2: Is he alone?",
+    "i3-l13-u3 p3: Is the dog alone?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-09.webp",
+    "x": 1,
+    "y": 2,
+    "order_index": 137,
+    "pic": "/kids/media/phonics-island/pics/alone.webp"
+   },
+   "scene": "집 앞마당에 개 한 마리만 앉아 있음 — 사람 없음"
+  },
+  {
+   "word": "home",
+   "unit": "i3-l13-u3",
+   "unit_no": 15,
+   "unit_title": "o_e 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 1.6,
+    "wish_question_uses": 3,
+    "total": 12.6
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 7,
+   "r3_stated_count": 1,
+   "held_lines": [
+    "i3-l13-u3 p1: I like this home!",
+    "i3-l13-u3 p1: I hope the dog is home.",
+    "i3-l13-u3 p3: Mom, can we phone home?",
+    "i3-l13-u3 p4: I want to take the rose home.",
+    "i3-l13-u3 p5: I want to take the stone home!",
+    "i3-l13-u3 p6: I want to take the bone home!",
+    "i3-l13-u3 p9: The home and the dog!"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-09.webp",
+    "x": 2,
+    "y": 2,
+    "order_index": 138,
+    "pic": "/kids/media/phonics-island/pics/home.webp"
+   },
+   "scene": "빨간 지붕·문 하나·불 켜진 창 둘인 작은 집 한 채(home·house 둘 다 쓰는 집 그림)"
+  },
+  {
+   "word": "note",
+   "unit": "i3-l13-u3",
+   "unit_no": 15,
+   "unit_title": "o_e 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 1.6,
+    "wish_question_uses": 1,
+    "total": 10.6
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 2,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l13-u3 p7: I want to write a note.",
+    "i3-l13-u3 p8: I hope Mom likes the note!"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-09.webp",
+    "x": 3,
+    "y": 2,
+    "order_index": 139,
+    "pic": "/kids/media/phonics-island/pics/note.webp"
+   },
+   "scene": "노란 쪽지 한 장(짧은 줄 셋·하트 하나)이 냉장고 문에 자석으로 붙음"
+  },
+  {
+   "word": "phone",
+   "unit": "i3-l13-u3",
+   "unit_no": 15,
+   "unit_title": "o_e 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 1,
+    "drawable": 2,
+    "early_unit": 1.6,
+    "wish_question_uses": 0.5,
+    "total": 8.1
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l13-u3 p3: Mom, can we phone home?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-09.webp",
+    "x": 0,
+    "y": 3,
+    "order_index": 140,
+    "pic": "/kids/media/phonics-island/pics/phone.webp"
+   },
+   "scene": "손에 든 휴대 전화 한 대(화면 켜짐)"
+  },
+  {
+   "word": "use",
+   "unit": "i3-l13-u4",
+   "unit_no": 16,
+   "unit_title": "u_e·e_e 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 1,
+    "early_unit": 1.5,
+    "wish_question_uses": 1,
+    "total": 6.5
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 2,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-09.webp",
+    "x": 1,
+    "y": 3,
+    "order_index": 141,
+    "pic": "/kids/media/phonics-island/pics/use.webp"
+   },
+   "scene": "아이(남) 한 명이 숟가락을 써서 그릇의 수프를 떠먹음"
+  },
+  {
+   "word": "game",
+   "unit": "i3-l13-u5",
+   "unit_no": 17,
+   "unit_title": "마법의 e 모음 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 1.4,
+    "wish_question_uses": 3,
+    "total": 11.4
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 7,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l13-u6 p7: Can we play a game on the lake?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-10.webp",
+    "x": 1,
+    "y": 1,
+    "order_index": 149,
+    "pic": "/kids/media/phonics-island/pics/game.webp"
+   },
+   "scene": "아이 둘(여·남)이 탁자에서 주사위 하나로 보드게임을 함"
+  },
+  {
+   "word": "skate",
+   "unit": "i3-l13-u5",
+   "unit_no": 17,
+   "unit_title": "마법의 e 모음 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 1.4,
+    "wish_question_uses": 3,
+    "total": 12.4
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 7,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l13-u6 p2: I hope we can skate on the lake!",
+    "i3-l13-u6 p3: Can she skate?",
+    "i3-l13-u6 p4: I want a skate shoe!",
+    "i3-l13-u6 p6: Is it time to skate?",
+    "i3-l13-u6 p8: I hope we can skate."
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-10.webp",
+    "x": 1,
+    "y": 2,
+    "order_index": 153,
+    "pic": "/kids/media/phonics-island/pics/skate.webp"
+   },
+   "scene": "아이(여) 한 명이 얼음 위에서 날 달린 흰 아이스 스케이트 한 켤레를 신고 탐(운동화 아님)"
+  },
+  {
+   "word": "paint",
+   "unit": "i3-l14-u1",
+   "unit_no": 19,
+   "unit_title": "ai·ay 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 1,
+    "drawable": 2,
+    "early_unit": 1.2,
+    "wish_question_uses": 2.5,
+    "total": 9.7
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 5,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l14-u1 p3: I want to paint.",
+    "i3-l14-u1 p4: Can I paint?",
+    "i3-l14-u1 p5: I want to paint the sun.",
+    "i3-l14-u1 p6: I want to paint a yellow bird.",
+    "i3-l14-u1 p7: Can you paint?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-11.webp",
+    "x": 2,
+    "y": 0,
+    "order_index": 162,
+    "pic": "/kids/media/phonics-island/pics/paint.webp"
+   },
+   "scene": "아이(남) 한 명이 붓으로 판자를 파랗게 칠하는 중 — 칠한 반·안 칠한 반"
+  },
+  {
+   "word": "beach",
+   "unit": "i3-l14-u2",
+   "unit_no": 20,
+   "unit_title": "ee·ea 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 1.1,
+    "wish_question_uses": 0.5,
+    "total": 6.6
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-11.webp",
+    "x": 2,
+    "y": 3,
+    "order_index": 174,
+    "pic": "/kids/media/phonics-island/pics/beach.webp"
+   },
+   "scene": "모래사장·파도·파라솔 하나인 바닷가"
+  },
+  {
+   "word": "goal",
+   "unit": "i3-l14-u3",
+   "unit_no": 21,
+   "unit_title": "긴 o 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 1,
+    "wish_question_uses": 0.5,
+    "total": 9.5
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 1,
+   "held_lines": [
+    "i3-l14-u3 p4: I want to score a goal!",
+    "i3-l14-u3 p9: Go, go, goal!"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-12.webp",
+    "x": 3,
+    "y": 0,
+    "order_index": 179,
+    "pic": "/kids/media/phonics-island/pics/goal.webp"
+   },
+   "scene": "흰 기둥과 그물인 축구 골대 하나(공 없음 — score 카드와 구별)"
+  },
+  {
+   "word": "tomato",
+   "unit": "i3-l14-u3",
+   "unit_no": 21,
+   "unit_title": "긴 o 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 1,
+    "wish_question_uses": 0.5,
+    "total": 8.5
+   },
+   "why_pick": "overall_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l14-u3 p7: Is it a tomato?"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-12.webp",
+    "x": 2,
+    "y": 1,
+    "order_index": 182,
+    "pic": "/kids/media/phonics-island/pics/tomato.webp"
+   },
+   "scene": "초록 꼭지가 달린 빨간 토마토 하나(감자와 헷갈리지 않게 둥글고 윤기)"
+  },
+  {
+   "word": "fruit",
+   "unit": "i3-l14-u4",
+   "unit_no": 22,
+   "unit_title": "oo·ew 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 2,
+    "early_unit": 0.9,
+    "wish_question_uses": 0,
+    "total": 7.9
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 0,
+   "r3_stated_count": 3,
+   "held_lines": [
+    "i3-l14-u4 p4: It is good fruit.",
+    "i3-l14-u4 p5: It is yellow fruit.",
+    "i3-l14-u4 p6: Good, good fruit!"
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-13.webp",
+    "x": 0,
+    "y": 1,
+    "order_index": 196,
+    "pic": "/kids/media/phonics-island/pics/fruit.webp"
+   },
+   "scene": "바구니 하나에 사과·바나나·포도 세 가지 과일"
+  },
+  {
+   "word": "sound",
+   "unit": "i3-l14-u5",
+   "unit_no": 23,
+   "unit_title": "ou·ow 낱말",
+   "score": {
+    "representative": 2,
+    "held_reason": 3,
+    "drawable": 1,
+    "early_unit": 0.8,
+    "wish_question_uses": 0.5,
+    "total": 7.3
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [
+    "i3-l14-u5 p8: I like the sound."
+   ],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-13.webp",
+    "x": 1,
+    "y": 2,
+    "order_index": 201,
+    "pic": "/kids/media/phonics-island/pics/sound.webp"
+   },
+   "scene": "라디오 한 대에서 소리 물결 곡선 셋과 음표 하나가 나옴(소리 나는 표시가 핵심)"
+  },
+  {
+   "word": "market",
+   "unit": "i3-l15-u1",
+   "unit_no": 25,
+   "unit_title": "ar 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 0.6,
+    "wish_question_uses": 3,
+    "total": 8.6
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 6,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-14.webp",
+    "x": 1,
+    "y": 0,
+    "order_index": 209,
+    "pic": "/kids/media/phonics-island/pics/market.webp"
+   },
+   "scene": "천막 지붕 가판대 둘에 과일·채소 상자가 놓인 시장"
+  },
+  {
+   "word": "store",
+   "unit": "i3-l15-u2",
+   "unit_no": 26,
+   "unit_title": "or 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 0.5,
+    "wish_question_uses": 0.5,
+    "total": 6
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 1,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-14.webp",
+    "x": 1,
+    "y": 1,
+    "order_index": 213,
+    "pic": "/kids/media/phonics-island/pics/store.webp"
+   },
+   "scene": "간판·유리문·진열창이 있는 가게 한 채"
+  },
+  {
+   "word": "shirt",
+   "unit": "i3-l15-u3",
+   "unit_no": 27,
+   "unit_title": "er·ir·ur 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 0.4,
+    "wish_question_uses": 0.5,
+    "total": 5.9
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 1,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-15.webp",
+    "x": 0,
+    "y": 1,
+    "order_index": 228,
+    "pic": "/kids/media/phonics-island/pics/shirt.webp"
+   },
+   "scene": "단추와 깃이 있는 파란 셔츠 한 벌"
+  },
+  {
+   "word": "oil",
+   "unit": "i3-l15-u4",
+   "unit_no": 28,
+   "unit_title": "oi·oy·aw·au·al 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 0.3,
+    "wish_question_uses": 0,
+    "total": 5.3
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 0,
+   "r3_stated_count": 0,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-15.webp",
+    "x": 3,
+    "y": 1,
+    "order_index": 231,
+    "pic": "/kids/media/phonics-island/pics/oil.webp"
+   },
+   "scene": "노란 기름병 하나에서 프라이팬으로 기름이 한 줄기 따라짐"
+  },
+  {
+   "word": "party",
+   "unit": "i3-l15-u5",
+   "unit_no": 29,
+   "unit_title": "끝 y 낱말",
+   "score": {
+    "representative": 3,
+    "held_reason": 0,
+    "drawable": 2,
+    "early_unit": 0.2,
+    "wish_question_uses": 2,
+    "total": 7.2
+   },
+   "why_pick": "unit_top",
+   "r3_wish_question_count": 4,
+   "r3_stated_count": 1,
+   "held_lines": [],
+   "art": {
+    "sheet": "/kids/media/phonics-island/words-16.webp",
+    "x": 3,
+    "y": 0,
+    "order_index": 243,
+    "pic": "/kids/media/phonics-island/pics/party.webp"
+   },
+   "scene": "풍선 셋·케이크 하나·고깔모자 둘인 파티 탁자"
+  }
+ ]
+}

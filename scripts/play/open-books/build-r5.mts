@@ -27,6 +27,7 @@ import { setDevRelease } from '../../../apps/web/src/lib/play-factory/dev-releas
 import { readPlayUsage, withPlayUsage, type PlayUsage } from '../../../apps/web/src/lib/play-content/storyweaver-usage'
 import { wordClipSrc } from '../../../apps/web/src/lib/play-content/voice'
 import { ISLAND_ONE_THEMES } from '../../../apps/web/src/lib/play-content/island-one'
+import { loadLocalRows, withLocalBooks } from './local-books-overlay.mts'
 
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const args = process.argv.slice(2)
@@ -34,7 +35,11 @@ const val = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? a
 const need = (n: string) => { const v = val(n); if (!v) throw new Error(`--${n} 필요`); return v }
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 DB 가 아니다')
-const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }) as SupabaseClient
+const realDb = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }) as SupabaseClient
+// 13차: --local-books <rows.json,…> — 아직 넣지 않은 책 행을 읽기 전용으로 덧씌워 계획만 낸다(--commit 금지 · 넣기 뒤 덧씌우기 없이 다시 계획하면 같은 sha 여야 한다).
+const LOCAL = val('local-books')
+if (LOCAL && args.includes('--commit')) throw new Error('--local-books 는 계획 전용(--commit 금지)')
+const db = LOCAL ? withLocalBooks(realDb, loadLocalRows(LOCAL.split(','))) : realDb
 const ROOT = path.resolve('../..')
 
 type Judge = { model: string; actor: string; at: string; note?: string }
@@ -70,6 +75,14 @@ const unitFit = new Map((JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/pla
 const UNIT_FIT2 = path.join(ROOT, 'scripts/play/own-stories/unit-fit2-passed-20261224.json')
 const unitFit2 = new Map((fs.existsSync(UNIT_FIT2) ? JSON.parse(fs.readFileSync(UNIT_FIT2, 'utf8')).stories as { id: string; unitNo: number; premeet: string[] }[] : [])
   .map((s) => [`own-unitfit2-${s.id.replace(/^unit-fit2-/, '')}`, s]))
+// 13차: --unit-fit2-extra <passed.json> — 섬 2 다시 쓴 편(11차 통과본 밖)도 같은 묶음 · --unit-fit3 <passed.json> — 섬 3(own-unitfit3-*) level 3 · 묶음 theme:island-3-units(차례 = 섬 3 유닛 번호)
+for (const s of (val('unit-fit2-extra') ? JSON.parse(fs.readFileSync(val('unit-fit2-extra')!, 'utf8')).stories : []) as { id: string; unitNo: number; premeet: string[] }[]) {
+  const k = `own-unitfit2-${s.id.replace(/^unit-fit2-/, '')}`
+  if (unitFit2.has(k)) throw new Error(`섬 2 이야기가 겹친다: ${k}`)
+  unitFit2.set(k, s)
+}
+const unitFit3 = new Map((val('unit-fit3') ? JSON.parse(fs.readFileSync(val('unit-fit3')!, 'utf8')).stories as { id: string; unitNo: number; premeet: string[] }[] : [])
+  .map((s) => [`own-unitfit3-${s.id.replace(/^unit-fit3-/, '')}`, s]))
 const seriesOrder = new Map(stories.slice().sort((a, b) => unitIdx(a.unit) - unitIdx(b.unit) || a.id.localeCompare(b.id)).map((s, i) => [`own-island1-${s.id}`, i + 1]))
 
 // 낱말 수 — 두 셈(서로 다른 구현)이 같을 때만
@@ -107,7 +120,8 @@ for (const d of dec.read_aloud) {
   // 미리 만나기 — 자체 이야기는 정한 가르치는 낱말, 새 본문은 초안의 taught
   const storyId = b.source_id.replace(/^own-island1-/, '')
   const uf2 = unitFit2.get(b.source_id)
-  const uf = unitFit.get(b.source_id) ?? uf2
+  const uf3 = unitFit3.get(b.source_id)
+  const uf = unitFit.get(b.source_id) ?? uf2 ?? uf3
   const taught = uf ? uf.premeet : d.group === 'own' ? (teach[storyId] ?? []) : (dr.out.taught ?? [])
   const split = splitPremeet(dr.inp.premeetCandidates.map((c) => ({ ...c, layer: 'story' as const })), taught, dr.out.names ?? [], tokens, 0)
   for (const w of split.dropped) { // 기능어라 새 낱말 후보에 없는 가르치는 낱말 — 처음 나오는 쪽으로 직접 넣는다
@@ -128,9 +142,9 @@ for (const d of dec.read_aloud) {
   const elements: PlayBookBundleElements & Record<string, unknown> = {
     schema: BUNDLE_SCHEMA, opening: dr.out.opening, story: { source: 'original' }, words: dr.out.words.map((w) => w.toLowerCase()),
     questions: dr.out.questions, try: dr.out.try, home_mission_ko: dr.out.home_mission_ko, talk_card: dr.out.talk_card,
-    level: uf2 ? 2 : 1, premeet: premeet as PlayBookBundleElements['premeet'], read_aloud: layer,
+    level: uf3 ? 3 : uf2 ? 2 : 1, premeet: premeet as PlayBookBundleElements['premeet'], read_aloud: layer,
     ...(a === c ? { word_count: a, word_count_basis: { method: 'pages@1' as const, pages: texts.length, excluded: d.title_pages, counts: [a, c] as [number, number], counted_at: AT } } : {}),
-    ...(uf2 ? { series: { id: 'theme:island-2-units', kind: 'theme' as const, order: uf2.unitNo, name: 'Letter Island unit stories', judged: [] } } : uf ? { series: { id: 'theme:island-1-units', kind: 'theme' as const, order: uf.unitNo, name: 'Sound Island unit stories', judged: [] } } : {}),
+    ...(uf3 ? { series: { id: 'theme:island-3-units', kind: 'theme' as const, order: uf3.unitNo, name: 'Phonics Island unit stories', judged: [] } } : uf2 ? { series: { id: 'theme:island-2-units', kind: 'theme' as const, order: uf2.unitNo, name: 'Letter Island unit stories', judged: [] } } : uf ? { series: { id: 'theme:island-1-units', kind: 'theme' as const, order: uf.unitNo, name: 'Sound Island unit stories', judged: [] } } : {}),
     ...(d.group === 'own' && seriesOrder.has(b.source_id) ? { series: { id: 'theme:island-1', kind: 'theme' as const, order: seriesOrder.get(b.source_id)!, name: 'Sound Island stories', judged: [] } } : {}),
   }
   const check = await checkBundleAgainstBook(d.bookId, elements, db)

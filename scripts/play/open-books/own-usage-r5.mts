@@ -9,6 +9,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { readPlayUsage, usageHasDevUse, withPlayUsage, type PlayUsage } from '../../../apps/web/src/lib/play-content/storyweaver-usage'
+import { loadLocalRows, withLocalBooks } from './local-books-overlay.mts'
 
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const args = process.argv.slice(2)
@@ -16,7 +17,11 @@ const val = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? a
 const need = (n: string) => { const v = val(n); if (!v) throw new Error(`--${n} 필요`); return v }
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 DB 가 아니다')
-const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
+const realDb = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
+// 13차: --local-books <rows.json,…> — 아직 넣지 않은 책 행을 읽기 전용으로 덧씌워 계획만(--commit 금지).
+const LOCAL = val('local-books')
+if (LOCAL && args.includes('--commit')) throw new Error('--local-books 는 계획 전용(--commit 금지)')
+const db = LOCAL ? withLocalBooks(realDb, loadLocalRows(LOCAL.split(','))) : realDb
 
 type Judge = { model: string; at: string }
 const dec = JSON.parse(fs.readFileSync(need('decisions'), 'utf8')) as { made_at: string; round?: string; read_aloud: { group: string; bookId: string; title: string; text_picture_judges: Judge[] }[] }

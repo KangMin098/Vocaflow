@@ -2,6 +2,32 @@
 
 **2026-12-23 오늘 열린 책 29권(개발) — 10차 원인 고침(publish 연출표 모음·열쇠 재사용) 뒤 publish 꾸러미 46 · 관문 통과 29/51(유닛 맞춤 15 · 구간 가 14) · 개발 발행 29 · 클립 점검 59/59 · 남은 22권(유닛 1~5 다섯 편 포함)은 12-24부터 책 끝내기 차례** (구간 가 개발 열림 = 읽어 줄 책 7 + 오늘 14 · 그림 산책 12)
 
+## 열리는 책 13차(2026-12-24 낮) — 24권 쓰기 계획 · 권리 판정 적용 · 책 사다리 · 섬 3 보류 다시 쓰기 · 그림 40 요청
+
+DB·Storage·대기열·차례 파일 쓰기 없음. 낭독은 17:07 예약(`c4c4ffaf`) 그대로.
+
+- **① 24권 쓰기 계획(쓰기 0 · 승인 대기)** `scripts/play/open-books/reviews/r13/plan/README.md` — **계획 sha `1cd99e666a97f5033aa5ec24e443f85c41276ac2fd277de3f2fedebae3c9bea6`**(32파일 `MANIFEST.sha256` 의 sha · 두 번 돌려 같음).
+  - 대상: 섬 3 통과 20편(`unit-fit3-passed-20261224.json` c1ba3386…) + 섬 2 다시 쓴 4편(U7·U8·U16·U29).
+  - ① library_books 24행 `insert.sql` 8b02b78c… · `rollback.sql` e69db05e…(`round='play-open-books-r13'` 만 지움 — 11차 26행 안 건드림) · 미리 조회 겹침 0(`own-unitfit3-%` 0행).
+  - ② 쪽 그림 205쪽 · 객체 196(새로 196 · 이미 있음 0 · 1.50MB) `uploads.json` 5a8104a4….
+  - ③ 꾸러미 24(build-r5 dry-run 실패 0 · 남은 관문 `narration.clear_all` 하나) 9533fd52… · 쓰임 24(책 행 play_usage) f98f0fed… · decisions read_aloud 24. 아직 없는 책 행을 읽기 전용으로 덧씌우는 `--local-books` 로 낸 계획이라 ① 적용 뒤 옵션 없이 다시 계획해 같은 sha 인지 확인하고 쓴다. 카탈로그 넣기는 11차처럼 제약에 걸릴 것이라 `--except catalog_insert`.
+  - ④ 낭독: 섬 2 요청 17 · 조각 62 · 4.5분(scope 47934695…) · 섬 3 요청 81 · 조각 294 · 21.2분(scope 69c12498…) · 클립 356 · 약 25.7분. 새 차례안 `book-order-r13.json`(본문 sha 71cdd605…): 섬 2 = 2507·2508·2516·2529, **섬 3 = 2601~2630**(3000+ 는 책 없는 조각 차례 3000 뒤로 밀려 11차 규칙과 어긋나서 섬 2 뒤·책 없는 조각 앞인 2600대). 하루 몫 어림 섬 2 12-25~26 · 섬 3 12-26~27(실측 아님).
+  - 알림: 통과본의 `passed_round` 가 U9·U11·U12·U14·U16 에서 r2 로 적혔으나 실제 r1 통과(글 r1 과 바이트 같음) — 계획은 r1 판정자를 썼다. sha 를 지키려고 파일은 고치지 않았다.
+- **② 권리 판정 변경안 1안 적용**(사용자 결정 · 데이터 쓰기 0): `band-stock-server.ts` `licenseOk = openBookRightsOk(source, license)` · 시험 `__tests__/band-stock-server-rights.test.ts`(manual 자체 저작 true · 다른 원천 같은 문자열 false · manual CC BY-SA false · CC BY true). 재고 다시 재기(`band-stock.mts --out` scratchpad · latest 안 덮음): 가·나 `kids_rights` 막힘 0(이전 79권). 남은 결정 5개 권고안은 [PLAY_OWN_STORY_LICENSE_PROPOSAL ⑧](./PLAY_OWN_STORY_LICENSE_PROPOSAL.md) 한 표 — 「권고대로」 한 마디로 답할 수 있게.
+- **③ 책 사다리(읽기만)** `scripts/play/open-books/book-ladder.mts` → `reviews/r13/book-ladder.md`: 아는 낱말 = 코스 낱말 + 읽은 책 낱말, 섬 4 첫 코스부터(섬 1~3 에서 열리는 55권은 출발 전 읽은 것으로).
+
+  | | (가) 98% · 3회 이상만 | (나) 98% · 전부 | (다) 95% · 전부 |
+  |---|---:|---:|---:|
+  | 사다리로 열린 책 | 2 | 2 | 10 |
+  | 섬 4 / 5 / 6 | 2 / 0 / 0 | 2 / 0 / 0 | 3 / 4 / 3 |
+  | 끝내 안 열림 | 518 | 518 | 510 |
+  | 안 열린 책 마지막 커버리지 중앙값 | 74.2% | 74.3% | 75.0% |
+  | 까닭: 고유명사 / 드문 낱말 / 둘 다 / 흔한 낱말 다수 | 26/16/69/407 | 26/16/69/407 | 26/20/74/390 |
+
+  - 결론: 책 낱말을 더해도 사다리는 거의 오르지 않는다 — 벽은 계획 1,597 낱말 밖의 **흔한 낱말**(과거형 said·had·went 7.4% · 대명사 me·them·him·us 3.7%). 셈 문제 하나: 앱 `bookTokens` 가 굽은 따옴표(’)에서 낱말을 갈라 조각(s·t·don) 4.5% — 따옴표·-ed/-ing·기능어를 고친 참고 셈도 3/3/24권뿐. 근사(섬 4~6 유닛당 5코스 · 잊음 없음 · 한 코스에서 열리는 책 모두 읽음)는 보고서에.
+- **④ 섬 3 보류 10편 다시 쓰기**(FIX3 규칙 · 마지막): 두 AI 모두 pass **7편** U4 · U8 · U13 · U15 · U18 · U19 · U22 — 검사기 OK · 유닛 안 · ★ 7/7 · 파닉스 모두 올라감. 통과본 `scripts/play/own-stories/unit-fit3-passed-r13-20261224.json` **sha256 bcd863a0…e75c** (위 24권 계획 밖 — 넣으려면 따로 계획). **계속 보류 3편**: U3(`snow coat` 어색 — Claude) · U21(`I need the sock to go` 어색 — Codex) · U23(`Look, a …!` 나열 흐름 — Claude). 섬 3 누계 **27/30**. 기록 `reviews/r13/unit-fit3-r4-held-*.json` · `unit-fit3-held-r13.json`.
+  - 그림 40 요청: 계약 문서 요청 표 「섬 3 급한 낱말 그림 40 — 13차 요청」(근거 `reviews/r13/isl3-urgent-art-40.json` · 점수 ① 유닛 규칙 대표 ② 보류 까닭 ③ 그릴 수 있음 ④ 앞 유닛 ⑤ 바람·물음 횟수 · 25유닛 1위씩 + 점수 순 15). 시트 `/kids/media/phonics-island/words-NN.webp`(NN = floor(i/16)+1 · 칸 x=i%4, y=floor((i%16)/4)) 와 `pics/<낱말>.webp`.
+
 ## 열리는 책 12차(2026-12-24 오전) — 섬 3 유닛 맞춤 · 섬 2 보류 4편 · 구간 다·라 재고 · 구간 가 17권 확정 자료 · 권리 변경안 · 쓰기 0
 
 DB·Storage·대기열 쓰기 없음. 낭독은 17:07 예약(`c4c4ffaf`) 그대로.

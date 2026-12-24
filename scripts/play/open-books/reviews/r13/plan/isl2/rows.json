@@ -1,0 +1,535 @@
+{
+ "rows": [
+  {
+   "id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "source": "manual",
+   "source_id": "own-unitfit2-i2-l07-u1",
+   "title": "The King and the Camp",
+   "language": "en",
+   "license": "Vocaflow original (own work)",
+   "copyright_safe_in_kr": true,
+   "status": "ready",
+   "age_band": "kids",
+   "author": "Vocaflow",
+   "word_count": 85,
+   "illustrations": [
+    {
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/518a63507bfa0da607058b8eb611d7ba6383bf215eb4d6692273c0867d6468b6.webp",
+     "alt": "I see a king. He is a happy king.",
+     "sha256": "518a63507bfa0da607058b8eb611d7ba6383bf215eb4d6692273c0867d6468b6",
+     "words": [
+      "king"
+     ]
+    },
+    {
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/0b4000a8b8053ff14ac843fdd2f76202a7020b37300f827686eaaf0c8bd77fc2.webp",
+     "alt": "Here is a coat. It is a blue coat.",
+     "sha256": "0b4000a8b8053ff14ac843fdd2f76202a7020b37300f827686eaaf0c8bd77fc2",
+     "words": [
+      "coat"
+     ]
+    },
+    {
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/82a58dcb18489a9ddba63e732b0f2e25bea0691fbc7159bc0e820db91e3705e4.webp",
+     "alt": "Here is a camera. It is blue.",
+     "sha256": "82a58dcb18489a9ddba63e732b0f2e25bea0691fbc7159bc0e820db91e3705e4",
+     "words": [
+      "camera"
+     ]
+    },
+    {
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/141afda7aa552452f244f554bc399b07f8d44b7e38cf79d6ce61d9109f233ddc.webp",
+     "alt": "I see candy. It is pink and yellow.",
+     "sha256": "141afda7aa552452f244f554bc399b07f8d44b7e38cf79d6ce61d9109f233ddc",
+     "words": [
+      "candy"
+     ]
+    },
+    {
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/d67e722ef2ad4e9144c88e5e3e75fcaef26498b6fe63f1cec6e0140978bd970d.webp",
+     "alt": "Here is a card. It is red and pink.",
+     "sha256": "d67e722ef2ad4e9144c88e5e3e75fcaef26498b6fe63f1cec6e0140978bd970d",
+     "words": [
+      "card"
+     ]
+    },
+    {
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/ecd67e3eb2e528ac0cec71ee18d9ed8bead1f883c0f29442ba66c33c3f1fe4c9.webp",
+     "alt": "Here is a key. It is a yellow key.",
+     "sha256": "ecd67e3eb2e528ac0cec71ee18d9ed8bead1f883c0f29442ba66c33c3f1fe4c9",
+     "words": [
+      "key"
+     ]
+    },
+    {
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/adbacfac139915f125b481ef342236c60ddb2d246651e8f8d54074927177369d.webp",
+     "alt": "I see a kitchen. Is a cake here?",
+     "sha256": "adbacfac139915f125b481ef342236c60ddb2d246651e8f8d54074927177369d",
+     "words": [
+      "kitchen"
+     ]
+    },
+    {
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/447c02e76aae8df1424456895e265101e237927bfff3ced46eb565ad2330bf41.webp",
+     "alt": "I see the kitchen and a cake.",
+     "sha256": "447c02e76aae8df1424456895e265101e237927bfff3ced46eb565ad2330bf41",
+     "words": [
+      "kitchen",
+      "cake"
+     ]
+    },
+    {
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/ab64372660b2b4540525319b55af9343550ad2ec833de1d5719f453f1bbd646e.webp",
+     "alt": "Here is the camp. I see a yellow tent.",
+     "sha256": "ab64372660b2b4540525319b55af9343550ad2ec833de1d5719f453f1bbd646e",
+     "words": [
+      "tent",
+      "camp"
+     ]
+    },
+    {
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u1/2793465a842f56da8a952ed18985d279c2fc7c202599ca2ad31d7388c1f02203.webp",
+     "alt": "I see the king and a tent. He is happy!",
+     "sha256": "2793465a842f56da8a952ed18985d279c2fc7c202599ca2ad31d7388c1f02203",
+     "words": [
+      "king",
+      "tent"
+     ]
+    }
+   ],
+   "curation_metadata": {
+    "own_story": {
+     "round": "play-open-books-r13",
+     "kind": "unit_fit",
+     "story_id": "unit-fit2-i2-l07-u1",
+     "unit": "i2-l07-u1",
+     "unit_no": 7,
+     "title_ko": "임금님과 캠프",
+     "premeet": [],
+     "first_course": 186,
+     "question": {
+      "prompt_ko": "열쇠는 어느 그림에 있었나요?",
+      "choices": [
+       1,
+       5,
+       8
+      ],
+      "answer": 1,
+      "evidence": {
+       "illustration": 5,
+       "basis": "text",
+       "quote": "Here is a key."
+      }
+     },
+     "review": {
+      "kind": "ai_review",
+      "round": 1,
+      "models": [
+       "claude-opus-5-5",
+       "GPT-6"
+      ],
+      "reviewers": [
+       "claude-opus-5-5",
+       "GPT-6 Codex"
+      ],
+      "writer": "claude-opus-5-5"
+     },
+     "passed_file_sha256": "273c28d80d036e6deae172fa5e0ffdd649bd37516ac7b6bffd23280628227a3c"
+    }
+   }
+  },
+  {
+   "id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "source": "manual",
+   "source_id": "own-unitfit2-i2-l07-u2",
+   "title": "The Elephant and Me",
+   "language": "en",
+   "license": "Vocaflow original (own work)",
+   "copyright_safe_in_kr": true,
+   "status": "ready",
+   "age_band": "kids",
+   "author": "Vocaflow",
+   "word_count": 54,
+   "illustrations": [
+    {
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u2/de155588b360f8d66b642516167f1b85709f8d5595d3c9acbf35dca167709f96.webp",
+     "alt": "I see an elephant. It is a happy elephant.",
+     "sha256": "de155588b360f8d66b642516167f1b85709f8d5595d3c9acbf35dca167709f96",
+     "words": [
+      "elephant"
+     ]
+    },
+    {
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u2/f190c3c4150efaa2ad688eff17a1f967b2512b7829351adb27d30a0753911c2c.webp",
+     "alt": "He can exercise. He is happy!",
+     "sha256": "f190c3c4150efaa2ad688eff17a1f967b2512b7829351adb27d30a0753911c2c",
+     "words": [
+      "exercise"
+     ]
+    },
+    {
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u2/de155588b360f8d66b642516167f1b85709f8d5595d3c9acbf35dca167709f96.webp",
+     "alt": "I see the elephant. I see its ears and eyes.",
+     "sha256": "de155588b360f8d66b642516167f1b85709f8d5595d3c9acbf35dca167709f96",
+     "words": [
+      "elephant"
+     ]
+    },
+    {
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u2/f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815.webp",
+     "alt": "He can run. He runs and runs!",
+     "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815",
+     "words": [
+      "run"
+     ]
+    },
+    {
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u2/7cadf09b8f6081cd9f616ee520181a4c8c233894ab61f5a461c9901fc32edaa5.webp",
+     "alt": "He can run. I see the end!",
+     "sha256": "7cadf09b8f6081cd9f616ee520181a4c8c233894ab61f5a461c9901fc32edaa5",
+     "words": [
+      "run",
+      "end"
+     ]
+    },
+    {
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u2/2f5da3c50b8fd4a5ac7daf834fada12562d26dac28bd4e2d77c5b73305f552df.webp",
+     "alt": "I see a cup of water. The water is blue.",
+     "sha256": "2f5da3c50b8fd4a5ac7daf834fada12562d26dac28bd4e2d77c5b73305f552df",
+     "words": [
+      "water"
+     ]
+    },
+    {
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l07-u2/54fabf1f1c6c579368ce003610611fb0dcebc904e17801e428d18e45e04415f9.webp",
+     "alt": "He can sleep. The end!",
+     "sha256": "54fabf1f1c6c579368ce003610611fb0dcebc904e17801e428d18e45e04415f9",
+     "words": [
+      "sleep"
+     ]
+    }
+   ],
+   "curation_metadata": {
+    "own_story": {
+     "round": "play-open-books-r13",
+     "kind": "unit_fit",
+     "story_id": "unit-fit2-i2-l07-u2",
+     "unit": "i2-l07-u2",
+     "unit_no": 8,
+     "title_ko": "코끼리와 나",
+     "premeet": [],
+     "first_course": 191,
+     "question": {
+      "prompt_ko": "결승 깃발은 어느 그림에 있었나요?",
+      "choices": [
+       1,
+       4,
+       5
+      ],
+      "answer": 1,
+      "evidence": {
+       "illustration": 4,
+       "basis": "picture",
+       "quote": "I see the end!"
+      }
+     },
+     "review": {
+      "kind": "ai_review",
+      "round": 3,
+      "models": [
+       "claude-opus-5-5",
+       "GPT-6 (Codex)"
+      ],
+      "reviewers": [
+       "claude-opus-5-5",
+       "GPT-6 Codex"
+      ],
+      "writer": "claude-opus-5-5"
+     },
+     "passed_file_sha256": "273c28d80d036e6deae172fa5e0ffdd649bd37516ac7b6bffd23280628227a3c"
+    }
+   }
+  },
+  {
+   "id": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+   "source": "manual",
+   "source_id": "own-unitfit2-i2-l08-u4",
+   "title": "The Lion and the Letter",
+   "language": "en",
+   "license": "Vocaflow original (own work)",
+   "copyright_safe_in_kr": true,
+   "status": "ready",
+   "age_band": "kids",
+   "author": "Vocaflow",
+   "word_count": 85,
+   "illustrations": [
+    {
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/7953c9cdac60369bda0dbcb48dd3ecf8f8a80d4762fb847dbbbe7b80620e135a.webp",
+     "alt": "Here is a letter!",
+     "sha256": "7953c9cdac60369bda0dbcb48dd3ecf8f8a80d4762fb847dbbbe7b80620e135a",
+     "words": [
+      "letter"
+     ]
+    },
+    {
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/52d938deb9b4099a426d649d505a45715b17c19f00ecc7d4e60f988f40cab1b9.webp",
+     "alt": "Is the lion at the farm? I see green grass.",
+     "sha256": "52d938deb9b4099a426d649d505a45715b17c19f00ecc7d4e60f988f40cab1b9",
+     "words": [
+      "farm"
+     ]
+    },
+    {
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/648cfe442f37873afeeb15f72f3c31d77ab8332c810926fc8ed777d66ee21d77.webp",
+     "alt": "Is the lion here? I see a lady.",
+     "sha256": "648cfe442f37873afeeb15f72f3c31d77ab8332c810926fc8ed777d66ee21d77",
+     "words": [
+      "lady"
+     ]
+    },
+    {
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/648cfe442f37873afeeb15f72f3c31d77ab8332c810926fc8ed777d66ee21d77.webp",
+     "alt": "The lady is happy. I see a yellow hat.",
+     "sha256": "648cfe442f37873afeeb15f72f3c31d77ab8332c810926fc8ed777d66ee21d77",
+     "words": [
+      "lady"
+     ]
+    },
+    {
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/ebcfc6393e6a7fa353106523b9a31f852fc653ef167111e9abf127eba0534905.webp",
+     "alt": "Is the lion at the lake? I see a blue lake.",
+     "sha256": "ebcfc6393e6a7fa353106523b9a31f852fc653ef167111e9abf127eba0534905",
+     "words": [
+      "lake"
+     ]
+    },
+    {
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/1d70f623eff7c191d147d334665224182e4a0267bec8af4d5a636b414d915280.webp",
+     "alt": "Is the lion at the fire? The fire is hot!",
+     "sha256": "1d70f623eff7c191d147d334665224182e4a0267bec8af4d5a636b414d915280",
+     "words": [
+      "fire"
+     ]
+    },
+    {
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/c22f9f43a8bc7e995da03fd9137538e5ea08fc0fe1b155bbfe1fbd9958e468e0.webp",
+     "alt": "I see food. I see rice and an egg.",
+     "sha256": "c22f9f43a8bc7e995da03fd9137538e5ea08fc0fe1b155bbfe1fbd9958e468e0",
+     "words": [
+      "food"
+     ]
+    },
+    {
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/c9e61a562b81604acbb9f66403bcbfd46741e32c32c32f81134555560eb97288.webp",
+     "alt": "Here is the lion! The lion is happy.",
+     "sha256": "c9e61a562b81604acbb9f66403bcbfd46741e32c32c32f81134555560eb97288",
+     "words": [
+      "lion"
+     ]
+    },
+    {
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/7729185c873c5cfb6c092a9d75f188cd75a6c3196125d3fbf135fb87c6f44ebb.webp",
+     "alt": "I see the lion and the letter.",
+     "sha256": "7729185c873c5cfb6c092a9d75f188cd75a6c3196125d3fbf135fb87c6f44ebb",
+     "words": [
+      "lion",
+      "letter"
+     ]
+    },
+    {
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l08-u4/5addbbc320b03811b29c23dbc48c3d6292ff0e895dc95ce3290fc618453816ac.webp",
+     "alt": "I see a face. It is a happy face!",
+     "sha256": "5addbbc320b03811b29c23dbc48c3d6292ff0e895dc95ce3290fc618453816ac",
+     "words": [
+      "face"
+     ]
+    }
+   ],
+   "curation_metadata": {
+    "own_story": {
+     "round": "play-open-books-r13",
+     "kind": "unit_fit",
+     "story_id": "unit-fit2-i2-l08-u4",
+     "unit": "i2-l08-u4",
+     "unit_no": 16,
+     "title_ko": "사자와 편지",
+     "premeet": [],
+     "first_course": 231,
+     "question": {
+      "prompt_ko": "불은 어느 그림에 있었나요?",
+      "choices": [
+       1,
+       5,
+       4
+      ],
+      "answer": 1,
+      "evidence": {
+       "illustration": 5,
+       "basis": "text",
+       "quote": "Is the lion at the fire? The fire is hot!"
+      }
+     },
+     "review": {
+      "kind": "ai_review",
+      "round": 2,
+      "models": [
+       "claude-opus-5-5",
+       "GPT-6"
+      ],
+      "reviewers": [
+       "claude-opus-5-5",
+       "GPT-6 Codex"
+      ],
+      "writer": "claude-opus-5-5"
+     },
+     "passed_file_sha256": "273c28d80d036e6deae172fa5e0ffdd649bd37516ac7b6bffd23280628227a3c"
+    }
+   }
+  },
+  {
+   "id": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "source": "manual",
+   "source_id": "own-unitfit2-i2-l10-u5",
+   "title": "Sell, Sell, Sell!",
+   "language": "en",
+   "license": "Vocaflow original (own work)",
+   "copyright_safe_in_kr": true,
+   "status": "ready",
+   "age_band": "kids",
+   "author": "Vocaflow",
+   "word_count": 62,
+   "illustrations": [
+    {
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l10-u5/d8c07ad2dfc69b6df219a65e00f20b2ec9619b26b8264e40140a75c637845d58.webp",
+     "alt": "The boy can sell juice. The girl is happy.",
+     "sha256": "d8c07ad2dfc69b6df219a65e00f20b2ec9619b26b8264e40140a75c637845d58",
+     "words": [
+      "sell"
+     ]
+    },
+    {
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l10-u5/e1d400b7ce2173e3bbfad8b74326bb771d09cb8c8eaf1c772f196c2857caae1e.webp",
+     "alt": "I see a pen. It is a blue pen.",
+     "sha256": "e1d400b7ce2173e3bbfad8b74326bb771d09cb8c8eaf1c772f196c2857caae1e",
+     "words": [
+      "pen"
+     ]
+    },
+    {
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l10-u5/538d2b55282e128e769001997c0fc4d2400bcd9cb1235ec0cca6a294f44165fd.webp",
+     "alt": "I see a bell. It is a yellow bell.",
+     "sha256": "538d2b55282e128e769001997c0fc4d2400bcd9cb1235ec0cca6a294f44165fd",
+     "words": [
+      "bell"
+     ]
+    },
+    {
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l10-u5/479e9536d5d0cdb5e9e16839605e7fdc3f25c561062000a25954f6c91d9cde58.webp",
+     "alt": "I see a neck! It is yellow and brown.",
+     "sha256": "479e9536d5d0cdb5e9e16839605e7fdc3f25c561062000a25954f6c91d9cde58",
+     "words": [
+      "neck"
+     ]
+    },
+    {
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l10-u5/170900d1dece84a9ab79784e1bad071a3f1ae04628e38c3b144b7d6a65013898.webp",
+     "alt": "I see two boys. The boy in blue is happy!",
+     "sha256": "170900d1dece84a9ab79784e1bad071a3f1ae04628e38c3b144b7d6a65013898",
+     "words": [
+      "tell"
+     ]
+    },
+    {
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l10-u5/6da6ffdb01d5ae33d071dce441079a60d74fce49ac860214f48b00fd6db3fee3.webp",
+     "alt": "I see rain and a boy. He is wet.",
+     "sha256": "6da6ffdb01d5ae33d071dce441079a60d74fce49ac860214f48b00fd6db3fee3",
+     "words": [
+      "wet"
+     ]
+    },
+    {
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit2-i2-l10-u5/6da6ffdb01d5ae33d071dce441079a60d74fce49ac860214f48b00fd6db3fee3.webp",
+     "alt": "He is wet, but he is happy!",
+     "sha256": "6da6ffdb01d5ae33d071dce441079a60d74fce49ac860214f48b00fd6db3fee3",
+     "words": [
+      "wet"
+     ]
+    }
+   ],
+   "curation_metadata": {
+    "own_story": {
+     "round": "play-open-books-r13",
+     "kind": "unit_fit",
+     "story_id": "unit-fit2-i2-l10-u5",
+     "unit": "i2-l10-u5",
+     "unit_no": 29,
+     "title_ko": "팔아요, 팔아요!",
+     "premeet": [],
+     "first_course": 296,
+     "question": {
+      "prompt_ko": "종은 어느 그림에 있었나요?",
+      "choices": [
+       1,
+       2,
+       3
+      ],
+      "answer": 1,
+      "evidence": {
+       "illustration": 2,
+       "basis": "text",
+       "quote": "I see a bell. It is a yellow bell."
+      }
+     },
+     "review": {
+      "kind": "ai_review",
+      "round": 2,
+      "models": [
+       "claude-opus-5-5",
+       "GPT-6"
+      ],
+      "reviewers": [
+       "claude-opus-5-5",
+       "GPT-6 Codex"
+      ],
+      "writer": "claude-opus-5-5"
+     },
+     "passed_file_sha256": "273c28d80d036e6deae172fa5e0ffdd649bd37516ac7b6bffd23280628227a3c"
+    }
+   }
+  }
+ ]
+}

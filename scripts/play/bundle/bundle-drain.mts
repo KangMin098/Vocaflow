@@ -26,6 +26,7 @@ import { splitPremeet, type PremeetCandidate } from '../../../apps/web/src/lib/p
 import { bookFrequencyOf, withBookCounts } from '../../../apps/web/src/lib/play-factory/story-words'
 import { englishTokens } from '../../../apps/web/src/lib/play-factory/guide-words'
 import { ISLAND_WORDS } from '../../../apps/web/src/lib/play-factory/guide-templates'
+import { loadLocalRows, withLocalBooks } from '../open-books/local-books-overlay.mts'
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const envFile = path.join(repo, 'apps/web/.env.local') // worktree 에는 없을 수 있다 — 그때는 --env-file 로 받은 값을 쓴다
@@ -37,7 +38,11 @@ const args = process.argv.slice(2)
 const cmd = args[0]
 const arg = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined }
 const DIR = path.resolve(arg('dir') ?? path.join(repo, 'scripts/play/bundle/drain'))
-const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } }) as unknown as SupabaseClient
+const realDb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } }) as unknown as SupabaseClient
+// 13차: --local-books <rows.json,…> — 아직 넣지 않은 책 행(build-unit-fit --rows-out)을 읽기 전용으로 덧씌운다(export 계획 전용 · import --commit 금지).
+const LOCAL = arg('local-books')
+if (LOCAL && cmd === 'import' && args.includes('--commit')) throw new Error('--local-books 는 계획 전용(--commit 금지)')
+const db = LOCAL ? withLocalBooks(realDb, loadLocalRows(LOCAL.split(','))) : realDb
 
 interface Slate { stage: number; type: string; stem: boolean; shelf?: string; excluded?: unknown }
 interface Book { id: string; title: string; status: string; age_band: string | null; illustrations: { alt?: string; idx?: number }[] | null; curation_metadata: { play_slate_p500?: Slate } }
