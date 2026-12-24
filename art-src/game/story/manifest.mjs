@@ -7,7 +7,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { ALL_PAGES, ALL_MASTERS as MASTERS, STORY_PAGES, isR8, isR9, isFix } from './story-prompts.mjs'
+import { ALL_PAGES, ALL_MASTERS as MASTERS, STORY_PAGES, isR8, isR9, isFix, isFix10 } from './story-prompts.mjs'
 import { masterFile } from './story-r8.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -30,7 +30,7 @@ for (const p of ALL_PAGES) {
   const attempts = Math.max(0, ...imgKs, ...verdicts.map((v) => v.attempt))
   const wasR7 = STORY_PAGES.some((q) => q[0] === sid && q[2] === n)
   const r7pass = isR8(p) && wasR7 ? verdicts.filter((v) => v.verdict === 'pass').sort((a, b) => a.attempt - b.attempt)[0] : null
-  const row = { story_id: sid, unitNo, page: n, text, attempts, judged: verdicts.length, round: isFix(p) ? 'r9-fix' : isR9(p) ? 'r9' : isR8(p) ? (wasR7 ? 'r8-redraw' : 'r8') : 'r7' }
+  const row = { story_id: sid, unitNo, page: n, text, attempts, judged: verdicts.length, round: isFix10(p) ? 'r10-fix' : isFix(p) ? 'r9-fix' : isR9(p) ? 'r9' : isR8(p) ? (wasR7 ? 'r8-redraw' : 'r8') : 'r7' }
   if (r7pass) row.redraw_from_attempt = r7pass.attempt + 1
   if (last?.verdict === 'pass' && fs.existsSync(png)) {
     const webp = path.join(HERE, sid, `p${n}.webp`)
