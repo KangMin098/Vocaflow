@@ -6,6 +6,7 @@
  * - 목록은 어드민이 정한 파일(scripts/play/own-stories/read-aloud-function-words.json)과 같은 낱말이다.
  *   파일이 저장소에 있으면 read-aloud-fit.test 가 같은지 확인한다.
  */
+import { knowledgeWords } from './word-tokens'
 
 /** 어드민 정본 목록(2026-12-22 · 39개 · 대명사·한정사·지시어·be/조동사·전치사·접속사 + see). 뜻 낱말은 넣지 않는다. */
 export const READ_ALOUD_FUNCTION_WORDS: ReadonlySet<string> = new Set([
@@ -24,9 +25,9 @@ export const READ_ALOUD_FIT = 0.95
 /**
  * 낱말 나누기·아는 낱말 판정은 어드민 readAloudRatio(scripts/play/own-stories/known-ratio.mjs)와 한 글자도 다르지 않게 둔다
  * — 같은 책이 어드민(초안 판정)과 앱(고르기)에서 다른 비율을 내지 않게(독립 검토 4차).
- * 굽은 따옴표는 곧은 따옴표로, dog's·don't 는 한 토큰, 원형은 -es·-s 만.
+ * 앎 판정 낱말(word-tokens.knowledgeWords): 굽은 따옴표(’ ‘ ʼ)는 곧은 따옴표로, 줄임꼴은 풀어서(don't → do + not · dog's → dog), 원형은 -es·-s 만.
  */
-const tokens = (text: string) => text.toLowerCase().replace(/[’']/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? []
+const tokens = (text: string) => knowledgeWords(text)
 const isKnown = (word: string, known: ReadonlySet<string>) => known.has(word) || (word.endsWith('es') && known.has(word.slice(0, -2))) || (word.endsWith('s') && known.has(word.slice(0, -1)))
 
 export interface ReadAloudFit {

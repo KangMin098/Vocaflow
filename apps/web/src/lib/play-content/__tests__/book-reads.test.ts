@@ -149,18 +149,25 @@ describe('today book slot in the day order (PLAY_METHOD_ALIGNMENT §3.2)', () =>
   })
 })
 
-describe('낱말 가르기 — 굽은 따옴표(17차)', () => {
-  it('don’t · I’m · Pip’s 는 곧은 따옴표와 같은 낱말로 센다', () => {
+describe('낱말 가르기 — 굽은 따옴표(17차) · 줄임꼴 풀기', () => {
+  it('don’t · I’m · Pip’s 는 곧은 따옴표와 같은 낱말로 센다 · 줄임꼴은 풀어서 센다', () => {
     const curly = bookTokens(book('curly', ['I don’t see Pip’s hat. I‘m ok. Itʼs fun.']))
     const straight = bookTokens(book('straight', ["I don't see Pip's hat. I'm ok. It's fun."]))
     expect(curly).toEqual(straight)
-    expect(curly.counts["don't"]).toBe(1)
+    // don't → do + not · I'm → i + am · It's → it + is (모두 기능어) · Pip's → pip
+    expect(curly.counts["don't"]).toBeUndefined()
     expect(curly.counts.don).toBeUndefined()
     expect(curly.counts.t).toBeUndefined()
-    expect(curly.totalTokens).toBe(9)
+    expect(curly.counts).toEqual({ see: 1, pip: 1, hat: 1, ok: 1, fun: 1 })
+    expect(curly.totalTokens).toBe(12)
   })
-  it('굽은 따옴표 책도 아는 낱말로 다 덮인다', () => {
+  it('줄임꼴은 기능어가 아니다 — 뜻 낱말 부분은 따로 판정된다', () => {
+    expect(bookTokens(book('wont', ['We won’t go.'])).counts).toEqual({ will: 1, go: 1 })
+    expect(bookTokens(book('lets', ['Let’s go.'])).counts).toEqual({ let: 1, us: 1, go: 1 })
+  })
+  it('굽은 따옴표 책: can’t 는 can + not 으로 덮인다(둘 다 기능어)', () => {
     const b = book('cant', ['I can’t run.'])
-    expect(bookCoverage(b, ["can't", 'run'], now)).toBe(1)
+    expect(bookCoverage(b, ['run'], now)).toBe(1)
+    expect(bookCoverage(b, [], now)).toBeLessThan(1)
   })
 })

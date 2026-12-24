@@ -10,6 +10,7 @@ import { COVERAGE, GRADUATION, type BookMaterials, type BookQuestion, type Motto
 import type { ReadSource, ReadWay } from './reading-amount'
 import { readAloudChoice } from './read-aloud-fit'
 import { stageOf } from './stages'
+import { knowledgeWords } from './word-tokens'
 import { planStoryMeet, type StoryMeetWord } from './story-meet'
 
 /** 읽기 방식 — 쉬운 순: aloud(읽어 주기) < together(같이 읽기: 줄을 누르면 소리) < alone(혼자 읽기). */
@@ -210,9 +211,9 @@ const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'and', 'or', 'but', 'is', 'am'
 export function bookTokens(book: Pick<TodayBook, 'pages'>): { counts: Record<string, number>; totalTokens: number } {
   const counts: Record<string, number> = {}
   let totalTokens = 0
-  // 17차: 굽은 따옴표(’ ‘)·변형 아포스트로피(ʼ)는 곧은 따옴표와 같게 — don’t 가 don·t 로 갈라지지 않게(read-aloud-fit 과 같은 원칙).
-  for (const page of book.pages) for (const raw of page.text.toLowerCase().replace(/[‘’ʼ]/g, "'").match(/[a-z']+/g) ?? []) {
-    const word = raw.replace(/'s$/, '')
+  // 앎 판정(적합도) 낱말 — word-tokens.knowledgeWords: 굽은 따옴표(’ ‘ ʼ)는 곧은 따옴표와 같게(17차),
+  // 줄임꼴은 풀어 낱말마다 따로 센다(can't → can + not · it's → it + is · Pip's → pip). 읽기 양(낱말 수)은 reading-amount.bookWordCount.
+  for (const page of book.pages) for (const word of knowledgeWords(page.text)) {
     totalTokens += 1
     if (!FUNCTION_WORDS.has(word)) counts[word] = (counts[word] ?? 0) + 1
   }

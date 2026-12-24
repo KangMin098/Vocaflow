@@ -11,6 +11,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
+import { normalizeQuotes } from '../../../apps/web/src/lib/play-content/word-tokens'
 
 const sharp = createRequire(path.resolve('package.json'))('sharp') as typeof import('sharp')
 const [packetDir, out] = process.argv.slice(2)
@@ -57,7 +58,8 @@ for (const s of passed.stories) {
     uploads.push({ local: file, object, sha256: h, bytes: buf.length })
     ill.push({ idx: i, url: `${STORAGE}/${object}`, alt: p.text, sha256: h, ...(p.picture.focus ? { focus: p.picture.focus } : {}), ...(p.picture.words ? { words: p.picture.words } : {}) })
   }
-  const words = s.pages.map((p) => p.text).join(' ').match(/[A-Za-z]+(?:'[a-z]+)?/g)?.length ?? 0
+  // 읽기 양(겉 낱말 수) — 줄임꼴은 한 낱말(don’t = 1). 서버 play_record_book_read(17차)와 같게 굽은 따옴표만 곧은 ' 로 바꾼 뒤 센다.
+  const words = normalizeQuotes(s.pages.map((p) => p.text).join(' ')).match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)?.length ?? 0
   const meta = { own_story: { round: 'play-open-books-r3', unit: s.unit, sight_words: s.sight_words ?? [], story_words: s.story_words ?? [], known_ratio: s.ratio, review: { kind: 'ai_review', round: s.review_round, models: ['claude-opus-5-5', 'GPT-6 Codex'] }, passed_file_sha256: sha(passedRaw) } }
   rows.push(`  (${q('manual')}, ${q(`own-island1-${s.id}`)}, ${q(titleOf(s.id))}, 'en', ${q('Vocaflow original (own work)')}, true, 'ready', 'kids', 'Vocaflow', ${words}, ${q(JSON.stringify(ill))}::jsonb, ${q(JSON.stringify(meta))}::jsonb)`)
 }

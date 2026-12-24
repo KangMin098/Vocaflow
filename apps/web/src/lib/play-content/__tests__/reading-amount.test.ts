@@ -127,6 +127,9 @@ describe('책 값(서버가 정한다)', () => {
   it('낱말 수: 꾸러미 값 우선, 없으면 본문', () => {
     expect(bookWordCount({ pages })).toBe(9)
     expect(bookWordCount({ pages, wordCount: 120 })).toBe(120)
+    // 읽기 양은 겉 낱말 — 줄임꼴은 한 낱말, 굽은 따옴표도 곧은 따옴표와 같다(서버 play_record_book_read 17차와 같은 수)
+    expect(bookWordCount({ pages: [{ image: '', imageAlt: '', audio: '', text: 'I don’t see Pip‘s hat. Itʼs fun.' }] })).toBe(7)
+    expect(bookWordCount({ pages: [{ image: '', imageAlt: '', audio: '', text: "I don't see Pip's hat. It's fun." }] })).toBe(7)
     // 계약 판 8 §21: 꾸러미 0 = 글 없는 책 — 쪽 글(그림 설명)로 다시 세지 않는다
     expect(bookWordCount({ pages, wordCount: 0 })).toBe(0)
     expect(bookWordCount({ pages, wordCount: -3 })).toBe(9)

@@ -9,6 +9,7 @@
  * 시각은 기록 값(at)과 주입한 now 로만 다룬다.
  */
 import type { TodayBook, TodayBookMode } from './book-reads'
+import { normalizeQuotes } from './word-tokens'
 
 export type ReadWay = 'alone' | 'together' | 'aloud' | 'listen'
 export type ReadSource = 'today' | 'more' | 'shelf' | 'listen-only'
@@ -88,7 +89,8 @@ export function dwellSummary(pageCount: number, pageSeconds: readonly unknown[] 
 export function bookWordCount(book: Pick<TodayBook, 'pages'> & { wordCount?: number }): number {
   if (typeof book.wordCount === 'number' && Number.isInteger(book.wordCount) && book.wordCount >= 0) return Math.min(READING_LIMITS.wordCount, book.wordCount)
   let total = 0
-  for (const page of book.pages) total += (page.text.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) ?? []).length
+  // 읽기 양(겉 낱말 수) — 줄임꼴은 한 낱말(don’t = 1). 서버 play_record_book_read(17차)처럼 굽은 따옴표만 곧은 ' 로 바꾼 뒤 센다.
+  for (const page of book.pages) total += (normalizeQuotes(page.text).match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) ?? []).length
   return Math.min(READING_LIMITS.wordCount, total)
 }
 

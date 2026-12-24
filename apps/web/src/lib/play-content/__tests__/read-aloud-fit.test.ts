@@ -43,11 +43,15 @@ describe('readAloudFit — 뜻 낱말 비율', () => {
     expect(fit.ratio).toBeCloseTo(READ_ALOUD_FIT)
     expect(readAloudFit(below.map(text => ({ text })), known19)).toMatchObject({ total: 20, known: 18, fits: false })
   })
-  it('어드민 readAloudRatio 와 같은 나누기: -s·-es 원형 · -ies 는 원형으로 보지 않음 · 굽은 따옴표 · 소유격은 한 토큰', () => {
+  it('어드민 readAloudRatio 와 같은 나누기: -s·-es 원형 · -ies 는 원형으로 보지 않음 · 굽은 따옴표 · 줄임꼴 풀기 · 소유격 떼기', () => {
     expect(readAloudFit([{ text: 'Dogs runs. Boxes!' }], ['dog', 'run', 'box'])).toMatchObject({ total: 3, known: 3, fits: true })
     expect(readAloudFit([{ text: 'Puppies' }], ['puppy'])).toMatchObject({ total: 1, known: 0 })
-    expect(readAloudFit([{ text: 'Don’t' }], ["don't"])).toMatchObject({ total: 1, known: 1 })
-    expect(readAloudFit([{ text: "Dog's ball" }], ['dog', 'ball'])).toMatchObject({ total: 2, known: 1 })
+    // 줄임꼴은 풀어서 본다: Don’t → do(기능어) + not(뜻 낱말)
+    expect(readAloudFit([{ text: 'Don’t' }], ['not'])).toMatchObject({ total: 1, known: 1 })
+    expect(readAloudFit([{ text: 'Don’t' }], ["don't"])).toMatchObject({ total: 1, known: 0 })
+    expect(readAloudFit([{ text: 'We won‘t jump. Itʼs fun.' }], ['will', 'jump', 'fun'])).toEqual(readAloudFit([{ text: "We won't jump. It's fun." }], ['will', 'jump', 'fun']))
+    expect(readAloudFit([{ text: 'We won‘t jump.' }], ['will', 'jump'])).toMatchObject({ total: 3, known: 2 })
+    expect(readAloudFit([{ text: "Dog's ball" }], ['dog', 'ball'])).toMatchObject({ total: 2, known: 2 })
   })
   it('뜻 낱말이 없으면 0(맞지 않음)', () => {
     expect(readAloudFit([{ text: 'I see the. A my is here.' }], [])).toMatchObject({ total: 0, ratio: 0, fits: false })
