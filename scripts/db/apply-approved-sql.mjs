@@ -15,7 +15,10 @@
 //     [--rollback <down.sql> <down-sha256>]  — 함수 본문이 있는 파일이면 필수
 //     [--record <version> <name>]  — 마이그레이션이면 대조가 통과한 뒤 같은 연결에서 supabase_migrations.schema_migrations 에 남긴다(이미 있으면 멈춘다)
 //     [--check-only]  — DB 에 붙지 않고 ①②와 sha·함수 md5 만 출력한다
-//     [--pg <pg 모듈 경로>] [--ca <CA 파일>]
+//     [--pg <pg 모듈 경로>] [--ca <CA 파일>]  — Postgres 직접 연결(SUPABASE_DB_URL)일 때만
+//
+// 연결(2026-12-25): SUPABASE_DB_URL 이 있으면 Postgres 직접, 없으면 SUPABASE_ACCESS_TOKEN 으로 관리 API(MCP 와 같은 길 · DB 비밀번호 불필요).
+//   토큰은 셸 환경에서만 읽고 출력하지 않는다. DB 비밀번호는 바꾸지 않는다(다른 곳 연결이 끊긴다).
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -52,14 +55,44 @@ for (const f of fileFns) console.log(`  함수 ${f.schema}.${f.name} 본문 md5 
 if (rollback) console.log(`  되돌리기 ${path.basename(rollback.file)} sha ${rollback.sha}`)
 if (argv.includes('--check-only')) process.exit(0)
 
+const DEV_PROJECT = 'jajenrevcbmrpaliomxv'
 const url = process.env.SUPABASE_DB_URL
-if (!url) throw new Error('SUPABASE_DB_URL 없음')
-if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 프로젝트가 아니다 — 멈춘다')
+const token = process.env.SUPABASE_ACCESS_TOKEN
+const client = url ? pgClient(url) : token ? apiClient(token) : null
+if (!client) throw new Error('SUPABASE_DB_URL(Postgres 직접) 도 SUPABASE_ACCESS_TOKEN(관리 API) 도 없다 — 멈춘다')
+console.log(`연결 · ${url ? 'Postgres 직접(SUPABASE_DB_URL)' : '관리 API(SUPABASE_ACCESS_TOKEN — MCP 와 같은 길)'}`)
 
-const pgDir = opt('--pg', 'D:/workspace/Vocaflow-ec-smoke/scripts/csat/error-evidence/isolated-pg/node_modules')
-const { Client } = createRequire(path.join(pgDir, 'x.js'))('pg')
-const ca = opt('--ca', 'D:/workspace/Vocaflow-ec-reveal/tmp/reveal-db-deployment/supabase-ca.crt')
-const client = new Client({ connectionString: url.replace(/[?&]sslmode=[^&]*/, ''), ssl: { ca: fs.readFileSync(ca, 'utf8'), rejectUnauthorized: true } })
+/** Postgres 직접 — DB 비밀번호가 든 주소. */
+function pgClient(dbUrl) {
+  if (!dbUrl.includes(DEV_PROJECT)) throw new Error('개발 프로젝트가 아니다 — 멈춘다')
+  const pgDir = opt('--pg', 'D:/workspace/Vocaflow-ec-smoke/scripts/csat/error-evidence/isolated-pg/node_modules')
+  const { Client } = createRequire(path.join(pgDir, 'x.js'))('pg')
+  const ca = opt('--ca', 'D:/workspace/Vocaflow-ec-reveal/tmp/reveal-db-deployment/supabase-ca.crt')
+  return new Client({ connectionString: dbUrl.replace(/[?&]sslmode=[^&]*/, ''), ssl: { ca: fs.readFileSync(ca, 'utf8'), rejectUnauthorized: true } })
+}
+
+/**
+ * 관리 API(https://api.supabase.com/v1/projects/<id>/database/query) — 개인 접근 토큰. DB 비밀번호가 필요 없다(MCP · fix-migration-history-statements 와 같은 길).
+ * 이 API 는 자리표시자($1)를 받지 않으므로 러너가 넘기는 값(문자열 · 문자열 배열)만 리터럴로 바꿔 넣는다. 승인 파일 본문은 값 없이 그대로 보낸다.
+ */
+function apiClient(accessToken) {
+  const lit = (v) => (Array.isArray(v) ? `array[${v.map(lit).join(',')}]::text[]` : `'${String(v).replace(/'/g, "''")}'`)
+  return {
+    async connect() {},
+    async end() {},
+    async query(text, params) {
+      const query = params ? text.replace(/\$(\d+)/g, (_, n) => lit(params[Number(n) - 1])) : text
+      const res = await fetch(`https://api.supabase.com/v1/projects/${DEV_PROJECT}/database/query`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ query }),
+      })
+      if (!res.ok) throw new Error(`관리 API ${res.status}: ${(await res.text()).slice(0, 300)}`)
+      const rows = await res.json()
+      return { rows: Array.isArray(rows) ? rows : [], rowCount: Array.isArray(rows) ? rows.length : 0 }
+    },
+  }
+}
 
 async function dbBodies(fns) {
   if (!fns.length) return []
