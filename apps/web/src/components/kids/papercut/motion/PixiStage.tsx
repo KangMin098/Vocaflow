@@ -11,7 +11,6 @@ import { registerSnapshot } from '../game-art/hold'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Application, Container } from 'pixi.js'
 import { FrameGovernor, type Feature } from './core'
-import { STAGE_INIT, takeStage } from './stage-pool'
 
 type Pixi = typeof import('pixi.js')
 
@@ -39,7 +38,7 @@ export type SceneHandle = {
 }
 
 /** 측정용 — 검사 도구가 읽는다(값만, 비밀 없음) */
-export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[]; pooled?: boolean }
+export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[] }
 declare global { interface Window { __pcMotion?: Record<string, MotionStats> } }
 
 const IDLE_30FPS_MS = 10_000
@@ -69,10 +68,8 @@ export function redrawStagesIn(root: Element | null): void {
   for (const [host, draw] of redrawers) if (root.contains(host)) draw()
 }
 
-export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, className, style, paused = false, lazy = false, pool }: {
+export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, className, style, paused = false, lazy = false }: {
   name: string
-  /** 미리 세운 앱(stage-pool.prewarmStage 의 이름)이 있으면 넘겨받는다 */
-  pool?: string
   /** 잠깐 그리기를 멈춘다(마지막 그림은 그대로 남는다) — 바다→섬 당기는 동안 뒤에 남은 바다 물결처럼 보이는 동안 다시 그릴 까닭이 없는 때 */
   paused?: boolean
   /** 돌면서 세울 때도 큰 한 덩어리 일(WebGL 준비 · 장면 짓기)을 한가한 틈에 한다(r10 — 바다에서 막 들어온 섬: 핍이 걷는 프레임 사이에 끼지 않게) */
@@ -93,8 +90,6 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
   pausedRef.current = paused
   const lazyRef = useRef(lazy)
   lazyRef.current = lazy
-  const poolRef = useRef(pool)
-  poolRef.current = pool
   const applyRef = useRef<(() => void) | null>(null)
   // 돌기 시작한 뒤 남은 프레임 수(0 = 알렸음)
   const drawnWait = useRef(2)
@@ -127,24 +122,20 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         PIXI = await import('pixi.js')
         if (cancelled) return
         if (!PIXI.isWebGLSupported()) throw new Error('webgl-unsupported')
-        // r13 — 홈에서 한가할 때 미리 세운 앱(stage-pool)이 있으면 넘겨받는다: WebGL 초기화·기본 셰이더가 이미 끝나 장면 짓기·텍스처만 남는다
-        const pooled = poolRef.current ? await takeStage(poolRef.current) : null
-        if (cancelled) { pooled?.destroy(true, { children: true }); return }
-        stats.pooled = !!pooled
-        if (pooled) {
-          app = pooled
-          app.resizeTo = el
-          app.resize()
-        } else {
-          await gate(600)
-          if (cancelled) return
-          app = new PIXI.Application()
-          await app.init({
-            ...STAGE_INIT, // 종이 그림은 가장자리 계단이 거의 안 보여 antialias 를 끈다(물 셰이더 단계가 가벼워진다) · 누름은 같은 자리 DOM 단추라 Pixi 이벤트를 끈다(측정 ×4: 누를 때 17ms)
-            resolution: Math.min(window.devicePixelRatio || 1, 2),
-            resizeTo: el,
-          })
-        }
+        await gate(600)
+        if (cancelled) return
+        app = new PIXI.Application()
+        await app.init({
+          preference: ['webgl'] as unknown as 'webgl',
+          backgroundAlpha: 0,
+          antialias: false, // 종이 그림은 가장자리 계단이 거의 안 보이고, 끄면 물 셰이더 단계가 가벼워진다
+          autoDensity: true,
+          resolution: Math.min(window.devicePixelRatio || 1, 2),
+          resizeTo: el,
+          autoStart: false,
+          // 장면 층은 누름을 받지 않는다(누름은 같은 자리 DOM 단추) — Pixi 이벤트 체계의 문서 전체 pointermove 히트 테스트를 끈다(측정 ×4: 누를 때 17ms)
+          eventFeatures: { move: false, globalMove: false, click: false, wheel: false },
+        })
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
         app.canvas.setAttribute('aria-hidden', 'true')
         app.canvas.dataset.pixiScene = name

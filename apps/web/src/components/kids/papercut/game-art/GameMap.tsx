@@ -496,7 +496,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   }, [bg, late, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
     <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
-      {stageOn && <PixiStage name="island1" pool="island1" build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
+      {stageOn && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
