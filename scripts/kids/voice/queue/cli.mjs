@@ -8,6 +8,8 @@
 //   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run  승인 항목만 그날 몫만 보낸다(한국 17시 뒤).
 //   node scripts/kids/voice/queue/cli.mjs publish [--set clear] --book <id[,id…]> | --books <파일>   통과 쪽 소리 올리기·꾸러미 낭독 칸 쓰기 계획(DRY-RUN). 책 목록 없으면 거절(7차).
 //     실제 쓰기는 --commit 과 VOICE_PUBLISH_APPROVED=1 둘 다 있어야 한다(publish.mjs). 연출표가 있는 책은 문장 클립·narration_v2·page_words 도.
+//   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs batch-submit [--max N] [--job-size N] [--dry]  목소리 하나 승인 대기 항목을 Batch API 로(절반 값 · 대화형 몫과 따로 · 18차).
+//   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs batch-collect   끝난 배치를 거둬 run 과 같은 검증으로 장부·파일에. batch-status 는 작업 상태만.
 //   node scripts/kids/voice/queue/cli.mjs publish --index [--commit]   색인 voice-g1.json 의 sha256 맵 채우기(장부 통과 클립).
 import crypto from 'node:crypto'
 import fs from 'node:fs'
@@ -242,6 +244,39 @@ async function main() {
       const { runDay } = await import('./run.mjs')
       await runDay(fresh, ledger, ctx.cfg, { ...(await runOrder(val('stock'))), save:() => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) } })
       console.log(await completion(ledger))
+    } finally { lock.release() }
+    return
+  }
+  if (cmd === 'batch-status') {
+    const { batchEstimate, pickBatch } = await import('./batch.mjs')
+    const bs = q.batches ?? []
+    console.log(JSON.stringify({ jobs: bs.length, pending: bs.filter((b) => b.state === 'pending').map((b) => `${b.display} ${b.ids.length}`), done: bs.filter((b) => b.state === 'done').length, lost: bs.filter((b) => b.state === 'lost').length, sent_items: q.items.filter((i) => i.state === 'sent' && i.batch).length, eligible: batchEstimate(pickBatch(q, { order: (await runOrder(val('stock'))).order }), ctx.cfg) }))
+    return
+  }
+  if (cmd === 'batch-submit' || cmd === 'batch-collect') {
+    const { acquireLock } = await import('./lock.mjs')
+    const lock = acquireLock()
+    if (!lock.ok) { console.error(`다른 run 이 돌고 있다(pid ${lock.holder?.pid ?? '?'} · ${lock.holder?.at ?? '?'}) — 멈춤`); process.exit(5) }
+    try {
+      const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
+      const save = () => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) }
+      if (cmd === 'batch-collect') {
+        const { batchCollect } = await import('./run.mjs')
+        console.log(JSON.stringify(await batchCollect(fresh, ledger, ctx.cfg, { save })))
+        console.log(dailyLine(fresh, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg))
+        console.log(await completion(ledger))
+        return
+      }
+      const { batchEstimate, pickBatch, submitBatches } = await import('./batch.mjs')
+      const items = pickBatch(fresh, { order: (await runOrder(val('stock'))).order, max: Number(val('max') ?? Infinity) })
+      console.log(`배치 보낼 것 ${JSON.stringify(batchEstimate(items, ctx.cfg))}`)
+      if (flag('dry') || !items.length) return
+      if (process.env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
+      const { loadKey } = await import('../gemini-tts.mjs')
+      const key = loadKey()
+      if (!key) throw new Error('Gemini 키 없음')
+      const made = await submitBatches(fresh, ctx.cfg, { key, items, jobSize: Number(val('job-size') ?? 20), save })
+      console.log(`배치 작업 ${made.length} · 요청 ${made.reduce((a, b) => a + b.ids.length, 0)}`)
     } finally { lock.release() }
     return
   }

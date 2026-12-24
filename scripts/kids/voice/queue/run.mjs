@@ -26,7 +26,7 @@ async function postOnce(url, body, key) {
   return { status: res.status, json, detail: text.slice(0, 200) }
 }
 
-async function listenModel(key) {
+export async function listenModel(key) {
   const res = await fetch(`${API}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } })
   const names = ((await res.json()).models ?? []).map((m) => m.name.replace(/^models\//, ''))
   return names.filter((n) => /^gemini-[\d.]+-flash$/.test(n)).sort().reverse()[0] || names.find((n) => /flash/.test(n) && !/tts|image|live|audio/.test(n))
@@ -48,7 +48,7 @@ async function generate(model, parts, key) {
 }
 
 /** 받아 적기 429 — 그날 받아 적기를 멈추게 하는 신호(다른 실패는 지금처럼 빈 글로 다룬다). */
-class Listen429 extends Error {}
+export class Listen429 extends Error {}
 const is429 = (e) => e?.status === 429
 async function heardOrEmpty(p) { try { return await p } catch (e) { if (is429(e)) throw new Listen429('listen_429'); return '' } }
 
@@ -117,7 +117,7 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
   return line
 }
 
-async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName, qd, now }) {
+export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName, qd, now }) {
   const d = day(q, qd)
   const samples = pcmToFloat(pcm)
   d.made_seconds += samples.length / rate
@@ -185,6 +185,28 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
 }
 
 /** 고유명사 말뭉치(순수): 대기열에서 같은 책의 모든 대본 문장(중복 없이). 책이 아니면 null — 요청 대본만 쓴다. */
+/**
+ * 배치 거두기(batch.mjs collectBatches) — 대화형 run 과 같은 검증(finishItem)·쪼개기(halve)를 쓴다. 받아 적기 429 면 그날 받아 적기 멈춤(대화형과 같음).
+ * 배치는 대화형 몫(tts_calls)을 쓰지 않는다. VOICE_GEN_APPROVED=1 필요(장부·파일을 쓴다).
+ */
+export async function batchCollect(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, fetchImpl = fetch } = {}) {
+  if (env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
+  const key = loadKey()
+  if (!key) throw new Error('Gemini 키 없음')
+  const qd = quotaDay(now(), cfg.reset_hour_kst)
+  if (day(q, qd).listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 거두지 않는다`); return { stopped: true } }
+  const listenName = await listenModel(key)
+  const { collectBatches } = await import('./batch.mjs')
+  const out = await collectBatches(q, {
+    key, resetHour: cfg.reset_hour_kst, now, save, log, fetchImpl,
+    finish: (it, audio) => finishItem(q, ledger, cfg, it, audio, { key, listenName, qd, now }),
+    halve: (it, why) => halve(q, it, why, now().toISOString()),
+    isStop: (e) => { if (e instanceof Listen429) { day(q, qd).listen_stopped = '429'; return true } return false },
+  })
+  save()
+  return out
+}
+
 export function bookCorpus(q, item) {
   if (!item?.book_id) return null
   const out = new Set()
