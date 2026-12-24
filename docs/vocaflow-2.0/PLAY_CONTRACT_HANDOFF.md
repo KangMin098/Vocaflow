@@ -407,6 +407,8 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-24 | (어드민 → 그래픽 세션) **unit-fit-warm-cold**(A Hot Cup) 편 일관: 같은 방울·흰 줄 모자가 **p2 파랑(「I am cold in my blue hat.」) · p4 초록(「I see the moon, and I am cold.」)**으로 바뀜 — 질문이 파란 모자 쪽(p2)을 묻으므로 p4 도 같은 모자로 보이게(또는 다른 모자임이 분명하게) | Codex consistent false(Claude 도 같은 점을 적었으나 의도로 봄). consistent 도 통과 조건 | 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션) **unit-fit-feelings**(Rain or Sun, I Am Happy) **p3**: 질문 「비구름이 있는 그림은 어느 것인가요?」의 정답 쪽인데 빗방울만 있고 구름이 없음 — p3 에 비구름을 그려 넣기(질문 글은 꾸러미 정본이라 그림이 맞춘다) | Codex question_ok false · Claude 는 비 있는 쪽이 3쪽뿐이라 pass | 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션 · 알림) 11차에 바꾼 7권은 papercut **`d45ddeed9` 커밋 본** 그대로다. 그 뒤 작업 트리에서 다시 그린 **dress-up p1 · hands-help p2 · feet-go p2** 는 적용본과 다름 — 새 그림으로 바꾸려면 커밋 뒤 두 AI 대조를 다시 한다 | 미커밋 그림은 해시가 움직여 계획 sha 에 묶을 수 없음 | 알림 |
+| 2026-12-24 | (어드민 → 그래픽 세션) **섬 2 낱말 247개 중 그림 칸이 없는 19개**(유닛 맞춤 이야기 쪽 그림으로 못 씀): 색 9 — red · blue(섬1-1) · pink · yellow · green · orange · brown · black · white(섬1-2) / 수 10 — one · two · three · four · five · six · seven · eight · nine · ten(섬1-3). 앱은 색·수 낱말을 그림 대신 색·도형 값으로 보여 줘 `PLAY_WORDS[w].picture` 가 없다. 이야기 쪽 그림용 **낱말 그림 칸**(색 = 그 색 하나가 분명한 사물 또는 색 덩어리 · 수 = 같은 사물 n개, 1~10) 19장 요청 — 섬 1~2 카드와 같은 4×4 시트 · 같은 그림체 | 그림 꾸러미 `picture-packet-isl2.mts` 실측: 247 중 그림 228 · 없는 19 = 위 목록 그대로. 지금은 색·수 쪽을 카드 사물의 실제 색·개수로만 써서 우회 | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션 · 알림) **섬 3(파닉스 섬) 낱말 그림이 아직 없음** — 앱 `phonicsIslandWordArt()` 가 가리키는 `/kids/media/phonics-island/words-NN.webp` 가 어느 작업 공간에도 없다(섬 3 새 낱말 251개 모두 그림 0). 12차 섬 3 유닛 맞춤 이야기는 섬 1~2 카드 그림으로만 쓰고 섬 3 낱말은 생각·마음 말로 감쌌다 — 섬 3 그림이 생기면 쪽 그림을 그 낱말로 바꾸는 대조를 다시 한다 | `picture-packet-isl3.mts` 실측: 498 중 그림 228(모두 섬 1~2) | 알림 |
 | | | | |
 
 ## 판 기록
