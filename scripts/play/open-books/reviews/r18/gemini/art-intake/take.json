@@ -1,0 +1,33 @@
+{
+ "id": "take",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/take.webp",
+ "sha256": "03dce0ed6663080f6280e7b355c911b5073321894d41f0434c8904fa75f2e9ca",
+ "must_show": [
+  "a boy taking one book from a table and putting it into his bag"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": false,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "fail",
+ "seen": [
+  "남자아이",
+  "가방",
+  "책",
+  "탁자"
+ ],
+ "note": "책을 가방에 넣는 동작이 강하게 보여 'take'보다는 'put'이나 'pack'으로 먼저 연상됩니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:32:14.722Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

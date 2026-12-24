@@ -6,6 +6,7 @@
 //   값이 이벤트에 없으면 알 수 없으므로 그 자리에서 멈춘다(넘겨짚고 계속하지 않는다).
 // 실행: node scripts/play/open-books/codex-r17.mjs --export <export 폴더> [--chunks 01,02] [--jobs 3] [--limit 80] [--execute]
 //   --execute 없으면 부를 책과 명령만 찍는다.
+// Gemini 로 같은 판정(18차): node --env-file=<main>/apps/web/.env.local <main>/scripts/play/gemini-judge/judge.mjs text-picture --input <export>/chunk-NN.json --draft <export>/chunk-NN.claude.json --out <폴더> — 출력 = codex/<bookId>.json 과 같은 모양.
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'

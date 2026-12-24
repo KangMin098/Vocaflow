@@ -67,6 +67,8 @@ export interface StockBook {
   premeetWords?: string[]
   /** 계약 판 14 — 그 책의 이름 낱말(elements.premeet.names · 소문자) · 모르는 낱말로 세지 않는다 */
   nameWords?: string[]
+  /** 계약 판 15 — 꾸러미 elements.listen_read.press_words(readListenRead) · 칸이 없으면 undefined */
+  pressWords?: string[]
 }
 
 /** 열림 조건의 낭독 — 또렷한 벌이 모든 문장에(보완 1). */
@@ -227,6 +229,8 @@ export type DevOpenBook = {
   groups: BandGroup[]; usageBands: IslandBand[]; meaningLemmas: string[]; premeetWords: string[]
   /** 계약 판 14(선택) — 이름 낱말(소문자). 적합도에서 뺀다(listenReadChoice). 앞 판 앱은 읽지 않아도 된다. */
   nameWords: string[]
+  /** 계약 판 15(선택) — 눌러 들을 낱말(꾸러미 listen_read.press_words). 있으면 listenReadChoice 에 pressWords 로 넘긴다 · 없으면 키 없음(계산값). */
+  pressWords?: string[]
 }
 export function groupsOf(b: StockBook): BandGroup[] {
   return [...new Set(bandsOf(b).map((k) => BANDS.find((d) => d.key === k)!.group))]
@@ -238,6 +242,7 @@ export function devOpenOf(books: StockBook[]): DevOpenBook[] {
     .map((b) => ({
       bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud',
       groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
+      ...(b.pressWords ? { pressWords: b.pressWords } : {}),
     }))
 }
 

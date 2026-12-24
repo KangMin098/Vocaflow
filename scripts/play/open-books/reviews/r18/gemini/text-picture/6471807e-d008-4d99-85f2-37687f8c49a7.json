@@ -1,0 +1,71 @@
+{
+ "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+ "pages_seen": 7,
+ "title_pages": {
+  "verdict": "agree",
+  "note": "표지나 판권 쪽 없이 0쪽부터 본문 이야기가 시작됩니다."
+ },
+ "text_picture": {
+  "verdict": "pass",
+  "note": "아침 기상부터 소풍 소식, 화장실로 달려가는 장면까지 본문 글과 삽화가 잘 일치합니다."
+ },
+ "question": {
+  "verdict": "agree",
+  "note": "동물원 소풍 소식을 언급하는 4쪽을 고르는 질문으로 명확하고 오답과 구분이 확실합니다."
+ },
+ "usage": {
+  "verdict": "agree",
+  "bands": [
+   "5-6",
+   "open"
+  ],
+  "mode": "together",
+  "note": "반복되는 표현 속에 낯선 어휘가 섞여 있어 낭독을 들으며 함께 읽기에 알맞습니다."
+ },
+ "premeet": [
+  {
+   "word": "morning",
+   "verdict": "agree",
+   "note": "0쪽에 아침 해와 수탉이 잘 표현되어 있습니다."
+  },
+  {
+   "word": "wake",
+   "verdict": "agree",
+   "note": "동작 동사로 특정 사물로 가리키기 어려워 null이 적절합니다."
+  },
+  {
+   "word": "brush",
+   "verdict": "agree",
+   "note": "2쪽에 칫솔이 명확하게 그려져 있습니다."
+  },
+  {
+   "word": "bath",
+   "verdict": "agree",
+   "note": "2쪽에 목욕통과 비누, 물통이 잘 나타나 있습니다."
+  },
+  {
+   "word": "breakfast",
+   "verdict": "agree",
+   "note": "2쪽에 아침 식사로 준비된 음식(이들리)이 잘 보입니다."
+  },
+  {
+   "word": "school",
+   "verdict": "agree",
+   "note": "3쪽에 학교 건물이 명확하게 표현되어 있습니다."
+  },
+  {
+   "word": "class",
+   "verdict": "agree",
+   "note": "추상적인 개념으로 그림에서 특정 대상을 짚기 어려워 null이 적절합니다."
+  },
+  {
+   "word": "zoo",
+   "verdict": "agree",
+   "note": "4쪽에 우리에 갇힌 사자와 코끼리가 있는 동물원 모습이 잘 드러납니다."
+  }
+ ],
+ "names": {
+  "verdict": "agree",
+  "note": "본문에 인물이나 장소의 고유명사가 없습니다."
+ }
+}

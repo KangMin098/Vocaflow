@@ -12,6 +12,7 @@
 // 사용(어드민 작업 공간 루트에서 · 쓰기는 --out 폴더와 장부뿐 · DB 쓰기 0):
 //   node scripts/play/art-intake/intake.mjs packet --repo <그래픽 저장소> --commit <해시> --adapter words-isl3|page [--judges <커밋 안 판정 경로,…>] --out <폴더>
 //   node scripts/play/art-intake/intake.mjs merge --packet <폴더> --claude <claude 판정 json> [--ledger <장부>]
+//   Gemini 판정(18차 · main scripts/play/gemini-judge/judge.mjs): node --env-file=<main>/apps/web/.env.local <main>/scripts/play/gemini-judge/judge.mjs art-intake --packet <폴더> --out <폴더> → <out>/results.json(claude.json 과 같은 모양) · 일치율은 judge.mjs agree.
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'

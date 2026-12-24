@@ -1,0 +1,32 @@
+{
+ "id": "lunch",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/lunch.webp",
+ "sha256": "8d35fd9b0a9c16bd7ba9ac567525a51447c4b10aac5a033d3254433f6e268aa1",
+ "must_show": [
+  "one tray holding a lunch: one bowl of rice, one sandwich and one cup of milk"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "pass",
+ "seen": [
+  "tray",
+  "bowl of rice",
+  "sandwich",
+  "cup of milk"
+ ],
+ "note": "식판 위에 밥, 샌드위치, 우유가 명확히 배치되어 점심(lunch)을 잘 나타내며 스타일 조건에도 부합합니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:28:47.264Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

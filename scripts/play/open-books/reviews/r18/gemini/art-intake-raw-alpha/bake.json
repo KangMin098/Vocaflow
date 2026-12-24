@@ -1,0 +1,34 @@
+{
+ "id": "bake",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/bake.webp",
+ "sha256": "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba",
+ "must_show": [
+  "a mom and a girl in a kitchen, wearing oven mitts, putting a cake pan into an oven"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": false,
+  "people_ok": true,
+  "no_text": true,
+  "style": false
+ },
+ "verdict": "fail",
+ "seen": [
+  "엄마",
+  "여자아이",
+  "오븐",
+  "케이크 틀",
+  "오븐 장갑",
+  "우측 배경 잔여물"
+ ],
+ "note": "장면의 동작은 단어에 부합하나, 오른쪽에 의도치 않은 배경 조각들이 크게 남아 있고 부드러운 음영과 그라데이션이 다소 포함되어 있습니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:29:28.176Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

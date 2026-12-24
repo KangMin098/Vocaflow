@@ -1,0 +1,31 @@
+{
+ "id": "hike",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/hike.webp",
+ "sha256": "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92",
+ "must_show": [
+  "a girl with a backpack walking up a mountain trail"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "pass",
+ "seen": [
+  "배낭을 메고 산길을 오르는 소녀",
+  "산"
+ ],
+ "note": "배낭을 메고 산길을 오르는 모습이 명확하여 hike가 잘 연상됩니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:32:22.593Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

@@ -2,6 +2,15 @@
 
 **2026-12-24 오늘 열린 책 27권 더함(개발 · 누계 읽어 줄 책 56) — 섬 1 유닛 1~5 다섯 편 모두 열림(처음 코스 1→2 · 2→6 · 3→11 · 4→16 · 5→21) · 낭독 요청 92 → publish 꾸러미 27 · 관문 통과 27/79(유닛 맞춤 15 · 구간 가 2 · 섬 2 유닛 맞춤 10) · 개발 발행 27 · 클립 점검 92/92 · course-baseline 같음 · 섬 2·3 남은 47편은 12-25~12-31 어림** (12-23: 29권 · 10차)
 
+## 열리는 책 18차(2026-12-25 새벽) — 17차 쓰기 · 섬 3 쓰임 · Gemini 판정기 · 계약 판 15
+
+- **17차 쓰기(사용자 승인 · 전체 sha 8b4f13a4… · 구간 다 몫 f55d5bfd…)** `apply-r17.mts`: 계획 파일을 다시 정규화해 같은 sha 확인 → **59권 씀**(꾸러미 새 revision draft 59 · 카탈로그 play_usage 59, 다 26 먼저 → 라 섬6 33) · 같은 책 둘 중 gdl 판 Sister Where Does the Sun Go at Night?(71dac5c6)은 `--skip`(lets_read 판 24538828 만 넣음) · 앞 모습 백업 scratchpad `r18-apply17-backup.json` · DB 확인: 59권 최신 행 read_aloud 59 · draft 59 · ai_agreement 59.
+- **낭독 요청 빼기**: Let's Play Cricket 3요청 · 뺀 Sister 1요청 → blocked(지우지 않음 · history 에 까닭 · 대기열 잠금 안) · 앞 모습 scratchpad `r18/queue-before-hold.json`.
+- **① 섬 3 이야기 27편 쓰임(사용자 결정 · 바로 적용)** `isl3-usage-r18.mts`: course-fit-isl23 `--stories`(쪽 글 = 책 행 illustrations, 꾸러미 page_words 없음)로 27편 모두 자기 유닛 코스에서 혼자 읽기 98% 도달 → aloud 1-2 → **1-2+3-4** · read **alone 3-4** 27 · 판정자·drafted_at 그대로, flags `r18-user-isl3`(구간 규칙은 사용자 결정, AI 판정 아님) · **계획 sha `591849301bc6ec99b4e2b5c89363ca92237702b478a7d9680d7d46edf1ad47a2`**(두 번 같음) → 27편 씀 · 백업 scratchpad `r18/isl3-usage-backup.json`. 다시 셈(`reviews/r18/na-stock18.*`): 열린 뒤 섬 3 아이 고름 **0 → 27** · 나 재고 57 그대로 · 0권 유닛 3(3-3 th · 3-21 긴 o · 3-23 ou·ow) 그대로.
+- **② Gemini 그림 판정기** main `scripts/play/gemini-judge/`(main 커밋 · 테스트 16 통과 · 열쇠는 헤더만·로그 없음) · 모델 gemini-3.8-flash · Claude·Codex 둘 다 본 섬 3 낱말 그림 20장(`isl3-words-40` 장부 sha 차례 앞 20)을 다시 판정 → `reviews/r18/gemini/agreement.md`. 최종 pass/fail: Claude–Codex 16/20(80%) · **Claude–Gemini 15/20(75%)** · Codex–Gemini 11/20 · 셋 다 11/20. **90% 미만 → 그림 판정은 지금 그대로(Claude + Codex), Gemini 로 바꾸지 않음.** 어긋난 5장 모두 Gemini 가 더 엄함(north·sound·score·bring 낱말 떠오름 · lunch 음영). 그림 투명 칸 안 숨은 색(분홍) 때문에 첫 실행 10/20 → 흰 바탕 눕혀 보냄. 사용법은 계약 문서 「그래픽 세션용 — Gemini 그림 판정기」.
+- **③ 계약 판 15** `elements.listen_read = {version 1, press_words, basis}`(book-bundle 형식·검사 · 해시 제외 키 · listenReadChoice pressWords · 개발 열림 재료) · vitest 81 통과 · 값은 아직 안 넣음. 낱말 클립 범위 `press-clips-r18.mts` → `reviews/r18/press-clips.*`: 661(59권 634)낱말 → 중복 없음 522 · 있음 13 · 대기 중 20 · **없음 489 → 요청 20(1,125초) · 요청 id sha `8980827f…` · 낱말 범위 sha `a2b18fe4…`**(60·59권 같음) — 대기열에 넣지 않고 멈춤. 원형 잘못 뗀 낱말(til ← tiled · stock?)은 값 넣기 전에 고쳐야 함.
+- **④ 17:07 예약** 6a639184 로 다시 걸음(섬 2·3 이야기 먼저 올리고 관문 개발 발행 · 섬 3 쓰임 반영 다시 셈 · 빠진 4요청 되살리지 않음).
+
 ## 열리는 책 17차(2026-12-24 밤) — 낭독 80권 대기열 · 남은 관문 두 AI 판정 · 쓰기 계획 · 구간 나 다시 셈
 
 - **사용자 결정 둘**: 섬 3 낱말 그림 = 섬 1~2 카드와 같은 납작한 그림체(종이 공예 질감은 이야기 쪽 그림만) · 경로 정본 `/kids/media/phonics-island/` → 계약 요청 표 「결정 대기」 닫음. 보류 5장(take·make·alone·home·use)은 Claude 판정 까닭 그대로 요청 표에 적음(17-3).

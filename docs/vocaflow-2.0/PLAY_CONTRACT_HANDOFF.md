@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **14** (판 14 = 2026-12-24 이름은 아는 낱말 · 섬 4부터 들으며 읽기 95% · `nameWords` · 자주 쓰는 낱말 300 — 판 1~13 칸은 그대로)
+현재 판: **15** (판 15 = 2026-12-25 꾸러미 `listen_read`(눌러 들을 낱말) · 개발 열림 `pressWords` — 판 1~14 칸은 그대로)
 
 ## 판 1
 
@@ -361,6 +361,30 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 
 - 확정안 `scripts/play/open-books/reviews/r16/frequent-300-final.json`(sha256 `1f5238b4…c6d6` · 300낱말 · 섬 3~5 가르치는 유닛 75 × 넷 · 유닛 끝 코스) — 근거 [PLAY_FREQUENT_WORDS_PLAN](./PLAY_FREQUENT_WORDS_PLAN.md) 16차. 커리큘럼 반영 전까지 꾸러미 칸 변경 없음 — 앱 `known` 에 넣는 시점은 커리큘럼 판이 정한다.
 
+## 판 15 (2026-12-25 · 열리는 책 18차 — 들으며 읽기 「눌러 들을 낱말」 칸)
+
+> 앱이 읽을 칸만 더한다. 판 1~14 칸·관문·`listenReadChoice` 판 14 셈은 그대로다. 칸이 없는 꾸러미는 지금처럼 앱이 계산한다.
+
+### 37. 눌러 들을 낱말 — `elements.listen_read`(선택 칸 · 해시에서 뺌)
+
+- 모양: `listen_read = { version: 1, press_words: string[], basis: { words: string, names: string, threshold: number } }`(`book-bundle.ts` `ListenReadLayer`).
+  - `press_words` — 판 14 `listenReadChoice` 의 `pressWords`(모르는 뜻 낱말 · 아는 낱말·premeet·이름 뺌)를 발행 때 적어 둔 값. **소문자 낱말**(`^[a-z]+('[a-z]+)?$`) · **중복 없음** · **그 책 쪽 글에 실제 있는 낱말만** — 쪽 글 꼴 그대로 또는 굴절 뗀 원형(-s·-es·-ies·-ied·-ed·-ing·겹자음, 예 barked→`bark` · replied→`reply` · grabbed→`grab`). 빈 배열 허용(모르는 낱말 없음).
+  - `basis` — 셈 근거. `words` = 아는 낱말 목록 이름(예 `'r16 frequent-300-final'`) · `names` = 이름 목록(예 `'names-v14'`) · `threshold` = 들으며 읽기 문턱(0~1, 지금 0.95). 다른 키는 더해도 된다.
+- 검사: `checkListenRead(x, 쪽 글)` — `checkBookBundle` 이 칸이 있을 때 부른다(글 없는 책에는 쓰지 않는다 · 판 7 `wordless` 와 함께 두면 문제). 원형 후보는 넉넉히 만들므로 틀린 원형(예 tiled→`til`)은 형식 검사로 걸리지 않는다 — 채우는 쪽이 원형을 본다.
+- 해시: `BUNDLE_HASH_EXCLUDED_KEYS` 에 `listen_read` 를 더했다 — 아는 낱말 목록·이름 판정에서 셈한 파생 표시라 검수 대상 내용이 아니다. 칸을 넣거나 고쳐도 `bundleSha256`·개발 발행 결속은 그대로다.
+- 읽기: `readListenRead(elements)` → `string[] | null`(판 1 모양이 아니면 null · 소문자·앞뒤 공백 뺌·중복 없음).
+
+### 38. 앱 연결 — `DevOpenBook.pressWords` · `listenReadChoice({ pressWords })`
+
+- `readAloudMaterial` 이 칸이 있으면 `pressWords` 를 싣고 → `StockBook.pressWords` → `DevOpenBook.pressWords?: string[]`(칸이 없으면 **키 없음**).
+- 앱 판정: `listenReadChoice({ …판 14 입력, pressWords: book.pressWords })` — `pressWords` 를 주면 계산 대신 그 목록을 쓰고 비율 = (뜻 낱말 수 − 목록 수) / 뜻 낱말 수. 주지 않으면(없음·null) 판 14 계산 그대로. 문턱·섬 규칙(§35)은 같다.
+
+### 39. 채우는 규칙 · 낱말 클립
+
+- 값은 16차 셈(이름 `names-v14` · 아는 낱말에 300 · 문턱 0.95)의 결과 그대로 넣는다 — 17차 계획 `reviews/r17/build-plan.json` `listen_read_plan`(통과 60권 · 661항목 · 522낱말). 꾸러미 값 채우기는 꾸러미 쓰기 승인(계획 sha)과 같은 방식으로 따로 한다. 이번(18차) 칸 정의만 하고 값은 넣지 않았다.
+- 소리: 눌러 들은 낱말은 공용 낱말 클립 `word/<w>`(색인 `voice-g1.json` `word` 맵 · `wordClipSrc`)이 있으면 그 소리, 없으면 그 문장의 또렷한 벌 클립을 다시 듣는다(소리 없음으로 막지 않음 · §7). 판 3 §7 의 `word/<w>@<bookId>` 는 아직 만든 것도 만드는 도구도 없다.
+- **낱말 클립 생성은 영어 TTS 라 별도 승인**이다. 범위 계산 `scripts/play/open-books/press-clips-r18.mts` → `reviews/r18/press-clips.{json,md}`(읽기만 · 대기열에 넣지 않음). 한국어 음성은 만들지 않는다. 클립은 원형을 읽는다(쪽 글 꼴 barked 를 눌러도 `bark`).
+
 ## 그림 받기 규칙 (2026-12-24 · 16차 사용자 결정 · 칸 변경 없음)
 
 - **커밋 해시가 적힌 그림만** 받는다: 어드민은 `git show <커밋>:<경로>` 바이트만 읽고(작업 트리 그림은 쓰지 않음), 판정 JSON 의 sha256 = 그 바이트의 sha256 이어야 한다.
@@ -368,6 +392,15 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 이 판정을 **Codex 판정으로 받아 쓴다** — 같은 sha 를 Codex 로 다시 판정하지 않는다(`scripts/play/art-intake/judge-ledger.json` 이 sha 마다 codex·claude 를 한 번씩 기록, codex 칸은 덮지 않음).
 - 어드민은 **Claude 하나만** 더 돌린다(`intake.mjs packet` → Claude 판정 → `intake.mjs merge`). 두 AI 모두 pass 인 sha 만 받고, 하나라도 fail 이면 그 그림은 쓰지 않고 아래 요청 표에 다시 그림을 적는다. 그림이 바뀌면 sha 가 바뀌므로 새로 판정한다.
 - AI 판정은 `ai_review` 로만 적고 사람 확인으로 올리지 않는다.
+
+### 그래픽 세션용 — Gemini 그림 판정기 (2026-12-25 · 18차 · 칸 변경 없음)
+
+- 판정기는 main 에 있다: `D:/workspace/Vocaflow-main-serving/scripts/play/gemini-judge/judge.mjs`(사용법 = 파일 머리 주석 · 외부 패키지 없음 · 투명 칸은 흰 바탕에 눕혀 보냄). 기본 모델 = 모델 목록의 최신 flash(2026-12-25 `gemini-3.8-flash`) · `--model` 로 바꿈.
+- 명령: `node --env-file=D:/workspace/Vocaflow-main-serving/apps/web/.env.local <main>/scripts/play/gemini-judge/judge.mjs art-intake --packet <intake.mjs packet 폴더> --out <폴더>` (글그림 대조는 `text-picture --input chunk-NN.json --draft chunk-NN.claude.json --out <폴더>`).
+- 입력: packet.json(그림·sha256·must_show) — 그림 바이트 sha 가 다르면 판정하지 않음. 출력: `<out>/<id>.json` = 위 page 판정 JSON 모양(`_meta.judge` gemini · ai_review) · `<out>/results.json` = Claude 판정과 같은 모양 · `<out>/runs.jsonl`(모델·시각·id·ok). 있는 결과는 다시 부르지 않음.
+- 열쇠: `GEMINI_API_KEY` 는 `--env-file` 로만 읽힌다. `.env*` 를 열거나 출력하지 않고, 판정 JSON·커밋·로그에 열쇠를 적지 않는다(요청은 헤더 `x-goog-api-key`, 오류 글은 가려 적음).
+- 일치율(섬 3 낱말 그림 20장 · 단위 그림 한 장 · `reviews/r18/gemini/agreement.{md,json}`): verdict Claude–Codex 16/20 · **Claude–Gemini 15/20(75.0%)** · Codex–Gemini 11/20 · 세 모델 11/20. 항목 합 Claude–Gemini 129/140(92.1%). 어긋난 5장은 모두 Claude pass · Gemini fail — word_from_picture 를 더 엄하게 봄(north·sound·score·bring) · style(lunch 음영).
+- 판정 규칙: Claude–Gemini verdict 일치 90% 이상이면 그림 판정 = Claude + Gemini, Codex 안 씀. **이번 결과 75.0% → 아직 바꾸지 않는다**(지금처럼 그래픽 Codex 판정 + 어드민 Claude).
 
 ## 열린 책 기록 (날짜별 · 칸 변경 없음 · 판 그대로)
 
@@ -507,3 +540,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 12 | 2026-12-22 | 개발 열림 `groups`·`usageBands`·`meaningLemmas`·`premeetWords` · 앱 고르기 `devOpenForIsland`(구간 밖 대체 금지) · 그림 산책 `walk.no_point`(「가리킬 것 없음」) — 모두 선택 칸 |
 | 13 | 2026-12-22 | 앱의 그림 산책 「가리킬 것 없음」 쪽 다루기(§30) — 그림만 보여 주고 넘기기, 가리키기 물음·소리·기록 없음 · 칸 변경 없음, 앞 판 그대로 |
 | 14 | 2026-12-24 | 이름 판정 규칙·목록 `data/names-v14.json`(§33) · 책마다 `premeet.names` 값 채우기(§34) · 개발 열림 `nameWords`·`listenReadChoice`(섬 4부터 95% 들으며 읽기 · 98% 혼자 · §35) · 자주 쓰는 낱말 300 확정안(§36) — 선택 칸, 앞 판 그대로 |
+| 15 | 2026-12-25 | 꾸러미 `listen_read`(눌러 들을 낱말 `press_words` · `basis` · `checkListenRead`·`readListenRead` · 해시에서 뺌 · §37) · 개발 열림 `pressWords`·`listenReadChoice({ pressWords })`(§38) · 채우는 규칙·낱말 클립 `word/<w>` 별도 TTS 승인(§39) — 선택 칸, 앞 판 그대로 |

@@ -7,7 +7,7 @@ import { readPlayUsage, usageHasDevUse } from '@/lib/play-content/storyweaver-us
 import { bundleRelease } from './release-marker'
 import { openBookRightsOk } from './play-license'
 import { openSeaStage } from './open-sea-stage'
-import { readWordCount } from './book-bundle'
+import { readListenRead, readWordCount } from './book-bundle'
 import { devOpenOf, narrationStateOf, type DevOpenBook, type StockBook } from './band-stock'
 import { evalOpenBook, sortedIlls, usageMetaOf } from './open-book-eval'
 import { meaningLemmas } from './read-aloud-words'
@@ -28,13 +28,17 @@ async function pages<T>(q: (from: number, to: number) => PromiseLike<{ data: T[]
   }
 }
 
-/** 읽어 주기 적합도 재료(6차 §3) — 뺀 쪽(word_count_basis.excluded)을 뺀 쪽 글의 뜻 낱말 원형 + 미리 만나기 낱말 + 이름 낱말(판 14 · premeet.names). */
-export function readAloudMaterial(elements: Record<string, unknown>, illustrations: unknown): { meaningLemmas: string[]; premeetWords: string[]; nameWords: string[] } {
+/**
+ * 읽어 주기 적합도 재료(6차 §3) — 뺀 쪽(word_count_basis.excluded)을 뺀 쪽 글의 뜻 낱말 원형 + 미리 만나기 낱말 + 이름 낱말(판 14 · premeet.names).
+ * 판 15: elements.listen_read 가 있으면 pressWords(눌러 들을 낱말)도 싣는다 — 칸이 없으면 키를 두지 않는다(앱은 listenReadChoice 계산값).
+ */
+export function readAloudMaterial(elements: Record<string, unknown>, illustrations: unknown): { meaningLemmas: string[]; premeetWords: string[]; nameWords: string[]; pressWords?: string[] } {
   const ex = (elements as { word_count_basis?: { excluded?: unknown } }).word_count_basis?.excluded
   const skip = new Set(Array.isArray(ex) ? ex.filter((n): n is number => typeof n === 'number') : [])
   const texts = sortedIlls(illustrations).filter((_, i) => !skip.has(i)).map((i) => i.alt ?? '')
   const pm = readPremeet(elements)
-  return { meaningLemmas: meaningLemmas(texts), premeetWords: pm.words.map((w) => w.word.toLowerCase()), nameWords: [...new Set(pm.names.map((n) => n.trim().toLowerCase()))] }
+  const press = readListenRead(elements)
+  return { meaningLemmas: meaningLemmas(texts), premeetWords: pm.words.map((w) => w.word.toLowerCase()), nameWords: [...new Set(pm.names.map((n) => n.trim().toLowerCase()))], ...(press ? { pressWords: press } : {}) }
 }
 
 export async function loadStockBooks(client = createAdminClient() as unknown as SupabaseClient): Promise<StockBook[]> {
