@@ -1858,3 +1858,20 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 
 - 서버는 읽기 양(낱말 수)을 세므로 축약형은 한 낱말(`don’t` = 1)로 센다 — 앱의 「아는 낱말」 판정에서 축약형을 풀어(do + not) 보는 것과는 따로다.
 - 승인 문장을 받으면 `apply_migration` 으로 위 파일 그대로 적용하고 md5 를 확인한다.
+
+### 18차 — 통합 가지 `feat/play-integration` (2026-12-24 · main·push 없음)
+
+| # | 한 것 | 커밋(통합 가지) |
+|---|---|---|
+| 1 | 그래픽 가지 `ddb5064e2` 합침(85fc8e7c7 뒤 4커밋 · 섬 3 낱말 그림 40) · 그림을 `public/kids/papercut/phonics-island` → `public/kids/media/phonics-island`(`PHONICS_ISLAND_MEDIA` 그대로) · 나가기 꼬리표 영어 `Hold` 정본(`paper-frame.test.tsx` 이미 맞춤 — 통합 쪽 기대값 유지) · 문서 충돌은 두 쪽 모두 남김 | `c28bbf725` |
+| 2 | 서버 SQL 은 위 「18차 2)」 표 — 승인 대기 · 낱말 세기 고침: 새 도우미 `lib/play-content/word-tokens.ts`(따옴표 정리 · 줄임꼴 풀기 don't→do+not, it's→it+is, let's→let+us, Pip's→pip). **아는 낱말 판정은 풀어서**: `bookTokens` · `book-ladder` · `guide-words`(관문 사유는 글의 꼴 그대로 `let's`) · `read-aloud-words` · `read-aloud-fit` · `usage-board-server` · `known-ratio.mjs`(같은 규칙 복사 + 일치 시험). **읽기 양은 한 낱말로**(서버 SQL 과 같은 수): `build-books.mts` · `reading-amount.ts` · `pet-play.ts` · `fix-minor.mts` | `bf189e67b` |
+| 3 | 16차 빠진 곳 닫기: #1 보호자 문(먼 층 그림 누름 끔 · 가운데 층은 위 30% 누름 제외) · #2 책장 다시 시도(종이 쪽지 모양 · 실패 출처만 다시 · `data-failed` 로 출처 표시 · 지도·덮개 열린 동안 띠 감춤) · #8 보호자 문 → 확인 → 리포트 시험 | `ed4b89af1` |
+| 3 | #7 연속 맞힘(종이 띠 오린 별)·달리기 순간(영어 꼬리표) · #9 나팔새를 핍 발아래로(세 크기×보기 2~4 겹침 0 계산 시험) · #10 0×0 핍 단추 안 그림 · #11 시작 단추 상자는 움직이지 않고 바깥 자리·그림만 · #3 하루 마침 오늘 자란 것 꼬리표·처음 만난 낱말 별 · #5 가운데 책 표지 `<img>` + 대신 쓸 표지 차례 · 겹 화면 열린 동안 종이 홈 `inert` | `c98449b7c` |
+| 3 | 줄인 움직임: 앱은 `data-reduced-motion="on"` 을 다는데 papercut CSS 10파일·`hold.ts`·`PapercutRoot` 는 `'true'` 만 봤다 → 둘 다 | `7fbe337d3` |
+| 4 | `.env.local` 없는 실패: 원인은 `play-api.test.ts` 하나뿐 → Play 묶음 설정이 값이 비었을 때만 가짜 자리값(`NEXT_PUBLIC_SUPABASE_URL`·`…_ANON_KEY`)을 넘김(파일 없음) · **Play 묶음** `vitest.play.config.ts` + `pnpm test:play` | `a9f800027` |
+
+**검사**: `pnpm test:play` **412파일 · 4,717건 모두 통과 · 330초**(로그 `output/play-walk/r18-play-bundle.log`) · 바꾼 파일 eslint 오류 0 · tsc 바꾼 파일 오류 0(남은 7건은 원래 있던 `tests/e2e/play-motion.toys.ts`, 힙 8GB 로 실행) · ai-slop 발견 없음. 전체 vitest 실패 111파일 중 env 때문인 것은 play-api 하나 — 나머지는 CSS 캐시 파일이 실행 중 바뀐 것(~30) · 브라우저 시험 시간 초과(~45) · 라쳇·문구 단언(놀이 밖).
+
+**5) 다의 하루 걷기 — 못 함(차단)**: `scripts/play/walk-days/walk-day.mjs`(홈 → 코스 → 하루 마침 → 오늘의 책 → 한 권 더 → 보호자 리포트, `VIEW` 세 크기)를 만들었으나, 이번 실행 환경에서 크롬이 화면을 그리지 않는다(헤드리스·창 모드 모두 로그인 화면 스크린샷 시간 초과 · 단추는 살아 있음). 기계 상태를 볼 명령이 거부돼 원인을 못 좁혔다. 또 다는 오늘(KST 12-24) 04:09 에 코스를 마쳐 오늘 새 코스는 하루 한 번 제약으로 열리지 않는다 — 코스 처음부터 걷기는 KST 자정 뒤나 날짜 당기기(별도 승인) 뒤.
+
+**남은 것**: 서버 SQL 승인 · 걷기(크롬 그리기 회복 뒤) · 책장 실패 출처(`data-failed`) 확인 · 핍(그림 켬)이 보기 3~4개일 때 왼쪽 카드 가장자리에 걸칠 수 있음 · 따옴표를 정리하지 않는 다른 낱말 세기(`book-bundle.ts`·`book-shelf-server.ts`·`guide-draft-input.ts`·`course-fit.mts` 등, 이번 5곳 밖).
