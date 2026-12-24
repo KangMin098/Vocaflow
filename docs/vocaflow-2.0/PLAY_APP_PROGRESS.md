@@ -1942,3 +1942,205 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 섬 1 이라 들으며 읽기·리본은 나오지 않는다(설계대로 · 섬 4+ 만).
 - 가 코스: 걷기 도구가 단원 확인 「다시 만나기」에서 멈춤. 앱 결함이 아니라 도구 규칙 부족 — 직접 시험(문제 소리 → 그림 셋 → 화살표 나타남 → 두 번째에 맞혀 끝남)으로 확인, 도구 고침 `1e163a57a`. 진단 중 가에게 단원 확인 기록 2건이 남음(`kids_curriculum_quiz_receipts` sky-things 1회 2점 · 2회 1점, 둘 다 다시 만나기 완료) — 가의 기록 쓰기는 승인 범위. 가 오늘 코스는 단원 확인 다시 하기 단계에서 멈춰 있음.
 - 확인 못 한 것: 첫 걷기(r20-ga)가 단원 확인 전 이야기 장면(「I see the sun.」)의 발자국 「다음 활동」을 5번 시간 초과로 누름. 다음 들어갔을 때는 그 장면 없이 바로 단원 확인이 열려 진행을 막지는 않았다. 시간 초과 원인은 못 잡음(단추 고리 모션 추정 · 미확인).
+
+## 2026-12-25 · 21차 — 설계 점검 · 섬 2 개발 열기 계획 · 섬 3 꾸러미 길 · 10.3/10.4 계획 · 들으며 읽기 세 크기
+
+통합 가지 `feat/play-integration`. main 은 그대로 두었다. push 하지 않았고, stage-engine 은 합치지 않았다. DB 는 조회만 했다. 경로는 `apps/web/src/` 기준이다. 점검표 근거 칸의 시험은 그 파일이 있음을 읽어서 확인한 것이다. 이번에 다시 돌린 시험은 4) 것뿐이다.
+
+### 보완 10.6 점검표 — 앱 몫
+
+| 규칙 | 구현된 자리 | 근거 | 어긋남 |
+| --- | --- | --- | --- |
+| R1 95% 책 | `lib/play-content/book-reads.ts:303-330` `pickTodayBook` · `read-aloud-fit.ts:23,60-105`(95% · 80% 바닥) · `more-books.ts:218-229` | `read-aloud-fit.test.ts` · `today-book-rotation.test.ts:39` · `more-books.test.ts:38,50` | 섬 3 은 aloud 대신 together(`book-reads.ts:323-325`) · 섬 3 「한 권 더」는 98%(`more-books.ts:231`) — 설계 확인 필요 |
+| R2 다시 읽기 | `book-reads.ts:287-301` 돌려 읽기 · `reading-amount.ts:130-154`(다시 읽기 따로 셈) · `PlayWeeklyReport.tsx:74` | `today-book-rotation.test.ts:12-77` · `reading-amount.test.ts:49,65` · 캡처 r12-today-book-days | 다시 읽기가 보상에서 빠지는지 묶는 시험 없음. R10 의 별 문제 때문에 실제로는 다시 읽어도 별을 받음 |
+| R3 이름은 아는 낱말 | `read-aloud-words.ts:55,72-79` · `book-reads.ts:239-241,356-361` · `PlayTodayBook.tsx` · `PaperStoryMeet.tsx:62` | `listen-read.test.ts` · `today-book-listen-read.test.tsx` · `today-book-shelf.test.ts` | 섬 1~3 `readAloudChoice` 에 이름 인자가 없어 이름을 모르는 낱말로 셈 · 이름 만나기는 섬 4+ 에만 있음 |
+| R4 들으며 읽기 | `book-reads.ts:332,347-363` · `read-aloud-words.ts` · `listen-read.ts:151-158` · `PaperBook.tsx` | `listen-read.test.ts` · `today-book-listen-read.test.tsx` · 21차 fixture 세 크기 캡처 | 없음 |
+| R8 자주 쓰는 낱말 | 앱에 없음. 목록 `scripts/play/open-books/reviews/r16/frequent-300-final.json` 은 관리 스크립트에만 있음 | — | 미구현 — 아래 2) 계획 |
+| R9 한국어·발음 점수 없음 | 아이 화면 한국어 금지 시험 `day-path-no-korean.test.tsx:43` · `picture-walk-view.test.tsx:91-106` · `paper-home.test.tsx` · `paper-frame.test.tsx` | 위 시험 | 아이에게 보이는 한국어: `PetPlay.tsx:275,325,525,571,665,684,692`(뜻 고르기, `PlayCompanions.tsx:1032` 에서 열림) · `PlayGarden.tsx:561` · `guide/StemJourney.tsx` · `guide/StemEvidence.tsx` · `app/PlayApp.tsx:171-172`. 앱 전체를 보는 시험과 발음 점수 금지 시험이 없음 |
+| R10 보상은 새 책만 | `reading-amount.ts:8` · `growth.ts:403` · `coins.ts:19-24` | `independent-stair.test.ts:17,22` · `coins.test.ts:20` | `app/kids/_data/rewards.ts:97-99` 별 계산에 코스 책 읽기가 더해짐(책마다·날마다, 다시 읽기 포함). `KidsJourney.tsx:188` 이 이것을 아이에게 알림 |
+| R13 섬 1~2 고정 | `catalog.ts:17` · 꾸러미 sha 고정 | `catalog.test.ts:35`(첫 코스만) · `curriculum-bundle-server.test.ts` · `bundle-server.test.ts` · `letter-island-audio.test.ts` · `content-review.test.ts:81` | 일부만 — 섬 1~2 코스·판 전체 목록과 옛 소리 sha 를 묶는 시험 없음 |
+
+**기준서 「하지 말 것」 훑기(유아 · 초1~2 · 초3~4)**
+- 글자 쓰기: 섬 1 따라 쓰기가 아이에게 보인다(`catalog.ts:17` trace-s · `:80` plan.letter · `TraceActivity.tsx`). 10.5 사용자 결정을 기다리는 중이다(이미 올라가 있음).
+- 낱말 암기: `PetPlay.tsx:670-692` PetRecallPlay 가 영어 낱말을 보여 주고 한국어 뜻을 고르게 한다. 뜻 목록 암기이면서 번역 노출이다.
+- 문법 용어: 아이 화면 tsx 에는 0건이다. 다만 `lib/play-content/curriculum-plan.ts:324-333` 섬 4 단원 이름(「여럿이면 -s」 · 「-ed 지난 일」 · 「사이트 워드」)이 제목으로 흘러갈 수 있다. 섬 4 는 발행 전이라 지금은 보이지 않는다.
+- 어려운 책 해석: 없다. 80% 바닥, 같은 구간만 고르기, 섬 4+ 95/98% 규칙이 막고 있다.
+
+### 1) 섬 2(글자 섬)를 개발에서만 여는 방법 — 계획에서 멈춤
+
+2026-12-25 조회한 DB 상태:
+- 출시 행: `default → colors-race-01-release@1` 하나.
+- 꾸러미: sound-island-launch@1~3, colors-race-01-release@1.
+- 채널 검사: `CHECK (channel = 'default')`.
+- `'default'` 를 박아 둔 함수 5개: `play_curriculum_write` · `play_expansion_write` · `play_factory_publish` · `play_resolve_course` · `play_rewards_write`.
+
+**앱 코드**
+- 지금: `lib/play-content/bundle-server.ts:10` 이 `PLAY_BUNDLES_ENABLED` 로 켜고, `:18` 에서 채널을 `'default'` 로 고정한다.
+- 바꿈: `loadPlayCatalog(childId?)` 가 `dev` 채널을 읽는 것은 두 조건이 모두 맞을 때뿐이다.
+  - `devGuideBranchOpen(childId, env)` 가 참이다(`guide-server.ts:48-52` · 운영에서는 항상 거짓 · 아이 목록은 `PLAY_DEV_GUIDE_CHILD_IDS`).
+  - `PLAY_DEV_BUNDLE_CHANNEL==='dev'` 이다.
+  - dev 출시가 없으면 `default` 를 읽는다.
+- 호출 11곳에 childId 를 넘긴다.
+- `lib/admin/play-pipeline.ts:49` · `play-factory/admin-catalog.ts:9` 는 그대로 둔다(관리 화면은 운영 채널을 본다).
+
+**꾸러미**
+- `scripts/kids/letter-island/build-release.cjs` 로 만든다(DB 쓰기 없음). 결과는 `letter-island-release` rev `1` 이다.
+- 섬 1 이 그대로 들어 있고 섬 2 가 더해진다: 61단원 · 305코스 · 단원 확인 61. 섬 2 첫 코스는 ordinal 155 `i2-l06-u1-day-1` 이다.
+- 지금 sha 는 `3e69e9e6…f12906a` 이다. 그런데 다른 세션의 main 작업으로 `147cac07…` 로 바뀐다는 기록이 있다(`PLAY_ADMIN_PROGRESS.md:533`). 그래서 적용 직전에 다시 만들어 sha 를 다시 고정한다.
+- 독립 검수 `review.json`(claude 가 아닌 검수자)이 없다. 이것이 먼저 있어야 한다.
+
+**준비된 SQL**(`scripts/play/bundle/dev-channel/` · 적용 안 함)
+- `ddl.sql` sha256 `fd4857d5c8bf119166f4f70a0baff3ee3a73c6ebe53db7c3936f3cedd9c20ae6` — 채널 검사를 `('default','dev')` 로 바꾼다.
+- `release.sql.template` sha256 `d3d4a387a4d01e76f2c3662d904c855e1d2c29d9313ef147bb53e20fc2b0fc5c` — 꾸러미 행을 넣고(on conflict do nothing) `dev` 출시 행을 만든다. 값을 채운 파일의 sha 는 꾸러미 sha 를 고정한 뒤 새로 낸다.
+- `rollback.sql` sha256 `3a6e21922ac5910fbd5298cf9a03638df1db608b606225f4c599cad735f1b235` — dev 출시 행을 지우고 검사를 되돌린다.
+
+**더 필요한 마이그레이션**(SQL 은 아직 쓰지 않았고 sha 도 없다)
+- 쓰기 함수 4개는 `default` 목록만 본다: `play_resolve_course` · `play_curriculum_write` · `play_rewards_write` · `play_expansion_write`. 이대로면 섬 2 기록이 'Published course required' 로 막힌다.
+- 안:
+  - 표 `play_dev_channel_children(child_id)`(개발 아이 허용 목록)를 만든다.
+  - 함수 `play_active_manifest(p_child)` 를 만든다. 아이가 목록에 있고 dev 출시가 있으면 dev, 아니면 default 를 준다.
+  - 네 함수가 이 함수를 부르게 한다. `play_factory_publish` 는 그대로 둔다.
+- 되돌리기: 네 함수의 지금 본문(prosrc md5 를 기록해 둠)으로 되돌리고 새 표와 함수를 지운다.
+- 함수를 바꾸므로 러너 `scripts/db/apply-approved-sql.mjs` 에 `--rollback` 이 필수다.
+
+**되돌릴 수 없는 것**: 꾸러미 행은 불변 트리거가 UPDATE/DELETE 를 막으므로 한번 넣으면 영구다. 출시 행·검사·함수는 되돌릴 수 있다.
+
+**다 옮기기**
+- `setPlayLevel(child,'letter-level-1',uuid)`(`expansion-actions.ts:62`)를 쓴다. `play_level_assignments` 에 source guardian, 시작 ordinal 155 로 남는다. 가짜 완료 기록은 필요 없다.
+- 주의: 섬 2 를 진행한 뒤 다를 default 로 되돌리면 `curriculum.ts:63` 에서 없는 코스가 되어 다의 홈이 깨진다. 되돌릴 때는 다의 단계 배정도 함께 되돌린다(승인 대상).
+
+**건드리지 않음**: `default` 출시 행 · `colors-race-01-release@1` · build-release 가 만드는 `publish.sql`.
+
+**순서**(모두 승인 뒤)
+1. 검수 review.json
+2. 꾸러미 sha 다시 고정
+3. 함수 마이그레이션 SQL·sha·되돌리기 제시 → 승인
+4. ddl
+5. 함수
+6. release
+7. 앱 코드
+8. 다 배정
+9. 걷기
+
+### 2) 섬 3(파닉스 섬) 꾸러미 길 · 자주 쓰는 낱말 300
+
+**생성 코드와 꾸러미 길**
+- 생성 코드는 `lib/play-content/phonics-island.ts` 이다: `phonicsIslandSpecs` :340-359 · `SPEC_CAP=20` · `buildPhonicsIsland` :362 · `phonicsIslandAudioManifest` :374. 하루 틀은 `curriculum-plan.ts:65-74`, 시험은 `phonics-island.test.ts`(30단원 · 150코스 · 그림 자리 251 · 결정성)다.
+- 꾸러미 길: 글자 섬 것을 본떠 `scripts/kids/phonics-island/build-release.cjs` 를 만든다. 섬 2 가 든 default 목록에 섬 3 을 덧붙이고, 섬 3 이 이미 있으면 멈춘다.
+- `validatePlayBundle` 조건: 코스당 활동 5~7 · 단원당 코스 5 · 확인 5문항.
+- 섬 3 에 아직 없는 것: 소리 파일 전부, 그림 `words-06.webp` 와 `pics/` 나머지(지금 40개뿐), V0 사전 승인 251낱말 확인. 활동 화면은 모두 있다.
+
+**자주 쓰는 낱말 300**(`frequent-300-final.json` · sha `1f52…`)
+- 가르치는 단원 75개에 넷씩 들어간다. 섬 3 몫은 100낱말이다(S35 P31 R13 C8 F7 A5 N1). 과거형은 원형으로 묶었다.
+- 파일을 `lib/play-content/frequent-words.json` 으로 옮기고 sha 를 고정한다.
+- 넣는 자리: `phonics-island.ts:345` `dayPlans` 에서 `day===4 && unit.kind==='teach'`(다섯째 날)다. 다섯째 날은 이미 활동이 6개이고 상한은 7이다. 그래서 4번째 `repeat` 를 바꾸고 7번째 자리를 더한다. `SPEC_CAP` 은 24로 올린다.
+- 종류별 형식:
+  - P(그림이 되는 낱말) → `picture-match`
+  - S(문장 낱말) → `sentence-blank`
+  - R(말 틀) → `say-frame`
+  - A/C/F → 우선 `sentence-blank` 나 `say-frame`
+  - `sight-pop` 은 쓰지 않는다. 정규식이 줄임말을 막고 V0 확인을 건너뛴다.
+- 새 그림은 `PHONICS_ISLAND_ART_ORDER` 251 자리 뒤(words-17 부터)에 붙인다. 앞 자리 번호는 그대로다.
+- 시험 6개:
+  1. 300 = 75×4
+  2. 섬 3 의 100낱말이 다섯째 날 활동에 들어감
+  3. 코스 활동 ≤7
+  4. 그림 규칙
+  5. 앞 251 그림 자리 불변
+  6. 목록 sha 고정
+- 섬 1~2 가 그대로인지는 `letter-island.test.ts:124` · `bundles.test.ts:11` 과 다시 만든 sha 로 확인한다.
+
+### 3) 보완 10.3 · 10.4 구현 계획(구현은 계획 확인 뒤)
+
+**10.3 다시 말하기·다시 쓰기**(구간 라 책 끝 · 섬 5 는 그림 순서만)
+- 흐름: 책 마지막 쪽 → 「Tell the story」 → 아래 세 단계 → 끝 화면(보상 없음). 섬 5 는 ①에서 끝난다.
+  1. 그림 셋 순서 놓기 — 기존 `scene-order` 화면을 쓴다. 맞을 때까지 다시 하고 점수는 없다.
+  2. 1~2문장 말하기 — 기존 `say-frame` 의 `retell`(`MottoActivity.tsx:159` `SayRetell`)을 쓴다. 「First… Then…」 틀은 누르면 나온다.
+  3. 낱말 조각으로 한 문장 — 기존 `sentence-build` 를 쓴다. 자판 쓰기는 섬 6 에서 한다.
+- 바뀔 파일:
+  - `components/kids/papercut/PaperTodayBookSteps.tsx` — 끝 단계를 더한다.
+  - `PaperTodayReader.tsx` — 책 끝에서 연다.
+  - `lib/play-content/book-reads.ts` — 구간 라·섬 5 판정 함수 `retellStepsFor(book, island)`.
+  - 책 자료 — 장면 셋과 조각 문장(`story-books.ts` 또는 꾸러미의 책 항목).
+  - 분석 이벤트 `retell-open/step` — 숫자·닫힌 열거형만.
+- 저장하는 것:
+  - 했다/건너뜀 횟수와 단계 수만 남긴다. 주간 보고에 「다시 말하기 n번」으로 나온다.
+  - 혼자 읽기 계단은 책마다 한 번만 올라간다.
+  - 저장 자리는 기존 읽기 기록의 응답 칸이다. 새 표는 만들지 않고 `play_record_book_read` 도 바꾸지 않는다. 응답 칸에 담을 수 없으면 그 단계는 기기 안에만 두고 보고 숫자를 빼는 쪽으로 다시 묻는다.
+- 저장하지 않는 것: 녹음 · 말한 글 · 조각 문장 내용(기기 안에만 있고 화면을 닫으면 버림) · 점수 · 길이·속도 비교 · 문법 고침 · 실시간 AI.
+- 시험:
+  - 구간·섬별 단계 수(라 3 · 섬 5 1 · 그 밖 0)
+  - 녹음·문장 내용이 서버 요청에 없음
+  - 보상 0
+  - 같은 책은 계단 한 번
+  - 키보드만으로 ①~③ 끝까지
+  - 아이 화면 한국어 0
+
+**10.4 파닉스에서 책으로 넘어가는 확인**(섬 3 끝)
+- 흐름:
+  - 섬 3 마지막 단원 뒤에 「New words!」를 연다.
+  - 안 배운 짧은 낱말 10개를 하나씩 글자로만 보여 주고, 그림 셋 중 하나를 고르게 한다. 소리는 고르기 전에는 나지 않고 고른 뒤에만 난다.
+  - 8개 이상 맞으면 통과다.
+  - 보호자 화면의 「읽었어요」 5낱말은 선택이다. 아이가 소리 내어 읽은 낱말을 보호자가 표시한다.
+  - 통과하면 오늘의 책 고르기에서 solo 표시 책을 먼저 권한다.
+  - 못 넘어도 막지 않는다. 4단원마다 다시 권하고, 틀린 낱말은 다시 만나기로 보낸다.
+- 바뀔 파일:
+  - 새 `lib/play-content/decode-check.ts` — 낱말 고르기(섬 1~3 에서 안 가르친 CVC·자음군 낱말 중 그림 있는 것 · 결정성) · 통과 판정 · 다시 권할 단원.
+  - 새 `components/kids/papercut/PaperDecodeCheck.tsx`.
+  - 홈 진입 `PaperHome.tsx`.
+  - `book-reads.ts` `pickTodayBook` — 통과 여부를 받아 solo 책을 먼저.
+  - 보호자 화면 — 가이드 쪽 기존 보고 카드.
+  - `review-actions.ts` — 틀린 낱말 넣기.
+- 저장하는 것:
+  - 확인 기록: 날짜 · 맞은 수/10 · 통과 여부 · 틀린 낱말. 먼저 기존 단원 확인 기록 표(`kids_curriculum_quiz_receipts`)에 확인 이름으로 넣을 수 있는지 본다. 새 표나 함수가 필요하면 SQL·sha·되돌리기를 따로 승인받는다.
+  - 보호자 「읽었어요」 표시.
+- 저장하지 않는 것: 발음 점수 · 녹음 · 걸린 시간 순위.
+- 시험:
+  - 고른 10낱말이 배운 낱말과 겹치지 않음
+  - 그림 없는 낱말 제외
+  - 8/10 경계
+  - 못 넘어도 다음 단원이 열림
+  - 4단원 뒤 다시 권함
+  - 틀린 낱말이 다시 만나기에 들어감
+  - 통과 뒤 solo 책 먼저
+  - 고르기 전에 소리가 나지 않음
+
+### 4) 들으며 읽기 세 크기 · 「다음 활동」 시간 초과
+
+**고침 `3123d6f95`(7파일)**
+- 누를 낱말이 있는 쪽은 글 띠를 넓힌다(`data-press-line` · 최대 `min(84cqw, 100cqw-340px)`).
+- 돌아가기·다음 단추를 책 아래 양옆으로, 나팔새(`.pb-read`)를 오른쪽으로 옮겼다.
+- 960×600 낮은 화면 규칙이 같은 세기로 이 규칙을 덮던 것도 고쳤다.
+
+**고치기 전 960×600**: `yellow` · `bag` · 문장 귀 단추가 화면 밖에 있었다. 띠는 3줄 204px 이었고, 나팔새가 「and/bag!」를 가렸다.
+
+**고친 뒤 fixture**(`output/play-walk/r21-listen-f/` · 쪽당 누를 낱말 최대 7 · DB 쓰기 0)
+- 1194×834 · 1366×1024 · 960×600 모든 쪽에서 화면 밖 0 · 겹침 0 · 단추 가림 0 · 넘침 없음.
+- 띠 폭: 960 = 620px 2줄 · 1194 = 854px · 1366 = 1026px.
+- 1194 에서 왼쪽 발자국이 Pip 모자 끝에 살짝 닿는다(장식).
+
+**「다음 활동」 5번 시간 초과 원인**
+- 걷기 도구가 「섬으로 돌아가기」를 눌러 코스를 나갔고, 홈에서 「다시 만나기」 대화창을 열었다.
+- 첫 누름 뒤 다음 단추가 저장 중 `disabled aria-busy` 가 되었다. 개발 서버에서 `POST /everyen/play` 가 3~10초 걸린다.
+- Playwright 가 「not enabled」로 재시도하다 시간을 넘겼다. 앱 동작은 맞다.
+- 도구 고침(같은 커밋): 바쁜 동안 30초까지 기다리고 대기 시간을 기록한다. 나가기 단추는 누르지 않는다. 코스를 벗어나면 멈춘다.
+- 확인 걷기 r21-ga3: 막힘 0 · 대기 2.3~6.6초.
+
+**검증**
+- vitest(paper-today-reader + activities·papercut 시험) 15파일 / 144 통과.
+- eslint 오류 0(옛 `<img>` 경고 1).
+- ai-slop 3파일 발견 없음.
+- tsc 오류는 기존 `play-motion.toys.ts` 것뿐이다.
+
+**그 밖**
+- 진단 부작용: 가에게 단원 확인 기록 2건이 남았다(sky-things 1회 2점 · 2회 1점, 다시 만나기 완료). 승인 범위 안이다. 가 코스는 단원 확인에 있다.
+- 잠금: 20분 안에 잡았다가 08:24:09 에 지웠다.
+
+### 사용자 결정 대기
+- 섬 4 대안 ①②③
+- R10 코스 책 별
+- R9 PetPlay 뜻 고르기 등 한국어
+- R1 섬 3 together/aloud 와 98%
+- 따라 쓰기(10.5)
+- 섬 2 개발 열기 순서와 함수 마이그레이션 작성 승인
+- 10.3/10.4 계획 확인
