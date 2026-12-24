@@ -61,7 +61,8 @@ export const QUESTION = {
   [U5]: { prompt_ko: '고양이는 어느 그림에 있었나요?', target: 'cat', choicePages: [2, 3, 6], answerPage: 3 },
 }
 
-const NO = ['any text, letters or numbers', 'humans or human hands', 'any other character, animal or object not listed above']
+// 13회차: 화풍의 「왼쪽 위 해에서 오는 빛」을 그림 속 해로 그려 extra 로 떨어짐(u4-p1·p2·p3) — 해는 그림 밖 빛일 뿐 그리지 않는다
+const NO = ['any text, letters or numbers', 'humans or human hands', 'any other character, animal or object not listed above', 'a visible sun or sun glow in the sky (the sunlight comes from outside the picture)']
 /** 쪽 목록: [sid, page] → { must: [...], not: [...] } (not 끝에 NO 공통을 붙인다) */
 const L = {
   [`${U1}/1`]: { must: ['Dad (dad master), 1, full body, on the pier, looking out to sea', 'empty calm sea'], not: ['any ship or boat', 'Pip'] },

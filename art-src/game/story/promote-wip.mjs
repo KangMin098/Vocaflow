@@ -18,6 +18,7 @@ const dry = process.argv.includes('--dry')
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 
 const moved = []
+const frozen = []
 for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP).filter((d) => fs.statSync(path.join(WIP, d)).isDirectory()) : []) {
   for (const f of fs.readdirSync(path.join(WIP, sid))) {
     const m = f.match(/^p(\d+)\.png$/)
@@ -42,6 +43,7 @@ for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP).filter((d) => fs.stat
       if (fs.existsSync(mf)) continue
       if (!dry) fs.copyFileSync(src, mf)
       console.log(`${dry ? '(dry) ' : ''}원화 얼림 ${w} ← ${sid} p${n}`)
+      frozen.push(`art-src/game/${masterFile(w).replace(/\\/g, '/')}`) // 커밋할 경로에 원화도 넣는다(13회차 soup 빠뜨림)
     }
     // 13회차 그림 규칙 6 · 어드민 「그림 받기 규칙」(계약 문서 2026-12-24): 쪽마다 받기 모양 판정 JSON
     //   { id, image(저장소 경로), sha256, must_show, items, verdict, _meta } — 어드민은 이것을 Codex 판정으로 받아 쓰고 Claude 하나만 더 돌린다.
@@ -64,4 +66,4 @@ for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP).filter((d) => fs.stat
   }
 }
 for (const x of moved) console.log(`${dry ? '(dry) ' : ''}옮김 ${x.sid} p${x.n} ← r${x.k}`)
-console.log(`옮김 ${moved.length}쪽 — 커밋할 경로: ${moved.flatMap((x) => [x.png, x.judge, ...(x.intake ? [x.intake] : [])]).join(' ')}`)
+console.log(`옮김 ${moved.length}쪽 — 커밋할 경로: ${moved.flatMap((x) => [x.png, x.judge, ...(x.intake ? [x.intake] : [])]).concat(frozen).join(' ')}`)
