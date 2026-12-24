@@ -1669,3 +1669,120 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - `walk-lib.mjs` 머리에 들어갈 수 있는 쓰기 화면과 쓰는 것을 적었다: `/login` · `/everyen/play` · `/everyen/play/course` · `/everyen/play/complete` · `/kids/complete`. 그 밖(배치 평가 · 단원 확인 · 상점·방 · 기록 화면 등)은 들어가는 순간 찍고(`stopped-outside-approval.png`) 종료 코드 3. 그 화면의 서버 액션·`/api/` POST 는 막는다. 승인받은 화면만 `WALK_ALLOW` 로 그 실행에 더한다.
 - `walk-explore.mjs` 의 배치 평가 답하기 규칙(「평가 소리 듣기 시작」·「다음 평가 소리」·「소리 여행 홈으로」)을 뺐다.
 - 확인: 다로 `/everyen/play/assessment?kind=placement` 를 열게 하자 「(멈춤) 승인 밖 화면」·종료 3 · 다의 배치 평가 1행·배치 결과 1행 그대로(`output/play-walk/r16-guard/`).
+
+#### 지금 상태 (2026-12-24 · 조율 쪽 확인용 — 통합 기록은 아래 3)·17차가 `feat/play-integration` 작업 공간 같은 파일에서 옮긴 사본)
+
+- **통합 가지** `feat/play-integration` · **작업 공간** `D:/workspace/Vocaflow-play-integration` · main·push 없음. 개발 서버 3130 은 이 작업 공간에서 돈다.
+- **커밋(통합 가지)**: `f9e5a9a88` 다섯 기능 종이 화면 → `6acdca1a0` 기록 → `ffb498159` papercut `37cbc0db0` 합침(종이 공예 책 화면 3:2·리본 · 충돌 없음) → `44f1ee42e` 읽어 주기 책을 종이 공예 3:2 책 화면으로(DB 쪽 그림 비율로 판정 · 끝 화면 가운데 · 낮은 화면 글 띠 · 개발 전용 `PLAY_DEV_TODAY_FIRST`).
+- **한 것**
+  - 다(실제 앱, 3130)로 종이 오늘의 책 끝까지 — 1194×834·1366×1024·960×600 세 크기: 미리 만나기 → 6쪽 모두 읽는 문장·불 켜진 낱말 → 질문 → 끝 · 소리 7개 끝까지 · 보낼 함 비움 · 페이지 오류 0 · 쪽 그림이 `data-book-art="story"`(819×546 / 667×445 / 480×320). 응답은 요청 본문으로 확인(`[{index:0,choice:"<삽화>"}]`) — 같은 날 같은 책·출처는 서버가 하루 한 번으로 묶어 **새 행은 생기지 않았다**(다의 행 2개 그대로 · 응답 저장 경로는 16차 `026c038a…` 행으로 확인됨).
+  - 새 그림 유닛 맞춤 책(개발 책장에 안 열림 — `release` 없음)은 DB 행을 읽기만 해서 고정 화면으로: 「My Leg and Me」 세 크기 6쪽·질문·끝 · 소리 7 · 쓰기 0 · DB 저장소 쪽 그림 그대로 3:2·리본. 11권 중 오늘의 책 변환을 통과하는 것은 5권(발·손·옷·크기·몸), 하늘 책은 4·7쪽 문장 소리가 비어 1단계 규칙에 걸린다(데이터 빈칸).
+  - 그림 산책(The Little Red String) 세 크기 · 옛 평면 그림 책(How to Catch the Wind, 4:3) 1194·1366: 끝까지 · 쓰기 0 · 옛 화면 섞임 0. 고침: 산책 마친 뒤 2.8초 멈춘 화면 · 두 줄 글 아랫부분 가림 · 낱말 많은 쪽 글 띠(새·발자국 겹침).
+- **멈춘 까닭**: 전체 vitest(상한 없음)를 돌리는 동안 헤드리스 크롬이 그림을 그리지 않아(rAF 0) 평면 책 960×600·1366×1024 다시 찍기가 첫 누름에서 시간 초과. 전체 vitest 가 끝난 뒤 다시 찍는다. 마지막 고침(낱말 많은 쪽 글 띠 · 줄 간격 · 산책 멈춤)은 아직 커밋 전.
+
+#### 3) 통합 시범 — `feat/play-integration` (작업 공간 `Vocaflow-play-integration`, main·push 없음)
+
+- 바탕 `feat/play-method` `799b2e2ab` → `eec02c41b` 에 `feat/play-papercut` `7d050d17a`(25커밋) 합침 → `2686dd520` 에 `feat/play-method-admin` `a74dffb7b`(16커밋, 93파일) 합침. `pnpm install --frozen-lockfile` 통과.
+- 합친 뒤 papercut 작업 공간은 `a4acd8f8c` 로 더 나아갔다 — 이 시범은 `7d050d17a` 까지다.
+
+**충돌과 해결** (papercut 합침에서만 7곳, admin 합침은 충돌 없음)
+
+| 파일 · 곳 | 방법 쪽 | papercut 쪽 | 해결 |
+|---|---|---|---|
+| `KidsApp.tsx` 가져오기 | `autoCueSrc`·`replayCueSrc`·`startCueSrc` · `PipDemoLayer` | `usePlayArt` · `Paper*` 화면들 | 둘 다 둠 |
+| `KidsApp.tsx` 홈 | `boardDay` 「Quiz」 | `startHref`·`overlays`·종이 홈 분기 | 둘 다 둠 |
+| `KidsApp.tsx` 홈 아래 | 끝인사 `sayGoodbye()` | 같은 `overlays` | 방법 쪽 + `{overlays}`. 종이 홈의 끝인사 소리 직접 재생 2곳도 `sayGoodbye()` 로 맞춤 |
+| `KidsApp.tsx` 하루 마침 | `renderComplete` | `paper`·`courseMain`·`PaperTrail` 머리 | 둘 다 둠 |
+| `KidsApp.tsx` 코스 안내 | `replayCueSrc(activity)` | `PaperCourseGuide` · `activity.instructionAudio` | papercut 틀 + 안내 소리는 `replayCueSrc(activity)` |
+| `KidsJourney.tsx` 나가기 | 영어 `Hold` 표기 | `PipHouse` 아이콘 · `pc-sr` | papercut 아이콘 + 영어 `Hold` + 두 클래스 |
+| 이 문서 | 16차 | 아트 디렉션 절 | 둘 다 둠(방법 → papercut 순) |
+
+**검사** (통합 가지 `2686dd520` + 걷기 도구, `apps/web`)
+
+| 검사 | 결과 |
+|---|---|
+| `tsc --noEmit -p .` | **실패 11건** — `papercut/game-art/hold.ts` 2 · `tests/e2e/play-motion.frames.ts` 2 · `tests/e2e/play-motion.toys.ts` 7. 세 파일 모두 papercut `7d050d17a` 와 같은 내용(합침이 바꾸지 않음) |
+| `tsc -p tsconfig.scripts.json` | 통과 |
+| `next lint` | **실패 1건**(경고 다수) — `(app)/csat/bundle/[id]/page.tsx:70` `bound` 미사용. 이 파일은 바탕 `799b2e2ab` 와 같다(합침과 무관) |
+| `vitest run` 전체 | **실패 44파일 · 72건** / 통과 2,059파일 · 23,616건 / 건너뜀 51파일 · 343건 |
+| 실패 44파일만 다시(통합 · 바탕 각각) | 바탕 `feat/play-method` 에서도 **같은 43파일 · 71건이 실패**(도서관·기출·관리자·규칙 검사 — 이 가지가 main 과 벌어진 기존 실패). **합침으로 생긴 실패는 1건**: `papercut/__tests__/paper-frame.test.tsx` — papercut 시험은 나가기 꼬리표 「길게 눌러요」를 기대하나, 방법 쪽(한국어 없는 길)을 따라 영어 `Hold` 로 합쳤다. 어느 쪽을 정본으로 할지 17차에 정하고 시험이나 꼬리표를 맞춘다 |
+
+**걷기** — `scripts/play/walk-days/walk-integration.mjs`, 다(검사2차-다초2) · 1194×834 · 종이 화면(개발 기본) · 캡처 16장 `output/play-walk/r16/integration/`(커밋 안 함).
+홈 → 바다 → 섬 1 → 코스 → 하루 마침의 책 자리 → 읽어 주기 책(만나기 · 6쪽 · 질문 · 끝) → 보호자 리포트 읽은 양. 다는 오늘 코스를 이미 마쳐 코스 주소도 하루 마침 장면이 나왔다.
+쓰기: 이 걷기는 끝 화면에서 바로 떠나 읽은 기록 요청이 나가지 못했다(1) 「아침 걷기」 참고 — 리포트의 1권 · 20초는 12-23 행). 사용 시간만 썼다.
+
+**코스 한 활동(보충, 같은 날)** — 실제 코스 주소로는 다에게 활동이 열리지 않는다(시작 = `course_begin` 쓰기 · 답 = 진행·활동 영수증 쓰기, 이번 차례 미승인 · 끝난 아이는 가드가 먼저 막음). 그래서 DB 없는 고정 화면(`tests/e2e/fixtures/play-papercut-entry.tsx` 의 `#player` — 실제 `KidsCoursePlayer`, 진행 저장 함수 없음)을 3130 서버로 찍었다: 듣고 고르기 보기 단계(`data-scene="listen"`), 1194×834, GET 아닌 요청 막음 0건 — `output/play-papercut/quick/activity-start-1194x834.png`(커밋 안 함). 도구 원본 `play-quick-shot.ts`·`play-papercut.check.ts` 는 주소가 3100 고정이고, 계속 움직이는 시작 단추(`pc-stand pc-glint`)를 「멈춘 요소」로 기다리다 시간 초과해 `output/tools/` 사본(3130 · 강제 누름 · 비GET 차단)으로 찍었다. 화면의 코스는 다의 오늘 코스가 아니라 첫 활동이 듣기인 고정 코스다.
+
+**확인 걷기(16차 적용 뒤)** — `walk-reread-layer.mjs`: 다의 오늘의 책 다시 읽기 · 틀린 그림 고르기 · 보낼 함이 빌 때까지 끝 화면에 머묾 → 새 행에 첫 응답 `correct:false` 저장(1) 「적용과 확인」).
+
+**새 그래픽 화면에서 방법 정렬 기능이 빠진 곳** (고치는 것은 17차)
+
+| # | 화면 | 빠진 것 · 어긋난 것 | 근거 |
+|---|---|---|---|
+| 1 | 홈 | 「보호자 문」을 누를 수 없다 — 게임 층 그림 `home1-far`·`home1-mid` 가 포인터를 가로챈다 | 걷기 2회 모두 가림(`log.json` `blocked`) |
+| 2 | 홈 | 바다 뒤로 「불러오지 못한 책장 다시 시도」가 떠 있다 — 종이 홈 안의 책장 출처 하나가 실패한 상태로 남는다 | 02·03·15 단추 목록 |
+| 3 | 하루 마침 | 오늘 자란 것 띠(`TodayGrowthStrip`)와 만난 낱말 목록(`TodayMetWords`)이 없다 — 종이 화면은 낱말 수만 | `KidsApp.tsx` 종이 분기 · 05 |
+| 4 | 하루 마침 | 다시 읽기 소리가 `startCueSrc(book)` 가 아니라 `book.instructionAudio` | `KidsApp.tsx` `PaperComplete onBook` |
+| 5 | 하루 마침 | 가운데 책이 빈 종이로 나온다(표지 그림 없음) · 「오늘의 책」 입구가 왼쪽 아래 낱말 카드 `bed` 를 덮는다 | 04·05 |
+| 6 | 읽어 주기 책 | 만나기 · 쪽 · 질문 · 끝이 모두 옛 화면 모양(종이 틀 없음). 기능(듣기·따라 읽기·구간 되풀이·느리게·질문 듣기)은 있다 | 06~14 |
+| 7 | 코스 활동 | 연속 맞힘(combo)과 달리기 순간(run moment)이 없다(`!paper` · 활동 화면 탐침에서도 없음). 발자국 진행 · 핍 시범 · 천천히 듣기 · 시작 안내는 있다 | `KidsApp.tsx` 코스 머리 · 활동 캡처 |
+| 8 | 보호자 | 리포트 읽은 양은 보인다. 다만 보호자 안내가 종이 홈 위 창으로만 열리고, 들어가는 문이 1번에 막혀 있다 | 15·16 |
+| 9 | 코스 활동 | 「낱말 다시 듣기」 나팔새가 보기 카드(해) 그림 앞에 겹쳐 보기를 가린다 | 활동 캡처 |
+| 10 | 코스 활동 | 「핍 안내 다시 듣기」가 둘 — 보이는 핍 단추와 크기 0×0 인 `pc-guide-pip`(보조 기술에 같은 이름이 두 번) | 활동 화면 탐침 |
+| 11 | 코스 활동 | 시작 단추가 쉬지 않고 움직여 자동 도구가 누르지 못한다 — 줄인 움직임 설정에서도 멈추는지 확인 필요 | `play-papercut.check.ts` 시간 초과 |
+
+### 17차 — 새 그래픽에서 방법 정렬 기능 다섯을 종이 화면으로 (2026-12-24 · `feat/play-integration` 에서만, main·push 없음)
+
+통합 기록(가지 `feat/play-integration` · 작업 공간 `D:/workspace/Vocaflow-play-integration` · 합친 커밋 `eec02c41b`·`2686dd520` 와 그 뒤 방법 쪽 합침 `14eacdd10`·`2694f3181`·`7898bbb53` · 충돌 7곳과 해결 · tsc·eslint·vitest 전체 결과 · 홈 → 바다 → 섬 1 → 코스 한 활동 → 하루 마침의 책 자리 → 읽어 주기 책 → 보호자 리포트 캡처)는 바로 위 16차 3) 이 정본이다. 여기는 다섯 기능 표와 17차 고침만.
+
+**다섯 기능 — 고치기 전(16차 통합 `bd671b103`)** 종이 화면 쪽 계약(`papercut/contracts.ts`)은 `todayBookCover`·`onTodayBook`·`onBooks`·`todayBook?: ReactNode` 만 받고, 다섯 기능 어느 것도 종이판이 없었다.
+
+| 기능 | 화면 | 고치기 전 | 근거 |
+|---|---|---|---|
+| 오늘의 책 자리 | 홈 | 옛 단추가 종이 홈 **위** 첫 칸에 붙음. 종이 언덕 책은 DOM 에서 옛 단추를 찾아 대신 누름 · 표지는 오늘의 책이 아니라 코스 책 | `PlayHomeView.tsx` 첫 칸 · `KidsApp.tsx` `onTodayBook` |
+| 오늘의 책 자리 | 하루 마침·코스 마침 | 옛 단추가 왼쪽 아래 `.pc-complete-slot` 에 — 바닥의 오린 낱말 줄과 겹침. 열면 옛 대화창이 `.pc-complete`(container-type:size) 안에 **갇힘**(fixed 가 화면이 아니라 그 상자 기준) · 종이 글꼴이 덮임 | `PaperComplete.tsx` · `paper-activity.css` |
+| 그림 산책 | 홈·하루 마침 | 옛 단추·옛 산책 화면. 종이 언덕 책이 찾는 표식(`today-book`)과 달라 종이 장면에서 갈 길 없음 | `PlayPictureWalk.tsx` |
+| 한 권 더 | 오늘의 책 끝 | 옛 카드(인라인 스타일) | `PlayMoreBooks.tsx` |
+| 듣기만 | 홈 책장 띠 | 옛 책장 띠의 「Just listen」만. 그 띠는 종이 홈에서 `:has(+.kids-home)` 규칙이 안 맞아 「Reading tools」로 접히지 않고 **다 펼쳐진 채** 위에 쌓임 | `play-landscape.css` · `GuideHomeShelf.tsx` |
+| 미리 만나기 | 오늘의 책 처음 | 옛 `GuideStoryMeet` | `PlayTodayBook.tsx` |
+| (읽기·질문·끝·책갈피) | 오늘의 책 | 모두 옛 `.play-guide-flow` 화면 | 같은 곳 |
+
+**고친 것 (17차)**
+
+| 기능 | 고친 뒤 | 파일 |
+|---|---|---|
+| 오늘의 책 — 흐름 전체 | 종이 무대(`PapercutRoot screen="activity"`)를 화면 전체에 덮고 **body 로 띄움**(완료 화면 상자에 갇히지 않음). 옛 `.play-guide-flow` 는 고전 화면에서만 | `PlayTodayBook.tsx` · `papercut/paper-today-flow.css` |
+| 오늘의 책 — 읽어 주기 | `PaperTodayReader`: 쪽을 펼치면 문장 낭독을 차례로 잇고(`useBookAudio` `onEnd`), 읽는 문장 낱말에 불(`data-lit`), 문장을 누르면 그 문장만 다시, 나팔새는 쪽 처음부터. 「다음 쪽」/마지막 「질문으로」. 같이·혼자 읽기 방식은 옛 읽기 도구를 종이 판 안에서 그대로 | `papercut/PaperTodayReader.tsx` · `PaperBook.tsx`(`sentences` 선택 prop) · `paper-book.css` |
+| 오늘의 책 — 질문·끝·책갈피 | `PaperTodayAsk`(나무 판 위 오린 그림 카드 · 틀린 카드 접힘 · 정답 체크 모양 · 잎 진행) · `PaperTodayDone`(책·도장·별 · 한 권 더 칸) · `PaperTodayBookmark`. 이름·역할은 옛 화면과 같음(「질문 듣기」·「그림 고르기」·「맞았어요!」·「오늘의 책을 다 읽었어요!」·「닫기」) | `papercut/PaperTodayBookSteps.tsx` · `paper-today.css` |
+| 미리 만나기 | `PaperStoryMeet`(오린 글자 낱말 · 그림 · 나팔새 · 잎 진행 · `guide-next` 유지) | `papercut/PaperStoryMeet.tsx` · `paper-meet.css` |
+| 한 권 더 | `PlayMoreBooks paper` — 받침 위 종이 책. 이름·`data-more-book` 같음 | `PlayMoreBooks.tsx` |
+| 책 입구(홈·완료) | 종이 책 위 표지 + `Today’s book` 꼬리표(`.pt-entry`, `data-destination="today-book"` 유지 — 언덕 책이 그대로 찾음) | `PlayTodayBook.tsx` |
+| 그림 산책 | 종이 입구(`Picture walk`) · 산책 화면을 종이 무대 위에 body 로 띄움 | `PlayPictureWalk.tsx` |
+| 듣기만(책장 띠) | 접기 규칙을 `:has(+:is(.kids-home,.pc-root))` 로 넓혀 종이 홈에서도 「Reading tools」 안에 접힘 · 띠를 종이 색으로 | `play-landscape.css` · `paper-today-flow.css` |
+| 하루 마침 책 자리 | 자리를 왼쪽 위(`top:4cqh`)로 옮겨 낱말 줄과 겹치지 않음 · 다시 읽기 소리를 `startCueSrc(book)` 로(16차 표 4) | `paper-activity.css` · `KidsApp.tsx` |
+| 나가기 꼬리표 시험 | 방법 쪽(한국어 없는 길) 영어 `Hold` 를 정본으로, `paper-frame.test.tsx` 기대값을 맞춤(16차 합침 실패 1건) | `paper-frame.test.tsx` |
+
+**검사 (17차 변경 뒤, `apps/web`)**
+
+| 검사 | 결과 |
+|---|---|
+| `tsc --noEmit -p .` | 16차와 같은 papercut 원래 11건만(`hold.ts`·`play-motion.frames.ts`·`play-motion.toys.ts`) — 새 오류 0 |
+| `eslint`(바꾼 tsx 12파일) | 오류 0 · 경고 1(`PaperBook.tsx` 원래 있던 `<img>`) |
+| `vitest run src/components/kids src/lib/play-content` | 243파일 · 2,550건 모두 통과(새 시험 27건: 읽기 6 · 질문/끝/책갈피 11 · 만나기/한 권 더 10) |
+| `vitest run` 전체 | 1700초 상한 안에 끝나지 않음(요약 줄 없음 — 도서관 `SavedReadingGoalsEntry` 브라우저 결합 시험에서 브라우저가 죽어 오래 걸림). 17차 끝에 상한 없이 다시 돌려 아래 「17차 뒤 검사」에 적는다 |
+| `ai-slop-scan --changed` | 14파일 발견 없음 |
+
+**확인 걷기 — 종이 오늘의 책이 끝까지 도는가**
+
+- 다는 오늘 08:47 에 오늘의 책을 읽어 **오늘은 홈·하루 마침에 책 자리가 없다**(`todayBookSlot` 하루 한 번). `walk-paper-today.mjs` 로 걸어 확인(홈 · 하루 마침 캡처, 입구 없음). 다른 아이는 읽기 쓰기 승인 밖이라 걷지 않았다.
+- 그래서 DB 쓰기 없는 고정 화면으로 같은 컴포넌트를 띄웠다: `tests/e2e/fixtures/play-today-paper-entry.tsx` + `tests/e2e/play-today-paper.walk.ts`(Pip 꾸러미·도서 행은 개발 DB 에서 **읽기만**, 그림·안내 소리는 3130 서버, 낭독은 저장소 공개 주소). `#complete` = 완료 화면 상자(`.pc-complete` container) 안 책 자리에서 연다.
+- 결과(1194×834, 캡처 `output/play-walk/r17/fixture-complete/` 커밋 안 함): 입구 → 미리 만나기(Pip) → 6쪽 → 질문(그림 3장) → 끝(「오늘의 책을 다 읽었어요!」). 흐름은 매 쪽 `body` 직속 · 1194×834 · 옛 `.play-guide-flow` 0. **쪽마다 읽는 문장과 불 켜진 낱말**: 1 「I see the sun.」 4 · 2 「Here is Pip with a yellow bag.」 7 · 3 「I see three cups.」 4 · 4 「Pip can see the rain.」 5 · 5 「Pip is at the door.」 5 · 6 「One, two, three, four, and one yellow bag!」 8. 소리 7개가 모두 `playing → ended`(2.2~6.5초, 6쪽 + 질문). GET 아닌 요청 0 · 페이지 오류 0.
+- 고정 화면은 기록·서버 채점을 넘기지 않는다 — 실제 앱의 기록 전송(보낼 함 → `play_record_book_read`)은 16차 확인 걷기 그대로이고 이번 변경은 `choose`·`keepRecord` 를 건드리지 않았다.
+
+**남은 것**
+
+- 실제 앱에서 다로 종이 오늘의 책을 끝까지 걷기 — 내일(KST) 책 자리가 다시 열리면 `walk-paper-today.mjs` 한 번(다의 읽기 쓰기 승인 범위).
+- 홈 책장 띠 접힘은 오늘 다에게 띠가 그려지지 않아(`probe-paper-home.mjs`: 첫 칸·책장 띠 0) 실제 화면으로 못 봤다.
+- 하루 마침 가운데 책이 빈 종이인 것(16차 표 5 앞부분) — 가운데 표지는 코스 책 활동의 첫 쪽이라 코스 책이 없거나 그림을 못 읽으면 빈 책. 오늘의 책 표지로 대신할지는 정하지 않았다.
+- 16차 표 1·2·3·7·8·9·10·11(보호자 문 가림 · 책장 다시 시도 · 오늘 자란 것 띠 · 연속 맞힘 · 나팔새 겹침 · 0×0 핍 · 움직이는 시작 단추)은 이번 범위(오늘의 책 흐름) 밖이라 그대로다.
+- 질문 화면에 영어 질문 글이 없다(층 질문 책은 `prompt` 가 비어 그림만) · 끝 화면은 위쪽이 비어 보인다 — 눈 점검 다음 차례.
