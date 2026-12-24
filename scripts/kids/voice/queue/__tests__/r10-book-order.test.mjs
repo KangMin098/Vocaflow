@@ -56,8 +56,8 @@ test('차례 파일 검사 · runOrder 가 파일을 읽어 몫 한 줄·다시 
 })
 
 test('올리기 연출표: 기본 + 여러 파일, 같은 책은 앞 것', () => {
-  const files = { 'stem-ten-directions.json': [{ book_id: 'S' }], 'own-story-directions.json': [{ book_id: 'O' }, { book_id: 'M', from: 'own' }], 'asb-r5-directions.json': [], 'unit-fit-directions.json': [{ book_id: 'U' }] }
+  const files = { 'stem-ten-directions.json': [{ book_id: 'S' }], 'own-story-directions.json': [{ book_id: 'O' }, { book_id: 'M', from: 'own' }], 'asb-r5-directions.json': [], 'unit-fit-directions.json': [{ book_id: 'U' }], 'own-isl23-directions.json': [{ book_id: 'I' }, { book_id: 'U', from: 'isl23' }] }
   const got = publishDirections([{ book_id: 'M', from: 'main' }], (f) => files[f] ?? [])
-  assert.deepEqual(got.map((d) => d.book_id), ['M', 'S', 'O', 'U'])
+  assert.deepEqual(got.map((d) => d.book_id), ['M', 'S', 'O', 'U', 'I'])
   assert.equal(got[0].from, 'main')
 })

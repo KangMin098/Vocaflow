@@ -100,9 +100,10 @@ function summarize(scope, cfg) {
 /**
  * 올리기 연출표(10차 · 2026-12-23): 대기열에 넣을 때 쓴 연출표 파일 전부. 예전 올리기는 narration-directions·stem-ten 만 읽어
  * 자체 이야기(own-story)·ASB(asb-r5)·유닛 맞춤(unit-fit) 책의 문장 클립이 꾸러미 narration_v2 에 들어가지 않았다(관문 narration.clear_all).
+ * 15차(2026-12-24): 섬 2·3 자체 이야기 57권(열리는 책 11·13차 계획의 연출표 모음) own-isl23-directions.json 을 더한다.
  * 같은 책이 둘이면 앞 파일. 대기열 넣기(buildScope)는 그대로 — 이 목록은 올리기만 쓴다.
  */
-export const PUBLISH_DIRECTION_FILES = ['stem-ten-directions.json', 'own-story-directions.json', 'asb-r5-directions.json', 'unit-fit-directions.json']
+export const PUBLISH_DIRECTION_FILES = ['stem-ten-directions.json', 'own-story-directions.json', 'asb-r5-directions.json', 'unit-fit-directions.json', 'own-isl23-directions.json']
 export function publishDirections(directions, read = (f) => readJsonFile(path.join(VOICE_DIR, f), { directions: [] }).directions ?? []) {
   const out = [...directions]
   const known = new Set(out.map((d) => d.book_id))
