@@ -1875,3 +1875,21 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 **5) 다의 하루 걷기 — 못 함(차단)**: `scripts/play/walk-days/walk-day.mjs`(홈 → 코스 → 하루 마침 → 오늘의 책 → 한 권 더 → 보호자 리포트, `VIEW` 세 크기)를 만들었으나, 이번 실행 환경에서 크롬이 화면을 그리지 않는다(헤드리스·창 모드 모두 로그인 화면 스크린샷 시간 초과 · 단추는 살아 있음). 기계 상태를 볼 명령이 거부돼 원인을 못 좁혔다. 또 다는 오늘(KST 12-24) 04:09 에 코스를 마쳐 오늘 새 코스는 하루 한 번 제약으로 열리지 않는다 — 코스 처음부터 걷기는 KST 자정 뒤나 날짜 당기기(별도 승인) 뒤.
 
 **남은 것**: 서버 SQL 승인 · 걷기(크롬 그리기 회복 뒤) · 책장 실패 출처(`data-failed`) 확인 · 핍(그림 켬)이 보기 3~4개일 때 왼쪽 카드 가장자리에 걸칠 수 있음 · 따옴표를 정리하지 않는 다른 낱말 세기(`book-bundle.ts`·`book-shelf-server.ts`·`guide-draft-input.ts`·`course-fit.mts` 등, 이번 5곳 밖).
+
+### 19차 (2026-12-24 · 통합 가지 `feat/play-integration` · main·push 없음)
+
+**서버 낱말 세기 SQL 적용(승인 · 이 파일만)** — `a-book-read-curly-apostrophe.up.sql`(sha256 `4aeda520…`)을 개발 DB 에 적용. 적용 뒤 `prosrc` md5 **`781d01740f6569f192e44ad51530c166`**(파일 본문과 같음) · SECURITY DEFINER·search_path·소유자·권한(postgres·service_role) 그대로 · `'I don’t know.'` = 3.
+- 경위(숨기지 않음): MCP `apply_migration` 이 파일의 `E'’‘ʼ'` 를 두 번 다르게 바꿔 넣었다 — 1차는 글자 자체(`’‘ʼ` · 동작은 같으나 md5 `2fc54852…`), 2차는 역슬래시 두 개(`\u2019` — **잘못된 동작**: 역슬래시·u·숫자를 지운다). 2차 본문이 살아 있던 몇 분 동안 `play_book_reads` 새 행 0(확인) · 꾸러미는 모두 유효한 `word_count` 가 있어 대체 경로를 타지 않는다. 3차에 역슬래시를 `chr(92)` 로 넣어 파일과 같은 본문을 만들었다. 승인 러너 `apply-approved-sql.mjs` 는 이 기계에 DB 주소·CA 파일이 없어 쓰지 못했다. 마이그레이션 원장에는 세 이름(`play_method_round17_book_read_curly_apostrophe`, `…_exact`, `…_exact_body`)이 남는다.
+- 되돌리기: `a-book-read-curly-apostrophe.down.sql`(sha256 `d3771798…`) → md5 `e810c6ab…`.
+
+**하루 당기기(승인 · 다 한 번 · 가 한 번) — 적용 전에 적음**
+
+| 파일 | sha256 | 대상 |
+|---|---|---|
+| `scripts/play/walk-days/shift-day-da-r19.sql` | `45e6af084bc700ff5970df853ad80989ebe5f3820e99d16148466f032a3a4abc` | 다(eae65f0b…) 행만 하루 앞으로 — 15차 `shift-day-da.sql` 과 같은 본문(머리만) |
+| `scripts/play/walk-days/shift-day-da-r19.rollback.sql` | `9323d799845f274459d7c4195ff985d40f5854b752dddbdb52e937c9e9d88653` | 그 한 번 되돌리기(`CUTOFF` = 적용 시각 - 1일, shift-log.txt) |
+| `scripts/play/walk-days/shift-day-ga-r19.sql` | `dff38c543e05f197866469a79cd1228fba517e4aba5c0f6e53a8c4660d0a09c0` | 가(5146a57f…) 행만 하루 앞으로 — 13차 `shift-day-ga.sql` 과 같은 본문 |
+| `scripts/play/walk-days/shift-day-ga-r19.rollback.sql` | `5426d7836a2a6c9ce32369eb7f2fddf42ae45d5029f7174d5ca1840562e6887c` | 그 한 번 되돌리기 |
+
+- 바뀌는 표(그 아이 행의 시각만): `kids_curriculum_progress.completed_at`(이른 것부터 하나씩 — 하루 한 번 완료 제약) · `kids_course_starts` · `kids_book_reads`(+쪽 영수증 `at`) · `kids_usage_sessions`·`kids_usage_receipts` · `play_activity_receipts` · `play_book_reads` · `play_unit_checks` · `play_review_receipts` · `play_guide_moments` · `play_output_confirmations` · `kids_curriculum_quiz_receipts` · `kids_room_purchases`. 배치 평가 기록·배치 결과·보호자 연결은 그대로.
+- 차례: 다 — 걷기 직전 한 번. 가 — 오늘 첫 걷기(가는 12-22 뒤 코스가 없어 오늘 코스가 열림) 뒤 한 번 당겨 「이튿날」 걷기로 다른 책이 나오는지.
