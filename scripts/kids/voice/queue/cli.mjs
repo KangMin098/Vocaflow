@@ -265,12 +265,22 @@ async function main() {
     try {
       const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
       const base = interactiveBaseline(fresh, days)
-      const plan = laneDecisions(fresh, ledger, { baseline: base.rate, margin: 0.1 })
+      let plan = laneDecisions(fresh, ledger, { baseline: base.rate, margin: 0.1 })
+      // --plan <파일>: 앞서 적은 계획을 그대로 적용(거두기가 도는 동안 sha 가 움직이므로). 파일 sha 를 다시 재고, 지금 다시 셈한 줄과 같은 줄만 쓴다.
+      if (val('plan')) {
+        const saved = JSON.parse(fs.readFileSync(val('plan'), 'utf8'))
+        if (crypto.createHash('sha256').update(JSON.stringify(saved.plan)).digest('hex') !== saved.plan_sha) throw new Error('계획 파일 sha 가 안 맞는다')
+        const nowBy = new Map(plan.map((r) => [r.book_id, JSON.stringify(r)]))
+        const same = saved.plan.filter((r) => nowBy.get(r.book_id) === JSON.stringify(r))
+        console.log(`계획 파일 ${saved.plan.length}줄 중 지금과 같은 줄 ${same.length}`)
+        plan = same
+        if (val('confirm-sha') !== saved.plan_sha) throw new Error(`계획 sha 가 다르다: ${saved.plan_sha}`)
+      }
       const planSha = crypto.createHash('sha256').update(JSON.stringify(plan)).digest('hex')
       console.log(JSON.stringify({ baseline: { ...base, days }, threshold: Math.round((base.rate - 0.1) * 1000) / 1000, books: plan.length, to_interactive: plan.filter((r) => r.lane === 'interactive').map((r) => `${r.title} ${r.p}/${r.n}${r.from === 'interactive' ? ' (섞임)' : ''}`), stay_batch: plan.filter((r) => r.lane === 'batch').length, aside_clips: plan.reduce((a, r) => a + r.aside_clips.length, 0), aside_pages: plan.reduce((a, r) => a + r.aside_pages.length, 0), requeue: plan.reduce((a, r) => a + r.requeue.length, 0), plan_sha: planSha }, null, 1))
-      if (val('out')) fs.writeFileSync(val('out'), JSON.stringify({ baseline: base, days, plan, plan_sha: planSha }, null, 1))
+      if (val('out') && !val('plan')) fs.writeFileSync(val('out'), JSON.stringify({ baseline: base, days, plan, plan_sha: planSha }, null, 1))
       if (!flag('commit')) return
-      if (val('confirm-sha') !== planSha) throw new Error(`계획 sha 가 다르다: ${planSha}`)
+      if (!val('plan') && val('confirm-sha') !== planSha) throw new Error(`계획 sha 가 다르다: ${planSha}`)
       const at = new Date().toISOString()
       const res = applyLanes(fresh, ledger, plan, ctx.cfg, { at, assembleFn: assemble, enqueueFn: enqueue, retryFn: retryIds })
       writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger)
