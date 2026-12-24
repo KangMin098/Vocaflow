@@ -118,6 +118,7 @@ import blank07 from './blank-07.json'
 import blank07Lecture from './blank-07.lecture.json'
 import blank08 from './blank-08.json'
 import blank08Lecture from './blank-08.lecture.json'
+import { optionOrder, shownAccept } from './option-order'
 import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowIds, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
@@ -300,7 +301,7 @@ export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerIn
       underlines: def.underlines?.[ref.id] ? [...def.underlines[ref.id]] : null,
     }
   })
-  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items, criteria: criteriaSliceOf(def.typeId) }
+  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: optionOrder(def.task.prompt, def.task.options).map((i) => def.task.options[i]!) }, items, criteria: criteriaSliceOf(def.typeId) }
   const more = def.more && itemV1Of(def.more.item) ? { href: `/csat/item/${toItemSlug(def.more.item)}`, label: def.more.label } : null
   if (more) out.more = more
   return out
@@ -320,7 +321,8 @@ export function standaloneEntries(): StandaloneEntry[] {
 }
 
 export function gradeTask(def: BundleDef, pick: number): TaskGrade {
-  return { correct: pick === def.task.accept, accept: def.task.accept, why: def.task.why }
+  const accept = shownAccept(optionOrder(def.task.prompt, def.task.options), def.task.accept)
+  return { correct: pick === accept, accept, why: def.task.why }
 }
 
 // ── ② 공개 뒤 ────────────────────────────────────────────────────────
@@ -377,6 +379,13 @@ export function splitAtMarks(c: ShortCue): { t: string; segs: LectureSegment[] }
   return out.filter((p) => p.segs.length)
 }
 
+/** 되묻기 보기를 정해진 순서로 섞고 정답 자리도 따라 옮긴다 */
+function shuffledPause(p: FragmentPause): FragmentPause {
+  if (!p.options) return p
+  const order = optionOrder(p.prompt, p.options)
+  return { ...p, options: order.map((i) => p.options![i]!), ...(p.accept != null ? { accept: shownAccept(order, p.accept) } : {}) }
+}
+
 export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): FragmentPart[] {
   /** 원 큐 번호(c1…) → 나뉜 마지막 엔진 큐 번호 — 멈춤 after 는 원 큐 번호로 적는다 */
   const lastOf = new Map<string, number>()
@@ -398,7 +407,7 @@ export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): F
     lastOf.set(`c${i + 1}`, cues.length)
   })
   const timed = withComputedTimes({ item_id: 'bundle', version: 1, total_sec_est: 0, generated_by: 'bundle-v2', rubric_score: 0, cues }).cues
-  const pauses = (f.pauses ?? []).map((p) => (reveal ? { ...p } : { after: p.after, ask: p.ask, prompt: p.prompt, ...(p.options ? { options: [...p.options] } : {}) }))
+  const pauses = (f.pauses ?? []).map(shuffledPause).map((p) => (reveal ? { ...p } : { after: p.after, ask: p.ask, prompt: p.prompt, ...(p.options ? { options: [...p.options] } : {}) }))
   const parts: FragmentPart[] = []
   let buf: LectureCue[] = []
   timed.forEach((c, i) => {
