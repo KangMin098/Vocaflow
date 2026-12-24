@@ -1425,3 +1425,28 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 
 ### 남아 있는 Playwright 크롬
 - **0개**(2026-12-25 02:12 KST). Playwright 임시 프로필 220개 중 쓰는 중 0. 잠금 파일 없음(이 세션이 놓음). ChatGPT 탭 셋은 생성 고리를 멈춘 채 열려 있다.
+
+## 14회차 (2026-12-25) — 쪽 판정 하위 에이전트 · 그리기 층 하나 · 같은 조건 측정
+
+### 그림
+- Gemini 판정기는 main-serving scripts 에 없다(확인) → 쪽 판정은 그림을 그리지 않은 Claude 하위 에이전트(ai_review · claude-opus-5-5). `judge.mjs`·`book-judge.mjs` 에 `JUDGE_ENGINE=prepare|ingest` (같은 판정표·같은 출력 모양) `0a2f4d083`.
+- 대기 쪽은 13 이 아니라 12 였다. 11 통과 · 승격 · 원화 얼림 `7b8b31358`(돼지 원화 포함). u5-p5 돼지 r1 통과 `2431875d4`.
+- u4-p7 기타: r1~r4 넷 모두 실패 — 줄감개 6개인데 줄·브리지 핀은 늘 5개(우쿨렐레처럼). 고침 문구를 넣어도 같은 결과라 생성기 한계로 보고 남은 일로 둔다(다음: 줄을 크게 보이는 구도·옆모습 등 문장 재구성 검토).
+- 권 판정(하위 에이전트) u1·u2·u5 모두 실패: u1 3·4·5·7·8쪽 왼쪽 위 햇빛 번짐, 6쪽 신발 밑창 색 · u2 5쪽 탁자 없음, 탁자 모양 불일치 · u5 1쪽 골대 없음, 1·2·8쪽 햇빛 번짐, 하늘 파랑(1·2·7·8)/분홍(3~6) 불일치. 다시 그리기는 남은 일. `judge/book-unit-fit3-i3-l11-{u1,u2,u5}.json` `c8b1ffcbe`.
+
+### 모션 구조 `e7d3b2efd` · 고침 이 커밋
+- 낮은 단계 제거(device-tier · `data-motion-tier` CSS · diveMs → DIVE_MS 640).
+- `motion/stage-engine.ts`: Pixi 앱·WebGL 맥락 하나를 PapercutRoot 가 한가할 때 만든다. 캔버스를 장면 자리로 옮기고 장면(Container)만 바꾼다. loseContext·app.destroy 0건. 측정 모든 회 contexts 1 · lost 0.
+- 바다에서 섬 그림을 미리 받아 프레임마다 한 장씩 GPU 에 올림(preloadTextures). 숨겨 세운 섬은 화면 밖 64×64 로 한 번 그림. 전환 동안 정리·미리 올리기·숨긴 장면 짓기를 미룸(beginTransition/afterTransition).
+- 「PlayCompanions 끼어듦」(r13)은 소스 매핑 오귀속이었다 — PlayCompanions 에 idle 콜백이 없고 fixture 장면에 붙지 않는다. 미루기는 papercut 소유 일로만 했다. 섬 React 숨겨 세우기는 r5 부터 이미 있었다.
+
+### 측정(×4 · 개발판 · 5회 중앙값 · 원자료 `output/play-papercut/motion-r14/` · cpuprofile 20개)
+- 따로 잰 before/after 의 큰 차이는 ChatGPT 생성과 겹친 시각 탓 — 같은 커밋을 20분 뒤 잰 before-pair 와 크게 달라 근거가 못 된다.
+- 잇달아 잰 비교: 데운 길 당기기 before-pair 55.8/59.5 PASS → after-pair 51.6/29.9 FAIL. 프로파일 켠 비교도 after 가 나쁘다. **개선은 입증되지 않았고 데운 길 당기기는 퇴보 가능성.** 차가운 길은 전후 모두 FAIL.
+- r13c PASS → r13e FAIL: 같은 도구로 7be026cf8·c9891a843·HEAD 를 쟀으나 모두 FAIL, 회 분포가 겹친다 → r13c PASS 는 재현되지 않고 원인을 코드 차이로 가리지 못했다(되돌림 45d023d8b 자체는 재지 않음).
+- 프레임 도구: 모드마다 브라우저 하나 · 구간마다 새 맥락 → 첫 브라우저 멈춤 없음, ready 다시 읽기 0. headed 5회는 세 구간만, 나머지는 1회.
+
+### 독립 채점 r14 (하위 에이전트 · ai_review · claude-opus-5-5) — 종합 FAIL(수용 불가)
+- 점수: (a) 9 · (b) 7 · (c) 6 · (d) 6 · (e) 5 · (f) 6 · (g) 3 · (h) 6.
+- 결함과 처리: ① 정리가 짓는 중 장면·미리 받은 그림을 내릴 수 있음 → 고침 · ② DPR 2 에서 claim 마다 백버퍼 다시 만듦 → 고침(renderer.screen) · ④ 짓는 사이 떠난 장면 누수 → 고침 · 미리 올리기 프레임 경합 → 고침.
+- 남은 것: ③ 당기기 첫 프레임의 동기 스냅숏(render + WebGL→2D drawImage)과 바로 이은 섬 render — 데운 길 퇴보의 유력 후보(프로파일 미확인) · ⑤ after 측정이 `WORK+dirty` 라 커밋 해시에 묶이지 않음 · ⑥ claim/drop·preload·정리 경합 테스트 없음. 고친 뒤 재측정은 하지 않았다.
