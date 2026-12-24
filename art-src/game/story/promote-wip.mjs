@@ -8,6 +8,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
+import { ALL_MASTERS } from './story-prompts.mjs'
+import { masterFile } from './story-r8.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const GAME = path.resolve(HERE, '..')
@@ -32,7 +34,15 @@ for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP).filter((d) => fs.stat
     if (v.verdict !== 'pass' || !fs.existsSync(attempt) || sha(attempt) !== sha(src)) { console.log(`건너뜀 ${sid} p${n}: 마지막 판정 r${k} ${v.verdict}`); continue }
     const dst = path.join(HERE, sid, `p${n}.png`)
     if (fs.existsSync(dst) && sha(dst) === sha(src)) continue
-    if (!dry) fs.copyFileSync(src, dst)
+    if (!dry) { fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.copyFileSync(src, dst) } // 13회차: 새 책은 폴더가 아직 없다
+    // 13회차: 얼리지 않은 새 원화의 원본 쪽이면 통과 그림을 masters/<낱말>.png 로 얼린다(이미 있으면 그대로 — 얼린 원화는 바꾸지 않는다)
+    for (const [w, m] of Object.entries(ALL_MASTERS)) {
+      if (m.frozen || m.from !== `${sid}/p${n}`) continue
+      const mf = path.join(GAME, masterFile(w))
+      if (fs.existsSync(mf)) continue
+      if (!dry) fs.copyFileSync(src, mf)
+      console.log(`${dry ? '(dry) ' : ''}원화 얼림 ${w} ← ${sid} p${n}`)
+    }
     moved.push({ sid, n, k, png: path.relative(path.resolve(GAME, '../..'), dst).replace(/\\/g, '/'), judge: `art-src/game/judge/story-${sid}-p${n}-r${k}.json` })
   }
 }

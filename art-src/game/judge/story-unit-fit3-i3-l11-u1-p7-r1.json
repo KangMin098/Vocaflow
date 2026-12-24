@@ -1,0 +1,28 @@
+{
+  "story-unit-fit3-i3-l11-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "짙은 갈색 초콜릿 칩이 박힌 둥근 황금빛 쿠키 하나가 화면 중앙에 크게 보인다. 종이의 결·두께·그림자가 기준과 어울리며 배나 다른 주제 대상은 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r1",
+    "date": "2026-12-24"
+  }
+}

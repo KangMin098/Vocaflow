@@ -12,6 +12,8 @@ import { R9_PAGES, R9_MASTERS } from './story-r9.mjs'
 import { R9_FIX, R9_FIX_MASTERS } from './story-r9fix.mjs'
 import { R10_FIX, R10_FIX_MASTERS } from './story-r10fix.mjs'
 import { R11_FIX, R11_FIX_MASTERS } from './story-r11fix.mjs'
+// 13회차: 섬 3 유닛 맞춤 네 편(33쪽 · 새 원화 18) — 새 쪽이라 덮어쓰는 앞 장면은 없다
+import { R13_PAGES, R13_MASTERS } from './story-r13.mjs'
 // 9회차 ① 정리 쪽(R9_FIX)은 같은 쪽의 7·8회차 장면을 덮어쓴다
 // 10회차 정리 쪽(R10_FIX)은 9회차 정리 장면까지 덮어쓴다
 // 11회차 정리 쪽(R11_FIX · 어드민 글그림 대조 탈락)은 앞 회차 장면을 모두 덮어쓴다
@@ -22,8 +24,9 @@ const FIX_KEYS = new Set([...R9_FIX, ...R10_FIX, ...R11_FIX].map(key))
 export const isFix11 = (p) => R11_KEYS.has(key(p))
 export const isFix10 = (p) => R10_KEYS.has(key(p)) && !isFix11(p)
 export const isFix = (p) => FIX_KEYS.has(key(p))
-const R8_PAGES = [...R8_ONLY.filter((p) => !isFix(p)), ...R9_PAGES, ...R9_FIX.filter((p) => !R10_KEYS.has(key(p)) && !isFix11(p)), ...R10_FIX.filter((p) => !isFix11(p)), ...R11_FIX]
-export const ALL_MASTERS = { ...R8_MASTERS, ...R9_MASTERS, ...R9_FIX_MASTERS, ...R10_FIX_MASTERS, ...R11_FIX_MASTERS }
+const R8_PAGES = [...R8_ONLY.filter((p) => !isFix(p)), ...R9_PAGES, ...R9_FIX.filter((p) => !R10_KEYS.has(key(p)) && !isFix11(p)), ...R10_FIX.filter((p) => !isFix11(p)), ...R11_FIX, ...R13_PAGES]
+export const ALL_MASTERS = { ...R8_MASTERS, ...R9_MASTERS, ...R9_FIX_MASTERS, ...R10_FIX_MASTERS, ...R11_FIX_MASTERS, ...R13_MASTERS }
+export const isR13 = (p) => R13_PAGES.some((x) => x[0] === p[0] && x[2] === p[2])
 export const isR9 = (p) => R9_PAGES.some((x) => x[0] === p[0] && x[2] === p[2])
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))

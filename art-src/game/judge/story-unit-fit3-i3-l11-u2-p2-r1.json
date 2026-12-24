@@ -1,0 +1,28 @@
+{
+  "story-unit-fit3-i3-l11-u2-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "삼각형 피자 한 조각이 화면 중앙에 크게 보이며 다른 음식이나 소품은 없다. 종이의 결, 골판지 단면, 말린 가장자리와 따뜻한 조명이 기준 원화와 잘 어울린다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r1",
+    "date": "2026-12-24"
+  }
+}
