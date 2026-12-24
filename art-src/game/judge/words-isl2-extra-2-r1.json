@@ -1,0 +1,39 @@
+{
+  "sheet": "isl2-extra-2",
+  "k": 1,
+  "verdict": "pass",
+  "cells": [
+    {
+      "word": "eight",
+      "pass": true,
+      "count": 8,
+      "note": "윗줄 5개, 아랫줄 3개. 동일한 노란 별이며 겹침 없음."
+    },
+    {
+      "word": "nine",
+      "pass": true,
+      "count": 9,
+      "note": "윗줄 5개, 아랫줄 4개. 동일한 노란 별이며 겹침 없음."
+    },
+    {
+      "word": "ten",
+      "pass": true,
+      "count": 10,
+      "note": "윗줄 5개, 아랫줄 5개. 동일한 노란 별이며 겹침 없음."
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": true,
+    "background": true,
+    "no-text": true
+  },
+  "fix": null,
+  "note": "세 칸 모두 별 개수가 정확하고 나머지 13칸은 비어 있으며 전체 기준을 충족한다.",
+  "judged_verdict": "pass",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}
