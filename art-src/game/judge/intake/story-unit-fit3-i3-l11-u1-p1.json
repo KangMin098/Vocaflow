@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l11-u1-p1",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u1/p1.png",
+  "sha256": "a44f608199a23d03e6e591bc9d4202332dfe73762f75b5559680f6b5e7599bd9",
+  "must_show": [
+    "Dad (dad master), 1, full body, on the pier, looking out to sea",
+    "empty calm sea"
+  ],
+  "must_not_show": [
+    "any ship or boat",
+    "Pip",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "아빠 아홀로틀 1(온몸, 아가미 3/3, 둥근 발·뭉툭한 손)",
+    "나무 부두 1",
+    "잔잔한 바다(배 없음)",
+    "파란 하늘(해 없음)"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p1-r1.json",
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

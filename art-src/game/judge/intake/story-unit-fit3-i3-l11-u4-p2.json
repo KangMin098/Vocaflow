@@ -1,0 +1,55 @@
+{
+  "id": "story-unit-fit3-i3-l11-u4-p2",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u4/p2.png",
+  "sha256": "f8d8ef295656ccd6d631bb52c531a0b259b1f8e54c6cce8745b023f86dab2e8a",
+  "must_show": [
+    "axolotl king, 1, gold three-point crown, long red cape, smiling, on the meadow"
+  ],
+  "must_not_show": [
+    "the queen",
+    "throne",
+    "music notes",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "분홍 아홀로틀 왕 1명",
+    "양쪽 아가미 각 3가닥",
+    "세 꼭짓점의 금색 왕관 1개",
+    "긴 빨간 망토 1벌",
+    "초록색 풀밭과 연한 살구색 하늘"
+  ],
+  "_meta": {
+    "model": "default",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u4-p2-r5.json",
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

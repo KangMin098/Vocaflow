@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l11-u1-p6",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u1/p6.png",
+  "sha256": "530b35db44abe01ed20212caf49dacc8c1fb537e3835e7308f964b11891bf51d",
+  "must_show": [
+    "shoe, exactly 1, shoe-master shape, all yellow, on the pier"
+  ],
+  "must_not_show": [
+    "any ship or boat",
+    "a second shoe",
+    "a foot inside",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "노란 신발 1(원화 모양, 발 없음)",
+    "나무 부두 판자",
+    "바다",
+    "복숭아빛 하늘(해 없음)"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p6-r1.json",
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l11-u1-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 주황·노랑·분홍 물고기 한 마리가 가운데 크게, 물보라 선 위로 살짝 뛰어올라 있고 오른쪽에 나무 부두가 있다. 오리·배·둘째 물고기·해·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "물고기 1(원화와 같음, 물 위로 살짝 뜀)",
+      "나무 부두 1(오른쪽, 바탕)",
+      "바다",
+      "복숭아빛 하늘(해 없음)"
+    ]
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p2.r1.png",
+    "image_sha256": "006fb825b7f03498857534eeeace54a16debde5b4fb32a222417ba5c9ba4e4e0",
+    "list": {
+      "must": [
+        "the fish (fish master), 1, leaping a little out of the sea beside the pier"
+      ],
+      "not": [
+        "any ship or boat",
+        "a second fish",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "fish = the fish master",
+        "duck = one small round bright yellow paper duck with an orange beak",
+        "train = red engine with a round chimney + two small blue cars, black round wheels",
+        "truck = one orange truck, rounded cab, open empty cargo bed",
+        "shoe = the shoe master shape, colored all yellow",
+        "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+        "boat = one small wooden sailboat with one white triangle sail",
+        "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+      ]
+    },
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

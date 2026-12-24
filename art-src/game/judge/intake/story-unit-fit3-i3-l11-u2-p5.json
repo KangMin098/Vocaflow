@@ -1,0 +1,51 @@
+{
+  "id": "story-unit-fit3-i3-l11-u2-p5",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u2/p5.png",
+  "sha256": "73b7c5b4266d559e14eb28fcf24580b89a0be7de319f4f15d4c5cc57f3ff8581",
+  "must_show": [
+    "hamburger, exactly 1 (sesame bun, patty, lettuce, cheese, tomato), on the table"
+  ],
+  "must_not_show": [
+    "plate",
+    "fries",
+    "other food",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "햄버거 1개(참깨 빵, 갈색 패티, 초록 양상추, 노란 치즈, 빨간 토마토)"
+  ],
+  "_meta": {
+    "model": "default",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u2-p5-r5.json",
+    "question": {
+      "prompt_ko": "피자는 어느 그림에 있었나요?",
+      "target": "pizza",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 2
+    }
+  }
+}

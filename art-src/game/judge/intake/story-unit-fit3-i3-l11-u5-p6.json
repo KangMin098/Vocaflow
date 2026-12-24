@@ -1,0 +1,52 @@
+{
+  "id": "story-unit-fit3-i3-l11-u5-p6",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u5/p6.png",
+  "sha256": "0950ff93b6091392dd96e65d7cbd53f24bf105daade0da4cf206aca8cc21d328",
+  "must_show": [
+    "horse, 1 (horse master), left, side-on, all four legs visible",
+    "soccer ball, exactly 1 (soccer master), lower right, far from the horse"
+  ],
+  "must_not_show": [
+    "kicking",
+    "a second ball",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "갈색 말 1마리(다리 4개)",
+    "흑백 축구공 1개"
+  ],
+  "_meta": {
+    "model": "default",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p6-r2.json",
+    "question": {
+      "prompt_ko": "고양이는 어느 그림에 있었나요?",
+      "target": "cat",
+      "choicePages": [
+        2,
+        3,
+        6
+      ],
+      "answerPage": 3
+    }
+  }
+}

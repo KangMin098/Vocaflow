@@ -1,0 +1,52 @@
+{
+  "id": "story-unit-fit3-i3-l11-u5-p4",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u5/p4.png",
+  "sha256": "752756b6dfe773d7765861d790b265c144e432debdeb9de9697863785ad6f297",
+  "must_show": [
+    "duck, 1 (duck master), next to the ball",
+    "soccer ball, exactly 1 (soccer master)"
+  ],
+  "must_not_show": [
+    "kicking",
+    "a second ball",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "노란 오리 1마리",
+    "흑백 축구공 1개"
+  ],
+  "_meta": {
+    "model": "default",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p4-r4.json",
+    "question": {
+      "prompt_ko": "고양이는 어느 그림에 있었나요?",
+      "target": "cat",
+      "choicePages": [
+        2,
+        3,
+        6
+      ],
+      "answerPage": 3
+    }
+  }
+}

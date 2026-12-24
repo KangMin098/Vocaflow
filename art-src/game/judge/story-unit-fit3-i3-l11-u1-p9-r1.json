@@ -1,0 +1,82 @@
+{
+  "story-unit-fit3-i3-l11-u1-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "왼쪽 부두에 원화와 같은 아빠(아가미 3/3)가 서서 오른쪽 바다 위 원화와 같은 흰 삼각 돛 나무 돛배 한 척을 바라본다. 큰 배·핍·둘째 배·해·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "아빠 아홀로틀 1(왼쪽 부두, 둥근 발·뭉툭한 손)",
+      "작은 나무 돛배 1(흰 삼각 돛 1, 오른쪽)",
+      "나무 부두 1",
+      "바다",
+      "복숭아빛 하늘(해 없음)"
+    ]
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p9.r1.png",
+    "image_sha256": "9aea7e2833a1310a511cbb9252e120861b08b1c113ac50f75fa3268f9013c6a4",
+    "list": {
+      "must": [
+        "Dad (dad master) on the pier, left",
+        "the boat (boat master) on the sea, right",
+        "Dad looking at the boat"
+      ],
+      "not": [
+        "a big ship",
+        "Pip",
+        "a second boat",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "fish = the fish master",
+        "duck = one small round bright yellow paper duck with an orange beak",
+        "train = red engine with a round chimney + two small blue cars, black round wheels",
+        "truck = one orange truck, rounded cab, open empty cargo bed",
+        "shoe = the shoe master shape, colored all yellow",
+        "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+        "boat = one small wooden sailboat with one white triangle sail",
+        "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+      ]
+    },
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}
