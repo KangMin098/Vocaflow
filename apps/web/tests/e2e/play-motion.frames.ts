@@ -111,6 +111,15 @@ function birdVerdict(track: { x: number; y: number; h: number }[]): string {
   return `새 거리 ${Math.round(D)}px · 최대 한 걸음 ${Math.round(S)}px(${(S / D).toFixed(2)}) · 되돌아감 ${back} · 높이 ${Math.round(a.h)}→${Math.round(z.h)} 범위 밖 ${over ? '있음' : '없음'} → 새 ${ok ? 'PASS' : 'FAIL'}`
 }
 
+// r11: 바쁜 PC 에서 섬 준비가 20초를 넘기면 도구가 통째로 죽어 앞 회차 결과까지 잃었다 — 한 회는 세 번까지 다시 열고, 그래도 안 되면 실패 행을 남긴다(PASS 가 아니다)
+async function tries(label: string, run: () => Promise<void>): Promise<void> {
+  for (let n = 1; ; n++) {
+    try { await run(); return } catch (e) {
+      if (n >= 3) { rows.push({ mode: label.split(' ')[0]!, seg: 'failed', dir: '', note: `${label} — 3번 열어 모두 실패: ${String((e as Error)?.message ?? e).split('\n')[0]}` }); return }
+    }
+  }
+}
+
 const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][]; pip?: number[]; changed?: boolean; slow?: boolean }[] = []
 for (const mode of ['headless', 'headed'] as const) {
   if (want('dive')) {
@@ -216,10 +225,13 @@ for (const mode of ['headless', 'headed'] as const) {
   // 5b) 하루 마침 들어가기(r7) — 고르기 화면에서 마침 화면으로 바꿀 때 큰 핍이 작은 핍 자리로 옮겨 가는가(r6 그림 채점: 3프레임 크기 뜀)
   // r9: 실제 창(headed)은 3회(r8 모션 채점 — 래스터 멈춤은 3회 중 2회 나왔다)
   // r10: 끝에 「느린 그림」 한 회 더 — 지도가 선 뒤부터 마침 바탕 그림(home1-far·mid·front) 응답을 3초 늦춘다(고르기의 미리 받기도 늦는다 · r9 채점 2/2 뜀)
-  const completeReps = (mode === 'headed' ? 3 : 1) + 1
-  if (want('complete')) for (let rep = 0; rep < completeReps; rep++) {
-    const slow = rep === completeReps - 1
+  // r11: 실제 창은 보통 3회 + 느린 그림 3회(headless 는 1+1)
+  const normalReps = mode === 'headed' ? 3 : 1
+  const completeReps = normalReps * 2
+  if (want('complete')) for (let rep = 0; rep < completeReps; rep++) await tries(`${mode} 하루 마침 들어가기 ${rep + 1}회`, async () => {
+    const slow = rep >= normalReps
     const { browser: b5, page: p5 } = await open(mode === 'headless')
+    try {
     await p5.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`, { waitUntil: 'domcontentloaded' }) // r10: load 는 미리 받기 그림까지 기다려 바쁜 PC 에서 30초를 넘겼다 — 다음 줄이 섬 준비를 기다린다
     await p5.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
     if (slow) await p5.route((u: URL) => /home1-(far|mid|front)/.test(u.pathname), async (route: any) => { await new Promise(r => setTimeout(r, 3000)); await route.continue().catch(() => undefined) })
@@ -238,7 +250,7 @@ for (const mode of ['headless', 'headed'] as const) {
       return best
     })
     const before5 = await box5()
-    const dir5 = path.join(OUT, mode, slow ? 'complete-enter-slow' : rep ? `complete-enter-${rep + 1}` : 'complete-enter')
+    const dir5 = path.join(OUT, mode, slow ? `complete-enter-slow${rep - normalReps ? `-${rep - normalReps + 1}` : ''}` : rep ? `complete-enter-${rep + 1}` : 'complete-enter')
     // r9: 창 3초(r8 모션 채점 — 1.6초 창 안에 마침 화면이 아예 오지 않아도 PASS 를 냈다). 마침 화면이 서고 붙잡기가 걷힌 때를 쪽에서 잰다.
     const released0 = await p5.evaluate(() => (window as any).__pcHold?.released ?? 0)
     await p5.evaluate(() => {
@@ -254,12 +266,14 @@ for (const mode of ['headless', 'headed'] as const) {
       ? [Math.min(before5[0], after5[0]), Math.min(before5[1], after5[1]), Math.max(before5[0] + before5[2], after5[0] + after5[2]) - Math.min(before5[0], after5[0]), Math.max(before5[1] + before5[3], after5[1] + after5[3]) - Math.min(before5[1], after5[1])]
       : (before5 ?? after5)
     const hold5 = await p5.evaluate(() => (window as any).__pcHold ?? null)
-    rows.push({ mode, seg: 'complete-enter', slow, dir: dir5, pip: union5 ?? undefined, changed: enter5.changed && enter5.released > released0, note: `${slow ? '느린 그림(바탕 3초 늦게) · ' : ''}핍 높이 ${before5 ? Math.round(before5[3]) : '?'}→${after5 ? Math.round(after5[3]) : '?'}px · 옮김 ${hold5?.flips ?? 0}회 · 상한 떨어짐 ${hold5?.dropped ?? 0}회 · 늦은 그림 ${hold5?.lateIn ?? 0}장(되감기 ${hold5?.regated ?? 0}) · 마침 화면 ${enter5.changed ? `섬(붙잡기 걷힘 ${enter5.shownMs ?? '?'}ms)` : '안 옴'}` })
-    await b5.close()
-  }
+      rows.push({ mode, seg: 'complete-enter', slow, dir: dir5, pip: union5 ?? undefined, changed: enter5.changed && enter5.released > released0, note: `${slow ? '느린 그림(바탕 3초 늦게) · ' : ''}핍 높이 ${before5 ? Math.round(before5[3]) : '?'}→${after5 ? Math.round(after5[3]) : '?'}px · 옮김 ${hold5?.flips ?? 0}회 · 상한 떨어짐 ${hold5?.dropped ?? 0}회 · 늦은 그림 ${hold5?.lateIn ?? 0}장(되감기 ${hold5?.regated ?? 0}) · 마침 화면 ${enter5.changed ? `섬(붙잡기 걷힘 ${enter5.shownMs ?? '?'}ms)` : '안 옴'}` })
+    } finally { await b5.close().catch(() => undefined) }
+  })
   // 6) 차가운 길 바다→섬 — 홈에서 바다로 고정 화면을 바꾼 직후(데우기 전) 섬 1 누름
-  if (want('cold')) {
+  // r11: 실제 창은 3회(headless 1회)
+  if (want('cold')) for (let rep = 0; rep < (mode === 'headed' ? 3 : 1); rep++) await tries(`${mode} 차가운 길 ${rep + 1}회`, async () => {
     const { browser: b4, page: p4 } = await open(mode === 'headless')
+    try {
     await p4.goto(`${BASE}/__motion?play_art=default&play_gameart=on#home`, { waitUntil: 'domcontentloaded' })
     await p4.waitForTimeout(3000)
     await p4.evaluate(() => (window as any).__fixtureScene?.('island'))
@@ -267,7 +281,7 @@ for (const mode of ['headless', 'headed'] as const) {
     await isl.waitFor({ timeout: 20000 })
     const warm = await p4.evaluate(() => !!document.querySelector('[data-map-view="island-warm"]'))
     const ib = await isl.boundingBox()
-    const coldDir = path.join(OUT, mode, 'cold-dive')
+    const coldDir = path.join(OUT, mode, rep ? `cold-dive-${rep + 1}` : 'cold-dive')
     // r7: 창 3.5초(누름 → 섬 다 섬까지 2~3초 걸렸다 · r6 모션 채점) · 누름부터 당기기 시작·섬 안 화면까지 걸린 시간을 쪽에서 잰다
     await p4.evaluate(() => {
       const w = window as any
@@ -283,8 +297,8 @@ for (const mode of ['headless', 'headed'] as const) {
     const c = await p4.evaluate(() => (window as any).__cold)
     const ms = (t: number) => (t && c.tap ? `${Math.round(t - c.tap)}ms` : '—')
     rows.push({ mode, seg: 'cold-dive', dir: coldDir, note: `누를 때 섬 화면 데워짐 ${warm} · 누름→당기기 시작 ${ms(c.zoom)} · 누름→섬 안 화면 ${ms(c.inside)}` })
-    await b4.close()
-  }
+    } finally { await b4.close().catch(() => undefined) }
+  })
   // 3) 섬 카메라: 새로 마친 자리 5개로 꽃 피기(카메라 당김·돌아옴)를 일으킨다
   if (want('camera')) {
     const { browser: b2, page: p2 } = await open(mode === 'headless')

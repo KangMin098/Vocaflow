@@ -256,6 +256,8 @@ for row in rows:
             verdict = 'PASS' if r['share'] <= 0.4 else 'FAIL(뜀)'
         label = '하루 마침 들어가기 3초(느린 그림)' if row.get('slow') else '하루 마침 들어가기 3초'
         lines.append(f"| {row['mode']} | {label} | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | {len(r['gone'])} {r['gone'][:6]} | — | — | {len(r['gaps'])} {r['gaps'][:6]} | 보이는 핍 높이 {r['h0']}→{r['h1']}(100칸 기준) · 한 프레임 최대 변화 몫 {r['share']} {verdict} · 높이가 바뀐 프레임 {r['moving']} · {row.get('note', '')} · 시트 {os.path.basename(row['dir'])}.png |")
+    elif row['seg'] == 'failed':
+        lines.append(f"| {row['mode']} | 측정 실패 | — | — | — | — | — | — | — | — | {row.get('note', '')} (판정 없음 · PASS 아님) |")
     elif row['seg'] == 'cold-dive':
         r = cold(row)
         name = os.path.basename(row['dir'])

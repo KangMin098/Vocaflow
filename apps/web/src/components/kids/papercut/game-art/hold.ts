@@ -41,7 +41,7 @@ export const HOLD_MARGIN_MS = 800
 export const HOLD_MAX_MS = RELEASE_WAIT_MAX_MS + HOLD_MARGIN_MS
 
 /** 측정용(값만) — 마지막 걷기의 기다림 나눔: 그림 풀기 · 새 핍 · 늦은 바탕 그림 수 · 상한으로 떨어진 수 */
-type HoldStats = { held: number; released: number; lastMs: number; flips: number; birdFlips?: number; dropped?: number; waits?: { decodeMs: number; pipMs: number; late: number }; lateIn?: number; regated?: number }
+type HoldStats = { held: number; released: number; lastMs: number; flips: number; birdFlips?: number; dropped?: number; waits?: { decodeMs: number; pipMs: number; late: number }; lateIn?: number; regated?: number; fresh?: number }
 declare global { interface Window { __pcHold?: HoldStats } }
 function stats(): HoldStats | null {
   if (typeof window === 'undefined') return null
@@ -249,6 +249,8 @@ export function releaseHold(el: HTMLElement | null): void {
   // 0.3~1.4초 보였다(r7 흐름 녹화 마침 화면 들어가기). 앞 장면을 조금 더 붙잡는 편이 빈 화면보다 낫다.
   const area = window.innerWidth * window.innerHeight
   const big = imgs.filter(i => { const r = i.getBoundingClientRect(); return r.width * r.height >= area * 0.3 })
+  // 걷기를 시작할 때 아직 받지 못한 큰 그림 — 걷는 사이에 도착하면 「막 도착한 그림」이다(아래 freshGate)
+  const unready = big.filter(i => !i.complete || i.naturalWidth === 0)
   const bigReady = Promise.race([Promise.all(big.map(i => i.decode().catch(() => undefined))), new Promise(res => window.setTimeout(res, DECODE_BIG_MAX_MS))])
   // 붙잡은 장면에 핍이 있었으면 새 장면에 핍이 실제로 설 때까지(최대 0.6초) 더 붙잡는다 — 새 장면의 핍·보기는 한 박자 늦게 붙어
   // 그 사이 핍 없는 빈 그루터기가 0.2초 남짓 보였다(r5 독립 채점 모션 · 시작 → 고르기). 선 핍의 그림도 풀고 걷는다.
@@ -275,7 +277,12 @@ export function releaseHold(el: HTMLElement | null): void {
       const flips: Animation[] = []
       if (bird) flips.push(bird)
       // 나팔새 옮김은 붙잡기를 걷는 이 프레임에 흘린다(붙잡기가 이미 걷혔어도 멈춘 채 남지 않게)
-      if (bird) stallSafe(bird)
+      // r11 — 막 도착한 큰 바탕 그림(기다리는 동안 받음): 붙잡기를 걷는 프레임에 그 그림의 첫 래스터가 합성기를 0.2초 남짓 멈춰
+      //   (rAF 는 고르게 돌아 stallSafe 가 못 본다) 옮김 시계가 그 사이 흘러 핍이 끝 자리로 뛰었다(r10 실측 몫 0.95 · 220px).
+      const fresh = unready.filter(i => i.complete && i.naturalWidth > 0)
+      const begin = (a: Animation) => (fresh.length && !reduced() ? freshGate(a, fresh) : stallSafe(a))
+      if (fresh.length) { const sf = stats(); if (sf) sf.fresh = (sf.fresh ?? 0) + 1 }
+      if (bird) begin(bird)
       lateIn(late, flips)
       const st0 = stats()
       if (st0) st0.waits = { decodeMs: Math.round(decodeMs), pipMs: Math.round(performance.now() - t0 - decodeMs), late: late.length }
@@ -308,7 +315,7 @@ export function releaseHold(el: HTMLElement | null): void {
         )
         if (anim) { const back = () => { target.style.transformOrigin = wasOrigin }; anim.addEventListener('finish', back); anim.addEventListener('cancel', back) }
         else target.style.transformOrigin = wasOrigin
-        if (anim) { stallSafe(anim); flips.push(anim) }
+        if (anim) { begin(anim); flips.push(anim) }
         // 옮겨 가는 동안 인물은 보기 카드 위에 선다 — 앞 장면 핍 자리(그루터기 가운데)는 새 장면의 첫 카드 자리라, 카드 밑에서 빠져나오며
         // 한두 프레임 핍이 0 마리로 보였다(r6 프레임 start-player2). 인물을 담은 쌓임 칸(z-index 가 있는 조상)만 잠시 올린다.
         let stack: HTMLElement | null = null
@@ -329,6 +336,24 @@ export function releaseHold(el: HTMLElement | null): void {
       const s = stats()
       if (s) { s.released++; s.lastMs = Math.round(performance.now() - h.born) }
       drop(h)
+    }))
+  })
+}
+
+/** 막 도착한 큰 그림의 첫 래스터 몫 — 실측 합성기 멈춤 239ms(r10 느린 그림) */
+const FRESH_RASTER_MS = 260
+
+/**
+ * 막 도착한 큰 그림 뒤 옮김(r11): 시작 모습에 멈춰 두고, 그 그림이 풀린 뒤(decode) 두 프레임 + 래스터 몫을 기다린 다음 옮김 시계를
+ * 시작한다(stallSafe — 그 뒤 rAF 공백도 되감는다). 그동안 핍은 앞 장면 자리에 그대로 서 있다(뛰지 않는다).
+ */
+function freshGate(anim: Animation, imgs: HTMLImageElement[]): void {
+  anim.pause()
+  const token = {}
+  watching.set(anim, token)
+  void Promise.all(imgs.map(i => i.decode().catch(() => undefined))).then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.setTimeout(() => { if (watching.get(anim) === token && anim.playState === 'paused') stallSafe(anim) }, FRESH_RASTER_MS)
     }))
   })
 }
