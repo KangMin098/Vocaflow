@@ -89,7 +89,7 @@ export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegi
       credit={activity.credit && page === pageCount - 1 ? <p className="pb-credit" lang="en" role="note" aria-label="책 출처">{activity.credit.text} <span>({activity.credit.license})</span></p> : null}
       canBack={page > 0 && !saving && ready} onBack={() => { if (!savingRef.current && ready) turnPage(currentPage.current - 1) }}
       onReadAloud={() => { setActiveWord(null); play(current.audio) }}
-      next={<span aria-busy={saving}><Next onClick={forward} label={saveError ? '다시 시도' : '다음 장면'} /></span>}
+      next={<Next onClick={forward} label={saveError ? '다시 시도' : '다음 장면'} />}
       status={saveError ? <p className="pc-sr" role="alert">책 위치를 저장하지 못했어요. 다음 발자국으로 다시 시도해요.</p> : null} />
   }
   return <div className="kids-book-scene kids-activity-board" data-book-ready={ready}>

@@ -41,7 +41,7 @@ async function press(locator, label) {
     const cover = String(e.message).match(/<(\w+)[^>]*class="([^"]*)"[^>]*>[^\n]*intercepts pointer events/)
     blocked.push({ target: label, cover: cover ? `${cover[1]}.${cover[2]}` : String(e.message).split(/\r?\n/)[0].slice(0, 140) })
     console.log('  (가림)', label, blocked.at(-1).cover)
-    await el.evaluate(b => b.click())
+    await el.evaluate(b => b.click(), undefined, { timeout: 5000 }).catch(() => console.log("  (사라짐)", label))
   })
   return true
 }
@@ -87,7 +87,7 @@ for (let step = 0; step < Number(process.env.STEPS ?? 160); step++) {
     for (const [x, y] of [[.45, .2], [.35, .35], [.5, .5], [.65, .65], [.55, .8], [.35, .8]]) await page.mouse.move(b.x + b.width * x, b.y + b.height * y, { steps: 8 })
     await page.mouse.up(); continue
   }
-  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '안내 듣고 활동 시작', '다음 활동', '녹음 없이 소리 내어 말했어요', '한 번 더']
+  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '안내 듣고 활동 시작', '다음 활동', '다음 장면', '녹음 없이 소리 내어 말했어요', '한 번 더']
   const hit = order.find(x => bs.includes(x))
   if (hit) {
     if (hit === '안내 듣고 활동 시작') { course.activities++; await shot(`course-activity-${course.activities}`) }
