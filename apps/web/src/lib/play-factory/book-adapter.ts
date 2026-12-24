@@ -4,6 +4,7 @@
 // 위치(핫스팟)는 사람이 배치 파일에서 정한다. 자산은 /kids/media/books/<slug>/ 로컬 파일만(오프라인 해시 대상).
 import { CONTENT_WORDS, type CurriculumWord } from '@/app/kids/_data/content-words'
 import { isKidsAsset, type KidsActivity, type KidsWord } from '@/components/kids/contracts'
+import { knowledgeWords } from '../play-content/word-tokens'
 
 export const BOOK_MEDIA_ROOT = '/kids/media/books'
 export const BOOK_INSTRUCTION_AUDIO = '/kids/media/curriculum/guide-book.wav'
@@ -45,7 +46,8 @@ export function placementDraft(input: { bookId: string; bundleId: string; bundle
     slug: bookSlug(input.title, input.bookId),
     reviewed: false,
     pages: input.pageTexts.map((text, page) => {
-      const found = [...new Set((text.toLowerCase().match(/[a-z]+/g) ?? []).flatMap((w) => [w, w.replace(/s$/, '')]).filter(isContentWord))]
+      // 앎 판정(knowledgeWords) — 핵심 낱말인가: 줄임꼴은 풀어 부분마다(Pip's → pip), 굽은 따옴표도 같게.
+      const found = [...new Set(knowledgeWords(text).flatMap((w) => [w, w.replace(/s$/, '')]).filter(isContentWord))]
       const preferred = found.sort((a, b) => Number(input.bundleWords.includes(b)) - Number(input.bundleWords.includes(a))).slice(0, 3)
       return { page, spots: preferred.map((word, i) => ({ word, x: 30 + i * 20, y: 50 })) }
     }),

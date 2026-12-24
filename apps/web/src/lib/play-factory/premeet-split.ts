@@ -12,6 +12,7 @@
 import { USAGE_DEFAULTS } from '@/lib/play-content/storyweaver-usage'
 
 import { FUNCTION_WORDS } from './book-workbench'
+import { normalizeQuotes } from '@/lib/play-content/word-tokens'
 import picturableAi from './bridge-picturable-ai-20261216.json'
 import { readPremeet, type PremeetMaterial, type PremeetWord, type WordLayer } from './story-words'
 
@@ -59,7 +60,8 @@ export interface MetCountOptions {
 /** 만나는 낱말 중 다리 판정에 세는 것(그림 불가 내용 낱말)과 뺀 이유. 판정 순서: 이름 → 토막/소리말 → 기능어 → 그림 가능. */
 export function countedMetWords(met: readonly string[], opts: MetCountOptions = {}): { counted: string[]; excluded: Record<MetExclusion, string[]> } {
   const names = new Set<string>()
-  for (const n of opts.names ?? []) for (const t of n.toLowerCase().split(/[^a-z'’]+/)) if (t) names.add(t)
+  // 이름 조각은 겉 꼴(O'Neil 한 조각) — 굽은 따옴표만 곧은 ' 로 맞춘다(word-tokens 규칙).
+  for (const n of opts.names ?? []) for (const t of normalizeQuotes(n).toLowerCase().split(/[^a-z']+/)) if (t) names.add(t)
   const pic = opts.picturable ?? PICTURABLE_MET
   const excluded: Record<MetExclusion, string[]> = { function: [], fragment: [], name: [], picturable: [] }
   const counted: string[] = []

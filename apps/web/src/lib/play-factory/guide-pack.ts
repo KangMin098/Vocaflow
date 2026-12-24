@@ -4,6 +4,7 @@
 // bundleTemplate 에 넣지 않아 손대지 않은 옛 꾸러미의 해시가 바뀌지 않는다.
 
 import { englishOutsideIsland } from './guide-words'
+import { knowledgeWords } from '../play-content/word-tokens'
 
 /** 출발값(설계서 §3·§6·§8). 실측과 어긋나면 진행 기록에 적고 여기서만 고친다. */
 export const GUIDE_DEFAULTS = {
@@ -213,7 +214,7 @@ export interface PlayGuidePack {
 /** 꾸러미에 명시한 인물 이름의 소문자 낱말(빈 값·숫자 제외). */
 export function guideNameTokens(g: Pick<PlayGuidePack, 'names'>): Set<string> {
   const out = new Set<string>()
-  for (const n of Array.isArray(g.names) ? g.names : []) if (typeof n === 'string') for (const w of n.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? []) out.add(w.replace(/'s$/, ''))
+  for (const n of Array.isArray(g.names) ? g.names : []) if (typeof n === 'string') for (const w of knowledgeWords(n)) out.add(w) // 앎 판정 낱말과 견주므로 knowledgeWords(Pip's · Pip’s → pip)
   return out
 }
 

@@ -2,16 +2,15 @@
 /**
  * 섬 3 레벨 12~15 읽기책 스무 권 — 원고와 네 기능 재료 초안(사람 검수 전). 형식·변환은 island3-readers.draft.ts 와 같다.
  */
-import type { IslandReaderDraft } from './island3-readers.draft'
+import { draftPageWords, type IslandReaderDraft } from './island3-readers.draft'
 
 type Q = [prompt: string, answer: string, other1: string, other2: string]
 type R = [word: string, key1: string, key2: string]
-const words = (text: string) => [...new Set(text.toLowerCase().match(/[a-z']+/g) ?? [])]
 
 function book(unitId: string, title: string, pages: string[], questions: Q[], retell: R[], frame: string, slot: string[], allowed: string[], talkKo: string, missionKo: string): IslandReaderDraft {
   return {
     unitId, title, level: 3,
-    pages: pages.map(text => ({ text, words: words(text) })),
+    pages: pages.map(text => ({ text, words: draftPageWords(text) })),
     questions: questions.map(([prompt, answer, a, b]) => ({ prompt, answer, others: [a, b] })),
     retell: retell.map(([word, k1, k2]) => ({ word, keywords: [k1, k2] })),
     patterns: [{ frame, slot }],

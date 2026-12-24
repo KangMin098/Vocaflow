@@ -4,6 +4,7 @@
 // 소리가 과제 그 자체라 처음 한 번 + 다시 듣기 GUIDE_FLOW.dictationReplays 번까지는 도움이 아니다. 그보다 더 들으면 도움 받아 함.
 // 판정은 서버가 책 본문으로 다시 한다(클라이언트 값은 응답과 다시 들은 횟수만). 기기 음성 없음 — 쪽 낭독 클립만 쓴다.
 import { GUIDE_FLOW } from './guide-flow'
+import { normalizeQuotes } from './word-tokens'
 
 export type GuideDictationKind = 'write-word' | 'build-sentence' | 'fill-blank'
 export const GUIDE_DICTATION_KINDS: readonly GuideDictationKind[] = ['write-word', 'build-sentence', 'fill-blank']
@@ -15,7 +16,8 @@ export const DICTATION_RECEIPT_KIND: Record<GuideDictationKind, 'letter-tiles' |
 export interface DictationRecord { kind: GuideDictationKind; page: number; firstResponse: string[]; correct: boolean; assisted: boolean; replays: number }
 
 const WORD = /[A-Za-z]+(?:'[A-Za-z]+)?/g
-export const wordsOf = (text: string): string[] => text.match(WORD) ?? []
+// 겉 낱말 — 받아쓰기 조각은 글에 보이는 낱말 하나씩(don't 한 조각), 대소문자 유지. 굽은 따옴표는 곧은 ' 로(word-tokens 규칙).
+export const wordsOf = (text: string): string[] => normalizeQuotes(text).match(WORD) ?? []
 
 /** 받아쓰기 쪽: 낭독이 있고, 한 문장이며, 낱말 3~7개. 그중 가장 짧은 쪽(같으면 앞쪽). 없으면 -1. */
 export function dictationPage(pages: readonly { text: string; audio: string | null }[]): number {

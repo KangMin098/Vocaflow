@@ -5,6 +5,7 @@
  * 낭독(narration)은 자체 녹음 전까지 비워 둔다 — materialReadiness 가 central 을 거짓으로 낸다(의도).
  */
 import type { BookMaterials } from './motto'
+import { knowledgeWords } from './word-tokens'
 
 export type DraftQuestion = { prompt: string; answer: string; others: string[] }
 export type IslandReaderDraft = {
@@ -19,8 +20,9 @@ export type IslandReaderDraft = {
   guardian: { talkKo: string; missionKo: string }
 }
 
-const words = (text: string) => [...new Set(text.toLowerCase().match(/[a-z']+/g) ?? [])]
-const page = (text: string) => ({ text, words: words(text) })
+// 앎 판정(knowledgeWords) — 쪽 낱말은 섬 낱말 범위 판정에 쓴다: 줄임꼴은 풀어 부분마다(don't → do·not), 굽은 따옴표도 같게.
+export const draftPageWords = (text: string) => [...new Set(knowledgeWords(text))]
+const page = (text: string) => ({ text, words: draftPageWords(text) })
 
 export const ISLAND3_READER_DRAFTS: readonly IslandReaderDraft[] = [
   {

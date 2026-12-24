@@ -13,6 +13,7 @@ import { readReadAloudLayer } from '@/lib/play-factory/open-book-gate'
 import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
 import type { ReaderClip, TodayBook } from './book-reads'
 import { wordClipSrc } from './voice'
+import { normalizeQuotes } from './word-tokens'
 
 export interface ShelfBundleRow {
   book_id: string
@@ -129,7 +130,8 @@ export function meetDisplayWord(word: string, pageTexts: readonly string[]): str
   const lower = word.toLowerCase()
   let capitalMidSentence = false
   for (const text of pageTexts) {
-    for (const match of text.matchAll(/[A-Za-z]+(?:'[A-Za-z]+)?/g)) {
+    // 겉 낱말 — 보이는 꼴 찾기라 줄임꼴은 한 낱말. 굽은 따옴표는 같은 길이로 곧은 ' 로 바꿔 자리(index)가 그대로다.
+    for (const match of normalizeQuotes(text).matchAll(/[A-Za-z]+(?:'[A-Za-z]+)?/g)) {
       if (match[0].toLowerCase() !== lower) continue
       if (match[0][0] !== match[0][0].toUpperCase()) return lower
       const before = text.slice(0, match.index).trimEnd()

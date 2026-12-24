@@ -7,6 +7,7 @@ import type { PlayGuidePack } from './guide-pack'
 import type { PremeetMaterial } from './story-words'
 import { stems } from './guide-words'
 import { checkPremeetSplit } from './premeet-split'
+import { knowledgeWords } from '../play-content/word-tokens'
 
 export const BUNDLE_SCHEMA = 'vocaflow/play-book-bundle@1'
 export const TRY_KINDS = ['hidden_picture', 'order', 'repeat'] as const
@@ -279,8 +280,8 @@ const len = (s: unknown, min: number, max: number) => typeof s === 'string' && s
 
 export function bookWordSet(texts: readonly string[]): Set<string> {
   const out = new Set<string>()
-  for (const t of texts) for (const w of t.toLowerCase().match(/[a-z']+/g) ?? []) {
-    const base = w.replace(/'s$/, '')
+  // 앎 판정(knowledgeWords) — 책에 있는 낱말인가: 줄임꼴은 풀어 부분마다(don't → do·not, Pip's → pip), 굽은 따옴표도 같게.
+  for (const t of texts) for (const base of knowledgeWords(t)) {
     out.add(base)
     if (base.endsWith('s')) out.add(base.slice(0, -1))
     if (base.endsWith('es')) out.add(base.slice(0, -2))
@@ -336,7 +337,8 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
   if (!len(e?.talk_card?.question_ko, 4, 80)) issues.push('대화 카드: 한국어 질문 4~80자')
   if (!len(e?.talk_card?.answer_en, 2, 60)) issues.push('대화 카드: 영어 한 문장 2~60자')
   else {
-    const off = (e.talk_card.answer_en.toLowerCase().match(/[a-z']+/g) ?? []).map((w) => w.replace(/'s$/, '')).filter((w) => !ctx.allowed.has(w) && !ctx.allowed.has(w.replace(/s$/, '')))
+    // 앎 판정(knowledgeWords) — Play 범위: 줄임꼴은 부분마다 범위 안이어야 한다(don't → do·not).
+    const off = knowledgeWords(e.talk_card.answer_en).filter((w) => !ctx.allowed.has(w) && !ctx.allowed.has(w.replace(/s$/, '')))
     if (off.length) issues.push(`대화 카드: Play 범위 밖 낱말 ${[...new Set(off)].join(', ')}`)
   }
   issues.push(...checkBookMaterials(e ?? {}, ctx.pageCount))

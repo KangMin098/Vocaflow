@@ -69,7 +69,8 @@ export function ReadPickActivity({ activity, ...props }: Props & { activity: OfK
 export function SentenceBlankActivity({ activity, ...props }: Props & { activity: OfKind<'sentence-blank'> }) {
   const [solved, setSolved] = useState(false)
   const raw = activity.text.split(/\s+/).filter(Boolean)
-  const sentence = <span className="kids-sentence-text" lang="en">{raw.map((token, index) => <span key={index} data-blank={index === activity.blank || undefined}>{index === activity.blank && !solved ? token.replace(/[a-zA-Z']+/, '____') : token}{' '}</span>)}</span>
+  // 겉 낱말 — 빈칸은 보이는 낱말 하나(don’t 통째). 굽은 따옴표도 낱말 안 글자로 본다(word-tokens 규칙).
+  const sentence = <span className="kids-sentence-text" lang="en">{raw.map((token, index) => <span key={index} data-blank={index === activity.blank || undefined}>{index === activity.blank && !solved ? token.replace(/[a-zA-Z'‘’ʼ]+/, '____') : token}{' '}</span>)}</span>
   return <PickScene {...props} onSolved={() => setSolved(true)} id={activity.id} kind="sentence-blank" className="kids-sentence-blank" answer={activity.target.word} promptAudio={activity.audio} instruction={activity.instruction}
       prompt={<span className="kids-card-art kids-sentence-prompt" aria-hidden="true"><Ear size={48} />{sentence}</span>}
       options={activity.choices.map(word => ({ ...pictureOption(word), content: <span className="kids-card-art" aria-hidden="true"><Figure word={word} size={110} /><span className="kids-spelling-small" lang="en">{word.word}</span></span> }))} />
