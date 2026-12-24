@@ -12,13 +12,15 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { track } from '@/lib/analytics/client'
 import type { DissectionRecord } from '@/lib/csat/dissect'
 import { boardOf, dueCells, recallFormFor, recordRecall, seedImprint, type BoardCell } from '@/lib/csat/imprint/board'
-import { LEDGER_TYPE_COUNT, typeName } from '@/lib/csat/imprint/roots'
+import { IMPRINT_ROOTS, LEDGER_TYPE_COUNT, typeName } from '@/lib/csat/imprint/roots'
+import { toolBuildOf } from '@/lib/csat/imprint/tool-scene'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
 import { lineParts, type Takeaway, type TakeawayFill } from '@/lib/csat/takeaway-core'
 import { bankOf } from '@/components/csat/bundle/Takeaway'
 import { useCsatRecord } from '@/components/csat/home/useCsatRecord'
 
-import { ImprintCaption, RootGlyph } from './root-glyph'
+import { ImprintCaption } from './root-glyph'
+import { ToolBuildView } from './ToolScene'
 import s from './imprint.module.css'
 import b from './imprint-board.module.css'
 
@@ -195,19 +197,26 @@ export function ImprintBoard({ onDueCount }: { /** 차례 칸 수가 바뀔 때 
             </button>
           ) : null}
         </div>
+        <p className={`${b.lead} break-keep`} data-testid="imprint-board-lead">유형 {LEDGER_TYPE_COUNT}개를 따로 외우는 대신, 도구 {IMPRINT_ROOTS.length}개를 내 기록으로 조립해요.</p>
         <ul className={`${b.legend} break-keep`} aria-label="막대 읽는 법">
-          <li><span className={b.mini} data-n="1" aria-hidden="true"><i /><i /><i /></span>한 줄을 채움</li>
-          <li><span className={b.mini} data-n="2" aria-hidden="true"><i /><i /><i /></span>새 문항에 혼자 씀</li>
-          <li><span className={b.mini} data-n="3" aria-hidden="true"><i /><i /><i /></span>며칠 뒤 다시 떠올림</li>
+          <li><span className={b.mini} data-n="1" aria-hidden="true"><i /><i /><i /></span>한 줄을 채움 = 받침</li>
+          <li><span className={b.mini} data-n="2" aria-hidden="true"><i /><i /><i /></span>새 문항에 혼자 씀 = 움직임</li>
+          <li><span className={b.mini} data-n="3" aria-hidden="true"><i /><i /><i /></span>며칠 뒤 다시 떠올림 = 등</li>
           <li><span className={b.mini} data-n="0" aria-hidden="true"><i /><i /><i /></span>점선 = 아직 만나지 않음</li>
         </ul>
         <div className={b.grid}>
-          {(board ?? boardOf({ formulas: [] }, [], 0)).map((col) => (
+          {(board ?? boardOf({ formulas: [] }, [], 0)).map((col) => {
+            const build = toolBuildOf(col)
+            return (
             <div key={col.root} role="group" aria-labelledby={`imprint-col-${col.root}`}>
               <h3 id={`imprint-col-${col.root}`} className={`${b.colHead} break-keep`}>
-                <span className={b.colGlyph}><RootGlyph root={col.root} /></span>
                 {col.name}
               </h3>
+              {/* 내 기록으로 조립되는 도구 — 부품 셋은 아래 막대 셋과 같은 기록이다 */}
+              <div className={b.tool}>
+                <ToolBuildView root={col.root} build={build} />
+                <p className={`${b.toolNext} break-keep`} data-testid={`tool-next-${col.root}`}>{ready ? build.say : ''}</p>
+              </div>
               <ul className={b.col}>
                 {col.cells.map((cell) => (
                   <li key={cell.typeId}>
@@ -231,7 +240,8 @@ export function ImprintBoard({ onDueCount }: { /** 차례 칸 수가 바뀔 때 
                 ))}
               </ul>
             </div>
-          ))}
+            )
+          })}
         </div>
         {open ? (
           <div ref={recallRef} className={b.recall} tabIndex={-1} role="region" aria-label={`${typeName(open.type)} 한 줄 떠올리기`} data-testid="imprint-recall" data-type={open.type} data-status={open.status} data-form={form} data-done={open.status === 'ready' && open.done}>

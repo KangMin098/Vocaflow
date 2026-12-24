@@ -24,6 +24,7 @@ import { defaultStepOrder, type CriteriaSlice } from '@/lib/csat/method/ledger-c
 import type { GateLecture } from '@/lib/csat/method/gate-lectures'
 
 import { ImprintCaption, RootGlyph } from './root-glyph'
+import { ToolMini } from './ToolScene'
 import im from './imprint.module.css'
 import s from './type-gate.module.css'
 
@@ -164,7 +165,7 @@ export function TypeGate({ typeId, criteria, lecture = null, onAct }: { /** 관�
       <section className={`${im.imprint} ${s.gate}`} aria-labelledby="type-gate-head" data-testid="type-gate" data-root={root} data-beat={beat} data-playing={playing}>
         <div className={s.top}>
           <h3 id="type-gate-head" ref={head} tabIndex={-1} className={`${s.head} break-keep`}>
-            <span className={s.headGlyph}><RootGlyph root={root} play={beat >= 1} key={`g-${beat >= 1}`} /></span>
+            <span className={s.headTool}><ToolMini root={root} step={beat >= 1 ? 3 : 0} /></span>
             처음 만나는 유형 · {name}
           </h3>
           <button type="button" className={s.quiet} onClick={() => fold('skipped')} data-testid="type-gate-skip">

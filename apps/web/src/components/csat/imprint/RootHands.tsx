@@ -16,6 +16,7 @@ import { HANDS, type HandR1, type HandR2, type HandR3, type HandR4 } from '@/lib
 
 import home from '../home/home.module.css'
 import { ImprintCaption, RootGlyph } from './root-glyph'
+import { ToolStage } from './ToolScene'
 import g from './gate.module.css'
 import s from './imprint.module.css'
 
@@ -70,11 +71,13 @@ export function RootHands({ done, onDone, firstHref, onFirst }: { done: Readonly
           </button>
         ))}
       </div>
-      <div className={s.stage} role="tabpanel" id={`imprint-hand-${now}`} aria-labelledby={`imprint-tab-${now}`} data-testid="imprint-hand" data-root={now} data-done={done.has(now)}>
+      <div className={`${s.stage} ${g.handStage}`} role="tabpanel" id={`imprint-hand-${now}`} aria-labelledby={`imprint-tab-${now}`} data-testid="imprint-hand" data-root={now} data-done={done.has(now)}>
         {now === 'R1' ? <Hand1 x={HANDS.R1 as HandR1} done={done.has('R1')} onDone={() => finish('R1')} />
           : now === 'R2' ? <Hand2 x={HANDS.R2 as HandR2} done={done.has('R2')} onDone={() => finish('R2')} />
           : now === 'R3' ? <Hand3 x={HANDS.R3 as HandR3} done={done.has('R3')} onDone={() => finish('R3')} />
           : <Hand4 x={HANDS.R4 as HandR4} done={done.has('R4')} onDone={() => finish('R4')} />}
+        {/* 같은 동작을 하는 도구 — 손을 움직인 뒤에 움직인다(먼저 보여 주지 않는다) */}
+        <ToolStage key={now} root={now} open={done.has(now)} />
       </div>
       <ImprintCaption testId="imprint-hand-caption">{handCaption(now, done.has(now))}</ImprintCaption>
       <div className={g.ctaRow}>

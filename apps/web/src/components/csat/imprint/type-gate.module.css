@@ -6,7 +6,8 @@
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .head { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 .head:focus-visible { outline: 2px solid var(--im-ask); outline-offset: 3px; border-radius: 6px; }
-.headGlyph { flex: none; width: 44px; }
+.headTool { flex: none; width: 176px; }
+@media (max-width: 520px) { .headTool { width: 112px; } }
 
 .quiet { min-height: 44px; padding: 8px 14px; border: 1px solid var(--im-line); border-radius: 999px; background: var(--im-panel); color: var(--im-ink); font-size: 14px; font-weight: 600; cursor: pointer; }
 .quiet:hover { border-color: var(--im-ink); }

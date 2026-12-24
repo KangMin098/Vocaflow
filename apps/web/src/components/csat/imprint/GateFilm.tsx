@@ -14,7 +14,8 @@ import { IMPRINT_ROOTS, LEDGER_TYPE_COUNT, ROOT_IDS, typeName, type RootId } fro
 import { entryCueOf } from '@/lib/csat/method/gate-lectures'
 
 import { speak } from '../flows/FilmNarration'
-import { ImprintCaption, RootGlyph } from './root-glyph'
+import { ImprintCaption } from './root-glyph'
+import { ToolMini } from './ToolScene'
 import g from './gate.module.css'
 import s from './imprint.module.css'
 
@@ -107,7 +108,8 @@ export function GateFilm({ autoPlay, onEnd, onSkip }: { autoPlay: boolean; onEnd
               return (
                 <div key={r.id} className={g.root} data-dim={dim} data-act={active === r.id} data-testid={`imprint-film-root-${r.id}`}>
                   <h3>{r.name}</h3>
-                  <span className={g.rootGlyph}><RootGlyph key={active === r.id ? `on-${beat}` : 'off'} root={r.id} play={active === r.id} /></span>
+                  {/* 도구 — 제 차례에 움직이고, 지나간 도구는 끝난 자리에 선다 */}
+                  <ToolMini root={r.id} step={beat >= 3 && ROOT_IDS.indexOf(r.id) <= beat - 3 ? 3 : 0} />
                   <div className={g.types}>{pileOn ? null : (byRoot[r.id] ?? []).map((t, i) => chip(t, i))}</div>
                 </div>
               )
