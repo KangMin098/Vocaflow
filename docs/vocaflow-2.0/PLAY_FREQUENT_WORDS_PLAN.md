@@ -131,3 +131,113 @@
 
 - 파닉스 참고는 섬 3 유닛의 앱 철자 패턴(phonics-island.ts PATTERNS 사본)에 낱말이 맞는지 정규식으로만 본 것 — 소리(IPA) 검증이 아니다. 규칙 밖 낱말은 「자주 보는 말」(통글자)로 가르친다는 전제.
 - 실제 학습 효과·아이 반응은 재지 않았다(코스 기준 「가진 책」이 열리는 수만).
+
+## 15차 — 유닛별 활동 형식 제안(추가 · 위 배치는 그대로)
+
+근거: 15차 `scripts/play/open-books/names-listen.mts` → `reviews/r15/names.md`·`listen-threshold.md`. 이름 규칙(문장 가운데 늘 대문자 · 소문자 0 · 사전 낱말 아님)을 적용해 300 을 다시 골랐지만 **위 배치 300 과 한 낱말도 다르지 않다**(위 300 은 모두 어딘가에 소문자로 나오거나 사전 낱말). 그래서 아래는 위 배치 그대로에 형식만 붙인다.
+
+### 형식(학습 화면은 텍스트 덤프가 아니라 고르기·잇기·비교로)
+
+| 코드 | 형식 | 아이가 하는 일 |
+|---|---|---|
+| P | 그림 카드 고르기 | 소리를 듣고 그림 2~4장 중 고르기 → 맞히면 그 그림이 문장 속에 들어간 한 줄을 듣는다 |
+| A | 동작 고르기·따라 하기 | 동작 그림 둘 중 고르기 → 그 동작을 몸으로 하고 말해 보기(말하기는 채점하지 않음) |
+| S | 문장 속 듣고 고르기 | 그림 장면 + 짧은 문장을 듣고 빈칸에 맞는 낱말 고르기(보기 2~3) — 그림으로 못 가르치는 말 |
+| R | 따라 말하기 + 짝 잇기 | 듣고 따라 말하기 → 줄임꼴과 풀어 쓴 꼴(don't ↔ do not) 짝 잇기 |
+| C | 두 장면 비교 | 두 그림을 보고 「더 ~한 쪽」·「~하게 하는 쪽」 고르기 → 기본형과 잇기(big ↔ bigger) |
+| F | 가족·부름말 이름표 | 가족 그림에 부름말 카드를 잇기 → 그 부름말로 시작하는 대사 듣기 |
+| N | 소리 흉내 잇기 | 소리를 듣고 낸 동물·물건 고르기 → 책에서 그 소리가 나온 장면 보기 |
+
+- 한 유닛의 넷은 한 묶음에서 형식이 섞이게 둔다(같은 형식만 넷이면 지루함). 그림 카드(P)도 낱말 → 그림 한 번으로 끝내지 않고 그 낱말이 든 책 문장 한 줄로 되돌려 들려준다(책에서 다시 만나기 위함).
+- them·through·different 처럼 그림이 없는 말은 S(문장 속 듣고 고르기) — 보기 문장은 그 낱말이 실제로 나온 책 문장에서 짧게 줄여 쓴다. 정답·근거는 미리 정해 둔 것만 채점한다(자유 서술·말하기 채점 없음 · 탐색/클릭은 숙달에 넣지 않음).
+- 키보드: 보기는 방향키·숫자키로 고르고, 짝 잇기는 「고르기 → 고르기」 두 번으로 잇는다(끌어 놓기만 두지 않음).
+- ✱ = 한두 책에만 나오는 소리·약어·이름 닮은 꼴 — 300 결정은 두되, 실제 넣을 때 아래 바꿔 넣기 후보로 바꿀지 검토할 낱말.
+
+| 섬-유닛 | 유닛 | 넷과 형식 | 활동 묶음 제안 |
+|---|---|---|---|
+| 3-1 | sh 낱말 | me S · them S · him S · don't R | 문장 속 듣고 고르기: me·them·him / 따라 말하기 + 짝 잇기: don't |
+| 3-2 | ch 낱말 | oh R · more S · us S · i'm R | 따라 말하기 + 짝 잇기: oh·i'm / 문장 속 듣고 고르기: more·us |
+| 3-3 | th 낱말 | everyone S · these S · teacher P · can't R | 문장 속 듣고 고르기: everyone·these / 그림 카드 고르기: teacher / 따라 말하기 + 짝 잇기: can't |
+| 3-4 | 두 글자 섞기 낱말 | best C · something S · through S · different S | 두 장면 비교: best / 문장 속 듣고 고르기: something·through·different |
+| 3-5 | k 소리 낱말 | mama F · colour P · birthday P · special S | 가족·부름말 이름표: mama / 그림 카드 고르기: colour·birthday / 문장 속 듣고 고르기: special |
+| 3-7 | ng·nk 낱말 | beautiful P · didn't R · really S · mr F | 그림 카드 고르기: beautiful / 따라 말하기 + 짝 잇기: didn't / 문장 속 듣고 고르기: really / 가족·부름말 이름표: mr |
+| 3-8 | l 이어 소리 낱말 | i'll R · you're R · ma F · sometimes S | 따라 말하기 + 짝 잇기: i'll·you're / 가족·부름말 이름표: ma / 문장 속 듣고 고르기: sometimes |
+| 3-9 | r 이어 소리 낱말 | most S · crocodile P · goat P · turtle P | 문장 속 듣고 고르기: most / 그림 카드 고르기: crocodile·goat·turtle |
+| 3-10 | s 이어 소리 낱말 | hen P · outside S · grandpa F · maya✱ P | 그림 카드 고르기: hen·maya / 문장 속 듣고 고르기: outside / 가족·부름말 이름표: grandpa |
+| 3-11 | 끝 이어 소리 낱말 | tortoise P · those S · mango P · papa F | 그림 카드 고르기: tortoise·mango / 문장 속 듣고 고르기: those / 가족·부름말 이름표: papa |
+| 3-13 | a_e 낱말 | bonda✱ P · everything S · angry P · butterfly P | 그림 카드 고르기: bonda·angry·butterfly / 문장 속 듣고 고르기: everything |
+| 3-14 | i_e 낱말 | grandma F · better C · bigger C · snail P | 가족·부름말 이름표: grandma / 두 장면 비교: better·bigger / 그림 카드 고르기: snail |
+| 3-15 | o_e 낱말 | lay S · quickly C · later S · suddenly S | 문장 속 듣고 고르기: lay·later·suddenly / 두 장면 비교: quickly |
+| 3-16 | u_e·e_e 낱말 | anything S · himself S · horn P · finally S | 문장 속 듣고 고르기: anything·himself·finally / 그림 카드 고르기: horn |
+| 3-17 | 마법의 e 모음 낱말 | crow P · feather P · pumpkin P · couldn't R | 그림 카드 고르기: crow·feather·pumpkin / 따라 말하기 + 짝 잇기: couldn't |
+| 3-19 | ai·ay 낱말 | firefly P · creature P · feeling S · someone S | 그림 카드 고르기: firefly·creature / 문장 속 듣고 고르기: feeling·someone |
+| 3-20 | ee·ea 낱말 | cannot S · dear S · grandmother F · coconut P | 문장 속 듣고 고르기: cannot·dear / 가족·부름말 이름표: grandmother / 그림 카드 고르기: coconut |
+| 3-21 | 긴 o 낱말 | sparrow P · herself S · won't R · golden P | 그림 카드 고르기: sparrow·golden / 문장 속 듣고 고르기: herself / 따라 말하기 + 짝 잇기: won't |
+| 3-22 | oo·ew 낱말 | enjoy S · trunk P · kota✱ P · flap A | 문장 속 듣고 고르기: enjoy / 그림 카드 고르기: trunk·kota / 동작 고르기·따라 하기: flap |
+| 3-23 | ou·ow 낱말 | eagle P · ha R · doesn't R · bicycle P | 그림 카드 고르기: eagle·bicycle / 따라 말하기 + 짝 잇기: ha·doesn't |
+| 3-25 | ar 낱말 | favourite S · kitten P · bucket P · warthog P | 문장 속 듣고 고르기: favourite / 그림 카드 고르기: kitten·bucket·warthog |
+| 3-26 | or 낱말 | poori✱ P · happily C · everywhere S · hungry P | 그림 카드 고르기: poori·hungry / 두 장면 비교: happily / 문장 속 듣고 고르기: everywhere |
+| 3-27 | er·ir·ur 낱말 | die S · i've R · okay S · glow A | 문장 속 듣고 고르기: die·okay / 따라 말하기 + 짝 잇기: i've / 동작 고르기·따라 하기: glow |
+| 3-28 | oi·oy·aw·au·al 낱말 | wonderful S · carefully C · roar A · loudly C | 문장 속 듣고 고르기: wonderful / 두 장면 비교: carefully·loudly / 동작 고르기·따라 하기: roar |
+| 3-29 | 끝 y 낱말 | farmer P · giggle A · aren't R · faster C | 그림 카드 고르기: farmer / 동작 고르기·따라 하기: giggle / 따라 말하기 + 짝 잇기: aren't / 두 장면 비교: faster |
+| 4-1 | 여럿이면 -s | deer P · alien P · doof✱ N · hatchu✱ N | 그림 카드 고르기: deer·alien / 소리 흉내 잇기: doof·hatchu |
+| 4-2 | -es 붙는 말 | isn't R · baba F · mat P · you'll R | 따라 말하기 + 짝 잇기: isn't·you'll / 가족·부름말 이름표: baba / 그림 카드 고르기: mat |
+| 4-3 | a와 an | rooster P · lovely S · insect P · princess✱ P | 그림 카드 고르기: rooster·insect·princess / 문장 속 듣고 고르기: lovely |
+| 4-4 | this·that | dirty P · scientist P · dr F · sniffle✱ N | 그림 카드 고르기: dirty·scientist / 가족·부름말 이름표: dr / 소리 흉내 잇기: sniffle |
+| 4-5 | 문장 첫 대문자 | anyone S · onto S · sigh A · we're R | 문장 속 듣고 고르기: anyone·onto / 동작 고르기·따라 하기: sigh / 따라 말하기 + 짝 잇기: we're |
+| 4-7 | -ing 동작 | whose S · owl P · ripe P · mummy F | 문장 속 듣고 고르기: whose / 그림 카드 고르기: owl·ripe / 가족·부름말 이름표: mummy |
+| 4-8 | -ed 지난 일 | vulture P · jungle P · baboon P · wow R | 그림 카드 고르기: vulture·jungle·baboon / 따라 말하기 + 짝 잇기: wow |
+| 4-9 | 물음표 문장 | grey P · aeroplane P · dragon P · sandy✱ P | 그림 카드 고르기: grey·aeroplane / 그림-낱말 짝 잇기(넷 한꺼번에 · 앞 둘 되짚기): grey·aeroplane·dragon·sandy |
+| 4-10 | 반대말 짝 | building P · disappear A · shiny P · fat P | 그림 카드 고르기: building·shiny·fat / 동작 고르기·따라 하기: disappear |
+| 4-11 | 같은 소리 다른 철자 | biggest C · buffalo P · crawl A · needle P | 두 장면 비교: biggest / 그림 카드 고르기: buffalo·needle / 동작 고르기·따라 하기: crawl |
+| 4-13 | 합쳐진 낱말 | dove P · rhino P · treasure P · computer P | 그림 카드 고르기: dove·rhino / 그림-낱말 짝 잇기(넷 한꺼번에 · 앞 둘 되짚기): dove·rhino·treasure·computer |
+| 4-14 | 두 마디 낱말 | jar P · puff N · squirrel P · handshape✱ P | 그림 카드 고르기: jar·squirrel·handshape / 소리 흉내 잇기: puff |
+| 4-15 | 소리 안 나는 글자 | agreed S · closer C · nearby S · slowly C | 문장 속 듣고 고르기: agreed·nearby / 두 장면 비교: closer·slowly |
+| 4-16 | 부드러운 c·g | easy S · older C · hop A · mine S | 문장 속 듣고 고르기: easy·mine / 두 장면 비교: older / 동작 고르기·따라 하기: hop |
+| 4-17 | 무리 짓기 | aunty F · sir F · being S · pea P | 가족·부름말 이름표: aunty·sir / 문장 속 듣고 고르기: being / 그림 카드 고르기: pea |
+| 4-19 | 때 낱말 | camel P · hippo P · whip A · ape P | 그림 카드 고르기: camel·hippo·ape / 동작 고르기·따라 하기: whip |
+| 4-20 | 자리 낱말 | funny P · hey R · everybody S · lucky P | 그림 카드 고르기: funny·lucky / 따라 말하기 + 짝 잇기: hey / 문장 속 듣고 고르기: everybody |
+| 4-21 | 사람 낱말 | somewhere S · spin A · meeting P · less S | 문장 속 듣고 고르기: somewhere·less / 동작 고르기·따라 하기: spin / 그림 카드 고르기: meeting |
+| 4-22 | 마음 낱말 | cricket P · sneeze A · electricity P · villager P | 그림 카드 고르기: cricket·electricity·villager / 동작 고르기·따라 하기: sneeze |
+| 4-23 | 날씨·자연 | important S · crop A · tasty P · mum F | 문장 속 듣고 고르기: important / 동작 고르기·따라 하기: crop / 그림 카드 고르기: tasty / 가족·부름말 이름표: mum |
+| 4-25 | 수 11~100 | naughty P · rectangle P · papaya P · gram✱ P | 그림 카드 고르기: naughty·rectangle / 그림-낱말 짝 잇기(넷 한꺼번에 · 앞 둘 되짚기): naughty·rectangle·papaya·gram |
+| 4-26 | 학교 낱말 | o'clock R · clap A · beak P · longer C | 따라 말하기 + 짝 잇기: o'clock / 동작 고르기·따라 하기: clap / 그림 카드 고르기: beak / 두 장면 비교: longer |
+| 4-27 | 먹는 것 | spider P · thirsty P · bye R · yam P | 그림 카드 고르기: spider·thirsty·yam / 따라 말하기 + 짝 잇기: bye |
+| 4-28 | 놀이·운동 | cluck N · kg✱ P · wasn't R · they're R | 소리 흉내 잇기: cluck / 그림 카드 고르기: kg / 따라 말하기 + 짝 잇기: wasn't·they're |
+| 4-29 | 우리 마을 | celebrate A · myself S · exclaimed S · cloth P | 동작 고르기·따라 하기: celebrate / 문장 속 듣고 고르기: myself·exclaimed / 그림 카드 고르기: cloth |
+| 5-1 | 좋아하는 것 말하기 | raw P · la✱ P · tamarind✱ P · anymore S | 그림 카드 고르기: raw·la·tamarind / 문장 속 듣고 고르기: anymore |
+| 5-2 | 가진 것 말하기 | themselves S · exactly S · we'll R · won S | 문장 속 듣고 고르기: themselves·exactly·won / 따라 말하기 + 짝 잇기: we'll |
+| 5-3 | 소개하기 | leader P · practise S · shark P · thunder P | 그림 카드 고르기: leader·shark·thunder / 문장 속 듣고 고르기: practise |
+| 5-4 | 모습 말하기 | mosquito P · mamma F · thief P · rhyme S | 그림 카드 고르기: mosquito·thief / 가족·부름말 이름표: mamma / 문장 속 듣고 고르기: rhyme |
+| 5-5 | 할 수 있는 것 | tick N · careful S · allow S · anywhere S | 소리 흉내 잇기: tick / 문장 속 듣고 고르기: careful·allow·anywhere |
+| 5-7 | 부탁·능력 묻기 | frown A · nearly S · noisy P · higher C | 동작 고르기·따라 하기: frown / 문장 속 듣고 고르기: nearly / 그림 카드 고르기: noisy / 두 장면 비교: higher |
+| 5-8 | 원하는 것 | neighbour P · elder S · grumpy P · chameleon P | 그림 카드 고르기: neighbour·grumpy·chameleon / 문장 속 듣고 고르기: elder |
+| 5-9 | 있는 것 말하기 | metre P · bo✱ P · fibre P · colourful P | 그림 카드 고르기: metre·bo / 그림-낱말 짝 잇기(넷 한꺼번에 · 앞 둘 되짚기): metre·bo·fibre·colourful |
+| 5-10 | 자리 묻고 답하기(in·on·under) | healthy P · march P · cave P · steal A | 그림 카드 고르기: healthy·march·cave / 동작 고르기·따라 하기: steal |
+| 5-11 | 무엇인지 묻기 | object S · monster P · army P · kite P | 문장 속 듣고 고르기: object / 그림 카드 고르기: monster·army·kite |
+| 5-13 | 수 묻기 | suck A · thread P · granny F · guava P | 동작 고르기·따라 하기: suck / 그림 카드 고르기: thread·guava / 가족·부름말 이름표: granny |
+| 5-14 | 기분 말하기 | woof N · fabric✱ P · gms✱ P · pht✱ P | 소리 흉내 잇기: woof / 그림 카드 고르기: fabric·gms·pht |
+| 5-15 | 좋아하는지 묻기 | tock✱ N · feast P · actually S · smaller C | 소리 흉내 잇기: tock / 그림 카드 고르기: feast / 문장 속 듣고 고르기: actually / 두 장면 비교: smaller |
+| 5-16 | 함께 하자고 말하기 | haven't R · state S · learnt S · itself S | 따라 말하기 + 짝 잇기: haven't / 문장 속 듣고 고르기: state·learnt·itself |
+| 5-17 | 시각 말하기 | soap P · lizard P · sniff A · beep N | 그림 카드 고르기: soap·lizard / 동작 고르기·따라 하기: sniff / 소리 흉내 잇기: beep |
+| 5-19 | 요일 말하기 | petal P · peanut P · either S · whenever S | 그림 카드 고르기: petal·peanut / 문장 속 듣고 고르기: either·whenever |
+| 5-20 | 날씨 말하기 | yourself S · especially S · famous S · frighten P | 문장 속 듣고 고르기: yourself·especially·famous / 그림 카드 고르기: frighten |
+| 5-21 | 색 묻기 | activity S · juicy P · receive S · sleepy P | 문장 속 듣고 고르기: activity·receive / 그림 카드 고르기: juicy·sleepy |
+| 5-22 | 지금 하는 일 | we've R · laughter P · entire S · parrot P | 따라 말하기 + 짝 잇기: we've / 그림 카드 고르기: laughter·parrot / 문장 속 듣고 고르기: entire |
+| 5-23 | 하는 일 묻기 | wound P · buzz N · donkey P · produce S | 그림 카드 고르기: wound·donkey / 소리 흉내 잇기: buzz / 문장 속 듣고 고르기: produce |
+| 5-25 | 다른 사람 소개 | beam P · caw N · spear P · cabbage P | 그림 카드 고르기: beam·spear·cabbage / 소리 흉내 잇기: caw |
+| 5-26 | 가는 곳 말하기 | mielie✱ P · realise S · sadly C · born S | 그림 카드 고르기: mielie / 문장 속 듣고 고르기: realise·born / 두 장면 비교: sadly |
+| 5-27 | 하루 일과 | tickle A · chew A · discover S · seek S | 동작 고르기·따라 하기: tickle·chew / 문장 속 듣고 고르기: discover·seek |
+| 5-28 | 하지 말자고 말하기 | web P · lightning P · cattle P · highest C | 그림 카드 고르기: web·lightning·cattle / 두 장면 비교: highest |
+| 5-29 | 할 일 말하기 | worm P · chicks P · seller P · germ P | 그림 카드 고르기: worm·chicks / 그림-낱말 짝 잇기(넷 한꺼번에 · 앞 둘 되짚기): worm·chicks·seller·germ |
+
+형식 수(300): 그림 카드 고르기 134 · 문장 속 듣고 고르기 78 · 따라 말하기 + 짝 잇기 25 · 동작 고르기·따라 하기 20 · 두 장면 비교 17 · 가족·부름말 이름표 15 · 소리 흉내 잇기 11 · ✱ 20
+
+바꿔 넣기 후보(빈도 301위부터 · 8권 이상 · 줄임꼴·god·ms 뺌 · 같은 수): mistake(14·13권) · nobody(14·13권) · nodded(14·11권) · scold(14·11권) · taller(14·11권) · claw(14·9권) · palm(14·8권) · snap(14·8권) · fetch(13·13권) · gently(13·13권) · powerful(13·13권) · excitement(13·12권) · harvest(13·12권) · splash(13·12권) · tummy(13·11권) · yard(13·10권) · sibling(13·9권) · sting(13·9권) · dancer(13·8권) · pond(13·8권)
+
+### 이 결정 셋과 함께 볼 수(15차)
+
+- 이름은 모르는 낱말로 세지 않음: 이름 1298꼴 — 표본 30 오분류 2/30(6.7%) · 빈도 위 60 오분류 0/60. 자세히 `reviews/r15/names.md`.
+- 이름 앎 + 300 + 묶기(들으며 읽기 없음): 섬별 첫 등장 48·1·7·10·27·40·442(마지막 = 안 나옴) · 다 37 · 라 섬6 40 · 열린 바다 66.
+- 섬 4부터 낭독 있는 책 들으며 읽기: 권고 문턱 95% — 낭독이 생길 수 있는 책 전부 가정에서 다·라·바다를 함께 채우는 가장 높은 문턱. 지금 낭독 있는 69권으로는 어느 문턱도 못 채우고 약 80권 낭독을 더해야 한다. 나(섬 2~3)는 이 결정과 무관하게 −32 그대로. 자세히 `reviews/r15/listen-threshold.md`.
+- 실제 학습 효과·아이 반응은 재지 않았다(형식은 설계 제안).

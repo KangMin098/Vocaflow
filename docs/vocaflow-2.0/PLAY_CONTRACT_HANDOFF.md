@@ -337,6 +337,45 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 
 > 앱은 지금처럼 `loadDevOpenBooks()`(§27·§32)와 `devOpenForIsland` 로 고른다. 이 표는 그 결과를 사람이 확인하는 사본이다(DB 가 정본).
 
+### 2026-12-24 개발 열림 — 읽어 줄 책 27권 더함(열리는 책 15차 · 누계 56)
+
+- 관문 `readAloudGate` 통과 27/79(후보 = 10차 남은 22 + 섬 2·3 자체 이야기 57) · 개발 발행 계획 sha `c36ad802a742801c310a1b658b943fc24d6a7e0447e862488834289e79420351` · 모두 `kind:'read_aloud'` · `dev_gates:['read_aloud']`. 걸림 52 = narration.clear_all 뿐.
+- 유닛 맞춤(섬 1) 15 · 구간 가 2 · 섬 2 유닛 맞춤(구간 나) 10. **섬 1 유닛 1~5 다섯 편 모두 열림**(처음 코스 2·6·11·16·21).
+- 「처음 코스」는 섬 1 코스 표(course-fit 155코스·31유닛) 기준이라 섬 2 책은 「섬 1 코스표 밖」으로 적는다 — 섬 2 책은 `devOpenForIsland` 의 섬 2 고르기로 나온다.
+- 문장 클립 점검: 적용 뒤 표본 8권 92문장(10차 남은 책 4 · 섬 2 4 · sha256(`r15-audit:`+bookId) 차례): 내려받은 바이트 sha 92/92 일치 · 러너(gemini-3.8-flash)와 다른 모델(gemini-pro-latest) 받아 적기 글과 일치 92/92 — My Yellow Shoe · One, Two, Three · My Ear · Sun, Rain, and Me / My Pencil and My Page · Mail Is Here! · The King and the Camp · A Nose Inside the Box(`reviews/r15/clip-audit-out.json`).
+
+| 책 | bookId | 출처 | 처음 코스 |
+| --- | --- | --- | --- |
+| The Sun, the Moon, and My Egg | `09153631-171d-4fcd-9961-f96d77b0f49c` | 유닛 맞춤 | 2(유닛 1) |
+| Pip Is Pink | `accd0950-b97c-4dc5-80b8-f07f67c63901` | 유닛 맞춤 | 6(유닛 2) |
+| One, Two, Three | `11797e99-7640-45ed-b87b-5ada8d3ea641` | 유닛 맞춤 | 11(유닛 3) |
+| Is It a Bird? | `02ddcb49-75c0-4e76-9ce9-0c4445373927` | 유닛 맞춤 | 16(유닛 4) |
+| Here Is My Box | `a674b938-46e9-47fd-bc27-786ca062b036` | 유닛 맞춤 | 21(유닛 5) |
+| Body Friends | `d9abf26c-a08d-4d9a-8351-a46d0e2d0bc5` | 구간 가 | 31(유닛 7) |
+| Here Is My Bread | `4f753288-4787-40bd-84a2-6c1ce523fa5b` | 유닛 맞춤 | 41(유닛 9) |
+| Feelings | `7ba74557-3f55-4fb1-b5b7-44be0508a459` | 구간 가 | 76(유닛 16) |
+| My Yellow Shoe | `81433e16-a65d-4b86-ac04-65e7d40b7cf5` | 유닛 맞춤 | 76(유닛 16) |
+| Sun, Rain, and Me | `5e4215a7-6db1-4457-b564-73c9e8cb509f` | 유닛 맞춤 | 76(유닛 16) |
+| The Sun and the Moon | `1008b391-6cb1-412f-b054-974939c418f7` | 유닛 맞춤 | 96(유닛 20) |
+| One, Two, Three | `b642c367-f195-4c99-bbc3-aa9914c1c765` | 유닛 맞춤 | 96(유닛 20) |
+| The Sun and the Moon | `087d8a73-5c29-41ba-93b0-a7233ec8b278` | 유닛 맞춤 | 96(유닛 20) |
+| I Can Run | `20d4f869-2729-45d6-8137-ca3a167b3242` | 유닛 맞춤 | 96(유닛 20) |
+| My Ear | `e12bf339-936a-45e5-8c8a-a910649e7423` | 유닛 맞춤 | 96(유닛 20) |
+| Big and Small | `53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008` | 유닛 맞춤 | 96(유닛 20) |
+| My Yellow Shoe | `81014e84-5d18-4303-9261-3d179c7b71aa` | 유닛 맞춤 | 96(유닛 20) |
+| The Sea and the Snow | `746b9ae3-60fe-467c-9dc8-160f12c363c7` | 섬 2 유닛 맞춤(유닛 1) | 섬 1 코스표 밖(섬 2 책) |
+| Mail Is Here! | `5764ad02-0dea-40cb-a73e-c5ef78c63265` | 섬 2 유닛 맞춤(유닛 10) | 섬 1 코스표 밖(섬 2 책) |
+| The Daughter Can Dance | `e4124708-9939-41a5-b8bb-b83b9ed3e762` | 섬 2 유닛 맞춤(유닛 11) | 섬 1 코스표 밖(섬 2 책) |
+| Is the Ring Here? | `a6b3439d-dd13-4c28-b98f-e9555c17b04b` | 섬 2 유닛 맞춤(유닛 12) | 섬 1 코스표 밖(섬 2 책) |
+| Is It a Toy? | `b522b5cf-e88d-4f93-ab53-595a60f3d8ce` | 섬 2 유닛 맞춤(유닛 3) | 섬 1 코스표 밖(섬 2 책) |
+| My Pencil and My Page | `b327f77d-bc05-46ff-b07d-f3b1348cabe7` | 섬 2 유닛 맞춤(유닛 4) | 섬 1 코스표 밖(섬 2 책) |
+| A Nose Inside the Box | `ff36cd49-689c-472b-a176-bb4f3ba9cef1` | 섬 2 유닛 맞춤(유닛 5) | 섬 1 코스표 밖(섬 2 책) |
+| Is a Toy Inside? | `392fa6ef-df1e-45ba-b532-6e471f4c5b8e` | 섬 2 유닛 맞춤(유닛 6) | 섬 1 코스표 밖(섬 2 책) |
+| The King and the Camp | `d47d4c8a-8760-40da-ab04-60b8ef4287da` | 섬 2 유닛 맞춤(유닛 7) | 섬 1 코스표 밖(섬 2 책) |
+| Is a Hero Here? | `5d79c1fa-c1a5-4cb6-be5a-08d50c33148a` | 섬 2 유닛 맞춤(유닛 9) | 섬 1 코스표 밖(섬 2 책) |
+
+- 아직 안 열린 10차 후보 5권(Count Picnic · Hands Help · Move Together · Warm Cold · We Are a Family)과 섬 2 20권 · 섬 3 27권은 또렷한 벌 문장이 모자라 관문에서 걸렸다. 책 끝내기 차례로 12-25~12-31 안에 채워지는 어림(15차 진행 기록).
+
 ### 2026-12-23 개발 열림 — 읽어 줄 책 29권(열리는 책 10차)
 
 - 관문 `readAloudGate` 통과 29/51 · 개발 발행 계획 sha `08eff4b94a9134160f79765827f8dd7f3e02f34354bad1d92522fa70e0464785` · 모두 `kind:'read_aloud'` · `dev_gates:['read_aloud']`(이끎 없음 — 앱 이끎은 읽지 않는다, §32).
