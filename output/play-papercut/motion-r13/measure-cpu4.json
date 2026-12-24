@@ -1,0 +1,1123 @@
+{
+  "dom": [
+    {
+      "scene": "home",
+      "reduced": false,
+      "kinds": [
+        "ph-bob",
+        "ph-hover",
+        "wt-tag-sway",
+        "pc-glint-star",
+        "ph-ring",
+        "ph-lift",
+        "pc-glint",
+        "pw-drift"
+      ],
+      "elements": 16,
+      "artOn": "on"
+    },
+    {
+      "scene": "home",
+      "reduced": true,
+      "kinds": [],
+      "elements": 0,
+      "artOn": "on"
+    },
+    {
+      "scene": "map",
+      "reduced": false,
+      "kinds": [
+        "ga-float",
+        "gm-cloud-drift",
+        "gm-gull-cross",
+        "gm-gull-flap",
+        "gm-crab-wave",
+        "wt-bob",
+        "wt-tag-sway",
+        "wt-hop",
+        "gm-rock",
+        "gm-spray-puff",
+        "ga-breathe",
+        "ga-sway"
+      ],
+      "elements": 32,
+      "artOn": "on"
+    },
+    {
+      "scene": "map",
+      "reduced": true,
+      "kinds": [],
+      "elements": 0,
+      "artOn": "on"
+    },
+    {
+      "scene": "island",
+      "reduced": false,
+      "kinds": [
+        "ga-float",
+        "gm-cloud-drift",
+        "gm-gull-cross",
+        "gm-gull-flap",
+        "gm-crab-wave",
+        "wt-bob",
+        "wt-tag-sway",
+        "wt-hop",
+        "gm-rock",
+        "gm-spray-puff",
+        "ga-breathe",
+        "ga-sway"
+      ],
+      "elements": 32,
+      "artOn": "on"
+    },
+    {
+      "scene": "island",
+      "reduced": true,
+      "kinds": [],
+      "elements": 0,
+      "artOn": "on"
+    },
+    {
+      "scene": "player",
+      "reduced": false,
+      "kinds": [
+        "ga-sway",
+        "pc-glint-star",
+        "ga-preen",
+        "ga-breathe",
+        "ga-crawl"
+      ],
+      "elements": 5,
+      "artOn": "on"
+    },
+    {
+      "scene": "player",
+      "reduced": true,
+      "kinds": [],
+      "elements": 0,
+      "artOn": "on"
+    },
+    {
+      "scene": "complete",
+      "reduced": false,
+      "kinds": [
+        "ga-twinkle",
+        "ga-sway",
+        "pc-strip-float",
+        "ga-breathe",
+        "pc-book-flutter"
+      ],
+      "elements": 12,
+      "artOn": "on"
+    },
+    {
+      "scene": "complete",
+      "reduced": true,
+      "kinds": [],
+      "elements": 0,
+      "artOn": "on"
+    },
+    {
+      "scene": "book",
+      "reduced": false,
+      "kinds": [
+        "ga-sway",
+        "pc-glint-star",
+        "ga-breathe",
+        "ga-preen",
+        "pc-hop",
+        "ga-crawl"
+      ],
+      "elements": 6,
+      "artOn": "on"
+    },
+    {
+      "scene": "book",
+      "reduced": true,
+      "kinds": [],
+      "elements": 0,
+      "artOn": "on"
+    },
+    {
+      "scene": "tree",
+      "reduced": false,
+      "kinds": [
+        "gt-sway"
+      ],
+      "elements": 5,
+      "artOn": "on"
+    },
+    {
+      "scene": "tree",
+      "reduced": true,
+      "kinds": [],
+      "elements": 0,
+      "artOn": "on"
+    }
+  ],
+  "at": "2026-12-24T09:41:54.261Z",
+  "pixi": "pixi.js 8.23.0",
+  "gpu": "headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)",
+  "bundleKB": {
+    "minKB": 970,
+    "gzipKB": 279
+  },
+  "runs": [
+    {
+      "viewport": "1194×834",
+      "cpu": 1,
+      "avgFps": 56.8,
+      "minFps": 45,
+      "p5Fps": 59.5,
+      "renderer": "webgl",
+      "shed": [],
+      "ambient": [
+        "water-shader",
+        "wind-mesh",
+        "now-glow",
+        "pip-mesh",
+        "pip-blink",
+        "pip-breath",
+        "leaves",
+        "sparkles",
+        "butterfly"
+      ],
+      "initMs": 647,
+      "textures": 11,
+      "heapMB": 18.4
+    },
+    {
+      "viewport": "1194×834",
+      "cpu": 4,
+      "avgFps": 57.2,
+      "minFps": 51.1,
+      "p5Fps": 59.5,
+      "renderer": "webgl",
+      "shed": [],
+      "ambient": [
+        "water-shader",
+        "wind-mesh",
+        "now-glow",
+        "pip-mesh",
+        "pip-blink",
+        "pip-breath",
+        "leaves",
+        "sparkles",
+        "butterfly"
+      ],
+      "initMs": 542,
+      "textures": 11,
+      "heapMB": 19.6
+    },
+    {
+      "viewport": "1024×768",
+      "cpu": 1,
+      "avgFps": 59.8,
+      "minFps": 59,
+      "p5Fps": 59.9,
+      "renderer": "webgl",
+      "shed": [],
+      "ambient": [
+        "water-shader",
+        "wind-mesh",
+        "now-glow",
+        "pip-mesh",
+        "pip-blink",
+        "pip-breath",
+        "leaves",
+        "sparkles",
+        "butterfly"
+      ],
+      "initMs": 802,
+      "textures": 11,
+      "heapMB": 19.6
+    },
+    {
+      "viewport": "1024×768",
+      "cpu": 4,
+      "avgFps": 54.4,
+      "minFps": 43.3,
+      "p5Fps": 30,
+      "renderer": "webgl",
+      "shed": [
+        "particles"
+      ],
+      "ambient": [
+        "water-shader",
+        "wind-mesh",
+        "now-glow",
+        "pip-mesh",
+        "pip-blink",
+        "pip-breath",
+        "leaves",
+        "sparkles",
+        "butterfly"
+      ],
+      "initMs": 642,
+      "textures": 11,
+      "heapMB": 20.7
+    }
+  ],
+  "press": {
+    "samplesMs": [
+      19.3,
+      23.8,
+      29,
+      17.8,
+      23,
+      20
+    ],
+    "maxMs": 29,
+    "sceneReceived": 6
+  },
+  "listening": 0.5,
+  "reduced": {
+    "ambient": [],
+    "particles": 0,
+    "ambientScale": 0,
+    "nodeButtons": 30
+  },
+  "hidden": {
+    "framesWhileHidden": 0,
+    "running": false,
+    "before": 71
+  },
+  "fallback": {
+    "renderer": "fallback",
+    "canvas": "fallback",
+    "domBgVisible": "visible"
+  },
+  "sea": [
+    {
+      "cpu": 1,
+      "avgFps": 60,
+      "minFps": 60,
+      "p5Fps": 59.9,
+      "renderer": "webgl",
+      "ambient": [
+        "water-shader",
+        "cloud-shadows",
+        "lighthouse-beam"
+      ],
+      "listening": 1
+    },
+    {
+      "cpu": 4,
+      "avgFps": 57.4,
+      "minFps": 53.1,
+      "p5Fps": 59.5,
+      "renderer": "webgl",
+      "ambient": [
+        "water-shader",
+        "cloud-shadows",
+        "lighthouse-beam"
+      ],
+      "listening": 1
+    }
+  ],
+  "reward": {
+    "endMs": 2500,
+    "other": {
+      "end": 2070.0000000000005,
+      "name": "pc-stand",
+      "cls": "pc-cutword-slot pc-stand"
+    },
+    "skipMs": 31,
+    "skips": [
+      21,
+      14,
+      31
+    ]
+  },
+  "avSync": {
+    "cues": [
+      {
+        "id": "book-close",
+        "ms": 10
+      },
+      {
+        "id": "thud",
+        "ms": 9
+      },
+      {
+        "id": "star-0",
+        "ms": 13
+      }
+    ],
+    "maxMs": 13
+  },
+  "chooseListen": {
+    "during": {
+      "audio": [
+        "listen.wav"
+      ],
+      "listening": true,
+      "bgRunning": 0,
+      "bgPaused": 2,
+      "art": "on"
+    },
+    "after": {
+      "audio": [
+        "sun.wav"
+      ],
+      "listening": true,
+      "bgRunning": 0,
+      "bgPaused": 2,
+      "art": "on"
+    }
+  },
+  "heavy": [
+    {
+      "seg": "바다→섬 당기기(0.72초)",
+      "cpu": 1,
+      "frames": 41,
+      "avgFps": 57.2,
+      "p5Fps": 59.5,
+      "worstMs": 33.4,
+      "note": "3회 중앙값(각 회 평균/하위5%: 55.8/59.5 · 60/59.5 · 57.2/59.5) · 당기는 동안 섬 화면 뒤에 보던 바다(물결 그리기 멈춤) 그대로 있음"
+    },
+    {
+      "seg": "당기기 뒤 섬 자리 잡기(0.72~3초)",
+      "cpu": 1,
+      "frames": 134,
+      "avgFps": 58.3,
+      "p5Fps": 59.5,
+      "worstMs": 66.6,
+      "note": "3회 중앙값(각 회 평균/하위5%: 52.2/29.9 · 59.6/59.9 · 58.3/59.5) · 둥근 가림 걷힘 · 장면 층 다시 돌기"
+    },
+    {
+      "seg": "데운 길 누른 뒤 3초 통째",
+      "cpu": 1,
+      "frames": 175,
+      "avgFps": 58,
+      "p5Fps": 59.5,
+      "worstMs": 66.6,
+      "note": "3회 중앙값(각 회 평균/하위5%: 53/29.9 · 59.7/59.5 · 58/59.5)"
+    },
+    {
+      "seg": "섬 들어가 핍 걷기(2초 — 걷기 1.6초)",
+      "cpu": 1,
+      "frames": 119,
+      "avgFps": 60,
+      "p5Fps": 59.5,
+      "worstMs": 16.8,
+      "note": "3회 중앙값(각 회 평균/하위5%: 60/59.9 · 60/59.5 · 59/59.5) · 장면 층 webgl · 장면 층이 그린 프레임 120 · 페이지 오류 0"
+    },
+    {
+      "seg": "차가운 길 바다→섬(누른 뒤 3초)",
+      "cpu": 1,
+      "frames": 159,
+      "avgFps": 52.3,
+      "p5Fps": 59.5,
+      "worstMs": 199.9,
+      "note": "3회 중앙값(각 회 평균/하위5%: 58/59.5 · 52.3/59.5 · 51.9/30) · 누를 때 섬 화면 데워짐 false · 누름→당기기 시작 500ms · 누름→섬 안 화면 1217ms"
+    },
+    {
+      "seg": "홈 → 바다 → 바로 누름(누른 뒤 3초)",
+      "cpu": 1,
+      "frames": 176,
+      "avgFps": 58.3,
+      "p5Fps": 59.5,
+      "worstMs": 50,
+      "note": "3회 중앙값(각 회 평균/하위5%: 59.7/59.5 · 58.3/59.5 · 53.4/59.5) · 누를 때 섬 화면 데워짐 false · 누름→당기기 시작 510ms · 누름→섬 안 화면 1226ms"
+    },
+    {
+      "seg": "하루 마침 보상(2.6초)",
+      "cpu": 1,
+      "frames": 152,
+      "avgFps": 58.8,
+      "p5Fps": 59.5,
+      "worstMs": 50,
+      "note": "3회 중앙값(각 회 평균/하위5%: 59.6/59.5 · 58.5/59.5 · 58.8/59.5)"
+    },
+    {
+      "seg": "바다→섬 당기기(0.72초)",
+      "cpu": 4,
+      "frames": 34,
+      "avgFps": 45,
+      "p5Fps": 20,
+      "worstMs": 116.7,
+      "note": "3회 중앙값(각 회 평균/하위5%: 44.4/29.9 · 49.3/20 · 45/20) · 당기는 동안 섬 화면 뒤에 보던 바다(물결 그리기 멈춤) 그대로 있음"
+    },
+    {
+      "seg": "당기기 뒤 섬 자리 잡기(0.72~3초)",
+      "cpu": 4,
+      "frames": 102,
+      "avgFps": 44.3,
+      "p5Fps": 20,
+      "worstMs": 133.4,
+      "note": "3회 중앙값(각 회 평균/하위5%: 53.5/59.5 · 42.7/20 · 44.3/15) · 둥근 가림 걷힘 · 장면 층 다시 돌기"
+    },
+    {
+      "seg": "데운 길 누른 뒤 3초 통째",
+      "cpu": 4,
+      "frames": 136,
+      "avgFps": 44.5,
+      "p5Fps": 20,
+      "worstMs": 150,
+      "note": "3회 중앙값(각 회 평균/하위5%: 51.2/30 · 44.3/20 · 44.5/15)"
+    },
+    {
+      "seg": "섬 들어가 핍 걷기(2초 — 걷기 1.6초)",
+      "cpu": 4,
+      "frames": 117,
+      "avgFps": 58,
+      "p5Fps": 59.5,
+      "worstMs": 66.7,
+      "note": "3회 중앙값(각 회 평균/하위5%: 60/59.9 · 58/59.5 · 44.6/20) · 장면 층 webgl · 장면 층이 그린 프레임 123 · 페이지 오류 0"
+    },
+    {
+      "seg": "차가운 길 바다→섬(누른 뒤 3초)",
+      "cpu": 4,
+      "frames": 103,
+      "avgFps": 33.8,
+      "p5Fps": 12,
+      "worstMs": 216.6,
+      "note": "3회 중앙값(각 회 평균/하위5%: 35.1/12 · 20/6.7 · 33.8/12) · 누를 때 섬 화면 데워짐 false · 누름→당기기 시작 1553ms · 누름→섬 안 화면 2286ms"
+    },
+    {
+      "seg": "홈 → 바다 → 바로 누름(누른 뒤 3초)",
+      "cpu": 4,
+      "frames": 81,
+      "avgFps": 26.1,
+      "p5Fps": 8.6,
+      "worstMs": 366.7,
+      "note": "3회 중앙값(각 회 평균/하위5%: 43.4/15 · 26.1/8.6 · 20/6.7) · 누를 때 섬 화면 데워짐 false · 누름→당기기 시작 552ms · 누름→섬 안 화면 1285ms"
+    },
+    {
+      "seg": "하루 마침 보상(2.6초)",
+      "cpu": 4,
+      "frames": 147,
+      "avgFps": 56.2,
+      "p5Fps": 59.5,
+      "worstMs": 66.7,
+      "note": "3회 중앙값(각 회 평균/하위5%: 56.2/59.5 · 57.3/59.5 · 51.2/29.9)"
+    }
+  ],
+  "pressAll": [
+    {
+      "scene": "home",
+      "target": "나무 위 책 집",
+      "ms": 5.2,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "연못 놀이터",
+      "ms": 11.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "핍의 집",
+      "ms": 10.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "배 타고 지도 보기",
+      "ms": 9.7,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "snail",
+      "ms": 7.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "butterfly",
+      "ms": 12.2,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "cat 낱말 듣기",
+      "ms": 13.3,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "dog 낱말 듣기",
+      "ms": 10.2,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "stone",
+      "ms": 10.1,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "오늘 코스 이어하기",
+      "ms": 12.3,
+      "started": true,
+      "soundOffsetMs": 8.8
+    },
+    {
+      "scene": "home",
+      "target": "stone",
+      "ms": 12.1,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "stone",
+      "ms": 12.9,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "home",
+      "target": "오늘의 책",
+      "ms": 10.3,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "소리 섬 길 보기",
+      "ms": -3.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "글자 섬 구름 속",
+      "ms": 5.4,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "파닉스 섬 구름 속",
+      "ms": 9.4,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "낱말 섬 구름 속",
+      "ms": 11.9,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "문장 섬 구름 속",
+      "ms": 10.1,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "이야기 섬 구름 속",
+      "ms": 12.2,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "열린 바다 구름 속",
+      "ms": 6,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "prop-gull",
+      "ms": 9.6,
+      "started": true,
+      "soundOffsetMs": 6.1
+    },
+    {
+      "scene": "map",
+      "target": "moon 낱말 듣기",
+      "ms": 7.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "star 낱말 듣기",
+      "ms": 10.1,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "prop-gull",
+      "ms": 7.2,
+      "started": true,
+      "soundOffsetMs": 6.1
+    },
+    {
+      "scene": "map",
+      "target": "fish 낱말 듣기",
+      "ms": 8.8,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "핍의 배",
+      "ms": 10.8,
+      "started": true,
+      "soundOffsetMs": 9.8
+    },
+    {
+      "scene": "map",
+      "target": "star 카드 집기",
+      "ms": 11.4,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "moon 카드 집기",
+      "ms": 9.3,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "fish 카드 집기",
+      "ms": 9.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "map",
+      "target": "prop-gull",
+      "ms": 10.4,
+      "started": true,
+      "soundOffsetMs": 9.8
+    },
+    {
+      "scene": "map",
+      "target": "prop-gull",
+      "ms": 11.2,
+      "started": true,
+      "soundOffsetMs": 9.7
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 마친 깃발",
+      "ms": 12.2,
+      "started": true,
+      "soundOffsetMs": 8.1
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 마친 깃발",
+      "ms": 9.2,
+      "started": true,
+      "soundOffsetMs": 8.4
+    },
+    {
+      "scene": "island",
+      "target": "하나부터 열까지 마친 깃발",
+      "ms": 10.3,
+      "started": true,
+      "soundOffsetMs": 9.7
+    },
+    {
+      "scene": "island",
+      "target": "동물 친구들 마친 깃발",
+      "ms": 12.5,
+      "started": true,
+      "soundOffsetMs": 11.8
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 마친 깃발",
+      "ms": 13,
+      "started": true,
+      "soundOffsetMs": 12.3
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 마친 깃발",
+      "ms": 12.7,
+      "started": true,
+      "soundOffsetMs": 12.1
+    },
+    {
+      "scene": "island",
+      "target": "하나부터 열까지 마친 깃발",
+      "ms": 12.3,
+      "started": true,
+      "soundOffsetMs": 11.7
+    },
+    {
+      "scene": "island",
+      "target": "동물 친구들 지금 시작",
+      "ms": 11.7,
+      "started": true,
+      "soundOffsetMs": 10.6
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 자리",
+      "ms": -1.7,
+      "started": true,
+      "soundOffsetMs": 2.4
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 자리",
+      "ms": 12,
+      "started": true,
+      "soundOffsetMs": 11.3
+    },
+    {
+      "scene": "island",
+      "target": "하나부터 열까지 자리",
+      "ms": 11.6,
+      "started": true,
+      "soundOffsetMs": 10.9
+    },
+    {
+      "scene": "island",
+      "target": "동물 친구들 자리",
+      "ms": 7.9,
+      "started": true,
+      "soundOffsetMs": 7.3
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 접힌 자리",
+      "ms": 7.1,
+      "started": true,
+      "soundOffsetMs": 6.5
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 접힌 자리",
+      "ms": 6.2,
+      "started": true,
+      "soundOffsetMs": 5.2
+    },
+    {
+      "scene": "island",
+      "target": "하나부터 열까지 접힌 자리",
+      "ms": 13,
+      "started": true,
+      "soundOffsetMs": 12.3
+    },
+    {
+      "scene": "island",
+      "target": "동물 친구들 접힌 자리",
+      "ms": 12.8,
+      "started": true,
+      "soundOffsetMs": 11.3
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 접힌 자리",
+      "ms": 13.2,
+      "started": true,
+      "soundOffsetMs": 12.7
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 접힌 자리",
+      "ms": 12.5,
+      "started": true,
+      "soundOffsetMs": 11.9
+    },
+    {
+      "scene": "island",
+      "target": "하나부터 열까지 접힌 자리",
+      "ms": 13.3,
+      "started": true,
+      "soundOffsetMs": 12.9
+    },
+    {
+      "scene": "island",
+      "target": "동물 친구들 접힌 자리",
+      "ms": 12.7,
+      "started": true,
+      "soundOffsetMs": 12
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 접힌 자리",
+      "ms": 12.5,
+      "started": true,
+      "soundOffsetMs": 11.9
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 접힌 자리",
+      "ms": 10.4,
+      "started": true,
+      "soundOffsetMs": 9.6
+    },
+    {
+      "scene": "island",
+      "target": "하나부터 열까지 접힌 자리",
+      "ms": 12.3,
+      "started": true,
+      "soundOffsetMs": 11.9
+    },
+    {
+      "scene": "island",
+      "target": "동물 친구들 접힌 자리",
+      "ms": 10.8,
+      "started": true,
+      "soundOffsetMs": 10
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 접힌 자리",
+      "ms": 13.8,
+      "started": true,
+      "soundOffsetMs": 13.2
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 접힌 자리",
+      "ms": 14,
+      "started": true,
+      "soundOffsetMs": 13.5
+    },
+    {
+      "scene": "island",
+      "target": "하나부터 열까지 접힌 자리",
+      "ms": 13.4,
+      "started": true,
+      "soundOffsetMs": 12.8
+    },
+    {
+      "scene": "island",
+      "target": "동물 친구들 접힌 자리",
+      "ms": 10.5,
+      "started": true,
+      "soundOffsetMs": 9.1
+    },
+    {
+      "scene": "island",
+      "target": "하늘과 내 물건 접힌 자리",
+      "ms": 14.4,
+      "started": true,
+      "soundOffsetMs": 14.1
+    },
+    {
+      "scene": "island",
+      "target": "색깔 정원 접힌 자리",
+      "ms": 13.5,
+      "started": true,
+      "soundOffsetMs": 13.1
+    },
+    {
+      "scene": "island",
+      "target": "바다 지도로",
+      "ms": 12.7,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "player",
+      "target": "코스 나가기 확인",
+      "ms": 4.6,
+      "started": true,
+      "soundOffsetMs": 3.5
+    },
+    {
+      "scene": "player",
+      "target": "낱말 다시 듣기",
+      "ms": 9.3,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "player",
+      "target": "핍 안내 다시 듣기",
+      "ms": 8.3,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "player",
+      "target": "달",
+      "ms": 8.2,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "player",
+      "target": "해",
+      "ms": 12.7,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "player",
+      "target": "천천히 듣기 켜기",
+      "ms": 11.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "complete",
+      "target": "핍 인사 다시 듣기",
+      "ms": 9.9,
+      "started": true,
+      "soundOffsetMs": 7.2
+    },
+    {
+      "scene": "complete",
+      "target": "그림책 다시 읽기",
+      "ms": 10.8,
+      "started": true,
+      "soundOffsetMs": 9.3
+    },
+    {
+      "scene": "complete",
+      "target": "핍의 섬으로 돌아가기",
+      "ms": 13.5,
+      "started": true,
+      "soundOffsetMs": 12.6
+    },
+    {
+      "scene": "book",
+      "target": "코스 나가기 확인",
+      "ms": 11.4,
+      "started": true,
+      "soundOffsetMs": 10.8
+    },
+    {
+      "scene": "book",
+      "target": "sun 듣기",
+      "ms": 11.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "book",
+      "target": "moon 듣기",
+      "ms": 12.7,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "book",
+      "target": "이 장면 읽어 주기",
+      "ms": 12.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "book",
+      "target": "천천히 듣기 켜기",
+      "ms": 13,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "tree",
+      "target": "gt-count",
+      "ms": 13,
+      "started": true,
+      "soundOffsetMs": 0.6
+    },
+    {
+      "scene": "tree",
+      "target": "gt-count pc-wobble",
+      "ms": 13.5,
+      "started": true,
+      "soundOffsetMs": 13
+    },
+    {
+      "scene": "tree",
+      "target": "친구 집 문",
+      "ms": 12.5,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "tree",
+      "target": "내 방 문",
+      "ms": 13.6,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "tree",
+      "target": "정원 문",
+      "ms": 12.6,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "tree",
+      "target": "장터 문",
+      "ms": 13.4,
+      "started": true,
+      "soundOffsetMs": null
+    },
+    {
+      "scene": "tree",
+      "target": "섬으로 돌아가기",
+      "ms": 14.1,
+      "started": true,
+      "soundOffsetMs": null
+    }
+  ],
+  "chooseAv": {
+    "wrong": {
+      "motionMs": 9.1,
+      "soundOffsetMs": 5.2,
+      "state": "out",
+      "pose": "look",
+      "poseLater": "listen",
+      "runs": "5.8/3.7 · 9.1/5.2 · 11.7/5.8"
+    },
+    "right": {
+      "motionMs": 29,
+      "soundOffsetMs": 23.2,
+      "state": "solved",
+      "pose": "cheer",
+      "poseLater": "cheer",
+      "runs": "48.1/45 · 29/23.2 · 22.5/20.8"
+    }
+  },
+  "islandOpenAv": {
+    "cues": [
+      {
+        "id": "clouds-part",
+        "ms": 2
+      },
+      {
+        "id": "friend-wave",
+        "ms": -4
+      }
+    ],
+    "maxMs": 4
+  },
+  "islandOpenSkip": {
+    "skips": [
+      25.3,
+      37.7,
+      14.6
+    ],
+    "late": 0,
+    "noOpen": 0,
+    "stuck": 0,
+    "maxMs": 37.7
+  },
+  "framesMd": null
+}

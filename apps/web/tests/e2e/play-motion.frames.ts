@@ -120,7 +120,7 @@ async function tries(label: string, run: () => Promise<void>): Promise<void> {
   }
 }
 
-const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][]; pip?: number[]; changed?: boolean; slow?: boolean }[] = []
+const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][]; pip?: number[]; changed?: boolean; slow?: boolean; shownAt?: number }[] = []
 for (const mode of ['headless', 'headed'] as const) {
   if (want('dive')) {
   const { browser, page } = await open(mode === 'headless')
@@ -225,8 +225,8 @@ for (const mode of ['headless', 'headed'] as const) {
   // 5b) 하루 마침 들어가기(r7) — 고르기 화면에서 마침 화면으로 바꿀 때 큰 핍이 작은 핍 자리로 옮겨 가는가(r6 그림 채점: 3프레임 크기 뜀)
   // r9: 실제 창(headed)은 3회(r8 모션 채점 — 래스터 멈춤은 3회 중 2회 나왔다)
   // r10: 끝에 「느린 그림」 한 회 더 — 지도가 선 뒤부터 마침 바탕 그림(home1-far·mid·front) 응답을 3초 늦춘다(고르기의 미리 받기도 늦는다 · r9 채점 2/2 뜀)
-  // r11: 실제 창은 보통 3회 + 느린 그림 3회(headless 는 1+1)
-  const normalReps = mode === 'headed' ? 3 : 1
+  // r11: 실제 창은 보통 3회 + 느린 그림 3회(headless 는 1+1) · r13: 5회씩
+  const normalReps = mode === 'headed' ? 5 : 1
   const completeReps = normalReps * 2
   if (want('complete')) for (let rep = 0; rep < completeReps; rep++) await tries(`${mode} 하루 마침 들어가기 ${rep + 1}회`, async () => {
     const slow = rep >= normalReps
@@ -258,6 +258,18 @@ for (const mode of ['headless', 'headed'] as const) {
       w.__cEnter = { asked: performance.now(), shown: 0 }
       new MutationObserver(() => { if (!w.__cEnter.shown && document.querySelector('[data-art-scene="complete"]') && !document.querySelector('[data-pc-held="true"]')) w.__cEnter.shown = performance.now() })
         .observe(document.body, { subtree: true, childList: true, attributes: true })
+      // r13 — 옮김 시계 기록(r11 독립 채점 다음 걸음 1): rAF 마다 붙잡기 통계와 스크립트 옮김(WAAPI · CSS 움직임 제외)의 시계·상태를 적는다.
+      // 화면 프레임이 멈춘 사이 시계가 흘렀는지를 frames.py 가 프레임 시각과 맞대어 본다.
+      w.__clk = { origin: performance.timeOrigin, log: [] as unknown[] }
+      const end = performance.now() + 3600
+      const loop = (t: number) => {
+        const h = w.__pcHold
+        const anims = document.getAnimations().filter(a => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition))
+          .map(a => [a.playState, typeof a.currentTime === 'number' ? Math.round(a.currentTime) : null, Number(a.effect?.getTiming().duration) || 0])
+        w.__clk.log.push([Math.round(t * 10) / 10, h?.fresh ?? 0, h?.regated ?? 0, h?.dropped ?? 0, h?.released ?? 0, anims])
+        if (t < end) requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
     })
     await screencast(p5, dir5, 3000, async () => { await p5.evaluate(() => (window as any).__fixtureScene?.('complete')) })
     const enter5 = await p5.evaluate(() => { const c = (window as any).__cEnter; return { changed: !!document.querySelector('[data-art-scene="complete"]'), shownMs: c?.shown ? Math.round(c.shown - c.asked) : null, released: (window as any).__pcHold?.released ?? 0 } })
@@ -266,12 +278,16 @@ for (const mode of ['headless', 'headed'] as const) {
       ? [Math.min(before5[0], after5[0]), Math.min(before5[1], after5[1]), Math.max(before5[0] + before5[2], after5[0] + after5[2]) - Math.min(before5[0], after5[0]), Math.max(before5[1] + before5[3], after5[1] + after5[3]) - Math.min(before5[1], after5[1])]
       : (before5 ?? after5)
     const hold5 = await p5.evaluate(() => (window as any).__pcHold ?? null)
-      rows.push({ mode, seg: 'complete-enter', slow, dir: dir5, pip: union5 ?? undefined, changed: enter5.changed && enter5.released > released0, note: `${slow ? '느린 그림(바탕 3초 늦게) · ' : ''}핍 높이 ${before5 ? Math.round(before5[3]) : '?'}→${after5 ? Math.round(after5[3]) : '?'}px · 옮김 ${hold5?.flips ?? 0}회 · 상한 떨어짐 ${hold5?.dropped ?? 0}회 · 늦은 그림 ${hold5?.lateIn ?? 0}장(되감기 ${hold5?.regated ?? 0}) · 마침 화면 ${enter5.changed ? `섬(붙잡기 걷힘 ${enter5.shownMs ?? '?'}ms)` : '안 옴'}` })
+    const clk = await p5.evaluate(() => { const w = window as any; return { origin: w.__clk?.origin ?? 0, shown: w.__cEnter?.shown ?? 0, log: w.__clk?.log ?? [] } })
+    writeFileSync(path.join(dir5, 'clock.json'), JSON.stringify(clk))
+    // 새 장면이 처음 선(붙잡기가 걷힌) 때 — 화면 프레임 시각(초 · 기원 시각 기준)과 같은 축
+    const shownAt = clk.shown ? (clk.origin + clk.shown) / 1000 : undefined
+      rows.push({ mode, seg: 'complete-enter', slow, dir: dir5, shownAt, pip: union5 ?? undefined, changed: enter5.changed && enter5.released > released0, note: `${slow ? '느린 그림(바탕 3초 늦게) · ' : ''}핍 높이 ${before5 ? Math.round(before5[3]) : '?'}→${after5 ? Math.round(after5[3]) : '?'}px · 옮김 ${hold5?.flips ?? 0}회 · 상한 떨어짐 ${hold5?.dropped ?? 0}회 · 늦은 그림 ${hold5?.lateIn ?? 0}장(되감기 ${hold5?.regated ?? 0}) · 막 도착한 그림 기다림(fresh) ${hold5?.fresh ?? 0}회 · 마침 화면 ${enter5.changed ? `섬(붙잡기 걷힘 ${enter5.shownMs ?? '?'}ms)` : '안 옴'}` })
     } finally { await b5.close().catch(() => undefined) }
   })
   // 6) 차가운 길 바다→섬 — 홈에서 바다로 고정 화면을 바꾼 직후(데우기 전) 섬 1 누름
-  // r11: 실제 창은 3회(headless 1회)
-  if (want('cold')) for (let rep = 0; rep < (mode === 'headed' ? 3 : 1); rep++) await tries(`${mode} 차가운 길 ${rep + 1}회`, async () => {
+  // r11: 실제 창은 3회(headless 1회) · r13: 5회
+  if (want('cold')) for (let rep = 0; rep < (mode === 'headed' ? 5 : 1); rep++) await tries(`${mode} 차가운 길 ${rep + 1}회`, async () => {
     const { browser: b4, page: p4 } = await open(mode === 'headless')
     try {
     await p4.goto(`${BASE}/__motion?play_art=default&play_gameart=on#home`, { waitUntil: 'domcontentloaded' })

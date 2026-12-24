@@ -224,7 +224,55 @@ def complete_enter(row):
     share = round(big / total, 2) if total else 0
     moving = sum(1 for x in steps if x >= 1)
     sheet(paths, times, row['dir'] + '.png', step=0.05)
-    return {'frames': len(paths), 'blank': blank, 'gone': [i for i, h in enumerate(hs) if h == 0], 'share': share, 'moving': moving, 'h0': valid[0] if valid else None, 'h1': valid[-1] if valid else None, 'gaps': gaps_over(times)}
+    # r13(r11 독립 채점): 새 장면이 선 뒤 0.5초 창 — 프레임 15장 이상 · 100ms+ 멈춤 없음이어야 옮김을 실제로 본 회다
+    shown = row.get('shownAt')
+    win_n, win_gap = None, None
+    if shown:
+        win_n = sum(1 for t in times if shown <= t <= shown + 0.5)
+        win_gap = max([round((times[i] - times[i - 1]) * 1000) for i in range(1, len(times)) if times[i] > shown and times[i - 1] < shown + 0.5] or [0])
+    return {'frames': len(paths), 'blank': blank, 'gone': [i for i, h in enumerate(hs) if h == 0], 'share': share, 'moving': moving, 'h0': valid[0] if valid else None, 'h1': valid[-1] if valid else None, 'gaps': gaps_over(times), 'win_n': win_n, 'win_gap': win_gap, 'clock': clock_in_stalls(row['dir'], times, shown)}
+
+
+def clock_in_stalls(d, times, shown):
+    """r13 옮김 시계 기록: 새 장면 앞뒤 1초 안의 화면 멈춤(100ms+)마다 그 사이 옮김(420ms) 시계가 얼마나 흘렀는가.
+    멈춤 동안 시계가 멈춤 길이만큼 흘렀으면 = 화면이 멈춘 사이 옮김이 진행돼 다음 프레임에 뛴다."""
+    p = os.path.join(d, 'clock.json')
+    if not shown or not os.path.exists(p):
+        return None
+    c = json.load(open(p, encoding='utf-8'))
+    origin = c['origin']
+    log = [(origin + e[0]) / 1000 for e in c['log']]
+
+    def ct_at(t):
+        # t 바로 앞 rAF 의 옮김 시계(가장 긴 420ms 옮김 중 첫 것) · 옮김이 없으면 None
+        k = max((i for i, x in enumerate(log) if x <= t), default=None)
+        if k is None:
+            return None, None
+        moves = [a for a in c['log'][k][5] if a[2] == 420]
+        return (moves[0][1], moves[0][0]) if moves else (None, None)
+    out = []
+    for i in range(1, len(times)):
+        a, b = times[i - 1], times[i]
+        if (b - a) * 1000 <= 100 or b < shown - 0.5 or a > shown + 1.0:
+            continue
+        (ca, sa), (cb, sb) = ct_at(a), ct_at(b)
+        out.append({'gap': round((b - a) * 1000), 'from': ca, 'to': cb, 'state': f'{sa}->{sb}'})
+    # rAF 자체의 공백(메인 스레드 멈춤)도 센다
+    raf_gaps = [round((log[i] - log[i - 1]) * 1000) for i in range(1, len(log)) if (log[i] - log[i - 1]) * 1000 > 50 and shown - 0.5 < log[i] < shown + 1.0]
+    return {'stalls': out, 'raf_gaps': raf_gaps}
+
+
+def clock_text(ck):
+    if not ck:
+        return '시계 기록 없음'
+    parts = []
+    for s in ck['stalls']:
+        if s['from'] is None and s['to'] is None:
+            parts.append(f"{s['gap']}ms 옮김 없음")
+        else:
+            adv = (s['to'] or 0) - (s['from'] or 0) if s['from'] is not None and s['to'] is not None else None
+            parts.append(f"{s['gap']}ms 시계 {s['from']}→{s['to']}({s['state']}{'' if adv is None else f' · +{adv}'})")
+    return f"화면 멈춤 중 옮김 시계 [{'; '.join(parts) or '멈춤 없음'}] · rAF 공백 50ms+ {ck['raf_gaps'][:6]}"
 
 
 lines = ['# 합성기 프레임 — 녹화 전용인가, 실제 크롬 창에서도인가', '',
@@ -250,12 +298,17 @@ for row in rows:
     elif row['seg'] == 'complete-enter':
         r = complete_enter(row)
         # r9: 판정선 0.6 → 0.4(r8 모션 채점) · 창 안에 마침 화면이 서지 않았거나 핍 높이가 안 바뀌었으면 판정 불가(PASS 가 아니다)
-        if not row.get('changed') or not r['h0'] or not r['h1'] or abs(r['h0'] - r['h1']) < 3:
-            verdict = '판정 불가(장면이 안 바뀜)'
+        # r13(r11 독립 채점): 높이 차 문턱 3칸 → 전체 높이(100칸)의 20% · 새 장면 뒤 0.5초 창에 프레임 15장 미만이거나 100ms+ 멈춤이면 판정 불가
+        if not row.get('changed') or not r['h0'] or not r['h1'] or abs(r['h0'] - r['h1']) < 20:
+            verdict = '판정 불가(장면·핍 크기가 안 바뀜)'
+        elif r['win_n'] is None:
+            verdict = '판정 불가(새 장면 시각 없음)'
+        elif r['win_n'] < 15 or r['win_gap'] >= 100:
+            verdict = f"판정 불가(0.5초 창 프레임 {r['win_n']} · 최대 멈춤 {r['win_gap']}ms)"
         else:
             verdict = 'PASS' if r['share'] <= 0.4 else 'FAIL(뜀)'
         label = '하루 마침 들어가기 3초(느린 그림)' if row.get('slow') else '하루 마침 들어가기 3초'
-        lines.append(f"| {row['mode']} | {label} | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | {len(r['gone'])} {r['gone'][:6]} | — | — | {len(r['gaps'])} {r['gaps'][:6]} | 보이는 핍 높이 {r['h0']}→{r['h1']}(100칸 기준) · 한 프레임 최대 변화 몫 {r['share']} {verdict} · 높이가 바뀐 프레임 {r['moving']} · {row.get('note', '')} · 시트 {os.path.basename(row['dir'])}.png |")
+        lines.append(f"| {row['mode']} | {label} | {r['frames']} | {len(r['blank'])} {r['blank'][:6]} | — | — | {len(r['gone'])} {r['gone'][:6]} | — | — | {len(r['gaps'])} {r['gaps'][:6]} | 보이는 핍 높이 {r['h0']}→{r['h1']}(100칸 기준) · 한 프레임 최대 변화 몫 {r['share']} {verdict} · 높이가 바뀐 프레임 {r['moving']} · {row.get('note', '')} · 0.5초 창 프레임 {r['win_n']} · 창 최대 멈춤 {r['win_gap']}ms · {clock_text(r['clock'])} · 시트 {os.path.basename(row['dir'])}.png |")
     elif row['seg'] == 'failed':
         lines.append(f"| {row['mode']} | 측정 실패 | — | — | — | — | — | — | — | — | {row.get('note', '')} (판정 없음 · PASS 아님) |")
     elif row['seg'] == 'cold-dive':
