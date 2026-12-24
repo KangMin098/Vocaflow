@@ -1325,6 +1325,15 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 칸 규칙 `phonicsIslandWordArt`: 낱말 i → `words-{floor(i/16)+1}.webp`(x=i%4, y=floor(i%16/4)) + `pics/<낱말>.webp`. 시트 15장(06 없음) · 그림 40장 · 나머지 칸은 비어 있다. 옆 칸 조각은 `publish.py` 가 지운다(눈 확인 완료).
 - 위치: 이 가지 편집 범위 때문에 `apps/web/public/kids/papercut/phonics-island/` 에 있다. **앱 세션이 `/kids/media/phonics-island/` 로 옮긴다**(PHONICS_ISLAND_MEDIA 는 바꾸지 않았다). 출처·판정·sha 는 `art-src/game/words-isl3/record.json`.
 
+### 모션 r11 — 커밋 `aef73dece` · 독립 채점 r10·r11(ai_review, 만들지 않은 에이전트)
+- 고침: `hold.ts` freshGate — 붙잡는 동안 늦게 도착한 마침 바탕 그림이 있으면 핍 옮김을 멈춰 두고 decode → rAF 두 번 → 260ms 뒤 시작. frames 도구는 한 회를 세 번까지 다시 열고, 그래도 안 되면 「측정 실패」 행(PASS 아님)을 남긴다. 검사: eslint 0 · vitest papercut 17파일 151 통과 · tsc 관련 오류 없음.
+- 채점 합계(12기준×3): **r10 33/36 · r11 33/36**(목표 32, r9 34). 채점표 `output/play-papercut/score-motion-r10.md`·`r11.md`(저장소 밖 출력 폴더).
+- 남은 두 항목:
+  - 마침 화면 바탕 3초 늦을 때 핍 뜀 — r10 **FAIL**(headed 1/3). r11 **UNVERIFIED**: 코드는 원인에 맞지만 판정 가능한 headed 2회뿐(둘 다 고르게 옮김), freshGate 발동 수(`fresh`)가 보고에 없다. 같은 측정에서 보통 조건 80프레임 회 하나(0.62)가 「멈췄다가 한 프레임에 뜀」으로 나빠져 보인다.
+  - 느린 기기(CPU×4) 차가운 길 — r10 **FAIL**(41.9fps), r11 **UNVERIFIED**(frames 도구에 CPU 늦춤이 없어 재지 않았고, 차가운 길 코드는 안 바뀜).
+- 측정 조건: 바쁜 PC(남은 Playwright 크롬 12개 · 500~1300ms 합성기 멈춤)라 3초 창에 24~54프레임만 나온 회가 많았다. 부하를 가라앉힌 뒤 다시 재야 판정할 수 있다.
+- 다음 한 걸음(채점자): ① 보통 조건 뜀 회에서 `__pcHold`·옮김 `currentTime` 을 rAF마다 기록해 멈춘 동안 시계가 흘렀는지 가리기 ② frames 비고에 `fresh` 수 · 「새 장면 뒤 0.5초 안 15프레임 미만 = 판정 불가」로 따로 세기 · headed 각 5회 이상 ③ r11 코드로 measure ×4 차가운 길 원자료 남기기 + 당기기 끝 판과 섬 판의 소라 위치(좌/우 뒤바뀜) 맞추기.
+
 ### 섬 3 유닛 맞춤 이야기 첫 다섯 편 — 쪽 그림 계획(그리는 것은 계획 확인 뒤)
 근거: 어드민 `scripts/play/open-books/reviews/r12/unit-fit3-r3-stories.json`(30편 최종본) 유닛 1~5. 쪽 그림 규칙은 섬 1~2 이야기와 같다(종이 공예 · 핍 세계 · 사람 대신 아홀로틀 가족 · 1536×1024 · 쪽마다 독립 판정 · `_wip` → 커밋 → 목록).
 
