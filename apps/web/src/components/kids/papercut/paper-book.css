@@ -176,7 +176,7 @@
   top: -16px;
   width: calc(100% + 44px);
   aspect-ratio: auto;
-  height: calc(var(--pb-w) * 0.75 + 42px);
+  height: calc(var(--pb-w) * var(--pb-ratio, 0.75) + 42px);
   border-radius: 12px 16px 16px 12px;
   /* 천 표지 + 왼쪽 책등(더 진한 띠와 접힌 홈) */
   background:
@@ -208,8 +208,8 @@
 .pc-root .pb-scene[data-art-on='on'] .pb-tools { inset: 0; translate: none; display: block; pointer-events: none; }
 .pc-root .pb-scene[data-art-on='on'] .pb-tools > * { pointer-events: auto; position: absolute; }
 .pc-root .pb-scene[data-art-on='on'] .pb-read { left: 50%; translate: -50% 0; bottom: 1.5cqh; }
-.pc-root .pb-scene[data-art-on='on'] .pb-back { left: calc(50% - var(--pb-w) / 2 - 58px); top: calc(var(--pb-top) + var(--pb-w) * 0.75 - 70px); }
-.pc-root .pb-scene[data-art-on='on'] .pb-tools .kids-next { left: calc(50% + var(--pb-w) / 2 - 34px); top: calc(var(--pb-top) + var(--pb-w) * 0.75 - 70px); }
+.pc-root .pb-scene[data-art-on='on'] .pb-back { left: calc(50% - var(--pb-w) / 2 - 58px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio, 0.75) - 70px); }
+.pc-root .pb-scene[data-art-on='on'] .pb-tools .kids-next { left: calc(50% + var(--pb-w) / 2 - 34px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio, 0.75) - 70px); }
 /* 앞 장면이 없을 때: 반투명 유령 대신 숨긴다(누를 것이 아니면 보이지 않는다) */
 .pc-root .pb-scene[data-art-on='on'] .pb-back[data-disabled] { display: none; }
 .pc-root .pb-scene[data-art-on='on'] .pb-leaves {
@@ -230,7 +230,7 @@
 .pc-root .pb-scene[data-art-on='on'] .pb-line { width: max-content; max-width: min(84cqw, 980px); font-size: clamp(22px, 4.4cqh, 40px); padding: 1cqh 3.2cqw 1.2cqh; }
 /* 글 띠를 책 격자 밖(절대 위치)으로 — 넓은 띠가 책 칸 너비를 끌어 늘이지 않게 */
 .pc-root .pb-scene[data-art-on='on'] .pb-book { grid-template-columns: 100%; }
-.pc-root .pb-scene[data-art-on='on'] .pb-line { position: absolute; left: 50%; translate: -50% 0; top: calc(var(--pb-w) * 0.75 + 4.2cqh); }
+.pc-root .pb-scene[data-art-on='on'] .pb-line { position: absolute; left: 50%; translate: -50% 0; top: calc(var(--pb-w) * var(--pb-ratio, 0.75) + 4.2cqh); }
 .pc-root .pb-scene[data-art-on='on'] .pb-line { max-width: 64cqw; text-wrap: balance; }
 
 /* r5 §4 — 책 속 장면(평평한 벡터 그림)에 종이 결과 겹 그림자를 덧입힌다: 결 그림을 곱하기로 얹고, 가장자리 안쪽에 오린 종이 두께(위 밝은 선 · 아래 그늘 · 안쪽 옅은 그늘) */
@@ -250,3 +250,19 @@
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(90, 60, 30, 0.22), inset 0 0 22px rgba(90, 60, 30, 0.2);
 }
 .pc-root .pb-scene[data-art-on='on'] .pb-spot { z-index: 2; }
+
+/* ── 10회차 ④ — 종이 공예 이야기 그림(3:2 래스터, data-book-art=story) ───────────────────── */
+/* 책 쪽을 그림 비율(3:2)로 펴서 자르지 않는다 — 표지·앞/다음·글 띠 자리는 모두 --pb-ratio 를 따른다.
+   쪽이 낮아진 만큼 책을 넓힌다(글 띠·나팔새 자리는 그대로 남는다: 1194×834 · 1366×1024 캡처로 확인). */
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] { --pb-ratio: 0.6667; --pb-w: min(64cqw, 80cqh); --pb-top: 12.5cqh; }
+.pc-root .pb-scene[data-book-art='story'] .pb-page { aspect-ratio: 3 / 2; }
+/* 그림이 이미 종이 공예라 평평한 벡터용 색 누름·섬유 결을 거의 얹지 않는다(안쪽 종이 두께 그늘만) */
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-picture { filter: none; }
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-page::before { background: none; mix-blend-mode: normal; opacity: 1; }
+/* 쪽 표시 리본은 그림을 가리지 않게 표지 오른쪽 모서리 밖에 건다(모든 책) */
+.pc-root .pb-scene[data-art-on='on'] .pb-leaves { right: calc(50% - var(--pb-w) / 2 - 22px - 48px); top: calc(var(--pb-top) - 6px); }
+/* 앞/다음 발자국이 그림 아래 모서리를 가리지 않게 — 이야기 책은 책 아래, 글 띠 양 끝 높이의 탁자 위에 둔다(핍·나팔새와 떨어진 자리) */
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-back { left: calc(50% - var(--pb-w) / 2 - 10px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio) + 26px); }
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-tools .kids-next { left: calc(50% + var(--pb-w) / 2 - 82px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio) + 26px); }
+/* 글 띠는 두 발자국 사이 폭 안에서 두 줄까지(긴 문장 「One, two, three, four in my family.」도 발자국과 겹치지 않게) */
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line { max-width: calc(var(--pb-w) - 190px); }

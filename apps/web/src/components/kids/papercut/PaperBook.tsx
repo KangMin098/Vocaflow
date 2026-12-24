@@ -37,8 +37,11 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
   const stage = useLayer('stage-book-island1')
   const self = useRef<HTMLDivElement>(null)
   useHoldScene(self)
+  // 10회차 ④: 종이 공예 이야기 그림(3:2, 판정 통과 래스터 — public/kids/papercut/story/)은 책 쪽을 그 비율로 펴고 결을 덜 얹는다.
+  // 책 자료(BookActivity)는 그림 비율을 넘기지 않으므로 로컬 그림 주소로 가른다 — 옛 평평한 그림(4:3)은 그대로.
+  const storyArt = image.startsWith('/kids/papercut/story/')
   return (
-    <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined}>
+    <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined} data-book-art={storyArt ? 'story' : undefined}>
       {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
       <div className="pb-book" data-papercut-book="reading">
         <span className="pb-cover" aria-hidden="true" />
