@@ -65,6 +65,8 @@ export interface StockBook {
   meaningLemmas?: string[]
   /** 그 책의 「미리 만나기」 낱말 — 그 책에서는 아는 낱말로 센다 */
   premeetWords?: string[]
+  /** 계약 판 14 — 그 책의 이름 낱말(elements.premeet.names · 소문자) · 모르는 낱말로 세지 않는다 */
+  nameWords?: string[]
 }
 
 /** 열림 조건의 낭독 — 또렷한 벌이 모든 문장에(보완 1). */
@@ -223,6 +225,8 @@ export type BandGroup = BandDef['group']
 export type DevOpenBook = {
   bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk'
   groups: BandGroup[]; usageBands: IslandBand[]; meaningLemmas: string[]; premeetWords: string[]
+  /** 계약 판 14(선택) — 이름 낱말(소문자). 적합도에서 뺀다(listenReadChoice). 앞 판 앱은 읽지 않아도 된다. */
+  nameWords: string[]
 }
 export function groupsOf(b: StockBook): BandGroup[] {
   return [...new Set(bandsOf(b).map((k) => BANDS.find((d) => d.key === k)!.group))]
@@ -233,7 +237,7 @@ export function devOpenOf(books: StockBook[]): DevOpenBook[] {
     .filter((b) => (isWordless(b) ? walkUnmet(b, 'dev') : unmet(b, 'dev')).length === 0)
     .map((b) => ({
       bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud',
-      groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [],
+      groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
     }))
 }
 

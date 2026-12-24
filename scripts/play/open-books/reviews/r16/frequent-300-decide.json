@@ -1,0 +1,25 @@
+{
+ "rule": "대체 = 15차 순위 301위부터 차례로, 8권 이상 · 줄임꼴(wouldn't·you've)·god·ms·이미 아는 낱말의 -ing 꼴(seeing) 뺌 → 앞 18개(mistake·nobody·nodded·scold·taller·claw·palm·snap·fetch·gently·powerful·usual·excitement·harvest·splash·tummy·yard·sibling)를 ✱ 18 자리에 파닉스 규칙·유닛 주제·형식 섞임이 맞는 쪽으로 나눠 넣음",
+ "verdicts": [
+  { "word": "maya", "action": "replace", "group": "이름 닮은 꼴", "why": "7권 · 사람 이름 Maya 가 대부분(문장 가운데 대문자 28 · 소문자 1 — 한 책의 maya 새)", "to": "scold", "kind": "A", "to_why": "s 이어 소리(sc) 규칙에 맞음 · 11권" },
+  { "word": "bonda", "action": "replace", "group": "이름 닮은 꼴", "why": "3권 · 63토큰이 거의 「Devi and Bonda」 두 판의 등장 이름", "to": "mistake", "kind": "S", "to_why": "a_e 규칙에 맞음 · 13권" },
+  { "word": "kota", "action": "replace", "group": "지역 말(남아공 빵 음식)", "why": "2권 · 같은 시리즈 수학 책 · 아이 그림책에서 뜻이 서지 않음", "to": "splash", "kind": "N", "to_why": "12권 · 물 튀는 소리로 소리 흉내 잇기(유닛에 같은 형식 없음)" },
+  { "word": "poori", "action": "replace", "group": "지역 말(인도 음식)", "why": "1권(Why Does A Poori Puff Up?)에만", "to": "yard", "kind": "P", "to_why": "10권 · 그림으로 가르침 · or 규칙은 대체 후보 중 맞는 것 없음" },
+  { "word": "doof", "action": "replace", "group": "소리 흉내", "why": "1권(The 3 Doof-Doofs)에만", "to": "claw", "kind": "P", "to_why": "9권 · 대개 claws(여럿이면 -s 유닛 주제와 맞음)" },
+  { "word": "hatchu", "action": "replace", "group": "소리 흉내", "why": "1권 재채기 소리 · sneeze 가 4-22 에 이미 있음", "to": "sibling", "kind": "F", "to_why": "9권 · 대개 siblings(-s 유닛) · 가족 이름표" },
+  { "word": "princess", "action": "keep", "group": "한두 책(2권)", "why": "어디서나 쓰는 보통 낱말 · 그림으로 가르침 · 아이 그림책에서 뜻이 섬(32토큰 · 2권 중 한 권은 제목 낱말)" },
+  { "word": "sniffle", "action": "replace", "group": "소리 흉내", "why": "1권(Sniffles)에만 · 문장 처음 소리 흉내 꼴이 대부분", "to": "palm", "kind": "P", "to_why": "8권 · this palm / that palm 그림 짝" },
+  { "word": "sandy", "action": "replace", "group": "이름 닮은 꼴", "why": "28토큰 중 27이 한 책의 Sandy 아저씨(문장 가운데 대문자) · 형용사는 1번", "to": "nobody", "kind": "S", "to_why": "13권 · 묻는 문장(Is nobody here?) 문장 속 고르기" },
+  { "word": "handshape", "action": "replace", "group": "한 책 전용 말", "why": "1권(수어 알파벳) 전용 낱말", "to": "tummy", "kind": "P", "to_why": "11권 · tum-my 두 마디로 나누기 좋음" },
+  { "word": "gram", "action": "replace", "group": "단위 / 지역 말", "why": "3권 · 23토큰 중 21 이 grams 단위 · 나머지 2 는 인도 「gram(병아리콩)」이라 뜻이 갈림", "to": "taller", "kind": "C", "to_why": "11권 · 두 장면 비교(키 재기) — 수 유닛과 어울림" },
+  { "word": "kg", "action": "replace", "group": "단위 약어", "why": "2권 · 약어", "to": "fetch", "kind": "A", "to_why": "13권 · 놀이·운동 유닛(공 가져오기) 동작" },
+  { "word": "la", "action": "replace", "group": "노래 소리", "why": "3권 · la la la 노래 소리", "to": "harvest", "kind": "A", "to_why": "12권 · 거두기 동작" },
+  { "word": "tamarind", "action": "replace", "group": "지역 말(열대 과일)", "why": "2권 · 한 권은 나무 정보 책 · 한국 아이에게 그림으로도 낯섦", "to": "gently", "kind": "C", "to_why": "13권 · 살살/세게 두 장면 비교" },
+  { "word": "bo", "action": "replace", "group": "이름 닮은 꼴 · 소리 조각", "why": "4권 · Bo 이름 · E-ta-bo · Bo-ring 조각(사전 낱말 아님)", "to": "usual", "kind": "S", "to_why": "13권 · 문장 속 고르기" },
+  { "word": "fabric", "action": "keep", "group": "한두 책(2권)", "why": "보통 낱말 · 그림으로 가르침(천 조각) · 4-29 cloth 와 이어 가르침 · 소리·약어·이름 아님" },
+  { "word": "gms", "action": "replace", "group": "단위 약어", "why": "1권(Sweet Sunday) 무게 약어", "to": "excitement", "kind": "S", "to_why": "12권 · 기분 말하기 유닛 주제" },
+  { "word": "pht", "action": "replace", "group": "소리 흉내", "why": "1권(The Auto That Flew) 엔진 소리", "to": "powerful", "kind": "S", "to_why": "13권 · I am powerful 문형" },
+  { "word": "tock", "action": "replace", "group": "소리 흉내", "why": "1권 tick tock · tick 은 5-5 에 이미 있음", "to": "snap", "kind": "N", "to_why": "8권 · 딱 소리 흉내(tock 의 N 형식 자리)" },
+  { "word": "mielie", "action": "replace", "group": "지역 말(남아공 옥수수)", "why": "2권 · 뜻은 corn 이지만 지역 말", "to": "nodded", "kind": "A", "to_why": "11권 · 고개 끄덕이기 동작(nod 꼴은 말뭉치에 없어 nodded 가 묶음 열쇠)" }
+ ]
+}

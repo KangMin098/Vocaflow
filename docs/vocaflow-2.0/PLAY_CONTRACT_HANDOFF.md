@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **11** (판 11 = 2026-12-22 관문 나눔 — 읽어 줄 책·그림 산책 관문을 이끎 관문과 따로 · 판 1~10 칸은 그대로)
+현재 판: **14** (판 14 = 2026-12-24 이름은 아는 낱말 · 섬 4부터 들으며 읽기 95% · `nameWords` · 자주 쓰는 낱말 300 — 판 1~13 칸은 그대로)
 
 ## 판 1
 
@@ -333,6 +333,42 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - `loadDevOpenBooks()`(§27) 는 이제 새 관문을 쓴다: 개발 열림 = 운영 열림 또는 (관문 통과 + 그 관문으로 개발 발행). 옛 이끎 관문 개발 발행만으로는 읽어 줄 책에 세지 않는다. 반환 모양은 그대로.
 - `DevOpenBook` 더한 칸(6차 §3 · 2026-12-22): `groups`(가·나·다·라, 섬 단계로) · `usageBands`(쓰임 판정 구간) · `meaningLemmas`(쪽 글 뜻 낱말 원형 — 기능어 39낱말·뺀 쪽 제외, `read-aloud-words.ts`) · `premeetWords`. **앱은 `devOpenForIsland(books, island)` 로 고른다** — 같은 구간 + 쓰임 구간 안 책만, 없으면 「오늘의 책 없음」(구간 밖 대체 금지 · Granddad is Sick 일). 읽어 주기 적합도는 `meaningKnownRatio(lemmas, 아는 낱말, premeet)`.
 
+## 판 14 (2026-12-24 · 16차 사용자 결정 — 이름 · 들으며 읽기 95% · 자주 쓰는 낱말 300)
+
+> 앱이 읽을 칸만 더한다. 판 1~13 칸·해시·관문은 그대로다(`elements.premeet.names` 는 판 3 칸을 그대로 쓴다).
+
+### 33. 이름 판정 규칙 · 목록 위치
+
+- **이름은 모르는 낱말로 세지 않는다** — 아는 낱말로 센다(분모에는 남김). 읽어 주기·혼자 읽기·들으며 읽기 셈 모두 같다.
+- 이름 = 쪽 글에서 ① 문장 가운데 대문자로 1번 이상 · 어디서도 소문자 0 · 사전 낱말 아님, 또는 ② 문장 첫머리에만 나오고 소문자 0 · 사전 낱말 아님. 사전 = DB `shared_dictionary.word`(archived 아님) + 코스 낱말 + 기능어(꼴 그대로 또는 -s/-es/-ies 원형). 문장 처음 = 쪽·줄 처음, `. ! ? … :` 뒤, 여는 따옴표 뒤. 모두 대문자 꼴은 증거로 치지 않는다. 열쇠 = 소문자 + 끝 `'s` 뗌.
+- **목록 정본**: `scripts/play/open-books/data/names-v14.json` (1,298꼴 · `[key, tokens, books, where(m 가운데 · i 첫머리만)]` · 15차 575권 기준 · 원자료 `reviews/r15/names.json` sha256 `42d6bb6f…05e7` · 만든 도구 `names-listen.mts`). 새 책은 같은 규칙으로 판정해 책마다 §34 칸에 넣는다 — 앱은 이 파일을 읽지 않는다.
+
+### 34. 책마다 이름 낱말 — `elements.premeet.names`(판 3 칸 · 값 채우기)
+
+- `premeet.names: string[]` 에 그 책 쪽 글의 이름(§33 규칙)을 쪽 글 꼴 그대로 넣는다(예 `"Anansi"`). 낱말 클립·그림·`book_count` 는 두지 않는다 — 이름은 미리 만나기 낱말(`premeet.words`)이 아니다.
+- 꾸러미 값 채우기는 어드민 발행 때(꾸러미 해시가 바뀌므로 개발 발행 다시 하기와 같이). 칸이 없거나 비면 이름 없음으로 다룬다.
+
+### 35. 들으며 읽기 표시 — `DevOpenBook.nameWords` · `listenReadChoice`
+
+- `DevOpenBook.nameWords: string[]`(선택 · 없으면 `[]`) = `premeet.names` 소문자·앞뒤 공백 뺌·중복 없음(`readAloudMaterial`).
+- 앱 판정 `listenReadChoice({ lemmas: meaningLemmas, known, premeet: premeetWords, names: nameWords, island, hasClear })`(`read-aloud-words.ts`) → `{ mode: 'solo' | 'listen_read' | null, ratio, pressWords }`.
+  - 상수 `LISTEN_READ_THRESHOLD` 0.95 · `SOLO_READ_THRESHOLD` 0.98 · `LISTEN_READ_MIN_ISLAND` 4.
+  - 섬 4부터: 비율 ≥ 98% → `solo`(혼자 읽기) · ≥ 95% 이고 또렷한 벌 낭독이 모든 문장에(`hasClear`) → `listen_read`(낭독을 들으며 읽고 `pressWords` 를 눌러 듣는다) · 그 밖 `null`(열지 않음 — 다른 구간 대체 금지, §32 그대로).
+  - 섬 1~3 은 이 함수로 바꾸지 않는다(지금 읽어 주기 규칙 그대로 · `mode` 늘 `null`).
+  - `pressWords` = 모르는 뜻 낱말 원형(아는 낱말·premeet·이름 뺌) — 낱말 클립 `word/<w>@<bookId>` 가 있으면 그 소리, 없으면 문장 클립을 다시 듣는다.
+
+### 36. 자주 쓰는 낱말 300(섬 3~5)
+
+- 확정안 `scripts/play/open-books/reviews/r16/frequent-300-final.json`(sha256 `1f5238b4…c6d6` · 300낱말 · 섬 3~5 가르치는 유닛 75 × 넷 · 유닛 끝 코스) — 근거 [PLAY_FREQUENT_WORDS_PLAN](./PLAY_FREQUENT_WORDS_PLAN.md) 16차. 커리큘럼 반영 전까지 꾸러미 칸 변경 없음 — 앱 `known` 에 넣는 시점은 커리큘럼 판이 정한다.
+
+## 그림 받기 규칙 (2026-12-24 · 16차 사용자 결정 · 칸 변경 없음)
+
+- **커밋 해시가 적힌 그림만** 받는다: 어드민은 `git show <커밋>:<경로>` 바이트만 읽고(작업 트리 그림은 쓰지 않음), 판정 JSON 의 sha256 = 그 바이트의 sha256 이어야 한다.
+- **그래픽 세션이 쪽(또는 낱말 그림)마다 남기는 판정 JSON**: `{ id, image(저장소 경로), sha256, must_show: string[](보여야 할 것 · 1개 이상), items: { 항목: 값 }, verdict: 'pass' | 'fail', _meta?: { model, at } }`. sha256·must_show·image 없거나 커밋에 없으면 받지 않는다. 섬 3 낱말 그림처럼 `record.json`(pic_sha256) + 시트 판정(`cells`·`checks`) 모양도 받는다(must_show = 장면 글).
+- 이 판정을 **Codex 판정으로 받아 쓴다** — 같은 sha 를 Codex 로 다시 판정하지 않는다(`scripts/play/art-intake/judge-ledger.json` 이 sha 마다 codex·claude 를 한 번씩 기록, codex 칸은 덮지 않음).
+- 어드민은 **Claude 하나만** 더 돌린다(`intake.mjs packet` → Claude 판정 → `intake.mjs merge`). 두 AI 모두 pass 인 sha 만 받고, 하나라도 fail 이면 그 그림은 쓰지 않고 아래 요청 표에 다시 그림을 적는다. 그림이 바뀌면 sha 가 바뀌므로 새로 판정한다.
+- AI 판정은 `ai_review` 로만 적고 사람 확인으로 올리지 않는다.
+
 ## 열린 책 기록 (날짜별 · 칸 변경 없음 · 판 그대로)
 
 > 앱은 지금처럼 `loadDevOpenBooks()`(§27·§32)와 `devOpenForIsland` 로 고른다. 이 표는 그 결과를 사람이 확인하는 사본이다(DB 가 정본).
@@ -449,6 +485,8 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-24 | (어드민 → 그래픽 세션) **섬 2 낱말 247개 중 그림 칸이 없는 19개**(유닛 맞춤 이야기 쪽 그림으로 못 씀): 색 9 — red · blue(섬1-1) · pink · yellow · green · orange · brown · black · white(섬1-2) / 수 10 — one · two · three · four · five · six · seven · eight · nine · ten(섬1-3). 앱은 색·수 낱말을 그림 대신 색·도형 값으로 보여 줘 `PLAY_WORDS[w].picture` 가 없다. 이야기 쪽 그림용 **낱말 그림 칸**(색 = 그 색 하나가 분명한 사물 또는 색 덩어리 · 수 = 같은 사물 n개, 1~10) 19장 요청 — 섬 1~2 카드와 같은 4×4 시트 · 같은 그림체 | 그림 꾸러미 `picture-packet-isl2.mts` 실측: 247 중 그림 228 · 없는 19 = 위 목록 그대로. 지금은 색·수 쪽을 카드 사물의 실제 색·개수로만 써서 우회 | 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션 · 알림) **섬 3(파닉스 섬) 낱말 그림이 아직 없음** — 앱 `phonicsIslandWordArt()` 가 가리키는 `/kids/media/phonics-island/words-NN.webp` 가 어느 작업 공간에도 없다(섬 3 새 낱말 251개 모두 그림 0). 12차 섬 3 유닛 맞춤 이야기는 섬 1~2 카드 그림으로만 쓰고 섬 3 낱말은 생각·마음 말로 감쌌다 — 섬 3 그림이 생기면 쪽 그림을 그 낱말로 바꾸는 대조를 다시 한다 | `picture-packet-isl3.mts` 실측: 498 중 그림 228(모두 섬 1~2) | 알림 |
 | 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 급한 낱말 그림 40 — 13차 요청** — 섬 1~2 카드와 같은 4×4 시트·같은 그림체. 파일은 앱 `phonicsIslandWordArt()` 규칙 그대로: 낱말 순서 i(`PHONICS_ISLAND_ART_ORDER` = curriculum-plan 섬 3 유닛 newWords 순 · 0부터) → `/kids/media/phonics-island/words-NN.webp`(NN = floor(i/16)+1 두 자리)의 열 x = i%4 · 행 y = floor((i%16)/4)(0부터) · 같은 그림을 `/kids/media/phonics-island/pics/<낱말>.webp` 로도 자름. 아래 괄호 = (시트 열,행: 장면). 40개는 시트 01~16에 흩어져 있어 다른 칸은 비워 두고 자리만 지킨다. 유닛 순: [1 sh 낱말] ship(words-01 1,2: 파란 바다 위 빨간 큰 배 한 척(굴뚝 하나 · 돛 없음 — 섬 1 돛단배 카드와 구별)) · [2 ch 낱말] choose(words-02 0,0: 아이(여) 한 명이 앞에 놓인 사과 하나·바나나 하나 중 사과를 손가락으로 가리켜 고름) · lunch(words-02 2,1: 쟁반 하나에 점심 한 상: 밥 한 그릇·샌드위치 하나·우유 한 컵) · [3 th 낱말] weather(words-02 3,2: 해·구름·비 세 칸이 나란히 그려진 날씨판 한 장(세 칸 모두 보임)) · south(words-02 0,3: 지도 한 장: 아래쪽을 가리키는 빨간 화살표 하나와 그 아래 해·모래밭(위쪽은 비움)) · north(words-02 1,3: 지도 한 장: 위쪽을 가리키는 파란 화살표 하나와 그 위 눈 덮인 산(아래쪽은 비움)) · [4 두 글자 섞기 낱말] sing(words-03 3,0: 아이(남) 한 명이 입을 크게 벌려 노래하고 머리 위에 음표 셋) · bring(words-03 1,1: 아이(여) 한 명이 빵 접시 하나를 두 손에 들고 보는 사람 쪽으로 걸어옴) · [5 k 소리 낱말] kick(words-03 3,3: 아이(남) 한 명이 축구공을 발로 차는 순간 — 공이 발에서 떠나 날아감) · pick(words-04 0,0: 아이(여) 한 명이 나무에서 빨간 사과 하나를 손으로 땀) · [7 ng·nk 낱말] drink(words-04 2,2: 아이(남) 한 명이 파란 컵으로 물을 마심) · [8 l 이어 소리 낱말] play(words-05 3,0: 아이 둘(여·남)이 마당에서 빨간 공 하나를 주고받으며 놂) · clean(words-05 1,1: 정돈된 방: 이불 반듯한 침대·장난감은 상자 안·바닥은 비었고 반짝임 표시 셋) · clear(words-05 3,2: 창 하나 너머 구름 한 점 없는 파란 하늘과 해 하나(구름 없음이 핵심)) · [9 r 이어 소리 낱말] draw(words-05 0,3: 아이(여) 한 명이 크레용으로 종이에 집 하나를 그리는 중) · [10 s 이어 소리 낱말] score(words-07 3,0: 공 하나가 축구 골대 그물 안에 들어가 있고 아이(남)가 두 팔을 올려 기뻐함) · [11 끝 이어 소리 낱말] friend(words-07 3,2: 아이 둘(여·남)이 어깨동무하고 웃음) · [13 a_e 낱말] bake(words-08 0,0: 엄마와 아이(여)가 부엌 오븐 앞에서 장갑을 끼고 케이크 틀을 오븐에 넣음(부엌·오븐·굽기 셋이 한 장에)) · take(words-08 1,0: 아이(남) 한 명이 탁자 위 책 한 권을 들어 가방에 넣음) · make(words-08 0,1: 아이(여) 한 명이 점토로 눈사람 모양 하나를 손으로 빚는 중) · [14 i_e 낱말] write(words-08 0,3: 아이(남) 한 명이 연필로 종이에 글자 줄을 씀) · hike(words-09 2,0: 배낭을 멘 아이(여) 한 명이 산길을 걸어 오름) · [15 o_e 낱말] alone(words-09 1,2: 집 앞마당에 개 한 마리만 앉아 있음 — 사람 없음) · home(words-09 2,2: 빨간 지붕·문 하나·불 켜진 창 둘인 작은 집 한 채(home·house 둘 다 쓰는 집 그림)) · note(words-09 3,2: 노란 쪽지 한 장(짧은 줄 셋·하트 하나)이 냉장고 문에 자석으로 붙음) · phone(words-09 0,3: 손에 든 휴대 전화 한 대(화면 켜짐)) · [16 u_e·e_e 낱말] use(words-09 1,3: 아이(남) 한 명이 숟가락을 써서 그릇의 수프를 떠먹음) · [17 마법의 e 모음 낱말] game(words-10 1,1: 아이 둘(여·남)이 탁자에서 주사위 하나로 보드게임을 함) · skate(words-10 1,2: 아이(여) 한 명이 얼음 위에서 날 달린 흰 아이스 스케이트 한 켤레를 신고 탐(운동화 아님)) · [19 ai·ay 낱말] paint(words-11 2,0: 아이(남) 한 명이 붓으로 판자를 파랗게 칠하는 중 — 칠한 반·안 칠한 반) · [20 ee·ea 낱말] beach(words-11 2,3: 모래사장·파도·파라솔 하나인 바닷가) · [21 긴 o 낱말] goal(words-12 3,0: 흰 기둥과 그물인 축구 골대 하나(공 없음 — score 카드와 구별)) · tomato(words-12 2,1: 초록 꼭지가 달린 빨간 토마토 하나(감자와 헷갈리지 않게 둥글고 윤기)) · [22 oo·ew 낱말] fruit(words-13 0,1: 바구니 하나에 사과·바나나·포도 세 가지 과일) · [23 ou·ow 낱말] sound(words-13 1,2: 라디오 한 대에서 소리 물결 곡선 셋과 음표 하나가 나옴(소리 나는 표시가 핵심)) · [25 ar 낱말] market(words-14 1,0: 천막 지붕 가판대 둘에 과일·채소 상자가 놓인 시장) · [26 or 낱말] store(words-14 1,1: 간판·유리문·진열창이 있는 가게 한 채) · [27 er·ir·ur 낱말] shirt(words-15 0,1: 단추와 깃이 있는 파란 셔츠 한 벌) · [28 oi·oy·aw·au·al 낱말] oil(words-15 3,1: 노란 기름병 하나에서 프라이팬으로 기름이 한 줄기 따라짐) · [29 끝 y 낱말] party(words-16 3,0: 풍선 셋·케이크 하나·고깔모자 둘인 파티 탁자) | 12차 섬 3 이야기 30편(보류 10편)은 섬 3 낱말 그림이 0이라 바람·물음으로 감싸다 걸림. 점수 = ① 유닛 규칙 대표(0~3) + ② 보류 까닭 직접(3)·보류 본문(1) + ③ 그릴 수 있음(구체 2·상태 1·추상 0=제외) + ④ 앞 유닛((31−유닛)/10) + ⑤ 최종 30편 바람·물음 쓰임(횟수/2, 최대 3) · 되짚기 제외 25유닛마다 1위 + 전체 상위 15. rain(섬 1)·house·kitchen(섬 3 낱말 아님)은 home·bake 장면에 함께. 근거 `scripts/play/open-books/reviews/r13/isl3-urgent-art-40.json` | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 낱말 그림 40(papercut `ada624976`) 중 5 다시 그림** — Codex pass · Claude fail: **take**(탁자에서 집어 드는 순간이 안 보임) · **make**(빚는 것이 눈사람·점토로 안 읽힘) · **alone**(집이 없고 개 한 마리만이라 「dog」으로 읽힘) · **home**(「house」로 읽힘 — 불 켜진 창·문 앞 신발 같은 사는 곳 단서) · **use**(숟가락으로 먹는 장면이 「eat」으로 읽힘 — 도구를 써서 하는 일이 중심이게). 새 그림은 커밋 뒤 판정 JSON(sha256·must_show) 과 함께 | 그림 받기 규칙 첫 적용(`scripts/play/art-intake/packets/isl3-words-40/merge.json` · 두 AI 일치 35/40 · 받은 35) | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션 · 사용자 결정 필요) **섬 3 낱말 그림의 그림체와 경로** — 40장이 납작한 벡터 그림(Codex 생성 때 섬 2 시트를 참고)인데 papercut `words/` 섬 1~2 그림은 펠트·종이 오림 질감. 또 papercut 은 `/kids/papercut/phonics-island/…` 에 두었고 앱 `phonicsIslandWordArt()` 는 `/kids/media/phonics-island/…` 를 가리킨다. 어느 그림체가 기준인지·어느 경로로 둘지 정해 주면 받은 35장을 그 자리로 옮긴다 | 같은 패킷 눈 확인 | 결정 대기 |
 | | | | |
 
 ## 판 기록
@@ -468,3 +506,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 11 | 2026-12-22 | 관문 나눔 — 읽어 줄 책 층 `read_aloud`(내용 질문·두 AI 판정·가리키기만) · 그림 산책 층 `walk` · 개발 발행 `dev_gates`(칸 없음 = 이끎) · `loadDevOpenBooks()` 새 관문 · 이끎 관문·운영 관문 그대로 — 모두 선택 칸 |
 | 12 | 2026-12-22 | 개발 열림 `groups`·`usageBands`·`meaningLemmas`·`premeetWords` · 앱 고르기 `devOpenForIsland`(구간 밖 대체 금지) · 그림 산책 `walk.no_point`(「가리킬 것 없음」) — 모두 선택 칸 |
 | 13 | 2026-12-22 | 앱의 그림 산책 「가리킬 것 없음」 쪽 다루기(§30) — 그림만 보여 주고 넘기기, 가리키기 물음·소리·기록 없음 · 칸 변경 없음, 앞 판 그대로 |
+| 14 | 2026-12-24 | 이름 판정 규칙·목록 `data/names-v14.json`(§33) · 책마다 `premeet.names` 값 채우기(§34) · 개발 열림 `nameWords`·`listenReadChoice`(섬 4부터 95% 들으며 읽기 · 98% 혼자 · §35) · 자주 쓰는 낱말 300 확정안(§36) — 선택 칸, 앞 판 그대로 |

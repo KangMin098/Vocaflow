@@ -28,12 +28,13 @@ async function pages<T>(q: (from: number, to: number) => PromiseLike<{ data: T[]
   }
 }
 
-/** 읽어 주기 적합도 재료(6차 §3) — 뺀 쪽(word_count_basis.excluded)을 뺀 쪽 글의 뜻 낱말 원형 + 미리 만나기 낱말. */
-export function readAloudMaterial(elements: Record<string, unknown>, illustrations: unknown): { meaningLemmas: string[]; premeetWords: string[] } {
+/** 읽어 주기 적합도 재료(6차 §3) — 뺀 쪽(word_count_basis.excluded)을 뺀 쪽 글의 뜻 낱말 원형 + 미리 만나기 낱말 + 이름 낱말(판 14 · premeet.names). */
+export function readAloudMaterial(elements: Record<string, unknown>, illustrations: unknown): { meaningLemmas: string[]; premeetWords: string[]; nameWords: string[] } {
   const ex = (elements as { word_count_basis?: { excluded?: unknown } }).word_count_basis?.excluded
   const skip = new Set(Array.isArray(ex) ? ex.filter((n): n is number => typeof n === 'number') : [])
   const texts = sortedIlls(illustrations).filter((_, i) => !skip.has(i)).map((i) => i.alt ?? '')
-  return { meaningLemmas: meaningLemmas(texts), premeetWords: readPremeet(elements).words.map((w) => w.word.toLowerCase()) }
+  const pm = readPremeet(elements)
+  return { meaningLemmas: meaningLemmas(texts), premeetWords: pm.words.map((w) => w.word.toLowerCase()), nameWords: [...new Set(pm.names.map((n) => n.trim().toLowerCase()))] }
 }
 
 export async function loadStockBooks(client = createAdminClient() as unknown as SupabaseClient): Promise<StockBook[]> {
