@@ -1,7 +1,7 @@
 # 이야기 그림 책 화면 — 앱 세션용 한 쪽 메모 (그래픽 가지 → 통합 가지)
 
 > 2026-12-24 · 그래픽 가지 `feat/play-papercut`. 이 가지에서는 스위치를 켜지 않는다 — 학습자 책 자료와 제품 경로는 그대로다. 켜는 일은 앱 세션이 통합 가지에서 한다.
-> 근거 커밋: `6e79dac42`(책 화면) · `37cbc0db0`(캡처 도구) · 그림은 11회차 다시 그린 쪽까지 진행 기록 「11회차」의 커밋 해시를 따른다.
+> 근거 커밋: `6e79dac42`(책 화면) · `37cbc0db0`(캡처 도구) · 그림은 11회차 다시 그린 쪽까지(목록 `032742321` · `2f98906f4`) 진행 기록 「11회차」의 커밋 해시를 따른다.
 
 ## 1. 구성 요소가 받는 값
 
@@ -40,3 +40,7 @@
 ## 4. 확인 방법
 
 `cd apps/web && node tests/e2e/play-storybook.shots.ts [--books <id,…>]` — 서버·DB 없이 실제 `KidsCoursePlayer → BookActivity → PaperBook` 경로를 1194×834·1366×1024 로 찍고, 쪽마다 그림·글 띠·누를 것의 겹침과 문장 일치를 `output/play-papercut/storybook/index.json` 에 적는다. 마지막 실행: 194장 · 종이 책 194 · 문제 0. 「다음」 발자국은 194장 어디에도 보이지 않았다(나오는 조건은 이 가지에서 확인하지 않았다 — 켤 때 그 상태를 따로 찍는다).
+
+## 5. 덧붙임 — 섬 2 색·수 낱말 그림 칸(`da7967008`)
+
+`apps/web/public/kids/papercut/words/isl2-extra.json` 이 19낱말(색 9 · one~ten)을 `{ src, x, y, columns: 4, rows: 4 }` 로 준다 — `letterIslandWordArt()` 의 `LetterIslandPicture` 와 같은 모양이라 `picture` 값으로 그대로 넣을 수 있다. 시트는 `isl2-extra-1.webp`(16칸) · `isl2-extra-2.webp`(첫 줄 3칸). 그림 꾸러미(`picture-packet-isl2.mts`)나 `PLAY_WORDS` 에 붙이는 일은 앱 세션 몫이다.
