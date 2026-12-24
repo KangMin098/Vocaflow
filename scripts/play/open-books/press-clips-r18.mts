@@ -79,6 +79,7 @@ const probeOk = qWordNow.length ? qWordNow.every((x) => x.key === segmentKey({ t
 const ledgerWordStyles = Object.values(ledger.clips as Record<string, { id: string; style: string }>).filter((c) => c.id?.startsWith('word/')).reduce<Record<string, number>>((a, c) => { const k = c.style === style ? 'content_styles.word' : c.style === cast.roles.model.style ? 'roles.model.style(앞 말투)' : 'other'; a[k] = (a[k] ?? 0) + 1; return a }, {})
 
 type Status = 'indexed' | 'ledger' | 'queued' | 'missing'
+const REQS = new Map<number, { id: string }[]>() // 책 수 → 요청(대기열 넣기용 · 결과 파일에는 안 씀)
 function scopeFor(books: PlanBook[]) {
   const order: string[] = []
   const booksOf = new Map<string, string[]>()
@@ -112,6 +113,7 @@ function scopeFor(books: PlanBook[]) {
   const missing = ok.filter((s) => status.get(s.id) === 'missing')
   const { fresh, reused } = dedupe(missing, ledger.clips)
   const requests = assemble(fresh, cfg) as { id: string; seconds: number; segments: { id: string }[]; lane: string }[]
+  REQS.set(books.length, requests)
   const t = totals(requests, cfg)
   const cnt = (st: Status) => [...status.values()].filter((v) => v === st).length
   const wordLines = (ss: { id: string; text: string }[]) => ss.map((s) => `${s.id}\t${s.text}`).sort()
@@ -204,3 +206,28 @@ const L = [
 ]
 fs.writeFileSync(MD, L.join('\n'))
 console.log(JSON.stringify({ out: OUT, md: MD, s60: { words: s60.words, status: s60.status, requests: s60.requests, seconds: s60.seconds, request_ids_sha: s60.request_ids_sha, missing_words_sha: s60.missing_words_sha }, s59: { words: s59.words, status: s59.status, requests: s59.requests, seconds: s59.seconds, request_ids_sha: s59.request_ids_sha, missing_words_sha: s59.missing_words_sha }, probeOk, pageIssues: pageCheck.length }, null, 1))
+
+// 18차 승인 뒤(2026-12-25 사용자 「승인」): --enqueue --confirm-sha <59권 요청 id sha> — 대기열 잠금 안에서 59권 요청만 넣고 approved. 앞 모습 --backup.
+if (args.includes('--enqueue')) {
+  if (val('confirm-sha') !== s59.request_ids_sha) { console.error(`요청 sha 가 다르다: 지금 ${s59.request_ids_sha}`); process.exit(2) }
+  const backup = val('backup')
+  if (!backup) throw new Error('--backup 필요')
+  const { acquireLock } = await imp('lock.mjs')
+  const { enqueue, readJsonFile, writeJsonFile } = await imp('queue.mjs')
+  const lock = acquireLock({ file: path.join(QDIR, '.run.lock') })
+  if (!lock.ok) { console.error(`대기열 잠금 사용 중: ${JSON.stringify(lock.holder)}`); process.exit(3) }
+  try {
+    if (fileSha(queueFile) !== out.inputs.queue.sha256) throw new Error('계획 뒤 대기열이 바뀌었다 — 다시 계획')
+    fs.copyFileSync(queueFile, backup)
+    const q = readJsonFile(queueFile, null)
+    const reqs = REQS.get(59)!
+    const at = new Date().toISOString()
+    const res = enqueue(q, reqs, at)
+    const mine = new Set(reqs.map((r) => r.id))
+    let approved = 0
+    for (const it of q.items) if (mine.has(it.id) && it.state === 'queued' && it.approved !== true) { it.approved = true; approved++ }
+    q.approvals = [...(q.approvals ?? []), { sha: s59.request_ids_sha, words_sha: s59.missing_words_sha, requests: reqs.length, at, by: 'user-chat', scope: '열리는 책 18차 — 판 15 눌러 들을 낱말 클립(59권)' }]
+    writeJsonFile(queueFile, q)
+    console.log(JSON.stringify({ enqueued: true, ...res, approved }))
+  } finally { lock.release() }
+}
