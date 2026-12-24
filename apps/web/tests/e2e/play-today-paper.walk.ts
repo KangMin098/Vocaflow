@@ -3,7 +3,7 @@
 // 17차 확인 걷기(DB 쓰기 없음): 새 그래픽 오늘의 책 — 입구 → 미리 만나기 → 문장별 읽어 주기 → 질문 → 끝 을 1194×834 로 찍는다.
 // 쪽마다 읽는 문장(.pb-sentence[data-active])과 불 켜진 낱말(data-lit)이 바뀌는지, 소리 요청이 실제로 나갔는지, 옛 화면(.play-guide-flow)이 섞이지 않는지 적는다.
 // 책 자료: <rows.json>(개발 DB 에서 읽기만 한 꾸러미·도서 행). 화면 그림·안내 소리는 개발 서버(3130) 주소를 빌린다.
-// 실행: cd apps/web && node tests/e2e/play-today-paper.walk.ts <rows.json> <출력 폴더> [complete|home] [고를 그림 번호]
+// 실행: cd apps/web && node tests/e2e/play-today-paper.walk.ts <rows.json> <출력 폴더> [complete|home] [고를 그림 번호]  (크기는 PLAY_VIEW=1366x1024 처럼)
 import { createRequire } from 'node:module'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -17,7 +17,9 @@ const BASE = 'http://localhost:3130'
 const [rowsFile, outDir, where = 'complete', pickArg = '0'] = process.argv.slice(2)
 if (!rowsFile || !outDir) throw new Error('usage: play-today-paper.walk.ts <rows.json> <out> [complete|home] [pick]')
 const PICK = Number(pickArg)
-const VIEW = { width: 1194, height: 834 }
+// 크기: PLAY_VIEW=<가로>x<세로>(기본 1194x834). PLAY_SHOT_STILL=1 이면 움직임을 멈추고 찍는다(큰 그림에서 찍기가 30초 넘게 걸릴 때)
+const [vw, vh] = (process.env.PLAY_VIEW ?? '1194x834').split('x').map(Number)
+const VIEW = { width: vw || 1194, height: vh || 834 }
 mkdirSync(outDir, { recursive: true })
 
 const shim = path.join(import.meta.dirname, 'fixtures/kids-curriculum-shims.tsx')
@@ -56,7 +58,7 @@ page.on('request', (req: any) => { if (/[.](wav|mp3|m4a|ogg)(\?|$)/.test(req.url
 const errors: string[] = []
 page.on('pageerror', (e: any) => errors.push(String(e).slice(0, 300)))
 let n = 0
-const shot = async (name: string) => { n++; await page.screenshot({ path: path.join(outDir, `${String(n).padStart(2, '0')}-${name}.png`) }); console.log(`#${n} ${name}`) }
+const shot = async (name: string) => { n++; await page.screenshot({ path: path.join(outDir, `${String(n).padStart(2, '0')}-${name}.png`), timeout: 90_000, ...(process.env.PLAY_SHOT_STILL ? { animations: 'disabled' as const } : {}) }); console.log(`#${n} ${name}`) }
 const labels = () => page.locator('button:visible, a:visible').evaluateAll((els: any[]) => els.map(e => (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(Boolean))
 const state = () => page.evaluate(() => {
   const flow = document.querySelector('.pt-flow')

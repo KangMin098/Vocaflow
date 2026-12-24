@@ -157,3 +157,13 @@ html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card { transition: opaci
 html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card[data-picked='true'],
 html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card[data-correct='true'] { translate: none; }
 html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card[data-picked='true'][data-correct='false'] { transform: rotate(var(--pc-tilt, 0deg)); opacity: 0.6; }
+
+/* 17차 걷기 고침 — 한 권 더 칸이 비면(더 읽을 책 없음) 보상 장면을 가운데로 되돌린다(1366×1024 에서 오른쪽 절반이 비었다). */
+.pc-root .pt-done[data-more='on']:has(.pt-done-more:empty) { --pt-cx: 50cqw; }
+.pc-root .pt-done[data-more='on']:has(.pt-done-more:empty) .pt-done-close { left: calc(var(--pt-cx) + 20cqw); bottom: 8cqh; }
+.pc-root .pt-done-more:empty { display: none; }
+
+/* 17차 걷기 고침 — 낮은 화면(960×600)의 오늘의 책 3:2 쪽: 긴 문장이 세 줄로 접혀 나팔새에 닿았다. 글을 조금 줄이고 띠를 넓혀 두 줄로. */
+@media (max-height: 700px) {
+  .pc-root.pt-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line { font-size: 20px; max-width: calc(var(--pb-w) - 150px); padding-block: 0.6cqh 0.8cqh; }
+}

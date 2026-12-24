@@ -3,7 +3,7 @@
 // 판정·저장·쪽 넘김·낭독 따라 읽기는 BookActivity 가 그대로 갖는다 — 이 화면은 그 상태를 받아 모습만 그린다(PaperChoice 와 같은 나눔).
 // 선 아이콘 없음: 앞 장면 = 거꾸로 선 발자국, 다시 읽어 주기 = 나팔새, 다음 = 발자국(Next). 쪽 표시는 숫자 대신 종이 잎.
 'use client'
-import { useRef, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useHoldScene } from './game-art/hold'
 import { KidsFigure } from '../KidsFigure'
 import type { KidsWord } from '../contracts'
@@ -44,7 +44,10 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
   useHoldScene(self)
   // 10회차 ④: 종이 공예 이야기 그림(3:2, 판정 통과 래스터 — public/kids/papercut/story/)은 책 쪽을 그 비율로 펴고 결을 덜 얹는다.
   // 책 자료(BookActivity)는 그림 비율을 넘기지 않으므로 로컬 그림 주소로 가른다 — 옛 평평한 그림(4:3)은 그대로.
-  const storyArt = image.startsWith('/kids/papercut/story/')
+  // 17차: DB 의 쪽 그림 주소(저장소 URL — 어드민이 바꾼 유닛 맞춤 그림)도 같은 틀로 — 그림을 읽은 뒤 가로세로 비율이 3:2 쪽(≥1.4)이면 이야기 그림으로 본다.
+  // 한 책의 쪽 그림은 비율이 같으므로 마지막으로 읽은 비율을 다음 쪽까지 이어 쓴다(쪽마다 4:3 으로 튀었다 돌아오지 않게).
+  const [wide, setWide] = useState(false)
+  const storyArt = image.startsWith('/kids/papercut/story/') || wide
   return (
     <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined} data-book-art={storyArt ? 'story' : undefined}>
       {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
@@ -53,7 +56,8 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
         <div className="pb-page" data-page={page}>
           {/* 저자 그림은 제 비율 그대로 */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="pb-picture" src={image} alt={imageAlt} />
+          <img className="pb-picture" src={image} alt={imageAlt}
+            onLoad={event => { const { naturalWidth: w, naturalHeight: h } = event.currentTarget; if (h > 0) setWide(w / h >= 1.4) }} />
           {spots.map((spot, index) => (
             <button key={index} type="button" className="pc-touch pb-spot" data-active={spot.active || undefined} data-art={showWordArt || undefined}
               style={{ left: `${spot.x}%`, top: `${spot.y}%` }} aria-label={`${spot.word.word} 듣기`}

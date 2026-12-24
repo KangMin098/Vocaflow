@@ -25,7 +25,9 @@ export const CHILD_NAME = process.env.CHILD_NAME ?? '검사2차-가5세'
 export async function open() {
   if (!qa.VFC_STORY_DEV_LEARNER_A_EMAIL || !qa.VFC_STORY_DEV_LEARNER_A_PASSWORD) throw new Error('보호자 검사 계정 설정 없음(값 비출력)')
   const browser = process.env.BROWSER === 'chromium' ? await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }) : await webkit.launch()
-  const context = await browser.newContext({ viewport: { width: 1194, height: 834 }, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+  // 17차: VIEW=<가로>x<세로> 로 크기를 바꾼다(기본 1194×834 — 가로 패드).
+  const [vw, vh] = (process.env.VIEW ?? '1194x834').split('x').map(Number)
+  const context = await browser.newContext({ viewport: { width: vw || 1194, height: vh || 834 }, hasTouch: true, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
   const page = await context.newPage()
   page.setDefaultTimeout(30_000)
   await page.goto(`${BASE}/login?next=%2Feveryen%2Fplay`, { timeout: 180_000 })

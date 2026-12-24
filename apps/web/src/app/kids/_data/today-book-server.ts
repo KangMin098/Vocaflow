@@ -34,6 +34,16 @@ export function devWalkFirstIds(childId: string, env: Record<string, string | un
   return (env.PLAY_DEV_WALK_FIRST ?? '').split(',').map(id => id.trim()).filter(Boolean)
 }
 
+/**
+ * 개발 확인용 오늘의 책 다시 열기(17차 — 새 책 화면 실제 걷기): 개발 가지가 열린 자녀에게만 PLAY_DEV_TODAY_FIRST 의 책 id 를 오늘의 책 후보 앞에 세우고,
+ * 오늘 이미 읽었어도 책 자리를 닫지 않는다(읽은 책은 그대로 후보에서 빠진다 — 같은 책을 두 번 주지 않는다).
+ * 운영에서는 늘 빈 목록(devGuideBranchOpen 이 거짓). DB 는 쓰지 않는다.
+ */
+export function devTodayFirstIds(childId: string, env: Record<string, string | undefined> = process.env): string[] {
+  if (!devGuideBranchOpen(childId, env)) return []
+  return (env.PLAY_DEV_TODAY_FIRST ?? '').split(',').map(id => id.trim()).filter(Boolean)
+}
+
 /** 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app). */
 export function readableBundleRows<T extends { elements?: unknown }>(rows: readonly T[], env: ReleaseEnv): T[] {
   return rows.filter(row => isReadableRelease(bundleRelease(row.elements), env))
@@ -139,6 +149,7 @@ export async function loadTodayBookFor(place: 'complete' | 'home', childId: stri
  */
 export async function loadDayBookFor(place: 'complete' | 'home', childId: string, now: Date, finishing?: string): Promise<{ todayBook: TodayBookPick | null; pictureWalks: PictureWalkBook[] }> {
   const [context, reads, limit] = await Promise.all([kidsCurriculumContext(childId, now), loadBookReads(childId), guardianLimitOf(childId)])
+  const devFirst = devTodayFirstIds(childId)
   const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined
   const stage = currentStage(context.state.unitId, context.catalog.islands)
   const course = context.state.status === 'course' && context.state.courseId ? context.catalog.courses.find(item => item.id === context.state.courseId) : undefined
@@ -150,7 +161,7 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
     // 오늘(KST) 코스를 이미 끝냈거나 코스 날이 아니면 가·나도 홈에 책을 둔다(독립 검토 ① — 완료 화면에서 건너뛴 책이 하루 밀리지 않게).
     courseOpen: !!course && !context.progress.some(row => !!row.completed_at && kstDate(row.completed_at) === kstDate(now)),
     // 한 권 더·다시 읽기·듣기만 기록은 오늘의 책을 읽은 것으로 세지 않는다(§3.3·§3.6).
-    bookReadAt: reads.filter(isTodayBookRead).map(read => read.at), now,
+    bookReadAt: devFirst.length ? [] : reads.filter(isTodayBookRead).map(read => read.at), now,
   }, place)
   if (slot === 'none') return { todayBook: null, pictureWalks: [] }
   // 마지막 활동에서 미리 고를 때(9차): 지금 하는 코스(이 아이의 열린 코스일 때만)를 마친 것으로 보고 고른다 — 완료 뒤 고른 것과 같다.
@@ -160,7 +171,9 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   const pickIsland = bookPickIsland(island)
   // 12차 만남: 서버의 읽은 책 기록 먼저, 읽지 않고 지나간 날은 기기에 적힌 「책 자리에 내보인 날」(쿠키 — 못 읽으면 읽은 기록만).
   const meetings: BookMeeting[] = [...reads.map(read => ({ bookId: read.bookId, at: read.at })), ...await shownMeetingsOf(childId, shelves.today.map(book => book.id))]
-  const pick = pickTodayBook(shelves.today, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland, meetings })
+  const pickFrom = (books: typeof shelves.today) => pickTodayBook(books, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland, meetings })
+  const firstShelf = devFirst.length ? devFirst.flatMap(id => shelves.today.filter(book => book.id === id)) : []
+  const pick = (firstShelf.length ? pickFrom(firstShelf) : null) ?? pickFrom(shelves.today)
   // 읽어 줄 책이 없으면 그림 산책(보완 2026-12-22 — 첫 걷기 §1). 그림 산책 책은 구간 가 책이라(섬 값 없음 · 계약 판 10) 구간 가에만 — 구간 나는 맞는 책이 없으면 자리를 비운다(§2 구간 일치).
   // 섬을 모르면(끝낸 유닛 없음 · 유닛이 섬 목록에 없음) 섬 1·구간 가로 본다(7차 bookPickIsland) — 학년으로 짐작하지 않는다.
   const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: walksFirst(shelves.walks, devWalkFirstIds(childId)), readBookIds: reads.map(read => read.bookId) })

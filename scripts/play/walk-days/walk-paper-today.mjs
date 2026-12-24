@@ -5,12 +5,22 @@
 // 실행: MSYS_NO_PATHCONV=1 WALK_OUT=<폴더> CHILD=<다 id> CHILD_NAME=검사2차-다초2 BROWSER=chromium [PICK=0] node walk-paper-today.mjs
 import fs from 'node:fs'
 import { open, passGate, buttons, CHILD_NAME, BASE } from './walk-lib.mjs'
-const SP = (process.env.WALK_OUT ?? 'walk-out') + '/paper-today/'
+const SP = (process.env.WALK_OUT ?? 'walk-out') + `/paper-today-${process.env.VIEW ?? '1194x834'}/`
 const PICK = Number(process.env.PICK ?? 0)
 fs.mkdirSync(SP, { recursive: true })
 const { browser, page } = await open()
+await page.addInitScript(() => {
+  const log = (window.__audioLog = [])
+  const play = HTMLMediaElement.prototype.play
+  HTMLMediaElement.prototype.play = function () {
+    const name = (this.currentSrc || this.src).split('/').pop()?.slice(0, 16) ?? ''
+    const t0 = performance.now()
+    for (const ev of ['playing', 'ended', 'error']) this.addEventListener(ev, () => log.push(`${ev} ${name} +${Math.round(performance.now() - t0)}`), { once: true })
+    return play.call(this)
+  }
+})
 const posts = []
-page.on('response', res => { const req = res.request(); if (req.method() === 'POST' && req.headers()['next-action']) posts.push({ path: new URL(req.url()).pathname, status: res.status(), at: new Date().toISOString() }) })
+page.on('response', res => { const req = res.request(); if (req.method() === 'POST' && req.headers()['next-action']) posts.push({ path: new URL(req.url()).pathname, status: res.status(), at: new Date().toISOString(), body: (req.postData() ?? '').slice(0, 600) }) })
 const errors = []
 page.on('pageerror', e => errors.push(String(e).slice(0, 200)))
 let n = 0
@@ -24,6 +34,8 @@ const readerState = () => page.evaluate(() => {
     active: [...document.querySelectorAll('.pb-sentence[data-active="true"], .pb-sentence[data-active=""]')].map(e => e.textContent?.trim().slice(0, 60)),
     lit: document.querySelectorAll('[data-lit="true"], [data-lit=""]').length,
     sentences: document.querySelectorAll('.pb-sentence').length,
+    bookArt: document.querySelector('.pb-scene')?.getAttribute('data-book-art') ?? null,
+    picture: (() => { const img = document.querySelector('.pb-picture'); const r = img?.getBoundingClientRect(); return img ? { natural: `${img.naturalWidth}x${img.naturalHeight}`, shown: `${Math.round(r.width)}x${Math.round(r.height)}`, src: (img.getAttribute('src') ?? '').split('/').slice(-2).join('/').slice(0, 90) } : null })(),
   }
 })
 
@@ -39,10 +51,17 @@ const entry = page.locator('.pt-entry[data-destination="today-book"]').first()
 if (!(await entry.count())) { console.log('완료 화면에 종이 오늘의 책 입구 없음', await buttons(page)); await browser.close(); process.exit(2) }
 await entry.click({ force: true }); await page.waitForTimeout(2500)
 const pages = []
+const seen = {}
 let picked = null, askShot = false
 for (let i = 0; i < 80; i++) {
   const bs = await buttons(page)
-  if (bs.includes('책 읽으러 가기')) { await shot('meet'); await page.locator('.guide-next:visible').first().click({ force: true }); await page.waitForTimeout(2500); continue }
+  if (bs.includes('낱말 만나러 가기')) { await shot('meet-names'); await page.locator('.guide-next:visible').first().click({ force: true }); await page.waitForTimeout(1800); continue }
+  if (bs.includes('다음 낱말')) { await shot('meet-word'); await page.locator('.guide-next:visible').first().click({ force: true }); await page.waitForTimeout(1800); continue }
+  if (bs.includes('책 읽으러 가기')) {
+    await shot('meet'); await page.locator('.guide-next:visible').first().click({ force: true })
+    for (let t = 0; t < 60; t++) { const st = await readerState(); if (st.active.length) { seen[1] = { active: st.active, lit: st.lit }; break } await page.waitForTimeout(150) }
+    await page.waitForTimeout(1200); continue
+  }
   if (bs.includes('다음 쪽') || bs.includes('질문으로')) {
     await page.waitForTimeout(2500)
     const early = await readerState()
@@ -51,7 +70,8 @@ for (let i = 0; i < 80; i++) {
     const late = await readerState()
     pages.push({ early, late })
     await page.locator(bs.includes('다음 쪽') ? '[aria-label="다음 쪽"]:visible' : '[aria-label="질문으로"]:visible').first().click({ force: true })
-    await page.waitForTimeout(1500)
+    for (let t = 0; t < 60; t++) { const st = await readerState(); if (st.active.length) { seen[pages.length + 1] = { active: st.active, lit: st.lit }; break } await page.waitForTimeout(150) }
+    await page.waitForTimeout(800)
     continue
   }
   const pick = page.locator('[aria-label="그림 고르기"] button:enabled')
@@ -67,7 +87,8 @@ for (let i = 0; i < 80; i++) {
 let left = await outbox()
 for (let t = 0; t < 60 && left.some(([, v]) => v && v !== '[]'); t++) { await page.waitForTimeout(1000); left = await outbox() }
 await shot('done-after-flush')
-const result = { child: CHILD_NAME, pick: PICK, picked, pages, outboxAfter: left, posts, errors }
+const audioLog = await page.evaluate(() => window.__audioLog ?? []).catch(() => [])
+const result = { audioLog, sentenceLitAfterTurn: seen, child: CHILD_NAME, pick: PICK, picked, pages, outboxAfter: left, posts, errors }
 fs.writeFileSync(SP + 'log.json', JSON.stringify(result, null, 1))
 console.log(JSON.stringify(result, null, 1))
 await browser.close()
