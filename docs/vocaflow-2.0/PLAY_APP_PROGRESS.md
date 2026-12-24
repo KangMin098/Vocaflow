@@ -1840,3 +1840,21 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - **평면 책 다시 찍기**(How to Catch the Wind, 4:3 · 긴 쪽 글 띠 고침 뒤): 960×600·1366×1024 둘 다 끝까지 · 질문 3개 답(맞음·틀림·맞음) · 소리 14 · 쓰기 0 · 오류 0 (`output/play-walk/r17/r18/book3-*`). 960 에서 발자국이 글 띠 모서리에 조금 닿는다(가림은 없음).
 - **통합**: `feat/play-method`(굽은 따옴표 고침 · SQL 파일)를 `feat/play-integration` 에 합침 `e801a6c73` — 이 문서만 충돌, 두 쪽을 모두 남김 · `book-reads.test.ts` 22 통과.
 - **남은 것**: 서버 SQL 적용 승인 대기(미적용) · 새 그림 책 `release:'dev'`(DB 쓰기 승인 필요) · 축약형 기능어 여부 · 같은 결함의 다른 낱말 세기 5곳 · papercut `85fc8e7c7` 합치기.
+
+### 18차 2) 서버 낱말 세기 SQL — 승인 대기 (적용 안 함)
+
+| 항목 | 값 |
+|---|---|
+| 적용 파일 | `scripts/db/play-method-round17/a-book-read-curly-apostrophe.up.sql` (가지 `feat/play-method` `5c6522300` · 통합 가지에도 합침) |
+| 적용 sha256 | `4aeda52061fdbae7f421fee54a8937eb0889196283b40ed0a8412e016e8e612e` |
+| 되돌리기 파일 | `scripts/db/play-method-round17/a-book-read-curly-apostrophe.down.sql` |
+| 되돌리기 sha256 | `d377179883c45daa011fe9da4b68b086c9cbc7236399cde6c72761a3f5ad5ff5` |
+| 대상 | 개발 DB `jajenrevcbmrpaliomxv` · 함수 `public.play_record_book_read` 하나(`CREATE OR REPLACE` — 서명·소유자·권한·SECURITY DEFINER·search_path 그대로) |
+| 바뀌는 곳 | 본문 한 줄: `regexp_matches(coalesce(p->>'text', ''), …)` → `regexp_matches(translate(coalesce(p->>'text', ''), E'’‘ʼ', ''''''''), …)` (세기 전에 `’ ‘ ʼ` 를 곧은 `'` 로) + 설명 주석 한 줄 |
+| 영향 | 꾸러미에 유효한 `word_count`(1~100000 정수)가 없을 때만 쓰는 대체 경로 → 앞으로 새로 들어가는 `play_book_reads.word_count` 만. 지금 이 경로를 타는 꾸러미 0 · 표·색인·정책·기존 행 변경 없음 |
+| 지금 DB | `prosrc` md5 `e810c6ab7e082a9f7feda57bfa605967`(2026-12-24 확인 = round16 up = 되돌리기 본문) |
+| 적용 뒤 확인 | `prosrc` md5 `781d01740f6569f192e44ad51530c166` · `select` 로 `'I don’t know.'` 세기 3 |
+| 되돌린 뒤 확인 | `prosrc` md5 `e810c6ab7e082a9f7feda57bfa605967` |
+
+- 서버는 읽기 양(낱말 수)을 세므로 축약형은 한 낱말(`don’t` = 1)로 센다 — 앱의 「아는 낱말」 판정에서 축약형을 풀어(do + not) 보는 것과는 따로다.
+- 승인 문장을 받으면 `apply_migration` 으로 위 파일 그대로 적용하고 md5 를 확인한다.
