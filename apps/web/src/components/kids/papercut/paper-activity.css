@@ -238,9 +238,9 @@
   .pc-root .pc-choice-replay[data-speaking='true'] .pc-art, .pc-root .pc-choice-dock .kids-next .pc-art { animation: none; }
 }
 @keyframes pc-fade-out { to { opacity: 0; } }
-html[data-reduced-motion='true'] .pc-root .pc-sky-change, html[data-reduced-motion='true'] .pc-root .pc-bloom, html[data-reduced-motion='true'] .pc-root .pc-complete-star, html[data-reduced-motion='true'] .pc-root .pc-complete-stamp { animation-name: pc-fade; transform: none; }
-html[data-reduced-motion='true'] .pc-root .pc-cutword-act[data-acting='true'] { animation: none !important; filter: brightness(1.22) saturate(1.2); }
-html[data-reduced-motion='true'] .pc-root .pc-choice-pip[data-pip='cheer'] { animation: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-sky-change, html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-bloom, html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-complete-star, html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-complete-stamp { animation-name: pc-fade; transform: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-cutword-act[data-acting='true'] { animation: none !important; filter: brightness(1.22) saturate(1.2); }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-choice-pip[data-pip='cheer'] { animation: none; }
 
 /* 게임 그림 무대 — 그림 한 장이 들판·그루터기를 맡고, 보기·도구는 그 위에 선다 */
 .pc-choice-stage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; z-index: 0; user-select: none; }
@@ -322,7 +322,7 @@ html[data-reduced-motion='true'] .pc-root .pc-choice-pip[data-pip='cheer'] { ani
 /* 영어 소리가 나는 동안은 멈춘다(배경 움직임 줄이기 규칙과 같이) · 움직임 줄이기면 없다 */
 .pc-root .pc-choice[data-listening] .pc-choice-sway { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .pc-root .pc-choice-sway { display: none; } }
-html[data-reduced-motion='true'] .pc-root .pc-choice-sway { display: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-choice-sway { display: none; }
 /* r4 부가 — 마침 움직임 다섯 가지 이상: 별 반짝 · 꽃 흔들 · 핍 숨 · 집 들썩에 더해, 보상이 끝난 뒤 낱말 띠가 번갈아 살짝 뜨고 「다시 읽기」 책이 책장을 펄럭인다 */
 .pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-met-word { animation: pc-strip-float 3.4s ease-in-out infinite alternate; }
 .pc-root .pc-complete[data-art-on='on']:not([data-reward]) .pc-complete-met-slot:nth-child(2n) > .pc-complete-met-word { animation-delay: -1.7s; }
@@ -330,12 +330,12 @@ html[data-reduced-motion='true'] .pc-root .pc-choice-sway { display: none; }
 @keyframes pc-strip-float { from { transform: translateY(0) rotate(-0.6deg); } to { transform: translateY(-0.9vmin) rotate(0.6deg); } }
 @keyframes pc-book-flutter { 0%, 70%, 100% { transform: none; } 78% { transform: scaleY(1.04) rotate(-2deg); } 86% { transform: scaleY(0.98) rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .pc-root .pc-complete .pc-complete-met-word, .pc-root .pc-complete .pc-complete-reread > svg { animation: none !important; } }
-html[data-reduced-motion='true'] .pc-root .pc-complete :is(.pc-complete-met-word, .pc-complete-reread > svg) { animation: none !important; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-complete :is(.pc-complete-met-word, .pc-complete-reread > svg) { animation: none !important; }
 /* r4 — 만짐 연기: 누르는 순간 보기를 손으로 집어 든다(들림 · 그림자가 멀어짐). 맞히면 그대로 더 높이 들린다(위 solved 규칙) */
 .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled) .pc-standee-art { transition: translate 140ms cubic-bezier(.3, .7, .4, 1), scale 140ms cubic-bezier(.3, .7, .4, 1), filter 140ms ease; }
 .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: 0 -2.4cqh; scale: 1.07; filter: drop-shadow(0 2.4cqh 1.2cqh rgba(58, 42, 26, .28)); }
 @media (prefers-reduced-motion: reduce) { .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: none; scale: none; } }
-html[data-reduced-motion='true'] .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: none; scale: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-choice[data-art-on='on'] .pc-standee:not(:disabled):active .pc-standee-art { translate: none; scale: none; }
 
 /* r5 §1 — 마침 시작: 빈 책장 펼친 책(큰 빈 책) 단계를 빼고 표지 책이 받침 위로 내려앉는다 · 낱말 띠는 글자가 서는 때 같이 나타난다(빈 흰 띠 0) */
 .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-open { display: none; }
@@ -352,7 +352,7 @@ html[data-reduced-motion='true'] .pc-root .pc-choice[data-art-on='on'] .pc-stand
   .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { animation-name: pc-fade; }
   .pc-root .pc-complete[data-art-on='on'][data-reward] .pc-complete-met-word { animation-name: pc-fade !important; animation-duration: 200ms !important; }
 }
-html[data-reduced-motion='true'] .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { animation-name: pc-fade; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-complete[data-art-on='on'] .pc-complete-book-closed { animation-name: pc-fade; }
 /* r5 §3 — 시작 화면 핍이 그대로 옮겨 와 선다(장면 붙잡기 FLIP) — 핍 칸은 다시 일어서지 않는다(빈 그루터기 뒤 핍이 툭 나타나던 것) */
 .pc-root .pc-choice[data-art-on='on'] .pc-choice-pip-slot { animation: none; }
 

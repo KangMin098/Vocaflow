@@ -151,12 +151,12 @@
   .pc-root .pt-scene .pt-card[data-correct='true'] { translate: none; }
   .pc-root .pt-scene .pt-card[data-picked='true'][data-correct='false'] { transform: rotate(var(--pc-tilt, 0deg)); opacity: 0.6; }
 }
-html[data-reduced-motion='true'] .pc-root .pt-scene :is(.pt-reward-book, .pt-reward-pip, .pt-reward-stamp, .pt-star, .pt-mark-book-art, .pt-ribbon, .pt-mark) { animation-name: pt-fade; }
-html[data-reduced-motion='true'] .pc-root .pt-scene :is(.pt-reward-pip, .pt-ask-pip, .pt-horn) .pc-art { animation: none; rotate: none; }
-html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card { transition: opacity 300ms ease; }
-html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card[data-picked='true'],
-html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card[data-correct='true'] { translate: none; }
-html[data-reduced-motion='true'] .pc-root .pt-scene .pt-card[data-picked='true'][data-correct='false'] { transform: rotate(var(--pc-tilt, 0deg)); opacity: 0.6; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene :is(.pt-reward-book, .pt-reward-pip, .pt-reward-stamp, .pt-star, .pt-mark-book-art, .pt-ribbon, .pt-mark) { animation-name: pt-fade; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene :is(.pt-reward-pip, .pt-ask-pip, .pt-horn) .pc-art { animation: none; rotate: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card { transition: opacity 300ms ease; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card[data-picked='true'],
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card[data-correct='true'] { translate: none; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pt-scene .pt-card[data-picked='true'][data-correct='false'] { transform: rotate(var(--pc-tilt, 0deg)); opacity: 0.6; }
 
 /* 17차 걷기 고침 — 한 권 더 칸이 비면(더 읽을 책 없음) 보상 장면을 가운데로 되돌린다(1366×1024 에서 오른쪽 절반이 비었다). */
 .pc-root .pt-done[data-more='on']:has(.pt-done-more:empty) { --pt-cx: 50cqw; }

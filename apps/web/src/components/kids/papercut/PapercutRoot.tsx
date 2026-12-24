@@ -20,7 +20,7 @@ export type IslandTone = 1 | 2 | 3 | 4 | 5 | 6 | 'sea'
 /** 움직임 줄이기(사용자 설정 또는 시스템) */
 export function reducedMotion(): boolean {
   if (typeof window === 'undefined') return false
-  return document.documentElement.dataset.reducedMotion === 'true' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+  return ['true', 'on'].includes(document.documentElement.dataset.reducedMotion ?? '') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
 }
 
 /**

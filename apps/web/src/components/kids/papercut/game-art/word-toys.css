@@ -132,8 +132,8 @@
   .wt-art, .wt-tag, .wt-layer[data-holding] .wt-toy .wt-art { animation: none !important; }
   .wt-card { transition: opacity 200ms ease; }
 }
-:root[data-reduced-motion='true'] :is(.wt-art, .wt-tag) { animation: none !important; }
-:root[data-reduced-motion='true'] .wt-card { transition: opacity 200ms ease; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) :is(.wt-art, .wt-tag) { animation: none !important; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .wt-card { transition: opacity 200ms ease; }
 
 /* 바다: 배가 섬으로 당겨 가는 동안·당겨 들어간 바다에서는 쟁반을 걷는다(카메라 밖 화면 상자에 있으므로 따로) */
 .gm-host:has(.gm-sea-camera[data-sail]) .wt-tray,

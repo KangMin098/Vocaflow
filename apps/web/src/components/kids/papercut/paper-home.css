@@ -311,7 +311,7 @@
 .ph-scene[data-diving] .ph-start .ph-now-thing .ph-stone-thing { animation: ph-pick 300ms cubic-bezier(.3, .7, .4, 1) forwards; }
 @keyframes ph-pick { to { left: 62%; bottom: 13vmin; scale: 0.72; rotate: -8deg; } }
 @media (prefers-reduced-motion: reduce) { .pc-root .ph-scene[data-diving], .pc-root .ph-scene[data-diving] .ph-stone-thing { animation: none; } }
-:root[data-reduced-motion='true'] .pc-root .ph-scene[data-diving], :root[data-reduced-motion='true'] .pc-root .ph-scene[data-diving] .ph-stone-thing { animation: none; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .ph-scene[data-diving], :root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .ph-scene[data-diving] .ph-stone-thing { animation: none; }
 /* 빈 별(게임 그림) — 같은 별 그림을 빛 바랜 종이처럼(아직 못 딴 별) */
 .ph-star-empty.pc-art-raster { filter: grayscale(0.85) brightness(1.25) opacity(0.55); }
 

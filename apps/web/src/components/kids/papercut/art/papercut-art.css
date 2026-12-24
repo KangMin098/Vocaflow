@@ -125,5 +125,5 @@
   .pc-horn-singing .pc-horn-arc { opacity: 0.85; }
 }
 /* 앱 설정의 움직임 줄이기(html[data-reduced-motion=true])도 같다 — 원화 안의 변형 애니메이션은 모두 끈다(정지 자세만) */
-html[data-reduced-motion='true'] .pc-art, html[data-reduced-motion='true'] .pc-art * { animation: none !important; transition: none !important; }
-html[data-reduced-motion='true'] .pc-horn-singing .pc-horn-arc { opacity: 0.85; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-art, html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-art * { animation: none !important; transition: none !important; }
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-horn-singing .pc-horn-arc { opacity: 0.85; }

@@ -49,7 +49,7 @@ function stats(): HoldStats | null {
 }
 
 function reduced(): boolean {
-  return typeof window !== 'undefined' && (document.documentElement.dataset.reducedMotion === 'true' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
+  return typeof window !== 'undefined' && (['true', 'on'].includes(document.documentElement.dataset.reducedMotion ?? '') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
 }
 
 /** 화면에 보이는 가장 큰 핍(DOM 그림) 상자 */
