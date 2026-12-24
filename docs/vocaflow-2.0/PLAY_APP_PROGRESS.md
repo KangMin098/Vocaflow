@@ -1833,3 +1833,10 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
   - 영향: 앞으로 새로 넣는 `play_book_reads.word_count` 하나(꾸러미 `word_count` 가 없을 때만). 표·색인·정책·기존 행 그대로. 꾸러미 681개 중 쪽 글에 `’ ‘ ʼ` 있는 것 264 · 두 식의 값이 다른 것 262(기록에 쓰이는 것 17) · 그 책의 읽은 기록 0행.
   - 꾸러미에 이미 저장된 `word_count` 중 9개는 결함 있는 식과 같은 값 — 꾸러미 만드는 쪽(`scripts/play/own-stories/build-books.mts:60` 등)의 같은 결함으로 보인다.
 - **같은 모양의 다른 낱말 세기(고치지 않음 · 이번 범위 밖)**: `play-factory/guide-words.ts:25` `englishTokens` · `play-factory/book-ladder.ts:56` · `play-factory/usage-board-server.ts:61` · `scripts/play/own-stories/build-books.mts:60` · `scripts/play/bundle/review/20261217-ai/fix-minor.mts:106` 가 `’` 를 바꾸지 않는다. `read-aloud-words.ts`·`known-ratio.mjs`·`pet-play.ts` 는 `’` 만 바꾼다(`‘ ʼ` 는 아님).
+
+#### 17차 마무리 (2026-12-24)
+
+- **전체 vitest**(통합 작업 공간 `62c746a21`, 상한 없음 · 9,640초): 파일 2,157 중 실패 111 · 시험 23,961 중 실패 233 · 오류 2. 놀이 쪽 이름이 붙은 실패 7파일 중 `play-api.test.ts`(bearer 토큰 1건)만 main 에서 통과하고 통합에서 실패 — 통합 작업 공간에 `apps/web/.env.local` 이 없어 Supabase 주소가 `undefined` 로 들어간 환경 차이다(`lib/play-api` 코드 차이 0). `public-route.test.tsx` 는 main 에서도 같은 실패. 나머지 실패는 이번 변경과 닿지 않는 화면(library·csat 등)이다.
+- **평면 책 다시 찍기**(How to Catch the Wind, 4:3 · 긴 쪽 글 띠 고침 뒤): 960×600·1366×1024 둘 다 끝까지 · 질문 3개 답(맞음·틀림·맞음) · 소리 14 · 쓰기 0 · 오류 0 (`output/play-walk/r17/r18/book3-*`). 960 에서 발자국이 글 띠 모서리에 조금 닿는다(가림은 없음).
+- **통합**: `feat/play-method`(굽은 따옴표 고침 · SQL 파일)를 `feat/play-integration` 에 합침 `e801a6c73` — 이 문서만 충돌, 두 쪽을 모두 남김 · `book-reads.test.ts` 22 통과.
+- **남은 것**: 서버 SQL 적용 승인 대기(미적용) · 새 그림 책 `release:'dev'`(DB 쓰기 승인 필요) · 축약형 기능어 여부 · 같은 결함의 다른 낱말 세기 5곳 · papercut `85fc8e7c7` 합치기.
