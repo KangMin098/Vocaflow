@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-move-together-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍이 왼쪽 위에서 오른쪽 아래로 이어지는 경사면을 따라 미끄러져 내려가는 모습이 분명하다. 양쪽 아가미는 각각 세 가닥이며 발가락 없이 둥근 발과 종이 공예 질감이 기준에 부합한다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r3",
+    "date": "2026-12-24"
+  }
+}

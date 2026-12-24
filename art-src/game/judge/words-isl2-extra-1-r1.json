@@ -1,0 +1,117 @@
+{
+  "sheet": "isl2-extra-1",
+  "k": 1,
+  "verdict": "pass",
+  "cells": [
+    {
+      "word": "red",
+      "pass": true,
+      "count": null,
+      "note": "선명한 빨간색 물감 하나."
+    },
+    {
+      "word": "blue",
+      "pass": true,
+      "count": null,
+      "note": "선명한 파란색 물감 하나."
+    },
+    {
+      "word": "pink",
+      "pass": true,
+      "count": null,
+      "note": "분홍색 물감 하나."
+    },
+    {
+      "word": "yellow",
+      "pass": true,
+      "count": null,
+      "note": "밝은 노란색 물감 하나."
+    },
+    {
+      "word": "green",
+      "pass": true,
+      "count": null,
+      "note": "풀빛 초록색 물감 하나."
+    },
+    {
+      "word": "orange",
+      "pass": true,
+      "count": null,
+      "note": "선명한 주황색 물감 하나."
+    },
+    {
+      "word": "brown",
+      "pass": true,
+      "count": null,
+      "note": "초콜릿 갈색 물감 하나."
+    },
+    {
+      "word": "black",
+      "pass": true,
+      "count": null,
+      "note": "검은색 물감 하나."
+    },
+    {
+      "word": "white",
+      "pass": true,
+      "count": null,
+      "note": "흰색 물감 하나가 회색 테두리로 구분됨."
+    },
+    {
+      "word": "one",
+      "pass": true,
+      "count": 1,
+      "note": "노란 별 1개."
+    },
+    {
+      "word": "two",
+      "pass": true,
+      "count": 2,
+      "note": "동일한 노란 별 2개."
+    },
+    {
+      "word": "three",
+      "pass": true,
+      "count": 3,
+      "note": "동일한 노란 별 3개."
+    },
+    {
+      "word": "four",
+      "pass": true,
+      "count": 4,
+      "note": "동일한 노란 별 4개."
+    },
+    {
+      "word": "five",
+      "pass": true,
+      "count": 5,
+      "note": "동일한 노란 별 5개."
+    },
+    {
+      "word": "six",
+      "pass": true,
+      "count": 6,
+      "note": "윗줄 5개와 아랫줄 1개로 총 6개."
+    },
+    {
+      "word": "seven",
+      "pass": true,
+      "count": 7,
+      "note": "윗줄 5개와 아랫줄 2개로 총 7개."
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": true,
+    "background": true,
+    "no-text": true
+  },
+  "fix": null,
+  "note": "16칸 모두 색상·형태·별 개수가 정확하며 그림체와 배치 기준을 충족함.",
+  "judged_verdict": "pass",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}

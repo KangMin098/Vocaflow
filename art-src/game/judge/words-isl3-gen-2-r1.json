@@ -1,0 +1,133 @@
+{
+  "sheet": "isl3-gen-2",
+  "k": 1,
+  "verdict": "fail",
+  "pass_words": [
+    "friend",
+    "bake",
+    "take",
+    "make",
+    "write",
+    "hike",
+    "alone",
+    "home",
+    "phone",
+    "use",
+    "game",
+    "skate",
+    "paint",
+    "beach",
+    "goal"
+  ],
+  "cells": [
+    {
+      "word": "friend",
+      "pass": true,
+      "note": "여자아이와 남자아이가 어깨동무하고 웃고 있다.",
+      "fix": null
+    },
+    {
+      "word": "bake",
+      "pass": true,
+      "note": "엄마와 여자아이가 오븐 장갑을 끼고 오븐 앞에서 케이크 틀을 함께 들고 있다.",
+      "fix": null
+    },
+    {
+      "word": "take",
+      "pass": true,
+      "note": "남자아이가 책 한 권을 가방에 넣는 동작이 분명하다.",
+      "fix": null
+    },
+    {
+      "word": "make",
+      "pass": true,
+      "note": "여자아이가 양손으로 작은 눈사람 형태를 만들고 있다.",
+      "fix": null
+    },
+    {
+      "word": "write",
+      "pass": true,
+      "note": "남자아이가 연필로 종이에 물결선을 쓰고 있으며 실제 글자는 없다.",
+      "fix": null
+    },
+    {
+      "word": "hike",
+      "pass": true,
+      "note": "배낭을 멘 여자아이가 산길을 오르고 있다.",
+      "fix": null
+    },
+    {
+      "word": "alone",
+      "pass": true,
+      "note": "울타리가 있는 마당에 강아지 한 마리만 앉아 있고 사람은 없다.",
+      "fix": null
+    },
+    {
+      "word": "home",
+      "pass": true,
+      "note": "빨간 지붕과 문 하나, 불이 켜진 창문 두 개가 보인다.",
+      "fix": null
+    },
+    {
+      "word": "note",
+      "pass": false,
+      "note": "냉장고에 자석으로 붙인 노란 메모와 하트는 맞지만 물결선이 세 줄이 아니라 두 줄이다.",
+      "fix": "Draw exactly three short wavy lines and one small heart on the yellow note."
+    },
+    {
+      "word": "phone",
+      "pass": true,
+      "note": "손에 든 휴대전화의 화면이 밝고 글자나 아이콘이 없다.",
+      "fix": null
+    },
+    {
+      "word": "use",
+      "pass": true,
+      "note": "남자아이가 숟가락으로 그릇의 수프를 떠먹고 있다.",
+      "fix": null
+    },
+    {
+      "word": "game",
+      "pass": true,
+      "note": "두 아이가 탁자에서 말과 주사위 한 개로 보드게임을 하고 있다.",
+      "fix": null
+    },
+    {
+      "word": "skate",
+      "pass": true,
+      "note": "여자아이가 날이 달린 흰색 스케이트를 양발에 신고 얼음 위를 달린다.",
+      "fix": null
+    },
+    {
+      "word": "paint",
+      "pass": true,
+      "note": "남자아이가 붓으로 나무판을 파랗게 칠하며 칠하지 않은 부분도 뚜렷하다.",
+      "fix": null
+    },
+    {
+      "word": "beach",
+      "pass": true,
+      "note": "모래사장과 파도, 비치파라솔 한 개가 보인다.",
+      "fix": null
+    },
+    {
+      "word": "goal",
+      "pass": true,
+      "note": "흰색 골대와 그물이 분명하며 공은 없다.",
+      "fix": null
+    }
+  ],
+  "checks": {
+    "style": true,
+    "grid": true,
+    "no-text": true
+  },
+  "fix": "For note, draw exactly three short blue wavy lines and one small red heart on the yellow note attached to the refrigerator with a magnet. Keep the note free of letters and numbers.",
+  "note": "16칸 중 15칸 통과. 9번 note의 물결선 개수만 수정하면 된다.",
+  "judged_verdict": "fail",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "date": "2026-12-24"
+  }
+}

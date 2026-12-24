@@ -17,7 +17,10 @@ const k = Number(kArg)
 const page = ALL_PAGES.find((p) => pageId(p) === id)
 if (!page || !k) throw new Error('사용: judge.mjs <page id> <k>')
 const [sid, , n, text] = page
-const attempt = `story/${sid}/p${n}.r${k}.png`
+// 11회차: 작업 중 시도 그림은 story/_wip/<sid>/ — 통과해도 그 폴더의 p<n>.png 로만 복사하고(원화도 건드리지 않음) promote-wip.mjs 가 옮긴다
+const WIPDIR = `story/_wip/${sid}`
+const wip = fs.existsSync(path.join(GAME, WIPDIR, `p${n}.r${k}.png`))
+const attempt = wip ? `${WIPDIR}/p${n}.r${k}.png` : `story/${sid}/p${n}.r${k}.png`
 if (!fs.existsSync(path.join(GAME, attempt))) throw new Error(`없음: ${attempt}`)
 const refs = refsFor(page)
 const images = [attempt, ...refs]
@@ -43,9 +46,9 @@ const six = ['paper', 'match', 'pip', 'no-text', 'original', 'edges']
 const pass = six.every((x) => c[x] === true) && c.sentence === true
 const verdict = pass ? 'pass' : 'fail'
 const key = pass ? id : `${id}.r${k}`
-const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), judged_verdict: v.verdict }, _meta: { judge: 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10) } }
+const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict }, _meta: { judge: 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10) } }
 fs.writeFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), JSON.stringify(out, null, 2) + '\n')
-if (pass) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, `story/${sid}/p${n}.png`))
+if (pass) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, wip ? `${WIPDIR}/p${n}.png` : `story/${sid}/p${n}.png`))
 // 8회차: 새 낱말 원화의 원본 쪽이 통과하면 원화로 복사(얼린 원화는 건드리지 않는다)
-if (pass) for (const [w, m] of Object.entries(MASTERS)) if (!m.frozen && m.from === `${sid}/p${n}`) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, masterFile(w)))
+if (pass && !wip) for (const [w, m] of Object.entries(MASTERS)) if (!m.frozen && m.from === `${sid}/p${n}`) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, masterFile(w)))
 console.log(JSON.stringify({ id, k, verdict, fix: out[key].fix, note: out[key].note }))

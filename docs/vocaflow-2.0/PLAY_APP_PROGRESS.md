@@ -2287,3 +2287,90 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
   - 영향: 앞으로 새로 넣는 `play_book_reads.word_count` 하나(꾸러미 `word_count` 가 없을 때만). 표·색인·정책·기존 행 그대로. 꾸러미 681개 중 쪽 글에 `’ ‘ ʼ` 있는 것 264 · 두 식의 값이 다른 것 262(기록에 쓰이는 것 17) · 그 책의 읽은 기록 0행.
   - 꾸러미에 이미 저장된 `word_count` 중 9개는 결함 있는 식과 같은 값 — 꾸러미 만드는 쪽(`scripts/play/own-stories/build-books.mts:60` 등)의 같은 결함으로 보인다.
 - **같은 모양의 다른 낱말 세기(고치지 않음 · 이번 범위 밖)**: `play-factory/guide-words.ts:25` `englishTokens` · `play-factory/book-ladder.ts:56` · `play-factory/usage-board-server.ts:61` · `scripts/play/own-stories/build-books.mts:60` · `scripts/play/bundle/review/20261217-ai/fix-minor.mts:106` 가 `’` 를 바꾸지 않는다. `read-aloud-words.ts`·`known-ratio.mjs`·`pet-play.ts` 는 `’` 만 바꾼다(`‘ ʼ` 는 아님).
+
+## 10회차 (2026-12-24) — 핍 둥근 발 · 의심 2쪽 · 모션 · 책 화면 맞춤
+
+### 그림(ac27e893a)
+- 발 감사: 통과 98쪽을 시트로 눈 확인 — 핍(가족 포함) 발가락은 feet-go p2 하나뿐(모모 발가락은 원화라 그대로). feet-go p2 를 ref-pip 의 둥근 발로 다시 그려 r3 통과(큰 모델), 같은 그림으로 pipfoot 원화를 다시 얼림.
+- 판정 지침 「10회차 덧붙임」: 핍 발 `foot: round|toes` 칸(발가락이면 pip 실패, 모모 예외), `judge.mjs` 가 foot 칸을 남긴다.
+- 의심 2쪽: dress-up p1(모모 머리 타래 근접, r5 큰) · hands-help p2(어깨 너머 손 근접, r7 큰) — 앞 쪽과 구도가 갈림.
+- 그림 채점 r10(만들지 않은 에이전트 · ai_review): **29/30**(r9 29) · 이야기 그림 14/15 — `output/play-papercut/score-art-r10.md`. 발가락 0/27쪽 확인. 새 지적: hands-help p2 손이 다섯 갈래 손가락(ref-pip 은 뭉툭한 손) — 다음 회차 후보.
+
+### 책 화면(6e79dac42 · 37cbc0db0)
+- 완성 15권 97쪽을 `public/kids/papercut/story/` 로컬 파일 + `story-books.ts` 로 내보냄(`export-web.mjs`, sha 대조). 학습자 책 자료·제품 스위치는 그대로.
+- `PaperBook`: 이야기 그림이면 `data-book-art=story` → 3:2 쪽, 결 덧칠 끔. 쪽 리본은 표지 밖(모든 책), 앞·다음 발자국은 책 아래, 글 띠 폭 제한.
+- 캡처 `play-storybook.shots.ts`(서버·DB 없이 실제 KidsCoursePlayer→BookActivity→PaperBook): 1194×834·1366×1024 194장 · 종이 책 194 · 문제 0. 채점 r10 이 빈 시작 장면 4장이 「문제 0」으로 적힌 흠을 찾아 실측·찍기를 한 화면에서 하도록 고침(다시 194장 문제 0).
+- 검사: papercut vitest 151/151 · eslint 오류 0 · ai-slop-scan 깨끗 · tsc 바뀐 파일 0(남은 오류는 남의 파일·기존 줄).
+
+### 모션(da5282bd1, 하위 에이전트 r10-motion)
+- 차가운 길: DOM 핍이 다 걸은 뒤 장면 층을 한가한 틈에 세우고 그 자리에서 시작, 첫 캔버스 0.28초 겹쳐 나타남 — headed ×1 rAF 18.6→52.5~56.1fps, 100ms+ 프레임 7→0~2, 한 프레임 큰 바뀜 24.8·21 → 최대 13.9. ×4 는 37.7→41.9 로 아직 FAIL.
+- 마침 들어가기: 고르기 화면에서 마침 그림을 미리 풀고 붙잡기 상한 2900→3800ms(기다림 합 + 800) — 새 장면까지 1.0~2.1초 → 0.78초, 최장 공백 0.70~0.82 → 0.30~0.33초, 핍 몫 0.16·0.29 PASS. 바탕 3초 지연에서는 1회 핍 뜀(몫 0.95) — 11회차로 넘김.
+- 측정 도구: toys 가 낱말 소리를 그 파일 버퍼로만 짝지음(6/6 PASS) · measure.md 표 머리 11칸·요약에 마침 판정 · frames 에 「느린 그림」 행.
+
+## 11회차 (2026-12-24) — 어드민 탈락 쪽 · 작업 중 폴더 · 섬 2 색·수 낱말 그림 · 모션 · 책 화면 메모
+
+### 작업 중 폴더와 커밋 순서(새 규칙)
+- 다시 그리는 동안의 시도 그림은 `art-src/game/story/_wip/<책>/`(gitignore)에 둔다 — `prompts-json --wip` 가 차례표에 `adir` 를 싣고 recv·판정 감시·탭이 그 폴더를 쓴다. `judge.mjs` 는 통과해도 `_wip/<책>/p<n>.png` 로만 복사하고 원화는 건드리지 않는다.
+- 통과 → `promote-wip.mjs`(마지막 큰 판정 pass + 같은 바이트일 때만)로 책 폴더에 옮김 → **png·판정 JSON 커밋** → `manifest.mjs`·`ledger`·`complete-books`·`export-web` → 목록 커밋. 어드민은 커밋된 그림만 가져간다.
+
+### 다시 그린 쪽(어드민 글그림 대조 요청 표)
+| 쪽 | 요청 | 통과 시도 | 그림 커밋 | 목록 커밋 |
+|---|---|---|---|---|
+| breakfast p6 | my 단서(자기 가슴 가리키기 · 케이크 가까이) | r2(큰 모델) | `2cabc06e9` | `032742321` |
+| breakfast p7 | our 단서(엄마와 나란히 한 케이크) | r2(큰 모델) | `2cabc06e9` | `032742321` |
+| move-together p3 | Down 이 Up(p1)과 다른 구도(대각 비탈 미끄럼) | r3(큰 모델) | `2cabc06e9` | `032742321` |
+| warm-cold p4 | 모자 색 하나(p2 와 같은 파란 모자) | r4 | `2cabc06e9` | `032742321` |
+| feelings p3 | 질문이 묻는 비구름이 보이게 | r4 | `c52089ccf` | `032742321` |
+| hands-help p2 | 손을 ref-pip 의 뭉툭한 손으로(채점 r10 지적 · 어깨 너머 구도 유지) | r8(작은 실패 → 큰 통과, `hand: stubby`) | `6041722a6` | `2f98906f4` |
+
+- warm-cold p2 는 문장이 「my blue hat」이고 이미 파란 모자라 다시 그리지 않았다 — p4 를 p2 에 맞춰 두 쪽의 모자 색을 파랑 하나로 정했다.
+- 판정 지침 「11회차 덧붙임」: 비 = 비구름 + 빗방울(구름은 문장에 있는 것 · feelings p3 은 구름이 보여야 통과) · 같은 책 같은 물건은 같은 색 · my/our 단서. feelings p3 r2 가 구름을 「문장에 없는 것」으로 떨어뜨린 오판을 이 칸으로 막았다.
+- 목록 갱신 뒤: 98/208 통과 · 완성 15권 · 웹 97쪽.
+
+- 판정 지침에 핍 손 모양 칸(`hand: stubby|fingers` — 길게 갈라진 다섯 손가락이면 pip 실패)을 더했다. 목록 갱신 뒤에도 완성 15권 · 웹 97쪽.
+
+### 섬 2 색·수 낱말 그림 칸 19개(`da7967008`)
+- 어드민 요청(섬 2 낱말 247 중 그림 칸 없는 19): 색 9(red·blue·pink·yellow·green·orange·brown·black·white) · 수 10(one~ten).
+- `apps/web/public/kids/papercut/words/isl2-extra-1.webp`(색 9 + one~seven) · `isl2-extra-2.webp`(eight~ten, 첫 줄 3칸) — 글자 섬 시트와 같은 800×800 · 칸 200 · 그림 상자 180, 외곽선 없는 납작한 그림체(기존 시트 두 장을 그림체 기준으로 첨부).
+- 색 = 같은 모양 물감 덩어리 하나(흰색은 연회색 테두리) · 수 = 같은 노란 별 n개(5개씩 한 줄, 6~10은 열 칸 배치). 수 칸은 모두 같은 배율로 합성해 별 크기가 칸마다 달라지지 않게 했다(`words-isl2/compose.py`).
+- 대응표 `isl2-extra.json`: 낱말 → `{ src, x, y, columns: 4, rows: 4 }`(LetterIslandPicture 와 같은 모양). `lib/play-content` 는 이 가지에서 고치지 않는다 — 앱 세션이 `PLAY_WORDS[w].picture` 나 그림 꾸러미에 붙인다.
+- 생성 ChatGPT 웹(한 대화) · 판정 Codex CLI(만들지 않은 세션, ai_review) 두 시트 모두 r1 통과(16칸·3칸, 별 개수 센 값 일치). 프롬프트·sha256 은 `art-src/game/words-isl2/record.json`.
+- 참고: `public/kids/papercut/words/` 에는 게임 종이 공예 그림체의 낱말 한 장 그림(red.webp · one.webp …)도 이미 있다 — 이번 19칸은 섬 1~2 카드 그림체 요청이라 따로 만들었다.
+
+## 12회차 (2026-12-24) — 섬 3 급한 낱말 그림 40 · 섬 3 이야기 계획 · 모션 r11 · 섬 2 지도 계획
+
+### 섬 3 급한 낱말 그림 40 — 커밋 `ada624976`
+- 근거: 어드민 `scripts/play/open-books/reviews/r13/isl3-urgent-art-40.json`(13차 요청). 그림체는 섬 1~2 카드와 같은 글(점 눈 학령기 아이 · 외곽선 없는 납작한 벡터)이고, 기준 그림으로 섬 2 시트 두 장을 붙였다.
+- 생성 ChatGPT 웹 4장(16·16·8칸 + note 다시 그리기) → Codex 독립 판정(ai_review, 칸마다) → **40/40 통과**. note 는 r1 물결 줄이 둘이라 떨어졌고, 다시 그린 시트에서 셋이 되었다. 시트 3·note 시트는 r1 그림이 통과하고 grid(칸 경계 넘음)만 떨어져, `relayout.py` 로 그림은 그대로 둔 채 칸 안에 다시 놓은 r2 가 다시 판정을 통과했다.
+- 칸 규칙 `phonicsIslandWordArt`: 낱말 i → `words-{floor(i/16)+1}.webp`(x=i%4, y=floor(i%16/4)) + `pics/<낱말>.webp`. 시트 15장(06 없음) · 그림 40장 · 나머지 칸은 비어 있다. 옆 칸 조각은 `publish.py` 가 지운다(눈 확인 완료).
+- 위치: 이 가지 편집 범위 때문에 `apps/web/public/kids/papercut/phonics-island/` 에 있다. **앱 세션이 `/kids/media/phonics-island/` 로 옮긴다**(PHONICS_ISLAND_MEDIA 는 바꾸지 않았다). 출처·판정·sha 는 `art-src/game/words-isl3/record.json`.
+
+### 모션 r11 — 커밋 `aef73dece` · 독립 채점 r10·r11(ai_review, 만들지 않은 에이전트)
+- 고침: `hold.ts` freshGate — 붙잡는 동안 늦게 도착한 마침 바탕 그림이 있으면 핍 옮김을 멈춰 두고 decode → rAF 두 번 → 260ms 뒤 시작. frames 도구는 한 회를 세 번까지 다시 열고, 그래도 안 되면 「측정 실패」 행(PASS 아님)을 남긴다. 검사: eslint 0 · vitest papercut 17파일 151 통과 · tsc 관련 오류 없음.
+- 채점 합계(12기준×3): **r10 33/36 · r11 33/36**(목표 32, r9 34). 채점표 `output/play-papercut/score-motion-r10.md`·`r11.md`(저장소 밖 출력 폴더).
+- 남은 두 항목:
+  - 마침 화면 바탕 3초 늦을 때 핍 뜀 — r10 **FAIL**(headed 1/3). r11 **UNVERIFIED**: 코드는 원인에 맞지만 판정 가능한 headed 2회뿐(둘 다 고르게 옮김), freshGate 발동 수(`fresh`)가 보고에 없다. 같은 측정에서 보통 조건 80프레임 회 하나(0.62)가 「멈췄다가 한 프레임에 뜀」으로 나빠져 보인다.
+  - 느린 기기(CPU×4) 차가운 길 — r10 **FAIL**(41.9fps), r11 **UNVERIFIED**(frames 도구에 CPU 늦춤이 없어 재지 않았고, 차가운 길 코드는 안 바뀜).
+- 측정 조건: 바쁜 PC(남은 Playwright 크롬 12개 · 500~1300ms 합성기 멈춤)라 3초 창에 24~54프레임만 나온 회가 많았다. 부하를 가라앉힌 뒤 다시 재야 판정할 수 있다.
+- 다음 한 걸음(채점자): ① 보통 조건 뜀 회에서 `__pcHold`·옮김 `currentTime` 을 rAF마다 기록해 멈춘 동안 시계가 흘렀는지 가리기 ② frames 비고에 `fresh` 수 · 「새 장면 뒤 0.5초 안 15프레임 미만 = 판정 불가」로 따로 세기 · headed 각 5회 이상 ③ r11 코드로 measure ×4 차가운 길 원자료 남기기 + 당기기 끝 판과 섬 판의 소라 위치(좌/우 뒤바뀜) 맞추기.
+
+### 섬 3 유닛 맞춤 이야기 첫 다섯 편 — 쪽 그림 계획(그리는 것은 계획 확인 뒤)
+근거: 어드민 `scripts/play/open-books/reviews/r12/unit-fit3-r3-stories.json`(30편 최종본) 유닛 1~5. 쪽 그림 규칙은 섬 1~2 이야기와 같다(종이 공예 · 핍 세계 · 사람 대신 아홀로틀 가족 · 1536×1024 · 쪽마다 독립 판정 · `_wip` → 커밋 → 목록).
+
+| 편 | 쪽 | 쪽 낱말 | 원화 있음 | 새 원화 |
+|---|---|---|---|---|
+| u1 Show Me a Ship! | 9 | dad·fish·duck·train·truck·shoe·cookie·boat | dad·fish·shoe | duck·train·truck·cookie·boat |
+| u2 Can I Choose My Lunch? | 8 | mom·pizza·salad·soup·hamburger·cookie·cake | mom·cake | pizza·salad·soup·hamburger (cookie 는 u1) |
+| u3 I Think the Weather Is Fun | 9 | sun·hat·rain·duck·snow·coat·map·sand | sun·hat·rain | snow·coat·map·sand (duck 은 u1) |
+| u4 Can a Dog Sing? | 8 | bird·kid·mom·dad·cat·dog·bread·jam | bird·mom·dad·cat·dog·bread | kid(아홀로틀 아이)·jam |
+| u5 Come and Kick! | 8 | soccer·dog·cat·duck·pig·horse·medal | dog·cat·horse | soccer(공)·pig·medal |
+| 합계 | **42쪽** | | 13종 재사용 | **18종** |
+
+- 차례: 새 원화의 원본 쪽(18쪽)을 먼저 그려 원화로 얼리고, 나머지 24쪽은 원화를 붙여 그린다(8회차 방식 그대로).
+- 어림 시간: 지난 회차 쪽당 시도 ≈1.6번 · ChatGPT 한 장 3~4분 → 생성 ≈67장 ≈ **4~5시간**, 판정(작은 모델 먼저 → 실패만 큰 모델)은 생성과 겹쳐 돈다. Codex 판정 ≈70~80회. 한 회차(≈5~6시간)로 본다. 주간 80%에 닿으면 멈춘다.
+- 섬 3 낱말 그림(아래 40)이 생기면 어드민이 쪽 그림을 그 낱말로 바꾸는 대조를 다시 한다고 했다(요청 표 알림 줄) — 다섯 편 그리기는 그 대조 결과를 받은 뒤가 다시 그리기를 줄인다.
+
+### 섬 2 바다 지도 · 섬 안 지도 — 그림 계획(6회차 계획서 요약 · 정본 `PLAY_PAPERCUT_ISLAND2_PLAN.md`)
+- 새 그림: **안 지도 `island2-level-map` 1**(1536×1024, 글자 모양 언덕·종이 글자 조각 구역 5색 — `tools/spots.cjs` 로 자리 30·문 5·꼭대기 1 재기) · **길 지도 `island2-path-map` 1**(바다→섬 착륙). 지도 둘레의 섬 2 소품 6~8(글자 블록·종이 알파벳 깃발·우체통 — 낱말 놀잇감과 겹치게). 활동 무대 6(`stage-*-island2`)은 지도와 별개 묶음이다.
+- 다시 쓰는 것: 바다 지도는 새로 그리지 않는다 — `map-sea-bg7`·`map-island-2`(바다 지도의 섬 2는 이미 있음)·구름·배 · 자리 돌 5종 `node-*`(앞 자리 물들임 그대로) · 깃발 a/b/c · 핍 자세 11 · 종이 결 · `GameMap` 다이빙 · `motion/island-scene.ts`(자리 데이터만 `island2-spots.ts` 로 갈아 끼움).
+- 어림 회차: 지도 2 + 소품 6~8 생성·판정 + 자리 재기 + 섬 2 고정 장면·다이빙 녹화 = **1회차**, 무대 6까지 넣으면 1.5회차. 계획서의 「7회차」 자리는 이야기 그림(7~11회차)이 먼저 써서 밀렸다 — 확인 뒤 13회차 이후. 글자 섬 특수 위험(그림 속 읽히는 글자 금지)은 계획서 §4 그대로.

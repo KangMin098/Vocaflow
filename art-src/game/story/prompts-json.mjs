@@ -21,17 +21,19 @@ const prevK0 = (() => { try { return Object.fromEntries(JSON.parse(fs.readFileSy
 
 const passedJ = (sid, n) => judged.some((f) => f.startsWith(`story-${sid}-p${n}-r`) && Object.entries(JSON.parse(fs.readFileSync(path.join(GAME, 'judge', f), 'utf8'))).some(([x, v]) => x !== '_meta' && v?.verdict === 'pass'))
 // `--only id,id` 이면 그 쪽만(이미 통과한 쪽도 다시 그림 — k0 는 기존 시도 다음 번호)
+// 11회차 `--wip`: 시도 그림을 story/_wip/<sid>/ 에 두게 한다(항목 adir) — 통과 쪽 폴더에 작업 중 그림이 섞이지 않게
+const WIP = process.argv.includes('--wip')
 const ONLY = process.argv.includes('--only') ? new Set(process.argv[process.argv.indexOf('--only') + 1].split(',')) : null
 const SRC = ALL_PAGES.filter(isR8).filter((p) => (ONLY ? ONLY.has(pageId(p)) : !R9 || !passedJ(p[0], p[2])))
 const items = SRC.map((p) => {
   const [sid, , n, text, , masters = []] = p
-  const dir = path.join(HERE, sid)
+  const dirs = [path.join(HERE, sid), path.join(HERE, '_wip', sid)]
   const ks = [
-    ...judged.map((f) => f.match(new RegExp(`^story-${sid}-p${n}-r(\\d+)\\.json$`))),
-    ...(fs.existsSync(dir) ? fs.readdirSync(dir) : []).map((f) => f.match(new RegExp(`^p${n}\\.r(\\d+)\\.png$`))),
+    ...judged.map((f) => f.match(new RegExp(`^story-${sid}-p${n}-r(\\d+)(\\.small)?\\.json$`))),
+    ...dirs.flatMap((dir) => (fs.existsSync(dir) ? fs.readdirSync(dir) : []).map((f) => f.match(new RegExp(`^p${n}\\.r(\\d+)\\.png$`)))),
   ].filter(Boolean).map((m) => Number(m[1]))
   const masterOf = Object.entries(MASTERS).find(([, m]) => !m.frozen && m.from === `${sid}/p${n}`)?.[0] ?? null
-  return { id: pageId(p), sid, n, text, prompt: storyPrompt8(p), refs: refs8(p), k0: (ONLY ? undefined : prevK0[pageId(p)]) ?? Math.max(0, ...ks) + 1, masterOf, needs: masters.length }
+  return { id: pageId(p), sid, n, text, prompt: storyPrompt8(p), refs: refs8(p), k0: (ONLY ? undefined : prevK0[pageId(p)]) ?? Math.max(0, ...ks) + 1, masterOf, needs: masters.length, ...(WIP ? { adir: `story/_wip/${sid}` } : {}) }
 })
 const rank = (x) => (x.masterOf ? 0 : x.needs === 0 && !x.refs.some((r) => r.startsWith('story/unit-')) ? 1 : 2)
 if (!R9) items.sort((a, b) => rank(a) - rank(b))

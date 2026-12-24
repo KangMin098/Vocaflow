@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-warm-cold-p4.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Give Pip two smooth feet, each a smooth rounded bean-shaped foot with NO toes, like the reference Pip. Remove all toe division lines.",
+    "note": "양쪽 아가미는 각각 세 가닥이며 파란 비니와 초승달, 추워서 몸을 움츠린 모습은 적절하다. 양발 앞쪽에 발가락을 구분하는 세로선이 보여 핍의 발 모양 기준을 충족하지 못한다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "toes",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r3",
+    "date": "2026-12-24"
+  }
+}

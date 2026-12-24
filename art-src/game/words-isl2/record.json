@@ -1,0 +1,45 @@
+{
+  "generated": "ChatGPT 웹(그림 생성) · 판정 Codex CLI(ai_review, 만들지 않은 세션)",
+  "cell": "800×800 시트 · 칸 200px · 그림 상자 180px · 수 칸은 같은 배율(compose.py)",
+  "sheets": [
+    {
+      "id": "isl2-extra-1",
+      "words": [
+        "red",
+        "blue",
+        "pink",
+        "yellow",
+        "green",
+        "orange",
+        "brown",
+        "black",
+        "white",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven"
+      ],
+      "attempt": 1,
+      "judge": "art-src/game/judge/words-isl2-extra-1-r1.json",
+      "prompt": "Create ONE image: square 4x4 grid sprite sheet of 16 separate icons on a pure white background, wide white gaps, every icon centered in its own cell, nothing crossing cell borders, no grid lines, no text, no letters, no numerals. Style: flat vector illustration matching the Play Pip art: NO black outlines (shapes defined by color only, darker shade of the same color if needed), flat solid fills, at most one soft flat shadow, no gradients, no glossy highlights, no texture, rounded friendly shapes, bright palette, no text. The two attached images are style references only (same flat icon style, same white background and spacing) — do not copy their objects. Every color cell shows one soft rounded paint blob (a smooth wobbly round splat shape, the SAME shape in every color cell) filled with ONE solid color only. Every number cell shows identical small yellow (#FDD835) five-point stars with rounded tips (a slightly darker yellow shade on one side), all the same size, not touching each other. Cells: cell 1 (row 1, column 1): red = the paint blob in bright red (#E53935); cell 2 (row 1, column 2): blue = the paint blob in bright blue (#1E88E5); cell 3 (row 1, column 3): pink = the paint blob in pink (#F48FB1); cell 4 (row 1, column 4): yellow = the paint blob in sunny yellow (#FDD835); cell 5 (row 2, column 1): green = the paint blob in grass green (#43A047); cell 6 (row 2, column 2): orange = the paint blob in orange (#FB8C00); cell 7 (row 2, column 3): brown = the paint blob in chocolate brown (#8D5524); cell 8 (row 2, column 4): black = the paint blob in black (#222222); cell 9 (row 3, column 1): white = the paint blob in pure white (#FFFFFF) with a clear light-grey (#C9C9C9) shaded rim and a soft grey flat shadow so the white blob stands out on the white page; cell 10 (row 3, column 2): one = exactly 1 star in the center; cell 11 (row 3, column 3): two = exactly 2 stars in ONE neat horizontal row; cell 12 (row 3, column 4): three = exactly 3 stars in ONE neat horizontal row; cell 13 (row 4, column 1): four = exactly 4 stars in ONE neat horizontal row; cell 14 (row 4, column 2): five = exactly 5 stars in ONE neat horizontal row; cell 15 (row 4, column 3): six = exactly 6 stars in TWO neat rows (5 in the top row, 1 in the bottom row, left-aligned like a ten frame); cell 16 (row 4, column 4): seven = exactly 7 stars in TWO neat rows (5 in the top row, 2 in the bottom row, left-aligned like a ten frame). Each cell shows ONLY what is listed for it: no faces, no hands, no extra objects, no background shapes. Count the stars carefully: every number cell must have exactly that many stars.",
+      "source_sha256": "80fc1d3c13775d07a89bb487686fff0335f2f1b343ffbc2126cfceea31de8784",
+      "output_sha256": "6ef0160e79775c40ac7d1c0a738d5e8dd24bfd7e2ac0f1e08ea6c9a3c96c2761"
+    },
+    {
+      "id": "isl2-extra-2",
+      "words": [
+        "eight",
+        "nine",
+        "ten"
+      ],
+      "attempt": 1,
+      "judge": "art-src/game/judge/words-isl2-extra-2-r1.json",
+      "prompt": "Create ONE image: square 4x4 grid sprite sheet of 3 separate icons in the first 3 cells (left to right, top to bottom) and the remaining 13 cells left completely EMPTY pure white on a pure white background, wide white gaps, every icon centered in its own cell, nothing crossing cell borders, no grid lines, no text, no letters, no numerals. Style: flat vector illustration matching the Play Pip art: NO black outlines (shapes defined by color only, darker shade of the same color if needed), flat solid fills, at most one soft flat shadow, no gradients, no glossy highlights, no texture, rounded friendly shapes, bright palette, no text. The two attached images are style references only (same flat icon style, same white background and spacing) — do not copy their objects. Every number cell shows identical small yellow (#FDD835) five-point stars with rounded tips (a slightly darker yellow shade on one side), all the same size, not touching each other. Cells: cell 1 (row 1, column 1): eight = exactly 8 stars in TWO neat rows (5 in the top row, 3 in the bottom row, left-aligned like a ten frame); cell 2 (row 1, column 2): nine = exactly 9 stars in TWO neat rows (5 in the top row, 4 in the bottom row, left-aligned like a ten frame); cell 3 (row 1, column 3): ten = exactly 10 stars in TWO neat rows (5 in the top row, 5 in the bottom row, left-aligned like a ten frame). Each cell shows ONLY what is listed for it: no faces, no hands, no extra objects, no background shapes. Count the stars carefully: every number cell must have exactly that many stars.",
+      "source_sha256": "aa3667851f6e63cf35e8aeffcac57f7b6309c14efe9336e4436c2490ec4d34d5",
+      "output_sha256": "5ef192bcd6f833bb3f7fdeee5c78793e6704941f91499c77148b9e93194def0b"
+    }
+  ]
+}

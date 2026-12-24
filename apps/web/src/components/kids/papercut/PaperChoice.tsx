@@ -18,6 +18,7 @@ import { useRegisterActiveScene } from './game-art/active-scene'
 import { useMouthPose } from './game-art/lipsync'
 import { wordArtScreen } from './game-art/word-art'
 import { usePrewarm } from './game-art/prewarm'
+import { SCENE_ART } from './game-art/scenes'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import './paper-activity.css'
 
@@ -200,7 +201,8 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
   const self = useRef<HTMLDivElement>(null)
   useHoldScene(self)
   // r9: 마침 화면 바탕(섬 1 새벽 하늘·풀밭)을 고르는 동안 받아 풀어 둔다 — 마지막 문항 뒤 앞 화면을 붙잡는 시간이 짧아진다
-  usePrewarm(artOn ? [gameAsset('home1-far')?.src, gameAsset('home1-mid')?.src] : [], 1200)
+  // r10: 바탕 둘만이 아니라 마침 화면 그림 전부(+ 빈 책장) — 붙잡기가 기다리는 그림 풀기 몫을 고르는 동안 끝내 둔다
+  usePrewarm(artOn ? COMPLETE_ART.map(k => gameAsset(k)?.src) : [], 1200)
 
   return (
     <div ref={self} className="pc-choice" {...artSceneAttrs('choose', artOn)} data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}
@@ -282,6 +284,9 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
 const WORD_COLORS: Record<string, string> = { red: '#e0483a', blue: '#3a7be0', pink: '#f28bb8', yellow: '#ffd34e', green: '#3fae5a', orange: '#f28c28', brown: '#8a5a32', black: '#2a2340', white: '#ffffff' }
 
 /** 화면 단위 그림 스위치 — choose 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
+/** 마침 화면이 쓰는 그림 이름(미리 받기) */
+const COMPLETE_ART = [...SCENE_ART.complete, 'prop-bookblank']
+
 export function PaperChoice(props: PaperChoiceProps) {
   useRegisterActiveScene('choose')
   return <ArtScene name="choose"><PaperChoiceScene {...props} /></ArtScene>

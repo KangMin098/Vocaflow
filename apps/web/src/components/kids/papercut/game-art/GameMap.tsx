@@ -6,7 +6,7 @@
 // 자료 의미·누름 동작은 PaperMap 이 정하고 여기는 그리기만 한다.
 'use client'
 import './game-map.css'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfxStep } from '@/lib/play-content/sfx'
 import { PixiStage, pauseStagesIn } from '../motion/PixiStage'
 import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene'
@@ -25,15 +25,27 @@ import { PathFollower } from '../motion/core'
 
 const at = ([x, y]: readonly [number, number], extra?: CSSProperties): CSSProperties => ({ ...extra, left: `${x}%`, top: `${y}%` })
 
+/** 장면 층이 DOM 그림 위에 겹쳐 나타나는 시간(r10) — 이 동안 DOM 그림은 그대로 아래에 있다 */
+export const CANVAS_FADE_MS = 280
+
 /**
  * 장면 층 상태 — 'on' 이면 DOM 바탕 그림을 숨긴다. 돌아가는 장면 층은 준비(onReady) 뒤 화면에서 두 프레임 그린 다음에 'on'
  * (r5 후속 녹화: 바탕을 먼저 숨기면 섬 안 첫 0.3~0.4초가 크림 바탕에 깃발만 떴다). 멈춘 채 세운 장면 층은 준비 0.5초 뒤 'on'.
+ * 'wait' = 처음 돌기 시작한 장면 층이 아직 두 프레임을 그리지 않았다(캔버스는 감춰 둔다) · 'fade' = 그 캔버스가 DOM 그림 위로 겹쳐 나타나는 중(CANVAS_FADE_MS).
  */
+type CanvasState = 'on' | 'wait' | 'fade' | 'fallback' | undefined
 function useCanvasShown(paused: boolean, hasStage = true) {
   const [ready, setReady] = useState<'on' | 'fallback' | undefined>(undefined)
   // 장면 층을 떼면(당기는 동안 deferCanvas) 준비 상태도 지운다 — 캔버스 없는 판의 바탕을 숨기면 크림 바탕에 깃발만 뜬다
   useEffect(() => { if (!hasStage) setReady(undefined) }, [hasStage])
-  const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
+  const [canvas, setCanvas] = useState<CanvasState>(undefined)
+  const shown = useRef(canvas)
+  shown.current = canvas
+  // 한 번도 보이지 않은(on·fade 전) 돌아가는 장면 층은 그리는 그대로 'wait'(감춤) — 효과(useEffect)로 바꾸면 그 전 한 프레임에
+  // 크기가 덜 잡힌 첫 그림이 DOM 그림 위로 번쩍였다(r10 실측 차가운 길 3633ms 한 프레임). 멈춘 채 세운 장면 층은 예전처럼 둔다.
+  const everShown = useRef(false)
+  if (canvas === 'on' || canvas === 'fade') everShown.current = true
+  const visible: CanvasState = canvas === undefined && hasStage && !paused && !everShown.current ? 'wait' : canvas
   const [drawn, setDrawn] = useState(false)
   useEffect(() => { if (paused) setDrawn(false) }, [paused])
   useEffect(() => {
@@ -46,16 +58,22 @@ function useCanvasShown(paused: boolean, hasStage = true) {
       const t = window.setTimeout(() => setCanvas('on'), 500)
       return () => window.clearTimeout(t)
     }
-    // 돌아가는 장면 층은 화면에서 실제로 두 프레임 그린 뒤(onDrawn)에 바탕을 숨긴다 — 그 전 캔버스는 비어 있을 수 있다
-    setCanvas(drawn ? 'on' : undefined)
+    // 돌아가는 장면 층은 화면에서 실제로 두 프레임 그린 뒤(onDrawn)에 바탕을 숨긴다 — 그 전 캔버스는 비어 있을 수 있다.
+    // r10: 한 프레임에 바꾸지 않는다 — 캔버스가 DOM 그림 위에서 0.28초 겹쳐 나타난 뒤 DOM 그림을 숨긴다(차가운 길 「툭」 · r9 모션 채점).
+    //   이미 'on' 이던 장면 층(멈춤이 풀린 데운 섬)은 겹침 없이 그대로 둔다. 움직임 줄이기는 바로.
+    if (!drawn) { if (shown.current !== 'on') setCanvas(everShown.current ? undefined : 'wait'); return }
+    if (shown.current === 'on' || everShown.current || reducedMotion()) { setCanvas('on'); return }
+    setCanvas('fade')
+    const t = window.setTimeout(() => setCanvas('on'), CANVAS_FADE_MS)
+    return () => window.clearTimeout(t)
   }, [ready, paused, drawn])
-  return { canvas, onReady: () => setReady('on'), onFallback: () => setReady('fallback'), onDrawn: () => setDrawn(true) }
+  return { canvas: visible, onReady: () => setReady('on'), onFallback: () => setReady('fallback'), onDrawn: () => setDrawn(true) }
 }
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /** 그림 비율을 지키며 화면을 덮는 무대(가운데 맞춤). 안쪽 좌표는 그림 기준 % */
-export function GameStage({ bg, className, children, label, canvas }: { bg: string; className?: string; children: ReactNode; label?: string; canvas?: 'on' | 'fallback' }) {
+export function GameStage({ bg, className, children, label, canvas }: { bg: string; className?: string; children: ReactNode; label?: string; canvas?: CanvasState }) {
   const a = gameAsset(bg)
   // 바탕 그림이 아직 읽히지 않았으면 판 전체를 숨긴다(r5 후속 녹화: 막 붙은 바탕 img 가 미리 풀어 둔 같은 그림이어도 0.1~0.3초 늦게
   // 읽혀, 섬 판이 크림 바탕에 깃발만 떴다). 숨긴 동안은 아래 화면(당기는 바다)이 그대로 비친다. 읽기 실패도 보인다(DOM 그림 그대로).
@@ -314,16 +332,18 @@ function walkAlongPath(a: readonly [number, number], b: readonly [number, number
 }
 
 /** 핍 걷기 — 지난 자리에서 지금 자리로 길을 따라 걷는다(걷기 두 장 번갈아). 다 오면 가리키기. */
-function WalkingPip({ path, size }: { path: readonly (readonly [number, number])[]; size: number }) {
+function WalkingPip({ path, size, onDone }: { path: readonly (readonly [number, number])[]; size: number; onDone?: () => void }) {
   const [step, setStep] = useState(() => ({ k: path.length - 1, frame: 0, walking: false }))
+  const done = useRef(onDone)
+  done.current = onDone
   useEffect(() => {
-    if (path.length < 2 || reducedMotion()) { setStep({ k: path.length - 1, frame: 0, walking: false }); return }
+    if (path.length < 2 || reducedMotion()) { setStep({ k: path.length - 1, frame: 0, walking: false }); done.current?.(); return }
     setStep({ k: 0, frame: 0, walking: true })
     let k = 0, frame = 0
     const flip = setInterval(() => { frame = 1 - frame; setStep(s => ({ ...s, frame })) }, 170)
     const move = setInterval(() => {
       k += 1
-      if (k >= path.length - 1) { clearInterval(move); setTimeout(() => { clearInterval(flip); setStep({ k: path.length - 1, frame: 0, walking: false }) }, 520) }
+      if (k >= path.length - 1) { clearInterval(move); setTimeout(() => { clearInterval(flip); setStep({ k: path.length - 1, frame: 0, walking: false }); done.current?.() }, 520) }
       setStep(s => ({ ...s, k: Math.min(k, path.length - 1) }))
     }, 520)
     return () => { clearInterval(flip); clearInterval(move) }
@@ -375,9 +395,15 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   // 장면 층(Pixi) — 되면 배경·자리·핍을 캔버스가 그리고 DOM 단추는 같은 좌표에서 누름만 받는다. WebGL 이 없으면 아래 DOM 그림 그대로.
   // r9: 이미 세운 장면 층(숨겨 데운 섬)은 당기는 동안에도 떼지 않는다(멈춘 채 둔다) — 떼었다가 섬에 들어온 뒤 다시 세우느라
   //   WebGL 준비·텍스처 올리기 동안 둥근 가림 판이 0.3~1초 굳었다(r8 모션 채점). 아직 세우지 않았을 때만 당기기 뒤로 미룬다.
+  // r10 차가운 길(바다에서 막 들어와 세우는 장면 층): DOM 핍이 다 걸은 뒤(onWalked) 장면 층을 세우고, 장면 층의 핍은 도착한 자리에서 시작한다(아래 walk)
+  //   당기기 중 장면 층 준비가 큰 일(누른 뒤 529~1275ms 막힘)로 둥근 가림 판을 굳혔고, 다 선 장면 층의 핍이 길 처음부터 다시 걸어 캔버스가
+  //   켜지는 프레임에 한 번 더 「툭」 바뀌었다(r9 채점 · r10 프레임 차 24.8 · 21). 장면 층 준비도 한가한 틈에(lazy).
+  const [late] = useState(deferCanvas)
+  const [walked, setWalked] = useState(() => !deferCanvas || !nodes.some(n => n.state === 'now'))
+  const onWalked = useCallback(() => setWalked(true), [])
   const [stageKept, setStageKept] = useState(!deferCanvas)
   useEffect(() => { if (!deferCanvas) setStageKept(true) }, [deferCanvas])
-  const stageOn = !deferCanvas || stageKept
+  const stageOn = (!deferCanvas || stageKept) && walked
   const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused, stageOn)
   const scene = useRef<IslandSceneHandle | null>(null)
   // 장면 카메라를 따라가는 DOM 층(깃발 줄·종이배·자리 단추) — 매 프레임 React 를 거치지 않고 변수만 바꾼다
@@ -403,11 +429,15 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   const now = nodes.find(n => n.state === 'now')
   // 핍이 걸어올 길: 지금 자리 앞의 마친 자리 둘(없으면 선착장)에서 지금 자리로
   const nowAt = now ? nodes.indexOf(now) : -1
-  const walk: (readonly [number, number])[] = now
+  const walkNow: (readonly [number, number])[] = now
     ? onPath
       ? walkAlongPath(nowAt > 0 ? spot(nodes[Math.max(0, nowAt - 2)]) : ISLAND1_PATH_DOCK, spot(now))
       : [...(nowAt > 0 ? nodes.slice(Math.max(0, nowAt - 2), nowAt).map(spot) : [[16, 86] as const]), spot(now)]
     : []
+  // 같은 길이면 같은 배열 — 다시 그릴 때마다 새 배열이면 DOM 핍이 처음부터 다시 걸었다(r10: 장면 층 상태가 바뀔 때마다 걸음이 되감겨 겹침 끝에 튀었다)
+  const walkKey = walkNow.map(p => p.join(',')).join(' ')
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const walk = useMemo(() => walkNow, [walkKey])
   // 새로 마친 자리·새로 열린 문 — 처음 그릴 때 한 번 정하고 기억을 갱신한다
   // 읽기는 처음 그릴 때(미리 세울 때도), 기억 쓰기는 학습자가 실제로 들어왔을 때 한 번(r5 §5 — 들어가지 않은 섬을 「본 것」으로 적지 않는다)
   const [celebrate] = useState(() => {
@@ -444,7 +474,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       // 자리 지름 = 길 폭의 1.2배(ROUND2 §2) — 잰 폭(그림 너비 %)을 화면 높이 % 로(그림 3:2)
       nodeSize: onPath ? ISLAND1_PATH_WIDTH_PCT * 1.2 * 1.5 : 7.2,
       pip: { idle: src('pip-pose-idle', 'pip-pose-point'), point: gameAsset('pip-pose-point')?.src, blink: gameAsset('pip-eyes-closed')?.src, walkA: src('pip-pose-walk-a', 'pip-pose-walk-b'), walkB: src('pip-pose-walk-b', 'pip-pose-idle'), sheet: PIP_SHEET() },
-      walk: walk.map(([x, y]) => ({ x, y })),
+      walk: (late ? walk.slice(-1) : walk).map(([x, y]) => ({ x, y })),
       listening: () => listeningRef.current,
       gates: onPath ? ISLAND1_PATH_GATES.map(([x, y]) => ({ x, y })) : undefined,
       celebrate,
@@ -461,10 +491,10 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
     return handle
   // 자리 상태·길이 바뀌면 장면을 다시 짓는다
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bg, nodes.map(n => `${n.id}:${n.state}`).join('|')])
+  }, [bg, late, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
     <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
-      {stageOn && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
+      {stageOn && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
@@ -506,7 +536,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
           )
         })}
       </ol>
-      {now && canvas !== 'on' && <WalkingPip path={walk} size={110} />}
+      {now && canvas !== 'on' && <WalkingPip path={walk} size={110} onDone={late ? onWalked : undefined} />}
       <button type="button" className="pm-back gm-back pc-touch" aria-label="바다 지도로" data-control="to-sea" onClick={onBack} style={at([7, 88])}>
         <span className="pm-back-boat"><Boat size={110} /></span>
       </button>

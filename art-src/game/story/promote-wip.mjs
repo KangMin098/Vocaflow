@@ -1,0 +1,40 @@
+// art-src/game/story/promote-wip.mjs
+// 11회차 — 작업 중 폴더(story/_wip/<sid>/)에서 독립 판정을 통과한 쪽 그림을 책 폴더(story/<sid>/p<n>.png)로 옮긴다.
+// 순서(어드민은 커밋된 그림만 가져간다): ① 이 스크립트로 옮김 → ② 옮긴 png·판정 JSON 을 커밋 → ③ manifest.mjs 로 webp·목록 갱신 → ④ 목록 커밋.
+// 옮기는 조건: 그 쪽의 마지막 큰 판정(.small.json 제외)이 pass 이고 _wip/<sid>/p<n>.png 가 그 시도 그림과 같은 바이트.
+// 시도 그림(pN.rK.png)은 _wip 에 남긴다(커밋하지 않음). 사용(art-src/game 에서): node story/promote-wip.mjs [--dry]
+// 재실행 안전: 이미 같은 바이트면 건너뛴다. 원화는 옮기지 않는다(얼린 원화를 바꿀 쪽이 생기면 따로 정한다).
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const GAME = path.resolve(HERE, '..')
+const WIP = path.join(HERE, '_wip')
+const dry = process.argv.includes('--dry')
+const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')
+
+const moved = []
+for (const sid of fs.existsSync(WIP) ? fs.readdirSync(WIP).filter((d) => fs.statSync(path.join(WIP, d)).isDirectory()) : []) {
+  for (const f of fs.readdirSync(path.join(WIP, sid))) {
+    const m = f.match(/^p(\d+)\.png$/)
+    if (!m) continue
+    const n = Number(m[1])
+    const judged = fs.readdirSync(path.join(GAME, 'judge'))
+      .map((j) => j.match(new RegExp(`^story-${sid}-p${n}-r(\\d+)\\.json$`)))
+      .filter(Boolean).map((x) => Number(x[1])).sort((a, b) => a - b)
+    const k = judged.at(-1)
+    if (!k) continue
+    const v = Object.entries(JSON.parse(fs.readFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), 'utf8'))).find(([x]) => x !== '_meta')[1]
+    const src = path.join(WIP, sid, f)
+    const attempt = path.join(WIP, sid, `p${n}.r${k}.png`)
+    if (v.verdict !== 'pass' || !fs.existsSync(attempt) || sha(attempt) !== sha(src)) { console.log(`건너뜀 ${sid} p${n}: 마지막 판정 r${k} ${v.verdict}`); continue }
+    const dst = path.join(HERE, sid, `p${n}.png`)
+    if (fs.existsSync(dst) && sha(dst) === sha(src)) continue
+    if (!dry) fs.copyFileSync(src, dst)
+    moved.push({ sid, n, k, png: path.relative(path.resolve(GAME, '../..'), dst).replace(/\\/g, '/'), judge: `art-src/game/judge/story-${sid}-p${n}-r${k}.json` })
+  }
+}
+for (const x of moved) console.log(`${dry ? '(dry) ' : ''}옮김 ${x.sid} p${x.n} ← r${x.k}`)
+console.log(`옮김 ${moved.length}쪽 — 커밋할 경로: ${moved.flatMap((x) => [x.png, x.judge]).join(' ')}`)
