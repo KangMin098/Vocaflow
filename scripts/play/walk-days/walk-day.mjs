@@ -78,7 +78,17 @@ for (let step = 0; step < Number(process.env.STEPS ?? 160); step++) {
   if (probe.run) course.run++
   if (probe.complete || /complete/.test(path())) { course.finished = step > 0; course.alreadyDone = step === 0; break }
   const sig = JSON.stringify(bs)
-  if (sig === prev) { if (++same > 6) { await shot('course-stuck'); break } } else { same = 0; prev = sig }
+  if (sig === prev) {
+    if (++same > (bs.includes('함께 소리 듣기') ? 30 : 6)) {
+      await shot('course-stuck')
+      // 멈춘 화면의 단추 — 이름·자리·덮개(20차 회귀 걷기: 「다음 활동」이 눌러지지 않던 것)
+      course.stuck = await page.evaluate(() => [...document.querySelectorAll('button, a[aria-label]')].map(b => {
+        const r = b.getBoundingClientRect(), at = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+        return { name: (b.getAttribute('aria-label') || b.textContent.trim()).slice(0, 30), cls: String(b.className).slice(0, 50), box: [r.x, r.y, r.width, r.height].map(Math.round), disabled: !!b.disabled, top: at === b || b.contains(at) ? 'self' : String(at?.className || at?.tagName).slice(0, 50) }
+      })).catch(() => null)
+      break
+    }
+  } else { same = 0; prev = sig }
   if (bs.includes('핍 시범 건너뛰기')) { await page.locator('[aria-label="핍 시범 건너뛰기"]').waitFor({ state: 'hidden', timeout: 40_000 }).catch(() => page.locator('[aria-label="핍 시범 건너뛰기"]').click({ force: true })); continue }
   const pad = page.locator('[role=application]:visible')
   if (await pad.count() && (await pad.first().getAttribute('data-drawn')) !== 'true') {
@@ -87,7 +97,7 @@ for (let step = 0; step < Number(process.env.STEPS ?? 160); step++) {
     for (const [x, y] of [[.45, .2], [.35, .35], [.5, .5], [.65, .65], [.55, .8], [.35, .8]]) await page.mouse.move(b.x + b.width * x, b.y + b.height * y, { steps: 8 })
     await page.mouse.up(); continue
   }
-  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '안내 듣고 활동 시작', '다음 활동', '다음 장면', '녹음 없이 소리 내어 말했어요', '한 번 더']
+  const order = ['오늘 코스 시작', '오늘 코스 이어하기', '안내 듣고 활동 시작', '다음 활동', '다음 장면', '녹음 없이 소리 내어 말했어요', '한 번 더', '다시 만나기 다음']
   const hit = order.find(x => bs.includes(x))
   if (hit) {
     if (hit === '안내 듣고 활동 시작') { course.activities++; await shot(`course-activity-${course.activities}`) }
@@ -95,6 +105,8 @@ for (let step = 0; step < Number(process.env.STEPS ?? 160); step++) {
     await press(page.locator(`[aria-label="${hit}"]:visible, button:visible:text-is("${hit}")`), hit)
     continue
   }
+  // 단원 확인 「다시 만나기」: 문제 소리를 먼저 들어야 화살표가 나온다(그림만 누르면 같은 화면에 머문다)
+  if (bs.includes('함께 소리 듣기') && !tapped.has(`${sig}|prompt`)) { tapped.add(`${sig}|prompt`); await page.locator('[aria-label="함께 소리 듣기"]:visible').first().click({ timeout: 8000, force: true }).catch(() => {}); await page.waitForTimeout(2500); continue }
   const ans = page.locator('.kids-choices:visible .kids-answer:enabled, .pc-choices:visible button:enabled')
   if (await ans.count()) { await ans.nth(Math.floor(Math.random() * await ans.count())).click({ timeout: 8000, force: true }).catch(() => {}); continue }
   const card = bs.find(x => /^.+ 듣기$/.test(x) && !/안내|천천히|다시 듣기|이 쪽/.test(x) && !tapped.has(`${sig}|${x}`))
