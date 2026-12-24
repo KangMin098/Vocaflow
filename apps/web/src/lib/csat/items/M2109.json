@@ -6532,18 +6532,21 @@
           "answer": [
             {
               "from": "we are the world’s standard",
-              "to": "주어진 글 → (B)",
-              "k": "척도를 기준으로 받기"
+              "to": "the measure of all things",
+              "k": "주어진 글 → (B)",
+              "link": "bare"
             },
             {
-              "from": "makes us overlook a lot",
-              "to": "(B) → (A)",
-              "k": "남긴 말 · 놓친 것 채우기"
+              "from": "exist to varying degrees",
+              "to": "makes us overlook a lot",
+              "k": "(B) → (A)",
+              "link": "bare"
             },
             {
-              "from": "the same basic skeleton",
-              "to": "(A) → (C)",
-              "k": "공통 부품 → 자동차 비유"
+              "from": "Just as different models of automobiles",
+              "to": "the same basic skeleton",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -6914,18 +6917,21 @@
           "answer": [
             {
               "from": "Art can serve as documentary evidence",
-              "to": "주어진 글 → (C)",
-              "k": "가치 하나"
+              "to": "the place of fine art",
+              "k": "주어진 글 → (C)",
+              "link": "bare"
             },
             {
-              "from": "can also carry aesthetic value",
-              "to": "(C) → (B)",
-              "k": "also = 가치 더하기"
+              "from": "But art can also carry",
+              "to": "documentary evidence",
+              "k": "(C) → (B)",
+              "link": "cue"
             },
             {
               "from": "what evidential value exists",
-              "to": "(B) → (A)",
-              "k": "동기 물음 → 답"
+              "to": "not what motivates archival preservation",
+              "k": "(B) → (A)",
+              "link": "bare"
             }
           ],
           "lures": {
@@ -9092,14 +9098,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "the same thing",
-              "to": "(B) 다음 (D)",
-              "k": "지시"
+              "from": "They reached the field",
+              "to": "sang their way to the field",
+              "k": "(A) → (C)",
+              "link": "cue"
             },
             {
-              "from": "make three trips",
-              "to": "(C) 다음 (B)",
-              "k": "셈"
+              "from": "taking their third sacks",
+              "to": "make three trips",
+              "k": "(C) → (B)",
+              "link": "bare"
+            },
+            {
+              "from": "the same thing",
+              "to": "put aside the final load",
+              "k": "(B) → (D)",
+              "link": "cue"
             }
           ],
           "lures": {

@@ -6029,18 +6029,21 @@
           "answer": [
             {
               "from": "Furthermore",
-              "to": "(C) 가 원가 다음",
-              "k": "첫 고리"
+              "to": "higher ingredient costs",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
-              "from": "such downsides",
-              "to": "(B) 가 (C) 다음",
-              "k": "복수 되받기"
+              "from": "Even if the green product succeeds",
+              "to": "lower economies of scale",
+              "k": "(C) → (B)",
+              "link": "cue"
             },
             {
-              "from": "They",
-              "to": "(A) 가 (B) 다음",
-              "k": "지시어"
+              "from": "They’d rather put money",
+              "to": "companies serving mainstream consumers",
+              "k": "(B) → (A)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -6366,18 +6369,21 @@
           "answer": [
             {
               "from": "Personal robotic assistants are devices",
-              "to": "(B) 정의가 먼저",
-              "k": "첫 등장"
+              "to": "social robots as personal home assistants",
+              "k": "주어진 글 → (B)",
+              "link": "bare"
             },
             {
               "from": "They might be motorized",
-              "to": "(A) 가 (B) 단서",
-              "k": "지시어"
+              "to": "a distinct social presence",
+              "k": "(B) → (A)",
+              "link": "cue"
             },
             {
               "from": "For instance",
-              "to": "(C) 가 (A) 다음",
-              "k": "예시"
+              "to": "unique to social robots",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {

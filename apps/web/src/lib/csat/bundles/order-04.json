@@ -196,20 +196,20 @@
         "answer": [
           {
             "from": "Others may then conform",
-            "to": "주어진 글 → (C)",
-            "k": "then · this behavior",
+            "to": "acts in a particular manner",
+            "k": "주어진 글 → (C)",
             "link": "cue"
           },
           {
-            "from": "she may prescribe the behavior",
-            "to": "(C) → (A)",
-            "k": "Thus · them",
+            "from": "prescribe the behavior to them",
+            "to": "others ought to behave",
+            "k": "(C) → (A)",
             "link": "cue"
           },
           {
             "from": "But some others",
-            "to": "(A) → (B)",
-            "k": "some → some others",
+            "to": "This will cause some to conform",
+            "k": "(A) → (B)",
             "link": "cue"
           }
         ],
@@ -288,8 +288,8 @@
             "link": "cue"
           },
           {
-            "from": "Their biggest fears",
-            "to": "(B)가 안심시킬 걱정",
+            "from": "they pay no fees",
+            "to": "Their biggest fears",
             "k": "(A) → (B)",
             "link": "cue"
           }

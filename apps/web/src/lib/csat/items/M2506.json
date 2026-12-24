@@ -6961,14 +6961,14 @@
               "link": "cue"
             },
             {
-              "from": "new plant growth",
-              "to": "The young shoots",
+              "from": "The young shoots",
+              "to": "new plant growth",
               "k": "(A) → (C)",
               "link": "cue"
             },
             {
-              "from": "reinforce the scrubby growth",
-              "to": "further woody plants and shrubs",
+              "from": "further woody plants and shrubs",
+              "to": "reinforce the scrubby growth",
               "k": "(C) → (B)",
               "link": "cue"
             }
@@ -7347,14 +7347,14 @@
               "link": "cue"
             },
             {
-              "from": "may be dramatically changed",
-              "to": "Formal training programs … insufficient",
+              "from": "Formal training programs",
+              "to": "may be dramatically changed",
               "k": "(B) → (C)",
               "link": "cue"
             },
             {
-              "from": "must become learning facilitators",
-              "to": "Their role",
+              "from": "Their role",
+              "to": "must become learning facilitators",
               "k": "(C) → (A)",
               "link": "cue"
             }

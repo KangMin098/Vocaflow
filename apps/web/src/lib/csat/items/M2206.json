@@ -6607,25 +6607,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "researchers first collect",
-              "to": "(A) 첫머리",
-              "k": "절차",
-              "hook": "In a paradigm",
-              "link": "landmarks are themselves"
+              "from": "a list of campus landmarks",
+              "to": "landmarks are themselves",
+              "k": "주어진 글 → (A)",
+              "link": "bare"
             },
             {
               "from": "The remarkable finding",
-              "to": "(A) → (C)",
-              "k": "결과",
-              "hook": "The remarkable finding",
-              "link": "estimate the distances"
+              "to": "estimate the distances",
+              "k": "(A) → (C)",
+              "link": "cue"
             },
             {
               "from": "This asymmetry",
-              "to": "(C) → (B)",
-              "k": "해석",
-              "hook": "This asymmetry",
-              "link": "judged shorter"
+              "to": "judged shorter",
+              "k": "(C) → (B)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -6975,24 +6972,21 @@
           "answer": [
             {
               "from": "But one key input",
-              "to": "(C) 첫머리",
-              "k": "조건",
-              "hook": "But one key input",
-              "link": "sufficiently large scale"
+              "to": "the venture will be profitable",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
-              "from": "Now consider the thinking",
-              "to": "(C) → (B)",
-              "k": "예고",
-              "hook": "Steel producers figure",
-              "link": "potential steel investors"
+              "from": "Steel producers figure",
+              "to": "potential steel investors",
+              "k": "(C) → (B)",
+              "link": "cue"
             },
             {
-              "from": "two possible outcomes",
-              "to": "(B) → (A)",
-              "k": "결과",
-              "hook": "There is a “good” outcome",
-              "link": "multiple equilibria"
+              "from": "a “good” outcome",
+              "to": "two possible outcomes",
+              "k": "(B) → (A)",
+              "link": "cue"
             }
           ],
           "lures": {

@@ -6859,21 +6859,21 @@
         "pairs": {
           "answer": [
             {
-              "from": "Whatever the nature of the outcome",
-              "to": "주어진 글 → (C)",
-              "k": "정관사 the outcome",
+              "from": "the outcome",
+              "to": "an acceptable outcome",
+              "k": "주어진 글 → (C)",
               "link": "cue"
             },
             {
               "from": "Areas of difference",
-              "to": "(C) → (A)",
-              "k": "공통 · 차이 식별 뒤",
+              "to": "areas of common interest and conflict",
+              "k": "(C) → (A)",
               "link": "cue"
             },
             {
               "from": "In these and sometimes other forms",
-              "to": "(A) → (B)",
-              "k": "유형 지시",
+              "to": "highly antagonistic or polarised relations",
+              "k": "(A) → (B)",
               "link": "cue"
             }
           ],
@@ -7243,20 +7243,20 @@
           "answer": [
             {
               "from": "Others may then conform",
-              "to": "주어진 글 → (C)",
-              "k": "then · this behavior",
+              "to": "acts in a particular manner",
+              "k": "주어진 글 → (C)",
               "link": "cue"
             },
             {
-              "from": "she may prescribe the behavior",
-              "to": "(C) → (A)",
-              "k": "Thus · them",
+              "from": "prescribe the behavior to them",
+              "to": "others ought to behave",
+              "k": "(C) → (A)",
               "link": "cue"
             },
             {
               "from": "But some others",
-              "to": "(A) → (B)",
-              "k": "some → some others",
+              "to": "This will cause some to conform",
+              "k": "(A) → (B)",
               "link": "cue"
             }
           ],
@@ -9497,20 +9497,20 @@
           "answer": [
             {
               "from": "jumped on their bikes",
-              "to": "(A) → 출발 단락",
-              "k": "출발",
+              "to": "preparations for the bicycle ride",
+              "k": "(A) → (D)",
               "link": "cue"
             },
             {
-              "from": "Clara’s past tragedy",
-              "to": "출발 단락 → 회상 단락",
-              "k": "회상",
-              "link": "cue"
+              "from": "used to be a talented swimmer",
+              "to": "Clara’s past tragedy",
+              "k": "(D) → (C)",
+              "link": "bare"
             },
             {
               "from": "When they reached their destination",
-              "to": "회상 단락 → 도착 단락",
-              "k": "도착",
+              "to": "Look at the white cliff",
+              "k": "(C) → (B)",
               "link": "cue"
             }
           ],

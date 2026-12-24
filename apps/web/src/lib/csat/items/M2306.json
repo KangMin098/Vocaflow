@@ -6731,14 +6731,14 @@
               "link": "cue"
             },
             {
-              "from": "the theory predicts that",
-              "to": "supports this prediction",
+              "from": "supports this prediction",
+              "to": "the theory predicts that",
               "k": "(C) → (B)",
               "link": "cue"
             },
             {
-              "from": "the opposite could be found",
-              "to": "If multicelled organisms were",
+              "from": "If multicelled organisms were",
+              "to": "the opposite could be found",
               "k": "(B) → (A)",
               "link": "cue"
             }
@@ -7097,20 +7097,20 @@
         "pairs": {
           "answer": [
             {
-              "from": "you overvalue that thing",
-              "to": "This leads people to continue",
+              "from": "This leads people to continue",
+              "to": "you overvalue that thing",
               "k": "주어진 글 → (B)",
               "link": "cue"
             },
             {
-              "from": "should clearly be abandoned",
-              "to": "the smartest thing … is quit",
+              "from": "the smartest thing a person can",
+              "to": "should clearly be abandoned",
               "k": "(B) → (A)",
               "link": "cue"
             },
             {
-              "from": "doesn’t always have to be",
-              "to": "Actually, you can leverage",
+              "from": "Actually, you can leverage",
+              "to": "doesn’t always have to be",
               "k": "(A) → (C)",
               "link": "cue"
             }

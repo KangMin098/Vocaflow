@@ -6305,25 +6305,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "increasing prices",
-              "to": "주어진 글 → (B)",
-              "k": "고리",
-              "hook": "increasing prices",
-              "link": "and so increasing prices"
+              "from": "so increasing prices",
+              "to": "increasing prices",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
               "from": "such “green taxes”",
-              "to": "(B) → (A)",
-              "k": "고리",
-              "hook": "Taxing certain goods",
-              "link": "such green taxes"
+              "to": "Taxing certain goods",
+              "k": "(B) → (A)",
+              "link": "cue"
             },
             {
               "from": "The results",
-              "to": "(A) → (C)",
-              "k": "고리",
-              "hook": "special trash bags",
-              "link": "The results"
+              "to": "special trash bags",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -6641,18 +6638,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "organized by a human mind",
-              "to": "(C) → (B)",
-              "k": "고리",
-              "hook": "a human mind",
-              "link": "the mind functions as a filter"
+              "from": "The existing world",
+              "to": "the real one",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
-              "from": "filtered by another consciousness",
-              "to": "(B) → (A)",
-              "k": "고리",
-              "hook": "another consciousness",
-              "link": "The author"
+              "from": "the mind functions as a filter",
+              "to": "perceived by a human mind",
+              "k": "(C) → (B)",
+              "link": "cue"
+            },
+            {
+              "from": "The author",
+              "to": "another consciousness",
+              "k": "(B) → (A)",
+              "link": "cue"
             }
           ],
           "lures": {

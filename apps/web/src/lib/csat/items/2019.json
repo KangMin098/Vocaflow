@@ -6827,8 +6827,8 @@
               "link": "cue"
             },
             {
-              "from": "called reactivity",
-              "to": "(C) — 관찰되면 달라지는 사례",
+              "from": "knowing they are being observed",
+              "to": "called reactivity",
               "k": "(B) → (C)",
               "link": "bare"
             },
@@ -9459,20 +9459,20 @@
         "pairs": {
           "answer": [
             {
-              "from": "went back to the house",
-              "to": "(C) 양동이를 들고 돌아옴",
+              "from": "went back to Grandma",
+              "to": "went back to the house",
               "k": "(A) → (C)",
               "link": "cue"
             },
             {
-              "from": "started on the first cabbage",
-              "to": "(B) 애벌레를 잡음",
+              "from": "The caterpillars wriggled",
+              "to": "started on the first cabbage",
               "k": "(C) → (B)",
               "link": "bare"
             },
             {
-              "from": "get rid of all the butterflies",
-              "to": "(D) 자연과 싸우지 말자",
+              "from": "Why wrestle with Mother Nature",
+              "to": "get rid of all the butterflies",
               "k": "(B) → (D)",
               "link": "cue"
             }

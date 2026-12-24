@@ -6349,8 +6349,8 @@
               "link": "cue"
             },
             {
-              "from": "survive and reproduce",
-              "to": "(C)의 reproductive fitness 로 이어짐",
+              "from": "contributed to reproductive fitness",
+              "to": "survive and reproduce",
               "k": "(A) → (C)",
               "link": "cue"
             }
@@ -6723,8 +6723,8 @@
               "link": "cue"
             },
             {
-              "from": "Their biggest fears",
-              "to": "(B)가 안심시킬 걱정",
+              "from": "they pay no fees",
+              "to": "Their biggest fears",
               "k": "(A) → (B)",
               "link": "cue"
             }
@@ -8937,14 +8937,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "What gift did",
-              "to": "(A) → (D) 대답",
-              "k": "고리"
+              "from": "bought a wallet or a watch",
+              "to": "What gift did",
+              "k": "(A) → (D)",
+              "link": "bare"
             },
             {
-              "from": "a pair of glasses",
-              "to": "(C) → (B) these glasses",
-              "k": "고리"
+              "from": "Happy birthday",
+              "to": "greeted with a rainbow-colored birthday cake",
+              "k": "(D) → (C)",
+              "link": "bare"
+            },
+            {
+              "from": "these glasses",
+              "to": "a pair of glasses",
+              "k": "(C) → (B)",
+              "link": "cue"
             }
           ],
           "lures": {

@@ -6698,22 +6698,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "a pair of gates",
-              "to": "(C) 문 첫 소개",
-              "k": "고리",
-              "hook": "fwd"
+              "from": "the difference in level",
+              "to": "stand at different levels",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
-              "from": "the upper gates stay closed",
-              "to": "(B) 정관사로 받음",
-              "k": "고리",
-              "hook": "back"
+              "from": "the upper gates",
+              "to": "a pair of gates",
+              "k": "(C) → (B)",
+              "link": "cue"
             },
             {
-              "from": "the opposite way",
-              "to": "(A) 상행 뒤라야",
-              "k": "고리",
-              "hook": "back"
+              "from": "Then the upper gates open",
+              "to": "The rising water lifts the vessel",
+              "k": "(B) → (A)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -7080,22 +7080,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "offer an account of our actions",
-              "to": "(B) 의식하는 쪽 상황",
-              "k": "고리",
-              "hook": "fwd"
+              "from": "we consciously understand",
+              "to": "ways we can consciously consider",
+              "k": "주어진 글 → (B)",
+              "link": "bare"
             },
             {
-              "from": "use a particular tool",
-              "to": "(C) 드라이버로 구체화",
-              "k": "고리",
-              "hook": "fwd"
+              "from": "as we would select a screwdriver",
+              "to": "use a particular tool",
+              "k": "(B) → (C)",
+              "link": "bare"
             },
             {
               "from": "In some cases, however",
-              "to": "(A) 덜 의식하는 쪽",
-              "k": "고리",
-              "hook": "back"
+              "to": "They are not hidden",
+              "k": "(C) → (A)",
+              "link": "cue"
             }
           ],
           "lures": {

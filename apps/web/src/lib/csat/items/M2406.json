@@ -6223,8 +6223,8 @@
         "pairs": {
           "answer": [
             {
-              "from": "in a social environment",
-              "to": "(B) 혼자일 때는 안 붉어짐",
+              "from": "when we are alone",
+              "to": "in a social environment",
               "k": "주어진 글 → (B)",
               "link": "cue"
             },
@@ -6235,8 +6235,8 @@
               "link": "cue"
             },
             {
-              "from": "an apology for a faux pas",
-              "to": "(A) 체면 손실이 결속에 이득",
+              "from": "our brief loss of face",
+              "to": "an apology for a faux pas",
               "k": "(C) → (A)",
               "link": "cue"
             }

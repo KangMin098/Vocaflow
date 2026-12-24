@@ -6464,19 +6464,19 @@
             {
               "from": "It changed the nature",
               "to": "Notation",
-              "k": "지시어",
+              "k": "주어진 글 → (B)",
               "link": "cue"
             },
             {
-              "from": "there are downsides",
-              "to": "Written notes freeze the music",
-              "k": "예고 → 채움",
+              "from": "Written notes freeze the music",
+              "to": "there are downsides",
+              "k": "(B) → (A)",
               "link": "cue"
             },
             {
-              "from": "an aural tradition",
-              "to": "still basically aural",
-              "k": "첫 등장 → 받음",
+              "from": "still basically aural",
+              "to": "an aural tradition",
+              "k": "(A) → (C)",
               "link": "cue"
             }
           ],
@@ -6824,20 +6824,20 @@
           "answer": [
             {
               "from": "In this way",
-              "to": "옷 · 바퀴 · 카메라 확장 사례",
-              "k": "연결어",
+              "to": "clothes are people’s extended skin",
+              "k": "주어진 글 → (B)",
               "link": "cue"
             },
             {
-              "from": "the flaw in this analogy",
+              "from": "this analogy",
               "to": "technology as our extended body",
-              "k": "지시어",
+              "k": "(B) → (C)",
               "link": "cue"
             },
             {
               "from": "The blueprints for our shells",
               "to": "the basic blueprints",
-              "k": "첫 등장 → 받음",
+              "k": "(C) → (A)",
               "link": "cue"
             }
           ],

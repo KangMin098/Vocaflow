@@ -6989,21 +6989,21 @@
         "pairs": {
           "answer": [
             {
-              "from": "there is more to attention",
-              "to": "주어진 글 → (C)",
-              "k": "고리",
+              "from": "We can pay attention to things",
+              "to": "there is more to attention",
+              "k": "주어진 글 → (C)",
               "link": "bare"
             },
             {
               "from": "this experience",
-              "to": "(C) → (A)",
-              "k": "고리",
+              "to": "without paying attention to it",
+              "k": "(C) → (A)",
               "link": "cue"
             },
             {
               "from": "looking at the words",
-              "to": "(A) → (B)",
-              "k": "고리",
+              "to": "“reading” the words",
+              "k": "(A) → (B)",
               "link": "cue"
             }
           ],
@@ -7380,21 +7380,21 @@
         "pairs": {
           "answer": [
             {
-              "from": "the term artist",
-              "to": "this term",
-              "k": "고리",
+              "from": "this term",
+              "to": "the term artist",
+              "k": "주어진 글 → (B)",
               "link": "cue"
             },
             {
-              "from": "recognizing individual achievements",
-              "to": "credited to the persons",
-              "k": "고리",
+              "from": "credited to the persons",
+              "to": "recognizing individual achievements",
+              "k": "(B) → (A)",
               "link": "bare"
             },
             {
-              "from": "combining into one “entity.”",
-              "to": "this oneness",
-              "k": "고리",
+              "from": "this oneness",
+              "to": "one “entity.”",
+              "k": "(A) → (C)",
               "link": "cue"
             }
           ],

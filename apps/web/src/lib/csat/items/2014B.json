@@ -5874,23 +5874,20 @@
           "answer": [
             {
               "from": "At other angles",
-              "to": "주어진 글 → (C)",
-              "k": "고리",
-              "hook": "only when it is viewed",
+              "to": "viewed directly from the front",
+              "k": "주어진 글 → (C)",
               "link": "cue"
             },
             {
               "from": "the trapezoid",
-              "to": "(C) → (A)",
-              "k": "고리",
-              "hook": "a trapezoid",
+              "to": "a trapezoid",
+              "k": "(C) → (A)",
               "link": "cue"
             },
             {
               "from": "Similarly",
-              "to": "(A) → (B)",
-              "k": "고리",
-              "hook": "문 사례 끝",
+              "to": "we do not accept them",
+              "k": "(A) → (B)",
               "link": "cue"
             }
           ],

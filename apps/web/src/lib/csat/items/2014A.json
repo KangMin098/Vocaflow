@@ -5000,14 +5000,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "In 1493, Christopher Columbus",
-              "to": "(B) 사례 도입",
-              "k": "고리"
+              "from": "most famous bottled messages",
+              "to": "sending messages across the sea",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
-              "from": "a piece of paper",
-              "to": "(C)의 it",
-              "k": "고리"
+              "from": "Columbus was still more than",
+              "to": "caught in a bad storm",
+              "k": "(B) → (A)",
+              "link": "bare"
+            },
+            {
+              "from": "He put it in a wooden",
+              "to": "a piece of paper",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -7113,18 +7121,21 @@
           "answer": [
             {
               "from": "these interesting stories",
-              "to": "(A)의 옛이야기를 받는 (D)",
-              "k": "고리"
+              "to": "many traditional stories",
+              "k": "(A) → (D)",
+              "link": "cue"
             },
             {
               "from": "all she had taught me",
-              "to": "(D) 뒤 (B)",
-              "k": "고리"
+              "to": "taught me how I should live",
+              "k": "(D) → (B)",
+              "link": "cue"
             },
             {
               "from": "My efforts were rewarded",
-              "to": "(B) 뒤 (C)",
-              "k": "고리"
+              "to": "worked hard together",
+              "k": "(B) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {

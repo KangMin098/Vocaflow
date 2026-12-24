@@ -6783,24 +6783,21 @@
           "answer": [
             {
               "from": "You would not be the first",
-              "to": "(B)가 주어진 글에 대꾸",
-              "k": "고리",
-              "hook": "not understood it",
-              "link": "not be the first"
+              "to": "not understood it",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
-              "from": "how do you recognise",
-              "to": "(A)가 질문에 겉보기 답",
-              "k": "고리",
-              "hook": "질문",
-              "link": "obvious signs"
+              "from": "obvious signs",
+              "to": "how do you recognise",
+              "k": "(B) → (A)",
+              "link": "bare"
             },
             {
               "from": "Put simply",
-              "to": "(C)가 (A)를 줄여 말함",
-              "k": "고리",
-              "hook": "dashes and squiggles",
-              "link": "Put simply"
+              "to": "the dashes and squiggles",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {

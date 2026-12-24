@@ -6056,19 +6056,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "Sure, over time",
-              "to": "(B) But",
-              "k": "양보 → 꺾음"
+              "from": "But they wear their hair",
+              "to": "over time they may get fatter",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
-              "from": "many others",
-              "to": "(A) They",
-              "k": "대명사"
+              "from": "They train for marathons",
+              "to": "many others do make important changes",
+              "k": "(B) → (A)",
+              "link": "cue"
             },
             {
-              "from": "What is the difference",
-              "to": "(C) It’s their perspective",
-              "k": "물음 → 답"
+              "from": "It’s their perspective",
+              "to": "What is the difference",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -6418,18 +6421,21 @@
           "answer": [
             {
               "from": "Psychologists call this avoidance training",
-              "to": "(C) 이름 붙이기",
-              "k": "정의"
+              "to": "the mere threat of punishment",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
               "from": "Avoidance training, however",
-              "to": "(A) 꺾기",
-              "k": "용어 사용"
+              "to": "Avoidance training is responsible",
+              "k": "(C) → (A)",
+              "link": "cue"
             },
             {
-              "from": "the child fails",
-              "to": "(A) → (B)",
-              "k": "첫 등장"
+              "from": "because of this avoidance",
+              "to": "dodge difficult math problems",
+              "k": "(A) → (B)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -8847,14 +8853,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "the first day of school",
-              "to": "(D) That day",
-              "k": "때"
+              "from": "That day",
+              "to": "the first day of school",
+              "k": "(A) → (D)",
+              "link": "cue"
             },
             {
-              "from": "Her mother hurried over",
-              "to": "(B) 대화",
-              "k": "도착 → 대화"
+              "from": "struggled with the many class hours",
+              "to": "as challenging as the principal",
+              "k": "(D) → (C)",
+              "link": "bare"
+            },
+            {
+              "from": "you look so serious",
+              "to": "Her mother hurried over",
+              "k": "(C) → (B)",
+              "link": "bare"
             }
           ],
           "lures": {

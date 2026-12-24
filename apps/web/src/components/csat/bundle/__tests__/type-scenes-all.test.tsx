@@ -7,10 +7,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import type { TypeScene } from '@/lib/csat/bundles/model'
+vi.mock('server-only', () => ({}))
 
+import type { BundlePair, ItemReveal, TypeScene } from '@/lib/csat/bundles/model'
+import { itemFlowDef, itemFlowId, itemFlowIds } from '@/lib/csat/items/flow'
+import { BUNDLE_IDS, getBundle, itemRevealOf } from '@/lib/csat/bundles/load'
+
+import { AnswerScene } from '../Scenes'
 import { TypeAnswerScene } from '../TypeScenes'
 
 type Note = { typeScene?: TypeScene }
@@ -57,5 +62,38 @@ describe('유형 장면 전수', () => {
     act(() => createRoot(host).render(<TypeAnswerScene scene={all} answer={3} beat={3} />))
     expect(host.textContent).toContain('성분이 모두 같다')
     expect(host.textContent).not.toContain('어긋난다')
+  })
+})
+
+// ── 근거 → 정답 장면(유형 장면이 없는 문항까지 전부) ─────────────────
+const reveals: [string, string, ItemReveal][] = [
+  ...itemFlowIds().map((id) => { const d = itemFlowDef(itemFlowId(id))!; return [id, d.typeId, itemRevealOf(d, id)!] as [string, string, ItemReveal] }),
+  ...BUNDLE_IDS.flatMap((b) => { const d = getBundle(b)!; return Object.keys(d.itemNotes).map((id) => [`${b}:${id}`, d.typeId, itemRevealOf(d, id)!] as [string, string, ItemReveal]) }),
+]
+const isOrder = (t: string) => t === 'R-ORDER' || t === 'X-ORDER'
+
+describe('근거 → 정답 장면 전수', () => {
+  it.each(reveals)('%s — 끝 박자까지 그려진다', (_, type, reveal) => {
+    ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+    for (const beat of [0, 9]) {
+      const host = document.createElement('div')
+      const root = createRoot(host)
+      act(() => root.render(<AnswerScene reveal={reveal} answer={1} beat={beat} sentences={Array.from({ length: 45 }, () => 60)} />))
+      const text = host.textContent ?? ''
+      expect(text).not.toMatch(/undefined|NaN|\[object|→\s*→/)
+      // 단락 사슬은 순서 문항에만 — 삽입 · 무관한 문장에 열리던 것(2026-12-24)
+      if (!isOrder(type)) expect(host.querySelector('[data-chain="true"]')).toBeNull()
+      act(() => root.unmount())
+    }
+  })
+
+  it('순서 자료 — 이음매가 「앞 → 뒤」 꼴로 끊기지 않고 이어진다', () => {
+    const broken = reveals.flatMap(([id, type, r]) => {
+      const pairs = (r.pairs?.answer ?? []) as BundlePair[]
+      if (!isOrder(type) || r.typeScene || r.gate || !pairs.length) return []
+      const steps = pairs.map((p) => String(p.k).split('→').map((x) => x.trim()))
+      return steps.every((s, i) => s.length === 2 && s[0] && s[1] && (i === 0 || steps[i - 1]![1] === s[0])) ? [] : [id]
+    })
+    expect(broken).toEqual([])
   })
 })

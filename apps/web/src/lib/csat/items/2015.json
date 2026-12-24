@@ -6435,14 +6435,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "complained of the cold",
-              "to": "(C) 가 불평을 받음",
-              "k": "고리"
+              "from": "stopped complaining about the temperature",
+              "to": "complained of the cold",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
-              "from": "The locker rooms",
-              "to": "(A) 가 방을 내놓고 (B) 가 풂",
-              "k": "고리"
+              "from": "warm and cool hues",
+              "to": "a warm coral",
+              "k": "(C) → (A)",
+              "link": "bare"
+            },
+            {
+              "from": "The home-team room",
+              "to": "The locker rooms",
+              "k": "(A) → (B)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -6796,14 +6804,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "gourmet eaters and survival eaters",
-              "to": "(B) 가 두 부류를 처음 냄",
-              "k": "고리"
+              "from": "Wilderness dining",
+              "to": "enjoy the outdoors",
+              "k": "주어진 글 → (B)",
+              "link": "bare"
             },
             {
-              "from": "The first",
-              "to": "(A) 가 첫째를 이어 받음",
-              "k": "고리"
+              "from": "They walk only a few miles",
+              "to": "The first like to make camp",
+              "k": "(B) → (A)",
+              "link": "cue"
+            },
+            {
+              "from": "They walk dozens of miles",
+              "to": "Survival eaters eat some dry cereal",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -8913,14 +8929,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "After graduation, Jeremy joined",
-              "to": "(C) 가 먼저 — 졸업 뒤 부임",
-              "k": "때"
+              "from": "After graduation",
+              "to": "one of my former students",
+              "k": "(A) → (C)",
+              "link": "cue"
             },
             {
-              "from": "Jeremy knew something had to change",
-              "to": "(B) 실패 뒤 (D)",
-              "k": "인과"
+              "from": "the reality hit Jeremy hard",
+              "to": "His idealism ran high",
+              "k": "(C) → (B)",
+              "link": "bare"
+            },
+            {
+              "from": "something had to change",
+              "to": "his methods were not working",
+              "k": "(B) → (D)",
+              "link": "bare"
             }
           ],
           "lures": {

@@ -6387,18 +6387,21 @@
           "answer": [
             {
               "from": "In other words",
-              "to": "주어진 글 → (C)",
-              "k": "바꿔 말하기"
+              "to": "acquire new strengths",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
-              "from": "a curvilinear relationship",
-              "to": "(C) → (A)",
-              "k": "곡선 관계 → 수준별 결과"
+              "from": "High levels of adversity predicted",
+              "to": "a curvilinear relationship",
+              "k": "(C) → (A)",
+              "link": "bare"
             },
             {
-              "from": "A follow-up study",
-              "to": "(A) → (B)",
-              "k": "예고 → 결과"
+              "from": "Intermediate levels of adversity were predictive",
+              "to": "A follow-up study",
+              "k": "(A) → (B)",
+              "link": "bare"
             }
           ],
           "lures": {
@@ -6754,18 +6757,21 @@
           "answer": [
             {
               "from": "The problem for growers and retailers",
-              "to": "주어진 글 → (C)",
-              "k": "숙성 뒤 문제"
+              "to": "The fruit ripening process",
+              "k": "주어진 글 → (C)",
+              "link": "bare"
             },
             {
-              "from": "In some countries they are then",
-              "to": "(C) → (B)",
-              "k": "they = 덜 익은 과일"
+              "from": "they are then sprayed",
+              "to": "transported when they are unripe",
+              "k": "(C) → (B)",
+              "link": "cue"
             },
             {
-              "from": "an opportunity in delaying the ripening",
-              "to": "(B) → (A)",
-              "k": "기회 → 가정"
+              "from": "If ripening could be slowed down",
+              "to": "an opportunity in delaying the ripening",
+              "k": "(B) → (A)",
+              "link": "bare"
             }
           ],
           "lures": {
@@ -8898,18 +8904,21 @@
           "answer": [
             {
               "from": "Reading on",
-              "to": "(A) → (D)",
-              "k": "계속 읽기"
+              "to": "read the letter thoroughly",
+              "k": "(A) → (D)",
+              "link": "cue"
             },
             {
-              "from": "perhaps she will never know",
-              "to": "(D) → (C)",
-              "k": "알게 된 뒤 갈등"
+              "from": "If I don’t tell Stephanie",
+              "to": "he would feel ashamed",
+              "k": "(D) → (C)",
+              "link": "bare"
             },
             {
               "from": "heard his dad’s words",
-              "to": "(C) → (B)",
-              "k": "조언 → 눈물"
+              "to": "do the right thing",
+              "k": "(C) → (B)",
+              "link": "cue"
             }
           ],
           "lures": {

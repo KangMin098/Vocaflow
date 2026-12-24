@@ -6674,25 +6674,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "the larger purpose of war",
-              "to": "주어진 글 → (B)",
-              "k": "고리",
-              "hook": "the larger purpose of war",
-              "link": "war’s larger purpose"
+              "from": "war’s larger purpose",
+              "to": "the larger purpose of war",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
               "from": "To be political",
-              "to": "(B) → (A)",
-              "k": "고리",
-              "hook": "a political purpose",
-              "link": "To be political"
+              "to": "a political purpose",
+              "k": "(B) → (A)",
+              "link": "cue"
             },
             {
               "from": "one side’s will",
-              "to": "(A) → (C)",
-              "k": "고리",
-              "hook": "an intention, a will",
-              "link": "one side’s will"
+              "to": "an intention, a will",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -7032,25 +7029,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "not cost effective",
-              "to": "주어진 글 → (C)",
-              "k": "고리",
-              "hook": "cost effective",
-              "link": "such cost effectiveness"
+              "from": "such cost effectiveness",
+              "to": "not cost effective",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
-              "from": "is not easy",
-              "to": "(C) → (B)",
-              "k": "고리",
-              "hook": "not easy",
-              "link": "significant externalities"
+              "from": "significant externalities",
+              "to": "looking at private costs",
+              "k": "(C) → (B)",
+              "link": "bare"
             },
             {
-              "from": "at the aggregate level",
-              "to": "(B) → (A)",
-              "k": "고리",
-              "hook": "at the aggregate level",
-              "link": "And this"
+              "from": "at the individual level",
+              "to": "at the aggregate level",
+              "k": "(B) → (A)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -7394,17 +7388,13 @@
           "answer": [
             {
               "from": "more specific than",
-              "to": "앞 고리",
-              "k": "앞 고리",
-              "hook": "more specific",
-              "link": "still not exactly pinpointed"
+              "to": "still 이 이어 갈 말",
+              "k": "앞 고리"
             },
             {
               "from": "But there is more detail",
-              "to": "뒤 고리",
-              "k": "뒤 고리",
-              "hook": "wickedness takes many forms",
-              "link": "nevertheless"
+              "to": "아직 덜 짚였다는 말을 뒤집음",
+              "k": "뒤 고리"
             }
           ],
           "lures": {
@@ -7746,18 +7736,14 @@
         "pairs": {
           "answer": [
             {
-              "from": "protected by copyright",
-              "to": "앞 고리",
-              "k": "앞 고리",
-              "hook": "the expression of an idea",
-              "link": "covers the expression"
+              "from": "the expression of an idea",
+              "to": "보호되는 것이 표현임을 받음",
+              "k": "앞 고리"
             },
             {
-              "from": "expressed in different ways",
-              "to": "뒤 고리",
-              "k": "뒤 고리",
-              "hook": "not the idea itself",
-              "link": "This means, for example"
+              "from": "This means, for example",
+              "to": "아이디어가 아닌 표현의 예",
+              "k": "뒤 고리"
             }
           ],
           "lures": {

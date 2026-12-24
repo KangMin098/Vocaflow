@@ -6641,19 +6641,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "stage fright",
-              "to": "(B) 배우 사례",
-              "k": "앞 끝 → 뒤 머리"
-            },
-            {
-              "from": "The other extreme",
-              "to": "(C) 일반 규칙",
-              "k": "앞 끝 → 뒤 머리"
+              "from": "develop stage fright",
+              "to": "The extreme of this",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
               "from": "The general rule",
-              "to": "(A) So 조언",
-              "k": "앞 끝 → 뒤 머리"
+              "to": "The other extreme",
+              "k": "(B) → (C)",
+              "link": "cue"
+            },
+            {
+              "from": "So, if you are learning",
+              "to": "doing something new",
+              "k": "(C) → (A)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -7019,19 +7022,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "evolution favors those that grow slowly",
-              "to": "(B) 실제 관측",
-              "k": "앞 끝 → 뒤 머리"
+              "from": "This is exactly what we",
+              "to": "evolution favors those that grow slowly",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
-              "from": "This is exactly",
-              "to": "(A) 반문",
-              "k": "앞 끝 → 뒤 머리"
+              "from": "these adaptations",
+              "to": "mature at half the body weight",
+              "k": "(B) → (A)",
+              "link": "cue"
             },
             {
-              "from": "many fewer eggs",
-              "to": "(C) Together this",
-              "k": "앞 끝 → 뒤 머리"
+              "from": "Together this means",
+              "to": "many fewer eggs",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {
@@ -9282,19 +9288,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "later that evening",
-              "to": "(D) 그날 오후 피아노",
-              "k": "때"
+              "from": "that afternoon",
+              "to": "later that evening",
+              "k": "(A) → (D)",
+              "link": "cue"
             },
             {
-              "from": "Keith can’t play tonight",
-              "to": "(C) 연주 거부와 설득",
-              "k": "사건"
+              "from": "Understandably",
+              "to": "in poor condition",
+              "k": "(D) → (C)",
+              "link": "cue"
             },
             {
-              "from": "A few hours later",
-              "to": "(B) 연주",
-              "k": "때"
+              "from": "When Keith began to play",
+              "to": "walked out to the unplayable piano",
+              "k": "(C) → (B)",
+              "link": "cue"
             }
           ],
           "lures": {

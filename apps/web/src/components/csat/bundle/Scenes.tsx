@@ -308,6 +308,7 @@ export function GateScene({ gate, pass, choice, answer, trap, beat = null, capti
 
 // ── 순서 — 단락 사슬: 머리 단서가 앞 단락 꼬리에 걸린다(지시문 8 §2) ─────────
 // 박자 i = i번째 이음매가 걸린다. 걸 고리가 없는 이음매(bare)는 숨기지 않고 「내용으로 잇는다」로 보인다.
+const isChainStep = (k: unknown): boolean => typeof k === 'string' && /^\S.*→\s*\S/.test(k)
 export function ChainScene({ pairs, answer, beat = null, caption }: { pairs: BundlePair[]; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
   const [replay, setReplay] = useState(0)
   const total = pairs.length
@@ -374,7 +375,8 @@ export function AnswerScene(props: { reveal: ItemReveal; answer: number | null; 
   const g = props.reveal.gate
   if (g) return <GateScene gate={g} pass={g.answer} choice={props.answer} answer={props.answer} beat={props.beat} caption={props.caption} />
   const chain = props.reveal.pairs?.answer ?? []
-  if (chain.length && chain.every((p) => p.link)) return <ChainScene pairs={chain} answer={props.answer} beat={props.beat} caption={props.caption} />
+  // 단락 사슬은 순서 자료(k 가 「(A) → (C)」 꼴)일 때만 — 삽입 · 무관한 문장도 link 를 적어 두어 순서 장면이 잘못 열렸다(2026-12-24)
+  if (chain.length && chain.every((p) => p.link && isChainStep(p.k))) return <ChainScene pairs={chain} answer={props.answer} beat={props.beat} caption={props.caption} />
   return <PairAnswerScene {...props} />
 }
 

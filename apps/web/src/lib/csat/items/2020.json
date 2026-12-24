@@ -6735,22 +6735,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "one may ask why audiences",
-              "to": "(C) 반문",
-              "k": "고리",
-              "hook": "fwd"
+              "from": "such movies",
+              "to": "support the dominant culture",
+              "k": "주어진 글 → (C)",
+              "link": "cue"
             },
             {
               "from": "The simple answer to this question",
-              "to": "(B) 답",
-              "k": "고리",
-              "hook": "back"
+              "to": "one may ask why audiences",
+              "k": "(C) → (B)",
+              "link": "cue"
             },
             {
-              "from": "They also tell stories",
-              "to": "(A) 이야기 관습",
-              "k": "고리",
-              "hook": "fwd"
+              "from": "The bad guys are usually punished",
+              "to": "They also tell stories",
+              "k": "(B) → (A)",
+              "link": "bare"
             }
           ],
           "lures": {
@@ -7120,22 +7120,22 @@
         "pairs": {
           "answer": [
             {
-              "from": "This entailed relating the progressive accumulation",
-              "to": "(B) 첫머리",
-              "k": "고리",
-              "hook": "back"
+              "from": "This entailed",
+              "to": "displaying their evolution",
+              "k": "주어진 글 → (B)",
+              "link": "cue"
             },
             {
-              "from": "can be identified precisely",
-              "to": "(A) 답",
-              "k": "고리",
-              "hook": "fwd"
+              "from": "none of which can be identified",
+              "to": "can be identified precisely",
+              "k": "(B) → (A)",
+              "link": "bare"
             },
             {
               "from": "Nor does the traditional view",
-              "to": "(C) 부정 이음",
-              "k": "고리",
-              "hook": "back"
+              "to": "does not allow us to see",
+              "k": "(A) → (C)",
+              "link": "cue"
             }
           ],
           "lures": {

@@ -6602,8 +6602,8 @@
         "pairs": {
           "answer": [
             {
-              "from": "sales account for the rest",
-              "to": "(B) However 가 뒤집음",
+              "from": "However, single-copy sales are important",
+              "to": "sales account for the rest",
               "k": "주어진 글 → (B)",
               "link": "cue"
             },
@@ -6984,8 +6984,8 @@
               "link": "cue"
             },
             {
-              "from": "Sometimes they may not strike",
-              "to": "they = The gods",
+              "from": "they may not strike",
+              "to": "The gods who send disease",
               "k": "(C) → (A)",
               "link": "cue"
             },
@@ -9205,8 +9205,8 @@
         "pairs": {
           "answer": [
             {
-              "from": "it’ll be a great experience",
-              "to": "(C) 출마를 알림",
+              "from": "I’m going for student president",
+              "to": "it’ll be a great experience",
               "k": "(A) → (C)",
               "link": "cue"
             },
@@ -9217,8 +9217,8 @@
               "link": "cue"
             },
             {
-              "from": "felt the need to apologize",
-              "to": "(B) 실제 사과",
+              "from": "I’m so sorry, Steve",
+              "to": "felt the need to apologize",
               "k": "(D) → (B)",
               "link": "cue"
             }

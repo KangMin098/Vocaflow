@@ -8575,20 +8575,20 @@
         "pairs": {
           "answer": [
             {
-              "from": "a seller named Anna",
-              "to": "판매자에게 바로 메시지",
+              "from": "immediately messaged the seller",
+              "to": "a seller named Anna",
               "k": "(A) → (C)",
               "link": "cue"
             },
             {
-              "from": "in front of the building",
-              "to": "건물에 도착",
+              "from": "Arriving at the building",
+              "to": "in front of the building",
               "k": "(C) → (B)",
               "link": "cue"
             },
             {
-              "from": "if you’d like",
-              "to": "Yes, 기꺼이",
+              "from": "Yes, I’d love to",
+              "to": "if you’d like",
               "k": "(B) → (D)",
               "link": "cue"
             }

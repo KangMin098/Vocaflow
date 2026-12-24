@@ -6741,14 +6741,14 @@
         "pairs": {
           "answer": [
             {
-              "from": "Some load their tissues",
-              "to": "Structural defenses — 다른 방어를 더함",
+              "from": "Structural defenses",
+              "to": "Some load their tissues",
               "k": "주어진 글 → (C)",
               "link": "cue"
             },
             {
-              "from": "Nor are individual plants",
-              "to": "이웃에게 알리는 식물",
+              "from": "their same-species neighbors",
+              "to": "Nor are individual plants",
               "k": "(C) → (B)",
               "link": "cue"
             },
@@ -9384,8 +9384,8 @@
         "pairs": {
           "answer": [
             {
-              "from": "So, Sally walked closer.",
-              "to": "다가온 사람에게 고개를 들어 인사",
+              "from": "the old woman looked up",
+              "to": "So, Sally walked closer.",
               "k": "(A) → (D)",
               "link": "cue"
             },
@@ -9396,8 +9396,8 @@
               "link": "cue"
             },
             {
-              "from": "see you again tomorrow",
-              "to": "The following day",
+              "from": "The following day",
+              "to": "see you again tomorrow",
               "k": "(C) → (B)",
               "link": "cue"
             }
