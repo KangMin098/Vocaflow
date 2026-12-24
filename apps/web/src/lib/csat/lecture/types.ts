@@ -37,7 +37,10 @@ export type SegmentLang = 'ko-KR' | 'en-US'
 /** 한 번에 읽히는 단위. 한/영이 섞이면 발음이 무너지므로 언어마다 나눈다. */
 export interface LectureSegment {
   lang: SegmentLang
+  /** 소리에 보내는 글자(소리대로 적는다) */
   text: string
+  /** 화면에 보일 글자 — 소리 글자와 다를 때만(caption-text.ts) */
+  show?: string
 }
 
 /**

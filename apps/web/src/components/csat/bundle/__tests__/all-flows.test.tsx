@@ -155,7 +155,7 @@ async function walk(def: BundleDef, el: ReactElement, mode: Mode, wrongAt: numbe
   let idle = 0
   for (let i = 0; i < 400 && !q(goal); i++) {
     const text = host.textContent ?? ''
-    const leak = /undefined|\bNaN\b|\[object/.exec(text)
+    const leak = /undefined|\bNaN\b|\[object|(?<!\d)0개 자리/.exec(text)
     if (leak) throw new Error(`빈 값이 샜다: …${text.slice(Math.max(0, leak.index - 60), leak.index + 40)}… (${trail.slice(-3).join(' → ')})`)
     // 장면이 바뀌면 그 장면의 「한 번만」 표시를 지운다
     if (!all('bundle-take-piece-').length) for (const k of [...seen]) if (/^(hole|decoy)/.test(k)) seen.delete(k)

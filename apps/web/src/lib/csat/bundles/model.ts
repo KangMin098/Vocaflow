@@ -355,10 +355,12 @@ export function pauseAccepts(pause: FragmentPause): number[] {
   return Array.isArray(pause.accept) ? pause.accept : [pause.accept]
 }
 
-/** 전이 결과 — 점수 말 없이 「기준이 통했나」 세 갈래 */
-export type TransferOutcome = 'held' | 'answer_only' | 'missed'
+/** 전이 결과 — 점수 말 없이 「기준이 통했나」 네 갈래 */
+export type TransferOutcome = 'held' | 'answer_only' | 'no_evidence' | 'missed'
 export function transferOutcome(isCorrect: boolean, evidenceMatch: boolean | null): TransferOutcome {
-  if (isCorrect && evidenceMatch !== false) return 'held'
+  if (isCorrect && evidenceMatch === true) return 'held'
+  // 문장을 짚지 않았으면 「짚은 근거와 이어졌다」 고 말하지 않는다
+  if (isCorrect && evidenceMatch == null) return 'no_evidence'
   if (isCorrect) return 'answer_only'
   return 'missed'
 }

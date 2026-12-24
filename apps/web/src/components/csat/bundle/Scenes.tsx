@@ -398,6 +398,8 @@ function PairAnswerScene({ reveal, answer, beat = null, sentences, caption }: { 
   const cur = pairs[landed - 1]
   const announce = !folded
     ? `${words.past}은 접고, ${words.ask}만 엽니다.`
+    : total === 0
+      ? `${open + 1}번째 문장 — 여기가 ${words.ask}. 정답 ${circled(answer)}.`
     : landed === 0
       ? `${open + 1}번째 문장 — 여기가 ${words.ask}. 이 조각들이 선지로 건너갑니다.`
       : lock
@@ -461,7 +463,8 @@ function PairAnswerScene({ reveal, answer, beat = null, sentences, caption }: { 
             ))}
             <div className={styles.lock} data-on={lock} aria-hidden={!lock}>
               <span className={styles.ring}>{lock ? circled(answer) : ''}</span>
-              <span className="break-keep">{total}개 자리, 모두 맞물렸다</span>
+              {/* 짝 자료가 없는 문항에 「0개 자리」 라고 말하지 않는다 */}
+              <span className="break-keep">{total ? `${total}개 자리, 모두 맞물렸다` : `정답 ${circled(answer)}`}</span>
             </div>
           </div>
         </div>
