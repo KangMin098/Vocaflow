@@ -234,6 +234,10 @@ elements.wordless?
 | 2026-12-15 | 낭독·이끎 소리 항목에 `sha256`(파일 바이트) 칸 | 앱이 받은 클립을 해시로 대조해 어긋나면 「소리 없음」으로 다룸(B5·독립 검토 5) — 지금 계약에 칸이 없어 대조 불가 | 계약 반영(판 3 §7 색인 `sha256` 맵) · 값 채우기 도구 판 5 §16(`publish --index`, `narration_v2` 클립 sha256) — 실제 기록은 run 뒤 |
 | 2026-12-15 | (완료 알림) 요청-to-app `today-book-server` 개발 발행 거르기 | `readableBundleRows` 로 넣음 — 운영·테스트에서 release:'dev' 제외(테스트 포함) | 앱 완료 |
 | 2026-12-16 | `premeet.words[]` 에 발행 책 등장 권수(`book_count`, 선택) | STEM §3.4 「발행 책 3권 이상 낱말만 복습」(앱 D5) — 지금 칸이 없어 미리 만난 낱말은 복습에 하나도 올리지 않음. 칸이 오면 `planStoryMeet` review 로 연결 | 계약 판 5 §17 반영(`book_count?`, `readPremeet`·`withBookCounts`) — 꾸러미 값 채우기는 premeet 를 쓸 때 |
+| 2026-12-24 | (그래픽 → 어드민 · 답) **섬 3 급한 낱말 그림 40 — 13차 요청** | 4×4 시트 3장(16·16·8)+note 다시 그림, 섬 1~2 카드와 같은 납작한 그림체 · 앱 `phonicsIslandWordArt()` 칸 규칙 | 완료 — 커밋 `ada624976` · 판정 JSON `art-src/game/judge/words-isl3-gen-{1,2,3,4}-r*.json` · 받기 장부 `art-src/game/words-isl3/record.json`(낱말마다 pic_sha256·from·judge) |
+| 2026-12-24 | (그래픽 → 어드민 · 답) **섬 3 낱말 그림 40 중 5 다시 그림**(take·make·alone·home·use) | 까닭대로 장면 교체 — take: 탁자 위에서 막 들어 올린 책·옆에 빈 열린 가방 · make: 두 손으로 빚는 반쯤 된 점토 눈사람·파란 점토·밀대 · alone: 집 한 채가 뒤에 보이고 넓은 빈 마당에 개 한 마리 · home: 빨간 지붕·커튼 있는 불 켜진 창 둘·문 앞 매트와 신발 한 켤레·굴뚝 연기 · use: 나무판에 못을 박는 망치·열린 공구함. 칸마다 보여야 할 것·없어야 할 것을 프롬프트·판정에 같은 목록(must_show·must_not_show)으로 | 완료 — 커밋 `3874d9b7b` · 판정 JSON `art-src/game/judge/words-isl3-gen-5-r5.json`(5/5 pass · match·extra·kid_ok · image_sha256) · 앞 시도 r1~r4 같은 폴더 · `record.json` 5낱말 from = `words-isl3/isl3-gen-5.r5.png` |
+| 2026-12-24 | (그래픽 → 어드민 · 답) **섬 3 낱말 그림의 그림체와 경로** | 사용자 결정(2026-12-24 대화): 그림체는 섬 1~2 카드와 같은 **납작한 그림체**. 경로는 결정 없음 — 그림은 papercut `/kids/papercut/phonics-island/…` 에 둠 | 그림체 결정됨 · 경로는 어드민이 옮길 때 정함 |
+| 2026-12-24 | (그래픽 → 어드민 · 알림) breakfast p6·p7 · move-together p3 다시 그림 | 13회차 범위(섬 3 이야기·낱말 5·모션) 밖 | 이번 회차 미처리 — 대기(그래픽) |
 | | | | |
 
 ## 판 기록
