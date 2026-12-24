@@ -210,7 +210,8 @@ const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'and', 'or', 'but', 'is', 'am'
 export function bookTokens(book: Pick<TodayBook, 'pages'>): { counts: Record<string, number>; totalTokens: number } {
   const counts: Record<string, number> = {}
   let totalTokens = 0
-  for (const page of book.pages) for (const raw of page.text.toLowerCase().match(/[a-z']+/g) ?? []) {
+  // 17차: 굽은 따옴표(’ ‘)·변형 아포스트로피(ʼ)는 곧은 따옴표와 같게 — don’t 가 don·t 로 갈라지지 않게(read-aloud-fit 과 같은 원칙).
+  for (const page of book.pages) for (const raw of page.text.toLowerCase().replace(/[‘’ʼ]/g, "'").match(/[a-z']+/g) ?? []) {
     const word = raw.replace(/'s$/, '')
     totalTokens += 1
     if (!FUNCTION_WORDS.has(word)) counts[word] = (counts[word] ?? 0) + 1
