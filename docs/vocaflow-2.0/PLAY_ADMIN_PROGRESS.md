@@ -2,6 +2,14 @@
 
 **2026-12-24 오늘 열린 책 27권 더함(개발 · 누계 읽어 줄 책 56) — 섬 1 유닛 1~5 다섯 편 모두 열림(처음 코스 1→2 · 2→6 · 3→11 · 4→16 · 5→21) · 낭독 요청 92 → publish 꾸러미 27 · 관문 통과 27/79(유닛 맞춤 15 · 구간 가 2 · 섬 2 유닛 맞춤 10) · 개발 발행 27 · 클립 점검 92/92 · course-baseline 같음 · 섬 2·3 남은 47편은 12-25~12-31 어림** (12-23: 29권 · 10차)
 
+## 열리는 책 18차 덧(2026-12-25 아침) — 승인분 · Google TTS 호출 점검 · Batch API 시험
+
+- **승인분(사용자 「승인」)**: 눌러 들을 낱말 클립 **20요청 대기열에 넣고 approved**(59권 요청 id sha `8980827f…` 다시 계산해 같음 · 잠금 안 · 앞 모습 scratchpad `r18/queue-before-press.json`) · 판 15 값 **59권 634낱말 꾸러미에 씀**(`press-write-r18.mts` 계획 sha `7eae3569d827400501b6a3d534cc7512fffd45e505cfb9f2f0a019b88fe4dd21` 두 번 같음 · 새 revision draft · listen_read 는 해시 제외라 elements_sha256 그대로 확인 · 원형 잘못 뗀 두 곳만 쪽 글 꼴로: Different Houses til→tiled · My first pair of shoes stock→stocking — 이 둘 낱말 클립(tiled·stocking)은 아직 요청 안 함).
+- **지금 TTS 호출(대기열 run)**: Interactions API · 하루 100요청(생산 70·고침 20·시험 10) · 17시 KST 리셋 · 7초 간격 · 429 면 그날 멈춤 · 요청 하나에 문장 14·낱말 25 까지 묶고 무음으로 잘라 받아 적기로 검증 · 낱말 요청 하루 6. 12-24: 요청 92 · 받아 적기 260 · 대기 676(승인) → 예상 끝 2027-01-03. 또렷한 벌 통과율 12-23 92% · 12-24 96%.
+- **Batch API 시험(`reviews/r18/tts-batch/`)**: 이 열쇠로 gemini-3.8-flash-tts batchGenerateContent **됨**(2~3분에 끝 · 값 절반 · 대화형 하루 한도와 따로). 다만 generateContent 길이라 ① 말투 지시를 글에 넣으면 **소리로 읽고** ② systemInstruction 은 거절(invalid argument) ③ 짧은 꼬리표 `[…]` 는 문장에선 안 읽고 낱말에선 읽음 ④ `<long pause>` 를 지키지 않아 여러 문장 한 요청은 이웃 문장이 붙음.
+  - 실제 대기 요청으로 같은 검증: 여러 문장 묶음 4요청 **6/55(11%)** · 문장마다 한 요청 **21/27(78%)**(걸린 6 중 4는 이름 Thato 받아 적기) vs 대화형 92~96%.
+  - 판단: 지금 그대로 대기열에 붙이지 않는다 — 말투가 정본(cast 말투 전문)이 아니라 꼬리표로만 들어가 한 책 안에서 대화형 클립과 소리가 섞일 수 있고, 통과율도 낮다. 쓸 길은 「문장마다 한 요청 · 또렷한 벌(한 말투) · 같은 검증 통과분만」 — 들어 보고 정할 표본 wav: scratchpad `r18/batch/ab1/`.
+
 ## 열리는 책 18차(2026-12-25 새벽) — 17차 쓰기 · 섬 3 쓰임 · Gemini 판정기 · 계약 판 15
 
 - **17차 쓰기(사용자 승인 · 전체 sha 8b4f13a4… · 구간 다 몫 f55d5bfd…)** `apply-r17.mts`: 계획 파일을 다시 정규화해 같은 sha 확인 → **59권 씀**(꾸러미 새 revision draft 59 · 카탈로그 play_usage 59, 다 26 먼저 → 라 섬6 33) · 같은 책 둘 중 gdl 판 Sister Where Does the Sun Go at Night?(71dac5c6)은 `--skip`(lets_read 판 24538828 만 넣음) · 앞 모습 백업 scratchpad `r18-apply17-backup.json` · DB 확인: 59권 최신 행 read_aloud 59 · draft 59 · ai_agreement 59.
