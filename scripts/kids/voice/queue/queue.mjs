@@ -25,7 +25,13 @@ export function writeJsonFile(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
   const tmp = `${file}.tmp`
   fs.writeFileSync(tmp, JSON.stringify(value, null, 1) + '\n')
-  fs.renameSync(tmp, file)
+  // Windows: 다른 프로세스가 잠깐 읽고 있으면 rename 이 EPERM/EBUSY — 짧게 기다렸다 다시(19차 · 거두기 반복 중 한 번 남).
+  for (let i = 0; ; i++) {
+    try { fs.renameSync(tmp, file); return } catch (e) {
+      if (!['EPERM', 'EBUSY', 'EACCES'].includes(e.code) || i >= 20) throw e
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100)
+    }
+  }
 }
 
 /** 한도 날: 한국 시간 reset_hour 에 바뀐다. now = Date(주입). 반환 'YYYY-MM-DD'(그 한도 날이 시작된 한국 날짜). */
