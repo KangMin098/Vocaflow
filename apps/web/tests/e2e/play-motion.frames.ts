@@ -56,7 +56,9 @@ const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
 const AUDIO_TYPES: Record<string, string> = { '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg' }
 
 async function open(headless: boolean) {
-  const browser = await chromium.launch({ headless, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required', `--window-size=${VIEW.width + 16},${VIEW.height + 140}`] })
+  // r13: 실제 창(headed)이 다른 창 뒤로 가려지면 크롬이 숨은 창으로 보고 rAF·타이머를 늦춰 섬 준비가 20초 안에 끝나지 않았다 — 가림·배경 늦춤을 끈다
+  const keepAwake = headless ? [] : ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling']
+  const browser = await chromium.launch({ headless, args: [...keepAwake, '--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required', `--window-size=${VIEW.width + 16},${VIEW.height + 140}`] })
   const ctx = await browser.newContext({ viewport: VIEW })
   await ctx.route((url: URL) => /[.](wav|mp3|m4a|ogg)$/.test(url.pathname), (route: any) => {
     const file = path.join(web, 'public', decodeURIComponent(new URL(route.request().url()).pathname))
@@ -64,6 +66,8 @@ async function open(headless: boolean) {
     return route.fulfill({ status: 200, contentType: AUDIO_TYPES[path.extname(file)] ?? 'application/octet-stream', body: readFileSync(file) })
   })
   const page = await ctx.newPage()
+  page.on('pageerror', (e: any) => console.log('페이지 오류', String(e).slice(0, 300)))
+  page.on('crash', () => console.log('페이지 멈춤(crash)'))
   await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
   return { browser, page }
 }
@@ -120,14 +124,25 @@ async function tries(label: string, run: () => Promise<void>): Promise<void> {
   }
 }
 
+// r13: 섬 1 준비 기다리기 — 20초 안에 서지 않으면 한 번 다시 읽고 25초 더 기다린다(바쁜 PC 에서 가끔 처음 읽기가 서지 않았다 · 다시 읽은 수는 결과에 남긴다)
+let readyReloads = 0
+async function readyIsland(page: any) {
+  const loc = page.locator('.pm-island[data-island-no="1"][data-ready=true]').first()
+  try { await loc.waitFor({ timeout: 20000 }) } catch {
+    readyReloads++
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await loc.waitFor({ timeout: 25000 })
+  }
+  return loc
+}
+
 const rows: { mode: string; seg: string; dir: string; box?: number[]; note?: string; spots?: number[][]; pip?: number[]; changed?: boolean; slow?: boolean; shownAt?: number }[] = []
 for (const mode of ['headless', 'headed'] as const) {
   if (want('dive')) {
   const { browser, page } = await open(mode === 'headless')
   // 1) 바다→섬
-  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
-  const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]').first()
-  await island1.waitFor({ timeout: 20000 })
+  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`, { waitUntil: 'domcontentloaded' })
+  const island1 = await readyIsland(page)
   await page.waitForTimeout(2500)
   const box = await island1.boundingBox()
   const diveDir = path.join(OUT, mode, 'dive')
@@ -175,8 +190,8 @@ for (const mode of ['headless', 'headed'] as const) {
   // 5) 활동 시작 전환 — 고르기 두 화면(시작 화면을 2.5초 둔 뒤 누른다)
   if (want('start')) for (const scene of ['player', 'player2']) {
     const { browser: b3, page: p3 } = await open(mode === 'headless')
-    await p3.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`)
-    await p3.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
+    await p3.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`, { waitUntil: 'domcontentloaded' })
+    await readyIsland(p3)
     await p3.evaluate((s: string) => (window as any).__fixtureScene?.(s), scene)
     const go = p3.locator('button[aria-label="안내 듣고 활동 시작"]').first()
     await go.waitFor({ timeout: 20000 })
@@ -233,7 +248,7 @@ for (const mode of ['headless', 'headed'] as const) {
     const { browser: b5, page: p5 } = await open(mode === 'headless')
     try {
     await p5.goto(`${BASE}/__motion?play_art=default&play_gameart=on#map`, { waitUntil: 'domcontentloaded' }) // r10: load 는 미리 받기 그림까지 기다려 바쁜 PC 에서 30초를 넘겼다 — 다음 줄이 섬 준비를 기다린다
-    await p5.locator('.pm-island[data-island-no="1"][data-ready=true]').first().waitFor({ timeout: 20000 })
+    await readyIsland(p5)
     if (slow) await p5.route((u: URL) => /home1-(far|mid|front)/.test(u.pathname), async (route: any) => { await new Promise(r => setTimeout(r, 3000)); await route.continue().catch(() => undefined) })
     await p5.evaluate(() => (window as any).__fixtureScene?.('player'))
     const go5 = p5.locator('button[aria-label="안내 듣고 활동 시작"]').first()
@@ -320,7 +335,7 @@ for (const mode of ['headless', 'headed'] as const) {
     const { browser: b2, page: p2 } = await open(mode === 'headless')
     await p2.addInitScript(() => { try { window.localStorage.setItem('everyen-play-island1-seen-done', JSON.stringify(['m0', 'm1', 'm2', 'm3', 'm4'])) } catch { /* 없음 */ } })
     const camDir = path.join(OUT, mode, 'island-camera')
-    await p2.goto(`${BASE}/__motion?play_art=default&play_gameart=on#motion-island`)
+    await p2.goto(`${BASE}/__motion?play_art=default&play_gameart=on#motion-island`, { waitUntil: 'domcontentloaded' })
     await p2.locator('[data-map-view="island"] .gm-cam').first().waitFor({ timeout: 20000 }).catch(() => undefined)
     // 깃발·자리 단추는 DOM 층(.gm-cam)이 장면 카메라 변수를 받는다 — 움직인 프레임 수를 같이 적는다(0 이면 카메라가 움직이지 않은 것)
     const camP = p2.evaluate(() => new Promise<{ moved: number; frames: number }>(resolve => {
@@ -340,6 +355,8 @@ for (const mode of ['headless', 'headed'] as const) {
   }
 }
 
+console.log(`섬 준비 다시 읽기 ${readyReloads}회`)
+writeFileSync(path.join(OUT, 'ready-reloads.json'), JSON.stringify({ readyReloads }))
 writeFileSync(path.join(OUT, 'rows.json'), JSON.stringify(rows, null, 1))
 const py = spawnSync('python', [path.join(import.meta.dirname, 'play-motion.frames.py'), path.join(OUT, 'rows.json'), path.join(OUT, 'frames.md')], { encoding: 'utf8' })
 process.stdout.write(py.stdout ?? '')
