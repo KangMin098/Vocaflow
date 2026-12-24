@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:20:09.534Z",
+  "generated_at": "2026-12-24T03:25:29.163Z",
   "canon": "docs/vocaflow-2.0/PLAY_GAME_ART_DESIGN.md §7 (여섯 가지 판정)",
   "note": "기준 그림(ref/)이 바뀌면 그 뒤 그림은 모두 다시 만든다.",
   "entries": [
@@ -7410,8 +7410,8 @@
         "ref/ref-props.png",
         "story/unit-fit-hands-help/p1.png"
       ],
-      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the chained page from the same book: keep the same characters and objects identical to it. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my arm and my hand.\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, a close-up seen from over Pip's shoulder (NOT the side-view arm-out pose of the earlier arm page): Pip holds ONE pink paper ARM up in front of itself and looks at its own open HAND, the hand with short rounded paper fingers spread wide, LARGE in the CENTER of the picture, attached to the arm and the same pink as the body; Pip's head is at the side edge, only partly in the frame (one cheek, one eye and the exactly three feathery gill stalks on the visible side of the head, the green striped beanie partly visible), the other arm not visible. Plain soft cream paper backdrop. No other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
-      "attempts": 7,
+      "prompt": "Please create an image (landscape 1536x1024). Use the first three attached images as the exact style, material, lighting and camera reference (the first one is PIP). Attached image 4 is the chained page from the same book: keep the same characters and objects identical to it. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PICTURE BOOK PAGE: one single full-bleed opaque scene for a children's picture book page, camera slightly above eye level, the subject large and clearly readable in the center, simple uncluttered papercraft backdrop. Show ONLY what this sentence says and nothing more: \"I see my arm and my hand.\". SCENE: PIP, exactly the same character as in the first attached reference (pink axolotl, three pairs of feathery side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick pink tail), same proportions and colors, a close-up seen from over Pip's shoulder (NOT the side-view arm-out pose of the earlier arm page): Pip holds ONE pink paper ARM up in front of itself and looks at its own open HAND, LARGE in the CENTER of the picture, attached to the arm and the same pink as the body. The HAND is EXACTLY the reference Pip's hand: a small soft rounded stubby paw, like a rounded mitten, with only THREE very short rounded nub bumps on its top edge (no long fingers, NOT five separate fingers, no thumb sticking out, no finger gaps deeper than the nubs). Pip's head is at the side edge, only partly in the frame (one cheek, one eye and exactly three feathery gill stalks on the visible side of the head, the green striped beanie partly visible), the other arm not visible. Plain soft cream paper backdrop. No other characters or objects. Do not add any extra objects, animals, characters, people, hands, actions or extra copies. Absolutely no text, letters or numbers anywhere (also not on books, cups, boxes, bags or shoes). No border, no frame.",
+      "attempts": 8,
       "verdict": "pass",
       "judgements": [
         {
@@ -7548,6 +7548,29 @@
           "gills": "3/보이지 않음",
           "shoes": null,
           "foot": null,
+          "judged_verdict": "pass"
+        },
+        {
+          "judge_file": "story-unit-fit-hands-help-p2-r8.json",
+          "judge": "codex-cli-independent (ai_review)",
+          "attempt_file": "story/unit-fit-hands-help/p2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "count": null,
+          "fix": null,
+          "note": "핍의 분홍색 팔과 세 개의 짧고 둥근 돌기가 있는 손이 자연스럽게 이어지며 화면 중앙에 크게 보인다. 보이는 쪽 아가미는 세 가닥이고, 반대쪽은 구도상 보이지 않는다.",
+          "gills": "3/화면 밖",
+          "shoes": null,
+          "foot": null,
+          "hand": "stubby",
           "judged_verdict": "pass"
         }
       ]
