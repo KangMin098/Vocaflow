@@ -47,7 +47,8 @@ async function press(locator, label) {
 }
 const adultDoor = () => page.getByRole('button', { name: '보호자와 프로필 보기' }).or(page.locator('[aria-label="보호자 문"]'))
 
-// 1) 홈
+// 1) 홈 — 19차: 로그인 직후엔 홈이 아직 안 그려져 문을 못 찾았다. 보일 때까지(최대 90초) 기다린다.
+await adultDoor().first().waitFor({ state: 'visible', timeout: 90_000 })
 await press(adultDoor(), '보호자 문(들어가기)')
 await passGate(page)
 await page.locator('.kids-profile-list button').filter({ hasText: CHILD_NAME }).click()
