@@ -43,7 +43,9 @@ function judge(it, k) {
     const v = code === 0 ? verdict(it, k) : null
     // 9회차: 작은 판정 모델(JUDGE_MODEL)이 떨어뜨린 시도는 기본 큰 모델로 한 번 더 본다 — 작은 모델이 「원화와 같아서 original 실패」처럼
     //   서로 어긋난 까닭으로 좋은 그림을 거듭 떨어뜨렸다(dress-up p1 r2~r4). 작은 모델 판정은 judge/…-rK.small.json 으로 남긴다.
-    if (v === 'fail' && process.env.JUDGE_MODEL && process.env.JUDGE_ESCALATE !== '0' && !fs.existsSync(judgeFile(it, k).replace(/\.json$/, '.small.json'))) {
+    // 13회차: 쪽 판정은 작은 모델만(JUDGE_ESCALATE=0)이지만, 작은 모델이 fail 인데 고칠 점(fix)이 비어 있는 자기모순 판정(u2-p4 r2: 모든 항목 맞다면서 extra true)은 큰 모델로 한 번 본다
+    const selfContra = v === 'fail' && (() => { try { const d = JSON.parse(fs.readFileSync(judgeFile(it, k), 'utf8')); return !Object.entries(d).find(([x]) => x !== '_meta')[1].fix } catch { return false } })()
+    if (v === 'fail' && process.env.JUDGE_MODEL && (process.env.JUDGE_ESCALATE !== '0' || selfContra) && !fs.existsSync(judgeFile(it, k).replace(/\.json$/, '.small.json'))) {
       fs.renameSync(judgeFile(it, k), judgeFile(it, k).replace(/\.json$/, '.small.json'))
       log(`${it.id} r${k} → fail(작은 모델) · 큰 모델로 다시`)
       const ch2 = spawn('node', ['story/judge.mjs', it.id, String(k)], { cwd: GAME, shell: true, env: { ...process.env, JUDGE_MODEL: '' } })

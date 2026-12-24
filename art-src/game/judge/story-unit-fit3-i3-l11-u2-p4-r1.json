@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l11-u2-p4.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": 1,
+    "fix": "Show exactly one round blue paper bowl of orange-red soup with three soft curling white paper steam ribbons. Remove the extra wavy soup surface marks so the soup reads clearly.",
+    "note": "종이 질감과 따뜻한 빛이 기준 그림과 어울리고, 파란 그릇에 주황빛 수프와 김이 보입니다. 다만 수프 표면의 굵은 물결 장식이 문장에 없는 요소로 읽힐 수 있습니다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "파란 그릇 1개",
+      "주황빛 수프 1그릇",
+      "흰 김 리본 3개",
+      "나무 탁자"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u2/p4.r1.png",
+    "image_sha256": "0538f6a439daecf84300d9beb9c71b378c798c23b55a9f2cc399dfdd70981056",
+    "list": {
+      "must": [
+        "soup, 1 round blue bowl of orange-red soup",
+        "white steam ribbons showing it is hot"
+      ],
+      "not": [
+        "spoon",
+        "other food",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above"
+      ],
+      "look": [
+        "Mom = the mom master (light-purple dress, white flower)",
+        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+        "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+        "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+        "soup = one round blue bowl of orange-red soup with white steam ribbons",
+        "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+        "cookie = the cookie master",
+        "cake = the cake master, one single cake"
+      ]
+    },
+    "question": {
+      "prompt_ko": "피자는 어느 그림에 있었나요?",
+      "target": "pizza",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 2
+    }
+  }
+}

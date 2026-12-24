@@ -32,7 +32,8 @@ const brief = fs.readFileSync(path.join(GAME, 'story/JUDGE_BRIEF.md'), 'utf8')
 // 13회차 규칙 2: 목록이 있는 쪽은 판정표 하나 — 일곱 항목 + 어드민 항목(match·extra·kid_ok·consistent·question_ok). 결과에 그림 sha·모델·항목·목록을 남긴다.
 const LIST = listFor(sid, n)
 const Q = QUESTION[sid]
-const qRole = !Q ? '' : Q.answerPage === n ? `이 쪽은 정답 쪽이다 — 「${Q.target}」가 분명히 보여야 한다` : Q.choicePages.includes(n) ? `이 쪽은 오답 보기 쪽이다 — 「${Q.target}」가 보이면 안 된다` : '이 쪽은 물음 보기가 아니다 — 물음과 어긋나는 것이 없으면 true'
+// 13회차: 작은 모델이 「오답 보기 쪽」을 거꾸로 읽어 대상 없는 쪽을 question_ok false 로 적었다(u2-p4 r2) — 참·거짓 조건을 그대로 적는다
+const qRole = !Q ? '' : Q.answerPage === n ? `이 쪽은 정답 쪽이다 — 「${Q.target}」가 분명히 보이면 question_ok true, 안 보이면 false` : Q.choicePages.includes(n) ? `이 쪽은 오답 보기 쪽이다 — 「${Q.target}」가 보이지 않으면 question_ok true(정상), 보이면 false` : '이 쪽은 물음 보기가 아니다 — 물음과 어긋나는 것이 없으면 question_ok true'
 const UNIFIED = !LIST ? '' : [
   '',
   '## 13회차 판정표 하나(일곱 항목 + 어드민 항목)',
