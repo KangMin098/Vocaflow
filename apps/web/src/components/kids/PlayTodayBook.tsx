@@ -40,7 +40,8 @@ import { PaperStoryMeet } from './papercut/PaperStoryMeet'
 import { ClosedBook } from './papercut/art'
 import { useBookTransition } from './papercut/motion/day/useMotionCover'
 import { PlayWatchStory } from './papercut/motion/day/PlayWatchStory'
-import { watchStoryFor, watchStoryUrl } from '@/lib/play-content/watch-story'
+import { markWatchSeen, readWatchSeen, watchFirstTime, watchStoryFor, watchStoryUrl } from '@/lib/play-content/watch-story'
+import { deviceStorage, kstDay } from '@/lib/play-content/decode-check'
 import './today-book.css'
 import './papercut/paper-today-flow.css'
 
@@ -147,7 +148,10 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
     const meet = todayPick.meet?.length || todayPick.meetNames?.length ? 'meet' : 'read'
     // 쪽 시간(읽은 양)은 책을 펼칠 때부터 — 미리 만나기는 세지 않는다.
     // 책 앞 보는 이야기(오늘의 책 · 주소가 있을 때만) — 다 보거나 건너뛰면 그때 쪽 시계를 켠다(영상 시간은 쪽 시간이 아니다).
-    const watch = motionOn && !!watchStoryUrl(watchStoryFor(book.id), todayPick.motion?.videoBase)
+    // M5(27차 조율 22:40): 그 책을 처음 펼칠 때 한 번만. 틀기 시작한 날을 기기에 적는다(건너뛰어도 본 것으로 — 다시 읽는 날은 바로 책).
+    const story = watchStoryFor(book.id), storage = deviceStorage()
+    const watch = motionOn && !!watchStoryUrl(story, todayPick.motion?.videoBase) && watchFirstTime(story, readWatchSeen(storage, childId ?? ''))
+    if (watch && story && childId) markWatchSeen(storage, childId, story.storyId, kstDay(nowRef.current()))
     setWatching(watch)
     if (meet === 'read' && !watch) startClock(book.pages.length)
     setOpen(true); setStep(meet); setAnswers([]); setPicked(null); setShown(null); setRetellDay(false)

@@ -104,3 +104,38 @@ export function recordWatchListen(storage: KeyValue | null | undefined, childId:
 export function watchListenedSeconds(ledger: WatchLedger, day: string): number {
   return Object.values(ledger[day] ?? {}).reduce((sum, v) => sum + v, 0)
 }
+
+/* ── 처음 펼칠 때 한 번만(M5 · 27차 조율 22:40) ─────────────────────────────── */
+// 보는 이야기는 그 책을 처음 펼칠 때 한 번만 튼다. 다시 읽는 날에는 바로 책이다.
+// 이야기가 나오는 날(처음 트는 날)에는 그날의 낱말 뜻 장면을 0 으로, 유닛 마침을 짧은 판으로 줄인다 — 보는 시간이 학습 시간의 4분의 1을 넘지 않게.
+// 기기에만 남긴다(다른 기기에서는 한 번 더 나올 수 있다). 저장소를 못 쓰면 지금처럼 매번 튼다 — 막지 않는다.
+/** 이야기 id → 처음 튼 날(YYYY-MM-DD, KST) */
+export type WatchSeen = Record<string, string>
+export const watchSeenKey = (childId: string) => `everyen-play-watch-seen:${childId}`
+
+export function readWatchSeen(storage: KeyValue | null | undefined, childId: string): WatchSeen {
+  try {
+    const raw = JSON.parse(storage?.getItem(watchSeenKey(childId)) ?? '{}') as unknown
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+    return Object.fromEntries(Object.entries(raw as Record<string, unknown>).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry[1])))
+  } catch { return {} }
+}
+
+/** 처음 튼 날을 적는다(이미 있으면 그대로 — 가장 이른 날). 저장하지 못하면 false */
+export function markWatchSeen(storage: KeyValue | null | undefined, childId: string, storyId: string, day: string): boolean {
+  if (!storage || !childId || !storyId || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false
+  const seen = readWatchSeen(storage, childId)
+  if (seen[storyId]) return true
+  seen[storyId] = day
+  try { storage.setItem(watchSeenKey(childId), JSON.stringify(seen)); return true } catch { return false }
+}
+
+/** 이 책을 펼칠 때 이야기를 틀까 — 아직 한 번도 틀지 않았을 때만 */
+export function watchFirstTime(story: WatchStory | null, seen: WatchSeen): boolean {
+  return !!story && !seen[story.storyId]
+}
+
+/** 오늘이 「이야기가 나오는 날」인가 — 오늘의 책 이야기를 아직 틀지 않았거나(곧 튼다) 오늘 처음 틀었다 */
+export function isStoryDay(story: WatchStory | null, seen: WatchSeen, today: string): boolean {
+  return !!story && (!seen[story.storyId] || seen[story.storyId] === today)
+}

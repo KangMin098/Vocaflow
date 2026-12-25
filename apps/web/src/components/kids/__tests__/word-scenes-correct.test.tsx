@@ -22,7 +22,8 @@ vi.mock('@/components/kids/papercut/motion/machine/MachineMoment', () => ({
     return <div data-fake-cover="gears" />
   }),
 }))
-vi.mock('@/components/kids/papercut/motion/day/useWordScenes', () => ({ useWordScenes: () => ({ show: mocks.show, clear: () => undefined, layer: null }) }))
+// 진짜 훅처럼: 꺼져 있으면(enabled=false) 계획이 비어 아무것도 띄우지 않는다
+vi.mock('@/components/kids/papercut/motion/day/useWordScenes', () => ({ useWordScenes: (_c: unknown, enabled: boolean) => ({ show: enabled ? mocks.show : async () => undefined, clear: () => undefined, layer: null }) }))
 
 import { KidsCoursePlayer } from '../KidsApp'
 
@@ -38,8 +39,8 @@ beforeEach(() => {
 afterEach(async () => { await act(async () => root.unmount()); host.remove() })
 const click = async (el: Element | null | undefined) => { if (!el) throw new Error('missing element'); await act(async () => { (el as HTMLElement).click() }) }
 
-async function finishFirst(motion: boolean) {
-  await act(async () => root.render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={async () => undefined} {...(motion ? { motion: { gate: false } } : {})} />))
+async function finishFirst(motion: boolean, quietScenes = false) {
+  await act(async () => root.render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={async () => undefined} {...(motion ? { motion: { gate: false } } : {})} quietScenes={quietScenes} />))
   await click(host.querySelector('[data-testid="kids-activity-invitation"] button'))
   await click(host.querySelector('[data-testid="finish-activity"]'))
   await act(async () => { await new Promise(r => setTimeout(r, 0)) })
@@ -60,6 +61,11 @@ describe('낱말 뜻 장면은 맞힌 뒤에만', () => {
   it('맞고 틀림이 없는 활동(null) 뒤에도 건너뛴다', async () => {
     mocks.correct = null
     await finishFirst(true)
+    expect(mocks.show).not.toHaveBeenCalled()
+  })
+  it('이야기가 나오는 날(M5)에는 맞혀도 부르지 않는다', async () => {
+    mocks.correct = true
+    await finishFirst(true, true)
     expect(mocks.show).not.toHaveBeenCalled()
   })
   it('움직임이 꺼져 있으면 부르지 않는다', async () => {

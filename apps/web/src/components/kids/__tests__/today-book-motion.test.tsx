@@ -66,6 +66,17 @@ describe('PlayTodayBook motion wiring', () => {
     expect(flow()!.querySelector('[data-test-page-layer]')).not.toBeNull()
   })
 
+  it('plays the watch story only the first time the book is opened (M5)', async () => {
+    const motion = { videoBase: 'https://cdn.example.org/play-story-anim/v1' }
+    await open(pickOf(watchBookId, motion))
+    expect(flow()!.querySelector('[data-test-watch]')).not.toBeNull()
+    expect(JSON.parse(localStorage.getItem('everyen-play-watch-seen:c1') ?? '{}')).toHaveProperty(WATCH_STORIES[0].storyId)
+    await act(async () => root.unmount()); root = createRoot(host); document.body.querySelector('.pt-flow')?.remove()
+    await open(pickOf(watchBookId, motion))
+    expect(flow()!.querySelector('[data-test-watch]')).toBeNull()
+    expect(flow()!.querySelector('[aria-label="Finish reading"]')).not.toBeNull()
+  })
+
   it('skips the watch story when there is no base or no story for the book', async () => {
     await open(pickOf(watchBookId, { videoBase: null }))
     expect(flow()!.querySelector('[data-test-watch]')).toBeNull()

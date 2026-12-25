@@ -51,7 +51,7 @@ import { usePlayArt } from '@/lib/play-device/art-mode'
 import { PaperHome } from './papercut/PaperHome'
 import { PaperMap } from './papercut/PaperMap'
 import { PaperTrail } from './papercut/PaperTrail'
-import { PaperComplete } from './papercut/PaperComplete'
+import { bookPageCovers, PaperComplete, parseCell } from './papercut/PaperComplete'
 import { PaperCourseGuide } from './papercut/PaperCourseGuide'
 import { PaperCombo, PaperRunMoment } from './papercut/PaperCombo'
 import { PapercutRoot } from './papercut/PapercutRoot'
@@ -224,7 +224,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     return <>
       <PapercutRoot screen="home" inert={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || undefined}>
         <PaperHome course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
-          todayBookCover={book?.pages[0]?.image ? flatArt(book.pages[0].image) : null}
+          todayBookCover={book ? bookPageCovers(book.pages, flatArt).find(src => !parseCell(src)) ?? null : null}
           onTodayBook={() => { const today = document.querySelector<HTMLButtonElement>('[data-destination="today-book"]'); if (today) today.click(); else openBook() }}
           onBooks={openBook}
           onPlay={expansion ? () => { stop(); setPaperHub(true) } : null}
@@ -271,7 +271,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   </main>
 }
 
-export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin, renderComplete, onLastActivity, motion }: { course: KidsCourse; /** PLAY_MOTION_ENABLED 일 때만 온다 — 없으면 전환 층을 그리지 않고 지금처럼 바로 바꾼다 */ motion?: PlayMotionView; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void>; /** 코스를 마친 뒤 완료 화면(없으면 기본 KidsComplete) — 오늘의 책 자리를 붙일 때 */ renderComplete?: () => React.ReactNode; /** 마지막 활동에 들어갈 때 한 번 — 완료 화면 재료를 미리 받을 때(9차) */ onLastActivity?: () => void } & BookBindings) {
+export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin, renderComplete, onLastActivity, motion, quietScenes = false }: { course: KidsCourse; /** 이야기가 나오는 날 — 낱말 뜻 장면을 띄우지 않는다(M5) */ quietScenes?: boolean; /** PLAY_MOTION_ENABLED 일 때만 온다 — 없으면 전환 층을 그리지 않고 지금처럼 바로 바꾼다 */ motion?: PlayMotionView; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void>; /** 코스를 마친 뒤 완료 화면(없으면 기본 KidsComplete) — 오늘의 책 자리를 붙일 때 */ renderComplete?: () => React.ReactNode; /** 마지막 활동에 들어갈 때 한 번 — 완료 화면 재료를 미리 받을 때(9차) */ onLastActivity?: () => void } & BookBindings) {
   const [session, setSession] = useState<Session>({ courseId: course.id, revision: course.revision, index: 0, attempts: [] })
   const [loaded, setLoaded] = useState(false)
   const [exit, setExit] = useState(false)
@@ -294,7 +294,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const stageRef = useRef<HTMLElement>(null)
   const activityCover = useMotionCover('activity', !!motion, stageRef)
   // 방금 다룬 낱말의 뜻 장면(하루 둘까지) — 톱니문 앞에. 꺼져 있거나 계획에 없으면 곧바로 풀린다.
-  const wordScenes = useWordScenes(course, !!motion, session.index)
+  const wordScenes = useWordScenes(course, !!motion && !quietScenes, session.index)
   useEffect(() => () => { generation.current += 1 }, [])
   useEffect(() => {
     const identity = `${courseId}:${revision}`
@@ -413,8 +413,8 @@ export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBe
     const met = metWordCounts(course, metBefore)
     return <>
       <PapercutRoot screen="complete">
-        <PaperComplete course={course} wordsToday={met.today} wordsNew={met.fresh} metBefore={metBefore} bookCover={book?.pages[0]?.image ? flatArt(book.pages[0].image) : null}
-          coverFallbacks={[...(coverFallbacks ?? []), ...(book?.pages.slice(1).map(page => page.image).filter(Boolean).map(image => flatArt(image)) ?? [])]}
+        <PaperComplete course={course} wordsToday={met.today} wordsNew={met.fresh} metBefore={metBefore} bookCover={book ? bookPageCovers(book.pages, flatArt)[0] ?? null : null}
+          coverFallbacks={[...(coverFallbacks ?? []), ...(book ? bookPageCovers(book.pages, flatArt).slice(1) : [])]}
           onHello={() => void play(course.completeAudio)}
           onBook={book && canFree ? () => { setBookOpen(true); const cue = startCueSrc(book); if (cue) void play(cue); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) } : null}
           todayBook={todayBook} praise={praiseChild ? <PlayPraiseButton childId={praiseChild} play={src => void play(src)} /> : undefined} homeHref={PLAY_APP_PATH} />

@@ -11,6 +11,11 @@ export type MotionCover = (typeof MOTION_PLACES)[MotionPlace]
 export type PlayMotionView = {
   /** 「한 번 더」 성문 다리를 권해도 되는가(unit-fit-big-small 을 마친 아이만) */
   gate: boolean
+  /**
+   * 이 코스를 마친 뒤 오늘의 책 — 보는 이야기가 있는 책일 때만 그 책 id(영상 주소가 있을 때만 서버가 싣는다).
+   * 기기의 「처음 튼 날」과 맞춰 오늘이 이야기 나오는 날이면 뜻 장면 0 · 유닛 마침 짧은 판(M5 · watch-story.ts isStoryDay).
+   */
+  storyBookId?: string
 }
 
 /**

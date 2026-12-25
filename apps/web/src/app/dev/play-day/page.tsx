@@ -19,18 +19,21 @@ import { notFound } from 'next/navigation'
 
 import { buildIslandOne } from '@/lib/play-content/island-one'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
+import { WATCH_STORIES } from '@/lib/play-content/watch-story'
 
 import { PlayDayDev } from './day'
 
 export const dynamic = 'force-dynamic'
 
-export default function Page({ searchParams }: { searchParams: { unit?: string; day?: string; motion?: string } }) {
+export default function Page({ searchParams }: { searchParams: { unit?: string; day?: string; motion?: string; story?: string } }) {
   if (process.env.NODE_ENV === 'production') notFound()
   const unit = searchParams.unit ?? 'my-room', { courses } = unit.startsWith('i2-') ? buildLetterIsland() : buildIslandOne()
   const own = courses.filter(c => c.unitId === unit), last = own[own.length - 1]
   if (!last) notFound()
   const whole = own.find(c => String(c.dayInUnit) === searchParams.day)
-  if (whole) return <PlayDayDev motion={searchParams.motion !== 'off'} course={whole} />
+  // ?story=1: 오늘의 책에 보는 이야기가 있는 날로 본다(M5 — 뜻 장면 0 · 유닛 마침 짧은 판)
+  const story = searchParams.story === '1' ? WATCH_STORIES[0].bookId : undefined
+  if (whole) return <PlayDayDev motion={searchParams.motion !== 'off'} course={whole} storyBookId={story} />
   const listens = own.flatMap(c => c.activities).filter(a => a.kind === 'listen').slice(0, 2)
-  return <PlayDayDev motion={searchParams.motion !== 'off'} course={{ ...last, activities: listens }} />
+  return <PlayDayDev motion={searchParams.motion !== 'off'} course={{ ...last, activities: listens }} storyBookId={story} />
 }

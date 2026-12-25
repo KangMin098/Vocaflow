@@ -10,6 +10,7 @@ import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled } from './rewards-server'
 import { loadUnitCheckFor } from './unit-check-server'
 import { loadPlayMotionView, playMotionEnabled } from './motion-server'
+import { loadStoryBookId } from './story-day-server'
 
 export async function loadPlayCourse(): Promise<PlayCourseData> {
   const account = await loadKidsAccount()
@@ -32,8 +33,14 @@ export async function loadPlayCourse(): Promise<PlayCourseData> {
   if (!availability.course) return { view: 'home', availability, curriculum: state }
   const course = availability.course
   // 움직임 공장 부품(PLAY_MOTION_ENABLED): 꺼져 있으면 motion 키를 넣지 않는다 — 스냅샷이 지금과 같다.
-  const motion = playMotionEnabled() ? { motion: await loadPlayMotionView(child, state.completedCourseIds, course.id) } : {}
+  const motion = playMotionEnabled() ? { motion: await playMotion(child, state.completedCourseIds, course.id) } : {}
   const shared = { key: `${child}:${course.id}:${course.revision}`, childId: child, course, rewardsEnabled: kidsRewardsEnabled(), ...motion }
   if (state.status === 'done_today' || state.status === 'complete') return { view: 'complete', ...shared }
   return { view: 'player', ...shared, initialProgress: state.activityIndex }
+}
+
+/** 코스 화면 움직임 설정 + 오늘의 책 이야기(있을 때만 키를 싣는다 — 없으면 지금과 같은 값) */
+async function playMotion(child: string, completedCourseIds: readonly string[], courseId: string) {
+  const [view, storyBookId] = await Promise.all([loadPlayMotionView(child, completedCourseIds, courseId), loadStoryBookId(child, courseId, new Date())])
+  return storyBookId ? { ...view, storyBookId } : view
 }
