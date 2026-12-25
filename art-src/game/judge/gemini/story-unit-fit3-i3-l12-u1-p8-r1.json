@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u1-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "흰 우주복을 입고 양팔을 든 행복한 아기 아홀로틀이 단독으로 잘 표현되었으며, 양옆 아가미도 3쌍으로 정확하고 앞 쪽 배경과 일관됩니다.",
+    "seen": [
+      "아기 아홀로틀 1",
+      "초록 풀밭 언덕",
+      "연보라색 하늘"
+    ],
+    "gaze": "아기 아홀로틀이 정면을 보며 활짝 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:18:09.553Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p8.r1.png",
+    "image_sha256": "1a8150fa3aaadc3527f8acb9783f970a51ddf069454434f27c3243c1d0568aa5",
+    "seconds": 8,
+    "tokens": 9987
+  }
+}
