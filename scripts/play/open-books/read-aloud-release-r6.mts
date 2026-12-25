@@ -29,6 +29,9 @@ for (let from = 0; ; from += 500) {
 const latest = new Map<string, Row>()
 for (const r of rows) if (!latest.has(r.book_id)) latest.set(r.book_id, r)
 const cand = [...latest.values()].filter((r) => r.elements.read_aloud && ['draft', 'in_review'].includes(r.status) && r.elements.release === undefined)
+// 19·20차 4번 규칙: --only <책 id 목록 파일(줄마다)> — 그 책만 후보(유닛 맞춤·구간 가·나만 바로 발행 · 다·라는 그 섬 코스가 서기 전 발행 안 함)
+const only = val('only') ? new Set(fs.readFileSync(val('only')!, 'utf8').split(/\r?\n/).map((x) => x.trim()).filter(Boolean)) : null
+if (only) cand.splice(0, cand.length, ...cand.filter((r) => only.has(r.book_id)))
 
 // 9차: 책마다 처음 나오는 섬 1 코스(course-fit.mts --out 결과 · 앱 readAloudChoice) — 표시용, 계획 sha 에는 넣지 않는다
 type Fit = { id: string; first: number | null; unitNo?: number | null; day?: number | null }
