@@ -1,26 +1,34 @@
 # Play 통합 가지 상태 — main 통합 계획의 바탕 자료
 
-> 2026-12-25 25차 기준. 가지 `feat/play-integration`(`D:/workspace/Vocaflow-play-integration`) · 비교 대상 로컬 `main`.
-> DB 상태는 개발 DB `jajenrevcbmrpaliomxv` 를 읽기 전용 SELECT 로 확인했다. 이 문서를 쓰며 DB 에 쓴 것은 없다.
+> 2026-12-25 27차 기준(25차 판을 고침). 가지 `feat/play-integration`(`D:/workspace/Vocaflow-play-integration`) · 비교 대상 로컬 `main`.
+> DB 상태는 개발 DB `jajenrevcbmrpaliomxv` 를 읽기 전용 SELECT 로 확인했다(25차). 26·27차에는 DB·Storage 에 쓴 것이 없다.
 
 ## 1. main 과의 거리
 
 | 항목 | 값 |
 | --- | --- |
-| 통합 가지 HEAD | 24차 끝 `d7dd32867` 에서 셈 — 25차 커밋 3개는 §6 (더하면 241) |
-| main HEAD | `a09e8d550` |
-| 통합 가지에만 있는 커밋 | **238**(병합 커밋 포함 · 첫 커밋 2026-12-21) |
-| main 에만 있는 커밋 | **70**(마지막 맞춤 `dd2f68f20` = main `df7222f1b` 이후) |
-| 바뀐 파일(main...HEAD) | 2,040 · 약 59만 줄 추가 |
-| 파일이 많은 곳 | `art-src/game` 827 · `scripts/play` 405 · `public/kids/papercut` 259 · `components/kids` 222 · `lib/play-content` 57 · `public/kids/media` 55 · `lib/play-factory` 49 · `app/kids` 48 |
-| Play 밖 코드 | `lib/scriptquiz/questions.ts`(`1476a45ec` · tsc 정리 7+/12−) · `lib/analytics/events.ts` · `app/admin/play` 2 · `scripts/db` 러너 3 · `pnpm-lock.yaml` |
+| 통합 가지 HEAD | 27차 「섞기 전」 커밋 `8e8c75e9e` 에서 셈(이 문서 커밋은 빼고) |
+| main HEAD | `2dbe9c364` |
+| 통합 가지에만 있는 커밋 | **415**(병합 커밋 포함) |
+| main 에만 있는 커밋 | **72**(merge-base `df7222f1b` 이후) |
+| 바뀐 파일(main...HEAD) | 3,957 · 약 71만 줄 추가 · 1,371줄 삭제 |
+| 합친 가지 | feat/play-world `a68394881`(묶음 O 까지) · feat/play-papercut `3db05e121` · feat/play-method(진행 기록 26차 이어서까지) |
+| 뺀 것 | papercut 의 stage-engine 묶음(`e7d3b2efd` · `a685a3ebd` · `f109a5c7f`) — 앱 코드만 `0fdb0094d` 로 되돌림(papercut 기록 「통합 보류」) |
 
-**지금 main 을 합치면 충돌 6개**(`git merge-tree` 로 확인 · 작업 트리 변경 없음):
-- `scripts/kids/voice/gemini-tts.mjs`
-- `scripts/kids/voice/queue/{cli,queue,run,verify}.mjs`
-- `docs/vocaflow-2.0/PLAY_CONTRACT_HANDOFF.md`
+### 1-1. main 합치기 예행(27차 · 합치지 않음)
 
-음성 대기열 다섯 개는 main 쪽이 더 새 판이다(`a09e8d550` · `65cda4446` · `0c4cd188c` 등 음성 커밋). 그래서 main 판을 기준으로 두고, 통합 가지에서 더한 부분만 다시 얹는 것이 안전하다. 문서 하나는 두 쪽 표를 합친다.
+`git merge-tree --write-tree main HEAD` → 충돌 6개(작업 트리·인덱스 변경 없음). 각 파일을 merge-base·main·통합 세 판으로 꺼내 `git merge-file` 로 충돌 덩어리를 보고, 통합 가지가 더한 줄이 main 판에 있는지 줄마다 대조했다.
+
+| 파일 | 충돌 덩어리 | 남길 쪽 | 근거 |
+| --- | --- | --- | --- |
+| `scripts/kids/voice/gemini-tts.mjs` | 1 | **main** | 통합 쪽이 더한 10줄(N5 셈 기호 · 숫자+수 낱말 짝 `pairOnce`)이 main 에 모두 있다. main 은 「붙여 쓴 + =」 띄우기를 더 가졌다 |
+| `scripts/kids/voice/queue/cli.mjs` | 2 | **main** | 통합 쪽 26줄 중 25줄이 main 에 있다. 빠진 1줄은 `runDay(… order: await loadOrder(…))` 옛 호출 — main 은 `runOrder()`(재고 차례 + 책 끝내기 차례)로 바꿨다 |
+| `scripts/kids/voice/queue/queue.mjs` | 2 | **main** | 통합 쪽 4줄은 `pickToday(q,key,cfg,order)` 옛 서명·주석이다. main 판 `pickToday(…, { share, skip })` 과 `budgetLane` 이 재고 차례(`773f1a762`)를 그대로 품는다 |
+| `scripts/kids/voice/queue/run.mjs` | 4 | **main** | 빠진 5줄은 「통과 조각만 하나씩 다시 받아 적기」의 옛 꼴이다. main 은 같은 일을 `listen(wavPart(…))` 한 줄로 한다(main `run.mjs:166`) |
+| `scripts/kids/voice/queue/verify.mjs` | 3 | **main** | 이웃 문장 섞임 검사(`1524d1a5b`)는 main `9e09d5426` 에 같은 꼴로 있다. 빠진 1줄은 `single_transcript_mismatch` 의 옛 조건 — main 은 같은 소리 낱말(`homophoneOf`) 예외를 더했다 |
+| `docs/vocaflow-2.0/PLAY_CONTRACT_HANDOFF.md` | 1 | **둘 다** | 충돌 덩어리는 통합 쪽 요청 표 57줄 · main 쪽 빈 덩어리다. main 의 판 4 절(`next_app`)·12-16 표 두 줄은 충돌 없이 들어온다 → 통합 쪽 덩어리를 그대로 둔다 |
+
+정리: 음성 대기열 다섯 개는 **main 판을 그대로 쓰고 통합 쪽에서 다시 얹을 것이 없다**(줄 대조 기준 · 실제 합치기 뒤 `scripts/kids/voice` 시험을 돌려 확인해야 한다). 문서 하나는 통합 쪽 덩어리를 남긴다.
 
 ## 2. DB — 이미 들어간 것과 승인 대기
 
@@ -87,7 +95,7 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 2. B1 기준일(12-26)을 통합 날짜에 맞출지.
 3. A1~A6 · B1 · C1 승인 — 순서는 §2-2 표 그대로.
 4. `20261221100000` 을 `schema_migrations` 에 기록할지(이미 적용된 상태).
-5. 음성 대기열 충돌 다섯 개는 main 판 기준으로 푼다.
+5. 음성 대기열 충돌 다섯 개는 main 판을 그대로 쓴다(§1-1).
 6. 남은 한국어 아이 화면 18개(모두 플래그 뒤) — 통합을 막지는 않는다.
 
 ## 5. 알려진 가장자리
@@ -103,3 +111,26 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 | `f4366d8f1` | 출시 이력 SQL 계획(A3)과 앱 쪽 이력 읽기 |
 | `535999b47` | 10.4 「New words!」 확인(fixture·시험 · DB 변경 없음) |
 | (이 문서) | 통합 상태 한 쪽 |
+
+## 7. 스위치와 검사(27차)
+
+| 환경값 | 읽는 곳 | 없을 때 |
+| --- | --- | --- |
+| `PLAY_MOTION_ENABLED='1'` | `app/kids/_data/motion-server.ts` | 움직임(톱니문 · 낱말 뜻 장면 · 유닛 깃발) 꺼짐 |
+| `PLAY_STORY_VIDEO_BASE` | 같은 파일 | 「보는 이야기」 숨김(mp4 는 `apps/web/public` 에 넣지 않는다 · Storage 계획은 27차 기록) |
+| `PLAY_CHOICE_SHUFFLE_SINCE`(시간대 있는 ISO) | `app/kids/_data/shuffle-since-server.ts` | 아무것도 빼지 않는다. 있으면 그 앞의 섞는 종류(R16 `ORDERED_KINDS`) 코스 영수증을 계단 · 보호자 네 칸 · 복습 근거에서 빼고 주간 리포트에 「섞기 전」 칸으로 따로 보인다. DB 는 고치지 않는다 |
+
+26차 이어서 `8adb3e91b` 에서: `pnpm test:play` 451파일 5,149 시험 통과 · 전체 tsc 13건(모두 기존 — admin `.next/types` 6 · `tests/e2e/play-motion.toys.ts` 7) · CI 모드 `next build` 383/383 쪽. 27차 HEAD 의 전체 검사는 27차 진행 기록에 적는다.
+
+## 8. 26·27차 커밋(통합 가지)
+
+| 커밋 | 내용 |
+| --- | --- |
+| `c90fa9ec6` | 유닛 깃발이 종이 붙잡기 층에 가리지 않게(`releaseHold`) |
+| `b6bcef842` · `2ac3d0fd8` | feat/play-world 합치기 — 묶음 J·K·L, 이어서 M·N·O(메시지에는 `53247421d` 로 적었으나 실제로 합친 것은 `a68394881` 묶음 O 까지) |
+| `bc4d8a225` | feat/play-papercut `3db05e121` 합치기 |
+| `0fdb0094d` | stage-engine 앱 코드 되돌림 |
+| `6a16cb53e` · `8adb3e91b` | 낱말 뜻 장면을 하루 흐름에 — 맞힌 뒤에만 |
+| `0d16cc5f0` | feat/play-method 진행 기록 합치기 |
+| `8e8c75e9e` | 「섞기 전」 첫 응답(§7) |
+| (이 문서) | 27차 상태 · 합치기 예행 표 |
