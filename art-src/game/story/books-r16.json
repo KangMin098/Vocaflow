@@ -350,18 +350,23 @@
     {
      "n": 9,
      "text": "I think the baby can draw the sun. We can draw and draw!",
-     "scene": "the SAME stack of blank white drawing paper as the l12u3-paper master, a little bigger stack, lying flat on the meadow seen from slightly above, large and centered, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Nothing is drawn on the paper. Only the paper, no baby, no pencil, no characters, no other objects.",
+     "scene": "the SAME baby axolotl as the baby master sitting on the grass on the LEFT next to the SAME stack of blank white drawing paper as the l12u3-paper master (on the meadow, right), the baby looking up at the SAME sun as the sun master high in the plain light-blue paper sky (eyes on the sun, not at the viewer), on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Nothing is drawn on the paper. Only the baby, the paper and the sun, no pencil, no other characters or objects.",
      "masters": [
-      "l12u3-paper"
+      "baby",
+      "l12u3-paper",
+      "sun"
      ],
      "chain": true,
      "must": [
-      "paper stack (l12u3-paper master), blank white, on the meadow"
+      "baby (baby master), left, sitting, looking up at the sun (not at the viewer)",
+      "paper stack (l12u3-paper master), blank white, on the meadow, right",
+      "the sun (sun master), exactly 1, high in the sky"
      ],
      "not": [
       "a sun drawn on the paper",
-      "the baby",
-      "a pencil"
+      "a pencil",
+      "any drawing on the paper",
+      "other characters"
      ]
     }
    ]
