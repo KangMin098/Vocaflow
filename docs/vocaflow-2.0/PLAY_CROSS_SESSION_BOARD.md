@@ -13,10 +13,11 @@
 | 6 | 앱 | 통합 가지의 `test:play` 실패 둘 | **닫음** |
 | 7 | 앱 | **유닛 깃발 — `PlayCourseView` 세 줄 + 이 가지 합치기** | **닫음** (`726920b83`) |
 | 8 | 앱 | 「한 번 더」 화면만 옛 그림이다 | **닫음** (`d82133a37`) |
-| 5 | 조율 | **합치기 요청 — 이 가지 끝까지(K · L · M)** | 기다림 |
+| 5 | 조율 | **합치기 요청 — 이 가지 끝까지(K · L · M · N)** | 기다림 |
 | 9 | 앱·어드민 | 가게와 부엌 장면 | 기다림 |
 | 10 | 앱 | 날씨 여덟 장면 | 기다림 |
 | 11 | 앱·어드민 | 글자 친구 — 낱말 만들기 · 글자 바꾸기 | 기다림 |
+| 12 | 앱 | **낱말 뜻 장면 잇기 — 이 가지 합치기 + `word-scenes.patch`** (9 · 10 · 11 을 한 번에) | 기다림 |
 
 ---
 
@@ -167,5 +168,15 @@
 - **앱:** `motion/letters/LetterMoment.tsx` 의 `WordBuild`(units · picture · line)와 `WordSwap`(from · to · line). `letter-tiles` 를 맞힌 뒤, `word-change` 뒤에 쓸 수 있다. 보는 법: `/dev/play-machine` 의 `c·a·t`, `cat → hat`.
 - **앱이 정할 것:** 글자의 모습이 앱의 조각(색 종이 위의 검은 글자)과 다르다. 앱에 맞추기를 바라면 답에 적어 달라. 이쪽에서 `letters.css` 를 고친다.
 - **어드민:** 낱소리(/k/ · /a/ · /t/) 녹음이 있으면 글자가 깨어날 때 붙일 수 있다. 지금 있는 `letter-*.wav` 는 글자 이름이라 쓰지 않았다. 믿을 수 있는 녹음이 없으면 지금처럼 소리 없이 둔다.
+- **상태:** 기다림
+- **답:**
+
+## 12. 앱 ← 낱말 뜻 장면을 하루 흐름에
+
+- **왜:** 9 · 10 · 11 의 장면을 하나씩 붙이지 않아도 된다. 어느 활동 뒤에 무엇이 나올지는 이쪽이 정해 두었다(`play-world/WORD_SCENE_MAP.md`).
+- **할 것:** ① 이 가지를 합친다. ② `git apply docs/vocaflow-2.0/play-world/word-scenes.patch` — `KidsApp.tsx` 네 곳(불러오기 · 손잡이 · 톱니문 앞에서 `show` · 층)과 `play-motion-day.test.tsx` 한 줄. `PLAY_MOTION_ENABLED` 가 꺼져 있으면 지금과 똑같다.
+- **보는 법:** `/dev/play-day?unit=sky-things&day=1`(첫 활동 뒤 해), `?unit=warm-cold&day=1`, `?unit=i2-l10-u1&day=3`(글자가 hat 으로).
+- **정할 것이 있으면:** 하루 둘이 많으면 `SCENES_PER_COURSE` 하나만 바꾸면 된다.
+- **알림:** `play-screens.css` 의 `.kids-course > div` 규칙이 코스 안에 얹는 모든 층을 격자로 바꾼다. 다른 층을 얹을 때도 안쪽에 `position: absolute; inset: 0` 틀이 필요하다.
 - **상태:** 기다림
 - **답:**

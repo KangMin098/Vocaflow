@@ -9,9 +9,9 @@ import { buildMarketScene, type MarketAssets } from './market-scene'
 
 type Common = MomentCommon & { assets: MarketAssets; item: string }
 /** item = 구워져 나올 것의 그림(빵·케이크처럼 굽는 것만 넘긴다) */
-export function OvenBake({ assets, item, length = 'full', ...rest }: Common & { length?: 'full' | 'short' }) {
+export function OvenBake({ assets, item, length = 'full', auto = false, ...rest }: Common & { length?: 'full' | 'short'; /** 누르기를 기다리지 않는다(활동 사이에 뜻만 보여 줄 때) */ auto?: boolean }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildMarketScene(ctx, io, { name: 'oven', assets, item }), [assets, item])
-  return <MomentShell name="oven" build={build} first={null} afterTap={length === 'short' ? 'bake-short' : 'bake'} tapLabel="Bake" {...rest} />
+  return <MomentShell name="oven" build={build} {...(auto ? { first: length === 'short' ? 'bake-short' : 'bake' } : { first: null, afterTap: length === 'short' ? 'bake-short' : 'bake', tapLabel: 'Bake' })} {...rest} />
 }
 export type CountTo = 1 | 2 | 3 | 4 | 5
 /** 다 올라간 뒤에 그 수를 들려준다 */

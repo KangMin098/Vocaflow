@@ -1,0 +1,102 @@
+// apps/web/src/components/kids/papercut/motion/day/word-scenes.ts
+// 낱말 → 장면 표와 하루 계획 — 어느 활동 뒤에 어느 낱말의 장면이 나오는가. 화면을 모르는 판단이고, 같은 코스면 늘 같은 답이다(미리 받을 수 있게).
+//
+// 규칙(PLAY_MOTION_FACTORY_DESIGN §8 M1~M9):
+//   · 방금 끝낸 활동에서 아이가 다룬 그 낱말만(M1). 보기로 스친 낱말은 쓰지 않는다.
+//   · 한 코스에 둘까지, 이어진 두 활동 뒤에 잇달아 넣지 않는다(M4 · M5).
+//   · 마지막 활동 뒤에는 넣지 않는다 — 거기는 「한 번 더」 · 유닛 깃발 · 마침 화면의 자리다.
+//   · 맞고 틀림과 상관없다. 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
+import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contracts'
+
+export type CountTo = 1 | 2 | 3 | 4 | 5
+export type WordScene =
+  | { scene: 'weather'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' | 'rain' | 'snow' | 'wind' }
+  | { scene: 'crane'; word: 'up' | 'down' }
+  | { scene: 'oven'; word: 'bread' | 'cake' }
+  | { scene: 'count'; word: string; count: CountTo }
+  | { scene: 'more' | 'give' | 'in'; word: string }
+  | { scene: 'item'; word: string }
+  | { scene: 'build'; word: string; units: string[] }
+  | { scene: 'swap'; word: string; units: string[]; from: { word: string; units: string[] } }
+/** audio = 그 코스가 이미 쓰는 녹음. 없는 소리를 만들지 않는다 */
+export type PlannedScene = WordScene & { audio: string }
+export type ScenePlan = ReadonlyMap<number, PlannedScene>
+
+/** 낱말 그림이 있어야 하는 것은 art 표로 거른다 */
+type Art = Readonly<Record<string, string>>
+const WEATHER = new Set(['sun', 'moon', 'star', 'hot', 'cold', 'rain', 'snow', 'wind'])
+const NO_PICTURE = new Set(['rain', 'snow', 'wind'])
+const COUNTS: Readonly<Record<string, CountTo>> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
+/** 기계에서 나와도 어색하지 않은 물건. 살아 있는 것 · 사람 · 몸 · 색은 넣지 않는다 */
+const ITEMS = new Set(['book', 'cup', 'hat', 'bag', 'box', 'shoe', 'car'])
+
+/** 낱말의 뜻을 보여 주는 장면. 없으면 null */
+export function meaningScene(raw: string, art: Art): WordScene | null {
+  const word = raw.toLowerCase()
+  if (WEATHER.has(word)) return NO_PICTURE.has(word) || art[word] ? { scene: 'weather', word: word as 'sun' } : null
+  if (word === 'up' || word === 'down') return { scene: 'crane', word }
+  if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
+  if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null
+  if (word === 'more' || word === 'in') return art.bread ? { scene: word, word } : null
+  if (word === 'give') return art.bread && art.cat ? { scene: 'give', word } : null
+  return ITEMS.has(word) && art[word] ? { scene: 'item', word } : null
+}
+
+const PAIRS = ['sh', 'ch', 'th', 'ck', 'ng', 'ss', 'll', 'ff', 'zz']
+/** 한 조각이 한 소리인 짧은 낱말만 조각으로 나눈다(자음 하나둘 · 모음 하나 · 자음 하나둘). 아니면 null — 규칙대로 읽히지 않는 낱말은 만들지 않는다 */
+export function spellUnits(raw: string): string[] | null {
+  const word = raw.toLowerCase(), units: string[] = []
+  for (let i = 0; i < word.length;) { const two = word.slice(i, i + 2), u = PAIRS.includes(two) ? two : word[i]; units.push(u); i += u.length }
+  const vowels = units.filter(u => /^[aeiou]$/.test(u)).length, at = units.findIndex(u => /^[aeiou]$/.test(u))
+  if (!/^[a-z]+$/.test(word) || vowels !== 1 || at < 1 || at > 2 || units.length - at - 1 < 1 || units.length - at - 1 > 2) return null
+  if (/^[rwy]/.test(units[at + 1]) || /y/.test(word.slice(1))) return null // car · cow · day: 모음이 제 소리를 내지 않는다
+  return IRREGULAR.has(word) ? null : units
+}
+/** 글자는 짧지만 규칙대로 읽히지 않는 낱말 */
+const IRREGULAR = new Set(['son', 'two', 'who', 'put', 'pull', 'push', 'full', 'was', 'cold', 'gold', 'milk', 'child', 'kind', 'find', 'walk', 'talk', 'ball', 'wall', 'tall', 'call', 'fall', 'small', 'bath', 'wash', 'want', 'both', 'most', 'post'])
+
+/** 이 활동에서 아이가 다룬 낱말(보기로 스친 것은 뺀다) */
+export function handledWords(a: KidsActivity): KidsWord[] {
+  switch (a.kind) {
+    case 'listen': case 'listen-find': case 'listen-move': case 'word-find': case 'listen-color': case 'initial': case 'final': case 'repeat': case 'missing-letter': case 'letter-tiles': case 'spell-pick':
+    case 'word-change': case 'rhyme-match': case 'read-pick': case 'sentence-blank': case 'say-picture': case 'write-picture': return [a.target]
+    case 'listen-order': case 'picture-match': case 'word-bingo': return a.sequence
+    case 'picture-card': case 'chant': case 'read-match': return a.words
+    default: return []
+  }
+}
+const SPELLING: ReadonlySet<KidsActivity['kind']> = new Set(['letter-tiles', 'missing-letter', 'spell-pick', 'write-picture', 'read-pick'])
+type Option = { index: number; plan: PlannedScene; rank: number }
+
+/** 한 활동 뒤에 놓을 수 있는 장면들. rank 0 = 뜻 · 글자, 1 = 물건 기계(뜻이 옅다) */
+export function sceneOptions(a: KidsActivity, art: Art): PlannedScene[] {
+  if (a.kind === 'word-change') {
+    const from = spellUnits(a.from.word), units = spellUnits(a.target.word)
+    if (from && units && from.length === units.length && from.filter((u, i) => u !== units[i]).length === 1 && art[a.from.word.toLowerCase()] && art[a.target.word.toLowerCase()]) return [{ scene: 'swap', word: a.target.word.toLowerCase(), units, from: { word: a.from.word.toLowerCase(), units: from }, audio: a.target.audio }]
+  }
+  return handledWords(a).flatMap(w => {
+    const word = w.word.toLowerCase(), units = SPELLING.has(a.kind) ? spellUnits(word) : null
+    if (!w.audio) return []
+    if (units && art[word]) return [{ scene: 'build' as const, word, units, audio: w.audio }]
+    const m = meaningScene(word, art)
+    return m ? [{ ...m, audio: w.audio }] : []
+  })
+}
+
+export const SCENES_PER_COURSE = 2
+/** 코스 하나의 계획: 활동 번호(0부터) → 그 활동을 마친 뒤의 장면 */
+export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>, art: Art, limit = SCENES_PER_COURSE): ScenePlan {
+  const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({ index, plan, rank: plan.scene === 'item' ? 1 : 0 })))
+  const out = new Map<number, PlannedScene>()
+  for (const rank of [0, 1]) {
+    const words = [...new Set(options.filter(o => o.rank === rank).map(o => o.plan.word))]
+    // 같은 유닛의 다섯 날에 같은 낱말만 되풀이되지 않게 날마다 두 칸씩 밀어 고른다
+    const shift = words.length ? (((course.dayInUnit ?? 1) - 1) * SCENES_PER_COURSE) % words.length : 0
+    for (const word of [...words.slice(shift), ...words.slice(0, shift)]) {
+      if (out.size >= limit) return out
+      const free = options.filter(o => o.rank === rank && o.plan.word === word && ![o.index - 1, o.index, o.index + 1].some(i => out.has(i)))
+      if (free.length) out.set(free[0].index, free[0].plan)
+    }
+  }
+  return out
+}

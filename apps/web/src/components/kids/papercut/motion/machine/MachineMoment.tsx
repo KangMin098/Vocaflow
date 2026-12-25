@@ -10,9 +10,9 @@ import { buildGearTransition, type GearTransitionHandle } from './gear-transitio
 import { buildMachineScene, type CraneWord as Word, type MachineAssets } from './machine-scene'
 
 /** item = 나올 물건의 그림(투명 배경). line = 그 이름의 검증된 녹음 */
-export function ItemMachine({ assets, item, length = 'full', ...rest }: MomentCommon & { assets: MachineAssets; item: string; length?: 'full' | 'short' }) {
+export function ItemMachine({ assets, item, length = 'full', auto = false, ...rest }: MomentCommon & { assets: MachineAssets; item: string; length?: 'full' | 'short'; /** 누르기를 기다리지 않는다 */ auto?: boolean }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildMachineScene(ctx, io, { name: 'item', assets, item }), [assets, item])
-  return <MomentShell name="item" build={build} first={null} afterTap={length === 'short' ? 'item-short' : 'item'} tapLabel="Push" {...rest} />
+  return <MomentShell name="item" build={build} {...(auto ? { first: length === 'short' ? 'item-short' : 'item' } : { first: null, afterTap: length === 'short' ? 'item-short' : 'item', tapLabel: 'Push' })} {...rest} />
 }
 /** 맞힌 뒤 1.5초: 낱말을 듣고, 톱니가 돌고, 상자가 그대로 한다 */
 export function CraneWord({ assets, word, ...rest }: MomentCommon & { assets: MachineAssets; word: Word }) {
