@@ -106,4 +106,4 @@ DB 정본(읽기 전용 SELECT, 2026-12-25)의 키별 `md5(value::text)` 와 새
 ## 23차 앱 쪽 확인(c93e9b8bf) — 적용 전 꼭 볼 것
 
 - 앱은 비운영 + `PLAY_DEV_BUNDLE_CHANNEL=dev` + 아이 id 가 있을 때만 `play_active_manifest(p_child)` 를 부른다(service role). 명단 INSERT(4단계)는 개발 서버 env 설정과 짝으로 한다. 명단만 넣고 env 를 안 켜면 쓰기는 dev · 화면은 default 로 어긋나 섬 2 진행이 막힌다. 운영 배포가 같은 DB 를 쓰면 운영 화면에서 그 아이의 쓰기만 dev 로 간다 — 다(eae65f0b)는 운영에서 쓰지 않는다.
-- history 누출: 앱 history 는 `status='published'` 행 전부를 읽으므로 release(3단계) 뒤 default 아이도 id·rev 를 지정하면 섬 2 코스 내용을 읽을 수 있다(쓰기는 함수가 막고 퀴즈 정답은 공개 투영에서 지워짐). 3단계 전에 앱 history 에서 「dev 출시가 가리키고 default 출시였던 적 없는 꾸러미」를 default 채널에서 빼는 코드를 넣는다(아직 안 함).
+- history 누출: 앱 history 는 `status='published'` 행 전부를 읽으므로 release(3단계) 뒤 default 아이도 id·rev 를 지정하면 섬 2 코스 내용을 읽을 수 있다(쓰기는 함수가 막고 퀴즈 정답은 공개 투영에서 지워짐). 24차에 막음: default 채널 history 에서 dev 행이 가리키고 · 지금 default 가 아니고 · `created_by` 가 빈 꾸러미를 뺀다(`created_by` 는 `play_factory_publish` 만 채우고 그 함수는 default 로 옮기므로 「한때 default」의 증거). 남는 구멍: 출시 이력 표가 없어 `rollback.sql` 로 dev 행을 지우면 이 꾸러미가 default history 에 다시 나타난다 — 되돌릴 때는 앱 배포를 먼저 되돌리거나 DB 쪽 표시(이력 표)를 따로 만든다.

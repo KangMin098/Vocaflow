@@ -31,6 +31,30 @@ function missingDevChannelObjects(error: { code?: string; message?: string } | n
 
 const CATALOG_ERROR = '발행한 코스를 확인하지 못했어요.'
 
+type ReleaseRow = { channel: string; bundle_id: string; bundle_revision: string }
+type BundleRow = { id: string; revision: string; manifest: unknown; created_by?: string | null }
+type BundleKey = { id: string; revision: string }
+const same = (a: BundleKey, b: BundleKey) => a.id === b.id && a.revision === b.revision
+
+/**
+ * default 채널 history 에서 뺄 꾸러미 — 개발 출시 행이 가리키지만 default 였다는 증거가 없는 것.
+ * DB 에는 출시 이력 표가 없다: play_bundle_releases 는 채널당 지금 한 행뿐(channel PK · upsert)이라
+ * 「default 였던 적」을 직접 알 수 없다. 그래서 증거 둘로만 남긴다(둘 다 아니면 dev 전용으로 본다):
+ *  1) 지금 default 출시가 가리키는 꾸러미
+ *  2) created_by 가 있는 꾸러미 — play_factory_publish 만 created_by 를 채우고, 그 함수는 같은 트랜잭션에서
+ *     default 출시를 그 꾸러미로 옮긴다(= 한때 default). 개발 발행 SQL(release.sql)과 시드 마이그레이션은 비워 둔다.
+ * dev 출시가 가리키지 않는 꾸러미(예전 default 들)는 늘 남는다 — default 아이가 시작해 묶인 개정을 숨기지 않는다.
+ * 빠진 꾸러미 안의 코스·퀴즈도 같은 id·개정이 다른 꾸러미에 있으면(섬 1 처럼 바이트가 같으면) 그 꾸러미로 계속 찾힌다.
+ */
+function devOnlyBundles(releases: ReleaseRow[], rows: BundleRow[]): BundleKey[] {
+  const current = releases.find(row => row.channel === 'default')
+  return releases
+    .filter(row => row.channel !== 'default')
+    .map(row => ({ id: row.bundle_id, revision: row.bundle_revision }))
+    .filter(key => !(current && same(key, { id: current.bundle_id, revision: current.bundle_revision })))
+    .filter(key => !rows.some(row => same(row, key) && row.created_by))
+}
+
 /** 이 아이가 받을 꾸러미의 id·개정. 개발 가지가 닫혔거나 DB 함수가 없으면 null(= default). */
 async function devActiveBundle(db: SupabaseClient, childId: string): Promise<{ id: string; revision: string } | null> {
   const result = await db.rpc('play_active_manifest', { p_child: childId })
@@ -47,6 +71,7 @@ async function devActiveBundle(db: SupabaseClient, childId: string): Promise<{ i
  * Explicit legacy rollout only. Once enabled, DB errors never substitute a local catalog.
  * childId 가 없거나(관리·공용 호출) 개발 가지가 닫혀 있으면 늘 default 채널.
  * 개발 가지가 열린 아이는 DB 의 play_active_manifest 가 고른 꾸러미(명단에 있고 dev 발행 행이 있으면 dev, 아니면 default).
+ * history: dev 채널은 발행 꾸러미 전부. default 채널은 dev 전용 꾸러미(devOnlyBundles)를 뺀다 — id·개정으로 섬 2 를 열지 못하게.
  */
 export async function loadPlayCatalog(childId?: string): Promise<ResolvedPlayCatalog> {
   if (!playBundlesEnabled()) return { units: KIDS_UNITS, courses: KIDS_COURSES, quizzes: KIDS_UNIT_QUIZZES, islands: [], channel: 'default' }
@@ -56,21 +81,27 @@ export async function loadPlayCatalog(childId?: string): Promise<ResolvedPlayCat
   if (askDev) await ownedChild(guardianDb, guardianId, childId!)
   // Authenticated clients must never read authored answer keys directly through PostgREST.
   const db = createAdminClient() as unknown as SupabaseClient
-  const [release, dev] = await Promise.all([
-    db.from('play_bundle_releases').select('bundle_id,bundle_revision').eq('channel', 'default').single(),
+  const [releases, dev] = await Promise.all([
+    db.from('play_bundle_releases').select('channel,bundle_id,bundle_revision'),
     askDev ? devActiveBundle(db, childId!) : Promise.resolve(null),
   ])
-  if (release.error || !release.data) throw new Error(CATALOG_ERROR)
-  const result = await db.from('play_content_bundles').select('id,revision,manifest', { count: 'exact' }).eq('status', 'published')
+  if (releases.error || !Array.isArray(releases.data)) throw new Error(CATALOG_ERROR)
+  const releaseRows = releases.data as ReleaseRow[]
+  const release = releaseRows.find(row => row.channel === 'default')
+  if (!release) throw new Error(CATALOG_ERROR)
+  const result = await db.from('play_content_bundles').select('id,revision,manifest,created_by', { count: 'exact' }).eq('status', 'published')
   if (result.error || !Array.isArray(result.data) || result.count !== result.data.length) throw new Error(CATALOG_ERROR)
-  const history: PlayBundle[] = result.data.map(row => {
+  const rows = result.data as BundleRow[]
+  const published: PlayBundle[] = rows.map(row => {
     const bundle = validatePlayBundle(row.manifest)
     if (bundle.id !== row.id || bundle.revision !== row.revision) throw new Error('꾸러미 개정이 다릅니다.')
     return bundle
   })
-  const target = dev ?? { id: release.data.bundle_id, revision: release.data.bundle_revision }
-  const active = history.find(bundle => bundle.id === target.id && bundle.revision === target.revision)
+  const target = dev ?? { id: release.bundle_id, revision: release.bundle_revision }
+  const active = published.find(bundle => same(bundle, target))
   if (!active) throw new Error(CATALOG_ERROR)
-  const channel: PlayBundleChannel = active.id === release.data.bundle_id && active.revision === release.data.bundle_revision ? 'default' : 'dev'
+  const channel: PlayBundleChannel = same(active, { id: release.bundle_id, revision: release.bundle_revision }) ? 'default' : 'dev'
+  const hidden = channel === 'dev' ? [] : devOnlyBundles(releaseRows, rows)
+  const history = hidden.length ? published.filter(bundle => !hidden.some(key => same(bundle, key))) : published
   return { ...active, bundle: { id: active.id, revision: active.revision }, history, channel }
 }
