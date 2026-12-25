@@ -1,23 +1,23 @@
 # Play 통합 가지 상태 — main 통합 계획의 바탕 자료
 
-> 2026-12-25 27차 기준(25차 판을 고침). 가지 `feat/play-integration`(`D:/workspace/Vocaflow-play-integration`) · 비교 대상 로컬 `main`.
+> 2026-12-25 27차 이어서(22:40 조율) 기준(25차 판을 고침). 가지 `feat/play-integration`(`D:/workspace/Vocaflow-play-integration`) · 비교 대상 로컬 `main`.
 > DB 상태는 개발 DB `jajenrevcbmrpaliomxv` 를 읽기 전용 SELECT 로 확인했다(25차). 26·27차에는 DB·Storage 에 쓴 것이 없다.
 
 ## 1. main 과의 거리
 
 | 항목 | 값 |
 | --- | --- |
-| 통합 가지 HEAD | 27차 「섞기 전」 커밋 `8e8c75e9e` 에서 셈(이 문서 커밋은 빼고) |
-| main HEAD | `2dbe9c364` |
-| 통합 가지에만 있는 커밋 | **415**(병합 커밋 포함) |
-| main 에만 있는 커밋 | **72**(merge-base `df7222f1b` 이후) |
-| 바뀐 파일(main...HEAD) | 3,957 · 약 71만 줄 추가 · 1,371줄 삭제 |
-| 합친 가지 | feat/play-world `a68394881`(묶음 O 까지) · feat/play-papercut `3db05e121` · feat/play-method(진행 기록 26차 이어서까지) |
+| 통합 가지 HEAD | 27차 이어서 기록 합치기 뒤에서 셈(이 문서 커밋은 빼고) |
+| main HEAD | `0758a1d2f`(27차 예행 때 `2dbe9c364` 에서 voice 커밋 3개 더) |
+| 통합 가지에만 있는 커밋 | **428**(병합 커밋 포함) |
+| main 에만 있는 커밋 | **75**(merge-base `df7222f1b` 이후) |
+| 바뀐 파일(main...HEAD) | 4,008 · 약 72만 줄 추가 · 1,371줄 삭제 |
+| 합친 가지 | feat/play-world `258468a0f`(묶음 O·P·Q·R 까지) · feat/play-papercut `3db05e121` · feat/play-method(진행 기록 26차 이어서까지) |
 | 뺀 것 | papercut 의 stage-engine 묶음(`e7d3b2efd` · `a685a3ebd` · `f109a5c7f`) — 앱 코드만 `0fdb0094d` 로 되돌림(papercut 기록 「통합 보류」) |
 
 ### 1-1. main 합치기 예행(27차 · 합치지 않음)
 
-`git merge-tree --write-tree main HEAD` → 충돌 6개(작업 트리·인덱스 변경 없음). 각 파일을 merge-base·main·통합 세 판으로 꺼내 `git merge-file` 로 충돌 덩어리를 보고, 통합 가지가 더한 줄이 main 판에 있는지 줄마다 대조했다.
+`git merge-tree --write-tree main HEAD` → 충돌 6개(작업 트리·인덱스 변경 없음). 27차 이어서에 main `0758a1d2f` 로 다시 돌려도 같은 6개다 — 아래 판정은 `2dbe9c364` 기준이므로 실제로 합칠 때 voice 다섯 파일을 한 번 더 대조한다. 각 파일을 merge-base·main·통합 세 판으로 꺼내 `git merge-file` 로 충돌 덩어리를 보고, 통합 가지가 더한 줄이 main 판에 있는지 줄마다 대조했다.
 
 | 파일 | 충돌 덩어리 | 남길 쪽 | 근거 |
 | --- | --- | --- | --- |
@@ -118,9 +118,10 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 | --- | --- | --- |
 | `PLAY_MOTION_ENABLED='1'` | `app/kids/_data/motion-server.ts` | 움직임(톱니문 · 낱말 뜻 장면 · 유닛 깃발) 꺼짐 |
 | `PLAY_STORY_VIDEO_BASE` | 같은 파일 | 「보는 이야기」 숨김(mp4 는 `apps/web/public` 에 넣지 않는다 · Storage 계획은 27차 기록) |
+| (환경값 아님) 이야기 날 | `app/kids/_data/story-day-server.ts` · `useStoryDay` | `PLAY_STORY_VIDEO_BASE` 가 없으면 이야기 날도 없다. 있으면 보는 이야기는 그 책을 처음 펼칠 때 한 번만, 그날은 뜻 장면 0 · 유닛 마침 짧은 판(M5 안 1·2) |
 | `PLAY_CHOICE_SHUFFLE_SINCE`(시간대 있는 ISO) | `app/kids/_data/shuffle-since-server.ts` | 아무것도 빼지 않는다. 있으면 그 앞의 섞는 종류(R16 `ORDERED_KINDS`) 코스 영수증을 계단 · 보호자 네 칸 · 복습 근거에서 빼고 주간 리포트에 「섞기 전」 칸으로 따로 보인다. DB 는 고치지 않는다 |
 
-26차 이어서 `8adb3e91b` 에서: `pnpm test:play` 451파일 5,149 시험 통과 · 전체 tsc 13건(모두 기존 — admin `.next/types` 6 · `tests/e2e/play-motion.toys.ts` 7) · CI 모드 `next build` 383/383 쪽. 27차 HEAD 의 전체 검사는 27차 진행 기록에 적는다.
+26차 이어서 `8adb3e91b` 에서: `pnpm test:play` 451파일 5,149 시험 통과 · 전체 tsc 13건(모두 기존 — admin `.next/types` 6 · `tests/e2e/play-motion.toys.ts` 7) · CI 모드 `next build` 383/383 쪽. 27차 HEAD 의 전체 검사는 27차 진행 기록에 적는다. 27차 이어서 `0cfb63f5f`: test:play 462파일 5,199 통과 · 전체 tsc 기존 13건만 · CI 모드 build 383/383.
 
 ## 8. 26·27차 커밋(통합 가지)
 
@@ -133,4 +134,11 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 | `6a16cb53e` · `8adb3e91b` | 낱말 뜻 장면을 하루 흐름에 — 맞힌 뒤에만 |
 | `0d16cc5f0` | feat/play-method 진행 기록 합치기 |
 | `8e8c75e9e` | 「섞기 전」 첫 응답(§7) |
-| (이 문서) | 27차 상태 · 합치기 예행 표 |
+| `5333d9647` | 27차 상태 · 합치기 예행 표 |
+| `ce4ae043f` · `ccc3b7e1b` | `pre-shuffle` 시험 타입 고침 · 27차 기록 합치기 |
+| `816fab1b2` | feat/play-world `258468a0f` 합치기 — 묶음 P·Q·R |
+| `fd96cfe08` | M5 안 1·2(이야기 날) · 섬 1~5 상징물(`unit-symbol.patch`) · 섬 2 책 표지 |
+| `61c9904ee` | 글자 타일 종이 무대 |
+| `0cfb63f5f` | 섬 2 표지 칸 — 숨긴 확인 그림 |
+| (병합) | feat/play-method `c57e69805` 27차 이어서 기록 |
+| (이 문서) | 27차 이어서 상태 |
