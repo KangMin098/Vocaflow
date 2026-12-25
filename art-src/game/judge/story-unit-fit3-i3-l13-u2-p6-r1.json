@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l13-u2-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "접힌 종이 지도 한 장이 초원 위에 펼쳐져 크게 가운데 있다. 초록·파랑 조각과 빨간 점선 길, 글자·숫자·나침반 없음. 손·인물·해 없음, 같은 초원·하늘.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "map 1 (green and blue patches, red dashed path)",
+      "meadow",
+      "sky"
+    ],
+    "gaze": "No characters; single object page."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p6.r1.png",
+    "image_sha256": "5cc30dc3933ec22abe26237d5e6ce865a68eca3e65f38886a1b4b92a9dbbdf29",
+    "list": {
+      "must": [
+        "map, exactly 1, opened flat, green and blue patches, a dashed path, no letters"
+      ],
+      "not": [
+        "letters or numbers on the map",
+        "hands",
+        "a compass",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+        "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+        "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+        "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+        "mom = the mom master",
+        "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "물은 어느 그림에 있었나요?",
+      "target": "water",
+      "choicePages": [
+        4,
+        5,
+        2
+      ],
+      "answerPage": 4
+    }
+  }
+}

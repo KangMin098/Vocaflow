@@ -1,0 +1,58 @@
+{
+  "id": "story-unit-fit3-i3-l14-u2-p5",
+  "image": "art-src/game/story/unit-fit3-i3-l14-u2/p5.png",
+  "sha256": "cafd2e60e407a893719dcd54b5037c84c30dcd84e2e77f366c15e140ee55739a",
+  "must_show": [
+    "meat, exactly 1 raw red beef steak with a white fat edge, on the sand"
+  ],
+  "must_not_show": [
+    "a cow",
+    "a grill or fire",
+    "the bread",
+    "the cake",
+    "a second piece of meat",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "raw red beef steak 1",
+    "white paper sheet 1 (designed base)",
+    "sand",
+    "sea",
+    "sky"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l14-u2-p5-r1.json",
+    "question": {
+      "prompt_ko": "고기는 어느 그림에 있었나요?",
+      "target": "meat",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

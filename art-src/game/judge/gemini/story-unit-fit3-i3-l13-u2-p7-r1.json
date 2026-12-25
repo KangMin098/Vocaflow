@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u2-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 mountain",
+    "fix": null,
+    "note": "문장과 설계에 맞게 흰 눈 모자를 쓴 겹겹의 큰 산 하나가 초록 들판 위에 종이 공예 질감으로 완벽히 표현되었습니다.",
+    "seen": [
+      "big green mountain with white snow cap 1",
+      "green paper meadow",
+      "blue paper sky"
+    ],
+    "gaze": "해당 없음 (인물 없음)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:09:31.008Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p7.r1.png",
+    "image_sha256": "e9edd30b25e9a1375cb1a4b93b862a2fc2d25aef165b40af21d90aa0765d30b4",
+    "seconds": 12,
+    "tokens": 10038
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l14-u2-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "노랑·검정 줄무늬의 둥근 웃는 벌 한 마리, 흰 날개 두 장·더듬이 두 개가 모래 위에 떠 있다. 꽃·케이크·벌집·다른 벌·해 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "bee 1 (2 white wings, 2 antennae)",
+      "sand",
+      "sea",
+      "sky"
+    ],
+    "gaze": "벌이 정면을 보지만 문장에 다른 대상이 없는 단일 대상 쪽이라 문제없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p7.r1.png",
+    "image_sha256": "48cc974e7793568a1efc1dd28fbf78985c55e06c002edd1bab0f97f088e803d6",
+    "list": {
+      "must": [
+        "bee, exactly 1, round, yellow-and-black stripes, small white wings, smiling"
+      ],
+      "not": [
+        "the cake",
+        "flowers or a hive",
+        "a second bee",
+        "any character",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "bag = the bag master shape coloured all green",
+        "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+        "cake = the cake master with white cream on top",
+        "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+        "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "고기는 어느 그림에 있었나요?",
+      "target": "meat",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}
