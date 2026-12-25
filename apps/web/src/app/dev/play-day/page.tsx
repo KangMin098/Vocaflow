@@ -1,6 +1,6 @@
 // apps/web/src/app/dev/play-day/page.tsx
 // 하루 흐름에 끼운 톱니문·유닛 깃발 개발 화면 — 앱의 진짜 코스 화면(PlayCourseView)에 가짜 저장을 물려 돌린다. 프로덕션 404.
-// ?unit=<섬 1 유닛 id> · ?motion=off(움직임 끔) · 듣고 고르기 둘만 남긴 짧은 마지막 날이다. 아이 기록·DB 를 건드리지 않는다.
+// ?unit=<섬 1·2 유닛 id> · ?day=1~5(그날의 진짜 활동 모두 — 낱말 뜻 장면까지) · ?motion=off(움직임 끔) · day 가 없으면 듣고 고르기 둘만 남긴 짧은 마지막 날이다. 아이 기록·DB 를 건드리지 않는다.
 import '@fontsource/jua/400.css'
 import '@/components/kids/kids.css'
 import '@/components/kids/kids-tablet.css'
@@ -18,16 +18,19 @@ import '@/components/kids/play-rotate.css'
 import { notFound } from 'next/navigation'
 
 import { buildIslandOne } from '@/lib/play-content/island-one'
+import { buildLetterIsland } from '@/lib/play-content/letter-island'
 
 import { PlayDayDev } from './day'
 
 export const dynamic = 'force-dynamic'
 
-export default function Page({ searchParams }: { searchParams: { unit?: string; motion?: string } }) {
+export default function Page({ searchParams }: { searchParams: { unit?: string; day?: string; motion?: string } }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { courses } = buildIslandOne(), unit = searchParams.unit ?? 'my-room'
+  const unit = searchParams.unit ?? 'my-room', { courses } = unit.startsWith('i2-') ? buildLetterIsland() : buildIslandOne()
   const own = courses.filter(c => c.unitId === unit), last = own[own.length - 1]
   if (!last) notFound()
+  const whole = own.find(c => String(c.dayInUnit) === searchParams.day)
+  if (whole) return <PlayDayDev motion={searchParams.motion !== 'off'} course={whole} />
   const listens = own.flatMap(c => c.activities).filter(a => a.kind === 'listen').slice(0, 2)
   return <PlayDayDev motion={searchParams.motion !== 'off'} course={{ ...last, activities: listens }} />
 }

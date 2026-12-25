@@ -1,0 +1,113 @@
+// apps/web/src/components/kids/papercut/motion/day/useWordScenes.tsx
+// 활동을 마친 뒤, 방금 다룬 낱말의 뜻을 3~5초 보여 주는 층(계획은 word-scenes.ts).
+// 활동 화면을 치우기 전에 그 위에 띄우고, 이어지는 톱니문이 다 덮였을 때 걷는다 — 앞 장면 붙잡기(hold)와 겹치지 않는다.
+// 꺼짐 · 계획에 없음 · 그림이 늦음 · 못 그림 → 곧바로 다음으로 간다. 아이의 길을 막지 않는다.
+'use client'
+import dynamic from 'next/dynamic'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import type { KidsCourse } from '@/components/kids/contracts'
+import { useKidsAudio } from '@/components/kids/useKidsAudio'
+import { reducedMotion } from '../../PapercutRoot'
+import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
+
+const P = '/kids/papercut'
+const PIP = { pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit.webp`, pipCheer: `${P}/pip-pose-cheer.webp` }
+const WEATHER = { atlas: `${P}/weather/weather-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, snowField: `${P}/weather/field-snow.webp`, ...PIP }
+const MARKET = { atlas: `${P}/market/market-atlas.webp`, kitchen: `${P}/market/kitchen-bg.webp`, market: `${P}/market/market-bg.webp`, ...PIP }
+const MACHINE = { atlas: `${P}/machine/machine-atlas.webp`, bg: `${P}/machine/machine-bg.webp`, ...PIP }
+const ANIMAL = { atlas: `${P}/animals/animals-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, ...PIP }
+const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
+const load = {
+  weather: () => import('../weather/WeatherMoment'), market: () => import('../market/MarketMoment'), machine: () => import('../machine/MachineMoment'), letters: () => import('../letters/LetterMoment'), animals: () => import('../animals/AnimalMoment'),
+}
+const WeatherWord = dynamic(() => load.weather().then(m => m.WeatherWord), { ssr: false })
+const OvenBake = dynamic(() => load.market().then(m => m.OvenBake), { ssr: false }), CountScale = dynamic(() => load.market().then(m => m.CountScale), { ssr: false }), MoreScale = dynamic(() => load.market().then(m => m.MoreScale), { ssr: false }), GiveWord = dynamic(() => load.market().then(m => m.GiveWord), { ssr: false }), InBasket = dynamic(() => load.market().then(m => m.InBasket), { ssr: false })
+const AnimalWord = dynamic(() => load.animals().then(m => m.AnimalWord), { ssr: false })
+const CraneWord = dynamic(() => load.machine().then(m => m.CraneWord), { ssr: false }), ItemMachine = dynamic(() => load.machine().then(m => m.ItemMachine), { ssr: false })
+const WordBuild = dynamic(() => load.letters().then(m => m.WordBuild), { ssr: false }), WordSwap = dynamic(() => load.letters().then(m => m.WordSwap), { ssr: false })
+
+type Art = Readonly<Record<string, string>>
+/** 그 장면이 쓰는 코드 묶음과 그림(미리 받기) */
+export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
+  const pip = Object.values(PIP), pic = (...w: string[]) => w.flatMap(x => (art[x] ? [art[x]] : []))
+  if (s.scene === 'weather') return { code: 'weather', images: [WEATHER.atlas, WEATHER.sky, WEATHER.field, ...(s.word === 'snow' ? [WEATHER.snowField] : []), ...pip, ...(['rain', 'snow', 'wind'].includes(s.word) ? [] : pic(s.word))] }
+  if (s.scene === 'animal') return { code: 'animals', images: [ANIMAL.atlas, ANIMAL.sky, ANIMAL.field, ...pip, ...pic(s.word)] }
+  if (s.scene === 'crane' || s.scene === 'item') return { code: 'machine', images: [MACHINE.atlas, MACHINE.bg, ...pip, ...(s.scene === 'item' ? pic(s.word) : [])] }
+  if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...pic(s.word), ...(s.scene === 'swap' ? pic(s.from.word) : [])] }
+  return { code: 'market', images: [MARKET.atlas, s.scene === 'oven' ? MARKET.kitchen : MARKET.market, ...pip, ...(s.scene === 'oven' ? pic(s.word) : s.scene === 'count' ? pic('cup') : s.scene === 'give' ? pic('bread', 'cat') : pic('bread'))] }
+}
+
+/** 이보다 오래 준비가 안 되면 보여 주지 않고 넘어간다 */
+export const SCENE_WAIT_MS = 2000
+/** 무슨 일이 있어도 이만큼이면 넘어간다 */
+export const SCENE_LIMIT_MS = 12_000
+const SAY_LIMIT_MS = 4000
+const REST_MS = 500
+
+type Showing = { key: number; plan: PlannedScene; reduced: boolean }
+export type WordScenesHandle = {
+  /** 이 활동 뒤의 장면을 띄우고, 다 보면(또는 띄울 것이 없으면) 풀린다. 장면은 clear 까지 화면에 남아 있다 */
+  show: (activityIndex: number) => Promise<void>
+  /** 다음 화면이 덮였을 때 걷는다 */
+  clear: () => void
+  layer: ReactNode
+}
+
+export function useWordScenes(course: KidsCourse, enabled: boolean, activityIndex: number): WordScenesHandle {
+  const [art, setArt] = useState<Art | null>(null), [now, setNow] = useState<Showing | null>(null), [ready, setReady] = useState(false)
+  const { play, stop } = useKidsAudio(SAY_LIMIT_MS)
+  const done = useRef<(() => void) | null>(null), timers = useRef<ReturnType<typeof setTimeout>[]>([]), shown = useRef(false), key = useRef(0)
+  useEffect(() => { if (!enabled) return; let live = true; void import('../../game-art/word-art.generated').then(m => { if (live) setArt(m.WORD_ART) }, () => undefined); return () => { live = false } }, [enabled])
+  const plan = useMemo<ScenePlan>(() => (enabled && art ? planScenes(course, art) : new Map()), [art, course, enabled])
+  // 그 활동에 들어서면 코드와 그림을 미리 받는다
+  useEffect(() => {
+    const next = plan.get(activityIndex)
+    if (!next || !art) return
+    const { code, images } = sceneAssets(next, art)
+    void Promise.all([load[code](), import('pixi.js')]).catch(() => undefined)
+    for (const src of images) { const img = new Image(); img.src = src }
+  }, [activityIndex, art, plan])
+  const settle = useCallback(() => { timers.current.forEach(clearTimeout); timers.current = []; const f = done.current; done.current = null; f?.() }, [])
+  useEffect(() => () => settle(), [settle])
+  const clear = useCallback(() => { stop(); setNow(null); setReady(false); shown.current = false }, [stop])
+  const show = useCallback((index: number) => new Promise<void>(res => {
+    const next = plan.get(index)
+    if (!next || done.current) { res(); return }
+    done.current = res; shown.current = false; setReady(false)
+    setNow({ key: ++key.current, plan: next, reduced: reducedMotion() })
+    timers.current.push(setTimeout(() => { if (!shown.current) { setNow(null); settle() } }, SCENE_WAIT_MS), setTimeout(settle, SCENE_LIMIT_MS))
+  }), [plan, settle])
+  // 앱 틀 안의 fixed 는 화면이 아니라 그 틀에 붙을 수 있다(아이가 화면을 밀면 어긋난다). 보이는 화면에 맞춰 놓는다
+  const frame = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = frame.current
+    if (!now || !el) return
+    const fit = () => { el.style.transform = ''; el.style.width = `${window.innerWidth}px`; el.style.height = `${window.innerHeight}px`; const r = el.getBoundingClientRect(); if (r.left || r.top) el.style.transform = `translate(${-r.left}px, ${-r.top}px)` }
+    fit(); window.addEventListener('resize', fit); window.addEventListener('scroll', fit, true)
+    return () => { window.removeEventListener('resize', fit); window.removeEventListener('scroll', fit, true) }
+  }, [now])
+  const p = now && art ? {
+    reduced: now.reduced, onReady: () => { shown.current = true; setReady(true) }, onEnd: () => { timers.current.push(setTimeout(settle, REST_MS)) },
+    line: { text: now.plan.word, play: () => new Promise<void>(r => { setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }) }) },
+  } : null
+  const s = now?.plan, a = art ?? {}
+  const layer = enabled && now && s && p ? (
+    <div ref={frame} data-word-scene={s.scene} data-word={s.word} data-ready={ready ? '' : undefined} style={{ position: 'fixed', left: 0, top: 0, width: '100%', height: '100%', zIndex: 55, opacity: ready ? 1 : 0, transition: now.reduced ? 'none' : 'opacity .2s', pointerEvents: ready ? 'auto' : 'none' }}>
+      {/* .kids-course > div 를 가운데 모음 격자로 바꾸는 앱 규칙(play-screens.css)이 있어, 안쪽 틀을 자리로 못 박는다 — 안 그러면 장면 크기가 0 이 된다 */}
+      <div style={{ position: 'absolute', inset: 0 }}>
+      {s.scene === 'weather' && (s.word === 'rain' || s.word === 'snow' || s.word === 'wind' ? <WeatherWord key={now.key} assets={WEATHER} word={s.word} {...p} /> : <WeatherWord key={now.key} assets={WEATHER} word={s.word} picture={a[s.word]} {...p} />)}
+      {s.scene === 'animal' && <AnimalWord key={now.key} assets={ANIMAL} animal={s.word} picture={a[s.word]} {...p} />}
+      {s.scene === 'crane' && <CraneWord key={now.key} assets={MACHINE} word={s.word} {...p} />}
+      {s.scene === 'item' && <ItemMachine key={now.key} assets={MACHINE} item={a[s.word]} auto {...p} />}
+      {s.scene === 'oven' && <OvenBake key={now.key} assets={MARKET} item={a[s.word]} auto {...p} />}
+      {s.scene === 'count' && <CountScale key={now.key} assets={MARKET} item={a.cup} count={s.count} {...p} />}
+      {s.scene === 'more' && <MoreScale key={now.key} assets={MARKET} item={a.bread} {...p} />}
+      {s.scene === 'give' && <GiveWord key={now.key} assets={MARKET} item={a.bread} guest={a.cat} {...p} />}
+      {s.scene === 'in' && <InBasket key={now.key} assets={MARKET} item={a.bread} {...p} />}
+      {s.scene === 'build' && <WordBuild key={now.key} assets={DESK} units={s.units} picture={a[s.word]} {...p} />}
+      {s.scene === 'swap' && <WordSwap key={now.key} assets={DESK} from={{ units: s.from.units, picture: a[s.from.word] }} to={{ units: s.units, picture: a[s.word] }} {...p} />}
+      </div>
+    </div>
+  ) : null
+  return { show, clear, layer }
+}

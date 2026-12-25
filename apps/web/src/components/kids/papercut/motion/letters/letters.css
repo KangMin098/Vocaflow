@@ -1,0 +1,8 @@
+/* 두꺼운 종이 글자 — 옆면 둘 · 흰 테두리 · 앞면. 모음과 나머지는 색으로 가른다(소리의 성격은 몸짓이 보여 준다) */
+.lt-stage { position: absolute; inset: 0; width: 1280px; height: 800px; overflow: visible; pointer-events: none; }
+.lt-stage text { font: 700 250px/1 var(--pc-font-read, 'Andika', 'Baloo 2', ui-rounded, system-ui, sans-serif); text-anchor: middle; stroke-linejoin: round; }
+.lt-stage g { --face: #2f8a86; --side: #1d5f5c; }
+.lt-stage g[data-kind='vowel'] { --face: #e8604c; --side: #a63c2c; }
+.lt-stage .lt-side { fill: #c9b48c; stroke: #c9b48c; stroke-width: 26; }
+.lt-stage .lt-rim { fill: #fffaf0; stroke: #fffaf0; stroke-width: 26; }
+.lt-stage .lt-face { fill: var(--face); stroke: none; }

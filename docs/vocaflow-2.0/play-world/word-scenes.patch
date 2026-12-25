@@ -1,0 +1,51 @@
+--- a/apps/web/src/components/kids/KidsApp.tsx
++++ b/apps/web/src/components/kids/KidsApp.tsx
+@@ -45,6 +45,7 @@
+ import { autoCueSrc, replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
+ import { PipDemoLayer } from './PipDemoLayer'
+ import { useMotionCover } from './papercut/motion/day/useMotionCover'
++import { useWordScenes } from './papercut/motion/day/useWordScenes'
+ import type { PlayMotionView } from '@/lib/play-content/motion-places'
+ import { usePlayArt } from '@/lib/play-device/art-mode'
+ import { PaperHome } from './papercut/PaperHome'
+@@ -292,6 +293,8 @@
+   // 활동 사이 = 톱니문(자리마다 하나로 고정). 꺼져 있으면 layer 는 null 이고 아래 advance 는 지금 그대로다.
+   const stageRef = useRef<HTMLElement>(null)
+   const activityCover = useMotionCover('activity', !!motion, stageRef)
++  // 방금 다룬 낱말의 뜻 장면(하루 둘까지) — 톱니문 앞에. 꺼져 있거나 계획에 없으면 곧바로 풀린다.
++  const wordScenes = useWordScenes(course, !!motion, session.index)
+   useEffect(() => () => { generation.current += 1 }, [])
+   useEffect(() => {
+     const identity = `${courseId}:${revision}`
+@@ -333,7 +336,11 @@
+     try {
+       if (onProgress) await onProgress(next.index, attempt); else saveSession(next)
+       if (token !== generation.current) return
+-      if (motion && next.index < activityCount) await activityCover.cover(() => { if (token === generation.current) { retryAttempt.current = null; setSession(next); setBegun(false) } })
++      if (motion && next.index < activityCount) {
++        await wordScenes.show(session.index)
++        if (token !== generation.current) return
++        await activityCover.cover(() => { wordScenes.clear(); if (token === generation.current) { retryAttempt.current = null; setSession(next); setBegun(false) } })
++      }
+       else { retryAttempt.current = null; setSession(next); setBegun(false) }
+       track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
+     } catch { if (token === generation.current) { setSaveError(true); sayTryAgain() } }
+@@ -359,6 +366,7 @@
+     {failed && !saveError && <AudioRecovery onRetry={retry} />}
+     {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
+     {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
++    {wordScenes.layer}
+     {activityCover.layer}
+   </main>
+   return paper ? <PapercutRoot screen="activity">{courseMain}</PapercutRoot> : courseMain
+--- a/apps/web/src/components/kids/__tests__/play-motion-day.test.tsx
++++ b/apps/web/src/components/kids/__tests__/play-motion-day.test.tsx
+@@ -38,6 +38,8 @@
+ vi.mock('@/components/kids/papercut/motion/machine/MachineMoment', () => ({ GearTransition: fakeCover('gears') }))
+ vi.mock('@/components/kids/papercut/motion/castle/PaperMoment', () => ({ PaperTransition: fakeCover('doors') }))
+ vi.mock('@/components/kids/papercut/motion/stage/StageMoments', () => ({ WorldTransition: fakeCover('page') }))
++// 낱말 뜻 장면은 제 시험(motion/day/__tests__/word-scenes.test.tsx)이 본다 — 여기서는 띄울 것이 없는 날로 둔다
++vi.mock('@/components/kids/papercut/motion/day/useWordScenes', () => ({ useWordScenes: () => ({ show: async () => undefined, clear: () => undefined, layer: null }) }))
+ vi.mock('@/components/kids/papercut/motion/castle/GateBridge', () => ({ GateBridge: ({ onDone }: { onDone: (a: unknown[]) => void }) => { mocks.gateDone = onDone; return <div data-fake-gate="" /> } }))
+ vi.mock('../PlayCompleteView', () => ({ PlayCourseFinish: () => <main data-testid="course-finish"><button type="button">Today’s book</button></main>, prefetchCourseFinish: vi.fn() }))
+ 

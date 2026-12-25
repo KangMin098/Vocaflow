@@ -1,0 +1,9 @@
+{
+  "meet": { "seq": "meet", "ms": 3000, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 860, "part": "home", "move": "stir", "sound": "rustle" },
+    { "at": 960, "part": "animal", "move": "come", "sound": "swish" },
+    { "at": 1800, "part": "animal", "move": "act", "sound": "lift" },
+    { "at": 2500, "part": "pip", "move": "cheer" } ] }
+}
