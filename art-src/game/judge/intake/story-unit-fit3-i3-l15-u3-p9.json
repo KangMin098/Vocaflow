@@ -1,0 +1,59 @@
+{
+  "id": "story-unit-fit3-i3-l15-u3-p9",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u3/p9.png",
+  "sha256": "cd537c60c56695ae467242b2e4238ecac25205f0910bd7d5a1ac528c0b151426",
+  "must_show": [
+    "one plain shirt, large, in front (the sentence's object)",
+    "one closed front door in a pale-cream house front, small at the back"
+  ],
+  "must_not_show": [
+    "letters or pictures on the shirt",
+    "a second shirt",
+    "a hat",
+    "an open door",
+    "a whole house with windows and roof",
+    "the bus",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "빨간 셔츠 1(무늬 없음)",
+    "닫힌 나무 문 1(크림색 집 앞면 조각 안)",
+    "연두 잔디",
+    "하늘색 하늘"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u3-p9-r2.json",
+    "question": {
+      "prompt_ko": "모자는 어느 그림에 있었나요?",
+      "target": "hat",
+      "choicePages": [
+        4,
+        5,
+        8
+      ],
+      "answerPage": 5
+    }
+  }
+}

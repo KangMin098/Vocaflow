@@ -1,0 +1,85 @@
+{
+  "story-unit-fit3-i3-l15-u3-p9.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show the sentence's object: one single plain shirt (no letters) laid flat, large and centered on the same light-green lawn under the plain light-blue sky; no door, no house front.",
+    "note": "문(원화와 같은 모양)과 크림색 집 앞면만 보이고, 문장의 유일한 대상인 셔츠(shirt)는 없다. 문장에 없는 문이 화면 주인공이라 저학년이 문장을 그림에서 찾을 수 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "닫힌 나무 문 1",
+      "크림색 집 앞면 일부"
+    ],
+    "gaze": "인물·동물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p9.r1.png",
+    "image_sha256": "af4c3e2ab2ea8e4425078238bca9cfd95acbc4fd8c239f7fa381cb27ed6c95e0",
+    "list": {
+      "must": [
+        "one plain shirt, large, in front (the sentence's object)",
+        "one closed front door in a pale-cream house front, small at the back"
+      ],
+      "not": [
+        "letters or pictures on the shirt",
+        "a second shirt",
+        "a hat",
+        "an open door",
+        "a whole house with windows and roof",
+        "the bus",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+        "sock = one blue sock",
+        "shoe = the shoe master shape, colored all yellow",
+        "jacket = one blue zip-up jacket",
+        "hat = the hat master shape, colored all green",
+        "bag = the bag master shape, colored all green (teal-green)",
+        "book = the book master, open, green cover",
+        "bus = one yellow paper bus, no number, no letters",
+        "door = the door master (closed wooden front door) in a small pale-cream house front",
+        "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "모자는 어느 그림에 있었나요?",
+      "target": "hat",
+      "choicePages": [
+        4,
+        5,
+        8
+      ],
+      "answerPage": 5
+    }
+  }
+}
