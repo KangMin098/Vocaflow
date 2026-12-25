@@ -11,6 +11,7 @@
 | 3 | 낱소리 생산 = 정본 개정 결정 | 개정안 아직 없음(근거 `reviews/r26/phoneme-test-result.md`) | 근거 `b0c2c78a6ee6d839744a8f5737e9399a9806031eba9d2cd31ec3f569c2cad7e0` · **개정안 sha 는 쓴 뒤** | 제품 정본 개정 + TTS 생산 | 27차 시험 결과 대기 |
 | 4 | 섬 3 낱말 9 + `in` 소리 만들기 | `scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json` | `c7638c7578b5ad88c672d25edb7292d313e244689f1ed0fda1ac6024d0ab6b89` | TTS 생산 1요청(대기열 넣기) | 승인 대기 + 넣는 명령 없음 |
 | 5 | voice-g1 낱말 색인 쓰기(775클립) | `scripts/play/open-books/reviews/r27/voice-word-map-proposal.md` · 생성기 `scripts/kids/voice/queue/word-index.mjs` | 제안 `6cb994fa86ac3ed8bf9f7efa6d597254bdc88da15d052988d2fa699167cd9bf9` · 생성기 `d2d7ca3c2a5ee26d7186c07e253042c5d72969858067c29b2edd3bc05297fdc0` · DRY-RUN 결과 `dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460`(대기열이 바뀌면 다시 셈) | 저장소 파일 쓰기(`voice-g1-words.json`) · DB 0 · TTS 0 | 코드 통합 뒤 승인 |
+| 6 | 구간 다·라 옆칸 문장 다시 넣기(A) · 배치 길 17권 batch-submit(B) | `scripts/play/open-books/reviews/r27/band-da-ra-refill-plan.json` · 적용 `r27/band-da-ra-refill-plan.mjs` | plan 배열 `8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153`(파일 sha 는 만든 시각 때문에 바뀜 · 기준 queue c37af4b1… · ledger 5349e905… · book-order ae9f30aa… — E 적용 뒤라 적용 때 다시 셈) | 대기열 쓰기 772문장 → 100요청 · DB 0 · TTS 는 하루 몫 안 | 승인 대기 |
 
 ## 1. 구간 가 15권 운영 확정
 
@@ -91,3 +92,15 @@
 - **영향:**
   - 아이 화면의 책 읽기 낱말 눌러 듣기 · 미리 만나기 · 책 평가의 낱말 소리가 켜진다. DB 0 · TTS 0.
   - **넘길 것:** `voice-g1/word/*.wav` 파일은 main-serving 에서 git 밖이다. 3000 서빙 밖(다른 가지 · 배포)에서는 파일이 없다. 파일 커밋은 따로 정한다.
+
+## 6. 구간 다·라 옆칸 문장 다시 넣기 + 배치 길 책 + blocked 2권
+
+- **왜:** 지금 대기열 그대로면 구간 다·라는 끝나지 않는다(2,000번 모의 · 150일 안에 0번) — 22차 `aside_only_22` 로 옆칸에 둔 문장(다 140 · 라 886)이 대기열에 없다. 근거 `reviews/r27/band-da-ra-eta.md`.
+- **A 옆칸 다시 넣기:** 꾸러미가 선 다·라 대화형 30권(다 5 · 라 25)의 옆칸 clear 문장 772 → 생산 100요청(다 14 · 라 86) · priority 1 · book-order 차례 그대로(front 없음). 새 책 0 · 한국어 0.
+  - 적용: `node scripts/play/open-books/reviews/r27/band-da-ra-refill-plan.mjs --commit --confirm-sha 8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153`(잠금 안에서 라이브 파일로 다시 셈 · sha 같을 때만 씀 — 12-25 밤 E 적용으로 book-order 가 바뀌었으니 적용 전 dry 로 sha 를 다시 확인).
+- **B 배치 길 17권:** 빠진 64문장이 배치 길 대기 26요청에만 있다 → `batch-submit`(반값 · 하루 몫과 따로) 권함. 배치에 책 거름이 없어 `--dry` 로 34요청 범위 먼저 확인.
+- **C blocked 2권은 그대로:** Let's Play Cricket(쪽 글 「F ive」 깨짐) · Sister Where Does the Sun Go at Night? gdl 판 — 18차 사용자 지시로 뺀 책. 다·라 셈에서만 뺀다.
+- **함께 정할 것:** 꾸러미 없는 다·라 19권이 대기 57요청 · 382문장으로 대화형 몫을 쓰고 있다(막을지) · When Will Amma Be Back? p15s1 글 「4.」(쪽 번호로 보임) 고칠지.
+- **되돌리기:** json `rollback_request_ids`(100개)의 queued 항목을 지우고 30권 `book_lanes` 앞 값으로 되돌림. 장부 변경 0.
+- **영향:** 100요청은 다·라 자리(2701~2845)에 들어가 섬 2·3 은 밀리지 않는다. 그 뒤 차례(책 없는 조각 · 이야기 벌)는 약 3일 밀림. 적용 시 끝나는 날: 다 01-07 / 01-11(중앙 / 90%) · 라 01-11 / 01-15.
+- **이미 한 것(E · 승인 밖 아님):** 「I ask.」 열쇠 book-order keys 4098 → 2502(조율 「섬 2 차례 앞」 지시 안 · 대기열 자료 · DB 0). 앞 모습 `reviews/r27/book-order.before-isl2-key.json`. 섬 2 30편 clear 끝 01-04 / 01-06 → 12-27 / 12-31(모의).
