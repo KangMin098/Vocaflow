@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-animal-homes-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "원화와 같은 노란 끈 운동화 두 짝이 앞코가 바깥을 향해 거울처럼 마주 보는 한 켤레로 가운데 크게 놓였다. 글자·다른 물건·핍 없음, 종이 질감과 빛이 기준과 맞는다.",
+    "gills": null,
+    "shoes": "pair",
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25"
+  }
+}
