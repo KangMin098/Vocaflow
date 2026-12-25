@@ -1,13 +1,13 @@
 {
   "model": "claude-opus-5-5 · ai_review",
-  "reviewed_at": "2026-12-25T02:22:52.302Z",
+  "reviewed_at": "2026-12-25T05:06:35.403Z",
   "stories": [
     {
       "id": "unit-fit3-i3-l11-u5",
       "verdict": "fail",
       "question_ok": true,
-      "consistent": true,
-      "why": "고양이는 3쪽에만 있고 보기 쪽 2·6쪽에는 없다. 흑백 축구공·갈색 말·초록 종이 풀밭·밝은 하늘색 하늘이 모든 쪽에서 같고(1쪽 하늘이 조금 더 짙은 정도), 글자·해·빛 번짐·차는 동작은 어느 쪽에도 없다.",
+      "consistent": false,
+      "why": "고양이는 3쪽에만 있고 2·6쪽에는 없어 물음은 맞다. 공·말·동물 색은 쪽마다 같지만, 7쪽 하늘은 왼쪽 위가 하얗게 밝아지는 그라데이션이고 8쪽 하늘은 1~6쪽보다 눈에 띄게 옅어서 '모든 쪽에 같은 고른 하늘'에 어긋난다.",
       "question": {
         "prompt_ko": "고양이는 어느 그림에 있었나요?",
         "target": "cat",
@@ -31,6 +31,7 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -41,7 +42,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "풀밭에 흑백 축구공 1개, 뒤쪽 멀리 작은 흰 골대가 있고 동물·글자·해는 없다.",
+          "why": "흑백 축구공 하나가 풀밭 위에 있고 멀리 작은 흰 골대가 있으며, 동물·글자·해는 없다.",
           "image": "story/unit-fit3-i3-l11-u5/p1.png",
           "image_sha256": "ee675ad719c64149bbe7cf7a228e2e6aa929dbd3d1c8c019c670b3e21c6104d1",
           "list": {
@@ -70,6 +71,7 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -80,7 +82,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "갈색 개 1마리가 앞 풀밭의 공 1개를 바라보고, 차는 동작은 없다.",
+          "why": "갈색 개 한 마리가 머리를 숙여 앞 풀밭의 공 하나를 보고 있고, 차는 동작은 없다.",
           "image": "story/unit-fit3-i3-l11-u5/p2.png",
           "image_sha256": "e7b72801de1ca5487a73c5a80e1729ff247afa4224fa1058febc17a57838b55b",
           "list": {
@@ -107,9 +109,10 @@
         },
         {
           "page": 3,
-          "match": false,
+          "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -119,13 +122,13 @@
             "edges": true,
             "sentence": true
           },
-          "verdict": "fail",
-          "why": "주황 고양이 1마리가 앉아 있고 공도 1개지만, 고양이는 공이 아니라 정면(독자)을 보고 있어 '공을 바라봄'을 채우지 못한다.",
+          "verdict": "pass",
+          "why": "주황 고양이가 앉아서 머리를 오른쪽 아래 공 쪽으로 기울이고 있다. 얼굴이 조금 정면에 가깝긴 하지만 보는 사람을 똑바로 보지는 않는다.",
           "image": "story/unit-fit3-i3-l11-u5/p3.png",
-          "image_sha256": "41660c7a3f3cfb6743d3cc8f2e1f7489ba7ae7542dcc202090f1948ef41ba2ec",
+          "image_sha256": "fdccb123e466c7e1957a4dbe214cf4c881408fe712cb696c446bd49e64ecbf1b",
           "list": {
             "must": [
-              "cat, 1 (cat master), sitting, looking at the ball",
+              "cat, 1 (cat master), sitting, head, eyes and body turned toward the ball (looking at the ball, not at the viewer)",
               "soccer ball, exactly 1 (soccer master), on the grass in front"
             ],
             "not": [
@@ -150,6 +153,7 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -160,7 +164,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "노란 오리 1마리가 공 1개 옆에 서 있고, 차는 동작은 없다.",
+          "why": "노란 오리가 공 하나 옆에 서서 공 쪽을 향하고 있고, 차는 동작은 없다.",
           "image": "story/unit-fit3-i3-l11-u5/p4.png",
           "image_sha256": "85f49c0b40ce99eebe1136e7c3d8f2d0a3a26d1c58a2412c0d4c3bf4abe57bde",
           "list": {
@@ -190,6 +194,7 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -200,7 +205,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "분홍 돼지 1마리가 앞 풀밭의 공 1개를 바라본다.",
+          "why": "분홍 돼지가 왼쪽 앞에 있는 공 하나를 보고 있다.",
           "image": "story/unit-fit3-i3-l11-u5/p5.png",
           "image_sha256": "af8908040389aae231cb06e8494d942887f2ef74e36130f13271df7fa31525b0",
           "list": {
@@ -227,9 +232,10 @@
         },
         {
           "page": 6,
-          "match": true,
+          "match": false,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -239,13 +245,13 @@
             "edges": true,
             "sentence": true
           },
-          "verdict": "pass",
-          "why": "갈색 말이 왼쪽에 네 다리를 모두 보이며(머리는 약간 정면을 향한 3/4 측면) 서 있고, 공 1개는 오른쪽 아래 멀리 있다.",
+          "verdict": "fail",
+          "why": "갈색 말이 왼쪽에 있고 공은 오른쪽 아래 멀리 하나 있으며 머리는 공 쪽을 향한다. 다만 몸이 완전한 옆모습이 아니라 3/4이고, 목을 낮춰 주둥이로 공을 가리키는 자세가 아니다.",
           "image": "story/unit-fit3-i3-l11-u5/p6.png",
-          "image_sha256": "711902cf19db98ae89cfe89d9e68555465d5926177548f134a15db0e4ce1c673",
+          "image_sha256": "14e3e7a52d9627c6a853cab40d90dfc74a995e8e663d476b6f9c1560cffba665",
           "list": {
             "must": [
-              "horse, 1 (horse master), left, side-on, all four legs visible",
+              "horse, 1 (horse master), left, side-on, all four legs visible, head turned toward the ball with neck lowered and muzzle pointing down at it (eyes on the ball, not on the viewer)",
               "soccer ball, exactly 1 (soccer master), lower right, far from the horse"
             ],
             "not": [
@@ -270,17 +276,18 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
-            "style": true,
+            "style": false,
             "pip": true,
             "no-text": true,
             "original": true,
             "edges": true,
             "sentence": true
           },
-          "verdict": "pass",
-          "why": "가까이 잡은 말이 앞발굽 바로 앞의 공 1개를 내려다보고, 발굽은 모두 땅에 닿아 있다.",
+          "verdict": "fail",
+          "why": "말이 머리를 숙여 앞발굽 앞의 공 하나를 내려다보고 네 발굽이 모두 땅에 있지만, 하늘 왼쪽 위가 하얗게 밝아지는 그라데이션이라 다른 쪽의 고른 하늘과 다르다.",
           "image": "story/unit-fit3-i3-l11-u5/p7.png",
           "image_sha256": "79d07894401aedc61df0f0a736e928996461f420e2ce99a642c8bc779f700d0e",
           "list": {
@@ -311,6 +318,7 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -321,7 +329,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "왼쪽에 말, 오른쪽에 작은 나무 기둥에 걸린 빨간 리본 금메달 1개가 있고, 말은 메달을 걸지 않았으며 공·시상대는 없다.",
+          "why": "말이 왼쪽에 있고, 오른쪽 나무 기둥에 빨간 리본의 둥근 금메달 하나가 걸려 있으며 말은 메달을 걸고 있지 않다. 하늘은 다른 쪽보다 옅다.",
           "image": "story/unit-fit3-i3-l11-u5/p8.png",
           "image_sha256": "a78efe7df7bb9fe36179a0b4bb63c1f00a45d4c145693a7a7cac58dc36e26eda",
           "list": {
@@ -352,7 +360,7 @@
   ],
   "_meta": {
     "judge": "claude-subagent-independent (ai_review)",
-    "table": "r13-unified(seven+admin)",
+    "table": "r16-unified(seven+admin+gaze)",
     "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
   }
 }

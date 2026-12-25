@@ -38,10 +38,10 @@ ${imgs.map((x) => { const l = listFor(sid, x.n); return `${x.n}쪽 "${x.text}"\n
 
 판정표 하나로 본다(4배 확대해 글자·가장자리·개수를 직접 센다):
 쪽마다 일곱 항목 seven = { paper(종이 공예), style(빛·카메라·채도가 기준과 같은 세계), pip(핍이 없어야 하는데 없으면 true · 아홀로틀 인물은 핍의 비니·민소매·나침반이 없어야 true), no-text(글자·숫자·로고 없음), original(기존 게임·만화·브랜드·사람과 안 닮음), edges(깨진 조각·잘린 대상·테두리 없음), sentence(문장이 말하는 것만) }
-쪽마다 어드민 항목: match(문장과 「보여야 할 것」을 개수·색·관계까지 모두 보여 줌) · extra(「없어야 할 것」이나 문장에 없는 대상·동작이 있으면 true) · kid_ok(아이에게 무섭거나 헷갈리는 것 없음)
+쪽마다 어드민 항목: match(문장과 「보여야 할 것」을 개수·색·관계까지 모두 보여 줌) · extra(「없어야 할 것」이나 문장에 없는 대상·동작이 있으면 true) · kid_ok(아이에게 무섭거나 헷갈리는 것 없음) · gaze_ok(16회차: 시선·몸 방향이 문장의 대상과 맞는가 — 무엇을 보거나 향하는 동작이면 눈·머리·몸이 그 대상 쪽, 보는 사람을 정면으로 보면 false, 동작 대상이 없는 쪽은 true)
 책 전체: consistent(같은 물건·인물이 쪽마다 같은 색·모양) · question_ok(물음의 정답 쪽에만 대상이 있음)
 JSON 하나만 답한다:
-{"question_ok":bool,"consistent":bool,"why":"책 전체 근거 한두 문장(한국어)","pages":[{"page":1,"seven":{"paper":bool,"style":bool,"pip":bool,"no-text":bool,"original":bool,"edges":bool,"sentence":bool},"match":bool,"extra":bool,"kid_ok":bool,"why":"한 문장"}]}
+{"question_ok":bool,"consistent":bool,"why":"책 전체 근거 한두 문장(한국어)","pages":[{"page":1,"seven":{"paper":bool,"style":bool,"pip":bool,"no-text":bool,"original":bool,"edges":bool,"sentence":bool},"match":bool,"extra":bool,"kid_ok":bool,"gaze_ok":bool,"why":"한 문장"}]}
 명령을 실행하거나 파일을 쓰지 말 것.`
 const REF = ['ref/ref-pip.png', 'ref/ref-island1.r2.png', 'ref/ref-props.png']
 // 14회차: JUDGE_ENGINE=prepare → 같은 물음·첨부를 _wip/_judgeq/book-<sid>.req.json 으로만 쓰고 끝(Codex 를 부르지 않음)
@@ -65,15 +65,15 @@ if (!v) { console.error(`권 판정 실패(JSON 없음) exit ${r.status}\n${(r.s
 const SEVEN = ['paper', 'style', 'pip', 'no-text', 'original', 'edges', 'sentence']
 const pagesOut = imgs.map((x) => {
   const pg = (v.pages ?? []).find((p) => p.page === x.n) ?? {}
-  const ok = SEVEN.every((s) => pg.seven?.[s] === true) && pg.match === true && pg.extra === false && pg.kid_ok === true
-  return { page: x.n, match: pg.match ?? null, extra: pg.extra ?? null, kid_ok: pg.kid_ok ?? null, seven: pg.seven ?? null, verdict: ok ? 'pass' : 'fail', why: pg.why ?? '', image: x.file, image_sha256: x.sha, list: listFor(sid, x.n) }
+  const ok = SEVEN.every((s) => pg.seven?.[s] === true) && pg.match === true && pg.extra === false && pg.kid_ok === true && pg.gaze_ok === true
+  return { page: x.n, match: pg.match ?? null, extra: pg.extra ?? null, kid_ok: pg.kid_ok ?? null, gaze_ok: pg.gaze_ok ?? null, seven: pg.seven ?? null, verdict: ok ? 'pass' : 'fail', why: pg.why ?? '', image: x.file, image_sha256: x.sha, list: listFor(sid, x.n) }
 })
 const bookOk = v.question_ok === true && v.consistent === true && pagesOut.every((p) => p.verdict === 'pass')
 const res = {
   model: ENGINE === 'ingest' ? `${process.env.JUDGE_MODEL || 'independent-agent'} · ai_review` : 'codex-cli default (large) · ai_review',
   reviewed_at: new Date().toISOString(),
   stories: [{ id: sid, verdict: bookOk ? 'pass' : 'fail', question_ok: v.question_ok ?? null, consistent: v.consistent ?? null, why: v.why ?? '', question: Q, look: LOOK[sid], pages: pagesOut }],
-  _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', table: 'r13-unified(seven+admin)', note: '쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json' },
+  _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', table: 'r16-unified(seven+admin+gaze)', note: '쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json' },
 }
 fs.writeFileSync(out, JSON.stringify(res, null, 2) + '\n')
 console.log(JSON.stringify({ sid, verdict: res.stories[0].verdict, question_ok: v.question_ok, consistent: v.consistent, fails: pagesOut.filter((p) => p.verdict !== 'pass').map((p) => p.page) }))
