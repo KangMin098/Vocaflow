@@ -5,6 +5,8 @@
 // 순수(DB·네트워크·파일 없음). 듣기 도구(scripts/play/open-books/narration-audit.mts)와 관문이 같은 정의(clipsSha·뜻 가르기)를 쓴다.
 import { createHash } from 'node:crypto'
 import { readNarrationV2, type NarrationSet } from '@/lib/play-content/narration'
+import type { PlayBookBundleElements } from './book-bundle'
+import { bundleSha256 } from './book-bundle-hash'
 
 export const NARRATION_AUDIT_SCHEMA = 'narration-audit/1' as const
 /** 러너(낭독을 만들고 스스로 받아 적은 모델) 계열 — 같은 모델은 같은 실수를 놓친다(can/can't). */
@@ -122,6 +124,14 @@ export function readNarrationAudit(v: unknown): NarrationAuditRecord | null {
 
 export interface NarrationAuditGate { ok: boolean; reasons: string[] }
 
+/** release 키를 뺀 꾸러미의 bundleSha256 — 발행 표시만 다른 꾸러미를 같은 내용으로 본다. */
+function shaWithoutRelease(elements: unknown): string | null {
+  if (!elements || typeof elements !== 'object' || !('release' in (elements as object))) return null
+  const rest = { ...(elements as Record<string, unknown>) }
+  delete rest.release
+  return bundleSha256(rest as unknown as PlayBookBundleElements)
+}
+
 /**
  * 듣기 판정 관문. 실패 까닭:
  * - narration.audit_missing — 기록 없음 · narration.audit_invalid — 기록 모양이 아님
@@ -137,7 +147,10 @@ export function narrationAuditGate(record: unknown, elements: unknown, elementsS
   if (!r) return { ok: false, reasons: ['narration.audit_invalid'] }
   const reasons: string[] = []
   const clips = auditClips(elements)
-  if (r.elements_sha256 !== elementsSha256 || r.clips_sha !== clipsSha(elements)) reasons.push('narration.audit_stale')
+  // 발행 표시(elements.release)만 다른 꾸러미는 같은 내용이다 — setDevRelease 가 release 를 넣으면 elements_sha256 이 바뀌어
+  // 발행 직전에 만든 기록이 발행하자마자 낡은 것으로 보였다(24차). release 를 뺀 꾸러미의 해시가 기록과 같아도 받는다.
+  const sameContent = r.elements_sha256 === elementsSha256 || r.elements_sha256 === shaWithoutRelease(elements)
+  if (!sameContent || r.clips_sha !== clipsSha(elements)) reasons.push('narration.audit_stale')
   const served = Array.isArray(r.served_models) ? r.served_models : []
   const sameModel = isRunnerModel(r.model, r.runner_model) || !served.length || served.some((m) => typeof m !== 'string' || isRunnerModel(m, r.runner_model))
   if (sameModel || clips.some((c) => c.model && r.model.trim().toLowerCase() === c.model.trim().toLowerCase())) reasons.push('narration.audit_same_model')

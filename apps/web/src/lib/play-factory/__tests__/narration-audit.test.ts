@@ -2,6 +2,8 @@
 // 계약 판 16 — 낭독 듣기 판정 관문(narrationAuditGate) · 뜻 가르기(classifyMismatch) · clips_sha.
 import { describe, expect, it } from 'vitest'
 import { NARRATION_SCHEMA } from '@/lib/play-content/narration'
+import type { PlayBookBundleElements } from '../book-bundle'
+import { bundleSha256 } from '../book-bundle-hash'
 import { auditClips, classifyMismatch, clipsSha, isRunnerModel, narrationAuditGate, readNarrationAudit, NARRATION_AUDIT_SCHEMA, type NarrationAuditRecord } from '../narration-audit'
 
 const h = (c: string) => c.repeat(64)
@@ -102,6 +104,15 @@ describe('narrationAuditGate', () => {
     const changed = structuredClone(el)
     ;(changed.narration_v2.sentences[0] as Record<string, unknown>).clear = clip(h('7'))
     expect(narrationAuditGate(record(el), changed, SHA).reasons).toEqual(['narration.audit_stale'])
+  })
+  it('발행 표시(release)만 더해진 꾸러미는 발행 전 기록으로 통과 — 다른 칸이 바뀌면 여전히 audit_stale', () => {
+    const before = bundleSha256(el as unknown as PlayBookBundleElements)
+    const released = { ...structuredClone(el), release: 'dev' }
+    const after = bundleSha256(released as unknown as PlayBookBundleElements)
+    expect(after).not.toBe(before)
+    expect(narrationAuditGate(record(el, { elements_sha256: before }), released, after).ok).toBe(true)
+    const edited = { ...structuredClone(released), title: 'changed' }
+    expect(narrationAuditGate(record(el, { elements_sha256: before }), edited, bundleSha256(edited as unknown as PlayBookBundleElements)).reasons).toEqual(['narration.audit_stale'])
   })
   it('요청 모델이 러너 계열이면 audit_same_model', () => {
     for (const model of ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.8-flash-tts']) {
