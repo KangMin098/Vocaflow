@@ -6,7 +6,6 @@
 // - draftDirection: 쪽 글만으로 연출표 초안(큐레이터 확정 전 B 등급). narrationPlan: 생성 계획(클립·글자·초·금액) — 소리를 만들지 않는다.
 // 출발값은 여기와 scripts/kids/voice/cast.json 두 곳에만 둔다.
 
-import { narrationStateOf } from '@/lib/play-factory/band-stock'
 
 export const NARRATION_SCHEMA = 'vocaflow/play-narration@2' as const
 export const NARRATION_MODEL = 'gemini-3.8-flash-tts' as const
@@ -306,4 +305,23 @@ export function listenVoiceSet(elements: unknown): 'story' | 'clear' | null {
   const declared = (elements as { narration_sets?: unknown } | null)?.narration_sets
   if (state.storyDone === state.sentences && (!Array.isArray(declared) || declared.includes('story'))) return 'story'
   return state.clearDone === state.sentences ? 'clear' : null
+}
+
+/** 벌 완성 셈의 결과(play-factory/band-stock 이 다시 내보낸다) */
+export interface NarrationState { sentences: number; clearDone: number; storyDone: number }
+
+/** 꾸러미 narration_v2 → 문장 수·두 벌 통과 수. 연출표 문장(direction.sentences)이 있으면 그것이 「모든 문장」이다. */
+export function narrationStateOf(elements: unknown): NarrationState | null {
+  const n = (elements as { narration_v2?: { direction?: { sentences?: { id?: string; refrain_of?: string }[] }; sentences?: { id?: string; clear?: unknown; story?: unknown }[] } } | null)?.narration_v2
+  if (!n || !Array.isArray(n.sentences)) return null
+  const ok = (c: unknown) => { const x = c as { url?: unknown; sha256?: unknown; seconds?: unknown } | null; return !!x && typeof x.url === 'string' && /^[0-9a-f]{64}$/.test(String(x.sha256 ?? '')) && typeof x.seconds === 'number' && x.seconds > 0 }
+  const byId = new Map(n.sentences.filter((s) => typeof s?.id === 'string').map((s) => [s.id as string, s]))
+  const ids = Array.isArray(n.direction?.sentences) && n.direction!.sentences!.length ? n.direction!.sentences!.map((s) => String(s?.id ?? '')) : [...byId.keys()]
+  if (!ids.length) return null
+  // 되풀이 문장(refrain_of)은 원 문장 클립을 다시 쓴다 — 자기 클립이 없으면 원 문장 클립으로 센다.
+  const refrain = new Map((n.direction?.sentences ?? []).filter((d) => typeof d?.refrain_of === 'string').map((d) => [String(d.id), String(d.refrain_of)]))
+  const has = (id: string, set: 'clear' | 'story') => { const s = byId.get(id); if (s && ok(s[set])) return true; const src = refrain.get(id); return !!src && !!byId.get(src) && ok(byId.get(src)![set]) }
+  let clearDone = 0, storyDone = 0
+  for (const id of ids) { if (has(id, 'clear')) clearDone++; if (has(id, 'story')) storyDone++ }
+  return { sentences: ids.length, clearDone, storyDone }
 }
