@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l15-u4-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 엄마(분홍 아홀로틀, 연보라 원피스, 흰 꽃, 아가미 양쪽 세 가닥)를 허리 위로 크게 그렸고, 머리를 기울여 눈이 왼쪽 앞 아래를 향해 묻는 아이를 보는 모습이다. 핍·낙엽·새·해·글자 없음.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "엄마 아홀로틀 1(허리 위)"
+    ],
+    "gaze": "엄마가 머리를 기울여 왼쪽 앞 아래(묻는 아이 쪽)를 봄 — 정면 응시 아님"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p7.r1.png",
+    "image_sha256": "9386b71a4a02e39b5e28e643c9f0756de7d5aa5482706d18bc5f209215d35a7a",
+    "list": {
+      "must": [
+        "the mom master from the waist up",
+        "Mom looks down toward the front-left, not at the viewer"
+      ],
+      "not": [
+        "a bird",
+        "falling leaves",
+        "a human woman",
+        "a second character",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "paper = a small neat stack of three light-blue paper sheets, blank",
+        "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+        "tree = the tree master (green)",
+        "bird = the bird master shape, colored all yellow",
+        "sun = the sun master (flat paper object, only on page 5)",
+        "soccer ball = the soccer master",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "새는 어느 그림에 있었나요?",
+      "target": "bird",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

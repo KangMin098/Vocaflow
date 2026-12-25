@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u4-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 형태 및 질감이 일치하는 종이 축구공 하나가 화면 가운데에 배치되어 있으며, 문장에 없는 불필요한 축구 경기 요소나 추가 대상 없이 완벽하게 표현되었습니다.",
+    "seen": [
+      "soccer ball 1",
+      "paper meadow",
+      "paper sky"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:33:41.559Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p6.r1.png",
+    "image_sha256": "bba86416f2840b9c88fe1e63dc5d4a5adb419de7fcd5432f1c5e4185cc237daa",
+    "seconds": 8,
+    "tokens": 10955
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u5-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "케이크 원화와 모양·색이 일치하는 케이크에 불 켜지지 않은 양초 하나가 바르게 놓여 있으며, 분홍 배경과 회색 바닥이 앞 쪽과 일관되게 잘 맞습니다.",
+    "seen": [
+      "cake with one unlit candle"
+    ],
+    "gaze": "없음(사물 단독)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:34:59.242Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p4.r1.png",
+    "image_sha256": "64545bf80b7c1d2731cf0819fed1ec0bff1b6a82dcd5f2753854ccaf071d59f5",
+    "seconds": 20,
+    "tokens": 11104
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l15-u5-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "분홍 벽·회색 바닥 띠 앞에 흰 기둥 셋·세모 지붕·파란 문·금색 동전 문양의 종이 은행 건물 하나가 가운데 크게 서 있다. 동전 면은 비어 있어 글자·숫자·달러 기호 없음, 사람·지폐 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "은행 건물 1(기둥 3, 금색 동전 문양 1)"
+    ],
+    "gaze": "인물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p3.r1.png",
+    "image_sha256": "1cab202378f92fabbdfa48e3471814f53a961f318fafc5521b42a1083a416746",
+    "list": {
+      "must": [
+        "one small bank building with columns and a gold coin emblem"
+      ],
+      "not": [
+        "the word BANK or any sign letters",
+        "paper money or a dollar sign",
+        "people at the bank",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+        "cake = the cake master, one single cake with one candle",
+        "candy = two candies the same shape as the candy master, one pink and one yellow",
+        "juice = one clear paper glass of orange juice",
+        "dog = the dog master (brown), sitting",
+        "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "케이크는 어느 그림에 있었나요?",
+      "target": "cake",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

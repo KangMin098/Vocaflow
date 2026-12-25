@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l15-u6-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "흰 종이 토끼 한 마리(분홍 귀 안쪽·작은 분홍 코·둥근 솜꼬리)가 연두 풀밭·하늘색 하늘 가운데 크게 차분히 앉아 있다. 두 번째 토끼·모자·리본·당근·비구름·해·글자 없음, 기존 캐릭터와 닮지 않음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "흰 토끼 1(앉음)"
+    ],
+    "gaze": "토끼가 앞을 봄 — 대상 하나뿐인 쪽이라 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u6/p6.r1.png",
+    "image_sha256": "7d210ee6458f3a1e13788ad1071b35e1bdea1564a082698427ed8f0946bb1927",
+    "list": {
+      "must": [
+        "exactly one white rabbit, sitting, large and centered"
+      ],
+      "not": [
+        "a second rabbit",
+        "a party hat or bow on the rabbit",
+        "rain clouds",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "sun = the sun master (flat paper object, only on page 1)",
+        "bag = the bag master shape, colored all teal",
+        "juice = one clear paper glass of orange juice (no watermelon)",
+        "pizza = the pizza master, one slice",
+        "guitar = the guitar master",
+        "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+        "rain = the rain master (gray cloud with raindrops)",
+        "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+        "place = the same light-green paper meadow on every page; no party decorations, no market",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "토끼는 어느 그림에 있었나요?",
+      "target": "rabbit",
+      "choicePages": [
+        4,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

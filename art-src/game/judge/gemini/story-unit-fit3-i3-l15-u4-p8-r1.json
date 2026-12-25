@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u4-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "paper 1 stack, pencil 1",
+    "fix": null,
+    "note": "두 장의 흰 카드 위에 원화와 동일한 하늘색 종이 묶음과 노란 연필이 깔끔하게 제시되어 문장 및 규정에 잘 부합합니다.",
+    "seen": [
+      "white paper cards 2",
+      "light-blue paper stack 1",
+      "yellow pencil 1"
+    ],
+    "gaze": "인물이나 동물이 없어 시선 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:34:09.580Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p8.r1.png",
+    "image_sha256": "2628d601222dd286bde7cc8f6b9433e150fcad0cf786138294b09b97d09fdc76",
+    "seconds": 7,
+    "tokens": 12172
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "story-unit-fit3-i3-l15-u1-p9",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u1/p9.png",
+  "sha256": "255f69c11013538473fb68f977f793ad7bb20b28e6b01867d7a05c0551fd9b4d",
+  "must_show": [
+    "two cards side by side",
+    "apple on the left card, banana on the right card"
+  ],
+  "must_not_show": [
+    "a market stall or a house",
+    "extra fruit",
+    "a basket",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "흰 카드 2",
+    "빨간 사과 1",
+    "노란 바나나 1"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u1-p9-r1.json",
+    "question": {
+      "prompt_ko": "달은 어느 그림에 있었나요?",
+      "target": "moon",
+      "choicePages": [
+        2,
+        5,
+        7
+      ],
+      "answerPage": 5
+    }
+  }
+}

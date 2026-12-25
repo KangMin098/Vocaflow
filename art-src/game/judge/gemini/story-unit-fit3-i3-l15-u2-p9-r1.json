@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l15-u2-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "2 cards",
+    "fix": null,
+    "note": "왼쪽 카드에 상자, 오른쪽 카드에 파란 헬멧이 원화와 일치하게 명확히 그려졌으며, 스케이트보드는 문장상 소망 표현이므로 등장하지 않는 것이 설계 및 문장 규칙에 부합합니다.",
+    "seen": [
+      "white paper card with a cardboard box 1",
+      "white paper card with a blue helmet 1",
+      "wooden display table",
+      "pale mint paper wall"
+    ],
+    "gaze": "none (still life cards)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:33:13.316Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p9.r1.png",
+    "image_sha256": "0a4ddefb28b5d135ce20719523818853d2003d926fd62c650ff8c7295b83cec8",
+    "seconds": 11,
+    "tokens": 12515
+  }
+}
