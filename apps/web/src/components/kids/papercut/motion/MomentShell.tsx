@@ -2,7 +2,7 @@
 // 짧은 연출 하나를 띄우는 층(기계 · 섬 열림이 같이 쓴다) — 말 자막, 건너뛰기, 누름 자리, 말이 끝나기를 기다림.
 // 저장·보상·금화를 만들지 않는다. 들려줄 말은 부모가 넘긴 검증된 녹음뿐이고, 없으면 소리 없이 그림만 움직인다.
 'use client'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import type { Fit, HitBox } from './castle/gate-scene'
 import { STAGE } from './castle/gate-scene'
@@ -32,12 +32,18 @@ export type MomentCommon = {
 }
 
 /** first 를 틀고, afterTap 이 있으면 아이가 누를 때까지 기다렸다가 튼다(재촉하지 않는다) */
-export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', line, reduced = false, hold = false, onReady, onEnd, onUsed }: MomentCommon & {
+export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', afterLine, captions = true, overlay, line, reduced = false, hold = false, onReady, onEnd, onUsed }: MomentCommon & {
   name: string
   build: (ctx: SceneContext, io: ShellIO) => Promise<ShellHandle>
   first: string | null
   afterTap?: string
   tapLabel?: string
+  /** 말이 다 끝난 뒤에 트는 연출(기차가 떠남) */
+  afterLine?: string
+  /** 거짓이면 위쪽 자막을 띄우지 않는다(글이 장면 안에 이미 있을 때) */
+  captions?: boolean
+  /** 장면 좌표(1280×800) 위에 얹는 글자 */
+  overlay?: ReactNode
 }) {
   const scene = useRef<ShellHandle | null>(null)
   const [fit, setFit] = useState<Fit>({ scale: 1, x: 0, y: 0 })
@@ -59,10 +65,11 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', lin
   const run = useCallback(async (seq: string) => {
     await scene.current?.play(seq, hooks.current)
     await speaking.current // 말을 자르지 않는다
+    if (afterLine && alive.current) await scene.current?.play(afterLine, hooks.current)
     if (!alive.current) return
     p.current.onUsed?.(scene.current?.used() ?? [])
     p.current.onEnd()
-  }, [])
+  }, [afterLine])
   useEffect(() => {
     if (!ready || hold || started.current) return
     started.current = true
@@ -77,7 +84,8 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', lin
       {!waiting && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
         {waiting && hit && afterTap && <button type="button" className="gb-hit" aria-label={tapLabel} style={{ left: hit.x, top: hit.y, width: hit.w, height: hit.h }} onClick={() => { setWaiting(false); void run(afterTap) }} />}
-        <div className="gb-word" aria-live="polite" data-on={text ? '' : undefined} style={{ whiteSpace: 'nowrap' }}>{text}</div>
+        <div className="gb-word" aria-live="polite" data-on={text && captions ? '' : undefined} style={{ whiteSpace: 'nowrap' }}>{captions ? text : null}</div>
+        {overlay}
       </div>
     </div>
   )
