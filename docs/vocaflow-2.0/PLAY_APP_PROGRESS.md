@@ -1543,3 +1543,53 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 ### 정리
 
 - Playwright Chrome 남은 수 0 · 잠금 파일 없음 · ChatGPT 탭 0 · 정적 서버 끔 · DB·Storage 쓰기 0 · push 0 · main 통합 안 함(main-serving 에 다른 세션 미커밋 변경).
+
+## 16·17회차 — 남은 쪽 그림 · 움직임용 원화(핍 · 상징물 · 섬 친구) (2026-12-25)
+
+> 지시: 16회차 「그림만」 → 17회차 정본 지도(PLAY_MASTER_DESIGN · 게시판 요청 1). 이 세션은 원화와 판정, 움직임·영상·놀이는 움직임 공장 세션. 모션·프레임 측정과 stage-engine 은 멈춤(가지에 둔 채 통합 안 함 · 다음 측정 조건 = production 빌드 · 부하 관문 · 0.5초 규칙 그대로).
+
+### 바꾼 규칙
+
+- **책 색 기준** = 이미 통과한 쪽에서 가장 많이 쓰인 색. u4 7쪽은 살구색 하늘, u1 p7 은 같은 책 바다색으로 다시 그림.
+- **판정표 시선 칸**: 「시선·몸 방향이 문장의 대상과 맞는가」(`admin.gaze_ok` · `gaze`). u5 p3 은 고양이가 공을 보게 다시 그림. 동작 문장이 있는 통과 쪽을 다시 보았다.
+- **생성 탭** 하나 · 단계마다 시간 상한(Codex 그림 6분 · Codex 판정 8분 · 권 판정 하위 에이전트 한 번).
+- **둘째 판정 Gemini → Codex**(12-25 사용자 지시: Gemini 열쇠는 TTS 몫). `codex-judge.mjs` — 그림을 그린 세션과 다른 새 세션(`--ephemeral` · read-only)이 첨부 그림과 물음만 본다. 그리기 프롬프트·기록·다른 판정은 넘기지 않는다. 결과 `judge/codex/`, 앞서 끝난 Gemini 판정은 그대로 둔다. 첫 판정은 계속 Claude 하위 에이전트(ai_review).
+
+### 쪽 그림
+
+- 섬 3 이야기: 이번 회차 통과·커밋 쪽 커밋 `029996708` · `8e916aea3`(30) · `0b23a0c45`(21) · `a17144d18`(3) · `fb355a141`(3) · `70603a25e`(1).
+- 권 판정 통과(이번 회차): l11-u6 · l12-u3 · l12-u6 · l13-u1 · l13-u2 · l13-u3 · l13-u4 · l13-u6 · l14-u1 · l14-u2 · l14-u4 · l14-u6 · l15-u1 · l15-u2 · l15-u4 · l15-u5 · l15-u6 · l15-u3(p8 회색 도로 띠 → 다시 그려 r2 통과 후 권 판정 `2a1ca422a`). 권 판정이 잡은 쪽: l11-u6 p7(생각하는 얼굴 → 탁자를 보는 시선) · l15-u5 p8(초 색을 p4 와 같게) · l15-u6 p5(기타 줄·구멍) · l15-u3 p4(재킷 모자 → 퀴즈 「모자」 답이 둘이 됨, 모자 없는 깃으로).
+- 설계 고침: `books-r16.json` l13-u2 p4(컵은 풀 위 바로) · l14-u2 p5(고기는 모래 위 바로) · p9(케이크 = 원화+p6) · l15-u3 p9(셔츠 하나 앞에 크게, 문은 뒤에 작게).
+
+### 움직임용 원화 — 만드는 법
+
+- 조각 판: Codex 가 조각 사이를 띄운 판을 그린다. 친구 판은 **투명 PNG 가 실제로 나왔다**(알파 0 모서리). 상징물 판은 청록 #00FFFF 단색 바탕 → 키잉.
+- **청록 키잉 교훈**: 청록 정도를 `min(g,b) − r − max(0, |g−b| − 40)` 으로 — 파랑·초록이 지워지지 않는다. 그래도 하늘색 하이라이트는 지워져서 청록 판에는 하늘·청록 계열을 아예 쓰지 않는다(파랑은 짙은 남색, 탑 띠는 세이지).
+- 자르기 `cut.mjs`(연결 성분 · 읽는 순서로 이름 · 개수 틀리면 저장 안 함) → 조립 `assemble-symbol.mjs` / `assemble-pip.mjs` / `assemble-friend.mjs`.
+- 친구 조립: 판 안은 같은 축척, 팔다리 판은 정본의 다리(새는 날개) 폭 비율로 맞춘다. 눈·입은 생성기가 같은 자리를 못 지켜 벡터 겹(점 · 흰자+눈동자 · 흰자+홍채)으로 머리 캔버스 그대로 그린다. 부엉이·펭귄은 부리가 머리 조각에 있어 입 닫음 = 빈 겹, 엶 = 부리 끝 아래 틈.
+
+### 게시판 답
+
+요청 1(움직임용 원화)에 대한 답. 커밋은 가지 `feat/play-papercut`(push 없음). 요청 표(`PLAY_CONTRACT_HANDOFF.md`)에 행마다 커밋·판정 경로를 적었다.
+
+| 묶음 | 위치 | 커밋 | 판정 JSON(둘 다 PASS · 파일 SHA 결속) |
+|---|---|---|---|
+| 핍 조각 22(시범) | `art-src/game/cutout/pip/` | `5d088070b` | `judge/cutout-pip-set1.json` · `judge/gemini/cutout-pip-set1.json` |
+| 섬 1 큰 소라 30 | `cutout/conch/` | `427a16431` | `judge/symbol-conch-set1.json` · `judge/gemini/…` |
+| 섬 2 종탑 30 | `cutout/tower/` | `dfe1abc6c` | `judge/symbol-tower-set1.json` · `judge/gemini/…` |
+| 섬 3 실로폰 다리 30 | `cutout/xylo/` | `0eb9d419e` | `judge/symbol-xylo-set1.json` · `judge/codex/…` |
+| 섬 4 낱말 풍차 30 | `cutout/mill/` | `dfe1abc6c` | `judge/symbol-mill-set1.json` · `judge/gemini/…` |
+| 섬 5 종이 기차역 30 | `cutout/station/` | `cdaf715bb` | `judge/symbol-station-set1.json` · `judge/codex/…` |
+| 섬 친구 정본 다섯 | `cutout/friends/canon/<친구>.png` | `dfe1abc6c` | `judge/friend-canon-canon-<친구>.json` · `judge/gemini/…` |
+| 연필 고슴도치 15 · 차장 펭귄 11 | `cutout/friends/hedgehog/` · `penguin/` | `0eb9d419e` | `judge/friend-set-set-<친구>.json` · `judge/codex/…` |
+| 우편 다람쥐 17 · 이야기 부엉이 11 | `cutout/friends/squirrel/` · `owl/` | `05bb777bb` | 같은 꼴 |
+
+- **상징물 rig.json**: 2048² 완성 캔버스 한 장 위 제자리 조각 30(`u<레벨>-<유닛>.png`, 모두 같은 크기). `order`(겹 순서) · `box`(조각 내용 상자) · `design`. 마친 유닛 수 n → `order` 앞 n 장을 겹쳐 그리면 된다. `_progress.png` = 6·12·18·24·30 단계.
+- **인물 rig.json**(핍·친구 같은 꼴): `canvas` 2006² · 조립 키 약 1600px(화면 표시 키의 2배). `parts.<조각>` = `file` · `size` · `center` · `rotation_deg` · `z` · `parent` · `joint`(부모에 붙는 관절점, 조립 캔버스 좌표). 얼굴 겹 `eyes-open` · `eyes-closed` · `mouth-closed` · `mouth-open` 은 머리와 같은 캔버스 크기·같은 중심(`overlay_of: head`) — 그대로 겹친다. `face_sets` 에 짝.
+- 친구 조각 이름: 포유류(고슴도치·다람쥐) `head · body · arm-upper/lower-l/r · leg-upper/lower-l/r` + 소품(`scarf` · `cap` · `bag` · `tail`). 새(펭귄·부엉이) `head · body · wing-l/r · leg-l/r` + `cap` · `bowtie`. 손에 쥔 물건은 손 조각에 없다(다람쥐 가방은 따로).
+- **차단**: 메아리 개구리 조각 — 팔꿈치 이음매 틈이 같은 원인으로 고침 두 번 뒤에도 탈락(두 사이클 규칙). 조각·조립은 `cutout/_wip/frog`(커밋 안 함). 다음 회차: 팔 판을 이음 원이 큰 모양으로 다시 그린다. 고슴도치의 연필(물건 따로)은 정본에 없어 그리지 않았다.
+- 기차역은 앞서 Gemini 의 「선로를 한 번에」 고침이 유닛 한 조각 계약과 어긋나 차단해 두었다 — 둘째 판정을 Codex 로 바꾼 뒤 새 판정으로 통과.
+
+### 정리
+
+- DB·Storage 쓰기 0(이번 회차 앞 사용자 승인 두 건 — GDL 6권 대기열 · StoryWeaver 23행 open_edition — 은 앞서 끝남) · push 0 · main 통합 안 함(main-serving 에 다른 세션 미커밋 변경) · Codex 주간 사용 약 89% · Gemini 호출은 12-25 지시 뒤 0.
