@@ -8,7 +8,7 @@
 import { rememberPage } from './reading-place'
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, ListMusic, Pilcrow, Image as PictureIcon, EyeOff, Mic, Play, Pointer, Repeat, Snail, Square, Users } from 'lucide-react'
-import { wordClipSrc } from '@/lib/play-content/voice'
+import { pressWordClip, wordClipSrc } from '@/lib/play-content/voice'
 import { pressTokens } from '@/lib/play-content/listen-read'
 import { track } from '@/lib/analytics/client'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
@@ -420,10 +420,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       retry()
     } else sequence(clips(true), 'voice')
   }
-  /** 들으며 읽기 낱말 누름 — 낱말 클립(word/<w>@<bookId>), 없으면 그 문장 clear 를 그 낱말에 불을 켜고 튼다. 앞 소리는 sequence 가 끊는다. */
+  /**
+   * 들으며 읽기 낱말 누름 — 낱말 클립: 그 책 판(word/<w>@<bookId>) → 공용 낱말 색인(voice-g1-words.json, word/<쓰인 꼴> → word/<기본형>, 28차).
+   * 없으면 그 문장 clear 를 그 낱말에 불을 켜고 튼다. 앞 소리는 sequence 가 끊는다.
+   */
   function pressWord(lemma: string, surface: string, sentence: number, index: number) {
     track({ name: 'kids_action', props: { action: 'read_aloud_replay', activity: 'listen-read' } })
-    const url = wordClipSrc(`word/${lemma}@${book.id}`) ?? (aligned && voice ? voice[sentence]?.clear?.url : null)
+    const url = pressWordClip(lemma, surface, book.id, wordClipSrc) ?? (aligned && voice ? voice[sentence]?.clear?.url : null)
     if (url) sequence([{ url, index }], 'word')
     else tapText(surface, sentence)
   }

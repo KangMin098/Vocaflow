@@ -38,6 +38,15 @@ export function wordClipSrc(id: string | undefined, voice: VoiceIndex = VOICE): 
 }
 
 /**
+ * 들으며 읽기에서 누른 낱말의 클립(28차): 그 책 판 word/<기본형>@<bookId> → 공용 색인 word/<쓰인 꼴>(소문자) → word/<기본형>.
+ * 공용 색인(voice-g1-words.json)은 쓰인 꼴 키라 「sees」 는 sees 클립을, 없으면 see 클립을 튼다. 셋 다 없으면 null.
+ */
+export function pressWordClip(lemma: string, surface: string, bookId: string, lookup: (id: string) => string | null = id => wordClipSrc(id)): string | null {
+  const plain = surface.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z']/g, '')
+  return lookup(`word/${lemma}@${bookId}`) ?? (plain ? lookup(`word/${plain}`) : null) ?? lookup(`word/${lemma}`)
+}
+
+/**
  * 수 이어 세기 클립(계약 판 5 §15): 색인 clips['count/1-<n>'] 이 있으면 /kids/media/<revision>/count/1-<n>.wav, 없으면 null(글자만).
  * n 번째를 누르면 1부터 n 까지 이어 센 소리를 튼다.
  */
