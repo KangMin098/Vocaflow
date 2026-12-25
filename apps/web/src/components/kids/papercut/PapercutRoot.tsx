@@ -14,7 +14,7 @@ import { useActiveScene } from './game-art/active-scene'
 import { sceneReady } from './game-art/scenes'
 import { useGameArt } from './game-art/switch'
 import { useHoldScene } from './game-art/hold'
-import { acquireEngine, idle, releaseEngine } from './motion/stage-engine'
+import { sampleMotionTier } from './motion/device-tier'
 
 export type IslandTone = 1 | 2 | 3 | 4 | 5 | 6 | 'sea'
 
@@ -113,17 +113,10 @@ export function PapercutRoot({ screen, island = 1, children, className, inert }:
   const parallax = usePaperParallax(ref)
   // 화면이 바뀔 때 앞 화면을 다음 화면 그림이 풀릴 때까지 붙잡는다(빈 바탕 프레임 0 — r5 §1)
   useHoldScene(ref)
+  // r13 — 기기 움직임 단계: 페이지에서 처음 선 종이 화면의 프레임으로 한 번 잰다(느린 기기는 바다→섬 당기기 대신 짧은 겹쳐 나타남)
+  useEffect(() => { sampleMotionTier() }, [])
   // 게임 그림 스위치(play_gameart) — 켜져 있어도 각 화면(ArtScene)은 제 그림이 다 모였을 때만 새 그림을 쓴다
   const gameArt = useGameArt()
-  // r14 그리기 층 하나: 게임 그림 화면이면 홈에서 한가할 때 Pixi 앱 · WebGL 맥락을 한 번 만들어 둔다 — 바다·섬은 같은 캔버스에 장면만 끼운다.
-  //   (예전에는 장면마다 앱을 만들고 떠날 때 맥락을 지워, 바다→섬 차가운 길에 init · loseContext 가 당기기 프레임에 겹쳤다 — r13 프로파일)
-  useEffect(() => {
-    if (!gameArt) return
-    let held = false
-    let gone = false
-    const t = window.setTimeout(() => idle(() => { if (gone) return; held = true; acquireEngine().catch(() => undefined) }, 2000), 800)
-    return () => { gone = true; window.clearTimeout(t); if (held) releaseEngine() }
-  }, [gameArt])
   // 겹 화면(핍의 집 · 영어 나무)의 뒷배경 — 홈과 같은 섬 1 새벽 그림(있을 때만)
   const backdrop = gameArt && sceneReady('tree') ? gameAsset('home1-far') : null
   // 활동 틀(집 단추·발자국·달팽이·안내 핍)은 지금 떠 있는 게임 그림 화면(듣고 고르기·책·그 시작)을 따른다 — 한 화면에 두 스타일이 섞이지 않게

@@ -238,6 +238,12 @@
 @keyframes gm-dive-cam { from { transform: scale(2.6); opacity: 1; } 70% { opacity: 1; } to { transform: scale(6.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .gm-diving { display: none; } }
 :root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-diving { display: none; }
+/* r13 — 느린 기기 단계(motion/device-tier · 첫 장면 프레임으로 고름): 카메라가 당겨 들어가는 대신 짧게 겹쳐 나타난다(0.26초 · diveMs).
+   당기는 0.64초 동안 커지는 판·옅어지는 바다를 매 프레임 합성하며 섬 판을 세우던 일이 겹쳐 CPU×4 에서 끊겼다. 움직이지 않고 투명도만. */
+:root[data-motion-tier='low'] .gm-zoom-in { animation: pc-fade 260ms ease-out both; will-change: opacity; }
+:root[data-motion-tier='low'] .gm-diving .gm-sea-camera { animation: gm-dive-fade 260ms ease-out both; transform: scale(2.6); }
+:root[data-motion-tier='low'] .gm-diving :is(.gm-boat, .gm-pip) { animation-duration: 160ms; }
+@keyframes gm-dive-fade { from { opacity: 1; } to { opacity: 0; } }
 /* 게임 그림: 남색 그림자 고리 대신 실밥 점선(종이 공예 재료) — 초점 표시는 남긴다 */
 .pc-root[data-game-art='on'] .gm-stage :is(button, a):focus-visible { box-shadow: none; outline: 3px dashed #fff7d6; outline-offset: 5px; }
 /* r4 §5 — 섬 판은 바다 속 섬 자리에서 둥글게 번져 커진다(네모 가장자리가 바다 위에 서지 않게): 가장자리 가림을 넓히며 곧 사라진다.
@@ -264,6 +270,9 @@
   to { -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
 }
 @media (prefers-reduced-motion: reduce) { .pm-root.gm-diving ~ .gm-zoom-in { animation-name: pc-fade; } .pm-root.gm-diving ~ .gm-zoom-in > .gm-host { -webkit-mask-image: none; mask-image: none; animation: none; } }
+/* r13 느린 기기 단계: 당긴 바다에서 오는 길도 커짐·가림(mask-size — 메인 스레드) 없이 투명도만 짧게(위 같은 무게 규칙보다 뒤에 둔다) */
+:root[data-motion-tier='low'] .pm-root.gm-diving ~ .gm-zoom-in { animation: pc-fade 260ms ease-out both; }
+:root[data-motion-tier='low'] .pm-root.gm-diving ~ .gm-zoom-in > .gm-host { -webkit-mask-image: none; mask-image: none; animation: none; }
 /* r5 §5 — 바다 옆(화면 밖)에 미리 세운 섬 화면: 스타일·레이아웃·장면 층 첫 그림은 끝내 두고 누름·읽기에서 빠진다(inert · aria-hidden).
    숨김 방식(측정 ×4): opacity 0 은 항해 중 매 프레임 화면 전체 층을 합성해 느렸고, visibility 는 상속이라 풀 때 섬 안 241개 스타일을 다시 계산했다(43ms).
    상속되지 않는 translate 로 화면 밖에 두면 당길 때 이 한 요소만 다시 계산한다.
