@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "쿠키 1 · 금 덩어리 1 무더기(덩어리 1 + 납작 동전 4)",
+    "fix": null,
+    "note": "원화와 같은 아빠(갈색 콧수염·청록 셔츠, 아가미 3/3)가 탁자 뒤 허리 위로 서 있고, 한쪽 눈썹을 올린 생각하는 얼굴로 눈동자가 아래 탁자 위 쿠키와 금 쪽을 향한다(정면 응시 아님). 왼쪽 쿠키 하나·오른쪽 금 무더기 하나가 원화와 같고, 같은 크림 벽·연한 종이 탁자로 1쪽과 이어진다. 핍·다른 물건·글자 없음.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "아빠 아홀로틀 1(허리 위)",
+      "쿠키 1(왼쪽)",
+      "금 덩어리 1 + 금 동전 4(오른쪽, 한 무더기)",
+      "탁자 1",
+      "크림 벽"
+    ],
+    "gaze": "아빠가 생각하는 표정으로 눈을 내리깔고 탁자 위 쿠키와 금을 내려다본다"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r3",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p7.r3.png",
+    "image_sha256": "3ba3e2671d23f3df14b63b379a5ef2b868daffa45ba8b6a9f41d63f81fb28145",
+    "list": {
+      "must": [
+        "Dad (dad master), waist up, behind the table, thinking face, eyes looking down at the two things on the table (not at the viewer)",
+        "cookie, exactly 1 (cookie master), left",
+        "gold (gold master), 1 small pile, right"
+      ],
+      "not": [
+        "Pip",
+        "a doll",
+        "other food or objects",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+        "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+        "gold = one chunky rounded gold nugget with a few flat gold coins",
+        "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+      ]
+    },
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

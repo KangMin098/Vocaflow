@@ -1,7 +1,7 @@
 {
   "id": "story-unit-fit3-i3-l15-u6-p5",
   "image": "art-src/game/story/unit-fit3-i3-l15-u6/p5.png",
-  "sha256": "303d984e2f86b9caff18a8f1b81183196d181920f83b7be9600f7b8eb6f1c886",
+  "sha256": "a317872eeadee169cd3ed852db065fea0367d7b2ac214c29a3dfe1225d6080f0",
   "must_show": [
     "exactly one guitar, lying still"
   ],
@@ -30,14 +30,16 @@
   },
   "verdict": "pass",
   "seen": [
-    "기타 1(누워 있음)"
+    "기타 1(울림 구멍·줄 6·프렛·줄감개 6)",
+    "연두 풀밭",
+    "하늘색 하늘"
   ],
   "_meta": {
     "model": "claude-opus-5-5",
     "at": "2026-12-25",
     "judge": "codex-cli-independent (ai_review)",
     "table": "r16-unified(seven+admin+gaze)",
-    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u6-p5-r1.json",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u6-p5-r2.json",
     "question": {
       "prompt_ko": "토끼는 어느 그림에 있었나요?",
       "target": "rabbit",
