@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:41:21.347Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/bird/rig.json": "00e1bba0d65bd0a2127241f08092ca38447498eb4b1383769da1e18abf6bab28",
+      "cutout/animals/bird/body.png": "d7cf0f8f082b4e66de36d13976916c46218220022cf443f15da56559dbfda91e",
+      "cutout/animals/bird/wing-near.png": "4d9ed1bf1c17e1033fd71926b40aa1ab3adb67ab2e27c93101b14666823ecb4e",
+      "cutout/animals/bird/wing-far.png": "bf9e46d151671627053baf445d57ddab5eeb2715a56f5d5ef820b4d4c02a7e17",
+      "cutout/animals/bird/tail.png": "3d33a764a2b18316d63ee41b3d5cddeb90fee2db4806e4bebc551dc7646d2a8f",
+      "cutout/animals/bird/leg-l.png": "564660f8c49116839bda3d281ddba7d6c554d41d7d2a9183d82c163d9036bafb",
+      "cutout/animals/bird/leg-r.png": "07359b4f54a45e7d7ba8fe289989c01e1a0ddc6fd5744568c3463a3aabdb23ff"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "하늘색 달걀형 몸·크림색 배·노란 부리와 다리·파란 날개로 낱말 그림 bird와 같은 새로 읽힌다. 날개 둘·꼬리·다리 둘 모두 붙는 쪽에 둥근 이음 원이 있고 완성 그림에서 몸에 틈 없이 겹친다. 2배 확대에서도 청록 번짐·흰 테·잘림은 보이지 않는다.",
+  "seen": [
+    "완성: 하늘색 둥근 몸, 머리 깃 두 장, 갈색 눈·주황 볼·노란 부리, 크림 배, 앞 날개가 몸 옆에 겹치고 뒤 날개·꼬리 깃이 오른쪽으로 펼쳐짐, 노란 다리 둘이 이음 원을 배 아래에 겹치고 서 있음",
+    "조각: 몸 1, 원 달린 날개 2, 원 달린 꼬리 깃 부채 1, 위에 원 달린 노란 다리 2 — 모두 6개, 따로 떨어진 온전한 조각",
+    "낱말 그림: 나뭇가지에 앉은 하늘색 펠트 새, 파란 날개·크림 배·노란 부리와 발",
+    "재료 기준: 펠트/종이 공예 주황 새·크레용·소라·확성기·책",
+    "확대: 꼬리 깃·다리·머리 가장자리 매끈, 다른 청록 테나 흰 테·잘림 없음"
+  ]
+}
