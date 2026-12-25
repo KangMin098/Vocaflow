@@ -60,7 +60,7 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   if (!todayBook) return home
   return <>
     <div ref={todaySlot} className="kids-today-book-first" data-slot="first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
-      <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses, reading) => recordTodayBookRead(childId, bookId, mode, responses, reading).then(result => {
+      <PlayTodayBook key={childId} childId={childId} pick={todayBook} island={todayBook.island} onRecord={childId ? (bookId, mode, responses, reading) => recordTodayBookRead(childId, bookId, mode, responses, reading).then(result => {
         setReadVersion(n => n + 1)
         return result
       }) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} onMore={childId ? (afterId, bookmarkId) => loadMoreBooks(childId, afterId, bookmarkId) : undefined} />

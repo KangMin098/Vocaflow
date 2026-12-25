@@ -3,15 +3,20 @@
 // 판정·기록·시간은 PlayTodayBook 이 그대로 갖는다 — 이 화면들은 받은 상태(picked·shown·speaking)로 모습만 바꾼다.
 // 접근 이름·역할·문장은 옛 화면과 같다(걷기 검사·시험이 그 이름으로 찾는다): 「질문 듣기」 · 「그림 고르기」 · 「맞았어요!」 · 「이 그림이었어요.」 · 「닫기」.
 'use client'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { BookQuestion } from '@/lib/play-content/motto'
+import { retellWriteFrame, type RetellStep, type TodayBook } from '@/lib/play-content/book-reads'
 import { sfx } from '@/lib/play-content/sfx'
 import { TodayChoiceArt } from '../TodayChoiceArt'
+import { SceneOrderActivity } from '../activities/PickFrames'
+import { MottoActivityView, SayRetell } from '../activities/MottoActivity'
+import type { MottoActivity } from '../contracts'
 import { CutButton, CutPaper } from './CutPaper'
 import { seedOf } from './cut-shapes'
 import { fold, wobble } from './PapercutRoot'
 import { ClosedBook, CloudPuff, Flower, Footprint, Hill, HornBird, OpenBook, PaperMoon, PaperStar, PipFigure, Stamp, Stump, type PipState } from './art'
 import './paper-today.css'
+import './paper-today-retell.css'
 
 /** 다 읽음 보상 장면 길이(ms) — 보상은 2.5초 안에 끝난다(모션 정본 §6). 도장이 닿는 때에 종이 소리 한 번. */
 export const TODAY_REWARD_MS = 2200
@@ -213,6 +218,116 @@ export function PaperTodayBookmark({ onClose }: { onClose: () => void }) {
         <span className="pc-sr break-keep">책갈피를 꽂았어요. 내일 이 쪽에서 이어 읽어요.</span>
       </div>
       <CloseFoot onClose={onClose} className="pt-mark-close" />
+    </div>
+  )
+}
+
+/* ── 보완 10.3 다시 말하기(차례 놓기 → 다시 말하기 → 다시 쓰기) ───────────────────────── */
+
+/** 걸음 → 분석 활동(기존 닫힌 열거 · 새 이벤트 이름 없음). */
+export const RETELL_ACTIVITY: Record<RetellStep, 'scene-order' | 'say-frame' | 'write-frame'> = { order: 'scene-order', say: 'say-frame', write: 'write-frame' }
+/** 걸음마다 무대 위 한 줄(영어만). */
+const RETELL_LINE: Record<RetellStep, string> = { order: 'Put the pictures in order.', say: 'Tell the story.', write: 'Make a sentence.' }
+
+export interface PaperTodayRetellProps {
+  book: Pick<TodayBook, 'id' | 'pages' | 'retell' | 'patterns' | 'allowedSentences'>
+  /** retellStepsFor 가 고른 걸음(빈 목록이면 부르는 쪽이 이 장면을 열지 않는다). */
+  steps: readonly RetellStep[]
+  play: (src: string) => void
+  stopAudio?: () => void
+  /** 종이 무대(papercut)면 하늘·언덕 바탕을 깐다. 옛 화면은 바탕 없이 같은 흐름. */
+  paper?: boolean
+  /** 「First…」「Then…」 첫머리 녹음 — 없으면 단추를 숨긴다(합성하지 않는다). */
+  frameAudio?: { first?: string | null; then?: string | null }
+  /** 분석(숫자·닫힌 열거만) — start 걸음 열림 · advance 걸음 건너뜀 · complete 걸음 마침. */
+  onTrack?: (action: 'start' | 'advance' | 'complete', step: RetellStep) => void
+  /** 끝 — 해낸 걸음 수와 건너뜀 여부만. 말한 글·조각 문장·점수는 넘기지 않는다. 한 번만 부른다. */
+  onFinish: (result: { steps: number; skipped: boolean }) => void
+}
+
+/**
+ * 다시 말하기 장면. 입구 「Tell the story」 → 걸음 차례로 → 끝. 건너뛰기는 늘 보인다(입구 · 걸음마다).
+ * 기록·보상·서버 요청 없음: 활동의 응답(onComplete)은 버리고 걸음 수만 센다. 세계는 아이가 한 말의 내용에 반응하지 않는다.
+ */
+export function PaperTodayRetell({ book, steps, play, stopAudio, paper = false, frameAudio, onTrack, onFinish }: PaperTodayRetellProps) {
+  const [at, setAt] = useState<number | null>(null)
+  const done = useRef(0), finished = useRef(false)
+  const step = at === null ? null : steps[at] ?? null
+  // 장면 그림의 낭독 = 같은 그림을 쓰는 책 쪽 소리(없으면 소리 없이 놓는다 — 빈 주소는 틀지 않는다).
+  const playSafe = (src: string) => { if (src) play(src) }
+  function finish(skipped: boolean) {
+    if (finished.current) return
+    finished.current = true
+    stopAudio?.()
+    onFinish({ steps: done.current, skipped })
+  }
+  function open(index: number) {
+    if (index >= steps.length) { finish(false); return }
+    setAt(index)
+    onTrack?.('start', steps[index])
+  }
+  function complete() {
+    if (step === null || at === null) return
+    done.current += 1
+    onTrack?.('complete', step)
+    open(at + 1)
+  }
+  function skip() {
+    if (step !== null && at !== null) onTrack?.('advance', step)
+    finish(true)
+  }
+  const scenes = book.retell ?? []
+  const pageAudio = (image: string) => book.pages.find(page => page.image === image)?.audio ?? ''
+  const write = step === 'write' ? retellWriteFrame(book) : null
+  const skipButton = <button type="button" className="pc-touch pt-retell-skip" aria-label="Skip" onClick={skip}><span lang="en" aria-hidden="true">Skip</span></button>
+  let body: ReactNode
+  if (step === 'order') {
+    body = <SceneOrderActivity key={`order-${book.id}`} play={playSafe} onComplete={complete}
+      activity={{ id: `retell-order-${book.id}`, kind: 'scene-order', instruction: 'Put the pictures in story order.', instructionAudio: '', scenes: scenes.map(scene => ({ image: scene.image, imageAlt: scene.imageAlt, audio: pageAudio(scene.image) })), shown: [2, 0, 1] }} />
+  } else if (step === 'say') {
+    body = <SayRetell key={`say-${book.id}`} play={playSafe} stopAudio={stopAudio} onComplete={complete} frameAudio={frameAudio} onSkip={skip}
+      activity={{ id: `retell-say-${book.id}`, kind: 'say-frame', instruction: 'Tell the story.', instructionAudio: '', frame: '___', choices: [], retell: scenes.map(scene => ({ image: scene.image, imageAlt: scene.imageAlt, keywords: [...scene.keywords] })) }} />
+  } else if (step === 'write' && write) {
+    const activity: MottoActivity = { id: `retell-write-${book.id}`, kind: 'write-frame', instruction: 'Make a sentence.', instructionAudio: '', frame: write.frame, pieces: write.pieces, shown: write.shown, allowed: write.allowed }
+    body = <MottoActivityView key={`write-${book.id}`} activity={activity} play={playSafe} stopAudio={stopAudio} onComplete={complete} />
+  }
+  return (
+    <div className={paper ? 'pt-scene pt-retell' : 'pt-retell pt-retell-classic'} data-retell-step={step ?? 'entry'} role="region" aria-label="Tell the story">
+      {paper && <Backdrop />}
+      {at === null ? (
+        <div className="pt-retell-entry">
+          <span className="pt-retell-pictures" aria-hidden="true">{scenes.map(scene => <img key={scene.image} src={scene.image} alt="" draggable={false} />)}</span>
+          <button type="button" className="pc-touch pt-retell-go" aria-label="Tell the story" onClick={() => open(0)}>
+            <span lang="en" aria-hidden="true">Tell the story</span>
+          </button>
+          {skipButton}
+        </div>
+      ) : (
+        <div className="pt-retell-board">
+          <div className="pt-retell-top">
+            <Leaves index={at} total={steps.length} />
+            {step && <p className="pt-retell-line pc-read" lang="en">{RETELL_LINE[step]}</p>}
+          </div>
+          {body}
+          {step !== 'say' && skipButton}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** C1: 다시 말하기를 거친 날의 끝 — 별·도장 없이 닫는다(다시 말하기의 보상처럼 보이지 않게). 「한 권 더」 자리는 그대로. */
+export function PaperTodayRetellDone({ onClose, more }: { onClose: () => void; more?: ReactNode }) {
+  return (
+    <div className="pt-scene pt-done pt-done-quiet" data-more={more ? 'on' : undefined} data-reward="none">
+      <Backdrop />
+      <p className="pc-sr break-keep" role="status">The end.</p>
+      <div className="pt-quiet" aria-hidden="true">
+        <span className="pt-quiet-book pc-sized" data-papercut-book="closed"><ClosedBook /></span>
+        <span className="pt-quiet-pip pc-sized" onPointerDown={event => wobble(event.currentTarget, 'paper-flap')}><PipFigure state="idle" /></span>
+      </div>
+      <CloseFoot onClose={onClose} className="pt-done-close" />
+      {more && <div className="pt-done-more">{more}</div>}
     </div>
   )
 }

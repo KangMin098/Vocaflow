@@ -11,7 +11,7 @@ import { listenVoiceSet, readNarrationV2 } from './narration'
 import { materialReadiness, type BookQuestion } from './motto'
 import { readReadAloudLayer } from '@/lib/play-factory/open-book-gate'
 import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
-import type { ReaderClip, TodayBook } from './book-reads'
+import { validRetellScenes, type ReaderClip, type TodayBook } from './book-reads'
 import { wordClipSrc } from './voice'
 import { normalizeQuotes } from './word-tokens'
 
@@ -122,7 +122,20 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     ...(names.length ? { names } : {}),
     ...(clearComplete ? { clearComplete: true } : {}),
     ...(meetWords.length ? { meetWords } : {}),
+    ...retellMaterials(e),
   }
+}
+
+/**
+ * 보완 10.3 다시 말하기 재료(읽기 매핑만): 그림 3장(들여온 책은 그 책의 http 그림) · 문형 1~2 · 허용 문장 ≤12.
+ * 꼴이 맞지 않는 칸은 옮기지 않는다 — 화면은 그 걸음을 뺀다(retellStepsFor). 다른 칸·읽기 기록은 그대로.
+ */
+export function retellMaterials(e: Pick<ShelfBundleRow['elements'], 'retell' | 'patterns' | 'allowed_sentences'>): Pick<TodayBook, 'retell' | 'patterns' | 'allowedSentences'> {
+  const retell = validRetellScenes(e.retell) ? e.retell.map(scene => ({ image: scene.image, imageAlt: scene.imageAlt.trim(), keywords: [...scene.keywords] })) : null
+  const patterns = Array.isArray(e.patterns) && e.patterns.length >= 1 && e.patterns.length <= 2 && e.patterns.every(p => typeof p?.frame === 'string' && p.frame.length <= 120 && p.frame.split('___').length === 2 && Array.isArray(p.slot) && p.slot.length > 0 && p.slot.every(item => typeof item === 'string'))
+    ? e.patterns.map(p => ({ frame: p.frame, slot: [...p.slot] })) : null
+  const allowed = Array.isArray(e.allowed_sentences) ? e.allowed_sentences.filter((item): item is string => typeof item === 'string' && item.trim().length > 0 && item.length <= 120).slice(0, 12) : []
+  return { ...(retell ? { retell } : {}), ...(patterns ? { patterns } : {}), ...(patterns && allowed.length ? { allowedSentences: allowed } : {}) }
 }
 
 /**

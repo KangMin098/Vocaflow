@@ -155,27 +155,36 @@ function KeepVoice({ activityId, word }: { activityId: string; word: string }) {
   return <button type="button" className={`kids-button kids-record ${capturing ? 'kids-recording' : ''}`} disabled={status === 'requesting' || status === 'finalizing' || kept} aria-pressed={kept} aria-label={kept ? '내 목소리를 이 기기에 남겼어요' : capturing ? '녹음 끝내기' : '내 목소리 이 기기에 남기기'} onClick={() => { if (capturing) stopRecording(); else void start() }}>{capturing ? <Square size={36} aria-hidden="true" /> : kept ? <Check size={36} aria-hidden="true" /> : <Mic size={36} aria-hidden="true" />}</button>
 }
 
-/** 다시 말하기: 그림 3장, 한 장에 한 문장. 그 장면의 핵심 낱말이 들렸는지만 본다. */
-function SayRetell({ activity, onComplete }: Props & { activity: OfKind<'say-frame'> }) {
+/**
+ * 다시 말하기: 그림 3장, 한 장에 한 문장. 그 장면의 핵심 낱말이 들렸는지만 본다.
+ * 보완 10.3 선택 prop(없으면 지금 그대로): frameAudio = 「First…」(첫 장면) · 「Then…」(그 뒤 장면) 첫머리 소리 — 들었으면 그 장면은 스스로가 아니다.
+ * 소리 파일이 없으면 단추를 숨긴다(합성하지 않는다). onSkip = 이 걸음을 건너뛰는 단추(늘 보인다).
+ */
+export function SayRetell({ activity, play, onComplete, frameAudio, onSkip }: Props & { activity: OfKind<'say-frame'>; frameAudio?: { first?: string | null; then?: string | null }; onSkip?: () => void }) {
   const scenes = activity.retell!
   const [index, setIndex] = useState(0)
   const results = useRef<('first' | 'later' | 'none')[]>([])
+  const framed = useRef<boolean[]>([])
   const tries = useRef(0), [spoke, setSpoke] = useState(false)
   const scene = scenes[Math.min(index, scenes.length - 1)]
-  function onHeard(ok: boolean) { tries.current += 1; setSpoke(true); if (ok && results.current[index] === undefined) results.current[index] = tries.current === 1 ? 'first' : 'later' }
+  const opener = frameAudio ? (index === 0 ? frameAudio.first : frameAudio.then) || null : null
+  function onHeard(ok: boolean) { tries.current += 1; setSpoke(true); if (ok && results.current[index] === undefined) results.current[index] = tries.current === 1 && !framed.current[index] ? 'first' : 'later' }
+  function hearOpener() { if (!opener) return; framed.current[index] = true; play(opener) }
   function advance() {
     if (results.current[index] === undefined) results.current[index] = 'none'
     if (index + 1 < scenes.length) { setIndex(index + 1); setSpoke(false); tries.current = 0; return }
     const all = results.current
-    return onComplete({ activityId: activity.id, kind: 'say-frame', firstCorrect: all.every(item => item !== 'none') ? true : null, assisted: all.includes('later'), independent: all.every(item => item === 'first') })
+    return onComplete({ activityId: activity.id, kind: 'say-frame', firstCorrect: all.every(item => item !== 'none') ? true : null, assisted: all.includes('later') || framed.current.some(Boolean), independent: all.every(item => item === 'first') })
   }
   return <div className="kids-repeat-scene kids-activity-board kids-motto kids-say-retell" data-scene={index}>
     <span className="kids-picture" role="img" aria-label={`${index + 1}번째 장면: ${scene.imageAlt}`}><Scene picture={scene} /></span>
     <div className="kids-tools">
       <SpeakCheck key={index} word={scene.keywords[0]} replay={() => {}} onHeard={onHeard} />
       <KeepVoice key={`keep-${index}`} activityId={activity.id} word={scene.keywords[0]} />
+      {opener && <button type="button" className="kids-button kids-retell-opener" data-opener={index === 0 ? 'first' : 'then'} aria-label={index === 0 ? 'Hear First' : 'Hear Then'} onClick={hearOpener}><Ear size={36} aria-hidden="true" /><span lang="en" aria-hidden="true">{index === 0 ? 'First…' : 'Then…'}</span></button>}
       {!spoke && <button type="button" className="kids-button" aria-label="소리 내어 말했어요" onClick={() => setSpoke(true)}><Mic size={40} aria-hidden="true" /></button>}
       {spoke && <Next label={index + 1 < scenes.length ? '다음 장면' : '다음 활동'} onClick={advance} />}
+      {onSkip && <button type="button" className="kids-button kids-retell-skip" aria-label="Skip" onClick={onSkip}><span lang="en" aria-hidden="true">Skip</span></button>}
     </div>
     <p className="kids-sr" role="status">{`${scenes.length}장 중 ${index + 1}번째 장면을 보고 한 문장으로 말해요.`}</p>
   </div>

@@ -8,6 +8,8 @@
  * 읽어 주기 책에 미리 만나기 낱말(pick.meet)이 있으면 책 앞에서 그림과 함께 먼저 만난다(10차 — 채점·기록 없음, 소리 없는 낱말은 그림만).
  * 섬 4+ (계약 판 14 · 20차): reading === 'solo' 이면 입구에 「Read by myself」 리본 한 줄 · 'listen_read' 이면 글이 보이는 이어 듣기로 열고
  * 모르는 낱말(pressWords)만 눌러 듣는다. 책 이름(meetNames)이 있으면 책 앞 만나기에서 먼저 만난다(채점·녹음 없음).
+ * 보완 10.3: 읽기 기록을 보낸 뒤(지금 그대로 · 한 번) 섬 6 은 차례 놓기 → 다시 말하기 → 다시 쓰기, 섬 5 는 차례 놓기만(island prop = 아이의 섬).
+ * 오늘의 책만 · 같은 책은 이 기기에서 한 번(lib/play-device/retell-done) · 서버 요청·보상 없음 · 거친 날은 별·도장 없이 닫는다(C1).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { markBookShown } from '@/lib/play-device/book-shown'
@@ -15,7 +17,8 @@ import Image from 'next/image'
 import { createPortal } from 'react-dom'
 import { Bookmark, BookOpen, Check, Ear, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
-import { easierModes, todayBookQuestions, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
+import { easierModes, retellStepsFor, todayBookQuestions, type RetellStep, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
+import { retellDoneFor, saveRetellDone } from '@/lib/play-device/retell-done'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { useKidsAudio } from './useKidsAudio'
 import { rememberArtRatio } from './guide/ReaderArt'
@@ -30,7 +33,7 @@ import { flushBookReads, pushBookRead } from '@/lib/play-content/book-read-outbo
 import { usePlayArt } from '@/lib/play-device/art-mode'
 import { PapercutRoot } from './papercut/PapercutRoot'
 import { PaperTodayReader } from './papercut/PaperTodayReader'
-import { PaperTodayAsk, PaperTodayBookmark, PaperTodayDone } from './papercut/PaperTodayBookSteps'
+import { PaperTodayAsk, PaperTodayBookmark, PaperTodayDone, PaperTodayRetell, PaperTodayRetellDone, RETELL_ACTIVITY } from './papercut/PaperTodayBookSteps'
 import { PaperStoryMeet } from './papercut/PaperStoryMeet'
 import { ClosedBook } from './papercut/art'
 import './today-book.css'
@@ -47,7 +50,7 @@ const openActivity = (pick: TodayBookPick) => pick.reading === 'listen_read' ? '
 /** 고른 뒤 정답 그림을 서버에 묻는다 — 아이 화면 값에는 정답이 없다(withoutAnswers). 없으면(미리보기) 책 값의 정답을 쓴다. */
 export type TodayBookChecker = (bookId: string, index: number, choice: string) => Promise<{ answer: string }>
 
-export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onCheck, onMore, now = () => new Date() }: { pick: TodayBookPick; childId?: string | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker; onMore?: TodayBookMore; now?: () => Date }) {
+export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecord, onCheck, onMore, now = () => new Date() }: { pick: TodayBookPick; childId?: string | null; /** 보완 10.3: 아이의 섬(책 level 이 아니다) — 없으면 다시 말하기 없음. */ island?: number | null; onRecord?: TodayBookRecorder; onCheck?: TodayBookChecker; onMore?: TodayBookMore; now?: () => Date }) {
   // 지금 읽는 책 — 처음엔 오늘의 책, 다 읽으면 「한 권 더」에서 고른 책.
   const [current, setCurrent] = useState<{ pick: TodayBookPick; source: 'today' | 'more'; startPage: number }>({ pick: todayPick, source: 'today', startPage: 0 })
   const { pick, source } = current
@@ -87,7 +90,25 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     const active = turn
     return () => { active.current++ }
   }, [])
-  const [step, setStep] = useState<'meet' | 'read' | 'ask' | 'done' | 'bookmark'>('read')
+  const [step, setStep] = useState<'meet' | 'read' | 'ask' | 'retell' | 'done' | 'bookmark'>('read')
+  // 보완 10.3 다시 말하기: 걸음(기록을 보낸 뒤에만 연다) · 거친 날 표시(끝 화면 별·도장 없음) · 해낸 걸음 수 · 남겼는지.
+  const [retellSteps, setRetellSteps] = useState<RetellStep[]>([])
+  const [retellDay, setRetellDay] = useState(false)
+  const retellCount = useRef(0), retellOpen = useRef(false)
+  const deviceChild = childId ?? 'preview'
+  /** 다시 말하기를 끝내거나 건너뛰거나 도중에 닫으면 기기에 한 번 남긴다(같은 책은 한 번). 서버로 보내지 않는다. */
+  const leaveRetell = (bookId: string, skipped: boolean) => {
+    if (!retellOpen.current) return
+    retellOpen.current = false
+    saveRetellDone(deviceChild, { bookId, steps: Math.min(3, retellCount.current), skipped, at: nowRef.current().toISOString() })
+  }
+  /** 기록을 보낸 뒤의 다음 장면 — 다시 말하기 걸음이 있고 이 기기에서 이 책을 아직 안 했으면 retell, 아니면 끝. */
+  const afterRecord = () => {
+    const steps = retellStepsFor(book, island, source)
+    if (!steps.length || retellDoneFor(deviceChild, book.id)) { setStep('done'); return }
+    retellCount.current = 0; retellOpen.current = true
+    setRetellSteps(steps); setRetellDay(true); setStep('retell')
+  }
   const [answers, setAnswers] = useState<Answer[]>([])
   const [picked, setPicked] = useState<string | null>(null)
   const [shown, setShown] = useState<string | null>(null)
@@ -101,6 +122,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     pageSeconds.current = []
   }
   function close() {
+    leaveRetell(book.id, true)
     turn.current++
     pending.current = false
     stopBudget()
@@ -113,7 +135,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     const meet = todayPick.meet?.length || todayPick.meetNames?.length ? 'meet' : 'read'
     // 쪽 시간(읽은 양)은 책을 펼칠 때부터 — 미리 만나기는 세지 않는다.
     if (meet === 'read') startClock(book.pages.length)
-    setOpen(true); setStep(meet); setAnswers([]); setPicked(null); setShown(null)
+    setOpen(true); setStep(meet); setAnswers([]); setPicked(null); setShown(null); setRetellDay(false)
     track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: openActivity(todayPick) } })
   }
   /** 한 권 더 — 고른 책을 연다. 책갈피 책이면 그 쪽부터. 하루 예산이 남은 만큼만 읽고, 다 되면 책갈피를 꽂는다. */
@@ -126,7 +148,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     startClock(next.book.pages.length)
     lastPage.current = startPage
     setCurrent({ pick: next, source: 'more', startPage }); setMode(next.mode)
-    setStep('read'); setAnswers([]); setPicked(null); setShown(null)
+    setStep('read'); setAnswers([]); setPicked(null); setShown(null); setRetellDay(false)
     track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: openActivity(next) } })
     if (remainingSeconds !== null) budgetTimer.current = window.setTimeout(() => {
       budgetTimer.current = null
@@ -139,7 +161,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     stopBudget()
     pageSeconds.current = clock.current?.finish() ?? []
     if (source === 'more' && childId) clearBookmark(childId, book.id)
-    if (!questions.length) { keepRecord(book.id, mode, [], { source, pageSeconds: pageSeconds.current }); setStep('done'); return }
+    if (!questions.length) { keepRecord(book.id, mode, [], { source, pageSeconds: pageSeconds.current }); afterRecord(); return }
     setStep('ask'); void play(questions[0].promptAudio)
   }
   function choose(choice: string) {
@@ -159,12 +181,15 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
       pending.current = false
       setPicked(null); setShown(null); setAnswers(next)
       if (next.length >= questions.length) {
-        setStep('done')
+        afterRecord()
         track({ name: 'kids_action', props: { action: 'complete', activity: 'read-alone' } })
       } else void play(questions[next.length].promptAudio)
     }, 900)
   }
 
+  const retellNode = (paperStage: boolean) => <PaperTodayRetell key={`retell-${book.id}`} book={book} steps={retellSteps} paper={paperStage} play={src => { void play(src) }} stopAudio={stop}
+    onTrack={(action, retellStep) => { if (action === 'complete') retellCount.current += 1; track({ name: 'kids_action', props: { action, activity: RETELL_ACTIVITY[retellStep] } }) }}
+    onFinish={result => { leaveRetell(book.id, result.skipped); setStep('done') }} />
   const solo = todayPick.reading === 'solo'
   const entryLabel = `오늘의 책 ${book.title} 읽기${solo ? SOLO_LABEL : ''}`
   const pressWords = pick.reading === 'listen_read' ? pick.pressWords ?? [] : undefined
@@ -189,7 +214,8 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
           : <div className="pt-classic-reader"><TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage} onFinish={finishReading} /></div>)}
         {step === 'ask' && question && <PaperTodayAsk question={question} index={answers.length} total={questions.length} picked={picked} shown={shown}
           speaking={playing && activeSrc === question.promptAudio} onReplay={() => void play(question.promptAudio)} onChoose={choose} />}
-        {step === 'done' && <PaperTodayDone onClose={close} more={moreNode} />}
+        {step === 'retell' && retellNode(true)}
+        {step === 'done' && (retellDay ? <PaperTodayRetellDone onClose={close} more={moreNode} /> : <PaperTodayDone onClose={close} more={moreNode} />)}
         {step === 'bookmark' && <PaperTodayBookmark onClose={close} />}
       </PapercutRoot>
     </section>
@@ -219,6 +245,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
       </div>
       <p aria-live="polite" className="kids-sr">{picked && shown ? (picked === shown ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
     </div>}
+    {step === 'retell' && retellNode(false)}
     {step === 'done' && <div style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>
       <BookOpen size={64} aria-hidden="true" />
       <p className="kids-sr">오늘의 책을 다 읽었어요!</p>

@@ -13,7 +13,7 @@ import { checkTodayBookAnswer, loadCourseFinishBook, loadMoreBooks, recordTodayB
 
 /** 완료 화면의 오늘의 책 자리: 읽어 주기 책 → 없으면 그림 산책 → 둘 다 없으면 비움. */
 export function completeBookSlot(childId: string | null, todayBook: TodayBookPick | null | undefined, pictureWalks: readonly PictureWalkBook[] | undefined) {
-  if (todayBook) return <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses, reading) => recordTodayBookRead(childId, bookId, mode, responses, reading) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} onMore={childId ? (afterId, bookmarkId) => loadMoreBooks(childId, afterId, bookmarkId) : undefined} />
+  if (todayBook) return <PlayTodayBook key={childId} childId={childId} pick={todayBook} island={todayBook.island} onRecord={childId ? (bookId, mode, responses, reading) => recordTodayBookRead(childId, bookId, mode, responses, reading) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} onMore={childId ? (afterId, bookmarkId) => loadMoreBooks(childId, afterId, bookmarkId) : undefined} />
   return pictureWalks?.length ? <PlayPictureWalk key={childId} childId={childId} walks={pictureWalks} /> : undefined
 }
 

@@ -196,5 +196,6 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   // 읽어 줄 책이 없으면 그림 산책(보완 2026-12-22 — 첫 걷기 §1). 그림 산책 책은 구간 가 책이라(섬 값 없음 · 계약 판 10) 구간 가에만 — 구간 나는 맞는 책이 없으면 자리를 비운다(§2 구간 일치).
   // 섬을 모르면(끝낸 유닛 없음 · 유닛이 섬 목록에 없음) 섬 1·구간 가로 본다(7차 bookPickIsland) — 학년으로 짐작하지 않는다.
   const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: walksFirst(shelves.walks, devWalkFirstIds(childId)), readBookIds: reads.map(read => read.bookId) })
-  return { todayBook: pick ? withoutAnswers(pick) : null, pictureWalks }
+  // 보완 10.3: 아이의 섬을 함께 보낸다 — 책 끝 다시 말하기 걸음(섬 5·6)을 화면이 고른다.
+  return { todayBook: pick ? { ...withoutAnswers(pick), island: pickIsland } : null, pictureWalks }
 }

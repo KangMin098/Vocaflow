@@ -95,6 +95,67 @@ export interface TodayBook {
    * 아이마다 이미 아는 낱말을 빼는 것은 고를 때(todayMeetWords).
    */
   meetWords?: { word: string; page: number; sound: string | null }[]
+  /** 보완 10.3: 다시 말하기 그림 3장과 장면별 핵심 낱말(꾸러미 elements.retell — 들여온 책은 그 책의 그림). 없으면 그 걸음을 뺀다. */
+  retell?: { image: string; imageAlt: string; keywords: string[] }[]
+  /** 보완 10.3: 문형 1~2개(꾸러미 elements.patterns) — 다시 쓰기 낱말 타일의 틀. */
+  patterns?: { frame: string; slot: string[] }[]
+  /** 보완 10.3: 허용 문장(꾸러미 elements.allowed_sentences) — 다시 쓰기 타일 문장 판정. */
+  allowedSentences?: string[]
+}
+
+/** 보완 10.3 다시 말하기 걸음: ① 그림 셋 차례 놓기 → ② 그림 보며 말하기 → ③ 낱말 타일로 한 문장. */
+export type RetellStep = 'order' | 'say' | 'write'
+export const RETELL_STEPS: readonly RetellStep[] = ['order', 'say', 'write']
+
+/** 다시 말하기 그림 주소 — 들여온 책 그림(http·https)과 앱 그림(/kids/media)만. validSceneOrder 는 앱 그림만 받아 따로 둔다. */
+const RETELL_PICTURE = /^(https?:\/\/[^\s]+|\/kids\/media\/[^\s]+)$/
+/** 다시 말하기 그림 재료 검사: 서로 다른 그림 3장 · 대체 글 · 장면마다 핵심 낱말(영어 낱말) 하나 이상. */
+export function validRetellScenes(retell: unknown): retell is NonNullable<TodayBook['retell']> {
+  if (!Array.isArray(retell) || retell.length !== GRADUATION.retellPictures) return false
+  const ok = retell.every(scene => !!scene && typeof scene.image === 'string' && RETELL_PICTURE.test(scene.image)
+    && typeof scene.imageAlt === 'string' && scene.imageAlt.trim().length > 0 && scene.imageAlt.length <= 160
+    && Array.isArray(scene.keywords) && scene.keywords.length > 0 && scene.keywords.every((word: unknown) => typeof word === 'string' && /^[A-Za-z][A-Za-z'’-]{0,30}$/.test(word)))
+  return ok && new Set(retell.map(scene => scene.image)).size === retell.length
+}
+
+/** 다시 쓰기 낱말 타일(WriteFrame 모양) — 문형 틀에 맞는 허용 문장 하나를 조각으로. 정답 문장을 먼저 들려주지 않는다. */
+export interface RetellWriteFrame { frame: string; pieces: string[]; shown: number[]; allowed: string[] }
+const clean = (text: string) => text.trim().replace(/\s+/g, ' ')
+const bagOf = (sentence: string) => sentence.split(' ').sort().join(' ')
+/**
+ * 문형(patterns) 순서대로, 그 틀(앞 · ___ · 뒤)에 맞는 첫 허용 문장을 고른다. 조각 3~8개 · 허용 문장은 같은 조각으로 만들 수 있는 것만(최대 12).
+ * 보이는 순서는 홀수 자리 먼저 · 짝수 자리 뒤(결정적 · 처음부터 맞춰져 있지 않다). 맞는 문장이 없으면 null — 그 걸음을 뺀다.
+ */
+export function retellWriteFrame(book: Pick<TodayBook, 'patterns' | 'allowedSentences'>): RetellWriteFrame | null {
+  const sentences = [...new Set((book.allowedSentences ?? []).filter((item): item is string => typeof item === 'string').map(clean).filter(item => item.length > 0 && item.length <= 120))]
+  for (const pattern of book.patterns ?? []) {
+    if (!pattern || typeof pattern.frame !== 'string') continue
+    const frame = clean(pattern.frame)
+    const parts = frame.split('___')
+    if (parts.length !== 2 || frame.length > 80) continue
+    const [before, after] = parts
+    const sentence = sentences.find(item => item.length > before.length + after.length && item.startsWith(before) && item.endsWith(after))
+    if (!sentence) continue
+    const pieces = sentence.split(' ')
+    if (pieces.length < 3 || pieces.length > 8) continue
+    const bag = bagOf(sentence)
+    const allowed = sentences.filter(item => bagOf(item) === bag).slice(0, 12)
+    const shown = [...pieces.keys()].filter(index => index % 2 === 1).concat([...pieces.keys()].filter(index => index % 2 === 0))
+    return { frame, pieces, shown, allowed }
+  }
+  return null
+}
+
+/**
+ * 보완 10.3: 오늘의 책 끝에 열 다시 말하기 걸음. 오늘의 책(source 'today')만 — 한 권 더·책장(more·shelf)은 없음.
+ * 섬 6(구간 라 · 열린 바다 포함, 7 이상도 6 으로 본다) = 세 걸음 · 섬 5 = 차례 놓기만 · 섬 1~4·모름 = 없음. 재료가 없는 걸음은 뺀다.
+ * island 는 아이의 섬이다(책 level 이 아니다 — 섬 5 아이도 4단계 책을 받는다).
+ */
+export function retellStepsFor(book: Pick<TodayBook, 'retell' | 'patterns' | 'allowedSentences'>, island: number | null | undefined, source: 'today' | 'more' | 'shelf'): RetellStep[] {
+  if (source !== 'today' || typeof island !== 'number' || !Number.isFinite(island)) return []
+  const wanted: readonly RetellStep[] = island >= 6 ? RETELL_STEPS : island >= 5 ? ['order'] : []
+  const scenes = validRetellScenes(book.retell)
+  return wanted.filter(step => step === 'write' ? retellWriteFrame(book) !== null : scenes)
 }
 
 /**
@@ -270,6 +331,11 @@ export interface TodayBookPick {
    * 모든 섬(R3 — 섬 1~3 읽어 주기·같이 읽기·혼자 읽기도). 채점·기록 없음.
    */
   meetNames?: string[]
+  /**
+   * 보완 10.3: 고를 때 본 아이의 섬(bookPickIsland — 책 level 이 아니다). 서버 loadDayBookFor 가 붙인다.
+   * 화면은 이 값으로 책 끝 다시 말하기 걸음을 고른다(retellStepsFor). 없으면 다시 말하기 없음.
+   */
+  island?: number
 }
 
 /**
