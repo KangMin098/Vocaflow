@@ -67,6 +67,10 @@ export function FullPanel(){
    <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('create')}>한 권 제작</button>
    <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('inventory')}>44종 구조 검사</button>
   </div>
+  {kind===34&&<div className="grid gap-2 rounded-lg border border-[var(--bd)] p-3">
+   <p>독해 14회 · 회당 10문항과 별도 확인 A·B. 전범위 37번 교재에서 재구성하므로 이미 푼 문제는 첫 응시 점수에서 제외하세요. 기존 단기 연습판은 한 권 제작으로 만듭니다.</p>
+   <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('create',{edition:'reading-mini'})}>독해 미니 모의 14회 제작</button>
+  </div>}
   {kind===11&&<PictureDraft/>}
   {!!rows.length&&<OriginPanel records={rows} download={data=>save('origin-links.json',data)}/>}
   {!!rows.length&&<PublisherPanel records={rows.map(r=>r.market)} download={data=>save('everyEN-market.json',{schema:'everyEN.market/1',publication:false,marketWin:null,records:data})}/>}

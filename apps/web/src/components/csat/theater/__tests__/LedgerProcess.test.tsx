@@ -193,3 +193,58 @@ describe('LedgerProcess — folded · none', () => {
     expect(q('opt-1')).not.toBeNull()
   })
 })
+
+describe('LedgerProcess — 각인 층 A3(걸음 띠 · 짚기 반응 · 원문 줄)', () => {
+  it('걸음 띠 — say 조각이 가로로 놓이고 지금 걸음이 채워지며, 마친 걸음은 접힌다', async () => {
+    mount(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full"><Options /></LedgerProcess>)
+    expect(q('ledger-band')).toBeNull()
+    await click('ledger-branch-0-yes')
+    const states = () => [0, 1].map((k) => q(`ledger-band-step-${k}`)!.getAttribute('data-state'))
+    expect(q('ledger-band')!.textContent).toBe('1방향부터2같은 뜻 문장 찾기')
+    expect(states()).toEqual(['current', 'next'])
+    expect(q('ledger-band-step-0')!.getAttribute('aria-current')).toBe('step')
+    await click('ledger-pick-0')
+    await click('ledger-next')
+    expect(states()).toEqual(['done', 'current'])
+    // 접힌 걸음도 이름은 읽힌다(보이는 글자만 접힌다)
+    expect(q('ledger-band-step-0')!.textContent).toContain('방향부터')
+    expect(q('ledger-band-step-0')!.getAttribute('title')).toBe('방향부터')
+  })
+
+  it('짚기 반응 — 그 유형 뿌리의 동작 아이콘이 짚은 줄에서 한 번 돈다 · 맞고 틀림 글자 없음', async () => {
+    mount(<LedgerProcess criteria={{ ...C, typeId: 'R-NOTICE' }} sentences={[10, 20, 30]} mode="full"><Options /></LedgerProcess>)
+    await click('ledger-branch-0-yes')
+    expect(q('ledger-picks')!.getAttribute('data-root')).toBe('R4')
+    await click('ledger-pick-1')
+    const react = q('ledger-pick-react-1')!
+    expect(react.querySelector('[data-root="R4"][data-play="true"]')).not.toBeNull()
+    expect(q('ledger-pick-1')!.querySelector('[data-react="R4"]')).not.toBeNull()
+    expect(host!.textContent).not.toMatch(/정답|오답|맞았|틀렸/)
+  })
+
+  it('R3 이음 — 두 줄을 짚으면 그 사이에 선을 긋고, 하나를 풀면 선이 사라진다', async () => {
+    mount(<LedgerProcess criteria={{ ...C, typeId: 'R-ORDER' }} sentences={[10, 20, 30]} mode="full"><Options /></LedgerProcess>)
+    await click('ledger-branch-0-yes')
+    await click('ledger-pick-0')
+    expect(q('ledger-link')).toBeNull()
+    await click('ledger-pick-2')
+    expect(q('ledger-link')).not.toBeNull()
+    await click('ledger-pick-2')
+    expect(q('ledger-link')).toBeNull()
+  })
+
+  it('기기 문제지가 있으면 막대 대신 원문 문장 · 없는 줄은 막대 그대로', async () => {
+    mount(<LedgerProcess criteria={C} sentences={[10, 20]} lines={['The plan looked cheap.', null]} mode="full"><Options /></LedgerProcess>)
+    await click('ledger-branch-0-yes')
+    expect(q('ledger-picks')!.getAttribute('data-source')).toBe('paper')
+    expect(q('ledger-pick-text-0')!.textContent).toBe('The plan looked cheap.')
+    expect(q('ledger-pick-text-1')).toBeNull()
+    expect(q('ledger-pick-pointer')).toBeNull()
+    act(() => root!.unmount())
+    host!.remove()
+    mount(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full"><Options /></LedgerProcess>)
+    await click('ledger-branch-0-yes')
+    expect(q('ledger-picks')!.getAttribute('data-source')).toBe('bars')
+    expect(q('ledger-pick-pointer')).not.toBeNull()
+  })
+})

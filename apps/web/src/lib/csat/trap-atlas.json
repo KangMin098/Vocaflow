@@ -1,16 +1,16 @@
 {
-  "built_at": "2026-11-14",
+  "built_at": "2026-12-23",
   "recent_from": 2023,
   "min_n": 8,
   "corpus": {
     "exams": 30,
     "items": 802,
     "analyzed": 802,
-    "distractors": 2680,
-    "distinct_traps": 303,
-    "named": 2232,
-    "named_recent": 998,
-    "recent": 1216,
+    "distractors": 3148,
+    "distinct_traps": 10,
+    "named": 3084,
+    "named_recent": 1371,
+    "recent": 1420,
     "year_min": 2014,
     "year_max": 2027
   },
@@ -31,7 +31,7 @@
       "distractors": 224,
       "recent": 104,
       "items": 56,
-      "named": 144
+      "named": 211
     },
     {
       "id": "R-INSERT",
@@ -40,61 +40,16 @@
       "distractors": 224,
       "recent": 104,
       "items": 56,
-      "named": 144
+      "named": 210
     },
     {
       "id": "R-NOTICE",
       "name": "안내문 일치",
       "status": "active",
-      "distractors": 144,
-      "recent": 64,
-      "items": 36,
-      "named": 143
-    },
-    {
-      "id": "X-REFER",
-      "name": "장문 지칭",
-      "status": "active",
-      "distractors": 116,
-      "recent": 52,
-      "items": 29,
-      "named": 0
-    },
-    {
-      "id": "R-GIST",
-      "name": "요지",
-      "status": "active",
-      "distractors": 116,
-      "recent": 52,
-      "items": 29,
-      "named": 116
-    },
-    {
-      "id": "R-MOOD",
-      "name": "심경·분위기",
-      "status": "active",
-      "distractors": 112,
-      "recent": 52,
-      "items": 28,
-      "named": 105
-    },
-    {
-      "id": "X-ORDER",
-      "name": "장문 순서",
-      "status": "active",
-      "distractors": 116,
-      "recent": 52,
-      "items": 29,
-      "named": 113
-    },
-    {
-      "id": "R-CLAIM",
-      "name": "필자 주장",
-      "status": "active",
-      "distractors": 100,
-      "recent": 52,
-      "items": 25,
-      "named": 100
+      "distractors": 220,
+      "recent": 100,
+      "items": 55,
+      "named": 220
     },
     {
       "id": "R-PURPOSE",
@@ -106,8 +61,8 @@
       "named": 107
     },
     {
-      "id": "X-TITLE",
-      "name": "장문 제목",
+      "id": "R-GIST",
+      "name": "요지",
       "status": "active",
       "distractors": 116,
       "recent": 52,
@@ -133,13 +88,49 @@
       "named": 124
     },
     {
-      "id": "R-IMPLY",
-      "name": "함축 의미",
+      "id": "R-IRRELEVANT",
+      "name": "무관한 문장",
       "status": "active",
-      "distractors": 88,
+      "distractors": 112,
       "recent": 52,
-      "items": 22,
-      "named": 88
+      "items": 28,
+      "named": 112
+    },
+    {
+      "id": "R-MOOD",
+      "name": "심경·분위기",
+      "status": "active",
+      "distractors": 112,
+      "recent": 52,
+      "items": 28,
+      "named": 110
+    },
+    {
+      "id": "X-TITLE",
+      "name": "장문 제목",
+      "status": "active",
+      "distractors": 116,
+      "recent": 52,
+      "items": 29,
+      "named": 116
+    },
+    {
+      "id": "X-ORDER",
+      "name": "장문 순서",
+      "status": "active",
+      "distractors": 116,
+      "recent": 52,
+      "items": 29,
+      "named": 115
+    },
+    {
+      "id": "X-REFER",
+      "name": "장문 지칭",
+      "status": "active",
+      "distractors": 116,
+      "recent": 52,
+      "items": 29,
+      "named": 104
     },
     {
       "id": "R-SUMMARY",
@@ -151,58 +142,76 @@
       "named": 112
     },
     {
-      "id": "R-IRRELEVANT",
-      "name": "무관한 문장",
+      "id": "R-CLAIM",
+      "name": "필자 주장",
       "status": "active",
-      "distractors": 112,
+      "distractors": 100,
       "recent": 52,
-      "items": 28,
-      "named": 109
+      "items": 25,
+      "named": 100
+    },
+    {
+      "id": "R-IMPLY",
+      "name": "함축 의미",
+      "status": "active",
+      "distractors": 88,
+      "recent": 52,
+      "items": 22,
+      "named": 88
     },
     {
       "id": "X-VOCAB",
       "name": "장문 어휘",
       "status": "active",
-      "distractors": 52,
-      "recent": 36,
-      "items": 13,
-      "named": 13
-    },
-    {
-      "id": "X-FACT",
-      "name": "장문 내용 일치",
-      "status": "active",
-      "distractors": 52,
-      "recent": 24,
-      "items": 13,
-      "named": 34
-    },
-    {
-      "id": "R-VOCAB",
-      "name": "어휘(문맥)",
-      "status": "active",
-      "distractors": 56,
-      "recent": 24,
-      "items": 14,
-      "named": 15
+      "distractors": 88,
+      "recent": 52,
+      "items": 22,
+      "named": 79
     },
     {
       "id": "R-GRAMMAR",
       "name": "어법",
       "status": "active",
-      "distractors": 36,
-      "recent": 16,
-      "items": 9,
-      "named": 0
+      "distractors": 108,
+      "recent": 48,
+      "items": 27,
+      "named": 104
+    },
+    {
+      "id": "R-VOCAB",
+      "name": "어휘(문맥)",
+      "status": "active",
+      "distractors": 108,
+      "recent": 48,
+      "items": 27,
+      "named": 104
+    },
+    {
+      "id": "R-CHART",
+      "name": "도표",
+      "status": "active",
+      "distractors": 104,
+      "recent": 44,
+      "items": 26,
+      "named": 104
+    },
+    {
+      "id": "X-FACT",
+      "name": "장문 내용 일치",
+      "status": "active",
+      "distractors": 104,
+      "recent": 44,
+      "items": 26,
+      "named": 104
     },
     {
       "id": "R-FACT",
       "name": "내용 일치(글)",
       "status": "active",
-      "distractors": 24,
-      "recent": 12,
-      "items": 6,
-      "named": 24
+      "distractors": 100,
+      "recent": 44,
+      "items": 25,
+      "named": 100
     },
     {
       "id": "R-BLANK2",
@@ -214,15 +223,6 @@
       "named": 16
     },
     {
-      "id": "R-REFER",
-      "name": "지칭 추론(단문·폐지)",
-      "status": "retired",
-      "distractors": 24,
-      "recent": 0,
-      "items": 6,
-      "named": 1
-    },
-    {
       "id": "X-BLANK",
       "name": "장문 빈칸(1개·폐지)",
       "status": "retired",
@@ -230,6 +230,15 @@
       "recent": 0,
       "items": 6,
       "named": 24
+    },
+    {
+      "id": "R-REFER",
+      "name": "지칭 추론(단문·폐지)",
+      "status": "retired",
+      "distractors": 24,
+      "recent": 0,
+      "items": 6,
+      "named": 20
     },
     {
       "id": "X-BLANK2",
@@ -243,587 +252,390 @@
   ],
   "traps": [
     {
-      "key": "어휘 함정",
-      "n": 331,
-      "recent": 149,
-      "items": 323,
-      "types": 16,
+      "key": "방향·극성 뒤집기",
+      "n": 562,
+      "recent": 241,
+      "items": 390,
+      "types": 19,
       "by_type": {
-        "R-BLANK": 93,
-        "R-NOTICE": 30,
-        "R-PURPOSE": 24,
+        "R-BLANK": 144,
+        "R-SUMMARY": 53,
+        "R-VOCAB": 51,
+        "R-CHART": 45,
+        "R-NOTICE": 43,
+        "R-TOPIC": 29,
+        "R-GIST": 26,
+        "X-VOCAB": 25,
+        "R-MOOD": 24,
         "R-TITLE": 23,
-        "R-GIST": 21,
-        "R-TOPIC": 21,
-        "X-TITLE": 18,
-        "R-CLAIM": 17,
-        "R-IMPLY": 17,
-        "R-MOOD": 17,
-        "R-SUMMARY": 17,
-        "X-FACT": 13,
-        "R-FACT": 6,
-        "X-BLANK": 6,
-        "R-VOCAB": 5,
-        "R-BLANK2": 3
-      },
-      "by_type_recent": {
-        "R-BLANK": 44,
-        "R-NOTICE": 13,
-        "R-CLAIM": 11,
-        "R-TITLE": 11,
-        "R-PURPOSE": 10,
-        "R-GIST": 9,
-        "R-IMPLY": 8,
-        "R-MOOD": 8,
-        "R-SUMMARY": 8,
-        "R-TOPIC": 8,
-        "X-TITLE": 8,
-        "X-FACT": 6,
-        "R-FACT": 3,
-        "R-VOCAB": 2
-      },
-      "examples": []
-    },
-    {
-      "key": "반대 진술",
-      "n": 326,
-      "recent": 138,
-      "items": 283,
-      "types": 16,
-      "by_type": {
-        "R-BLANK": 100,
-        "R-SUMMARY": 45,
-        "R-NOTICE": 28,
-        "R-TOPIC": 24,
-        "R-MOOD": 22,
-        "R-IMPLY": 18,
-        "R-TITLE": 18,
-        "R-CLAIM": 17,
-        "R-GIST": 16,
-        "X-TITLE": 14,
-        "R-PURPOSE": 10,
-        "R-BLANK2": 4,
+        "R-IMPLY": 22,
+        "X-TITLE": 21,
+        "R-CLAIM": 18,
+        "X-FACT": 15,
+        "R-PURPOSE": 9,
+        "R-BLANK2": 6,
         "X-BLANK": 4,
-        "R-VOCAB": 3,
-        "X-FACT": 2,
+        "R-FACT": 3,
         "X-BLANK2": 1
       },
       "by_type_recent": {
-        "R-BLANK": 41,
-        "R-SUMMARY": 19,
-        "R-NOTICE": 12,
+        "R-BLANK": 61,
+        "R-SUMMARY": 22,
+        "R-VOCAB": 21,
+        "R-CHART": 20,
+        "R-NOTICE": 17,
+        "X-VOCAB": 14,
+        "R-IMPLY": 13,
+        "R-TOPIC": 12,
         "R-MOOD": 11,
-        "R-TOPIC": 11,
-        "R-IMPLY": 10,
-        "R-CLAIM": 9,
-        "X-TITLE": 7,
-        "R-GIST": 6,
-        "R-TITLE": 6,
+        "X-TITLE": 11,
+        "R-CLAIM": 10,
+        "R-GIST": 9,
+        "R-TITLE": 8,
+        "X-FACT": 6,
         "R-PURPOSE": 5,
-        "R-VOCAB": 1
+        "R-FACT": 1
       },
       "examples": []
     },
     {
-      "key": "무관",
-      "n": 267,
-      "recent": 126,
-      "items": 257,
-      "types": 14,
+      "key": "겉모양으로 낚기",
+      "n": 525,
+      "recent": 229,
+      "items": 423,
+      "types": 23,
       "by_type": {
-        "R-BLANK": 80,
-        "X-TITLE": 25,
-        "R-TOPIC": 23,
-        "R-SUMMARY": 22,
-        "R-TITLE": 22,
-        "R-CLAIM": 21,
-        "R-PURPOSE": 20,
-        "R-GIST": 17,
-        "R-IMPLY": 13,
-        "R-MOOD": 13,
-        "X-BLANK": 5,
-        "R-NOTICE": 3,
-        "R-FACT": 2,
-        "R-BLANK2": 1
+        "R-GRAMMAR": 86,
+        "R-BLANK": 70,
+        "R-VOCAB": 39,
+        "X-VOCAB": 36,
+        "R-INSERT": 31,
+        "R-PURPOSE": 24,
+        "R-GIST": 21,
+        "R-FACT": 20,
+        "R-TITLE": 20,
+        "R-TOPIC": 20,
+        "R-IRRELEVANT": 19,
+        "X-FACT": 18,
+        "X-ORDER": 18,
+        "R-CLAIM": 17,
+        "R-IMPLY": 17,
+        "R-MOOD": 15,
+        "X-TITLE": 15,
+        "R-NOTICE": 14,
+        "R-ORDER": 10,
+        "R-SUMMARY": 6,
+        "X-BLANK": 6,
+        "R-BLANK2": 2,
+        "X-BLANK2": 1
       },
       "by_type_recent": {
-        "R-BLANK": 36,
-        "R-CLAIM": 12,
-        "R-TOPIC": 12,
-        "X-TITLE": 12,
+        "R-GRAMMAR": 36,
+        "R-BLANK": 35,
+        "X-VOCAB": 20,
+        "R-VOCAB": 15,
+        "R-INSERT": 14,
+        "R-CLAIM": 11,
         "R-PURPOSE": 10,
-        "R-SUMMARY": 10,
         "R-GIST": 9,
         "R-TITLE": 9,
+        "X-ORDER": 9,
+        "R-FACT": 8,
         "R-IMPLY": 8,
-        "R-MOOD": 6,
-        "R-NOTICE": 2
+        "R-NOTICE": 8,
+        "R-TOPIC": 8,
+        "R-MOOD": 7,
+        "R-IRRELEVANT": 6,
+        "X-TITLE": 6,
+        "X-FACT": 5,
+        "R-SUMMARY": 3,
+        "R-ORDER": 2
       },
       "examples": []
     },
     {
-      "key": "부분 사실",
-      "n": 245,
-      "recent": 110,
-      "items": 240,
-      "types": 17,
+      "key": "한 성분 바꾸기",
+      "n": 507,
+      "recent": 223,
+      "items": 305,
+      "types": 19,
       "by_type": {
-        "R-BLANK": 49,
-        "R-NOTICE": 27,
-        "R-GIST": 23,
-        "R-PURPOSE": 21,
-        "R-MOOD": 20,
-        "R-TOPIC": 16,
-        "R-TITLE": 15,
-        "R-CLAIM": 14,
-        "X-TITLE": 14,
-        "R-IMPLY": 12,
-        "R-SUMMARY": 11,
-        "R-FACT": 6,
-        "X-FACT": 6,
-        "R-BLANK2": 5,
-        "R-VOCAB": 2,
-        "X-BLANK": 2,
-        "X-BLANK2": 2
+        "R-NOTICE": 110,
+        "X-REFER": 96,
+        "R-BLANK": 61,
+        "R-FACT": 35,
+        "R-CHART": 34,
+        "X-FACT": 30,
+        "R-SUMMARY": 27,
+        "R-MOOD": 21,
+        "R-REFER": 20,
+        "R-PURPOSE": 18,
+        "R-TITLE": 13,
+        "R-CLAIM": 10,
+        "X-TITLE": 8,
+        "R-IMPLY": 6,
+        "X-VOCAB": 5,
+        "R-GIST": 4,
+        "R-TOPIC": 4,
+        "R-VOCAB": 3,
+        "X-BLANK": 2
       },
       "by_type_recent": {
-        "R-BLANK": 23,
-        "R-GIST": 11,
+        "R-NOTICE": 52,
+        "X-REFER": 43,
+        "R-BLANK": 29,
+        "R-FACT": 18,
+        "X-FACT": 14,
+        "R-SUMMARY": 12,
+        "R-CHART": 11,
         "R-MOOD": 11,
-        "R-NOTICE": 10,
-        "R-PURPOSE": 9,
-        "R-IMPLY": 8,
-        "R-CLAIM": 7,
-        "R-TITLE": 7,
-        "R-SUMMARY": 6,
-        "R-TOPIC": 5,
+        "R-PURPOSE": 6,
+        "R-TITLE": 5,
         "X-TITLE": 5,
-        "R-FACT": 3,
-        "X-FACT": 3,
+        "R-IMPLY": 4,
+        "X-VOCAB": 4,
+        "R-CLAIM": 3,
+        "R-GIST": 2,
+        "R-TOPIC": 2,
         "R-VOCAB": 2
       },
       "examples": []
     },
     {
-      "key": "지문 밖 상식",
-      "n": 195,
-      "recent": 83,
-      "items": 193,
-      "types": 17,
+      "key": "지문 밖에서 끌어오기",
+      "n": 410,
+      "recent": 181,
+      "items": 312,
+      "types": 19,
       "by_type": {
-        "R-BLANK": 68,
-        "R-GIST": 16,
-        "R-CLAIM": 13,
+        "R-BLANK": 122,
+        "R-CLAIM": 34,
+        "R-GIST": 33,
+        "R-TOPIC": 33,
+        "X-TITLE": 31,
+        "R-PURPOSE": 27,
+        "R-TITLE": 26,
+        "R-MOOD": 23,
+        "R-SUMMARY": 22,
         "R-IMPLY": 13,
-        "R-MOOD": 12,
-        "X-TITLE": 12,
-        "R-NOTICE": 10,
-        "R-SUMMARY": 10,
-        "R-TITLE": 10,
-        "R-TOPIC": 10,
-        "R-PURPOSE": 7,
-        "X-BLANK": 5,
-        "R-FACT": 4,
-        "R-VOCAB": 2,
+        "R-FACT": 11,
+        "R-NOTICE": 11,
+        "X-BLANK": 10,
+        "R-VOCAB": 6,
+        "X-VOCAB": 3,
+        "R-IRRELEVANT": 2,
         "R-INSERT": 1,
         "X-BLANK2": 1,
         "X-FACT": 1
       },
       "by_type_recent": {
-        "R-BLANK": 30,
-        "R-GIST": 6,
+        "R-BLANK": 53,
+        "R-CLAIM": 17,
+        "R-PURPOSE": 16,
+        "R-GIST": 15,
+        "R-TOPIC": 15,
+        "R-SUMMARY": 12,
+        "R-TITLE": 12,
+        "X-TITLE": 12,
+        "R-MOOD": 10,
         "R-IMPLY": 6,
-        "R-PURPOSE": 6,
-        "R-CLAIM": 5,
-        "R-MOOD": 5,
-        "R-SUMMARY": 5,
-        "R-TITLE": 5,
-        "X-TITLE": 5,
-        "R-NOTICE": 4,
-        "R-TOPIC": 3,
-        "R-FACT": 2,
-        "R-VOCAB": 1
+        "R-NOTICE": 5,
+        "R-FACT": 3,
+        "R-VOCAB": 3,
+        "R-IRRELEVANT": 1,
+        "X-VOCAB": 1
       },
       "examples": []
     },
     {
-      "key": "주체 역전",
-      "n": 108,
-      "recent": 46,
-      "items": 108,
-      "types": 16,
+      "key": "부분을 전체로 올리기",
+      "n": 296,
+      "recent": 140,
+      "items": 257,
+      "types": 20,
       "by_type": {
-        "R-BLANK": 18,
-        "R-PURPOSE": 18,
-        "R-CLAIM": 10,
-        "R-TITLE": 10,
-        "X-FACT": 9,
-        "R-NOTICE": 7,
-        "X-TITLE": 7,
-        "R-IMPLY": 6,
-        "R-FACT": 4,
-        "R-GIST": 4,
-        "R-SUMMARY": 4,
-        "R-TOPIC": 4,
-        "R-MOOD": 3,
+        "R-BLANK": 35,
+        "R-GIST": 29,
+        "R-NOTICE": 28,
+        "R-PURPOSE": 26,
+        "R-CHART": 25,
+        "R-TOPIC": 25,
+        "R-FACT": 21,
+        "R-CLAIM": 19,
+        "R-TITLE": 16,
+        "X-TITLE": 16,
+        "R-IMPLY": 15,
+        "X-FACT": 13,
+        "R-MOOD": 8,
+        "X-VOCAB": 7,
+        "R-BLANK2": 6,
+        "R-VOCAB": 2,
         "X-BLANK": 2,
-        "R-REFER": 1,
-        "R-VOCAB": 1
+        "R-IRRELEVANT": 1,
+        "R-SUMMARY": 1,
+        "X-BLANK2": 1
       },
       "by_type_recent": {
-        "R-BLANK": 8,
-        "R-PURPOSE": 6,
-        "R-IMPLY": 4,
-        "R-NOTICE": 4,
-        "R-TITLE": 4,
-        "X-FACT": 4,
-        "X-TITLE": 4,
-        "R-CLAIM": 3,
-        "R-FACT": 3,
-        "R-SUMMARY": 3,
-        "R-TOPIC": 2,
-        "R-GIST": 1
+        "R-BLANK": 16,
+        "R-GIST": 14,
+        "R-CHART": 13,
+        "R-NOTICE": 13,
+        "R-PURPOSE": 12,
+        "R-IMPLY": 11,
+        "R-TOPIC": 11,
+        "R-CLAIM": 10,
+        "R-FACT": 10,
+        "X-TITLE": 7,
+        "R-TITLE": 6,
+        "X-FACT": 6,
+        "R-MOOD": 5,
+        "X-VOCAB": 3,
+        "R-VOCAB": 2,
+        "R-SUMMARY": 1
       },
       "examples": []
     },
     {
-      "key": "범위 과대",
-      "n": 103,
-      "recent": 55,
-      "items": 103,
+      "key": "받을 말 없이 잇기",
+      "n": 288,
+      "recent": 129,
+      "items": 187,
+      "types": 10,
+      "by_type": {
+        "R-ORDER": 104,
+        "R-INSERT": 79,
+        "R-IRRELEVANT": 34,
+        "X-ORDER": 33,
+        "R-GRAMMAR": 14,
+        "X-FACT": 10,
+        "R-FACT": 6,
+        "R-VOCAB": 3,
+        "X-VOCAB": 3,
+        "R-BLANK2": 2
+      },
+      "by_type_recent": {
+        "R-ORDER": 47,
+        "R-INSERT": 38,
+        "R-IRRELEVANT": 15,
+        "X-ORDER": 15,
+        "R-GRAMMAR": 6,
+        "X-FACT": 5,
+        "R-FACT": 1,
+        "R-VOCAB": 1,
+        "X-VOCAB": 1
+      },
+      "examples": []
+    },
+    {
+      "key": "차례 거꾸로 놓기",
+      "n": 249,
+      "recent": 108,
+      "items": 179,
+      "types": 9,
+      "by_type": {
+        "R-ORDER": 66,
+        "R-INSERT": 50,
+        "X-ORDER": 48,
+        "R-IRRELEVANT": 40,
+        "R-MOOD": 16,
+        "X-FACT": 16,
+        "X-REFER": 8,
+        "R-FACT": 3,
+        "R-TITLE": 2
+      },
+      "by_type_recent": {
+        "R-ORDER": 25,
+        "R-INSERT": 24,
+        "R-IRRELEVANT": 22,
+        "X-ORDER": 19,
+        "X-FACT": 7,
+        "R-MOOD": 6,
+        "R-FACT": 2,
+        "R-TITLE": 2,
+        "X-REFER": 1
+      },
+      "examples": []
+    },
+    {
+      "key": "덩이 가르기",
+      "n": 116,
+      "recent": 56,
+      "items": 99,
+      "types": 5,
+      "by_type": {
+        "R-INSERT": 49,
+        "R-ORDER": 31,
+        "R-IRRELEVANT": 16,
+        "X-ORDER": 16,
+        "R-GRAMMAR": 4
+      },
+      "by_type_recent": {
+        "R-INSERT": 21,
+        "R-ORDER": 17,
+        "R-IRRELEVANT": 8,
+        "X-ORDER": 8,
+        "R-GRAMMAR": 2
+      },
+      "examples": []
+    },
+    {
+      "key": "전체를 부분으로 줄이기",
+      "n": 67,
+      "recent": 31,
+      "items": 67,
       "types": 13,
       "by_type": {
-        "R-BLANK": 24,
-        "R-NOTICE": 23,
-        "R-TITLE": 13,
-        "R-TOPIC": 9,
-        "R-GIST": 6,
-        "X-TITLE": 6,
-        "R-CLAIM": 5,
-        "R-MOOD": 5,
-        "R-PURPOSE": 4,
-        "R-IMPLY": 3,
-        "R-SUMMARY": 2,
-        "X-FACT": 2,
-        "R-FACT": 1
-      },
-      "by_type_recent": {
-        "R-NOTICE": 13,
-        "R-BLANK": 11,
-        "R-TOPIC": 6,
-        "R-TITLE": 5,
-        "X-TITLE": 4,
-        "R-CLAIM": 3,
-        "R-GIST": 3,
-        "R-IMPLY": 3,
-        "R-PURPOSE": 3,
-        "R-MOOD": 2,
-        "R-SUMMARY": 1,
-        "X-FACT": 1
-      },
-      "examples": []
-    },
-    {
-      "key": "지시어 선행사 절단",
-      "n": 88,
-      "recent": 30,
-      "items": 83,
-      "types": 4,
-      "by_type": {
-        "R-INSERT": 34,
-        "R-ORDER": 24,
-        "R-IRRELEVANT": 17,
-        "X-ORDER": 13
-      },
-      "by_type_recent": {
-        "R-INSERT": 18,
-        "R-IRRELEVANT": 7,
-        "R-ORDER": 3,
-        "X-ORDER": 2
-      },
-      "examples": []
-    },
-    {
-      "key": "범위 과소",
-      "n": 73,
-      "recent": 33,
-      "items": 73,
-      "types": 14,
-      "by_type": {
-        "R-NOTICE": 15,
         "X-TITLE": 15,
+        "R-NOTICE": 14,
         "R-BLANK": 9,
         "R-TITLE": 8,
         "R-TOPIC": 8,
-        "R-GIST": 4,
-        "R-MOOD": 3,
-        "R-PURPOSE": 3,
+        "R-GIST": 3,
         "R-CLAIM": 2,
         "R-IMPLY": 2,
-        "R-BLANK2": 1,
+        "R-PURPOSE": 2,
         "R-FACT": 1,
+        "R-MOOD": 1,
         "R-SUMMARY": 1,
         "X-FACT": 1
       },
       "by_type_recent": {
         "R-BLANK": 5,
         "R-NOTICE": 5,
-        "R-GIST": 4,
         "R-TOPIC": 4,
         "X-TITLE": 4,
+        "R-GIST": 3,
         "R-TITLE": 3,
         "R-IMPLY": 2,
         "R-PURPOSE": 2,
         "R-CLAIM": 1,
         "R-FACT": 1,
-        "R-MOOD": 1,
         "X-FACT": 1
       },
       "examples": []
     },
     {
-      "key": "어휘 반복 유인",
-      "n": 70,
-      "recent": 31,
-      "items": 70,
-      "types": 6,
-      "by_type": {
-        "R-INSERT": 21,
-        "R-IRRELEVANT": 18,
-        "X-ORDER": 18,
-        "R-ORDER": 8,
-        "X-VOCAB": 4,
-        "R-VOCAB": 1
-      },
-      "by_type_recent": {
-        "R-INSERT": 11,
-        "X-ORDER": 9,
-        "R-IRRELEVANT": 7,
-        "X-VOCAB": 4
-      },
-      "examples": []
-    },
-    {
-      "key": "마무리 문장 위치 오판",
-      "n": 61,
-      "recent": 27,
+      "key": "없는 서술 얹기",
+      "n": 64,
+      "recent": 33,
       "items": 61,
-      "types": 4,
-      "by_type": {
-        "R-IRRELEVANT": 21,
-        "X-ORDER": 15,
-        "R-ORDER": 14,
-        "R-INSERT": 11
-      },
-      "by_type_recent": {
-        "R-IRRELEVANT": 11,
-        "X-ORDER": 7,
-        "R-INSERT": 6,
-        "R-ORDER": 3
-      },
-      "examples": []
-    },
-    {
-      "key": "인과 역전",
-      "n": 61,
-      "recent": 25,
-      "items": 61,
-      "types": 10,
+      "types": 8,
       "by_type": {
         "R-BLANK": 19,
-        "R-MOOD": 10,
-        "R-GIST": 9,
-        "R-TITLE": 5,
-        "R-TOPIC": 5,
-        "X-TITLE": 5,
-        "R-IMPLY": 4,
-        "R-BLANK2": 2,
-        "R-CLAIM": 1,
-        "R-VOCAB": 1
+        "R-TITLE": 16,
+        "R-IMPLY": 13,
+        "X-TITLE": 10,
+        "R-MOOD": 2,
+        "R-SUMMARY": 2,
+        "R-PURPOSE": 1,
+        "R-TOPIC": 1
       },
       "by_type_recent": {
-        "R-BLANK": 10,
-        "R-GIST": 3,
-        "R-IMPLY": 3,
-        "X-TITLE": 3,
-        "R-TITLE": 2,
-        "R-CLAIM": 1,
-        "R-MOOD": 1,
-        "R-TOPIC": 1,
-        "R-VOCAB": 1
-      },
-      "examples": []
-    },
-    {
-      "key": "시간·인과 순서 역전",
-      "n": 50,
-      "recent": 24,
-      "items": 45,
-      "types": 4,
-      "by_type": {
-        "X-ORDER": 29,
-        "R-INSERT": 11,
-        "R-ORDER": 7,
-        "R-IRRELEVANT": 3
-      },
-      "by_type_recent": {
-        "X-ORDER": 12,
-        "R-INSERT": 8,
-        "R-IRRELEVANT": 2,
-        "R-ORDER": 2
-      },
-      "examples": []
-    },
-    {
-      "key": "연결사 방향 충돌",
-      "n": 47,
-      "recent": 19,
-      "items": 45,
-      "types": 4,
-      "by_type": {
-        "R-IRRELEVANT": 16,
-        "R-INSERT": 14,
-        "R-ORDER": 14,
-        "X-ORDER": 3
-      },
-      "by_type_recent": {
-        "R-IRRELEVANT": 8,
-        "R-INSERT": 7,
-        "R-ORDER": 3,
-        "X-ORDER": 1
-      },
-      "examples": []
-    },
-    {
-      "key": "첫 등장 위반",
-      "n": 45,
-      "recent": 22,
-      "items": 42,
-      "types": 4,
-      "by_type": {
-        "R-ORDER": 17,
-        "X-ORDER": 16,
-        "R-INSERT": 11,
-        "R-IRRELEVANT": 1
-      },
-      "by_type_recent": {
-        "X-ORDER": 11,
-        "R-INSERT": 8,
-        "R-ORDER": 3
-      },
-      "examples": []
-    },
-    {
-      "key": "조건-귀결 절단",
-      "n": 40,
-      "recent": 18,
-      "items": 39,
-      "types": 4,
-      "by_type": {
-        "X-ORDER": 15,
-        "R-ORDER": 10,
-        "R-INSERT": 9,
-        "R-IRRELEVANT": 6
-      },
-      "by_type_recent": {
-        "X-ORDER": 7,
-        "R-INSERT": 4,
-        "R-ORDER": 4,
-        "R-IRRELEVANT": 3
-      },
-      "examples": []
-    },
-    {
-      "key": "총론-각론 역전",
-      "n": 34,
-      "recent": 13,
-      "items": 34,
-      "types": 3,
-      "by_type": {
-        "R-IRRELEVANT": 17,
-        "R-ORDER": 10,
-        "R-INSERT": 7
-      },
-      "by_type_recent": {
-        "R-IRRELEVANT": 9,
-        "R-INSERT": 4
-      },
-      "examples": []
-    },
-    {
-      "key": "열거·병렬 절단",
-      "n": 31,
-      "recent": 16,
-      "items": 30,
-      "types": 3,
-      "by_type": {
-        "R-INSERT": 15,
-        "R-IRRELEVANT": 10,
-        "R-ORDER": 6
-      },
-      "by_type_recent": {
-        "R-INSERT": 10,
-        "R-IRRELEVANT": 5,
-        "R-ORDER": 1
-      },
-      "examples": []
-    },
-    {
-      "key": "지시어 선행사 앞당김",
-      "n": 25,
-      "recent": 5,
-      "items": 24,
-      "types": 3,
-      "by_type": {
-        "R-ORDER": 11,
-        "R-INSERT": 10,
-        "X-ORDER": 4
-      },
-      "by_type_recent": {
-        "R-INSERT": 3,
-        "R-ORDER": 2
-      },
-      "examples": []
-    },
-    {
-      "key": "지시어 선행사 없음",
-      "n": 14,
-      "recent": 10,
-      "items": 14,
-      "types": 1,
-      "by_type": {
-        "R-ORDER": 14
-      },
-      "by_type_recent": {
-        "R-ORDER": 10
-      },
-      "examples": []
-    },
-    {
-      "key": "국소 어색함",
-      "n": 9,
-      "recent": 9,
-      "items": 9,
-      "types": 1,
-      "by_type": {
-        "X-VOCAB": 9
-      },
-      "by_type_recent": {
-        "X-VOCAB": 9
-      },
-      "examples": []
-    },
-    {
-      "key": "예고–응답 분리",
-      "n": 9,
-      "recent": 9,
-      "items": 9,
-      "types": 1,
-      "by_type": {
-        "R-ORDER": 9
-      },
-      "by_type_recent": {
-        "R-ORDER": 9
+        "R-BLANK": 9,
+        "R-IMPLY": 8,
+        "R-TITLE": 7,
+        "X-TITLE": 7,
+        "R-SUMMARY": 2
       },
       "examples": []
     }

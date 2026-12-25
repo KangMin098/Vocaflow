@@ -2,7 +2,7 @@
  "$comment": "PLAY_TTS_QUOTA_DESIGN §2.1·§4 출발값 고침안(2026-12-16 첫날 확인, scripts/kids/voice/checks/20261216-quota/results.json). cast.json 반영은 소리 도구 담당 세션이 한다.",
  "model": "gemini-3.8-flash-tts",
  "request_minutes_max": 3,
- "sentences_per_request_max": 14,
+ "sentences_per_request_max": 9,
  "sentence_parts": "one_text_part_per_sentence_with_long_pause",
  "silence_split_sec": 0.6,
  "silence_split_fallback_sec": [0.5, 0.8],
@@ -17,7 +17,7 @@
  "daily_split": { "production": 70, "fix": 20, "test": 10 },
  "why": {
   "request_minutes_max": "9분을 요청한 글이 5.9분으로 왔고 흔들림은 작았으나(높이 +0.6반음·크기 +3dB), 문장 49개 이상 한 글에서는 긴 쉼이 0.2~0.6초로 줄어 무음 자르기가 30/49·70/93·107/128만 맞았다. 짧은 쪽(문장 10)은 쉼 0.82초 이상으로 10/10.",
-  "sentences_per_request_max": "10에서 완벽, 49에서 실패. 2026-12-19 20→14: 12-17·12-19 실측 15~20문장 요청은 무음 수가 문장 수와 꼭 맞는(exact) 비율 33%(8/24), 11~14문장은 75%(3/4) — 어긋나면 글 길이 맞춤 자르기가 경계를 밀어 실패 조각의 55%(108/196)가 자르기 밀림이었다(queue/analysis/fail-20261219.json). 요청 수는 늘고 하루 요청·분 상한은 그대로.",
+  "sentences_per_request_max": "2026-12-25 21차 사용자 결정 14→9: 배치 실측 이웃 붙음 591/605 가 9~15문장 요청(aligned 자르기 밀림). 10에서 완벽, 49에서 실패. 2026-12-19 20→14: 12-17·12-19 실측 15~20문장 요청은 무음 수가 문장 수와 꼭 맞는(exact) 비율 33%(8/24), 11~14문장은 75%(3/4) — 어긋나면 글 길이 맞춤 자르기가 경계를 밀어 실패 조각의 55%(108/196)가 자르기 밀림이었다(queue/analysis/fail-20261219.json). 요청 수는 늘고 하루 요청·분 상한은 그대로.",
   "words_per_request": "25/25 잘림 없음·받아 적기 25/25. 끝 기울기 잰 15개 중 올라감(>1반음) 2 → 그 낱말만 고침 묶음.",
   "word_daily_max": "낱말 요청은 생산 몫(70) 안에서 하루 6요청까지(2026-12-16 18요청을 사흘로 나눈 값을 설정으로). 하루 합 100·고침 20 은 그대로.",
   "listen_batch": "번호 묶음 10개 — 짧은 조각(c1·c3·c5)에서 번호별 전부 일치."

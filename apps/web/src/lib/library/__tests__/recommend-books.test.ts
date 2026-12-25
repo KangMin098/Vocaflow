@@ -96,6 +96,8 @@ describe('genres — bucketOf', () => {
     expect(bucketOf('사회 소설')).toBe('literary')
     expect(bucketOf(null)).toBe('literary')
     expect(bucketOf(undefined)).toBe('literary')
+    expect(bucketOf(['추리'] as unknown as string)).toBe('literary')
+    expect(bucketOf({ label: '추리' } as unknown as string)).toBe('literary')
   })
 })
 

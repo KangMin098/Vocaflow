@@ -100,7 +100,8 @@ export function itemFlowDef(flowId: string): BundleDef | null {
     items: [{ id, role: 'study', analysisVersion: it.analysis_version }],
     task: { prompt: '', options: [], accept: -1, why: '' },
     roleLabels: {},
-    itemNotes: { [id]: note },
+    // 「이번 사례」 한 줄 — 단독 문항은 case_line 에 적는다. 묶음에서 옮겨 온 note.cue 는 case_line 이 없을 때만 쓴다
+    itemNotes: { [id]: { ...note, cue: it.case_line?.cue.trim() || note.cue } },
     contrast: { same: [], different: [] },
     criterion: { rule: '', condition: '', shortcut: '', breaks: '', fallback: '' },
     acceptEvidence: accept?.length ? { [id]: [...accept] } : undefined,

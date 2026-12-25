@@ -155,6 +155,81 @@ export function slice(samples, rate, ranges) {
   return ranges.map((r) => trim(samples.subarray(Math.round(r.start * rate), Math.round(r.end * rate)), rate))
 }
 
+/**
+ * 받아 적기로 맞춰 자르기(20차 · 배치 실패 진단): 무음 수가 문장 수와 안 맞아 어림(aligned)으로 자르면 경계가 한 칸씩 밀려
+ * 이웃 문장이 붙었다(배치 aligned 92요청 · 붙음 436). 짧은 무음(minSilence)마다 잘게 자른 토막 경계만 준다 — 토막을 받아 적은 뒤
+ * alignChunks 로 문장마다 이어진 토막을 고른다. 반환 { edges:[초](0 · 토막 경계 · 끝), chunks:[{start,end}] }.
+ */
+export function chunkEdges(samples, rate, minSilence = 0.3) {
+  const duration = samples.length / rate
+  const gaps = findSilences(samples, rate, minSilence)
+  const edges = [0, ...gaps.map((g) => (g.start + g.end) / 2), duration]
+  return { edges, chunks: edges.slice(1).map((end, i) => ({ start: edges[i], end })) }
+}
+
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+/** 0~999 숫자 → 영어 낱말(받아 적기가 「12」로 적어도 「twelve」와 같게). 그 밖은 그대로. */
+function numberWords(n) {
+  if (n < 20) return [ONES[n]]
+  if (n < 100) return [TENS[Math.floor(n / 10)], ...(n % 10 ? [ONES[n % 10]] : [])]
+  if (n < 1000) return [ONES[Math.floor(n / 100)], 'hundred', ...(n % 100 ? numberWords(n % 100) : [])]
+  return [String(n)]
+}
+const words = (t) => String(t ?? '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean)
+  .flatMap((w) => (/^\d+$/.test(w) ? numberWords(Number(w)) : [w]))
+/** 낱말 수준 닮음 0~1 = 1 − 낱말 편집 거리 ÷ 긴 쪽 낱말 수. */
+export function wordSim(a, b) {
+  const x = words(a), y = words(b)
+  if (!x.length && !y.length) return 1
+  if (!x.length || !y.length) return 0
+  let prev = Array.from({ length: y.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= x.length; i++) {
+    const cur = [i]
+    for (let j = 1; j <= y.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1))
+    prev = cur
+  }
+  return 1 - prev[y.length] / Math.max(x.length, y.length)
+}
+
+/**
+ * 토막 받아 적기(heard[k]) 를 문장(texts) 차례로 나눠 묶는다(순수 · DP). 문장마다 이어진 토막 1개 이상 · 합 닮음 최대.
+ * 문장 닮음 평균이 minSim 이상이면 ok — 문장마다 통과는 원래 검증(받아 적기·하나씩 다시 듣기)이 정한다. 경계만 이 방법으로 찾는다.
+ * (소리에 대본 밖 말이 끼면(실측 Cube Cat) 그 문장은 검증에서 떨어진다 — 자르기로는 못 고친다.)
+ * 반환 { ok, groups:[[from,to)], sims:[], heard:[문장마다 이은 받아 적기] }.
+ */
+export function alignChunks(heard, texts, { minSim = 0.5, maxSpan = 10 } = {}) {
+  const m = heard.length, n = texts.length
+  if (n < 1 || m < n) return { ok: false, groups: [], sims: [], heard: [], why: `토막 ${m} < 문장 ${n}` }
+  const NEG = -Infinity
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(NEG))
+  const back = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(-1))
+  const simOf = new Map()
+  const sim = (i, k, j) => { const key = `${i}:${k}:${j}`; if (!simOf.has(key)) simOf.set(key, wordSim(texts[i], heard.slice(k, j).filter(Boolean).join(' '))); return simOf.get(key) }
+  dp[0][0] = 0
+  for (let i = 1; i <= n; i++) {
+    for (let j = i; j <= m - (n - i); j++) {
+      for (let k = Math.max(i - 1, j - maxSpan); k < j; k++) {
+        if (dp[i - 1][k] === NEG) continue
+        const v = dp[i - 1][k] + sim(i - 1, k, j)
+        if (v > dp[i][j]) { dp[i][j] = v; back[i][j] = k }
+      }
+    }
+  }
+  if (dp[n][m] === NEG) return { ok: false, groups: [], sims: [], heard: [], why: '나눔 없음' }
+  const groups = []
+  for (let i = n, j = m; i > 0; i--) { const k = back[i][j]; groups.unshift([k, j]); j = k }
+  const sims = groups.map(([k, j], i) => sim(i, k, j))
+  const joined = groups.map(([k, j]) => heard.slice(k, j).filter(Boolean).join(' '))
+  const mean = sims.reduce((a, b) => a + b, 0) / sims.length
+  return { ok: mean >= minSim, groups, sims, heard: joined, ...(mean < minSim ? { why: `평균 닮음 ${mean.toFixed(2)} < ${minSim}` } : {}) }
+}
+
+/** 묶음 → 구간(초). edges = chunkEdges().edges. */
+export function rangesFromGroups(edges, groups) {
+  return groups.map(([k, j]) => ({ start: edges[k], end: edges[j] }))
+}
+
 /** 쪽 소리로 다시 잇기 — 조각 사이 gap 초. 반환 { samples, starts:[초], seconds }. */
 export function joinPage(pieces, rate, gap = 0.35) {
   const g = Math.round(gap * rate)

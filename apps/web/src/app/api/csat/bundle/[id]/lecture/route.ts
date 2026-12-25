@@ -40,7 +40,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const ids = studyItemIds(ctx.def)
     for (const x of ids) if (!(await canRevealItem(x))) return revealHeldResponse()
     if (!(await hasAnswerExposure(ctx.db, ctx.userId, ids))) return bundleFail(403, '두 문항을 모두 판단한 뒤에 열려요')
-    const f = pickFragment(lecture, { kind, itemId: null, choice: null, size: null, reveal: true })
+    const f = pickFragment(lecture, { kind, itemId: null, choice: null, size: null, reveal: true, typeId: ctx.def.typeId })
     return f ? NextResponse.json({ ok: true, fragment: f }, { headers: NO_STORE }) : bundleFail(404, '조각이 없어요')
   }
 
@@ -49,6 +49,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (!(await canRevealItem(ref.id))) return revealHeldResponse()
   const exposed = await hasAnswerExposure(ctx.db, ctx.userId, [ref.id])
   if (kind !== 'open' && !exposed) return bundleFail(403, '판단을 확정하거나 해설 보기를 고른 뒤에 열려요')
-  const f = pickFragment(lecture, { kind, itemId: ref.id, choice, size, reveal: exposed })
+  const f = pickFragment(lecture, { kind, itemId: ref.id, choice, size, reveal: exposed, typeId: ctx.def.typeId })
   return f ? NextResponse.json({ ok: true, fragment: f }, { headers: NO_STORE }) : bundleFail(404, '조각이 없어요')
 }

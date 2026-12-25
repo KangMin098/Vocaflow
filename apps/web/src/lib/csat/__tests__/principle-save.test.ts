@@ -65,7 +65,7 @@ describe('AnalysisTheater의 실제 저장 콜백 연결', () => {
     const persist = vi.fn().mockResolvedValueOnce({ saved: false }).mockRejectedValueOnce(new Error('기기 저장 오류')).mockResolvedValue({ saved: true })
     const save = theaterSave({
       criterion: { source: 'type', label: '이 유형의 기준', statement: '검수된 관계', when: [], whenNot: [] }, principleTag: 'tag', principleSaved: false,
-      principleSaving: { current: false }, persistPrinciple, persist, setSavedTags: setPrincipleSaved, track, setSaveFailed,
+      principleSaving: { current: false }, persistPrinciple, persist, setSavedTags: setPrincipleSaved, setKeptMine: vi.fn(), track, setSaveFailed,
     })
     save()
     save()

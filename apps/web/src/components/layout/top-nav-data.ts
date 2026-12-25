@@ -69,7 +69,7 @@ const BLURB: Record<string, string> = {
   '/dictate': '들은 것을 통째로 다시 써 봅니다.',
   '/comics/adapted': '읽는 책을 같은 이야기 만화로',
   '/comics/restored': '1940~50년대 옛 만화책을 복원해서',
-  '/csat': '두 문항을 나란히 놓고 출제자의 설계를 읽습니다.',
+  '/csat': '유형이 달라도 푸는 손은 같습니다. 출제자의 설계를 거꾸로 읽어요.',
   '/play': '소리를 듣고 따라 하며 노는 미취학 과정.',
   '/phonics': '글자와 소리의 규칙을 하나씩 잇는 초등 과정.',
   '/reading-lab': '긴 문장을 덩어리로 끊어 읽는 중등 과정.',
@@ -263,7 +263,7 @@ const STAGE_BLURB: Record<AudienceBand, string> = {
   preschool: '소리를 듣고 따라 하며 놀아요.',
   elementary: '글자와 소리의 규칙을 하나씩.',
   middle: '긴 문장을 덩어리로 끊어 읽어요.',
-  high: '기출 두 문항으로 출제 설계를 읽어요.',
+  high: '기출을 출제자 자리에서 거꾸로 읽어요.',
   general: '여행 · 일 · 시험 — 목적에 맞춰.',
 }
 

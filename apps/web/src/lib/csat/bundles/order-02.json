@@ -300,14 +300,14 @@
       "pairs": {
         "answer": [
           {
-            "from": "Some load their tissues",
-            "to": "Structural defenses — 다른 방어를 더함",
+            "from": "Structural defenses",
+            "to": "Some load their tissues",
             "k": "주어진 글 → (C)",
             "link": "cue"
           },
           {
-            "from": "Nor are individual plants",
-            "to": "이웃에게 알리는 식물",
+            "from": "their same-species neighbors",
+            "to": "Nor are individual plants",
             "k": "(C) → (B)",
             "link": "cue"
           },

@@ -45,7 +45,7 @@ describe('item-v1 noStamp', () => {
     const r = itemRevealOf(getBundle(flow)!, other)!
     expect(r.noStamp).toBeUndefined()
     // 도장 이름은 원장 오답 갈래 한 벌로 찍힌다
-    expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '방향·극성 뒤집기' })
+    expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '방향 뒤집기' })
   })
 
   it('도장 없는 문항의 오답 조각은 함정 이름도 「함정」도 말하지 않는다', () => {
@@ -54,5 +54,13 @@ describe('item-v1 noStamp', () => {
       for (const n of TRAP_NAMES) expect(text, `${id} ${n}`).not.toContain(n)
       expect(text, id).not.toContain('함정')
     }
+  })
+})
+
+describe('갈래가 「기타」인 오답', () => {
+  it('도장을 찍지 않는다 — 강의가 이름 없이 풀어 말하는 오답이다', () => {
+    const other = itemFlowIds().find((id) => !NO_STAMP.includes(id))!
+    const r = itemRevealOf(getBundle(itemFlowId(other))!, other)!
+    expect(stampedTraps(r, { '1': '반대 진술', '2': '세상에 없는 함정 이름' })).toEqual({ '1': '방향 뒤집기' })
   })
 })

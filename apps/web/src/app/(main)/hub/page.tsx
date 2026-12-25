@@ -24,6 +24,7 @@ import { AtlasHeader, CourseIndex } from '@/components/curriculum/Atlas'
 import atlas from '@/components/curriculum/atlas.module.css'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { PatternStrip } from '@/components/layout/PatternStrip'
 
 import { Screen } from '@/components/ui/ios'
 import { ToneTabs } from '@/components/ui/ToneTabs'
@@ -118,6 +119,7 @@ export default async function HubPage() {
             </div>
           </AtlasHeader>
 
+          <PatternStrip />
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
           <CourseToday />
           {!model && <TitleMarquee books={portal.newBooks} />}

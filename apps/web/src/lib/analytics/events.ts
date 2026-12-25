@@ -443,6 +443,8 @@ export type PublicEvent =
   // 자리 · 정오 · 점수 · 등급 · 회차 · 낱말 · 답 · 강의 문장은 싣지 않는다(csat-guide-events.test.ts 가 고정).
   // DB 허용 목록은 supabase/migrations/20261205162000_funnel_events_csat_guide.sql(개발 DB 적용 · 2026-12-05).
   | { name: 'csat_guide_film'; props: { how: 'ended' | 'skipped'; scene: number } }
+  /** 각인 층(seq 12) — 대문 필름 · 손동작 · 유형 관문 · 각인판. root = 뿌리(R1~R4 · 없으면 none) · 판정 정오는 싣지 않는다 */
+  | { name: 'csat_imprint'; props: { part: 'film' | 'hand' | 'gate' | 'board'; act: 'shown' | 'ended' | 'skipped' | 'done' | 'replay' | 'open' | 'recalled' | 'first_item'; root: 'R1' | 'R2' | 'R3' | 'R4' | 'none' } }
   | { name: 'csat_guide_sheet_scene'; props: { how: 'completed' | 'skipped'; first_sheet: boolean } }
   | { name: 'csat_guide_first_action'; props: { seconds: number; key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
   | { name: 'csat_guide_next_step'; props: { key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
@@ -916,6 +918,7 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_goal_plan_saved: true,
   csat_goal_plan_kept: true,
   csat_guide_film: true,
+  csat_imprint: true,
   csat_guide_sheet_scene: true,
   csat_guide_first_action: true,
   csat_guide_next_step: true,

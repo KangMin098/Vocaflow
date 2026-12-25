@@ -10,6 +10,11 @@
   .account-reference__intro p { font-size: 16px; line-height: 1.65; word-break: keep-all; }
   .account-reference__intro > .account-reference__scene { display: block; grid-column: 2; grid-row: 1 / span 4; width: 320px; height: 220px; object-fit: contain; }
   .account-reference__intro h1 > span[aria-hidden] { display: none; }
+  /* Tines 머리 면 — 오늘 · Game Lab 처럼 머리를 28px 색 면으로 감싼다. 화면마다 다른 색(참조는 구간마다 면 색이 바뀐다). */
+  header.account-reference__intro { padding: 36px 44px; border-radius: 28px; background: var(--tint-lavender); }
+  .plan-reference > .account-reference__intro { background: var(--tint-yellow); }
+  .settings-reference > .account-reference__intro { background: var(--tint-teal); }
+  .history-reference > .account-reference__intro { background: var(--tint-green); }
   .settings-reference { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 32px 56px; }
   .settings-reference > .account-reference__intro { grid-column: 1 / -1; }
   .settings-reference > nav { position: sticky; top: 88px; align-self: start; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; }

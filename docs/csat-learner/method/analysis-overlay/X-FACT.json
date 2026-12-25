@@ -2057,6 +2057,106 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2020#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "she remained silent for hours while Marie was driving",
+     "why_tempting": "운전한 사람과 침묵한 사람이 한 문장에 있어 바뀐 것처럼 보인다.",
+     "how_to_reject": "운전은 Marie, 침묵은 Nina라는 원문 주어에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "lure_quote": "Marie, her long-time friend and trainer, shared her pain",
+     "why_tempting": "her가 누구를 가리키는지 헷갈린다.",
+     "how_to_reject": "Marie가 Nina의 오랜 친구이자 트레이너라는 동격 구조에 대면 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③에서 어긋나는 성분은 발화 내용 「그만두겠다」다. 폭포에서 Nina 가 Marie 를 향해 실제로 한 말은 둘째 단락 (B) 가운데의 ‘Giving up is not in my vocabulary. Marie, I’ll get my championship belt back.’ 로, 그만두지 않겠다는 선언이자 벨트를 되찾겠다는 다짐이다. 말한 사람·들은 사람·장소는 선지와 같고 발화 내용만 정반대다.",
+     "confirmed_at": {
+      "note": "권투를 그만둔다는 내용 자체는 (A) 차 안 장면의 ‘she was thinking of retiring from boxing’ 에 있으나 생각이지 발화가 아니다 — 선지는 그 생각을 폭포 장면의 말로 옮겨 붙였다(시점 이동). Marie 의 답 ‘Our training begins tomorrow.’ 가 이 대화의 결론이 재개임을 다시 보여 준다.",
+      "sentence_index": [
+       12,
+       13
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "No one was there except them.",
+     "why_tempting": "다른 단락의 장면과 섞여 사람이 있었던 것처럼 보인다.",
+     "how_to_reject": "폭포에 둘뿐이었다는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "their·her 등 대명사가 많아 시선의 주인이 헷갈린다.",
+     "how_to_reject": "연어를 보던 Marie가 Nina의 시선을 알아챈 장면에 대면 같다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 5번 겉모양으로 낚기→지문 밖에서 끌어오기"
+  },
+  {
+   "item_id": "M2609#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "One afternoon, Mike’s dad came home earlier than usual.",
+     "why_tempting": "평소보다 일찍이 선지와 그대로 겹쳐 오히려 의심된다.",
+     "how_to_reject": "아빠가 평소보다 일찍 왔다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ②에서 어긋나는 성분은 부정 '홈런을 치지 못했다' 의 '못했다' 하나다. 지문의 'Several hours later, Mike's favorite team hit a home run and won the game.' 이 같은 주어에 hit a home run 을 긍정으로 진술한다. 주어도 어긋나지 않는다 — Mike's favorite team 은 (A)에서 the Arrows 로 지정된 그 팀이다. 곧 선지는 같은 문장의 극성만 뒤집었다.",
+     "confirmed_at": {
+      "note": "다섯 중 유일한 부정 선지라 판정 방향을 한 번 더 뒤집어야 한다. 홈런과 승리가 지문에 있으므로 낱말만 맞추면 참으로 처리된다.",
+      "sentence_index": [
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "Mike was so excited that he ran to grab his Arrows hat.",
+     "why_tempting": "모자 이야기와 섞여 셔츠가 아닌 것처럼 보인다.",
+     "how_to_reject": "경기장이 팀 셔츠를 입은 사람들로 가득했다는 문장과 같다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Mike reached up with his glove and grabbed the ball",
+     "why_tempting": "친 사람과 잡은 사람이 헷갈린다.",
+     "how_to_reject": "공을 친 주어가 Chavez라는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "Both teams kept scoring and the game stayed close.",
+     "why_tempting": "하이파이브 조건이 바뀐 것처럼 보인다.",
+     "how_to_reject": "팀이 득점할 때마다라는 원문 한정과 같다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 한 성분 바꾸기→전체를 부분으로 줄이기"
   }
  ]
 }

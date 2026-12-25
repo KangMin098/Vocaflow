@@ -6,6 +6,8 @@
 export interface CaptionSeg {
   lang: string
   text: string
+  /** 화면에 보일 글자가 소리 글자와 다르면 이것을 쓴다 */
+  show?: string
 }
 
 export interface CaptionSentence {
@@ -44,7 +46,7 @@ export function captionSentences(segments: readonly CaptionSeg[], totalMs: numbe
       out[out.length - 1].push(g)
       continue
     }
-    const { pieces, open } = splitKo(g.text)
+    const { pieces, open } = splitKo(g.show ?? g.text)
     pieces.forEach((p, k) => {
       const t = p.trim()
       if (t) out[out.length - 1].push({ lang: g.lang, text: t })

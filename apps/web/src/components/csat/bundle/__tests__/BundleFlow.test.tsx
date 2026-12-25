@@ -41,6 +41,7 @@ import { TransferItem } from '../BundleSteps'
 // 서버가 실제로 싣는 자료 — 판단 전 조각(publicBundleOf)과 공개 뒤 원장 묶음(reveal 응답)
 import { criteriaSliceOf } from '@/lib/csat/method/ledger'
 import { lureBundleOf } from '@/lib/csat/method/reveal-ledger'
+import { getGateLecture } from '@/lib/csat/method/gate-lectures'
 import { solidEvidence } from '../bundle-api'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -276,7 +277,7 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await press('bundle-contrast-map-s0')
     expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('true')
     expect(q('bundle-lure-how')!.textContent).toContain('주체를 뒤집었다')
-    expect(q('bundle-trap-name')!.textContent).toBe('한 성분 바꾸기')
+    expect(q('bundle-trap-name')!.textContent).toBe('하나만 바꾸기')
     // 한 번에 한 장면: 고른 오답(④) 어긋남만 크게 — 근거 · 정답 · 다른 오답은 아직 없다
     expect(q('bundle-lure-scene-4')!.dataset.size).toBe('big')
     expect(q('bundle-transform')).toBeNull()
@@ -294,7 +295,7 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await until('bundle-take')
     await press('bundle-take-piece-바라는 일')
     await press('bundle-take-piece-시키는 행동')
-    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')!.textContent).toContain('주체를 뒤집었다 (한 성분 바꾸기)')
+    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')!.textContent).toContain('주체를 뒤집었다 (하나만 바꾸기)')
     await press('bundle-take-save')
     expect(store.formulas[0]).toMatchObject({ sources: ['2026#18', 'M2609#18'], cases: { 'M2609#18': '좌석 부족은 원인이다' } })
     await press('bundle-take-next')
@@ -469,5 +470,29 @@ describe('전이 결과 — 실선은 서버가 판정한 근거', () => {
   it('서버 근거가 비었을 때만 묶음 근거로', () => {
     expect(solidEvidence({ gateEvidence: [] }, [3])).toEqual([3])
     expect(solidEvidence({ gateEvidence: [4] }, [3])).toEqual([4])
+  })
+})
+
+describe('유형 관문 — 묶음 시작 화면 맨 위', () => {
+  const mountGate = () => {
+    host = document.createElement('div')
+    document.body.appendChild(host)
+    root = createRoot(host)
+    act(() => root!.render(<BundleFlow bundle={{ ...BUNDLE, criteria: criteriaSliceOf(BUNDLE.typeId) }} signedIn makeAdapter={instant} gateLecture={getGateLecture(BUNDLE.typeId)} />))
+  }
+  beforeEach(() => window.localStorage.clear())
+
+  it('처음 연 유형이면 펼쳐지고, 닫아도 시작 단계 그대로다 · 다시 열면 한 줄 띠 · 판단 전 정답 자료는 받지 않는다', async () => {
+    mountGate()
+    await until('type-gate')
+    expect(q('bundle-flow')!.dataset.stage).toBe('start')
+    expect(q('type-gate-caption')!.textContent).toContain(getGateLecture(BUNDLE.typeId)!.cues[0].s[0])
+    await press('type-gate-skip')
+    expect(q('type-gate-band')).not.toBeNull()
+    expect(q('bundle-flow')!.dataset.stage).toBe('start')
+    await press('bundle-task-1')
+    await press('bundle-start')
+    await until('bundle-item-0')
+    expect(calls.some((c) => c.url.includes('/reveal'))).toBe(false)
   })
 })

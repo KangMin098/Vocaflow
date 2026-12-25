@@ -8,7 +8,7 @@
 //   · 공개 뒤에는 근거(실선) · 비튼 자리(점선)를 문제지 위에도 그린다(ItemPaper tones).
 // 곁판일 뿐 두 번째 과제가 아니다 — 단추 · 주 행동이 없다.
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import { paperSentenceRanges } from '@/lib/csat/attempts/paper-ranges'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
@@ -17,7 +17,7 @@ import { skeletonSentenceForRange } from '@/components/csat/theater/judge-paper-
 
 import styles from './bundle.module.css'
 
-export function BundlePaper({ catalog, itemId, label, sentences, onPick, onStatus, evidence = [], lure = [], mine = null }: {
+export function BundlePaper({ catalog, itemId, label, sentences, onPick, onStatus, onLines, evidence = [], lure = [], mine = null }: {
   catalog: LearnerCatalog
   itemId: string
   label: string
@@ -26,6 +26,8 @@ export function BundlePaper({ catalog, itemId, label, sentences, onPick, onStatu
   onPick?: (sentence: number) => void
   /** 문제지 상태(여는 중 · 없음 · 못 읽음 · 열림) — 판단 칸이 「문제지에서 고르기」 와 막대 중 무엇을 보일지 정한다 */
   onStatus?: (status: NonNullable<PaperPassage['status']>) => void
+  /** 골격 문장 번호별 원문(기기 문제지에서 잘라 낸 글자 · 못 맞추면 null) — 판단 전 걸음이 막대 대신 원문을 그린다(seq 12 A3) */
+  onLines?: (lines: (string | null)[] | null) => void
   evidence?: readonly number[]
   lure?: readonly number[]
   mine?: number | null
@@ -38,6 +40,11 @@ export function BundlePaper({ catalog, itemId, label, sentences, onPick, onStatu
   const [examId, noRaw] = itemId.split('#')
   const text = passage?.itemId === itemId ? passage.passage : null
   const ranges = (xs: readonly number[]) => paperSentenceRanges(text, sentences, xs)
+  useEffect(() => {
+    if (!onLines) return
+    onLines(text ? sentenceLines(text, sentences) : null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 글자 · 문장 길이가 바뀔 때만(부르는 쪽 콜백은 setState)
+  }, [text, sentences.join(',')])
   const tones: PaperTones | null = evidence.length || lure.length || mine != null ? { answer: ranges(evidence), lure: ranges(lure), mine: mine != null ? ranges([mine]) : [], flash: [], flashKey: 0 } : null
   return (
     <aside className={styles.paper} aria-label={`기출문제 원본 · ${label}`} data-testid="bundle-paper" data-status={passage?.itemId === itemId ? passage.status ?? 'ready' : 'loading'}>
@@ -63,4 +70,13 @@ export function BundlePaper({ catalog, itemId, label, sentences, onPick, onStatu
       />
     </aside>
   )
+}
+
+/** 문장 번호마다 기기 문제지 원문 — 대응을 못 찾은 문장은 null(그 줄은 막대로 남는다) */
+export function sentenceLines(text: string, sentences: readonly number[]): (string | null)[] {
+  return sentences.map((_, i) => {
+    const r = paperSentenceRanges(text, sentences, [i])
+    const t = r.map((x) => text.slice(x.start, x.end)).join(' ').replace(/\s+/g, ' ').trim()
+    return t || null
+  })
 }

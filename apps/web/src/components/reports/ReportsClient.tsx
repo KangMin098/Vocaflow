@@ -80,7 +80,7 @@ export function ReportsClient({ read }: { read: RecentReportsRead }) {
           {pending ? '갱신 중…' : '이번 주 갱신'}
         </button>
         )}
-        <Image src="/illustrations/tines/scene-report-analysis-v1.webp" alt="" width={1200} height={800} sizes="320px" className="account-reference__scene hidden lg:block" />
+        <Image src="/illustrations/tines/scene-report-analysis-v1.webp" alt="" width={1200} height={800} sizes="320px" className="account-reference__scene vf-illo hidden lg:block" />
       </header>
 
       {error && (

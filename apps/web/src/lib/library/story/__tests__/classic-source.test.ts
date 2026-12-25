@@ -108,6 +108,34 @@ describe('loadClassicSource', () => {
     }
   }, 30000)
 
+  it('binds reviewed omissions to the book, display position and original file metadata', async () => {
+    const chapter = artIndex.editions[0]!
+    const bytes = Buffer.from(chapter.chapters[0]![2] as string, 'base64')
+    const sha256 = bytes.toString('hex', 6, 38)
+    const width = bytes.readUInt16BE(2)
+    const height = bytes.readUInt16BE(4)
+    const image = { stage: 'scene-1', after_paragraph: 0, sha256, width, height, alt_ko: '검수된 장면' }
+    const asset = { origin: 'inherited_from_source', unit_ids: [image.stage], illustration: image }
+    const hash = createHash('sha256').update(JSON.stringify([
+      [asset.unit_ids, image.stage, 0, sha256, width, height, image.alt_ko],
+    ])).digest('hex')
+    vi.resetModules()
+    vi.doMock('../classic-reviewed-layouts.json', () => ({ default: { [chapter.bookId]: hash } }))
+    try {
+      const { matchesClassicArt: matches } = await import('../classic-art')
+      expect(matches(chapter.bookId, [asset])).toBe(true)
+      expect(matches('other', [asset])).toBe(false)
+      expect(matches(chapter.bookId, [{ ...asset, unit_ids: ['scene-2'] }])).toBe(false)
+      for (const change of [{ after_paragraph: 1 }, { alt_ko: '다른 그림' }, { sha256: '0'.repeat(64) }]) {
+        expect(matches(chapter.bookId, [{ ...asset, illustration: { ...image, ...change } }])).toBe(false)
+      }
+      expect(matches(chapter.bookId, [asset, asset])).toBe(false)
+    } finally {
+      vi.doUnmock('../classic-reviewed-layouts.json')
+      vi.resetModules()
+    }
+  })
+
   it('requires every inherited file in reviewed order, with its exact metadata and source book', () => {
     const assets = manifest.chapters.flatMap(chapter => chapter.pages.map(page => ({
       origin: 'inherited_from_source',

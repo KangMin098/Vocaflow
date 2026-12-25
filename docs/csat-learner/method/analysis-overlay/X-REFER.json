@@ -2008,6 +2008,1085 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-REFER"
+  },
+  {
+   "item_id": "2014A#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Mom once said that my grandmother came to America",
+     "why_tempting": "지문 첫 문장을 어머니가 열어, 뒤의 her 도 이야기를 여는 사람에게 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장의 주어가 할머니라, 가족을 부양하게 된 her 도 할머니다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "같은 단락에 같은 꼴 she 가 둘이라, 하나만 어머니로 보고 앞의 것을 찍기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 절에서 길에서 본 할머니가 목적어로 나왔고, she 는 그를 받는다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 문장은 ‘I talked to my mom about it, and (c) she was delighted with my plan’ 처럼 and 로 이어진 등위절이고, 앞 절이 이야기를 들은 사람을 my mom 으로 새로 들여온다. 기뻐한 대상이 my plan 이라 계획을 세운 화자(I)도 아니므로 (c) she 는 어머니다. 나머지 넷 the harsh immigrant life pushed (a) her to support her family · (b) she had difficulty in reading an English sign · (d) she had written these words all by herself · The morals of (e) her stories 는 모두 할머니를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 단락 (B) 전체가 할머니 이야기이고 밑줄 형태도 (b)와 똑같은 she 라, 한 문장 사이에 인물이 바뀐 지점에 아무 표시가 없다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 절 주어가 I 이고 her 가 목적어라, 뒤 절 she 까지 가르친 쪽과 섞어 읽게 된다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 기초만 배운 her(할머니)가 그 뒤에 혼자 글을 쓴 사람이고, but 대비가 이를 받친다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 세 문장의 주어가 신들 · 약속을 어긴 이들 · I 라, 가장 가까운 I 를 이야기의 임자로 끌어온다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 단락 첫 문장이 이야기를 들려주는 사람을 할머니로 적어 두었다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기 · 5번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2014B#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞부분 일반론의 주어(사람들 일반)에 He 를 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장이 할아버지 Otto 를 이름으로 세워 일반론과 대비시킨다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Everyone was happy and content.",
+     "why_tempting": "단락 안에 아버지의 인용이 먼저 나와, 이 단락의 목소리를 아버지로 남긴다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장들이 소박한 삶을 가르친 사람을 할아버지로 두 번 적어 둔다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "In the 1950s, when my dad was a little boy, my grandpa built",
+     "why_tempting": "앞 문장 한 문장에 아버지와 할아버지가 함께 나와, 가까운 아버지에 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 아버지는 when 절 안의 어린아이이고 오두막을 지은 주절 주어는 할아버지다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "아버지의 따옴표 안이라 he 를 말하는 아버지 자신으로 읽게 된다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 인용 속 he 는 말하는 대상이고, 다음 문장이 자재를 구한 사람을 할아버지로 적는다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 바로 앞 문장 ‘Dad didn’t mind living in an unfinished house’ 가 (D) 단락의 주어를 Dad 로 세우고, 그 앞 문장도 ‘My dad recalled looking up at the stars in the roofless house as a twelve-year-old kid’ 로 같은 사람을 잇는다. 밑줄 문장은 그 회상을 인용으로 이어 ‘(e) He described Pleasant Hill as “open and private”’ 라 하므로 묘사한 사람은 Dad 다. 나머지 넷 (a) He didn’t want to find himself working longer and longer hours · I learned from (b) him that simplicity isn’t about austerity · (c) He put … on a small plot of land in Pleasant Hill · In essence, (d) he was recycling before it became ‘cool’ 은 모두 grandpa 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 앞의 네 자리가 모두 grandpa 여서 다섯째도 관성으로 grandpa 로 읽는다. (D) 뒤쪽의 ‘my dad and grandpa noticed dramatic changes’ 에서 둘이 나란히 나오는 것도 구분을 흐린다.",
+      "sentence_index": [
+       22,
+       23
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기 · 3번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2015#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "thanks for teaching Mr. Wills to teach Tisha and Kelly",
+     "why_tempting": "Mr. Wills 와 Jeremy Wills 가 다른 사람처럼 보여 이 he 만 따로 떨어져 보인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — is 가 두 이름을 한 사람으로 묶어 he 는 Jeremy 다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "다음 문장들이 학생 무리를 강하게 남겨 시험을 나눠 준 쪽을 흐린다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 단락 첫 문장이 Jeremy 를 주인공으로 세웠고, 학생은 복수라 He 를 받을 수 없다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "recruits future leaders to teach in low-income communities",
+     "why_tempting": "바로 앞 명사가 미래 지도자들이라 그쪽에 He 를 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — He 는 단수이고, 앞 문장의 주어 Jeremy 를 받는다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 문장 ‘his assistant principal took note of Jeremy’s high expectations and asked him to take over (d) his math class’ 는 주어가 his assistant principal 이고, 부탁을 받는 쪽을 Jeremy’s · him 으로 이미 따로 적어 두었다. take over 는 남의 것을 넘겨받는다는 뜻이므로 넘겨줄 수업의 임자는 부탁한 쪽인 교감이다. 나머지 넷 (a) he is one of my former students · when (b) he distributed a math test · (c) He was assigned to a small school · (e) He then thought back to my class 는 모두 Jeremy 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 같은 절 안에 him(=Jeremy)이 먼저 나오고 his 가 바로 뒤따라, 소유격을 가장 가까운 대명사에 묶으면 (d)도 Jeremy 가 된다. 다음 문장 ‘He took charge of about a dozen failing “special ed” kids’ 가 결국 그 수업을 Jeremy 가 맡은 결과를 말해 그 오독을 거든다.",
+      "sentence_index": [
+       17
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "같은 문장에 화자의 my 가 붙어, 그 수업을 가진 화자와 he 를 섞기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장이 Jeremy 를 이름으로 세웠고, my class 는 목적어 쪽 소유다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 받을 말 없이 잇기→한 성분 바꾸기 · 2번 겉모양으로 낚기→한 성분 바꾸기 · 3번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2016#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Soon her mother would be joining them.",
+     "why_tempting": "바로 다음 문장에 어머니가 나와 앞의 her 까지 어머니로 끌린다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장의 주어 Hannah 가 익숙한 얼굴들을 바라보는 사람이라 her 도 Hannah 다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 ‘(b) She hurried out her cell phone, zoomed in on her daughter, and realized suddenly that she was looking at a young lady’ 는 주어의 목적어를 her daughter 로 적는다. 렌즈로 딸을 당겨 찍는 사람은 그 딸일 수 없으므로 주어는 어머니다. 밑줄 앞 대사를 여는 ‘her mother said’ 가 그 화자를 어머니로 밝히고, 그 대사가 ‘stand over there . . . and smile, Hannah’ 라 사진에 찍히는 쪽을 Hannah 로 따로 세우며, 이어지는 ‘“You’re all grown-up,” she whispered’ 도 같은 화자를 잇는다. 나머지 넷 part of (a) her life for the last few years · How could (c) she ever forget her second year · gave (d) her a bundle of lilies and roses · introduced himself as (e) her homeroom teacher 는 모두 Hannah 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — (b) 앞뒤가 모두 Hannah 이야기이고 밑줄 형태도 다른 넷과 똑같은 She 라, 대사 단락 안에서 주어가 어머니로 넘어간 지점에 표시가 없다.",
+      "sentence_index": [
+       19
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "감탄 어순이라 주어가 뒤로 밀려 앞 문장의 다른 말에 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 단락 첫 문장이 수업과 과제에 시달린 Hannah 를 세워 두었다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "주어가 어머니인 문장이라 밑줄까지 어머니로 밀어 버리기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — gave 는 주는 쪽과 받는 쪽이 달라, 꽃을 받는 her 는 Hannah 다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "입학식 장면이 앞 졸업식과 시간이 달라 다른 사람의 이야기처럼 보인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 단락에서 떨며 앉은 사람을 Hannah 로 거듭 부르고, 남자는 himself 로 따로 받는다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기 · 3번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2017#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "이름이 아닌 직함이라 오페라하우스를 설득한 제3의 기획자로 세우기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장이 열일곱 살 독일 소년 Erik 을 세워 두어 별칭은 그를 받는다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "소유격 (b) His 의 임자는 왼손으로 베이스 리프를 치는 연주자이고, 앞 문장 When Keith began to play 와 뒤 문장 Keith really had to play that piano very hard 가 그 연주 동작을 Keith 로 이어 받는다. 같은 문단의 Erik too was deeply touched 는 Erik 을 듣는 쪽에 세워 둔다. 나머지 넷 (a) The youngest concert promoter in Germany · (c) the German teenager · Only for (d) you · Manfred came to (e) him 은 모두 Erik 이다.",
+     "confirmed_at": {
+      "note": "(b) 직전 문장 Keith was unexpectedly producing the performance of a lifetime 의 주어가 Keith 이고, 바로 뒤 Keith really had to play that piano very hard 도 같은 연주 동작을 Keith 로 잇는다. 이 단락에서 Erik 은 두 문장 앞 Erik too was deeply touched 에서 듣는 쪽으로만 나온다. 미끄러짐은 직전 주어 때문이 아니라, 이 단락을 읽기 전에 (A) 의 Erik 중심 서술을 이어 붙여 His 를 무대에 선 소년으로 읽는 데서 생긴다.",
+      "sentence_index": [
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "나이 · 국적 별칭이라 직전 문장의 차에서 기다린 사람에게 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 독일 십대라는 정보는 첫 단락의 Erik 과 맞고, Keith 는 미국인이다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "인용 안 you 라 일반 청자로 흘리거나 말하는 Keith 쪽으로 돌린다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 Keith 로 정하고, 앞 문장에서 그가 바라본 비 맞는 Erik 이 청자다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "같은 자리에 있던 Keith 에 him 을 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 이어지는 인용이 청자를 Erik 으로 부르고 Keith 는 3인칭으로 따로 말한다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 받을 말 없이 잇기→한 성분 바꾸기 · 3번 받을 말 없이 잇기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2019#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞에서 질문한 할머니를 대답의 I 로 잡기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 인용 끝 전달부가 대답한 사람을 Olivia 로 정한다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "두 손녀가 함께 일해 her 를 동생 Ellie 로 옮겨 읽을 수 있다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장 앞부분이 놀림 받는 사람을 Olivia 로 이미 불렀다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "나비 · 애벌레 주어가 이어진 뒤 사람 She 가 나와 할머니로 옮겨 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장 주어가 Olivia 이고, 뒤에서 할머니에게 묻는 쪽도 그다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장이 할머니가 웃으며 말하는 장면이라 안심한 주체를 할머니로 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 할머니가 위로한 her 가 Olivia 이고, 밑줄도 Ellie 와 나란히 놓인 손녀다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "깨달은 주체는 밑줄 앞에 이름으로 적힌 Olivia 이고, realized 뒤 절의 주어 (e) she 는 옳았던 쪽이다. 그 자리는 바로 앞에서 Why wrestle with Mother Nature? 라고 말한 Grandma 이고, 이어지는 Grandma added that 이 같은 논지를 계속 펴는 사람을 할머니로 지목해 주절 주어와 보문 주어가 갈린다. 나머지 넷 (a) I learned about it in biology class · laughing at (b) her · (c) She kept filling her bucket · (d) she and Ellie started on the first cabbage 는 모두 Olivia 다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 앞 네 자리가 모두 Olivia 였고 밑줄 앞에도 Olivia 라는 이름이 붙어 있어, 인식 동사의 주체를 그대로 보문 주어로 옮겨 적는다.",
+      "sentence_index": [
+       28,
+       29
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 2번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2020#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 문장의 표지판 · 폭포가 가장 가까운 복수 명사라 them 을 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 멈출 수 있는 것은 차를 몰던 두 사람이고, 다음 단락이 실제로 멈춘 둘을 적는다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장의 주어 She 는 Nina 한 사람이고, 자기를 목적어로 받으려면 herself 여야 하므로 (b) them 은 Nina 와 Marie 가 아니다. 바로 앞 두 문장 a small one turned a complete circle 과 More salmon then followed and succeeded 가 복수 화제로 연어를 올려 두어 them 은 연어다. 나머지 넷 (a) them to stop · (c) they could still hear the fish · (d) They found the falls · (e) They were standing without a word 는 모두 Marie 와 Nina 두 사람이다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 다섯 자리가 모두 they/them 이라 (a) 를 사람으로 정한 뒤 같은 집합을 다섯 칸에 그대로 옮겨 적는다.",
+      "sentence_index": [
+       11,
+       12
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장이 Marie 의 대사로 끝나 주체를 한 사람으로 좁히거나 물고기로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장이 물고기를 듣는 대상으로 따로 세워, 차로 돌아가는 쪽은 두 사람이다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "인쇄상 세 번째 단락이라 앞서 읽은 연어 이야기를 They 에 이어 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 그 단락 첫 두 문장이 주어를 Marie 와 Nina 로 세워 두었다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 문장의 주어가 연어 한 마리라 They 를 연어 떼로 옮겨 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장에서 바라보는 쪽과 몸부림치는 물고기가 갈려, 서 있는 쪽은 두 사람이다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기 · 5번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2021#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "일반 명사구라 유치원생 일반으로 흘려 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장이 유치원에 다니는 Sean 을 세워 두었다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "이 문장만 보면 실제 경찰이나 감독하는 엄마로 읽힌다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 단락이 집 안 경찰 놀이를 하는 Sean 을 적었고, 같은 문장 끝도 Sean 이 돌아올 때까지라 한다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "밑줄 바로 뒤에 Felix 라는 이름이 붙어 그 소년을 Felix 로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장이 관심의 대상을 Felix 로 따로 적고, 앞 문장이 참견하는 Sean 을 세웠다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "밑줄 범위를 소유격 his 로만 보고 그 his 가 가리키는 Felix 를 답으로 삼는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 밑줄 명사구 전체가 Felix 를 성가시게 하는 주체이고 문장 끝 him 과 마주 서므로 동생 Sean 이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 절은 Felix argued against Sean’s accusation 과 and 로 이어진 등위절이라 주어가 Felix 로 이어지고, 소유격 (e) his 의 임자는 그 주어다. 같은 문장 끝 at his little brother 가 혀를 내미는 상대를 Sean 으로 따로 세우므로 임자와 상대가 같은 사람일 수 없다. 나머지 넷 The kindergartener · the policeman · the playful and curious boy · his little brother 는 모두 Sean 을 부르는 이름이다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 앞 네 자리가 모두 Sean 이라 관성으로 다섯 번째도 Sean 으로 적고, 같은 문장에 his little brother 가 또 있어 두 his 를 한 사람으로 묶는다.",
+      "sentence_index": [
+       29
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 받을 말 없이 잇기→한 성분 바꾸기 · 2번 받을 말 없이 잇기→한 성분 바꾸기 · 3번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2022#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 절의 주어 Jane 이 가장 가까운 이름이라 그에게 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — Jane 이 움직인 쪽이므로 도착점 her 는 방금 쉬러 간 Anna 다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 절 주어가 Jane 이라 and 뒤 she 를 그대로 Jane 으로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장 끝에서 Jane 의 어깨를 두드리는 사람은 Jane 일 수 없어 Anna 다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 ‘Anna really liked (c) her’ 는 주어가 Anna 이고 밑줄이 그 목적어인데 재귀형 herself 가 아니므로 주어와 같은 사람일 수 없다. 바로 앞 문장 ‘Cora was a new member, whom Anna had personally invited to join the club’ 이 목적어 자리에 들어올 사람을 Cora 로 세우고, 이어지는 ‘Anna bought Cora a taekwondo uniform’ 이 한 문장 안에 두 이름을 따로 적어 구분을 확인해 준다. 나머지 넷 Jane came over to (a) her · (b) she responded with a friendly pat on Jane’s shoulder · I can’t believe (d) you don’t feel disappointed or angry · Jane was about to respond to (e) her 는 모두 Anna 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 밑줄 앞뒤로 Anna 라는 이름이 연달아 나와 관성으로 Anna 를 적어 넣는다.",
+      "sentence_index": [
+       18,
+       19
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "인용 안 you 라 일반 청자로 흘리거나 말하는 Jane 에 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 Jane 으로 정하고, 인용 뒤에 대답하는 Anna 가 청자다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "단락에서 직전에 이름이 나온 여성이 Cora 라 her 를 그에게 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장이 방금 대답한 Anna 이고, Cora 는 아직 문 밖이다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2025#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "밑줄에 붙은 명사 son 이 가리키는 Sean 을 그대로 대상으로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 밑줄은 소유격 his 이고, 이야기를 꺼낸 Ethan 이 아들을 가진 사람이라 his 는 Ethan 이다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "문장 주어가 Sean 이라 같은 문장의 him 까지 Sean 으로 채운다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장에서 제안한 사람이 Ethan 이고, 고마움을 받는 him 도 그다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 앞 두 문장이 하이킹 제안을 거절한 사람을 Sean 으로 세운다 — ‘Though Sean thanked (b) him for the suggestion, he said he had to go to the library’. 이어 Grace 가 ‘Why not enjoy it?’ 하고 설득하고 그 뒤에 ‘After a moment’s hesitation, (c) he agreed’ 이 오므로, 망설이다 동의한 사람은 거절했던 Sean 이다. 제안을 꺼낸 Ethan 은 (A)에서 이미 ‘He agreed’ 로 하이킹에 동의해 다시 설득될 자리가 없다. 나머지 넷 since (a) his son started middle school · Sean thanked (b) him for the suggestion · Grace quickly reminded (d) him · afraid of disappointing (e) you 는 모두 Ethan 을 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — (b)와 (c)가 같은 문단에 있어 앞 밑줄에서 정한 Ethan 을 그대로 이어 붙이면 (c)도 Ethan 이 된다.",
+      "sentence_index": [
+       15,
+       18
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "장면에 남성이 Ethan 과 점원 둘이라 방금 말한 점원을 him 으로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 아내가 정정하는 상대는 두 주 전이라 답한 Ethan 이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "단락 서술의 주체가 Ethan 이라 you 를 아들 쪽으로 돌린다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 Sean, 호격 Dad 가 청자를 Ethan 으로 정한다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 4번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "2026#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "She turned to her husband, Sam.",
+     "why_tempting": "앞 문장 주어가 Julia 로 이어져 와 she 를 Julia 로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — Sam 이 아내에게 하는 말이라 she 는 대화 밖, 스마트폰에 빠진 딸이다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "명사구라 소유격 his 의 Sam 이나 앞에서 말한 Julia 를 넣는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 방금 말한 Mia 의 발언을 편드는 문장이라 Sam 의 딸 Mia 다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 ‘Mia thanked (c) her and checked it out’ 은 주어가 Mia 이고 밑줄이 그 목적어인데 herself 가 아니므로 주어와 같은 사람일 수 없다. 바로 앞 문장 ‘The librarian handed her a book titled Café Paris and said with a smile, “You’ll love this one.”’ 가 책을 건네고 말을 건 사람을 The librarian 으로 세우므로 인사를 받는 쪽은 사서다. 나머지 넷 (a) she is growing distant from us · Sam supported (b) his daughter · how busy (d) I am with exams · (e) she knew she was spending too much time on her phone 은 모두 Mia 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — (C) 문단이 Mia 시점으로만 서술돼 대명사를 전부 Mia 로 채우면 (c) her 도 Mia 가 된다.",
+      "sentence_index": [
+       28,
+       29
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "단락 첫 문장 주어가 Sam 이라 인용 속 I 를 Sam 으로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 Mia 로 정하고, 호격 Dad 가 Sam 이 아님을 보여 준다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "Sam 의 설득 발화가 길게 이어져 단락 주어가 계속 Sam 처럼 읽힌다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장에서 주어가 Mia 로 넘어왔고, 뒤의 질문도 Mia 가 한다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 2번 받을 말 없이 잇기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M1809#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "부자가 같은 이름이라 him 을 아버지 자신으로 되짚어 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장이 별명을 받는 쪽을 아들로 정해 두었다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장들이 아버지 이야기라 이어지는 his 를 아버지로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 밑줄 문장의 주어가 Ricky 라 his 도 그다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장이 For Ricky, playing baseball with (c) him 처럼 Ricky 를 전치사구로 따로 세우므로 함께 야구한 상대는 Ricky 자신이 아니다. 바로 앞 문장 Ricky began to follow his older brother who used to play sandlot ball 이 그 상대를 새로 도입한 형으로 준다. 나머지 넷 call (a) him that · moments of (b) his life · (d) he had become a legend · (e) His income went to the family 는 모두 Ricky 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 이 문단의 문장이 거의 다 Ricky 로 시작해 관성으로 him 도 Ricky 로 적는다.",
+      "sentence_index": [
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "시간 부사절과 주절 주어를 갈라 주절 he 를 형이나 아버지로 옮긴다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장이 야구 인생의 주인공을 Ricky 로 세웠다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "인쇄상 마지막 단락이 아버지 이야기로 시작해 끝의 소유격을 아버지로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장이 일을 해 돈을 번 사람을 Ricky 로 늘어놓는다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 2번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2006#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "문장 끝의 아버지 비교 말에 끌려 his 를 아버지로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장이 주어를 Joe 로 잇고, 밑줄 문장도 그 아들 이야기다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "전달부가 인용 뒤에 도치되어 붙은 Master Brooks 에 him 을 붙이기 쉽다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — to him 은 말을 받는 쪽이고, 앞 문장이 그 상대를 아들로 준다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "인용 속 You 를 말하는 Brian 이나 밴드 전체로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 Brian 으로 정하고, 앞에서 자신 없이 대답한 Joe 가 청자다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞의 telling them 이 동료들을 가리켜 that 절 he 를 그쪽으로 옮긴다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 주절 주어가 Joe 이고, 동료에게 알리려는 쪽도 Joe 다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "인용을 여는 Joe took a deep breath and continued 가 화자를 Joe 로 못 박고, 그 인용이 “Father,” 라는 호격 뒤에 이어지므로 I respect your views 의 your 와 (e) you 는 청자인 아버지 Master Brooks 다. 나머지 넷 (a) his way to becoming a virtuoso · said Master Brooks to (b) him · (c) You can tell us about it after practice · (d) he might pull out of the concert 는 모두 Joe 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 앞의 (c) 도 인용 안 2인칭이었고 그때는 Joe 를 가리켰으므로, 같은 형태를 같은 사람으로 이어 적는다.",
+      "sentence_index": [
+       31
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기 · 2번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2106#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞쪽에 편지를 건넨 아빠가 가장 가까운 성인 남성이라 he 를 그에게 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장이 편지를 꼼꼼히 읽은 사람을 Steven 으로 준다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "인용 바로 앞 문장 That night, his dad was very pleased to hear what he had done at school 이 이 말의 화자를 dad 로 주고, 인용 안에서 I am so proud of you, Steven 이라며 상대를 이름으로 부르므로 1인칭 (b) I 는 Steven 이 아니라 아버지다. 나머지 넷 (a) he said, puzzled · (c) Son · (d) He looked at the tickets · (e) he would feel ashamed 은 모두 Steven 을 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 인용 안 1인칭이라 화자를 따로 확인하지 않고 앞뒤 문장의 주어인 Steven 을 그대로 적는다.",
+      "sentence_index": [
+       17,
+       18
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "Son 이 명사라 지시 대상이 없는 부름말로 흘리거나 묻는 아빠에게 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 아빠로 정하고, 부름을 받는 쪽은 앞에서 비참해한 Steven 이다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "인쇄상 맨 뒤 단락이라 앞 단락의 아버지 대화를 이어 he 를 아버지로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 단락 첫 문장이 주어를 Steven 으로 세웠다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 절 주어가 여동생이라 이어지는 he 를 제3의 인물인 아버지로 옮긴다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 여동생에게 이길 거라 자랑한 Steven 이 부끄러움을 느낄 사람이다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2206#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "이름 없는 you 를 일반 청자로 흘리거나 말하는 Mia 에 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 청자를 Sophia 로 정하고, 대답도 Sophia 가 한다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 (b)가 든 인용은 Rebecca quickly added 로 열리므로 그 안의 1인칭은 Rebecca 다. 같은 인용 안에서 That’s why I went to Mongolia · Teaching English there for two months was a big challenge for me · But (b) I learned a lot from the experience 가 하나의 화자로 이어지고, 그 화자를 이름으로 부르는 표시가 인용 바로 앞에 있다. 나머지 넷은 Sophia 로 모인다 — (a) you 는 Mia shouted to Sophia 의 청자, (c) her own reflection 은 Sophia looked at 의 주어가 임자, (d) she shouted 는 With a sigh of relief, Sophia looked around 를 잇는 주어, (e) me 는 Sophia explained 로 열린 인용 안의 1인칭이다.",
+     "confirmed_at": {
+      "note": "세 인물이 모두 여성 3인칭이라 인용 밖 she/her 만으로는 갈리지 않는다 — 화자 표시(X said · X added · X shouted)를 먼저 적어 두는 것이 이 문항의 열쇠다.",
+      "sentence_index": [
+       9
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "분사구문의 친구들이 가장 가까운 사람 표현이라 그쪽에 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 주절 주어 Sophia 의 모습이고, own 이 주어 자신을 못 박는다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "단락이 재배열돼 인쇄 순서로 읽으면 앞 단락의 화자가 밑줄 근처에 남는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 단락 앞 문장이 주어를 Sophia 로 세웠고, 그 뒤에 Mia 가 따로 말한다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞부분에 Mia 와 Rebecca 의 말이 잇달아 나와 마지막 인용 화자를 앞 화자로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 인용을 여는 전달부가 화자를 Sophia 로 지정한다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 3번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2209#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 Wondering what her roommate was doing, (a) she ran to the kitchen 에서 분사구문의 임자와 주절 주어는 같은 사람인데, 그 사람이 궁금해하는 대상이 her roommate 로 따로 불린다 — 곧 (a)는 룸메이트가 아니다. 앞 문장에서 집에 돌아온 사람은 Sally 이고 방 안에서 소리를 내던 사람은 Katie 이므로 (a)=Sally 다. 나머지 넷은 Katie 로 모인다 — (b) she was just about to throw away all of her hard work ... when Sally suddenly stopped her 는 같은 문장이 Sally 를 따로 부르고, (c) I 는 Katie asked 가 화자를 지정하며, (d) your sauce 는 Sally 가 Katie 에게 건네는 말 안의 2인칭이고, (e) her 는 Trying to make (e) her feel better, Sally kindly asked 에서 주어 Sally 의 목적어다.",
+     "confirmed_at": {
+      "note": "다음 문장 Sally watched Katie cooking something that looked delicious 가 두 이름을 한 문장에 나란히 두어 (a)를 이름으로 확정해 준다.",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "문장 뒤쪽에 Sally 라는 이름이 붙어 서술 주어를 Sally 로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 멈춰 세우는 쪽이 Sally 라 멈춰진 쪽은 앞 문장의 Katie 다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "이름 없는 I 를 앞뒤로 행동하는 Sally 에 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 인용을 여는 전달부가 화자를 Katie 로 정한다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "소스를 만드는 장면을 읽고 소유를 말하는 사람 쪽에 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 Sally 로 정하므로 your 는 소스를 젓던 Katie 다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "밑줄 바로 뒤에 Sally 라는 이름이 나와 그에게 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 주어 Sally 가 기분을 풀어 주려는 상대라 자신이면 herself 여야 한다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 5번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2306#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞에서 무슨 일이냐고 물은 Steve 가 최근 인물로 남아 He 를 Steve 로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장 주어가 방이 지루하다고 답한 Noah 다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "같은 문장 앞부분의 he 와 him 을 한 사람으로 묶는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 묻는 주어가 Steve 라 목적어 him 은 Steve 가 아니고, 뒤 문장이 Noah 로 확인한다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "노란 탁자를 찾아낸 쪽이 Steve 라 화자를 Steve 로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 인용을 여는 전달부가 앞 문장의 Noah 를 이어 받는다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "바로 뒤 주어 Steve 를 소유격의 임자로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 응답의 대상은 앞 문장에서 의견을 낸 Noah 라 소유격 임자도 Noah 다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 인용을 여는 전달동사가 Steve replied to Noah 이므로 화자는 Steve, 청자는 Noah 다. 직접인용 안의 (e) I 는 화자를 가리키니 (e)=Steve 이고, 같은 문장이 Noah 를 to Noah 로 따로 부르고 있어 (e)가 Noah 가 아님이 문장 하나로 닫힌다. 나머지 넷은 모두 Noah 다 — (a) He 는 Noah answered ~ 를 이어받는 주어, (b) him 은 Steve asked 의 목적어, (c) I 는 Delighted, Noah added 로 열린 인용의 화자, (d) his 는 Noah mentioned to Steve 를 받는 소유격이다.",
+     "confirmed_at": {
+      "note": "바로 앞 문장 Then, Noah remembered that his brother Sammy had a big table ~ and told Steve about it 이 이번에는 Noah 가 말한 쪽임을 밝혀, 다음 문장의 replied 가 Steve 의 응답임을 굳힌다",
+      "sentence_index": [
+       20
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2309#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "인용을 여는 문장의 주어 Layla 를 소유격 임자로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 소원을 말한 쪽은 앞 문장의 Emilia 이고, 2인칭은 언제나 듣는 이다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 Emilia, now relieved, responded, “Yeah, but (b) you always wanted to see Rembrandt's paintings. Let's do that first, Layla!” 에서 전달동사 주어가 Emilia 이므로 화자는 Emilia 이고, 인용 안의 2인칭 you 는 청자다. 같은 인용의 호격 Layla! 가 그 청자를 이름으로 확정하므로 (b)=Layla 다. 나머지 넷은 모두 Emilia 다 — (a) Your 는 Layla 가 Emilia 에게 한 말의 2인칭, (c) you 는 Layla 가 Emilia 에게 한 말의 2인칭, (d) I 는 Emilia checked it quickly 뒤 she sighed 로 열린 인용의 화자, (e) She 는 Layla's hand 를 잡은 쪽이다.",
+     "confirmed_at": {
+      "note": "바로 앞 문장 After a quick search on her phone, Layla stated, “No! It's only two hours to Liverpool by train.” 이 직전 화자를 Layla 로 세워 두어, 다음 문장의 responded 가 Emilia 의 응답임을 굳힌다. 인용 안 you 의 대상이 화자와 반대편이라는 것이 이 교대에서 확인된다",
+      "sentence_index": [
+       9
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "가장 가까운 이름 Layla 에 you 를 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 말하는 쪽이 Layla 라 you 는 반대편이고, 뒤 문장이 확인한 Emilia 로 받는다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "직전 인용 화자가 Layla 라 이어지는 I 도 같은 화자로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장이 앱을 확인하고 한숨 쉰 Emilia 로 화자를 바꿔 놓았다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "같은 문장에 Layla 가 있어 주어 She 를 Layla 로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — Layla 는 목적어로만 나오고, 앞 문장이 앞장설 Emilia 를 세웠다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 3번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2406#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞의 두 문장이 어머니의 말이라 계획을 바꾼 she 를 어머니로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 과제를 끝내겠다던 원래 계획의 주인이 앞의 Ellen 이다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "말한 사람이 학생 무리 중 하나라 you 를 그 무리로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 학생이 다가가 말을 건 상대가 Ellen 이고, 대답도 Ellen 이 한다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞이 어머니의 질문이라 이어지는 I 를 어머니로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 질문을 받고 답하는 쪽이 Ellen 이다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 단락에서 Ellen 이 어머니에게 말해, 집에 와서 깨닫는 she 를 어머니로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 주절의 Ellen 과 when 절 she 가 같은 행위자이고, 선물을 산 사람도 Ellen 이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "(e) she had just discovered it 은 [24]에서 called back 한 쪽이 Ellen에게 전하는 내용이고, 전화를 다시 건 사람은 [23]에서 would check and let her know 라고 한 the manager다. 그래서 (e)만 매니저이고 나머지 넷은 Ellen이다.",
+     "confirmed_at": {
+      "note": "이 문항의 저장 발문은 45번 문항 발문과 그 선지 ①이 섞여 들어와 있다. 원래 44번 발문은 '밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?' 이고, 선지 (a)~(e)와 정답 5는 지문과 맞는다.",
+      "sentence_index": [
+       23,
+       24
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 4번 차례 거꾸로 놓기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2506#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞에 형제 Jeff 가 가장 가까운 이름으로 있어 그를 넣는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장에 Jeff 가 목적어로 따로 나오고, 부탁한 쪽은 옷을 고르려던 Garcia 다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "인용 앞 문장 After the show, Jeff approached Garcia 가 말을 건 사람을 Jeff 로 주고, 인용 뒤 문장 Garcia beamed with joy at his brother’s praise 가 칭찬을 받은 쪽을 Garcia 로 못 박으므로 (b) he said 의 화자는 형제 Jeff 다. 나머지 넷 (a) he had asked Jeff to help him pick out new clothes · (c) he struggled with the rhythm · I’ll be right behind (d) you · (e) my brother 는 모두 Garcia 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 인용이 공연 칭찬이라 무대에 섰던 Garcia 의 소감으로 읽히고, 화자 표시가 인용 뒤에 붙어 있어 확인을 건너뛴다.",
+      "sentence_index": [
+       18,
+       20
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 단락에서 Jeff 가 말한 직후라 그 사람을 그대로 끌고 온다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 단락 첫 문장이 리허설에 도착한 Garcia 를 주체로 세웠다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "새 인물 Tom 이 말해 you 를 Tom 이나 Jeff 로 채운다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 Tom, 등에 손이 얹힌 Garcia 를 듣는 이로 정한다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "명사구의 소유격 my 가 말하는 Jeff 라 그를 지시 대상으로 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 점원에게 묻는 Jeff 의 형제는 옷을 사려던 Garcia 다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2606#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 소유격 Laura's 에 her 를 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장 주어가 이사 온 Cathy 이고, 다음 문장도 처음 장터를 보는 Cathy 다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "그 단락에서 말을 많이 한 Laura 를 I 로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 고마워하는 Cathy 로 정한다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "인용을 여는 Cathy said 가 화자를 Cathy 로 주므로 같은 인용의 I’ll look around the market 에서 I 가 Cathy 이고 (c) you 는 청자 Laura 다. 바로 앞 Meanwhile, Laura found some strawberry jam for sale 이 잼을 사러 간 사람을 Laura 로 확정해 you’re buying jam 과 맞물린다. 나머지 넷 (a) her first experience at a real farmer’s market · (b) I really love this place! · she picked out some beautiful, ripe peaches · you’ll have to wait another year 는 모두 Cathy 다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — (C) 문단이 Cathy 중심으로 서술되고 인용 안에 I 도 함께 있어 you 까지 Cathy 로 채운다.",
+      "sentence_index": [
+       24,
+       26
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "단락 첫 문장에 Laura 가 먼저 눈에 들어와 she 를 그에게 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 분사구문의 주어는 주절 주어 Cathy 다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "이름 없는 판매자를 건너뛰고 you 를 판매자나 Laura 로 채운다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 판매자, 듣는 이를 복숭아를 고른 Cathy 로 정한다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2609#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "표를 구한 사람이 아빠라 you 를 말하는 쪽으로 되돌린다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 아빠로 정하고, 호격이 듣는 이를 Mike 로 부른다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장 주어가 복수라 뒤의 He 를 아빠로 채운다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장 주어가 엄마에게 이야기한 Mike 다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "고유명사 Chavez 바로 뒤에 붙어 your 를 Chavez 와 한 덩이로 본다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 화자가 아빠라 your 는 듣는 이 Mike 이고, Chavez 는 그 내용일 뿐이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 ‘Mike saw him warming up on the field and waved hoping to get (d) his attention’ 은 주어가 Mike 이고, 주의를 끌려는 상대는 그 앞 목적어 him 이다. 그 him 은 바로 앞 문장 ‘Look, it’s Chavez, (c) your favorite player!’ 가 지목한 Chavez 이므로 (d) his 도 Chavez 다 — 손을 흔든 사람이 자기 주의를 끌 수는 없다. 나머지 넷 Do (a) you want to go? · (b) He knew this was a day he would never forget · (c) your favorite player · (e) He tightly held the ball 은 모두 Mike 를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — (C) 문단 문장 대부분의 주어가 Mike 라, 관성으로 (d) his 도 Mike 로 채운다.",
+      "sentence_index": [
+       18,
+       19
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장 주어가 공을 친 Chavez 라 He 를 그대로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장이 공을 잡은 Mike 를 확정했다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 3번 겉모양으로 낚기→한 성분 바꾸기"
+  },
+  {
+   "item_id": "M2706#44",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장까지 주어가 Sally 라 소유격 her 도 Sally 로 잇는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 바로 앞 문장이 바이올린을 켜는 노파를 세워 음악의 주인은 노파다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "the young woman 을 제3의 인물로 보면 가르치는 She 를 잘못 잡는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 앞 문장에서 바이올린을 건네며 수업을 여는 쪽이 노파이고, 젊은 여자는 Sally 다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Sally remembered learning the recorder from her older sister Beatrice",
+     "why_tempting": "직전에 언니 Beatrice 가 나와 told her 의 her 를 그에게 붙인다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 같은 문장이 이야기를 듣는 상대를 노파로 적고, Beatrice 는 회상 속 인물이다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "그 단락의 초점 인물이 Sally 라 I 를 Sally 로 읽는다.",
+     "how_to_reject": "받을 인물이 앞에 이미 나왔는가 — 전달부가 화자를 노파로 정하고, 같은 인용의 you 가 Sally 다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 바로 앞 문장 ‘Sally laughed and replied, “Oh sorry, I was just passing by.”’ 가 주어를 Sally 로 두고, 밑줄 문장이 그 대답에 이어 ‘turned to continue walking home’ 이라며 집으로 가던 걸음을 되받는다. 걸어서 집에 가던 사람은 (A)의 ‘Sally walked home through the park’ 로 이미 Sally 이고, 같은 장면의 ‘the old woman looked up and asked’ 가 벤치에 앉아 연주하던 쪽을 따로 세운다. 나머지 넷 (a) her music wasn’t perfect · (b) She showed the young woman how to place her fingers on the strings · told (c) her the story · (d) I hope to see you again tomorrow 는 모두 노파를 가리킨다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — (D)가 인쇄순으로 맨 뒤에 있어 앞 문단 (C)에서 말하던 노파를 그대로 이어받으면 (e) She 도 노파로 읽힌다.",
+      "sentence_index": [
+       29,
+       30
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 2번 받을 말 없이 잇기→한 성분 바꾸기"
   }
  ]
 }

@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-06T01:40:48.492Z",
+  "at": "2026-12-06T03:47:43.224Z",
   "commit": false,
   "summary": [
     {
-      "file": "hathitrust.jsonl",
-      "rows": 641,
-      "inserted": 0,
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/lcp/sourcing/runs/20261206-wikisource-refresh/wikisource.jsonl",
+      "rows": 195,
+      "inserted": 195,
       "updated": 0,
-      "same": 641,
+      "same": 0,
       "skipped": {}
     }
   ]

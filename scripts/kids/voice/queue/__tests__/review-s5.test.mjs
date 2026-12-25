@@ -258,3 +258,55 @@ test('검토 2: 받아 적기 429 → 그날 받아 적기·생성 멈춤, 요�
   await withFetch(fakeFetch(), () => runDay(q, ledger, cfg, { now: () => NEXT, save: () => {}, log: () => {}, env }))
   assert.equal(r1.state, 'done'); assert.equal(r1.unverified, undefined); assert.ok(ledger.clips[s1.key])
 })
+
+// 10차(2026-12-23) — 같은 날 다시 보내기 · 생산·고침 몫 한 줄
+const runWith = (q, c, o = {}) => runDay(q, { clips: {}, pages: {} }, c, { now: () => NOW, save: () => {}, log: () => {}, env, ...o })
+
+test('10차 같은 날 다시: 실패 문장 고침 요청을 바로 뒤에 보내고, 같은 문장은 하루 두 번까지', async () => {
+  const c2 = { ...cfg, budget: { production: 2, fix: 2, test: 0 } }
+  const q = emptyQueue()
+  enqueue(q, [req('r1', [seg('p01s1', 0), seg('p01s2', 1)]), req('r2', [seg('p01s3', 2)])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const texts = []
+  const fake = fakeFetch({ mishear: new Set([TEXTS.p01s2]) })
+  const spy = { fn: async (u, i) => { if (String(u).endsWith('/interactions')) texts.push(JSON.parse(i.body).input[0].content.map((c) => c.text.replace(cfg.pause_mark, '').trim()).join(' | ')); return fake.fn(u, i) }, calls: fake.calls }
+  await withFetch(spy, () => runWith(q, c2, { retryMax: 2 }))
+  // r1 → 실패한 p01s2 고침을 바로 다시(오늘 두 번째) → 또 실패 → 세 번째는 안 보냄 → r2
+  assert.deepEqual(texts, [`${TEXTS.p01s1} | ${TEXTS.p01s2}`, TEXTS.p01s2, TEXTS.p01s3])
+  const retried = q.items.filter((i) => i.history.some((h) => h.event === 'retry_same_day'))
+  assert.equal(retried.length, 1)
+  assert.equal(retried[0].lane, 'fix')
+  const waiting = q.items.filter((i) => i.state === 'queued')
+  assert.equal(waiting.length, 1, '세 번째 시도는 다음 날')
+  assert.equal(waiting[0].segments[0].text, TEXTS.p01s2)
+  assert.equal(waiting[0].history.some((h) => h.event === 'retry_same_day'), false)
+})
+
+test('10차 같은 날 다시: retryMax 가 없으면 옛 동작(고침은 다음 날)', async () => {
+  const c2 = { ...cfg, budget: { production: 2, fix: 2, test: 0 } }
+  const q = emptyQueue()
+  enqueue(q, [req('r1', [seg('p01s1', 0), seg('p01s2', 1)]), req('r2', [seg('p01s3', 2)])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const fake = fakeFetch({ mishear: new Set([TEXTS.p01s2]) })
+  await withFetch(fake, () => runWith(q, c2))
+  assert.equal(fake.calls.tts, 2)
+  assert.equal(q.items.filter((i) => i.state === 'queued' && i.lane === 'fix').length, 1)
+})
+
+test('10차 몫 한 줄: 고침 몫이 없으면 생산 몫으로 고침 요청을 보낸다(하루 합은 그대로)', async () => {
+  const c2 = { ...cfg, budget: { production: 2, fix: 0, test: 0 } }
+  const q = emptyQueue()
+  enqueue(q, [req('f1', [seg('p01s1', 0)], { lane: 'fix' }), req('f2', [seg('p01s2', 1)], { lane: 'fix' }), req('f3', [seg('p01s3', 2)], { lane: 'fix' })], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const fake = fakeFetch()
+  await withFetch(fake, () => runWith(q, c2, { share: true }))
+  assert.equal(fake.calls.tts, 2)
+  assert.deepEqual(q.days[quotaDay(NOW, cfg.reset_hour_kst)].tts_calls, { production: 2, fix: 0, test: 0 })
+  assert.equal(q.items.filter((i) => i.history.some((h) => h.budget === 'production')).length, 2)
+  const q2 = emptyQueue()
+  enqueue(q2, [req('g1', [seg('p01s1', 0)], { lane: 'fix' })], 't')
+  q2.items.forEach((i) => { i.approved = true })
+  const fake2 = fakeFetch()
+  await withFetch(fake2, () => runWith(q2, c2))
+  assert.equal(fake2.calls.tts, 0, 'share 없으면 고침 몫 0 이면 못 보낸다')
+})

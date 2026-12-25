@@ -14,7 +14,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { examLabelOf } from '@/lib/csat/exam-id'
 import { toItemSlug } from '@/lib/csat/item-slug'
 import { teachingModelOf } from '@/lib/csat/teaching-contract'
-import { speakSegments } from '@/lib/csat/lecture/speakable'
+import { captionText } from '@/lib/csat/lecture/caption-text'
+import { speakKo, speakSegments } from '@/lib/csat/lecture/speakable'
 import type { LectureCue, LectureRole, LectureSegment } from '@/lib/csat/lecture/types'
 import { withComputedTimes } from '@/lib/csat/lecture/validate'
 
@@ -118,6 +119,7 @@ import blank07 from './blank-07.json'
 import blank07Lecture from './blank-07.lecture.json'
 import blank08 from './blank-08.json'
 import blank08Lecture from './blank-08.lecture.json'
+import { optionOrder, shownAccept } from './option-order'
 import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowIds, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
@@ -300,7 +302,7 @@ export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerIn
       underlines: def.underlines?.[ref.id] ? [...def.underlines[ref.id]] : null,
     }
   })
-  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items, criteria: criteriaSliceOf(def.typeId) }
+  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: optionOrder(def.task.prompt, def.task.options).map((i) => def.task.options[i]!) }, items, criteria: criteriaSliceOf(def.typeId) }
   const more = def.more && itemV1Of(def.more.item) ? { href: `/csat/item/${toItemSlug(def.more.item)}`, label: def.more.label } : null
   if (more) out.more = more
   return out
@@ -320,13 +322,23 @@ export function standaloneEntries(): StandaloneEntry[] {
 }
 
 export function gradeTask(def: BundleDef, pick: number): TaskGrade {
-  return { correct: pick === def.task.accept, accept: def.task.accept, why: def.task.why }
+  const accept = shownAccept(optionOrder(def.task.prompt, def.task.options), def.task.accept)
+  return { correct: pick === accept, accept, why: def.task.why }
 }
 
 // ── ② 공개 뒤 ────────────────────────────────────────────────────────
 
-export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
+/** 전이 문항 메모에 장면 자료가 없으면 같은 문항의 단독 자료(item-v1 · 같은 분석 판본)에서 빌린다 — 빈 장면(「0개 자리」)을 내지 않는다 */
+function noteWithScene(def: BundleDef, itemId: string): BundleDef['itemNotes'][string] | undefined {
   const n = def.itemNotes[itemId]
+  if (!n || n.typeScene || n.gate || n.pairs?.answer?.length) return n
+  const v = itemV1Of(itemId)
+  if (!v || v.analysis_version !== def.items.find((x) => x.id === itemId)?.analysisVersion) return n
+  return { ...n, pairs: v.note.pairs, gate: v.note.gate, typeScene: v.note.typeScene, lureSpots: n.lureSpots ?? v.note.lureSpots, lureHow: n.lureHow ?? v.note.lureHow }
+}
+
+export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
+  const n = noteWithScene(def, itemId)
   if (!n) return null
   return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS, ledger: lureBundleOf(def.typeId), ...(def.noStamp ? { noStamp: true } : {}) }
 }
@@ -366,10 +378,13 @@ const DEFAULT_PAUSE: Partial<Record<LectureRole, number>> = { intro: 500, eviden
 
 /** 약식 큐 → 엔진 큐(id c1…) · 멈춤 자리에서 토막을 나눈다. reveal=false 면 멈춤의 accept 를 지운다 */
 /** 큐 하나를 시점 표시 자리에서 나눈다 — [타깃, 토막들][] (표시가 없으면 한 덩어리) */
-export function splitAtMarks(c: ShortCue): { t: string; segs: LectureSegment[] }[] {
+export function splitAtMarks(c: ShortCue, typeId?: string): { t: string; segs: LectureSegment[] }[] {
   const out: { t: string; segs: LectureSegment[] }[] = [{ t: c.t, segs: [] }]
   for (const x of c.s) {
-    if (typeof x === 'string') out.at(-1)!.segs.push(...splitBreaks(x).map((text) => ({ lang: 'ko-KR' as const, text })))
+    if (typeof x === 'string') out.at(-1)!.segs.push(...splitBreaks(x).map((text) => {
+      const show = captionText(text, typeId)
+      return { lang: 'ko-KR' as const, text, ...(show !== speakKo(text) ? { show } : {}) }
+    }))
     else if ('en' in x) out.at(-1)!.segs.push({ lang: 'en-US', text: x.en })
     else if (out.at(-1)!.segs.length) out.push({ t: x.to, segs: [] })
     else out.at(-1)!.t = x.to
@@ -377,12 +392,19 @@ export function splitAtMarks(c: ShortCue): { t: string; segs: LectureSegment[] }
   return out.filter((p) => p.segs.length)
 }
 
-export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): FragmentPart[] {
+/** 되묻기 보기를 정해진 순서로 섞고 정답 자리도 따라 옮긴다 */
+function shuffledPause(p: FragmentPause): FragmentPause {
+  if (!p.options) return p
+  const order = optionOrder(p.prompt, p.options)
+  return { ...p, options: order.map((i) => p.options![i]!), ...(p.accept != null ? { accept: shownAccept(order, p.accept) } : {}) }
+}
+
+export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = '', typeId?: string): FragmentPart[] {
   /** 원 큐 번호(c1…) → 나뉜 마지막 엔진 큐 번호 — 멈춤 after 는 원 큐 번호로 적는다 */
   const lastOf = new Map<string, number>()
   const cues: LectureCue[] = []
   f.cues.forEach((c, i) => {
-    const pieces = splitAtMarks(c)
+    const pieces = splitAtMarks(c, typeId)
     pieces.forEach((p, j) => {
       const n = cues.length + 1
       cues.push({
@@ -398,7 +420,9 @@ export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): F
     lastOf.set(`c${i + 1}`, cues.length)
   })
   const timed = withComputedTimes({ item_id: 'bundle', version: 1, total_sec_est: 0, generated_by: 'bundle-v2', rubric_score: 0, cues }).cues
-  const pauses = (f.pauses ?? []).map((p) => (reveal ? { ...p } : { after: p.after, ask: p.ask, prompt: p.prompt, ...(p.options ? { options: [...p.options] } : {}) }))
+  // 섞은 뒤에 표기를 바꾼다 — 섞는 차례는 원고 글자로 정한다
+  const shownPause = (p: FragmentPause): FragmentPause => ({ ...p, prompt: captionText(p.prompt, typeId), ...(p.options ? { options: p.options.map((o) => captionText(o, typeId)) } : {}) })
+  const pauses = (f.pauses ?? []).map(shuffledPause).map(shownPause).map((p) => (reveal ? { ...p } : { after: p.after, ask: p.ask, prompt: p.prompt, ...(p.options ? { options: [...p.options] } : {}) }))
   const parts: FragmentPart[] = []
   let buf: LectureCue[] = []
   timed.forEach((c, i) => {
@@ -421,25 +445,25 @@ export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): F
  *   contrast  — 두 공부 문항 공개 뒤
  * 노출 판단은 호출부(라우트)가 한다 — 여기는 `reveal` 만 받는다.
  */
-export function pickFragment(lec: BundleLectureData, o: { kind: FragmentKind; itemId: string | null; choice: number | null; size: 'long' | 'short' | null; reveal: boolean }): FragmentPayload | null {
+export function pickFragment(lec: BundleLectureData, o: { kind: FragmentKind; itemId: string | null; choice: number | null; size: 'long' | 'short' | null; reveal: boolean; typeId?: string }): FragmentPayload | null {
   if (o.kind === 'contrast') {
     if (!o.reveal || !lec.contrast) return null
-    return { kind: 'contrast', choice: null, size: null, parts: fragmentParts(lec.contrast, true) }
+    return { kind: 'contrast', choice: null, size: null, parts: fragmentParts(lec.contrast, true, '', o.typeId) }
   }
   const it = o.itemId ? lec.items[o.itemId] : null
   if (!it) return null
-  if (o.kind === 'open') return it.open ? { kind: 'open', choice: null, size: null, parts: fragmentParts(it.open, o.reveal) } : null
+  if (o.kind === 'open') return it.open ? { kind: 'open', choice: null, size: null, parts: fragmentParts(it.open, o.reveal, '', o.typeId) } : null
   if (!o.reveal) return null
-  if (o.kind === 'transform') return it.transform ? { kind: 'transform', choice: null, size: null, parts: fragmentParts(it.transform, true) } : null
+  if (o.kind === 'transform') return it.transform ? { kind: 'transform', choice: null, size: null, parts: fragmentParts(it.transform, true, '', o.typeId) } : null
   const lures = it.lures ?? {}
   if (o.choice != null) {
     const size = o.size ?? 'long'
     const f = lures[String(o.choice)]?.[size]
-    return f ? { kind: 'lure', choice: o.choice, size, parts: fragmentParts(f, true) } : null
+    return f ? { kind: 'lure', choice: o.choice, size, parts: fragmentParts(f, true, '', o.typeId) } : null
   }
   const shorts = Object.keys(lures).sort().flatMap((n) => {
     const f = lures[n]?.short
-    return f ? fragmentParts(f, true, `l${n}-`) : []
+    return f ? fragmentParts(f, true, `l${n}-`, o.typeId) : []
   })
   return shorts.length ? { kind: 'lure', choice: null, size: 'short', parts: shorts } : null
 }

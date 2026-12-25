@@ -111,7 +111,7 @@ li.pick .no{background:var(--g);border-color:var(--g);color:#fff}
 .chip.x .base{opacity:.55;transform:translateY(-1.25em) scale(.62);transform-origin:left bottom;text-decoration:line-through;color:var(--sec)}
 .chip.x .alt{opacity:1;transform:none}
 .chip.mv{background:var(--tcb);box-shadow:inset 0 -3px 0 var(--tc)}
-#part .chip{background:var(--t4b);box-shadow:inset 0 -3px 0 var(--t4)}
+#part .chip{background:var(--t2b);box-shadow:inset 0 -3px 0 var(--t2)}
 .chip.ghost{opacity:.25}
 #part{margin-top:1.1em;opacity:0;transition:opacity .45s}
 #part.on{opacity:1}
@@ -255,7 +255,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
         </section>
         <section class="pane" id="gain" data-on="14">
           <dl class="gain">
-            <div><dt>내가 끌린 까닭</dt><dd><span class="serif">Some</span>을 <span class="serif">All</span>로 읽었다 <em class="rt">범위 과대</em></dd></div>
+            <div><dt>내가 끌린 까닭</dt><dd><span class="serif">Some</span>을 <span class="serif">All</span>로 읽었다 <em class="rt">부분을 전체로</em></dd></div>
             <div><dt>정답 근거</dt><dd>지문의 3 · 4번째 문장 <em class="gt">문장은 맞게 짚음</em></dd></div>
             <div><dt>기준 한 줄</dt><dd>범위를 말하는 낱말이 지문과 같은가</dd></div>
             <div><dt>다음 재확인</dt><dd>며칠 뒤, 같은 설계의 다른 문항으로</dd></div>
@@ -281,14 +281,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
       </div>
       <div id="right">
         <ol class="opts pane" id="opts" data-on="3 4 5 6 7 8 9 10 11 12" aria-label="선지">
-          <li data-st="tg:7 8 9 10 11 12"><span class="no">1</span><span class="ot">Some lasting learning <b class="w">is blocked by</b> explaining ideas aloud.</span><span class="tag" style="--c:var(--t1);--cb:var(--t1b)">반대 진술</span></li>
+          <li data-st="tg:7 8 9 10 11 12"><span class="no">1</span><span class="ot">Some lasting learning <b class="w">is blocked by</b> explaining ideas aloud.</span><span class="tag" style="--c:var(--t1);--cb:var(--t1b)">방향 뒤집기</span></li>
           <li class="ok" id="o2" data-st="ans:5 6 7 8 9 10 11 12;hot:6;tg:6 7 8 9 10 11 12"><span class="no">2</span><span class="ot"><b class="p" id="oa">Talking ideas through</b> with peers can make <b class="p" id="ob">learning last</b>.</span><span class="tag">정답 · 원문을 바꿔 말함</span></li>
-          <li id="o3" data-st="sel:4;mine:5 6 7 8 9 10 11 12;box:11 12;tg:8 9 10 11 12"><span class="no">3</span><span class="ot"><b class="w" id="ow">All</b> lasting learning comes from explaining ideas aloud.</span><span class="tag" style="--c:var(--t2);--cb:var(--t2b)">범위 과대 · 내가 고른 답</span></li>
-          <li data-st="tg:9 10 11 12"><span class="no">4</span><span class="ot">Explaining ideas aloud comes from lasting learning.</span><span class="tag" style="--c:var(--t3);--cb:var(--t3b)">인과 역전</span></li>
-          <li data-st="tg:10 11 12"><span class="no">5</span><span class="ot">Silence signals order in a classroom.</span><span class="tag" style="--c:var(--t4);--cb:var(--t4b)">부분 사실</span></li>
+          <li id="o3" data-st="sel:4;mine:5 6 7 8 9 10 11 12;box:11 12;tg:8 9 10 11 12"><span class="no">3</span><span class="ot"><b class="w" id="ow">All</b> lasting learning comes from explaining ideas aloud.</span><span class="tag" style="--c:var(--t2);--cb:var(--t2b)">부분을 전체로 · 내가 고른 답</span></li>
+          <li data-st="tg:9 10 11 12"><span class="no">4</span><span class="ot">Explaining ideas aloud comes from lasting learning.</span><span class="tag" style="--c:var(--t1);--cb:var(--t1b)">방향 뒤집기</span></li>
+          <li data-st="tg:10 11 12"><span class="no">5</span><span class="ot">Silence signals order in a classroom.</span><span class="tag" style="--c:var(--t2);--cb:var(--t2b)">부분을 전체로</span></li>
         </ol>
         <ol class="opts pane" id="opts2" data-on="13" aria-label="새 문항의 선지">
-          <li data-st="dead:13;tg:13"><span class="no">1</span><span class="ot"><span class="st"><b class="w">Every</b> bird returns to its first nest for life.</span></span><span class="tag" style="--c:var(--t2);--cb:var(--t2b)">범위 과대</span></li>
+          <li data-st="dead:13;tg:13"><span class="no">1</span><span class="ot"><span class="st"><b class="w">Every</b> bird returns to its first nest for life.</span></span><span class="tag" style="--c:var(--t2);--cb:var(--t2b)">부분을 전체로</span></li>
           <li class="ok" data-st="pick:13;tg:13"><span class="no">2</span><span class="ot">Many birds reuse a nesting site unless food runs short.</span><span class="tag">기준이 통했어요</span></li>
         </ol>
       </div>
@@ -306,8 +306,8 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 const RT=['오답은 <em>같은 문장</em>에서','만들어집니다'];
 const STEPS=[
  {sc:0,hero:1,t:['기출을 푸는 곳이 아니라','<em class="tear">뜯어 보는 곳</em>'],sub:'목표는 하나 — 처음 보는 문항에서 같은 함정을 알아보는 것',hold:4400},
- {sc:1,t:['오답 선지 <em><span data-count="2680">2,680</span>개</em>를','하나씩 뜯었습니다'],sub:'평가원 시험 30회 · 802문항',hold:3800},
- {sc:2,t:['<em>아홉 가지 방법</em>이 <span data-count="64">64</span>%'],sub:'오답은 무한하지 않습니다. 만드는 방법이 정해져 있습니다',hold:4800},
+ {sc:1,t:['오답 선지 <em><span data-count="3148">3,148</span>개</em>를','하나씩 뜯었습니다'],sub:'평가원 시험 30회 · 802문항',hold:3800},
+ {sc:2,t:['<em>다섯 가지 방법</em>이 <span data-count="73">73</span>%'],sub:'오답은 무한하지 않습니다. 만드는 방법이 정해져 있습니다',hold:4800},
  {sc:3,t:['이제 문항 하나로','<em>한 바퀴</em>를 돕니다'],sub:'방법은 다섯 걸음입니다',hold:3600},
  {sc:4,t:['해설보다 먼저','<em>내 판단</em>을 남깁니다'],sub:'답 하나, 그리고 그 답을 정한 문장 하나',hold:4200},
  {sc:5,t:['정답 근거와','<em>나란히</em> 놓습니다'],sub:'문장은 맞게 짚었고, 선지로 옮기는 데서 갈렸습니다',hold:4600},
@@ -318,33 +318,33 @@ const STEPS=[
  {sc:13,t:['<em>처음 보는 글</em>에','써 봅니다'],sub:'같은 설계, 다른 지문',hold:4600},
  {sc:14,t:['한 문항이 끝나면','<em>한 장</em>이 남습니다'],sub:'이 문항에서 얻은 것',hold:5600},
  {sc:15,t:['며칠 뒤,','<em>다시 판단</em>합니다'],sub:'기준이 남았는지 같은 설계의 다른 문항으로 확인합니다',hold:5600},
- {sc:16,t:['기준이 <em>방법마다</em>','쌓입니다'],sub:'범위 과대 — 내 기준 1',hold:4200},
+ {sc:16,t:['기준이 <em>방법마다</em>','쌓입니다'],sub:'부분을 전체로 — 내 기준 1',hold:4200},
  {sc:17,red:1,t:['내가 자주 걸리는','<em>방법</em>이 보입니다'],sub:'예시 기록 · 놓친 선지 18개를 방법별로 센 것',hold:5200},
- {sc:18,t:['가려는 곳은','<em>아홉 가지 모두</em>에 내 기준'],sub:'방법마다 기준이 서면, 오답은 더 이상 낯설지 않습니다',hold:5200},
+ {sc:18,t:['가려는 곳은','<em>다섯 가지 모두</em>에 내 기준'],sub:'방법마다 기준이 서면, 오답은 더 이상 낯설지 않습니다',hold:5200},
  {sc:19,hero:1,t:['도착하려는 곳 —','처음 보는 문항에서도','<em>방법이 먼저 보이는 나</em>'],sub:'답을 외운 문항이 아니라, 본 적 없는 문항이 목적지입니다',hold:5200},
  {sc:20,t:['학습지도의 <em>빈 칸</em>이','여기로 이어집니다'],sub:'빈 칸의 기출을 뜯고, 그 길의 끝에 목표 등급이 있습니다',hold:6200},
  {sc:21,hero:1,outro:1,t:['해설에서 끝내지 않고','<em>만든 방법</em>을 익힙니다'],sub:'기출분석이 당신과 함께 도는 한 바퀴, 남는 것, 그리고 가려는 곳',hold:9500}];
-const TRAPS={7:['반대 진술','방향을 뒤집는다 · 2,680개 중 326개'],8:['범위 과대','일부를 전부로 넓힌다 · 103개'],9:['인과 역전','원인과 결과의 자리를 바꾼다 · 61개'],10:['부분 사실','지문에 있는 말이지만 한 부분일 뿐 · 245개']};
+const TRAPS={7:['방향 뒤집기','된다를 안 된다로 뒤집는다 · 3,148개 중 562개'],8:['부분을 전체로','일부를 전부로 넓힌다 · 296개'],9:['방향 뒤집기','원인과 결과를 맞바꾼다 · 1번과 같은 방법'],10:['부분을 전체로','글 한 부분을 글 전체 말로 키운다 · 3번과 같은 방법']};
 const TONE=s=>s.hero?'brand':(s.sc>=7&&s.sc<=11)?'trap':(s.sc>=12&&s.sc<=14)?'crit':'';
-const TCOL={7:['--t1','--t1b'],8:['--t2','--t2b'],9:['--t3','--t3b'],10:['--t4','--t4b']};
+const TCOL={7:['--t1','--t1b'],8:['--t2','--t2b'],9:['--t1','--t1b'],10:['--t2','--t2b']};
 const N=STEPS.length, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const has=(list,n)=>(' '+list+' ').includes(' '+n+' ');
-// ---------- data: 저장소 trap-atlas.json (2026-11-14 집계) ----------
-const CATS=[['어휘 함정',331,1],['반대 진술',326,1],['무관',267,1],['부분 사실',245,1],['지문 밖 상식',195,1],['주체 역전',108,1],['범위 과대',103,1],['범위 과소',73,1],['인과 역전',61,1],['일부 유형에만 · 13가지',523,0],['그 밖',448,0]];
-const HL=6, TOTAL=2680;
+// ---------- data: 저장소 trap-atlas.json (2026-12-23 집계 · 이름은 화면 도장 말) — film-atlas.test.ts 가 대조한다 ----------
+const CATS=[['방향 뒤집기',562,1],['같은 낱말로 낚기',525,1],['하나만 바꾸기',507,1],['밖에서 끌어오기',410,1],['부분을 전체로',296,1],['받을 말 없이 잇기',288,0],['차례 뒤집기',249,0],['붙은 말 가르기',116,0],['한 조각만 남기기',67,0],['없는 말 얹기',64,0],['그 밖',64,0]];
+const HL=4, TOTAL=3148;
 const D=[]; CATS.forEach((c,ci)=>{for(let k=0;k<c[1];k++)D.push({c:ci,k})});
 (function(){let s=12345;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};const p=D.map((_,i)=>i);for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}D.forEach((d,i)=>{d.f=p[i];d.d=r()})})();
 const cv=$('#c'), cx=cv.getContext('2d'), stage=$('#stage');
 let W=0,H=0,DPR=1,G=null, tBar=0, tHl=0, gBar=0, gHl=0, tMine=0, gMine=0, tAll=0, gAll=0, tHero=1, gHero=1, tIn=0, T=0;
-const ROWC={1:[222,75,37],3:[204,53,148],6:[244,174,23],8:[42,99,224]}, ROWT={1:'#DE4B25',3:'#CC3594',6:'#B97700',8:'#2A63E0'};
-const MINE=[4,2,2,3,0,0,6,0,1,0,0];
+const ROWC={0:[222,75,37],4:[244,174,23]}, ROWT={0:'#DE4B25',4:'#B97700'};
+const MINE=[3,4,2,2,6,1,0,0,0,0,0];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function layout(){
   const m=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||clamp(W*0.05,20,72);
   const land=W>760, fs=land?clamp(W*0.0115,14,17):12.5, labelW=land?fs*12.5:fs*8.6, countW=fs*3.6;
   const Wb=W-2*m-labelW-countW, Hb=H-20, rows=CATS.length; let best=null;
-  for(let R=2;R<=12;R++){const cols=Math.ceil(523/R), p=Math.min(Wb/cols,(Hb/rows)/(R+1.3)); if(!best||p>best.p)best={R,p}}
+  for(let R=2;R<=12;R++){const cols=Math.ceil(562/R), p=Math.min(Wb/cols,(Hb/rows)/(R+1.3)); if(!best||p>best.p)best={R,p}}
   const {R,p}=best, rowH=Math.min(Hb/rows,(R+2.4)*p), y0=(H-rowH*rows)/2, bx=m+labelW;
   const aw=W-2*m, cell0=Math.sqrt(aw*Hb/TOTAL), fc=Math.max(1,Math.floor(aw/cell0)), fr=Math.ceil(TOTAL/fc), cell=Math.min(aw/fc,Hb/fr), fx=m+(aw-fc*cell)/2, fy=(H-fr*cell)/2;
   D.forEach(d=>{d.x0=fx+(d.f%fc+.5)*cell;d.y0=fy+(Math.floor(d.f/fc)+.5)*cell;d.x1=bx+(Math.floor(d.k/R)+.5)*p;d.y1=y0+d.c*rowH+(rowH-R*p)/2+(d.k%R+.5)*p});

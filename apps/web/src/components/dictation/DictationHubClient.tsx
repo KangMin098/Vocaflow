@@ -147,6 +147,8 @@ export function DictationHubClient({ data, viewerId }: { data: DictationHubData;
         eyebrow="Dictation · 청각 인출"
         title="받아쓰기"
         note={heroNote}
+        // 모듈 머리띠(ModuleBanner)가 이미 색 면 머리다 — 보라 띠를 또 칠하면 머리 면이 두 겹으로 쌓인다(PairFlip 과 같은 조용한 면).
+        quiet
         gradient={{ from: DICTATION_ACCENT, to: 'var(--p-dark)' }}
         icon={Headphones}
         // 사이드바의 전체 학습 streak 과 다른 지표다 — 라벨에 '받아쓰기'를 박아 혼동을 막는다.

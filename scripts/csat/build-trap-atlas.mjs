@@ -37,6 +37,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { isKiceExam, parseExamId, examIdOf } from './lib-exam-id.mjs'
+import { OTHER, screenChoices } from './lib-lure-overlay.mjs'
 
 for (const f of ['apps/web/.env.local', '.env.local']) {
   try {
@@ -127,7 +128,9 @@ for (const [itemId, a] of latest) {
   if (!item || !item.type_id) continue
   const exam = examOf.get(item.exam_id)
   const year = exam?.year ?? 0
-  for (const ch of Array.isArray(a.choice_analysis) ? a.choice_analysis : []) {
+  // 평가원은 화면 도장과 같은 이름으로 센다(overlay → DB → 원장 갈래). 학평은 overlay 가 없어 DB 이름 그대로 둔다
+  const choices = SET === 'kice' ? screenChoices(itemId, a.choice_analysis) : Array.isArray(a.choice_analysis) ? a.choice_analysis : []
+  for (const ch of choices) {
     if (ch?.verdict !== 'distractor') continue
     const trap = typeof ch?.trap === 'string' ? ch.trap.trim() : ''
     if (!trap) continue
@@ -146,7 +149,7 @@ for (const [itemId, a] of latest) {
     })
   }
 }
-const allNames = new Set(rows.map((r) => r.trap))
+const allNames = new Set(rows.map((r) => r.trap).filter((k) => k !== OTHER))
 console.log(`  오답 선지 ${rows.length}개 · 함정 이름 ${allNames.size}가지`)
 
 // ── 함정별 집계 ──────────────────────────────────────────────────────
@@ -202,7 +205,8 @@ function pickExamples(cands) {
 }
 
 const traps = [...agg.values()]
-  .filter((e) => e.n >= MIN_N)
+  // 「기타」는 이름이 아니다 — 지도에 줄로 두지 않고 「그 밖」(총수 − 이름 붙은 것)으로 남긴다
+  .filter((e) => e.n >= MIN_N && e.key !== OTHER)
   .sort((a, b) => b.n - a.n || (a.key < b.key ? -1 : 1))
   .map((e) => ({
     key: e.key,

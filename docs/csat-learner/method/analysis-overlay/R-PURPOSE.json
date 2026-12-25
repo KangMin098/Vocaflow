@@ -1711,6 +1711,135 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-PURPOSE"
+  },
+  {
+   "item_id": "2024#18",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "'we’ve launched special online courses, which contain a variety of contents about webtoon production' 의 목적어가 선지 ①의 '웹툰 제작 온라인 강좌' 와 그대로 대응한다. '홍보하려고' 는 값을 매기는 'It costs $45 for one course' 와 사이트로 유도하는 'It’s time to start creating your webtoon world at' 이 수강을 권하는 화행이라는 데서 확정된다.",
+     "confirmed_at": {
+      "note": "무엇을 내놓는지는 3번 문장, 그것을 사게 하려는 성격은 6·8번 문장(가격·주소)에 있다",
+      "sentence_index": [
+       3,
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "회사와 경험 많은 강사가 나와 사람을 뽑는 공고처럼 읽힌다.",
+     "how_to_reject": "선지 동사의 대상을 맞대면, 강사는 이미 있고 글이 부르는 쪽은 배우려는 사람이다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "launched 가 신작 공개와 겹친다.",
+     "how_to_reject": "launched 의 목적어는 온라인 강좌이고, 공개할 웹툰 제목이나 날짜가 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 문장의 창작 권유가 대회 출품으로 이어 붙는다.",
+     "how_to_reject": "선지가 전제한 대회가 지문에 있는지 보면, 주소는 강좌 사이트다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "그림·이야기 기술과 beginner 가 기초 제작법처럼 보인다.",
+     "how_to_reject": "선지의 대상을 맞대면, 강좌는 초급부터 고급까지이고 글은 방법이 아니라 강좌를 소개한다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 한 성분 바꾸기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2006#18",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "캠프를 알리는 화행이 맞고 날짜·장소가 구체적이다.",
+     "how_to_reject": "선지가 전제한 「이미 있던 계획」이 지문에 있는지 보면, 새로 연다는 말뿐이다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "화행 대응: 첫 문장의 We are very excited to announce 가 선지의 '안내하려고' 와 같은 통보 화행이다. 목적어 대응: we will offer the Summer Aviation Flight Camp 가 선지의 '캠프 개최에 대해 안내하려고' 중 '캠프 개최' 와 맞물린다(Flight Camp=비행 캠프, will offer=개최한다). 뒤의 날짜(from July 20 to August 3, 2019)·프로그램·연령 제한·등록 서류가 모두 이 한 캠프의 세부라 안내 대상이 캠프 개최로 좁혀진다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "certificates 를 자격시험으로 읽으면 시험 공지로 보인다.",
+     "how_to_reject": "그 낱말은 캠프의 목적을 밝히는 자리에 있고, 시험을 뜻하는 말이 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "등록·수업료 정보라는 절차 낱말이 나온다.",
+     "how_to_reject": "선지가 전제한 면허 신청 방법이 지문에 있는지 보면, 첨부 문서를 보라고 넘길 뿐이다."
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "16세 이상 제한이 선발 기준처럼 읽힌다.",
+     "how_to_reject": "선지 동사를 맞대면, 그 제한은 참가 조건이고 결과를 알리는 말이 없다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 5번 한 성분 바꾸기→없는 서술 얹기"
+  },
+  {
+   "item_id": "M2106#18",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "화행 대응: I'm kindly asking you to 가 선지의 '요청하려고' 와 같은 요구 화행이다. 목적어 대응: open an additional course 가 선지의 '추가 개설을 요청하려고' 중 '추가 개설' 과 맞물린다(additional=추가, open a course=과정을 연다). 과정을 여는 주체는 수신자(수영장 측)이고 요구하는 쪽이 발신자라 선지가 가리키는 방향과 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "과정이 인기가 많다는 말이 과정을 칭찬하는 글로 읽힌다.",
+     "how_to_reject": "선지 동사의 주체를 맞대면, 홍보는 운영자가 할 일이고 보내는 이는 등록에 실패했다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "수영 프로그램 참여와 강습이 겹쳐 수강 신청서로 읽힌다.",
+     "how_to_reject": "선지가 바라는 일을 지문과 맞대면, 바라는 것은 구조원 훈련 과정이고 시점도 여름이다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "일자리라는 낱말이 실제로 나온다.",
+     "how_to_reject": "그 말은 나중의 희망 한 조각이고, 부탁의 목적어는 과정이다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "the registration closed almost as soon as it opened",
+     "why_tempting": "registration 이 그대로 나와 등록 안내처럼 보인다.",
+     "how_to_reject": "그 낱말은 등록이 마감됐다는 사정 자리에 있고, 부탁 동사는 asking 이다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 3번 방향·극성 뒤집기→부분을 전체로 올리기"
   }
  ]
 }

@@ -25,6 +25,7 @@
 'use client'
 
 import { SceneArt } from '@/components/layout/SceneArt'
+import { PatternStrip } from '@/components/layout/PatternStrip'
 import { ArrowRight, Gamepad2 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -136,6 +137,7 @@ export function PracticeChooser({
           </span>
         )}
       </header>
+      <PatternStrip />
 
       {/* 가장 무른 면에 도구가 없을 때만 — 조용히 바꿔치기하지 않고 사실을 말한다. */}
       {weakest != null && !weakestHasTool && (

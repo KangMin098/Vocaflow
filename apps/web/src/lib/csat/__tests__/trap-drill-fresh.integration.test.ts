@@ -22,6 +22,8 @@ import path from 'node:path'
 import { createClient } from '@supabase/supabase-js'
 import { describe, expect, it } from 'vitest'
 
+import { trapLabel } from '../method/lure-names'
+import { analysisWithOverlay } from '../method/overlay'
 import type { DrillCard } from '../trap-drill'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -70,9 +72,10 @@ describe.skipIf(skip)('구운 훈련 풀이 분석과 맞는가 (실 DB)', () =>
     // (item_id, 선지번호) → 지금의 함정 이름
     const now = new Map<string, string>()
     for (const [itemId, a] of latest) {
-      for (const ch of Array.isArray(a.choice_analysis) ? a.choice_analysis : []) {
-        const c = ch as { n?: unknown; trap?: unknown }
-        const trap = typeof c.trap === 'string' ? c.trap.trim() : ''
+      const choices = analysisWithOverlay(itemId, { choice_analysis: a.choice_analysis }).choice_analysis
+      for (const ch of Array.isArray(choices) ? choices : []) {
+        const c = ch as { n?: unknown; trap?: string | null }
+        const trap = trapLabel(c.trap)
         if (trap) now.set(`${itemId}:${Number(c.n) || 0}`, trap)
       }
     }

@@ -36,6 +36,8 @@ import { ExploreEntry } from './ExploreEntry'
 import system from './system-workspace.module.css'
 import { JourneyHeader } from './JourneyHeader'
 import { TodayTopV3 } from './TodayTopV3'
+import { ImprintGate } from '../imprint/ImprintGate'
+import { ImprintBoard } from '../imprint/ImprintBoard'
 import { useNavV3 } from '../nav/CsatNav'
 
 /** 지도 화면의 기록 · 상세 주소는 진단 화면 그대로(UX §7 — root 에서 MapScreen 을 재사용할 때 base 유지) */
@@ -51,7 +53,10 @@ export function HomeLanding({
   restore = null,
   progress = null,
   goalToday = null,
+  imprint = null,
 }: {
+  /** 각인 층(seq 12) — 대문 필름 · 손동작 · 각인판. 묶음이 열린 환경에서만 서버가 넘긴다(첫 문항 = 이어서 할 묶음) */
+  imprint?: { firstHref: string } | null
   /** 학습지도(목표까지)의 다음 한 줄 — 스위치가 켜졌을 때만 서버가 넘긴다(06 D14) */
   goalToday?: GoalTodayStep | null
   exams: { exam_id: string; label: string; items: number }[]
@@ -147,6 +152,9 @@ export function HomeLanding({
           </AtlasHeader>
         </div>
         <div className={`${styles.canvas} ${l.canvas}`}>
+          {/* 각인 층 — 대문 띠 → 각인판 → 「지금 이어갈 학습」(TASK_12 §A4 홈 배치) */}
+          {imprint ? <ImprintGate firstHref={imprint.firstHref} /> : null}
+          {imprint ? <ImprintBoard /> : null}
           {navV3 ? <TodayTopV3 due={recordUnavailable ? null : due} itemResume={itemResume ?? null} /> : null}
           {/* ① 첫 제안 — 지도 초점이 맡는 경우에는 짧은 안내만 두고 지도 카드로 보낸다 */}
           <section className={l.suggest} aria-label="먼저 할 일" data-testid="home-suggest" data-kind={suggest}>

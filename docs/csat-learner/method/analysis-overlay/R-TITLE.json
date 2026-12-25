@@ -2039,6 +2039,341 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-TITLE"
+  },
+  {
+   "item_id": "2014A#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "lose their lives from allergic reactions to common bee stings",
+     "why_tempting": "벌 쏘임 사망이 가장 많다는 사례가 인상에 강하게 남는다.",
+     "how_to_reject": "벌 사례는 결론을 받치는 두 번째 예시일 뿐이고 지문에 알레르기 대처법은 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "제목 ② 'Watch Out for Small Animals!' 의 두 성분이 마지막 문장에 하나씩 있다 — 'hikers should be careful about' 이 Watch Out for 이고 'small dangerous creatures' 가 Small Animals 다. 3번째 문장 'But smaller animals are actually more threatening than bigger animals' 이 같은 주장을 역접으로 먼저 세우고 마지막 문장이 'For these reasons' 로 근거를 묶어 되풀이하므로, 명령형 제목이 지문의 결론 형태와도 맞는다.",
+     "confirmed_at": {
+      "note": "5·6·7번 문장(호랑이·뱀·벌 사망자 비교)은 근거일 뿐이라 제목으로 올리면 범위가 좁아진다",
+      "sentence_index": [
+       3,
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "most of these incidents are caused by the people themselves",
+     "why_tempting": "사고 대부분이 사람 탓이라는 문장이 동물을 두둔하는 말처럼 읽힌다.",
+     "how_to_reject": "제목의 행동을 결론과 맞대면 결론은 조심하라는 쪽이라 친구라는 규정과 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "only a few people are attacked by tigers or bears",
+     "why_tempting": "attack 이라는 낱말이 지문에 실제로 나온다.",
+     "how_to_reject": "제목의 주체가 지문에서 그 일을 하는지 보면, 마을 습격 서술은 없고 무대는 등산로다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "dangerous 와 endangered 의 겉모양이 비슷하다.",
+     "how_to_reject": "위험에 처한 쪽은 등산객이고 동물은 위협하는 쪽이라, 임자 한 성분이 바뀌었다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 1번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2017#23",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "영화 글에 미지 탐험류 제목이 그럴듯하다.",
+     "how_to_reject": "지문에 탐험·발견 표현이 없고 말하는 것은 법칙이 따르게 되는 통제다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "filmic time·space 가 두 번 나와 가장 많이 겹친다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 시공간은 잃는 것이 아니라 감독이 세우는 목적어다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "자르고 잇는 편집 서술이 길다.",
+     "how_to_reject": "편집은 새 현실을 만드는 수단일 뿐이고 기술 혁신 서술은 없다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지의 A Reality 는 4번 문장 the creation of a new reality 와 5번 문장 a new reality proper only to itself 를, in the Film Director’s Hands(감독의 손안에)는 4번 문장 He does not adapt reality, but uses it 의 「현실을 재료로 쓴다」와 laws of space and time ... become obedient 의 「법칙이 감독에게 복종한다」를 비유로 옮긴 것이다. 2번 문장의 assembled according to his will 과 3번 문장의 according to his desire 도 현실의 조각이 감독의 뜻대로 다뤄진다는 같은 관계를 받친다.",
+     "confirmed_at": {
+      "note": "지배 관계는 4번 문장, 새 현실은 4·5번, 감독의 뜻(his will·his desire)은 2·3번 문장.",
+      "sentence_index": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "변하지 않는다는 낱말이 결론 문장 안에 있다.",
+     "how_to_reject": "그 수식은 실제를 다루는 작업에 걸리고, 결론은 법칙이 감독에게 따르게 된다는 쪽이다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2019#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "numbers 와 feelings 가 둘 다 지문 낱말이다.",
+     "how_to_reject": "제목의 방향을 결론과 맞대면 큰 수는 감정을 못 실어 의미를 잃으니 증폭과는 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "기술과 손실 낱말이 전반부에 그대로 있다.",
+     "how_to_reject": "그 문장들은 However 앞 전제부이고 필자가 의심하는 쪽이다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "한 사람을 돕는 문장과 거의 겹친다.",
+     "how_to_reject": "그 문장은 대비의 한쪽이고 지문에 돕는 방법도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "Numbers·Natural Disasters 가 둘 다 나온다.",
+     "how_to_reject": "재해를 종류별로 나누는 서술은 없고 숫자가 통하지 않는다는 것이 논지다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 앞부분 Insensitivity to Mass Tragedy 는 9번 문장 we often fail to prevent mass tragedies 를 「무감각」으로 압축한 것이고, 콜론 뒤 We Are Lost in Large Numbers 는 5번 문장 Many people do not understand large numbers 와 6번 문장 large numbers have been found to lack meaning 에 대응한다. 콜론 뒤가 앞의 무감각을 낳은 원인이라는 관계도 지문의 5·6번→9번 순서와 같다.",
+     "confirmed_at": {
+      "note": "무감각은 9번, 큰 수 이해 실패는 5·6번 문장에서 확정된다.",
+      "sentence_index": [
+       5,
+       6,
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2022#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "With industrialization and eventually with mass production",
+     "why_tempting": "산업화와 고침 두 핵심어를 다 담았다.",
+     "how_to_reject": "제목의 행위 주체를 보면 산업화는 제작을 기계로 옮겼을 뿐 고치는 일을 하지 않는다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "customizing the product, modifying or transforming it according to the user",
+     "why_tempting": "세 동사가 지문 낱말과 그대로 겹친다.",
+     "how_to_reject": "지문 낱말이 든 제목이라도 관계를 보면 그 동사는 옛 주문 제작 설명이지 수리 단계가 아니다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "often require even more creativity than original production",
+     "why_tempting": "첫 문장의 창의성을 그대로 받았다.",
+     "how_to_reject": "첫 문장 하나만 덮고 제작·수리의 대비를 담지 못하며 요령 문장도 없다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "The preindustrial blacksmith made things to order for people",
+     "why_tempting": "지문이 시간 순서를 밟아 역사 개관처럼 보인다.",
+     "how_to_reject": "수리는 그대로 이어졌고 변한 것은 제작이라 변화의 주체가 바뀌었다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "제목 ⑤의 Still Left 는 근거 문장의 'But repair continued to require' 에서 continued 를, The Art of Repair 는 같은 문장의 'a larger grasp of design and materials, an understanding of the whole' 과 첫 문장의 'require even more creativity than original production' 을 압축한 것이다. Modern Blacksmith 는 비유이고 그 원관념은 'The preindustrial blacksmith' 가 하던 손 작업이 대량생산 시대에도 수리에만 남았다는 인용문 'But all repairing must be done by hand' 이다.",
+     "confirmed_at": {
+      "note": "제목의 세 성분(남아 있음·기술·대장장이)이 각각 다른 문장에서 나온다",
+      "sentence_index": [
+       1,
+       5,
+       8
+      ]
+     }
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2106#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지의 두 항 Behaviour·Genes 는 6번 문장 behavioural adaptation ... is vastly more efficient than genetic adaptation 의 두 적응이고, Which Adapts First 의 First 는 7번 문장 behavioural change is the usual first response 의 first 를 받는다. 답(행동이 먼저, 유전은 나중)은 8번 문장 genetic adaptation ... will follow more gradually 의 follow 가 확정한다.",
+     "confirmed_at": {
+      "note": "두 항의 대비는 6번, first 는 7번, 뒤따름(follow)은 8번 문장.",
+      "sentence_index": [
+       6,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "selfish genes 와 brain 이 첫 문장에 함께 있다.",
+     "how_to_reject": "제목의 방향을 결론과 맞대면 그 내용은 필자가 오류라고 지목한 통념이다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 문장에 이빨과 고기가 나온다.",
+     "how_to_reject": "육식은 선후를 보이는 비유일 뿐이고 동물이 왜 고기를 먹는지는 말하지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "유전자 대 자연 구도가 익숙하다.",
+     "how_to_reject": "제목의 행위 주체를 보면 변화의 원동력은 환경 위협이지 유전자가 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "효율과 유전 적응이 함께 나온다.",
+     "how_to_reject": "지문은 행동 적응이 유전 적응보다 훨씬 효율적이라 해 방향이 반대다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2406#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지의 Always Good 에 붙은 물음은 1번 문장이 세운 통념(more travel ... generates greater economic success)을 6번 문장 Yet ... access to places, activities and services has become increasingly difficult 가 뒤집는 구조를 그대로 옮긴 것이고, for Cities 는 6번 문장 urban mobility 와 8번 문장 many of the world’s cities 를 받는다. 물음의 답(「늘 좋지는 않다」)은 8번 문장의 accessibility crisis·unsustainable 이 준다.",
+     "confirmed_at": {
+      "note": "꺾임은 6번, 부정적 결론은 8번 문장에서 확정된다.",
+      "sentence_index": [
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "accessibility 가 열쇳말로 앞에 있다.",
+     "how_to_reject": "제목의 행동을 지문에서 찾으면 안내 서술은 없고 접근성은 위기의 이름이다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "경제적 성공이라는 구절이 첫 문장에 있다.",
+     "how_to_reject": "그것은 통념이고 Yet 이 그 결과를 뒤집어 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "부작용이라는 부정 표현이 있다.",
+     "how_to_reject": "지역끼리 부딪친다는 서술은 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "인프라가 도시의 뼈대라는 구절이 있다.",
+     "how_to_reject": "그 한 절은 이동을 설명할 뿐이고 결론은 접근성 위기다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2506#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "The Journey 가 evolved 와 transition 을, from Prehistoric Caves Onward 가 As far back as 32,000 years ago 부터 Ever since 까지의 시간 범위를 그대로 덮는다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "사람 그림자 표현이 눈에 띈다.",
+     "how_to_reject": "첫 문장은 말과 들소의 그림자로 시작해 대상을 사람으로 좁히면 어긋난다."
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "an ongoing debate about the significance of shadow representation",
+     "why_tempting": "지금도 논의가 이어진다는 말이 있다.",
+     "how_to_reject": "현대 미술의 핵심이라는 평가는 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "그림자 그리기가 어렵다는 상식이 그럴듯하다.",
+     "how_to_reject": "화가의 어려움을 말한 문장은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "From–to 꼴이 같고 로마도 지문에 있다.",
+     "how_to_reject": "지문은 로마에서 끝나지 않고 그 뒤 발전까지 이어진다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 부분을 전체로 올리기→전체를 부분으로 줄이기"
   }
  ]
 }

@@ -1591,6 +1591,95 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-CLAIM"
+  },
+  {
+   "item_id": "2024#20",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "가치라는 말이 글 전체에 되풀이된다.",
+     "how_to_reject": "첫 문장이 가치만으로는 문화가 안 된다고 해, 필자 결론보다 한 성분이 빠진 단계다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "along with a clear and concise description of what is expected",
+     "why_tempting": "지도자와 명확한이 지문에 있다.",
+     "how_to_reject": "명확한은 지침에 걸린 말이고 지도자 가치관을 요구한 문장은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "those behaviors must then be shared and distributed widely",
+     "why_tempting": "공유라는 말이 지문에 그대로 있다.",
+     "how_to_reject": "지문은 지침이 공유를 이끈다고 했는데 선지는 자발성이 공유를 받친다고 해 방향이 뒤집혔다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "It is not enough to simply talk about it",
+     "why_tempting": "소통은 흔한 처방이다.",
+     "how_to_reject": "필자는 말로만 하는 것은 부족하다고 했으니 방향이 반대다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "4번째 문장의 shared and distributed 와 a clear and concise description of what is expected 가 선지의 '행동의 공유'와 '명시적 지침'에 하나씩 대응한다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 1번 한 성분 바꾸기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2206#20",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "당위 표지 We need 의 목적어 more screenplays and novels that present scientists in a positive light 가 선지 ①의 '과학자를 긍정적으로 묘사해야 한다'와 낱말 단위로 맞물린다(present ~ in a positive light = 긍정적으로 묘사). 목적 자리는 2번 문장의 the popularization of science 가 '과학의 대중화를 위해'와 대응하고, 매체 자리는 5번 문장의 screenplays and novels 와 6번 문장의 television and film 이 합쳐 '여러 매체에서'를 채운다.",
+     "confirmed_at": {
+      "note": "5번 문장만 보면 매체가 각본과 소설 둘이다. '여러 매체'라는 폭은 6번 문장이 television and film 을 더하면서 확정된다 — 이 자리가 ④(영화 하나로 좁힌 선지)와 갈리는 지점이다",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "과학자 출신 작가가 지문에 있다.",
+     "how_to_reject": "그들은 이미지를 해친 쪽으로 나와, 요구를 받는 대상이 바뀌었다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "인문학과 과학이 한 문장에 있다.",
+     "how_to_reject": "그 문장은 원인 진단이고 두 분야를 익히라는 요구는 없다."
+    },
+    {
+     "n": 4,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "과학자 주인공과 영화가 겹친다.",
+     "how_to_reject": "요구 대상 둘 중 영화만 남겼고 긍정 묘사도 등장 여부로 줄였다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "공적 토론과 인문학을 이으면 정책 논의가 된다.",
+     "how_to_reject": "정책 논의에 참여하라는 말이 지문에 없다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 4번 한 성분 바꾸기→전체를 부분으로 줄이기"
   }
  ]
 }
