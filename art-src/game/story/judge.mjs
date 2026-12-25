@@ -52,7 +52,9 @@ const UNIFIED = !LIST ? '' : [
   '- kid_ok: 초등 저학년에게 무섭거나 헷갈리거나 부적절한 것이 없는가',
   '- consistent: 책 머리의 색·모양, 원화, 앞 쪽 그림과 같은 물건이 같아 보이는가',
   '- question_ok: 책 물음에 대해 이 쪽의 역할(위)이 맞는가',
-  '출력 JSON 에 다음을 더한다: "admin": { "match": bool, "extra": bool, "kid_ok": bool, "consistent": bool, "question_ok": bool }, "seen": ["보인 대상과 개수"]',
+  // 16회차(사용자 지시): 시선·몸 방향 칸 — u5 p3 고양이가 공 대신 보는 사람을 보는데 두 판정이 통과시켰다
+  '- gaze_ok: 시선·몸 방향이 문장(과 목록)의 대상과 맞는가 — 인물·동물이 무엇을 보거나 무엇을 향하는 동작이면(looking at, next to, kick, see, have 등) 눈·머리·몸이 그 대상 쪽으로 향해야 true. 보는 사람(화면 밖)을 정면으로 보면 false. 동작의 대상이 없는 쪽(대상 하나만 있는 쪽)은 true',
+  '출력 JSON 에 다음을 더한다: "admin": { "match": bool, "extra": bool, "kid_ok": bool, "consistent": bool, "question_ok": bool, "gaze_ok": bool }, "seen": ["보인 대상과 개수"], "gaze": "누가 어디를 보는지 한 줄"',
 ].join('\n')
 const prompt = `${brief}\n\n---\n판정할 그림: 첫째 첨부 이미지(${attempt}).\n둘째~넷째 첨부: 기준 재료 ${refs.slice(0, 3).join(', ')}.${extra ? `\n${extra}` : ''}\n이 쪽의 문장: "${text}"${isR8(page) ? `\n이 쪽의 장면 설계(무엇이 나와야 하는지 참고 — 판정 기준은 문장): ${page[4]}` : ''}${UNIFIED}\n\n명령을 실행하거나 파일을 쓰지 말고, 위 형식의 JSON 하나만 답한다.`
 // 14회차: Codex 를 쓰지 않는 동안 — JUDGE_ENGINE=prepare 는 같은 프롬프트·첨부 목록을 판정 요청 파일로 쓰고 끝낸다,
@@ -83,11 +85,11 @@ if (!v) { console.error('판정 실패(JSON 해석 불가)'); process.exit(2) }
 const c = v.checks ?? {}
 const six = ['paper', 'match', 'pip', 'no-text', 'original', 'edges']
 const ad = v.admin ?? {}
-const adminOk = !LIST || (ad.match === true && ad.extra === false && ad.kid_ok === true && ad.consistent === true && ad.question_ok === true)
+const adminOk = !LIST || (ad.match === true && ad.extra === false && ad.kid_ok === true && ad.consistent === true && ad.question_ok === true && ad.gaze_ok === true)
 const pass = six.every((x) => c[x] === true) && c.sentence === true && adminOk
 const verdict = pass ? 'pass' : 'fail'
 const key = pass ? id : `${id}.r${k}`
-const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict, ...(LIST ? { admin: ad, seen: v.seen ?? null } : {}) }, _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10), ...(LIST ? { table: 'r13-unified(seven+admin)', image: attempt, image_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(GAME, attempt))).digest('hex'), list: LIST, question: Q ?? null } : {}) } }
+const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict, ...(LIST ? { admin: ad, seen: v.seen ?? null, gaze: v.gaze ?? null } : {}) }, _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10), ...(LIST ? { table: 'r16-unified(seven+admin+gaze)', image: attempt, image_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(GAME, attempt))).digest('hex'), list: LIST, question: Q ?? null } : {}) } }
 fs.writeFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), JSON.stringify(out, null, 2) + '\n')
 if (pass) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, wip ? `${WIPDIR}/p${n}.png` : `story/${sid}/p${n}.png`))
 // 8회차: 새 낱말 원화의 원본 쪽이 통과하면 원화로 복사(얼린 원화는 건드리지 않는다)

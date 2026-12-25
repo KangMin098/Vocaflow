@@ -2,6 +2,8 @@
 // 13회차 그림 규칙 1(사용자 지시 2026-12-24) — 그리기 전 목록. 쪽마다 문장에서 「보여야 할 것」(물건·개수·색·관계·my/our 단서)과
 // 「없어야 할 것」을 적고, 프롬프트(prompts-json.mjs)와 판정(judge.mjs)에 같은 목록을 쓴다.
 // 같은 책의 같은 물건은 책 머리(LOOK)에서 색·모양을 한 번 정한다.
+// 16회차(사용자 지시 2026-12-25): 책의 색 기준은 「이미 통과한 쪽에서 가장 많이 쓰인 색」이다 — u4 하늘은 살구색(통과 쪽 p2~6·p8),
+//   u1 바다는 다른 쪽의 청록 바다·하늘은 연한 하늘색(p1·p3~6·p8). 판정표에 시선·몸 방향 칸(gaze_ok)을 더했다(u5 p3 고양이가 공 대신 보는 사람을 봄).
 // 책 물음(QUESTION)은 어드민 꾸러미 정본(읽기만): r12/unit-fit3-r3-stories.json(u1·u2·u5) · r13/unit-fit3-r4-held-stories.json(u4).
 //   choices·answer 는 정본의 0부터 센 그림 번호를 1부터 센 쪽 번호로 옮긴 것이다.
 // 이 네 편의 문장에는 my/our 단서가 없다(Dad·Mom 은 부르는 말) — 그래서 소유 단서 항목은 비어 있다.
@@ -22,7 +24,7 @@ export const LOOK = {
     'shoe = the shoe master shape, colored all yellow',
     'cookie = one round golden-brown cookie with dark-brown chocolate chips',
     'boat = one small wooden sailboat with one white triangle sail',
-    'place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship',
+    'place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship',
     'sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner',
   ],
   [U2]: [
@@ -46,7 +48,7 @@ export const LOOK = {
     'guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown',
     'radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna',
     'place = the same green paper meadow on every page; nobody is singing, no music notes',
-    'sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner',
+    'sky = the same plain evenly lit soft apricot (light peach-orange, about #FABD9D) paper sky on every page, the color of the other passed pages; never blue; no sun, no glow, no bright corner',
   ],
   [U5]: [
     'ball = the soccer master: one round black-and-white soccer ball',
@@ -96,10 +98,10 @@ const L = {
   [`${U4}/8`]: { must: ['radio, exactly 1, small rounded red-orange retro radio, round grille, two knobs, short antenna, on the meadow'], not: ['music notes or sound lines', 'text on the radio'] },
   [`${U5}/1`]: { must: ['soccer ball, exactly 1, black-and-white, on the grass field', 'a small white goal far behind'], not: ['any animal or character'] },
   [`${U5}/2`]: { must: ['dog, 1 (dog master), looking at the ball', 'soccer ball, exactly 1 (soccer master), on the grass in front'], not: ['kicking', 'a second ball'] },
-  [`${U5}/3`]: { must: ['cat, 1 (cat master), sitting, looking at the ball', 'soccer ball, exactly 1 (soccer master), on the grass in front'], not: ['kicking', 'a second ball'] },
+  [`${U5}/3`]: { must: ['cat, 1 (cat master), sitting, head, eyes and body turned toward the ball (looking at the ball, not at the viewer)', 'soccer ball, exactly 1 (soccer master), on the grass in front'], not: ['kicking', 'a second ball'] },
   [`${U5}/4`]: { must: ['duck, 1 (duck master), next to the ball', 'soccer ball, exactly 1 (soccer master)'], not: ['kicking', 'a second ball'] },
   [`${U5}/5`]: { must: ['pig, 1 (pig master), looking at the ball', 'soccer ball, exactly 1 (soccer master), on the grass in front'], not: ['kicking', 'a second ball'] },
-  [`${U5}/6`]: { must: ['horse, 1 (horse master), left, side-on, all four legs visible', 'soccer ball, exactly 1 (soccer master), lower right, far from the horse'], not: ['kicking', 'a second ball'] },
+  [`${U5}/6`]: { must: ['horse, 1 (horse master), left, side-on, all four legs visible, head turned toward the ball with neck lowered and muzzle pointing down at it (eyes on the ball, not on the viewer)', 'soccer ball, exactly 1 (soccer master), lower right, far from the horse'], not: ['kicking', 'a second ball'] },
   [`${U5}/7`]: { must: ['horse, 1 (horse master), close view, looking down at the ball', 'soccer ball, exactly 1 (soccer master), on the grass just in front of the front hooves', 'all hooves on the ground'], not: ['kicking', 'a second ball'] },
   [`${U5}/8`]: { must: ['horse, 1 (horse master), left', 'medal, exactly 1, round gold with a red ribbon, hanging on a small wooden post, right'], not: ['the horse wearing the medal', 'ball', 'podium'] },
 }

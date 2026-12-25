@@ -26,17 +26,18 @@ const OUTDIR = path.join(GAME, 'judge', 'gemini')
 const outFile = path.join(OUTDIR, `${id}-r${k}.json`)
 if (fs.existsSync(outFile)) {
   const prev = JSON.parse(fs.readFileSync(outFile, 'utf8'))
-  if (prev._meta?.image_sha256 === sha) { const v = Object.entries(prev).find(([x]) => x !== '_meta')[1]; console.log(JSON.stringify({ id, k, cached: true, verdict: v.verdict })); process.exit(0) }
+  if (prev._meta?.image_sha256 === sha && String(prev._meta?.table || '').startsWith('r16')) { const v = Object.entries(prev).find(([x]) => x !== '_meta')[1]; console.log(JSON.stringify({ id, k, cached: true, verdict: v.verdict })); process.exit(0) }
 }
 
 const B = { type: 'boolean' }
 const schema = {
   type: 'object',
-  required: ['verdict', 'checks', 'admin', 'count', 'fix', 'note', 'seen'],
+  required: ['verdict', 'checks', 'admin', 'count', 'fix', 'note', 'seen', 'gaze'],
   properties: {
     verdict: { type: 'string', enum: ['pass', 'fail'] },
     checks: { type: 'object', required: ['paper', 'match', 'pip', 'no-text', 'original', 'edges', 'sentence'], properties: { paper: B, match: B, pip: B, 'no-text': B, original: B, edges: B, sentence: B } },
-    admin: { type: 'object', required: ['match', 'extra', 'kid_ok', 'consistent', 'question_ok'], properties: { match: B, extra: B, kid_ok: B, consistent: B, question_ok: B } },
+    admin: { type: 'object', required: ['match', 'extra', 'kid_ok', 'consistent', 'question_ok', 'gaze_ok'], properties: { match: B, extra: B, kid_ok: B, consistent: B, question_ok: B, gaze_ok: B } },
+    gaze: { type: 'string' },
     count: { type: 'string' },
     fix: { type: 'string' },
     note: { type: 'string' },
@@ -62,11 +63,11 @@ if (errs.length) throw new Error(`출력 모양 어긋남: ${errs.slice(0, 3).jo
 const v = r.json
 const six = ['paper', 'match', 'pip', 'no-text', 'original', 'edges']
 const ad = v.admin
-const pass = six.every((x) => v.checks[x] === true) && v.checks.sentence === true && ad.match === true && ad.extra === false && ad.kid_ok === true && ad.consistent === true && ad.question_ok === true
+const pass = six.every((x) => v.checks[x] === true) && v.checks.sentence === true && ad.match === true && ad.extra === false && ad.kid_ok === true && ad.consistent === true && ad.question_ok === true && ad.gaze_ok === true
 const keyName = pass ? id : `${id}.r${k}`
 const out = {
-  [keyName]: { verdict: pass ? 'pass' : 'fail', checks: v.checks, admin: ad, count: v.count, fix: pass ? null : v.fix || null, note: v.note, seen: v.seen, judged_verdict: v.verdict },
-  _meta: { judge: 'gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)', model, modelVersion: r.modelVersion, at: new Date().toISOString(), table: 'r13-unified(seven+admin) · 쪽 판정과 같은 물음', image: path.relative(GAME, attempt).split(path.sep).join('/'), image_sha256: sha, seconds: Math.round((Date.now() - t0) / 1000), tokens: r.usage?.totalTokenCount ?? null },
+  [keyName]: { verdict: pass ? 'pass' : 'fail', checks: v.checks, admin: ad, count: v.count, fix: pass ? null : v.fix || null, note: v.note, seen: v.seen, gaze: v.gaze, judged_verdict: v.verdict },
+  _meta: { judge: 'gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)', model, modelVersion: r.modelVersion, at: new Date().toISOString(), table: 'r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음', image: path.relative(GAME, attempt).split(path.sep).join('/'), image_sha256: sha, seconds: Math.round((Date.now() - t0) / 1000), tokens: r.usage?.totalTokenCount ?? null },
 }
 fs.mkdirSync(OUTDIR, { recursive: true })
 fs.writeFileSync(outFile, JSON.stringify(out, null, 2) + '\n')
