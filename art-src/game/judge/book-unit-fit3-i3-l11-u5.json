@@ -1,13 +1,13 @@
 {
   "model": "claude-opus-5-5 · ai_review",
-  "reviewed_at": "2026-12-24T21:07:31.750Z",
+  "reviewed_at": "2026-12-25T02:22:52.302Z",
   "stories": [
     {
       "id": "unit-fit3-i3-l11-u5",
       "verdict": "fail",
       "question_ok": true,
-      "consistent": false,
-      "why": "고양이는 3쪽에만 있고 2·6쪽에는 없어 물음은 성립한다. 공·말·동물 모양은 쪽마다 같지만, 같은 종이 하늘이어야 할 배경이 1·2·7·8쪽은 파란 하늘, 3·4·5·6쪽은 분홍·살구빛 하늘로 바뀌어 장소가 일관되지 않는다.",
+      "consistent": true,
+      "why": "고양이는 3쪽에만 있고 보기 쪽 2·6쪽에는 없다. 흑백 축구공·갈색 말·초록 종이 풀밭·밝은 하늘색 하늘이 모든 쪽에서 같고(1쪽 하늘이 조금 더 짙은 정도), 글자·해·빛 번짐·차는 동작은 어느 쪽에도 없다.",
       "question": {
         "prompt_ko": "고양이는 어느 그림에 있었나요?",
         "target": "cat",
@@ -22,13 +22,14 @@
         "ball = the soccer master: one round black-and-white soccer ball",
         "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
         "medal = one round gold medal with a red ribbon",
-        "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+        "place = the same green paper grass field on every page; no animal is kicking",
+        "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
       ],
       "pages": [
         {
           "page": 1,
-          "match": false,
-          "extra": true,
+          "match": true,
+          "extra": false,
           "kid_ok": true,
           "seven": {
             "paper": true,
@@ -37,12 +38,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "왼쪽 위에 해 빛무리가 보이고, 보여야 할 멀리 있는 작은 흰 골대가 없다.",
+          "verdict": "pass",
+          "why": "풀밭에 흑백 축구공 1개, 뒤쪽 멀리 작은 흰 골대가 있고 동물·글자·해는 없다.",
           "image": "story/unit-fit3-i3-l11-u5/p1.png",
-          "image_sha256": "1d9812aef3d9e5643ae23316c25441a6f31ea54b5f338f2f212196ddd22fd4c2",
+          "image_sha256": "ee675ad719c64149bbe7cf7a228e2e6aa929dbd3d1c8c019c670b3e21c6104d1",
           "list": {
             "must": [
               "soccer ball, exactly 1, black-and-white, on the grass field",
@@ -59,14 +60,15 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 2,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
           "seven": {
             "paper": true,
@@ -75,12 +77,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "갈색 개 한 마리가 앞의 공 하나를 보고 있지만 왼쪽 위에 해 빛무리가 보인다.",
+          "verdict": "pass",
+          "why": "갈색 개 1마리가 앞 풀밭의 공 1개를 바라보고, 차는 동작은 없다.",
           "image": "story/unit-fit3-i3-l11-u5/p2.png",
-          "image_sha256": "caeb5d5eca8501692f23e295ca2ac306fee177eea424796daa842e8ae3d102e9",
+          "image_sha256": "e7b72801de1ca5487a73c5a80e1729ff247afa4224fa1058febc17a57838b55b",
           "list": {
             "must": [
               "dog, 1 (dog master), looking at the ball",
@@ -98,13 +100,14 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 3,
-          "match": true,
+          "match": false,
           "extra": false,
           "kid_ok": true,
           "seven": {
@@ -116,10 +119,10 @@
             "edges": true,
             "sentence": true
           },
-          "verdict": "pass",
-          "why": "주황 고양이 한 마리가 앉아 공 하나를 보고 있으며 금지 대상은 없다(하늘만 분홍빛).",
+          "verdict": "fail",
+          "why": "주황 고양이 1마리가 앉아 있고 공도 1개지만, 고양이는 공이 아니라 정면(독자)을 보고 있어 '공을 바라봄'을 채우지 못한다.",
           "image": "story/unit-fit3-i3-l11-u5/p3.png",
-          "image_sha256": "94803ee3a6062f40b2423e58270bacb33746fc77d0be8d2bc60fd76bf257bba4",
+          "image_sha256": "41660c7a3f3cfb6743d3cc8f2e1f7489ba7ae7542dcc202090f1948ef41ba2ec",
           "list": {
             "must": [
               "cat, 1 (cat master), sitting, looking at the ball",
@@ -137,7 +140,8 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         },
@@ -156,9 +160,9 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "노란 오리 한 마리가 공 하나 옆에 서 있고 차는 동작·글자·해는 없다.",
+          "why": "노란 오리 1마리가 공 1개 옆에 서 있고, 차는 동작은 없다.",
           "image": "story/unit-fit3-i3-l11-u5/p4.png",
-          "image_sha256": "752756b6dfe773d7765861d790b265c144e432debdeb9de9697863785ad6f297",
+          "image_sha256": "85f49c0b40ce99eebe1136e7c3d8f2d0a3a26d1c58a2412c0d4c3bf4abe57bde",
           "list": {
             "must": [
               "duck, 1 (duck master), next to the ball",
@@ -176,7 +180,8 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         },
@@ -195,9 +200,9 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "분홍 돼지 한 마리가 앞의 공 하나를 보고 있으며 금지 대상은 없다.",
+          "why": "분홍 돼지 1마리가 앞 풀밭의 공 1개를 바라본다.",
           "image": "story/unit-fit3-i3-l11-u5/p5.png",
-          "image_sha256": "465d74eab761bc6ed98b100fd2682a3911cc89e4e15dd2f65899ce9016a9fd49",
+          "image_sha256": "af8908040389aae231cb06e8494d942887f2ef74e36130f13271df7fa31525b0",
           "list": {
             "must": [
               "pig, 1 (pig master), looking at the ball",
@@ -215,7 +220,8 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         },
@@ -234,9 +240,9 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "갈색 말이 왼쪽에 네 다리가 다 보이게 서 있고 공 하나가 오른쪽 아래 멀리 있다(몸은 약간 비스듬한 측면).",
+          "why": "갈색 말이 왼쪽에 네 다리를 모두 보이며(머리는 약간 정면을 향한 3/4 측면) 서 있고, 공 1개는 오른쪽 아래 멀리 있다.",
           "image": "story/unit-fit3-i3-l11-u5/p6.png",
-          "image_sha256": "0950ff93b6091392dd96e65d7cbd53f24bf105daade0da4cf206aca8cc21d328",
+          "image_sha256": "711902cf19db98ae89cfe89d9e68555465d5926177548f134a15db0e4ce1c673",
           "list": {
             "must": [
               "horse, 1 (horse master), left, side-on, all four legs visible",
@@ -254,7 +260,8 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         },
@@ -273,7 +280,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "가까이 본 말이 앞발굽 앞 공 하나를 내려다보고 네 발굽이 모두 땅에 있다.",
+          "why": "가까이 잡은 말이 앞발굽 바로 앞의 공 1개를 내려다보고, 발굽은 모두 땅에 닿아 있다.",
           "image": "story/unit-fit3-i3-l11-u5/p7.png",
           "image_sha256": "79d07894401aedc61df0f0a736e928996461f420e2ce99a642c8bc779f700d0e",
           "list": {
@@ -294,14 +301,15 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 8,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
           "seven": {
             "paper": true,
@@ -310,12 +318,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "말 왼쪽·빨간 리본 금메달 하나가 오른쪽 기둥에 걸려 있으나 왼쪽 위 모서리에 옅은 해 빛무리가 보인다.",
+          "verdict": "pass",
+          "why": "왼쪽에 말, 오른쪽에 작은 나무 기둥에 걸린 빨간 리본 금메달 1개가 있고, 말은 메달을 걸지 않았으며 공·시상대는 없다.",
           "image": "story/unit-fit3-i3-l11-u5/p8.png",
-          "image_sha256": "95b91daee285366a5e3699b34e71ff0357baaf8eaa007c7e8253b2f5f0482c1e",
+          "image_sha256": "a78efe7df7bb9fe36179a0b4bb63c1f00a45d4c145693a7a7cac58dc36e26eda",
           "list": {
             "must": [
               "horse, 1 (horse master), left",
@@ -334,7 +342,8 @@
               "ball = the soccer master: one round black-and-white soccer ball",
               "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
               "medal = one round gold medal with a red ribbon",
-              "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
             ]
           }
         }
