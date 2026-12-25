@@ -1,0 +1,217 @@
+{
+  "scene": "island1.my-room",
+  "rev": 1,
+  "set": "pip-room",
+  "palette": "island1-dawn",
+  "note": "설계 §12 모양. 좌표 단위 m · Blender 기준 Z 위 · 앞 −Y. 자리(slot)의 xy 는 주인(host) 기준. 높이는 장면 빌드가 내려놓기 검사로 정한다. 카메라는 오른쪽 앞에서(왼쪽 벽이 뒤 배경이 되게 — 2.5D 에서 벽이 물건을 가리지 않음).",
+  "camera": {
+    "mode": "tabletop",
+    "az": 16,
+    "el": 36,
+    "render": [
+      1536,
+      1024
+    ],
+    "fov_deg": 32
+  },
+  "places": {
+    "floor.left": {
+      "xy": [
+        -0.235,
+        0.172
+      ]
+    },
+    "floor.center": {
+      "xy": [
+        0.12,
+        -0.1
+      ]
+    },
+    "floor.front": {
+      "xy": [
+        0.06,
+        -0.27
+      ]
+    },
+    "floor.pip": {
+      "xy": [
+        -0.17,
+        -0.15
+      ]
+    }
+  },
+  "pip": {
+    "at": "floor.pip",
+    "clip": "idle"
+  },
+  "things": [
+    {
+      "id": "bed",
+      "word": "bed",
+      "at": "floor.left",
+      "fixed": true
+    },
+    {
+      "id": "box",
+      "word": "box",
+      "at": "floor.center",
+      "fixed": true,
+      "can": [
+        "hold"
+      ],
+      "front_cut": 0.3
+    },
+    {
+      "id": "hat",
+      "word": "hat",
+      "at": "bed.on",
+      "owner": "pip"
+    },
+    {
+      "id": "cup",
+      "word": "cup",
+      "at": "floor.front"
+    }
+  ],
+  "slots": {
+    "bed.on": {
+      "host": "bed",
+      "rel": "on",
+      "xy": [
+        0.02,
+        0.0
+      ],
+      "accepts": [
+        "hat",
+        "cup"
+      ],
+      "phrase": "on the bed"
+    },
+    "bed.under": {
+      "host": "bed",
+      "rel": "under",
+      "xy": [
+        0.02,
+        -0.07
+      ],
+      "accepts": [
+        "hat",
+        "cup"
+      ],
+      "phrase": "under the bed"
+    },
+    "box.in": {
+      "host": "box",
+      "rel": "in",
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "accepts": [
+        "cup"
+      ],
+      "phrase": "in the box"
+    },
+    "box.on": {
+      "host": "box",
+      "rel": "on",
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "accepts": [
+        "hat"
+      ],
+      "phrase": "on the box"
+    },
+    "desk.on": {
+      "host": "desk",
+      "rel": "on",
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "accepts": [
+        "hat",
+        "cup"
+      ],
+      "phrase": "on the desk"
+    },
+    "pip.head": {
+      "host": "pip",
+      "rel": "on",
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "accepts": [
+        "hat"
+      ],
+      "phrase": "on Pip"
+    },
+    "pip.hands": {
+      "host": "pip",
+      "rel": "with",
+      "xy": [
+        0.0,
+        -0.07
+      ],
+      "accepts": [
+        "cup"
+      ],
+      "phrase": "with Pip",
+      "clip": "receive"
+    }
+  },
+  "tasks": [
+    {
+      "say": "Put the hat on Pip.",
+      "goal": {
+        "hat": "pip.head"
+      }
+    },
+    {
+      "say": "Put the cup on the desk.",
+      "goal": {
+        "cup": "desk.on"
+      }
+    },
+    {
+      "say": "Put the cup in the box.",
+      "goal": {
+        "cup": "box.in"
+      }
+    },
+    {
+      "say": "Put the hat under the bed.",
+      "goal": {
+        "hat": "bed.under"
+      }
+    },
+    {
+      "say": "Give the cup to Pip.",
+      "goal": {
+        "cup": "pip.hands"
+      }
+    },
+    {
+      "say": "The cup is in the box.",
+      "mode": "make",
+      "tiles": [
+        "The",
+        "cup",
+        "is",
+        "in",
+        "on",
+        "the",
+        "box"
+      ],
+      "goal": {
+        "cup": "box.in"
+      }
+    }
+  ],
+  "narrate": {
+    "moved": "The {thing} is {phrase}."
+  }
+}

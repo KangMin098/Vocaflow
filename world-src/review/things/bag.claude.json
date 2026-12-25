@@ -1,0 +1,42 @@
+{
+ "id": "thing.bag",
+ "word": "bag",
+ "renders": {
+  "front": "b73f4b3e5a603442f6a9d41040a1ae255ebf63a3158d47fd0afd61aa9d4ef9c2",
+  "side": "fc5d442b084197bcd4f5a5fb5f542b1c0c1eb7bce0f11c2dc8bb5f835535f9b8",
+  "top": "d1d239f76401d6a29658e0a0e0bf820627c4c7e06d6b2319bfedcf12adfdf0d2",
+  "back": "e49a45374835f7463d68d2e23a40dfc2dad505b424e8cb5110d7b704ea3d9fd7"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "bag",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt surface with white dashed stitching; reads as felt craft.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "책가방으로 잘 읽히지만 전체가 한 가지 초록이라 덩어리감이 강하고 어깨끈이 뒷면에서 떠 있다.",
+   "fix": "앞주머니나 끈 색을 대비 색으로 바꿔 부분을 구분한다.",
+   "blind_key": "x04"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "초록 두 톤 배낭과 앞주머니는 같지만 3D의 어깨끈이 원화의 납작한 펠트 띠가 아닌 둥근 관 형태이고 흰 점선 바느질이 추가돼 있다."
+  }
+ },
+ "at": "2026-12-25T03:46:04.897Z",
+ "pass": true
+}

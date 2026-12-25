@@ -1,0 +1,121 @@
+{
+ "id": "pip",
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "renders": {
+  "views": "25773aa70b6345d2cc77a0fe4b55e56067ebc069e3a2f1e507e41ed19c8fd15a",
+  "poses": "f01a6cda4bd67fb8c8c5540ae69123c42af30e51e71327c740b5dc5306ddaa1f"
+ },
+ "items": {
+  "same_character": true,
+  "gills": false,
+  "beanie_and_shell": false,
+  "outfit_and_compass": true,
+  "face": true,
+  "palette": true,
+  "proportions": true,
+  "papercraft": false
+ },
+ "poses": {
+  "idle": true,
+  "walk": true,
+  "listen": false,
+  "tilt": true,
+  "point": false,
+  "cheer": true,
+  "sit": true,
+  "sleep": false,
+  "receive": false,
+  "talk": false
+ },
+ "raw": {
+  "items": {
+   "same_character": {
+    "ok": true,
+    "note": "원작 캐릭터의 기본 외형과 특징을 잘 반영하고 있습니다."
+   },
+   "gills": {
+    "ok": false,
+    "note": "아가미 돌기의 정교한 주름 디테일과 볼륨감이 단순화되었습니다."
+   },
+   "beanie_and_shell": {
+    "ok": false,
+    "note": "비니 상단의 조개 장식 형태와 골판지 질감이 다소 뭉개져 있습니다."
+   },
+   "outfit_and_compass": {
+    "ok": true,
+    "note": "의상과 나침반 펜던트 배치가 원작과 잘 부합합니다."
+   },
+   "face": {
+    "ok": true,
+    "note": "눈, 입, 볼터치의 위치와 표정이 대체로 일치합니다."
+   },
+   "palette": {
+    "ok": true,
+    "note": "분홍, 초록, 노랑, 남색의 색상 조합이 원작과 유사합니다."
+   },
+   "proportions": {
+    "ok": true,
+    "note": "머리와 몸통, 팔다리의 비율이 무난하게 구현되었습니다."
+   },
+   "papercraft": {
+    "ok": false,
+    "note": "종이 접기와 펠트 특유의 질감 표현이 평평한 3D 셰이딩에 가깝습니다."
+   }
+  },
+  "poses": {
+   "idle": {
+    "reads": true,
+    "note": "가만히 서 있는 대기 상태가 명확합니다."
+   },
+   "walk": {
+    "reads": true,
+    "note": "한쪽 발을 내딛는 걷기 동작이 잘 전달됩니다."
+   },
+   "listen": {
+    "reads": false,
+    "note": "기울임 정도가 약해 귀를 기울여 듣는 동작으로 보이기 어렵습니다."
+   },
+   "tilt": {
+    "reads": true,
+    "note": "고개를 갸웃거리는 귀여운 동작이 인지됩니다."
+   },
+   "point": {
+    "reads": false,
+    "note": "팔을 든 각도가 모호하여 무언가를 가리키는 손동작이 불명확합니다."
+   },
+   "cheer": {
+    "reads": true,
+    "note": "양팔을 올리고 점프하는 응원 동작이 잘 보입니다."
+   },
+   "sit": {
+    "reads": true,
+    "note": "바닥에 얌전히 앉은 형태가 식별됩니다."
+   },
+   "sleep": {
+    "reads": false,
+    "note": "고개만 숙인 채 눈이 감기지 않아 자는 모습으로 보이지 않습니다."
+   },
+   "receive": {
+    "reads": false,
+    "note": "두 손을 앞으로 모아 받는 포즈가 명확하지 않습니다."
+   },
+   "talk": {
+    "reads": false,
+    "note": "입 모양의 변화가 크지 않아 말하는 모습이 잘 읽히지 않습니다."
+   }
+  },
+  "safe_ok": true,
+  "shortfalls": [
+   "종이와 펠트 느낌의 질감 셰이더 및 접힘선 디테일 보강",
+   "수면, 말하기 포즈를 위한 눈감기 및 입 열림 페이셜 리깅 보완",
+   "가리키기, 받기 등 핵심 손동작의 실루엣 및 가독성 개선",
+   "아가미와 비니 조개 장식의 모델링 입체감 수정"
+  ]
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:18:24.146Z"
+}

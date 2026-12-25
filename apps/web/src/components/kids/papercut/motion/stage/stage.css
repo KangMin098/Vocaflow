@@ -1,0 +1,3 @@
+/* 문장 기차의 낱말 — 칸 위를 따라다니는 글자 */
+.st-train { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+.st-train span { position: absolute; left: 0; top: 0; color: #2b2440; font: 700 42px/1 var(--pc-font, "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif); white-space: nowrap; will-change: transform; }

@@ -1,0 +1,31 @@
+{
+  "unit-done": { "seq": "unit-done", "ms": 2500, "skippable": true, "steps": [
+    { "at": 0, "part": "build", "move": "land", "sound": "drop" },
+    { "at": 480, "part": "pip", "move": "cheer" },
+    { "at": 700, "part": "line", "move": "say" } ] },
+  "unit-done-short": { "seq": "unit-done-short", "ms": 1000, "skippable": true, "steps": [
+    { "at": 0, "part": "build", "move": "land", "sound": "drop" },
+    { "at": 480, "part": "pip", "move": "cheer" } ] },
+  "level-up": { "seq": "level-up", "ms": 4000, "skippable": true, "steps": [
+    { "at": 0, "part": "build", "move": "land", "sound": "drop" },
+    { "at": 450, "part": "sky", "move": "dusk" },
+    { "at": 900, "part": "castle.gate", "move": "open", "sound": "open" },
+    { "at": 1200, "part": "castle.window", "move": "light" },
+    { "at": 1400, "part": "castle.lantern", "move": "light" },
+    { "at": 1500, "part": "castle.flag", "move": "raise", "sound": "finish" },
+    { "at": 1500, "part": "pip", "move": "cheer" },
+    { "at": 1950, "part": "line", "move": "say" } ] },
+  "level-up-short": { "seq": "level-up-short", "ms": 1000, "skippable": true, "steps": [
+    { "at": 0, "part": "build", "move": "land", "sound": "drop" },
+    { "at": 350, "part": "castle.window", "move": "light" },
+    { "at": 350, "part": "castle.lantern", "move": "light" },
+    { "at": 480, "part": "pip", "move": "cheer" } ] },
+  "guest-comes": { "seq": "guest-comes", "ms": 1300, "skippable": true, "steps": [
+    { "at": 0, "part": "guest", "move": "arrive", "sound": "swish" },
+    { "at": 1000, "part": "pip", "move": "startle" } ] },
+  "guest-opens": { "seq": "guest-opens", "ms": 3000, "skippable": true, "steps": [
+    { "at": 0, "part": "guest", "move": "open", "sound": "flip" },
+    { "at": 700, "part": "line", "move": "say" },
+    { "at": 1700, "part": "pip", "move": "cheer", "sound": "gift" },
+    { "at": 2300, "part": "guest", "move": "leave" } ] }
+}

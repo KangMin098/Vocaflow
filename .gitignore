@@ -154,6 +154,7 @@ scripts/dict/SLUR_CANDIDATES.json
 !.agents/skills/book-catalog/
 .claude/skills/*
 !.claude/skills/vocaflow-design/
+!.claude/skills/play-world-blender/
 .claude/_disabled/
 skills-lock.json
 
@@ -321,3 +322,10 @@ scripts/textbook/cover-art-runs/
 
 # Play 열린 영상 반입 작업 폴더(원본·재생판·검수 프레임 — 재생성 가능 · scripts/play/open-video/intake.ts)
 scripts/play/open-video/work/
+
+# 세계 공장 재생성 산출물(장부에 sha — node world-src/blender.mjs 로 같은 값 재생성)
+apps/web/public/kids/world/cards/
+apps/web/public/kids/world/scenes/*/cards/
+apps/web/public/kids/world/scenes/*/render.png
+apps/web/public/kids/world/scenes/*/composite-start.png
+apps/web/public/kids/world/scenes/*/goal-*.png

@@ -1,0 +1,41 @@
+{
+ "id": "thing.cat",
+ "word": "cat",
+ "renders": {
+  "front": "db69aa26cac906664d7b18a12c796436fbed2e33d2230d111955896b1c78ef65",
+  "side": "b86ea97457793c048c04037f41f98969a4f3a3cd93cdb71cc305fef33bb4baee",
+  "top": "ede108ee7de2ed2d0f4d31fe936230402e0285a243d19b7f2142cd95f9db2fca",
+  "back": "14bb1a200564b11e6e009977239bfb159fe71d4a88508f1025a51902d82c0f4b"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cat",
+   "papercraft_ok": true,
+   "papercraft_note": "종이 공예 및 펠트 질감의 솔기와 형태가 잘 표현되어 수공예 느낌을 줍니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "고양이의 수염, 귀, 꼬리 등 특징이 명확하고 아기자기하여 유아용으로 적합합니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원본의 부드러운 펠트 느낌에 비해 3D 모델은 종이 접기 특유의 각진 형태와 입체적으로 튀어나온 수염 표현에서 가장 큰 차이를 보입니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:39:42.199Z",
+ "pass": true
+}

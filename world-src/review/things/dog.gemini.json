@@ -1,0 +1,41 @@
+{
+ "id": "thing.dog",
+ "word": "dog",
+ "renders": {
+  "front": "b8ec636661912f8170060c41fbb7e1a4b4922581c52ec87726845057a66f4c80",
+  "side": "37ee915bd58db4461a11b26299e93c2da16d2680980520138de6f9fa1852dc73",
+  "top": "4039a50525b09a1a703d76207ca9feda60f9a01a136ae12ec3012b19506c0e84",
+  "back": "a11b51b517a5abb5f575899aaf41e632cfa7177cdff07130b20e621c3c77c622"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "dog",
+   "papercraft_ok": true,
+   "papercraft_note": "종이 및 펠트 공예 특유의 솔기와 무광 재질감이 잘 표현되어 있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "측면 뷰에서 코와 입 파츠가 얼굴 표면과 분리되어 공중에 떠 있는 심각한 렌더링 오류가 있습니다.",
+   "fix": "측면 시점에서 코와 입 요소가 얼굴 표면에 정상적으로 부착되도록 모델링을 수정해주세요."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델이 2D 원화보다 색감이 다소 밝은 주황빛을 띠며, 측면에서 볼 때 코 부품이 얼굴 표면에서 살짝 떠 있는 차이가 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:40:02.589Z",
+ "pass": true
+}

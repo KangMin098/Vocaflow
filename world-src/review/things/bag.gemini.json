@@ -1,0 +1,41 @@
+{
+ "id": "thing.bag",
+ "word": "bag",
+ "renders": {
+  "front": "b73f4b3e5a603442f6a9d41040a1ae255ebf63a3158d47fd0afd61aa9d4ef9c2",
+  "side": "fc5d442b084197bcd4f5a5fb5f542b1c0c1eb7bce0f11c2dc8bb5f835535f9b8",
+  "top": "d1d239f76401d6a29658e0a0e0bf820627c4c7e06d6b2319bfedcf12adfdf0d2",
+  "back": "e49a45374835f7463d68d2e23a40dfc2dad505b424e8cb5110d7b704ea3d9fd7"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "bag",
+   "papercraft_ok": true,
+   "papercraft_note": "펠트 질감과 스티치 디테일이 살아있어 수공예 느낌이 잘 납니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "가방의 형태와 질감 표현은 훌륭하지만 어깨 끈 일부가 공중에 떠 있거나 끊어진 것처럼 보입니다.",
+   "fix": "어깨 끈이 가방 본체에 자연스럽게 연결되도록 모델링을 수정하세요."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델에는 가방 전면과 앞주머니에 흰색 스티치 점선 디테일이 들어가 있는 점이 2D 원화와 가장 큰 차이점입니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:39:12.737Z",
+ "pass": true
+}

@@ -1,0 +1,35 @@
+{
+  "bridge-falls": {
+    "seq": "bridge-falls", "ms": 3600, "skippable": true,
+    "steps": [
+      { "at": 0, "part": "bridge.plank", "move": "rest", "n": 0 },
+      { "at": 0, "part": "bridge.plank", "move": "rest", "n": 1 },
+      { "at": 0, "part": "bridge.plank", "move": "rest", "n": 2 },
+      { "at": 0, "part": "bridge.plank", "move": "rest", "n": 3 },
+      { "at": 300, "part": "pip", "move": "walk", "to": "edge" },
+      { "at": 1250, "part": "bridge.plank", "move": "fall", "n": 0, "sound": "drop" },
+      { "at": 1430, "part": "bridge.plank", "move": "fall", "n": 1 },
+      { "at": 1610, "part": "bridge.plank", "move": "fall", "n": 2, "sound": "drop" },
+      { "at": 1790, "part": "bridge.plank", "move": "fall", "n": 3 },
+      { "at": 1850, "part": "pip", "move": "startle" },
+      { "at": 2600, "part": "pip", "move": "walk", "to": "home" }
+    ]
+  },
+  "castle-wakes": {
+    "seq": "castle-wakes", "ms": 6000, "skippable": true,
+    "steps": [
+      { "at": 0, "part": "pip", "move": "run", "to": "door" },
+      { "at": 100, "part": "sky", "move": "dusk" },
+      { "at": 700, "part": "castle.gate", "move": "open", "sound": "open" },
+      { "at": 1700, "part": "castle.window", "move": "light", "n": 0, "say": "heard" },
+      { "at": 2600, "part": "castle.window", "move": "light", "n": 1, "say": "heard" },
+      { "at": 3500, "part": "castle.window", "move": "light", "n": 2, "say": "heard" },
+      { "at": 4400, "part": "castle.window", "move": "light", "n": 3, "say": "heard" },
+      { "at": 5300, "part": "castle.flag", "move": "raise", "n": 0, "sound": "finish" },
+      { "at": 5300, "part": "castle.flag", "move": "raise", "n": 1 },
+      { "at": 5300, "part": "castle.lantern", "move": "light", "n": 0 },
+      { "at": 5300, "part": "castle.lantern", "move": "light", "n": 1 },
+      { "at": 5350, "part": "pip", "move": "cheer" }
+    ]
+  }
+}

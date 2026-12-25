@@ -1,0 +1,42 @@
+{
+ "id": "thing.cat",
+ "word": "cat",
+ "renders": {
+  "front": "db69aa26cac906664d7b18a12c796436fbed2e33d2230d111955896b1c78ef65",
+  "side": "b86ea97457793c048c04037f41f98969a4f3a3cd93cdb71cc305fef33bb4baee",
+  "top": "ede108ee7de2ed2d0f4d31fe936230402e0285a243d19b7f2142cd95f9db2fca",
+  "back": "14bb1a200564b11e6e009977239bfb159fe71d4a88508f1025a51902d82c0f4b"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": false,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cat",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt-like stitched panels and seams read as handmade plush/felt; orange mottled texture slightly dirty.",
+   "confusable_with": "dog",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "고양이로 바로 읽히지만 수염이 옆·위에서 머리 밖으로 뻣뻣하게 튀어나와 떠 보이고 줄무늬 조각이 이마에 들떠 있다.",
+   "fix": "수염을 얼굴 표면에 붙도록 짧게 줄이고 이마 줄무늬 조각을 표면에 밀착시킨다.",
+   "blind_key": "x01"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 깨끗한 펠트에 굵은 갈색 줄무늬인데 3D는 얼룩진 더러운 질감과 각진 저폴리 머리, 긁힌 듯한 작은 줄무늬라 재질감이 크게 다르다."
+  }
+ },
+ "at": "2026-12-25T03:46:04.825Z",
+ "pass": false
+}

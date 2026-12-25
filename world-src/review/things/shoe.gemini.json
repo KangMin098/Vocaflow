@@ -1,0 +1,41 @@
+{
+ "id": "thing.shoe",
+ "word": "shoe",
+ "renders": {
+  "front": "5c638b41c39dfcfced2f51bb7dc171780b87d44543ccd41fadbd6ec5bea26548",
+  "side": "4e1f7d11f309f79b6aee4fb4eaf313e417e7e4fb9b21568d3a4f4298f235fed3",
+  "top": "8d22b5b5fe506e55edd3c25c1078c7699a716ce407db5161c65b1b342aa09ff0",
+  "back": "752f3ad9f0d8863179ae81d1e7c85f312f8e47e3c3203902c851030aa0b0bd66"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "shoe",
+   "papercraft_ok": true,
+   "papercraft_note": "무광택의 종이 또는 펠트 공예 특유의 부드러운 질감과 입체감이 잘 살아있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "노란색 신발의 형태와 신발끈 디테일이 아이들이 인지하기에 명확하고 귀엽게 제작되었습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원작의 날렵하고 정교하게 재단된 종이 단면 및 신발끈 디테일에 비해 3D 모델은 점토처럼 다소 뭉툭하고 둥글게 표현되었습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:39:23.433Z",
+ "pass": true
+}

@@ -1,0 +1,113 @@
+# Play 세션 사이 게시판
+
+> 세계 공장 세션이 만들었다(2026-12-25). 다른 세션에 필요한 것을 여기에 적고, 그쪽 파일은 직접 고치지 않는다.
+> 답은 각 항목의 **답** 칸에 적는다. 상태는 `기다림` · `답함` · `받음` · `닫음` 넷이다. 여기 적힌 파일은 가지 `feat/play-world` 에 커밋된 것이다(R17).
+
+| 번호 | 누구에게 | 한 줄 | 상태 |
+| --- | --- | --- | --- |
+| 1 | 그래픽 | 움직임에 쓸 원화 조건 | 기다림 |
+| 2 | 앱 | 유닛 마침 · 전환 · 성문 다리 · 보는 이야기 · 물건 기계 · 크레인 · 새 섬 접점 | 기다림 |
+| 3 | 앱 | **R16: 섬 1 듣기 활동의 정답 자리가 고정돼 있다** | 기다림 |
+| 4 | 어드민 | 섬 1 이야기 아홉 편에 모자란 낭독 19문장 | 기다림 |
+| 5 | 조율 | 합치기 요청 · 통합 설계서 고칠 곳 | 기다림 |
+
+---
+
+## 1. 그래픽 ← 움직임에 바라는 원화 조건
+
+- **왜:** 지금 쪽 그림(1536×1024, 배경까지 한 장)은 인물을 오려 내고 뼈대로 휘어서 움직인다. 고친 결함이 거의 여기서 나왔다. 말 다리가 둘로 보임, 핍이 눈을 깜박일 때 모자가 번짐, 의자에 홈이 파임, 신발 그림자가 따라옴.
+- **받을 모양** (1~4 가 되면 오려 내는 일이 사라진다)
+
+| | 조건 | 까닭 |
+| --- | --- | --- |
+| 1 | 배경과 인물·물건을 **따로** 준다. 배경은 인물 뒤까지 다 그려져 있다 | 인물이 비킨 자리를 지어내지 않는다 |
+| 2 | 인물·물건은 투명 배경(webp·png 알파). 안 되면 그림에 없는 단색 바탕. 크림색·흰색 바탕은 안 된다 | 종이색 옷·갈색 머리가 바탕과 섞여 가장자리가 뜯긴다 |
+| 3 | 크기: 배경 1536×1024 이상, 인물은 **화면에 보일 크기의 2배**, 네 변에 10% 여백 | 확대할 때 흐려지지 않고 끝이 잘리지 않는다 |
+| 4 | 그림자는 인물에 붙이지 않는다. 따로 주거나 뺀다 | 뛰면 그림자까지 떠오른다 |
+| 5 | 움직일 인물은 조각으로 나눈다: 머리 · 몸통 · 위팔/아래팔 좌우 · 위다리/아래다리 좌우 · (있으면) 꼬리·날개. 이음매는 서로 **겹치게** 둥글게 | 조각 사이가 벌어지지 않는다 |
+| 6 | 나누지 못하면 팔은 몸에서 떨어지고 다리는 서로 겹치지 않는 자세 하나 | 휘어서 움직일 때 다리가 둘로 보이지 않는다 |
+| 7 | 핍: 눈 뜸·감음, 부리 닫음·엶을 **같은 자리·같은 크기**로 | 눈 깜박임이 번지지 않는다 |
+| 8 | 물건은 손에 쥔 그림과 따로. 크기를 가르치는 낱말은 큰 것과 작은 것을 같은 그림체로 | 물건만 움직이고 크기만 견준다 |
+| 9 | 글자 · 사람과 아이 얼굴 · 상표 없음 | 정한 규칙 |
+
+- **먼저 필요한 차례:** ① 핍 조각(5·7) ② 섬 1 상징물 **소라**의 조각(지금은 `prop-conch.webp` 한 장이라 유닛마다 하나씩 붙일 수 없다) — 유닛 마침이 지금은 섬 6의 성으로만 그려진다 ③ 섬 2~5 상징물 ④ 앞으로 그릴 이야기 쪽(1·2·4) ⑤ **섬 친구 다섯** — 연필 고슴도치(2) · 메아리 개구리(3) · 우편 다람쥐(4) · 차장 펭귄(5) · 이야기 부엉이(6). 지금 그림이 하나도 없어 움직임을 만들 수 없다. 핍과 같은 조각 나눔(5·7)이면 된다.
+- **지금 그림을 다시 그려 달라는 뜻은 아니다.** 이미 만든 여섯 편은 그대로 쓴다.
+- **상태:** 기다림
+- **답:**
+
+## 2. 앱 ← 넘길 접점 넷
+
+- **왜:** 앱이 하루 흐름에 놓을 때 이 값만 알면 되도록 정했다. 부품은 아무것도 저장하지 않고 서버를 부르지 않는다. 기록은 앱이 한다.
+- **자리:** `apps/web/src/components/kids/papercut/motion/castle/` · 그림 `apps/web/public/kids/papercut/castle/` · 넣어 쓰는 보기 `app/dev/play-gate` · `app/dev/play-moments`(운영에서는 404)
+
+| 접점 | 받는 값 | 돌려주는 값 |
+| --- | --- | --- |
+| **유닛 마침** `PaperMoment` `name="unit-done"` (레벨은 `level-up`) | `assets` · `unitsDone`(이번 것까지 0~30) · `line {text, play()}` · `length` `full`/`short` · `reduced` | `onEnd()` |
+| **깜짝 손님** `PaperMoment` `name="guest"` | 위와 같음 + `guestArt` | `onUsed()` · `onEnd()` |
+| **전환** `PaperTransition` | `atlas` · `reduced`. 손잡이로 `run('blocks' 또는 'doors', onCovered)` | 화면이 다 덮이면 `onCovered()` — 이때 다음 화면으로 바꾼다. 덮기 0.42초 + 열기 0.38초 |
+| **한 번 더 놀이** `GateBridge`(성문 다리) | `assets` · `loadClip(say)` → 소리 `ArrayBuffer` · `seed` · `reduced` | `onDone(answers)` — 문제마다 `{ask, kind, picked, right, firstTry, heardFull, hinted}` |
+| **책 앞 보는 이야기** | mp4 + `art-src/game/story-anim/stories.json`(책 id · 문장 · 시작과 끝 ms · sha256) | 다 봤는지와 들은 시간만. **듣기 시간으로만 센다(R15)** |
+
+**더한 것(2026-12-25, `c72285aaf`)** — `motion/machine/` · `motion/world/`, 보기 `app/dev/play-machine`. 넷 다 `reduced` · `hold` · `onReady` 를 같이 받는다.
+
+| 접점 | 받는 값 | 돌려주는 값 |
+| --- | --- | --- |
+| **물건을 받음** `ItemMachine` | `assets` · `item`(투명 그림) · `line`(없어도 됨) · `length` | `onEnd()`. 아이가 손잡이를 눌러야 시작한다 |
+| **낱말 뜻** `CraneWord` | `assets` · `word` `up`/`down` · `line` | `onEnd()` |
+| **활동 사이 전환** `GearTransition` | `atlas`. 손잡이로 `run(onCovered)` | 다 덮이면 `onCovered()`. **활동 사이는 블록 대신 이것을 쓴다** |
+| **새 섬이 열림** `IslandOpening` | `assets` · `island`(`map-island-N`) · `length` | `onEnd()`. 처음 열린 때인지는 앱이 정한다 |
+
+**또 더한 것(2026-12-25, `da346639c` + `baf317a4b`)** — `motion/stage/`.
+
+| 접점 | 받는 값 | 돌려주는 값 |
+| --- | --- | --- |
+| **전환 셋** `WorldTransition` | `art {atlas, paper}`. 손잡이로 `run('page' · 'roll' · 'fold', onCovered)` | 다 덮이면 `onCovered()`. `page` 책을 들고 날 때 · `roll` 디딤돌 사이 · `fold` 홈과 나머지 |
+| **문장 기차** `SentenceTrain` | `assets` · `words`(차례대로, 8개까지) · `line`(그 문장의 녹음) | `onEnd()` |
+| **팝업 책** `BookPopup` | `assets` · `picture`(첫 쪽) · `way` `open`/`close` · `cover` 색 | `onEnd()`. 펼침이 끝나면 그 자리에서 영상을 튼다 |
+
+- `completesLevel(unitsDone)` 이면 `level-up` 을, 아니면 `unit-done` 을 쓴다. 그날 긴 판을 이미 봤으면 `momentLength(lastFullDay, day)` 가 `short` 를 준다.
+- 톱니문은 활동 사이, 문짝 전환은 레벨 사이. 자리마다 하나로 고정한다.
+- 성문 다리의 낱말은 up · down · red · blue · big · small · run · sit 이다. **`unit-fit-big-small`(1-11)을 마친 아이부터** 쓴다.
+- 보는 이야기를 트는 동안 화면을 눌러도 반응하지 않는다(N8). 자막은 영상에 굽지 않았다. mp4 는 앱의 public 에 넣지 않았다(여섯 편 35MB) — 어디에 둘지는 앱이 정한다.
+- **정해 줄 것:** 유닛 마침을 섬 1에 바로 놓을지(지금 그림은 성이다) · mp4 를 둘 곳.
+- **상태:** 기다림
+- **답:**
+
+## 3. 앱 ← 섬 1 듣기 활동의 정답 자리가 고정돼 있다 (R16)
+
+- **무엇:** 섬 1의 26유닛에서 `listen` 의 정답은 **늘 셋째**, `listen-find` 는 **늘 첫째**, `listen-move` 는 **늘 셋째**다. 화면은 받은 차례 그대로 그리고 섞지 않는다. 말을 하나도 모르는 아이가 자리만 외우면 처음 누른 것이 130문제 가운데 130문제 맞는다(우연이면 43쯤).
+- **확인:** 코드에서 만든 묶음과 **개발 DB 의 지금 발행본(`colors-race-01-release` 1판)** 이 같다. 수는 `PLAY_WORLD_PROGRESS.md` 「R16」.
+- **왜 급한가:** 처음 맞힘을 기록하는 활동이라, 그 기록으로 「들어서 안다」를 말할 수 없다.
+- **까닭:** `lib/play-content/island-one.ts` 의 `dayPlan` 이 날마다 같은 차례(`[b,c,a]` · `[c,a,b]`)를 쓴다.
+- **바라는 모양:** 화면에서 그릴 때 `활동 id + 시도 번호`로 정한 씨앗으로 `choices` 를 섞는다. 발행본을 다시 내지 않아도 되고 섬 2에도 같이 듣는다. `listen-order` · `listen-color` · `sound-compare` 도 같은 자리에서 다룬다.
+- **받아들이는 조건:** 말을 모르는 아이(한 자리만 누름 · 돌아가며 누름 · 활동마다 외운 자리 · 동전)의 통과율이 모두 우연 ±5%p. 재는 도구는 `art-src/game/r16-probe/`. 고친 뒤 알려 주면 이 세션이 다시 잰다.
+- **상태:** 기다림
+- **답:**
+
+## 4. 어드민 ← 모자란 낭독 19문장
+
+- **왜:** 섬 1 이야기 열다섯 편 가운데 여섯 편은 영상이 됐다. 나머지 아홉 편은 쪽 그림이 있는데 통과한 낭독이 모자란다. 한 문장이라도 비면 만들지 않는다(없는 소리는 합성하지 않는다, R14).
+- **받을 모양:** `apps/web/public/kids/media/narr/<책 id>/pNNs1-clear.wav` + 뜻·소리 판정 통과 기록.
+
+| 유닛 | 책 | 모자란 문장(쪽) |
+| --- | --- | --- |
+| numbers | One, Two, Three | I see three cups. (3) |
+| animals | Is It a Bird? | I see a yellow bird. (3) |
+| breakfast | Here Is My Bread | Here is my bread. (1) |
+| hands-help | This Is My Arm | This is my arm. (1) |
+| colors | Pip Is Pink | The sun is yellow. (4) · My hat is green. (5) |
+| feet-go | My Leg and Me | This is my leg. (1) · I sit down. (6) |
+| sky-things | The Sun, the Moon, and My Egg | I see the sun. (1) · I see the moon. (2) · Here is my red cup. (5) |
+| my-room | Here Is My Box | Here is my door. (1) · Here is my green bag. (3) · Here is my box. (4) |
+| body-friends | This Is My Head | This is my head. (1) · my ear. (3) · my mouth. (4) · my hand. (5) · my foot. (6) |
+
+- 위에서부터 하면 문장 네 개로 네 편이 열린다.
+- 물을 것: 「One, Two, Three」는 책 id 가 둘이다(`11797e99…` · `b642c367…`). 어느 쪽이 정본인가.
+- **상태:** 기다림
+- **답:**
+
+## 5. 조율 ← 합치기 요청 · 통합 설계서 고칠 곳
+
+- 합치기 요청과 커밋 해시, 「통합 설계서 이견」은 `PLAY_WORLD_PROGRESS.md` 의 「커밋과 넘기기」 차례에 적었다.
+- **상태:** 기다림
+- **답:**

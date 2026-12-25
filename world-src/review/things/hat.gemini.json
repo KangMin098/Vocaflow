@@ -1,0 +1,41 @@
+{
+ "id": "thing.hat",
+ "word": "hat",
+ "renders": {
+  "front": "68f2eaf21fae1fe219cf63870074dfbb0dea6bbd7154b654ad1ec7fb572951bf",
+  "side": "825eb17a7f1b8d66bd64a2c47841d61ddb28b003343ddc604d60763b3eadcfce",
+  "top": "b39502bc44ad73951d735521ec01f30c9c60c2cbbfbc11370072e14f19d9e8b8",
+  "back": "dcf466eb94ad28f75aa381bf8a115749b807aa3f10fae67ee796d2318484d868"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "hat",
+   "papercraft_ok": true,
+   "papercraft_note": "무광의 부드러운 펠트 재질과 스티치 라인이 핸드메이드 느낌을 잘 살려줍니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "초록색 벙거지 모자의 형태와 질감이 깔끔하고 명확하게 구현되었습니다.",
+   "fix": "모자 띠나 작은 장식 디테일을 더하면 모자라는 인식이 더욱 쉬워집니다."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "전체적인 형태와 초록색 종이 질감은 매우 유사하지만, 3D 모델의 모자 챙 테두리가 원본에 비해 약간 더 두툼하고 둥글게 표현되어 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:37:30.273Z",
+ "pass": true
+}
