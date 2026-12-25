@@ -24,7 +24,8 @@ const WIPDIR = `story/_wip/${sid}`
 const wip = fs.existsSync(path.join(GAME, WIPDIR, `p${n}.r${k}.png`))
 const attempt = wip ? `${WIPDIR}/p${n}.r${k}.png` : `story/${sid}/p${n}.r${k}.png`
 if (!fs.existsSync(path.join(GAME, attempt))) throw new Error(`없음: ${attempt}`)
-const refs = refsFor(page)
+// 18회차: 같은 책 앞 쪽이 아직 책 폴더에 없으면(둘째 판정 Codex 대기) _wip 의 첫 판정 통과본을 본다
+const refs = refsFor(page).map((r) => { const m = /^story\/([\w-]+)\/(p\d+\.png)$/.exec(r); return m && !fs.existsSync(path.join(GAME, r)) && fs.existsSync(path.join(GAME, `story/_wip/${m[1]}/${m[2]}`)) ? `story/_wip/${m[1]}/${m[2]}` : r })
 const images = [attempt, ...refs]
 // 8회차: 다섯째 첨부부터 원화·같은 책 앞 쪽 — 판정자에게 무엇인지 알린다
 const extra = refs.slice(3).map((f, i) => `${i + 5}번째 첨부: ${f.startsWith('story/masters/') ? `원화(${path.basename(f, '.png')}) — 이 대상은 원화와 같은 모양·비율·색이어야 한다(문장이 다른 색을 말하면 그 색)` : `같은 책 앞 쪽 통과 그림 ${f} — 같은 인물·대상이 같아 보여야 한다`}`).join('\n')

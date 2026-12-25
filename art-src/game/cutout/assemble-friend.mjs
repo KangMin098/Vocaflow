@@ -26,7 +26,7 @@ export const FRIENDS = {
     face: { eyeL: [0.36, 0.56], eyeR: [0.63, 0.56], eye: 'dot', d: 0.055, mouth: [0.5, 0.84], mouthW: 0.1 } },
   squirrel: { kind: 'mammal', head: ['head'], body: ['body'], extra: { cap: { sheet: 'head', at: 'crown', v: 0.3, z: 9 }, bag: { sheet: 'head', at: 'hip', x: -0.02, y: -0.08, rot: -18, z: 5.5 }, tail: { sheet: 'head', at: 'tail', z: 0 } }, limbRatio: 0.33,
     face: { eyeL: [0.32, 0.48], eyeR: [0.68, 0.48], eye: 'ring', d: 0.115, ringColor: '#FFF8EC', mouth: [0.5, 0.63], mouthW: 0.1 } },
-  frog: { kind: 'mammal', head: ['head'], body: ['body'], extra: { earmuffs: { sheet: 'head', at: 'ears', v: 0.42, z: 7.8 } }, limbRatio: 0.34, elbowShift: 0.02,
+  frog: { kind: 'mammal', head: ['head'], body: ['body'], extra: { earmuffs: { sheet: 'head', at: 'ears', v: 0.42, z: 7.8 } }, limbRatio: 0.34, elbowShift: 0.02, discArms: { scale: 0.56, in: 2.6, y: 0.42, splay: 10 }, knee: { top: 0.8, upperOver: true },
     face: { eyeL: [0.23, 0.35], eyeR: [0.76, 0.35], eye: 'iris', d: 0.2, ringColor: '#FFF8EC', irisColor: '#D98A2B', mouth: [0.5, 0.63], mouthW: 0.26 } },
   penguin: { kind: 'bird', head: ['head'], body: ['body'], extra: { cap: { sheet: 'head', at: 'crown', v: 0.14, z: 9 } }, wingRatio: 0.45, legRatio: 0.48,
     face: { eyeL: [0.31, 0.46], eyeR: [0.69, 0.46], eye: 'dot', d: 0.075, mouth: [0.5, 0.63], mouthW: 0.12, beak: true } },
@@ -64,6 +64,22 @@ function faceSvg(F, kind, W, H) {
 
 // 조각 내용 크기(10% 여백 제외)
 const contentOf = async (f) => { const m = await sharp(f).metadata(); return { w: m.width / 1.2, h: m.height / 1.2, W: m.width, H: m.height } }
+// 18회차: 조각 위쪽의 이음 원 — 위 40% 줄 가운데 가장 넓은 줄의 폭 = 지름, 그 줄의 가운데 = 원 중심 x, 맨 윗줄 + 반지름 = 중심 y.
+//   반환은 조각 캔버스 중심 기준 화소(cx, cy) · 지름 d. 내용 폭(w)은 contentOf 와 같은 여백 가정을 쓰지 않고 실제 알파로 잰다.
+async function topDisc(f) {
+  const { data, info } = await sharp(f).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { width: W, height: H } = info
+  let y0 = -1, y1 = -1
+  for (let y = 0; y < H && y0 < 0; y++) for (let x = 0; x < W; x++) if (data[(y * W + x) * 4 + 3] > 128) { y0 = y; break }
+  for (let y = H - 1; y >= 0 && y1 < 0; y--) for (let x = 0; x < W; x++) if (data[(y * W + x) * 4 + 3] > 128) { y1 = y; break }
+  let best = { w: 0, x: 0 }
+  for (let y = y0; y < y0 + (y1 - y0) * 0.4; y++) {
+    let a = -1, b = -1
+    for (let x = 0; x < W; x++) if (data[(y * W + x) * 4 + 3] > 128) { if (a < 0) a = x; b = x }
+    if (a >= 0 && b - a > best.w) best = { w: b - a + 1, x: (a + b) / 2 }
+  }
+  return { d: best.w, cx: best.x - W / 2, cy: y0 + best.w / 2 - H / 2, len: y1 - y0 + 1 }
+}
 
 export async function assemble(friend, piecesDir, outDir) {
   const F = FRIENDS[friend]
@@ -88,15 +104,31 @@ export async function assemble(friend, piecesDir, outDir) {
   if (F.kind === 'mammal') {
     for (const side of ['l', 'r']) {
       const sx = side === 'l' ? -1 : 1
+      if (F.discArms) {
+        // 18회차(메아리 개구리): 팔 판이 「큰 이음 원」 모양 — 원의 중심이 곧 관절점. 어깨 원 → 팔꿈치 원 → 아래팔 원이 같은 중심에 겹친다.
+        const sa = s2 * F.discArms.scale
+                const du = await topDisc(P(`arm-upper-${side}`)), dl = await topDisc(P(`arm-lower-${side}`))
+        const r = du.d * sa / 2
+        const sh = [sx * (B / 2 - r * F.discArms.in), top + F.discArms.y * Bh] // 어깨 원 중심
+        // 팔은 바깥으로 살짝 벌린다(rot = 그림 회전, 시계 방향 +) — 조각 중심·팔꿈치를 어깨 중심 기준으로 같은 각만큼 돌린다
+        const rot = -sx * (F.discArms.splay ?? 0), t = rot * Math.PI / 180
+        const R = ([x, y]) => [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]
+        const add = (a, b) => [a[0] + b[0], a[1] + b[1]]
+        const el = add(sh, R([0, (du.len - du.d) * sa])) // 팔꿈치 원 중심(위팔 아래 원)
+        const cu = add(sh, R([-du.cx * sa, -du.cy * sa])), cl = add(el, R([-dl.cx * sa, -dl.cy * sa]))
+        L[`arm-upper-${side}`] = { s: sa, cx: cu[0], cy: cu[1], rot, z: 6, parent: 'body', joint: sh }
+        L[`arm-lower-${side}`] = { s: sa, cx: cl[0], cy: cl[1], rot, z: 6.5, parent: `arm-upper-${side}`, joint: el }
+      } else {
       const ua = await sz(`arm-upper-${side}`, s2), la = await sz(`arm-lower-${side}`, s2)
       const ax = sx * (B / 2 - ua.w * (F.armIn ?? 0.5)), aTop = top + 0.1 * Bh
       L[`arm-upper-${side}`] = { s: s2, cx: ax, cy: aTop + ua.h / 2, rot: sx * -8, z: 6, parent: 'body', joint: [ax, aTop + ua.w * 0.4] }
       const eTop = aTop + ua.h * 0.88
       L[`arm-lower-${side}`] = { s: s2, cx: ax + sx * ua.h * (F.elbowShift ?? 0.12), cy: eTop + la.h / 2, rot: sx * -8, z: 6.5, parent: `arm-upper-${side}`, joint: [ax + sx * ua.h * 0.1, eTop + la.w * 0.3] }
+      }
       const ul = await sz(`leg-upper-${side}`, s2), ll = await sz(`leg-lower-${side}`, s2)
       const lx = sx * 0.22 * B, lTop = bot - 0.15 * Bh
-      L[`leg-upper-${side}`] = { s: s2, cx: lx, cy: lTop + ul.h / 2, rot: 0, z: 1, parent: 'body', joint: [lx, lTop + ul.w * 0.4] }
-      const kTop = lTop + ul.h * 0.88
+      L[`leg-upper-${side}`] = { s: s2, cx: lx, cy: lTop + ul.h / 2, rot: 0, z: F.knee?.upperOver ? 2.5 : 1, parent: 'body', joint: [lx, lTop + ul.w * 0.4] }
+      const kTop = lTop + ul.h * (F.knee?.top ?? 0.88)
       L[`leg-lower-${side}`] = { s: s2, cx: lx, cy: kTop + ll.h / 2, rot: 0, z: 2, parent: `leg-upper-${side}`, joint: [lx, kTop + ll.w * 0.3] }
     }
   } else {
