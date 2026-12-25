@@ -2,7 +2,8 @@
 
 # 섬 2(글자 섬) 개발 채널 열기 — 계획 (2026-12-25 · 25차 개정 · 적용 안 함)
 
-상태: 초안. DB 에 아무것도 적용하지 않았다. 아래 SQL 은 단계마다 SQL 전문·sha256 을 보고 사용자가 승인한 뒤에만 적용한다.
+상태(2026-12-25 25차): **1 · 2 · 2b 단계 적용함**(사용자 승인 · 승인 러너 · 관리 API). ddl `fd4857d5…` → functions `3352e758…`(다섯 함수 본문 md5 일치) → release-history `2466f904…`(함수 둘 본문 일치). 적용 뒤 확인: CHECK default·dev · 명단 0행 · 다·가 둘 다 `colors-race-01-release@1` · 이력 4행(backfill) · 트리거 둘 · authenticated 권한 없음. 3단계부터는 아직 — 단계마다 SQL 전문·sha256 을 보고 사용자가 승인한 뒤에만 적용한다.
+- 2단계를 넣었으므로 R10 첫 읽기만 별은 `scripts/db/r10-first-read-stars/up-after-dev-channel.sql`(`0fccea13…`)로만 넣는다(`up.sql` 은 쓰지 않는다).
 **지금 차단: 3단계 release.sql 은 아직 없다** — 섬 이름을 고쳐 manifest sha 가 바뀌었고, 새 sha 에 결속된 독립 검수(review.json)가 없다(§3).
 
 ## 1. 꾸러미 내용 (letter-island-release@1)

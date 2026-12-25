@@ -35,13 +35,15 @@
 | `scripts/db/play-method-round17/a-book-read-curly-apostrophe.up.sql` | `4aeda52061fd` | 함수 본문에 `translate` 가 있다 — 지금 판 |
 | `scripts/db/play-method-walk-children/up.sql` | `dcd9db89125d` | 검사 아이 `검사2차-` 3명이 있다 |
 
-### 2-2. 승인 대기 — 적용 안 됨
+### 2-2. dev 채널 SQL과 승인 대기
+
+2026-12-25 25차에 **A1 · A2 · A3 를 적용했다**(사용자 승인 · 승인 러너 · 본문 md5 일치 · 적용 뒤 SELECT 확인). 운영 default 동작은 그대로다: 명단 0 · dev 행 없음 → 모든 아이가 `colors-race-01-release@1`. 아래 표에서 A4 부터가 아직 승인 대기다. A2 를 넣었으므로 B1 은 B1′ 파일로만 넣는다.
 
 | 순서 | 무엇 | 파일 | sha256 | 되돌리기 sha256 | 막힌 것 |
 | --- | --- | --- | --- | --- | --- |
-| A1 | dev 채널 표·RLS | `scripts/play/bundle/dev-channel/ddl.sql` | `fd4857d5c8bf119166f4f70a0baff3ee3a73c6ebe53db7c3936f3cedd9c20ae6` | `rollback.sql` `3a6e21922ac5910fbd5298cf9a03638df1db608b606225f4c599cad735f1b235`(DROP · 별도 승인) | 사용자 승인 |
-| A2 | default 하드코딩 다섯 함수 채널화 | `functions.sql` | `3352e7580210c1401f49a476d4b89b0b97c9314f8918f53e0d0670509f9c7811` | `functions.rollback.sql` `75365484fb1cb2a961638f204aaf636a9dc1a5adf168b2d90e3b83db91ab07ea` | 사용자 승인 |
-| A3 | 출시 이력(25차 · 표 `play_bundle_release_log` + 트리거 + 백필 4행) | `release-history.sql` | `2466f904cd212e0ddc18f3307c2fdbabfcb6d8a32e586ca813961930297263e5` | `release-history.rollback.sql` `f29703eb1653bfb5845d8f5aefe6ab05cba996fc2eb3eb367e1efa06405902a8`(DROP = 이력 삭제 · 별도 승인) | 사용자 승인 · A2 뒤 A4 앞 |
+| A1 ✅ 적용 | dev 채널 CHECK | `scripts/play/bundle/dev-channel/ddl.sql` | `fd4857d5c8bf119166f4f70a0baff3ee3a73c6ebe53db7c3936f3cedd9c20ae6` | `rollback.sql` `3a6e21922ac5910fbd5298cf9a03638df1db608b606225f4c599cad735f1b235`(DROP · 별도 승인) | 사용자 승인 |
+| A2 ✅ 적용 | 명단 표 · `play_active_manifest` · 함수 넷 채널화 | `functions.sql` | `3352e7580210c1401f49a476d4b89b0b97c9314f8918f53e0d0670509f9c7811` | `functions.rollback.sql` `75365484fb1cb2a961638f204aaf636a9dc1a5adf168b2d90e3b83db91ab07ea` | 사용자 승인 |
+| A3 ✅ 적용 | 출시 이력(25차 · 표 `play_bundle_release_log` + 트리거 + 백필 4행) | `release-history.sql` | `2466f904cd212e0ddc18f3307c2fdbabfcb6d8a32e586ca813961930297263e5` | `release-history.rollback.sql` `f29703eb1653bfb5845d8f5aefe6ab05cba996fc2eb3eb367e1efa06405902a8`(DROP = 이력 삭제 · 별도 승인) | 사용자 승인 · A2 뒤 A4 앞 |
 | A4 | 섬 2 꾸러미 넣기 + dev 출시 | `release.sql`(아직 없음 · 틀 `release.sql.template` `d3d4a387a4d01e76f2c3662d904c855e1d2c29d9313ef147bb53e20fc2b0fc5c`) | manifest 정규 sha `c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c` | 꾸러미 행은 **되돌릴 수 없다**(불변 트리거) · 출시 행만 지울 수 있다 | Claude 아닌 판정기 검수(`REVIEW_REQUEST.md` · Codex 12-27 07:33 뒤) |
 | A5 | dev 명단(검사 아이 다) | `dev-children.sql` | `129d045e4b2f3a0766a7b646718f3f7e78432decf809cf3f1d16a849dc87f302` | `dev-children.rollback.sql` `2fb9239b91323fe799b0a90dfba1ca950ffa0449885f973a35e72687039b6a32` | A1 |
 | A6 | 다 를 섬 2 로 배정 | `assign-da.sql` | `6b28df6b1570a91b259ed0c5bbcd2e82acb3a718f469b6f12cf56338724921b0` | `assign-da.rollback.sql` `30ec039f81cb5987bc5254974776a889bcf92c25631b1c0179095e1eaae32a3d` | A2·A4·A5 |
