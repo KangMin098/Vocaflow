@@ -1,7 +1,7 @@
 {
   "id": "story-unit-fit3-i3-l11-u1-p5",
   "image": "art-src/game/story/unit-fit3-i3-l11-u1/p5.png",
-  "sha256": "99f7cc5502bff66895ab9d6277874e410d88c1da31d563689061bfaf9628979c",
+  "sha256": "a159fc441ebd13d5fc7f28cc1513af4cfb37f372758a27d61bbf70bbcab49e83",
   "must_show": [
     "truck, 1, orange, side view, empty cargo bed, on the pier"
   ],
@@ -25,22 +25,22 @@
     "extra": false,
     "kid_ok": true,
     "consistent": true,
-    "question_ok": true
+    "question_ok": true,
+    "gaze_ok": true
   },
   "verdict": "pass",
   "seen": [
-    "orange truck 1 (rounded cab, empty open bed, side view)",
-    "dark round wheels 2",
-    "wooden pier",
-    "layered blue sea",
-    "plain light-blue sky"
+    "주황 트럭 1대(빈 짐칸)",
+    "나무 부두 바닥",
+    "청록 종이 바다",
+    "연파랑 하늘"
   ],
   "_meta": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-24",
+    "at": "2026-12-25",
     "judge": "codex-cli-independent (ai_review)",
-    "table": "r13-unified(seven+admin)",
-    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p5-r2.json",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p5-r3.json",
     "question": {
       "prompt_ko": "오리는 어느 그림에 있었나요?",
       "target": "duck",

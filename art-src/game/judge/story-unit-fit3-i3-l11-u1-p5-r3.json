@@ -1,0 +1,82 @@
+{
+  "story-unit-fit3-i3-l11-u1-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "옆에서 본 주황 트럭 한 대(둥근 운전칸·빈 짐칸·검은 둥근 바퀴)가 밝은 나무 부두 위 가운데에 크게 있고, 배·운전자·짐·글자·해·빛 번짐이 없다. 바다는 얇은 연한 아쿠아 물결선이 겹친 잔잔한 청록(터키석) 종이 바다, 하늘은 고른 연파랑이라 책 머리와 같고, 질감·빛도 기준 재료와 같은 두꺼운 색지 세계다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "주황 트럭 1대(빈 짐칸)",
+      "나무 부두 바닥",
+      "청록 종이 바다",
+      "연파랑 하늘"
+    ],
+    "gaze": "인물·동물 없음 — 트럭 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r3",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p5.r3.png",
+    "image_sha256": "a159fc441ebd13d5fc7f28cc1513af4cfb37f372758a27d61bbf70bbcab49e83",
+    "list": {
+      "must": [
+        "truck, 1, orange, side view, empty cargo bed, on the pier"
+      ],
+      "not": [
+        "any ship or boat",
+        "driver",
+        "cargo",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "fish = the fish master",
+        "duck = one small round bright yellow paper duck with an orange beak",
+        "train = red engine with a round chimney + two small blue cars, black round wheels",
+        "truck = one orange truck, rounded cab, open empty cargo bed",
+        "shoe = the shoe master shape, colored all yellow",
+        "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+        "boat = one small wooden sailboat with one white triangle sail",
+        "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+        "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+      ]
+    },
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}
