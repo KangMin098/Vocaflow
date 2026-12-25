@@ -487,7 +487,140 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 급한 낱말 그림 40 — 13차 요청** — 섬 1~2 카드와 같은 4×4 시트·같은 그림체. 파일은 앱 `phonicsIslandWordArt()` 규칙 그대로: 낱말 순서 i(`PHONICS_ISLAND_ART_ORDER` = curriculum-plan 섬 3 유닛 newWords 순 · 0부터) → `/kids/media/phonics-island/words-NN.webp`(NN = floor(i/16)+1 두 자리)의 열 x = i%4 · 행 y = floor((i%16)/4)(0부터) · 같은 그림을 `/kids/media/phonics-island/pics/<낱말>.webp` 로도 자름. 아래 괄호 = (시트 열,행: 장면). 40개는 시트 01~16에 흩어져 있어 다른 칸은 비워 두고 자리만 지킨다. 유닛 순: [1 sh 낱말] ship(words-01 1,2: 파란 바다 위 빨간 큰 배 한 척(굴뚝 하나 · 돛 없음 — 섬 1 돛단배 카드와 구별)) · [2 ch 낱말] choose(words-02 0,0: 아이(여) 한 명이 앞에 놓인 사과 하나·바나나 하나 중 사과를 손가락으로 가리켜 고름) · lunch(words-02 2,1: 쟁반 하나에 점심 한 상: 밥 한 그릇·샌드위치 하나·우유 한 컵) · [3 th 낱말] weather(words-02 3,2: 해·구름·비 세 칸이 나란히 그려진 날씨판 한 장(세 칸 모두 보임)) · south(words-02 0,3: 지도 한 장: 아래쪽을 가리키는 빨간 화살표 하나와 그 아래 해·모래밭(위쪽은 비움)) · north(words-02 1,3: 지도 한 장: 위쪽을 가리키는 파란 화살표 하나와 그 위 눈 덮인 산(아래쪽은 비움)) · [4 두 글자 섞기 낱말] sing(words-03 3,0: 아이(남) 한 명이 입을 크게 벌려 노래하고 머리 위에 음표 셋) · bring(words-03 1,1: 아이(여) 한 명이 빵 접시 하나를 두 손에 들고 보는 사람 쪽으로 걸어옴) · [5 k 소리 낱말] kick(words-03 3,3: 아이(남) 한 명이 축구공을 발로 차는 순간 — 공이 발에서 떠나 날아감) · pick(words-04 0,0: 아이(여) 한 명이 나무에서 빨간 사과 하나를 손으로 땀) · [7 ng·nk 낱말] drink(words-04 2,2: 아이(남) 한 명이 파란 컵으로 물을 마심) · [8 l 이어 소리 낱말] play(words-05 3,0: 아이 둘(여·남)이 마당에서 빨간 공 하나를 주고받으며 놂) · clean(words-05 1,1: 정돈된 방: 이불 반듯한 침대·장난감은 상자 안·바닥은 비었고 반짝임 표시 셋) · clear(words-05 3,2: 창 하나 너머 구름 한 점 없는 파란 하늘과 해 하나(구름 없음이 핵심)) · [9 r 이어 소리 낱말] draw(words-05 0,3: 아이(여) 한 명이 크레용으로 종이에 집 하나를 그리는 중) · [10 s 이어 소리 낱말] score(words-07 3,0: 공 하나가 축구 골대 그물 안에 들어가 있고 아이(남)가 두 팔을 올려 기뻐함) · [11 끝 이어 소리 낱말] friend(words-07 3,2: 아이 둘(여·남)이 어깨동무하고 웃음) · [13 a_e 낱말] bake(words-08 0,0: 엄마와 아이(여)가 부엌 오븐 앞에서 장갑을 끼고 케이크 틀을 오븐에 넣음(부엌·오븐·굽기 셋이 한 장에)) · take(words-08 1,0: 아이(남) 한 명이 탁자 위 책 한 권을 들어 가방에 넣음) · make(words-08 0,1: 아이(여) 한 명이 점토로 눈사람 모양 하나를 손으로 빚는 중) · [14 i_e 낱말] write(words-08 0,3: 아이(남) 한 명이 연필로 종이에 글자 줄을 씀) · hike(words-09 2,0: 배낭을 멘 아이(여) 한 명이 산길을 걸어 오름) · [15 o_e 낱말] alone(words-09 1,2: 집 앞마당에 개 한 마리만 앉아 있음 — 사람 없음) · home(words-09 2,2: 빨간 지붕·문 하나·불 켜진 창 둘인 작은 집 한 채(home·house 둘 다 쓰는 집 그림)) · note(words-09 3,2: 노란 쪽지 한 장(짧은 줄 셋·하트 하나)이 냉장고 문에 자석으로 붙음) · phone(words-09 0,3: 손에 든 휴대 전화 한 대(화면 켜짐)) · [16 u_e·e_e 낱말] use(words-09 1,3: 아이(남) 한 명이 숟가락을 써서 그릇의 수프를 떠먹음) · [17 마법의 e 모음 낱말] game(words-10 1,1: 아이 둘(여·남)이 탁자에서 주사위 하나로 보드게임을 함) · skate(words-10 1,2: 아이(여) 한 명이 얼음 위에서 날 달린 흰 아이스 스케이트 한 켤레를 신고 탐(운동화 아님)) · [19 ai·ay 낱말] paint(words-11 2,0: 아이(남) 한 명이 붓으로 판자를 파랗게 칠하는 중 — 칠한 반·안 칠한 반) · [20 ee·ea 낱말] beach(words-11 2,3: 모래사장·파도·파라솔 하나인 바닷가) · [21 긴 o 낱말] goal(words-12 3,0: 흰 기둥과 그물인 축구 골대 하나(공 없음 — score 카드와 구별)) · tomato(words-12 2,1: 초록 꼭지가 달린 빨간 토마토 하나(감자와 헷갈리지 않게 둥글고 윤기)) · [22 oo·ew 낱말] fruit(words-13 0,1: 바구니 하나에 사과·바나나·포도 세 가지 과일) · [23 ou·ow 낱말] sound(words-13 1,2: 라디오 한 대에서 소리 물결 곡선 셋과 음표 하나가 나옴(소리 나는 표시가 핵심)) · [25 ar 낱말] market(words-14 1,0: 천막 지붕 가판대 둘에 과일·채소 상자가 놓인 시장) · [26 or 낱말] store(words-14 1,1: 간판·유리문·진열창이 있는 가게 한 채) · [27 er·ir·ur 낱말] shirt(words-15 0,1: 단추와 깃이 있는 파란 셔츠 한 벌) · [28 oi·oy·aw·au·al 낱말] oil(words-15 3,1: 노란 기름병 하나에서 프라이팬으로 기름이 한 줄기 따라짐) · [29 끝 y 낱말] party(words-16 3,0: 풍선 셋·케이크 하나·고깔모자 둘인 파티 탁자) | 12차 섬 3 이야기 30편(보류 10편)은 섬 3 낱말 그림이 0이라 바람·물음으로 감싸다 걸림. 점수 = ① 유닛 규칙 대표(0~3) + ② 보류 까닭 직접(3)·보류 본문(1) + ③ 그릴 수 있음(구체 2·상태 1·추상 0=제외) + ④ 앞 유닛((31−유닛)/10) + ⑤ 최종 30편 바람·물음 쓰임(횟수/2, 최대 3) · 되짚기 제외 25유닛마다 1위 + 전체 상위 15. rain(섬 1)·house·kitchen(섬 3 낱말 아님)은 home·bake 장면에 함께. 근거 `scripts/play/open-books/reviews/r13/isl3-urgent-art-40.json` | 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 낱말 그림 40(papercut `ada624976`) 중 5 다시 그림** — Codex pass · Claude fail: **take**(탁자에서 집어 드는 순간이 안 보임) · **make**(빚는 것이 눈사람·점토로 안 읽힘) · **alone**(집이 없고 개 한 마리만이라 「dog」으로 읽힘) · **home**(「house」로 읽힘 — 불 켜진 창·문 앞 신발 같은 사는 곳 단서) · **use**(숟가락으로 먹는 장면이 「eat」으로 읽힘 — 도구를 써서 하는 일이 중심이게). 새 그림은 커밋 뒤 판정 JSON(sha256·must_show) 과 함께 | 그림 받기 규칙 첫 적용(`scripts/play/art-intake/packets/isl3-words-40/merge.json` · 두 AI 일치 35/40 · 받은 35) | 대기(그래픽) |
 | 2026-12-24 | (어드민 → 그래픽 세션 · 사용자 결정 필요) **섬 3 낱말 그림의 그림체와 경로** — 40장이 납작한 벡터 그림(Codex 생성 때 섬 2 시트를 참고)인데 papercut `words/` 섬 1~2 그림은 펠트·종이 오림 질감. 또 papercut 은 `/kids/papercut/phonics-island/…` 에 두었고 앱 `phonicsIslandWordArt()` 는 `/kids/media/phonics-island/…` 를 가리킨다. 어느 그림체가 기준인지·어느 경로로 둘지 정해 주면 받은 35장을 그 자리로 옮긴다 | 같은 패킷 눈 확인 | 결정 대기 |
+| 2026-12-25 | (앱 → 어드민) **섬 3 소리 700클립 모두 없음** — 낱말 351(교육과정 251 + 자주 쓰는 낱말 100 · 줄임말은 `words/don_t.wav` 꼴) · 퀴즈 150 · 책 쪽·문장 194(자주 쓰는 낱말 문장 `fsent-*` 32 포함) · 이끎 5(새 `guide-sentence-blank` 포함). 유닛별 목록은 아래 「섬 3 모자란 자산 목록 ①」 | 자주 쓰는 낱말 300 의 섬 3 몫 100 을 유닛 5일째(4번째 칸·새 7번째 칸)에 넣음 — 원고 정본 `phonicsIslandAudioManifest()` | 대기(어드민) |
+| 2026-12-25 | (앱 → 그래픽 세션) **섬 3 그림** — 시트 words-06 없음(16칸) · pics/ 251 중 211 없음 · 자주 쓰는 낱말 그림 카드(P) 31칸 새 시트 **words-17·18**(기존 251칸 번호 그대로) + 같은 그림 pics/ 31. 칸별 목록 아래 ② | 그림 받기 규칙(커밋 해시 · 판정 JSON) 그대로 | 대기(그래픽) |
+| 2026-12-25 | (앱 → 어드민) **섬 3 V0 사전 승인 확인** — 교육과정 251 + 자주 쓰는 낱말 100. 저장소 사본(`kcurr2022.json` 2026-12-13)으로는 251 중 V0 2 · 100 중 94 는 사본에 없음 → **DB 로만 확인 가능**. die(교육과정 제외 낱말)·colour·favourite·줄임말 13 의 사전 꼴 판단 포함. 아래 ③ | `gatePlayWords`(kid_core V0 + kid_safe)가 생산 관문 | 대기(어드민 · DB 확인) |
 | | | | |
+
+### 섬 3 모자란 자산 목록 (2026-12-25 · 앱 세션 · 자주 쓰는 낱말 섬 3 몫 반영 뒤)
+
+> 기준: `buildPhonicsIsland()` · `phonicsIslandAudioManifest()` · `phonicsIslandWordArt()`/`phonicsIslandFrequentArt()`(앱 `feat/play-integration` 작업 트리) 와 `apps/web/public/kids/media/phonics-island/` 실제 파일 대조. 섬 3 꾸러미는 아직 발행 경로에 없다(생성기·테스트만).
+
+#### ① 소리(→ 어드민) — 클립 700개 · 있는 것 0 · 모자람 700
+
+- 역할별: 낱말 351(교육과정 251 + 자주 쓰는 낱말 100) · 퀴즈 150(check-<유닛>-<n> · 낱말 소리와 다른 목소리) · 책·문장 194(pair- 책 쪽 · sent- 문장 그림 · fsent- 자주 쓰는 낱말 문장 32) · 이끎 5(guide-sentence-blank.wav · guide-sentence-picture.wav · guide-spell-pick.wav · guide-word-change.wav · guide-word-sort.wav). 원고는 `phonicsIslandAudioManifest()` 의 text 가 정본.
+- 줄임말 낱말 소리 파일 이름은 ' 를 _ 로 쓴다(`words/don_t.wav` = 「don't」) — 앱 주소 규칙(`isKidsAsset`)이 ' 를 받지 않는다.
+- 섬 1(`/kids/media/expansion/guide-*.wav`)·글자 섬(`/kids/media/letter-island/guide-*.wav`) 이끎 소리를 다시 쓰는 칸은 이 목록에 넣지 않았다.
+
+| 유닛 | 클립 | 그중 자주 쓰는 낱말 새 클립 |
+| --- | ---: | --- |
+| 3-1 i3-l11-u1 | 40 | fsent-me · fsent-them · words/don_t · words/him · words/me · words/them |
+| 3-2 i3-l11-u2 | 38 | fsent-more · fsent-oh · words/i_m · words/more · words/oh · words/us |
+| 3-3 i3-l11-u3 | 37 | fsent-everyone · words/can_t · words/everyone · words/teacher · words/these |
+| 3-4 i3-l11-u4 | 38 | fsent-best · fsent-something · words/best · words/different · words/something · words/through |
+| 3-5 i3-l11-u5 | 37 | fsent-mama · words/birthday · words/colour · words/mama · words/special |
+| 3-6 i3-l11-u6 (되짚기) | 28 | — |
+| 3-7 i3-l12-u1 | 33 | fsent-didn_t · words/beautiful · words/didn_t · words/mr · words/really |
+| 3-8 i3-l12-u2 | 39 | fsent-i_ll · fsent-you_re · words/i_ll · words/ma · words/sometimes · words/you_re |
+| 3-9 i3-l12-u3 | 37 | fsent-most · words/crocodile · words/goat · words/most · words/turtle |
+| 3-10 i3-l12-u4 | 37 | fsent-outside · words/grandpa · words/hen · words/outside · words/scold |
+| 3-11 i3-l12-u5 | 37 | fsent-those · words/mango · words/papa · words/those · words/tortoise |
+| 3-12 i3-l12-u6 (되짚기) | 28 | — |
+| 3-13 i3-l13-u1 | 37 | fsent-everything · words/angry · words/butterfly · words/everything · words/mistake |
+| 3-14 i3-l13-u2 | 38 | fsent-grandma · words/better · words/bigger · words/grandma · words/snail |
+| 3-15 i3-l13-u3 | 33 | fsent-lay · fsent-quickly · words/later · words/lay · words/quickly · words/suddenly |
+| 3-16 i3-l13-u4 | 32 | fsent-anything · words/anything · words/finally · words/himself · words/horn |
+| 3-17 i3-l13-u5 | 33 | fsent-couldn_t · words/couldn_t · words/crow · words/feather · words/pumpkin |
+| 3-18 i3-l13-u6 (되짚기) | 28 | — |
+| 3-19 i3-l14-u1 | 37 | fsent-feeling · words/creature · words/feeling · words/firefly · words/someone |
+| 3-20 i3-l14-u2 | 38 | fsent-cannot · words/cannot · words/coconut · words/dear · words/grandmother |
+| 3-21 i3-l14-u3 | 35 | fsent-herself · words/golden · words/herself · words/sparrow · words/won_t |
+| 3-22 i3-l14-u4 | 37 | fsent-enjoy · words/enjoy · words/flap · words/splash · words/trunk |
+| 3-23 i3-l14-u5 | 32 | fsent-ha · words/bicycle · words/doesn_t · words/eagle · words/ha |
+| 3-24 i3-l14-u6 (되짚기) | 30 | — |
+| 3-25 i3-l15-u1 | 35 | fsent-favourite · words/bucket · words/favourite · words/kitten · words/warthog |
+| 3-26 i3-l15-u2 | 36 | fsent-happily · words/everywhere · words/happily · words/hungry · words/yard |
+| 3-27 i3-l15-u3 | 39 | fsent-i_ve · fsent-okay · words/die · words/glow · words/i_ve · words/okay |
+| 3-28 i3-l15-u4 | 34 | fsent-carefully · fsent-wonderful · words/carefully · words/loudly · words/roar · words/wonderful |
+| 3-29 i3-l15-u5 | 37 | fsent-giggle · words/aren_t · words/farmer · words/faster · words/giggle |
+| 3-30 i3-l15-u6 (되짚기) | 29 | — |
+
+(유닛 칸은 그 유닛 코스·퀴즈가 부르는 클립 수 — 이끎 소리처럼 여러 유닛이 같이 쓰는 클립은 겹쳐 센다. 섬 전체 중복 없는 수는 위 합계.)
+
+#### ② 그림(→ 그래픽) — 시트 3장(words-06.webp · words-17.webp · words-18.webp) · 낱말 그림(pics/) 242장 모자람
+
+- **words-06.webp 없음** — 칸 16(순서 80~95): grow(0,0) · try(1,0) · cross(2,0) · travel(3,0) · pretty(0,1) · dry(1,1) · bright(2,1) · brave(3,1) · spaghetti(0,2) · swim(1,2) · stand(2,2) · smile(3,2) · speak(0,3) · study(1,3) · start(2,3) · stop(3,3).
+- **pics/<낱말>.webp** — 교육과정 251 중 있는 것 40(13차 40장 · 그중 5장 다시 그림 요청 중) · 모자람 211. 유닛 순:
+  - 3-1 i3-l11-u1: push · wash · finish · wish · short · shy · fresh · show · shop · cash (10)
+  - 3-2 i3-l11-u2: chocolate · catch · watch · teach · touch · change · rich · cheap · chance · chair (10)
+  - 3-3 i3-l11-u3: grandfather · think · thing · month · earth · birth · mathematics · thirst · marathon (9)
+  - 3-4 i3-l11-u4: sandwich · hang · long · bath · strong · child · wrong · morning · clothes (9)
+  - 3-5 i3-l11-u5: track · sick · check · ticket · chicken · collect · call · congratulate · come · college (10)
+  - 3-7 i3-l12-u1: evening · song · spring · wedding · thank (5)
+  - 3-8 i3-l12-u2: fly · climb · close · slow · glad · clever · place · plan · class (9)
+  - 3-9 i3-l12-u3: cry · drive · print · grow · try · cross · travel · pretty · dry · bright · brave (11)
+  - 3-10 i3-l12-u4: spaghetti · swim · stand · smile · speak · study · start · stop · stay · story · staff (11)
+  - 3-11 i3-l12-u5: pants · walk · talk · hunt · send · find · want · fast · soft · kind · honest (11)
+  - 3-13 i3-l13-u1: wake · save · hate · safe · late · same · case · name · age (9)
+  - 3-14 i3-l13-u2: knife · like · ice · arrive · decide · nice · fine · time · life (9)
+  - 3-15 i3-l13-u3: telephone · hope (2)
+  - 3-16 i3-l13-u4: believe · future · introduce · compute (4)
+  - 3-17 i3-l13-u5: line · side · base · sale · date · space (6)
+  - 3-19 i3-l14-u1: say · wait · pay · gray · afraid · way · day · airplane · fail · holiday (10)
+  - 3-20 i3-l14-u2: cheese · see · cream · meet · feel · need · street · beef · free · deep (10)
+  - 3-21 i3-l14-u3: know · borrow · low · old · go · open · hold (7)
+  - 3-22 i3-l14-u4: textbook · cook · look · good · cool · poor · afternoon · fool · tooth · school · new (11)
+  - 3-23 i3-l14-u5: cloud · hour · power · town · flower (5)
+  - 3-25 i3-l15-u1: hard · dark · large · far · apartment · part (6)
+  - 3-26 i3-l15-u2: forest · form · floor · sport · board · corner · course · warm (8)
+  - 3-27 i3-l15-u3: watermelon · hurry · turn · remember · skirt · first · number · center · return · cover · customer (11)
+  - 3-28 i3-l15-u4: point · autumn · fall · tall · football · baseball · voice (7)
+  - 3-29 i3-l15-u5: library · busy · lazy · ready · money · city · company · thirty · twenty · history · buy (11)
+- **새 시트 words-17 · words-18 — 자주 쓰는 낱말 그림 카드(P) 31칸**(기존 251칸 번호 그대로 · 새 칸은 17번 시트부터, 같은 4×4·같은 그림체). 같은 그림을 `pics/<낱말>.webp` 로도 자른다. (시트 열,행):
+  - 3-3 i3-l11-u3: teacher(words-17 0,0)
+  - 3-5 i3-l11-u5: colour(words-17 1,0) · birthday(words-17 2,0)
+  - 3-7 i3-l12-u1: beautiful(words-17 3,0)
+  - 3-9 i3-l12-u3: crocodile(words-17 0,1) · goat(words-17 1,1) · turtle(words-17 2,1)
+  - 3-10 i3-l12-u4: hen(words-17 3,1)
+  - 3-11 i3-l12-u5: tortoise(words-17 0,2) · mango(words-17 1,2)
+  - 3-13 i3-l13-u1: angry(words-17 2,2) · butterfly(words-17 3,2)
+  - 3-14 i3-l13-u2: snail(words-17 0,3)
+  - 3-16 i3-l13-u4: horn(words-17 1,3)
+  - 3-17 i3-l13-u5: crow(words-17 2,3) · feather(words-17 3,3) · pumpkin(words-18 0,0)
+  - 3-19 i3-l14-u1: firefly(words-18 1,0) · creature(words-18 2,0)
+  - 3-20 i3-l14-u2: coconut(words-18 3,0)
+  - 3-21 i3-l14-u3: sparrow(words-18 0,1) · golden(words-18 1,1)
+  - 3-22 i3-l14-u4: trunk(words-18 2,1)
+  - 3-23 i3-l14-u5: eagle(words-18 3,1) · bicycle(words-18 0,2)
+  - 3-25 i3-l15-u1: kitten(words-18 1,2) · bucket(words-18 2,2) · warthog(words-18 3,2)
+  - 3-26 i3-l15-u2: yard(words-18 0,3) · hungry(words-18 1,3)
+  - 3-29 i3-l15-u5: farmer(words-18 2,3)
+- 그림 아닌 자주 쓰는 낱말 69개(S·R·A·C·F·N)는 그림 칸을 두지 않는다(문장 속 듣고 고르기로만 쓴다).
+
+#### ③ V0 사전 승인(→ 어드민) — 저장소 파일로는 확인 불가, DB 확인 필요
+
+- 생산 관문은 `gatePlayWords`(DB `dictionary_kid_core` V0 + `kid_safe`)다. 저장소에 있는 것은 2026-12-13 읽기 사본 `scripts/kids/curriculum-v2/kcurr2022.json`(kidCore·kidSafe·kidVLevel) 뿐이라 **지금 승인 상태는 DB 를 읽어야 안다**. 아래는 그 사본 기준 참고값이다.
+- 교육과정 251: 사본상 V0 통과 2(thank · play) · kid_core 이지만 V0 아님 7(push(V2·kid_safe 아님) · climb(V2·kid_safe 아님) · clever(V2·kid_safe 아님) · brave(V2·kid_safe 아님) · hunt(V2·kid_safe 아님) · fast(V2·kid_safe 아님) · flower(V2·kid_safe 아님)) · kid_core 아님(kid_safe 참) 139 · kid_safe 아님 103 · 사본에 없음 0 → **승인 요청 대상 249**.
+- 자주 쓰는 낱말 100: 사본상 V0 통과 0 · kid_core 아님 3(through · colour · favourite) · kid_safe 아님 3(lay · trunk · die) · **교육과정 목록 밖이라 사본에 없음 94** → 전부 DB 에서 행 존재·뜻·kid_safe·V0 를 확인해야 한다.
+- 확인 거리: **die**(교육과정 `KCURR1_EXCLUSIONS` 「죽음 — 5~8세 부적합」 · 앱은 문장 과녁으로 쓰지 않고 보기에만 둠) · **colour·favourite**(교육과정은 color·favorite 로 가르침 — 목록 철자 그대로 넣음) · 줄임말 13(don't · i'm · can't · didn't · i'll · you're · couldn't · won't · doesn't · i've · aren't …) 은 사전 행 꼴(줄임말 그대로인지 원형인지)을 어드민이 정한다.
+
+| 유닛 | 자주 쓰는 낱말(형식) | 5일째 활동 |
+| --- | --- | --- |
+| 3-1 i3-l11-u1 | me(S) · them(S) · him(S) · don't(R) | 빈칸 「Look at me.」 / 빈칸 「I see them.」 |
+| 3-2 i3-l11-u2 | oh(R) · more(S) · us(S) · i'm(R) | 빈칸 「Oh, it is a big ship!」 / 빈칸 「I want more cake.」 |
+| 3-3 i3-l11-u3 | everyone(S) · these(S) · teacher(P) · can't(R) | 그림 잇기 teacher·grandfather / 빈칸 「Everyone can sing.」 |
+| 3-4 i3-l11-u4 | best(C) · something(S) · through(S) · different(S) | 빈칸 「You are my best friend.」 / 빈칸 「I see something in the box.」 |
+| 3-5 i3-l11-u5 | mama(F) · colour(P) · birthday(P) · special(S) | 그림 잇기 colour·birthday / 빈칸 「Mama, look at the moon!」 |
+| 3-7 i3-l12-u1 | beautiful(P) · didn't(R) · really(S) · mr(F) | 그림 잇기 track·beautiful / 빈칸 「I didn't see the cat.」 |
+| 3-8 i3-l12-u2 | i'll(R) · you're(R) · ma(F) · sometimes(S) | 빈칸 「I'll help you.」 / 빈칸 「You're my friend.」 |
+| 3-9 i3-l12-u3 | most(S) · crocodile(P) · goat(P) · turtle(P) | 그림 잇기 crocodile·goat·turtle / 빈칸 「I like this one the most.」 |
+| 3-10 i3-l12-u4 | hen(P) · outside(S) · grandpa(F) · scold(A) | 그림 잇기 spaghetti·hen / 빈칸 「Let's play outside.」 |
+| 3-11 i3-l12-u5 | tortoise(P) · those(S) · mango(P) · papa(F) | 그림 잇기 mango·tortoise / 빈칸 「Look at those birds.」 |
+| 3-13 i3-l13-u1 | mistake(S) · everything(S) · angry(P) · butterfly(P) | 그림 잇기 angry·butterfly / 빈칸 「I can see everything.」 |
+| 3-14 i3-l13-u2 | grandma(F) · better(C) · bigger(C) · snail(P) | 그림 잇기 snail·knife / 빈칸 「Grandma, come and see!」 |
+| 3-15 i3-l13-u3 | lay(S) · quickly(C) · later(S) · suddenly(S) | 빈칸 「The cat lay in the sun.」 / 빈칸 「Run quickly!」 |
+| 3-16 i3-l13-u4 | anything(S) · himself(S) · horn(P) · finally(S) | 그림 잇기 ice·horn / 빈칸 「I do not see anything.」 |
+| 3-17 i3-l13-u5 | crow(P) · feather(P) · pumpkin(P) · couldn't(R) | 그림 잇기 feather·crow·pumpkin / 빈칸 「I couldn't find my hat.」 |
+| 3-19 i3-l14-u1 | firefly(P) · creature(P) · feeling(S) · someone(S) | 그림 잇기 firefly·creature / 빈칸 「I am feeling happy.」 |
+| 3-20 i3-l14-u2 | cannot(S) · dear(S) · grandmother(F) · coconut(P) | 그림 잇기 cheese·coconut / 빈칸 「I cannot reach it.」 |
+| 3-21 i3-l14-u3 | sparrow(P) · herself(S) · won't(R) · golden(P) | 그림 잇기 golden·sparrow / 빈칸 「She can do it herself.」 |
+| 3-22 i3-l14-u4 | enjoy(S) · trunk(P) · splash(N) · flap(A) | 그림 잇기 trunk·textbook / 빈칸 「I enjoy my lunch.」 |
+| 3-23 i3-l14-u5 | eagle(P) · ha(R) · doesn't(R) · bicycle(P) | 그림 잇기 eagle·bicycle / 빈칸 「Ha, that is funny!」 |
+| 3-25 i3-l15-u1 | favourite(S) · kitten(P) · bucket(P) · warthog(P) | 그림 잇기 kitten·bucket·warthog / 빈칸 「Red is my favourite colour.」 |
+| 3-26 i3-l15-u2 | yard(P) · happily(C) · everywhere(S) · hungry(P) | 그림 잇기 hungry·yard / 빈칸 「The dog wags its tail happily.」 |
+| 3-27 i3-l15-u3 | die(S) · i've(R) · okay(S) · glow(A) | 빈칸 「I've got a new hat.」 / 빈칸 「Are you okay?」 |
+| 3-28 i3-l15-u4 | wonderful(S) · carefully(C) · roar(A) · loudly(C) | 빈칸 「What a wonderful day!」 / 빈칸 「Hold the cup carefully.」 |
+| 3-29 i3-l15-u5 | farmer(P) · giggle(A) · aren't(R) · faster(C) | 그림 잇기 farmer·library / 빈칸 「The babies giggle and play.」 |
 
 ## 판 기록
 

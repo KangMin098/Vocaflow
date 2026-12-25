@@ -5,9 +5,10 @@
 // 순수·결정적: 시계·난수를 읽지 않는다.
 import { KIDS_COURSES, KIDS_UNITS } from '@/app/kids/_data/catalog'
 import { KIDS_UNIT_QUIZZES } from '@/app/kids/_data/quiz-catalog'
-import { activityWords, isKidsWordReady, rime, type KidsActivity, type KidsLetter, type KidsWord } from '@/components/kids/contracts'
+import { activityWords, isKidsWordReady, rime, sentenceTokens, type KidsActivity, type KidsLetter, type KidsWord } from '@/components/kids/contracts'
 import { appendFactoryUnit, assemblePlayUnit, factoryAssets, type FactoryManifest, type PlayUnitSpec } from '@/lib/play-factory/model'
 import { CURRICULUM_UNITS, type CurriculumUnitPlan } from './curriculum-plan'
+import { FREQUENT_KO, FREQUENT_NOT_TARGET, FREQUENT_SENTENCES, frequentFromSlug, frequentSlug, frequentWordsByUnit, type FrequentWord } from './frequent-words'
 import { josa } from './josa'
 import { letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, readPickActivity, rhymeMatchActivity, sentencePictureActivity, spellPickActivity, wordChangeActivity } from './letter-frames'
 import { LETTERS } from './letters'
@@ -21,7 +22,8 @@ const CURRICULUM_MEDIA = '/kids/media/curriculum'
 /** 섬 3 레벨(교육과정 레벨 11~15)을 섬 안 순서 1~5로. */
 const FIRST_LEVEL = 11
 const LEVEL_TITLES = ['두 글자 한 소리 항구 sh ch th ck', '이어진 자음 다리 bl cr st nd', '마법의 e 등대 a_e i_e o_e', '모음 짝꿍 시장 ai ee oa oo ou', 'r 모음 축제 ar or er oi y'] as const
-const SPEC_CAP = 20
+/** 유닛에 쓰이는 낱말 상한 — 교육과정 낱말 20 + 5일째 자주 쓰는 낱말 넷. */
+const SPEC_CAP = 24
 
 /**
  * 아이 화면용 짧은 뜻(띄어쓰기는 _)과 문장 틀(n 물건·장소 → Look at the _. · v 동작 → I can _. · a 모양·상태 → It is _. · x 문장 없음).
@@ -68,6 +70,25 @@ export function phonicsIslandWordArt(order: readonly string[] = PHONICS_ISLAND_A
 }
 const ART = phonicsIslandWordArt()
 export const phonicsPictureFile = (word: string) => `${PHONICS_ISLAND_MEDIA}/pics/${word}.webp`
+
+/* ── 자주 쓰는 낱말(섬 3 몫 100 · 5일째) ─────────────────────────────────────── */
+/** 섬 3 가르치는 유닛별 자주 쓰는 낱말 넷(frequent-words.json). */
+export const PHONICS_ISLAND_FREQUENT = frequentWordsByUnit(3)
+/** 자주 쓰는 낱말 그림 칸 — P(그림 카드) 낱말만, 유닛 순. 기존 251칸(words-01~16) 뒤 새 시트 words-17 부터 놓아 기존 칸 번호를 건드리지 않는다. */
+export const PHONICS_ISLAND_FREQUENT_ART_ORDER: readonly string[] = [...PHONICS_ISLAND_FREQUENT.values()].flat().filter(entry => entry.kind === 'P').map(entry => entry.word)
+const FREQUENT_FIRST_SHEET = Math.ceil(PHONICS_ISLAND_ART_ORDER.length / 16) + 1
+export function phonicsIslandFrequentArt(order: readonly string[] = PHONICS_ISLAND_FREQUENT_ART_ORDER): Record<string, PhonicsIslandPicture> {
+  return Object.fromEntries(order.map((word, index) => [word, { src: `${PHONICS_ISLAND_MEDIA}/words-${String(Math.floor(index / 16) + FREQUENT_FIRST_SHEET).padStart(2, '0')}.webp`, x: index % 4, y: Math.floor((index % 16) / 4), columns: 4, rows: 4 } satisfies PhonicsIslandPicture]))
+}
+const FREQUENT_ART = phonicsIslandFrequentArt()
+/** 자주 쓰는 낱말 하나 — 그림은 P 낱말만, 소리 파일 이름은 ' 를 _ 로(don_t.wav). */
+export function phonicsFrequentWord(word: string): KidsWord {
+  const ko = FREQUENT_KO[word]
+  if (!ko) throw new Error(`자주 쓰는 낱말 「${word}」의 뜻이 frequent-words.ts KO_TABLE 에 없습니다.`)
+  const picture = FREQUENT_ART[word]
+  return { word, ko, kind: 'shape', value: 'box', audio: `${PHONICS_ISLAND_MEDIA}/words/${frequentSlug(word)}.wav`, ...(picture ? { picture: { ...picture } } : {}) }
+}
+const frequentSentenceAudio = (word: string) => `${PHONICS_ISLAND_MEDIA}/fsent-${frequentSlug(word)}.wav`
 
 /** 섬 3 낱말 하나(소리·그림은 섬 3 경로). 뜻이 없으면 조용히 비우지 않고 멈춘다. */
 export function phonicsIslandWord(word: string): KidsWord {
@@ -139,6 +160,7 @@ const GUIDES: Partial<Record<Kind, Guide>> = {
   'spell-pick': newGuide('spell-pick', '그림을 보고 바르게 쓴 낱말을 골라요.'),
   'sentence-picture': newGuide('sentence-picture', '문장을 읽고 들어 보고 맞는 그림을 골라요.'),
   'word-sort': newGuide('word-sort', '낱말을 읽고 같은 소리 글자 바구니에 넣어요.'),
+  'sentence-blank': newGuide('sentence-blank', '문장을 듣고 빈칸에 들어갈 낱말을 골라요.'),
 }
 const ODD_GUIDES = {
   initial: letterGuide('odd-one-out-initial', '그림 이름을 말해 보고 첫소리가 다른 하나를 골라요.'),
@@ -333,6 +355,45 @@ function activityFor(kind: Kind, ctx: UnitContext, day: number, slot: number): K
   throw new Error(`${ctx.unit.id} ${day + 1}일 ${slot + 1}번째 ${kind} 활동에 맞는 낱말을 찾지 못했습니다.`)
 }
 
+/**
+ * 5일째(가르치는 유닛만) 자주 쓰는 낱말 넷 — 따라 말하기(4번째 칸) 자리와 새 7번째 칸, 두 활동에 넷을 모두 싣는다.
+ * · 그림 카드(P) 낱말 → picture-match(들은 차례로 그림 잇기). 그림 낱말이 하나면 이 유닛에서 이미 쓴 그림 낱말 하나를 짝으로 더한다.
+ * · 그 밖(S·R·A·C·F·N) → sentence-blank(문장을 듣고 빈칸 낱말 고르기). 줄임말(R)은 문장 속에서만 뜻이 서고, 소리 흉내(N splash)·동작(A)·비교(C)·부름말(F)도
+ *   그림 하나로 고정되지 않아 문장 소리로 듣게 한다. say-frame 은 보기를 그림으로만 보여 그림 없는 낱말끼리 구별되지 않고, sight-pop 은 줄임말을 막고 V0 검사를 건너뛰어 쓰지 않는다.
+ * · 문장 과녁은 그림 아닌 낱말 중 빈도 순위가 높은 것(그림 낱말 있는 유닛 1 · 없는 유닛 2) — 나머지 그림 아닌 낱말은 같은 활동의 보기로 실린다.
+ * 보기를 채울 낱말은 이 유닛에서 이미 쓴 섬 3 낱말만 써서 유닛 낱말 수는 꼭 넷만 는다.
+ */
+const FREQUENT_DAY = 4
+const FREQUENT_SWAP_SLOT = 4
+function frequentActivities(ctx: UnitContext, frequent: readonly FrequentWord[], known: readonly KidsWord[]): [KidsActivity, KidsActivity] {
+  const unitId = ctx.unit.id
+  if (frequent.length !== 4) throw new Error(`${unitId}: 자주 쓰는 낱말은 넷이어야 합니다(${frequent.length}).`)
+  const pictured = frequent.filter(entry => entry.kind === 'P').map(entry => phonicsFrequentWord(entry.word))
+  const plain = frequent.filter(entry => entry.kind !== 'P')
+  const targets = plain.filter(entry => !FREQUENT_NOT_TARGET.has(entry.word)).sort((x, y) => x.rank - y.rank).slice(0, pictured.length ? 1 : 2)
+  const rest = plain.filter(entry => !targets.includes(entry)).map(entry => phonicsFrequentWord(entry.word))
+  const order = <T extends { word: string }>(items: T[], key: string) => [...items].sort((a, b) => seed(a.word + key) % 7 - seed(b.word + key) % 7 || a.word.localeCompare(b.word))
+  const blank = (entry: FrequentWord, slot: number): KidsActivity => {
+    const text = FREQUENT_SENTENCES[entry.word]
+    if (!text) throw new Error(`${unitId}: 과녁 낱말 「${entry.word}」의 문장이 frequent-words.ts FREQUENT_SENTENCES 에 없습니다.`)
+    const tokens = sentenceTokens(text)
+    const target = phonicsFrequentWord(entry.word)
+    const pads = known.filter(w => !tokens.includes(w.word))
+    const choices = uniqueByWord([target, ...rest, ...pads]).slice(0, 3)
+    const guide = guideFor('sentence-blank')
+    return { id: `draft-${FREQUENT_DAY}-${slot}`, kind: 'sentence-blank', instruction: guide.text, instructionAudio: guide.audio, audio: frequentSentenceAudio(entry.word), text, blank: tokens.indexOf(entry.word), target, choices: order(choices, unitId) }
+  }
+  const match = (slot: number): KidsActivity => {
+    const pads = uniqueByWord([...known.filter(w => KO[w.word]?.pos === 'n'), ...known]).filter(w => w.picture)
+    const sequence = pictured.length >= 2 ? pictured : [...pictured, pads[0]]
+    const choices = uniqueByWord([...sequence, ...pads]).slice(0, 4)
+    const guide = guideFor('picture-match')
+    return { id: `draft-${FREQUENT_DAY}-${slot}`, kind: 'picture-match', instruction: guide.text, instructionAudio: guide.audio, sequence: order(sequence, `${unitId}-s`), choices: order(choices, unitId) }
+  }
+  const last = ctx.unit.activities[FREQUENT_DAY].length
+  return pictured.length ? [match(FREQUENT_SWAP_SLOT), blank(targets[0], last)] : [blank(targets[0], FREQUENT_SWAP_SLOT), blank(targets[1], last)]
+}
+
 const DAY_OBJECTIVES = ['소리 글자 만나기', '끝소리 짝과 다른 소리', '글자 바꿔 새 낱말 읽기', '읽고 잇고 문장 그림 고르기', '책 읽고 소리 무리 나누기'] as const
 const REVIEW_OBJECTIVES = ['레벨 낱말 읽고 고르기', '소리 무리 나누기', '바른 철자 고르기', '문장 그림과 글자 바꾸기', '책과 함께 되짚기'] as const
 
@@ -343,6 +404,19 @@ export function phonicsIslandSpecs(): PlayUnitSpec[] {
     const label = PATTERNS[unit.id]?.ko ?? unit.title
     const objectives = unit.kind === 'review' ? REVIEW_OBJECTIVES : DAY_OBJECTIVES
     const dayPlans = unit.activities.map((kinds, day) => ({ objective: `${label} ${objectives[day % objectives.length]}`, activities: kinds.map((kind, slot) => activityFor(kind, ctx, day, slot)) }))
+    const frequent = PHONICS_ISLAND_FREQUENT.get(unit.id)
+    if (unit.kind === 'teach') {
+      if (!frequent) throw new Error(`${unit.id}: 가르치는 유닛인데 자주 쓰는 낱말 넷이 frequent-words.json 에 없습니다.`)
+      const day = dayPlans[FREQUENT_DAY]
+      if (unit.activities[FREQUENT_DAY][FREQUENT_SWAP_SLOT] !== 'repeat') throw new Error(`${unit.id}: 5일째 ${FREQUENT_SWAP_SLOT + 1}번째 칸이 따라 말하기가 아닙니다.`)
+      // 보기를 채울 낱말 = 따라 말하기를 뺀 나머지 활동과 퀴즈가 이미 쓰는 섬 3 낱말(묶음 순).
+      const kept = dayPlans.flatMap((d, i) => d.activities.filter((_, slot) => !(i === FREQUENT_DAY && slot === FREQUENT_SWAP_SLOT)))
+      const usedWords = new Set(kept.flatMap(activityWords).map(w => w.word))
+      const known = ctx.pool.filter(w => usedWords.has(w.word))
+      const [swap, added] = frequentActivities(ctx, frequent, known)
+      day.activities = [...day.activities.slice(0, FREQUENT_SWAP_SLOT), swap, ...day.activities.slice(FREQUENT_SWAP_SLOT + 1), added]
+      day.objective = `${day.objective} · 자주 쓰는 낱말`
+    } else if (frequent) throw new Error(`${unit.id}: 되짚기 유닛에는 자주 쓰는 낱말을 두지 않습니다.`)
     const quizQuestions = Array.from({ length: 5 }, (_, q) => {
       const answer = ctx.core[(q * 3 + ctx.index) % ctx.core.length]
       const others = rotate(ctx.pool.filter(w => w.word !== answer.word), q * 2 + ctx.index).slice(0, 2)
@@ -378,7 +452,7 @@ export function phonicsIslandAudioManifest(manifest: FactoryManifest = buildPhon
   return factoryAssets(manifest).filter(path => path.startsWith(prefix) && path.endsWith('.wav')).map((path): PhonicsIslandAudioClip => {
     const name = path.slice(prefix.length, -'.wav'.length)
     const id = `phonics-island-${name.replace(/\//g, '-')}`
-    if (name.startsWith('words/')) return { id, path, lang: 'en', text: name.slice('words/'.length), role: 'word' }
+    if (name.startsWith('words/')) return { id, path, lang: 'en', text: frequentFromSlug(name.slice('words/'.length)), role: 'word' }
     if (name.startsWith('check-')) {
       const question = manifest.quizzes.flatMap(q => q.questions).find(q => q.promptAudio === path)
       if (!question) throw new Error(`퀴즈 음성 ${path} 의 문항이 없습니다.`)
@@ -392,6 +466,11 @@ export function phonicsIslandAudioManifest(manifest: FactoryManifest = buildPhon
     if (name.startsWith('sent-')) {
       const text = phonicsSentence(name.slice('sent-'.length))
       if (!text) throw new Error(`문장 음성 ${path} 의 문장이 없습니다.`)
+      return { id, path, lang: 'en', text, role: 'book' }
+    }
+    if (name.startsWith('fsent-')) {
+      const text = FREQUENT_SENTENCES[frequentFromSlug(name.slice('fsent-'.length))]
+      if (!text) throw new Error(`자주 쓰는 낱말 문장 음성 ${path} 의 문장이 없습니다.`)
       return { id, path, lang: 'en', text, role: 'book' }
     }
     const text = guideText.get(path)
