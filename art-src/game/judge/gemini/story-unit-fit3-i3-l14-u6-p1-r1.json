@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l14-u6-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 일치하는 닫힌 나무 문 하나가 화면 중앙에 종이 공예 질감으로 명확하게 표현되어 있습니다.",
+    "seen": [
+      "closed wooden door 1"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:31:57.991Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p1.r1.png",
+    "image_sha256": "b81bd6e20ff0d3496cc08f751cee9611807061009f0378987d9313941e629325",
+    "seconds": 7,
+    "tokens": 9902
+  }
+}

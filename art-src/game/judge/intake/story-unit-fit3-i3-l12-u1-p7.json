@@ -1,7 +1,7 @@
 {
   "id": "story-unit-fit3-i3-l12-u1-p7",
   "image": "art-src/game/story/unit-fit3-i3-l12-u1/p7.png",
-  "sha256": "7f55ac0ff74d38742322b025d0bbd808a84e34eb1a3acfb1743f3e62e398f159",
+  "sha256": "8d4caa75656ba6ff6b76cb925795f5d5bbd09faf8903bf6c4873bab06e0a8027",
   "must_show": [
     "cat (cat master), 1, sitting on the grass at the bottom of one small tree, looking up at the branches (not at the viewer)"
   ],
@@ -31,9 +31,9 @@
   },
   "verdict": "pass",
   "seen": [
-    "주황 고양이 1",
-    "작은 종이 나무 1(빨간 열매 2 달림)",
-    "연보라 하늘",
+    "고양이 1",
+    "작은 나무 1(초록 잎만)",
+    "라벤더 하늘",
     "짙은 초록 풀밭"
   ],
   "_meta": {
@@ -41,7 +41,7 @@
     "at": "2026-12-25",
     "judge": "codex-cli-independent (ai_review)",
     "table": "r16-unified(seven+admin+gaze)",
-    "source": "art-src/game/judge/story-unit-fit3-i3-l12-u1-p7-r1.json",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l12-u1-p7-r2.json",
     "question": {
       "prompt_ko": "반지는 어느 그림에 있었나요?",
       "target": "ring",

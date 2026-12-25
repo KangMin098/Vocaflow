@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u5-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "빨간 하트 실이 붙은 닫힌 흰 종이 편지봉투 하나가 풀밭 위에 단독으로 깔끔하게 표현되었으며, 글자나 다른 군더더기 없이 기준 및 문장에 정확히 부합합니다.",
+    "seen": [
+      "white paper envelope with red heart seal 1"
+    ],
+    "gaze": "대상 하나만 중앙에 놓인 정물 장면",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:30:45.877Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u5/p6.r1.png",
+    "image_sha256": "a435817dcdb374433f3649a56d902daa04acf4bb9f9d5b943a3450e27aac8410",
+    "seconds": 9,
+    "tokens": 10207
+  }
+}

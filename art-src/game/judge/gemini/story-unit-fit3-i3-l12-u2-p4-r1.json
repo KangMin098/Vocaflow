@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u2-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "비(회색 구름과 파란 빗방울)가 원화의 빗방울 형태 및 잔디 배경과 일관된 종이 공예 질감으로 잘 표현되었으며, 문장에 없는 불필요한 대상 없이 완벽합니다.",
+    "seen": [
+      "two grey paper clouds",
+      "many blue paper raindrops",
+      "green paper grass"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:28:43.848Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u2/p4.r1.png",
+    "image_sha256": "d27b3333d6685d12503e72d37dd8f6d5ba051dd123ff749c8a43a14519dfc7db",
+    "seconds": 10,
+    "tokens": 11267
+  }
+}

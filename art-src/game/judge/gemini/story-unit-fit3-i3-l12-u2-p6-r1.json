@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l12-u2-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "문장과 설계에 맞게 풀밭 위에 침대, 책, 스탠드가 깔끔하게 정돈된 종이 방이 잘 표현되었습니다. 곰 인형이나 불필요한 요소가 없으며 기준 화풍과 잘 일치합니다.",
+    "seen": [
+      "room 1개",
+      "bed 1개",
+      "book 1권",
+      "lamp 1개"
+    ],
+    "gaze": "인물이나 동물이 없는 사물 장면",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:29:01.746Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u2/p6.r1.png",
+    "image_sha256": "b6300bd5cb9469046ddcfbc7d442832e4d51456fb848c9a65701bb79d966450a",
+    "seconds": 9,
+    "tokens": 10100
+  }
+}
