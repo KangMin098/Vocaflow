@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l11-u5-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "horse 1, medal 1",
+    "fix": null,
+    "note": "원화와 일치하는 갈색 말 한 마리와 나무 기둥에 걸린 빨간 리본의 금메달 하나가 깔끔한 종이 공예 질감으로 완벽하게 표현되었습니다.",
+    "seen": [
+      "brown paper horse 1",
+      "gold paper medal on wooden post 1",
+      "green paper grass field",
+      "plain light-blue sky"
+    ],
+    "gaze": "말이 왼쪽을 향해 서 있으며 온화한 표정으로 앞쪽을 봄",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T06:41:13.301Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p8.r3.png",
+    "image_sha256": "7cb84f42fc8277c24d342a3e3bfe649f5dfd0dc1d48319467fa4e06a02582142",
+    "seconds": 9,
+    "tokens": 10125
+  }
+}

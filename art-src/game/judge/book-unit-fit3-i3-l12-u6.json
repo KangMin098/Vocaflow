@@ -1,0 +1,377 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:01:31.504Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l12-u6",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "택시는 6쪽에만 있고 2·7쪽에는 없다. 네 아홀로틀 가족(보라·초록·파랑·노랑 옷)·노란 신발·초록 땅·하늘색 하늘이 쪽마다 같다.",
+      "question": {
+        "prompt_ko": "택시는 어느 그림에 있었나요?",
+        "target": "taxi",
+        "choicePages": [
+          2,
+          6,
+          7
+        ],
+        "answerPage": 6
+      },
+      "look": [
+        "family = the family4 master (four axolotls)",
+        "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+        "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+        "shoe = the shoe master shape colored all yellow, exactly one",
+        "place = the same green paper ground on every page",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "웃으며 서 있는 아홀로틀 가족 정확히 넷과 초록 땅·하늘색 하늘만 있고 탈것·가방이 없다.",
+          "image": "story/unit-fit3-i3-l12-u6/p1.png",
+          "image_sha256": "75291aa2fbb08dc44ac4a93d35b317faa37229709b68691a459c69f5a293bdbc",
+          "list": {
+            "must": [
+              "family (family4 master), exactly 4 axolotls, standing, smiling",
+              "green ground and light-blue sky visible"
+            ],
+            "not": [
+              "any vehicle",
+              "suitcases",
+              "a fifth member",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "짧은 선로 위 빈 기차 한 대(기관차와 객차 둘)만 있고 택시·승객이 없다.",
+          "image": "story/unit-fit3-i3-l12-u6/p2.png",
+          "image_sha256": "9ba36e958c2ccb5778999f6420fab996a376530b6614f632e3c596f187fca226",
+          "list": {
+            "must": [
+              "train (train master), exactly 1, on a short track, empty"
+            ],
+            "not": [
+              "taxi",
+              "passengers or driver",
+              "other vehicles",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "옆모습 노란 버스 하나가 비어 있고 글자·운전자가 없다.",
+          "image": "story/unit-fit3-i3-l12-u6/p3.png",
+          "image_sha256": "6491dbf3b0ecc971f61b82c8c41e44af79a8d9b9430a565414bdc692206dd936",
+          "list": {
+            "must": [
+              "bus, exactly 1, yellow, side view, empty"
+            ],
+            "not": [
+              "taxi",
+              "driver or passengers",
+              "text on the bus",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 종이 물줄기 위에 뜬 빈 작은 돛단배 하나만 있다.",
+          "image": "story/unit-fit3-i3-l12-u6/p4.png",
+          "image_sha256": "21ad73e156416e99ea22fc3d3c685103ae997c845b405a54e844b1da46d7d04d",
+          "list": {
+            "must": [
+              "boat (boat master), exactly 1, small sailboat floating on blue water",
+              "empty"
+            ],
+            "not": [
+              "anyone in the boat",
+              "a big ship",
+              "a second boat",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "바퀴 둘인 빨간 자전거 하나를 옆에서 보며 탄 사람·움직임 선이 없다.",
+          "image": "story/unit-fit3-i3-l12-u6/p5.png",
+          "image_sha256": "174fb0a3436374d5eb4af7d8648d36f05c7a7c9c2f79116b1648fe3282f0d7a1",
+          "list": {
+            "must": [
+              "bike, exactly 1, red, two wheels, side view, no rider"
+            ],
+            "not": [
+              "a rider",
+              "taxi",
+              "motion lines",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흑백 체크 띠와 글자 없는 지붕등이 있는 노란 택시 하나가 서 있고 비어 있다.",
+          "image": "story/unit-fit3-i3-l12-u6/p6.png",
+          "image_sha256": "aaa81d1e5c035afd8570822020df19a8d5d133548da7f3274789b8b31ac3db40",
+          "list": {
+            "must": [
+              "taxi, exactly 1, yellow with checked stripe and roof light, stopped, empty"
+            ],
+            "not": [
+              "letters on the roof light",
+              "driver or family",
+              "the yellow bus",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "땅 위 온통 노란 신발 한 짝만 있고 발·택시가 없다.",
+          "image": "story/unit-fit3-i3-l12-u6/p7.png",
+          "image_sha256": "0c4265ac2469021f634ac2e961fba0c7d3eafd102caadc95c321045b951d8b35",
+          "list": {
+            "must": [
+              "shoe (shoe master shape), exactly 1, all yellow, on the ground"
+            ],
+            "not": [
+              "taxi",
+              "a second shoe",
+              "a foot inside",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽에 1쪽과 같은 웃는 가족 넷, 오른쪽에 7쪽과 같은 노란 신발 하나가 잘리지 않고 있으며 보는 동작은 문장에 없다.",
+          "image": "story/unit-fit3-i3-l12-u6/p8.png",
+          "image_sha256": "1af1007b819898b3aeb399388a94fe720a1433a698e1c400b4e2a6dd872f157d",
+          "list": {
+            "must": [
+              "family (family4 master), 4 axolotls, smiling, left",
+              "the yellow shoe (l12u6-shoe master), exactly 1, right"
+            ],
+            "not": [
+              "a second loose shoe",
+              "any vehicle",
+              "a fifth member",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "family = the family4 master (four axolotls)",
+              "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+              "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+              "shoe = the shoe master shape colored all yellow, exactly one",
+              "place = the same green paper ground on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

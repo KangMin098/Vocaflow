@@ -1,0 +1,53 @@
+{
+  "id": "story-unit-fit3-i3-l15-u5-p2",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u5/p2.png",
+  "sha256": "50a43043aa866210bf68a1314b72aada60b25144567b47b79ab2d81e418797d5",
+  "must_show": [
+    "the mom master from the waist up, smiling",
+    "Mom looks down toward the front-left, not at the viewer"
+  ],
+  "must_not_show": [
+    "a cake",
+    "Mom doing chores or holding things",
+    "a human woman",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "엄마 아홀로틀 1(허리 위)"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u5-p2-r1.json",
+    "question": {
+      "prompt_ko": "케이크는 어느 그림에 있었나요?",
+      "target": "cake",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

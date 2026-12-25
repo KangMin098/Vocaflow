@@ -1,0 +1,81 @@
+{
+  "story-unit-fit3-i3-l15-u2-p6.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "상자 1개",
+    "fix": "Same cardboard box as the box master: raise the top flaps so they stand slightly open at an angle (not lying flat and closed), the inside hidden in dark shadow, nothing sticking out; keep the same table and pale-mint wall.",
+    "note": "상자 하나·재질·색은 원화와 같지만, 윗날개 두 장이 평평하게 덮여 가운데 틈만 있는 닫힌 상자로 보인다. 원화(날개가 벌어진 상자)와 책 머리·목록의 「날개가 살짝 열림」과 다르다. 판자·축구공·글자는 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "닫힌 골판지 상자 1개",
+      "진열대 1",
+      "민트 벽"
+    ],
+    "gaze": "인물·동물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p6.r1.png",
+    "image_sha256": "22c523305312225e2290fb396fb756e4a278556b4ea8c98f173c29892356173c",
+    "list": {
+      "must": [
+        "exactly one box with slightly open flaps",
+        "nothing visible inside"
+      ],
+      "not": [
+        "a soccer ball",
+        "a skateboard or board visible",
+        "things sticking out of the box",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "door = the door master (closed wooden door) set in the pale-mint wall",
+        "soccer ball = the soccer master (black-and-white soccer ball)",
+        "red ball = one plain solid red paper ball, no pattern",
+        "skis = one pair of red skis with one yellow stripe each",
+        "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+        "box = the box master, lid slightly open, inside not visible",
+        "shoe = the shoe master shape, colored all yellow",
+        "helmet = one rounded blue paper helmet",
+        "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "축구공은 어느 그림에 있었나요?",
+      "target": "soccer ball",
+      "choicePages": [
+        2,
+        4,
+        6
+      ],
+      "answerPage": 2
+    }
+  }
+}

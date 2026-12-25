@@ -1,0 +1,404 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:47:33.814Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l14-u6",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "연버터색 배경과 밝은 나무 바닥 띠가 모든 쪽에 같고, 꼬인 줄기의 둥근 초록 나무·나무 벤치·분홍/노랑 꽃이 3·4·7쪽에서 같은 모양이다. 주스는 6쪽에만 있고 5·7쪽에는 없다.",
+      "question": {
+        "prompt_ko": "주스는 어느 그림에 있었나요?",
+        "target": "juice",
+        "choicePages": [
+          5,
+          6,
+          7
+        ],
+        "answerPage": 6
+      },
+      "look": [
+        "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+        "road = one gray paper road curving across the ground strip",
+        "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+        "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+        "juice = one clear paper glass of orange juice",
+        "bed = one small wooden bed with a blue blanket and a white pillow",
+        "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "크림 문틀 안 금색 둥근 손잡이의 갈색 나무문 하나가 가운데 닫혀 있고 집·손 없음.",
+          "image": "story/unit-fit3-i3-l14-u6/p1.png",
+          "image_sha256": "b81bd6e20ff0d3496cc08f751cee9611807061009f0378987d9313941e629325",
+          "list": {
+            "must": [
+              "exactly one door, large and centered",
+              "the door is fully closed",
+              "pale butter-yellow backdrop and light-wood ground strip"
+            ],
+            "not": [
+              "open door or a gap showing a room behind",
+              "a hand or character reaching for the knob",
+              "a house around the door",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "나무 바닥을 굽이쳐 가로지르는 빈 회색 길 하나, 차·사람·표지 없음.",
+          "image": "story/unit-fit3-i3-l14-u6/p2.png",
+          "image_sha256": "c944c3bfa4e99d8dadee1c4372c0ffdd923570bfd3739eab542eb2a4ba0918c6",
+          "list": {
+            "must": [
+              "one gray road clearly visible",
+              "the road is empty"
+            ],
+            "not": [
+              "cars or vehicles on the road",
+              "anyone walking on the road",
+              "road signs or painted lane numbers",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "작은 초록 잔디 위에 나무 하나·벤치 하나·분홍 꽃 하나·노란 꽃 하나, 놀이기구·인물 없음.",
+          "image": "story/unit-fit3-i3-l14-u6/p3.png",
+          "image_sha256": "682950b9e4f3b2691c2c187bd50d8b9c17791baa1efcba6345b5194bbca9218a",
+          "list": {
+            "must": [
+              "one tree, one bench, one pink flower, one yellow flower",
+              "they sit together on one small green lawn patch as a park"
+            ],
+            "not": [
+              "more than two flowers",
+              "a playground slide or swing",
+              "characters sitting on the bench",
+              "orange juice",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "앞에 큰 분홍 꽃과 노란 꽃 한 송이씩, 뒤에 같은 나무와 벤치가 작게 있다.",
+          "image": "story/unit-fit3-i3-l14-u6/p4.png",
+          "image_sha256": "3984d2a1e1c145e6056b380068af8cd60929f7538e27573a62b7e88d1a393791",
+          "list": {
+            "must": [
+              "exactly one pink flower and one yellow flower, large in front",
+              "same park bench and tree behind"
+            ],
+            "not": [
+              "flowers in other colours",
+              "a bouquet or vase",
+              "more than two flowers",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초록 티를 입고 한 손을 든 웃는 아홀로틀 소년 하나, 아가미 양쪽 세 줄, 핍의 비니·나침반·공 없음.",
+          "image": "story/unit-fit3-i3-l14-u6/p5.png",
+          "image_sha256": "0d29a912a41bc524a2707c5411ad3de6a2c130f1bd38a689336f36ee4b972f38",
+          "list": {
+            "must": [
+              "one smiling axolotl boy in a green t-shirt",
+              "one hand raised",
+              "three gill stalks on each side of the head"
+            ],
+            "not": [
+              "a human boy",
+              "a ball or toys (playing is only asked)",
+              "a second character",
+              "orange juice or a glass",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "가운데 투명 유리잔에 담긴 오렌지 주스 한 잔, 주전자·오렌지·손 없음.",
+          "image": "story/unit-fit3-i3-l14-u6/p6.png",
+          "image_sha256": "36e4fdc8a021f4b97f2f72b20a944baca7b1fe744e3a1901bb0bcd0cd5b79b16",
+          "list": {
+            "must": [
+              "exactly one glass of orange juice, large and centered"
+            ],
+            "not": [
+              "a second glass or a jug",
+              "whole oranges",
+              "a hand holding the glass",
+              "someone drinking",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "가운데 큰 초록 나무 하나, 열매·벤치·꽃·주스 없음.",
+          "image": "story/unit-fit3-i3-l14-u6/p7.png",
+          "image_sha256": "b7c6f2264928b46cce207304182437df9cc5defd1996ec3bcb4399140334d06d",
+          "list": {
+            "must": [
+              "exactly one green tree, large and centered"
+            ],
+            "not": [
+              "orange juice or a glass",
+              "the bench or flowers",
+              "fruit on the tree",
+              "more than one tree",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 이불과 흰 베개의 빈 나무 침대 하나, 달·별·등 없음.",
+          "image": "story/unit-fit3-i3-l14-u6/p8.png",
+          "image_sha256": "627a820803c70f0782aa4c73f0a5937eccae84e8e142631721b473e840932521",
+          "list": {
+            "must": [
+              "one bed with a blue blanket",
+              "the bed is empty"
+            ],
+            "not": [
+              "anyone sleeping in the bed",
+              "a moon or stars",
+              "a lamp or nightstand",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+              "road = one gray paper road curving across the ground strip",
+              "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+              "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+              "juice = one clear paper glass of orange juice",
+              "bed = one small wooden bed with a blue blanket and a white pillow",
+              "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

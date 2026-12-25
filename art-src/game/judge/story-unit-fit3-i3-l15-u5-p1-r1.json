@@ -1,0 +1,84 @@
+{
+  "story-unit-fit3-i3-l15-u5-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "연분홍 벽과 연회색 바닥 띠 앞에 크림색 조리대(빈 윗면)·흰 레인지·나무색 위 찬장 하나로 된 부엌 구석만 있다. 음식·풍선·파티 소품·창·인물·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "크림 조리대 1(비어 있음)",
+      "흰 레인지 1",
+      "나무색 찬장 1",
+      "연분홍 벽",
+      "연회색 바닥 띠"
+    ],
+    "gaze": "인물·동물 없음 — 시선 대상 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p1.r1.png",
+    "image_sha256": "f49b8bad4613d9630b6b764437a29eebe3a9c07cf83c165442077d7bea9d3b06",
+    "list": {
+      "must": [
+        "one small kitchen corner (counter, stove, cupboard)",
+        "the counter is empty",
+        "pale-pink backdrop and light-gray ground strip"
+      ],
+      "not": [
+        "party balloons, banners or hats",
+        "a cake or food",
+        "a window with sky",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+        "cake = the cake master, one single cake with one candle",
+        "candy = two candies the same shape as the candy master, one pink and one yellow",
+        "juice = one clear paper glass of orange juice",
+        "dog = the dog master (brown), sitting",
+        "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "케이크는 어느 그림에 있었나요?",
+      "target": "cake",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

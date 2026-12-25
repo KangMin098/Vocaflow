@@ -1,0 +1,33 @@
+== frames-e.log
+headless pose at end mouth-o
+headed pose at end mouth-o
+page.goto: Timeout 30000ms exceeded.
+    at D:\workspace\Vocaflow-play-papercut\apps\web\tests\e2e\play-motion.frames.ts:178:14 {
+== frames-e2.log
+page.goto: Timeout 30000ms exceeded.
+    at D:\workspace\Vocaflow-play-papercut\apps\web\tests\e2e\play-motion.frames.ts:128:14 {
+  name: 'TimeoutError'
+== frames-e3.log
+headless pose at end mouth-o
+headed pose at end mouth-o
+locator.waitFor: Timeout 20000ms exceeded.
+    at D:\workspace\Vocaflow-play-papercut\apps\web\tests\e2e\play-motion.frames.ts:179:81 {
+== frames-e4.log
+headless pose at end idle
+headed pose at end mouth-o
+locator.waitFor: Timeout 20000ms exceeded.
+    at D:\workspace\Vocaflow-play-papercut\apps\web\tests\e2e\play-motion.frames.ts:179:81 {
+== frames-e5.log
+locator.waitFor: Timeout 20000ms exceeded.
+    at D:\workspace\Vocaflow-play-papercut\apps\web\tests\e2e\play-motion.frames.ts:132:17 {
+  name: 'TimeoutError'
+== frames-e6.log
+headless pose at end mouth-o
+page.reload: Timeout 30000ms exceeded.
+    at readyIsland (D:\workspace\Vocaflow-play-papercut\apps\web\tests\e2e\play-motion.frames.ts:131:16)
+    at async file:///D:/workspace/Vocaflow-play-papercut/apps/web/tests/e2e/play-motion.frames.ts:192:5 {
+== frames-e7.log
+page.reload: Timeout 30000ms exceeded.
+    at readyIsland (D:\workspace\Vocaflow-play-papercut\apps\web\tests\e2e\play-motion.frames.ts:133:16)
+    at async file:///D:/workspace/Vocaflow-play-papercut/apps/web/tests/e2e/play-motion.frames.ts:145:19 {
+  name: 'TimeoutError'

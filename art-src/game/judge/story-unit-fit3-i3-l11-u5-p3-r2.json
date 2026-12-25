@@ -1,0 +1,73 @@
+{
+  "story-unit-fit3-i3-l11-u5-p3.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": "고양이 1, 공 1",
+    "fix": "Show the orange cat sitting and clearly looking at the single soccer ball on the grass in front of it; keep the ball visibly separate from the cat.",
+    "note": "종이 질감과 원화의 고양이·축구공은 잘 맞습니다. 하지만 공이 고양이 앞에 놓이지 않고 왼쪽 옆에 있어 문장의 위치 관계가 분명하지 않습니다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "고양이 1",
+      "축구공 1",
+      "풀밭",
+      "하늘"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p3.r2.png",
+    "image_sha256": "aab1b4f39fef03c51f16f0e0cc129d519cade582dccac58280d7ea56a8776aff",
+    "list": {
+      "must": [
+        "cat, 1 (cat master), sitting, looking at the ball",
+        "soccer ball, exactly 1 (soccer master), on the grass in front"
+      ],
+      "not": [
+        "kicking",
+        "a second ball",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above"
+      ],
+      "look": [
+        "ball = the soccer master: one round black-and-white soccer ball",
+        "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+        "medal = one round gold medal with a red ribbon",
+        "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+      ]
+    },
+    "question": {
+      "prompt_ko": "고양이는 어느 그림에 있었나요?",
+      "target": "cat",
+      "choicePages": [
+        2,
+        3,
+        6
+      ],
+      "answerPage": 3
+    }
+  }
+}

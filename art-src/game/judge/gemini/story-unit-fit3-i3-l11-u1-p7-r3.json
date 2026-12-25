@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l11-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "갈색 초콜릿 칩이 박힌 둥근 종이 쿠키 하나가 나무 부두 위에 정확히 놓여 있으며, 질문 대상인 배 등 불필요한 요소 없이 완벽히 표현되었습니다.",
+    "seen": [
+      "chocolate cookie 1",
+      "wooden pier",
+      "blue sea",
+      "blue sky"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-24T23:51:34.297Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p7.r3.png",
+    "image_sha256": "a06a35019e8b9a5e14efb8fb3d574370876066f50f7484b1b2e8950a941e16db",
+    "seconds": 7,
+    "tokens": 8543
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:09:34.896Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-frog.r3.png": "f5563f08f52919d0e2867980c995e32e673223c368823e99c42a32d330cb3c45"
+    },
+    "seconds": 20
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "None",
+  "note": "개구리 외형과 귀마개, 목 주머니 특징이 명확하며, 기준 캐릭터와 질감 및 제작 방식이 잘 부합합니다. 조각 구성도 깨끗합니다.",
+  "seen": [
+    "귀마개를 착용한 개구리 머리 조각",
+    "노란색 울음주머니 조각",
+    "배와 등 무늬가 있는 몸통 조각",
+    "분리된 양팔 및 양다리 조각",
+    "종이 공예 질감과 단색 배경"
+  ]
+}

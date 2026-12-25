@@ -187,20 +187,20 @@
       "sheet": "words-08.webp",
       "x": 1,
       "y": 0,
-      "from": "art-src/game/words-isl3/isl3-gen-2.r1.png",
-      "cell": 2,
-      "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
-      "pic_sha256": "03dce0ed6663080f6280e7b355c911b5073321894d41f0434c8904fa75f2e9ca"
+      "from": "art-src/game/words-isl3/isl3-gen-5.r5.png",
+      "cell": 0,
+      "judge": "art-src/game/judge/words-isl3-gen-5-r5.json",
+      "pic_sha256": "72ab2b1663eacb711da570c95cdfb9cce7bdcd7d71ce58b9c595f26da2fe3849"
     },
     "make": {
       "order_index": 116,
       "sheet": "words-08.webp",
       "x": 0,
       "y": 1,
-      "from": "art-src/game/words-isl3/isl3-gen-2.r1.png",
-      "cell": 3,
-      "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
-      "pic_sha256": "5a9ff3f31f0cda5c7ee857284ccdfc7099acea8cbcc3c53f8542ad571d553684"
+      "from": "art-src/game/words-isl3/isl3-gen-5.r5.png",
+      "cell": 1,
+      "judge": "art-src/game/judge/words-isl3-gen-5-r5.json",
+      "pic_sha256": "4cd5f70987706680b86601e4010cf394723becfbebddcee672b5be52cb113b18"
     },
     "write": {
       "order_index": 124,
@@ -227,20 +227,20 @@
       "sheet": "words-09.webp",
       "x": 1,
       "y": 2,
-      "from": "art-src/game/words-isl3/isl3-gen-2.r1.png",
-      "cell": 6,
-      "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
-      "pic_sha256": "cdeb96494ef3ce9d045097e504d5cad857d8d4142e0d24e16da954092587968d"
+      "from": "art-src/game/words-isl3/isl3-gen-5.r5.png",
+      "cell": 2,
+      "judge": "art-src/game/judge/words-isl3-gen-5-r5.json",
+      "pic_sha256": "fb176af1661c9b7b47eb236ebc5c236cdb8b4af4c23e9e23ba03a7c061a3a409"
     },
     "home": {
       "order_index": 138,
       "sheet": "words-09.webp",
       "x": 2,
       "y": 2,
-      "from": "art-src/game/words-isl3/isl3-gen-2.r1.png",
-      "cell": 7,
-      "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
-      "pic_sha256": "c120fbd036478ecd086798d648104670bbf3430b88d38300d26bf5eb06680e0f"
+      "from": "art-src/game/words-isl3/isl3-gen-5.r5.png",
+      "cell": 3,
+      "judge": "art-src/game/judge/words-isl3-gen-5-r5.json",
+      "pic_sha256": "cddff8e44aee6847be2a2474044ce2f0e0fa45be4cccd76fd60745f018c8b390"
     },
     "note": {
       "order_index": 139,
@@ -267,10 +267,10 @@
       "sheet": "words-09.webp",
       "x": 1,
       "y": 3,
-      "from": "art-src/game/words-isl3/isl3-gen-2.r1.png",
-      "cell": 10,
-      "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
-      "pic_sha256": "1084c6a84f6d0bbfc2826eec26108d29a5725d68ea0247d0d01bb1b1c4627b79"
+      "from": "art-src/game/words-isl3/isl3-gen-5.r5.png",
+      "cell": 4,
+      "judge": "art-src/game/judge/words-isl3-gen-5-r5.json",
+      "pic_sha256": "91ab6fb691aca53f408630bd1e0e3fde8cc3a03a2654510d10385538a316f19e"
     },
     "game": {
       "order_index": 149,
@@ -410,8 +410,8 @@
     "words-04.webp": "146d695d2b8dae0fa5fbfc53e556dc51dfe1bc49693403a8d62b78b680f42373",
     "words-05.webp": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
     "words-07.webp": "dbe617884e41bc3a035cc3742f22f593f784780661dbb83a84ecb4d99a632651",
-    "words-08.webp": "47abe98003d794fb9d506abcb443b6c4929f4a3abc7a3091d3522917cfe2c651",
-    "words-09.webp": "fc65a9159cc41ba1da69b82d469ae26810a6841b77c20d9682a10c0adfd65b27",
+    "words-08.webp": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+    "words-09.webp": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
     "words-10.webp": "015c8e220951588529328bb58539b23b6ddf8c54dc5b4ac3863b68d18f10577d",
     "words-11.webp": "4d323fe05d47ed4f7d34b018a83801d701c26731f98f00911f143c8b2060c113",
     "words-12.webp": "8620cf88f88344110531d11f2b29996c55263901b78bf0cd3f96cd547cee0dec",

@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l13-u6-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1 glass, 1 straw",
+    "fix": null,
+    "note": "투명 컵 하나에 오렌지 주스와 줄무늬 빨대 하나. 병·오렌지·손 없음. 정답 쪽으로 주스가 분명하다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "glass of orange juice 1",
+      "straw 1",
+      "background pine trees"
+    ],
+    "gaze": "인물 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p5.r1.png",
+    "image_sha256": "c032c547c0f6e0ca262d10f8b8e5a903ae2a478011c8513ac095437535d76fa9",
+    "list": {
+      "must": [
+        "juice, exactly 1 clear glass of orange juice with one straw"
+      ],
+      "not": [
+        "a juice bottle or a second glass",
+        "oranges",
+        "hands",
+        "the coat",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "lake = one oval calm blue paper lake (about #4FA3D9) ringed by a few dark-green paper pine trees (l13u6-lake)",
+        "snow = one small snowman with a carrot nose and coal dot eyes + a few falling white paper snowflakes",
+        "coat = one fluffy BLUE coat; shoe = the shoe master shape coloured all yellow (a plain sneaker, no blade)",
+        "juice = one clear glass of orange juice with one straw; clock = one round red-rimmed clock, tick marks only",
+        "girl = the sister master (yellow dress)",
+        "place = the same snowy white paper ground with pine trees far behind on every page; nobody is skating, no ice skates anywhere",
+        "sky = the same plain evenly lit pale winter-blue paper sky (about #BFE3F5) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        3,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

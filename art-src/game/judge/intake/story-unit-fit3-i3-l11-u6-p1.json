@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l11-u6-p1",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u6/p1.png",
+  "sha256": "8e1ebbbe73a6cf529b1deb42ef2d9b40ce18a552704bcd99e8cd7444b1c6ecd6",
+  "must_show": [
+    "Dad (dad master), 1, waist up, behind the table, smiling, looking down at the empty tabletop (not at the viewer)",
+    "the tabletop is empty"
+  ],
+  "must_not_show": [
+    "any food, toy or gold",
+    "Pip",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "Dad 1 (waist up)",
+    "empty light-wood paper tabletop",
+    "cream wall"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u6-p1-r2.json",
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l15-u5-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 갈색 종이 강아지(짙은 갈색 늘어진 귀·연갈색 주둥이·분홍 볼) 한 마리가 분홍 벽·회색 바닥 띠 위에 똑바로 앉아 차분히 웃고 있다. 케이크·개 침대·누워 자는 모습·다른 동물·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "갈색 강아지 1(앉음)"
+    ],
+    "gaze": "강아지가 앞을 봄 — 대상 하나뿐인 쪽이라 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p7.r1.png",
+    "image_sha256": "6d1a360cf29436fa9587027e176911701913edfda3e5df4462a239653f87cc84",
+    "list": {
+      "must": [
+        "exactly one brown dog, sitting upright"
+      ],
+      "not": [
+        "a cake",
+        "the dog lying down asleep (laziness is only asked)",
+        "a dog bed",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+        "cake = the cake master, one single cake with one candle",
+        "candy = two candies the same shape as the candy master, one pink and one yellow",
+        "juice = one clear paper glass of orange juice",
+        "dog = the dog master (brown), sitting",
+        "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "케이크는 어느 그림에 있었나요?",
+      "target": "cake",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

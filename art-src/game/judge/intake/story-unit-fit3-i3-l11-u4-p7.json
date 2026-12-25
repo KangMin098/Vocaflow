@@ -1,0 +1,53 @@
+{
+  "id": "story-unit-fit3-i3-l11-u4-p7",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u4/p7.png",
+  "sha256": "2fe0c60196fba5fa3b7a61dc8c3c68a5a0c4ce930f16af007fc690eb6e3471f2",
+  "must_show": [
+    "guitar, exactly 1, warm-brown wood, seen from the back (no strings, pegs or sound hole shown), clearly guitar-shaped, leaning upright on the meadow"
+  ],
+  "must_not_show": [
+    "anyone playing it",
+    "music notes",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "기타 1(뒷면)",
+    "초록 종이 풀밭 언덕",
+    "살구색 하늘"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u4-p7-r6.json",
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

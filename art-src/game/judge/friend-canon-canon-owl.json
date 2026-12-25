@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:29:45.126Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-owl.r1.png": "4efdf7f5bee5b0110cf599226432d60cfc286bb87fc6a3f22af097a142fb73ee"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "귀깃·큰 둥근 눈·노란 부리·겹친 가슴 깃털로 부엉이가 한눈에 읽히고, 노란 나비넥타이가 이야기꾼 역할 표시로 보인다. 펠트/종이 겹 결·통통한 비율이 PIP 과 맞다. 특정 상표 캐릭터를 닮지 않은 일반적 부엉이. 조각 6개(머리·몸·날개 2·다리 2) 온전하고 어두운 바탕 합성에서도 번짐·그림자 없음.",
+  "seen": [
+    "purple felt owl split into head, torso, two wings, two yellow legs",
+    "ear tufts, lilac face disc, cream eyes with brown pupils, yellow beak, pink cheeks",
+    "yellow bow tie on chest, layered scalloped belly feathers",
+    "transparent background, clean edges on dark composite",
+    "no text, logo or human"
+  ]
+}

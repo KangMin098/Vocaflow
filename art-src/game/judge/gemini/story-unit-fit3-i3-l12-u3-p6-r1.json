@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u3-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞게 겹겹이 쌓인 붉은 종이 꽃잎의 장미 한 송이와 줄기, 잎이 화면 가운데에 명확히 표현되었습니다. 앞 쪽과 배경 일관성이 잘 유지되었으며 군더더기 요소가 없습니다.",
+    "seen": [
+      "red paper rose 1",
+      "green stem and 2 leaves",
+      "paper meadow and sky"
+    ],
+    "gaze": "해당 없음 (인물 없음)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:29:56.230Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u3/p6.r1.png",
+    "image_sha256": "a1018a3cfc23884e4d8458288a2ac0ce5375b54500cc1479be9e2ce63b9600ec",
+    "seconds": 6,
+    "tokens": 9765
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "story-unit-fit3-i3-l15-u6-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "분홍색 귀 안쪽과 코, 둥근 꼬리를 지닌 흰 토끼 한 마리가 화면 중앙에 크게 앉아 있다. 종이 질감과 하늘·풀밭이 앞쪽 그림과 일관되며 불필요한 대상이나 글자가 없다.",
+    "seen": [
+      "흰 토끼 1마리"
+    ],
+    "gaze": "토끼가 정면을 향해 앉아 있으며, 별도의 시선 대상이 없는 장면이다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:39:56.771Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u6/p6.r1.png",
+    "image_sha256": "7d210ee6458f3a1e13788ad1071b35e1bdea1564a082698427ed8f0946bb1927",
+    "seconds": 12
+  }
+}

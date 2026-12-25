@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u4-p3.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Use the same green meadow and soft paper sky as the other pages, with no blue outdoor backdrop.",
+    "note": "종이 결·두께와 인물 표현은 기준과 잘 맞고, 왕관을 쓴 분홍 아홀로틀 여왕 한 명이 중앙에 서 있습니다. 다만 배경이 다른 쪽의 초록 종이 초원·부드러운 종이 하늘 대신 파란 하늘과 초록 바닥으로 나뉘어 있어 책의 장소 연속성과 장면 목록에 맞지 않습니다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "hand": "stubby",
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true
+    },
+    "seen": [
+      "분홍 아홀로틀 여왕 1",
+      "보석 달린 금색 왕관 1",
+      "긴 보라색 드레스 1",
+      "초록 바닥 1",
+      "파란 하늘 1"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r3",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p3.r3.png",
+    "image_sha256": "ba389247ddd35780e8f0303e96aaf21f8c870da95e7570abb94ad661a16b0c7b",
+    "list": {
+      "must": [
+        "axolotl queen, 1, gold crown with round jewels, long purple gown, smiling, on the meadow"
+      ],
+      "not": [
+        "the king",
+        "throne",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

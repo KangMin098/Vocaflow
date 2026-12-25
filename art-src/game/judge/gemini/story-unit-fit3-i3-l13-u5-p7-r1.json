@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l13-u5-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "ball 1, boy 1",
+    "fix": null,
+    "note": "빨간 공과 웃고 있는 남자아이 아홀로틀이 원화 및 책 머리 규격과 정확히 일치하며 문장 내용만 깨끗하게 잘 표현됨.",
+    "seen": [
+      "red ball 1",
+      "boy axolotl 1"
+    ],
+    "gaze": "소년 아홀로틀이 왼쪽의 빨간 공을 기쁜 표정으로 바라보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:43:42.857Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u5/p7.r1.png",
+    "image_sha256": "472895650e66cf57d1c08dd050881c30b32b0c5580d92131c44fb3db89ac4a3f",
+    "seconds": 10,
+    "tokens": 12488
+  }
+}

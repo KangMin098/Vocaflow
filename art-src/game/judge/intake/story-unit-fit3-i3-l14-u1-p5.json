@@ -1,0 +1,55 @@
+{
+  "id": "story-unit-fit3-i3-l14-u1-p5",
+  "image": "art-src/game/story/unit-fit3-i3-l14-u1/p5.png",
+  "sha256": "ad9bde2ae0d255ccc94263042997c0f5ebb823854ec83d1650be93d786ad1938",
+  "must_show": [
+    "the sun (sun master), 1, yellow, in the sky"
+  ],
+  "must_not_show": [
+    "paper, paint or brush",
+    "a painted picture of the sun",
+    "any character",
+    "clouds",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "sun rays, glow or a bright corner around the sun"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "yellow sun (master shape) x1",
+    "green meadow",
+    "light-blue sky"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l14-u1-p5-r1.json",
+    "question": {
+      "prompt_ko": "연필은 어느 그림에 있었나요?",
+      "target": "pencil",
+      "choicePages": [
+        3,
+        4,
+        6
+      ],
+      "answerPage": 4
+    }
+  }
+}

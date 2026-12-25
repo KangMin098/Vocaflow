@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:30:47.724Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-owl.r1.png": "4efdf7f5bee5b0110cf599226432d60cfc286bb87fc6a3f22af097a142fb73ee"
+    },
+    "seconds": 21
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "부엉이의 외형적 특징과 노란 나비넥타이 소품이 뚜렷하며, 종이 공예 질감과 신체 분할 상태가 기준에 부합합니다.",
+  "seen": [
+    "보라색 깃털 질감의 부엉이 머리",
+    "동그란 눈과 노란 부리",
+    "노란 나비넥타이가 달린 분리된 몸통",
+    "좌우 분리된 날개 두 개",
+    "분리된 노란 발 두 개",
+    "단색 배경"
+  ]
+}

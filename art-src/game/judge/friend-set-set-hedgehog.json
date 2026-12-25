@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:49:58.151Z",
+    "questions": [
+      "same_as_canon",
+      "pieces_complete",
+      "joints_overlap",
+      "no_shadow_bg",
+      "face_overlays",
+      "original",
+      "no_text_human",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/friends/hedgehog/arm-lower-l.png": "352c016a2537bd5a748dbe22a836983442642ea0faa2a27b86640729bed8527d",
+      "cutout/friends/hedgehog/arm-lower-r.png": "1c752cf18f879452b3e65d6d403476372c44fa6478d0a507291cfb0a7c3fd875",
+      "cutout/friends/hedgehog/arm-upper-l.png": "39973d3360d07d9dabaab78bfda1f959896881112347d4bff3dde1a7c0cdfe98",
+      "cutout/friends/hedgehog/arm-upper-r.png": "ede0b1e249f16f712d63e5e226340a64ae851f58dfb767971207cb7ba8ad0c4b",
+      "cutout/friends/hedgehog/body.png": "1024e1483c5c06e11ca7cb2174b7c37169b0983c28d6bbbea04b602ad9707744",
+      "cutout/friends/hedgehog/eyes-closed.png": "04a4987d7eccd1e8c343009c09fad9976decbddfcf000f2eaa5294cc1c210fa0",
+      "cutout/friends/hedgehog/eyes-open.png": "cbb0bcf8d98326d246e11e2cc57bc6cbc8f8998b176f02e72bdc08c06d47b7f5",
+      "cutout/friends/hedgehog/head.png": "031b9850d278238557346641eb3b5ac223d28e08e29efa785446a619b0d5b156",
+      "cutout/friends/hedgehog/leg-lower-l.png": "3636aff56e005496f99e8c91d97bc5a2bf8b6c3efc610e97b2feed39e0d67b24",
+      "cutout/friends/hedgehog/leg-lower-r.png": "e51cb53146778f14dbd6f93f8c6b7f79b7d5bb55fff30de34651c4bed354193e",
+      "cutout/friends/hedgehog/leg-upper-l.png": "a34ba00c35b340f7755f76310e9cb77f73cbcbca9ba53fcf8ec453596af46459",
+      "cutout/friends/hedgehog/leg-upper-r.png": "a3cc5e74dc2ea36fdb4c645effc9eb29489b103e6da48e4d5b173cd51362ba49",
+      "cutout/friends/hedgehog/mouth-closed.png": "acfce5edaf037aed0305bcd5ba3e08364bda9a3cf48b75161e83c6e5abbb3fa2",
+      "cutout/friends/hedgehog/mouth-open.png": "cf2e2a00267d0bf5513b14a7d4eb828ea6987f7d3b3423012321c5b00c75171c",
+      "cutout/friends/hedgehog/rig.json": "85aaba68d2e9107c69688565767c4a5a31c92ac221e61a731f3c5ebcabfc7c84",
+      "cutout/friends/hedgehog/scarf.png": "759b1a45efa3e67b9c3f735e534f4a30368ef84b8ffafee48d770287c4120e27",
+      "cutout/friends/hedgehog/_assembled-closed-open.png": "9b3a6aa065820e4b6430d3fcbd74a1b9d6cff2299fe4655b0f52116ac30cc467",
+      "cutout/friends/hedgehog/_assembled.png": "c7822dfe2c179dec577cb14ee0b852458350355b8b7dc67d46b2099dc8142c24",
+      "cutout/friends/hedgehog/_pieces.png": "dfb88f54b6abc93bed5f99c742386393455fc95834d6e3e98090dacce1e3af32"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "same_as_canon": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "face_overlays": true,
+    "original": true,
+    "no_text_human": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "색연필 가시·갈색 얼굴·크림색 배·크림 스카프가 정본과 같은 고슴도치로 읽힌다. 조각 15개(팔 위아래 각 둘·다리 위아래 각 둘·몸·머리·스카프·눈 둘·입 둘)가 하나씩 있고, 머리 조각에는 눈·입이 없다. 어깨·팔꿈치·엉덩이·무릎은 둥근 원판으로 겹쳐 틈이 없다. 두 조립 그림에서 눈·입 위치가 같다.",
+  "seen": [
+    "조립1: 눈 뜸(검은 점 눈)·닫힌 미소, 스카프 목에 겹침",
+    "조립2: 감은 눈 곡선·분홍 혀 보이는 열린 입, 같은 위치",
+    "정본: 같은 색연필 가시·스카프·볼터치",
+    "조각 모음: 팔 넷·다리 넷·몸(옆 가시 포함)·머리(눈 없음)·스카프·눈 두 벌·입 두 벌, 투명 바탕"
+  ]
+}

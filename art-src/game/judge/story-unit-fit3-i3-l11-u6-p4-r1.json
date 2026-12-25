@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l11-u6-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "pizza 1 slice · soup 1 bowl",
+    "fix": null,
+    "note": "왼쪽 피자 한 조각은 원화(말린 크러스트·페퍼로니 5개)와 같고, 오른쪽 파란 그릇 토마토 수프는 원화와 같으며 흰 김 리본 세 줄로 뜨거움을 보인다. 접시·숟가락·손·인형 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "피자 조각 1(왼쪽)",
+      "김 나는 수프 그릇 1(오른쪽)",
+      "나무색 탁자",
+      "크림 벽"
+    ],
+    "gaze": "인물·동물 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p4.r1.png",
+    "image_sha256": "ea65b97e7f743d3f467ae702bb2c0bb571153be1b9d00798fc8621a583dbfa29",
+    "list": {
+      "must": [
+        "pizza, exactly 1 slice (pizza master), left",
+        "soup, 1 bowl (soup master) with white steam ribbons, right"
+      ],
+      "not": [
+        "plate",
+        "spoon",
+        "a doll",
+        "other food",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+        "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+        "gold = one chunky rounded gold nugget with a few flat gold coins",
+        "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+      ]
+    },
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

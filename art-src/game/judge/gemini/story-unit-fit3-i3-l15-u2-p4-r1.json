@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u2-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "문장에 제시된 빨간 스키 한 켤레가 앞 쪽과 동일한 배경 및 탁자 위에 깔끔하게 배치되었으며, 군더더기 없이 종이 공예 질감과 스타일을 완벽히 만족합니다.",
+    "seen": [
+      "red skis 2",
+      "wooden display table 1",
+      "mint wall 1"
+    ],
+    "gaze": "정물 장면으로 캐릭터나 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:20:34.260Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p4.r1.png",
+    "image_sha256": "f01c365a08a41455f563c15a449f0557e7ce3dcef12839192e0ea6d090477e4c",
+    "seconds": 10,
+    "tokens": 10078
+  }
+}

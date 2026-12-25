@@ -1,0 +1,57 @@
+{
+  "id": "story-unit-fit3-i3-l14-u6-p5",
+  "image": "art-src/game/story/unit-fit3-i3-l14-u6/p5.png",
+  "sha256": "0d29a912a41bc524a2707c5411ad3de6a2c130f1bd38a689336f36ee4b972f38",
+  "must_show": [
+    "one smiling axolotl boy in a green t-shirt",
+    "one hand raised",
+    "three gill stalks on each side of the head"
+  ],
+  "must_not_show": [
+    "a human boy",
+    "a ball or toys (playing is only asked)",
+    "a second character",
+    "orange juice or a glass",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "axolotl boy x1 (green t-shirt, waving, smiling)",
+    "ground strip",
+    "butter-yellow backdrop"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l14-u6-p5-r1.json",
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

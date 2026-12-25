@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u1-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "king 원화 및 앞 쪽(p1)의 하늘·언덕 배경과 완벽히 일치하며, 문장에 없는 불필요한 요소 없이 깔끔하게 표현되었습니다.",
+    "seen": [
+      "king 1",
+      "crown 1",
+      "cape 1"
+    ],
+    "gaze": "왕 아홀로틀이 정면을 바라보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:12:05.079Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p3.r1.png",
+    "image_sha256": "34a8451b1904a147f5a2f175b8b6cc307ed796df4a422b67cf27989f169ee31e",
+    "seconds": 9,
+    "tokens": 11208
+  }
+}

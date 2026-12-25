@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l15-u4-p2",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u4/p2.png",
+  "sha256": "72dcde4bdd9040e193a0be13836fd4b9fd548b31682c561d7e6e160d183a208a",
+  "must_show": [
+    "exactly one yellow pencil",
+    "the sharp point clearly visible"
+  ],
+  "must_not_show": [
+    "a bird",
+    "a hand holding the pencil",
+    "lines being drawn",
+    "a second pencil",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "노란 연필 1(심·지우개 보임)"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u4-p2-r1.json",
+    "question": {
+      "prompt_ko": "새는 어느 그림에 있었나요?",
+      "target": "bird",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l11-u4-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "pig 1",
+    "fix": null,
+    "note": "둥근 분홍 종이 돼지 한 마리가 옆모습으로 웃으며 초록 풀밭 위 가운데에 크게 서 있다. 둥근 코·꼬불 꼬리가 분명하고 진흙·울타리·음표·해·글자·다른 대상은 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "분홍 돼지 1",
+      "초록 풀밭 언덕",
+      "옅은 살구빛 하늘(해 없음)"
+    ]
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p5.r2.png",
+    "image_sha256": "a94f4c1ac2ae79bcbcd64e9c1178c38c96741c76a246a8bc0db7e54eb73c73ab",
+    "list": {
+      "must": [
+        "pig, 1, round pink, round snout, curly tail, smiling, on the meadow"
+      ],
+      "not": [
+        "mud",
+        "fence",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

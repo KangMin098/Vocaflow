@@ -32,7 +32,7 @@ async function cropBox(src) {
   const left = Math.max(0, x0 - pad), top = Math.max(0, y0 - pad)
   return { left, top, width: Math.min(info.width, x1 + pad + 1) - left, height: Math.min(info.height, y1 + pad + 1) - top }
 }
-const OPAQUE = (id) => /^(map-sea-bg|island1-level-map|island1-path-map|home1-far|stage-)/.test(id)
+const OPAQUE = (id) => /^(map-sea-bg|island1-level-map|island1-path-map|island2-level-map|home1-far|stage-)/.test(id)
 const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 전체 층 — 자르지 않는다
 
 ;(async () => {
@@ -41,7 +41,8 @@ const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 �
   const assets = {}
   let total = 0
   for (const e of ledger.entries) {
-    if (e.batch === 'ref' || e.verdict !== 'pass' || !e.exists) continue
+    // 이야기 쪽(묶음 S)은 story/export-web.mjs 가 따로 내보낸다(앱 그림 목록에 넣지 않는다)
+    if (e.batch === 'ref' || e.batch === 'S' || e.verdict !== 'pass' || !e.exists) continue
     const src = path.join(GAME, e.file)
     const dest = path.join(OUT, `${e.id}.webp`)
     let img = sharp(src)

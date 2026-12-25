@@ -1,0 +1,24 @@
+{
+  "island2-landmark.r2": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false
+    },
+    "fit": false,
+    "counts": "지도에는 블록 5층과 크레용 9개가 보임. 판정 그림에도 블록 5층과 크레용 9개.",
+    "fix": "Keep the five-tier stack and all nine surrounding crayons, but make every silhouette clean with no magenta or cyan fringe, stray pixels, or clipped edges; preserve a transparent background.",
+    "note": "두꺼운 종이 공예 질감과 색감은 기준 그림에 잘 맞고, 인물·글자도 없습니다. 다만 꼭대기 블록 주변에 자홍·청록색 깨진 테가 보이며, 기준 지도에는 없는 꽃과 풀 장식이 추가되어 소품 구성이 정확히 맞지 않습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "attempt": "I2/_wip/island2-landmark.r2.png",
+    "date": "2026-12-24"
+  }
+}

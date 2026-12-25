@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l14-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 주황색 종이 고양이가 풀밭 위에 단독으로 깔끔하게 앉아 있으며, 문장에 없는 불필요한 요소(붓, 페인트 등)가 전혀 없어 완벽히 통과합니다.",
+    "seen": [
+      "cat 1"
+    ],
+    "gaze": "고양이가 정면을 바라보며 미소 짓고 있다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:12:20.175Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p7.r1.png",
+    "image_sha256": "dc5d41901dff0b8110f08b8264175db16dd4398a7cc3b4b1687fbffec3de1819",
+    "seconds": 10,
+    "tokens": 11085
+  }
+}

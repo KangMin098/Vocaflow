@@ -1,23 +1,22 @@
 // apps/web/src/components/kids/papercut/motion/PixiStage.tsx
-// 장면 층(정본 §2.1·§8.2) — PixiJS(pixi.js 8.23.0, WebGL만) 캔버스 하나. 누름과 글은 DOM(부모가 그린다).
-// 확인한 문서(2026-12-21): https://pixijs.com/8.x/guides/components/application · https://pixijs.download/v8.24.0/docs/app.Application.html.md
-//   · filters https://pixijs.download/v8.24.0/docs/filters.html.md · GC https://pixijs.download/v8.24.0/docs/core-concepts-6.html.md
-// - preference: ['webgl'] 는 허용 목록 → WebGL 이 없으면 init 이 던진다 → onFallback(임시 SVG 화면 그대로).
-// - 화면이 가려지면(visibilitychange·화면 밖) 그리기를 멈춘다. 10초 누름 없으면 30fps, 2분이면 멈춤(§2.4 배터리).
+// 장면 층(정본 §2.1·§8.2) — 한 장면(Container)을 그리기 층(stage-engine: Pixi 앱 · WebGL 맥락 하나)에 끼운다. 누름과 글은 DOM(부모가 그린다).
+// r14: 장면마다 앱·맥락을 만들고 부수던 것(init · loseContext)을 없앴다 — 화면을 옮기면 같은 캔버스가 새 자리로 옮겨 가고 장면만 바뀐다.
+// - WebGL 이 없으면 엔진이 던진다 → onFallback(임시 SVG 화면 그대로).
+// - 화면이 가려지면(visibilitychange·화면 밖) 그리기를 멈춘다. 10초 누름 없으면 30fps, 2분이면 멈춤(§2.4 배터리) — 엔진이 지금 장면 하나만 돌린다.
 // - 프레임이 떨어지면 입자 → 그물 → 시차 순으로 끈다(FrameGovernor).
-// - 떠날 때 장면이 쓴 텍스처를 내리고(Assets.unload) 앱을 부순다.
+// - 떠날 때 장면 그릇을 부수고, 다른 장면이 쓰지 않는 텍스처를 내린다(전환이 끝난 뒤 한가한 틈에).
 'use client'
-import { registerSnapshot } from '../game-art/hold'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Application, Container } from 'pixi.js'
 import { FrameGovernor, type Feature } from './core'
-
-type Pixi = typeof import('pixi.js')
+import { acquireEngine, afterTransition, apply, capNow, claim, drop, forgetUploaded, idle, isPinned, redraw, releaseEngine, warmOffscreen, type Pixi, type Slot } from './stage-engine'
 
 export type SceneContext = {
   PIXI: Pixi
   app: Application
   root: Container
+  /** 장면이 그려질 자리(캔버스가 붙는 DOM) — 캔버스는 장면 사이를 옮겨 다니므로 위치 찾기는 이것으로 */
+  host: HTMLElement
   /** 캔버스 크기(CSS px) */
   size: () => { w: number; h: number }
   reduced: boolean
@@ -41,13 +40,13 @@ export type SceneHandle = {
 export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[] }
 declare global { interface Window { __pcMotion?: Record<string, MotionStats> } }
 
-const IDLE_30FPS_MS = 10_000
-const IDLE_STOP_MS = 120_000
-
 /** 장면들이 지금 쓰고 있는 텍스처 주소 → 쓰는 장면 수(늦춘 정리가 새 장면의 그림을 내리지 않게) */
 const liveUrls = new Map<string, number>()
 /** 장면 정리를 미루는 시간 — 화면 넘김 움직임(바다→섬 0.72초)이 끝난 뒤 */
 const TEARDOWN_DELAY_MS = 900
+const TEARDOWN_IDLE_MAX_MS = 4000
+/** 지금 짓고 있는 장면 수 — 짓는 동안 받은 그림은 아직 liveUrls 에 없으므로 그동안은 그림을 내리지 않는다 */
+let building = 0
 
 /** 서 있는 장면 층(장면 상자 → 곧바로 멈추기). React 갱신을 기다리지 않고 멈출 때 쓴다(바다→섬 당기기 시작 프레임). */
 const stages = new Map<HTMLElement, () => void>()
@@ -59,8 +58,8 @@ export function pauseStagesIn(root: Element | null): void {
 /** 멈춘 채 한 장만 다시 그리는 함수(장면 상자 → 그리기) */
 const redrawers = new Map<HTMLElement, () => void>()
 /**
- * root 안의 장면 층을 멈춘 채 이 프레임에 한 장 그린다 — 화면 밖에 숨겨 데운 장면 층은 그 사이 그림을 잃어(투명) 보일 때 비었다
- * (r5 후속 녹화: 바다→섬 당기기 동안 크림 바탕에 깃발만). 당기기 시작 프레임에 부른다.
+ * root 안의 장면 층이 캔버스를 가져가 멈춘 채 이 프레임에 한 장 그린다 — 바다 뒤에 숨겨 세운 섬은 캔버스 없이 서 있다가
+ * 당기기 시작 프레임에 캔버스를 넘겨받는다(바다는 지금 그림을 한 장 남긴다 · stage-engine claim).
  */
 export function redrawStagesIn(root: Element | null): void {
   if (!root) return
@@ -69,9 +68,10 @@ export function redrawStagesIn(root: Element | null): void {
 
 export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, className, style, paused = false, lazy = false }: {
   name: string
-  /** 잠깐 그리기를 멈춘다(마지막 그림은 그대로 남는다) — 바다→섬 당기는 동안 뒤에 남은 바다 물결처럼 보이는 동안 다시 그릴 까닭이 없는 때 */
+  /** 잠깐 그리기를 멈춘다(마지막 그림은 그대로 남는다) — 바다→섬 당기는 동안 뒤에 남은 바다 물결처럼 보이는 동안 다시 그릴 까닭이 없는 때.
+   *  멈춘 채 세운 장면은 캔버스를 가져가지 않는다(숨겨 세운 섬 — 화면에 내지 않고 한 장 그려 GPU 에 올려 둔다). */
   paused?: boolean
-  /** 돌면서 세울 때도 큰 한 덩어리 일(WebGL 준비 · 장면 짓기)을 한가한 틈에 한다(r10 — 바다에서 막 들어온 섬: 핍이 걷는 프레임 사이에 끼지 않게) */
+  /** 돌면서 세울 때도 장면 짓기를 한가한 틈에 한다(r10 — 바다에서 막 들어온 섬: 핍이 걷는 프레임 사이에 끼지 않게) */
   lazy?: boolean
   build: (ctx: SceneContext) => Promise<SceneHandle>
   reduced: boolean
@@ -89,10 +89,18 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
   pausedRef.current = paused
   const lazyRef = useRef(lazy)
   lazyRef.current = lazy
-  const applyRef = useRef<(() => void) | null>(null)
+  const slotRef = useRef<Slot | null>(null)
   // 돌기 시작한 뒤 남은 프레임 수(0 = 알렸음)
   const drawnWait = useRef(2)
-  useEffect(() => { if (!paused) drawnWait.current = 2; applyRef.current?.() }, [paused])
+  useEffect(() => {
+    const slot = slotRef.current
+    if (!paused) drawnWait.current = 2
+    if (!slot) return
+    slot.paused = paused
+    // 멈춤이 풀리면 캔버스를 가져와 돈다(당기기 끝 · 섬 안으로)
+    if (!paused && slot.built) claim(slot)
+    apply()
+  }, [paused])
   const cb = useRef({ onReady, onFallback, onDrawn })
   cb.current = { onReady, onFallback, onDrawn }
 
@@ -101,64 +109,36 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
     if (!el) return
     let cancelled = false
     let held: string[] = []
-    let app: Application | null = null
     let handle: SceneHandle | null = null
     let PIXI: Pixi | null = null
-    const cleanups: (() => void)[] = []
+    let root: Container | null = null
+    let slot: Slot | null = null
     const t0 = performance.now()
     const stats: MotionStats = { renderer: 'none', frames: 0, dts: [], shed: [], running: false, fpsCap: 60, textures: 0, initMs: 0, ambient: [], ambientScale: 1, particles: 0, pressAt: [] }
     window.__pcMotion = { ...(window.__pcMotion ?? {}), [name]: stats }
 
-    // r9: 멈춘 채 세우는 장면 층(숨겨 데우는 섬)은 큰 한 덩어리 일(WebGL 준비 · 장면 짓기)을 한가한 틈에 한다 — 배가 당겨 가는 프레임
-    //   사이에 끼어 67~233ms 프레임을 냈다(r8 모션 채점 차가운 길). 늦어도 timeout 뒤에는 한다.
+    // 멈춘 채 세우는 장면(숨겨 데우는 섬)·늦게 세우는 장면은 짓기를 한가한 틈에 한다(배가 당겨 가는 프레임 사이에 끼지 않게). 전환 중이면 끝난 뒤.
     const gate = (timeout: number) => new Promise<void>(res => {
       if (!pausedRef.current && !lazyRef.current) { res(); return }
-      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
-      if (w.requestIdleCallback) w.requestIdleCallback(() => res(), { timeout }); else window.setTimeout(res, 0)
+      afterTransition(() => idle(res, timeout))
     })
+    // 엔진은 이 효과가 쥐고 정리에서 한 번 놓는다(맥락은 놓아도 남는다)
+    const enginePromise = acquireEngine()
     ;(async () => {
       try {
-        PIXI = await import('pixi.js')
+        const engine = await enginePromise
         if (cancelled) return
-        if (!PIXI.isWebGLSupported()) throw new Error('webgl-unsupported')
-        await gate(600)
-        if (cancelled) return
-        app = new PIXI.Application()
-        await app.init({
-          preference: ['webgl'] as unknown as 'webgl',
-          backgroundAlpha: 0,
-          antialias: false, // 종이 그림은 가장자리 계단이 거의 안 보이고, 끄면 물 셰이더 단계가 가벼워진다
-          autoDensity: true,
-          resolution: Math.min(window.devicePixelRatio || 1, 2),
-          resizeTo: el,
-          autoStart: false,
-          // 장면 층은 누름을 받지 않는다(누름은 같은 자리 DOM 단추) — Pixi 이벤트 체계의 문서 전체 pointermove 히트 테스트를 끈다(측정 ×4: 누를 때 17ms)
-          eventFeatures: { move: false, globalMove: false, click: false, wheel: false },
-        })
-        if (cancelled) { app.destroy(true, { children: true }); app = null; return }
-        app.canvas.setAttribute('aria-hidden', 'true')
-        app.canvas.dataset.pixiScene = name
-        app.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none'
-        el.appendChild(app.canvas)
-        // 장면 붙잡기(game-art/hold.ts): 떠날 때 지금 그림을 한 번 그려 곧바로 2D 캔버스로 옮긴다(WebGL 버퍼는 그린 직후에만 읽힌다)
-        {
-          const live = app
-          cleanups.push(registerSnapshot(live.canvas, () => {
-            try {
-              live.render()
-              const copy = document.createElement('canvas')
-              copy.width = live.canvas.width; copy.height = live.canvas.height
-              copy.getContext('2d')?.drawImage(live.canvas, 0, 0)
-              return copy
-            } catch { return null }
-          }))
-        }
+        PIXI = engine.PIXI
+        const { app } = engine
         stats.renderer = app.renderer.name
-        const size = () => ({ w: el.clientWidth, h: el.clientHeight })
         await gate(600)
-        if (cancelled) { app.destroy(true, { children: true }); app = null; return }
-        handle = await buildRef.current({ PIXI, app, root: app.stage, size, reduced })
         if (cancelled) return
+        root = new PIXI.Container()
+        const size = () => ({ w: Math.max(1, el.clientWidth), h: Math.max(1, el.clientHeight) })
+        building++
+        try { handle = await buildRef.current({ PIXI, app, root, host: el, size, reduced }) } finally { building-- }
+        // 짓는 사이 떠났으면 장면이 만든 것(generateTexture 등)을 여기서 부순다 — 맥락을 버리지 않으므로 그대로 두면 쌓인다
+        if (cancelled) { handle.destroy?.(); handle = null; return }
         held = [...handle.urls]
         for (const u of held) liveUrls.set(u, (liveUrls.get(u) ?? 0) + 1)
         stats.textures = handle.urls.length
@@ -167,62 +147,38 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
 
         const governor = new FrameGovernor()
         let clock = 0
-        app.ticker.add(ticker => {
-          const dt = Math.min(ticker.deltaMS / 1000, 0.1)
-          clock += dt
-          stats.frames++
-          if (drawnWait.current > 0 && --drawnWait.current === 0) cb.current.onDrawn?.()
-          stats.dts.push(ticker.deltaMS)
-          if (stats.dts.length > 600) stats.dts.shift()
-          if (stats.fpsCap >= 60) {
-            const shed = governor.frame(dt)
-            if (shed) { stats.shed.push(shed); handle?.shed?.(shed) }
-          }
-          handle?.tick(dt, clock)
-          const probe = handle?.probe?.()
-          if (probe) { stats.ambientScale = probe.ambientScale; stats.particles = probe.particles }
-        })
-        const ro = new ResizeObserver(() => { const s = size(); handle?.resize?.(s.w, s.h) })
-        ro.observe(el)
-        cleanups.push(() => ro.disconnect())
-
-        // 그리기 멈춤/다시: 가려짐 · 화면 밖 · 오래 누름 없음
-        let visible = !document.hidden
-        let onScreen = true
-        let lastInput = performance.now()
-        const apply = () => {
-          if (!app) return
-          const idle = performance.now() - lastInput
-          const run = visible && onScreen && idle < IDLE_STOP_MS && !pausedRef.current
-          const cap = idle > IDLE_30FPS_MS ? 30 : 60
-          if (cap !== stats.fpsCap) { stats.fpsCap = cap; app.ticker.maxFPS = cap === 60 ? 0 : cap }
-          if (run && !stats.running) { app.start(); stats.running = true }
-          if (!run && stats.running) { app.stop(); stats.running = false }
+        const h = handle
+        slot = {
+          name, host: el, root, built: true, paused: pausedRef.current, still: null,
+          resize: (w, hh) => h.resize?.(w, hh),
+          frame: dtMs => {
+            const dt = Math.min(dtMs / 1000, 0.1)
+            clock += dt
+            stats.frames++
+            stats.running = true
+            stats.fpsCap = capNow()
+            if (drawnWait.current > 0 && --drawnWait.current === 0) cb.current.onDrawn?.()
+            stats.dts.push(dtMs)
+            if (stats.dts.length > 600) stats.dts.shift()
+            if (stats.fpsCap >= 60) {
+              const shed = governor.frame(dt)
+              if (shed) { stats.shed.push(shed); h.shed?.(shed) }
+            }
+            h.tick(dt, clock)
+            const probe = h.probe?.()
+            if (probe) { stats.ambientScale = probe.ambientScale; stats.particles = probe.particles }
+          },
         }
-        applyRef.current = apply
-        cleanups.push(() => { applyRef.current = null })
-        stages.set(el, () => { pausedRef.current = true; apply() })
-        cleanups.push(() => { stages.delete(el) })
-        redrawers.set(el, () => { try { app?.render() } catch { /* 다음 그리기에서 */ } })
-        cleanups.push(() => { redrawers.delete(el) })
-        const onVis = () => { visible = !document.hidden; apply() }
-        const onInput = () => { lastInput = performance.now(); apply() }
-        document.addEventListener('visibilitychange', onVis)
-        window.addEventListener('pointerdown', onInput, { passive: true })
-        window.addEventListener('keydown', onInput)
-        const io = new IntersectionObserver(entries => { onScreen = entries.some(e => e.isIntersecting); apply() })
-        io.observe(el)
-        const idleTimer = window.setInterval(apply, 2000)
-        cleanups.push(() => {
-          document.removeEventListener('visibilitychange', onVis)
-          window.removeEventListener('pointerdown', onInput)
-          window.removeEventListener('keydown', onInput)
-          io.disconnect()
-          window.clearInterval(idleTimer)
-        })
-        apply()
-        // 멈춘 채 세워졌으면(r5 §5 미리 데우기) 첫 그림 한 장만 그려 텍스처·셰이더를 GPU 에 올려 둔다 — 풀릴 때 첫 프레임이 가볍다
-        if (!stats.running) { try { app.render() } catch { /* 다음 그리기에서 */ } }
+        slotRef.current = slot
+        const s = slot
+        const ro = new ResizeObserver(() => { const z = size(); if (el.contains(app.canvas)) app.renderer.resize(z.w, z.h); h.resize?.(z.w, z.h) })
+        ro.observe(el)
+        stages.set(el, () => { pausedRef.current = true; s.paused = true; stats.running = false; apply() })
+        redrawers.set(el, () => redraw(s))
+        cleanupExtra = () => { ro.disconnect(); stages.delete(el); redrawers.delete(el) }
+        if (!s.paused) claim(s)
+        // 멈춘 채 세웠으면(숨겨 데운 섬) 캔버스를 가져가지 않고 화면 밖에 한 장 그려 텍스처·셰이더를 GPU 에 올려 둔다 — 풀릴 때 첫 프레임이 가볍다
+        else afterTransition(() => idle(() => { if (!cancelled) warmOffscreen(s) }, 1200))
         cb.current.onReady?.()
       } catch (error) {
         if (cancelled) return
@@ -230,31 +186,35 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         cb.current.onFallback?.(String((error as Error)?.message ?? error))
       }
     })()
+    let cleanupExtra: (() => void) | null = null
 
     return () => {
       cancelled = true
-      for (const c of cleanups) c()
+      cleanupExtra?.()
+      slotRef.current = null
+      if (slot) drop(slot)
       handle?.destroy?.()
       for (const u of held) liveUrls.set(u, Math.max(0, (liveUrls.get(u) ?? 1) - 1))
-      // 그리기는 곧바로 멈추고, 무거운 정리(WebGL 해제·텍스처 내리기)는 화면 넘김 움직임이 끝난 뒤로 미룬다
-      // (측정: 바다→섬 당기기 첫 프레임에서 정리하면 한 프레임 66~117ms). 그 사이 새 장면이 같은 그림을 쓰면 내리지 않는다.
-      const dead = app
-      app = null
-      dead?.ticker?.stop()
-      const urls = held
-      window.setTimeout(() => {
-        // 첫 인자를 true 로 주면 Pixi 가 전역 자원(모든 장면이 함께 쓰는 묶음 그리기 풀)까지 비워, 아직 살아 있는 다른 장면 층
-        // (바다 뒤에 데워 둔 섬 — r5 §5)이 다음 그리기에서 던지고 멈춘다(측정: 섬 들어간 뒤 40프레임에서 멈춤 · 크기 바꾸면 잘린 그림).
-        dead?.destroy({ removeView: true }, { children: true, texture: false, textureSource: false })
-        // 텍스처 내리기 — 받아 둔 것 중 지금 살아 있는 장면이 쓰지 않는 것만(받지 않은 주소를 내리면 Assets 가 던진다)
-        if (PIXI && urls.length) {
-          const cached = urls.filter(u => (liveUrls.get(u) ?? 0) === 0 && PIXI!.Assets.cache.has(u))
-          if (cached.length) void PIXI.Assets.unload(cached).catch(() => undefined)
-        }
-      }, TEARDOWN_DELAY_MS)
       stats.running = false
       stats.textures = 0
+      const deadRoot = root
+      const urls = held
+      const P = PIXI
+      // 그리기는 곧바로 멈추고(캔버스를 뗌), 장면 그릇 부수기·텍스처 내리기는 전환이 끝난 뒤 한가한 틈에 — 맥락은 지우지 않는다
+      let tries = 0
+      const teardown = () => {
+        // 다른 장면이 짓는 중이면(같은 그림을 받고 있을 수 있다) 끝난 뒤에 — 최대 10번 미룬다
+        if (building > 0 && tries++ < 10) { window.setTimeout(() => idle(teardown, TEARDOWN_IDLE_MAX_MS), 500); return }
+        deadRoot?.destroy({ children: true, texture: false, textureSource: false })
+        if (P && urls.length) {
+          const cached = urls.filter(u => (liveUrls.get(u) ?? 0) === 0 && !isPinned(u) && P.Assets.cache.has(u))
+          if (cached.length) { forgetUploaded(cached); void P.Assets.unload(cached).catch(() => undefined) }
+        }
+      }
+      if (deadRoot || urls.length) window.setTimeout(() => afterTransition(() => idle(teardown, TEARDOWN_IDLE_MAX_MS)), TEARDOWN_DELAY_MS)
+      releaseEngine()
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, reduced])
 
   return <div ref={host} className={className} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', ...style }} data-pixi-host={name} />

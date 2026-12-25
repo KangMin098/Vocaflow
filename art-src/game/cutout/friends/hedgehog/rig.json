@@ -1,0 +1,300 @@
+{
+  "friend": "hedgehog",
+  "canvas": [
+    2006,
+    2006
+  ],
+  "unit": "px (조립 캔버스)",
+  "scale_note": "조립 키 약 1600px = 화면 표시 키의 2배 기준(핍과 같은 캔버스)",
+  "canon": "cutout/friends/canon/hedgehog.png",
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "size": [
+        681,
+        692
+      ],
+      "center": [
+        1003,
+        1054
+      ],
+      "rotation_deg": 0,
+      "z": 5,
+      "parent": null,
+      "joint": [
+        1003,
+        1285
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "size": [
+        911,
+        792
+      ],
+      "center": [
+        1003,
+        533
+      ],
+      "rotation_deg": 0,
+      "z": 7,
+      "parent": "body",
+      "joint": [
+        1003,
+        789
+      ]
+    },
+    "eyes-open": {
+      "file": "eyes-open.png",
+      "size": [
+        911,
+        792
+      ],
+      "center": [
+        1003,
+        533
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        789
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "eyes-closed": {
+      "file": "eyes-closed.png",
+      "size": [
+        911,
+        792
+      ],
+      "center": [
+        1003,
+        533
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        789
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "mouth-closed": {
+      "file": "mouth-closed.png",
+      "size": [
+        911,
+        792
+      ],
+      "center": [
+        1003,
+        533
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        789
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "mouth-open": {
+      "file": "mouth-open.png",
+      "size": [
+        911,
+        792
+      ],
+      "center": [
+        1003,
+        533
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        789
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "arm-upper-l": {
+      "file": "arm-upper-l.png",
+      "size": [
+        115,
+        283
+      ],
+      "center": [
+        825,
+        941
+      ],
+      "rotation_deg": 8,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        825,
+        862
+      ]
+    },
+    "arm-lower-l": {
+      "file": "arm-lower-l.png",
+      "size": [
+        148,
+        341
+      ],
+      "center": [
+        797,
+        1173
+      ],
+      "rotation_deg": 8,
+      "z": 6.5,
+      "parent": "arm-upper-l",
+      "joint": [
+        801,
+        1068
+      ]
+    },
+    "leg-upper-l": {
+      "file": "leg-upper-l.png",
+      "size": [
+        184,
+        334
+      ],
+      "center": [
+        878,
+        1395
+      ],
+      "rotation_deg": 0,
+      "z": 1,
+      "parent": "body",
+      "joint": [
+        878,
+        1317
+      ]
+    },
+    "leg-lower-l": {
+      "file": "leg-lower-l.png",
+      "size": [
+        234,
+        362
+      ],
+      "center": [
+        878,
+        1652
+      ],
+      "rotation_deg": 0,
+      "z": 2,
+      "parent": "leg-upper-l",
+      "joint": [
+        878,
+        1560
+      ]
+    },
+    "arm-upper-r": {
+      "file": "arm-upper-r.png",
+      "size": [
+        114,
+        282
+      ],
+      "center": [
+        1182,
+        941
+      ],
+      "rotation_deg": -8,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        1182,
+        862
+      ]
+    },
+    "arm-lower-r": {
+      "file": "arm-lower-r.png",
+      "size": [
+        149,
+        342
+      ],
+      "center": [
+        1210,
+        1173
+      ],
+      "rotation_deg": -8,
+      "z": 6.5,
+      "parent": "arm-upper-r",
+      "joint": [
+        1205,
+        1068
+      ]
+    },
+    "leg-upper-r": {
+      "file": "leg-upper-r.png",
+      "size": [
+        183,
+        334
+      ],
+      "center": [
+        1128,
+        1395
+      ],
+      "rotation_deg": 0,
+      "z": 1,
+      "parent": "body",
+      "joint": [
+        1128,
+        1317
+      ]
+    },
+    "leg-lower-r": {
+      "file": "leg-lower-r.png",
+      "size": [
+        234,
+        362
+      ],
+      "center": [
+        1128,
+        1652
+      ],
+      "rotation_deg": 0,
+      "z": 2,
+      "parent": "leg-upper-r",
+      "joint": [
+        1128,
+        1559
+      ]
+    },
+    "scarf": {
+      "file": "scarf.png",
+      "size": [
+        389,
+        358
+      ],
+      "center": [
+        1003,
+        841
+      ],
+      "rotation_deg": 0,
+      "z": 6.8,
+      "parent": "head",
+      "joint": [
+        1003,
+        841
+      ]
+    }
+  },
+  "face_sets": {
+    "eyes": [
+      "eyes-open",
+      "eyes-closed"
+    ],
+    "mouth": [
+      "mouth-closed",
+      "mouth-open"
+    ]
+  }
+}

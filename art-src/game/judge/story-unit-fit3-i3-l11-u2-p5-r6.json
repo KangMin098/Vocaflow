@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l11-u2-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "햄버거 한 개(참깨 빵·갈색 패티·초록 상추·노란 치즈·빨간 토마토)가 가운데 크게 있고, 밝은 나무 탁자 위에 바로 놓여 탁자 윗면과 뒤 가장자리가 아래쪽에 분명히 보인다. 접시·감자튀김·손·글자·해·창문 없이 크림색 벽만 있고, 위쪽 빵 끝도 잘리지 않았다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "hamburger 1",
+      "wooden tabletop 1",
+      "cream wall"
+    ]
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r6",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u2/p5.r6.png",
+    "image_sha256": "b590118d1b5c5e4587c5d8d33d4de9cd116fa135c07bc4a0ea69076d28a41095",
+    "list": {
+      "must": [
+        "hamburger, exactly 1 (sesame bun, patty, lettuce, cheese, tomato), on the table"
+      ],
+      "not": [
+        "plate",
+        "fries",
+        "other food",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Mom = the mom master (light-purple dress, white flower)",
+        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+        "sky = indoors on every page: no window, no sky, even soft light, no glow",
+        "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+        "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+        "soup = one round blue bowl of orange-red soup with white steam ribbons",
+        "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+        "cookie = the cookie master",
+        "cake = the cake master, one single cake"
+      ]
+    },
+    "question": {
+      "prompt_ko": "피자는 어느 그림에 있었나요?",
+      "target": "pizza",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 2
+    }
+  }
+}

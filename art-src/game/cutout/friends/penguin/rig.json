@@ -1,0 +1,228 @@
+{
+  "friend": "penguin",
+  "canvas": [
+    2006,
+    2006
+  ],
+  "unit": "px (조립 캔버스)",
+  "scale_note": "조립 키 약 1600px = 화면 표시 키의 2배 기준(핍과 같은 캔버스)",
+  "canon": "cutout/friends/canon/penguin.png",
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "size": [
+        764,
+        770
+      ],
+      "center": [
+        1003,
+        1191
+      ],
+      "rotation_deg": 0,
+      "z": 5,
+      "parent": null,
+      "joint": [
+        1003,
+        1448
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "size": [
+        766,
+        702
+      ],
+      "center": [
+        1003,
+        677
+      ],
+      "rotation_deg": 0,
+      "z": 7,
+      "parent": "body",
+      "joint": [
+        1003,
+        896
+      ]
+    },
+    "eyes-open": {
+      "file": "eyes-open.png",
+      "size": [
+        766,
+        702
+      ],
+      "center": [
+        1003,
+        677
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        896
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "eyes-closed": {
+      "file": "eyes-closed.png",
+      "size": [
+        766,
+        702
+      ],
+      "center": [
+        1003,
+        677
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        896
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "mouth-closed": {
+      "file": "mouth-closed.png",
+      "size": [
+        766,
+        702
+      ],
+      "center": [
+        1003,
+        677
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        896
+      ],
+      "overlay_of": "head",
+      "note": "부리가 머리 조각에 있다 — 닫음은 빈 겹(같은 캔버스)"
+    },
+    "mouth-open": {
+      "file": "mouth-open.png",
+      "size": [
+        766,
+        702
+      ],
+      "center": [
+        1003,
+        677
+      ],
+      "rotation_deg": 0,
+      "z": 8,
+      "parent": "head",
+      "joint": [
+        1003,
+        896
+      ],
+      "overlay_of": "head",
+      "note": "머리와 같은 캔버스 크기·같은 중심 — 그대로 겹친다"
+    },
+    "wing-l": {
+      "file": "wing-l.png",
+      "size": [
+        344,
+        495
+      ],
+      "center": [
+        656,
+        1167
+      ],
+      "rotation_deg": 12,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        728,
+        1010
+      ]
+    },
+    "leg-l": {
+      "file": "leg-l.png",
+      "size": [
+        367,
+        439
+      ],
+      "center": [
+        863,
+        1618
+      ],
+      "rotation_deg": 0,
+      "z": 1,
+      "parent": "body",
+      "joint": [
+        863,
+        1496
+      ]
+    },
+    "wing-r": {
+      "file": "wing-r.png",
+      "size": [
+        344,
+        495
+      ],
+      "center": [
+        1350,
+        1167
+      ],
+      "rotation_deg": -12,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        1278,
+        1010
+      ]
+    },
+    "leg-r": {
+      "file": "leg-r.png",
+      "size": [
+        367,
+        442
+      ],
+      "center": [
+        1143,
+        1619
+      ],
+      "rotation_deg": 0,
+      "z": 1,
+      "parent": "body",
+      "joint": [
+        1143,
+        1496
+      ]
+    },
+    "cap": {
+      "file": "cap.png",
+      "size": [
+        724,
+        422
+      ],
+      "center": [
+        1003,
+        379
+      ],
+      "rotation_deg": 0,
+      "z": 9,
+      "parent": "head",
+      "joint": [
+        1003,
+        379
+      ]
+    }
+  },
+  "face_sets": {
+    "eyes": [
+      "eyes-open",
+      "eyes-closed"
+    ],
+    "mouth": [
+      "mouth-closed",
+      "mouth-open"
+    ]
+  }
+}

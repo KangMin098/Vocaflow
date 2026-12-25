@@ -1,0 +1,83 @@
+{
+  "story-unit-fit3-i3-l11-u4-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "분홍 종이 아홀로틀 왕 하나가 가운데에 서서 웃고, 세 봉우리 금관과 긴 빨간 망토를 둘렀으며 아가미는 양쪽 세 가닥씩이다. 하늘은 p3·p5·p8 과 같은 진한 살구색이고 바닥은 낮고 둥근 초록 언덕이며, 해·번짐·밝은 모서리·왕비·왕좌·음표·글자는 없다. 핍이 아니므로 비니·민소매·나침반이 없는 것이 맞고, 손은 뭉툭한 둥근 손이다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "axolotl king 1",
+      "gold three-point crown 1",
+      "long red cape 1",
+      "green rolling meadow hills",
+      "plain apricot sky"
+    ],
+    "gaze": "왕 하나가 정면을 보고 웃는다 — 대상이 하나뿐인 쪽이라 시선 문제 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r6",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p2.r6.png",
+    "image_sha256": "b50d1ec2ee7de63e8e7e43e9f1808295a1d6a9f16e6bf0abdddb411b3fbe9324",
+    "list": {
+      "must": [
+        "axolotl king, 1, gold three-point crown, long red cape, smiling, on the meadow"
+      ],
+      "not": [
+        "the queen",
+        "throne",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow on every page; nobody is singing, no music notes",
+        "sky = the same plain evenly lit soft apricot (light peach-orange, about #FABD9D) paper sky on every page, the color of the other passed pages; never blue; no sun, no glow, no bright corner"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

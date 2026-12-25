@@ -9,6 +9,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { refs8, storyPrompt8 } from './story-r8.mjs'
 import { pageId, ALL_PAGES, ALL_MASTERS as MASTERS, isR8 } from './story-prompts.mjs'
+import { listText } from './story-r13-lists.mjs' // 13회차 규칙 1: 그리기 전 목록을 프롬프트 끝에(판정도 같은 목록)
 // 9회차: `--round 9` 이면 새 형식 쪽(8·9회차) 가운데 아직 통과 판정이 없는 쪽만 _prompts9.json 으로(같은 책은 쪽 차례대로)
 const R9 = process.argv.includes('--round') && process.argv[process.argv.indexOf('--round') + 1] === '9'
 const OUT = R9 ? '_prompts9.json' : '_prompts8.json'
@@ -33,7 +34,7 @@ const items = SRC.map((p) => {
     ...dirs.flatMap((dir) => (fs.existsSync(dir) ? fs.readdirSync(dir) : []).map((f) => f.match(new RegExp(`^p${n}\\.r(\\d+)\\.png$`)))),
   ].filter(Boolean).map((m) => Number(m[1]))
   const masterOf = Object.entries(MASTERS).find(([, m]) => !m.frozen && m.from === `${sid}/p${n}`)?.[0] ?? null
-  return { id: pageId(p), sid, n, text, prompt: storyPrompt8(p), refs: refs8(p), k0: (ONLY ? undefined : prevK0[pageId(p)]) ?? Math.max(0, ...ks) + 1, masterOf, needs: masters.length, ...(WIP ? { adir: `story/_wip/${sid}` } : {}) }
+  return { id: pageId(p), sid, n, text, prompt: storyPrompt8(p) + listText(sid, n), refs: refs8(p), k0: (ONLY ? undefined : prevK0[pageId(p)]) ?? Math.max(0, ...ks) + 1, masterOf, needs: masters.length, ...(WIP ? { adir: `story/_wip/${sid}` } : {}) }
 })
 const rank = (x) => (x.masterOf ? 0 : x.needs === 0 && !x.refs.some((r) => r.startsWith('story/unit-')) ? 1 : 2)
 if (!R9) items.sort((a, b) => rank(a) - rank(b))

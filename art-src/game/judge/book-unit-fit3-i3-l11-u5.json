@@ -1,0 +1,366 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T06:43:09.837Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u5",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "8쪽 모두 같은 연파랑 종이 하늘과 초록 종이 풀밭이며 해·빛무리가 없고, 흑백 축구공·갈색 말 등 같은 물건이 쪽마다 같은 색·모양이다. 고양이는 3쪽에만 있고 보기 2·6쪽에는 없어 물음에 3쪽만으로 답할 수 있다.",
+      "question": {
+        "prompt_ko": "고양이는 어느 그림에 있었나요?",
+        "target": "cat",
+        "choicePages": [
+          2,
+          3,
+          6
+        ],
+        "answerPage": 3
+      },
+      "look": [
+        "ball = the soccer master: one round black-and-white soccer ball",
+        "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+        "medal = one round gold medal with a red ribbon",
+        "place = the same green paper grass field on every page; no animal is kicking",
+        "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "풀밭 위 흑백 축구공 하나와 멀리 작은 흰 골대만 있고 동물·글자·해가 없다.",
+          "image": "story/unit-fit3-i3-l11-u5/p1.png",
+          "image_sha256": "ee675ad719c64149bbe7cf7a228e2e6aa929dbd3d1c8c019c670b3e21c6104d1",
+          "list": {
+            "must": [
+              "soccer ball, exactly 1, black-and-white, on the grass field",
+              "a small white goal far behind"
+            ],
+            "not": [
+              "any animal or character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "갈색 개 한 마리가 머리를 오른쪽 아래 앞쪽 공으로 돌려 보고 있고 공은 하나, 차는 동작은 없다.",
+          "image": "story/unit-fit3-i3-l11-u5/p2.png",
+          "image_sha256": "e7b72801de1ca5487a73c5a80e1729ff247afa4224fa1058febc17a57838b55b",
+          "list": {
+            "must": [
+              "dog, 1 (dog master), looking at the ball",
+              "soccer ball, exactly 1 (soccer master), on the grass in front"
+            ],
+            "not": [
+              "kicking",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "주황 고양이가 앉아 머리를 오른쪽 아래 공 쪽으로 기울여 보고 있으며(정면 응시 아님) 공은 하나다.",
+          "image": "story/unit-fit3-i3-l11-u5/p3.png",
+          "image_sha256": "fdccb123e466c7e1957a4dbe214cf4c881408fe712cb696c446bd49e64ecbf1b",
+          "list": {
+            "must": [
+              "cat, 1 (cat master), sitting, head, eyes and body turned toward the ball (looking at the ball, not at the viewer)",
+              "soccer ball, exactly 1 (soccer master), on the grass in front"
+            ],
+            "not": [
+              "kicking",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "노란 오리 한 마리가 공 바로 옆에 서서 부리를 공 쪽(왼쪽)으로 향하고 있고 공은 하나다.",
+          "image": "story/unit-fit3-i3-l11-u5/p4.png",
+          "image_sha256": "85f49c0b40ce99eebe1136e7c3d8f2d0a3a26d1c58a2412c0d4c3bf4abe57bde",
+          "list": {
+            "must": [
+              "duck, 1 (duck master), next to the ball",
+              "soccer ball, exactly 1 (soccer master)"
+            ],
+            "not": [
+              "kicking",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "분홍 돼지가 옆모습으로 왼쪽 앞 공을 바라보고 있고 공은 하나, 차는 동작은 없다.",
+          "image": "story/unit-fit3-i3-l11-u5/p5.png",
+          "image_sha256": "af8908040389aae231cb06e8494d942887f2ef74e36130f13271df7fa31525b0",
+          "list": {
+            "must": [
+              "pig, 1 (pig master), looking at the ball",
+              "soccer ball, exactly 1 (soccer master), on the grass in front"
+            ],
+            "not": [
+              "kicking",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "갈색 말이 왼쪽에 옆모습으로 네 다리가 보이며 목을 낮춰 주둥이를 오른쪽 아래 멀리 있는 공 쪽으로 향한다.",
+          "image": "story/unit-fit3-i3-l11-u5/p6.png",
+          "image_sha256": "20053ad26b940da1a2aceb9024b39e6bc97e7cdbdf23eb4d6064748d8e678da0",
+          "list": {
+            "must": [
+              "horse, 1 (horse master), left, side-on, all four legs visible, head turned toward the ball with neck lowered and muzzle pointing down at it (eyes on the ball, not on the viewer)",
+              "soccer ball, exactly 1 (soccer master), lower right, far from the horse"
+            ],
+            "not": [
+              "kicking",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "가까이 잡은 갈색 말이 고개를 숙여 앞발 바로 앞 공을 내려다보고 네 발굽이 모두 땅에 있다.",
+          "image": "story/unit-fit3-i3-l11-u5/p7.png",
+          "image_sha256": "4b5d79519bb7001092f196a8f045b1cedc11e194cd2b74ef4e8fe48410f159d4",
+          "list": {
+            "must": [
+              "horse, 1 (horse master), close view, looking down at the ball",
+              "soccer ball, exactly 1 (soccer master), on the grass just in front of the front hooves",
+              "all hooves on the ground"
+            ],
+            "not": [
+              "kicking",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 갈색 말과 오른쪽 작은 나무 기둥에 걸린 빨간 리본 금메달 하나가 있고 말이 메달을 걸지 않았으며 공·시상대가 없다.",
+          "image": "story/unit-fit3-i3-l11-u5/p8.png",
+          "image_sha256": "7cb84f42fc8277c24d342a3e3bfe649f5dfd0dc1d48319467fa4e06a02582142",
+          "list": {
+            "must": [
+              "horse, 1 (horse master), left",
+              "medal, exactly 1, round gold with a red ribbon, hanging on a small wooden post, right"
+            ],
+            "not": [
+              "the horse wearing the medal",
+              "ball",
+              "podium",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "ball = the soccer master: one round black-and-white soccer ball",
+              "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+              "medal = one round gold medal with a red ribbon",
+              "place = the same green paper grass field on every page; no animal is kicking",
+              "sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

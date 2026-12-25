@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l11-u6-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "doll 1 · ball 1",
+    "fix": null,
+    "note": "왼쪽에 노란 실 머리·둥근 얼굴·분홍 원피스의 앉은 헝겊 인형(장난감, 아홀로틀·사람 아님), 오른쪽에 무늬 없는 빨간 공 하나. 같은 탁자·크림 벽, 다른 물건·글자 없음. 정답 쪽으로 인형이 분명히 보인다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "헝겊 인형 1(왼쪽, 앉음)",
+      "빨간 공 1(오른쪽)",
+      "나무색 탁자",
+      "크림 벽"
+    ],
+    "gaze": "인형은 앞을 보지만 동작 대상이 없는 장난감이라 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p3.r1.png",
+    "image_sha256": "b9a4dd36138f40c77a77eff8fe95edc0eb884b22b6ac37da68fe13deef1d3845",
+    "list": {
+      "must": [
+        "doll, exactly 1, small rag doll (round face, yellow yarn hair, pink dress), sitting, left",
+        "ball, exactly 1, plain solid red, right"
+      ],
+      "not": [
+        "a soccer ball or patterned ball",
+        "food",
+        "the doll as an axolotl or a person",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+        "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+        "gold = one chunky rounded gold nugget with a few flat gold coins",
+        "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+      ]
+    },
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u2-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화(bag)와 완전히 동일한 형태 및 색상의 초록색 배낭 하나가 p1과 일관된 종이 풀밭 위에 깔끔하게 배치되어 있습니다. 불필요한 대상이나 텍스트가 전혀 없습니다.",
+    "seen": [
+      "green bag 1"
+    ],
+    "gaze": "사물 단독 그림으로 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:42:23.576Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p3.r1.png",
+    "image_sha256": "bebb18371c1f6fec472b47da85c16c745d1c2de3ec01d78da358bd31d5bcee5b",
+    "seconds": 8,
+    "tokens": 11012
+  }
+}

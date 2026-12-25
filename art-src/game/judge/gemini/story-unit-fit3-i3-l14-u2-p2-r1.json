@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u2-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "3",
+    "fix": null,
+    "note": "1쪽과 완벽히 이어지는 해변과 바다 배경에 문장(Sand, sand, sand!)에 부합하는 모래 더미 3개가 깔끔한 종이 공예 스타일로 정확하게 표현되었습니다.",
+    "seen": [
+      "three sand piles",
+      "beach",
+      "sea",
+      "sky"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:13:21.430Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p2.r1.png",
+    "image_sha256": "092f04027adae4794484ad4187d1ffb3a83703e31d4b2d1ac4a4589eb15757f3",
+    "seconds": 10,
+    "tokens": 10075
+  }
+}

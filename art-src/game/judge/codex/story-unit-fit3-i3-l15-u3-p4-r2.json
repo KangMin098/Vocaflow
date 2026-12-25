@@ -1,0 +1,39 @@
+{
+  "story-unit-fit3-i3-l15-u3-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "파란색 지퍼 재킷 한 벌이 풀밭 중앙에 크게 펼쳐져 있고 종이 질감과 배경이 앞 쪽 그림과 일치한다. 모자나 글자, 불필요한 대상이 없어 오답 보기로 적절하다.",
+    "seen": [
+      "파란색 지퍼 재킷 1벌"
+    ],
+    "gaze": "인물이나 동물이 없어 시선 판정 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T10:03:15.558Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p4.r2.png",
+    "image_sha256": "0dcfe5e020bfc336950e77fe1bfad93937346124748b38744d2c0ad295bb4dc2",
+    "seconds": 12
+  }
+}

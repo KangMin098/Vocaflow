@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l15-u6-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "연두 풀밭·하늘색 하늘 가운데 반투명 종이 컵 하나에 주황 주스가 가득하다. 목록대로 수박(바라기만 함)·두 번째 컵·통 오렌지·빨대·손·해·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "오렌지 주스 컵 1"
+    ],
+    "gaze": "인물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u6/p3.r1.png",
+    "image_sha256": "cf9ecbf5a473cdb064108569592302b3fcd049e4b03d4ff380c7a9b832ed9337",
+    "list": {
+      "must": [
+        "exactly one glass of orange juice"
+      ],
+      "not": [
+        "a watermelon or watermelon slice (it is only wished)",
+        "a second glass",
+        "whole oranges",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "sun = the sun master (flat paper object, only on page 1)",
+        "bag = the bag master shape, colored all teal",
+        "juice = one clear paper glass of orange juice (no watermelon)",
+        "pizza = the pizza master, one slice",
+        "guitar = the guitar master",
+        "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+        "rain = the rain master (gray cloud with raindrops)",
+        "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+        "place = the same light-green paper meadow on every page; no party decorations, no market",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "토끼는 어느 그림에 있었나요?",
+      "target": "rabbit",
+      "choicePages": [
+        4,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

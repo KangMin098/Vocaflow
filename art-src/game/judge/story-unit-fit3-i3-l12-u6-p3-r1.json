@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l12-u6-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "bus 1",
+    "fix": null,
+    "note": "노란 버스 한 대 옆모습, 네모 창 일곱 개·검은 바퀴 두 개, 비어 있음. 운전사·글자·택시·해 없음, 앞 쪽과 같은 바탕.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "yellow bus 1 (empty)",
+      "green ground",
+      "light-blue sky"
+    ],
+    "gaze": "인물 없음 — 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p3.r1.png",
+    "image_sha256": "6491dbf3b0ecc971f61b82c8c41e44af79a8d9b9430a565414bdc692206dd936",
+    "list": {
+      "must": [
+        "bus, exactly 1, yellow, side view, empty"
+      ],
+      "not": [
+        "taxi",
+        "driver or passengers",
+        "text on the bus",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "family = the family4 master (four axolotls)",
+        "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+        "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+        "shoe = the shoe master shape colored all yellow, exactly one",
+        "place = the same green paper ground on every page",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "택시는 어느 그림에 있었나요?",
+      "target": "taxi",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

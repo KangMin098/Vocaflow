@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u6-p7.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "cookie 1, gold 1 pile (nugget + 4 coins)",
+    "fix": "Tilt Dad's head down and draw his pupils at the bottom of the eyes so he clearly looks down at the cookie and the gold on the table, not at the viewer.",
+    "note": "아빠(원화와 같은 콧수염·청록 셔츠)·왼쪽 쿠키 1개·오른쪽 금덩이 더미가 맞고 글자·추가 대상은 없다. 그러나 아빠 얼굴이 정면이고 눈동자가 가운데에 있어 탁자 위 두 물건이 아니라 보는 사람을 바라본다 — 시선 판정(gaze_ok) 실패.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": false
+    },
+    "seen": [
+      "아빠 아홀로틀 1(허리 위, 탁자 뒤)",
+      "쿠키 1(왼쪽)",
+      "금덩이 1 + 납작한 금화 4(오른쪽)",
+      "나무색 종이 탁자",
+      "크림색 벽"
+    ],
+    "gaze": "아빠: 머리를 거의 세운 정면 얼굴, 눈동자가 눈 가운데 — 보는 사람 쪽을 본다(아래 물건을 보지 않음)."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p7.r2.png",
+    "image_sha256": "666eaae552bef9955a16bc2ebddf5b5201b1a0282e51cdeaa03d9a752b57e356",
+    "list": {
+      "must": [
+        "Dad (dad master), waist up, behind the table, thinking face, eyes looking down at the two things on the table (not at the viewer)",
+        "cookie, exactly 1 (cookie master), left",
+        "gold (gold master), 1 small pile, right"
+      ],
+      "not": [
+        "Pip",
+        "a doll",
+        "other food or objects",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+        "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+        "gold = one chunky rounded gold nugget with a few flat gold coins",
+        "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+      ]
+    },
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

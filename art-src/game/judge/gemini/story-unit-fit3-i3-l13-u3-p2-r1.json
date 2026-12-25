@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u3-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화(mom master)와 완전히 일치하는 엄마 아홀로틀이 문장 의도대로 군더더기 없이 정갈하게 종이 공예 스타일로 잘 표현되었습니다.",
+    "seen": [
+      "Mom (axolotl in purple dress) 1"
+    ],
+    "gaze": "엄마 아홀로틀이 정면(말을 건네는 아이/독자 방향)을 바라보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:10:30.921Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u3/p2.r1.png",
+    "image_sha256": "c20621c2da5cb15f8086d48847407b6d3a7867b35b4dc32a959a73bbd08864fc",
+    "seconds": 12,
+    "tokens": 11335
+  }
+}

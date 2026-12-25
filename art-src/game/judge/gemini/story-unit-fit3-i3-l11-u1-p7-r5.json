@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l11-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장대로 초콜릿 칩이 박힌 갈색 쿠키 하나가 나무 부두 위에 깔끔하게 놓여 있으며, 불필요한 배나 다른 요소 없이 종이 질감과 기준 배경 스타일에 완벽히 부합합니다.",
+    "seen": [
+      "chocolate cookie 1",
+      "wooden pier",
+      "paper sea",
+      "paper sky"
+    ],
+    "gaze": "none (inanimate object)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:09:31.069Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p7.r5.png",
+    "image_sha256": "05484f69a7b5496e0b3d159a02187f97753efff308afa18acd9d03f972a614f7",
+    "seconds": 7,
+    "tokens": 8743
+  }
+}

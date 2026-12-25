@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:29:44.510Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-penguin.r1.png": "74e61159443e07583d975047eb41663c528c3bc14f6e06cf6ecb9e09a1d9f7a9"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "남색 몸·흰 얼굴·주황 부리·주황 발로 펭귄이 바로 읽히고, 빨간 차장 모자(노란 띠)와 목에 건 노란 호루라기가 차장 역할을 분명히 보여 준다. 뽀로로(비행 모자·고글)나 핑구와 구별되는 일반적 펭귄 디자인. 조각 7개(모자·머리·몸·날개 2·발 2) 모두 온전하고 바탕·그림자 없음. 호루라기가 다소 플라스틱 질감이지만 결함 수준은 아님.",
+  "seen": [
+    "navy felt penguin split into hat, head, torso, two flippers, two orange feet",
+    "white heart-shaped face with dark eyes and orange beak",
+    "red conductor cap with yellow band",
+    "yellow whistle on cream cord around neck",
+    "transparent background, clean edges",
+    "no text, logo or human"
+  ]
+}

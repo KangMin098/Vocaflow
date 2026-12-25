@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u5-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "엄마 아홀로틀 원화 및 책 머리의 배경(살구색 하늘과 단순한 풀밭) 설정과 정확히 일치하며, 불필요한 군더더기 없이 문장에 맞게 잘 표현되었습니다.",
+    "seen": [
+      "Mom 1"
+    ],
+    "gaze": "엄마 아홀로틀이 정면을 바라보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:43:32.244Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u5/p6.r1.png",
+    "image_sha256": "fbcec3244b6230c81df980d3204b57182a8df40dbdb046510221153fa5157214",
+    "seconds": 11,
+    "tokens": 11334
+  }
+}

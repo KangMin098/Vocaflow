@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u2-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화 신발의 조형을 정확하게 유지하면서 문장대로 노란색 신발 한 짝이 화면 중앙에 종이 공예 질감으로 선명하게 잘 표현되었습니다.",
+    "seen": [
+      "yellow shoe 1"
+    ],
+    "gaze": "사물 중심 단독 컷으로 시선 대상 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:42:43.430Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p5.r1.png",
+    "image_sha256": "4260087a27c24146be1ddfe0d34151f82c7b968a60a7327e870179e646cb4602",
+    "seconds": 8,
+    "tokens": 11049
+  }
+}

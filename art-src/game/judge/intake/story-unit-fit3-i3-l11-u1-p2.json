@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l11-u1-p2",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u1/p2.png",
+  "sha256": "270af195229484314ba1020098861607f62a96b7260b622d53b3601c96af3f70",
+  "must_show": [
+    "the fish (fish master), 1, leaping a little out of the sea beside the pier"
+  ],
+  "must_not_show": [
+    "any ship or boat",
+    "a second fish",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "fish 1 (fish master, leaping with small splash)",
+    "light wooden paper pier 1 (bottom right corner)",
+    "turquoise layered paper sea",
+    "plain light-blue paper sky"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p2-r2.json",
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

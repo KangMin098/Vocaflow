@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l11-u1-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 형태·색상이 일치하는 아빠 아홀로틀이 나무 부두에 서서 배를 찾듯 빈 바다를 바라보고 있으며, 불필요한 추가 요소 없이 문장 상황을 완벽하게 구현했습니다.",
+    "seen": [
+      "Dad 1",
+      "wooden pier",
+      "sea"
+    ],
+    "gaze": "Dad is standing on the wooden pier looking out toward the calm sea on the left",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T06:57:49.784Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p1.r2.png",
+    "image_sha256": "4deefad4ae8d57801027ed0ff3cdd00ef70fcaf61c41c92ef3025a912a99f28b",
+    "seconds": 9,
+    "tokens": 10054
+  }
+}

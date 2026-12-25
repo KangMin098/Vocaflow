@@ -1,0 +1,114 @@
+{
+  "sheet": "isl3-gen-5",
+  "k": 1,
+  "verdict": "fail",
+  "pass_words": [],
+  "cells": [
+    {
+      "word": "take",
+      "pass": false,
+      "note": "소년이 책 한 권을 탁자 위에서 들어 올린 순간은 보인다. 가방은 옆에 있지만 열려 있지 않아 비어 있는 열린 가방 조건을 충족하지 못한다.",
+      "fix": "Show the school bag open and empty on the floor beside the table. Keep the single book clearly lifted just above the tabletop in the boy’s hand.",
+      "must_show": [
+        "boy, 1",
+        "one book in his hand, lifted just above the tabletop",
+        "table",
+        "open school bag beside the table, empty"
+      ],
+      "must_not_show": [
+        "the book already inside the bag",
+        "a second book",
+        "other people"
+      ],
+      "why_redraw": "탁자에서 집어 드는 순간이 안 보임"
+    },
+    {
+      "word": "make",
+      "pass": true,
+      "note": "소녀가 두 손으로 얼굴 없는 흰 점토 눈사람을 빚고 있고, 파란 점토 덩이와 작은 밀대도 보인다.",
+      "fix": null,
+      "must_show": [
+        "girl, 1, both hands on the dough",
+        "half-made play-dough snowman: two stacked white dough balls",
+        "one lump of blue play dough",
+        "one small rolling pin",
+        "table"
+      ],
+      "must_not_show": [
+        "real snow or outdoor scene",
+        "a finished snowman with scarf or hat",
+        "other people"
+      ],
+      "why_redraw": "빚는 것이 눈사람·점토로 안 읽힘"
+    },
+    {
+      "word": "alone",
+      "pass": true,
+      "note": "집 전체가 뒤에 보이고, 넓은 빈 잔디에 작은 개 한 마리만 앉아 있다.",
+      "fix": null,
+      "must_show": [
+        "one small house, whole, behind",
+        "one small dog sitting by itself on the lawn, looking lonely",
+        "wide empty yard around the dog"
+      ],
+      "must_not_show": [
+        "people",
+        "a second animal",
+        "toys or other objects in the yard"
+      ],
+      "why_redraw": "집이 없고 개 한 마리만이라 「dog」으로 읽힘"
+    },
+    {
+      "word": "home",
+      "pass": true,
+      "note": "빨간 지붕 집에 커튼이 있는 불 켜진 창 두 개, 문 앞 매트와 신발 한 켤레, 굴뚝 연기가 보인다.",
+      "fix": null,
+      "must_show": [
+        "one small house, red roof",
+        "two warm yellow lit windows with curtains",
+        "doormat and one pair of small shoes by the door",
+        "a little smoke from the chimney"
+      ],
+      "must_not_show": [
+        "people",
+        "a sign or any letters",
+        "other houses"
+      ],
+      "why_redraw": "「house」로 읽힘 — 사는 곳 단서(불 켜진 창·문 앞 신발)"
+    },
+    {
+      "word": "use",
+      "pass": true,
+      "note": "소년이 망치로 판자에 못을 박고 있으며 열린 공구함도 옆에 있다.",
+      "fix": null,
+      "must_show": [
+        "boy, 1",
+        "small wooden hammer in his hand, large and central",
+        "one nail going into a small wooden board",
+        "small open toolbox beside him"
+      ],
+      "must_not_show": [
+        "food or eating",
+        "a second tool in his hands",
+        "other people"
+      ],
+      "why_redraw": "숟가락으로 먹는 장면이 「eat」으로 읽힘 — 도구를 써서 하는 일이 중심"
+    }
+  ],
+  "checks": {
+    "style": false,
+    "grid": false,
+    "no-text": true
+  },
+  "fix": "For take, open the empty school bag beside the table while keeping the book visibly lifted in the boy’s hand. Use a flat, bright vector style without gradients, and arrange the pictures in clearly separated 4×4 cells; leave the last eleven cells blank.",
+  "note": "take의 가방이 닫혀 있고, 시트에 4×4 칸 구분이 없으며 기준보다 그라데이션이 두드러진다.",
+  "judged_verdict": "fail",
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "date": "2026-12-24",
+    "image": "words-isl3/_wip/isl3-gen-5.r1.png",
+    "image_sha256": "7c548cf14adaf927a43dc1434b15d383a7e191b454145b8d1844e33f7bf7cdf6",
+    "table": "r13-unified(cell checks+admin match·extra·kid_ok)"
+  }
+}

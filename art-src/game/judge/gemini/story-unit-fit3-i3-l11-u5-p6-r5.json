@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l11-u5-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 말과 축구공이 정확히 배치되었으며, 말이 공을 내려다보는 시선 및 자세도 요구사항과 완벽히 일치합니다.",
+    "seen": [
+      "horse 1",
+      "soccer ball 1"
+    ],
+    "gaze": "말이 오른쪽 아래에 놓인 축구공을 내려다보고 있다",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T06:15:57.752Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p6.r5.png",
+    "image_sha256": "20053ad26b940da1a2aceb9024b39e6bc97e7cdbdf23eb4d6064748d8e678da0",
+    "seconds": 7,
+    "tokens": 10945
+  }
+}

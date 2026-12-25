@@ -1,0 +1,52 @@
+{
+  "id": "story-unit-fit3-i3-l12-u4-p3",
+  "image": "art-src/game/story/unit-fit3-i3-l12-u4/p3.png",
+  "sha256": "4aed772b170dc3273dee3fac77e58dcd13b9499756807c23bd73bd4a0d12744d",
+  "must_show": [
+    "dog (dog master), exactly 1, standing, happy smile"
+  ],
+  "must_not_show": [
+    "fish or a fishbowl",
+    "the cat",
+    "the camera",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "dog 1"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l12-u4-p3-r1.json",
+    "question": {
+      "prompt_ko": "물고기는 어느 그림에 있었나요?",
+      "target": "fish",
+      "choicePages": [
+        3,
+        4,
+        5
+      ],
+      "answerPage": 4
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "ref": "a685a3ebd",
+ "sha": "a685a3ebd",
+ "cpu": 4,
+ "runs": 1,
+ "rows": [
+  {
+   "path": "warm",
+   "run": 1,
+   "failed": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pm-island[data-island-no=\"1\"][data-ready=true]').first() to be visible\u001b[22m\n\u001b[2m    9 × locator resolved to hidden <b",
+   "errs": []
+  },
+  {
+   "path": "cold",
+   "run": 1,
+   "failed": "page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3107/__motion?play_art=default&play_gameart=on#home\", waiting until \"domcontentloaded\"\u001b[22m\n",
+   "errs": []
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:06:54.312Z",
+    "table": "r17-symbol(8)",
+    "files": {
+      "u1-1.png": "9a7f60c14d07397d627dae8bd61d6ca6daa9822a7bcbd408c69c70397b33db48",
+      "u1-2.png": "2a91200567951e4c105b9197d0256134adbcf42979891face37af1f13f6a26b3",
+      "u1-3.png": "ab08825b1a875936e3c4e819a2a49c1f9aa7c70a5bde42e382737ca6c98aefda",
+      "u1-4.png": "5e5408b0891d5784b8535ff75096544c7d26f4d58714b3e35c1231fd3016b882",
+      "u1-5.png": "533cc791b22155fc39cb84e6cf74857072dd0514033d22247437260afdf69727",
+      "u1-6.png": "76cee6501982de247413167ebf0c917a40a1562e4ec4164defa661042693bea2",
+      "u2-1.png": "c3805762ae4b48221d83d01457c23d6972aaaaf595fe579dd574e3ad7a2de828",
+      "u2-2.png": "b9637169f4b283affbc541b11c1fbb34998637e693566ff6ff6535cdf3f3c905",
+      "u2-3.png": "0fd1a378a204ff643bed99c2e6c07a1dd1978ecaf7e757ed5c603acbb6bdfd96",
+      "u2-4.png": "d4e87692b6164228f8745ab4fca4c1578a22ab7d7a2032ae5f6dd3fdd50041c8",
+      "u2-5.png": "79bdc900c8198e6983e0445ec1254498d94ab1a1879b2be0065d86667a6ee781",
+      "u2-6.png": "533edc096298c2f9c597b6d4f49685f8bd4716d72d848ab7911d93c4c08f08d6",
+      "u3-1.png": "5e1df27332335e3b4391a9c09fcb091b6995b1b3e2643cffc5930cf7ad2e0339",
+      "u3-2.png": "d90b6911983b743fee801ffbbead9780ce10589f752d06b810924b89aeeb8e31",
+      "u3-3.png": "a3dc751830b40b95e2180f50bcfd0876743af7509113981a2bfc8eb9aebcf44d",
+      "u3-4.png": "c038845c25b8c0ae3bba6a16b2399c95dcbbd25741882c14945f8c7cd1563942",
+      "u3-5.png": "2b0a6b97af7bfa87279babc41110c4769a28a2cc1ad55d8bc679d485494e3bec",
+      "u3-6.png": "6c9213a34f1e796ff97b5385be20a68b875d303b46ab6bd3e3a29187e959f037",
+      "u4-1.png": "384d10005945cd7bc34cdcf65150174c2c453b1cdbd6e435ec1d6eac9c7fd59c",
+      "u4-2.png": "800cee56a1e593792543886608b1283bac2b1ebab266e7786f25ebff10494589",
+      "u4-3.png": "e4501208af21c41d41030dd821d3013b4450bc979bf30af120e86ca4ec86cdac",
+      "u4-4.png": "bdedd3f69d248a8ea7ed66a895830e693b972a4431ec1477b6beaf3ba300bcf3",
+      "u4-5.png": "60963f00c4dd98691e1aaaaee176db58a8914883fd5e5af793e0d0afc67dd840",
+      "u4-6.png": "52c5d457fd4b48875db1142d476e98f80db9a071834684c09b4d0da3cc622ad4",
+      "u5-1.png": "6991a3dd705ded6ac0b7cb8ee973a9e4d28171a790562525c69b4f674aba2258",
+      "u5-2.png": "4cc659e191ea1e7d77437d0696d3988663a113d37889a731d6e2c1c983ae7030",
+      "u5-3.png": "1ca42457ec026cdba34382f1fad0148fd0653df7b1d22e54bcea72729b8daf91",
+      "u5-4.png": "ac4bbb265c83da4e6fdbe60dd5c155194e7add4fc99b09ddfee77c0714a66470",
+      "u5-5.png": "faaace7451570666895743144269322ab1e5b9950395da43f1b3a60a26d730f1",
+      "u5-6.png": "1eacc6785907c6d53b0305ce0dde57c905d88e0252de462811108f990300cc16"
+    },
+    "seconds": 13
+  },
+  "verdict": "pass",
+  "checks": {
+    "reads_as_symbol": true,
+    "progress_ok": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "paper_style": true,
+    "no_text_human_logo": true,
+    "original": true
+  },
+  "fix": "",
+  "note": "모든 검사 기준을 통과했습니다. 레벨별 12% 점감 축소 및 층간 엇갈림 배치가 설계안대로 정확히 반영되었으며, 6개 유닛 단위의 진행 단계도 아래에서 위로 안정감 있게 쌓아 올려집니다. 투명 배경 및 종이 질감 마감도 깔끔합니다.",
+  "seen": [
+    "30개의 다채로운 색상 종이 블록 및 지붕·깃발 조각으로 완성된 블록 탑 완성화",
+    "6, 12, 18, 24, 30 조각으로 층층이 자연스럽게 올라가는 진행 띠",
+    "u1-1부터 u5-6까지 30조각이 누락 없이 격자 투명판 위에 정렬된 조각 모음판",
+    "레벨 1~4의 사각 블록 24개, 레벨 5의 상단 블록 3개, 삼각 지붕, 깃대, 깃발 조각",
+    "기준 화풍과 일치하는 미세한 종이 질감 및 엠보싱 마감"
+  ]
+}

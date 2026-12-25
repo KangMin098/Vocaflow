@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l11-u1-p8",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u1/p8.png",
+  "sha256": "7a93b51ce0f3d13a151c2d60939c42e0c4fe4b0d9072f7da0dae87a9baa136e1",
+  "must_show": [
+    "boat, 1, small wooden sailboat with one white triangle sail, floating by the pier"
+  ],
+  "must_not_show": [
+    "a big ship",
+    "anyone in the boat",
+    "a second boat",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "small wooden sailboat x1 (one white triangle sail, empty)",
+    "light wooden paper pier with 2 rope-wrapped posts (background, left)",
+    "calm layered teal-blue paper sea",
+    "plain light-blue paper sky"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u1-p8-r2.json",
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

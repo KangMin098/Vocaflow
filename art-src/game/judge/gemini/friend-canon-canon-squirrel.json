@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:54:42.586Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-squirrel.r2.png": "c69fc36ebb124705f77941452d09bac251bba74f7a229394679d16b3625b420d"
+    },
+    "seconds": 23
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "다람쥐의 특징과 집배원 소품이 명확하며, 질감과 비율이 기준 캐릭터와 잘 어우러집니다.",
+  "seen": [
+    "파란 모자를 쓴 다람쥐 머리",
+    "크로스백을 맨 통통한 몸통",
+    "양팔과 양다리 분리 조각",
+    "풍성한 꼬리 조각",
+    "펠트 및 종이 공예 질감"
+  ]
+}

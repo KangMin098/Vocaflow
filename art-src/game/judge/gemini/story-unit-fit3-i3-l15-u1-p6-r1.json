@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u1-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 초록색 가방 하나가 중앙에 크고 명확하게 놓여 있으며, 배경 또한 앞 쪽과 동일한 연두색 종이 풀밭과 하늘색 하늘로 군더더기 없이 일관되게 표현되었습니다.",
+    "seen": [
+      "초록색 가방 1개",
+      "연두색 종이 풀밭",
+      "하늘색 종이 하늘"
+    ],
+    "gaze": "대상만 있는 장면으로 시선 일치 불필요",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:19:46.136Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u1/p6.r1.png",
+    "image_sha256": "b00999b27807c54ce1b1707780665cc73b937c2353d602795d2b332e8e2bcc38",
+    "seconds": 15,
+    "tokens": 11139
+  }
+}

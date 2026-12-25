@@ -1,0 +1,418 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T08:10:38.651Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l12-u5",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "모든 쪽이 같은 옅은 노랑 종이 하늘과 초록 초원이고, 소년(파란 티·아가미 3+3)과 소녀(노랑 원피스·빨간 리본·아가미 3+3)가 1·8·9쪽에서 같은 모양이다. 편지(흰 봉투·빨간 하트)는 6쪽에만 있고 3·7쪽에는 없다.",
+      "question": {
+        "prompt_ko": "편지는 어느 그림에 있었나요?",
+        "target": "letter",
+        "choicePages": [
+          3,
+          6,
+          7
+        ],
+        "answerPage": 6
+      },
+      "look": [
+        "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+        "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+        "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+        "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+        "place = the same green paper meadow on every page",
+        "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 티 아홀로틀 소년 혼자, 한 손을 들고, 아가미 양쪽 3개, 핍 장신구·해·글자 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p1.png",
+          "image_sha256": "aebbcc49c60434fbf0a8467d3e2368e45bf5b44705fdb368272c3c3771bb90e5",
+          "list": {
+            "must": [
+              "axolotl boy, exactly 1, blue t-shirt, one hand raised, alone, 3 gill stalks each side"
+            ],
+            "not": [
+              "a friend or second character",
+              "animals",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "갈색 말 1마리가 옆모습으로 서 있고, 탄 사람·움직임 선·다른 동물 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p2.png",
+          "image_sha256": "ad582b098851303cff254d29cad655af1ad7e2e997b050016b1abf902ae0c282",
+          "list": {
+            "must": [
+              "horse (horse master), exactly 1, standing, side view"
+            ],
+            "not": [
+              "a rider",
+              "motion lines",
+              "other animals",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흰 토끼 1마리, 긴 귀, 앉아 있고, 당근·편지 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p3.png",
+          "image_sha256": "161b91b6ba5a311233061e67ee1689b27d9943f251d4a97ff51f3fba779da837",
+          "list": {
+            "must": [
+              "rabbit, exactly 1, white, long ears, sitting"
+            ],
+            "not": [
+              "a letter or envelope",
+              "carrot",
+              "other animals",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "사자 1마리가 차분히 앉아 있고, 먹이·소년 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p4.png",
+          "image_sha256": "f2ed6c6362ee0ef5ffe5b17ad36067bf7f9ca6249d0529958bf824c2ad870021",
+          "list": {
+            "must": [
+              "lion (lion master), exactly 1, sitting calmly"
+            ],
+            "not": [
+              "prey or other animals",
+              "the lion running or pouncing",
+              "the boy",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "노란 오리 1마리가 초원에 서 있고 부리가 닫혀 있으며, 물·새끼 오리·말풍선 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p5.png",
+          "image_sha256": "aeee209eb3daa79d7f1e3117eb518f0fa5097947dfba03c1121be61cd927dc42",
+          "list": {
+            "must": [
+              "duck (duck master), exactly 1, standing on the meadow, beak closed"
+            ],
+            "not": [
+              "water or a pond",
+              "ducklings",
+              "speech bubble",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "글씨 없는 닫힌 흰 봉투 1장에 작은 빨간 하트 봉인, 손·우체통 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p6.png",
+          "image_sha256": "a435817dcdb374433f3649a56d902daa04acf4bb9f9d5b943a3450e27aac8410",
+          "list": {
+            "must": [
+              "letter, exactly 1, closed white envelope with a small red heart seal, no writing"
+            ],
+            "not": [
+              "writing or stamps with text",
+              "hands",
+              "a mailbox",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "온통 노란 새 1마리가 종이 기둥 위에 혼자 있고, 편지·둥지·두 번째 새 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p7.png",
+          "image_sha256": "b49fa6a2bd9f8ece20682b824c251a980623ec320ab411199f12d188ed01bcfb",
+          "list": {
+            "must": [
+              "bird (bird master shape), exactly 1, all yellow, on a fence post, alone"
+            ],
+            "not": [
+              "a letter or envelope",
+              "a second bird",
+              "a nest",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "노란 원피스·빨간 리본의 아홀로틀 소녀가 친절하게 웃고, 아가미 양쪽 3개, 소년·동물 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p8.png",
+          "image_sha256": "ccdef0b9e2159e770f79f952e1895e9bf6f96df3137707d40db1078c7f75c8c7",
+          "list": {
+            "must": [
+              "axolotl girl, exactly 1, yellow dress, red bow, kind smile, 3 gill stalks each side"
+            ],
+            "not": [
+              "the boy",
+              "animals",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "소년 왼쪽·소녀 오른쪽, 둘 다 웃으며 서로 쪽으로 살짝 향하고, 아가미 각 3+3, 동물·편지 없음.",
+          "image": "story/unit-fit3-i3-l12-u5/p9.png",
+          "image_sha256": "24528dab84be9755d95b85d008b7984c5a0a0f9652ccfdd2767f6382a9da02fa",
+          "list": {
+            "must": [
+              "boy (l12u5-boy master) left",
+              "girl (l12u5-girl master) right",
+              "both smiling, turned a little toward each other"
+            ],
+            "not": [
+              "animals",
+              "a letter",
+              "a third character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+              "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+              "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+              "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+              "place = the same green paper meadow on every page",
+              "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

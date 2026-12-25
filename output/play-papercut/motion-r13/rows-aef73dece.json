@@ -1,0 +1,217 @@
+[
+ {
+  "mode": "headless",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headless\\complete-enter",
+  "shownAt": 1798102766.3402,
+  "pip": [
+   19.179885864257812,
+   232.21063232421875,
+   408.0330047607422,
+   497.98468017578125
+  ],
+  "changed": true,
+  "note": "핍 높이 366→241px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 1401ms)"
+ },
+ {
+  "mode": "headless",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headless\\complete-enter-slow",
+  "shownAt": 1798102781.4752002,
+  "pip": [
+   19.574783325195312,
+   234.73800659179688,
+   407.6620330810547,
+   495.4636535644531
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 364→241px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 2288ms)"
+ },
+ {
+  "mode": "headless",
+  "seg": "cold-dive",
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headless\\cold-dive",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 561ms · 누름→섬 안 화면 1301ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter",
+  "shownAt": 1798102838.7471,
+  "pip": [
+   18.335046768188477,
+   226.87930297851562,
+   408.1019649505615,
+   503.4289093017578
+  ],
+  "changed": true,
+  "note": "핍 높이 372→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 882ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-2",
+  "shownAt": 1798102860.9301999,
+  "pip": [
+   19.1578369140625,
+   232.1451416015625,
+   407.2800598144531,
+   498.1632537841797
+  ],
+  "changed": true,
+  "note": "핍 높이 367→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 713ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-3",
+  "shownAt": 1798102942.2973,
+  "pip": [
+   18.86903190612793,
+   230.2967987060547,
+   407.6581287384033,
+   500.0354309082031
+  ],
+  "changed": true,
+  "note": "핍 높이 369→236px · 옮김 3회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 3회 · 마침 화면 섬(붙잡기 걷힘 953ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-4",
+  "pip": [
+   19.51123046875,
+   234.4068603515625,
+   272.1525573730469,
+   364.4751281738281
+  ],
+  "changed": false,
+  "note": "핍 높이 364→363px · 옮김 3회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 3회 · 마침 화면 섬(붙잡기 걷힘 ?ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-5",
+  "shownAt": 1798103117.3625998,
+  "pip": [
+   19.244165420532227,
+   232.6976318359375,
+   407.228796005249,
+   497.6201477050781
+  ],
+  "changed": true,
+  "note": "핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 905ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-slow",
+  "shownAt": 1798103135.116,
+  "pip": [
+   19.186023712158203,
+   232.32554626464844,
+   407.2299003601074,
+   497.9770202636719
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 367→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 2006ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-slow-2",
+  "shownAt": 1798103154.0956001,
+  "pip": [
+   19.18610954284668,
+   232.32608032226562,
+   407.25125312805176,
+   497.9822235107422
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 367→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 2195ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-slow-3",
+  "shownAt": 1798103168.3887002,
+  "pip": [
+   19.243566513061523,
+   232.69387817382812,
+   407.2052249908447,
+   497.61744689941406
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 2044ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-slow-4",
+  "shownAt": 1798103185.4674,
+  "pip": [
+   19.215076446533203,
+   232.51150512695312,
+   407.2576713562012,
+   497.8062286376953
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 3회 · 마침 화면 섬(붙잡기 걷힘 2044ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\complete-enter-slow-5",
+  "shownAt": 1798103236.436,
+  "pip": [
+   19.272876739501953,
+   232.88145446777344,
+   407.1534080505371,
+   497.4239196777344
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 2장(되감기 0) · 막 도착한 그림 기다림(fresh) 3회 · 마침 화면 섬(붙잡기 걷힘 2323ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\cold-dive",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 551ms · 누름→섬 안 화면 1330ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\cold-dive-2",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 566ms · 누름→섬 안 화면 1382ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\cold-dive-3",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 935ms · 누름→섬 안 화면 1827ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\cold-dive-4",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 794ms · 누름→섬 안 화면 1820ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\c91ab93c-4ab8-426c-8d38-7d792e380910\\scratchpad\\r13\\a\\headed\\cold-dive-5",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 1193ms · 누름→섬 안 화면 1962ms"
+ }
+]

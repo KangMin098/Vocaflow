@@ -1,0 +1,24 @@
+{
+  "story-unit-fit3-i3-l11-u2-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "두꺼운 종이결과 가장자리 그림자가 보이고, 기준 재료와 조명·카메라·채도가 잘 맞습니다. 핍은 없으며 글자나 잘림도 없습니다. 문장과 장면 설계에 맞는 샐러드 한 그릇만 보여 sentence는 통과입니다. 다만 출력 규칙상 모든 항목이 true면 pass여야 하므로 verdict는 pass입니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-24"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l14-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 초록색 나무 한 그루가 버터옐로우 배경과 나무 바닥 위에 정확히 중앙 배치되어 있으며 불필요한 요소가 없습니다.",
+    "seen": [
+      "one green tree"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:17:07.507Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p7.r1.png",
+    "image_sha256": "b7c6f2264928b46cce207304182437df9cc5defd1996ec3bcb4399140334d06d",
+    "seconds": 12,
+    "tokens": 11005
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u1-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "3",
+    "fix": null,
+    "note": "비(Rain)를 나타내는 푸른 종이 구름 하나와 정확히 세 방울의 빗방울이 깔끔한 종이 공예 질감으로 잘 표현되었습니다. 불필요한 요소가 없고 화면 구성이 단정합니다.",
+    "seen": [
+      "파란 종이 비구름 1개",
+      "파란 종이 빗방울 3개",
+      "연두색 풀밭 언덕",
+      "하늘색 배경"
+    ],
+    "gaze": "인물이나 동물이 없는 정물 장면으로 시선 판정 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:31:31.146Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p1.r1.png",
+    "image_sha256": "55af1f94f265946e81b2488b1814d11fbd5a55ade71951ee713803ccb6f8afed",
+    "seconds": 7,
+    "tokens": 8700
+  }
+}

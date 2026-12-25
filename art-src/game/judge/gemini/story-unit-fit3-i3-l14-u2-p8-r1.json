@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u2-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 일치하는 종이 공예 벌 한 마리가 앞 쪽의 해변 배경 위에 단독으로 깔끔하게 표현되었으며 문장 및 지침 조건을 완벽히 충족합니다.",
+    "seen": [
+      "bee 1",
+      "sand beach",
+      "sea",
+      "sky"
+    ],
+    "gaze": "벌이 화면 왼쪽 앞을 부드럽게 바라보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:35:56.410Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p8.r1.png",
+    "image_sha256": "5c66ba5c093bfe23d34321ec4f4fb050f3f48b29d0c7e04094a58b983ac38f26",
+    "seconds": 12,
+    "tokens": 11160
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l11-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "아빠 1명, 쿠키 1개, 금 1더미(금덩이 1개와 금화 4개)",
+    "fix": null,
+    "note": "아빠의 갈색 콧수염과 청록색 셔츠, 쿠키와 금의 모양이 원화와 일치한다. 고민하는 표정과 아래로 향한 시선이 두 선택지를 자연스럽게 보여 주며 불필요한 대상은 없다.",
+    "seen": [
+      "아빠 아홀로틀 1명",
+      "왼쪽 초콜릿칩 쿠키 1개",
+      "오른쪽 금 1더미(금덩이 1개와 금화 4개)",
+      "종이 탁자 1개",
+      "크림색 벽 배경"
+    ],
+    "gaze": "아빠가 고개를 숙이고 탁자 위 쿠키와 금 사이를 내려다본다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:57:46.856Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p7.r3.png",
+    "image_sha256": "3ba3e2671d23f3df14b63b379a5ef2b868daffa45ba8b6a9f41d63f81fb28145",
+    "seconds": 12
+  }
+}

@@ -55,11 +55,23 @@ export const WORDS = [
 export const BATCHES = [0, 1, 2].map((b) => ({ id: `isl3-gen-${b + 1}`, words: WORDS.slice(b * 16, b * 16 + 16).map((w) => w[0]) }))
 // 다시 그리기 시트: 앞 시트에서 칸 판정에 떨어진 낱말만(내보내기는 낱말마다 가장 나중 통과 칸을 쓴다)
 BATCHES.push({ id: 'isl3-gen-4', words: ['note'] }) // gen-2 r1: 물결 줄 둘 → 셋
+// 13회차 — 어드민 보류 5(계약 문서 요청 표 2026-12-24 「섬 3 낱말 그림 40(ada624976) 중 5 다시 그림」 · Codex pass · Claude fail)를
+//   그 까닭대로 장면을 바꿔 다시 그린다. 그림 규칙 1: 칸마다 보여야 할 것·없어야 할 것을 프롬프트와 판정에 같은 목록으로.
+export const REDRAW = {
+  take: { why: '탁자에서 집어 드는 순간이 안 보임', scene: 'a boy at a table, his hand LIFTING one book up off the tabletop (the book is in the air just above the table, clearly just picked up); his open school bag waits on the floor beside the table', must: ['boy, 1', 'one book in his hand, lifted just above the tabletop', 'table', 'open school bag beside the table, empty'], not: ['the book already inside the bag', 'a second book', 'other people'] },
+  make: { why: '빚는 것이 눈사람·점토로 안 읽힘', scene: 'a girl at a table pressing and shaping play dough with BOTH hands: on the table a half-made play-dough snowman (two stacked white dough balls, no face yet) that she is shaping, a lump of blue play dough and a small rolling pin beside it', must: ['girl, 1, both hands on the dough', 'half-made play-dough snowman: two stacked white dough balls', 'one lump of blue play dough', 'one small rolling pin', 'table'], not: ['real snow or outdoor scene', 'a finished snowman with scarf or hat', 'other people'] },
+  alone: { why: '집이 없고 개 한 마리만이라 「dog」으로 읽힘', scene: 'the front yard of one small house: the whole house (door, window, roof) is clearly visible behind, and ONE small dog sits by itself on the wide empty lawn in front, looking lonely; nobody else anywhere', must: ['one small house, whole, behind', 'one small dog sitting by itself on the lawn, looking lonely', 'wide empty yard around the dog'], not: ['people', 'a second animal', 'toys or other objects in the yard'] },
+  home: { why: '「house」로 읽힘 — 사는 곳 단서(불 켜진 창·문 앞 신발)', scene: 'a cozy lived-in home: one small house with a red roof, a door with a doormat and ONE pair of small shoes neatly by the door, two warm yellow lit windows with curtains, a little curl of smoke from the chimney', must: ['one small house, red roof', 'two warm yellow lit windows with curtains', 'doormat and one pair of small shoes by the door', 'a little smoke from the chimney'], not: ['people', 'a sign or any letters', 'other houses'] },
+  use: { why: '숟가락으로 먹는 장면이 「eat」으로 읽힘 — 도구를 써서 하는 일이 중심', scene: 'a boy USING a tool: he holds a small wooden hammer and taps one nail into a small wooden board on a workbench, the hammer large and central; a little open toolbox beside him', must: ['boy, 1', 'small wooden hammer in his hand, large and central', 'one nail going into a small wooden board', 'small open toolbox beside him'], not: ['food or eating', 'a second tool in his hands', 'other people'] },
+}
+BATCHES.push({ id: 'isl3-gen-5', words: Object.keys(REDRAW), redraw: true }) // ada624976 다음 어드민 보류 5
 export const REFS = ['words-isl3/_wip/ref-style.png', 'words-isl3/_wip/ref-style2.png']
 
 const LAYOUT = (n) => `square 4x4 grid sprite sheet of ${n === 16 ? '16 separate icons' : `${n} separate icons in the first ${n} cells (left to right, top to bottom) and the remaining ${16 - n} cells left completely EMPTY pure white`} on a pure white background, wide white gaps, every icon centered in its own cell, nothing crossing cell borders, no grid lines, no text, no letters, no numerals`
 
+export const sceneOf = (batch, w) => (batch.redraw ? REDRAW[w].scene : WORDS.find((x) => x[0] === w)[5])
+
 export function batchPrompt(batch, fix = '') {
-  const cells = batch.words.map((w, i) => `cell ${i + 1} (row ${Math.floor(i / 4) + 1}, column ${(i % 4) + 1}) "${w}": ${WORDS.find((x) => x[0] === w)[5]}`).join('; ')
+  const cells = batch.words.map((w, i) => `cell ${i + 1} (row ${Math.floor(i / 4) + 1}, column ${(i % 4) + 1}) "${w}": ${sceneOf(batch, w)}${batch.redraw ? ` [MUST SHOW: ${REDRAW[w].must.join('; ')}. MUST NOT SHOW: ${REDRAW[w].not.join('; ')}; any text, letters or numbers]` : ''}`).join('; ')
   return `Create ONE image (generate it as a picture, not with code): ${LAYOUT(batch.words.length)}. Style: ${STYLE}. The two attached images are style references only (same flat icon style, same white background, same spacing, same kind of simple children) — do not copy their objects. Each cell is one small picture card for a children's English word (the word in quotes is only for you — never write it). Cells: ${cells}. Each cell shows ONLY what is listed for it, nothing extra. Children are school-age kids (not babies). Absolutely no text, letters or numbers anywhere.${fix ? ` Fix from the last review: ${fix}` : ''}`
 }

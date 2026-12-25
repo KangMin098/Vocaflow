@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l15-u1-p7",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u1/p7.png",
+  "sha256": "9118a8efc83e7c37e0ef8c625ad0373dccbee27d9fce9475963614610e3207df",
+  "must_show": [
+    "exactly one red apple, large and centered"
+  ],
+  "must_not_show": [
+    "a moon or a dark circle",
+    "a bite mark or a hand",
+    "a banana or other fruit",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "빨간 사과 1",
+    "풀밭",
+    "하늘색 하늘"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u1-p7-r1.json",
+    "question": {
+      "prompt_ko": "달은 어느 그림에 있었나요?",
+      "target": "moon",
+      "choicePages": [
+        2,
+        5,
+        7
+      ],
+      "answerPage": 5
+    }
+  }
+}

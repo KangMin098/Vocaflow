@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u3-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 종이 공예 해 오브젝트 하나가 하늘과 풀밭 배경 위에 단독으로 깔끔하게 표현되어 있습니다.",
+    "seen": [
+      "sun 1",
+      "meadow",
+      "sky"
+    ],
+    "gaze": "대상 하나만 중앙에 배치된 정물 장면",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:29:19.812Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u3/p2.r1.png",
+    "image_sha256": "5fc17fbdfd641a48e88471ed7a4ecd3aa50c3aa9998a6e16f5406137b6897062",
+    "seconds": 8,
+    "tokens": 11001
+  }
+}

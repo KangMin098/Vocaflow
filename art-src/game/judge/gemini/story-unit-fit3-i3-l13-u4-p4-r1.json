@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u4-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "초록 대지와 파란 강, 점선 경로가 표현된 펼쳐진 종이 지도가 앞 쪽과 일관된 배경 언덕 위에 군더더기 없이 정확히 표현되었습니다.",
+    "seen": [
+      "펼쳐진 종이 지도 1개"
+    ],
+    "gaze": "사물 단독 그림으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:34:03.723Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u4/p4.r1.png",
+    "image_sha256": "5cd50caec2cf578f4fd63e7c5b07ba30fdd098ed15f33fed56e8081d0f7be44a",
+    "seconds": 10,
+    "tokens": 10103
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l11-u1-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장 및 장면 설계에 맞게 짐칸이 빈 주황색 종이 트럭 1대가 나무 부두 위에 깔끔하게 표현되었으며, 배나 다른 불필요한 요소가 없습니다.",
+    "seen": [
+      "주황색 트럭 1대",
+      "나무 부두",
+      "종이 바다와 하늘"
+    ],
+    "gaze": "사물 단독 배치로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T06:58:57.669Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p5.r3.png",
+    "image_sha256": "a159fc441ebd13d5fc7f28cc1513af4cfb37f372758a27d61bbf70bbcab49e83",
+    "seconds": 8,
+    "tokens": 8882
+  }
+}

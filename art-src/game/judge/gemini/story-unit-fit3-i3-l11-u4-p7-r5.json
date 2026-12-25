@@ -1,0 +1,39 @@
+{
+  "story-unit-fit3-i3-l11-u4-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "따뜻한 갈색 종이 기타 1개의 뒷모습이 단순한 풀밭 위에 깔끔하게 세워져 있어 문장과 장면 설계 요건을 완벽히 만족합니다.",
+    "seen": [
+      "guitar 1"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-24T23:07:40.579Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p7.r5.png",
+    "image_sha256": "6f2ce6fb1d056f3cd3ad008cd9dedf28a9b56b2ebcff230ae2c2749995f069d5",
+    "seconds": 6,
+    "tokens": 8649
+  }
+}

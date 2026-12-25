@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u6-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장대로 탑승자나 글자 없이 깔끔한 노란색 버스 한 대가 앞 쪽(p1)과 동일한 하늘 및 잔디 배경 위에 완벽한 종이 공예 질감으로 표현되었습니다.",
+    "seen": [
+      "yellow bus 1"
+    ],
+    "gaze": "사물 단독 컷으로 시선 대상 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:39:04.775Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p3.r1.png",
+    "image_sha256": "6491dbf3b0ecc971f61b82c8c41e44af79a8d9b9430a565414bdc692206dd936",
+    "seconds": 8,
+    "tokens": 9987
+  }
+}

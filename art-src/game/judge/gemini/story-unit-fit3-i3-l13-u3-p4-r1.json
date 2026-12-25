@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u3-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞게 빨간색 공 하나만 풀밭 위에 정확히 배치되어 있고, 앞 쪽(p1)과 동일한 배경 톤 및 종이 공예 질감을 완벽하게 유지하고 있습니다.",
+    "seen": [
+      "red ball 1"
+    ],
+    "gaze": "사물 단독 배치로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:10:57.596Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u3/p4.r1.png",
+    "image_sha256": "c824bfde26ab57ddf855a5db9d05386ecb2d94c2b45281c6cc6ca895781975d1",
+    "seconds": 8,
+    "tokens": 9803
+  }
+}

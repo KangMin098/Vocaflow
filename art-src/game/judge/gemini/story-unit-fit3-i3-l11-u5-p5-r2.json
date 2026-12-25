@@ -1,0 +1,40 @@
+{
+  "story-unit-fit3-i3-l11-u5-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "pig 1, ball 1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 분홍 돼지와 축구공 1개만 잔디 위에 배치되어 있으며, 차는 동작이나 불필요한 요소 없이 문장 요구사항을 완벽히 충족합니다.",
+    "seen": [
+      "pig 1",
+      "soccer ball 1"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T01:30:32.138Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p5.r2.png",
+    "image_sha256": "af8908040389aae231cb06e8494d942887f2ef74e36130f13271df7fa31525b0",
+    "seconds": 6,
+    "tokens": 10779
+  }
+}

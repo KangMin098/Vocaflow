@@ -1,0 +1,405 @@
+[
+ {
+  "run": 0,
+  "zoomMs": 500,
+  "insideMs": 888,
+  "tier": {
+   "tier": "low",
+   "fps": 23.7,
+   "long": 4,
+   "frames": 36,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "taken",
+    "ms": 0
+   }
+  },
+  "frames": []
+ },
+ {
+  "run": 1,
+  "zoomMs": 503,
+  "insideMs": 1410,
+  "tier": {
+   "tier": "normal",
+   "fps": 53.3,
+   "long": 3,
+   "frames": 80,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "taken",
+    "ms": 0
+   }
+  },
+  "frames": [
+   {
+    "at": -15,
+    "dur": 2381,
+    "block": 432,
+    "script": 749,
+    "styleLayoutPaint": 3,
+    "forced": 108,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      329
+     ],
+     [
+      "event-listener:Worker.onmessage @ nm:pixi.js/lib/rendering/renderers/shared/startup/HelloSystem.mjs",
+      286
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      80
+     ],
+     [
+      "user-callback:IdleRequestCallback @ src/components/kids/PlayCompanions.tsx",
+      27
+     ]
+    ]
+   },
+   {
+    "at": 2408,
+    "dur": 314,
+    "block": 28,
+    "script": 90,
+    "styleLayoutPaint": 26,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      40
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ src/components/kids/PlayCompanions.tsx",
+      38
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      12
+     ]
+    ]
+   },
+   {
+    "at": 2789,
+    "dur": 138,
+    "block": 11,
+    "script": 29,
+    "styleLayoutPaint": 4,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      16
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      13
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "run": 2,
+  "zoomMs": 741,
+  "insideMs": 1317,
+  "tier": {
+   "tier": "low",
+   "fps": 28.4,
+   "long": 4,
+   "frames": 43,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "taken",
+    "ms": 0
+   }
+  },
+  "frames": [
+   {
+    "at": -22,
+    "dur": 110,
+    "block": 57,
+    "script": 17,
+    "styleLayoutPaint": 7,
+    "forced": 1,
+    "top": [
+     [
+      "event-listener:DIV#root.onclick→ed @ ?",
+      12
+     ],
+     [
+      "event-listener:DIV#root.onpointerover→gd @ ?",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 112,
+    "dur": 91,
+    "block": 0,
+    "script": 40,
+    "styleLayoutPaint": 20,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:TimerHandler:setTimeout @ nm:pixi.js/lib/filters/defaults/blur/BlurFilter.mjs",
+      21
+     ],
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      13
+     ],
+     [
+      "user-callback:IdleRequestCallback→go @ src/components/kids/MuseumSpecimen.tsx",
+      6
+     ]
+    ]
+   },
+   {
+    "at": 208,
+    "dur": 275,
+    "block": 201,
+    "script": 246,
+    "styleLayoutPaint": 3,
+    "forced": 25,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      213
+     ],
+     [
+      "user-callback:FrameRequestCallback @ src/components/kids/PlayMuseum.tsx",
+      28
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 493,
+    "dur": 138,
+    "block": 0,
+    "script": 17,
+    "styleLayoutPaint": 2,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      17
+     ]
+    ]
+   },
+   {
+    "at": 640,
+    "dur": 135,
+    "block": 18,
+    "script": 53,
+    "styleLayoutPaint": 2,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      35
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ src/lib/play-content/word-groups.ts",
+      12
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout→next @ nm:pixi.js/lib/filters/defaults/alpha/alpha.wgsl.mjs",
+      6
+     ]
+    ]
+   },
+   {
+    "at": 783,
+    "dur": 126,
+    "block": 34,
+    "script": 12,
+    "styleLayoutPaint": 0,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      12
+     ]
+    ]
+   },
+   {
+    "at": 1224,
+    "dur": 141,
+    "block": 84,
+    "script": 85,
+    "styleLayoutPaint": 6,
+    "forced": 27,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      85
+     ]
+    ]
+   },
+   {
+    "at": 1375,
+    "dur": 75,
+    "block": 3,
+    "script": 65,
+    "styleLayoutPaint": 3,
+    "forced": 2,
+    "top": [
+     [
+      "user-callback:IdleRequestCallback @ src/components/kids/PlayCompanions.tsx",
+      49
+     ],
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      16
+     ]
+    ]
+   },
+   {
+    "at": 1573,
+    "dur": 237,
+    "block": 184,
+    "script": 225,
+    "styleLayoutPaint": 6,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:Worker.onmessage @ nm:pixi.js/lib/rendering/renderers/shared/startup/HelloSystem.mjs",
+      180
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      45
+     ]
+    ]
+   },
+   {
+    "at": 1815,
+    "dur": 193,
+    "block": 135,
+    "script": 175,
+    "styleLayoutPaint": 6,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      152
+     ],
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      18
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout→next @ nm:pixi.js/lib/filters/defaults/alpha/alpha.wgsl.mjs",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 2065,
+    "dur": 51,
+    "block": 0,
+    "script": 35,
+    "styleLayoutPaint": 5,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      15
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      14
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout→next @ nm:pixi.js/lib/filters/defaults/alpha/alpha.wgsl.mjs",
+      6
+     ]
+    ]
+   },
+   {
+    "at": 2121,
+    "dur": 79,
+    "block": 22,
+    "script": 48,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      36
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      12
+     ]
+    ]
+   },
+   {
+    "at": 2335,
+    "dur": 77,
+    "block": 22,
+    "script": 67,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:TimerHandler:setTimeout @ src/components/kids/PlayCompanions.tsx",
+      39
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      28
+     ]
+    ]
+   },
+   {
+    "at": 2459,
+    "dur": 84,
+    "block": 32,
+    "script": 25,
+    "styleLayoutPaint": 4,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→R2 @ ?",
+      15
+     ],
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      10
+     ]
+    ]
+   },
+   {
+    "at": 2747,
+    "dur": 109,
+    "block": 57,
+    "script": 100,
+    "styleLayoutPaint": 6,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:FrameRequestCallback @ ?",
+      92
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout→next @ nm:pixi.js/lib/filters/defaults/alpha/alpha.wgsl.mjs",
+      8
+     ]
+    ]
+   }
+  ]
+ }
+]

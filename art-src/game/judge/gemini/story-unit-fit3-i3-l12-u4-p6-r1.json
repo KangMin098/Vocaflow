@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장대로 흰 토끼 한 마리가 바닥에 서서 웃고 있는 모습이 종이 공예 질감으로 완벽히 표현되었으며, 앞 쪽과 스튜디오 배경 일관성도 훌륭합니다.",
+    "seen": [
+      "white paper rabbit 1"
+    ],
+    "gaze": "토끼가 정면을 보며 활짝 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:38:02.362Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p6.r1.png",
+    "image_sha256": "e6763696e1a2044136a476a0eb3473afa7a7aa1cea56f21beb022e1cd0b13bbd",
+    "seconds": 7,
+    "tokens": 9899
+  }
+}

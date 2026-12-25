@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l14-u6-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "회색 종이 길 하나가 앞에서 뒤로 굽이져 화면 가운데를 채우고, 길은 비어 있다. 차·표지·글자·인물 없음, 연노랑 배경과 나무색 종이 바닥은 1쪽과 같다. 길이 앞쪽 가장자리로 이어지는 것은 장면 구도라 잘린 대상으로 보지 않는다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "gray road x1 (empty)",
+      "light-wood ground strip",
+      "butter-yellow backdrop"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p2.r1.png",
+    "image_sha256": "c944c3bfa4e99d8dadee1c4372c0ffdd923570bfd3739eab542eb2a4ba0918c6",
+    "list": {
+      "must": [
+        "one gray road clearly visible",
+        "the road is empty"
+      ],
+      "not": [
+        "cars or vehicles on the road",
+        "anyone walking on the road",
+        "road signs or painted lane numbers",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+        "road = one gray paper road curving across the ground strip",
+        "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+        "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+        "juice = one clear paper glass of orange juice",
+        "bed = one small wooden bed with a blue blanket and a white pillow",
+        "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

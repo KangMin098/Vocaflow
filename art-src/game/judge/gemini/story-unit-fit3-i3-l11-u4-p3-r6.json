@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l11-u4-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "보석이 박힌 금관과 긴 보라색 드레스를 입은 아홀로틀 여왕 한 명이 단독으로 서 있으며, 양쪽 아가미 세 쌍과 뭉툭한 손 모양 및 살구빛 하늘·초원 배경이 기준 규격에 완벽히 부합합니다.",
+    "seen": [
+      "axolotl queen in purple gown and gold crown 1"
+    ],
+    "gaze": "여왕 아홀로틀이 정면(화자)을 미소 지으며 바라봄",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T06:55:47.546Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p3.r6.png",
+    "image_sha256": "50aadf18a431c3da88314ae4e918379cb2cb098dfc7bcf244dd2d65484957079",
+    "seconds": 8,
+    "tokens": 9028
+  }
+}

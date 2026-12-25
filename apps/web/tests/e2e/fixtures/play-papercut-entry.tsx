@@ -4,6 +4,7 @@
 //   #complete KidsComplete
 //   #map      PaperMap with a local six-island list built from the shipped catalog
 //   #home     PaperHome with a real catalog course (cursor 1, one star, no-op callbacks)
+//   #island2  PaperMap whose island 2 matches the island-2 picture map (5·6·6·5·5 spots) — tap island 2 to enter (15회차)
 //   #island   PaperMap whose island 1 has ≤5 levels × ≤6 units, so the island-1 game view (GameIsland1) can render — the check
 //             script enters it by tapping island 1 ([data-island-no="1"]), the same way a child does
 //   #book     KidsCoursePlayer opened on a course's book activity (PaperBook when the game art is on)
@@ -74,6 +75,22 @@ const islandIslands: PlayIsland[] = titles.map((title, index) => ({
 }))
 const ISLAND_DONE = 7
 
+/* #island2 — 15회차: 섬 1 을 다 마치고 섬 2(글자 섬)로 넘어간 아이. 섬 2 는 그림에 그려진 자리 수(5·6·6·5·5)만큼 유닛을 채우고
+ * 앞 아홉 자리는 마침, 열째가 지금 — 섬 2 를 눌러 들어가면 섬 2 길 그림 지도가 뜬다. */
+const ISLAND2_SIZES = [5, 6, 6, 5, 5]
+const island2Units: KidsUnit[] = Array.from({ length: ISLAND2_SIZES.reduce((a, b) => a + b, 0) }, (_, i) => {
+  const base = KIDS_UNITS[i % KIDS_UNITS.length]
+  return { ...base, id: `${base.id}~l${i + 1}`, courseIds: [] }
+})
+const ISLAND2_DONE = 9
+const island2Islands: PlayIsland[] = islandIslands.map((island, index) => index !== 1 ? island : {
+  ...island,
+  levels: ISLAND2_SIZES.map((n, li) => {
+    const from = ISLAND2_SIZES.slice(0, li).reduce((a, b) => a + b, 0)
+    return { id: `letter-${li + 1}`, title: `Letter ${li + 1}`, order: li + 1, vLevel: 0, unitIds: island2Units.slice(from, from + n).map(unit => unit.id) }
+  }),
+})
+
 /* #book — 첫 활동이 책인 코스, 없으면 책 활동이 든 코스를 그 활동 번호에서 연다. */
 const bookBase = KIDS_COURSES.find(item => item.activities[0]?.kind === 'book') ?? KIDS_COURSES.find(item => item.activities.some(activity => activity.kind === 'book')) ?? course
 /* 따라 읽기 글 줄은 실제로는 DB(play_read_along_lines)에서 쪽 소리 해시가 맞을 때만 붙는다 — 고정 화면에는 DB 가 없어 표시 확인용 한 줄을 붙인다(학습 자료 아님 · 그림 「낮의 해와 밤의 달」에 맞춤) */
@@ -118,6 +135,7 @@ function Scene({ scene }: { scene: string }) {
   )
   if (scene === 'complete') return <KidsComplete course={course} />
   if (scene === 'map') return <PapercutRoot screen="map"><PaperMap islands={islands} units={KIDS_UNITS} currentUnitId={KIDS_UNITS[1]?.id ?? null} completedUnitIds={KIDS_UNITS.slice(0, 1).map(unit => unit.id)} openSeaBooks={0} courses={KIDS_COURSES} play={playAudio} startHref="#player" onClose={() => {}} /></PapercutRoot>
+  if (scene === 'island2') return <PapercutRoot screen="map"><PaperMap islands={island2Islands} units={[...islandUnits, ...island2Units]} currentUnitId={island2Units[ISLAND2_DONE]?.id ?? null} completedUnitIds={[...islandUnits, ...island2Units.slice(0, ISLAND2_DONE)].map(unit => unit.id)} openSeaBooks={0} courses={KIDS_COURSES} play={playAudio} startHref="#island-start" onClose={noop} /></PapercutRoot>
   if (scene === 'island') return <PapercutRoot screen="map"><PaperMap islands={islandIslands} units={islandUnits} currentUnitId={islandUnits[ISLAND_DONE]?.id ?? null} completedUnitIds={islandUnits.slice(0, ISLAND_DONE).map(unit => unit.id)} openSeaBooks={0} courses={KIDS_COURSES} play={playAudio} startHref="#island-start" onClose={noop} /></PapercutRoot>
   if (scene === 'home') return (
     <PapercutRoot screen="home">

@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l11-u5-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "cat 1, ball 1",
+    "fix": null,
+    "note": "원화와 일치하는 주황색 고양이와 축구공이 정확히 등장하며, 공을 차지 않고 바라보는 시선 및 구도가 지시사항과 완벽히 부합합니다.",
+    "seen": [
+      "cat 1",
+      "soccer ball 1"
+    ],
+    "gaze": "고양이가 앞쪽 바닥에 놓인 축구공을 내려다보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T05:02:21.084Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p3.r7.png",
+    "image_sha256": "fdccb123e466c7e1957a4dbe214cf4c881408fe712cb696c446bd49e64ecbf1b",
+    "seconds": 9,
+    "tokens": 11004
+  }
+}

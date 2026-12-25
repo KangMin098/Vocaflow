@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l13-u4-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 로봇 하나가 가운데 크게 서서 한 팔을 들어 손을 흔들며 웃는다 — 1쪽과 달리 인사 동작으로 친구 느낌이 드러난다. 소년·핍·하트·달·별 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "로봇 1",
+      "풀밭"
+    ],
+    "gaze": "로봇이 화면 밖 화자(나)를 향해 손을 흔듦 — 대상 하나뿐인 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u4/p9.r1.png",
+    "image_sha256": "51cdabd2eaf6c17f0467220979a77a6cc962adfe50ac58ae979bbc4fbb830b2d",
+    "list": {
+      "must": [
+        "robot (l13u4-robot master), 1, friendly smile"
+      ],
+      "not": [
+        "the boy or Pip",
+        "a heart symbol",
+        "moon or stars",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+        "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+        "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+        "camera = one blue camera with a big round lens",
+        "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+        "place = the same dark-green paper meadow on every page",
+        "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "카메라는 어느 그림에 있었나요?",
+      "target": "camera",
+      "choicePages": [
+        3,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l11-u6-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "cookie 1, candy 1",
+    "fix": null,
+    "note": "원화와 일치하는 초콜릿 칩 쿠키 하나와 포장된 회오리 사탕 하나가 탁자 위에 단정하게 놓여 있어 문장과 완전히 일치합니다.",
+    "seen": [
+      "초콜릿 칩 쿠키 1개",
+      "포장된 사탕 1개",
+      "탁자"
+    ],
+    "gaze": "동물이나 인물이 없는 정물 장면",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:31:18.773Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p2.r1.png",
+    "image_sha256": "971548b4b64d74d05cc13f867bfbcb09c6cda3748241ecf6adfe6b7aa579acfa",
+    "seconds": 10,
+    "tokens": 11014
+  }
+}

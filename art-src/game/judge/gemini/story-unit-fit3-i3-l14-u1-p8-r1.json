@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u1-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 sun, 2 clouds",
+    "fix": null,
+    "note": "문장에 제시된 푸른 하늘과 노란 태양이 원화의 형태·색상과 정확히 일치하며, 불필요한 요소 없이 두 개의 흰 구름과 함께 깔끔하게 구성되었습니다.",
+    "seen": [
+      "yellow sun 1",
+      "white paper clouds 2",
+      "blue sky",
+      "green meadow"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:12:49.596Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p8.r1.png",
+    "image_sha256": "96341afe3e2a4dcabb17cbfc00eca41a7ae30fe6c3a02ac67553fc03231eebc4",
+    "seconds": 14,
+    "tokens": 11356
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "story-unit-fit3-i3-l14-u2-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "흰 지방 가장자리와 결이 있는 빨간 생 스테이크 하나가 모래 위에 받침 없이 크게 가운데 놓여 있다. 앞 쪽과 같은 모래·청록 바다·하늘, 소·그릴·다른 음식·해 없음. 고기가 분명해 정답 쪽 역할 충족.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "스테이크 1",
+      "모래사장",
+      "바다",
+      "하늘"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p5.r2.png",
+    "image_sha256": "1c6f18614e3954ebeeac91c66b7a041d89e9c4e2005a78b7598eb5f0cd7a47be",
+    "list": {
+      "must": [
+        "meat, exactly 1 raw red beef steak with a white fat edge, on the sand"
+      ],
+      "not": [
+        "a cow",
+        "a grill or fire",
+        "the bread",
+        "the cake",
+        "a second piece of meat",
+        "a paper sheet, plate or board under the meat",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "bag = the bag master shape coloured all green",
+        "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+        "cake = the cake master with white cream on top",
+        "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+        "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "고기는 어느 그림에 있었나요?",
+      "target": "meat",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

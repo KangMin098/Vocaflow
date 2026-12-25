@@ -1,0 +1,40 @@
+{
+  "story-unit-fit3-i3-l11-u2-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "1 hamburger",
+    "fix": null,
+    "note": "문장대로 단 하나의 종이 햄버거가 나무 탁자 위에 깔끔하게 표현되었으며, 종이 공예 질감과 조명이 기준과 잘 어울립니다.",
+    "seen": [
+      "hamburger 1",
+      "wooden table 1"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-24T23:20:36.804Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u2/p5.r6.png",
+    "image_sha256": "b590118d1b5c5e4587c5d8d33d4de9cd116fa135c07bc4a0ea69076d28a41095",
+    "seconds": 7,
+    "tokens": 8624
+  }
+}
