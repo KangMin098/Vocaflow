@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { KidsCourse } from '@/components/kids/contracts'
 import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { reducedMotion } from '../../PapercutRoot'
+import { releaseHold } from '../../game-art/hold'
 import type { FlagInput } from '../world/island-scene'
 import { endsUnit, unitFlagLength, unitPlace, unitWord } from './unit-end'
 
@@ -47,6 +48,7 @@ type Show = { flag: FlagInput; line?: { text: string; audio: string }; length: '
 export function UnitEndGate({ course, enabled, children }: { course: KidsCourse; /** 움직임이 켜졌는가(코스 스냅샷의 motion) */ enabled: boolean; children: ReactNode }) {
   const [state, setState] = useState<'ask' | Show | 'done'>(() => (enabled && endsUnit(course) ? 'ask' : 'done'))
   const { play } = useKidsAudio(4000)
+  const frame = useRef<HTMLDivElement>(null)
   const ready = useRef(false), rest = useRef<ReturnType<typeof setTimeout> | null>(null)
   const finish = useCallback(() => setState('done'), [])
   const waiting = state !== 'done'
@@ -70,10 +72,14 @@ export function UnitEndGate({ course, enabled, children }: { course: KidsCourse;
   if (state === 'done') return <>{children}</>
   const line = state === 'ask' ? undefined : state.line
   return (
-    <div data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
+    <div ref={frame} data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
       {state !== 'ask' && <UnitFlag assets={SEA} island={islandArt(state.flag.islandNo)} flag={state.flag} length={state.length} reduced={state.reduced}
         line={line && { text: line.text, play: () => new Promise<void>(res => { setTimeout(res, SAY_LIMIT_MS); void play(line.audio, { rate: 1, onEnd: () => res() }) }) }}
-        onReady={() => { ready.current = true }} onEnd={() => { rest.current = setTimeout(finish, REST_MS) }} />}
+        onReady={() => {
+          // 앞 종이 장면(마지막 활동 · 한 번 더)은 떠날 때 붙잡기로 최고 층에 남는다. 이 틀은 종이 장면이 아니라 그것을 걷지 않아 붙잡기 상한(약 3.8초) 동안
+          // 깃발(약 4.8초)이 가려졌다(26차 /dev/play-day). 깃발이 그려질 준비가 되면 걷는다 — 그 전까지는 붙잡은 앞 장면이 빈 바탕을 가린다.
+          ready.current = true; releaseHold(frame.current)
+        }} onEnd={() => { rest.current = setTimeout(finish, REST_MS) }} />}
     </div>
   )
 }
