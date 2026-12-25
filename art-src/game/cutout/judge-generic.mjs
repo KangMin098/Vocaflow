@@ -1,6 +1,7 @@
 // art-src/game/cutout/judge-generic.mjs
 // 17회차 — 물음표를 바꿔 쓰는 두 판정(친구 정본·친구 조각 등). judge-symbol.mjs 와 같은 흐름.
 //   prepare <set> <spec.json> : spec { images:[판정 첨부 경로], prompt, questions:{키:물음}, files:[판정 대상 파일] } → req.json(파일 SHA 고정)
+//   codex   <set>             : Codex 새 세션 → judge/codex/<prefix>-<set>.json (17회차 기본 · Gemini 열쇠는 TTS 몫)
 //   gemini  <set>             : Gemini → judge/gemini/<prefix>-<set>.json (열쇠는 --env-file 로만, 헤더로만)
 //   ingest  <set>             : Claude 독립 답(_judgeq/<set>.ans.json) → judge/<prefix>-<set>.json
 //   decide  <set>             : 두 판정 pass · 같은 바이트면 PASS(both)
@@ -53,6 +54,18 @@ if (mode === 'gemini') {
   console.log(JSON.stringify({ set, verdict: out.verdict, model, fix: v.fix, note: v.note }))
 }
 
+if (mode === 'codex') {
+  // 17회차: 둘째 판정을 Codex 새 세션으로(Gemini 열쇠는 TTS 몫) → judge/codex/<prefix>-<set>.json
+  const { codexJudge, writeCodex, JUDGE_LABEL } = await import('../codex-judge.mjs')
+  const req = JSON.parse(fs.readFileSync(reqFile, 'utf8'))
+  const r = await codexJudge({ prompt: req.prompt, images: req.images, schema: schemaFor(req.questions) })
+  const v = r.json
+  const pass = Object.keys(req.questions).every((k) => v.checks?.[k] === true)
+  const out = { _meta: { judge: JUDGE_LABEL, model: r.model, at: new Date().toISOString(), questions: Object.keys(req.questions), files: req.files, seconds: r.seconds }, ...v, verdict: pass ? 'pass' : 'fail' }
+  writeCodex(outName(req), out)
+  console.log(JSON.stringify({ set, verdict: out.verdict, fix: v.fix, note: v.note }))
+}
+
 if (mode === 'ingest') {
   const req = JSON.parse(fs.readFileSync(reqFile, 'utf8'))
   const v = JSON.parse(fs.readFileSync(path.join(Q, `${set}.ans.json`), 'utf8'))
@@ -65,8 +78,8 @@ if (mode === 'ingest') {
 if (mode === 'decide') {
   const req = JSON.parse(fs.readFileSync(reqFile, 'utf8'))
   const rd = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
-  const c = rd(path.join(GAME, 'judge', outName(req))), g = rd(path.join(GAME, 'judge/gemini', outName(req)))
+  const c = rd(path.join(GAME, 'judge', outName(req))), g = rd(path.join(GAME, 'judge/codex', outName(req))) || rd(path.join(GAME, 'judge/gemini', outName(req)))
   const same = (j) => !!j && JSON.stringify(j._meta.files) === JSON.stringify(req.files)
   const pass = c?.verdict === 'pass' && g?.verdict === 'pass' && same(c) && same(g)
-  console.log(JSON.stringify({ set, decision: pass ? 'PASS(both)' : 'FAIL', claude: c?.verdict ?? null, gemini: g?.verdict ?? null, fix_c: c?.verdict === 'fail' ? c.fix : undefined, fix_g: g?.verdict === 'fail' ? g.fix : undefined, same_bytes: [same(c), same(g)] }))
+  console.log(JSON.stringify({ set, decision: pass ? 'PASS(both)' : 'FAIL', claude: c?.verdict ?? null, second: g?.verdict ?? null, second_by: g?._meta?.judge?.split(' ')[0] ?? null, fix_c: c?.verdict === 'fail' ? c.fix : undefined, fix_2: g?.verdict === 'fail' ? g.fix : undefined, same_bytes: [same(c), same(g)] }))
 }

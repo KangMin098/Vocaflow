@@ -114,6 +114,18 @@ if (mode === 'gemini') {
   console.log(JSON.stringify({ set, verdict: out.verdict, model, fix: v.fix, note: v.note }))
 }
 
+if (mode === 'codex') {
+  // 17회차: 둘째 판정을 Codex 새 세션으로(Gemini 열쇠는 TTS 몫) → judge/codex/symbol-<set>.json
+  const { codexJudge, writeCodex, JUDGE_LABEL } = await import('../codex-judge.mjs')
+  const req = JSON.parse(fs.readFileSync(reqFile, 'utf8'))
+  const r = await codexJudge({ prompt: req.prompt, images: req.images, schema })
+  const v = r.json
+  const pass = Object.keys(QUESTIONS).every((k) => v.checks?.[k] === true)
+  const out = { _meta: { judge: JUDGE_LABEL, model: r.model, at: new Date().toISOString(), table: 'r17-symbol(8)', files: req.files, seconds: r.seconds }, ...v, verdict: pass ? 'pass' : 'fail' }
+  writeCodex(`symbol-${set}.json`, out)
+  console.log(JSON.stringify({ set, verdict: out.verdict, fix: v.fix, note: v.note }))
+}
+
 if (mode === 'ingest') {
   const req = JSON.parse(fs.readFileSync(reqFile, 'utf8'))
   const v = JSON.parse(fs.readFileSync(path.join(Q, `${set}.ans.json`), 'utf8'))
@@ -126,8 +138,8 @@ if (mode === 'ingest') {
 if (mode === 'decide') {
   const req = JSON.parse(fs.readFileSync(reqFile, 'utf8'))
   const rd = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
-  const c = rd(path.join(GAME, 'judge', `symbol-${set}.json`)), g = rd(path.join(GAME, 'judge/gemini', `symbol-${set}.json`))
+  const c = rd(path.join(GAME, 'judge', `symbol-${set}.json`)), g = rd(path.join(GAME, 'judge/codex', `symbol-${set}.json`)) || rd(path.join(GAME, 'judge/gemini', `symbol-${set}.json`))
   const same = (j) => !!j && JSON.stringify(j._meta.files) === JSON.stringify(req.files)
   const pass = req.mech.pass && c?.verdict === 'pass' && g?.verdict === 'pass' && same(c) && same(g)
-  console.log(JSON.stringify({ set, decision: pass ? 'PASS(both)' : 'FAIL', mech: req.mech.pass, claude: c?.verdict ?? null, gemini: g?.verdict ?? null, same_bytes: [same(c), same(g)] }))
+  console.log(JSON.stringify({ set, decision: pass ? 'PASS(both)' : 'FAIL', mech: req.mech.pass, claude: c?.verdict ?? null, second: g?.verdict ?? null, second_by: g?._meta?.judge?.split(' ')[0] ?? null, same_bytes: [same(c), same(g)] }))
 }

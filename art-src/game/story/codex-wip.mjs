@@ -52,7 +52,7 @@ function run(cmd, args, input) {
   })
 }
 
-const judgeFiles = (sid, n) => [path.join(GAME, 'judge'), path.join(GAME, 'judge', 'gemini')].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d) : [])
+const judgeFiles = (sid, n) => [path.join(GAME, 'judge'), path.join(GAME, 'judge', 'gemini'), path.join(GAME, 'judge', 'codex')].flatMap((d) => (fs.existsSync(d) ? fs.readdirSync(d) : [])
   .map((f) => ({ f: path.join(d, f), m: f.match(new RegExp(`^story-${sid}-p${n}-r(\\d+)\\.json$`)) })).filter((x) => x.m).map((x) => ({ f: x.f, k: Number(x.m[1]) })))
 const verdict = (f) => { try { const d = JSON.parse(fs.readFileSync(f, 'utf8')); const v = d.verdict ? d : Object.entries(d).find(([x]) => x !== '_meta')?.[1]; return v } catch { return null } }
 

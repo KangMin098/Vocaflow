@@ -96,8 +96,8 @@ const LAYOUTS = {
     const get = (n) => content(path.join(dir, `${n}.png`))
     const spanW = 520
     for (let L = 1; L <= 5; L++) {
-      const cx = (L - 1) * spanW * 0.8
-      const pillarH = 240 + (L - 1) * 120
+      const cx = (L - 1) * spanW * 0.78
+      const pillarH = 300 + (L - 1) * 60
       const pg = await get(`l${L}-1`)
       P.push({ name: `l${L}-1`, level: L, unit: 1, x: cx, y: -pillarH / 2, w: pillarH * pg.cw / pg.ch, rot: 0 })
       const dg = await get(`l${L}-2`); const deckH = spanW * dg.ch / dg.cw
