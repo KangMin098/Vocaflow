@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l12-u3-p6",
+  "image": "art-src/game/story/unit-fit3-i3-l12-u3/p6.png",
+  "sha256": "a1018a3cfc23884e4d8458288a2ac0ce5375b54500cc1479be9e2ce63b9600ec",
+  "must_show": [
+    "rose, exactly 1, red layered petals, green stem and leaves"
+  ],
+  "must_not_show": [
+    "other flowers",
+    "a vase",
+    "any character",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "red rose 1 (1 stem, 2 leaves)",
+    "light-blue sky",
+    "light-green meadow"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l12-u3-p6-r1.json",
+    "question": {
+      "prompt_ko": "장미는 어느 그림에 있었나요?",
+      "target": "rose",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

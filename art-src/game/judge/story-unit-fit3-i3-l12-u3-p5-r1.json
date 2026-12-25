@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l12-u3-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "긴 회색 종이 길 하나가 앞에서 먼 곳까지 굽이쳐 이어지고 가운데 흰 점선만 있다(글자 없음). 차·표지판·인물·해가 없고 하늘·초원은 1쪽과 같다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "road 1 (grey, curving, empty, white dashed line)",
+      "light-blue sky",
+      "light-green meadow"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u3/p5.r1.png",
+    "image_sha256": "dad66177c2c746fbf79f5f6217a23203de0d09f5da6e9f707bd288b3f3ab9ed9",
+    "list": {
+      "must": [
+        "road, 1, long and curving, grey, empty"
+      ],
+      "not": [
+        "a car on the road",
+        "road signs",
+        "any character",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "paper = one small neat stack of plain white drawing paper sheets (blank)",
+        "pencil = one long yellow paper pencil with a pink eraser",
+        "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+        "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+        "road = one long curving grey paper road",
+        "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "장미는 어느 그림에 있었나요?",
+      "target": "rose",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

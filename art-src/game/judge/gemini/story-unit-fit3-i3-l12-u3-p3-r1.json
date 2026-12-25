@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u3-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 일치하는 종이 나무가 화면 중앙에 크고 분명하게 배치되었으며, 배경과 종이 질감 모두 기준에 완벽히 부합합니다.",
+    "seen": [
+      "big tree 1"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:29:29.398Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u3/p3.r1.png",
+    "image_sha256": "cb1e016241feab5ec4063d1124df7058c6479f75ae45f8d2791e4949146d9791",
+    "seconds": 8,
+    "tokens": 11046
+  }
+}
