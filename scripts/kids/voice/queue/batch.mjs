@@ -33,9 +33,9 @@ export const batchEligible = (it) => it.state === 'queued' && it.approved === tr
 export function pickBatch(q, { order = null, max = Infinity, allowNew = false } = {}) {
   // 책 항목: 그 책 길이 batch 면 보냄 · 새 책(길 없음)은 allowNew(90% 관문 · 시범)일 때만 · interactive 책은 안 보냄. 책 아닌 항목도 allowNew 일 때만.
   const laneOk = (it) => { if (!it.book_id) return allowNew; const l = bookLane(q, it.book_id); return l === 'batch' || (l == null && allowNew) }
-  return q.items.filter((it) => batchEligible(it) && laneOk(it))
+  const sorted = q.items.filter((it) => batchEligible(it) && laneOk(it))
     .sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || (a.added ?? '').localeCompare(b.added ?? '') || a.id.localeCompare(b.id))
-    .slice(0, max)
+  return (order?.reorder ? order.reorder(sorted) : sorted).slice(0, max)
 }
 
 /** 예상(계획 표시): 요청 · 초 · 배치 값(대화형 값의 절반). */

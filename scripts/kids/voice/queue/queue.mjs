@@ -101,7 +101,9 @@ export function pickToday(q, key, cfg, order = null, { share = false, skip = nul
   const gLeft = {}
   const out = []
   // order(선택) = stock-order.mjs stockComparator(재고 차례) 또는 book-order.mjs bookOrderComparator(책 끝내기 차례). 없으면 옛 차례 그대로.
-  for (const it of q.items.filter((i) => i.state === 'queued' && !(skip && skip(i))).sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
+  const sorted = q.items.filter((i) => i.state === 'queued' && !(skip && skip(i))).sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))
+  // order.reorder(선택 · 26차 book-order front): 정렬 뒤 길별 자리 안에서만 앞당김 — 길별 자리 수가 같아 몫 쓰기는 그대로.
+  for (const it of order?.reorder ? order.reorder(sorted) : sorted) {
     gLeft[it.group] ??= Math.max(0, groupLeft(q, key, it.group, cfg))
     const lane = budgetLane(left, it.lane, share)
     if (lane && gLeft[it.group] > 0) { out.push(it); left[lane]--; gLeft[it.group]-- }
