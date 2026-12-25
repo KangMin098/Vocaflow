@@ -9,6 +9,7 @@ import { loadKidsProgress } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled } from './rewards-server'
 import { loadUnitCheckFor } from './unit-check-server'
+import { loadPlayMotionView, playMotionEnabled } from './motion-server'
 
 export async function loadPlayCourse(): Promise<PlayCourseData> {
   const account = await loadKidsAccount()
@@ -30,7 +31,9 @@ export async function loadPlayCourse(): Promise<PlayCourseData> {
   const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined, state.courseRevision, child)
   if (!availability.course) return { view: 'home', availability, curriculum: state }
   const course = availability.course
-  const shared = { key: `${child}:${course.id}:${course.revision}`, childId: child, course, rewardsEnabled: kidsRewardsEnabled() }
+  // 움직임 공장 부품(PLAY_MOTION_ENABLED): 꺼져 있으면 motion 키를 넣지 않는다 — 스냅샷이 지금과 같다.
+  const motion = playMotionEnabled() ? { motion: await loadPlayMotionView(child, state.completedCourseIds, course.id) } : {}
+  const shared = { key: `${child}:${course.id}:${course.revision}`, childId: child, course, rewardsEnabled: kidsRewardsEnabled(), ...motion }
   if (state.status === 'done_today' || state.status === 'complete') return { view: 'complete', ...shared }
   return { view: 'player', ...shared, initialProgress: state.activityIndex }
 }

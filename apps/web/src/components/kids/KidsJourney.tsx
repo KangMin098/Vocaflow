@@ -131,7 +131,7 @@ export function KidsParentGate({ onClose, onPass }: { onClose: () => void; onPas
   </dialog>
 }
 
-export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
+export function KidsHoldExit({ onOpen, label = 'Leave the course', hint = 'Hold it, or press Enter, to ask a grown-up.' }: { onOpen: () => void; /** 화면 읽기 이름·도움말(영어) — 보는 이야기 건너뛰기 등에서 바꾼다 */ label?: string; hint?: string }) {
   const hintId = useId()
   // 종이 장면이면 같은 길게 누르기를 핍의 집 한 채로 그린다(글·선 아이콘 없음).
   const paper = usePaperScreen() !== null
@@ -150,7 +150,7 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
     window.addEventListener('blur', cancelWindowHold)
     return () => { window.removeEventListener('blur', cancelWindowHold); if (timer.current) clearTimeout(timer.current) }
   }, [])
-  return <><button type="button" className={paper ? 'pc-touch pc-frame-exit' : 'kids-button kids-hold-exit'} data-holding={holding} lang="en" aria-label="Leave the course" aria-describedby={hintId}
+  return <><button type="button" className={paper ? 'pc-touch pc-frame-exit' : 'kids-button kids-hold-exit'} data-holding={holding} lang="en" aria-label={label} aria-describedby={hintId}
     onPointerDown={event => { if (event.button !== 0 || activePointer.current !== null) return; activePointer.current = event.pointerId; event.currentTarget.setPointerCapture?.(event.pointerId); begin() }}
     onPointerMove={event => {
       if (activePointer.current !== event.pointerId) return
@@ -169,7 +169,7 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
     onClick={event => { if (event.detail === 0) { cancel(); onOpen() } }}>
     {paper ? <PipHouse size={64} /> : <><ArrowLeft size={30} />
     <span aria-hidden="true" lang="en">Hold</span></>}
-  </button><span id={hintId} className={paper ? 'pc-sr' : 'kids-sr'} lang="en">Hold it, or press Enter, to ask a grown-up.</span></>
+  </button><span id={hintId} className={paper ? 'pc-sr' : 'kids-sr'} lang="en">{hint}</span></>
 }
 
 export function KidsBookReplay({ activity, play, stopAudio, onClose, onBookBegin, onBookPage, audioRecovery, playingAudio, audioPosition }: { playingAudio?: string | null; audioPosition?: () => number; activity: Extract<KidsActivity, { kind: 'book' }>; play: (src: string) => void; stopAudio?: () => void; onClose: () => void; onBookBegin?: (readId: string) => Promise<void | import('./contracts').KidsBookPosition>; onBookPage?: (readId: string, pageIndex: number) => Promise<void>; audioRecovery?: ReactNode }) {

@@ -3,6 +3,7 @@
 import { KidsCoursePlayer, KidsHome } from './KidsApp'
 import { KidsQuizSupport, KidsUnitQuiz } from './KidsUnitQuiz'
 import { PlayCourseFinish, prefetchCourseFinish } from './PlayCompleteView'
+import { PlayGateOffer } from './papercut/motion/day/PlayGateOffer'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import type { PlayCourseData } from '@/lib/play-port/course'
 
@@ -17,6 +18,8 @@ export function PlayCourseView({ data, port }: { data: Exclude<PlayCourseData, {
   const course = data.course
   const book = data.rewardsEnabled ? { onBookBegin: port.beginBookRead.bind(null, child, course.id, course.revision), onBookPage: port.recordBookPage.bind(null, child, course.id, course.revision) } : {}
   // 코스 뒤 오늘의 책 자리(8차): 완료 주소와 같은 책을 코스 화면 안의 완료에도 붙인다 — 첫날에도 비지 않게(읽어 주기 책 → 그림 산책).
-  if (data.view === 'complete') return <PlayCourseFinish childId={child} course={course} {...book} />
-  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} renderComplete={() => <PlayCourseFinish childId={child} course={course} {...book} />} onLastActivity={() => { void prefetchCourseFinish(child, course.id) }} />
+  // 움직임(PLAY_MOTION_ENABLED): data.motion 이 없으면 아래는 지금과 같다. 「한 번 더」는 마친 화면 위의 단추 하나 — 코스·책을 막지 않는다(M7).
+  const finish = () => data.motion?.gate ? <><PlayCourseFinish childId={child} course={course} {...book} /><PlayGateOffer childId={child} /></> : <PlayCourseFinish childId={child} course={course} {...book} />
+  if (data.view === 'complete') return finish()
+  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} renderComplete={finish} onLastActivity={() => { void prefetchCourseFinish(child, course.id) }} {...(data.motion ? { motion: data.motion } : {})} />
 }

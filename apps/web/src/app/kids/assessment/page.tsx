@@ -7,6 +7,7 @@ import { loadKidsAccount } from '../_data/profiles'
 import { loadPlayAssessment, loadPlayExpansion } from '../_data/expansion-actions'
 import { loadPlayGraduation, submitPlayGraduation } from '../_data/graduation-actions'
 import { serverActionPort } from '../_data/port'
+import { playMotionEnabled } from '../_data/motion-server'
 export default async function PlayAssessmentPage({searchParams}: {searchParams:{kind?:string;level?:string;preview?:string}}) {
   const account=await loadKidsAccount()
   if(!account.selectedId)redirect(PLAY_APP_PATH)
@@ -21,5 +22,5 @@ export default async function PlayAssessmentPage({searchParams}: {searchParams:{
   if(kind==='placement'&&(await loadPlayExpansion(account.selectedId)).assessments.some(row=>row.kind==='placement'))redirect(PLAY_APP_PATH)
   const assessment=await loadPlayAssessment(account.selectedId,kind,searchParams.level)
   if(!assessment)redirect(PLAY_APP_PATH)
-  return <PlayAssessmentRoute key={`${account.selectedId}:${assessment.id}`} childId={account.selectedId} assessment={assessment} onSubmit={serverActionPort.submitAssessment.bind(null,account.selectedId)}/>
+  return <PlayAssessmentRoute key={`${account.selectedId}:${assessment.id}`} childId={account.selectedId} assessment={assessment} onSubmit={serverActionPort.submitAssessment.bind(null,account.selectedId)}{...(playMotionEnabled()?{motion:true}:{})}/>
 }

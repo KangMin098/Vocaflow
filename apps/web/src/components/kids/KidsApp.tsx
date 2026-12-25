@@ -44,6 +44,8 @@ import { useKidsUsage } from './KidsUsage'
 import type { DailyLimit, KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
 import { autoCueSrc, replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
 import { PipDemoLayer } from './PipDemoLayer'
+import { useMotionCover } from './papercut/motion/day/useMotionCover'
+import type { PlayMotionView } from '@/lib/play-content/motion-places'
 import { usePlayArt } from '@/lib/play-device/art-mode'
 import { PaperHome } from './papercut/PaperHome'
 import { PaperMap } from './papercut/PaperMap'
@@ -268,7 +270,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   </main>
 }
 
-export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin, renderComplete, onLastActivity }: { course: KidsCourse; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void>; /** 코스를 마친 뒤 완료 화면(없으면 기본 KidsComplete) — 오늘의 책 자리를 붙일 때 */ renderComplete?: () => React.ReactNode; /** 마지막 활동에 들어갈 때 한 번 — 완료 화면 재료를 미리 받을 때(9차) */ onLastActivity?: () => void } & BookBindings) {
+export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBegin, onBookPage, onCourseBegin, renderComplete, onLastActivity, motion }: { course: KidsCourse; /** PLAY_MOTION_ENABLED 일 때만 온다 — 없으면 전환 층을 그리지 않고 지금처럼 바로 바꾼다 */ motion?: PlayMotionView; initialProgress?: number; onProgress?: (index: number, attempt?: KidsAttempt) => Promise<void>; onCourseBegin?: () => Promise<void>; /** 코스를 마친 뒤 완료 화면(없으면 기본 KidsComplete) — 오늘의 책 자리를 붙일 때 */ renderComplete?: () => React.ReactNode; /** 마지막 활동에 들어갈 때 한 번 — 완료 화면 재료를 미리 받을 때(9차) */ onLastActivity?: () => void } & BookBindings) {
   const [session, setSession] = useState<Session>({ courseId: course.id, revision: course.revision, index: 0, attempts: [] })
   const [loaded, setLoaded] = useState(false)
   const [exit, setExit] = useState(false)
@@ -287,6 +289,9 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const art = usePlayArt()
   const courseId = course.id, revision = course.revision, activityCount = course.activities.length
+  // 활동 사이 = 톱니문(자리마다 하나로 고정). 꺼져 있으면 layer 는 null 이고 아래 advance 는 지금 그대로다.
+  const stageRef = useRef<HTMLElement>(null)
+  const activityCover = useMotionCover('activity', !!motion, stageRef)
   useEffect(() => () => { generation.current += 1 }, [])
   useEffect(() => {
     const identity = `${courseId}:${revision}`
@@ -328,7 +333,8 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     try {
       if (onProgress) await onProgress(next.index, attempt); else saveSession(next)
       if (token !== generation.current) return
-      retryAttempt.current = null; setSession(next); setBegun(false)
+      if (motion && next.index < activityCount) await activityCover.cover(() => { if (token === generation.current) { retryAttempt.current = null; setSession(next); setBegun(false) } })
+      else { retryAttempt.current = null; setSession(next); setBegun(false) }
       track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
     } catch { if (token === generation.current) { setSaveError(true); sayTryAgain() } }
     finally { if (token === generation.current) { advancing.current = false; setSaving(false) } }
@@ -344,7 +350,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const moment = begun ? runMoment(session.index, course.activities.length) : null
   const courseMain = <main className={`kids-world kids-course${paper ? ' pc-course' : ''}`} aria-label="오늘의 소리 놀이" data-saving={saving} data-scene={activity.kind} data-combo={combo >= 5 ? 'hot' : combo >= 3 ? 'warm' : undefined}>
     <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} />{paper ? <PaperTrail activities={course.activities} index={session.index} /> : <KidsActivityTrail activities={course.activities} index={session.index} />}{paper ? <PaperCombo count={combo} /> : <span className="kids-course-combo"><PlayCombo count={combo} /></span>}{paper ? <PaperRunMoment key={session.index} moment={moment} /> : moment ? <span key={session.index} className="play-run-moment play-course-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null}</header>
-    <section className="kids-activity-stage" aria-label={activity.instruction}>
+    <section ref={stageRef} className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <PlayClipCourseProvider courseId={course.id} revision={course.revision}><KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} /></PlayClipCourseProvider>}
       {begun && <PipDemoLayer key={activity.id} kind={activity.kind} />}
     </section>
@@ -352,6 +358,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
     {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
     {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
+    {activityCover.layer}
   </main>
   return paper ? <PapercutRoot screen="activity">{courseMain}</PapercutRoot> : courseMain
 }
