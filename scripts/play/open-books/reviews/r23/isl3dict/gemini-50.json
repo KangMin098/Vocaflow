@@ -1,0 +1,329 @@
+{
+ "kind": "ai_review",
+ "judge": "gemini",
+ "model": "gemini-3.5-flash",
+ "modelVersions": [
+  "gemini-3.6-flash"
+ ],
+ "calls": [
+  {
+   "chunk": 1,
+   "requested_model": "gemini-3.5-flash",
+   "modelVersion": "gemini-3.6-flash",
+   "n": 25
+  },
+  {
+   "chunk": 2,
+   "requested_model": "gemini-3.5-flash",
+   "modelVersion": "gemini-3.6-flash",
+   "n": 25
+  }
+ ],
+ "date": "2026-12-25",
+ "rubric": "../../r21/isl3dict/RUBRIC.md",
+ "independent_of": "claude (claude.json not in prompt)",
+ "prompt_note": "r21 chunk files lost; prompt rebuilt from RUBRIC.md + gemini.json output shape; input = word · app_meaning_ko (phonics-island.ts TABLE) · dict_meaning_ko (shared_dictionary)",
+ "remaining": [],
+ "results": [
+  {
+   "word": "gray",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "회색을 나타내는 기본 색상 단어로 초등 기초 어휘에 적합합니다."
+  },
+  {
+   "word": "grow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "식물이나 사람이 자란다는 뜻의 기본적인 필수 동사입니다."
+  },
+  {
+   "word": "hang",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건을 걸거나 매달다라는 일상적인 기본 동작 동사입니다."
+  },
+  {
+   "word": "hard",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "단단하다는 성질을 나타내는 일상적이고 기본인 형용사입니다."
+  },
+  {
+   "word": "hate",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "감정을 표현하는 일상 동사로 동화 및 일상 회화에서 자주 쓰입니다."
+  },
+  {
+   "word": "hike",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "산을 걷거나 등산하는 야외 활동을 뜻하는 기본 어휘입니다."
+  },
+  {
+   "word": "history",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "역사를 뜻하는 초등 교과 관련 기초 명사입니다."
+  },
+  {
+   "word": "hold",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "손으로 잡다라는 기본적인 신체 동작 동사입니다."
+  },
+  {
+   "word": "holiday",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "휴일이나 쉬는 날을 뜻하는 일상적인 기초 명사입니다."
+  },
+  {
+   "word": "home",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "집이나 가정을 뜻하는 가장 기본적인 기초 어휘입니다."
+  },
+  {
+   "word": "honest",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "정직함을 나타내는 성품 관련 기본 형용사입니다."
+  },
+  {
+   "word": "hope",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "바라거나 희망하다라는 뜻의 기본적인 표현입니다."
+  },
+  {
+   "word": "hour",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "60분 또는 한 시간 단위를 나타내는 기초 시간 명사입니다."
+  },
+  {
+   "word": "hunt",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동물이나 동화 속 사냥하다라는 일반적인 동사 표현입니다."
+  },
+  {
+   "word": "hurry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "서두르다라는 일상생활 필수 동작 동사입니다."
+  },
+  {
+   "word": "ice",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "얼음을 뜻하는 매우 쉽고 대표적인 기초 명사입니다."
+  },
+  {
+   "word": "introduce",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자신이나 친구를 소개하다라는 초등 영어의 핵심 기본 동사입니다."
+  },
+  {
+   "word": "kick",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "공을 차는 신체 활동을 뜻하는 기본 동사입니다."
+  },
+  {
+   "word": "kind",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "친절하다는 뜻으로 쓰이는 대표적인 기초 형용사입니다."
+  },
+  {
+   "word": "knife",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "식기 및 주방 도구를 나타내는 일상적인 명사입니다."
+  },
+  {
+   "word": "know",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "알다라는 필수적인 인지 관련 기초 동사입니다."
+  },
+  {
+   "word": "large",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "크기가 큼을 나타내는 가장 기본적인 비교 형용사입니다."
+  },
+  {
+   "word": "late",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "시간에 늦거나 지각함을 나타내는 일상 기본 형용사입니다."
+  },
+  {
+   "word": "lazy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "게으른 상태나 태도를 표현하는 일반적인 기초 형용사입니다."
+  },
+  {
+   "word": "library",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "도서관이라는 초등 학생 생활에 밀접한 장소 명사입니다."
+  },
+  {
+   "word": "life",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'삶'이라는 뜻으로 일상과 그림책에서 쉽게 접할 수 있는 safe하고 기본적인 어휘입니다."
+  },
+  {
+   "word": "like",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'좋아하다'라는 뜻의 매우 자주 쓰이는 필수 초등 기초 동사입니다."
+  },
+  {
+   "word": "line",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'줄'이나 '선'을 뜻하는 일상적이고 알맞은 기초 명사입니다."
+  },
+  {
+   "word": "long",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'긴'이라는 뜻으로 길이와 시간을 표현하는 기본 기초 형용사입니다."
+  },
+  {
+   "word": "look",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'보다'라는 뜻의 대표적인 필수 기초 동사입니다."
+  },
+  {
+   "word": "low",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'낮은'이라는 위치나 상태를 나타내는 기본 기초 형용사입니다."
+  },
+  {
+   "word": "lunch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'점심'이라는 아이들의 일상생활과 직결된 대표적인 기초 명사입니다."
+  },
+  {
+   "word": "make",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'만들다'라는 동작을 나타내는 필수적인 기초 동사입니다."
+  },
+  {
+   "word": "marathon",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'마라톤'이라는 체육 활동 및 일상에서 쉽게 접하는 운동 어휘입니다."
+  },
+  {
+   "word": "market",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'시장'이라는 장소를 뜻하는 일상적이고 알맞은 초등 기초 명사입니다."
+  },
+  {
+   "word": "mathematics",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'수학'이라는 초등 교과목을 가리키는 안전하고 유용한 표준 어휘입니다."
+  },
+  {
+   "word": "meet",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'만나다'라는 뜻의 유용하고 직관적인 필수 기초 동사입니다."
+  },
+  {
+   "word": "money",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'돈'을 뜻하는 아이들의 생활 및 경제 개념 교과에 알맞은 기초 명사입니다."
+  },
+  {
+   "word": "month",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'달(한 달)'을 뜻하는 날짜 및 달력 표현의 기초 명사입니다."
+  },
+  {
+   "word": "morning",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'아침'을 뜻하는 일상적이고 필수적인 기초 명사입니다."
+  },
+  {
+   "word": "name",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'이름'을 뜻하는 가장 먼저 배우는 대표적인 기초 명사입니다."
+  },
+  {
+   "word": "need",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'필요하다'라는 기본적인 욕구를 표현하는 필수 기초 동사입니다."
+  },
+  {
+   "word": "new",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'새것인'이라는 상태를 뜻하는 대표적인 기초 형용사입니다."
+  },
+  {
+   "word": "nice",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'좋은'이라는 칭찬과 감정을 나타내는 자주 쓰이는 기초 형용사입니다."
+  },
+  {
+   "word": "north",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'북쪽'이라는 방위를 나타내는 기본 초등 교과 기초 명사입니다."
+  },
+  {
+   "word": "note",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'쪽지'나 메모를 뜻하는 아이들 일상에 친숙한 기초 명사입니다."
+  },
+  {
+   "word": "number",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'수'나 숫자를 나타내는 핵심 기초 필수 어휘입니다."
+  },
+  {
+   "word": "oil",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'기름'을 뜻하는 요리나 일상생활에서 접할 수 있는 기초 명사입니다."
+  },
+  {
+   "word": "old",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'오래된' 또는 나이를 표현할 때 쓰는 기본적인 기초 형용사입니다."
+  },
+  {
+   "word": "open",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "'열다'라는 직관적인 동작을 나타내는 대표 기초 동사입니다."
+  }
+ ]
+}
