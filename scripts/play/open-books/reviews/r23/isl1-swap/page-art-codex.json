@@ -1,0 +1,671 @@
+{
+ "model": "gpt-6.3-astra",
+ "reviewed_at": "2026-12-25T06:45:49.205Z",
+ "kind": "ai_review",
+ "tool": "codex-cli 0.169.0",
+ "prompt": "scripts/play/own-stories/_PAGE_ART_REVIEW_PROMPT.md",
+ "prompt_sha256": "6aefabc11208ab42d28f0487319dfd2f52a7e67f1f01a40baf769f3eb2a1dc77",
+ "codex_weekly_used_percent_after": 81,
+ "art_commit": "d19169d230c814a0e9e211f9c0940af36e804cc1",
+ "manifest_sha256": "9de21ae9585551b09655da555a8af1433407171ddb0678dcbc4105a9ac0d8811",
+ "input_sha256": "2d72b5e1941ca65a77e689fef1cf9d9925a4bce98c91923bfb6615d0c4c4525d",
+ "stories": [
+  {
+   "id": "unit-fit-sky-things",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 보기인 4~6쪽 중 5쪽에만 빨간 컵이 있어 정답이 하나다. 7~8쪽의 하얀 달걀은 모양과 색이 일치하며 밤과 낮의 변화도 자연스럽다.",
+   "pages_seen": 8,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "파란 하늘에 노란 해가 햇살과 함께 크게 보인다.",
+     "sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "짙은 밤하늘에 노란 초승달이 하나 뚜렷하게 보인다.",
+     "sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "밤하늘에 노란 오각별 하나가 크게 보인다.",
+     "sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "여러 크기의 파란 빗방울이 하늘에서 내리는 모습이 분명하다.",
+     "sha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "손잡이가 달린 빨간 컵 하나가 화면 앞쪽에 크게 보인다.",
+     "sha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "빨간 표지와 여러 장의 종이가 있는 펼친 책이 앞에 크게 보이며 글자는 없다.",
+     "sha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c"
+    },
+    {
+     "page": 7,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "어두운 밤에 하얀 달걀이 은은하게 빛나 달인지 궁금해하는 질문과 잘 어울린다.",
+     "sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65"
+    },
+    {
+     "page": 8,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "밝은 낮에 하얀 달걀 하나가 앞에 크게 보여 앞쪽 질문의 답을 분명히 알 수 있다.",
+     "sha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-numbers",
+   "question_ok": true,
+   "consistent": true,
+   "why": "선택지의 해 한 개, 별 두 개, 컵 세 개가 뚜렷이 구별되며 3쪽만 정답이다. 5쪽과 6쪽의 달걀도 색과 모양이 일치한다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "파란 하늘에 노란 해 한 개가 크게 보인다. 아래쪽 언덕은 배경으로만 보인다.",
+     "sha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "짙은 파란 하늘에 노란 별 두 개가 서로 떨어져 있어 쉽게 셀 수 있다.",
+     "sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "손잡이가 달린 빨간 컵 세 개가 나란히 놓여 있고 각각 뚜렷하게 보인다.",
+     "sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "초록색 모자 두 개가 나란히 놓여 있어 색과 개수를 분명히 확인할 수 있다.",
+     "sha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "탁자 위에 흰 달걀 한 개만 크게 보인다.",
+     "sha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "앞쪽과 같은 모양의 흰 달걀 두 개가 나란히 놓여 있어 개수 차이가 명확하다.",
+     "sha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-my-room",
+   "question_ok": true,
+   "consistent": true,
+   "why": "선택지인 2·3·5쪽 중 5쪽에만 고양이가 있어 정답이 하나뿐이다. 4·5쪽의 상자와 5·6쪽의 주황색 줄무늬 고양이가 각각 같은 모습이다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 손잡이가 달린 갈색 나무문이 화면 중앙에 크게 보인다.",
+     "sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "베개와 파란 이불이 놓인 침대 한 개가 크게 보여 쉽게 알아볼 수 있다.",
+     "sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "초록색 배낭이 화면을 크게 채우며 어깨끈과 앞주머니가 뚜렷하다.",
+     "sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "뚜껑이 열린 갈색 종이 상자 하나가 크게 보이고 안은 비어 있다.",
+     "sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "왼쪽에 열린 상자, 오른쪽에 고양이 한 마리가 나란히 있어 두 대상을 분명히 구별할 수 있다.",
+     "sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "앞쪽과 같은 주황색 줄무늬 고양이가 화면 중앙에 크게 보여 색과 동물을 쉽게 알아볼 수 있다.",
+     "sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-breakfast",
+   "question_ok": true,
+   "consistent": true,
+   "why": "선택지에서 빵은 1쪽에만 있고 우유와 물도 색으로 구별된다. 6~7쪽의 모자 쓴 주인공과 케이크의 생김새가 일관된다.",
+   "pages_seen": 7,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "갈색 테두리가 있는 식빵 한 장이 화면 앞에 크게 보인다.",
+     "sha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "청록색 그릇에 흰 쌀밥이 가득 담겨 있고 밥알이 선명하게 보인다.",
+     "sha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "흰 우유가 가득 담긴 컵이 화면 중앙에 크게 보인다.",
+     "sha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "흰 달걀 한 개가 탁자 위에 크게 보여 쉽게 알아볼 수 있다.",
+     "sha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "연한 하늘색으로 표현한 물이 컵에 가득 담겨 있고 흰 우유와 구별된다.",
+     "sha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "커다란 케이크 앞에서 주인공이 자신을 가리키며 의아한 표정을 지어 질문의 뜻이 드러난다.",
+     "sha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9"
+    },
+    {
+     "page": 7,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "두 친구가 하나의 케이크를 사이에 두고 웃으며 함께 손을 내밀어 우리 케이크라는 뜻이 잘 드러난다.",
+     "sha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-move-together",
+   "question_ok": true,
+   "consistent": true,
+   "why": "선택지 중 5쪽에만 아이가 빵을 입에 대고 있어 정답이 하나로 분명하다. 분홍색 몸과 초록색 모자, 노란 옷, 나침반 목걸이로 같은 주인공임을 알아볼 수 있다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "아이가 두 팔을 들고 땅에서 높이 뛰어올라 위로 향하는 움직임이 잘 보인다.",
+     "sha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "아이가 팔을 굽히고 두 다리를 앞뒤로 크게 벌려 달리는 모습이 분명하다.",
+     "sha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "아이가 경사진 풀밭을 따라 아래로 미끄러지고 있으며 뒤쪽의 움직임 표시가 방향을 잘 보여 준다.",
+     "sha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "아이가 풀밭에 엉덩이를 대고 두 다리를 앞으로 뻗어 앉아 있다.",
+     "sha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "아이가 커다란 식빵 한 장을 두 손으로 잡고 입에 대고 있어 빵을 먹는 모습으로 알아볼 수 있다.",
+     "sha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "아이가 침대에서 이불을 덮고 눈을 감고 있으며 엄마로 보이는 큰 인물이 곁에 서 있다.",
+     "sha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-dress-up",
+   "question_ok": true,
+   "consistent": true,
+   "why": "보기 세 장 중 노란 신발은 3쪽에만 있어 정답이 분명하다. 초록 모자와 노란 신발의 색과 모양이 여러 쪽에서 일관된다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "원숭이가 손으로 짚고 있는 갈색 곱슬머리가 화면 위쪽에 크게 보인다.",
+     "sha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "초록색 챙 모자 하나가 화면 가운데 크게 보인다.",
+     "sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란색 운동화 한 짝이 크게 보여 색과 사물이 분명하다.",
+     "sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란색 운동화가 정확히 두 짝 나란히 놓여 있어 개수를 쉽게 셀 수 있다.",
+     "sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "어깨끈과 앞주머니가 달린 초록색 가방 하나가 크게 보인다.",
+     "sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "앞에서 본 초록 모자 하나와 노란 신발 한 짝이 나란히 크게 보인다.",
+     "sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-warm-cold",
+   "question_ok": true,
+   "consistent": true,
+   "why": "보기 중 2쪽에만 파란 모자를 쓴 주인공이 있어 정답이 분명하다. 빨간 컵과 분홍색 주인공의 생김새가 일관되며 엄마는 옷과 꽃 장식으로 구별된다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "빨간 컵 하나가 앞에 크게 보이고 흰 김이 올라와 뜨거움을 알 수 있다.",
+     "sha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "파란 모자를 쓴 주인공이 팔을 감싸고 떨고 있어 추운 느낌이 분명하다.",
+     "sha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 해와 흰 김이 올라오는 빨간 컵 하나가 뚜렷하게 보인다.",
+     "sha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "밤하늘에 초승달이 보이고 주인공이 팔을 감싸며 떨고 있어 추위를 알아볼 수 있다.",
+     "sha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "빨간 컵이 정확히 두 개이며 양쪽 모두 흰 김이 올라온다.",
+     "sha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "보라색 원피스와 꽃 장식을 한 엄마 캐릭터 옆에 김이 올라오는 빨간 컵 하나가 보인다.",
+     "sha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-feelings",
+   "question_ok": true,
+   "consistent": true,
+   "why": "선택지인 1·3·5쪽 중 3쪽에만 비구름이 있어 정답이 명확하다. 주인공의 초록 모자와 노란 옷, 엄마의 꽃 장식과 보라색 원피스, 케이크의 모양과 색이 일관된다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 두 팔을 들고 활짝 웃어 행복한 감정이 분명하게 드러난다.",
+     "sha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "커다란 노란 해가 선명하게 보이고 주인공이 해 쪽으로 고개를 기울이며 미소 짓는다.",
+     "sha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "회색 비구름과 파란 빗방울이 뚜렷하고 주인공의 처진 입과 눈물에서 슬픔이 드러난다.",
+     "sha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "엄마 옆에서 주인공이 눈물을 흘리며 슬픈 표정을 짓고 있어 문장과 잘 맞는다.",
+     "sha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "앞쪽 그림과 같은 꽃 장식과 보라색 원피스를 착용한 엄마와 커다란 케이크가 나란히 보인다.",
+     "sha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "앞쪽과 같은 케이크가 크게 보이고 주인공이 옆에서 입을 크게 벌리고 행복하게 웃는다.",
+     "sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-hands-help",
+   "question_ok": true,
+   "consistent": true,
+   "why": "선택지인 2·4·5쪽 그림이 서로 다르고 케이크는 정답인 5쪽에만 보인다. 분홍색 몸과 초록색 모자, 노란색 옷을 입은 주인공이 모든 쪽에서 같은 인물로 알아보인다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 한쪽 팔을 옆으로 쭉 뻗어 팔이 크고 선명하게 보인다.",
+     "sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 자신의 팔과 손을 바라보며, 굽힌 팔과 손이 화면에 크게 보인다.",
+     "sha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 한쪽 팔을 머리 위로 높이 들어 올린 모습이 분명하다.",
+     "sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 뻗은 팔과 손잡이가 달린 빨간 컵 하나가 나란히 잘 보인다.",
+     "sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 팔을 뻗은 방향에 분홍색 장식이 있는 커다란 케이크 하나가 보인다.",
+     "sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 한쪽 팔을 옆으로 뻗고 입을 크게 벌려 웃어 행복한 기분이 잘 드러난다.",
+     "sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-feet-go",
+   "question_ok": true,
+   "consistent": true,
+   "why": "선택지 중 5쪽에만 말이 있어 정답이 분명하다. 주인공의 분홍색 몸, 초록색 모자, 노란 옷과 나침반이 일관되게 유지된다.",
+   "pages_seen": 6,
+   "pages": [
+    {
+     "page": 1,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 한쪽 다리를 옆으로 길게 들어 올려 다리가 뚜렷하게 보인다.",
+     "sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103"
+    },
+    {
+     "page": 2,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 한쪽 다리를 앞으로 내밀어 다리와 발이 크게 구분되어 보인다.",
+     "sha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5"
+    },
+    {
+     "page": 3,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "파란색 운동화 한 짝이 화면을 크게 채워 색과 사물이 분명하다.",
+     "sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c"
+    },
+    {
+     "page": 4,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 두 다리를 앞뒤로 뻗고 달리는 모습이 분명하다.",
+     "sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212"
+    },
+    {
+     "page": 5,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "갈색 말 한 마리의 다리 네 개와 발굽이 모두 구분되어 개수를 셀 수 있다.",
+     "sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc"
+    },
+    {
+     "page": 6,
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "주인공이 엉덩이를 풀밭에 붙이고 두 다리를 앞으로 뻗어 앉아 있다.",
+     "sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754"
+    }
+   ]
+  }
+ ]
+}
