@@ -1,13 +1,24 @@
 // lib/play-content/voice.ts
 import index from './voice-g1.json'
+import wordIndex from './voice-g1-words.json'
 import { sfxEnabled } from './sfx'
 
 /**
  * everyEn Play 원어 음성 voice-g1(Gemini TTS · scripts/kids/voice/cast.json).
  * 받아쓰기 검증을 통과한 클립만 색인에 있고, 없는 소리는 원래 녹음을 그대로 쓴다.
  */
-type VoiceIndex = { swap: Record<string, string>; cheers: Record<string, string[]>; guide?: Record<string, string>; word?: Record<string, string> }
-const VOICE = index as unknown as VoiceIndex
+type VoiceIndex = { swap: Record<string, string>; cheers: Record<string, string[]>; guide?: Record<string, string>; word?: Record<string, string>; sha256?: Record<string, string> }
+type WordIndex = { revision?: string; word?: Record<string, string>; sha256?: Record<string, string> }
+
+/**
+ * 낱말 색인은 따로 만든 voice-g1-words.json(scripts/kids/voice/queue/word-index.mjs)에서 함께 읽는다.
+ * 같은 판(revision)일 때만 합치고, voice-g1.json 에 같은 키가 있으면 그쪽이 먼저다.
+ */
+export function withWordIndex(base: VoiceIndex & { revision?: string }, words: WordIndex): VoiceIndex {
+  if (!words.word || !Object.keys(words.word).length || words.revision !== base.revision) return base
+  return { ...base, word: { ...words.word, ...(base.word ?? {}) }, sha256: { ...(words.sha256 ?? {}), ...(base.sha256 ?? {}) } }
+}
+const VOICE = withWordIndex(index as unknown as VoiceIndex & { revision?: string }, wordIndex as WordIndex)
 
 export function voiceSrc(src: string, voice: VoiceIndex = VOICE): string {
   return voice.swap[src] ?? src
