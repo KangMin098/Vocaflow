@@ -10,7 +10,7 @@ import { loadKey, riffPcm, toWav } from '../gemini-tts.mjs'
 import { requestBody } from './assemble.mjs'
 import { HERE, ROOT } from './config.mjs'
 import { LANES, budgetLane, canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, remaining, stopFor429 } from './queue.mjs'
-import { cutForTexts, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromTimes, slice, timesPrompt } from './split.mjs'
+import { alignChunks, chunkEdges, cutForTexts, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromGroups, rangesFromTimes, slice, timesPrompt } from './split.mjs'
 import { confirmSingles, parseNumbered, transcribePrompt, verifyRequest } from './verify.mjs'
 
 const API = 'https://generativelanguage.googleapis.com/v1beta'
@@ -119,6 +119,53 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
   return line
 }
 
+const wavPart = (samples, rate) => ({ inlineData: { mimeType: 'audio/wav', data: toWav(floatToPcm(samples), rate).wav.toString('base64') } })
+
+/**
+ * 받아 적기로 맞춰 자르기(20차): minSilence(기본 0.3초) 무음마다 토막 → 토막을 transcribe_batch 씩 받아 적기 → alignChunks.
+ * listen(parts) = 받아 적기 한 번(호출 수 셈은 부르는 쪽). 반환 { ok, ranges, heard(문장마다 이은 토막 받아 적기), how:'transcript' }.
+ */
+export async function transcriptCut(samples, rate, texts, listen, cfg) {
+  const { edges, chunks } = chunkEdges(samples, rate, cfg.transcript_cut_silence ?? 0.3)
+  if (chunks.length < texts.length || chunks.length > texts.length * 6) return { ok: false, why: `토막 ${chunks.length}` }
+  const bits = slice(samples, rate, chunks)
+  const heard = []
+  for (let at = 0; at < bits.length; at += cfg.transcribe_batch) {
+    const part = bits.slice(at, at + cfg.transcribe_batch)
+    const lines = parseNumbered(await listen([...part.map((p) => wavPart(p, rate)), { text: transcribePrompt(part.length) }]), part.length)
+    if (!lines) return { ok: false, why: '토막 받아 적기 번호 어긋남' }
+    heard.push(...lines)
+  }
+  const a = alignChunks(heard, texts)
+  if (!a.ok) return { ok: false, why: a.why }
+  return { ok: true, ranges: rangesFromGroups(edges, a.groups), heard: a.heard, how: 'transcript', silence: cfg.transcript_cut_silence ?? 0.3, gaps: edges.slice(1, -1), sims: a.sims }
+}
+
+/** 조각 판정(받아 적기 → verifyRequest → 하나씩 다시 듣기). preHeard 가 있으면 첫 받아 적기를 건너뛴다. finishItem·recutRecover 가 같이 쓴다. */
+export async function judgePieces(q, cfg, item, pieces, rate, listen, preHeard = null) {
+  const n = item.segments.length
+  const heard = preHeard ? [...preHeard] : new Array(n).fill(null)
+  if (!preHeard) {
+    for (let at = 0; at < n; at += cfg.transcribe_batch) {
+      const part = pieces.slice(at, at + cfg.transcribe_batch)
+      let lines = parseNumbered(await listen([...part.map((p) => wavPart(p, rate)), { text: transcribePrompt(part.length) }]), part.length)
+      if (!lines) { // 번호가 어긋나면 하나씩(한 번만 — gemini-tts listen 은 429 를 다시 두드리므로 쓰지 않는다)
+        lines = []
+        for (const p of part) lines.push((await listen([wavPart(p, rate), { text: LISTEN_ONE }])) || null)
+      }
+      lines.forEach((l, i) => { heard[at + i] = l })
+    }
+  }
+  let verdicts = verifyRequest(item, pieces, rate, heard, cfg, bookCorpus(q, item))
+  // 이웃 문장 섞임(3차 §3): 여러 조각 요청의 통과 조각은 하나씩 다시 받아 적어 이웃 낱말이 붙지 않았는지 본다. 걸리면 실패(고침).
+  if (cfg.single_confirm && n > 1) {
+    const single = new Array(n).fill(undefined)
+    for (let i = 0; i < n; i++) if (verdicts[i].pass) single[i] = (await listen([wavPart(pieces[i], rate), { text: LISTEN_ONE }])) || null
+    verdicts = confirmSingles(item, verdicts, single, bookCorpus(q, item))
+  }
+  return verdicts
+}
+
 export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName, qd, now }) {
   const d = day(q, qd)
   const samples = pcmToFloat(pcm)
@@ -138,33 +185,16 @@ export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, lis
     markApproved(q, item)
     return
   }
+  const listen = (parts) => { d.listen_calls++; return heardOrEmpty(generate(listenName, parts, key)) }
+  // 20차: 어림(aligned) 자르기는 경계가 밀려 이웃 문장이 붙었다 — 짧은 무음 토막을 받아 적어 문장에 맞춰 다시 자른다(새 TTS 호출 없음).
+  let preHeard = null
+  if (cut.how === 'aligned' && n > 1 && cfg.transcript_cut !== false) {
+    const t = await transcriptCut(samples, rate, item.segments.map((s) => s.text), listen, cfg)
+    if (t.ok) { cut = t; preHeard = t.heard }
+  }
   item.split = { how: cut.how ?? 'times', silence: cut.silence ?? null, gaps: cut.gaps?.length ?? null, n }
   const pieces = slice(samples, rate, cut.ranges)
-  const heard = new Array(n).fill(null)
-  for (let at = 0; at < n; at += cfg.transcribe_batch) {
-    const part = pieces.slice(at, at + cfg.transcribe_batch)
-    const wavs = part.map((p) => toWav(floatToPcm(p), rate).wav)
-    d.listen_calls++
-    const text = await heardOrEmpty(generate(listenName, [...wavs.map((w) => ({ inlineData: { mimeType: 'audio/wav', data: w.toString('base64') } })), { text: transcribePrompt(part.length) }], key))
-    let lines = parseNumbered(text, part.length)
-    if (!lines) { // 번호가 어긋나면 하나씩
-      lines = []
-      // 한 번만 보낸다(gemini-tts listen 은 429 를 다시 두드리므로 쓰지 않는다)
-      for (const w of wavs) { d.listen_calls++; lines.push((await heardOrEmpty(generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: w.toString('base64') } }, { text: LISTEN_ONE }], key))) || null) }
-    }
-    lines.forEach((l, i) => { heard[at + i] = l })
-  }
-  let verdicts = verifyRequest(item, pieces, rate, heard, cfg, bookCorpus(q, item))
-  // 이웃 문장 섞임(3차 §3): 여러 조각 요청의 통과 조각은 하나씩 다시 받아 적어 이웃 낱말이 붙지 않았는지 본다. 걸리면 실패(고침).
-  if (cfg.single_confirm && n > 1) {
-    const single = new Array(n).fill(undefined)
-    for (let i = 0; i < n; i++) {
-      if (!verdicts[i].pass) continue
-      d.listen_calls++
-      single[i] = (await heardOrEmpty(generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: toWav(floatToPcm(pieces[i]), rate).wav.toString('base64') } }, { text: LISTEN_ONE }], key))) || null
-    }
-    verdicts = confirmSingles(item, verdicts, single, bookCorpus(q, item))
-  }
+  const verdicts = await judgePieces(q, cfg, item, pieces, rate, listen, preHeard)
   const failed = []
   const made = now().toISOString().slice(0, 10)
   verdicts.forEach((v, i) => {
@@ -206,6 +236,70 @@ export async function batchCollect(q, ledger, cfg, { now = () => new Date(), sav
     isStop: (e) => { if (e instanceof Listen429) { day(q, qd).listen_stopped = '429'; return true } return false },
   })
   save()
+  return out
+}
+
+/**
+ * 다시 자르기 되살림(20차 · 새 TTS 호출 0): 어림(aligned)으로 잘려 고침(fix)이 된 요청의 보관 원본(raw/<id>.wav)을
+ * transcriptCut 으로 다시 자르고 같은 검증(judgePieces)을 한다. 새로 통과한 문장만(장부에 아직 없는 열쇠) 파일·장부에 쓰고,
+ * 그 문장을 아직 보내지 않은(queued) 고침 요청에서 뺀다(다 빠지면 state 'superseded' · 지우지 않음). 보낸·끝난 고침은 건드리지 않는다.
+ * 요청마다 item.recut 에 결과를 남겨 다시 돌지 않는다. 받아 적기 429 면 멈춘다(남은 것은 다음에). VOICE_GEN_APPROVED=1 필요(장부·파일).
+ */
+export async function recutRecover(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, maxItems = Infinity, dry = false, readRaw = (id) => fs.readFileSync(path.join(RAW_DIR, `${id}.wav`)) } = {}) {
+  if (!dry && env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
+  const cand = q.items.filter((i) => i.state === 'fix' && i.split?.how === 'aligned' && !i.recut && i.segments.length > 1 && fs.existsSync(path.join(RAW_DIR, `${i.id}.wav`)))
+  const out = { candidates: cand.length, done: 0, recovered: 0, fixes_trimmed: 0, fixes_superseded: 0, cut_fail: 0, stopped: false }
+  if (dry) return out
+  const key = loadKey()
+  if (!key) throw new Error('Gemini 키 없음')
+  const qd = quotaDay(now(), cfg.reset_hour_kst)
+  const d = day(q, qd)
+  if (d.listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 하지 않는다`); return { ...out, stopped: true } }
+  const listenName = await listenModel(key)
+  const listen = (parts) => { d.listen_calls++; return heardOrEmpty(generate(listenName, parts, key)) }
+  for (const item of cand.slice(0, maxItems)) {
+    const at = now().toISOString()
+    try {
+      const { pcm, rate } = riffPcm(readRaw(item.id))
+      const samples = pcmToFloat(pcm)
+      const t = await transcriptCut(samples, rate, item.segments.map((s) => s.text), listen, cfg)
+      if (!t.ok) { item.recut = { at, ok: false, why: t.why }; out.cut_fail++; out.done++; save?.(); continue }
+      const pieces = slice(samples, rate, t.ranges)
+      const verdicts = await judgePieces(q, cfg, item, pieces, rate, listen, t.heard)
+      const before = new Map((item.verdicts ?? []).map((v) => [v.id, v.pass]))
+      const made = at.slice(0, 10)
+      const got = []
+      verdicts.forEach((v, i) => {
+        const seg = item.segments[i]
+        if (!v.pass || before.get(v.id) === true || ledger.clips[seg.key]) return
+        const { wav, seconds } = toWav(floatToPcm(pieces[i]), rate)
+        const file = path.join(seg.out.startsWith('/') ? path.join(ROOT, 'apps/web/public') : ROOT, seg.out)
+        fs.mkdirSync(path.dirname(file), { recursive: true })
+        fs.writeFileSync(file, wav)
+        ledger.clips[seg.key] = { id: seg.id, aliases: seg.aliases ?? [], out: seg.out, sha256: sha(wav), seconds: Math.round(seconds * 100) / 100, model: cfg.model, voice: seg.voice, style: seg.style, made, request: item.id, n: seg.n, recut: true, ...(seg.book_id ? { book_id: seg.book_id, set: seg.set, sentence: seg.sentence } : {}) }
+        got.push(seg.key)
+      })
+      const keys = new Set(got)
+      for (const f of q.items) {
+        if (f.state !== 'queued' || f === item || !f.segments.some((s) => keys.has(s.key))) continue
+        f.segments = f.segments.filter((s) => !keys.has(s.key))
+        ;(f.history ??= []).push({ at, event: 'recut_trimmed', from: item.id })
+        if (!f.segments.length) { f.state = 'superseded'; f.why = 'recut_recovered'; out.fixes_superseded++ } else out.fixes_trimmed++
+      }
+      item.recut = { at, ok: true, pass: verdicts.filter((v) => v.pass).length, of: verdicts.length, recovered: got.length, sims: t.sims.map((x) => Math.round(x * 100) / 100) }
+      ;(item.history ??= []).push({ at, event: 'recut', recovered: got.length })
+      d.recut_recovered = (d.recut_recovered ?? 0) + got.length
+      out.recovered += got.length
+      out.done++
+      if (got.length && item.group === 'narration' && (item.set === 'clear' || item.set === 'story')) writeSetPages(q, ledger, item, cfg)
+      log(`다시 자름 ${item.title ?? item.id}: 통과 ${item.recut.pass}/${item.recut.of} · 되살림 ${got.length}`)
+      save?.()
+    } catch (e) {
+      if (e instanceof Listen429) { d.listen_stopped = '429'; out.stopped = true; save?.(); break }
+      throw e
+    }
+  }
+  save?.()
   return out
 }
 

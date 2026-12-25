@@ -288,6 +288,19 @@ async function main() {
     } finally { lock.release() }
     return
   }
+  if (cmd === 'recut') {
+    // 20차: 어림 자르기로 고침이 된 요청의 보관 원본을 받아 적기로 다시 잘라 통과 문장만 되살린다(새 TTS 호출 0 · 받아 적기만).
+    const { acquireLock } = await import('./lock.mjs')
+    const lock = acquireLock()
+    if (!lock.ok) { console.error(`다른 run 이 돌고 있다(pid ${lock.holder?.pid ?? '?'} · ${lock.holder?.at ?? '?'}) — 멈춤`); process.exit(5) }
+    try {
+      const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
+      const save = () => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) }
+      const { recutRecover } = await import('./run.mjs')
+      console.log(JSON.stringify(await recutRecover(fresh, ledger, ctx.cfg, { save, maxItems: Number(val('max-items') ?? Infinity), dry: rest.includes('--dry') })))
+    } finally { lock.release() }
+    return
+  }
   if (cmd === 'batch-submit' || cmd === 'batch-collect') {
     const { acquireLock } = await import('./lock.mjs')
     const lock = acquireLock()
