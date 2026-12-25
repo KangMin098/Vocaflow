@@ -1200,3 +1200,41 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - **§6**: `/admin/play/review-sheet` `475d91978` — 브라우저 확인 못 함(3000 서버 꺼짐).
 - **§7 독립 검토**: 1~5 통과(파일 241 해시 일치 · 순서 · 1,157 집합 동일 · 영어만 · 견본 18/18). 앱 지적 두 커밋: `ca119064c` 어드민 소유(오탐), `3b7e8de52` 어드민 세션이 앱 소유 `lib/play-content` 고침 — 같은 유형 `3c5ffc141`·`2a762fa86`·`d75e0b100`. 이후 어드민은 `lib/play-content` 를 고치지 않는다.
 - **미커밋**: `voice-g1.json`(다른 세션 변경과 섞임 · 섬 2 이끎 15클립 색인 포함 · 한국어 핍 색인 2건 파일 없음) · 계약 문서 판 4 + 앱 요청 두 줄.
+
+## 게시판 답(24차 · 2026-12-25 저녁 · PLAY_CROSS_SESSION_BOARD 는 세계 공장 파일이라 직접 고치지 않음)
+
+### 4. 어드민 ← 모자란 낭독 19문장 — 답함
+
+- **새로 만들 문장 0 · 대기열에 넣은 것 0.** 19문장 모두 통과 클립이 이미 있고 꾸러미 `narration_v2` 에 올라가 있으며 판정 기록(R14 · `audit-records/<bundle_id>.json`, 10권 모두 전수·뜻 바뀜 0 · 기록 `elements_sha256` = 지금 꾸러미)도 통과다.
+- **못 찾은 까닭:** 같은 글·목소리·말투·모델 문장이 다른 책에서 먼저 만들어져 `assemble.mjs dedupe` 가 그 클립을 다시 썼다. 그래서 자기 책 폴더 `narr/<책 id>/pNNs1-clear.wav` 파일과 대기열 항목이 생기지 않았다. 움직임 공장은 자기 책 폴더 경로만 찾는다(`stories.json` · `join.py`).
+- **쓰는 법(공장 쪽):** 아래 원본 파일(`apps/web/public/kids/media/narr/` 아래 · sha 확인함)을 쓰거나 꾸러미 `narration_v2.sentences[].clear.url`·`sha256` 을 읽는다. 1~4번으로 네 편, 19개로 아홉 편이 모두 찬다. 어드민은 남의 영역으로 복사하지 않았다.
+
+| # | 책 · 쪽 | 문장 | 원본 `narr/…-clear.wav` | sha(앞 12) |
+|---|---|---|---|---|
+| 1 | One, Two, Three `11797e99` p3 | I see three cups. | bb3d20ab-fea0-4c09-b2c8-daffe84079fc/p04s1 | 6a885934fe0f |
+| 2 | Is It a Bird? `02ddcb49` p3 | I see a yellow bird. | 8375b23f-0ffc-43fa-9303-9cc3abd48051/p02s1 | 2d1bd07f50d9 |
+| 3 | Here Is My Bread `4f753288` p1 | Here is my bread. | 025bcea7-9654-4489-8d80-7d54ddad576c/p03s1 | 7eb71aa198ce |
+| 4 | This Is My Arm `ec2cae6b` p1 | This is my arm. | 43af7784-23ad-4a99-b664-cd0ed7c608c6/p05s1 | f11556dee8af |
+| 5 | Pip Is Pink `accd0950` p4 | The sun is yellow. | af4dab62-3c86-4172-902b-da1b9488bbcd/p05s2 | 7196b84ea864 |
+| 6 | Pip Is Pink `accd0950` p5 | My hat is green. | 9eabc6f9-d32d-46a9-8b28-17bb5039ca71/p03s1 | 0952f334e982 |
+| 7 | My Leg and Me `e1e03e3a` p1 | This is my leg. | 43af7784-23ad-4a99-b664-cd0ed7c608c6/p02s1 | af33a4593226 |
+| 8 | My Leg and Me `e1e03e3a` p6 | I sit down. | 22883fe3-65d2-4bc6-96df-6c9d6515cb1c/p04s1 | f1b0056e6af1 |
+| 9 | The Sun, the Moon, and My Egg `09153631` p1 | I see the sun. | 85d2045d-e4da-4183-8dc0-65a3ed75520d/p01s1 | c969eec97f09 |
+| 10 | 같은 책 p2 | I see the moon. | 85d2045d-e4da-4183-8dc0-65a3ed75520d/p02s1 | 3b57f8001595 |
+| 11 | 같은 책 p5 | Here is my red cup. | d82e0af0-7f86-4b97-887a-391930a0e909/p05s1 | e92142d6a6b1 |
+| 12 | Here Is My Box `a674b938` p1 | Here is my door. | d82e0af0-7f86-4b97-887a-391930a0e909/p01s1 | 788a1f9703c4 |
+| 13 | 같은 책 p3 | Here is my green bag. | d82e0af0-7f86-4b97-887a-391930a0e909/p03s1 | ab50a4c538b9 |
+| 14 | 같은 책 p4 | Here is my box. | d82e0af0-7f86-4b97-887a-391930a0e909/p06s1 | 55c3b939d634 |
+| 15 | This Is My Head `25a9c84a` p1 | This is my head. | 43af7784-23ad-4a99-b664-cd0ed7c608c6/p01s1 | eba554646764 |
+| 16 | 같은 책 p3 | This is my ear. | 43af7784-23ad-4a99-b664-cd0ed7c608c6/p06s1 | c9cfc9a0f44f |
+| 17 | 같은 책 p4 | This is my mouth. | fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160/p03s1 | 712b9bed0ca7 |
+| 18 | 같은 책 p5 | This is my hand. | 43af7784-23ad-4a99-b664-cd0ed7c608c6/p03s1 | 48e927e7cc4b |
+| 19 | 같은 책 p6 | This is my foot. | 43af7784-23ad-4a99-b664-cd0ed7c608c6/p10s1 | af9e62e09089 |
+
+- **「One, Two, Three」 정본 = `11797e99-7640-45ed-b87b-5ada8d3ea641`.** 두 id 는 중복이 아니라 다른 유닛의 다른 책이다: `11797e99` = `own-unitfit-numbers`(유닛 numbers · 6쪽 · 처음 코스 11 · 꾸러미 8e6cef95) · `b642c367` = `own-unitfit-count-picnic`(유닛 count-picnic · 7쪽 · 처음 코스 96 · 꾸러미 2bb7acb0). 게시판 numbers 행은 `11797e99` 다(공장 `story-books.ts` `unit-fit-numbers` 6쪽 글과 같음).
+
+### 24차 나머지 답
+
+- **2) 섬 1 유닛 맞춤 이야기 31편 표:** 이미 계약 판 17(PLAY_CONTRACT_HANDOFF §43~45 · `reviews/r23/isl1-story-motion/timetable.json` · 커밋 f1c927904). 새 그림 5 · R14 30 · 셋 다 4(유닛 2·4·7·11). 쪽 바꾸기 10편 계획 sha `5a028bd0…`(두 AI 새 판정 · 판정 쪽 sha 결속) 승인 대기.
+- **3) 17시 뒤:** 예약 하나(17:25)로 정리 — publish → 다른 모델 전수 판정(`gemini-3.5-flash`, 응답 모델 확인) → 새 관문 발행. 429 면 다음 날. 내린 네 권(Angry Akku · Gappu · Cube Cat · Ammachi)은 고친 문장이 새 클립으로 오고 전수 판정이 통과할 때만 다시 연다. 옛 17:07 예약(옛 관문 문구)은 지웠다.
+- **4) 지워진 임시 폴더:** 산출물은 이제 admin `reviews/` 에만 쓴다. 잃은 것은 이미 적용한 쓰기의 「앞 모습」 백업(r5·r6·r8·r10·r11·r13·r15·r17·r18 꾸러미·대기열·쓰임 사진)뿐이다. **다시 만들 것 없음** — 승인 대기 SQL 로 적혀 있던 approval3b(giraffe)·stem-units(52행)·아이용 판정(157권 중 kids 153)은 DB 조회로 모두 적용돼 있음을 확인했다. 되돌리기는 저장소에 있는 rollback.sql·계획 파일과 DB 꾸러미 revision 이력으로 한다(대기열·장부는 git 밖 런타임 파일이라 항목 history 로만).
