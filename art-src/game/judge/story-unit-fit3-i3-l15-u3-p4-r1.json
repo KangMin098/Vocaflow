@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l15-u3-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "파란 지퍼 후드 재킷 한 벌이 연두 잔디 위에 펼쳐져 가운데 크게 보인다. 모자·사람·글자·해 없음, p1 과 같은 하늘·잔디 바탕이다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "파란 후드 재킷 1"
+    ],
+    "gaze": "인물·동물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p4.r1.png",
+    "image_sha256": "bedf4d652d72ba3749caf5e71539a9adecf3678950a12413b1c9b62a3a7e2633",
+    "list": {
+      "must": [
+        "exactly one blue jacket, laid flat"
+      ],
+      "not": [
+        "a hat or cap",
+        "someone wearing the jacket",
+        "other clothes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+        "sock = one blue sock",
+        "shoe = the shoe master shape, colored all yellow",
+        "jacket = one blue zip-up jacket",
+        "hat = the hat master shape, colored all green",
+        "bag = the bag master shape, colored all green (teal-green)",
+        "book = the book master, open, green cover",
+        "bus = one yellow paper bus, no number, no letters",
+        "door = the door master (closed wooden front door) in a small pale-cream house front",
+        "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "모자는 어느 그림에 있었나요?",
+      "target": "hat",
+      "choicePages": [
+        4,
+        5,
+        8
+      ],
+      "answerPage": 5
+    }
+  }
+}

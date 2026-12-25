@@ -1,0 +1,58 @@
+{
+  "id": "story-unit-fit3-i3-l14-u4-p8",
+  "image": "art-src/game/story/unit-fit3-i3-l14-u4/p8.png",
+  "sha256": "b17af4d10b78f7b7be1494ac3df93b1c7d412a92c79ad72cde932ea4fa80e422",
+  "must_show": [
+    "crescent moon (l14u4-moon master) in the window, upper left",
+    "soup, exactly 1 bowl (soup master) with steam, right"
+  ],
+  "must_not_show": [
+    "stars",
+    "a second bowl",
+    "spoon",
+    "any character",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "초승달 1(창 안)",
+    "수프 그릇 1(김 3가닥)",
+    "창",
+    "조리대",
+    "민트 벽"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l14-u4-p8-r1.json",
+    "question": {
+      "prompt_ko": "당근은 어느 그림에 있었나요?",
+      "target": "carrot",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

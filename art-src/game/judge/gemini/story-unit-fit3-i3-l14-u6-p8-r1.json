@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l14-u6-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 일치하는 파란 이불이 덮인 종이 침대가 단독으로 깔끔하게 잘 표현되었습니다.",
+    "seen": [
+      "bed 1"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:17:41.586Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p8.r1.png",
+    "image_sha256": "627a820803c70f0782aa4c73f0a5937eccae84e8e142631721b473e840932521",
+    "seconds": 12,
+    "tokens": 10917
+  }
+}

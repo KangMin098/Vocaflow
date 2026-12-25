@@ -1,0 +1,52 @@
+{
+  "id": "story-unit-fit3-i3-l15-u4-p3",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u4/p3.png",
+  "sha256": "c7fc8b290d40f1cbccd4939654ae0255a871c05f02f232a94b61fd34bfa1d8c0",
+  "must_show": [
+    "exactly one green tree"
+  ],
+  "must_not_show": [
+    "a bird in the tree",
+    "a drawing of a tree",
+    "autumn-coloured leaves",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "초록 나무 1"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u4-p3-r1.json",
+    "question": {
+      "prompt_ko": "새는 어느 그림에 있었나요?",
+      "target": "bird",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l15-u4-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "노란 연필 하나가 대각선으로 놓여 오른쪽에 검은 뾰족한 심, 왼쪽에 분홍 지우개가 분명하다. 새·손·그린 선·다른 연필·해 없음, p1 과 같은 초원·하늘이다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "노란 연필 1(심·지우개 보임)"
+    ],
+    "gaze": "인물·동물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p2.r1.png",
+    "image_sha256": "72dcde4bdd9040e193a0be13836fd4b9fd548b31682c561d7e6e160d183a208a",
+    "list": {
+      "must": [
+        "exactly one yellow pencil",
+        "the sharp point clearly visible"
+      ],
+      "not": [
+        "a bird",
+        "a hand holding the pencil",
+        "lines being drawn",
+        "a second pencil",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "paper = a small neat stack of three light-blue paper sheets, blank",
+        "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+        "tree = the tree master (green)",
+        "bird = the bird master shape, colored all yellow",
+        "sun = the sun master (flat paper object, only on page 5)",
+        "soccer ball = the soccer master",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "새는 어느 그림에 있었나요?",
+      "target": "bird",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

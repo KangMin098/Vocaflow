@@ -1,0 +1,54 @@
+{
+  "id": "story-unit-fit3-i3-l15-u2-p3",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u2/p3.png",
+  "sha256": "27d684d88942af27fb4385b75406f4eb56a240aeaf8b94416c8e604a881dc5c8",
+  "must_show": [
+    "exactly one plain red ball, resting still"
+  ],
+  "must_not_show": [
+    "a soccer pattern on the ball",
+    "a foot or motion lines (kicking is only asked)",
+    "a second ball",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "빨간 공 1개",
+    "진열대 1",
+    "민트 벽"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u2-p3-r1.json",
+    "question": {
+      "prompt_ko": "축구공은 어느 그림에 있었나요?",
+      "target": "soccer ball",
+      "choicePages": [
+        2,
+        4,
+        6
+      ],
+      "answerPage": 2
+    }
+  }
+}
