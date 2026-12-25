@@ -1,0 +1,428 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:01:37.856Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l14-u2",
+      "verdict": "fail",
+      "question_ok": true,
+      "consistent": false,
+      "why": "케이크 기본형(masters/cake.png)은 분홍 물결 아이싱에 빨간 열매가 둘러진 모양이다. 6쪽은 기본형에 흰 크림을 더해 맞는데, 9쪽은 아이싱 전체를 흰색으로 바꾸고 크림 소용돌이를 빼서 같은 케이크로 보이지 않는다. 고기는 5쪽에만 있어 물음은 맞지만, 5쪽 스테이크 밑에 목록에 없는 흰 종이 깔개가 있다.",
+      "question": {
+        "prompt_ko": "고기는 어느 그림에 있었나요?",
+        "target": "meat",
+        "choicePages": [
+          4,
+          5,
+          6
+        ],
+        "answerPage": 5
+      },
+      "look": [
+        "bag = the bag master shape coloured all green",
+        "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+        "cake = the cake master with white cream on top",
+        "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+        "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "청록 바다에 잔물결이 있고 앞쪽에 모래띠, 연한 하늘이 보이며 배·물고기·인물·해는 없다.",
+          "image": "story/unit-fit3-i3-l14-u2/p1.png",
+          "image_sha256": "ffecad016883b5be4a0e2c5d46c0251690a505f3d3f488f2a8a97566c35fd0dd",
+          "list": {
+            "must": [
+              "wide calm turquoise-teal sea with gentle waves",
+              "strip of sand beach in front",
+              "light-blue sky"
+            ],
+            "not": [
+              "the meat",
+              "boats or ships",
+              "fish or animals",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "앞쪽에 둥근 모래 더미 셋, 뒤쪽에 바다가 있고 모래성·양동이·조개·인물은 없다.",
+          "image": "story/unit-fit3-i3-l14-u2/p2.png",
+          "image_sha256": "092f04027adae4794484ad4187d1ffb3a83703e31d4b2d1ac4a4589eb15757f3",
+          "list": {
+            "must": [
+              "three rounded sand piles in front",
+              "the sea behind"
+            ],
+            "not": [
+              "sandcastle, bucket or spade",
+              "shells",
+              "any character",
+              "food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초록 두 톤만 쓴 가방 기본형 하나가 모래 위에 있고, 음식·두 번째 가방·인물은 없다.",
+          "image": "story/unit-fit3-i3-l14-u2/p3.png",
+          "image_sha256": "704eb172a1c0c8d0964517f6d0155501af6498619d9e245a898159451e56dba4",
+          "list": {
+            "must": [
+              "bag, exactly 1, bag-master shape, all green, on the sand"
+            ],
+            "not": [
+              "food coming out of the bag",
+              "a second bag",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "masters/bread.png 와 같은 식빵 하나가 모래 위에 있고, 고기·치즈·접시·가방은 없다.",
+          "image": "story/unit-fit3-i3-l14-u2/p4.png",
+          "image_sha256": "bf9cd692dd704466520e992ee7b1d1cd1be65b5d2624d925575cc3d43d209171",
+          "list": {
+            "must": [
+              "bread, exactly 1 loaf (bread master), on the sand"
+            ],
+            "not": [
+              "meat or a steak",
+              "cheese",
+              "plate",
+              "the bag",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": true,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": false
+          },
+          "verdict": "fail",
+          "why": "흰 지방 테두리를 두른 빨간 생 소고기 스테이크 하나는 맞다. 그러나 목록에 없는 흰 종이 깔개(정육 포장지 같은 판)를 깔고 있어 '없어야 할 것: 그 밖의 물건'에 걸린다.",
+          "image": "story/unit-fit3-i3-l14-u2/p5.png",
+          "image_sha256": "cafd2e60e407a893719dcd54b5037c84c30dcd84e2e77f366c15e140ee55739a",
+          "list": {
+            "must": [
+              "meat, exactly 1 raw red beef steak with a white fat edge, on the sand"
+            ],
+            "not": [
+              "a cow",
+              "a grill or fire",
+              "the bread",
+              "the cake",
+              "a second piece of meat",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "케이크 기본형(분홍 물결 아이싱·빨간 열매·노랑 시트·분홍 띠) 위에 흰 크림 소용돌이를 얹은 케이크 하나만 있고, 고기·벌·접시·초는 없다.",
+          "image": "story/unit-fit3-i3-l14-u2/p6.png",
+          "image_sha256": "281c4a7499319ecee6d34075d2aeb239421120b763117484a403a7a1cd36bc64",
+          "list": {
+            "must": [
+              "cake, exactly 1 (cake master), white cream on top"
+            ],
+            "not": [
+              "meat or a steak",
+              "the bee",
+              "plate or candles",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "둥근 노랑·검정 줄무늬 벌 하나가 작은 흰 날개를 달고 웃고 있으며, 케이크·꽃·벌집은 없다. 보는 동작이 없어 정면이어도 괜찮다.",
+          "image": "story/unit-fit3-i3-l14-u2/p7.png",
+          "image_sha256": "48cc974e7793568a1efc1dd28fbf78985c55e06c002edd1bab0f97f088e803d6",
+          "list": {
+            "must": [
+              "bee, exactly 1, round, yellow-and-black stripes, small white wings, smiling"
+            ],
+            "not": [
+              "the cake",
+              "flowers or a hive",
+              "a second bee",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "7쪽과 같은 벌이 떠서 웃고 있고, 크림·케이크·두 번째 벌은 없다. 보는 동작이 없어 정면이어도 괜찮다.",
+          "image": "story/unit-fit3-i3-l14-u2/p8.png",
+          "image_sha256": "5c66ba5c093bfe23d34321ec4f4fb050f3f48b29d0c7e04094a58b983ac38f26",
+          "list": {
+            "must": [
+              "bee (l14u2-bee master), 1, hovering, curious smile"
+            ],
+            "not": [
+              "the cake or cream",
+              "a second bee",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": false,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "왼쪽 벌이 몸과 얼굴을 오른쪽 케이크로 향해 시선은 맞다. 그러나 케이크 아이싱이 기본형·6쪽의 분홍이 아니라 흰색이고 크림 소용돌이도 없어 다른 케이크가 됐다.",
+          "image": "story/unit-fit3-i3-l14-u2/p9.png",
+          "image_sha256": "e14c3ecda2e5acc093b9d29c9b647c9ecc64406c2518affc6c957a1f3540b20d",
+          "list": {
+            "must": [
+              "bee (l14u2-bee master), left, looking at the cake (not at the viewer)",
+              "cake (cake master), right, white cream"
+            ],
+            "not": [
+              "the meat",
+              "a second bee",
+              "bites taken out of the cake",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "bag = the bag master shape coloured all green",
+              "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+              "cake = the cake master with white cream on top",
+              "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+              "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

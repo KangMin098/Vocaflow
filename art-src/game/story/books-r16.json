@@ -1175,7 +1175,7 @@
     {
      "n": 4,
      "text": "I decide to take water. I like ice in my water!",
-     "scene": "the SAME water as the water master: one clear paper cup of light-blue water, standing on one flat paper rock on the meadow, large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. There is no ice. Only the one cup of water, no hands, no characters, no other objects.",
+     "scene": "the SAME water as the water master: one clear paper cup of light-blue water, standing directly on the meadow grass (no rock, no stone, no base under it), large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. There is no ice. Only the one cup of water, no hands, no characters, no other objects.",
      "masters": [
       "water"
      ],
@@ -1186,7 +1186,8 @@
      "not": [
       "ice cubes",
       "a second cup",
-      "hands"
+      "hands",
+      "a rock, stone or base under the cup"
      ]
     },
     {
@@ -2285,7 +2286,7 @@
     {
      "n": 5,
      "text": "I see meat. I think it is beef.",
-     "scene": "one single raw red paper beef STEAK (MEAT) with a thin white fat edge, lying on one small plain white paper sheet on the sand, large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the meat on its paper sheet, no cow, no grill, no other food, no other objects.",
+     "scene": "one single raw red paper beef STEAK (MEAT) with a thin white fat edge, lying directly on the sand (no paper sheet, no plate, nothing under it), large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the meat on its paper sheet, no cow, no grill, no other food, no other objects.",
      "masters": [],
      "chain": true,
      "must": [
@@ -2296,7 +2297,8 @@
       "a grill or fire",
       "the bread",
       "the cake",
-      "a second piece of meat"
+      "a second piece of meat",
+      "a paper sheet, plate or board under the meat"
      ]
     },
     {
@@ -2353,7 +2355,7 @@
     {
      "n": 9,
      "text": "A bee and a cake! Eat, bee, eat!",
-     "scene": "the SAME cake as the cake master (white cream on top) standing on the sand on the RIGHT, and the SAME bee as the l14u2-bee master hovering on the LEFT just above it, turned toward the cake and looking at it (not at the viewer), on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. The bee is not eating yet. Only the bee and the cake, no other characters or objects.",
+     "scene": "the SAME cake as the cake master and page 6 (yellow layers with a pink band, pink scalloped icing, a ring of red berries) with the same white whipped-cream swirl on top as page 6 standing on the sand on the RIGHT, and the SAME bee as the l14u2-bee master hovering on the LEFT just above it, turned toward the cake and looking at it (not at the viewer), on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. The bee is not eating yet. Only the bee and the cake, no other characters or objects.",
      "masters": [
       "l14u2-bee",
       "cake"
@@ -2361,7 +2363,7 @@
      "chain": true,
      "must": [
       "bee (l14u2-bee master), left, looking at the cake (not at the viewer)",
-      "cake (cake master), right, white cream"
+      "cake (cake master and page 6), right, pink scalloped icing with red berries and the white cream swirl on top"
      ],
      "not": [
       "the meat",
