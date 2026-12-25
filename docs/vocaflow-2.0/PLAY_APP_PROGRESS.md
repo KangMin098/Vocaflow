@@ -2385,3 +2385,135 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 
 **5) 10.3 · 10.4 구현 계획**
 21차 기록(`b257d0c19`, 이 문서의 21차 §3)에 이미 있다. 화면 흐름 · 바뀔 파일 · 저장하는 것과 하지 않는 것 · 시험이 들어 있어 다시 쓰지 않았다. 계획 확인을 기다린다.
+
+## 2026-12-25 · 25차 — 10.4 확인 구현 · 10.3 계획 · 출시 이력 · 통합 상태
+
+통합 가지에서 작업했다. DB 쓰기 없음(읽기 전용 SELECT 만) · main 그대로 · push 없음. 관련 파일 시험과 좁힌 tsconfig 타입 검사만 돌렸고, 전체 시험·브라우저는 돌리지 않았다.
+
+결정 기록: 가르치는 유닛 다섯째 날에는 말하기를 넣지 않는다(2~4일째에 있고 7칸 상한을 지킨다).
+
+커밋: `f4366d8f1` 출시 이력 · `535999b47` 10.4 · `f7fc20f4c` 통합 상태.
+
+**1) 보완 10.4 「New words!」(구현)**
+- 섬 3 마지막 유닛 뒤 홈 풀밭에 「New words!」 표지가 선다.
+  - 낱말 10개를 글자만 보고 그림 셋에서 고른다. 고르기 전에는 소리가 없다.
+  - 8개 이상이면 통과다. 통과하면 오늘의 책이 「Read by myself」 책을 먼저 권한다.
+  - 못 해도 막는 것은 없다. 유닛 넷을 마칠 때마다 다시 권한다.
+- 낱말 풀은 14개다: cape chest crab flag gate globe gull lamp pot rug scarf stamp tag yarn.
+  - 조건은 넷이다: 섬 3 규칙으로 읽힘 · 섬 1~3 코스와 자주 쓰는 낱말에 없음 · 저장소에 그림이 있음 · 3~5글자.
+  - 검토 중에 `crown` 을 뺐다. 섬 3 은 `ow` 를 긴 o 로 가르치기 때문이다.
+- 보호자 화면에서 「읽었어요」 5낱말을 한 번 표시할 수 있다(선택).
+- 저장: 기존 퀴즈 영수증(`kids_curriculum_quiz_receipts`)은 답 5개 · 유닛 통과 · 보상에 묶여 있어 맞지 않는다. 그래서 결과는 기기에, 통과는 아이 id 쿠키에 둔다.
+  - DB 계획(적용 안 함): 표 `play_decode_checks`(child · guardian · attempt UNIQUE · correct 0..10 · passed 서버 계산 · wrong_words · guardian_read_words ≤5), 보호자 SELECT RLS, SECURITY DEFINER RPC `play_decode_check_write` · `play_decode_check_mark_read`.
+  - 틀린 낱말을 복습에 넣으려면 `play_review_receipts.source` 칸이 필요하다. 이 칸이 없으면 아직 안 배운 낱말이 「만난 낱말」로 잡힌다.
+  - 되돌리기는 DROP FUNCTION ×2 · DROP TABLE 이다(별도 승인).
+- 섬 3 코스가 개발에 서기 전이라 fixture `#decode` 장면과 시험으로 확인했다.
+  - 관련 시험 165 통과(decode 22 · 화면 8 · events 34 · 영향 101) · tsc 0 · eslint 오류 0 · ai-slop 0.
+- 한계 셋:
+  - 풀이 14낱말이라 다시 할 때 낱말이 겹친다. 그림을 더 들여와야 넓어진다.
+  - 고른 뒤 소리는 기기 TTS 다(녹음 wav 없음).
+  - 그림 단추의 화면 읽기 이름은 「Picture 1~3」이다. 낱말을 이름으로 주면 글자 맞추기가 되기 때문이다.
+
+**2) 보완 10.3 다시 말하기·다시 쓰기 — 구현 계획(구현 안 함)**
+
+21차 초안과 코드가 다른 점(직접 대조함):
+- **기존 응답 칸에는 담을 수 없다.**
+  - `play_record_book_read` 는 응답 수를 질문 수(최대 3) 이하로 막는다(17차 up.sql:108). 저장할 때 `{index, choice, correct}` 만 남긴다.
+  - 읽는 쪽 `validResponses` 는 길이가 3을 넘으면 null 을 돌려준다(`app/kids/_data/play-motto-db.ts:50`). 그러면 그 읽기 기록 전체가 버려진다.
+  - 그래서 기기 저장이 기본안이다.
+- 혼자·같이 읽기는 `PaperTodayReader` 가 아니라 `TodayBookReader` 를 쓴다(`PlayTodayBook.tsx:187`). 그래서 들어갈 자리는 `PlayTodayBook` 의 단계 기계다.
+- `story-books.ts` 는 생성 파일이라 손으로 고치지 않는다. 재료는 꾸러미 `BookMaterials.retell`(그림 3장과 장면 낱말) · `patterns` · `allowed_sentences` 다(`lib/play-content/motto.ts:76`). 다만 `bundleToTodayBook`(`today-book-shelf.ts:106`)이 이 칸들을 옮기지 않는다.
+- `validSceneOrder` · `validSentenceBuild` 는 `/kids/media` 로컬 경로만 받는다(`contracts.ts:105`). 책 그림은 http 주소라 검사 함수만 따로 만든다.
+- ③에는 `sentence-build` 보다 `WriteFrame` 이 맞다. `sentence-build` 는 정답 문장을 먼저 들려주므로 받아쓰기가 된다.
+
+화면 흐름(오늘의 책만 · 같은 책은 기기에서 한 번):
+- 구간 라(섬 6):
+  1. 읽기 → 질문 → **읽기 기록 전송(지금 그대로 · 먼저 끝남)**
+  2. 새 단계 `retell`: 입구 「Tell the story」, 건너뛰기는 늘 보인다.
+  3. ① 그림 셋 차례 놓기(`SceneOrderActivity` 재사용)
+  4. ② 그림 보며 1~2문장(`SayRetell` 재사용). First·Then 들려주기 단추를 더하고, 첫머리를 들었으면 「스스로」에서 뺀다. 웹은 「소리 내어 말했어요」 단추만 둔다.
+  5. ③ 낱말 타일로 한 문장(`WriteFrame`). 자판 쓰기는 보류.
+  6. 끝
+- 섬 5: ①만.
+- 섬 1~4: 없음.
+- 재료가 없는 걸음은 건너뛴다.
+- `PlayTodayBook` 에 `island` prop 이 필요하다. 섬 5 아이도 4단계 책을 받기 때문이다.
+
+바뀔 파일:
+
+| 파일 | 바뀌는 것 |
+| --- | --- |
+| `lib/play-content/book-reads.ts` | `TodayBook` 선택 칸 · `retellStepsFor(book, island, source)` · 다시 말하기 재료 검사 |
+| `lib/play-content/today-book-shelf.ts` | retell · patterns · allowed_sentences 를 옮긴다(읽기 매핑만) |
+| `components/kids/PlayTodayBook.tsx` | `'retell'` 단계 · `island` prop · 기록 호출은 그대로 |
+| `components/kids/papercut/PaperTodayBookSteps.tsx` | 새 `PaperTodayRetell` 장면(별·도장 없음) |
+| `components/kids/activities/MottoActivity.tsx` | `SayRetell` 에 선택 prop 두 개(`frameAudio` · `onSkip`). prop 이 없으면 지금 그대로 |
+| `components/kids/PlayHomeView.tsx` · `PlayCompleteView.tsx` | `island` 를 넘긴다 |
+| 새 `lib/play-device/retell-done.ts` | 기기 저장(`more-bookmark.ts` 꼴) |
+| `lib/analytics/events.ts` | 바꾸지 않는다. 기존 `start` · `advance` · `complete` × `scene-order` · `say-frame` · `write-frame` 을 쓴다 |
+
+저장한다 — 기기 localStorage 만 · DB 변경 0:
+- `{bookId, steps 0~3, skipped, at}`
+- 보호자 숫자는 그 기기에서만 보인다. 계단 근거에는 넣지 못한다.
+- 서버 숫자가 꼭 필요하면 새 함수 `play_record_retell` 와 하루·책 UNIQUE 표를 따로 승인받는다. `play_record_book_read` 는 건드리지 않는다.
+
+저장하지 않는다:
+- 녹음(보호자가 켰을 때만 기기)
+- 말한 글 · 인식 결과 · 조각 문장
+- 점수 · 길이 · 속도 · 문법 고침 · 실시간 AI
+- 보상 0
+
+시험:
+- `retellStepsFor` 섬별 걸음 수(6=3 · 5=1 · 1~4=0 · `more`/`shelf`=0 · 재료 없으면 뺌)
+- 매핑 스냅샷
+- retell 동안 서버 요청 0
+- 기록은 정확히 1회(건너뛰기·도중에 닫기 포함)
+- 보상 함수 호출 0
+- 같은 책은 한 번
+- 키보드만으로 끝까지
+- 아이 화면 한국어 0
+- 발음 점수 0
+- `SayRetell` 의 지금 동작 회귀
+
+「살아 있는 영어 세계」 §6 「다시 놀기」와 겹침:
+
+| 조각 | 10.3 | 다시 놀기 | 겹침 | 제안 |
+| --- | --- | --- | --- | --- |
+| 대상 책 | 구간 라 오늘의 책(대부분 들여온 책) | 자체 이야기만(섬 1~3) | 없음 | 따로 |
+| 장면 차례 | ① 그림 셋 | 「차례 놓기」 → 장면 속 물건 옮기기 | 부분 | `SceneOrderActivity` 공유 · 주인 10.3 |
+| 다시 말하기 | ② First/Then | 섬 6 에서 다시 말하기로 이어짐 | 같음 | `SayRetell` 공유 · 주인 10.3 |
+| 다시 쓰기 | ③ 낱말 타일 | 「만들기」 낱말 타일 | 같음 | `WriteFrame` 공유 · 자판은 한 번에 결정 |
+| 인형극 재연 | 없음 | 문장 띠 → 장면 재연 | 없음 | 다시 놀기 소유 |
+| 들어가는 자리 | 책 끝 | 다 읽은 뒤 | 같음 | `retell` 단계 하나, 다시 놀기는 그 앞 걸음 |
+| 섬 1~4 | 없음 | 섬 1~3 에 있음 | **충돌 C2** | 시험을 「말하기·쓰기 단계 0」으로 좁힌다 |
+| 보상 | 없음 | 「책의 섬」이 완독 때 떠오름 | 부분 | 완독에만 묶는다 |
+| 저장 | 숫자 · 기기 | 서버 모양 불변 · 세계는 기기 | 부분 | `lib/play-device/` 공유 |
+| 보호자 보고 | 수만 | 해낸 말을 문장으로(§8) | **충돌 C3** | 다시 말하기는 문장 보고에서 뺀다 |
+| 실시간 AI | 없음 | 정해 둔 말만 | 같음 | 공통 금지 |
+
+충돌:
+- **C1**: 끝 화면 `PaperTodayDone` 에 별 셋·도장이 있다(`PaperTodayBookSteps.tsx:170`). 다시 말하기 뒤에 나오면 그 보상처럼 보인다. 제안: 다시 말하기를 거친 날에는 별·도장 없이 닫는다.
+- **C4**: §6 「섬 6: 다시 놀기 → 다시 말하기 → 다시 쓰기」는 섬 6 자체 이야기를 전제한다. 하지만 지금 자체 이야기는 섬 1~3 뿐이다. §6 문구를 고치거나 섬 6 이야기 계획을 확인해야 한다.
+
+결정 대기:
+- 저장(기기만 / 새 함수 승인)
+- ③ `WriteFrame` · 자판 보류
+- C1
+- First/Then 클립 둘을 낭독 검증 절차로 만들지
+- 재료가 채워진 구간 라 책 수는 조회하지 않았다(구현 전 재고 확인)
+
+**3) 출시 이력(계획 · 적용 안 함)**
+- `scripts/play/bundle/dev-channel/release-history.sql` `2466f904cd212e0ddc18f3307c2fdbabfcb6d8a32e586ca813961930297263e5`
+- 되돌리기 `release-history.rollback.sql` `f29703eb1653bfb5845d8f5aefe6ab05cba996fc2eb3eb367e1efa06405902a8`. 표 DROP 이라 이력이 지워진다. 별도 승인.
+- 덧붙이기 전용 표 `play_bundle_release_log` 를 둔다. `play_bundle_releases` 에 INSERT/UPDATE 가 있을 때마다 트리거가 한 행씩 쌓는다.
+- 백필은 4행이다: 지금 default `colors-race-01-release@1` 과 예전 default `sound-island-launch@1~3`(읽기 SELECT 로 확인).
+- 앱은 「dev 로 나간 적 있고 · default 였던 적 없고 · 지금 default 가 아니고 · created_by 없는」 꾸러미만 default history 에서 뺀다. 그래서 dev 행을 지워도 계속 빠진다. 표가 없으면 옛 규칙으로 돌아간다(PGRST205 · 42P01).
+- 적용 순서는 2b 다: 함수 뒤, release 앞. 러너 `--check-only` 를 통과했고, 시험 40 이 통과했다.
+- 가장자리: 앱은 이력을 한 번에 읽는다. PostgREST 1,000행 상한에 가까워지면 집계 RPC 로 바꿔야 한다.
+
+**4) 통합 가지 상태 한 쪽**
+- 통합 가지의 `docs/vocaflow-2.0/PLAY_INTEGRATION_STATUS.md` 에 정리했다.
+- main 보다 241 앞서고 70 뒤처졌다. 지금 합치면 충돌이 6개다: 음성 대기열 5 · `PLAY_CONTRACT_HANDOFF.md`.
+- 이미 DB 에 있는 것: 방법 정렬 칸(`schema_migrations` 미기록), 읽기 기록 함수 17차 판, 검사 아이 셋.
+- 승인 대기 SQL 은 A1~A6 · B1/B1′ · C1 이다.
+- 운영에서 보이는 것: 아이 여정·오프라인 영어, 첫 읽기만 별 앱 계산. 이 별 계산은 DB 쪽 B1 과 같은 날 넣어야 12-26 부터 어긋나지 않는다.
