@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/__tests__/paper-decode-check.test.tsx
 // @vitest-environment happy-dom
-// 보완 10.4 「New words!」 — 글자만 보이고 그림 셋에서 고른다 · 고르기 전 소리 0 · 첫 고름만 센다 · 8/10 통과 · 키보드로 끝까지 · 아이 화면 한국어 0.
+// 보완 10.4 「New words!」 — 글자만 보이고 그림 셋에서 고른다 · 확인 중 낱말 소리 0(보완 11) · 첫 고름만 센다 · 8/10 통과 · 키보드로 끝까지 · 아이 화면 한국어 0.
 // 홈(PaperHome)은 권할 때만 표지를 세운다.
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
@@ -11,7 +11,8 @@ import { PapercutRoot } from '../PapercutRoot'
 import type { PaperHomeProps } from '../contracts'
 import { DECODE_PICTURES, pickDecodeItems } from '@/lib/play-content/decode-check'
 
-const mocks = vi.hoisted(() => ({ sfx: vi.fn(), sfxStep: vi.fn(), track: vi.fn() }))
+const mocks = vi.hoisted(() => ({ sfx: vi.fn(), sfxStep: vi.fn(), track: vi.fn(), speak: vi.fn() }))
+vi.mock('@/lib/play-content/speak', async importOriginal => ({ ...(await importOriginal<object>()), speakEnglish: mocks.speak }))
 vi.mock('@/lib/play-content/sfx', async importOriginal => ({ ...(await importOriginal<object>()), sfx: mocks.sfx, sfxStep: mocks.sfxStep, sfxDawnBird: vi.fn() }))
 vi.mock('@/lib/analytics/client', () => ({ track: mocks.track }))
 vi.mock('next/image', () => ({ default: ({ src, alt, className }: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement('img', { src, alt: alt ?? '', className }) }))
@@ -28,9 +29,9 @@ const byText = (text: string) => [...host.querySelectorAll<HTMLButtonElement>('b
 const click = (el: Element | undefined) => { if (!el) throw new Error('missing element'); act(() => { el.dispatchEvent(new MouseEvent('click', { bubbles: true })) }) }
 const frame = () => act(async () => { await new Promise(resolve => setTimeout(resolve, 40)) })
 
-function renderCheck(say = vi.fn(), onDone = vi.fn(), onClose = vi.fn()) {
-  act(() => root.render(<PapercutRoot screen="activity"><PaperDecodeCheck childId={child} attempt={1} say={say} onDone={onDone} onClose={onClose} /></PapercutRoot>))
-  return { say, onDone, onClose }
+function renderCheck(onDone = vi.fn(), onClose = vi.fn()) {
+  act(() => root.render(<PapercutRoot screen="activity"><PaperDecodeCheck childId={child} attempt={1} onDone={onDone} onClose={onClose} /></PapercutRoot>))
+  return { say: mocks.speak, onDone, onClose }
 }
 
 describe('PaperDecodeCheck', () => {
@@ -51,16 +52,16 @@ describe('PaperDecodeCheck', () => {
     expect(mocks.track).toHaveBeenCalledWith({ name: 'play_decode_check_opened', props: { attempt: 1 } })
   })
 
-  it('plays the word only after the choice, and counts only the first choice', () => {
+  it('says no word even after the choice (보완 11), and counts only the first choice', () => {
     const { say } = renderCheck()
     const wrong = (items[0].answer + 1) % 3
     click(byLabel(`Picture ${wrong + 1}`))
-    expect(say).toHaveBeenCalledTimes(1)
-    expect(say).toHaveBeenCalledWith(items[0].word)
+    expect(say).not.toHaveBeenCalled()
+    expect(host.querySelector('audio')).toBeNull()
     expect(byLabel(`Picture ${wrong + 1}`)!.getAttribute('aria-pressed')).toBe('true')
     expect(byLabel(`Picture ${items[0].answer + 1}`)!.dataset.state).toBe('answer')
     click(byLabel(`Picture ${items[0].answer + 1}`))
-    expect(say).toHaveBeenCalledTimes(1)
+    expect(say).not.toHaveBeenCalled()
     expect(byLabel(`Picture ${wrong + 1}`)!.getAttribute('aria-pressed')).toBe('true')
   })
 

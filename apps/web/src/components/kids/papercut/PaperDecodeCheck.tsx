@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/PaperDecodeCheck.tsx
 // 보완 10.4 「New words!」 — 섬 3 끝, 처음 보는 짧은 낱말 열 개를 글자로만 읽고 그림 셋에서 고른다(PLAY_METHOD_ALIGNMENT_DESIGN §10.4).
-// 고르기 전에는 소리가 나지 않는다. 고른 뒤에만 그 낱말을 들려준다(say). 첫 고름만 센다 · 여덟 이상이면 통과.
+// 확인 중에는 낱말 소리를 내지 않는다(보완 11 — 고르기 전·후 모두). 첫 고름만 센다 · 여덟 이상이면 통과.
 // 발음 점수·녹음·걸린 시간은 없다. 기록(onDone)과 저장은 부르는 쪽이 한다 — 이 화면은 무엇도 잠그지 않는다.
 // 아이 화면 글은 영어만.
 'use client'
@@ -11,7 +11,6 @@ import { CutButton, CutPaper } from './CutPaper'
 import { seedOf } from './cut-shapes'
 import { PipFigure, type PipState } from './art'
 import { sfx } from '@/lib/play-content/sfx'
-import { speakEnglish } from '@/lib/play-content/speak'
 import { track } from '@/lib/analytics/client'
 import { DECODE_PICTURES, DECODE_POOL, pickDecodeItems, scoreDecodeCheck, type DecodeItem, type DecodeScore } from '@/lib/play-content/decode-check'
 
@@ -26,11 +25,9 @@ export interface PaperDecodeCheckProps {
   /** 열 번째 고름이 끝났을 때 한 번 */
   onDone: (result: { items: DecodeItem[]; score: DecodeScore }) => void
   onClose: () => void
-  /** 고른 뒤 낱말 소리(기본: 기기 영어 음성) — 고르기 전에는 부르지 않는다 */
-  say?: (word: string) => void
 }
 
-export function PaperDecodeCheck({ childId, attempt, again = [], pool = DECODE_POOL, pictures = DECODE_PICTURES, onDone, onClose, say = speakEnglish }: PaperDecodeCheckProps) {
+export function PaperDecodeCheck({ childId, attempt, again = [], pool = DECODE_POOL, pictures = DECODE_PICTURES, onDone, onClose }: PaperDecodeCheckProps) {
   const items = useMemo(() => pickDecodeItems(childId, attempt, pool, again), [childId, attempt, pool, again])
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<(number | null)[]>(() => items.map(() => null))
@@ -50,7 +47,6 @@ export function PaperDecodeCheck({ childId, attempt, again = [], pool = DECODE_P
     const next = answers.map((value, i) => (i === index ? choice : value))
     setAnswers(next)
     sfx(choice === item.answer ? 'correct' : 'paper-tick')
-    say(item.word)
     requestAnimationFrame(() => nextRef.current?.focus())
   }
   function advance() {
