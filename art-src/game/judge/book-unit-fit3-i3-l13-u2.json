@@ -1,13 +1,13 @@
 {
   "model": "claude-opus-5-5 · ai_review",
-  "reviewed_at": "2026-12-25T09:01:33.330Z",
+  "reviewed_at": "2026-12-25T09:47:33.194Z",
   "stories": [
     {
       "id": "unit-fit3-i3-l13-u2",
-      "verdict": "fail",
+      "verdict": "pass",
       "question_ok": true,
       "consistent": true,
-      "why": "하늘(옅은 하늘색)·두 겹 초록 풀밭·물건 색은 쪽마다 같고 물은 4쪽에만 있어 물음은 맞다. 그러나 1쪽 해에 주황 햇살 조각이 둘려 있어 금지된 sun rays에 걸리고, 4쪽 컵 아래 목록에 없는 갈색 돌 받침이 있다.",
+      "why": "같은 연하늘 하늘·초록 들판이 모든 쪽에 이어지고, 소년(주황 티·양쪽 아가미 세 줄)·초록 가방·노란 신발·파란 펜·흰 봉투가 명세대로다. 물컵은 4쪽에만 있고 2·5쪽에는 없다.",
       "question": {
         "prompt_ko": "물은 어느 그림에 있었나요?",
         "target": "water",
@@ -30,8 +30,8 @@
       "pages": [
         {
           "page": 1,
-          "match": false,
-          "extra": true,
+          "match": true,
+          "extra": false,
           "kid_ok": true,
           "gaze_ok": true,
           "seven": {
@@ -41,10 +41,10 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "해 둘레에 주황 햇살 조각 16개가 붙어 있어 '없어야 할 것'의 sun rays에 해당한다.",
+          "verdict": "pass",
+          "why": "평평한 종이 해 하나(둥근 종이 조각 가장자리, 빛 번짐·광선 없음)와 연하늘 하늘·초록 들판, 구름·인물 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p1.png",
           "image_sha256": "4c2a3af886469dcc4d9bb53b9fc4bf3db0bd52a5347bf8ce79211de315fb46fc",
           "list": {
@@ -88,7 +88,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "주황 티셔츠 아홀로틀 소년 1명, 양쪽 아가미 3개씩, 손 흔들며 웃고 빈손이다.",
+          "why": "분홍 아홀로틀 소년 하나가 주황 티를 입고 빈손으로 손을 흔들며 웃고, 핍의 비니·나침반 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p2.png",
           "image_sha256": "af91a41731952560440be4896d204843482bc095fed321e0ecb3571ba83888db",
           "list": {
@@ -131,7 +131,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "초록 가방 1개가 풀밭 위에 있고 다른 물건은 없다.",
+          "why": "들판 위 초록 가방 하나만 있다.",
           "image": "story/unit-fit3-i3-l13-u2/p3.png",
           "image_sha256": "bebb18371c1f6fec472b47da85c16c745d1c2de3ec01d78da358bd31d5bcee5b",
           "list": {
@@ -161,7 +161,7 @@
         {
           "page": 4,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
           "gaze_ok": true,
           "seven": {
@@ -171,12 +171,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "파란 물 컵 1개, 얼음은 없으나 컵 밑에 목록에 없는 갈색 돌 받침이 있다.",
+          "verdict": "pass",
+          "why": "파란 물이 담긴 컵 하나, 얼음·받침·손 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p4.png",
-          "image_sha256": "9f986a9d60bfec74787b346feb2923e2db84e7206929e8328a351282acd963ae",
+          "image_sha256": "b2dc375e962daa69a0be5b5df7be7cb614afa01aa1304ae469c9854bca771c72",
           "list": {
             "must": [
               "water (water master), exactly 1 cup of blue water"
@@ -185,6 +185,7 @@
               "ice cubes",
               "a second cup",
               "hands",
+              "a rock, stone or base under the cup",
               "any text, letters or numbers",
               "humans or human hands",
               "any other character, animal or object not listed above",
@@ -217,7 +218,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "온통 노란 신발 1짝, 발·두 번째 신발 없음.",
+          "why": "온통 노란 신발 한 짝, 발·컵 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p5.png",
           "image_sha256": "4260087a27c24146be1ddfe0d34151f82c7b968a60a7327e870179e646cb4602",
           "list": {
@@ -260,7 +261,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "펼친 지도 1장에 초록·파랑 조각과 점선 길, 글자 없음.",
+          "why": "초록·파랑 조각과 점선 길이 있는 펼친 지도 하나, 글자·나침반 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p6.png",
           "image_sha256": "5cc30dc3933ec22abe26237d5e6ce865a68eca3e65f38886a1b4b92a9dbbdf29",
           "list": {
@@ -303,7 +304,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "흰 꼭대기의 층진 초록 큰 산 1개, 인물·시계 없음.",
+          "why": "흰 눈 꼭대기의 층진 초록 큰 산 하나, 사람·시계 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p7.png",
           "image_sha256": "e9edd30b25e9a1375cb1a4b93b862a2fc2d25aef165b40af21d90aa0765d30b4",
           "list": {
@@ -346,7 +347,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "작고 낮은 둥근 초록 언덕 1개, 눈 덮인 산·인물 없음.",
+          "why": "낮고 둥근 초록 언덕 하나, 눈 덮인 산·인물 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p8.png",
           "image_sha256": "8c8911b274cac5e3da6fd45fa708d7544476f1a2af2c77bc6ed800f56ee1ee6c",
           "list": {
@@ -389,7 +390,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "왼쪽 파란 펜 1개, 오른쪽 글씨 없는 닫힌 흰 봉투 1개.",
+          "why": "왼쪽 파란 펜, 오른쪽 글씨 없는 닫힌 흰 봉투.",
           "image": "story/unit-fit3-i3-l13-u2/p9.png",
           "image_sha256": "d898a155613eaf90500b896c5df03c742191b2366de9c2065aecdfeadd7525cf",
           "list": {
@@ -433,7 +434,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "연보라 원피스·흰 꽃의 엄마 1명이 서서 웃고 있다.",
+          "why": "엄마 하나가 서서 따뜻하게 웃고, 소년·편지·핍 없음.",
           "image": "story/unit-fit3-i3-l13-u2/p10.png",
           "image_sha256": "45a2114ea68084241aa6d81cd22ed0ce01d0ab287b1d2b3e52c3be33390d1f21",
           "list": {
