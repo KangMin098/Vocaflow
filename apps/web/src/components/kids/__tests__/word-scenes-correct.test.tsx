@@ -46,7 +46,7 @@ async function finishFirst(motion: boolean, quietScenes = false) {
   await act(async () => { await new Promise(r => setTimeout(r, 0)) })
 }
 
-describe('낱말 뜻 장면은 맞힌 뒤에만', () => {
+describe('낱말 뜻 장면은 틀린 뒤에만 건너뛴다(28차)', () => {
   it('첫 응답이 맞으면 그 활동 자리(0)의 장면을 띄운다', async () => {
     mocks.correct = true
     await finishFirst(true)
@@ -58,10 +58,10 @@ describe('낱말 뜻 장면은 맞힌 뒤에만', () => {
     await finishFirst(true)
     expect(mocks.show).not.toHaveBeenCalled()
   })
-  it('맞고 틀림이 없는 활동(null) 뒤에도 건너뛴다', async () => {
+  it('맞고 틀림이 없는 활동(null) 뒤에는 띄운다', async () => {
     mocks.correct = null
     await finishFirst(true)
-    expect(mocks.show).not.toHaveBeenCalled()
+    expect(mocks.show).toHaveBeenCalledWith(0)
   })
   it('이야기가 나오는 날(M5)에는 맞혀도 부르지 않는다', async () => {
     mocks.correct = true

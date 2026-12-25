@@ -337,8 +337,8 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
       if (onProgress) await onProgress(next.index, attempt); else saveSession(next)
       if (token !== generation.current) return
       if (motion && next.index < activityCount) {
-        // 낱말 뜻 장면은 맞힌 뒤에만(26차 조율 19:20) — 틀렸거나 맞고 틀림이 없는 활동(firstCorrect null) 뒤에는 그 자리를 건너뛴다
-        if (attempt.firstCorrect === true) await wordScenes.show(session.index)
+        // 낱말 뜻 장면은 틀린 뒤에만 건너뛴다(28차 조율 00:10 · 게시판 14) — 맞혔거나 맞고 틀림이 없는 활동(firstCorrect null) 뒤에는 띄운다
+        if (attempt.firstCorrect !== false) await wordScenes.show(session.index)
         if (token !== generation.current) return
         await activityCover.cover(() => { wordScenes.clear(); if (token === generation.current) { retryAttempt.current = null; setSession(next); setBegun(false) } })
       }

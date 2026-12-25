@@ -86,8 +86,11 @@ export function handledWords(a: KidsActivity): KidsWord[] {
   }
 }
 const SPELLING: ReadonlySet<KidsActivity['kind']> = new Set(['letter-tiles', 'missing-letter', 'spell-pick', 'write-picture', 'read-pick'])
-/** 맞고 틀림을 가리지 않는 활동(attempt.firstCorrect 가 늘 null — ExpandedActivity · RepeatActivity) */
-export const UNGRADED: ReadonlySet<KidsActivity['kind']> = new Set(['picture-card', 'chant', 'picture-match', 'word-bingo', 'repeat', 'trace', 'book'])
+/**
+ * 뜻 장면을 잡지 않는 활동. 28차 조율(00:10) 게시판 14 결정: 맞고 틀림이 없는 활동(카드 보기 · 챈트 · 그림 짝 · 빙고 · 따라 말하기,
+ * firstCorrect 가 늘 null) 뒤에도 띄운다(앱은 firstCorrect !== false 면 띄운다). 따라 쓰기 · 책 읽기만 남는다(다룬 낱말도 없다).
+ */
+export const UNGRADED: ReadonlySet<KidsActivity['kind']> = new Set(['trace', 'book'])
 type Option = { index: number; plan: PlannedScene; rank: number }
 
 /** 한 활동 뒤에 놓을 수 있는 장면들. rank 0 = 뜻 · 글자, 1 = 물건 기계(뜻이 옅다) */

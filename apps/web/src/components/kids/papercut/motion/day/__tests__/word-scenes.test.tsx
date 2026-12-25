@@ -23,7 +23,11 @@ const one = buildIslandOne(), two = buildLetterIsland(), all = [...one.courses, 
 describe('낱말 → 장면 계획', () => {
   it('하루 둘까지, 잇달아 넣지 않고, 마지막 활동 뒤에는 없다', () => { for (const c of all) { const at = [...planScenes(c, WORD_ART).keys()].sort((a, b) => a - b); expect(at.length).toBeLessThanOrEqual(2); if (at.length === 2) expect(at[1] - at[0]).toBeGreaterThan(1); for (const i of at) expect(i).toBeLessThan(c.activities.length - 1) } })
   it('방금 끝낸 활동에서 아이가 다룬 낱말이고, 소리는 그 활동의 녹음이다. 하루에 같은 낱말은 한 번', () => { for (const c of all) { const p = planScenes(c, WORD_ART); expect(new Set([...p.values()].map(s => s.word)).size).toBe(p.size); for (const [i, s] of p) { const w = handledWords(c.activities[i]).find(x => x.word.toLowerCase() === s.word); expect(w, `${c.id} ${s.word}`).toBeTruthy(); expect(s.audio).toBe(w!.audio) } } })
-  it('맞고 틀림을 가리지 않는 활동 뒤에는 잡지 않는다(앱은 맞힌 뒤에만 띄운다)', () => { for (const c of all) for (const i of planScenes(c, WORD_ART).keys()) expect(UNGRADED.has(c.activities[i].kind), `${c.id} ${c.activities[i].kind}`).toBe(false) })
+  it('따라 쓰기 · 책 읽기 뒤에는 잡지 않는다 · 맞고 틀림이 없는 활동 뒤에는 잡는다(28차 게시판 14)', () => {
+    const kinds = new Set<string>()
+    for (const c of all) for (const i of planScenes(c, WORD_ART).keys()) { expect(UNGRADED.has(c.activities[i].kind), `${c.id} ${c.activities[i].kind}`).toBe(false); kinds.add(c.activities[i].kind) }
+    expect(['picture-card', 'chant', 'picture-match', 'word-bingo', 'repeat'].some(k => kinds.has(k))).toBe(true)
+  })
   it('계획된 장면의 그림이 모두 있다', () => { const seen = new Set<string>(); for (const c of all) for (const s of planScenes(c, WORD_ART).values()) for (const src of sceneAssets(s, WORD_ART).images) seen.add(src); expect(seen.size).toBeGreaterThan(20); for (const src of seen) expect(existsSync(join(process.cwd(), 'public', src)), src).toBe(true) })
   it('고슴도치는 섬 2 의 글자 책상에만 있고 그 그림이 있다', () => { expect(deskFor({ unitId: 'sky-things' })).not.toHaveProperty('friend'); const f = (deskFor({ unitId: 'i2-l10-u1' }) as { friend: { name: keyof typeof FRIENDS; atlas: string } }).friend; expect(FRIENDS[f.name]).toBeTruthy(); expect(existsSync(join(process.cwd(), 'public', f.atlas))).toBe(true) })
   it('첫날 첫 활동 뒤에 해가 뜬다', () => { const c = one.courses.find(x => x.unitId === 'sky-things' && x.dayInUnit === 1)!; expect(planScenes(c, WORD_ART).get(0)).toMatchObject({ scene: 'weather', word: 'sun' }) })
