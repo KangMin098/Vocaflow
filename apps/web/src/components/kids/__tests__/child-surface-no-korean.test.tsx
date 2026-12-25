@@ -21,6 +21,8 @@ vi.mock('@/lib/play-content/sfx', () => ({ sfx: () => {}, sfxContext: () => null
 import { PetCommandPlay, PetRecallPlay, PetToyPlay } from '../PetPlay'
 import { PlayGarden } from '../PlayGarden'
 import { PlayAppOffline, PlayAppSplash, PlayAppUpdate } from '../app/PlayApp'
+import { KidsAvatar, KidsHoldExit, KidsJourney, KidsRewardStars, KidsRoomPreview } from '../KidsJourney'
+import { KIDS_COURSES } from '@/app/kids/_data/catalog'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 
 const REPO = path.resolve(__dirname, '../../../../../..')
@@ -33,16 +35,14 @@ const GUARDIAN = new Set([
   'PlayGuardianAccount.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianNotifications.tsx',
   'PlayGuardianScope.tsx', 'PlayGuardianWorksheets.tsx', 'PlayLearningPlan.tsx', 'PlayListenOnlySetting.tsx', 'PlayWeeklyReport.tsx',
   'app/ParentalGate.tsx', 'guide/AdultBand.tsx', 'guide/GuardianExploreCard.tsx', 'guide/GuardianGuideToday.tsx', 'guide/GuideWeekReport.tsx',
-  'KidsApp.tsx#AdultDialog', 'KidsJourney.tsx#KidsParentGate', 'PlayPraiseVoice.tsx#PlayPraiseRecorder',
+  'KidsApp.tsx#AdultDialog', 'KidsJourney.tsx#KidsParentGate', 'PlayOffline.tsx#PlayOfflinePreparationPanel', 'PlayOffline.tsx#OfflineUnlock', 'PlayOffline.tsx#OfflineGuardianTools', 'PlayLocalRecordings.tsx#PlayLocalRecordingPanel', 'PlayLocalRecordings.tsx#PlayHeardButton', 'PlayPraiseVoice.tsx#PlayPraiseRecorder',
   'app/PlayApp.tsx#PlayAppLogin', 'app/PlayApp.tsx#GuardianCorner', 'app/PlayApp.tsx#WeeklyNudgeToggle',
 ])
 /** 아직 한국어가 보이는 아이 화면(R9 다음 차례) — 고치면 여기서 뺀다. 새 파일은 여기에 넣지 않는다 */
 const CHILD_PENDING = new Set([
-  'KidsJourney.tsx', 'PlayBedtimeStory.tsx', 'PlayChantLibrary.tsx', 'PlayCompanions.tsx', 'PlayDuoGame.tsx', 'PlayExpedition.tsx',
-  'PlayFreeChoice.tsx', 'PlayFriendsBook.tsx', 'PlayGhostRun.tsx', 'PlayGraduationRoute.tsx', 'PlayGrowthTree.tsx', 'PlayHome.tsx',
-  'PlayInterestPicker.tsx', 'PlayLocalRecordings.tsx', 'PlayMarket.tsx', 'PlayMission.tsx', 'PlayMonthlyCollection.tsx', 'PlayMuseum.tsx',
-  'PlayOffline.tsx', 'PlayOpenCinema.tsx', 'PlayOpenRoom.tsx', 'PlayOriginalBooks.tsx', 'PlayReadAloud.tsx', 'PlaySeasonTrack.tsx',
-  'PlaySpaces.tsx', 'guide/GuideDictation.tsx',
+  'PlayCompanions.tsx', 'PlayDuoGame.tsx', 'PlayExpedition.tsx', 'PlayFreeChoice.tsx', 'PlayFriendsBook.tsx', 'PlayGhostRun.tsx',
+  'PlayGraduationRoute.tsx', 'PlayHome.tsx', 'PlayInterestPicker.tsx', 'PlayMarket.tsx', 'PlayMission.tsx', 'PlayMonthlyCollection.tsx',
+  'PlayMuseum.tsx', 'PlayOpenCinema.tsx', 'PlayOpenRoom.tsx', 'PlaySeasonTrack.tsx', 'PlaySpaces.tsx', 'guide/GuideDictation.tsx',
 ])
 /** R9 로 고친 아이 화면 — 남은 아이 화면 목록에 다시 넣을 수 없다 */
 const R9_FIXED = ['PetPlay.tsx', 'PlayGarden.tsx', 'guide/StemJourney.tsx', 'guide/StemEvidence.tsx', 'app/PlayApp.tsx']
@@ -150,6 +150,16 @@ describe('R9 렌더 검사 — 고친 아이 화면에 한국어가 없다', () 
     expect(host.querySelector('.play-garden-signquiz')).not.toBeNull()
     expect(koreanOn(host)).toEqual([])
     await act(async () => host.querySelector<HTMLButtonElement>('.play-garden-signquiz .play-garden-check-choices button')!.click())
+    expect(koreanOn(host)).toEqual([])
+  })
+
+  it('섬 길: 활동 길 · 별 · 얼굴 · 나가기 단추 · 방 미리보기(보호자 확인 창은 한국어 허용)', async () => {
+    const course = KIDS_COURSES[0]
+    await act(async () => root.render(<><KidsJourney course={course} cursor={1} known play={() => {}} /><KidsRewardStars earned={3} /><KidsAvatar profile={{ id: 'kid', name: 'Mina', avatar: 'leaf' }} /><KidsAvatar /><KidsHoldExit onOpen={() => {}} /></>))
+    expect(host.querySelectorAll('.kids-journey-stop').length).toBe(course.activities.length)
+    expect(koreanOn(host)).toEqual([])
+    await act(async () => root.render(<KidsRoomPreview complete onClose={() => {}} />))
+    expect(host.querySelector('.kids-room-dialog')).not.toBeNull()
     expect(koreanOn(host)).toEqual([])
   })
 

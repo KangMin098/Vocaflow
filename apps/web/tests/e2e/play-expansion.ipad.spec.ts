@@ -460,8 +460,8 @@ test('weekly magazine uses pictures and sound for story chant books and guardian
   await magazine.getByRole('button', { name: '다음 활동', exact: true }).click()
   for (const index of [1, 2]) {
     await magazine.getByRole('button', { name: `이번 주 ${index}번째 그림책 읽기`, exact: true }).click()
-    await expect(page.getByRole('dialog', { name: '그림책 다시 읽기', exact: true })).toBeVisible()
-    await page.getByRole('button', { name: '그림책 닫기', exact: true }).click()
+    await expect(page.getByRole('dialog', { name: 'Read the book again', exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Close the book', exact: true }).click()
   }
   await magazine.getByRole('button', { name: '매거진 안내 다시 듣기', exact: true }).focus(); await page.keyboard.press('Enter')
   await magazine.getByRole('button', { name: '보호자와 인쇄 놀이 확인', exact: true }).click()

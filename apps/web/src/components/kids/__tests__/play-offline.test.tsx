@@ -14,7 +14,7 @@ vi.mock('../offline/cache', () => ({ prepareOfflineCache: mocks.cache, registerO
 vi.mock('../offline/audio', () => ({ offlineAudioSupported: () => true, prepareOfflineAudio: async () => ({ play: mocks.play, stop: mocks.stop, close: vi.fn() }) }))
 vi.mock('../useKidsAudio', () => ({ useKidsAudio: () => ({ play: mocks.play, stop: mocks.stop, retry: mocks.play, failed: false, activeSrc: null }) }))
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
-vi.mock('../Activities', () => ({ KidsActivityView: (props: { onComplete: (attempt: unknown) => Promise<void> }) => { mocks.props(props); return <button aria-label="활동 마침" onClick={() => void props.onComplete({ activityId: KIDS_COURSES[0].activities[0].id, kind: 'listen', assisted: false, firstCorrect: true, firstResponse: ['sun'] }).catch(() => {})}/> } }))
+vi.mock('../Activities', () => ({ KidsActivityView: (props: { onComplete: (attempt: unknown) => Promise<void> }) => { mocks.props(props); return <button aria-label="mock finish" onClick={() => void props.onComplete({ activityId: KIDS_COURSES[0].activities[0].id, kind: 'listen', assisted: false, firstCorrect: true, firstResponse: ['sun'] }).catch(() => {})}/> } }))
 const course = KIDS_COURSES[0]
 function session(): OfflineSession { return { preparation: { version: 1, guardianId: 'parent', childId: 'child', preparedAt: '2026-12-08T03:00:00Z', serverDate: '2026-12-08', current: { course, initialIndex: 0 }, next: null, assets: [] }, attempts: [], acknowledged: [], revision: 'r1', key: {} as CryptoKey, salt: 'salt' } }
 let host: HTMLDivElement, root: Root
@@ -39,13 +39,13 @@ describe('offline UI persistence boundaries', () => {
     }
   })
   it('waits for durable storage before advancing and keeps the same activity after failure', async () => {
-    await render(); await unlock(); await click('준비한 활동 시작')
+    await render(); await unlock(); await click('Start')
     let reject!: (error: Error) => void; mocks.append.mockImplementation(() => new Promise((_resolve, fail) => { reject = fail }))
-    await click('활동 마침'); expect(host.querySelector('[data-offline-index]')?.getAttribute('data-offline-index')).toBe('0')
+    await click('mock finish'); expect(host.querySelector('[data-offline-index]')?.getAttribute('data-offline-index')).toBe('0')
     await act(async () => reject(new Error('quota')))
-    expect(host.textContent).toContain('기기에 저장하지 못했어요'); expect(host.querySelector('[data-offline-index]')?.getAttribute('data-offline-index')).toBe('0')
+    expect(host.textContent).toContain('We could not save that'); expect(host.querySelector('[data-offline-index]')?.getAttribute('data-offline-index')).toBe('0')
     const next = session(); next.attempts = [{ index: 1, attempt: { activityId: course.activities[0].id, kind: 'listen', assisted: false, firstCorrect: true, firstResponse: ['sun'] } }]; mocks.append.mockResolvedValue(next)
-    await click('활동 마침'); expect(host.querySelector('[data-offline-index]')?.getAttribute('data-offline-index')).toBe('1'); expect(mocks.append.mock.calls[0][2]).toEqual(mocks.append.mock.calls[1][2])
+    await click('mock finish'); expect(host.querySelector('[data-offline-index]')?.getAttribute('data-offline-index')).toBe('1'); expect(mocks.append.mock.calls[0][2]).toEqual(mocks.append.mock.calls[1][2])
   })
   it('does not save an old child preparation after the panel unmounts', async () => {
     let resolve!: () => void; mocks.cache.mockImplementation(() => new Promise<void>(done => { resolve = done }))
@@ -58,11 +58,18 @@ describe('offline UI persistence boundaries', () => {
   })
   it('retains server conflicts and offers password-confirmed archive recovery', async () => {
     const pending = session(); pending.attempts = [{ index: 1, attempt: { activityId: course.activities[0].id, kind: 'listen', firstCorrect: false, assisted: false } }]; mocks.unlock.mockResolvedValue(pending); mocks.sync.mockRejectedValue(new OfflineSyncConflict('conflict'))
-    await render(); await unlock(); await click('보관한 응답 보내기'); expect(mocks.archive).not.toHaveBeenCalled(); expect(host.textContent).toContain('다른 기기와 응답 충돌')
+    await render(); await unlock(); await click('Send saved answers'); expect(mocks.archive).not.toHaveBeenCalled(); expect(host.textContent).toContain('다른 기기와 응답 충돌')
     await input('자료 관리 암호', 'password-123'); await act(async () => host.querySelector<HTMLInputElement>('input[type=checkbox]')!.click()); await click('충돌 응답 보관하고 다시 준비')
     expect(mocks.archive).toHaveBeenCalledWith(pending); expect(host.querySelector('h2')?.textContent).toBe('연결 없이 이어하기')
   })
+  it('R9: the child course screen shows no Korean outside the folded guardian panels', async () => {
+    const hangul = /[가-힣]/, guardian = '.play-offline-device-settings'
+    const korean = () => [...host.querySelectorAll('*')].filter(el => !el.closest(guardian)).flatMap(el => [...el.childNodes].filter(n => n.nodeType === 3 && hangul.test(n.textContent ?? '')).map(n => n.textContent).concat(['aria-label', 'title'].map(name => el.getAttribute(name) ?? '').filter(v => hangul.test(v))))
+    await render(); await unlock(); expect(host.querySelector('[data-offline-index]')).not.toBeNull(); expect(korean()).toEqual([])
+    await click('Start'); expect(korean()).toEqual([])
+    mocks.append.mockRejectedValue(new Error('quota')); await click('mock finish'); expect(host.textContent).toContain('We could not save that'); expect(korean()).toEqual([])
+  })
   it('permits pending sync after expiration but cannot begin another activity', async () => {
-    mocks.fresh.mockImplementation(() => { throw new Error('expired') }); await render(); await unlock(); expect(host.querySelector('[aria-label="준비한 활동 시작"]')).toBeNull(); expect(mocks.append).not.toHaveBeenCalled()
+    mocks.fresh.mockImplementation(() => { throw new Error('expired') }); await render(); await unlock(); expect(host.querySelector('[aria-label="Start"]')).toBeNull(); expect(mocks.append).not.toHaveBeenCalled()
   })
 })

@@ -124,7 +124,7 @@ describe('papercut course frame pieces', () => {
     const onOpen = vi.fn()
     paper(<KidsHoldExit onOpen={onOpen} />)
     expectPaperClean()
-    const exit = button('코스 나가기 확인')
+    const exit = button('Leave the course')
     expect(exit.querySelector('[data-papercut-art="PipHouse"]')).not.toBeNull()
     expect(exit.getAttribute('aria-describedby')).toBeTruthy()
     act(() => { exit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) })
@@ -136,7 +136,7 @@ describe('papercut course frame pieces', () => {
     try {
       const onOpen = vi.fn()
       paper(<KidsHoldExit onOpen={onOpen} />)
-      const exit = button('코스 나가기 확인')
+      const exit = button('Leave the course')
       act(() => { exit.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })) })
       expect(exit.dataset.holding).toBe('true')
       act(() => { vi.advanceTimersByTime(800) })

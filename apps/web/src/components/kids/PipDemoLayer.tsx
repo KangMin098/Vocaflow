@@ -63,7 +63,7 @@ export function PipDemoLayer({ kind }: { kind: KidsActivity['kind'] }) {
   return <div ref={layer} className="pip-demo-layer" data-kind={kind} data-running={running} hidden={!running}>
     {running && <>
       {frame && <span className="pip-demo-hand" aria-hidden="true" data-shown={frame.shown} data-pressed={frame.pressed} style={{ transform: `translate(${Math.round(frame.x)}px, ${Math.round(frame.y)}px)` }}><i className="pip-demo-ring" /><Pointer size={60} strokeWidth={2.2} /></span>}
-      <button type="button" className="kids-button pip-demo-skip" aria-label="핍 시범 건너뛰기" onClick={() => endRef.current()}><FastForward size={34} aria-hidden="true" /></button>
+      <button type="button" className="kids-button pip-demo-skip" lang="en" aria-label="Skip Pip's demo" onClick={() => endRef.current()}><FastForward size={34} aria-hidden="true" /></button>
     </>}
   </div>
 }

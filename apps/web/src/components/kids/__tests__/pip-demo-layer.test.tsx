@@ -89,10 +89,10 @@ describe('핍 시범 겹침 층', () => {
     await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={vi.fn()} />)
     await click('안내 듣고 활동 시작')
     await advance(100)
-    expect(control('핍 시범 건너뛰기')).toBeDefined()
-    await click('핍 시범 건너뛰기')
+    expect(control("Skip Pip's demo")).toBeDefined()
+    await click("Skip Pip's demo")
     expect(layer()?.hidden).toBe(true)
-    expect(control('핍 시범 건너뛰기')).toBeUndefined()
+    expect(control("Skip Pip's demo")).toBeUndefined()
     localStorage.clear()
     await act(async () => root?.unmount()); root = null
     await render(<KidsCoursePlayer course={{ ...course, id: 'again' }} initialProgress={0} onProgress={vi.fn()} />)

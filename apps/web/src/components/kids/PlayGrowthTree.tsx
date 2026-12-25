@@ -560,10 +560,9 @@ function nextTextEn(next: BadgeNext): ReactNode {
   return next.gate ? <>Next badge: listen right <b>{LISTEN_STAGE_GATE}%</b></> : <>Next badge</>
 }
 
-function nextText(next: BadgeNext): ReactNode {
-  return next.gate
-    ? <>듣고 바로 맞히기 <b>{LISTEN_STAGE_GATE}%</b> 넘으면 「{next.badge.name}」</>
-    : <>「{next.badge.name}」</>
+/** 화면 읽기 전용(kids-sr) 문장 — 보이는 글은 nextTextEn(영어). 글 마디가 아닌 문자열로 두어 R9 정적 검사가 보이는 글로 세지 않는다. */
+function nextText(next: BadgeNext): string {
+  return next.gate ? `듣고 바로 맞히기 ${LISTEN_STAGE_GATE}% 넘으면 「${next.badge.name}」` : `「${next.badge.name}」`
 }
 
 /**
@@ -580,7 +579,7 @@ function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; 
       <summary className="break-keep">
         <span className="play-badges-medal" aria-hidden="true"><Award size={26} /></span>
         <span className="play-badges-count"><EnKo en="Badges" ko="업적 배지" /> <b>{board.earned}</b></span>
-        {board.next && <small className="play-badges-next"><EnKo en={nextTextEn(board.next)} ko={<>다음 배지 {nextText(board.next)}</>} /></small>}
+        {board.next && <small className="play-badges-next"><EnKo en={nextTextEn(board.next)} ko={`다음 배지 ${nextText(board.next)}`} /></small>}
       </summary>
       <ul className="play-badges-families">
         {board.families.map(view => <li key={view.family} data-family={view.family}>
@@ -594,7 +593,7 @@ function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; 
               </li>
             })}
           </ul>
-          {view.next ? <p className="play-badges-left break-keep"><EnKo en={nextTextEn(view.next)} ko={<>다음 배지 {nextText(view.next)}</>} /></p> : <p className="play-badges-left break-keep" data-done="true"><EnKo en="All badges here!" ko="이 묶음 배지를 모두 받았어요" /></p>}
+          {view.next ? <p className="play-badges-left break-keep"><EnKo en={nextTextEn(view.next)} ko={`다음 배지 ${nextText(view.next)}`} /></p> : <p className="play-badges-left break-keep" data-done="true"><EnKo en="All badges here!" ko="이 묶음 배지를 모두 받았어요" /></p>}
         </li>)}
       </ul>
     </details>
@@ -879,7 +878,7 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
       <div className="play-tree-gauge" data-gate={listenGate ? 'listen' : undefined} role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
         <span style={{ '--gauge': `${percent}%` } as React.CSSProperties} />
         <p className="break-keep">{nextAt === null ? <EnKo en="Fully grown!" ko="나무가 다 자랐어요!" />
-          : listenGate ? <><EnKo en={<>Listen right <b>{listenGate.need}%</b> → {STAGE_NAMES_EN[stage]}</>} ko={<>듣고 바로 맞히기 {listenGate.need}% 넘으면 「{STAGE_NAMES[stage]}」{josaIGa(STAGE_NAMES[stage])} 돼요</>} /><small className="play-tree-gate-now">{listenGate.rate !== null ? <EnKo en={`Now ${listenGate.rate}%`} ko={`지금 ${listenGate.rate}%`} /> : <EnKo en="Listen 5 times to check" ko="듣기 5번 넘게 하면 재요" />}{onGate && <span className="play-tree-gate-go"><EnKo en=" · Tap to listen" ko=" · 눌러서 듣기 놀이" /></span>}</small></>
+          : listenGate ? <><EnKo en={<>Listen right <b>{listenGate.need}%</b> → {STAGE_NAMES_EN[stage]}</>} ko={`듣고 바로 맞히기 ${listenGate.need}% 넘으면 「${STAGE_NAMES[stage]}」${josaIGa(STAGE_NAMES[stage])} 돼요`} /><small className="play-tree-gate-now">{listenGate.rate !== null ? <EnKo en={`Now ${listenGate.rate}%`} ko={`지금 ${listenGate.rate}%`} /> : <EnKo en="Listen 5 times to check" ko="듣기 5번 넘게 하면 재요" />}{onGate && <span className="play-tree-gate-go"><EnKo en=" · Tap to listen" ko=" · 눌러서 듣기 놀이" /></span>}</small></>
           : <EnKo en={<>{STAGE_NAMES_EN[stage]} <b>{percent}%</b></>} ko={`「${STAGE_NAMES[stage]}」까지 ${percent}%`} />}</p>
       </div>
       {/* 막힌 단계 바로 연습: 게이지 위에 겹친 단추(높이를 늘리지 않는다) — 기존 「다음 놀이 1번」 입구로 가서 첫 시도 정답률이 쌓이는 듣기 놀이를 한다 */}

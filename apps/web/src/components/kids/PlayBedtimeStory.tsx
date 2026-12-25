@@ -35,12 +35,12 @@ export function PlayBedtimeStory({ activity, play, stop, playingAudio, onClose }
   useEffect(() => { setState(current => bedtimeStep(current, activity.pages[current.page].audio, playingAudio, activity.pages.length)) }, [playingAudio, activity.pages])
   const stopRef = useRef(stop); stopRef.current = stop
   useEffect(() => () => stopRef.current(), [])
-  return <dialog ref={dialog} className="play-bedtime" aria-label="잠자리 이야기" onCancel={event => { event.preventDefault(); stop(); onClose() }}>
-    <button type="button" className="kids-button play-bedtime-close" aria-label="잠자리 이야기 닫기" onClick={() => { stop(); onClose() }}><X aria-hidden /></button>
-    {state.done ? <div className="play-bedtime-end"><Moon size={96} aria-hidden /><p role="status">이야기 끝! 잘 자요.</p></div>
+  return <dialog ref={dialog} className="play-bedtime" lang="en" aria-label="Bedtime story" onCancel={event => { event.preventDefault(); stop(); onClose() }}>
+    <button type="button" className="kids-button play-bedtime-close" aria-label="Close the bedtime story" onClick={() => { stop(); onClose() }}><X aria-hidden /></button>
+    {state.done ? <div className="play-bedtime-end"><Moon size={96} aria-hidden /><p role="status">The end! Good night.</p></div>
       : <figure className="play-bedtime-page">
         <Image src={flatArt(page.image)} alt={page.imageAlt} width={960} height={600} unoptimized />
-        <figcaption><span aria-live="polite">{state.page + 1} / {activity.pages.length}쪽</span>{state.stopped && <button type="button" className="kids-button" onClick={() => { requested.current = -1; setState({ ...state, started: false, stopped: false }) }}>이어서 듣기</button>}</figcaption>
+        <figcaption><span aria-live="polite">Page {state.page + 1} / {activity.pages.length}</span>{state.stopped && <button type="button" className="kids-button" onClick={() => { requested.current = -1; setState({ ...state, started: false, stopped: false }) }}>Keep listening</button>}</figcaption>
       </figure>}
   </dialog>
 }

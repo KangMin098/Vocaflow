@@ -102,7 +102,7 @@ test('Kids live five-activity course survives closing its tab and completes with
   await expect(page.getByRole('list', { name: '오늘 코스의 다섯 활동' }).locator('li')).toHaveCount(5)
   const rewardsEnabled = await page.locator('.kids-wallet').count() > 0
   if (rewardsEnabled) await expect(page.locator('.kids-wallet')).toHaveAttribute('aria-label', '남은 별 0개')
-  else await expect(page.getByRole('img', { name: '이 코스 완료 별 0개', exact: true })).toBeVisible()
+  else await expect(page.getByRole('img', { name: 'Course stars: 0', exact: true })).toBeVisible()
   await tabletFrame(page)
   await expect.poll(() => page.locator('.kids-home-dock-cover img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await page.screenshot({ path: testInfo.outputPath('kids-home.png') })
@@ -115,10 +115,10 @@ test('Kids live five-activity course survives closing its tab and completes with
   await expect(firstStop).toHaveAttribute('data-speaking', 'false')
   await expect(page.locator('.kids-moru-home .kids-character')).toHaveAttribute('data-mood', 'welcome')
   await page.getByRole('button', { name: '그림책 다시 읽기', exact: true }).click()
-  const earlyBook = page.getByRole('dialog', { name: '그림책 다시 읽기' })
+  const earlyBook = page.getByRole('dialog', { name: 'Read the book again' })
   await expect(earlyBook.locator('.kids-book-picture img')).toBeVisible()
   if (rewardsEnabled) await expect(earlyBook.locator('.kids-book-scene')).toHaveAttribute('data-book-ready', 'true')
-  await earlyBook.getByRole('button', { name: '그림책 닫기' }).click()
+  await earlyBook.getByRole('button', { name: 'Close the book' }).click()
   await expect(page.getByRole('link', { name: '오늘 코스 시작' })).toBeVisible()
   if (rewardsEnabled) {
     // Merely opening/closing the book cannot earn its completion reward.
@@ -126,18 +126,18 @@ test('Kids live five-activity course survives closing its tab and completes with
     await expect(page.locator('.kids-wallet')).toHaveAttribute('aria-label', '남은 별 0개')
   }
   await page.getByRole('button', { name: rewardsEnabled ? '핍의 방 꾸미기' : '핍의 방 미리보기' }).click()
-  const room = page.getByRole('dialog', { name: rewardsEnabled ? '핍의 방' : '핍의 방 미리보기', exact: true })
+  const room = page.getByRole('dialog', { name: rewardsEnabled ? '핍의 방' : "Peek at Pip's room", exact: true })
   if (rewardsEnabled) {
     await expect(room.getByTestId('kids-room-balance')).toHaveAttribute('aria-label', '쓸 수 있는 별 0개')
     await expect(room.locator('.kids-room-installed')).toHaveCount(0)
-  } else await expect(room.getByRole('img', { name: '이 코스 완료 별 0개', exact: true })).toBeVisible()
-  await room.getByRole('button', { name: '방 닫기' }).click()
+  } else await expect(room.getByRole('img', { name: 'Course stars: 0', exact: true })).toBeVisible()
+  await room.getByRole('button', { name: rewardsEnabled ? '방 닫기' : 'Close the room' }).click()
   await page.getByRole('link', { name: '오늘 코스 시작' }).click()
   await expect(page.locator('.kids-activity-trail [role=listitem]')).toHaveCount(5)
   await expect(page.locator('.kids-activity-trail [aria-current=step]')).toHaveAttribute('data-kind', 'listen')
 
   // A short accidental tap cannot exit. Keyboard activation remains available.
-  const exit = page.getByRole('button', { name: '코스 나가기 확인' })
+  const exit = page.getByRole('button', { name: 'Leave the course' })
   await exit.click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await exit.press('Enter')
@@ -190,7 +190,7 @@ test('Kids live five-activity course survives closing its tab and completes with
   await expect(pad).toHaveAttribute('data-drawn', 'true')
   await page.screenshot({ path: testInfo.outputPath('kids-trace.png') })
   await page.getByRole('button', { name: '다음 활동' }).click()
-  await expect(page.getByLabel('5개 활동 중 3번째')).toBeVisible()
+  await expect(page.getByLabel('Activity 3 of 5')).toBeVisible()
 
   // A fresh tab has no sessionStorage. Only the authenticated DB cursor can resume it.
   await page.close()
@@ -198,7 +198,7 @@ test('Kids live five-activity course survives closing its tab and completes with
   await observe(resumed)
   await resumed.goto('/everyen/play')
   await resumed.getByRole('link', { name: '오늘 코스 이어하기' }).click()
-  await expect(resumed.getByLabel('5개 활동 중 3번째')).toBeVisible()
+  await expect(resumed.getByLabel('Activity 3 of 5')).toBeVisible()
   await expect(resumed.locator('.kids-activity-trail [aria-current=step]')).toHaveAttribute('data-kind', 'initial')
   await expect(resumed.locator('.kids-activity-trail [data-done=true]')).toHaveCount(2)
   await begin(resumed)
@@ -221,7 +221,7 @@ test('Kids live five-activity course survives closing its tab and completes with
   await resumed.getByRole('button', { name: '다음 활동' }).click()
   await expect(resumed.getByRole('heading', { name: '핍과 한 바퀴!' })).toBeVisible()
   await expect.poll(() => resumed.locator('.kids-complete [data-pose=happy]').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-  await expect(resumed.getByRole('img', { name: '이 코스 완료 별 3개', exact: true })).toBeVisible()
+  await expect(resumed.getByRole('img', { name: 'Course stars: 3', exact: true })).toBeVisible()
   await tabletFrame(resumed)
   await hear(resumed, '핍 인사 듣기', 'complete')
   await expect.poll(() => resumed.evaluate(() => (window as unknown as { __kidsAudio: { played: string[] } }).__kidsAudio.played.some(src => src.endsWith('/complete.wav')))).toBe(true)
@@ -239,7 +239,7 @@ test('Kids live five-activity course survives closing its tab and completes with
     await resumed.screenshot({ path: testInfo.outputPath('kids-b5-home-earned.png') })
   }
   await resumed.getByRole('button', { name: rewardsEnabled ? '핍의 방 꾸미기' : '핍의 방 미리보기' }).click()
-  const completedRoom = resumed.getByRole('dialog', { name: rewardsEnabled ? '핍의 방' : '핍의 방 미리보기', exact: true })
+  const completedRoom = resumed.getByRole('dialog', { name: rewardsEnabled ? '핍의 방' : "Peek at Pip's room", exact: true })
   if (rewardsEnabled) {
     await expect(completedRoom.getByTestId('kids-room-balance')).toHaveAttribute('aria-label', '쓸 수 있는 별 4개')
     await hear(resumed, '방 꾸미기 안내 듣기', 'room-intro')
@@ -249,9 +249,9 @@ test('Kids live five-activity course survives closing its tab and completes with
     await expect(completedRoom.getByTestId('kids-room-balance')).toHaveAttribute('aria-label', '쓸 수 있는 별 1개')
     await hear(resumed, '조개 의자 놓기', 'room-equipped')
     await expect(completedRoom.getByRole('img', { name: '조개 의자 놓여 있음' })).toBeVisible()
-  } else await expect(completedRoom.getByRole('img', { name: '이 코스 완료 별 3개', exact: true })).toBeVisible()
+  } else await expect(completedRoom.getByRole('img', { name: 'Course stars: 3', exact: true })).toBeVisible()
   await resumed.screenshot({ path: testInfo.outputPath('kids-room.png') })
-  await completedRoom.getByRole('button', { name: '방 닫기' }).click()
+  await completedRoom.getByRole('button', { name: rewardsEnabled ? '방 닫기' : 'Close the room' }).click()
   if (rewardsEnabled) {
     await resumed.reload()
     await expect(resumed.locator('.kids-wallet')).toHaveAttribute('aria-label', '남은 별 1개')
@@ -263,7 +263,7 @@ test('Kids live five-activity course survives closing its tab and completes with
     await savedRoom.getByRole('button', { name: '방 닫기' }).click()
   }
   await resumed.getByRole('button', { name: '그림책 다시 읽기', exact: true }).click()
-  await resumed.getByRole('dialog', { name: '그림책 다시 읽기' }).getByRole('button', { name: '다음 활동' }).click()
+  await resumed.getByRole('dialog', { name: 'Read the book again' }).getByRole('button', { name: '다음 활동' }).click()
   await expect(resumed.getByRole('button', { name: '오늘 코스를 마쳤어요. 그림책 다시 읽기' })).toBeVisible()
   if (rewardsEnabled) {
     // Re-reading the same book on this KST day must not add another star.
@@ -308,7 +308,7 @@ test('Kids live five-activity course survives closing its tab and completes with
     await expect(resumed.locator('.kids-wallet')).toHaveAttribute('aria-label', '남은 별 1개')
     expect(await resumed.evaluate(() => (window as unknown as { __kidsAudio: { failed: string[] } }).__kidsAudio.failed)).toEqual([])
     expect(audioFailures).toEqual([])
-  } else await expect(resumed.getByRole('img', { name: '이 코스 완료 별 3개', exact: true })).toBeVisible()
+  } else await expect(resumed.getByRole('img', { name: 'Course stars: 3', exact: true })).toBeVisible()
   const width = await resumed.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }))
   expect(width.content).toBeLessThanOrEqual(width.viewport)
   expect(lifecycle.filter(item => item.event === 'window-error' || item.event === 'unhandledrejection'), 'Actual window errors and unhandled rejections').toEqual([])
