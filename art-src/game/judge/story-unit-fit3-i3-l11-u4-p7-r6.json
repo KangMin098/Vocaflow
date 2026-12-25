@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u4-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "guitar 1",
+    "fix": null,
+    "note": "따뜻한 갈색 종이 기타 한 대가 뒷면(매끈한 몸통 뒤판·넥 뒤·넥 힐·민 헤드)으로 가운데에 비스듬히 서 있고 줄·줄감개·울림구멍이 없으나 8자 몸통과 긴 넥 윤곽으로 기타로 분명히 읽힌다. 하늘은 p2·p8과 같은 고른 살구색(해·번짐·밝은 모서리 없음), 풀밭도 p8과 같으며 글자·음표·연주자·다른 대상이 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "기타 1(뒷면)",
+      "초록 종이 풀밭 언덕",
+      "살구색 하늘"
+    ],
+    "gaze": "인물·동물 없음 — 기타 한 대만 있는 쪽이라 시선 대상 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r6",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p7.r6.png",
+    "image_sha256": "2fe0c60196fba5fa3b7a61dc8c3c68a5a0c4ce930f16af007fc690eb6e3471f2",
+    "list": {
+      "must": [
+        "guitar, exactly 1, warm-brown wood, seen from the back (no strings, pegs or sound hole shown), clearly guitar-shaped, leaning upright on the meadow"
+      ],
+      "not": [
+        "anyone playing it",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow on every page; nobody is singing, no music notes",
+        "sky = the same plain evenly lit soft apricot (light peach-orange, about #FABD9D) paper sky on every page, the color of the other passed pages; never blue; no sun, no glow, no bright corner"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}
