@@ -2,10 +2,10 @@
  "id": "thing.fish",
  "word": "fish",
  "renders": {
-  "front": "cd5b78ee649176600103cb692b414882787512c7e222f2d1e7dcb4998f81faa5",
-  "side": "3a107841b211b72565821c213696e72fedaa362bd2a5f928c907808a15bba3b5",
-  "top": "b5fb4ab2eac6976acc0202407e0b20b454336980c362c307e701f752eed7ca7d",
-  "back": "14127d04544aa8ae7488dca7da7177dc69b15e5174e586c5cda9781e892d2df5"
+  "front": "3c3b369aca718d66fbbed17eb41178800fe9724a78dbf08ec0360b6afdbb50e4",
+  "side": "9e4494477e02f2a92f38def4a3201001a3efc736eff79b215ca8116bc3270d3b",
+  "top": "30f3efe4fea68a3f19fdb4a21297ffb47316f3f6cdddcd586b5d852ac78bb98b",
+  "back": "6d0fa44ed60565b8eb3143e19609bb50a589d33e518d88a5b3dde4005d69f6b2"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -23,19 +23,19 @@
   "blind": {
    "word_guess": "fish",
    "papercraft_ok": true,
-   "papercraft_note": "펠트 천과 스티치, 종이 장식이 어우러진 수공예 느낌이 잘 표현되어 있습니다.",
+   "papercraft_note": "종이와 펠트 조각을 덧댄 질감과 바느질 디테일이 종이공예 느낌을 잘 살리고 있습니다.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "색감이 따뜻하고 펠트 공예 질감이 훌륭하여 물고기 형태가 직관적으로 전달됩니다.",
-   "fix": "반대쪽 옆면에도 비늘 디테일을 양면 대칭으로 넣어주면 완성도가 더 높아집니다."
+   "quality_note": "물고기의 형태와 귀여운 표정, 공예적 디테일의 완성도가 전반적으로 매우 뛰어납니다.",
+   "fix": ""
   },
   "world": {
    "same_world_ok": true,
-   "note": "원작의 섬세하게 겹쳐진 비늘과 지느러미 레이어 표현에 비해 3D 모델의 비늘과 지느러미 형태가 많이 단순화되었습니다."
+   "note": "3D 모델은 스탠드가 받치고 있는 입체 조형물로 제작되어 2D 원작 특유의 매끄럽고 정교하게 겹쳐진 종이 레이어 질감과 곡선 디테일이 다소 단순화되었습니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:13:30.127Z",
+ "at": "2026-12-25T03:40:45.682Z",
  "pass": true
 }

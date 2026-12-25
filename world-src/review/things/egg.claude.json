@@ -2,10 +2,10 @@
  "id": "thing.egg",
  "word": "egg",
  "renders": {
-  "front": "2675d1fb4e210a3d15d72cd8c5bd3922bff5a32c95e78ec9dde4ea6315c38e82",
-  "side": "79cc1ea9a83d1bdcd503e0676234b286499e137a81a3fbe411bdc8b48874f9eb",
-  "top": "566abb417b07f83d5119153508cc98a56a0d6ca4b2a78e7d9a4517e50d0f3f25",
-  "back": "7603c6b50d87b818bcfd3d07fff8505948c84c9d1935dec71e42a677c72f3424"
+  "front": "5dde94b6cbfcf3aedcbca144b59dbc32129f4c8174b975ebe9130ee9ad9cf37d",
+  "side": "0eab2c480c311482d3aa862ef82e6de41aad33dd93f2f4ab701abc3b40ea60ee",
+  "top": "9befad27d7e9321995ac3782584f70551f20409b0beb8a070677065f882ca84a",
+  "back": "573fd6b93a37e78c20a767bf8b0f4a860d3cb4f45480dc2a5d1042bab59e1d3e"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -16,27 +16,27 @@
  "items": {
   "word_ok": true,
   "papercraft_ok": false,
-  "distinct_ok": false,
+  "distinct_ok": true,
   "safe_ok": true,
-  "same_world_ok": true
+  "same_world_ok": false
  },
  "raw": {
   "blind": {
    "word_guess": "egg",
    "papercraft_ok": false,
-   "papercraft_note": "Plain smooth ovoid with one seam; reads more like stone/clay than paper or felt.",
-   "confusable_with": "ball",
+   "papercraft_note": "Plain smooth matte ovoid; reads as wooden or plaster egg, no craft cues.",
+   "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "형태는 달걀이지만 수공예 단서가 이음선 하나뿐이라 밋밋하고 위쪽 시점은 공처럼 보인다.",
-   "fix": "종이 조각 이어 붙인 결이나 펠트 바느질선을 더해 수공예 질감 강화",
-   "blind_key": "x06"
+   "quality_note": "달걀 모양은 맞지만 아무 디테일 없는 매끈한 덩어리라 공예 느낌이 없고 꼭대기에 뾰족한 메시 자국이 있다.",
+   "fix": "종이 조각을 이어 붙인 이음선(패널)을 넣고 꼭대기 뾰족 자국을 없앤다.",
+   "blind_key": "x16"
   },
   "world": {
-   "same_world_ok": true,
-   "note": "형태는 같지만 3D 는 원화의 흰 종이 질감보다 누런 베이지 색에 세로 이음선이 보여 색감이 조금 다르다."
+   "same_world_ok": false,
+   "note": "원화는 흰 종이 질감의 매끈한 달걀인데 3D는 베이지·살구빛에 꼭대기가 뾰족하게 꼬집힌 자국이 있어 색과 형태가 다르다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:05.150Z",
  "pass": false
 }

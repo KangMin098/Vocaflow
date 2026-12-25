@@ -2,10 +2,10 @@
  "id": "thing.box",
  "word": "box",
  "renders": {
-  "front": "cde4a27b893056fef95884ed695e4e8c8f8a1c300c6a2f98ecc2fa6d0087d04a",
-  "side": "c5cf9896bea76a14e5ad21b973b300a47dd026d7c387086de1401820921dc281",
-  "top": "0b63fe5d1fd776f1887d58998b8ef3673efb1d0950e252c2509b15f7bf477fde",
-  "back": "02936f4f86fa1c653597e01f61bca7c964b03e92cebc0dc4defb8145602f967b"
+  "front": "c64153148a91235e6df5cc4409cf51589ebdd0a4cf177f977eb56c2d6b9ec664",
+  "side": "70f6d53b8e3520483f8df652453b64bdcfc2a68e14e0023cb160f9f5e03c06af",
+  "top": "7117460b5200c1bca9a7d8ce7ae63bc829ec3e3d29b1ba90aa5f7132e8e6516b",
+  "back": "4dce4d418be6949f22ec4570ca85cdb3d4e0985888d7a9327d65b416051de587"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -15,7 +15,7 @@
  },
  "items": {
   "word_ok": true,
-  "papercraft_ok": false,
+  "papercraft_ok": true,
   "distinct_ok": true,
   "safe_ok": true,
   "same_world_ok": false
@@ -23,20 +23,20 @@
  "raw": {
   "blind": {
    "word_guess": "box",
-   "papercraft_ok": false,
-   "papercraft_note": "Reads as a realistic cardboard shipping box, not a handmade craft model.",
+   "papercraft_ok": true,
+   "papercraft_note": "Folded card box with open flaps; clearly papercraft.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "상자로는 명확하지만 사실적인 택배 상자라 다른 자산과 스타일이 어긋난다.",
-   "fix": "색종이·펠트 색과 바느질/리본 장식으로 공작품 느낌 주기",
+   "quality_note": "열린 상자로 분명하고 종이 공예감이 좋다.",
+   "fix": "",
    "blind_key": "x18"
   },
   "world": {
    "same_world_ok": false,
-   "note": "원화는 둥근 모서리와 골판지 단면이 보이는 손맛 있는 상자인데 3D 는 골 단면 없는 얇고 각진 판으로 만든 일반 CG 상자처럼 보인다."
+   "note": "원화는 골판지 단면이 보이는 크라프트 갈색 상자인데 3D는 채도 높은 주황색 판이고 골판지 물결 단면이 없다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:05.167Z",
  "pass": false
 }

@@ -2,10 +2,10 @@
  "id": "thing.cake",
  "word": "cake",
  "renders": {
-  "front": "11b0e558918e0efed303ec5a245454ac8f9224b3b7ec47c3ca3fe6d105452c01",
-  "side": "ecc7ed47242c697944c037c4293b6e2089bf1344ac7e72faef601f0ad958241e",
-  "top": "cefeaf10382ee36f342831029d8f5db55742d28e239c5e98e949d87c25844e0b",
-  "back": "72be28fb9ac3c3acba756605e9e6030aa57524f38af7aceaef9a95a472d65bf6"
+  "front": "fe6291890ddf7845a0034a929a5f7ff6d57533145627500d15eac44ea05bc295",
+  "side": "7f3ec2bdff4017260af2fc6271b52086a07bd2852be0a910d007f8ec3a8578df",
+  "top": "dd07bc3a5ef8ebc13dd297410a7743d955c16300d711e225e60840b848c979ac",
+  "back": "19c213229a9370dea7f7b25c60f65b7269e8cffaddf61b83f7087c8d6e98b4d1"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -23,19 +23,19 @@
   "blind": {
    "word_guess": "cake",
    "papercraft_ok": true,
-   "papercraft_note": "종이 접합선과 매트한 재질감이 잘 드러나 종이 공예 느낌을 줍니다.",
+   "papercraft_note": "펠트 및 종이 질감의 텍스처와 접합선이 잘 표현되어 있어 핸드메이드 공예 느낌을 줍니다.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "색상과 원형 케이크의 형태가 직관적이고 깔끔하게 제작되었습니다.",
-   "fix": "중앙에 초 장식을 더하면 케이크의 특징이 더욱 명확해집니다."
+   "quality_note": "아이들이 한눈에 알아보기 쉽고 형태와 색감이 깔끔하게 구성되어 있습니다.",
+   "fix": ""
   },
   "world": {
    "same_world_ok": true,
-   "note": "2D 원본의 상단 빨간 열매 장식은 종이를 이어 붙인 입체적인 결 디테일이 살아있는 반면, 3D 모델은 단순한 매끄러운 구 형태로 표현되어 있습니다."
+   "note": "원작 케이크 위의 붉은 열매 장식은 섬세하게 접힌 종이 공 형태인 반면, 3D 모델에서는 디테일이 생략된 둥근 덩어리로 표현되었습니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:13:55.006Z",
+ "at": "2026-12-25T03:41:10.409Z",
  "pass": true
 }

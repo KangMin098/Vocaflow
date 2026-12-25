@@ -1,20 +1,713 @@
 {
-  "word": "cat",
-  "rev": 1,
-  "note": "앉은 주황 줄무늬 펠트 고양이: 몸·머리 덩어리, 세모 귀, 크림 주둥이·가슴, 분홍 코, 검은 눈, 말린 꼬리(원화 cat.png). 사람 얼굴 아님.",
-  "parts": [
-    { "id": "body", "prim": "blob", "args": { "size": [0.038, 0.034, 0.036], "seg": 20, "rings": 12, "squash": 0.35 }, "at": [0, 0.004, 0], "mat": "felt", "color": "orange", "seams": 6 },
-    { "id": "chest", "prim": "plate", "args": { "shape": "circle", "n": 20, "size": [0.016, 0.02], "thick": 0.002, "bevel": 0.0006 }, "at": [0, -0.031, 0.04], "rot": [100, 0, 0], "mat": "felt", "color": "cream" },
-    { "id": "head", "prim": "blob", "args": { "size": [0.04, 0.032, 0.031], "seg": 22, "rings": 12 }, "at": [0, -0.004, 0.06], "mat": "felt", "color": "orange", "seams": 4 },
-    { "id": "ear", "prim": "cone", "args": { "r": 0.013, "h": 0.024, "seg": 10 }, "at": [0.022, -0.002, 0.108], "rot": [0, 18, 0], "mirror": "x", "mat": "felt", "color": "orange" },
-    { "id": "ear-in", "prim": "cone", "args": { "r": 0.007, "h": 0.015, "seg": 8 }, "at": [0.022, -0.011, 0.111], "rot": [0, 18, 0], "mirror": "x", "mat": "felt", "color": "pink" },
-    { "id": "muzzle", "prim": "blob", "args": { "size": [0.017, 0.009, 0.01], "seg": 14, "rings": 8 }, "at": [0, -0.032, 0.066], "mat": "felt", "color": "cream" },
-    { "id": "nose", "prim": "blob", "args": { "size": [0.004, 0.003, 0.003], "seg": 8, "rings": 6 }, "at": [0, -0.041, 0.081], "mat": "felt", "color": "pink-deep" },
-    { "id": "eye", "prim": "blob", "args": { "size": [0.0042, 0.002, 0.005], "seg": 10, "rings": 6 }, "at": [0.014, -0.033, 0.086], "mirror": "x", "mat": "felt", "color": "ink" },
-    { "id": "stripe-head", "prim": "strip", "args": { "length": 0.016, "width": 0.004, "folds": 0, "depth": 0, "thick": 0.0012 }, "at": [0.0, -0.022, 0.118], "rot": [60, 0, 90], "mat": "felt", "color": "orange-dark" },
-    { "id": "stripe-body", "prim": "ring", "args": { "r": 0.037, "tube": 0.0024, "seg": 24, "tseg": 6, "arc": 150 }, "at": [0, 0.006, 0.022], "rot": [90, 0, 15], "mat": "felt", "color": "orange-dark" },
-    { "id": "stripe-body2", "prim": "ring", "args": { "r": 0.035, "tube": 0.0024, "seg": 24, "tseg": 6, "arc": 150 }, "at": [0, 0.006, 0.036], "rot": [90, 0, 15], "mat": "felt", "color": "orange-dark" },
-    { "id": "paw", "prim": "blob", "args": { "size": [0.01, 0.012, 0.007], "seg": 12, "rings": 8, "squash": 0.4 }, "at": [0.015, -0.03, 0], "mirror": "x", "mat": "felt", "color": "cream" },
-    { "id": "tail", "prim": "thread", "args": { "pts": [[0.025, 0.03, 0.01], [0.058, 0.02, 0.012], [0.068, -0.012, 0.03], [0.055, -0.026, 0.055]], "radius": 0.0065, "tseg": 8 }, "mat": "felt", "color": "orange" }
-  ]
+ "word": "cat",
+ "rev": 2,
+ "note": "앉은 주황 줄무늬 펠트 고양이(원화 cat.png): 몸보다 넓은 가로 타원 머리, 큰 세모 귀(분홍 속), 이마 세 줄·뺨 두 줄 진한 줄무늬, 크림 주둥이·분홍 코·w 입, 크림 수염 셋씩, 분홍 볼, 크림 가슴 턱받이, 곧은 앞다리와 크림 앞발, 옆구리 줄무늬, 오른쪽으로 감겨 내려와 바닥에 둥근 끝이 놓인 줄무늬 꼬리. 사람 얼굴 아님.",
+ "parts": [
+  {
+   "id": "body",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.032,
+     0.028,
+     0.034
+    ],
+    "seg": 12,
+    "rings": 10,
+    "squash": 0.3
+   },
+   "at": [
+    0,
+    0.004,
+    0
+   ],
+   "mat": "felt",
+   "color": "orange",
+   "seams": 6
+  },
+  {
+   "id": "haunch",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.012,
+     0.017,
+     0.016
+    ],
+    "seg": 10,
+    "rings": 8,
+    "squash": 0.4
+   },
+   "at": [
+    0.024,
+    0.006,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange",
+   "seams": 3
+  },
+  {
+   "id": "leg",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0085,
+     0.008,
+     0.021
+    ],
+    "seg": 8,
+    "rings": 8
+   },
+   "at": [
+    0.0095,
+    -0.02,
+    0.004
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange",
+   "seams": 2
+  },
+  {
+   "id": "paw",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0095,
+     0.011,
+     0.0065
+    ],
+    "seg": 10,
+    "rings": 6,
+    "squash": 0.4
+   },
+   "at": [
+    0.0095,
+    -0.025,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "cream",
+   "seams": 3
+  },
+  {
+   "id": "chest",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      -0.85,
+      0.2
+     ],
+     [
+      -0.45,
+      -0.6
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0.45,
+      -0.6
+     ],
+     [
+      0.85,
+      0.2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "size": [
+     0.013,
+     0.016
+    ],
+    "thick": 0.002,
+    "bevel": 0.0005
+   },
+   "at": [
+    0,
+    -0.026,
+    0.05
+   ],
+   "rot": [
+    80,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "side-stripe",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      1,
+      0.45
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      -0.45
+     ]
+    ],
+    "size": [
+     0.009,
+     0.005
+    ],
+    "thick": 0.0015,
+    "bevel": 0
+   },
+   "at": [
+    0.026,
+    -0.014,
+    0.028
+   ],
+   "rot": [
+    90,
+    0,
+    62
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange-dark"
+  },
+  {
+   "id": "side-stripe2",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      1,
+      0.45
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      -0.45
+     ]
+    ],
+    "size": [
+     0.008,
+     0.0045
+    ],
+    "thick": 0.0015,
+    "bevel": 0
+   },
+   "at": [
+    0.023,
+    -0.018,
+    0.045
+   ],
+   "rot": [
+    90,
+    0,
+    55
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange-dark"
+  },
+  {
+   "id": "head",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.049,
+     0.032,
+     0.03
+    ],
+    "seg": 18,
+    "rings": 9
+   },
+   "at": [
+    0,
+    -0.004,
+    0.06
+   ],
+   "mat": "felt",
+   "color": "orange",
+   "seams": 4
+  },
+  {
+   "id": "ear",
+   "prim": "cone",
+   "args": {
+    "r": 0.016,
+    "h": 0.03,
+    "seg": 6
+   },
+   "at": [
+    0.032,
+    -0.002,
+    0.104
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange"
+  },
+  {
+   "id": "ear-in",
+   "prim": "cone",
+   "args": {
+    "r": 0.0095,
+    "h": 0.02,
+    "seg": 6
+   },
+   "at": [
+    0.033,
+    -0.0125,
+    0.107
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink"
+  },
+  {
+   "id": "brow-stripe",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "size": [
+     0.0042,
+     0.009
+    ],
+    "thick": 0.0015,
+    "bevel": 0
+   },
+   "at": [
+    0,
+    -0.027,
+    0.111
+   ],
+   "rot": [
+    55,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "orange-dark"
+  },
+  {
+   "id": "brow-stripe-s",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "size": [
+     0.0038,
+     0.008
+    ],
+    "thick": 0.0015,
+    "bevel": 0
+   },
+   "at": [
+    0.013,
+    -0.025,
+    0.111
+   ],
+   "rot": [
+    55,
+    0,
+    14
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange-dark"
+  },
+  {
+   "id": "cheek-stripe",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      1,
+      0.45
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      -0.45
+     ]
+    ],
+    "size": [
+     0.008,
+     0.004
+    ],
+    "thick": 0.0015,
+    "bevel": 0
+   },
+   "at": [
+    0.039,
+    -0.023,
+    0.098
+   ],
+   "rot": [
+    90,
+    0,
+    48
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange-dark"
+  },
+  {
+   "id": "cheek-stripe2",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      1,
+      0.45
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      -0.45
+     ]
+    ],
+    "size": [
+     0.008,
+     0.004
+    ],
+    "thick": 0.0015,
+    "bevel": 0
+   },
+   "at": [
+    0.04,
+    -0.022,
+    0.085
+   ],
+   "rot": [
+    90,
+    0,
+    48
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "orange-dark"
+  },
+  {
+   "id": "muzzle",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0145,
+     0.009,
+     0.011
+    ],
+    "seg": 12,
+    "rings": 8
+   },
+   "at": [
+    0,
+    -0.031,
+    0.069
+   ],
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "nose",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0038,
+     0.0028,
+     0.0028
+    ],
+    "seg": 8,
+    "rings": 5
+   },
+   "at": [
+    0,
+    -0.0395,
+    0.085
+   ],
+   "mat": "felt",
+   "color": "pink-deep"
+  },
+  {
+   "id": "mouth",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.0055,
+      -0.0395,
+      0.0805
+     ],
+     [
+      -0.003,
+      -0.0408,
+      0.0778
+     ],
+     [
+      0,
+      -0.0405,
+      0.0802
+     ],
+     [
+      0.003,
+      -0.0408,
+      0.0778
+     ],
+     [
+      0.0055,
+      -0.0395,
+      0.0805
+     ]
+    ],
+    "radius": 0.0008,
+    "tseg": 4
+   },
+   "mat": "thread",
+   "color": "ink"
+  },
+  {
+   "id": "eye",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0045,
+     0.002,
+     0.0048
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0.018,
+    -0.034,
+    0.09
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "ink"
+  },
+  {
+   "id": "cheek",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0058,
+     0.0018,
+     0.0058
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0.024,
+    -0.032,
+    0.073
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "rose"
+  },
+  {
+   "id": "whisker1",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0.014,
+      -0.037,
+      0.083
+     ],
+     [
+      0.028,
+      -0.035,
+      0.086
+     ],
+     [
+      0.044,
+      -0.03,
+      0.087
+     ]
+    ],
+    "radius": 0.0007,
+    "tseg": 3
+   },
+   "mirror": "x",
+   "mat": "thread",
+   "color": "cream"
+  },
+  {
+   "id": "whisker2",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0.014,
+      -0.037,
+      0.079
+     ],
+     [
+      0.028,
+      -0.035,
+      0.0795
+     ],
+     [
+      0.044,
+      -0.03,
+      0.079
+     ]
+    ],
+    "radius": 0.0007,
+    "tseg": 3
+   },
+   "mirror": "x",
+   "mat": "thread",
+   "color": "cream"
+  },
+  {
+   "id": "whisker3",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0.014,
+      -0.037,
+      0.075
+     ],
+     [
+      0.028,
+      -0.034,
+      0.0725
+     ],
+     [
+      0.044,
+      -0.03,
+      0.07
+     ]
+    ],
+    "radius": 0.0007,
+    "tseg": 3
+   },
+   "mirror": "x",
+   "mat": "thread",
+   "color": "cream"
+  },
+  {
+   "id": "tail",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0.015,
+      0.028,
+      0.012
+     ],
+     [
+      0.042,
+      0.026,
+      0.02
+     ],
+     [
+      0.054,
+      0.004,
+      0.03
+     ],
+     [
+      0.052,
+      -0.014,
+      0.016
+     ]
+    ],
+    "radius": 0.0075,
+    "tseg": 6
+   },
+   "mat": "felt",
+   "color": "orange"
+  },
+  {
+   "id": "tail-tip",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.011,
+     0.011,
+     0.0095
+    ],
+    "seg": 10,
+    "rings": 6,
+    "squash": 0.3
+   },
+   "at": [
+    0.047,
+    -0.02,
+    0
+   ],
+   "mat": "felt",
+   "color": "orange",
+   "seams": 3
+  }
+ ]
 }

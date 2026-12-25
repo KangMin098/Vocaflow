@@ -2,10 +2,10 @@
  "id": "thing.cup",
  "word": "cup",
  "renders": {
-  "front": "66eeced92fde4d51eb89ae99d530b2656e564bdcf39bb0bb861305f201c2b6c4",
-  "side": "175986f824c643c5378358138ed925c505be0b262b8de3b50ca6cdad53595dfd",
-  "top": "1605725a3b123b4c1b590698fa76c8a451a4165465a385bac0fd832783881ae9",
-  "back": "5e300313627337a17717c4941b0e97f5936cfdca75c65b76ee87c3b5eb4a8750"
+  "front": "1adf7e57dd8575a20dc6664f05f24a118f4d1552599066ba03b5a43e7d5d64fa",
+  "side": "bcc3f3303ae77aab74c2e726cb4102ff5d12ce10847516df56bd3a1a2d0ba2b9",
+  "top": "08faa07404ccbe5100fc9ea75be7c98186aff289a4be003cf1b1603fe7af30e3",
+  "back": "c77f89748ac8dfcb901c56b0a309a8462e1cbd52cea82acff21515844f4d9929"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -23,19 +23,19 @@
   "blind": {
    "word_guess": "cup",
    "papercraft_ok": true,
-   "papercraft_note": "무광의 펠트 및 종이 재질 느낌과 이음매가 잘 드러나 있습니다.",
+   "papercraft_note": "Felt/papercraft matte texture with subtle seams and handcrafted feel.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "선명한 빨간색 손잡이 컵의 형태가 4개 각도에서 일관되고 명확하게 표현되었습니다.",
+   "quality_note": "단순하고 선명한 빨간색 펠트 공예 컵으로 형태가 매우 뚜렷합니다.",
    "fix": ""
   },
   "world": {
    "same_world_ok": true,
-   "note": "2D 원작에 비해 3D 모델의 몸체 비율이 위아래로 약간 더 길고 손잡이 형태가 조금 더 얇고 둥글게 표현되었습니다."
+   "note": "붉은 종이 질감과 이음새 표현이 매우 유사하지만, 3D 모델의 손잡이 단면이 원작보다 더 둥글고 컵 전체의 비율이 조금 더 슬림합니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:10:22.405Z",
+ "at": "2026-12-25T03:37:17.821Z",
  "pass": true
 }

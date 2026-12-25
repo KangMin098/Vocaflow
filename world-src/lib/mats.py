@@ -10,10 +10,10 @@ from .env import ROOT
 
 KINDS = {
     #          결 크기(1/m)  결 대비  AO 세기  이음선 진하기  거칠기
-    "paper":  dict(scale=160, grain=0.12, ao=0.55, seam=0.30, rough=0.85, detail=6.0, distort=0.3),
-    "card":   dict(scale=240, grain=0.14, ao=0.55, seam=0.30, rough=0.9, detail=4.0, distort=0.1),
-    "felt":   dict(scale=380, grain=0.30, ao=0.60, seam=0.34, rough=1.0, detail=12.0, distort=1.2),
-    "thread": dict(scale=900, grain=0.16, ao=0.35, seam=0.0, rough=0.9, detail=3.0, distort=0.2),
+    "paper":  dict(scale=160, grain=0.12, ao=0.55, seam=0.30, rough=0.85, detail=6.0, distort=0.3, mottle=0.05),
+    "card":   dict(scale=240, grain=0.14, ao=0.55, seam=0.30, rough=0.9, detail=4.0, distort=0.1, mottle=0.05),
+    "felt":   dict(scale=380, grain=0.30, ao=0.60, seam=0.34, rough=1.0, detail=12.0, distort=1.2, mottle=0.08),
+    "thread": dict(scale=900, grain=0.16, ao=0.35, seam=0.0, rough=0.9, detail=3.0, distort=0.2, mottle=0.0),
 }
 
 _PALETTE = None
@@ -99,6 +99,25 @@ def bake_material(name, kind, col, seams=0, stitch=None, stitch_color="cream", a
     aof = _math(nt, "SUBTRACT", val_a=1.0, b=a2)
 
     shade = _math(nt, "MULTIPLY", grain, aof)
+
+    # 큰 얼룩결(≈4mm): 고운 결은 카드 크기에서 사라지므로, 섬유가 짙고 옅게 뭉친 자리를 한 겹 더 — 1 + mottle*(n-0.5)*2
+    if k.get("mottle", 0) > 0:
+        mo = nt.nodes.new("ShaderNodeTexNoise")
+        mo.inputs["Scale"].default_value = 26.0
+        mo.inputs["Detail"].default_value = 3.0
+        mo.inputs["Distortion"].default_value = 0.6
+        nt.links.new(tc.outputs["Object"], mo.inputs["Vector"])
+        m = _math(nt, "SUBTRACT", mo.outputs["Fac"], val_b=0.5)
+        m = _math(nt, "MULTIPLY", m, val_b=2 * k["mottle"])
+        m = _math(nt, "ADD", m, val_b=1.0)
+        shade = _math(nt, "MULTIPLY", shade, m)
+    # 위가 조금 밝은 은은한 명암(원화의 위쪽 빛) — 1 + 0.07*Nz
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    sn = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo.outputs["Normal"], sn.inputs[0])
+    tl = _math(nt, "MULTIPLY", sn.outputs["Z"], val_b=0.07)
+    tl = _math(nt, "ADD", tl, val_b=1.0)
+    shade = _math(nt, "MULTIPLY", shade, tl)
 
     attr = nt.nodes.new("ShaderNodeAttribute")
     attr.attribute_type = "GEOMETRY"

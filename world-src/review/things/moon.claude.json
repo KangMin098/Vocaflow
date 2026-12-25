@@ -2,10 +2,10 @@
  "id": "thing.moon",
  "word": "moon",
  "renders": {
-  "front": "27c2ac186c17055d042eedfdcced3a2c3eed610a38b37ac7eec9fd594e5ad95c",
-  "side": "cf70b541912e053ae93161af6a01d9a32944f14d60cc7c11656493b458f04080",
-  "top": "1303747109887e4a28aeafced8e4bc1d3d999574be7c94b82b9cedeb66c16984",
-  "back": "1358c6327eb86729ad79f256ffdb721aa2bbdde261ba1b6181521f649b40e327"
+  "front": "86ef3db2dcba5aee5c4f4a63510b8154e01cc120a77c5194828bd03cd7b4f323",
+  "side": "1000d81a130c7f97a4b6fc4322cae65fd3cfaaeac1a7792d041b3cdcaf76991d",
+  "top": "e7b40dc2a84b2ef0d0caf7d67e5571ae5d29a4f5919a39452bda0686e8a78bac",
+  "back": "d0c93bd0779848fa0513a2675e4525319b559d8aa18045f07f37a5d66e7e0575"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -18,25 +18,25 @@
   "papercraft_ok": true,
   "distinct_ok": true,
   "safe_ok": true,
-  "same_world_ok": false
+  "same_world_ok": true
  },
  "raw": {
   "blind": {
    "word_guess": "moon",
    "papercraft_ok": true,
-   "papercraft_note": "Layered felt crescent with dashed stitching and hanging loop.",
+   "papercraft_note": "Flat thick card cutout with matte paper texture; papercraft, though very plain.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "초승달 모양으로 달이 바로 읽힌다.",
-   "fix": "",
-   "blind_key": "x13"
+   "quality_note": "초승달로 분명하지만 단색 두꺼운 판 하나라 공예 디테일이 거의 없고 밋밋하다.",
+   "fix": "겹친 종이 층이나 바늘땀 테두리를 더해 손으로 만든 느낌을 살린다.",
+   "blind_key": "x05"
   },
   "world": {
-   "same_world_ok": false,
-   "note": "원화는 바느질 자국 없는 두툼한 단색 초승달인데 3D 는 흰 점선 바느질이 있는 두 겹 얇은 판에 매다는 고리까지 붙은 오너먼트라 재질 언어가 다르다."
+   "same_world_ok": true,
+   "note": "형태와 두께감은 거의 같고 3D가 원화의 연노랑보다 약간 진한 황금색인 정도의 차이다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
- "pass": false
+ "at": "2026-12-25T03:46:04.906Z",
+ "pass": true
 }

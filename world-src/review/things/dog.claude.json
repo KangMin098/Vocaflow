@@ -2,10 +2,10 @@
  "id": "thing.dog",
  "word": "dog",
  "renders": {
-  "front": "ef5a05489d92f3bdcbf532b32842d4fc09612db67605a7cb5284771e23bad7e7",
-  "side": "76a72a14e60ef216ea05fc1b998e34d6784df5a2e3068118efe8c9db2062ca7b",
-  "top": "22939ee2a2f5227ce2fcfea7c886bed327fa007fe523a503a186a1d44ccc23c8",
-  "back": "1842bf7bbfaddc27a20c433379e3ae385b775f44d301702e2f10b1fbbe19a35b"
+  "front": "b8ec636661912f8170060c41fbb7e1a4b4922581c52ec87726845057a66f4c80",
+  "side": "37ee915bd58db4461a11b26299e93c2da16d2680980520138de6f9fa1852dc73",
+  "top": "4039a50525b09a1a703d76207ca9feda60f9a01a136ae12ec3012b19506c0e84",
+  "back": "a11b51b517a5abb5f575899aaf41e632cfa7177cdff07130b20e621c3c77c622"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -18,25 +18,25 @@
   "papercraft_ok": true,
   "distinct_ok": false,
   "safe_ok": true,
-  "same_world_ok": true
+  "same_world_ok": false
  },
  "raw": {
   "blind": {
    "word_guess": "dog",
    "papercraft_ok": true,
-   "papercraft_note": "Stitched felt plush panels, matte; reads as sewn toy.",
+   "papercraft_note": "Stitched felt plush look with seams; mottled texture.",
    "confusable_with": "cat",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "앞에서는 개로 읽히지만 길게 위로 휜 꼬리와 위쪽 시점의 둥근 귀가 고양이·곰처럼 보인다.",
-   "fix": "꼬리를 짧고 위로 선 개 꼬리로 바꾸고 귀를 모든 시점에서 늘어진 모양으로 통일",
-   "blind_key": "x02"
+   "quality_note": "앞에서는 강아지지만 옆모습에서 눈·코가 머리 밖 허공에 떠 있는 결함이 보이고 귀가 원숭이·곰처럼 읽힐 여지가 있다.",
+   "fix": "눈·코를 얼굴 표면에 붙이고 주둥이를 앞으로 더 내밀어 강아지 옆모습을 만든다.",
+   "blind_key": "x07"
   },
   "world": {
-   "same_world_ok": true,
-   "note": "늘어진 귀·주둥이 패치·볼터치·봉제 이음선 구조는 같지만 3D 는 원화의 적갈색보다 훨씬 옅은 황갈색이고 귀가 각진 판이다."
+   "same_world_ok": false,
+   "note": "원화는 차분한 적갈색 펠트 강아지인데 3D는 밝은 주황에 얼룩덜룩한 질감과 각진 귀라 색과 재질이 다르다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:04.951Z",
  "pass": false
 }

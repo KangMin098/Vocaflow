@@ -2,10 +2,10 @@
  "id": "thing.bag",
  "word": "bag",
  "renders": {
-  "front": "e82214e76d68c2ae919363bd15e09496ea30b04c91efa64e37b8c6daa0c22607",
-  "side": "0c06b976ff6599b1459ac41de7607a74846b3331ee04656d95f587663b6b1b4f",
-  "top": "06581f4c811ca5455e4e2f2617aef37e4e98ed5e7fb6365dc8dbf09250c2e9ae",
-  "back": "931d4de3d19efc4cff8ff6fa14e109e6ebf6a0f76dcb633b70cd69e2bc9e6f53"
+  "front": "b73f4b3e5a603442f6a9d41040a1ae255ebf63a3158d47fd0afd61aa9d4ef9c2",
+  "side": "fc5d442b084197bcd4f5a5fb5f542b1c0c1eb7bce0f11c2dc8bb5f835535f9b8",
+  "top": "d1d239f76401d6a29658e0a0e0bf820627c4c7e06d6b2319bfedcf12adfdf0d2",
+  "back": "e49a45374835f7463d68d2e23a40dfc2dad505b424e8cb5110d7b704ea3d9fd7"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -24,19 +24,19 @@
   "blind": {
    "word_guess": "bag",
    "papercraft_ok": true,
-   "papercraft_note": "Felt backpack with stitched pocket; very uniform green.",
+   "papercraft_note": "Felt surface with white dashed stitching; reads as felt craft.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "멜빵·주머니로 가방이 명확하나 전체가 같은 초록이라 단조롭다.",
-   "fix": "주머니나 끈을 다른 색으로 해 대비 주기",
-   "blind_key": "x14"
+   "quality_note": "책가방으로 잘 읽히지만 전체가 한 가지 초록이라 덩어리감이 강하고 어깨끈이 뒷면에서 떠 있다.",
+   "fix": "앞주머니나 끈 색을 대비 색으로 바꿔 부분을 구분한다.",
+   "blind_key": "x04"
   },
   "world": {
    "same_world_ok": true,
-   "note": "연두·진초록 겹층과 앞주머니·탭이 맞지만 3D 는 어깨끈이 납작한 펠트 띠가 아니라 둥근 관 모양이고 원화에 없는 점선 바느질이 있다."
+   "note": "초록 두 톤 배낭과 앞주머니는 같지만 3D의 어깨끈이 원화의 납작한 펠트 띠가 아닌 둥근 관 형태이고 흰 점선 바느질이 추가돼 있다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:04.897Z",
  "pass": true
 }

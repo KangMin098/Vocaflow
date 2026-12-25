@@ -2,10 +2,10 @@
  "id": "thing.sun",
  "word": "sun",
  "renders": {
-  "front": "387349d8d42700817dec043ac3a6e1846df5395fab22f71bc09739d87c92bb7b",
-  "side": "240c1b2f7419051462bf7f546c3c1e02f48c355d509a87c6515611f266ef9ab5",
-  "top": "d4f2e3809c604d9b94d65aab9cacd20f6766409f5410f4a41cec8b8b6d64a347",
-  "back": "426ae93256f310188b8e697fbe8411bd0cfef1c3cc0e61b7d31fb9cb37ffff78"
+  "front": "80f5b10b1941945c30d83f137d8e8b381ad34d2cddf431b65d936524b21bc12b",
+  "side": "6d71d9b81287acc754c9406db6038e075a0fa8f87bec2a96b70d917c7c8c35db",
+  "top": "12ed07d5706e892f3a57b7b6528b8520d3d19686d210f57acb49526cc6a3be81",
+  "back": "d9d76ea47ea728012372644c22d532f4bd7f6d37b8f4a6f80afea5af0e64c66f"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -23,19 +23,19 @@
   "blind": {
    "word_guess": "sun",
    "papercraft_ok": true,
-   "papercraft_note": "부드러운 펠트 재질감과 핸드메이드 장식 인형 느낌이 잘 구현되었습니다.",
+   "papercraft_note": "부드러운 펠트와 패브릭 질감이 잘 드러나 핸드메이드 느낌을 줍니다.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "펠트 공예로 만든 태양 모양 모빌 느낌이 깔끔하게 표현되어 있습니다.",
-   "fix": "상단에 달린 걸이용 링을 제거하면 순수한 태양 개체로 더 명확해집니다."
+   "quality_note": "태양 형태가 직관적이고 깔끔하게 표현되어 있습니다.",
+   "fix": ""
   },
   "world": {
    "same_world_ok": true,
-   "note": "3D 모델은 상단에 걸이용 고리가 추가되어 있고 햇살의 개수가 원작보다 적고 간격이 넓습니다."
+   "note": "3D 모델은 원작에 비해 햇살 조각의 형태가 얇고 수가 적으며, 상단에 걸이용 고리가 추가되어 있습니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:09:07.063Z",
+ "at": "2026-12-25T03:36:07.751Z",
  "pass": true
 }

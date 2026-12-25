@@ -37,6 +37,7 @@
 - `seams`: 몸 둘레의 세로 이음선 수(0 = 없음). `stitch`: `top` · `bottom` · `both` · `edge`(판의 외곽 안쪽) — 크림색 끊긴 바느질.
 - `layer25:"front"`: 2.5D 조각에서 앞 층(상자 앞벽처럼 안에 든 물건을 가리는 면).
 - `jitter`: 손으로 붙인 듯한 0.6° 어긋남(기본 켬). 모든 난수는 조립 자료의 sha 에서 나온다.
+- 물건 최상위 `"paint"`(기본 `true`): 굽기 뒤 원화(`world-src/build/masters-cut/<낱말>.png`, `node world-src/review/segment.mjs` 로 만듦)를 정면에서 보이는 면에 입히고 칸 색을 원화 평균색으로 옮긴다. 실루엣 iou < 0.8 이면 그림은 옮기지 않고 칸 색만 맞춘다. 원화가 없으면 건너뛴다.
 
 ## 돌려 보기
 

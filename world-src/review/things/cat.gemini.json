@@ -2,10 +2,10 @@
  "id": "thing.cat",
  "word": "cat",
  "renders": {
-  "front": "7c893ed8417c8dc12124afce05eb4e6bbdb2140fabd53319d81b4d53316bd63a",
-  "side": "16b33b59fac02ddd63eb3e37c1888809991a625a1f794f020ec528673605b683",
-  "top": "3f8a070a91bf82877f59e467aa5e5661ea85074027f20b236a598eebdc9038ff",
-  "back": "675a582cceb50ed76c0a80e96e63e2f5db3817fdf34a0f2e60273978dc2fab98"
+  "front": "db69aa26cac906664d7b18a12c796436fbed2e33d2230d111955896b1c78ef65",
+  "side": "b86ea97457793c048c04037f41f98969a4f3a3cd93cdb71cc305fef33bb4baee",
+  "top": "ede108ee7de2ed2d0f4d31fe936230402e0285a243d19b7f2142cd95f9db2fca",
+  "back": "14bb1a200564b11e6e009977239bfb159fe71d4a88508f1025a51902d82c0f4b"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -15,27 +15,27 @@
  "items": {
   "word_ok": true,
   "papercraft_ok": true,
-  "distinct_ok": false,
+  "distinct_ok": true,
   "safe_ok": true,
-  "same_world_ok": false
+  "same_world_ok": true
  },
  "raw": {
   "blind": {
    "word_guess": "cat",
    "papercraft_ok": true,
-   "papercraft_note": "펠트 및 종이 공예의 질감과 솔기 디테일이 잘 살아있습니다.",
-   "confusable_with": "dog",
+   "papercraft_note": "종이 공예 및 펠트 질감의 솔기와 형태가 잘 표현되어 수공예 느낌을 줍니다.",
+   "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "허리 주위에 불필요한 얇은 고리 모양 아티팩트가 몸체를 뚫고 지나가 완성도를 떨어뜨립니다.",
-   "fix": "허리 부근을 가로지르는 비정상적인 고리 모양 아티팩트를 제거해야 합니다."
+   "quality_note": "고양이의 수염, 귀, 꼬리 등 특징이 명확하고 아기자기하여 유아용으로 적합합니다.",
+   "fix": ""
   },
   "world": {
-   "same_world_ok": false,
-   "note": "2D 원작의 가장 큰 특징인 줄무늬와 수염, 볼터치가 3D 모델에는 전혀 표현되지 않았고 허리둘레에 어색한 고리 구조물이 추가되어 있습니다."
+   "same_world_ok": true,
+   "note": "2D 원본의 부드러운 펠트 느낌에 비해 3D 모델은 종이 접기 특유의 각진 형태와 입체적으로 튀어나온 수염 표현에서 가장 큰 차이를 보입니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:12:21.415Z",
- "pass": false
+ "at": "2026-12-25T03:39:42.199Z",
+ "pass": true
 }

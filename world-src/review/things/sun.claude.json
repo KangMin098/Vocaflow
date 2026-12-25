@@ -2,10 +2,10 @@
  "id": "thing.sun",
  "word": "sun",
  "renders": {
-  "front": "387349d8d42700817dec043ac3a6e1846df5395fab22f71bc09739d87c92bb7b",
-  "side": "240c1b2f7419051462bf7f546c3c1e02f48c355d509a87c6515611f266ef9ab5",
-  "top": "d4f2e3809c604d9b94d65aab9cacd20f6766409f5410f4a41cec8b8b6d64a347",
-  "back": "426ae93256f310188b8e697fbe8411bd0cfef1c3cc0e61b7d31fb9cb37ffff78"
+  "front": "80f5b10b1941945c30d83f137d8e8b381ad34d2cddf431b65d936524b21bc12b",
+  "side": "6d71d9b81287acc754c9406db6038e075a0fa8f87bec2a96b70d917c7c8c35db",
+  "top": "12ed07d5706e892f3a57b7b6528b8520d3d19686d210f57acb49526cc6a3be81",
+  "back": "d9d76ea47ea728012372644c22d532f4bd7f6d37b8f4a6f80afea5af0e64c66f"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -16,7 +16,7 @@
  "items": {
   "word_ok": true,
   "papercraft_ok": true,
-  "distinct_ok": true,
+  "distinct_ok": false,
   "safe_ok": true,
   "same_world_ok": true
  },
@@ -24,19 +24,19 @@
   "blind": {
    "word_guess": "sun",
    "papercraft_ok": true,
-   "papercraft_note": "Felt disc on cut-felt ray ornament with hanging loop.",
-   "confusable_with": "",
+   "papercraft_note": "Felt disc with cut felt rays and hanging loop; ornament-like felt craft.",
+   "confusable_with": "star",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "광선이 뚜렷해 해로 바로 읽힌다.",
-   "fix": "",
-   "blind_key": "x09"
+   "quality_note": "해로 잘 읽히지만 위쪽 고리 때문에 장식품처럼 보이고 뒷면은 앞면과 차이가 커 덜 다듬어 보인다.",
+   "fix": "걸이 고리를 없애 단독 해 모양으로 만든다.",
+   "blind_key": "x10"
   },
   "world": {
    "same_world_ok": true,
-   "note": "색과 볼록한 펠트 원판은 맞지만 3D 는 광선이 가늘고 뾰족하며 위에 매다는 고리가 달린 장식품 형태라 원화의 두툼하고 둥근 광선과 다르다."
+   "note": "색과 종이 질감은 맞지만 3D는 빛살이 끝이 뾰족한 가는 막대이고 고리가 달린 장식품 형태라 원화의 둥근 패들형 빛살과 형태 언어가 조금 다르다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
- "pass": true
+ "at": "2026-12-25T03:46:05.014Z",
+ "pass": false
 }

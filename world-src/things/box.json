@@ -1,11 +1,314 @@
 {
-  "word": "box",
-  "rev": 1,
-  "note": "뚜껑 날개 넷이 벌어진 골판지 상자(원화 box.png). 안이 비어 있어 box.in 자리가 된다.",
-  "parts": [
-    { "id": "body", "prim": "box", "args": { "size": [0.12, 0.10, 0.075], "thick": 0.003, "open_top": true, "bevel": 0.0012 }, "mat": "card", "color": "card" },
-    { "id": "flap-front", "prim": "plate", "args": { "shape": "rounded_rect", "w": 1, "h": 1, "r": 0.06, "size": [0.06, 0.026], "thick": 0.0025, "bevel": 0.0008 }, "pivot": [0, -0.026, 0], "at": [0, -0.05, 0.075], "rot": [128, 0, 0], "mat": "card", "color": "card" },
-    { "id": "flap-back", "prim": "plate", "args": { "shape": "rounded_rect", "w": 1, "h": 1, "r": 0.06, "size": [0.06, 0.026], "thick": 0.0025, "bevel": 0.0008 }, "pivot": [0, -0.026, 0], "at": [0, 0.05, 0.075], "rot": [52, 0, 0], "mat": "card", "color": "card" },
-    { "id": "flap-side", "prim": "plate", "args": { "shape": "rounded_rect", "w": 1, "h": 1, "r": 0.06, "size": [0.05, 0.03], "thick": 0.0025, "bevel": 0.0008 }, "pivot": [0, -0.03, 0], "at": [0.06, 0, 0.075], "rot": [118, 0, 90], "mirror": "x", "mat": "card", "color": "card" }
-  ]
+ "word": "box",
+ "rev": 2,
+ "note": "뚜껑 날개 넷이 벌어진 골판지 상자(원화 box.png): 둥근 모서리 몸통, 날개는 겉종이 두 장 사이에 골(지그재그 띠)이 보이는 두꺼운 판이고 모서리가 둥글다. 앞 날개는 낮게, 옆·뒤 날개는 높게 벌어진다. 안이 비어 있어 box.in 자리가 된다.",
+ "parts": [
+  {
+   "id": "body",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.12,
+     0.1,
+     0.075
+    ],
+    "thick": 0.0035,
+    "open_top": true,
+    "bevel": 0.0045
+   },
+   "mat": "card",
+   "color": "card"
+  },
+  {
+   "id": "flap-front-under",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.32,
+    "n": 4,
+    "size": [
+     0.058,
+     0.024
+    ],
+    "thick": 0.0011,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    0,
+    -0.024,
+    0
+   ],
+   "at": [
+    0,
+    -0.05,
+    0.075
+   ],
+   "rot": [
+    152,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "card"
+  },
+  {
+   "id": "flap-front-flute",
+   "prim": "strip",
+   "args": {
+    "length": 0.10500000000000001,
+    "width": 0.037000000000000005,
+    "folds": 28,
+    "depth": 0.0016,
+    "thick": 0.0005
+   },
+   "pivot": [
+    0,
+    -0.024,
+    -0.0017000000000000001
+   ],
+   "at": [
+    0,
+    -0.05,
+    0.075
+   ],
+   "rot": [
+    152,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "#B48352"
+  },
+  {
+   "id": "flap-front-over",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.32,
+    "n": 4,
+    "size": [
+     0.058,
+     0.024
+    ],
+    "thick": 0.0011,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    0,
+    -0.024,
+    -0.0039
+   ],
+   "at": [
+    0,
+    -0.05,
+    0.075
+   ],
+   "rot": [
+    152,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "card"
+  },
+  {
+   "id": "flap-back-under",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.32,
+    "n": 4,
+    "size": [
+     0.058,
+     0.024
+    ],
+    "thick": 0.0011,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    0,
+    -0.024,
+    0
+   ],
+   "at": [
+    0,
+    0.05,
+    0.075
+   ],
+   "rot": [
+    60,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "card"
+  },
+  {
+   "id": "flap-back-flute",
+   "prim": "strip",
+   "args": {
+    "length": 0.10500000000000001,
+    "width": 0.037000000000000005,
+    "folds": 28,
+    "depth": 0.0016,
+    "thick": 0.0005
+   },
+   "pivot": [
+    0,
+    -0.024,
+    -0.0017000000000000001
+   ],
+   "at": [
+    0,
+    0.05,
+    0.075
+   ],
+   "rot": [
+    60,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "#B48352"
+  },
+  {
+   "id": "flap-back-over",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.32,
+    "n": 4,
+    "size": [
+     0.058,
+     0.024
+    ],
+    "thick": 0.0011,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    0,
+    -0.024,
+    -0.0039
+   ],
+   "at": [
+    0,
+    0.05,
+    0.075
+   ],
+   "rot": [
+    60,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "card"
+  },
+  {
+   "id": "flap-side-under",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.32,
+    "n": 4,
+    "size": [
+     0.048,
+     0.027
+    ],
+    "thick": 0.0011,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    0,
+    -0.027,
+    0
+   ],
+   "at": [
+    0.06,
+    0,
+    0.075
+   ],
+   "rot": [
+    138,
+    0,
+    90
+   ],
+   "mat": "card",
+   "mirror": "x",
+   "color": "card"
+  },
+  {
+   "id": "flap-side-flute",
+   "prim": "strip",
+   "args": {
+    "length": 0.085,
+    "width": 0.043,
+    "folds": 23,
+    "depth": 0.0016,
+    "thick": 0.0005
+   },
+   "pivot": [
+    0,
+    -0.027,
+    -0.0017000000000000001
+   ],
+   "at": [
+    0.06,
+    0,
+    0.075
+   ],
+   "rot": [
+    138,
+    0,
+    90
+   ],
+   "mat": "card",
+   "mirror": "x",
+   "color": "#B48352"
+  },
+  {
+   "id": "flap-side-over",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.32,
+    "n": 4,
+    "size": [
+     0.048,
+     0.027
+    ],
+    "thick": 0.0011,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    0,
+    -0.027,
+    -0.0039
+   ],
+   "at": [
+    0.06,
+    0,
+    0.075
+   ],
+   "rot": [
+    138,
+    0,
+    90
+   ],
+   "mat": "card",
+   "mirror": "x",
+   "color": "card"
+  }
+ ]
 }

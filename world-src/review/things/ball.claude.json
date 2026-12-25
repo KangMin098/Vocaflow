@@ -2,10 +2,10 @@
  "id": "thing.ball",
  "word": "ball",
  "renders": {
-  "front": "35af276d1f11dbb5053adbaf1f2433eba368808103c0148cad5c7fa0c498d5eb",
-  "side": "095570a8a24bc29ce050db45d17165750f0649ffa4a2c9717d9750e2be6077ed",
-  "top": "13a664098dff5011989126dc5887835e6abae6ea4331902086a9d892df06331e",
-  "back": "463f143b3b6503fed9fe680dfa49469051f7daa66a8896faf55b629a4c8e9309"
+  "front": "e3577b6b3f60e5d8c691475a57a5936a70040774965c3831c8a1b923a91b2562",
+  "side": "48caf56334ae5e68cfd35f21fc63e7e1ec2d48cc6a37ce64316743fb06663166",
+  "top": "30b3ac5b0fd6e7d36b08032550f756d0fd9de9275df49f8da5665d52094999aa",
+  "back": "dd06293c9d707828fd14e79df79f0a22fa022b0d44f3e950030e58e84c9b16cc"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -24,16 +24,16 @@
   "blind": {
    "word_guess": "ball",
    "papercraft_ok": true,
-   "papercraft_note": "Sewn felt panels with piping seams; mild sheen but reads as fabric.",
+   "papercraft_note": "Sewn felt panels with piping and top button; reads as felt ball.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "비치볼 조각 패널로 공이 명확하다.",
-   "fix": "",
-   "blind_key": "x12"
+   "quality_note": "공으로 분명하고 펠트 이음이 깔끔하지만 측면 이음선 일부가 어긋나 보인다.",
+   "fix": "패널 이음선(흰 테두리)을 모든 면에 일정하게 맞춘다.",
+   "blind_key": "x20"
   },
   "world": null
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:05.189Z",
  "pass": true
 }

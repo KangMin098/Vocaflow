@@ -10,6 +10,7 @@ from .build import build_thing
 from .env import BUILD, OUT_WEB, ROOT, RENDER, CheckFailed, build_hash, ensure_dir, file_sha, reset_scene, setup_render, spec_sha
 from .export import THING_BUDGET, budget_gate, export_glb, reimport_measure
 from .measure import asset_checks, bbox_world
+from .project import paint_from_master
 from .shoot import ANGLES, CARD, camera_for, light_rig, render, shadow_catcher
 
 THINGS_DIR = os.path.join(ROOT, "things")
@@ -32,6 +33,11 @@ def make_thing(word, renders=True, budget=THING_BUDGET):
     bdir = ensure_dir(os.path.join(BUILD, "things", word))
     tex_png = os.path.join(bdir, f"{word}.tex.png")
     thing, info = build_thing(spec, coll, budget["tex"], tex_png)
+    # 원화 입히기(오려 낸 원화가 있고 조립 자료가 끄지 않았으면)
+    paint = None
+    if spec.get("paint", True):
+        img = next(n.image for n in thing.data.materials[0].node_tree.nodes if n.type == "TEX_IMAGE")
+        paint = paint_from_master(thing, word, img)
     checks = asset_checks(thing, budget)
     # 색 칸이 합치는 동안 뭉치지 않았는가(2026-12-25 실제로 겪은 결함: 모든 색이 첫 칸 색으로 구워짐)
     checks["color_slots"] = {"ok": info["slots"] == info["slots_expected"] and info["faces_ok"], "value": f"{info['slots']}/{info['slots_expected']} faces_ok={info['faces_ok']}"}
@@ -72,7 +78,7 @@ def make_thing(word, renders=True, budget=THING_BUDGET):
         "engine": RENDER["engine"], "device": RENDER["device"], "samples": RENDER["samples"], "seed": RENDER["seed"],
         "tris": m["tris"], "tex": m["textures"], "glb_bytes": m["glb_bytes"], "glb_sha": m["glb_sha"],
         "extensions": m["extensions"], "renders": shots,
-        "bbox_m": [round(v, 4) for v in (hi - lo)], "parts": info["parts"], "mat_slots": info["slots"],
+        "bbox_m": [round(v, 4) for v in (hi - lo)], "paint": paint, "parts": info["parts"], "mat_slots": info["slots"],
         "checks": {k: v["value"] for k, v in checks.items()},
         "secs": round(time.time() - t0, 1),
         "verdict": "FAIL" if fails else "PASS", "fails": fails,

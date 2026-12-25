@@ -2,10 +2,10 @@
  "id": "thing.star",
  "word": "star",
  "renders": {
-  "front": "5656902e96fdd87bee8494737b4f718f9d7c14ea7a21289c9b8f755b5c7e0552",
-  "side": "39303fae5fa14bc00236dc5fb3c48c176df7e45593ae7734028e6d7a4375842f",
-  "top": "94052b2a1638bcdec76c0fae2be3db8ca4aa0e42b043ce870ab9558e7b6f9ec8",
-  "back": "cdcea276bafe855e0b7b4f812dcb22693751c1b9d4eae540703f47705a2db09b"
+  "front": "0efbcd62fb21d3f64c2cafccfab6d2766f5291d1effc10c37e4d461f12aaf38c",
+  "side": "abaa8d9042ba0394c9dac5006e19e068e6734320409ff4d830a9314e30005961",
+  "top": "e3df34de5b074d6d0c8494cf82c9e08a9de90beb96860fea15ee0c1d3a6ea19f",
+  "back": "db35a9e59a7fe63c25a2a128b4d10e7b7256fa784e401f8b3114fe9ce9e05211"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -17,25 +17,25 @@
   "papercraft_ok": true,
   "distinct_ok": true,
   "safe_ok": true,
-  "same_world_ok": false
+  "same_world_ok": true
  },
  "raw": {
   "blind": {
    "word_guess": "star",
    "papercraft_ok": true,
-   "papercraft_note": "종이나 펠트를 덧대어 만든 공예품 느낌이 잘 살아있습니다.",
+   "papercraft_note": "종이를 접은 듯한 입체감과 종이 재질의 텍스처가 잘 살아있습니다.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "노란색 별 형태가 명확하여 아이들이 쉽게 인식할 수 있습니다.",
-   "fix": "오너먼트용 고리를 없애고 자연스러운 종이 접기나 두툼한 펠트 질감을 살리면 더 좋습니다."
+   "quality_note": "별의 형태가 단순명료하며 4가지 시점 모두 일관되고 완성도가 높습니다.",
+   "fix": ""
   },
   "world": {
-   "same_world_ok": false,
-   "note": "2D 원화는 중심에서 각 꼭짓점으로 접힌 입체적인 종이접기 형태인 반면, 3D 모델은 접힘 없이 평면 레이어가 겹쳐진 걸이형 오너먼트 모양입니다."
+   "same_world_ok": true,
+   "note": "3D 모델의 뒷면은 입체적인 주름 없이 평평하게 마감되어 있는 점이 가장 큰 차이입니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:09:37.597Z",
- "pass": false
+ "at": "2026-12-25T03:36:35.035Z",
+ "pass": true
 }

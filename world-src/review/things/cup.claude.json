@@ -2,10 +2,10 @@
  "id": "thing.cup",
  "word": "cup",
  "renders": {
-  "front": "66eeced92fde4d51eb89ae99d530b2656e564bdcf39bb0bb861305f201c2b6c4",
-  "side": "175986f824c643c5378358138ed925c505be0b262b8de3b50ca6cdad53595dfd",
-  "top": "1605725a3b123b4c1b590698fa76c8a451a4165465a385bac0fd832783881ae9",
-  "back": "5e300313627337a17717c4941b0e97f5936cfdca75c65b76ee87c3b5eb4a8750"
+  "front": "1adf7e57dd8575a20dc6664f05f24a118f4d1552599066ba03b5a43e7d5d64fa",
+  "side": "bcc3f3303ae77aab74c2e726cb4102ff5d12ce10847516df56bd3a1a2d0ba2b9",
+  "top": "08faa07404ccbe5100fc9ea75be7c98186aff289a4be003cf1b1603fe7af30e3",
+  "back": "c77f89748ac8dfcb901c56b0a309a8462e1cbd52cea82acff21515844f4d9929"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -24,19 +24,19 @@
   "blind": {
    "word_guess": "cup",
    "papercraft_ok": true,
-   "papercraft_note": "Felt cup with side seams and rolled rim.",
+   "papercraft_note": "Felt-textured surface with seam; reads as felt craft cup.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "손잡이와 테두리로 컵이 명확하다.",
-   "fix": "",
-   "blind_key": "x17"
+   "quality_note": "컵으로 분명하지만 단색 빨강 하나라 단순하고 손잡이가 몸통과 어색하게 붙어 있다.",
+   "fix": "테두리나 무늬에 두 번째 색을 넣어 단조로움을 줄인다.",
+   "blind_key": "x13"
   },
   "world": {
    "same_world_ok": true,
-   "note": "빨간 펠트 컵·두꺼운 테두리·동그란 손잡이·세로 이음선이 거의 일치하고, 3D 표면이 원화보다 매끈해 펠트 결이 약한 정도다."
+   "note": "빨간 펠트 컵·두꺼운 고리 손잡이·이음선까지 거의 같고 3D가 약간 더 매끈한 정도다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:05.084Z",
  "pass": true
 }

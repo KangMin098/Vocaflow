@@ -2,10 +2,10 @@
  "id": "thing.bed",
  "word": "bed",
  "renders": {
-  "front": "9cdf3511621ef8862097aba0021cb33395e17814929c9d79ae80577e8e8abd4d",
-  "side": "b2445e15bf16bb349239a8907c57db0ff4842188f68ac8a02c30ec5fb46fd705",
-  "top": "468b3a67a02e4997c9677ae8c92f8e21e7ee9dec184b818035f2325ddf66dae4",
-  "back": "593a503f17025388eb3b9cf0346ddd4e485802436cdf64eb4bf6991938a721c0"
+  "front": "94c43033f17d5ab4e516365806fcbbeb350bba7aad34320eea13ae1bd231e8d4",
+  "side": "cf6e1a6afc929f65ab6c54f1a26c2b253f43bd6d6ff211b53b84224f4c8b190f",
+  "top": "51c52792c2fc6b76d9723060c76457a2570e5fe5f5184c516e79f35936778e05",
+  "back": "1f7516dd9573333f98fe081b24975c331819202dee9a6c7dec2a1524d6a8aab3"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -18,25 +18,25 @@
   "papercraft_ok": false,
   "distinct_ok": true,
   "safe_ok": true,
-  "same_world_ok": false
+  "same_world_ok": true
  },
  "raw": {
   "blind": {
    "word_guess": "bed",
    "papercraft_ok": false,
-   "papercraft_note": "Smooth turned-wood/clay toy look; little paper or felt texture.",
+   "papercraft_note": "Smooth uniform surfaces, looks like a plastic/wooden dollhouse toy rather than paper/felt.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "침대로 명확하지만 일반 3D 장난감 렌더처럼 보여 수공예 느낌이 약하다.",
-   "fix": "이불을 펠트 바느질선·천 질감으로, 틀을 종이 판 겹침으로 바꾸기",
-   "blind_key": "x16"
+   "quality_note": "침대로 분명하지만 매끈한 장난감 질감이라 종이·펠트 공예 느낌이 부족하다.",
+   "fix": "이불에 펠트 질감과 바늘땀을 넣고 나무틀을 판지 질감으로 바꾼다.",
+   "blind_key": "x15"
   },
   "world": {
-   "same_world_ok": false,
-   "note": "원화는 두툼한 노란 펠트 기둥과 양쪽 부채꼴 머리판의 통통한 침대인데 3D 는 가늘고 긴 주황 다리와 낮은 발판의 앙상한 침대라 형태 언어가 다르다."
+   "same_world_ok": true,
+   "note": "노란 기둥·공 장식·파란 이불·흰 베개 구성은 같지만 3D는 침대가 길고 낮게 늘어난 비율이고 이불이 납작한 판이다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:05.143Z",
  "pass": false
 }

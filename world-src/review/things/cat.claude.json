@@ -2,10 +2,10 @@
  "id": "thing.cat",
  "word": "cat",
  "renders": {
-  "front": "7c893ed8417c8dc12124afce05eb4e6bbdb2140fabd53319d81b4d53316bd63a",
-  "side": "16b33b59fac02ddd63eb3e37c1888809991a625a1f794f020ec528673605b683",
-  "top": "3f8a070a91bf82877f59e467aa5e5661ea85074027f20b236a598eebdc9038ff",
-  "back": "675a582cceb50ed76c0a80e96e63e2f5db3817fdf34a0f2e60273978dc2fab98"
+  "front": "db69aa26cac906664d7b18a12c796436fbed2e33d2230d111955896b1c78ef65",
+  "side": "b86ea97457793c048c04037f41f98969a4f3a3cd93cdb71cc305fef33bb4baee",
+  "top": "ede108ee7de2ed2d0f4d31fe936230402e0285a243d19b7f2142cd95f9db2fca",
+  "back": "14bb1a200564b11e6e009977239bfb159fe71d4a88508f1025a51902d82c0f4b"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -16,7 +16,7 @@
  "items": {
   "word_ok": true,
   "papercraft_ok": true,
-  "distinct_ok": true,
+  "distinct_ok": false,
   "safe_ok": true,
   "same_world_ok": false
  },
@@ -24,19 +24,19 @@
   "blind": {
    "word_guess": "cat",
    "papercraft_ok": true,
-   "papercraft_note": "Stitched felt plush with pointed felt ears.",
-   "confusable_with": "",
+   "papercraft_note": "Felt-like stitched panels and seams read as handmade plush/felt; orange mottled texture slightly dirty.",
+   "confusable_with": "dog",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "뾰족한 귀로 고양이가 명확하나 꼬리 끝이 잘린 듯하고 몸 주위 띠·옆면 막대가 어색하다.",
-   "fix": "꼬리 끝을 둥글게 마감하고 몸통을 관통하는 띠·막대 제거",
-   "blind_key": "x20"
+   "quality_note": "고양이로 바로 읽히지만 수염이 옆·위에서 머리 밖으로 뻣뻣하게 튀어나와 떠 보이고 줄무늬 조각이 이마에 들떠 있다.",
+   "fix": "수염을 얼굴 표면에 붙도록 짧게 줄이고 이마 줄무늬 조각을 표면에 밀착시킨다.",
+   "blind_key": "x01"
   },
   "world": {
    "same_world_ok": false,
-   "note": "원화의 진한 줄무늬·수염·웃는 입·볼터치가 3D 에는 모두 없고 꼬리도 뻣뻣한 관이라 같은 고양이로 보기 어렵다."
+   "note": "원화는 깨끗한 펠트에 굵은 갈색 줄무늬인데 3D는 얼룩진 더러운 질감과 각진 저폴리 머리, 긁힌 듯한 작은 줄무늬라 재질감이 크게 다르다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:04.825Z",
  "pass": false
 }

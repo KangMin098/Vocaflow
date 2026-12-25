@@ -2,10 +2,10 @@
  "id": "thing.bed",
  "word": "bed",
  "renders": {
-  "front": "9cdf3511621ef8862097aba0021cb33395e17814929c9d79ae80577e8e8abd4d",
-  "side": "b2445e15bf16bb349239a8907c57db0ff4842188f68ac8a02c30ec5fb46fd705",
-  "top": "468b3a67a02e4997c9677ae8c92f8e21e7ee9dec184b818035f2325ddf66dae4",
-  "back": "593a503f17025388eb3b9cf0346ddd4e485802436cdf64eb4bf6991938a721c0"
+  "front": "94c43033f17d5ab4e516365806fcbbeb350bba7aad34320eea13ae1bd231e8d4",
+  "side": "cf6e1a6afc929f65ab6c54f1a26c2b253f43bd6d6ff211b53b84224f4c8b190f",
+  "top": "51c52792c2fc6b76d9723060c76457a2570e5fe5f5184c516e79f35936778e05",
+  "back": "1f7516dd9573333f98fe081b24975c331819202dee9a6c7dec2a1524d6a8aab3"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -17,25 +17,25 @@
   "papercraft_ok": false,
   "distinct_ok": true,
   "safe_ok": true,
-  "same_world_ok": false
+  "same_world_ok": true
  },
  "raw": {
   "blind": {
    "word_guess": "bed",
    "papercraft_ok": false,
-   "papercraft_note": "Smooth digital 3D render looking like plastic/clay rather than papercraft or felt.",
+   "papercraft_note": "종이나 펠트 공예 느낌보다는 매끄러운 3D 플라스틱 완구 렌더링에 가깝습니다.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "침대 형태는 뚜렷하지만 종이나 펠트 공예 특유의 질감과 디테일이 부족합니다.",
-   "fix": "매끄러운 표면 대신 종이 질감이나 접힘 선, 펠트 스티치 디테일을 추가하세요."
+   "quality_note": "네 각도에서 침대 형태가 매우 직관적이고 깔끔하게 잘 표현되어 있습니다.",
+   "fix": "표면에 종이 질감이나 접힘 선, 펠트 스티치 디테일을 더해 핸드메이드 느낌을 살려주세요."
   },
   "world": {
-   "same_world_ok": false,
-   "note": "2D 원본에 표현된 골판지와 펠트 같은 따뜻한 종이 공예 질감과 자연스럽게 흘러내리는 이불 형태가 3D 모델에서는 매끄럽고 딱딱한 플라스틱처럼 단순화되어 있습니다."
+   "same_world_ok": true,
+   "note": "전체적인 색감과 프레임 형태는 매우 유사하지만, 3D 모델에는 원본 일러스트 특유의 부드러운 펠트 질감과 골판지 단면 디테일이 생략되어 있습니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:11:31.516Z",
+ "at": "2026-12-25T03:38:56.950Z",
  "pass": false
 }

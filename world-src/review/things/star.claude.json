@@ -2,10 +2,10 @@
  "id": "thing.star",
  "word": "star",
  "renders": {
-  "front": "5656902e96fdd87bee8494737b4f718f9d7c14ea7a21289c9b8f755b5c7e0552",
-  "side": "39303fae5fa14bc00236dc5fb3c48c176df7e45593ae7734028e6d7a4375842f",
-  "top": "94052b2a1638bcdec76c0fae2be3db8ca4aa0e42b043ce870ab9558e7b6f9ec8",
-  "back": "cdcea276bafe855e0b7b4f812dcb22693751c1b9d4eae540703f47705a2db09b"
+  "front": "0efbcd62fb21d3f64c2cafccfab6d2766f5291d1effc10c37e4d461f12aaf38c",
+  "side": "abaa8d9042ba0394c9dac5006e19e068e6734320409ff4d830a9314e30005961",
+  "top": "e3df34de5b074d6d0c8494cf82c9e08a9de90beb96860fea15ee0c1d3a6ea19f",
+  "back": "db35a9e59a7fe63c25a2a128b4d10e7b7256fa784e401f8b3114fe9ce9e05211"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -18,25 +18,25 @@
   "papercraft_ok": true,
   "distinct_ok": true,
   "safe_ok": true,
-  "same_world_ok": false
+  "same_world_ok": true
  },
  "raw": {
   "blind": {
    "word_guess": "star",
    "papercraft_ok": true,
-   "papercraft_note": "Layered felt star ornament with stitching and loop.",
+   "papercraft_note": "Folded paper star with creased facets; papercraft.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "다섯 꼭짓점 별로 바로 읽힌다.",
-   "fix": "",
+   "quality_note": "별로 분명하고 접은 종이 느낌이 좋지만 뒷면이 평평한 판이라 덜 완성된 느낌이다.",
+   "fix": "뒷면에도 접은 면을 넣어 양면을 입체로 만든다.",
    "blind_key": "x19"
   },
   "world": {
-   "same_world_ok": false,
-   "note": "원화는 가운데로 접힌 입체 면이 있는 두꺼운 별인데 3D 는 접힘 없이 납작한 두 겹 판에 점선 바느질과 고리가 붙어 형태·재질이 다르다."
+   "same_world_ok": true,
+   "note": "접힌 능선 별 형태와 노란 색감이 일치하며 3D 뒷면이 능선 없는 평판인 점만 다르다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
- "pass": false
+ "at": "2026-12-25T03:46:05.173Z",
+ "pass": true
 }

@@ -2,10 +2,10 @@
  "id": "thing.egg",
  "word": "egg",
  "renders": {
-  "front": "2675d1fb4e210a3d15d72cd8c5bd3922bff5a32c95e78ec9dde4ea6315c38e82",
-  "side": "79cc1ea9a83d1bdcd503e0676234b286499e137a81a3fbe411bdc8b48874f9eb",
-  "top": "566abb417b07f83d5119153508cc98a56a0d6ca4b2a78e7d9a4517e50d0f3f25",
-  "back": "7603c6b50d87b818bcfd3d07fff8505948c84c9d1935dec71e42a677c72f3424"
+  "front": "5dde94b6cbfcf3aedcbca144b59dbc32129f4c8174b975ebe9130ee9ad9cf37d",
+  "side": "0eab2c480c311482d3aa862ef82e6de41aad33dd93f2f4ab701abc3b40ea60ee",
+  "top": "9befad27d7e9321995ac3782584f70551f20409b0beb8a070677065f882ca84a",
+  "back": "573fd6b93a37e78c20a767bf8b0f4a860d3cb4f45480dc2a5d1042bab59e1d3e"
  },
  "reviewer": {
   "model": "gemini-3.8-flash",
@@ -14,28 +14,28 @@
  },
  "items": {
   "word_ok": true,
-  "papercraft_ok": true,
-  "distinct_ok": true,
+  "papercraft_ok": false,
+  "distinct_ok": false,
   "safe_ok": true,
   "same_world_ok": true
  },
  "raw": {
   "blind": {
    "word_guess": "egg",
-   "papercraft_ok": true,
-   "papercraft_note": "무광의 펠트 또는 종이 질감과 봉제선이 표현되어 있어 공예품 느낌을 줍니다.",
-   "confusable_with": "",
+   "papercraft_ok": false,
+   "papercraft_note": "종이나 펠트 공예의 질감, 접힘선, 스티치가 전혀 없는 밋밋하고 매끄러운 3D 렌더링입니다.",
+   "confusable_with": "ball",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "형태가 너무 단순하여 달걀의 특징이 두드러지지 않고 심심해 보입니다.",
-   "fix": "달걀 받침대나 둥지를 추가하고 종이/펠트 특유의 질감과 색감을 더 살려주세요."
+   "quality_note": "달걀 형태는 명확하지만 단순한 3D 그래픽으로 보여 핸드메이드 질감이 크게 부족합니다.",
+   "fix": "종이 접기 면이나 펠트 천의 스티치 질감을 더해 수공예 느낌을 강화해야 합니다."
   },
   "world": {
    "same_world_ok": true,
-   "note": "3D 모델에는 종이를 이어 붙인 듯한 세로 접합선(이음매)이 보이는 반면 2D 일러스트는 이음매 없이 매끄럽게 표현되어 있습니다."
+   "note": "3D 모델의 꼭대기 부분이 2D 원화에 비해 약간 뾰족하게 도드라져 있고 색감이 조금 더 노르스름한 베이지 톤을 띱니다."
   }
  },
  "weekly_used_percent": null,
- "at": "2026-12-25T01:10:47.880Z",
- "pass": true
+ "at": "2026-12-25T03:38:27.195Z",
+ "pass": false
 }

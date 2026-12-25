@@ -137,6 +137,9 @@ def build_thing(spec, coll, tex_size, png_path, prepare=None):
         # 2.5D 앞 층 표시를 면 속성으로
         at = ob.data.attributes.new("pc_front", "BOOLEAN", "FACE")
         at.data.foreach_set("value", [ob["pc_layer25"] == "front"] * len(ob.data.polygons))
+        # 색 칸 번호를 면 속성으로(원화 입히기가 칸마다 색을 맞출 때 쓴다)
+        sl = ob.data.attributes.new("pc_slot", "INT", "FACE")
+        sl.data.foreach_set("value", [keys.index(key)] * len(ob.data.polygons))
     thing = _join(parts, spec["word"])
     offset = _to_ground(thing)
     _uv(thing)

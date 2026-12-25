@@ -2,10 +2,10 @@
  "id": "thing.tree",
  "word": "tree",
  "renders": {
-  "front": "2a9a7075e193ff36e59309b250a8af68bbff1c630ad2e8b6a3919aa15e1da82b",
-  "side": "96cb524ff0c9303afa0753105d909927189c8e89a84db2cc3cf987662bde501e",
-  "top": "3763a5d9753b5fadfc0ac1300146e5e78ecd818e64284c296d620114a900e80b",
-  "back": "c33b7ce32ccccb1400d1dfdc3b6d5599580cdfa5e1d6b5be48deb478aeb92e85"
+  "front": "93d54f238f110de66becc85145a1896562f20e8f7d5c79a65ca6a0131c192144",
+  "side": "b96567d8de4795b1857a1d54c60be1d053d935c1e10df194276f36d116d65861",
+  "top": "468c13e3ceeabb4f663978e6506e160e56b7fa1221ee26646cfe99d607901de2",
+  "back": "cf86f0364fd34dcf750fb9084b746ba2132af5a15132b5c79a4b3d66753760db"
  },
  "reviewer": {
   "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
@@ -24,19 +24,19 @@
   "blind": {
    "word_guess": "tree",
    "papercraft_ok": true,
-   "papercraft_note": "Puffy felt canopy and wrapped trunk; handmade look.",
+   "papercraft_note": "Faceted felt-like leaf clumps; craft feel but low-poly look.",
    "confusable_with": "",
    "safe_ok": true,
    "safety_note": "",
-   "quality_note": "나무로 읽히지만 잎 위의 소용돌이 장식이 벌레나 뱀처럼 보여 어수선하다.",
-   "fix": "소용돌이 장식을 빼거나 잎·열매 모양으로 바꾸기",
-   "blind_key": "x15"
+   "quality_note": "나무로 읽히지만 잎 덩어리에 갈고리 같은 고리 장식이 붙어 어수선하고 옆·뒷면에서 납작한 판처럼 보여 브로콜리 같다.",
+   "fix": "갈고리 고리 장식을 없애고 잎 덩어리를 앞뒤로 입체감 있게 둘러 배치한다.",
+   "blind_key": "x17"
   },
   "world": {
    "same_world_ok": false,
-   "note": "원화의 크게 말린 종이 소용돌이 잎과 갈라진 가지·감긴 줄기가 3D 에서는 매끈한 공 덩어리 잎과 작은 갈고리 장식, 가지 없는 줄기로 바뀌어 형태 언어가 다르다."
+   "note": "원화는 크게 말린 소용돌이 잎 덩어리인데 3D는 각진 저폴리 공 덩어리에 작은 갈고리만 붙고 뒷면이 납작한 어두운 판이라 형태 언어가 크게 다르다."
   }
  },
- "at": "2026-12-25T01:21:54.415190+00:00",
+ "at": "2026-12-25T03:46:05.157Z",
  "pass": false
 }
