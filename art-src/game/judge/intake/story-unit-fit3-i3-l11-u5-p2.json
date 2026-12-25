@@ -1,7 +1,7 @@
 {
   "id": "story-unit-fit3-i3-l11-u5-p2",
   "image": "art-src/game/story/unit-fit3-i3-l11-u5/p2.png",
-  "sha256": "caeb5d5eca8501692f23e295ca2ac306fee177eea424796daa842e8ae3d102e9",
+  "sha256": "e7b72801de1ca5487a73c5a80e1729ff247afa4224fa1058febc17a57838b55b",
   "must_show": [
     "dog, 1 (dog master), looking at the ball",
     "soccer ball, exactly 1 (soccer master), on the grass in front"
@@ -11,7 +11,8 @@
     "a second ball",
     "any text, letters or numbers",
     "humans or human hands",
-    "any other character, animal or object not listed above"
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
   ],
   "items": {
     "paper": true,
@@ -28,16 +29,17 @@
   },
   "verdict": "pass",
   "seen": [
-    "갈색 개 1",
-    "축구공 1",
-    "잔디와 하늘"
+    "brown paper dog 1 (standing, looking at ball, not kicking)",
+    "soccer ball 1 (black-and-white, on grass in front of dog)",
+    "green paper grass field",
+    "plain light-blue paper sky"
   ],
   "_meta": {
-    "model": "gpt-6-luna",
-    "at": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
     "judge": "codex-cli-independent (ai_review)",
     "table": "r13-unified(seven+admin)",
-    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p2-r2.json",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p2-r3.json",
     "question": {
       "prompt_ko": "고양이는 어느 그림에 있었나요?",
       "target": "cat",
