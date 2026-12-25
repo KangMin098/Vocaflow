@@ -19,7 +19,7 @@ const LEGS = ['front-near', 'front-far', 'back-near', 'back-far']
 const quad = (o = {}) => ({
   pieces: ['head', 'body', 'tail', ...LEGS.map((l) => `leg-upper-${l}`), ...LEGS.map((l) => `leg-lower-${l}`)],
   parts: {
-    head: { at: o.head ?? [-0.42, -0.38], anchor: o.headAnchor ?? [0.28, 0.28], z: 7 },
+    head: { at: o.head ?? [-0.42, -0.38], anchor: o.headAnchor ?? [0.28, 0.28], z: o.headZ ?? 7 },
     tail: { at: o.tail ?? [0.47, -0.25], anchor: o.tailAnchor ?? [-0.42, 0.35], z: 4 },
     ...Object.fromEntries(LEGS.map((l) => {
       const front = l.startsWith('front'), near = l.endsWith('near')
@@ -31,7 +31,7 @@ const quad = (o = {}) => ({
 })
 
 export const ANIMALS = {
-  horse: quad(),
+  horse: quad({ headZ: 4.5, head: [-0.34, -0.3], headAnchor: [0.12, 0.45], tail: [0.46, -0.36], tailAnchor: [-0.38, -0.42] }),
   cow: quad(),
   cat: quad(),
   dog: quad(),
