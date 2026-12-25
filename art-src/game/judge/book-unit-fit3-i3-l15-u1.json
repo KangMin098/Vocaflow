@@ -1,0 +1,460 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:57:56.694Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l15-u1",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "9쪽 모두 같은 밝은 하늘색 종이 하늘과 연두 잔디, 같은 빨강 자동차·빨강 사과(초록 잎)·노랑 바나나가 7·8·9쪽에서 같은 모양으로 반복된다. 달(남색 원 안 노란 초승달)은 정답 5쪽에만 있고 보기 2·7쪽에는 없다.",
+      "question": {
+        "prompt_ko": "달은 어느 그림에 있었나요?",
+        "target": "moon",
+        "choicePages": [
+          2,
+          5,
+          7
+        ],
+        "answerPage": 5
+      },
+      "look": [
+        "car = the car master shape, colored all red",
+        "road = one gray paper road",
+        "hill = one rounded green paper hill",
+        "tree = the tree master (green)",
+        "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+        "bag = the bag master",
+        "apple = one shiny red paper apple with a green leaf",
+        "banana = one curved yellow paper banana",
+        "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빨간 자동차 한 대가 크게 가운데 있고 하늘·잔디가 보이며 도로·시장·사람이 없다(잔디가 다른 쪽보다 약간 진하지만 같은 계열).",
+          "image": "story/unit-fit3-i3-l15-u1/p1.png",
+          "image_sha256": "eca7e9571dd49fcc4d48ed646c5814a7dd9f56fc1dbf69fa3136b37772794148",
+          "list": {
+            "must": [
+              "exactly one red car, large and centered",
+              "light-blue sky and green grass fully visible"
+            ],
+            "not": [
+              "a market, shop or stalls",
+              "a driver or passengers",
+              "a road (it comes later)",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빈 회색 종이 도로 하나만 잔디 위로 굽어 가고 끝에 시장·차·달이 없다.",
+          "image": "story/unit-fit3-i3-l15-u1/p2.png",
+          "image_sha256": "9dc38ec1b8435ce1d5311c60ee9573b92903988cb2870252e6652e48698b6cf6",
+          "list": {
+            "must": [
+              "one gray road clearly visible",
+              "the road is empty"
+            ],
+            "not": [
+              "a moon or a dark circle",
+              "a market or shop at the end of the road",
+              "cars on the road",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "둥근 초록 종이 언덕 하나가 크게 가운데 있고 오르는 사람·집·눈 산이 없다.",
+          "image": "story/unit-fit3-i3-l15-u1/p3.png",
+          "image_sha256": "38e071fa33fc912cb5d060ab0e466384ebbf1ce63a023a273ec1e83f9e1c5f69",
+          "list": {
+            "must": [
+              "one green hill, large and centered"
+            ],
+            "not": [
+              "anyone climbing the hill",
+              "mountains with snow",
+              "a house on the hill",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초록 나무 한 그루만 있고 숲·동물이 없다.",
+          "image": "story/unit-fit3-i3-l15-u1/p4.png",
+          "image_sha256": "f9a527f51132abfea01bd1a4a4d311ae59f0b320994a4f6fc47806e932c6f878",
+          "list": {
+            "must": [
+              "exactly one green tree"
+            ],
+            "not": [
+              "a forest or several trees",
+              "animals in the tree",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "남색 원 카드 안 연노랑 초승달 하나, 주변 하늘은 그대로 밝은 하늘색이고 별·보름달이 없다.",
+          "image": "story/unit-fit3-i3-l15-u1/p5.png",
+          "image_sha256": "2015fac79891777591aae0c7e8178266b8bb2352c0ca0997715641fdde2dee0c",
+          "list": {
+            "must": [
+              "one crescent moon inside one dark navy circle",
+              "the surrounding sky stays the same light blue"
+            ],
+            "not": [
+              "the whole sky turned dark",
+              "stars",
+              "a full round moon outside the circle",
+              "a market",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "가방 하나가 크게 가운데 있고 쏟아진 음식·달·시장이 없다(연두 가방이 잔디와 색이 가깝지만 윤곽은 분명하다).",
+          "image": "story/unit-fit3-i3-l15-u1/p6.png",
+          "image_sha256": "b00999b27807c54ce1b1707780665cc73b937c2353d602795d2b332e8e2bcc38",
+          "list": {
+            "must": [
+              "exactly one bag, large and centered"
+            ],
+            "not": [
+              "food or fruit spilling out of the bag",
+              "a market",
+              "a moon",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초록 잎 달린 빨간 사과 하나, 달·손·바나나·한입 자국이 없다.",
+          "image": "story/unit-fit3-i3-l15-u1/p7.png",
+          "image_sha256": "9118a8efc83e7c37e0ef8c625ad0373dccbee27d9fce9475963614610e3207df",
+          "list": {
+            "must": [
+              "exactly one red apple, large and centered"
+            ],
+            "not": [
+              "a moon or a dark circle",
+              "a bite mark or a hand",
+              "a banana or other fruit",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "껍질 안 깐 노란 바나나 한 개만 크게 있고 사과·송이가 없다.",
+          "image": "story/unit-fit3-i3-l15-u1/p8.png",
+          "image_sha256": "76e618b586d9ecfe53c05338e6e55b38f32363bb154e3920a455db42800a2509",
+          "list": {
+            "must": [
+              "exactly one yellow banana, large and centered"
+            ],
+            "not": [
+              "a peeled banana",
+              "a bunch of bananas",
+              "the apple",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "카드 두 장이 나란히, 왼쪽 사과·오른쪽 바나나가 7·8쪽과 같은 모양이고 바구니·추가 과일이 없다.",
+          "image": "story/unit-fit3-i3-l15-u1/p9.png",
+          "image_sha256": "255f69c11013538473fb68f977f793ad7bb20b28e6b01867d7a05c0551fd9b4d",
+          "list": {
+            "must": [
+              "two cards side by side",
+              "apple on the left card, banana on the right card"
+            ],
+            "not": [
+              "a market stall or a house",
+              "extra fruit",
+              "a basket",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "car = the car master shape, colored all red",
+              "road = one gray paper road",
+              "hill = one rounded green paper hill",
+              "tree = the tree master (green)",
+              "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+              "bag = the bag master",
+              "apple = one shiny red paper apple with a green leaf",
+              "banana = one curved yellow paper banana",
+              "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}
