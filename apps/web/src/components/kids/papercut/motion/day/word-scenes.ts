@@ -11,6 +11,7 @@ import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contr
 export type CountTo = 1 | 2 | 3 | 4 | 5
 export type WordScene =
   | { scene: 'weather'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' | 'rain' | 'snow' | 'wind' }
+  | { scene: 'animal'; word: 'horse' | 'cow' | 'bird' | 'fish' | 'mouse' | 'cat' | 'dog' | 'bear' }
   | { scene: 'crane'; word: 'up' | 'down' }
   | { scene: 'oven'; word: 'bread' | 'cake' }
   | { scene: 'count'; word: string; count: CountTo }
@@ -25,6 +26,7 @@ export type ScenePlan = ReadonlyMap<number, PlannedScene>
 /** 낱말 그림이 있어야 하는 것은 art 표로 거른다 */
 type Art = Readonly<Record<string, string>>
 const WEATHER = new Set(['sun', 'moon', 'star', 'hot', 'cold', 'rain', 'snow', 'wind'])
+const ANIMALS = new Set(['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'])
 const NO_PICTURE = new Set(['rain', 'snow', 'wind'])
 const COUNTS: Readonly<Record<string, CountTo>> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
 /** 기계에서 나와도 어색하지 않은 물건. 살아 있는 것 · 사람 · 몸 · 색은 넣지 않는다 */
@@ -34,6 +36,7 @@ const ITEMS = new Set(['book', 'cup', 'hat', 'bag', 'box', 'shoe', 'car'])
 export function meaningScene(raw: string, art: Art): WordScene | null {
   const word = raw.toLowerCase()
   if (WEATHER.has(word)) return NO_PICTURE.has(word) || art[word] ? { scene: 'weather', word: word as 'sun' } : null
+  if (ANIMALS.has(word)) return art[word] ? { scene: 'animal', word: word as 'cat' } : null
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null

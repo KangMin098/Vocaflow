@@ -17,6 +17,7 @@
 | 장면 | 낱말 |
 | --- | --- |
 | 날씨 `WeatherWord` | sun · moon · star · rain · snow · wind · hot · cold |
+| 동물 `AnimalWord` | horse · cow · bird · fish · mouse · cat · dog · bear |
 | 크레인 `CraneWord` | up · down |
 | 굽기 `OvenBake` | bread · cake |
 | 세기 `CountScale` | one · two · three · four · five (컵을 올린다 — 첫 유닛에서 만난 물건) |
@@ -29,28 +30,28 @@
 
 숫자는 몇째 활동 뒤인지다. 「1 sun」은 첫 활동을 마친 뒤 해가 뜬다는 뜻이다.
 
-### 섬 1 — 150일 가운데 88일, 장면 131번
+### 섬 1 — 150일 가운데 104일, 장면 170번
 
 | 유닛 | 1일 | 2일 | 3일 | 4일 | 5일 |
 | --- | --- | --- | --- | --- | --- |
 | 하늘과 내 물건 `sky-things` | 1 sun | 1 rain · 4 star | 1 book · 4 cup | 1 hat | — |
 | 색깔 정원 `colors` | — | — | — | — | 4 star |
 | 하나부터 열까지 `numbers` | 1 one · 3 two | 1 three · 3 four | 1 five | — | — |
-| 동물 친구들 `animals` | — | — | 4 sun | — | 3 moon |
+| 동물 친구들 `animals` | 1 bear · 4 bird | 1 cat · 4 cow | 1 dog · 4 sun | 1 fish | 1 bird · 3 moon |
 | 내 방에서 `my-room` | 1 bag · 5 box | 2 box | 1 box · 3 book | 1 cup · 4 book | 2 cup · 5 book |
-| 소풍 되짚기 `first-picnic` | 1 moon · 5 one | 2 one | 1 one · 3 bag | 1 cup · 3 moon | 2 moon · 5 bag |
+| 소풍 되짚기 `first-picnic` | 1 moon · 5 one | 2 one · 5 dog | 1 one · 3 dog | 3 moon · 5 dog | 2 moon · 5 bag |
 | 내 몸 친구 `body-friends` | — | — | — | — | — |
 | 우리 가족 `my-family` | — | — | — | — | — |
 | 아침 식탁 `breakfast` | 1 bread | — | — | 1 cake | 2 bread · 4 cake |
 | 같이 움직여 `move-together` | — | — | 1 up | 1 down · 4 up | 1 up · 3 down |
-| 크고 작은 세상 `big-small` | — | — | — | 1 car | 2 car |
+| 크고 작은 세상 `big-small` | — | 5 mouse | 1 mouse · 3 horse | 2 horse · 5 mouse | 1 horse · 3 car |
 | 하루 되짚기 `everyday-review` | 1 bread | 2 bread | 1 bread | — | — |
 | 외출 준비 `dress-up` | 1 hat · 3 shoe | 2 bag · 5 shoe | 1 bag | — | 2 hat |
-| 동물의 집 `animal-homes` | — | — | — | — | — |
+| 동물의 집 `animal-homes` | 1 horse · 3 mouse | 2 cat · 5 dog | 1 dog · 3 cow | 1 bird · 4 cow | 2 bird · 5 cow |
 | 따뜻하고 시원해 `warm-cold` | 1 hot · 3 cold | 2 sun · 5 rain | 1 sun · 3 rain | 5 rain | 2 hot |
 | 마음 날씨 `feelings` | — | — | — | — | — |
-| 정원 산책 `garden-trip` | — | 5 sun | 1 sun · 3 rain | 2 rain · 5 sun | 1 rain · 3 car |
-| 바깥 되짚기 `outside-review` | 1 hat · 3 shoe | 3 shoe · 5 cold | 1 cold | 5 cold | 2 hat |
+| 정원 산책 `garden-trip` | 1 bird | 3 bird · 5 sun | 1 sun · 3 rain | 2 rain · 5 sun | 1 rain · 3 car |
+| 바깥 되짚기 `outside-review` | 1 horse · 5 hat | 2 horse · 5 cold | 1 horse · 3 cold | 5 cold | 2 hat |
 | 손으로 함께 `hands-help` | 1 box | 2 box · 5 book | 1 book · 3 cup | 2 cup · 5 book | 1 cup |
 | 발로 출발 `feet-go` | — | — | 1 up | 1 down · 4 up | 1 up · 3 down |
 | 보고 들어요 `look-listen` | — | — | — | — | — |
@@ -60,11 +61,11 @@
 | 알록달록 내 방 `color-room` | — | — | — | 1 box | 2 box |
 | 소풍에서 세기 `count-picnic` | 1 one · 3 two | 2 three · 5 four | 1 three · 3 four | 1 bread · 5 four | 2 one · 4 bread |
 | 가족 나들이 `family-trip` | — | — | 1 car | 2 car | 1 car |
-| 동물 다시 듣기 `animal-sounds` | — | — | — | — | — |
+| 동물 다시 듣기 `animal-sounds` | 1 bear · 3 bird | 2 horse · 5 mouse | 1 mouse · 3 fish | 1 cow · 4 fish | 2 cow · 5 fish |
 | 반대말 놀이 `opposite-play` | 1 up · 3 down | 3 down | 1 hot | 1 cold · 4 hot | 2 cold · 5 hot |
-| 소리 섬 되짚기 `island-review` | 1 two | 3 two | 1 cold | 2 cold | 1 cold |
+| 소리 섬 되짚기 `island-review` | 1 two | 3 two · 5 horse | 1 horse · 3 cold | 2 cold · 5 horse | 1 cold |
 
-### 섬 2 — 150일 가운데 38일, 장면 42번
+### 섬 2 — 150일 가운데 40일, 장면 46번
 
 | 유닛 | 1일 | 2일 | 3일 | 4일 | 5일 |
 | --- | --- | --- | --- | --- | --- |
@@ -72,11 +73,11 @@
 | a 소리 `i2-l06-u2` | — | — | — | — | 3 hat |
 | t 소리 `i2-l06-u3` | — | — | 4 two | 4 two | — |
 | p 소리 `i2-l06-u4` | — | — | — | — | — |
-| i·n 소리 `i2-l06-u5` | — | — | — | — | — |
+| i·n 소리 `i2-l06-u5` | — | — | — | — | 4 fish |
 | s a t p i n 되짚기 `i2-l06-u6` | — | — | — | — | — |
-| c·k 소리 `i2-l07-u1` | — | — | 4 cup | 1 cold · 4 car | 3 cold |
+| c·k 소리 `i2-l07-u1` | — | — | 4 cow | 1 cold · 4 cow | 3 cold |
 | e 소리 `i2-l07-u2` | — | — | — | — | — |
-| h 소리 `i2-l07-u3` | — | — | — | 1 hat | 4 hot |
+| h 소리 `i2-l07-u3` | — | — | — | 1 hat · 4 horse | 4 hot |
 | r·m 소리 `i2-l07-u4` | — | — | — | 4 rain | — |
 | d 소리 `i2-l07-u5` | — | — | — | — | 3 down |
 | c k e h r m d 되짚기 `i2-l07-u6` | — | — | — | — | — |
@@ -84,15 +85,15 @@
 | o 소리 `i2-l08-u2` | — | — | 4 hot | — | 3 hot |
 | u 소리 `i2-l08-u3` | — | — | 4 cup | 4 up | — |
 | l·f 소리 `i2-l08-u4` | — | — | — | — | — |
-| b 소리 `i2-l08-u5` | — | — | 4 book | — | — |
+| b 소리 `i2-l08-u5` | — | — | 4 book | 4 bear | — |
 | g o u l f b 되짚기 `i2-l08-u6` | — | — | — | — | — |
 | j·z 소리 `i2-l09-u1` | — | — | — | — | — |
 | w·v 소리 `i2-l09-u2` | 1 wind | — | 4 wind | — | 4 wind |
 | y·x·qu 소리 `i2-l09-u3` | — | — | — | 1 box | 3 box |
-| 글자 이름 A~M `i2-l09-u4` | — | — | — | 4 hat | — |
+| 글자 이름 A~M `i2-l09-u4` | — | — | — | 1 dog · 4 hat | — |
 | 글자 이름 N~Z `i2-l09-u5` | — | — | — | 4 sun | — |
 | j z w v y x qu · 글자 이름 되짚기 `i2-l09-u6` | 5 wind | — | — | — | — |
-| 짧은 a 이어 읽기 `i2-l10-u1` | — | — | 2 hat · 4 bag | 4 hat | — |
+| 짧은 a 이어 읽기 `i2-l10-u1` | — | — | 2 hat · 4 cat | 4 hat | — |
 | 짧은 i 이어 읽기 `i2-l10-u2` | — | 3 big | — | — | — |
 | 짧은 o 이어 읽기 `i2-l10-u3` | — | 3 hot | 3 hot | — | 4 box |
 | 짧은 u 이어 읽기 `i2-l10-u4` | 3 up | 3 run | — | 2 run · 4 cup | 4 cup |
@@ -105,8 +106,10 @@
 
 섬 1 에서 장면이 붙지 못한 활동을 낱말로 셌다(괄호 = 활동 수, 많은 차례).
 
-mom(19) · head(18) · baby(18) · horse(18) · family(17) · bird(16) · cow(16) · happy(16) · egg(14) · hand(14) · dad(14) · bed(13) · milk(13) · tree(13) · eye(12) · mouth(12) · fish(11) · big(11) · small(11) · mouse(11) · hair(11) · foot(10) · ear(10) · water(10) · red(9) · yellow(9) · blue(8) · green(8) · cat(8) · run(8)
+mom(25) · baby(23) · head(22) · family(22) · dad(19) · hand(18) · happy(18) · eye(17) · egg(16) · mouth(16) · milk(16) · ear(15) · bed(14) · foot(13) · water(13) · big(13) · small(13) · hair(13) · green(11) · run(11) · tree(11) · leg(11) · red(10) · blue(10) · yellow(9) · brother(9) · sit(8) · sister(6) · eat(6) · sad(6)
 
-- **비어 있는 유닛 여섯:** body-friends · my-family · animal-homes · feelings · look-listen · animal-sounds.
-- 묶어 보면 **동물**(horse · bird · cow · fish · mouse · cat · dog · bear), **몸**(head · hand · eye · mouth · hair · foot · ear · leg), **가족과 기분**(mom · baby · family · dad · happy · sad), **먹을 것**(egg · milk · water · rice), **크기**(big · small) 차례로 크다.
+(숫자는 묶음 O 에서 다시 셌다. 마지막 활동은 빼고, 한 활동에서 한 낱말을 한 번만 셌다. 앞 판의 숫자와는 세는 법이 조금 달라 바로 견주지 않는다.)
+
+- **비어 있는 유닛 넷:** body-friends · my-family · feelings · look-listen.
+- 묶어 보면 **몸**(head · hand · eye · mouth · ear · foot · hair · leg), **가족**(mom · baby · family · dad · brother · sister), **먹을 것**(egg · milk · water), **크기**(big · small), **기분**(happy · sad) 차례로 크다.
 - 가족은 사람 얼굴 없이 어떻게 보일지(앱이 쓰는 가족 그림을 그대로 쓸지) 먼저 정해야 한다.
