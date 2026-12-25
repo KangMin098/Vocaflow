@@ -1257,3 +1257,13 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - **다시 듣기·다시 열기(R14)**: 10편 + 이름 넣은 Pip 2권 = 12권을 `narration-audit.mts`(AUDIT_MODEL `gemini-3.5-flash` · 응답 `gemini-3.6-flash` · 러너 아님) → 12/12 전수·뜻 어긋남 0 · 12호출(`reviews/r24/audit-reopen-12.log`). `read-aloud-release-r6.mts --only reviews/r24/reopen-12.txt` 계획 sha `80f33dd3…dbab9` → 10권 개발 발행(dev). Pip 2권은 발행 표시가 그대로라 후보가 아니고, 판정 기록 elements sha 가 새 값(4cd83d73 · d5c67a97)과 같아 관문 통과 상태.
 
 - **25차-2(17:25 손 실행)**: 낭독 요청 92 → 꾸러미 18 씀 → 전수 판정 18/18(응답 gemini-3.6-flash) → 섬 2·3 유닛 맞춤 13권 개발 발행(계획 sha `47a2095b…`) · 내린 네 권(Angry Akku · Gappu · Cube Cat · Ammachi)은 고친 문장이 차례 #406~#486 이라 오늘 안 와서 닫힌 그대로.
+
+### 26차(2026-12-25 밤 · 조율 19:20)
+
+1. **하루 낭독 예약**: 세션 예약 `adb6bdca`(매일 17:07 · 다음 12-26 17:37 무렵 · 세션이 닫히면 사라지고 7일 뒤 끝남)가 낭독 → publish → 다른 모델 전수 판정 → 새 관문 발행 → 기록을 돈다. 25차에 실수로 지운 예약을 대신한다.
+2. **뜻 고침 7요청 맨 앞**: `book-order.json` 에 `front`(조각 id 7)를 더하고 `book-order.mjs` `applyFront` 가 길마다 자리 수는 그대로 두고 그 안에서만 앞으로 옮긴다(main `492896553` · 시험 139 통과). 12-26 모의: 고침 1~7 = Gappu p08s1·p08s2·p10s2 · Cube Cat p14s5·p04s1 · Ammachi p03s4 · Angry Akku p13s6. 생산 36요청 차례는 전과 같음. 밀려난 7요청은 섬 3·그 뒤(차례 2628~2709) — 섬 2 남은 고침 조각 2개(차례 2500대)는 내일 몫 안. `reviews/r26/fix-front-dryrun.log`.
+3. **섬 3 낱소리**: 필요한 낱소리 20(섬 2까지 26) · 지금 녹음 0 · 이은 낱말은 앱이 낱소리+낱말 클립을 이어 트는 방식(TTS 0) 권장 · 계획 최소 6~13요청(`reviews/r26/phoneme-plan-isl3.md`). 시험: 26차-3 지시로 시험 몫만 열어 시험 전용 kind `phoneme_probe`(시험 길 · checks/ 출력만 · 다시 보내기 없음 · main `2dbe9c364` · 시험 146+31 통과) → 3요청 14조각(20:04 · 하루 합 96/100). 판정 gemini-3.6-flash 응답: R1 슬래시 표기 2/5 · **R2 늘인 표기(sssss · t t t · aaa) 4/5 = 생산 후보**(d 는 schwa 로 실패) · R3 쪼갠 뒤 잇기 통째 4/4(조각 경계는 못 씀). 생산은 정본(PLAY_TTS_DESIGN §13 · ADMIN_MASTER:96 「낱소리 합성 안 함」)대로 막힘 — 개정은 사용자 결정. 나머지 15소리는 재지 않음. `reviews/r26/phoneme-test-result.md`.
+4. **게시판 9·11**: `reviews/r26/board-9-11-answer.md` — 아래 게시판 답.
+5. **구간 가 운영 확정 문서**: `PLAY_BAND_GA_PROD_CONFIRM.md`(25차 `b0a4c6f48` · 15권 · 「운영에 올릴 때 바뀌는 것」 두 표 30행 · 삭제 0)가 지금도 맞다 — 오늘 publish 18권에 구간 가 책 0. 권마다 확정/빼기 답을 기다린다.
+
+- **게시판 답(26차 · 9·11)**: 9 가게와 부엌 — more(`/kids/media/voice-g1/word/more.wav` sha `0a8c4881…`) · give(sha `d2714543…`)는 통과 클립이 있다(main-serving 에서 git 밖이라 다른 가지에서 못 찾음 — 넘기려면 커밋 필요) · in 은 없음(1요청 · 빠르면 12-29 몫) · 세 낱말 사전 행 있음 · give·in 은 섬 4 코스에만 있어 하루 흐름 장면은 섬 4 코스 코드가 먼저. 11 글자 친구 — 섬 2 장면 46번은 소리 다 있음(막힌 것은 그림) · 섬 3 은 그림 있는 장면이 car 하나 · 낱말 23 중 9는 클립 없음(섬 3 소리 범위 승인 때 함께 생김) · 낱소리는 3번 참고. 함께 찾음: `voice-g1.json` 에 `word` 맵이 없어 통과 낱말 클립 781개가 색인에 없음(눌러 듣기에서 쓰려면 따로 일감).

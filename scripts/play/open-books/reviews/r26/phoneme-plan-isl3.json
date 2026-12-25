@@ -1,0 +1,1560 @@
+{
+ "made": "2026-12-25",
+ "task": "26차-3 섬 3 낱소리 계획",
+ "status": "PLAN_ONLY · 시험 안 돌림(아래 blockers)",
+ "sources": {
+  "board": "D:/workspace/Vocaflow-play-world/docs/vocaflow-2.0/PLAY_CROSS_SESSION_BOARD.md §11",
+  "scene_rule": "play-world apps/web/src/components/kids/papercut/motion/day/word-scenes.ts (spellUnits · sceneOptions · SPELLING)",
+  "island3": "play-method-admin apps/web/src/lib/play-content/phonics-island.ts buildPhonicsIsland() 로 다시 만든 30유닛 150코스(dev DB 에 섬 3 꾸러미 없음 — play_content_bundles 는 sound-island-launch r1~3 · colors-race-01-release 뿐, play_factory_drafts 2건도 sound-island)",
+  "dict_migration": "play-method-admin supabase/migrations/20261225150000_play_phonics_island_words.sql (235어 관문 · 낱소리 정보 없음)",
+  "art": "play-world papercut/game-art/word-art.generated.ts (73장)"
+ },
+ "island3": {
+  "build_candidates": 25,
+  "regular": 23,
+  "irregular_flagged": [
+   "climb",
+   "hold"
+  ],
+  "swaps": [
+   "ship>shop",
+   "ring>sing",
+   "pick>sick"
+  ],
+  "word_change_total": 35,
+  "with_papercut_art_now": 0,
+  "words": [
+   {
+    "word": "ship",
+    "units": [
+     "sh",
+     "i",
+     "p"
+    ],
+    "phonemes": [
+     "ʃ",
+     "ɪ",
+     "p"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "cash",
+    "units": [
+     "c",
+     "a",
+     "sh"
+    ],
+    "phonemes": [
+     "k",
+     "æ",
+     "ʃ"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "fresh",
+    "units": [
+     "f",
+     "r",
+     "e",
+     "sh"
+    ],
+    "phonemes": [
+     "f",
+     "r",
+     "ɛ",
+     "ʃ"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "rich",
+    "units": [
+     "r",
+     "i",
+     "ch"
+    ],
+    "phonemes": [
+     "r",
+     "ɪ",
+     "tʃ"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "catch",
+    "units": [
+     "c",
+     "a",
+     "t",
+     "ch"
+    ],
+    "phonemes": [
+     "k",
+     "æ",
+     null,
+     "tʃ"
+    ],
+    "note": "tch 는 소리 하나(/tʃ/) — t 조각은 소리가 없다. 앱이 tch 를 한 조각으로 묶길 권함",
+    "activities": [
+     "spell-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "think",
+    "units": [
+     "th",
+     "i",
+     "n",
+     "k"
+    ],
+    "phonemes": [
+     "θ",
+     "ɪ",
+     "ŋ",
+     "k"
+    ],
+    "note": "nk 의 n 은 /ŋ/",
+    "activities": [
+     "letter-tiles",
+     "spell-pick"
+    ],
+    "courses": 3,
+    "papercut_art": false
+   },
+   {
+    "word": "sing",
+    "units": [
+     "s",
+     "i",
+     "ng"
+    ],
+    "phonemes": [
+     "s",
+     "ɪ",
+     "ŋ"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "bring",
+    "units": [
+     "b",
+     "r",
+     "i",
+     "ng"
+    ],
+    "phonemes": [
+     "b",
+     "r",
+     "ɪ",
+     "ŋ"
+    ],
+    "activities": [
+     "spell-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "kick",
+    "units": [
+     "k",
+     "i",
+     "ck"
+    ],
+    "phonemes": [
+     "k",
+     "ɪ",
+     "k"
+    ],
+    "activities": [
+     "spell-pick",
+     "missing-letter"
+    ],
+    "courses": 3,
+    "papercut_art": false
+   },
+   {
+    "word": "track",
+    "units": [
+     "t",
+     "r",
+     "a",
+     "ck"
+    ],
+    "phonemes": [
+     "t",
+     "r",
+     "æ",
+     "k"
+    ],
+    "activities": [
+     "spell-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "song",
+    "units": [
+     "s",
+     "o",
+     "ng"
+    ],
+    "phonemes": [
+     "s",
+     "ɑ",
+     "ŋ"
+    ],
+    "note": "o = /ɑ/~/ɔ/(일반 미국 영어 합류) — /ɑ/ 클립 하나로 씀",
+    "activities": [
+     "missing-letter",
+     "spell-pick"
+    ],
+    "courses": 2,
+    "papercut_art": false
+   },
+   {
+    "word": "thank",
+    "units": [
+     "th",
+     "a",
+     "n",
+     "k"
+    ],
+    "phonemes": [
+     "θ",
+     "æ",
+     "ŋ",
+     "k"
+    ],
+    "note": "nk 의 n 은 /ŋ/",
+    "activities": [
+     "letter-tiles",
+     "read-pick"
+    ],
+    "courses": 2,
+    "papercut_art": false
+   },
+   {
+    "word": "plan",
+    "units": [
+     "p",
+     "l",
+     "a",
+     "n"
+    ],
+    "phonemes": [
+     "p",
+     "l",
+     "æ",
+     "n"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "class",
+    "units": [
+     "c",
+     "l",
+     "a",
+     "ss"
+    ],
+    "phonemes": [
+     "k",
+     "l",
+     "æ",
+     "s"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "climb",
+    "units": [
+     "c",
+     "l",
+     "i",
+     "m",
+     "b"
+    ],
+    "phonemes": [
+     "k",
+     "l",
+     "aɪ",
+     "m",
+     null
+    ],
+    "irregular": true,
+    "note": "긴 i + 끝 b 묵음 — 규칙대로 읽히지 않는다. word-scenes.ts IRREGULAR 에 넣어야 함(지금은 WordBuild 후보로 잘못 잡힘)",
+    "activities": [
+     "spell-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "stop",
+    "units": [
+     "s",
+     "t",
+     "o",
+     "p"
+    ],
+    "phonemes": [
+     "s",
+     "t",
+     "ɑ",
+     "p"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "staff",
+    "units": [
+     "s",
+     "t",
+     "a",
+     "ff"
+    ],
+    "phonemes": [
+     "s",
+     "t",
+     "æ",
+     "f"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "swim",
+    "units": [
+     "s",
+     "w",
+     "i",
+     "m"
+    ],
+    "phonemes": [
+     "s",
+     "w",
+     "ɪ",
+     "m"
+    ],
+    "activities": [
+     "spell-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "soft",
+    "units": [
+     "s",
+     "o",
+     "f",
+     "t"
+    ],
+    "phonemes": [
+     "s",
+     "ɑ",
+     "f",
+     "t"
+    ],
+    "note": "o = /ɑ/~/ɔ/ — /ɑ/ 클립 하나로 씀",
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "drink",
+    "units": [
+     "d",
+     "r",
+     "i",
+     "n",
+     "k"
+    ],
+    "phonemes": [
+     "d",
+     "r",
+     "ɪ",
+     "ŋ",
+     "k"
+    ],
+    "note": "nk 의 n 은 /ŋ/",
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "hold",
+    "units": [
+     "h",
+     "o",
+     "l",
+     "d"
+    ],
+    "phonemes": [
+     "h",
+     "oʊ",
+     "l",
+     "d"
+    ],
+    "irregular": true,
+    "note": "old = 긴 o(cold·gold 와 같은 무리) — IRREGULAR 에 넣어야 함",
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "shop",
+    "units": [
+     "sh",
+     "o",
+     "p"
+    ],
+    "phonemes": [
+     "ʃ",
+     "ɑ",
+     "p"
+    ],
+    "activities": [
+     "word-change"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "ring",
+    "units": [
+     "r",
+     "i",
+     "ng"
+    ],
+    "phonemes": [
+     "r",
+     "ɪ",
+     "ŋ"
+    ],
+    "activities": [
+     "word-change"
+    ],
+    "courses": 3,
+    "papercut_art": false
+   },
+   {
+    "word": "pick",
+    "units": [
+     "p",
+     "i",
+     "ck"
+    ],
+    "phonemes": [
+     "p",
+     "ɪ",
+     "k"
+    ],
+    "activities": [
+     "word-change"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "sick",
+    "units": [
+     "s",
+     "i",
+     "ck"
+    ],
+    "phonemes": [
+     "s",
+     "ɪ",
+     "k"
+    ],
+    "activities": [
+     "word-change"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   }
+  ]
+ },
+ "phonemes_island3": [
+  {
+   "phoneme": "ʃ",
+   "class": "held",
+   "example": "ship",
+   "file": "/kids/media/phonics/sound-%CA%83.wav",
+   "isl3_words": [
+    "ship",
+    "cash",
+    "fresh",
+    "shop"
+   ],
+   "isl2_words": []
+  },
+  {
+   "phoneme": "ɪ",
+   "class": "vowel",
+   "example": "pig",
+   "file": "/kids/media/phonics/sound-%C9%AA.wav",
+   "isl3_words": [
+    "ship",
+    "rich",
+    "think",
+    "sing",
+    "bring",
+    "kick",
+    "swim",
+    "drink",
+    "ring",
+    "pick",
+    "sick"
+   ],
+   "isl2_words": [
+    "big",
+    "fix",
+    "pig",
+    "kid",
+    "win"
+   ]
+  },
+  {
+   "phoneme": "p",
+   "class": "short",
+   "example": "pig",
+   "file": "/kids/media/phonics/sound-p.wav",
+   "isl3_words": [
+    "ship",
+    "plan",
+    "stop",
+    "shop",
+    "pick"
+   ],
+   "isl2_words": [
+    "map",
+    "pig",
+    "top",
+    "cup",
+    "pen"
+   ]
+  },
+  {
+   "phoneme": "k",
+   "class": "short",
+   "example": "kick",
+   "file": "/kids/media/phonics/sound-k.wav",
+   "isl3_words": [
+    "cash",
+    "catch",
+    "think",
+    "kick",
+    "track",
+    "thank",
+    "class",
+    "drink",
+    "pick",
+    "sick"
+   ],
+   "isl2_words": [
+    "cat",
+    "kid",
+    "cut",
+    "cup"
+   ]
+  },
+  {
+   "phoneme": "æ",
+   "class": "vowel",
+   "example": "cat",
+   "file": "/kids/media/phonics/sound-%C3%A6.wav",
+   "isl3_words": [
+    "cash",
+    "catch",
+    "track",
+    "thank",
+    "plan",
+    "class",
+    "staff"
+   ],
+   "isl2_words": [
+    "bad",
+    "cat",
+    "hat",
+    "bag",
+    "map",
+    "van",
+    "mad"
+   ]
+  },
+  {
+   "phoneme": "f",
+   "class": "held",
+   "example": "fish",
+   "file": "/kids/media/phonics/sound-f.wav",
+   "isl3_words": [
+    "fresh",
+    "staff",
+    "soft"
+   ],
+   "isl2_words": [
+    "fix",
+    "fun"
+   ]
+  },
+  {
+   "phoneme": "r",
+   "class": "held",
+   "example": "red",
+   "file": "/kids/media/phonics/sound-r.wav",
+   "isl3_words": [
+    "fresh",
+    "rich",
+    "bring",
+    "track",
+    "drink",
+    "ring"
+   ],
+   "isl2_words": [
+    "run",
+    "red"
+   ]
+  },
+  {
+   "phoneme": "ɛ",
+   "class": "vowel",
+   "example": "bed",
+   "file": "/kids/media/phonics/sound-%C9%9B.wav",
+   "isl3_words": [
+    "fresh"
+   ],
+   "isl2_words": [
+    "pen",
+    "red",
+    "bed",
+    "ten",
+    "wet",
+    "leg"
+   ]
+  },
+  {
+   "phoneme": "tʃ",
+   "class": "short",
+   "example": "chin",
+   "file": "/kids/media/phonics/sound-t%CA%83.wav",
+   "isl3_words": [
+    "rich",
+    "catch"
+   ],
+   "isl2_words": []
+  },
+  {
+   "phoneme": "θ",
+   "class": "held",
+   "example": "thin",
+   "file": "/kids/media/phonics/sound-%CE%B8.wav",
+   "isl3_words": [
+    "think",
+    "thank"
+   ],
+   "isl2_words": []
+  },
+  {
+   "phoneme": "ŋ",
+   "class": "held",
+   "example": "sing (끝)",
+   "file": "/kids/media/phonics/sound-%C5%8B.wav",
+   "isl3_words": [
+    "think",
+    "sing",
+    "bring",
+    "song",
+    "thank",
+    "drink",
+    "ring"
+   ],
+   "isl2_words": []
+  },
+  {
+   "phoneme": "s",
+   "class": "held",
+   "example": "sun",
+   "file": "/kids/media/phonics/sound-s.wav",
+   "isl3_words": [
+    "sing",
+    "song",
+    "class",
+    "stop",
+    "staff",
+    "swim",
+    "soft",
+    "sick"
+   ],
+   "isl2_words": [
+    "bus"
+   ]
+  },
+  {
+   "phoneme": "b",
+   "class": "short",
+   "example": "bed",
+   "file": "/kids/media/phonics/sound-b.wav",
+   "isl3_words": [
+    "bring"
+   ],
+   "isl2_words": [
+    "bad",
+    "bag",
+    "big",
+    "job",
+    "box",
+    "bed",
+    "bus"
+   ]
+  },
+  {
+   "phoneme": "t",
+   "class": "short",
+   "example": "top",
+   "file": "/kids/media/phonics/sound-t.wav",
+   "isl3_words": [
+    "track",
+    "stop",
+    "staff",
+    "soft"
+   ],
+   "isl2_words": [
+    "cat",
+    "hat",
+    "hot",
+    "top",
+    "cut",
+    "ten",
+    "wet"
+   ]
+  },
+  {
+   "phoneme": "ɑ",
+   "class": "vowel",
+   "example": "hot",
+   "file": "/kids/media/phonics/sound-%C9%91.wav",
+   "isl3_words": [
+    "song",
+    "stop",
+    "soft",
+    "shop"
+   ],
+   "isl2_words": [
+    "hot",
+    "top",
+    "job",
+    "box"
+   ]
+  },
+  {
+   "phoneme": "l",
+   "class": "held",
+   "example": "leg",
+   "file": "/kids/media/phonics/sound-l.wav",
+   "isl3_words": [
+    "plan",
+    "class"
+   ],
+   "isl2_words": [
+    "leg"
+   ]
+  },
+  {
+   "phoneme": "n",
+   "class": "held",
+   "example": "net",
+   "file": "/kids/media/phonics/sound-n.wav",
+   "isl3_words": [
+    "plan"
+   ],
+   "isl2_words": [
+    "van",
+    "win",
+    "run",
+    "fun",
+    "pen",
+    "ten"
+   ]
+  },
+  {
+   "phoneme": "w",
+   "class": "short",
+   "example": "wet",
+   "file": "/kids/media/phonics/sound-w.wav",
+   "isl3_words": [
+    "swim"
+   ],
+   "isl2_words": [
+    "win",
+    "wet"
+   ]
+  },
+  {
+   "phoneme": "m",
+   "class": "held",
+   "example": "mom",
+   "file": "/kids/media/phonics/sound-m.wav",
+   "isl3_words": [
+    "swim"
+   ],
+   "isl2_words": [
+    "map",
+    "mad",
+    "gum"
+   ]
+  },
+  {
+   "phoneme": "d",
+   "class": "short",
+   "example": "dog",
+   "file": "/kids/media/phonics/sound-d.wav",
+   "isl3_words": [
+    "drink"
+   ],
+   "isl2_words": [
+    "bad",
+    "mad",
+    "kid",
+    "red",
+    "bed"
+   ]
+  }
+ ],
+ "phonemes_island2_extra": [
+  {
+   "phoneme": "h",
+   "class": "short",
+   "example": "hat",
+   "file": "/kids/media/phonics/sound-h.wav",
+   "isl3_words": [],
+   "isl2_words": [
+    "hat",
+    "hot"
+   ]
+  },
+  {
+   "phoneme": "g",
+   "class": "short",
+   "example": "gum",
+   "file": "/kids/media/phonics/sound-g.wav",
+   "isl3_words": [],
+   "isl2_words": [
+    "bag",
+    "big",
+    "pig",
+    "gum",
+    "leg"
+   ]
+  },
+  {
+   "phoneme": "v",
+   "class": "held",
+   "example": "van",
+   "file": "/kids/media/phonics/sound-v.wav",
+   "isl3_words": [],
+   "isl2_words": [
+    "van"
+   ]
+  },
+  {
+   "phoneme": "ks",
+   "class": "short",
+   "example": "box (끝)",
+   "file": "/kids/media/phonics/sound-ks.wav",
+   "isl3_words": [],
+   "isl2_words": [
+    "fix",
+    "box"
+   ]
+  },
+  {
+   "phoneme": "dʒ",
+   "class": "short",
+   "example": "job",
+   "file": "/kids/media/phonics/sound-d%CA%92.wav",
+   "isl3_words": [],
+   "isl2_words": [
+    "job"
+   ]
+  },
+  {
+   "phoneme": "ʌ",
+   "class": "vowel",
+   "example": "cup",
+   "file": "/kids/media/phonics/sound-%CA%8C.wav",
+   "isl3_words": [],
+   "isl2_words": [
+    "run",
+    "gum",
+    "cut",
+    "fun",
+    "cup",
+    "bus"
+   ]
+  }
+ ],
+ "island2_reference": {
+  "build_candidates": 28,
+  "with_papercut_art_now": [
+   "cat",
+   "hat",
+   "bag",
+   "big",
+   "hot",
+   "box",
+   "run",
+   "cup",
+   "red",
+   "bed",
+   "ten",
+   "leg"
+  ],
+  "words": [
+   {
+    "word": "bad",
+    "units": [
+     "b",
+     "a",
+     "d"
+    ],
+    "phonemes": [
+     "b",
+     "æ",
+     "d"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "cat",
+    "units": [
+     "c",
+     "a",
+     "t"
+    ],
+    "phonemes": [
+     "k",
+     "æ",
+     "t"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "hat",
+    "units": [
+     "h",
+     "a",
+     "t"
+    ],
+    "phonemes": [
+     "h",
+     "æ",
+     "t"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "bag",
+    "units": [
+     "b",
+     "a",
+     "g"
+    ],
+    "phonemes": [
+     "b",
+     "æ",
+     "g"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "map",
+    "units": [
+     "m",
+     "a",
+     "p"
+    ],
+    "phonemes": [
+     "m",
+     "æ",
+     "p"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "van",
+    "units": [
+     "v",
+     "a",
+     "n"
+    ],
+    "phonemes": [
+     "v",
+     "æ",
+     "n"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "mad",
+    "units": [
+     "m",
+     "a",
+     "d"
+    ],
+    "phonemes": [
+     "m",
+     "æ",
+     "d"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "big",
+    "units": [
+     "b",
+     "i",
+     "g"
+    ],
+    "phonemes": [
+     "b",
+     "ɪ",
+     "g"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "fix",
+    "units": [
+     "f",
+     "i",
+     "x"
+    ],
+    "phonemes": [
+     "f",
+     "ɪ",
+     "ks"
+    ],
+    "activities": [
+     "letter-tiles",
+     "read-pick"
+    ],
+    "courses": 2,
+    "papercut_art": false
+   },
+   {
+    "word": "pig",
+    "units": [
+     "p",
+     "i",
+     "g"
+    ],
+    "phonemes": [
+     "p",
+     "ɪ",
+     "g"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "kid",
+    "units": [
+     "k",
+     "i",
+     "d"
+    ],
+    "phonemes": [
+     "k",
+     "ɪ",
+     "d"
+    ],
+    "activities": [
+     "read-pick",
+     "letter-tiles"
+    ],
+    "courses": 2,
+    "papercut_art": false
+   },
+   {
+    "word": "win",
+    "units": [
+     "w",
+     "i",
+     "n"
+    ],
+    "phonemes": [
+     "w",
+     "ɪ",
+     "n"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "hot",
+    "units": [
+     "h",
+     "o",
+     "t"
+    ],
+    "phonemes": [
+     "h",
+     "ɑ",
+     "t"
+    ],
+    "activities": [
+     "missing-letter",
+     "read-pick"
+    ],
+    "courses": 2,
+    "papercut_art": true
+   },
+   {
+    "word": "top",
+    "units": [
+     "t",
+     "o",
+     "p"
+    ],
+    "phonemes": [
+     "t",
+     "ɑ",
+     "p"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "job",
+    "units": [
+     "j",
+     "o",
+     "b"
+    ],
+    "phonemes": [
+     "dʒ",
+     "ɑ",
+     "b"
+    ],
+    "activities": [
+     "missing-letter",
+     "letter-tiles",
+     "read-pick"
+    ],
+    "courses": 3,
+    "papercut_art": false
+   },
+   {
+    "word": "box",
+    "units": [
+     "b",
+     "o",
+     "x"
+    ],
+    "phonemes": [
+     "b",
+     "ɑ",
+     "ks"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "run",
+    "units": [
+     "r",
+     "u",
+     "n"
+    ],
+    "phonemes": [
+     "r",
+     "ʌ",
+     "n"
+    ],
+    "activities": [
+     "missing-letter",
+     "letter-tiles"
+    ],
+    "courses": 2,
+    "papercut_art": true
+   },
+   {
+    "word": "gum",
+    "units": [
+     "g",
+     "u",
+     "m"
+    ],
+    "phonemes": [
+     "g",
+     "ʌ",
+     "m"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "cut",
+    "units": [
+     "c",
+     "u",
+     "t"
+    ],
+    "phonemes": [
+     "k",
+     "ʌ",
+     "t"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "fun",
+    "units": [
+     "f",
+     "u",
+     "n"
+    ],
+    "phonemes": [
+     "f",
+     "ʌ",
+     "n"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 2,
+    "papercut_art": false
+   },
+   {
+    "word": "cup",
+    "units": [
+     "c",
+     "u",
+     "p"
+    ],
+    "phonemes": [
+     "k",
+     "ʌ",
+     "p"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "pen",
+    "units": [
+     "p",
+     "e",
+     "n"
+    ],
+    "phonemes": [
+     "p",
+     "ɛ",
+     "n"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   },
+   {
+    "word": "red",
+    "units": [
+     "r",
+     "e",
+     "d"
+    ],
+    "phonemes": [
+     "r",
+     "ɛ",
+     "d"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "bed",
+    "units": [
+     "b",
+     "e",
+     "d"
+    ],
+    "phonemes": [
+     "b",
+     "ɛ",
+     "d"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "ten",
+    "units": [
+     "t",
+     "e",
+     "n"
+    ],
+    "phonemes": [
+     "t",
+     "ɛ",
+     "n"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "wet",
+    "units": [
+     "w",
+     "e",
+     "t"
+    ],
+    "phonemes": [
+     "w",
+     "ɛ",
+     "t"
+    ],
+    "activities": [
+     "letter-tiles"
+    ],
+    "courses": 2,
+    "papercut_art": false
+   },
+   {
+    "word": "leg",
+    "units": [
+     "l",
+     "e",
+     "g"
+    ],
+    "phonemes": [
+     "l",
+     "ɛ",
+     "g"
+    ],
+    "activities": [
+     "read-pick"
+    ],
+    "courses": 1,
+    "papercut_art": true
+   },
+   {
+    "word": "bus",
+    "units": [
+     "b",
+     "u",
+     "s"
+    ],
+    "phonemes": [
+     "b",
+     "ʌ",
+     "s"
+    ],
+    "activities": [
+     "missing-letter"
+    ],
+    "courses": 1,
+    "papercut_art": false
+   }
+  ]
+ },
+ "blended_words": {
+  "island3_regular": [
+   "ship",
+   "cash",
+   "fresh",
+   "rich",
+   "catch",
+   "think",
+   "sing",
+   "bring",
+   "kick",
+   "track",
+   "song",
+   "thank",
+   "plan",
+   "class",
+   "stop",
+   "staff",
+   "swim",
+   "soft",
+   "drink",
+   "shop",
+   "ring",
+   "pick",
+   "sick"
+  ],
+  "word_clip_exists_voice_g1": [
+   "shop",
+   "catch",
+   "think",
+   "sing",
+   "bring",
+   "kick",
+   "song",
+   "plan",
+   "class",
+   "stop",
+   "swim",
+   "soft",
+   "drink"
+  ],
+  "word_clip_exists_letter_island": [
+   "ring"
+  ],
+  "missing": [
+   "ship",
+   "cash",
+   "fresh",
+   "rich",
+   "track",
+   "thank",
+   "staff",
+   "pick",
+   "sick"
+  ],
+  "note": "장면의 낱말 소리는 그 활동의 target.audio(/kids/media/phonics-island/words/<낱말>.wav)다. 섬 3 코스 음성(phonicsIslandAudioManifest)이 만들어지면 따로 필요 없다 — 장부에 phonics-island 클립 0."
+ },
+ "requests": {
+  "test_now": {
+   "lane": "test",
+   "requests": 3,
+   "segments": 14,
+   "file": "phoneme-test-segments.json"
+  },
+  "production_after_pass": {
+   "lane": "production",
+   "requests": 3,
+   "segments": 20,
+   "with_island2": 26,
+   "fix_reserve_max": 3,
+   "note": "무리 3(길게 · 짧게 · 모음) × 요청 1. 섬 2 몫을 같이 넣어도 요청 수 3 그대로(무리당 ≤11)"
+  },
+  "segmented_blend_tts": {
+   "requests": 0,
+   "optional_requests": 3,
+   "note": "권장 0: 앱이 낱소리 클립 + 낱말 클립을 이어 재생. 시험 R3 가 통과할 때만 낱말 23 → 9개씩 3요청"
+  },
+  "word_clips_missing": {
+   "requests": 1,
+   "words": 9,
+   "note": "섬 3 코스 음성 생산이 먼저 돌면 0"
+  },
+  "total_min": 6,
+  "total_max": 13
+ }
+}
