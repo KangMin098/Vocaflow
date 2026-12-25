@@ -1,0 +1,333 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T10:05:12.759Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u6",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "아빠(갈색 콧수염·청록 셔츠)·쿠키·금덩이가 1·2·6·7쪽에서 같은 모양·색이고, 모든 쪽이 같은 연한 나무 탁자(5쪽은 바닥)와 크림색 벽이다. 인형은 3쪽에만 있고 2·4쪽에는 없다.",
+      "question": {
+        "prompt_ko": "인형은 어느 그림에 있었나요?",
+        "target": "doll",
+        "choicePages": [
+          2,
+          3,
+          4
+        ],
+        "answerPage": 3
+      },
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+        "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+        "gold = one chunky rounded gold nugget with a few flat gold coins",
+        "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "아빠 한 명이 빈 탁자 뒤에서 허리 위로 웃고 있으며 머리를 숙여 빈 탁자 쪽을 내려다본다; 음식·핍·글자 없음.",
+          "image": "story/unit-fit3-i3-l11-u6/p1.png",
+          "image_sha256": "8e1ebbbe73a6cf529b1deb42ef2d9b40ce18a552704bcd99e8cd7444b1c6ecd6",
+          "list": {
+            "must": [
+              "Dad (dad master), 1, waist up, behind the table, smiling, looking down at the empty tabletop (not at the viewer)",
+              "the tabletop is empty"
+            ],
+            "not": [
+              "any food, toy or gold",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+              "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+              "gold = one chunky rounded gold nugget with a few flat gold coins",
+              "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 초코 쿠키 1개, 오른쪽 투명 비틀린 포장의 빨강·흰 소용돌이 사탕 1개만 있고 접시·인형·공 없음.",
+          "image": "story/unit-fit3-i3-l11-u6/p2.png",
+          "image_sha256": "971548b4b64d74d05cc13f867bfbcb09c6cda3748241ecf6adfe6b7aa579acfa",
+          "list": {
+            "must": [
+              "cookie, exactly 1 (cookie master), left",
+              "candy, exactly 1, red-and-white swirl in a clear twisted wrapper, right"
+            ],
+            "not": [
+              "plate",
+              "a doll or a ball",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+              "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+              "gold = one chunky rounded gold nugget with a few flat gold coins",
+              "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 노란 털실 머리·분홍 원피스 헝겊 인형 1개(앉음), 오른쪽 무늬 없는 빨간 공 1개만 있다.",
+          "image": "story/unit-fit3-i3-l11-u6/p3.png",
+          "image_sha256": "b9a4dd36138f40c77a77eff8fe95edc0eb884b22b6ac37da68fe13deef1d3845",
+          "list": {
+            "must": [
+              "doll, exactly 1, small rag doll (round face, yellow yarn hair, pink dress), sitting, left",
+              "ball, exactly 1, plain solid red, right"
+            ],
+            "not": [
+              "a soccer ball or patterned ball",
+              "food",
+              "the doll as an axolotl or a person",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+              "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+              "gold = one chunky rounded gold nugget with a few flat gold coins",
+              "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 피자 한 조각, 오른쪽 흰 김 리본이 오르는 수프 한 그릇만 있고 접시·숟가락·인형 없음.",
+          "image": "story/unit-fit3-i3-l11-u6/p4.png",
+          "image_sha256": "ea65b97e7f743d3f467ae702bb2c0bb571153be1b9d00798fc8621a583dbfa29",
+          "list": {
+            "must": [
+              "pizza, exactly 1 slice (pizza master), left",
+              "soup, 1 bowl (soup master) with white steam ribbons, right"
+            ],
+            "not": [
+              "plate",
+              "spoon",
+              "a doll",
+              "other food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+              "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+              "gold = one chunky rounded gold nugget with a few flat gold coins",
+              "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "크림 벽 앞 바닥에 왼쪽 갈색 개 1마리, 오른쪽 고양이 1마리가 앉아 있고 손·다른 동물 없음.",
+          "image": "story/unit-fit3-i3-l11-u6/p5.png",
+          "image_sha256": "d2bd7f34e226fde91392b7b371dfd61487588f4fc2652806590afb81cd170cfc",
+          "list": {
+            "must": [
+              "dog, 1 (dog master), sitting, left",
+              "cat, 1 (cat master), sitting, right",
+              "on the wooden floor before the same cream wall"
+            ],
+            "not": [
+              "a doll",
+              "hands touching",
+              "other animals",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+              "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+              "gold = one chunky rounded gold nugget with a few flat gold coins",
+              "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "탁자 위 금덩이 1개와 납작한 금화 4개의 작은 무더기만 있고 상자·가방 없음.",
+          "image": "story/unit-fit3-i3-l11-u6/p6.png",
+          "image_sha256": "8d6cbe79b848586845b8d990d4ea5a0bedda7323d89ff1f031ffea2a59dc9075",
+          "list": {
+            "must": [
+              "gold, 1 small pile: one chunky gold nugget + a few flat gold coins, on the table"
+            ],
+            "not": [
+              "treasure chest",
+              "bag",
+              "a doll",
+              "other objects",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+              "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+              "gold = one chunky rounded gold nugget with a few flat gold coins",
+              "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "생각하는 표정의 아빠가 눈을 아래로 내려 탁자 위 왼쪽 쿠키와 오른쪽 금 무더기를 본다; 1쪽 아빠·2쪽 쿠키·6쪽 금과 같다.",
+          "image": "story/unit-fit3-i3-l11-u6/p7.png",
+          "image_sha256": "3ba3e2671d23f3df14b63b379a5ef2b868daffa45ba8b6a9f41d63f81fb28145",
+          "list": {
+            "must": [
+              "Dad (dad master), waist up, behind the table, thinking face, eyes looking down at the two things on the table (not at the viewer)",
+              "cookie, exactly 1 (cookie master), left",
+              "gold (gold master), 1 small pile, right"
+            ],
+            "not": [
+              "Pip",
+              "a doll",
+              "other food or objects",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "Dad = the dad master (brown moustache, teal shirt)",
+              "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+              "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+              "gold = one chunky rounded gold nugget with a few flat gold coins",
+              "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

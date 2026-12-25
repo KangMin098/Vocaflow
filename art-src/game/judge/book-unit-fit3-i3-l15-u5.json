@@ -1,0 +1,405 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T10:05:12.967Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l15-u5",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "모든 쪽이 같은 옅은 분홍 배경과 연회색 바닥 띠이고, 갈색 개(7·8쪽)와 초 하나 꽂힌 케이크(4·8쪽)가 같은 모양·색이다. 케이크는 보기 쪽 2·4·7 중 4쪽에만 있다.",
+      "question": {
+        "prompt_ko": "케이크는 어느 그림에 있었나요?",
+        "target": "cake",
+        "choicePages": [
+          2,
+          4,
+          7
+        ],
+        "answerPage": 4
+      },
+      "look": [
+        "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+        "cake = the cake master, one single cake with one candle",
+        "candy = two candies the same shape as the candy master, one pink and one yellow",
+        "juice = one clear paper glass of orange juice",
+        "dog = the dog master (brown), sitting",
+        "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "크림색 조리대·흰 작은 레인지·연나무 찬장 하나의 부엌 구석, 조리대는 비었고 파티 물건·음식·창 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p1.png",
+          "image_sha256": "f49b8bad4613d9630b6b764437a29eebe3a9c07cf83c165442077d7bea9d3b06",
+          "list": {
+            "must": [
+              "one small kitchen corner (counter, stove, cupboard)",
+              "the counter is empty",
+              "pale-pink backdrop and light-gray ground strip"
+            ],
+            "not": [
+              "party balloons, banners or hats",
+              "a cake or food",
+              "a window with sky",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "연보라 원피스·흰 꽃을 단 엄마가 허리 위로 웃으며 머리를 앞 왼쪽 아래로 돌리고 있어 보는 사람을 정면으로 보지 않는다; 케이크·사람 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p2.png",
+          "image_sha256": "50a43043aa866210bf68a1314b72aada60b25144567b47b79ab2d81e418797d5",
+          "list": {
+            "must": [
+              "the mom master from the waist up, smiling",
+              "Mom looks down toward the front-left, not at the viewer"
+            ],
+            "not": [
+              "a cake",
+              "Mom doing chores or holding things",
+              "a human woman",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흰 기둥과 큰 금화 장식이 있는 작은 은행 건물 하나, 글자·지폐·사람 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p3.png",
+          "image_sha256": "1cab202378f92fabbdfa48e3471814f53a961f318fafc5521b42a1083a416746",
+          "list": {
+            "must": [
+              "one small bank building with columns and a gold coin emblem"
+            ],
+            "not": [
+              "the word BANK or any sign letters",
+              "paper money or a dollar sign",
+              "people at the bank",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "불 붙지 않은 초 하나가 꽂힌 케이크 1개가 가운데 크게 있고 두 번째 케이크·가격표 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p4.png",
+          "image_sha256": "64545bf80b7c1d2731cf0819fed1ec0bff1b6a82dcd5f2753854ccaf071d59f5",
+          "list": {
+            "must": [
+              "exactly one cake with one candle, large and centered"
+            ],
+            "not": [
+              "a lit candle flame",
+              "a price tag or money",
+              "a second cake or slices",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "같은 소용돌이 모양의 분홍 사탕 1개와 노란 사탕 1개만 있고 빨강 사탕·병·돈 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p5.png",
+          "image_sha256": "0a01f6766d440a024777ec26848fdfba4365e877781e826d6826913ace5934d1",
+          "list": {
+            "must": [
+              "exactly one pink candy and one yellow candy"
+            ],
+            "not": [
+              "red-and-white candy",
+              "a candy jar or pile",
+              "money or a price tag",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "투명 컵에 담긴 오렌지 주스 한 잔만 있고 병·오렌지·가격표 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p6.png",
+          "image_sha256": "997ec10a72319cc4c641dfba3602e3ae752a07c901dcd51a59f09064b91a4d76",
+          "list": {
+            "must": [
+              "exactly one glass of orange juice"
+            ],
+            "not": [
+              "a juice carton or jug",
+              "whole oranges",
+              "money or a price tag",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "갈색 개 1마리가 똑바로 앉아 있고 눕거나 자지 않으며 케이크·개 침대 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p7.png",
+          "image_sha256": "6d1a360cf29436fa9587027e176911701913edfda3e5df4462a239653f87cc84",
+          "list": {
+            "must": [
+              "exactly one brown dog, sitting upright"
+            ],
+            "not": [
+              "a cake",
+              "the dog lying down asleep (laziness is only asked)",
+              "a dog bed",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "카드 두 장이 나란히, 왼쪽에 4·7쪽과 같은 갈색 개, 오른쪽에 4쪽과 같은 케이크; 풍선·먹는 동작 없음.",
+          "image": "story/unit-fit3-i3-l15-u5/p8.png",
+          "image_sha256": "fa69ba525970ac56e05a97fcf17ebe9a82dd0960c5fe3ada7c1267c49087113c",
+          "list": {
+            "must": [
+              "two cards side by side",
+              "brown dog on the left card, cake on the right card"
+            ],
+            "not": [
+              "party balloons or banners",
+              "the dog eating the cake",
+              "extra food",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+              "cake = the cake master, one single cake with one candle",
+              "candy = two candies the same shape as the candy master, one pink and one yellow",
+              "juice = one clear paper glass of orange juice",
+              "dog = the dog master (brown), sitting",
+              "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+              "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}
