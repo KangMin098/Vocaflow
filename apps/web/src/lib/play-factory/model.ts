@@ -15,6 +15,10 @@ export interface FactoryManifest {
 }
 export interface FactorySource { units: readonly KidsUnit[]; courses: readonly KidsCourse[]; quizzes: readonly AuthoredKidsQuiz[] }
 export const PLAY_ART_STYLE = 'Original Pip guide: coral-pink axolotl explorer with a shell hat and a small compass; preserve the owned /kids/pip-guide.png character reference. Rounded handmade felt/clay and paper texture, warm cream ground, clear isolated object silhouettes and gentle shadows; no lettering, commercial characters or borrowed artwork.'
+/** 섬 이름 — 정본은 curriculum-plan.ts 의 ISLAND_META(CURRICULUM_ISLANDS) 제목이다(model.test 가 같음을 고정). 화면용 무거운 계획 데이터를 이 모듈에 끌어오지 않으려고 이름만 둔다. */
+export const PLAY_ISLAND_TITLES: Readonly<Record<string, string>> = { 'sound-island': '소리 섬', 'letter-island': '글자 섬', 'phonics-island': '파닉스 섬', 'word-island': '낱말 섬', 'sentence-island': '문장 섬', 'story-island': '이야기 섬' }
+/** 계획에 없는 섬 식별자는 예전 고정값(소리 섬)을 그대로 둔다 — 이미 조립된 섬 1 꾸러미의 바이트를 바꾸지 않는다. */
+export function playIslandTitle(islandId: string): string { return Object.hasOwn(PLAY_ISLAND_TITLES, islandId) ? PLAY_ISLAND_TITLES[islandId] : '소리 섬' }
 const slug = /^[a-z][a-z0-9-]{1,79}$/
 export function parsePlayUnitSpec(value: unknown): PlayUnitSpec {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('유닛 명세 객체가 필요합니다.')
@@ -44,7 +48,7 @@ export function assemblePlayUnit(input: unknown, source: FactorySource): Factory
   const quizId = `${spec.id}-quiz`
   const assembledQuiz = { ...structuredClone(quiz), id: quizId, unitId: spec.id, questions: questions.map((q, i) => ({ ...structuredClone(q), id: `${spec.id}-check-${i + 1}` })) }
   if (copies.some(c => !isCourseReady(c, new Set(spec.words))) || !isQuizReady(assembledQuiz, new Set(spec.words)) || assembledQuiz.questions.some(q => q.choices.filter(w => w.word === q.answer).length !== 1)) throw new Error('활동 계약 또는 퀴즈의 유일 정답 검사를 통과하지 못했습니다.')
-  return { schemaVersion: 1, id: spec.id, revision: '1', islands: [{ id: spec.islandId, title: '소리 섬', vLevel: 0, levels: [{ id: spec.levelId, title: spec.title, order: spec.levelOrder, vLevel: 0, unitIds: [spec.id] }] }], units: [{ id: spec.id, title: spec.title, courseIds: copies.map(c => c.id), wordIds: spec.words, quizId }], courses: copies, quizzes: [assembledQuiz], ...(spec.sourceRefs?.length ? { sourceRefs: spec.sourceRefs.map(r => ({ ...r, unitId: spec.id })) } : {}) }
+  return { schemaVersion: 1, id: spec.id, revision: '1', islands: [{ id: spec.islandId, title: playIslandTitle(spec.islandId), vLevel: 0, levels: [{ id: spec.levelId, title: spec.title, order: spec.levelOrder, vLevel: 0, unitIds: [spec.id] }] }], units: [{ id: spec.id, title: spec.title, courseIds: copies.map(c => c.id), wordIds: spec.words, quizId }], courses: copies, quizzes: [assembledQuiz], ...(spec.sourceRefs?.length ? { sourceRefs: spec.sourceRefs.map(r => ({ ...r, unitId: spec.id })) } : {}) }
 }
 function sActivities(spec: PlayUnitSpec, courses: KidsCourse[]) { return spec.dayPlans ?? courses.map(c => ({ objective: c.title, activities: c.activities })) }
 /** Append a reviewed unit without rewriting the content addresses of in-flight courses. */
