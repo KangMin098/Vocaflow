@@ -9,9 +9,9 @@
 | 1 | 구간 가 15권 운영 확정 | `docs/vocaflow-2.0/PLAY_BAND_GA_PROD_CONFIRM.md` | 자료 `f34610864696c5e61e214632861a855280691a0e5621e0e49fa9b7129e9dac0c` · **적용 계획 sha 는 고른 뒤 계산** | DB 쓰기(30행 · 삭제 0) | 권마다 확정/빼기 고르기 대기 |
 | 2 | 섬 3 사전 되돌리기(필요할 때만) | `supabase/migrations/_rollback_20261225150000_play_phonics_island_words.sql` | `d18256795ad0d03e914a442ef216994a50e0567cc5bf68360ca53cea08fd811f` | DB 쓰기 + **DELETE 42행**(별도 명시 승인) | 쓰지 않음 — 필요해지면 그때 |
 | 3 | 낱소리 생산 = 정본 개정 결정 | 개정안 아직 없음(근거 `reviews/r26/phoneme-test-result.md`) | 근거 `b0c2c78a6ee6d839744a8f5737e9399a9806031eba9d2cd31ec3f569c2cad7e0` · **개정안 sha 는 쓴 뒤** | 제품 정본 개정 + TTS 생산 | 27차 시험 결과 대기 |
-| 4 | 섬 3 낱말 9 + `in` 소리 만들기 | `scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json` | `c7638c7578b5ad88c672d25edb7292d313e244689f1ed0fda1ac6024d0ab6b89` | TTS 생산 1요청(대기열 넣기) | 승인 대기 + 넣는 명령 없음 |
+| 4 | 섬 3 낱말 9 + `in` 소리 만들기 | `scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json` | `c7638c7578b5ad88c672d25edb7292d313e244689f1ed0fda1ac6024d0ab6b89` | TTS 생산 1요청(대기열 넣기) | 적용함 2026-12-25 22:5x · main `enqueue-plan`(0758a1d2f)으로 요청 `1a8e830ca7d2b4e4`(10조각) 넣고 승인 · plan sha 일치 · front 없음 · 모의 01-05 · 기록 `r27/approved-4-6a.log` |
 | 5 | voice-g1 낱말 색인 쓰기(775클립) | `scripts/play/open-books/reviews/r27/voice-word-map-proposal.md` · 생성기 `scripts/kids/voice/queue/word-index.mjs` | 제안 `6cb994fa86ac3ed8bf9f7efa6d597254bdc88da15d052988d2fa699167cd9bf9` · 생성기 `d2d7ca3c2a5ee26d7186c07e253042c5d72969858067c29b2edd3bc05297fdc0` · DRY-RUN 결과 `dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460`(대기열이 바뀌면 다시 셈) | 저장소 파일 쓰기(`voice-g1-words.json`) · DB 0 · TTS 0 | 적용함 `dc9504c7…` · 커밋 `8def30be7`(main) |
-| 6 | 구간 다·라 옆칸 문장 다시 넣기(A) · 배치 길 17권 batch-submit(B) | `scripts/play/open-books/reviews/r27/band-da-ra-refill-plan.json` · 적용 `r27/band-da-ra-refill-plan.mjs` | plan 배열 `8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153`(파일 sha 는 만든 시각 때문에 바뀜 · 기준 queue c37af4b1… · ledger 5349e905… · book-order ae9f30aa… — E 적용 뒤라 적용 때 다시 셈) | 대기열 쓰기 772문장 → 100요청 · DB 0 · TTS 는 하루 몫 안 | 승인 대기 |
+| 6 | 구간 다·라 옆칸 문장 다시 넣기(A) · 배치 길 17권 batch-submit(B) | `scripts/play/open-books/reviews/r27/band-da-ra-refill-plan.json` · 적용 `r27/band-da-ra-refill-plan.mjs` | plan 배열 `8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153`(파일 sha 는 만든 시각 때문에 바뀜 · 기준 queue c37af4b1… · ledger 5349e905… · book-order ae9f30aa… — E 적용 뒤라 적용 때 다시 셈) | 대기열 쓰기 772문장 → 100요청 · DB 0 · TTS 는 하루 몫 안 | 적용함 2026-12-25 22:5x · A 적용(plan sha `8b9b1800…` 다시 셈 같음 · 99요청 771조각 · 1요청은 같은 열쇠 중복이라 빠짐) · B 하지 않음 · 기록 `r27/approved-4-6a.log` |
 
 ## 1. 구간 가 15권 운영 확정
 
@@ -76,6 +76,7 @@
   - 보내기 전이면 그 요청을 대기열에서 빼는 공식 길이 필요하다(지금은 없음).
   - 만든 뒤에는 색인 · 꾸러미에 넣지 않으면 쓰이지 않는다. 파일은 남겨도 해가 없다.
 - **영향:** 하루 몫 생산 70 가운데 1, 낱말 6 가운데 1. DB 0.
+- **적용함(2026-12-25 22:5x · 조율 22:40 승인):** main-serving `cli.mjs enqueue-plan`(커밋 0758a1d2f)을 더해 `--dry` 뒤 실제로 넣었다. 계획 파일 sha `c7638c75…` 일치 · 요청 `1a8e830ca7d2b4e4`(계획 id 와 같음 · 생산 · priority 2 · 10조각) · approved_by 「조율 승인 2026-12-25 22:40 APPROVAL_QUEUE 4」. `cli approve`(대기 범위 전체 승인)는 돌리지 않았다. 모의상 보내는 날 2027-01-05(6A 100요청이 앞 차례). 섬 2·3 · 고침 7 밀림 0.
   - 대안: 섬 3 소리 범위 전부(27/30요청)를 승인하면 9어는 거기에 포함된다.
 
 ## 5. voice-g1 낱말 색인 쓰기
@@ -104,4 +105,5 @@
 - **함께 정할 것:** 꾸러미 없는 다·라 19권이 대기 57요청 · 382문장으로 대화형 몫을 쓰고 있다(막을지) · When Will Amma Be Back? p15s1 글 「4.」(쪽 번호로 보임) 고칠지.
 - **되돌리기:** json `rollback_request_ids`(100개)의 queued 항목을 지우고 30권 `book_lanes` 앞 값으로 되돌림. 장부 변경 0.
 - **영향:** 100요청은 다·라 자리(2701~2845)에 들어가 섬 2·3 은 밀리지 않는다. 그 뒤 차례(책 없는 조각 · 이야기 벌)는 약 3일 밀림. 적용 시 끝나는 날: 다 01-07 / 01-11(중앙 / 90%) · 라 01-11 / 01-15.
+- **적용함(2026-12-25 22:5x · 조율 22:40 승인 · A 만):** dry 다시 셈 plan 배열 sha `8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153` 같음(book-order sha 만 E 적용으로 바뀜 · 30권 집합 무관) → `--commit` 결과 30권 대화형 · 772문장 다시 넣음 · 새 요청 99(771조각, 모두 queued·approved). `6bdf4ce004c2570b-t2`(The Drawing Game 「she asks.」)는 Every Minute Counts 와 같은 열쇠가 이미 대기 중이라 빠졌다(같은 소리로 두 책을 채움 · 스크립트 verified=false 는 이 때문). **B batch-submit 은 하지 않음.** 모의 12-26·12-27: 섬 2·3 72요청 · front 7 날·자리 그대로. 기록 `r27/approved-4-6a.log`.
 - **이미 한 것(E · 승인 밖 아님):** 「I ask.」 열쇠 book-order keys 4098 → 2502(조율 「섬 2 차례 앞」 지시 안 · 대기열 자료 · DB 0). 앞 모습 `reviews/r27/book-order.before-isl2-key.json`. 섬 2 30편 clear 끝 01-04 / 01-06 → 12-27 / 12-31(모의).

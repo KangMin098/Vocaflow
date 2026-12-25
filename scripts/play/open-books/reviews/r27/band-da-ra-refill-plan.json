@@ -1,10 +1,10 @@
 {
- "made_at": "2026-12-25T12:57:57.085Z",
+ "made_at": "2026-12-25T13:57:16.960Z",
  "summary": {
   "snapshot": {
    "queue_sha256": "c37af4b1a782be44a1e46167f24163a9f8c136b6abd9a0bca5024610a9916a4d",
    "ledger_sha256": "5349e9058da52a80795eced1cd7a7abdc71f704442873cbb72cc3622dab2560b",
-   "book_order_sha256": "ae9f30aa3c2bc3c630cf7494da49d8c492467a90c754a0a696e27021d0b51063",
+   "book_order_sha256": "00794a116fa50b4f1e2e2c6f22a765cd2d3798a9739c8119cb07fd62ab6e8d29",
    "book_order_sha_field": "99a69c22fb2e5d15e39312d527d4b7258172c97477427370d0afaa2a9ebd530a"
   },
   "scope": {
@@ -63,20 +63,7 @@
     "n": 1
    }
   ],
-  "E_keys_fix": [
-   {
-    "book_id": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
-    "title": "My Aunt and Her Album",
-    "sentence": "p03s1",
-    "text": "I ask.",
-    "key": "186bdd7bb420df693aca2beb420285e965609788b8ebca9930ad065029081914",
-    "keys_rank_now": 4098,
-    "holder": "28cae87633be93b8-t2",
-    "holder_title": "Annoying mosquito",
-    "holder_rank": 4098,
-    "proposed_keys_rank": 2502
-   }
-  ]
+  "E_keys_fix": []
  },
  "plan": [
   {
