@@ -12,7 +12,7 @@ const root = path.resolve(web, '../..')
 const requireWeb = createRequire(path.join(web, 'package.json'))
 const { chromium } = requireWeb('@playwright/test')
 const { build } = requireWeb(requireWeb.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
-const BASE = 'http://localhost:3100'
+const BASE = process.env.PLAY_SHOT_BASE ?? 'http://localhost:3100'
 const OUT = path.join(root, 'output/play-papercut/quick')
 mkdirSync(OUT, { recursive: true })
 const argv = process.argv.slice(2)
