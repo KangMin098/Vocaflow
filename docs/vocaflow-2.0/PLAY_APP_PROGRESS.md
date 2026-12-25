@@ -2329,3 +2329,59 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
   - 8GB 로 돌려 남은 오류 중 `today-book-listen-read.test.tsx:151` 은 고쳤다(`1cd7c9750`).
   - `phonics-island.test.ts` 3건은 섬 3 작업자가 고쳤다고 보고했지만 합친 상태로 다시 확인하지 않았다.
   - 전체 tsc 를 합친 상태에서 한 번 통과시키지는 못했다.
+
+## 2026-12-25 · 24차 — 섬 2 history 누출 · 섬 3 말하기 · 검수 묶음 · 한국어 화면
+
+통합 가지에서 작업했다. DB 쓰기 없음 · main 그대로 · push 없음. Blender 작업 중이라 전체 시험·전체 tsc·브라우저는 돌리지 않았다. 관련 파일 시험과 좁힌 tsconfig 타입 검사만 돌렸다.
+
+커밋: `0c6bfbe07` history · `c0510e425` 말하기 · `a33c55957` 검수 묶음 · `d7dd32867` 한국어 화면.
+
+**1) history 누출**
+- default 채널 history 에서 꾸러미를 빼는 조건은 셋이다: dev 행이 가리키고, 지금 default 가 아니고, `created_by` 가 비었다.
+  - `created_by` 를 채우는 곳은 `play_factory_publish` 하나다. 그 함수는 같은 트랜잭션에서 default 를 그 꾸러미로 옮긴다. 그래서 `created_by` 가 있으면 「한때 default」였다는 증거다.
+- 시험 32개 통과: default 아이 · 아이 없는 호출 · 운영 env 셋은 `i2-l06-u1-day-1@1` 코스·퀴즈를 못 찾는다. dev 아이는 찾는다. 예전 default 꾸러미는 남는다. 관리 화면은 default 를 본다.
+- 남는 구멍: 출시 이력 표가 없다. 그래서 `rollback.sql` 로 dev 행을 지우면 이 꾸러미가 default history 에 다시 나타난다(PLAN.md 에 적음).
+
+**2) 섬 3 말하기**
+- 사라진 따라 말하기 11칸을 그날 그 자리로 되돌렸다. 대신 자주 쓰는 낱말 빈칸이 그날 읽기 칸 하나를 바꾼다. 바꾸는 칸은 같은 유닛 다른 날에 같은 종류가 남는 칸만이다.
+
+| 유닛 | 전(1~5일) | 후(1~5일) |
+| --- | --- | --- |
+| 가르치는 25 | 0 1 1 1 0 | 그대로 |
+| l11-u6 | 0 0 0 0 1 | 1 0 1 1 1 |
+| l12-u6 | 0 0 1 1 1 | 1 0 1 1 1 |
+| l13-u6 | 0 0 0 0 0 | 1 0 1 1 1 |
+| l14-u6 | 0 0 0 1 1 | 1 0 1 1 1 |
+| l15-u6 | 0 0 1 1 1 | 1 0 1 1 1 |
+
+- 자주 쓰는 99낱말은 모두 정답으로 남았다. 소리 735 와 그 경로, 가르치는 1~4일 해시, 그림 251 자리도 그대로다. 시험 84개 통과.
+- 가르치는 유닛 5일째에는 같은 날 말하기가 없다. 그날은 7칸이 찼고, 자주 쓰는 낱말의 정답 칸이 그 자리에 있다. 넣을지는 결정 대기.
+
+**3) 검수 묶음**
+- `scripts/play/bundle/dev-channel/REVIEW_REQUEST.md` 에 묶었다: 정규 sha `c4808bc0…`(다시 계산해 확인), 파일 sha `5d39eacb…`, 앞 검수 sha `147cac07…` 와 경로 diff, 섬 1 md5 대조표, 검수자 절차.
+- 경로 diff 는 직접 다시 계산했고, 다른 값은 `islands[1].title` 「소리 섬」→「글자 섬」 하나다.
+
+**4) 한국어 남은 아이 화면 26 — 분류와 처리**
+
+판단 근거: 운영 env 는 볼 수 없어 코드 기본값과 저장소 배포 설정으로 판단했다. 세 플래그는 `'1'` 일 때만 켜지고, 저장소에 켜는 곳이 없다.
+
+| 파일 | 분류 | 24차 |
+| --- | --- | --- |
+| KidsJourney | 보임(aria·화면 읽기 글) | 영어로 바꿈(보호자 확인 창만 한국어) |
+| PlayOffline | 보임(주소 직접) | 영어로 바꿈(보호자 칸 셋은 함수로 나눠 한국어) |
+| GuideDictation | 안 보임 | 그대로 |
+| PlayReadAloud · PlayBedtimeStory · PlayChantLibrary · PlayOriginalBooks · PlayLocalRecordings | 커리큘럼 플래그 | 영어로 바꿈(LocalRecordings 보호자 패널은 한국어) |
+| PlayGrowthTree | 커리큘럼 플래그 | 보이는 글만 정리. 화면 읽기 한국어는 그대로(EnKo 규칙) |
+| PlayCompanions · PlayHome · PlayMarket · PlayMuseum · PlayExpedition · PlaySeasonTrack | 커리큘럼 플래그 | 아직. 보이는 한국어가 69~130곳씩이고, Companions 는 lib 데이터의 영어 필드가 먼저 필요 |
+| PlayDuoGame · PlayFreeChoice · PlayFriendsBook · PlayGhostRun · PlayOpenCinema · PlayOpenRoom · PlaySpaces · PlayInterestPicker · PlayMonthlyCollection | 커리큘럼+꾸러미 | 아직 |
+| PlayMission | 커리큘럼+보상 | 아직 |
+| PlayGraduationRoute | 로그인+주소 직접 | 아직 |
+
+- 함께 고친 것: 진행 표시(KidsActivityTrail)와 핍 건너뛰기를 영어로 바꿨다. 영어 활동 이름표는 `activities/titles.ts` 에 두었다.
+- 한국어 검사의 남은 목록은 26 에서 18 로 줄었다. 보호자 허용 함수 5개를 더했다.
+- e2e 7개는 문자열만 맞췄고 실행하지 않았다.
+- 시험: 관련 19파일 201개 통과 · 타입 오류 0(좁힌 tsconfig) · eslint 오류 0 · ai-slop high 0.
+- 규칙 충돌 — 결정 필요: PlayGrowthTree·PetWish 는 「보이는 글은 영어 · 화면 읽기는 한국어(섬 1~3)」 EnKo 규칙을 따른다. 그런데 이번 KidsJourney 는 이 지시대로 aria 까지 영어로 바꿨다. 둘 중 하나로 정해야 한다.
+
+**5) 10.3 · 10.4 구현 계획**
+21차 기록(`b257d0c19`, 이 문서의 21차 §3)에 이미 있다. 화면 흐름 · 바뀔 파일 · 저장하는 것과 하지 않는 것 · 시험이 들어 있어 다시 쓰지 않았다. 계획 확인을 기다린다.
