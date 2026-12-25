@@ -2249,3 +2249,83 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 결정 대기:
   - die(5~8세 부적합으로 뺐던 낱말이다. 지금은 보기에만 있다)
   - colour/favourite 철자
+
+## 2026-12-25 · 23차 — 섬 이름 · 아이별 채널 · 섬 3 정답 99 · 별 구매 검사 SQL · 남은 한국어 화면 분류
+
+통합 가지에서 작업했다. main 은 건드리지 않았고 push 와 DB 쓰기는 하지 않았다(조회만).
+
+커밋:
+- `1e1c735b9` 섬 이름·꾸러미 다시 만듦
+- `c93e9b8bf` 아이별 채널
+- `715a914aa` 계획 보충
+- `4c7c23711` 섬 3
+- `d153e1d7b` 별 구매 SQL
+- `1cd7c9750` 시험 형 오류
+
+**1) 섬 이름 · 꾸러미**
+- 섬 이름을 `play-factory/model.ts` `playIslandTitle` 이 정한다. 이름은 `curriculum-plan.ts` ISLAND_META 와 같고, 시험이 이를 묶는다.
+- 새 manifest sha 는 `c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c` 이다(파일 바이트 sha `5d39eacb…f561e815`). 22차와 다른 값은 `islands[1].title`(「소리 섬」→「글자 섬」) 하나뿐이다.
+- 섬 1 몫은 발행본과 키별 jsonb md5 가 모두 같다.
+- 독립 검수는 대기 중이다. gemini-judge 에는 manifest 를 검수하는 모드가 없어(그림 판정·책 글 대조만 있음) 돌리지 않았다. Codex 는 12-27 07:33 뒤에 쓸 수 있다. 검수가 없으므로 `release.sql` 도 아직 없다.
+
+**2) 아이별 채널 · 적용 표**
+- 앱은 비운영이고 `PLAY_DEV_BUNDLE_CHANNEL=dev` 이고 아이 id 가 있을 때만 `play_active_manifest` 를 부른다. 쓰기 함수와 같은 판정이다.
+- 명단에는 다(eae65f0b) 한 명만 넣는다.
+
+| 단계 | 파일 | sha256 | 되돌리기 | 되돌릴 수 없는 것 |
+| --- | --- | --- | --- | --- |
+| DDL | ddl.sql | fd4857d5… | rollback.sql 3a6e2192… | 없음 |
+| 함수 | functions.sql | 3352e758… | functions.rollback.sql 75365484… | 없음(본문) |
+| release | release.sql | 검수 뒤 | dev 행 삭제 | 꾸러미 행 `c4808bc0…` 영구 |
+| 명단 | dev-children.sql | 129d045e… | dev-children.rollback.sql 2fb9239b…(행 삭제 · 별도 승인) | 없음 |
+| 다 배정 | assign-da.sql | 6b28df6b… | assign-da.rollback.sql 30ec039f…(행 삭제 · 별도 승인) | 없음 |
+
+- `assign-da.sql` 은 그 트랜잭션 안에서만 service_role 권한으로 앱과 같은 `play_expansion_write` 를 부른다.
+- 적용 전에 할 것:
+  - 명단을 넣을 때 개발 서버 env 도 함께 켠다.
+  - history 누출을 막는 코드를 넣는다. 지금은 default 아이도 섬 2 코스 내용을 읽을 수 있다.
+
+**3) 섬 3 자주 쓰는 낱말**
+- die 를 뺀 99낱말이 모두 한 번 이상 정답이다. 보기로만 나오던 36개는 되짚기 유닛의 sentence-blank 과녁으로 옮겼다. 공장 낱말 상한 24 때문에 l11·l12 몫 일부는 다음 레벨의 되짚기로 넘겼다.
+- 사라진 따라 말하기는 11칸이다.
+- die 는 섬 3 활동·문장·소리에서 뺐다. 목록 json 은 그대로 두었다.
+- 소리 요청은 700 에서 735 로 늘었다.
+
+**4) 별 구매 검사 SQL**(`scripts/db/r10-first-read-stars/`, 적용 안 함)
+- helper `play_book_stars` 안에만 기준일을 둔다. `kids_rewards_write` · `play_rewards_write` 는 구매 줄만 바뀐다.
+
+| 판 | 적용 | 되돌리기 |
+| --- | --- | --- |
+| 단독 | `up.sql` ebc1c3c6… | `down.sql` 78993f97… |
+| dev-channel 뒤 | `up-after-dev-channel.sql` 0fccea13… | `down-after-dev-channel.sql` 4e4651c2… |
+
+- down 의 DROP FUNCTION 은 별도 승인이 필요하다.
+- 지금 기록으로는 옛 규칙과 새 규칙의 합계가 72 = 72 로, 적용해도 잔액이 바뀌지 않는다.
+- PGlite 시험으로 SQL 결과가 `bookStars` 와 같음을 묶었다(무작위 400줄).
+
+**5) 남은 한국어 아이 화면 26개 — 운영에서 보이나**
+
+운영 Vercel env 를 볼 수 없어서 코드 기본값과 저장소 배포 설정으로 판단했다.
+- 세 플래그 `KIDS_CURRICULUM_ENABLED` · `PLAY_BUNDLES_ENABLED` · `KIDS_REWARDS_ENABLED` 는 모두 값이 `'1'` 일 때만 켜진다.
+- 예시 env · turbo · workflow 어디에도 이 값이 없다. vercel.json 도 없다.
+
+| 판정 | 개수 | 내용 |
+| --- | --- | --- |
+| 보임 | 2 | KidsJourney(한국어는 aria·화면 읽기 글뿐) · PlayOffline(`/everyen/play/offline` 주소를 직접 칠 때) |
+| 안 보임 | 1 | GuideDictation(korean=false 로 그려지지 않음) |
+| 조건부 | 23 | 커리큘럼 플래그만 12 · 커리큘럼+꾸러미 9 · 커리큘럼+보상 1 · 로그인+주소 직접 1(GraduationRoute) |
+
+운영에서 `KIDS_CURRICULUM_ENABLED=1` 이면 12개가 곧바로 보인다.
+
+**검증**
+- 작업별 vitest 는 모두 통과했다:
+  - 섬 이름 31
+  - 채널 733(+_data 590)
+  - 섬 3 20
+  - 별 SQL 31
+  - 이름 만나기 17
+- eslint 오류는 0 이다.
+- 전체 tsc 는 기본 힙에서 메모리 부족으로 죽었다.
+  - 8GB 로 돌려 남은 오류 중 `today-book-listen-read.test.tsx:151` 은 고쳤다(`1cd7c9750`).
+  - `phonics-island.test.ts` 3건은 섬 3 작업자가 고쳤다고 보고했지만 합친 상태로 다시 확인하지 않았다.
+  - 전체 tsc 를 합친 상태에서 한 번 통과시키지는 못했다.
