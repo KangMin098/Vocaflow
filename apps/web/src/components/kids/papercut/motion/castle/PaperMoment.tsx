@@ -5,6 +5,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import { guardedCover } from '../guard'
+import { placeHoldStill } from '../hold-still'
 import { PixiStage } from '../PixiStage'
 import { STAGE, type Fit, type GateAssets } from './gate-scene'
 import { buildMomentScene, type MomentHandle, type MomentHooks, type MomentName } from './moment-scene'
@@ -38,6 +39,7 @@ export function PaperMoment({ name, assets, unitsDone, line, guestArt, length = 
   const [ready, setReady] = useState(false)
   const started = useRef(false)
   const speaking = useRef<Promise<void> | null>(null), talking = useRef(false), alive = useRef(true)
+  const holding = useRef(hold), dropStill = useRef<() => void>(() => undefined); holding.current = hold
   const p = useRef({ line, onEnd, onUsed, onReady }); p.current = { line, onEnd, onUsed, onReady }
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
 
@@ -60,11 +62,11 @@ export function PaperMoment({ name, assets, unitsDone, line, guestArt, length = 
   }, [finish, length, name])
   useEffect(() => { if (ready && !hold && !started.current) { started.current = true; void start() } }, [hold, ready, start])
   const open = useCallback(async () => { setWaiting(false); await scene.current?.play('guest-opens', hooks.current); await finish() }, [finish])
-  const build = useCallback(async (ctx: Parameters<typeof buildMomentScene>[0]) => (scene.current = await buildMomentScene(ctx, { assets, name, unitsDone, guestArt, listening: () => talking.current, onFit: setFit })), [assets, guestArt, name, unitsDone])
+  const build = useCallback(async (ctx: Parameters<typeof buildMomentScene>[0]) => { const s = scene.current = await buildMomentScene(ctx, { assets, name, unitsDone, guestArt, listening: () => talking.current, onFit: setFit }); if (holding.current) dropStill.current = placeHoldStill(ctx); return s }, [assets, guestArt, name, unitsDone])
 
   return (
     <div className="gb-root" data-moment={name}>
-      <PixiStage name={`moment-${name}`} build={build} reduced={reduced} onReady={() => { setReady(true); p.current.onReady?.() }} onFallback={() => { p.current.onReady?.(); p.current.onEnd() }} />
+      <PixiStage name={`moment-${name}`} build={build} reduced={reduced} paused={hold} onDrawn={() => { if (!holding.current) dropStill.current() }} onReady={() => { setReady(true); p.current.onReady?.() }} onFallback={() => { p.current.onReady?.(); p.current.onEnd() }} />
       {!waiting && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
         {waiting && scene.current && <button type="button" className="gb-hit" aria-label="Open" style={{ left: scene.current.guestHit.x, top: scene.current.guestHit.y, width: scene.current.guestHit.w, height: scene.current.guestHit.h }} onClick={() => void open()} />}

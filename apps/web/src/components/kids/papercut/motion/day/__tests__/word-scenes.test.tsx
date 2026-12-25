@@ -8,22 +8,24 @@ import type { KidsActivity, KidsCourse } from '@/components/kids/contracts'
 import { buildIslandOne } from '@/lib/play-content/island-one'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
 import { WORD_ART } from '../../../game-art/word-art.generated'
-import { handledWords, meaningScene, planScenes, spellUnits } from '../word-scenes'
+import { UNGRADED, handledWords, meaningScene, planScenes, spellUnits } from '../word-scenes'
 
 const stub = vi.hoisted(() => ({ ready: true, props: null as null | { onReady: () => void; onEnd: () => void; line: { text: string } } }))
 vi.mock('@/components/kids/useKidsAudio', () => ({ useKidsAudio: () => ({ play: vi.fn((_: string, o?: { onEnd?: () => void }) => { o?.onEnd?.(); return Promise.resolve() }), stop: vi.fn() }) }))
 vi.mock('next/dynamic', () => ({ default: () => function Scene(p: { onReady: () => void; onEnd: () => void; line: { text: string } }) { stub.props = p; useEffect(() => { if (stub.ready) p.onReady() }, []); return <i data-stub="" /> } }))
 import { ANIMALS } from '../../animals/animals-scene'
+import { BODY_WORDS } from '../../body/body-scene'
 import { sceneAssets, SCENE_WAIT_MS, useWordScenes } from '../useWordScenes'
 
 const one = buildIslandOne(), two = buildLetterIsland(), all = [...one.courses, ...two.courses]
 describe('낱말 → 장면 계획', () => {
   it('하루 둘까지, 잇달아 넣지 않고, 마지막 활동 뒤에는 없다', () => { for (const c of all) { const at = [...planScenes(c, WORD_ART).keys()].sort((a, b) => a - b); expect(at.length).toBeLessThanOrEqual(2); if (at.length === 2) expect(at[1] - at[0]).toBeGreaterThan(1); for (const i of at) expect(i).toBeLessThan(c.activities.length - 1) } })
   it('방금 끝낸 활동에서 아이가 다룬 낱말이고, 소리는 그 활동의 녹음이다. 하루에 같은 낱말은 한 번', () => { for (const c of all) { const p = planScenes(c, WORD_ART); expect(new Set([...p.values()].map(s => s.word)).size).toBe(p.size); for (const [i, s] of p) { const w = handledWords(c.activities[i]).find(x => x.word.toLowerCase() === s.word); expect(w, `${c.id} ${s.word}`).toBeTruthy(); expect(s.audio).toBe(w!.audio) } } })
+  it('맞고 틀림을 가리지 않는 활동 뒤에는 잡지 않는다(앱은 맞힌 뒤에만 띄운다)', () => { for (const c of all) for (const i of planScenes(c, WORD_ART).keys()) expect(UNGRADED.has(c.activities[i].kind), `${c.id} ${c.activities[i].kind}`).toBe(false) })
   it('계획된 장면의 그림이 모두 있다', () => { const seen = new Set<string>(); for (const c of all) for (const s of planScenes(c, WORD_ART).values()) for (const src of sceneAssets(s, WORD_ART).images) seen.add(src); expect(seen.size).toBeGreaterThan(20); for (const src of seen) expect(existsSync(join(process.cwd(), 'public', src)), src).toBe(true) })
   it('첫날 첫 활동 뒤에 해가 뜬다', () => { const c = one.courses.find(x => x.unitId === 'sky-things' && x.dayInUnit === 1)!; expect(planScenes(c, WORD_ART).get(0)).toMatchObject({ scene: 'weather', word: 'sun' }) })
   it('같은 코스면 늘 같은 계획', () => { for (const c of all.slice(0, 30)) expect([...planScenes(c, WORD_ART)]).toEqual([...planScenes(c, WORD_ART)]) })
-  it('살아 있는 것·사람·색은 기계에서 나오지 않는다. 그림이 없으면 장면도 없다', () => { for (const w of ['mom', 'red', 'hand', 'happy']) expect(meaningScene(w, WORD_ART)).toBeNull(); for (const w of ANIMALS) { expect(meaningScene(w, WORD_ART)).toEqual({ scene: 'animal', word: w }); expect(meaningScene(w, {})).toBeNull() } expect(meaningScene('sun', {})).toBeNull(); expect(meaningScene('rain', {})).not.toBeNull() })
+  it('살아 있는 것·사람·색은 기계에서 나오지 않는다. 그림이 없으면 장면도 없다', () => { for (const w of ['mom', 'red', 'hair', 'happy']) expect(meaningScene(w, WORD_ART)).toBeNull(); for (const w of BODY_WORDS) expect(meaningScene(w, WORD_ART)).toEqual({ scene: 'body', word: w }); expect(meaningScene('ear', {})).toBeNull(); for (const w of ANIMALS) { expect(meaningScene(w, WORD_ART)).toEqual({ scene: 'animal', word: w }); expect(meaningScene(w, {})).toBeNull() } expect(meaningScene('sun', {})).toBeNull(); expect(meaningScene('rain', {})).not.toBeNull() })
   it('한 조각이 한 소리인 낱말만 나눈다', () => {
     expect([['cat', 'c a t'], ['ship', 'sh i p'], ['duck', 'd u ck'], ['bell', 'b e ll'], ['stop', 's t o p'], ['bed', 'b e d']].map(([w]) => spellUnits(w)?.join(' '))).toEqual(['c a t', 'sh i p', 'd u ck', 'b e ll', 's t o p', 'b e d'])
     for (const w of ['cake', 'moon', 'car', 'cow', 'day', 'cold', 'up', 'eye', 'rain', 'two', 'star', 'book']) expect(spellUnits(w), w).toBeNull()

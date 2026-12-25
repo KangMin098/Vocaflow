@@ -7,6 +7,7 @@ import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import type { Fit, HitBox } from './castle/gate-scene'
 import { STAGE } from './castle/gate-scene'
 import type { SpokenLine } from './castle/PaperMoment'
+import { placeHoldStill } from './hold-still'
 import { PixiStage, type SceneContext, type SceneHandle } from './PixiStage'
 import './castle/gate-bridge.css'
 
@@ -53,6 +54,7 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
   const [waiting, setWaiting] = useState(false)
   const [ready, setReady] = useState(false)
   const started = useRef(false), talking = useRef(false), alive = useRef(true), speaking = useRef<Promise<void> | null>(null)
+  const holding = useRef(hold), dropStill = useRef<() => void>(() => undefined); holding.current = hold
   const p = useRef({ line, onEnd, onUsed, onReady, build }); p.current = { line, onEnd, onUsed, onReady, build }
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   const hooks = useRef<ShellHooks>({
@@ -78,11 +80,11 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
     if (!afterTap) { void run(first ?? ''); return }
     void (first ? scene.current?.play(first, hooks.current) ?? Promise.resolve() : Promise.resolve()).then(() => { if (alive.current) setWaiting(true) })
   }, [afterTap, first, hold, ready, run])
-  const mount = useCallback(async (ctx: SceneContext) => (scene.current = await p.current.build(ctx, { listening: () => talking.current, onFit: setFit })), [])
+  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await p.current.build(ctx, { listening: () => talking.current, onFit: setFit }); if (holding.current) dropStill.current = placeHoldStill(ctx); return s }, [])
   const hit = scene.current?.hit
   return (
     <div className="gb-root" data-moment={name}>
-      <PixiStage name={`moment-${name}`} build={mount} reduced={reduced} onReady={() => { setReady(true); p.current.onReady?.() }} onFallback={() => { p.current.onReady?.(); p.current.onEnd() }} />
+      <PixiStage name={`moment-${name}`} build={mount} reduced={reduced} paused={hold} onDrawn={() => { if (!holding.current) dropStill.current() }} onReady={() => { setReady(true); p.current.onReady?.() }} onFallback={() => { p.current.onReady?.(); p.current.onEnd() }} />
       {!waiting && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
         {waiting && hit && afterTap && <button type="button" className="gb-hit" aria-label={tapLabel} style={{ left: hit.x, top: hit.y, width: hit.w, height: hit.h }} onClick={() => { setWaiting(false); void run(afterTap) }} />}

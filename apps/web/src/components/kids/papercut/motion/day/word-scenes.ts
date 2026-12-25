@@ -5,13 +5,15 @@
 //   · 방금 끝낸 활동에서 아이가 다룬 그 낱말만(M1). 보기로 스친 낱말은 쓰지 않는다.
 //   · 한 코스에 둘까지, 이어진 두 활동 뒤에 잇달아 넣지 않는다(M4 · M5).
 //   · 마지막 활동 뒤에는 넣지 않는다 — 거기는 「한 번 더」 · 유닛 깃발 · 마침 화면의 자리다.
-//   · 맞고 틀림과 상관없다. 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
+//   · 앱은 첫 응답을 맞혔을 때만 띄운다(KidsApp advance). 그래서 맞고 틀림을 가리지 않는 활동 뒤에는 잡지 않는다 — 잡아도 나오지 않는다.
+//   · 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
 import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contracts'
 
 export type CountTo = 1 | 2 | 3 | 4 | 5
 export type WordScene =
   | { scene: 'weather'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' | 'rain' | 'snow' | 'wind' }
   | { scene: 'animal'; word: 'horse' | 'cow' | 'bird' | 'fish' | 'mouse' | 'cat' | 'dog' | 'bear' }
+  | { scene: 'body'; word: 'head' | 'hand' | 'eye' | 'mouth' | 'ear' | 'foot' | 'arm' | 'leg' }
   | { scene: 'crane'; word: 'up' | 'down' }
   | { scene: 'oven'; word: 'bread' | 'cake' }
   | { scene: 'count'; word: string; count: CountTo }
@@ -27,6 +29,8 @@ export type ScenePlan = ReadonlyMap<number, PlannedScene>
 type Art = Readonly<Record<string, string>>
 const WEATHER = new Set(['sun', 'moon', 'star', 'hot', 'cold', 'rain', 'snow', 'wind'])
 const ANIMALS = new Set(['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'])
+/** 핍의 몸으로 보여 주므로 낱말 그림이 없어도 된다. ear 만 쥐 그림이 있어야 한다 */
+const BODY = new Set(['head', 'hand', 'eye', 'mouth', 'ear', 'foot', 'arm', 'leg'])
 const NO_PICTURE = new Set(['rain', 'snow', 'wind'])
 const COUNTS: Readonly<Record<string, CountTo>> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
 /** 기계에서 나와도 어색하지 않은 물건. 살아 있는 것 · 사람 · 몸 · 색은 넣지 않는다 */
@@ -37,6 +41,7 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   const word = raw.toLowerCase()
   if (WEATHER.has(word)) return NO_PICTURE.has(word) || art[word] ? { scene: 'weather', word: word as 'sun' } : null
   if (ANIMALS.has(word)) return art[word] ? { scene: 'animal', word: word as 'cat' } : null
+  if (BODY.has(word)) return word !== 'ear' || art.mouse ? { scene: 'body', word: word as 'head' } : null
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null
@@ -69,10 +74,13 @@ export function handledWords(a: KidsActivity): KidsWord[] {
   }
 }
 const SPELLING: ReadonlySet<KidsActivity['kind']> = new Set(['letter-tiles', 'missing-letter', 'spell-pick', 'write-picture', 'read-pick'])
+/** 맞고 틀림을 가리지 않는 활동(attempt.firstCorrect 가 늘 null — ExpandedActivity · RepeatActivity) */
+export const UNGRADED: ReadonlySet<KidsActivity['kind']> = new Set(['picture-card', 'chant', 'picture-match', 'word-bingo', 'repeat', 'trace', 'book'])
 type Option = { index: number; plan: PlannedScene; rank: number }
 
 /** 한 활동 뒤에 놓을 수 있는 장면들. rank 0 = 뜻 · 글자, 1 = 물건 기계(뜻이 옅다) */
 export function sceneOptions(a: KidsActivity, art: Art): PlannedScene[] {
+  if (UNGRADED.has(a.kind)) return []
   if (a.kind === 'word-change') {
     const from = spellUnits(a.from.word), units = spellUnits(a.target.word)
     if (from && units && from.length === units.length && from.filter((u, i) => u !== units[i]).length === 1 && art[a.from.word.toLowerCase()] && art[a.target.word.toLowerCase()]) return [{ scene: 'swap', word: a.target.word.toLowerCase(), units, from: { word: a.from.word.toLowerCase(), units: from }, audio: a.target.audio }]
