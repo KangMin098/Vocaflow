@@ -1,0 +1,26 @@
+{
+  "ride": { "seq": "ride", "ms": 4200, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "ride", "move": "start", "sound": "lift" },
+    { "at": 1250, "part": "ride", "move": "go", "sound": "swish" },
+    { "at": 2500, "part": "ride", "move": "hop", "sound": "lift" },
+    { "at": 3400, "part": "ride", "move": "hop", "sound": "lift" } ] },
+  "snack": { "seq": "snack", "ms": 4500, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "snack", "move": "take", "sound": "lift" },
+    { "at": 1500, "part": "snack", "move": "bite", "n": 1, "sound": "paper-tick" },
+    { "at": 2200, "part": "snack", "move": "bite", "n": 2, "sound": "paper-tick" },
+    { "at": 2900, "part": "snack", "move": "bite", "n": 3, "sound": "paper-tick" },
+    { "at": 3600, "part": "snack", "move": "wave", "sound": "lift" } ] },
+  "beast": { "seq": "beast", "ms": 4400, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "beast", "move": "come", "sound": "swish" },
+    { "at": 2300, "part": "beast", "move": "play", "sound": "lift" },
+    { "at": 3300, "part": "beast", "move": "play", "sound": "lift" } ] },
+  "door": { "seq": "door", "ms": 4300, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "door", "move": "open", "sound": "paper-flap" },
+    { "at": 1600, "part": "door", "move": "pass", "sound": "lift" },
+    { "at": 2600, "part": "door", "move": "close", "sound": "drop" },
+    { "at": 3300, "part": "door", "move": "open", "sound": "paper-flap" } ] }
+}

@@ -26,6 +26,11 @@
     { "at": 1520, "part": "bed", "move": "build", "n": 3 },
     { "at": 1780, "part": "bed", "move": "build", "n": 4, "sound": "paper-flap" },
     { "at": 2450, "part": "pip", "move": "lie", "sound": "lift" } ] },
+  "sleep": { "seq": "sleep", "ms": 4600, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "pip", "move": "yawn" },
+    { "at": 1500, "part": "pip", "move": "lie", "sound": "lift" },
+    { "at": 2350, "part": "pip", "move": "doze" } ] },
   "tree": { "seq": "tree", "ms": 4000, "skippable": true, "steps": [
     { "at": 0, "part": "line", "move": "say" },
     { "at": 880, "part": "tree", "move": "grow", "n": 1, "sound": "grow" },

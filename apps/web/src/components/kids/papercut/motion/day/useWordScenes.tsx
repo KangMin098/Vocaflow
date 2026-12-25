@@ -21,9 +21,10 @@ const COLOR = { atlas: `${P}/color/color-atlas.webp`, bg: `${P}/color/color-bg.w
 const FEEL = { pip: BODY.atlas, things: COLOR.atlas, sky: WEATHER.sky, field: WEATHER.field }, SIZE = { pip: BODY.atlas, things: COLOR.atlas, bg: COLOR.bg }
 const FOOD = { pip: BODY.atlas, food: `${P}/home/food-atlas.webp`, kitchen: MARKET.kitchen }, HOME = { pip: BODY.atlas, home: `${P}/home/home-atlas.webp`, room: COLOR.bg, sky: WEATHER.sky, field: WEATHER.field }
 const LIFE = `${P}/life/life-atlas.webp`, DO = { pip: BODY.atlas, life: LIFE, home: HOME.home, room: COLOR.bg, sky: WEATHER.sky, field: WEATHER.field }
+const T = (n: string) => `${P}/thing/${n}-atlas.webp`, RIDE = { pip: BODY.atlas, ride: T('ride'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, SNACK = { pip: BODY.atlas, snack: T('snack'), kitchen: MARKET.kitchen }, BEAST = { pip: BODY.atlas, beast: T('beast'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, DOOR = { pip: BODY.atlas, door: T('door'), room: COLOR.bg }
 const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
 const load = {
-  weather: () => import('../weather/WeatherMoment'), market: () => import('../market/MarketMoment'), machine: () => import('../machine/MachineMoment'), letters: () => import('../letters/LetterMoment'), animals: () => import('../animals/AnimalMoment'), body: () => import('../body/BodyMoment'), color: () => import('../color/ColorMoment'), state: () => import('../state/StateMoment'), home: () => import('../home/HomeMoment'), life: () => import('../life/LifeMoment'),
+  weather: () => import('../weather/WeatherMoment'), market: () => import('../market/MarketMoment'), machine: () => import('../machine/MachineMoment'), letters: () => import('../letters/LetterMoment'), animals: () => import('../animals/AnimalMoment'), body: () => import('../body/BodyMoment'), color: () => import('../color/ColorMoment'), state: () => import('../state/StateMoment'), home: () => import('../home/HomeMoment'), life: () => import('../life/LifeMoment'), thing: () => import('../thing/ThingMoment'),
 }
 const WeatherWord = dynamic(() => load.weather().then(m => m.WeatherWord), { ssr: false })
 const OvenBake = dynamic(() => load.market().then(m => m.OvenBake), { ssr: false }), CountScale = dynamic(() => load.market().then(m => m.CountScale), { ssr: false }), MoreScale = dynamic(() => load.market().then(m => m.MoreScale), { ssr: false }), GiveWord = dynamic(() => load.market().then(m => m.GiveWord), { ssr: false }), InBasket = dynamic(() => load.market().then(m => m.InBasket), { ssr: false })
@@ -33,6 +34,7 @@ const ColorWordScene = dynamic(() => load.color().then(m => m.ColorWordScene), {
 const FeelWordScene = dynamic(() => load.state().then(m => m.FeelWordScene), { ssr: false }), SizeWordScene = dynamic(() => load.state().then(m => m.SizeWordScene), { ssr: false })
 const FoodWordScene = dynamic(() => load.home().then(m => m.FoodWordScene), { ssr: false }), HomeWordScene = dynamic(() => load.home().then(m => m.HomeWordScene), { ssr: false }), NumberWordScene = dynamic(() => load.home().then(m => m.NumberWordScene), { ssr: false })
 const DoWordScene = dynamic(() => load.life().then(m => m.DoWordScene), { ssr: false }), FamilyWordScene = dynamic(() => load.life().then(m => m.FamilyWordScene), { ssr: false })
+const RideWordScene = dynamic(() => load.thing().then(m => m.RideWordScene), { ssr: false }), SnackWordScene = dynamic(() => load.thing().then(m => m.SnackWordScene), { ssr: false }), BeastWordScene = dynamic(() => load.thing().then(m => m.BeastWordScene), { ssr: false }), DoorWordScene = dynamic(() => load.thing().then(m => m.DoorWordScene), { ssr: false })
 const CraneWord = dynamic(() => load.machine().then(m => m.CraneWord), { ssr: false }), ItemMachine = dynamic(() => load.machine().then(m => m.ItemMachine), { ssr: false })
 const WordBuild = dynamic(() => load.letters().then(m => m.WordBuild), { ssr: false }), WordSwap = dynamic(() => load.letters().then(m => m.WordSwap), { ssr: false })
 
@@ -50,9 +52,13 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
   if (s.scene === 'feel') return { code: 'state', images: Object.values(FEEL) }
   if (s.scene === 'size') return { code: 'state', images: Object.values(SIZE) }
   if (s.scene === 'food' || s.scene === 'number') return { code: 'home', images: Object.values(FOOD) }
-  if (s.scene === 'home') return { code: 'home', images: [HOME.pip, HOME.home, ...(s.word === 'bed' ? [HOME.room] : [HOME.sky, HOME.field])] }
+  if (s.scene === 'home') return { code: 'home', images: [HOME.pip, HOME.home, ...(s.word !== 'tree' ? [HOME.room] : [HOME.sky, HOME.field])] }
   if (s.scene === 'do') return { code: 'life', images: [DO.pip, DO.life, ...(s.word === 'run' ? [DO.home, DO.sky, DO.field] : [DO.room])] }
   if (s.scene === 'family') return { code: 'life', images: [DO.pip, DO.life, DO.room, ...pic('mom', 'dad', 'baby', 'brother', ...(s.word === 'sister' ? ['sister'] : []))] }
+  if (s.scene === 'ride') return { code: 'thing', images: Object.values(RIDE) }
+  if (s.scene === 'snack') return { code: 'thing', images: Object.values(SNACK) }
+  if (s.scene === 'beast') return { code: 'thing', images: Object.values(BEAST) }
+  if (s.scene === 'door') return { code: 'thing', images: Object.values(DOOR) }
   if (s.scene === 'crane' || s.scene === 'item') return { code: 'machine', images: [MACHINE.atlas, MACHINE.bg, ...pip, ...(s.scene === 'item' ? pic(s.word) : [])] }
   if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...pic(s.word), ...(s.scene === 'swap' ? pic(s.from.word) : [])] }
   return { code: 'market', images: [MARKET.atlas, s.scene === 'oven' ? MARKET.kitchen : MARKET.market, ...pip, ...(s.scene === 'oven' ? pic(s.word) : s.scene === 'count' ? pic('cup') : s.scene === 'give' ? pic('bread', 'cat') : pic('bread'))] }
@@ -128,6 +134,10 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'home' && <HomeWordScene key={now.key} assets={HOME} word={s.word} {...p} />}
       {s.scene === 'do' && <DoWordScene key={now.key} assets={DO} word={s.word} {...p} />}
       {s.scene === 'family' && <FamilyWordScene key={now.key} assets={family} word={s.word} {...p} />}
+      {s.scene === 'ride' && <RideWordScene key={now.key} assets={RIDE} word={s.word} {...p} />}
+      {s.scene === 'snack' && <SnackWordScene key={now.key} assets={SNACK} word={s.word} {...p} />}
+      {s.scene === 'beast' && <BeastWordScene key={now.key} assets={BEAST} word={s.word} {...p} />}
+      {s.scene === 'door' && <DoorWordScene key={now.key} assets={DOOR} {...p} />}
       {s.scene === 'crane' && <CraneWord key={now.key} assets={MACHINE} word={s.word} {...p} />}
       {s.scene === 'item' && <ItemMachine key={now.key} assets={MACHINE} item={a[s.word]} auto {...p} />}
       {s.scene === 'oven' && <OvenBake key={now.key} assets={MARKET} item={a[s.word]} auto {...p} />}

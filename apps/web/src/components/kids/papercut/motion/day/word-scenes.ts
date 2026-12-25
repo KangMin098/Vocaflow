@@ -7,6 +7,7 @@
 //   · 마지막 활동 뒤에는 넣지 않는다 — 거기는 「한 번 더」 · 유닛 깃발 · 마침 화면의 자리다.
 //   · 앱은 첫 응답이 틀린 활동 뒤에는 띄우지 않는다(KidsApp advance). 맞고 틀림이 없는 활동 뒤에는 띄운다(게시판 14 의 답).
 //   · 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
+import { isBeast, isRide, isSnack, type BeastWord, type RideWord, type SnackWord } from '../thing/parts'
 import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contracts'
 
 export type CountTo = 1 | 2 | 3 | 4 | 5
@@ -18,7 +19,11 @@ export type WordScene =
   | { scene: 'feel'; word: 'happy' | 'sad' }
   | { scene: 'size'; word: 'big' | 'small' }
   | { scene: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' }
-  | { scene: 'home'; word: 'bed' | 'tree' }
+  | { scene: 'home'; word: 'bed' | 'tree' | 'sleep' }
+  | { scene: 'ride'; word: RideWord }
+  | { scene: 'snack'; word: SnackWord }
+  | { scene: 'beast'; word: BeastWord }
+  | { scene: 'door'; word: 'door' }
   | { scene: 'number'; word: 'six' | 'seven' | 'eight' | 'nine' | 'ten' }
   | { scene: 'do'; word: 'run' | 'sit' | 'eat' }
   | { scene: 'family'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' }
@@ -60,12 +65,16 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   if (word === 'happy' || word === 'sad') return { scene: 'feel', word }
   if (word === 'big' || word === 'small') return { scene: 'size', word }
   if (word === 'egg' || word === 'milk' || word === 'water' || word === 'rice') return { scene: 'food', word }
-  if (word === 'bed' || word === 'tree') return { scene: 'home', word }
+  if (word === 'bed' || word === 'tree' || word === 'sleep') return { scene: 'home', word }
   if (word === 'run' || word === 'sit' || word === 'eat') return { scene: 'do', word }
   if (KIN.has(word)) return ['mom', 'dad', 'baby', 'brother', ...(word === 'sister' ? ['sister'] : [])].every(k => art[k]) ? { scene: 'family', word: word as 'mom' } : null
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null
+  if (word === 'door') return { scene: 'door', word }
+  if (isRide(word)) return { scene: 'ride', word }
+  if (isSnack(word)) return { scene: 'snack', word }
+  if (isBeast(word)) return { scene: 'beast', word }
   if (BIG_COUNTS.has(word)) return { scene: 'number', word: word as 'six' }
   if (word === 'more' || word === 'in') return art.bread ? { scene: word, word } : null
   if (word === 'give') return art.bread && art.cat ? { scene: 'give', word } : null
