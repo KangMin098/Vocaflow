@@ -8,9 +8,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ITEMS as BASE_ITEMS } from './prompts.mjs'
 import { storyItems } from '../story/story-prompts.mjs'
+import { ITEMS as I2_ITEMS } from '../I2/prompts.mjs'
 
 // 7회차 ②: 이야기 쪽 그림(묶음 S)은 판정 통과한 쪽만 원장에 넣는다(story/manifest.json 기준)
-const ITEMS = [...BASE_ITEMS, ...storyItems()]
+// 15회차: 섬 2 첫 묶음(I2 — 상징물·섬 안 지도)도 같은 원장으로(앱 그림 목록에 넣으려고). 판정 파일 i2-*.json 그대로.
+const ITEMS = [...BASE_ITEMS, ...I2_ITEMS.map((it) => ({ ...it, batch: 'I2', file: `I2/${it.id}.png` })), ...storyItems()]
 
 const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const judgeDir = path.join(GAME, 'judge')

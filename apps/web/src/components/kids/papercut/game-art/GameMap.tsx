@@ -22,6 +22,7 @@ import { WordToys, type WordToySpec } from './WordToys'
 import { wordArt } from './word-art'
 import { ISLAND1_SPOTS, ISLAND1_SUMMIT } from './island1-spots'
 import { ISLAND1_PATH_DOCK, ISLAND1_PATH_GATES, ISLAND1_PATH_LINE, ISLAND1_PATH_SPOTS, ISLAND1_PATH_SUMMIT, ISLAND1_PATH_WIDTH_PCT } from './island1-path'
+import { ISLAND2_PATH_DOCK, ISLAND2_PATH_GATES, ISLAND2_PATH_LINE, ISLAND2_PATH_SPOTS, ISLAND2_PATH_SUMMIT } from './island2-path'
 import { PathFollower } from '../motion/core'
 
 const at = ([x, y]: readonly [number, number], extra?: CSSProperties): CSSProperties => ({ ...extra, left: `${x}%`, top: `${y}%` })
@@ -342,13 +343,39 @@ export function lastDayBlooms(log: DayLog, today: string): string[] {
   return prev ? log[prev] : []
 }
 
+type Pt = readonly [number, number]
+/** 섬 안 길 그림 하나의 잰 값(tools/path-trace.cjs 생성물) — 배경 이름표·중심선·자리(구역 × 자리)·문·꼭대기·선착장·자리 그림 지름(그림 너비 %) */
+export interface IslandLayout {
+  bg: string
+  /** 장면 층 이름(섬마다 따로) */
+  stage: string
+  label: string
+  line: readonly (readonly Pt[])[]
+  spots: readonly (readonly Pt[])[]
+  gates: readonly Pt[]
+  summit: Pt
+  dock: Pt
+  nodePct: number
+}
+/** 섬 1 — 끊김 없는 길(자리 = 길 폭 × 1.2) */
+export const ISLAND1_LAYOUT: IslandLayout = { bg: 'island1-path-map', stage: 'island1', label: '소리 섬 길 그림', line: ISLAND1_PATH_LINE, spots: ISLAND1_PATH_SPOTS, gates: ISLAND1_PATH_GATES, summit: ISLAND1_PATH_SUMMIT, dock: ISLAND1_PATH_DOCK, nodePct: ISLAND1_PATH_WIDTH_PCT * 1.2 }
+/** 섬 2(글자 섬) — 길 위에 빈 둥근 자리가 그려진 그림. 자리 = 그려진 원의 중심(구역마다 원 수 5·6·6·5·5), 자리 그림은 원을 덮는 지름 */
+export const ISLAND2_LAYOUT: IslandLayout = { bg: 'island2-level-map', stage: 'island2', label: '글자 섬 길 그림', line: ISLAND2_PATH_LINE, spots: ISLAND2_PATH_SPOTS, gates: ISLAND2_PATH_GATES, summit: ISLAND2_PATH_SUMMIT, dock: ISLAND2_PATH_DOCK, nodePct: 5.6 }
+/** 그 길 그림에 들어가는 섬 크기(층 ≤ 구역 수 · 층마다 자리 ≤ 그 구역 자리 수) */
+export function fitsLayout(levels: readonly { unitIds: readonly string[] }[], layout: IslandLayout): boolean {
+  return levels.length <= layout.spots.length && levels.every((level, i) => level.unitIds.length <= layout.spots[i].length)
+}
+
 /** 길 그림의 중심선을 따라 a → b 로 걷는 점들(자리 사이를 곧게 가로지르지 않는다) */
-const ISLAND1_FOLLOWER = new PathFollower(ISLAND1_PATH_LINE.flat().map(([x, y]) => ({ x, y })))
-function walkAlongPath(a: readonly [number, number], b: readonly [number, number]): (readonly [number, number])[] {
-  const ta = ISLAND1_FOLLOWER.nearest({ x: a[0], y: a[1] }).t
-  const tb = ISLAND1_FOLLOWER.nearest({ x: b[0], y: b[1] }).t
+const FOLLOWERS = new Map<IslandLayout['line'], PathFollower>()
+function walkAlongPath(line: IslandLayout['line'], a: Pt, b: Pt): Pt[] {
+  let follower = FOLLOWERS.get(line)
+  if (!follower) { follower = new PathFollower(line.flat().map(([x, y]) => ({ x, y }))); FOLLOWERS.set(line, follower) }
+  const f = follower
+  const ta = f.nearest({ x: a[0], y: a[1] }).t
+  const tb = f.nearest({ x: b[0], y: b[1] }).t
   const n = Math.max(2, Math.round(Math.abs(tb - ta) * 60))
-  return Array.from({ length: n + 1 }, (_, i) => { const p = ISLAND1_FOLLOWER.at(ta + ((tb - ta) * i) / n); return [p.x, p.y] as const })
+  return Array.from({ length: n + 1 }, (_, i) => { const p = f.at(ta + ((tb - ta) * i) / n); return [p.x, p.y] as const })
 }
 
 /** 핍 걷기 — 지난 자리에서 지금 자리로 길을 따라 걷는다(걷기 두 장 번갈아). 다 오면 가리키기. */
@@ -390,7 +417,7 @@ function useImagesReady(urls: readonly string[]): boolean {
   return ready
 }
 
-export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = 'island1-path-map', listening = false, deferCanvas = false, active = true, paused = false }: {
+export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bgName = 'island1-path-map', layout, listening = false, deferCanvas = false, active = true, paused = false }: {
   nodes: readonly IslandNode[]
   onNode: (node: IslandNode, el: HTMLElement) => void
   onPoke: (el: HTMLElement) => void
@@ -398,6 +425,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   currentHref?: string
   /** 배경 이름표(기본: 끊김 없는 길 그림) */
   bg?: string
+  /** 길 그림의 잰 값(15회차 — 섬 2 도 같은 화면). 없으면 bg 가 섬 1 길 그림일 때 섬 1 값 */
+  layout?: IslandLayout
   /** 영어 소리가 나는 중 — 배경 움직임을 절반으로 */
   listening?: boolean
   /** 바다→섬 당기기 중 — 장면 층(WebGL 준비·텍스처 올리기)을 당기기가 끝난 뒤로 미룬다(측정: 당기기 중 준비하면 한 프레임 117ms) */
@@ -408,10 +437,11 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   paused?: boolean
 }) {
   // 끊김 없는 길 그림이면 그 그림에서 잰 중심선 위 자리(path-trace.cjs), 아니면 옛 디딤돌 그림의 자리
-  const onPath = bg === 'island1-path-map'
-  const spots = onPath ? ISLAND1_PATH_SPOTS : ISLAND1_SPOTS
-  const summit = onPath ? ISLAND1_PATH_SUMMIT : ISLAND1_SUMMIT
-  const spot = (n: IslandNode) => spots[Math.min(n.level, 4)][Math.min(n.index, 5)]
+  const lay = layout ?? (bgName === 'island1-path-map' ? ISLAND1_LAYOUT : null)
+  const bg = lay?.bg ?? bgName
+  const spots = lay ? lay.spots : ISLAND1_SPOTS
+  const summit = lay ? lay.summit : ISLAND1_SUMMIT
+  const spot = (n: IslandNode) => { const row = spots[Math.min(n.level, spots.length - 1)]; return row[Math.min(n.index, row.length - 1)] }
   // 장면 층(Pixi) — 되면 배경·자리·핍을 캔버스가 그리고 DOM 단추는 같은 좌표에서 누름만 받는다. WebGL 이 없으면 아래 DOM 그림 그대로.
   // r9: 이미 세운 장면 층(숨겨 데운 섬)은 당기는 동안에도 떼지 않는다(멈춘 채 둔다) — 떼었다가 섬에 들어온 뒤 다시 세우느라
   //   WebGL 준비·텍스처 올리기 동안 둥근 가림 판이 0.3~1초 굳었다(r8 모션 채점). 아직 세우지 않았을 때만 당기기 뒤로 미룬다.
@@ -450,8 +480,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   // 핍이 걸어올 길: 지금 자리 앞의 마친 자리 둘(없으면 선착장)에서 지금 자리로
   const nowAt = now ? nodes.indexOf(now) : -1
   const walkNow: (readonly [number, number])[] = now
-    ? onPath
-      ? walkAlongPath(nowAt > 0 ? spot(nodes[Math.max(0, nowAt - 2)]) : ISLAND1_PATH_DOCK, spot(now))
+    ? lay
+      ? walkAlongPath(lay.line, nowAt > 0 ? spot(nodes[Math.max(0, nowAt - 2)]) : lay.dock, spot(now))
       : [...(nowAt > 0 ? nodes.slice(Math.max(0, nowAt - 2), nowAt).map(spot) : [[16, 86] as const]), spot(now)]
     : []
   // 같은 길이면 같은 배열 — 다시 그릴 때마다 새 배열이면 DOM 핍이 처음부터 다시 걸었다(r10: 장면 층 상태가 바뀔 때마다 걸음이 되감겨 겹침 끝에 튀었다)
@@ -492,11 +522,11 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       nodeArt: { done: src('node-done', 'node-next'), now: src('node-now', 'node-next'), next: src('node-next', 'node-next'), locked: src('node-locked', 'node-next') },
       nodes: nodes.map(n => { const [x, y] = spot(n); return { id: n.id, x, y, state: n.state } }),
       // 자리 지름 = 길 폭의 1.2배(ROUND2 §2) — 잰 폭(그림 너비 %)을 화면 높이 % 로(그림 3:2)
-      nodeSize: onPath ? ISLAND1_PATH_WIDTH_PCT * 1.2 * 1.5 : 7.2,
+      nodeSize: lay ? lay.nodePct * 1.5 : 7.2,
       pip: { idle: src('pip-pose-idle', 'pip-pose-point'), point: gameAsset('pip-pose-point')?.src, blink: gameAsset('pip-eyes-closed')?.src, walkA: src('pip-pose-walk-a', 'pip-pose-walk-b'), walkB: src('pip-pose-walk-b', 'pip-pose-idle'), sheet: PIP_SHEET() },
       walk: (late ? walk.slice(-1) : walk).map(([x, y]) => ({ x, y })),
       listening: () => listeningRef.current,
-      gates: onPath ? ISLAND1_PATH_GATES.map(([x, y]) => ({ x, y })) : undefined,
+      gates: lay ? lay.gates.map(([x, y]) => ({ x, y })) : undefined,
       celebrate,
       memory,
       onCamera: (s, x, y) => {
@@ -513,13 +543,13 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bg, late, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
-    <GameStage bg={bg} className="gm-island1" label="소리 섬 길 그림" canvas={canvas}>
-      {stageOn && <PixiStage name="island1" build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
+    <GameStage bg={bg} className="gm-island1" label={lay?.label ?? '소리 섬 길 그림'} canvas={canvas}>
+      {stageOn && <PixiStage name={lay?.stage ?? 'island1'} build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
-      <ol className="pm-path gm-path" aria-label="산길" data-flags-ready={flagsReady || undefined} style={onPath ? { ['--gm-node-art' as string]: `${((ISLAND1_PATH_WIDTH_PCT * 1.2) / 5.4) * 100}%` } : undefined}>
-        {[0, 1, 2, 3, 4].map(level => {
+      <ol className="pm-path gm-path" aria-label="산길" data-flags-ready={flagsReady || undefined} style={lay ? { ['--gm-node-art' as string]: `${(lay.nodePct / 5.4) * 100}%` } : undefined}>
+        {spots.map((_, level) => {
           const inLevel = nodes.filter(n => n.level === level)
           if (!inLevel.length) return null
           return (

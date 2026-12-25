@@ -3,7 +3,9 @@
 // 실제 중심·폭은 그림의 크림색 띠에서 잰다: 6px 마다 길잡이 선의 수직 방향으로 ±R px 을 훑어 크림색 연속 구간의 가운데와 폭을 쓴다.
 // 그다음 구역마다 문 근처를 비우고 자리 여섯을 길이로 고르게 놓는다(5 × 6 = 30).
 // 출력: apps/web/src/components/kids/papercut/game-art/island1-path.ts(생성물) + art-src/game/G/island1-path-check.png(겹쳐 보기)
-// 실행: node art-src/game/tools/path-trace.cjs
+// 실행: node art-src/game/tools/path-trace.cjs [길잡이.json]
+// 15회차 — 섬 2: 길잡이에 name(출력 이름 · 상수 머리) · check(겹쳐 보기 경로) · spotsGuide(그림에 이미 그려진 빈 자리 원의 대략 중심)를 둘 수 있다.
+//   spotsGuide 가 있으면 자리는 고르게 놓지 않고 그 점 둘레 크림색의 무게중심(두 번 다듬음)으로 잰다 — 구역마다 자리 수가 원 수와 같다.
 const fs = require('node:fs')
 const path = require('node:path')
 const ROOT = path.resolve(__dirname, '../../..')
@@ -11,8 +13,10 @@ const sharp = require(require.resolve('sharp', { paths: [path.join(ROOT, 'apps/w
 const GUIDE_FILE = process.argv[2] || path.join(__dirname, 'island1-path-guide.json')
 const GUIDE = JSON.parse(fs.readFileSync(GUIDE_FILE, 'utf8'))
 const SRC = path.join(ROOT, 'art-src/game', GUIDE.src)
-const OUT_TS = path.join(ROOT, 'apps/web/src/components/kids/papercut/game-art/island1-path.ts')
-const OUT_PNG = path.join(ROOT, 'art-src/game/G/island1-path-check.png')
+const NAME = GUIDE.name ?? 'island1'
+const K = NAME.toUpperCase()
+const OUT_TS = path.join(ROOT, `apps/web/src/components/kids/papercut/game-art/${NAME}-path.ts`)
+const OUT_PNG = path.join(ROOT, 'art-src/game', GUIDE.check ?? 'G/island1-path-check.png')
 
 const STEP = 6
 const R = GUIDE.searchRadius ?? 70
@@ -101,41 +105,51 @@ function nearestDist(pts, p) {
   const project = (g) => { let bi = 0, bd = Infinity; centre.forEach((p, i) => { const d = Math.hypot(p[0] - g[0], p[1] - g[1]); if (d < bd) { bd = d; bi = i } }); return bi }
   const cuts = [0, ...GUIDE.gates.map(project)]
   const zones = cuts.slice(1).map((end, k) => centre.slice(cuts[k], end + 1))
-  if (zones.length !== 5 || zones.some(z => z.length < 4)) throw new Error('zones ' + zones.map(z => z.length))
+  if (zones.length !== GUIDE.gates.length || zones.some(z => z.length < 4)) throw new Error('zones ' + zones.map(z => z.length))
   void cAcc
   widths.sort((a, b) => a - b)
   const pathWidth = widths[Math.floor(widths.length / 2)]
 
   // 자리: 구역마다 문 쪽 끝과 시작을 비우고 여섯을 길이로 고르게
   const gateClear = GUIDE.gateClearPx ?? pathWidth * 1.4
-  const spots = zones.map((z) => {
-    const { L, acc } = lengthOf(z)
-    const a = gateClear, b = L - gateClear
-    return Array.from({ length: 6 }, (_, k) => at(z, acc, a + ((b - a) * (k + 0.5)) / 6))
-  })
+  const blob = ([x0, y0], r) => {
+    let sx = 0, sy = 0, n = 0
+    for (let y = Math.round(y0 - r); y <= y0 + r; y++) for (let x = Math.round(x0 - r); x <= x0 + r; x++) {
+      if (Math.hypot(x - x0, y - y0) <= r && isPath(x, y)) { sx += x; sy += y; n++ }
+    }
+    return n ? [sx / n, sy / n] : [x0, y0]
+  }
+  const spotR = GUIDE.spotRadiusPx ?? 55
+  const spots = GUIDE.spotsGuide
+    ? GUIDE.spotsGuide.map(z => z.map(p => blob(blob(p, spotR), spotR)))
+    : zones.map((z) => {
+      const { L, acc } = lengthOf(z)
+      const a = gateClear, b = L - gateClear
+      return Array.from({ length: 6 }, (_, k) => at(z, acc, a + ((b - a) * (k + 0.5)) / 6))
+    })
   const allLine = centre
   const dist = spots.flat().map(p => nearestDist(allLine, p))
   const gateDist = spots.flat().map(p => Math.min(...GUIDE.gates.map(g => Math.hypot(g[0] - p[0], g[1] - p[1]))))
 
   const pct = (p) => [+((p[0] / W) * 100).toFixed(2), +((p[1] / H) * 100).toFixed(2)]
   const line = zones.map(z => z.filter((_, i) => i % 3 === 0 || i === z.length - 1).map(pct))
-  fs.writeFileSync(OUT_TS, `// apps/web/src/components/kids/papercut/game-art/island1-path.ts
-// 생성물 — art-src/game/tools/path-trace.cjs 가 섬 1 길 지도(island1-path-map, ${W}×${H})의 크림색 길 띠에서 잰 중심선과 자리. 손으로 고치지 않는다.
-// 값: [left %, top %] — 그림 전체 기준. 구역 다섯(바닷가 → 큰 소라), 구역마다 자리 여섯(문 근처 비움).
+  fs.writeFileSync(OUT_TS, `// apps/web/src/components/kids/papercut/game-art/${NAME}-path.ts
+// 생성물 — art-src/game/tools/path-trace.cjs 가 ${NAME} 길 지도(${path.basename(GUIDE.src)}, ${W}×${H})의 크림색 길 띠에서 잰 중심선과 자리. 손으로 고치지 않는다.
+// 값: [left %, top %] — 그림 전체 기준. 구역 ${zones.length}(선착장 → 꼭대기), 구역마다 자리 ${spots.map(z => z.length).join('·')}${GUIDE.spotsGuide ? '(그림에 그려진 빈 자리 원의 중심)' : '(문 근처 비움)'}.
 // 잰 값: 길 폭 중앙값 ${pathWidth}px(그림의 ${((pathWidth / W) * 100).toFixed(2)}% 너비) · 띠를 못 찾은 점 ${misses}/${total}
-export const ISLAND1_PATH_ASPECT = ${W} / ${H}
+export const ${K}_PATH_ASPECT = ${W} / ${H}
 /** 길 폭(그림 너비 대비 %) */
-export const ISLAND1_PATH_WIDTH_PCT = ${((pathWidth / W) * 100).toFixed(3)}
+export const ${K}_PATH_WIDTH_PCT = ${((pathWidth / W) * 100).toFixed(3)}
 /** 구역별 길 중심선 */
-export const ISLAND1_PATH_LINE: readonly (readonly (readonly [number, number])[])[] = ${JSON.stringify(line)}
-/** 구역 × 자리 여섯 */
-export const ISLAND1_PATH_SPOTS: readonly (readonly (readonly [number, number])[])[] = ${JSON.stringify(spots.map(z => z.map(pct)))}
+export const ${K}_PATH_LINE: readonly (readonly (readonly [number, number])[])[] = ${JSON.stringify(line)}
+/** 구역 × 자리 */
+export const ${K}_PATH_SPOTS: readonly (readonly (readonly [number, number])[])[] = ${JSON.stringify(spots.map(z => z.map(pct)))}
 /** 구역 끝 종이 문 */
-export const ISLAND1_PATH_GATES: readonly (readonly [number, number])[] = ${JSON.stringify(GUIDE.gates.map(pct))}
-/** 꼭대기 큰 소라(섬 마침) */
-export const ISLAND1_PATH_SUMMIT: readonly [number, number] = ${JSON.stringify(pct(GUIDE.summit))}
+export const ${K}_PATH_GATES: readonly (readonly [number, number])[] = ${JSON.stringify(GUIDE.gates.map(pct))}
+/** 꼭대기 큰 것(섬 마침) */
+export const ${K}_PATH_SUMMIT: readonly [number, number] = ${JSON.stringify(pct(GUIDE.summit))}
 /** 선착장(길 시작) */
-export const ISLAND1_PATH_DOCK: readonly [number, number] = ${JSON.stringify(pct(centre[0]))}
+export const ${K}_PATH_DOCK: readonly [number, number] = ${JSON.stringify(pct(centre[0]))}
 `)
   // 겹쳐 보기
   const dot = (x, y, r, fill, stroke = '#2a2340') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`
