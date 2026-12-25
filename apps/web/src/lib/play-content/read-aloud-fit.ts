@@ -78,9 +78,11 @@ export interface ReadAloudChoice {
  * - 80% 미만 → 안 됨(미리 만나기로도 내지 않는다).
  * - 80~95% → 아직 모르는 미리 만나기 낱말을 뜻 낱말 토큰을 많이 덮는 것부터 더해, 셋 이하로 95%에 닿으면 됨.
  * premeet 은 꾸러미의 가르치는 미리 만나기 낱말(elements.premeet.words). 낱말 나누기·원형은 readAloudFit 과 같다.
+ * names 는 그 책의 이름(꾸러미 premeet.names · TodayBook.names) — 계약 판 14 §33(R3): 처음부터 아는 낱말로 센다(분모에는 남김).
+ * 섬 4+ 의 bookListenRead·bookCoverage 와 같은 규칙이라 바닥 80%(base)에도 아는 것으로 들어간다. 책 앞 만나기에서 이름을 먼저 만난다(meetNames).
  */
-export function readAloudChoice(pages: readonly { text: string }[], learned: Iterable<string>, premeet: Iterable<string> = [], functionWords: ReadonlySet<string> = READ_ALOUD_FUNCTION_WORDS): ReadAloudChoice {
-  const knownSet = new Set([...learned].map(word => word.toLowerCase()))
+export function readAloudChoice(pages: readonly { text: string }[], learned: Iterable<string>, premeet: Iterable<string> = [], names: Iterable<string> = [], functionWords: ReadonlySet<string> = READ_ALOUD_FUNCTION_WORDS): ReadAloudChoice {
+  const knownSet = new Set([...learned, ...names].map(word => word.trim().toLowerCase()).filter(Boolean))
   const base = readAloudFit(pages, knownSet, functionWords)
   if (!base.total || base.ratio < READ_ALOUD_FLOOR) return { base, ratio: base.ratio, premeetNeeded: null, eligible: false }
   if (base.fits) return { base, ratio: base.ratio, premeetNeeded: 0, eligible: true }

@@ -265,7 +265,10 @@ export interface TodayBookPick {
   reading?: 'solo' | 'listen_read'
   /** 섬 4+ : 눌러 들을 수 있는 모르는 낱말(원형) — 정답이 아니다. 이름·미리 만나기 낱말·아는 낱말은 빠진다. */
   pressWords?: string[]
-  /** 책 앞에서 미리 만날 이름(꾸러미 premeet.names 원래 글꼴) — 이름은 아는 낱말로 세므로 책 앞에서 한 번 만난다. */
+  /**
+   * 책 앞에서 미리 만날 이름(꾸러미 premeet.names 원래 글꼴) — 이름은 아는 낱말로 세므로 책 앞에서 한 번 만난다.
+   * 모든 섬(R3 — 섬 1~3 읽어 주기·같이 읽기·혼자 읽기도). 채점·기록 없음.
+   */
   meetNames?: string[]
 }
 
@@ -315,18 +318,18 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
       const meetings = input.meetings ?? [...read].map(bookId => ({ bookId, at: '' }))
       const all = books.filter(book => stageOf(book.level) === stage && book.pictureLed && book.level <= 2)
       const picture = rotateAloud(rankAloud(all, learned), meetings, input.now)
-      return picture ? withMeet({ book: picture.book, coverage: bookCoverage(picture.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: false, aloudFit: picture.fit.ratio }, learned, input.island!) : null
+      return picture ? withMeet({ book: picture.book, coverage: bookCoverage(picture.book, learned, input.now, picture.book.names), mode: 'aloud', independentEligible: false, levelShortage: false, aloudFit: picture.fit.ratio }, learned, input.island!) : null
     }
     const scoredOwn = own.map(book => ({ book, coverage: bookCoverage(book, learned, input.now, book.names) }))
       .sort((a, b) => b.coverage - a.coverage || a.book.id.localeCompare(b.book.id))
     const top = scoredOwn[0]
     if (top && top.coverage >= COVERAGE.today) {
       const mode = defaultModeForIsland(top.book.level)
-      return { book: top.book, coverage: top.coverage, mode, independentEligible: mode === 'alone' && top.coverage >= COVERAGE.independent, levelShortage: false }
+      return withNames({ book: top.book, coverage: top.coverage, mode, independentEligible: mode === 'alone' && top.coverage >= COVERAGE.independent, levelShortage: false })
     }
     // 구간 나(섬 3)에서 모든 낱말 95%에 맞는 책이 없으면 읽어 주기 — 부족 표시는 그대로(어드민 재고 신호, 독립 검토 4차).
     const aloud = rankAloud(own, learned, 'ratio')[0]
-    return aloud ? withMeet({ book: aloud.book, coverage: bookCoverage(aloud.book, learned, input.now), mode: 'aloud', independentEligible: false, levelShortage: true, aloudFit: aloud.fit.ratio }, learned, input.island!) : null
+    return aloud ? withMeet({ book: aloud.book, coverage: bookCoverage(aloud.book, learned, input.now, aloud.book.names), mode: 'aloud', independentEligible: false, levelShortage: true, aloudFit: aloud.fit.ratio }, learned, input.island!) : null
   }
   // 계약 판 14 §35 · 20차 N2: 섬 4+ 는 같은 구간의 읽지 않은 책 중 solo 먼저(비율 높은 순 → id), 없으면 listen_read, 없으면 null(자리 비움).
   if (input.island !== undefined && input.island >= LISTEN_READ_MIN_ISLAND) return pickListenRead(unread.filter(book => stageOf(book.level) === stage), learned, input.island)
@@ -353,19 +356,29 @@ export function pickListenRead(books: readonly TodayBook[], learned: readonly st
   const top = scored[0]
   if (!top) return null
   const solo = top.mode === 'solo'
-  const meetNames = [...new Set((top.book.names ?? []).map(name => name.trim()).filter(Boolean))]
-  return {
+  return withNames({
     book: top.book, coverage: top.ratio, mode: solo ? 'alone' : 'together', reading: top.mode,
     independentEligible: solo && island >= 5, levelShortage: false,
     ...(top.pressWords.length ? { pressWords: top.pressWords } : {}),
-    ...(meetNames.length ? { meetNames } : {}),
-  }
+  })
 }
 
-/** 읽어 주기 고르기에 미리 만나기를 붙인다 — 적합도에 미리 만나기 낱말을 아는 것으로 셌으므로 책 앞에서 그 낱말을 만난다. */
+/** 책 이름(premeet.names) — 앞뒤 공백 뺌 · 같은 이름 한 번(원래 글꼴). 셈은 bookCoverage·readAloudChoice 가 소문자로. */
+function bookMeetNames(book: Pick<TodayBook, 'names'>): string[] {
+  const seen = new Set<string>()
+  return (book.names ?? []).map(name => name.trim()).filter(name => name && !seen.has(name.toLowerCase()) && !!seen.add(name.toLowerCase()))
+}
+
+/** 계약 판 14 §33(R3): 이름은 아는 낱말로 셌으므로 모든 섬에서 책 앞에 한 번 만난다(채점·기록 없음). 이름이 없으면 그대로. */
+function withNames(pick: TodayBookPick): TodayBookPick {
+  const meetNames = bookMeetNames(pick.book)
+  return meetNames.length ? { ...pick, meetNames } : pick
+}
+
+/** 읽어 주기 고르기에 미리 만나기를 붙인다 — 적합도에 미리 만나기 낱말·이름을 아는 것으로 셌으므로 책 앞에서 그 낱말·이름을 만난다. */
 function withMeet(pick: TodayBookPick, learned: readonly string[], island: number): TodayBookPick {
   const meet = todayMeetWords(pick.book, learned, island)
-  return meet.length ? { ...pick, meet } : pick
+  return withNames(meet.length ? { ...pick, meet } : pick)
 }
 
 /**
@@ -374,7 +387,7 @@ function withMeet(pick: TodayBookPick, learned: readonly string[], island: numbe
  * - 'ratio'(섬 3 읽어 주기): 지금처럼 가장 잘 맞는 책 — 뜻 낱말 비율 → id(쉬운 섬 책으로 내려가지 않는다).
  */
 function rankAloud(books: readonly TodayBook[], learned: readonly string[], order: 'level' | 'ratio' = 'level') {
-  return books.map(book => ({ book, fit: readAloudChoice(book.pages, learned, book.premeet ?? []) }))
+  return books.map(book => ({ book, fit: readAloudChoice(book.pages, learned, book.premeet ?? [], book.names ?? []) }))
     .filter(item => item.fit.eligible)
     .sort((a, b) => (a.fit.premeetNeeded ?? 0) - (b.fit.premeetNeeded ?? 0)
       || (order === 'level' ? a.book.level - b.book.level : b.fit.ratio - a.fit.ratio)

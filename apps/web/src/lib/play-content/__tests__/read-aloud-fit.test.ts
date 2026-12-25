@@ -141,3 +141,43 @@ describe('고르기 — 구간 가·나 읽어 주기만', () => {
     expect(source).toMatch(/picture && !\(book\.pictureLed && book\.level <= 2 && readAloudChoice\(/)
   })
 })
+
+describe('R3 — 섬 1~3 에서도 책 이름은 아는 낱말 · 책 앞에서 이름을 만난다(계약 판 14 §33)', () => {
+  // 뜻 낱말 20개 = 배운 낱말 17 + 이름 3(Pip · Pip’s · Mo). 이름을 모르는 낱말로 세면 85% — 미리 만나기가 없어 읽어 주지 못한다.
+  const namedText = [`I see Pip. ${known19.slice(0, 17).join(' ')} Pip’s Mo`]
+  it('readAloudChoice: 이름은 바닥(base)에도 아는 낱말 · 분모는 그대로 · 이름 인자가 없으면 지금과 같다', () => {
+    const pages = namedText.map(text => ({ text }))
+    expect(readAloudChoice(pages, known19)).toMatchObject({ eligible: false, premeetNeeded: null })
+    expect(readAloudChoice(pages, known19).base).toMatchObject({ total: 20, known: 17 })
+    const named = readAloudChoice(pages, known19, [], [' Pip ', 'Mo'])
+    expect(named).toMatchObject({ eligible: true, premeetNeeded: 0, ratio: 1 })
+    expect(named.base).toMatchObject({ total: 20, known: 20 })
+  })
+  it('이름으로 바닥 80%를 넘어도 남은 몫은 미리 만나기 셋 이하로만 채운다', () => {
+    // 뜻 낱말 20 = 배운 15 + 이름 1 + 모르는 4 → 이름까지 80%, 미리 만나기 3개로 19/20 = 95%
+    const pages = [{ text: `${known19.slice(0, 15).join(' ')} Pip mma mmb mmc mmd` }]
+    expect(readAloudChoice(pages, known19, ['mma', 'mmb', 'mmc'])).toMatchObject({ eligible: false, premeetNeeded: null })
+    expect(readAloudChoice(pages, known19, ['mma', 'mmb', 'mmc'], ['Pip'])).toMatchObject({ eligible: true, premeetNeeded: 3 })
+    expect(readAloudChoice(pages, known19, ['mma', 'mmb'], ['Pip'])).toMatchObject({ eligible: false })
+  })
+  it.each([1, 2])('섬 %i 읽어 주기: 이름 덕에 골라지고 meetNames(원래 글꼴 · 한 번씩)가 실린다 · coverage 도 이름을 센다', island => {
+    const named = book(`named-${island}`, island, namedText, { pictureLed: true, names: ['Pip', 'Mo', 'pip'] })
+    expect(pickTodayBook([{ ...named, names: undefined }], { learnedWords: known19, readBookIds: [], now, island })).toBeNull()
+    const pick = pickTodayBook([named], { learnedWords: known19, readBookIds: [], now, island })!
+    expect(pick).toMatchObject({ mode: 'aloud', aloudFit: 1, meetNames: ['Pip', 'Mo'] })
+    expect(pick.coverage).toBe(bookCoverage(named, known19, now, named.names))
+  })
+  it('섬 3: 모든 낱말 95% 책(같이 읽기)에도 · 읽어 주기로 내려간 책에도 meetNames 가 실린다', () => {
+    const fits = book('fits3', 3, namedText, { names: ['Pip', 'Mo'] })
+    expect(pickTodayBook([fits], { learnedWords: known19, readBookIds: [], now, island: 3 })).toMatchObject({ mode: 'together', levelShortage: false, meetNames: ['Pip', 'Mo'] })
+    // see·here 는 읽어 주기 기능어지만 모든 낱말 셈에서는 모르는 낱말 — 모든 낱말 95% 미달 → 읽어 주기(부족 표시)
+    const aloud = book('aloud3', 3, [`${namedText[0]} see see see here here here`], { names: ['Pip', 'Mo'] })
+    const pick = pickTodayBook([aloud], { learnedWords: known19, readBookIds: [], now, island: 3 })!
+    expect(pick).toMatchObject({ mode: 'aloud', levelShortage: true, aloudFit: 1, meetNames: ['Pip', 'Mo'] })
+    expect(pickTodayBook([{ ...aloud, names: undefined }], { learnedWords: known19, readBookIds: [], now, island: 3 })).toBeNull()
+  })
+  it('이름이 없는 책은 meetNames 를 싣지 않는다(책 앞 만나기는 지금처럼 낱말이 있을 때만)', () => {
+    const plain = book('plain', 1, at95, { pictureLed: true })
+    expect(pickTodayBook([plain], { learnedWords: known19, readBookIds: [], now, island: 1 })).not.toHaveProperty('meetNames')
+  })
+})

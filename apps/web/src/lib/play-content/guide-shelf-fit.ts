@@ -18,6 +18,8 @@ export interface GuideShelfBook {
   pages: readonly { text: string }[]
   /** 이 책 앞에서 미리 만날 낱말(꾸러미 premeet, 아이에 맞춘 뒤) */
   meet: readonly { word: string }[]
+  /** 이 책의 이름(꾸러미 premeet.names) — 아는 낱말로 센다(계약 판 14 §33 · R3). 없으면 이름 없음. */
+  names?: readonly string[]
 }
 
 export interface GuideShelfFitInput {
@@ -40,6 +42,6 @@ export function fitGuideShelf<T extends GuideShelfBook>(books: readonly T[], inp
     if (read.has(book.id)) return true
     if (stageOf(book.level) !== stage) return false
     if (!picture) return true
-    return book.level <= 2 && readAloudChoice(book.pages, learned, book.meet.map(word => word.word)).eligible
+    return book.level <= 2 && readAloudChoice(book.pages, learned, book.meet.map(word => word.word), book.names ?? []).eligible
   })
 }

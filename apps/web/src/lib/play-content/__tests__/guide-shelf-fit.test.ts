@@ -37,6 +37,12 @@ describe('이끎 책장 거르기(6차)', () => {
     expect(fitGuideShelf([book('nofill', 1)], { island: 1, learnedWords: ['big', 'cat', 'dog', 'sun'], readBookIds: [] })).toEqual([])
   })
 
+  it('책 이름(premeet.names)은 아는 낱말로 센다(R3) — 이름이 없으면 지금과 같다', () => {
+    // hat 을 이름 Hat 으로 본다: 배운 낱말 big·cat·dog·sun 에 이름까지 = 40/40
+    expect(fitGuideShelf([{ ...book('named', 1), names: ['Hat'] }], { island: 1, learnedWords: ['big', 'cat', 'dog', 'sun'], readBookIds: [] }).map(b => b.id)).toEqual(['named'])
+    expect(fitGuideShelf([book('named', 1)], { island: 1, learnedWords: ['big', 'cat', 'dog', 'sun'], readBookIds: [] })).toEqual([])
+  })
+
   it('섬 2: 구간 나에서 읽어 주기 책(단계 2)만 — 단계 3·1 은 빠진다', () => {
     const books = [book('s1', 1), book('s2', 2), book('s3', 3)]
     expect(fitGuideShelf(books, { island: 2, learnedWords: all, readBookIds: [] }).map(b => b.id)).toEqual(['s2'])

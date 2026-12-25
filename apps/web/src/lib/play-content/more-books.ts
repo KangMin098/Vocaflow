@@ -68,7 +68,7 @@ export function pickMoreBooks(books: readonly TodayBook[], input: MoreBooksInput
       return choice.mode === 'solo' && choice.ratio !== null ? [{ book, coverage: choice.ratio, rank: moreBookRank(book, input.after, input.bookmarkId) }] : []
     }
     if (stage && stageOf(book.level) !== stage) return []
-    if (picture && !(book.pictureLed && book.level <= 2 && readAloudChoice(book.pages, learned, book.premeet ?? []).eligible)) return []
+    if (picture && !(book.pictureLed && book.level <= 2 && readAloudChoice(book.pages, learned, book.premeet ?? [], book.names ?? []).eligible)) return []
     const coverage = bookCoverage(book, learned, input.now, book.names)
     if (!picture && coverage < COVERAGE.independent) return []
     return [{ book, coverage, rank: moreBookRank(book, input.after, input.bookmarkId) }]

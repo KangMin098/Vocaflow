@@ -139,6 +139,31 @@ describe('책 이름 미리 만나기(meetNames)', () => {
     if (art === 'papercut') await click(scope.querySelector('button[aria-label="오늘의 책 닫기"]'))
   })
 
+  // R3(계약 판 14 §33): 섬 1~3 읽어 주기·같이 읽기에서도 이름은 아는 낱말로 셌으므로 책 앞에서 이름을 먼저 만난다 — 채점·녹음 없음.
+  const aloudIsland1: TodayBookPick = { book: { ...book, level: 1, pictureLed: true }, coverage: 0.8, mode: 'aloud', aloudFit: 1, independentEligible: false, levelShortage: false, meetNames: ['Pip'] }
+  it.each([
+    ['papercut', 'island 1 aloud', aloudIsland1],
+    ['classic', 'island 1 aloud', aloudIsland1],
+    ['papercut', 'island 3 together', { ...island3, meetNames: ['Pip'] }],
+    ['classic', 'island 3 together', { ...island3, meetNames: ['Pip'] }],
+  ] as const)('%s · %s: names meeting first (English only on screen), then the book', async (art, _label, pick) => {
+    mocks.art = art
+    await render(<PlayTodayBook pick={pick} />)
+    await click(entry())
+    const scope = art === 'papercut' ? document.body.querySelector('.pt-flow')! : host
+    const names = scope.querySelector('section[aria-label="책에 나오는 이름"]')!
+    expect(names).not.toBeNull()
+    expect(names.querySelector('[lang="en"]')?.textContent).toContain('Pip')
+    // 아이에게 보이는 글(화면 읽기 전용 글을 뺀 것)에는 한글이 없다
+    const visible = names.cloneNode(true) as HTMLElement
+    visible.querySelectorAll('.kids-sr').forEach(node => node.remove())
+    expect(visible.textContent ?? '').not.toMatch(/[가-힣]/)
+    expect(mocks.book).toEqual([])
+    await click(names.querySelector('button'))
+    expect(scope.querySelector('section[aria-label="책에 나오는 이름"]')).toBeNull()
+    if (art === 'papercut') await click(scope.querySelector('button[aria-label="오늘의 책 닫기"]'))
+  })
+
   it('no meetNames → straight to the book', async () => {
     await render(<PlayTodayBook pick={listenRead} />)
     await click(entry())
