@@ -1,7 +1,7 @@
 {
   "id": "story-unit-fit3-i3-l11-u5-p5",
   "image": "art-src/game/story/unit-fit3-i3-l11-u5/p5.png",
-  "sha256": "465d74eab761bc6ed98b100fd2682a3911cc89e4e15dd2f65899ce9016a9fd49",
+  "sha256": "af8908040389aae231cb06e8494d942887f2ef74e36130f13271df7fa31525b0",
   "must_show": [
     "pig, 1 (pig master), looking at the ball",
     "soccer ball, exactly 1 (soccer master), on the grass in front"
@@ -29,16 +29,17 @@
   },
   "verdict": "pass",
   "seen": [
-    "pink paper pig x1 (pig master), standing, looking at ball",
-    "black-and-white soccer ball x1 (soccer master) on the grass in front",
-    "green grass field and hills, soft peach sky (background)"
+    "분홍 돼지 1",
+    "흑백 축구공 1",
+    "초록 풀밭",
+    "하늘색 하늘"
   ],
   "_meta": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-24",
+    "at": "2026-12-25",
     "judge": "codex-cli-independent (ai_review)",
     "table": "r13-unified(seven+admin)",
-    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p5-r1.json",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p5-r2.json",
     "question": {
       "prompt_ko": "고양이는 어느 그림에 있었나요?",
       "target": "cat",

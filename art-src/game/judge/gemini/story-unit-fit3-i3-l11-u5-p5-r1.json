@@ -1,0 +1,40 @@
+{
+  "story-unit-fit3-i3-l11-u5-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "pig 1, ball 1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 분홍 돼지와 축구공이 정확히 1개씩 배치되어 있으며, 공을 차는 동작 없이 바라보고 서 있어 문장 요구사항을 충실히 만족합니다.",
+    "seen": [
+      "pink pig 1",
+      "soccer ball 1"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-24T22:54:54.981Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p5.r1.png",
+    "image_sha256": "465d74eab761bc6ed98b100fd2682a3911cc89e4e15dd2f65899ce9016a9fd49",
+    "seconds": 6,
+    "tokens": 10734
+  }
+}
