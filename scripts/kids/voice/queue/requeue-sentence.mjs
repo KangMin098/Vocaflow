@@ -32,6 +32,10 @@ try {
     out.enqueue = r
     writeJsonFile(QUEUE_FILE, q)
     writeJsonFile(LEDGER_FILE, ledger)
+    // 써진 것을 다시 읽어 확인(21차: 한 번 사라졌다)
+    const q2 = readJsonFile(QUEUE_FILE, null), l2 = readJsonFile(LEDGER_FILE, null)
+    out.verified = !!q2?.items.some((i) => out.added.includes(i.id)) && (!clip || (!!l2?.aside_meaning?.[seg.key] && !l2.clips[seg.key]))
+    if (!out.verified) throw new Error(`쓴 뒤 다시 읽으니 없다: ${JSON.stringify(out)}`)
   }
   console.log(JSON.stringify(out))
 } finally { lock.release() }

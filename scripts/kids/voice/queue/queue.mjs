@@ -18,8 +18,16 @@ export const LANES = ['production', 'fix', 'test']
 
 export const emptyQueue = () => ({ version: 1, approved: null, items: [], days: {}, log: [] })
 
-export function readJsonFile(file, fallback) {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return fallback }
+/** 파일이 없을 때만 fallback. 있는데 못 읽거나(Windows EPERM/EBUSY — 막 rename 된 큰 파일) 깨졌으면 짧게 다시 읽고, 그래도 안 되면 던진다.
+ * 21차: 예전엔 어떤 오류든 fallback 을 돌려줘, 장부 fallback(잠금 전에 읽은 옛 장부)이 그대로 다시 쓰여 다른 run 의 변경(뜻 바뀐 문장 다시 넣기)이 사라질 수 있었다. */
+export function readJsonFile(file, fallback, { tries = 20, waitMs = 100 } = {}) {
+  for (let i = 0; ; i++) {
+    try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) {
+      if (e.code === 'ENOENT') return fallback
+      if (i >= tries) throw new Error(`${path.basename(file)} 를 읽지 못함(${e.code ?? e.name}) — 옛 값으로 덮지 않으려 멈춤`)
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, waitMs)
+    }
+  }
 }
 export function writeJsonFile(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
