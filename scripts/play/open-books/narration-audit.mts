@@ -3,7 +3,7 @@
 // 러너와 다른 모델로 받아 적어 글과 대조하고, 관문 입력 기록 audit-records/<bundle_id>.json(narration-audit/1)을 쓴다.
 // 뜻 가르기·clips_sha 는 관문과 같은 정의(apps/web/src/lib/play-factory/narration-audit.ts)를 쓴다.
 // DB 는 읽기만(쓰기 0). 결과는 파일만. 받아 적기 = 10클립 한 번 · 어긋난 것만 하나씩 다시 듣기 · 429/5xx 는 기다렸다 다시.
-// 모델 = 환경 AUDIT_MODEL(기본 gemini-3.7-flash · 러너 계열 gemini-3.8-flash·flash-latest 는 거부). 열쇠 = 환경 GEMINI_API_KEY 만
+// 모델 = 환경 AUDIT_MODEL(기본 gemini-pro-latest — 응답 gemini-3.1-pro-preview 확인 · gemini-3.7-flash 는 실제로 3.8-flash 가 응답해 쓰지 않음 · 러너 계열 gemini-3.8-flash·flash-latest 는 거부). 열쇠 = 환경 GEMINI_API_KEY 만
 // (요청 헤더 x-goog-api-key 로만 · 로그·파일에 적지 않음).
 // 실행(apps/web): node --env-file=<.env.local> --tls-max-v1.2 <tsx> --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/open-books/narration-audit.mts
 //   (--bundle <꾸러미 id> | --books <책 id 목록 파일(줄마다)>) [--dry] [--max-calls N] [--force]
@@ -27,7 +27,7 @@ const val = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? a
 const DRY = args.includes('--dry')
 const FORCE = args.includes('--force')
 const MAX_CALLS = val('max-calls') ? Number(val('max-calls')) : Infinity
-const MODEL = (process.env.AUDIT_MODEL || 'gemini-3.7-flash').trim()
+const MODEL = (process.env.AUDIT_MODEL || 'gemini-pro-latest').trim()
 if (isRunnerModel(MODEL)) throw new Error(`받아 적을 모델이 러너 계열이다(${MODEL}) — 다른 모델을 AUDIT_MODEL 로`)
 const key = (process.env.GEMINI_API_KEY ?? '').trim()
 if (!DRY && !key) throw new Error('환경 GEMINI_API_KEY 가 없다(--env-file 로 넣는다)')

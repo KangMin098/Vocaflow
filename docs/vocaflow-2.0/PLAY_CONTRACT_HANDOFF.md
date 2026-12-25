@@ -415,7 +415,7 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 모양(`NarrationAuditRecord`): `{ schema: 'narration-audit/1', bundle_id?, book_id?, model, served_models: string[], runner_model, elements_sha256, clips_sha, sets: ('clear'|'story')[], clips, heard, meaning_changes: Change[], name_only: Change[], minor?: Change[], at, tool }` · `Change = { id, set, text, heard | null, kinds: string[] }`.
   - `served_models` = 응답마다 받은 `modelVersion` 모음(요청 모델과 다른 모델이 응답하는 일이 있다).
   - `clips_sha` = `clipsSha(elements)` = sha256(JSON.stringify(`narration_v2.sentences` 에서 `url` 있는 클립마다 `[문장 id, 벌, sha256 소문자]` 를 id·벌 문자열 차례로 정렬한 목록)) — clear·story 두 벌 모두, 되풀이 문장도 문장마다.
-- 만드는 도구: `scripts/play/open-books/narration-audit.mts`(`--bundle <id>` | `--books <책 id 목록 파일>` · `--dry` · `--max-calls N` · `--force`). 모델 = 환경 `AUDIT_MODEL`(기본 `gemini-3.7-flash` · 러너 계열이면 시작 거부) · 열쇠 = 환경 `GEMINI_API_KEY` 만(헤더 `x-goog-api-key` · 로그·파일에 적지 않음) · 10클립 한 번 받아 적기 · 어긋난 것만 하나씩 다시 · 429/5xx 기다렸다 다시. DB 읽기만. 같은 `elements_sha256`·`clips_sha`·모델 기록이 있으면 건너뛴다. 뜻 가르기·clips_sha 는 관문과 같은 함수.
+- 만드는 도구: `scripts/play/open-books/narration-audit.mts`(`--bundle <id>` | `--books <책 id 목록 파일>` · `--dry` · `--max-calls N` · `--force`). 모델 = 환경 `AUDIT_MODEL`(기본 `gemini-pro-latest` — 2026-12-25 응답 `gemini-3.1-pro-preview` · `gemini-3.7-flash` 는 응답이 `gemini-3.8-flash` 라 못 씀 · 러너 계열이면 시작 거부) · 열쇠 = 환경 `GEMINI_API_KEY` 만(헤더 `x-goog-api-key` · 로그·파일에 적지 않음) · 10클립 한 번 받아 적기 · 어긋난 것만 하나씩 다시 · 429/5xx 기다렸다 다시. DB 읽기만. 같은 `elements_sha256`·`clips_sha`·모델 기록이 있으면 건너뛴다. 뜻 가르기·clips_sha 는 관문과 같은 함수.
 
 ### 42. 발행 길
 
