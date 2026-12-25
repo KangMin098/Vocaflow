@@ -1,17 +1,17 @@
 {
- "made_at": "2026-12-25T06:13:21.798Z",
+ "made_at": "2026-12-25T07:52:59.306Z",
  "summary": {
   "stories": 31,
-  "new_art_complete": 5,
-  "r14_pass": 30,
+  "new_art_complete": 15,
+  "r14_pass": 20,
   "fully_timed": 30,
   "fully_page_timed": 6,
-  "r14_and_timed": 30,
+  "r14_and_timed": 20,
   "usable": 4,
   "art": {
    "repo": "Vocaflow-play-papercut",
    "ref": "feat/play-papercut",
-   "commit": "a7dae0f029cd591a62ba7caca58b258f0cabd0a6",
+   "commit": "3dd243192e46dd72197297fe222fc80effa87732",
    "manifest": "art-src/game/story/manifest.json",
    "manifest_commits_checked": 6
   }
@@ -24,35 +24,30 @@
    "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
    "bundle": {
     "id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
-    "revision": 2,
+    "revision": 3,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "4d1152717c5789b44716da87d224deda95fa3b8cfa6eea9ebfc508ce15a36d90",
+    "elements_sha256": "be5e4c77db5ff0d6e499e389c43afa57071c2a05dcb2f8359b1710966fc51895",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 8,
     "story_pages": 8,
-    "new_pages": 4,
-    "superseded_pages": 4,
+    "new_pages": 8,
+    "superseded_pages": 0,
     "old_pages": 0,
     "unverified_pages": 0,
     "rounds": [
-     "열리는 책 9차"
+     "23차 섬1 쪽 바꾸기"
     ],
     "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     4,
-     5,
-     6,
-     8
-    ],
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
       "sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708",
       "manifest_round": "r7",
       "older_commit": null,
@@ -62,7 +57,7 @@
       "page": 2,
       "sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895",
       "manifest_round": "r7",
       "older_commit": null,
@@ -72,7 +67,7 @@
       "page": 3,
       "sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790",
       "manifest_round": "r7",
       "older_commit": null,
@@ -80,63 +75,39 @@
      },
      {
       "page": 4,
-      "sha256": "ded5f8da96551cbf97e25064f89333bb0747aaef44aab931c3624b448fc1adf9",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 5,
-      "sha256": "776e9a2b537f83bf4c11532538dfbe90ec2230d06cb908211d97af8a0c366923",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 6,
-      "sha256": "d1861ba8a643467d4552d42f5a4c4633168fc43ea3e4680229b1fd69a4d3720a",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 7,
       "sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65",
       "manifest_round": "r7",
       "older_commit": null,
@@ -144,27 +115,21 @@
      },
      {
       "page": 8,
-      "sha256": "4a1c5ac2aeeebd1bddd368b1346dfccbe9ad0a99c7b74eafee966e594e01d82f",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      }
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/08e4491e-01a5-4485-9d38-0b663a5020c4.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -200,9 +165,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 4/8 — 그래픽이 다시 그린 앞 판 4"
+    "R14 audit_stale"
    ]
   },
   {
@@ -215,7 +180,7 @@
     "revision": 2,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "5a4c3084a0f7a3cd97a05b8f7b574558f9ccd26edd814b663e16eab9ca65e12f",
+    "elements_sha256": "4cd83d73685be5dad8cac7d6f7000e30b0b1ae34a88abf9f5012169389205707",
     "stored_sha_ok": true
    },
    "art": {
@@ -350,54 +315,40 @@
    "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
    "bundle": {
     "id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
-    "revision": 2,
+    "revision": 3,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "d23fad39579c0af0f03162b9d539706fd4b697e87f4e0e187d7f28f6e4b32908",
+    "elements_sha256": "fa2349b81f1761a62725eb76d22bf18bbfa9ecc33cd21541aaf1d11f678dc84f",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 1,
-    "superseded_pages": 5,
+    "new_pages": 6,
+    "superseded_pages": 0,
     "old_pages": 0,
     "unverified_pages": 0,
     "rounds": [
-     "열리는 책 9차"
+     "23차 섬1 쪽 바꾸기"
     ],
     "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     1,
-     3,
-     4,
-     5,
-     6
-    ],
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
-      "sha256": "17f48053a22cf51a8444df77abab5a1875cf49c8ec35b9b5bda375d4dc645067",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 2,
       "sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5",
       "manifest_round": "r7",
       "older_commit": null,
@@ -405,81 +356,51 @@
      },
      {
       "page": 3,
-      "sha256": "50daf6de2c147a33a46cbf4a40b1da012b749e345aacf1f1ed53a02c40ad5884",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010",
       "manifest_round": "r9-fix",
-      "older_commit": {
-       "commit": "ff3ba15a2b9cd82eff6ea7102774ec7394522855",
-       "verdict": "pass",
-       "round": "r7",
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 4,
-      "sha256": "193d6d01a5399b0279ec5c0f90e6fe844afb1d6eaa2642869eb1ccd48666e8c0",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 5,
-      "sha256": "0ad55666de3df6e246f1a7af3180c2038a52ecdc34985fa35afdee298a5a157d",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 6,
-      "sha256": "6aa15f19ebf18b181a2cfc0e457724dcdf758484dffcc1076adb0f2b829a2bf5",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356",
       "manifest_round": "r8-redraw",
-      "older_commit": {
-       "commit": "e3b467d0e38b77c6b4eeef2929d5a2f4c49e1562",
-       "verdict": "pass",
-       "round": null,
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      }
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/8e6cef95-881b-4f2d-be28-b0cbd881c4ec.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -513,9 +434,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 1/6 — 그래픽이 다시 그린 앞 판 5"
+    "R14 audit_stale"
    ]
   },
   {
@@ -663,33 +584,30 @@
    "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
    "bundle": {
     "id": "954f1ec1-1db4-45ff-bd97-483093181559",
-    "revision": 2,
+    "revision": 3,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "bbac8067dc411bbb422e40af29832e51b905cd8aa215a51bad8879d1eb9da5c2",
+    "elements_sha256": "40d63c6ae40e9f42f976f87d35e78de3f768567db6ef13d9536ed5be6b4389ca",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 4,
-    "superseded_pages": 2,
+    "new_pages": 6,
+    "superseded_pages": 0,
     "old_pages": 0,
     "unverified_pages": 0,
     "rounds": [
-     "열리는 책 9차"
+     "23차 섬1 쪽 바꾸기"
     ],
     "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     5,
-     6
-    ],
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
       "sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a",
       "manifest_round": "r7",
       "older_commit": null,
@@ -699,7 +617,7 @@
       "page": 2,
       "sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a",
       "manifest_round": "r7",
       "older_commit": null,
@@ -709,7 +627,7 @@
       "page": 3,
       "sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168",
       "manifest_round": "r7",
       "older_commit": null,
@@ -719,7 +637,7 @@
       "page": 4,
       "sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd",
       "kind": "current",
-      "art_round": "열리는 책 9차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd",
       "manifest_round": "r7",
       "older_commit": null,
@@ -727,45 +645,31 @@
      },
      {
       "page": 5,
-      "sha256": "2c9904e52df31193287ae120cf78564cb3b379ee9cdc083dd9003323f64118a6",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd",
       "manifest_round": "r9-fix",
-      "older_commit": {
-       "commit": "ff3ba15a2b9cd82eff6ea7102774ec7394522855",
-       "verdict": "pass",
-       "round": "r7",
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 6,
-      "sha256": "4f44f0c6cf1977131d9102eb904de9e5ee126372280cf8b433cb1ef40212acef",
-      "kind": "superseded",
-      "art_round": "열리는 책 9차",
+      "sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084",
       "manifest_round": "r9-fix",
-      "older_commit": {
-       "commit": "ff3ba15a2b9cd82eff6ea7102774ec7394522855",
-       "verdict": "pass",
-       "round": "r7",
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      }
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/954f1ec1-1db4-45ff-bd97-483093181559.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -799,9 +703,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 4/6 — 그래픽이 다시 그린 앞 판 2"
+    "R14 audit_stale"
    ]
   },
   {
@@ -814,7 +718,7 @@
     "revision": 1,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "3b511cee717c62cd3da036ed14776bbf9cb86e1c587d6119bf72308826e18e81",
+    "elements_sha256": "d5c67a9746fd14e4078e2feca3cbdc0a920020550ce128f8b5d4732218812379",
     "stored_sha_ok": true
    },
    "art": {
@@ -1221,120 +1125,102 @@
    "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
    "bundle": {
     "id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
-    "revision": 1,
+    "revision": 2,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "e6036aa1c2d2dab8c956c4bcaac1d9a57bc4e9325acf1c6644e13fce60ad240f",
+    "elements_sha256": "d44dd83657207f7575829b02c02cbf3aa37f62643f683af6eb82f42baaeb7681",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 7,
     "story_pages": 7,
-    "new_pages": 0,
+    "new_pages": 7,
     "superseded_pages": 0,
-    "old_pages": 7,
+    "old_pages": 0,
     "unverified_pages": 0,
-    "rounds": [],
-    "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
     ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
-      "sha256": "b61dc0758c938de0ab6f191ebf79e09d08f302c1b328bfafa732d837bfef949c",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 2,
-      "sha256": "2f459af68aa65225f7b97156faf49f6b80f0111f421249ec70b141d12ef1e59b",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 3,
-      "sha256": "7621da9633b4eafd650c68318184c68a3792d1f5f1db21549b862a59765d8e3f",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 4,
-      "sha256": "65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 5,
-      "sha256": "2f5da3c50b8fd4a5ac7daf834fada12562d26dac28bd4e2d77c5b73305f552df",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 6,
-      "sha256": "ca1380d26456f9e5b24400308053430c92b71b935dbe2b5f6f56cde04d06773c",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9",
       "manifest_round": "r11-fix",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 7,
-      "sha256": "14cf556174ec1273552d44b2c81caeba283d900d6aeb6dd94d382c2b28577cd6",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8",
       "manifest_round": "r11-fix",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      }
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/cadd01c1-3174-49b1-8ac0-34c265c74af9.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -1369,9 +1255,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+    "R14 audit_stale"
    ]
   },
   {
@@ -1381,107 +1267,92 @@
    "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
    "bundle": {
     "id": "eae9a5ef-4f65-473a-8efd-3d2b53cef777",
-    "revision": 1,
+    "revision": 2,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "b77f93cb42ef0808758650d2cfdf1d4e598cbd9fa34c03156f779a64e05c71d8",
+    "elements_sha256": "9d2ba960e355ebd740e7812adba3a046d2a160ee4204b93d7ecf67ec79313866",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 0,
+    "new_pages": 6,
     "superseded_pages": 0,
-    "old_pages": 6,
+    "old_pages": 0,
     "unverified_pages": 0,
-    "rounds": [],
-    "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
     ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
-      "sha256": "b9bef8743620e5d6dea4e3643c7c516565416cba42c37c0e872af503a534930f",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 2,
-      "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 3,
-      "sha256": "f21f553df034a7258a7d39fac1819e3831749ae07724915079750711aa1231f8",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1",
       "manifest_round": "r11-fix",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 4,
-      "sha256": "d2493628f1780f995f71021d6837f0d90e5051b341ffa9a6c991c3e396ba7006",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 5,
-      "sha256": "4323f8b209be2c59599292f1d9e61eb18a5980ca5575eaeef091395516a71350",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 6,
-      "sha256": "ee9c36b877c6c71ce88b328042e41fe52941b314528a05a40e37e47e729e18d7",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      }
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/eae9a5ef-4f65-473a-8efd-3d2b53cef777.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -1515,9 +1386,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+    "R14 audit_stale"
    ]
   },
   {
@@ -1830,50 +1701,40 @@
    "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
    "bundle": {
     "id": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
-    "revision": 2,
+    "revision": 3,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "3cf19b38985a748393f03fdfa37471d340cedfa19e50bd63f20ed36792ad80d3",
+    "elements_sha256": "f70d43057ec25de3524bbbd4426b2b610fe23441755c893614f6260ff626aeb8",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 5,
-    "superseded_pages": 1,
+    "new_pages": 6,
+    "superseded_pages": 0,
     "old_pages": 0,
     "unverified_pages": 0,
     "rounds": [
-     "열리는 책 11차"
+     "23차 섬1 쪽 바꾸기"
     ],
     "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     1
-    ],
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
-      "sha256": "51c3b618fa83d23a433dcd84beef8c53cc5343cc104a72cdc1797ecacb64f5a8",
-      "kind": "superseded",
-      "art_round": "열리는 책 11차",
+      "sha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162",
       "manifest_round": "r10-fix",
-      "older_commit": {
-       "commit": "2e74759de3a0aa3b9f584a77160b488604869eb8",
-       "verdict": "pass",
-       "round": "r9-fix",
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 2,
       "sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29",
       "manifest_round": "r8",
       "older_commit": null,
@@ -1883,7 +1744,7 @@
       "page": 3,
       "sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b",
       "manifest_round": "r8",
       "older_commit": null,
@@ -1893,7 +1754,7 @@
       "page": 4,
       "sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a",
       "manifest_round": "r9-fix",
       "older_commit": null,
@@ -1903,7 +1764,7 @@
       "page": 5,
       "sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b",
       "manifest_round": "r8",
       "older_commit": null,
@@ -1913,7 +1774,7 @@
       "page": 6,
       "sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c",
       "manifest_round": "r8",
       "older_commit": null,
@@ -1922,8 +1783,10 @@
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/81cd9c89-faa3-4ac1-8366-abf7be4e0cff.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -1957,9 +1820,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 5/6 — 그래픽이 다시 그린 앞 판 1"
+    "R14 audit_stale"
    ]
   },
   {
@@ -2108,107 +1971,92 @@
    "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
    "bundle": {
     "id": "816bd532-5ef9-4404-8be2-cfb9e18961e1",
-    "revision": 1,
+    "revision": 2,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "5ad67e50f83c950b6efb9b9d2aeb0cb039f29b0f681962194fcb2712adf0aff1",
+    "elements_sha256": "5802d8bb7342c56f2495367142aa012244d0315652016f2551f5563fbe1a7b54",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 0,
+    "new_pages": 6,
     "superseded_pages": 0,
-    "old_pages": 6,
+    "old_pages": 0,
     "unverified_pages": 0,
-    "rounds": [],
-    "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
     ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
-      "sha256": "76561a262db32ff5205f633b9eaede5e37d0f1ae1ed434961029aa46debfac19",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 2,
-      "sha256": "a26bb1a8b3a0f7b9e101a1e379f7f726509dd162f5e99d0ad68c5117eec432dd",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 3,
-      "sha256": "acb71aa7af6b03663f24691ea653b3551f08a3c303a335222790dcfc1d610cf8",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 4,
-      "sha256": "43e6c6ebfad3593896e0ac4d0c9b80659f517d8ce15fe17f77ae34f70dbcc0de",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f",
       "manifest_round": "r11-fix",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 5,
-      "sha256": "aaa809ffc33dceaf9b78265089d03b711b0b9348c29e3925f7578292b63f5e18",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 6,
-      "sha256": "bb7430cc9efe795ae362310c5a1406375ce76f1c541c1b00bd0daa25012270d8",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      }
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/816bd532-5ef9-4404-8be2-cfb9e18961e1.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2242,9 +2090,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+    "R14 audit_stale"
    ]
   },
   {
@@ -2254,107 +2102,92 @@
    "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
    "bundle": {
     "id": "543fbe82-b1be-41e5-867d-6efe77081037",
-    "revision": 1,
+    "revision": 2,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "6633488212e378346bbd450ee55db0d06f362a72b52cb2b050ebb6db6be28fc2",
+    "elements_sha256": "e8413cbac196c3d45e913340ad6062916dbdc387ff3ea193fd5c2668d1427940",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 0,
+    "new_pages": 6,
     "superseded_pages": 0,
-    "old_pages": 6,
+    "old_pages": 0,
     "unverified_pages": 0,
-    "rounds": [],
-    "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
     ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
-      "sha256": "b72eec0f4c567d6c00efef2b84ce995a0f3a7e034f107662ab9ecd5c472d2599",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 2,
-      "sha256": "66a571477117e1411ba116ddf415d9e386061c247c2e56ec8f806a5f0eac3bce",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 3,
-      "sha256": "1851113b9e195391a5d197a6627c79370da5356e68b33ef1cb964a50d6f14109",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03",
       "manifest_round": "r11-fix",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 4,
-      "sha256": "7cffeea9f16a0e85b18c0b9c8a921b2a6599f8b0741f4e36cca8eb7cc8ae7fc3",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 5,
-      "sha256": "1783111008e06d4aacf4d90986526bc91d0d5db3490269de9882d400f1829554",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      },
      {
       "page": 6,
-      "sha256": "a919ed916262ffc36ae024229d329b01d166472519b0c9767673cab4dbc8ea7f",
-      "kind": "old",
-      "art_round": null,
+      "sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e",
       "manifest_round": "r8",
       "older_commit": null,
-      "why": [
-       "옛 그림(그래픽 출처 없음)"
-      ]
+      "why": []
      }
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/543fbe82-b1be-41e5-867d-6efe77081037.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2388,9 +2221,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+    "R14 audit_stale"
    ]
   },
   {
@@ -2704,32 +2537,30 @@
    "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
    "bundle": {
     "id": "2e299f40-080c-4ed7-952f-747a3f737144",
-    "revision": 2,
+    "revision": 3,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "cd01da1ebc2bc3837223e721b80f3ecdf0877dcafd3f1f2dd1c24e0352eb1c6f",
+    "elements_sha256": "ea64278e6c4023162b3e160455212310906e9f0e5f5e88111232a2fba3c361ff",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 5,
-    "superseded_pages": 1,
+    "new_pages": 6,
+    "superseded_pages": 0,
     "old_pages": 0,
     "unverified_pages": 0,
     "rounds": [
-     "열리는 책 11차"
+     "23차 섬1 쪽 바꾸기"
     ],
     "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     2
-    ],
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
       "sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2737,27 +2568,19 @@
      },
      {
       "page": 2,
-      "sha256": "4d3e86b3c68dd13b3fe16b78bf6b931b9b28a86b3db1682c0d1f96a5ca23544e",
-      "kind": "superseded",
-      "art_round": "열리는 책 11차",
+      "sha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a",
       "manifest_round": "r11-fix",
-      "older_commit": {
-       "commit": "2e74759de3a0aa3b9f584a77160b488604869eb8",
-       "verdict": "pass",
-       "round": "r9-fix",
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 3,
       "sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2767,7 +2590,7 @@
       "page": 4,
       "sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2777,7 +2600,7 @@
       "page": 5,
       "sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c",
       "manifest_round": "r9-fix",
       "older_commit": null,
@@ -2787,7 +2610,7 @@
       "page": 6,
       "sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2796,8 +2619,10 @@
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/2e299f40-080c-4ed7-952f-747a3f737144.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2831,9 +2656,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 5/6 — 그래픽이 다시 그린 앞 판 1"
+    "R14 audit_stale"
    ]
   },
   {
@@ -2843,32 +2668,30 @@
    "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
    "bundle": {
     "id": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
-    "revision": 2,
+    "revision": 3,
     "status": "draft",
     "release": "dev",
-    "elements_sha256": "42f5b2529d267c86f8c3f94068a4536f0ad219d4df19cb56b88bddfaa7676c6e",
+    "elements_sha256": "3444f4660ae3af2f01d8364ff710c3f994f478451a7a3afcda904eb419cf4b75",
     "stored_sha_ok": true
    },
    "art": {
     "pages": 6,
     "story_pages": 6,
-    "new_pages": 5,
-    "superseded_pages": 1,
+    "new_pages": 6,
+    "superseded_pages": 0,
     "old_pages": 0,
     "unverified_pages": 0,
     "rounds": [
-     "열리는 책 11차"
+     "23차 섬1 쪽 바꾸기"
     ],
     "text_picture_judges_on_current_pages": 2,
-    "art_pass_not_in_db": [
-     2
-    ],
+    "art_pass_not_in_db": [],
     "page_detail": [
      {
       "page": 1,
       "sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2876,27 +2699,19 @@
      },
      {
       "page": 2,
-      "sha256": "90f8c061dd2a9d0b31d1bf01e04632aa8b9402d76b7cae5d77f0d1397384ecd7",
-      "kind": "superseded",
-      "art_round": "열리는 책 11차",
+      "sha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5",
       "manifest_round": "r10-fix",
-      "older_commit": {
-       "commit": "2e74759de3a0aa3b9f584a77160b488604869eb8",
-       "verdict": "pass",
-       "round": "r9-fix",
-       "bytes_ok": true
-      },
-      "why": [
-       "manifest sha ≠ DB sha",
-       "커밋된 webp 바이트 sha ≠ DB sha"
-      ]
+      "older_commit": null,
+      "why": []
      },
      {
       "page": 3,
       "sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c",
       "manifest_round": "r9-fix",
       "older_commit": null,
@@ -2906,7 +2721,7 @@
       "page": 4,
       "sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2916,7 +2731,7 @@
       "page": 5,
       "sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2926,7 +2741,7 @@
       "page": 6,
       "sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754",
       "kind": "current",
-      "art_round": "열리는 책 11차",
+      "art_round": "23차 섬1 쪽 바꾸기",
       "manifest_sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754",
       "manifest_round": "r8",
       "older_commit": null,
@@ -2935,8 +2750,10 @@
     ]
    },
    "r14": {
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "narration.audit_stale"
+    ],
     "record": "scripts/play/open-books/audit-records/0e960fb1-6ba2-4cfd-9a87-04acf17b7079.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2970,9 +2787,9 @@
     "story_clip_seconds_total": 0
    },
    "usable": false,
-   "r14_usable": true,
+   "r14_usable": false,
    "unusable": [
-    "새 그림 5/6 — 그래픽이 다시 그린 앞 판 1"
+    "R14 audit_stale"
    ]
   },
   {
