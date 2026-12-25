@@ -5,12 +5,13 @@
 // 장난감 놀이는 차례마다 영어 지시 한 줄(「Throw it far!」 등)을 소리로 들려주고, 공·털실은 지시에 따라 목표 거리가 바뀐다.
 // 한 판은 10초 안에 끝난다 — 키보드·스위치로 열었거나 보호자 접근성 설정(움직임 줄이기·편한 손)이 있으면 시간 제한 없이 「그만 놀기」로 끝낸다.
 // 재주는 실제 말하기 누적 횟수로만 배운다. 놀이·회상은 성장·숙달·기분·금화에 산입하지 않는다. 움직임은 transform/opacity 만 쓰고, 동작 줄이기에서는 페이드만 남긴다.
+// 아이 화면이라 보이는 글·화면 읽기 이름은 영어만 쓴다(R9 — 한국어 뜻·번역 없음). 기억 놀이는 영어 낱말(+소리)을 듣고 그림 셋 중 하나를 고른다.
 // 규칙·좌표 계산: lib/play-content/pet-play.ts · 회상 문제: lib/play-content/companion-phrases.ts
 import { BookmarkCheck, Check, Ear, Lock, Megaphone, Mic, MicOff, Sparkles, Volume2, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import {
   ACTION_MS, BALL_HOME, chaserX, clampPoint, commandsFor, DUCK_FLOAT, DUCK_HOME, FETCH_STEPS, freshTrick, heardCommand, inZone, isHeard, landingFor, LISTEN_MIN_TRICKS, listenTarget, matchesOrder, nextPower, nextStar,
-  nextTrick, ORDER_PRAISE, PET_HOME, POWER_LABEL, rolledOut, rollStep, rollTo, STAR_POINTS, starHit, THROW_POWERS, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, toyOrder, toySessionMs, tricksFor, TUB, wordAct, yarnGoal, YARN_START, yarnSpin,
+  nextTrick, ORDER_PRAISE, PET_HOME, rolledOut, rollStep, rollTo, STAR_POINTS, starHit, THROW_POWERS, throwLanding, TOY_GAMES, TOY_GOODBYE_MS, TOY_SESSION_MS, toyOrder, toySessionMs, tricksFor, TUB, wordAct, yarnGoal, YARN_START, yarnSpin,
   type PetAction, type PetCommand, type PetTrick, type Point, type ThrowPower, type ToyId, type WordAct,
 } from '@/lib/play-content/pet-play'
 import type { CompanionId } from '@/lib/play-content/companions'
@@ -61,11 +62,15 @@ function localPoint(field: HTMLElement | null, event: { clientX: number; clientY
   return { point: { x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height }, aspect: rect.width / rect.height }
 }
 
-/** 받침에 맞춘 조사(와/과, 가/이) — 한글이 아니면 받침 없음으로 본다 */
-function josa(word: string, withFinal: string, withoutFinal: string): string {
-  const code = word.charCodeAt(word.length - 1) - 0xac00
-  return code >= 0 && code <= 11171 && code % 28 ? withFinal : withoutFinal
+/** 장난감 놀이 영어 안내(아이 화면) — 규칙 자료(TOY_GAMES)의 한국어 안내 대신 보인다 */
+export const TOY_TEXT: Record<ToyId, { title: string; how: string; keys: string }> = {
+  ball: { title: 'Fetch', how: 'Drag the ball forward and let go.', keys: 'Arrows pick how far. Enter throws.' },
+  yarn: { title: 'Yarn roll', how: 'Roll the yarn to the line.', keys: 'The right arrow rolls it.' },
+  duck: { title: 'Duck bath', how: 'Put the duck in the tub, then tap it.', keys: 'Enter puts it in. Enter again: quack!' },
+  wand: { title: 'Star magic', how: 'Touch all five stars with the wand.', keys: 'Tab to a star. Enter lights it.' },
 }
+/** 던질 거리 단추(영어) */
+export const POWER_TEXT: Record<ThrowPower, string> = { near: 'Near', mid: 'Middle', far: 'Far' }
 
 const GOT_IT: Phrase = { en: 'Got it!', ko: '잡았다!' }
 const SPLASH: Phrase = { en: 'Splash!', ko: '첨벙!' }
@@ -258,21 +263,20 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose, keyboard = fa
   const litCount = lit.filter(Boolean).length
   const following = toy === 'wand' ? nextStar(lit) : null
   const itemLabel = toy === 'ball'
-    ? `공 던지기 — ${order.target ? `지시 ${POWER_LABEL[order.target]}, ` : ''}지금 거리 ${POWER_LABEL[power]}. 끌었다 놓거나 Enter 로 던져요`
-    : toy === 'yarn' ? `털실 굴리기 — ${order.target === 'near' ? '가운데 선까지' : '끝 선까지'} 끌거나 오른쪽 화살표로 굴려요`
-      : floating ? '오리 누르기 — 꽥!' : '오리를 물통에 넣기'
+    ? `Throw the ball — ${order.target ? `goal ${POWER_TEXT[order.target]}, ` : ''}now ${POWER_TEXT[power]}. Drag and let go, or press Enter`
+    : toy === 'yarn' ? `Roll the yarn — ${order.target === 'near' ? 'to the middle line' : 'to the end line'}. Drag, or press the right arrow`
+      : floating ? 'Tap the duck — quack!' : 'Put the duck in the tub'
 
   // 바깥 onKeyDown 은 키보드 사용을 알아채기만 한다(동작은 안쪽 단추가 한다)
   return <div className="play-toy" role="group" aria-labelledby={`play-toy-title-${toy}`} data-ended={ended || undefined} data-relaxed={relaxed || undefined} onKeyDown={onPlayKey} style={{ '--cp-color': color } as React.CSSProperties}>
     <PlayAmbience kind="meadow" />
     <div className="play-toy-head">
-      <p id={`play-toy-title-${toy}`} className="break-keep"><b>{petName}{josa(petName, '과', '와')} {game.title}</b><small>{game.how}</small></p>
-      <button type="button" className="play-toy-close break-keep" onClick={() => close.current()}><X size={18} aria-hidden="true" />그만 놀기</button>
+      <p id={`play-toy-title-${toy}`} className="break-keep" lang="en"><b>{TOY_TEXT[toy].title} with {petName}</b><small>{TOY_TEXT[toy].how}</small></p>
+      <button type="button" className="play-toy-close break-keep" lang="en" onClick={() => close.current()}><X size={18} aria-hidden="true" />Stop</button>
     </div>
     <p className="play-toy-order" aria-live="polite" data-ended={ended || undefined}>
-      <button type="button" className="play-toy-order-say" onClick={() => speakEnglish(order.en)} aria-label={`지시 다시 듣기 — ${order.en}`}><Volume2 size={20} aria-hidden="true" /></button>
+      <button type="button" className="play-toy-order-say" onClick={() => speakEnglish(order.en)} aria-label={`Hear it again — ${order.en}`}><Volume2 size={20} aria-hidden="true" /></button>
       <b lang="en">{order.en}</b>
-      <small className="break-keep">{order.ko}</small>
     </p>
     <div
       ref={field}
@@ -294,7 +298,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose, keyboard = fa
         <polygon points={STAR_POINTS.map(point => `${point.x * 100},${point.y * 100}`).join(' ')} />
       </svg>}
       {toy === 'wand' && STAR_POINTS.map((point, index) => <At key={index} at={point}>
-        <button type="button" className="play-toy-star" data-lit={lit[index] || undefined} data-next={following === index || undefined} onClick={() => lightStar(index)} aria-pressed={lit[index]} aria-label={`별 ${index + 1}번${lit[index] ? ' — 켜졌어요' : ' 켜기'}`}>
+        <button type="button" className="play-toy-star" data-lit={lit[index] || undefined} data-next={following === index || undefined} onClick={() => lightStar(index)} aria-pressed={lit[index]} aria-label={`Star ${index + 1}${lit[index] ? ' — lit' : ''}`}>
           <i aria-hidden="true" />
         </button>
       </At>)}
@@ -322,16 +326,16 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose, keyboard = fa
             ><ToyArt id={toy} /></button>
           </At>}
       <p className="play-toy-say" role="status" aria-live="polite">
-        {say && <span key={say.n} className="play-toy-bubble break-keep" lang="en"><b>{say.phrase.en}</b><small lang="ko">{say.phrase.ko}</small></span>}
+        {say && <span key={say.n} className="play-toy-bubble break-keep" lang="en"><b>{say.phrase.en}</b></span>}
       </p>
     </div>
     <div className="play-toy-foot">
-      {toy === 'ball' && <div className="play-toy-power" role="group" aria-label="던질 거리">
-        {THROW_POWERS.map(entry => <button key={entry} type="button" aria-pressed={entry === power} data-target={entry === order.target || undefined} disabled={phase !== 'ready'} onClick={() => { setPower(entry); throwBall(landingFor(entry), entry) }} className="break-keep">{POWER_LABEL[entry]}</button>)}
+      {toy === 'ball' && <div className="play-toy-power" role="group" aria-label="How far" lang="en">
+        {THROW_POWERS.map(entry => <button key={entry} type="button" aria-pressed={entry === power} data-target={entry === order.target || undefined} disabled={phase !== 'ready'} onClick={() => { setPower(entry); throwBall(landingFor(entry), entry) }} className="break-keep">{POWER_TEXT[entry]}</button>)}
       </div>}
-      {toy === 'wand' && <span className="play-toy-count break-keep">별 {litCount}/{STAR_POINTS.length}</span>}
-      <span className="play-toy-rounds" aria-label={`${game.rounds}번 중 ${done}번 했어요`}>{Array.from({ length: game.rounds }, (_, index) => <i key={index} data-on={index < done || undefined} aria-hidden="true">{index < done && <Check size={14} />}</i>)}</span>
-      <small className="play-toy-keys break-keep">{game.keys}{relaxed && <> · 시간 제한 없이 천천히 놀아요. 다 놀면 「그만 놀기」를 눌러요</>}</small>
+      {toy === 'wand' && <span className="play-toy-count break-keep" lang="en">Stars {litCount}/{STAR_POINTS.length}</span>}
+      <span className="play-toy-rounds" aria-label={`${done} of ${game.rounds} done`}>{Array.from({ length: game.rounds }, (_, index) => <i key={index} data-on={index < done || undefined} aria-hidden="true">{index < done && <Check size={14} />}</i>)}</span>
+      <small className="play-toy-keys break-keep" lang="en">{TOY_TEXT[toy].keys}{relaxed && <> · No timer. Press Stop when you are done.</>}</small>
     </div>
   </div>
 }
@@ -516,44 +520,42 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
   }
   const listening = voice?.state === 'listening'
   const heardAction = voice?.state === 'heard' ? voice.action : undefined
-  const subject = `${petName}${josa(petName, '이', '가')}`
-
-  return <section className="play-command" aria-labelledby="play-command-title">
-    <h4 id="play-command-title" className="break-keep"><Megaphone size={20} aria-hidden="true" /> 영어 재주{speakTotal !== undefined && <em className="play-command-count">{commands.length}/{tricksFor(companionId).length}</em>}</h4>
+  return <section className="play-command" aria-labelledby="play-command-title" lang="en">
+    <h4 id="play-command-title" className="break-keep"><Megaphone size={20} aria-hidden="true" /> English tricks{speakTotal !== undefined && <em className="play-command-count">{commands.length}/{tricksFor(companionId).length}</em>}</h4>
     {fresh && <p className="play-trick-new break-keep" role="status" data-cheer={cheerTurn || undefined}>
       <Sparkles size={22} aria-hidden="true" />
-      <span><b>새 재주를 배웠어요!</b> <q lang="en">{fresh.en}</q> <small>{fresh.ko} · 말하기 {fresh.at}번을 해서 배웠어요</small></span>
-      <button type="button" className="break-keep" onClick={() => call(fresh)}>보여 줘</button>
+      <span><b>{petName} learned a new trick!</b> <q lang="en">{fresh.en}</q> <small>You talked in English and {petName} learned it.</small></span>
+      <button type="button" className="break-keep" onClick={() => call(fresh)}>Show me</button>
     </p>}
-    <div className="play-command-modes" role="group" aria-label="재주 놀이 방법">
-      <button type="button" aria-pressed={mode === 'call'} onClick={() => switchMode('call')} className="break-keep"><Megaphone size={18} aria-hidden="true" />내가 부르기</button>
-      <button type="button" aria-pressed={mode === 'listen'} disabled={!canListen} onClick={() => switchMode('listen')} className="break-keep"><Ear size={18} aria-hidden="true" />{canListen ? '듣고 맞히기' : `듣고 맞히기 · 재주 ${LISTEN_MIN_TRICKS}개부터`}</button>
+    <div className="play-command-modes" role="group" aria-label="How to play">
+      <button type="button" aria-pressed={mode === 'call'} onClick={() => switchMode('call')} className="break-keep"><Megaphone size={18} aria-hidden="true" />I call</button>
+      <button type="button" aria-pressed={mode === 'listen'} disabled={!canListen} onClick={() => switchMode('listen')} className="break-keep"><Ear size={18} aria-hidden="true" />Listen and pick{!canListen && <Lock size={16} aria-label={`Opens with ${LISTEN_MIN_TRICKS} tricks`} />}</button>
     </div>
     {mode === 'listen'
       ? <div className="play-command-listen">
-          <button type="button" className="play-command-replay break-keep" onClick={listen}><Volume2 size={20} aria-hidden="true" />다시 듣기</button>
+          <button type="button" className="play-command-replay break-keep" onClick={listen}><Volume2 size={20} aria-hidden="true" />Hear again</button>
           <p className="break-keep" role="status">{result?.kind === 'yes'
-            ? <><Check size={16} aria-hidden="true" /> 맞았어요! {subject} 해요. 다음 말을 들어 보세요</>
-            : result?.kind === 'again' ? '다시 들어 볼까요? 천천히 들려줄게요' : '무슨 말인지 듣고 카드를 골라요'}</p>
+            ? <><Check size={16} aria-hidden="true" /> Yes! Watch {petName}. Listen for the next one.</>
+            : result?.kind === 'again' ? 'Listen again. I will say it slowly.' : 'Listen, then pick the card.'}</p>
         </div>
       : <>
           <p className="play-command-how break-keep">{canTalk
-            ? <>카드를 누르면 영어로 들려줘요. 「말해서 부르기」를 누르고 카드의 영어를 직접 말하면 {subject} 듣고 움직여요</>
-            : <>카드를 누르면 영어로 불러요. {subject} 듣고 움직여요</>}</p>
+            ? <>Tap a card to hear it. Or tap Say it and say the card. {petName} will move!</>
+            : <>Tap a card to call it. {petName} will move!</>}</p>
           {canTalk && <div className="play-command-talk" data-listening={listening || undefined}>
             <button type="button" className="play-command-mic break-keep" aria-pressed={listening} onClick={talk}>
-              {listening ? <MicOff size={22} aria-hidden="true" /> : <Mic size={22} aria-hidden="true" />}{listening ? '그만 듣기' : '말해서 부르기'}
+              {listening ? <MicOff size={22} aria-hidden="true" /> : <Mic size={22} aria-hidden="true" />}{listening ? 'Stop' : 'Say it'}
             </button>
             {listening && <span className="play-command-ear" aria-hidden="true"><i /><i /><i /></span>}
           </div>}
           {voice && <p className="play-command-voice break-keep" role="status" data-state={voice.state}>
             {voice.state === 'listening'
-              ? voice.said ? <>들리는 말 <q lang="en">{voice.said}</q></> : <>듣고 있어요. 카드의 영어를 크게 말해 보세요</>
+              ? voice.said ? <>I hear <q lang="en">{voice.said}</q></> : <>Listening. Say the card out loud!</>
               : voice.state === 'heard'
-                ? <><Check size={16} aria-hidden="true" /> <q lang="en">{voice.said}</q> — {subject} 알아들었어요!</>
+                ? <><Check size={16} aria-hidden="true" /> <q lang="en">{voice.said}</q> — {petName} got it!</>
                 : voice.state === 'again'
-                  ? <>{subject} 귀를 쫑긋 세웠어요. 한 번 더 말하거나 카드를 눌러 불러요</>
-                  : <>지금은 카드를 눌러서 불러요</>}
+                  ? <>{petName} is listening. Say it again, or tap the card.</>
+                  : <>Tap a card to call it.</>}
           </p>}
         </>}
     <ul className="play-command-cards">
@@ -565,32 +567,42 @@ export function PetCommandPlay({ companionId, petName, onAct, speakTotal, childI
           data-missed={(mode === 'listen' && missed.includes(command.action)) || undefined}
           data-yes={(mode === 'listen' && result?.kind === 'yes' && result.picked === command.action) || (mode === 'call' && heardAction === command.action) || undefined}
           onClick={() => mode === 'call' ? call(command) : pick(command)}
-          aria-label={mode === 'call' ? `${command.en} — ${command.ko} 부르기` : `${command.en} 고르기`}
+          aria-label={mode === 'call' ? `Call ${command.en}` : `Pick ${command.en}`}
         >
           <b lang="en" key={moving?.action === command.action ? moving.n : 0}>{command.en}</b>
-          {mode === 'call' && <small className="break-keep">{command.ko}</small>}
-          {mode === 'listen' && missed.includes(command.action) && <small className="break-keep">이건 아니에요</small>}
+          {mode === 'listen' && missed.includes(command.action) && <small className="break-keep">Not this one</small>}
         </button>
       </li>)}
       {upcoming && mode === 'call' && <li>
-        <p className="play-command-next" aria-label={`다음 재주 ${upcoming.trick.en} — 말하기 놀이로 배워요`}>
+        <p className="play-command-next" aria-label={`Next trick: ${upcoming.trick.en}. Talk in English to learn it`}>
           <Lock size={18} aria-hidden="true" />
           <b lang="en">{upcoming.trick.en}</b>
         </p>
       </li>}
     </ul>
     <p className="play-command-note break-keep">{upcoming
-      ? <>말하기 놀이를 할수록 {subject} 새 재주를 배워요. 다음 재주는 <q lang="en">{upcoming.trick.en}</q>. </>
-      : speakTotal !== undefined ? <>{subject} 재주를 모두 배웠어요! </> : null}부르기 놀이는 기분·성장에 더해지지 않아요. 말한 소리는 저장하지 않아요.</p>
+      ? <>Talk in English and {petName} learns new tricks. Next: <q lang="en">{upcoming.trick.en}</q>. </>
+      : speakTotal !== undefined ? <>{petName} knows every trick! </> : null}Your voice is not saved.</p>
   </section>
+}
+
+/** 낱말 소리 한 번 — 검토된 낱말 녹음(KidsWord.audio)이 있으면 그것을, 없거나 못 틀면 기기 영어 음성으로 */
+function playWordClip(src: string | undefined, fallback: string) {
+  if (!src || typeof Audio === 'undefined') { speakEnglish(fallback); return }
+  try {
+    const clip = new Audio(src)
+    const started = clip.play()
+    if (started && typeof started.catch === 'function') started.catch(() => speakEnglish(fallback))
+  } catch { speakEnglish(fallback) }
 }
 
 /** 낱말 몸짓 반응 — 맞히면 기뻐하며 그 낱말을 흉내, 처음 틀리면 정답 낱말을 몸짓 힌트로 */
 type Charade = { act: WordAct; kind: 'joy' | 'hint'; n: number }
 
 /**
- * 「Remember ___?」 기억 회상: 한 번 기억했지만 지금은 흐려진 낱말(growth.learnedWords 중 knownWords 에 없는 것)을 동료가 영어로 묻고,
- * 아이가 보기 셋 중 뜻(그림)을 고른다. 보기는 아이가 기억했던 낱말에서만, 정답 근거는 검토된 낱말 사전(뜻·그림)에만 둔다.
+ * 「Remember ___?」 기억 회상: 한 번 기억했지만 지금은 흐려진 낱말(growth.learnedWords 중 knownWords 에 없는 것)을 동료가 영어로 묻고(낱말 소리가 있으면 그 소리),
+ * 아이가 그림 셋 중 하나를 고른다. 보기는 아이가 기억했던 낱말 중 그림이 있는 것에서만, 정답 근거는 검토된 낱말 사전(뜻·그림)에만 둔다.
+ * 한국어 뜻은 화면에도 화면 읽기 이름에도 내지 않는다(R9). 그림 보기를 셋 만들 수 없으면 보이지 않는다.
  * 아이가 처음 고른 답 하나만 「다시 떠올리기」 입구(usePlayRecall)로 보내 다시 만나기와 같은 기억 기록으로 남긴다(다시 고른 답은 보내지 않는다).
  * 서버가 기록했다고 답할 때만(true/false) 「기억 기록」 표시를 보인다. 입구가 없거나 기록되지 않으면 표시 없이 그대로 논다.
  * 맞히면 동료가 그 낱말을 재주 동작으로 흉내 내고(onAct 가 있으면 큰 무대의 동료도), 틀리면 잃는 것 없이 몸짓 힌트를 보고 다시 고른다.
@@ -623,7 +635,7 @@ export function PetRecallPlay({ growth, petName, petArt, color, companionId, onA
     setCharade(prev => ({ act, kind, n: (prev?.n ?? 0) + 1 })); setMoving(true)
     if (kind === 'joy') onAct?.(act.action)
   }
-  const ask = () => speakEnglish(quiz.prompt.en)
+  const ask = () => playWordClip(PLAY_WORDS[quiz.word]?.audio, quiz.prompt.en)
   const pick = (word: string) => {
     if (done) return
     // 이 문제의 첫 답만 보낸다(다시 고른 답은 보내지 않는다). 보기 수(shown)도 함께 — 판정은 서버가 한다
@@ -647,14 +659,12 @@ export function PetRecallPlay({ growth, petName, petArt, color, companionId, onA
     const after = turn + 1
     setTurn(after); setMissed([]); setSolved(0); setPinned(null); setCharade(null); setMoving(false)
     const coming = recallLine({ learnedWords: growth.learnedWords, knownWords: growth.knownWords }, after, PLAY_WORDS)
-    if (coming) speakEnglish(coming.prompt.en)
+    if (coming) playWordClip(PLAY_WORDS[coming.word]?.audio, coming.prompt.en)
   }
-  const subject = `${petName}${josa(petName, '이', '가')}`
-  const answer = PLAY_WORDS[quiz.word]
   const recorded = record !== null && record.turn === turn && record.word === quiz.word
   const shownCharade = charade && charade.act.word === quiz.word ? charade : null
-  return <section className="play-recall" aria-labelledby="play-recall-title" data-solved={done || undefined} style={color ? { '--cp-color': color } as React.CSSProperties : undefined}>
-    <h4 id="play-recall-title" className="break-keep"><Sparkles size={20} aria-hidden="true" /> 기억 놀이</h4>
+  return <section className="play-recall" aria-labelledby="play-recall-title" data-solved={done || undefined} data-show={quiz.show} lang="en" style={color ? { '--cp-color': color } as React.CSSProperties : undefined}>
+    <h4 id="play-recall-title" className="break-keep"><Sparkles size={20} aria-hidden="true" /> Memory game</h4>
     <div className="play-recall-talk">
       {petArt && <span className="play-recall-pet" data-joy={(done && !shownCharade) || undefined} data-act={(moving && shownCharade?.act.action) || undefined} key={shownCharade?.n ?? 0} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -662,13 +672,13 @@ export function PetRecallPlay({ growth, petName, petArt, color, companionId, onA
       </span>}
       <p className="play-recall-bubble">
         {shownCharade?.kind === 'joy'
-          ? <><b lang="en">{shownCharade.act.phrase.en}</b><small className="break-keep">{subject} 「{answer.ko}」 흉내를 내요</small></>
-          : <><b lang="en">Remember <u>{quiz.word}</u>?</b><small className="break-keep">{shownCharade?.kind === 'hint' ? `${subject} 몸짓으로 힌트를 줘요. 잘 보고 다시 골라 줘` : `${subject} 물어요 · 한 번 기억했던 낱말이에요. 뜻을 골라 줘`}</small></>}
+          ? <><b lang="en">{shownCharade.act.phrase.en}</b><small className="break-keep">{petName} acts out <q>{quiz.word}</q>!</small></>
+          : <><b lang="en">Remember <u>{quiz.word}</u>?</b><small className="break-keep">{shownCharade?.kind === 'hint' ? `Watch ${petName} for a hint. Then pick again.` : 'Listen, then pick the picture.'}</small></>}
       </p>
-      <button type="button" className="play-recall-say" onClick={ask} aria-label={`다시 듣기 — ${quiz.prompt.en}`}><Volume2 size={20} aria-hidden="true" /></button>
+      <button type="button" className="play-recall-say" onClick={ask} aria-label={`Hear ${quiz.word} again`}><Volume2 size={20} aria-hidden="true" /></button>
     </div>
-    <ul className="play-recall-choices" aria-label={`${quiz.word}의 뜻 고르기`}>
-      {quiz.options.map(word => {
+    <ul className="play-recall-choices" aria-label={`Pick the picture for ${quiz.word}`}>
+      {quiz.options.map((word, index) => {
         const entry = PLAY_WORDS[word]
         const right = done && word === quiz.word
         return <li key={word}>
@@ -678,24 +688,25 @@ export function PetRecallPlay({ growth, petName, petArt, color, companionId, onA
             data-yes={right || undefined}
             aria-disabled={done && !right ? true : undefined}
             onClick={() => pick(word)}
-            aria-label={`${entry.ko}${missed.includes(word) ? ' — 이건 아니에요' : right ? ' — 맞아요' : ''}`}
+            data-choice={index + 1}
+            data-word={word}
+            aria-label={`Picture ${index + 1}${missed.includes(word) ? ' — not this one' : right ? ' — yes!' : ''}`}
           >
-            {quiz.show === 'picture' && <span className="play-recall-art" aria-hidden="true"><KidsFigure word={entry} size={72} /></span>}
-            <b className="break-keep">{entry.ko}</b>
-            {missed.includes(word) && <small className="break-keep">이건 아니에요</small>}
+            <span className="play-recall-art" aria-hidden="true"><KidsFigure word={entry} size={96} /></span>
+            {missed.includes(word) && <small className="break-keep">Not this one</small>}
             {right && <span key={solved} className="play-recall-spark" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>}
           </button>
         </li>
       })}
     </ul>
     <p className="play-recall-status break-keep" role="status">{done
-      ? <><Check size={16} aria-hidden="true" /> 맞아요! <q lang="en">{quiz.word}</q> = 「{answer.ko}」. 다시 떠올렸어요</>
-      : missed.length > 0 ? '다시 골라 볼까요? 잃는 건 없어요' : '그림이나 뜻을 보고 골라요'}
-      {recorded && <span className="play-recall-record"><BookmarkCheck size={16} aria-hidden="true" />기억 기록</span>}
+      ? <><Check size={16} aria-hidden="true" /> Yes! That is <q lang="en">{quiz.word}</q>. You remembered!</>
+      : missed.length > 0 ? 'Try again. You lose nothing.' : 'Pick the picture.'}
+      {recorded && <span className="play-recall-record"><BookmarkCheck size={16} aria-hidden="true" />Saved</span>}
     </p>
-    {done && <button type="button" className="play-recall-next break-keep" onClick={next}>다음 낱말</button>}
+    {done && <button type="button" className="play-recall-next break-keep" onClick={next}>Next word</button>}
     <p className="play-recall-note break-keep">{recall
-      ? '처음 고른 답은 다시 만나기처럼 기억 기록에 남아요. 금화는 더해지지 않아요.'
-      : '기억 놀이는 연습이라 성장·금화에 더해지지 않아요.'}</p>
+      ? 'Your first pick is saved, like review. No coins here.'
+      : 'Just practice. No coins here.'}</p>
   </section>
 }

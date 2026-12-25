@@ -941,6 +941,8 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     if (wish.wish?.want === id) wish.grant()
     if (isToy(id)) openToy(id, keyboard)
   }
+  // 영어만 쓰는 놀이(장난감·재주·기억 놀이)에는 동료의 영어 이름을 넘긴다(아이가 지어 준 이름이 있으면 그 이름) — R9
+  const nameEn = petName ?? (companion ? COMPANION_EN[companion.id] ?? companionName : companionName)
   const onStage = buddy && buddy.state.companion.name === companionName ? buddy : null
   const toyArt = onStage ? { art: `/kids/${onStage.state.companion.art}-${onStage.state.stage}.webp`, color: onStage.state.companion.color } : companion ? { art: `/kids/${companion.art}-1.webp`, color: companion.color } : null
   const toyGame = toyPlay && toyArt
@@ -948,7 +950,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         key={toyPlay}
         toy={toyPlay}
         petArt={toyArt.art}
-        petName={petName ?? companionName}
+        petName={nameEn}
         color={toyArt.color}
         onClose={() => setToyPlay(null)}
         keyboard={toyKeyboard}
@@ -975,7 +977,6 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     trick: `${companion ? commandsFor(companion.id, growth.skills.speak.total).length : 0} learned`,
     wish: wish.done ? 'Done!' : 'One today',
   }
-  const nameEn = petName ?? (companion ? COMPANION_EN[companion.id] ?? companionName : companionName)
   return <section className="play-care" aria-labelledby="play-care-title">
     <h3 id="play-care-title" className="break-keep"><EnKo en={`Care for ${companion ? COMPANION_EN[companion.id] ?? companionName : companionName}`} ko={`${companionName} 돌보기`} />{!inHub && <> <em><EnKo en={`Coins ${balance}`} ko={`금화 ${balance}`} /></em></>}</h3>
     <div className="play-care-mood" role="meter" aria-valuemin={0} aria-valuemax={CARE_HEARTS} aria-valuenow={hearts} aria-label={careHeartsLabel(hearts)}>
@@ -1007,7 +1008,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     </div>
     <div id="play-care-pane-trick" className="play-care-pane" data-pane="trick" hidden={openPane !== 'trick'}>
       {/* 새 재주 축하가 시작되면 재주 칸을 연다 — 닫힌(hidden) 칸 안에서 축하해 아이가 못 보는 일이 없게 */}
-      {companion && <PetCommandPlay companionId={companion.id} petName={petName ?? companionName} onAct={doAct} speakTotal={growth.skills.speak.total} childId={childId} onCheer={() => setPane('trick')} />}
+      {companion && <PetCommandPlay companionId={companion.id} petName={nameEn} onAct={doAct} speakTotal={growth.skills.speak.total} childId={childId} onCheer={() => setPane('trick')} />}
     </div>
     <div id="play-care-pane-toy" className="play-care-pane" data-pane="toy" hidden={openPane !== 'toy'}>
       <ul className="play-care-list">{CARE_ITEMS.filter(item => item.kind !== 'snack').map(careButton)}</ul>
@@ -1029,7 +1030,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         </ul>
       </div>
     </div>
-    <PetRecallPlay growth={growth} petName={petName ?? companionName} petArt={toyArt?.art} color={toyArt?.color} companionId={companion?.id} onAct={doAct} />
+    <PetRecallPlay growth={growth} petName={nameEn} petArt={toyArt?.art} color={toyArt?.color} companionId={companion?.id} onAct={doAct} />
     {companion && <PetNamer key={`${companion.id}-${petName ?? ''}`} id={companion.id} fallback={companionName} name={petName} onSave={savePetName} />}
     <section className="play-diary" aria-labelledby="play-diary-title">
       <h4 id="play-diary-title" className="break-keep"><EnKo en="Our diary" ko="함께한 일기" /></h4>

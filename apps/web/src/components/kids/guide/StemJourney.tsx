@@ -13,7 +13,8 @@ import { useSentenceMarks } from './ReaderHighlights'
 import { StemEvidence, StemPicks } from './StemEvidence'
 import './stem-journey.css'
 
-const labels = ['궁금해요', '이야기', '알아봐요', '정말일까?', '말하고 써요']
+// 아이 화면(탐험) — 보이는 글·화면 읽기 이름은 영어만 쓴다(R9). 말하기는 녹음해 이 기기에서 다시 듣기만 하고 점수를 내지 않는다.
+const labels = ['Wonder', 'Story', 'Find out', 'Really?', 'Say and write']
 interface Props {
   controls: ReaderControls
   book: GuideBook
@@ -32,9 +33,9 @@ function StoryReview({ book, unit, play, stop, controls, playingAudio, page, onC
     el.showModal()
     return () => el.close()
   }, [])
-  return <dialog className="play-guide-flow stem-review" ref={dialog} aria-label="이야기 다시 읽기" data-dev-only={book.devOnly || undefined}
+  return <dialog className="play-guide-flow stem-review" ref={dialog} aria-label="Read the story again" lang="en" data-dev-only={book.devOnly || undefined}
     onCancel={event => { event.preventDefault(); onClose() }}>
-    <button type="button" className="play-guide-close" aria-label="탐험으로 돌아가기" onClick={onClose}><ArrowLeft size={32} aria-hidden /></button>
+    <button type="button" className="play-guide-close" aria-label="Back to explore" onClick={onClose}><ArrowLeft size={32} aria-hidden /></button>
     <GuideBookReader reread pageActivity={pageActivity} book={book} startPage={page} island={unit.island} controls={controls} play={play} stop={stop}
       playingAudio={playingAudio} onFinish={onClose} />
   </dialog>
@@ -83,12 +84,12 @@ export function useDeskPlayback(play: PlayClip, stop: () => void) {
     function start(mine: boolean) {
       const src = mine ? take : model
       if (!src) { reset(); return }
-      setMessage(mine ? '내 목소리' : '책 소리')
+      setMessage(mine ? 'My voice' : 'Book voice')
       play(src, { rate: mine ? 1 : speed, onEnd: ok => {
         if (session.id !== id) return
         if (ok && next === 'compare' && !mine) { start(true); return }
         setMode(null)
-        setMessage(ok ? '' : '재생하지 못했어. 다시 들어 봐.')
+        setMessage(ok ? '' : 'It did not play. Try again.')
       } })
     }
     start(next === 'mine')
@@ -183,7 +184,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         const current = !!page && v === shownPage
         return <button type="button" key={typeof v + v} aria-current={current ? 'page' : undefined} aria-pressed={order >= 0} disabled={order < 0 && question.count > 1 && selected.length >= question.count} onClick={() => choose(v)}>
           {page ? <><img src={page.image} alt={page.imageAlt} />
-            <span lang="en">{String.fromCharCode(65 + index)}{current && <small lang="ko"><BookOpen size={16} aria-hidden /> 이 쪽</small>}</span>
+            <span lang="en">{String.fromCharCode(65 + index)}{current && <small><BookOpen size={16} aria-hidden /> This page</small>}</span>
           </> : <b lang="en">{v}</b>}
           {order >= 0 && <strong>{question.count > 1 ? order + 1 : <Check size={26} aria-hidden />}</strong>}
         </button>
@@ -191,11 +192,11 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     </div>
   }
   function reviewActivity(index: number) {
-    return <section className="stem-review-task break-keep" aria-label="탐험 질문">
+    return <section className="stem-review-task break-keep" aria-label="Explore question" lang="en">
       <p lang="en">{question?.en ?? unit.write}</p>
       {choices(index + 1)}
-      {step === 4 && book.pages[index]?.text.trim() && <div className="stem-source-list" role="group" aria-label="쓰기에 참고할 문장">
-        <span>그림과 함께 가져갈 문장을 골라 봐.</span>
+      {step === 4 && book.pages[index]?.text.trim() && <div className="stem-source-list" role="group" aria-label="Sentences to help you write">
+        <span>Pick a sentence to take with the picture.</span>
         {pageSegments(book.pages[index]).sentences.map((text, sentence) =>
           <button type="button" key={sentence} aria-pressed={source?.page === index && source.sentence === sentence}
             onClick={() => {
@@ -205,8 +206,8 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
             <Pin aria-hidden size={22} /><span lang="en">{text}</span>
           </button>)}
       </div>}
-      {question && <output aria-live="polite">내 선택 {selected.length} / {question.count}</output>}
-      <button type="button" className="stem-back" onClick={leaveReview}><ArrowLeft aria-hidden /> {question ? '선택으로 돌아가기' : '쓰기로 돌아가기'}</button>
+      {question && <output aria-live="polite">My picks {selected.length} / {question.count}</output>}
+      <button type="button" className="stem-back" onClick={leaveReview}><ArrowLeft aria-hidden /> {question ? 'Back to my picks' : 'Back to writing'}</button>
     </section>
   }
   function leaveReview() { stop(); setReview(null) }
@@ -228,38 +229,38 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   const correct = clue === 'find' ? result?.findCorrect : result?.reallyCorrect
   const lastPicture = reference ? reference.page + 1 : answers[3][0]
   const picture = typeof lastPicture === 'number' ? book.pages[lastPicture - 1] : book.pages[0]
-  if (step === 1) return <div className="play-guide-flow stem-story" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
-    <button type="button" className="play-guide-close" aria-label="닫기" onClick={close}><X size={32} aria-hidden /></button>
+  if (step === 1) return <div className="play-guide-flow stem-story" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step} lang="en">
+    <button type="button" className="play-guide-close" aria-label="Close" onClick={close}><X size={32} aria-hidden /></button>
     <h2 ref={heading} tabIndex={-1} className="stem-story-title">
       <span aria-current="step"><span className="kids-sr">{labels[step]} </span>{step + 1} / {labels.length}</span>
       <span lang="en">{unit.story}</span>
     </h2>
     <GuideBookReader key={controls.childId} controls={controls} book={book} island={unit.island} play={play} stop={stop} playingAudio={playingAudio} onPage={showStoryPage} onFinish={() => setStep(2)} />
   </div>
-  return <div className="play-guide-flow stem-flow" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
-    <button type="button" className="play-guide-close" aria-label="닫기" onClick={close}><X size={32} aria-hidden /></button>
+  return <div className="play-guide-flow stem-flow" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step} lang="en">
+    <button type="button" className="play-guide-close" aria-label="Close" onClick={close}><X size={32} aria-hidden /></button>
     <div className="stem-board break-keep" data-pictures={pictureGroup || undefined} data-large-scenes={largeScenes || undefined}>
       <div className="stem-top"><Compass size={30} aria-hidden /><b lang="en">{book.title}</b>
-        <ol aria-label="탐험 순서">{labels.map((label, i) => <li key={label} aria-label={label} aria-current={i === step ? 'step' : undefined}>{i < step ? <Check size={20} aria-hidden /> : i + 1}</li>)}</ol>
+        <ol aria-label="Explore steps">{labels.map((label, i) => <li key={label} aria-label={label} aria-current={i === step ? 'step' : undefined}>{i < step ? <Check size={20} aria-hidden /> : i + 1}</li>)}</ol>
       </div>
-      <h2 ref={heading} tabIndex={-1}>{labels[step] ?? '책에서 찾은 단서'}</h2>
+      <h2 ref={heading} tabIndex={-1}>{labels[step] ?? 'Clues from the book'}</h2>
       {step >= 2 && step <= 4 && <div className="stem-revisit">
         {step > 2 && <button type="button" disabled={busy || capturing} onClick={() => { deskAudio.reset(); setStep(step - 1) }}>
-          <ArrowLeft aria-hidden /> 이전 선택
+          <ArrowLeft aria-hidden /> Back
         </button>}
         <button type="button" disabled={busy || capturing} aria-haspopup="dialog" onClick={event => {
           event.currentTarget.focus({ preventScroll: true })
           revisit(step === 4 ? lastPicture : question?.pictures ? selected.at(-1) : undefined)
         }}>
-          <BookOpen aria-hidden /> 책 다시 보기
+          <BookOpen aria-hidden /> Look at the book
         </button>
       </div>}
       {question && <>
         <p className="stem-prompt" lang="en">{question.en}</p>
-        <p>{step === 0 ? '먼저 떠오르는 걸 골라 봐. 나중에 바꿔도 돼.' : question.count > 1 ? '순서대로 골라 봐. 다시 누르면 뺄 수 있어.' : '생각을 뒷받침하는 장면을 골라 봐.'}</p>
+        <p>{step === 0 ? 'Pick what you think first. You can change it later.' : question.count > 1 ? 'Pick them in order. Tap again to take one out.' : 'Pick the scene that shows your idea.'}</p>
         {choices()}
         {pictureGroup && <button type="button" ref={sizeToggle} className="stem-scene-size" aria-pressed={largeScenes}
-          aria-label="장면 크게 보기" onClick={() => setLargeScenes(!largeScenes)}>
+          aria-label="Bigger scenes" onClick={() => setLargeScenes(!largeScenes)}>
           {largeScenes ? <Images aria-hidden /> : <ZoomIn aria-hidden />}
         </button>}
         <button type="button" className="stem-next" disabled={selected.length !== question.count} onClick={() => setStep(step + 1)}>{labels[step + 1]} <ArrowRight aria-hidden /></button>
@@ -269,23 +270,23 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         <div className="stem-desk">
           <div><img src={picture.image} alt={picture.imageAlt} />
             <button ref={mic} type="button" disabled={busy} onClick={() => { deskAudio.reset(); if (waiting) recorder.cancel(); else if (recording) recorder.stopRecording(); else void recorder.start() }}>
-              {waiting ? <><X aria-hidden /> 녹음 취소</> : recording ? <><Square aria-hidden /> 녹음 끝내기</> : <><Mic aria-hidden /> 말해 보기</>}
+              {waiting ? <><X aria-hidden /> Cancel</> : recording ? <><Square aria-hidden /> Stop recording</> : <><Mic aria-hidden /> Say it</>}
             </button>
             {recorder.recording && !capturing && <button type="button" disabled={busy} aria-pressed={deskAudio.mode === 'mine'} onClick={() => listen('mine')}>
-              {deskAudio.mode === 'mine' ? <><Square aria-hidden /> 멈추기</> : <><Play aria-hidden /> 내 목소리</>}
+              {deskAudio.mode === 'mine' ? <><Square aria-hidden /> Stop</> : <><Play aria-hidden /> My voice</>}
             </button>}
-            {recorder.status === 'unavailable' && <p role="status">마이크를 쓸 수 없어. 소리 내어 말한 뒤 써 봐.</p>}
+            {recorder.status === 'unavailable' && <p role="status">No mic here. Say it out loud, then write.</p>}
           </div>
           <div>
-            {reference && <div className="stem-source" ref={note} tabIndex={-1} role="group" aria-label="내가 고른 책 문장">
-              <b><Pin aria-hidden size={18} /> {reference.page + 1}쪽 · {reference.sentence + 1}번째 문장</b>
+            {reference && <div className="stem-source" ref={note} tabIndex={-1} role="group" aria-label="My book sentence">
+              <b><Pin aria-hidden size={18} /> Page {reference.page + 1} · sentence {reference.sentence + 1}</b>
               <blockquote lang="en">{reference.text}</blockquote>
               <div>
                 {reference.audio && <button type="button" disabled={busy || capturing}
                   aria-pressed={deskAudio.mode === 'book'} onClick={() => listen('book')}>
-                  {deskAudio.mode === 'book' ? <><Square aria-hidden /> 멈추기</> : <><Volume2 aria-hidden /> 책 소리</>}
+                  {deskAudio.mode === 'book' ? <><Square aria-hidden /> Stop</> : <><Volume2 aria-hidden /> Book voice</>}
                 </button>}
-                <button type="button" disabled={busy || capturing} aria-label="참고 문장 빼기" onClick={() => {
+                <button type="button" disabled={busy || capturing} aria-label="Take out this sentence" onClick={() => {
                   deskAudio.reset()
                   setSource(null)
                   heading.current?.focus()
@@ -294,17 +295,17 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
             </div>}
             {recorder.recording && !capturing && <div className="stem-take-actions">
               {reference?.audio && <button type="button" disabled={busy} aria-pressed={deskAudio.mode === 'compare'}
-                aria-label={deskAudio.mode === 'compare' ? '비교 멈추기' : '책 소리 다음에 내 목소리 듣기'} onClick={() => listen('compare')}>
-                {deskAudio.mode === 'compare' ? <><Square aria-hidden /> {deskAudio.message}</> : <><Volume2 aria-hidden /> 책 → 나</>}
+                aria-label={deskAudio.mode === 'compare' ? 'Stop' : 'Hear the book, then my voice'} onClick={() => listen('compare')}>
+                {deskAudio.mode === 'compare' ? <><Square aria-hidden /> {deskAudio.message}</> : <><Volume2 aria-hidden /> Book → me</>}
               </button>}
-              <button type="button" disabled={busy} aria-label="내 녹음 지우기" onClick={() => {
+              <button type="button" disabled={busy} aria-label="Delete my recording" onClick={() => {
                 deskAudio.reset()
                 recorder.cancel()
                 mic.current?.focus()
               }}><Trash2 aria-hidden /></button>
             </div>}
             <span role="status" className={deskAudio.mode ? 'kids-sr' : undefined}>{deskAudio.message}</span>
-            {writing.map((line, i) => <label key={i}>문장 {i + 1}
+            {writing.map((line, i) => <label key={i}>Sentence {i + 1}
               <span className="stem-writing" lang="en">
                 <span aria-hidden="true">{line} </span>
                 <textarea rows={1} disabled={busy} maxLength={180} value={line} autoComplete="off"
@@ -322,13 +323,13 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
                   }} />
               </span>
             </label>)}
-            <p>책 이야기만 써 줘. 녹음은 이 기기에서만 들을 수 있어.</p></div>
+            <p>Write about the book. Your recording stays on this device.</p></div>
         </div>
-        {failed && <p role="alert">확인하지 못했어. 연결을 확인하고 다시 눌러 봐.</p>}
-        <button type="button" className="stem-next" onClick={finish} disabled={busy || capturing || writing.some(line => !line.trim())}>{busy ? '확인 중' : '내 생각 확인하기'} <ArrowRight aria-hidden /></button>
+        {failed && <p role="alert">It did not send. Check the connection and try again.</p>}
+        <button type="button" className="stem-next" onClick={finish} disabled={busy || capturing || writing.some(line => !line.trim())}>{busy ? 'Checking' : 'Check my ideas'} <ArrowRight aria-hidden /></button>
       </>}
       {result && <>
-        <div className="stem-clues" role="group" aria-label="질문별 단서">
+        <div className="stem-clues" role="group" aria-label="Clues for each question">
           {(['find', 'really'] as const).map(key => <button type="button" key={key} aria-pressed={clue === key}
             onClick={() => setClue(key)}>
             {key === 'find' ? labels[2] : labels[3]}
@@ -337,11 +338,11 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         <p className="stem-prompt" lang="en" aria-live="polite">{unit[clue].en}</p>
         <StemPicks book={book} question={unit[clue]} picks={picks} revisit={revisit}
           prediction={clue === 'find' ? { question: unit.wonder, pick: answers[0][0] } : undefined} />
-        <p role="status">{correct ? '책에서 찾은 단서와 일치해.' : '내 선택과 아래 단서를 비교해 봐.'}</p>
+        <p role="status">{correct ? 'It matches the clues in the book.' : 'Compare your pick with the clues below.'}</p>
         <StemEvidence marks={marks} reviewing={review !== null} book={book} pages={result.evidence[clue]} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
-        <p>{result.writingMatched ? '책에서 연습한 표현을 썼어.' : '준비된 표현과 다르게 썼어. 그림과 네 문장을 함께 읽어 봐.'}</p>
+        <p>{result.writingMatched ? 'You used words from the book.' : 'You wrote it your own way. Read the picture and your sentences together.'}</p>
         {writing.map((line, i) => <p lang="en" key={i}>{line}</p>)}
-        <button type="button" className="stem-next" onClick={close}><BookOpen aria-hidden /> 책장으로</button>
+        <button type="button" className="stem-next" onClick={close}><BookOpen aria-hidden /> To my shelf</button>
       </>}
     </div>
     {review !== null && <StoryReview page={review} book={book} unit={unit} play={play} stop={stop} controls={controls}

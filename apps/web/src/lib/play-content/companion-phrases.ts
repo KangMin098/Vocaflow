@@ -71,11 +71,12 @@ export function todayLine(growth: Pick<PlayGrowth, 'skills'>): string {
 export function isRecallTurn(n: number): boolean { return n > 0 && n % 3 === 0 }
 
 // ── 기억 회상: 「Remember ___?」 ─────────────────────────────
-// 한 번 기억했지만 지금은 흐려진 낱말(learnedWords 중 knownWords 에 없는 것)을 동료가 영어로 묻고, 아이가 셋 중 뜻(그림)을 고른다.
-// 정답 근거는 검토된 낱말 사전(bank — 뜻·그림이 있는 낱말)에만 둔다. 보기도 아이가 기억했던 낱말에서만 고른다.
+// 한 번 기억했지만 지금은 흐려진 낱말(learnedWords 중 knownWords 에 없는 것)을 동료가 영어로 묻고, 아이가 셋 중 그림 하나를 고른다.
+// 정답 근거는 검토된 낱말 사전(bank — 뜻·그림이 있는 낱말)에만 둔다. 보기도 아이가 기억했던 낱말 중 그림이 있는 것에서만 고른다.
+// 아이 화면에는 한국어 뜻을 보이지 않는다(R9) — 그림이 없는 낱말은 정답·보기 어느 쪽으로도 쓰지 않는다.
 // 연습이라 성장·금화·숙달에 산입하지 않는다. 고르는 순서·낱말은 차례 번호로만 정한다(무작위 없음).
 
-/** 회상에 쓸 수 있는 낱말 사전 한 줄 — 뜻(ko)이 있어야 정답 근거가 된다. 그림이 있으면 그림으로 고른다 */
+/** 회상에 쓸 수 있는 낱말 사전 한 줄 — 뜻(ko)과 그림(picture)이 모두 있어야 정답 근거가 된다(뜻은 보기 중복 판정에만 쓴다) */
 export interface RecallEntry { ko: string; picture?: unknown }
 
 export interface RecallQuiz {
@@ -85,8 +86,8 @@ export interface RecallQuiz {
   prompt: Phrase
   /** 보기 셋(낱말 — 정답 포함, 차례마다 자리가 바뀐다) */
   options: string[]
-  /** 보기 셋 모두 그림이 있으면 그림으로, 아니면 뜻(한국어)으로 고른다 */
-  show: 'picture' | 'meaning'
+  /** 보기는 언제나 그림이다(한국어 뜻 보기는 없다) */
+  show: 'picture'
 }
 
 /** 회상 문제 보기 수 */
@@ -103,7 +104,7 @@ function cleanWords(list: readonly unknown[]): string[] {
  */
 export function recallLine(growth: Pick<PlayGrowth, 'learnedWords' | 'knownWords'>, turn: number, bank: Readonly<Record<string, RecallEntry>>): RecallQuiz | null {
   if (!Array.isArray(growth.learnedWords) || !Array.isArray(growth.knownWords)) return null
-  const has = (word: string) => Object.prototype.hasOwnProperty.call(bank, word) && typeof bank[word]?.ko === 'string' && bank[word].ko.trim() !== ''
+  const has = (word: string) => Object.prototype.hasOwnProperty.call(bank, word) && typeof bank[word]?.ko === 'string' && bank[word].ko.trim() !== '' && Boolean(bank[word].picture)
   const learned = cleanWords(growth.learnedWords).filter(has)
   if (learned.length < RECALL_CHOICES) return null
   const known = new Set(cleanWords(growth.knownWords))
@@ -112,19 +113,20 @@ export function recallLine(growth: Pick<PlayGrowth, 'learnedWords' | 'knownWords
   const safe = Number.isInteger(turn) && turn >= 0 ? turn : 0
   const word = fading[safe % fading.length]
   const at = learned.indexOf(word)
-  // 보기: 정렬된 기억 낱말에서 정답 다음 낱말부터 — 뜻이 정답과 같은 낱말은 건너뛴다(정답이 둘이 되지 않게)
+  // 보기: 정렬된 기억 낱말에서 정답 다음 낱말부터 — 뜻이나 그림이 정답(또는 다른 보기)과 같은 낱말은 건너뛴다(정답이 둘이 되지 않게)
+  const meaning = (entry: string) => bank[entry].ko.trim()
+  const art = (entry: string) => JSON.stringify(bank[entry].picture)
   const others: string[] = []
   for (let step = 1; step < learned.length && others.length < RECALL_CHOICES - 1; step += 1) {
     const candidate = learned[(at + step) % learned.length]
-    const meaning = bank[candidate].ko.trim()
-    if (meaning !== bank[word].ko.trim() && !others.some(other => bank[other].ko.trim() === meaning)) others.push(candidate)
+    if ([word, ...others].some(other => meaning(other) === meaning(candidate) || art(other) === art(candidate))) continue
+    others.push(candidate)
   }
   if (others.length < RECALL_CHOICES - 1) return null
   const set = [word, ...others]
   const shift = (safe * 2 + 1) % set.length
   const options = set.map((_, index) => set[(index + shift) % set.length])
-  const show = set.every(entry => Boolean(bank[entry].picture)) ? 'picture' : 'meaning'
-  return { word, prompt: { en: `Remember ${word}?`, ko: `「${word}」 기억나? 뜻을 골라 줘` }, options, show }
+  return { word, prompt: { en: `Remember ${word}?`, ko: `「${word}」 기억나? 그림을 골라 줘` }, options, show: 'picture' }
 }
 
 /** 고른 보기가 맞는지 */

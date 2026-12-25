@@ -153,24 +153,26 @@ export function usePlaySnapshot<T>(load: () => Promise<T>, deps: unknown[]) {
   return { ...state, reload }
 }
 
+// 여는 중 · 연결 끊김 · 새 버전 화면은 아이가 혼자 보는 화면이다 — 보이는 글·화면 읽기 이름은 영어만(R9).
+// 보호자 로그인·보호자 메뉴(어른 확인 뒤)·주간 알림 단추는 보호자 화면이라 한국어를 쓴다.
 export function PlayAppSplash() {
-  return <main className="kids-world play-app-screen" aria-busy="true" aria-label="everyEn Play 여는 중"><Moru mood="welcome" className="play-app-moru" /><p className="play-app-dots" aria-hidden><i /><i /><i /></p></main>
+  return <main className="kids-world play-app-screen" aria-busy="true" aria-label="Opening everyEn Play" lang="en"><Moru mood="welcome" className="play-app-moru" /><p className="play-app-dots" aria-hidden><i /><i /><i /></p></main>
 }
 
 export function PlayAppOffline({ onRetry }: { onRetry: () => void }) {
-  return <main className="kids-world play-app-screen" aria-label="연결이 잠깐 끊겼어요">
+  return <main className="kids-world play-app-screen" aria-label="No connection" lang="en">
     <Moru mood="wonder" className="play-app-moru" />
-    <h1 className="play-app-title"><CloudOff aria-hidden /> 섬으로 가는 다리가 잠깐 끊겼어요</h1>
-    <button type="button" className="kids-button play-app-big" onClick={onRetry} aria-label="다시 연결하기"><RotateCcw size={56} aria-hidden /></button>
+    <h1 className="play-app-title"><CloudOff aria-hidden /> Oops! The bridge to the island is down.</h1>
+    <button type="button" className="kids-button play-app-big" onClick={onRetry} aria-label="Try again"><RotateCcw size={56} aria-hidden /></button>
   </main>
 }
 
 export function PlayAppUpdate({ storeUrl }: { storeUrl?: string }) {
-  return <main className="kids-world play-app-screen" aria-label="새 버전이 필요해요">
+  return <main className="kids-world play-app-screen" aria-label="New version" lang="en">
     <Moru mood="happy" className="play-app-moru" />
-    <h1 className="play-app-title">새 섬 지도가 도착했어요!</h1>
-    <p className="play-app-note">보호자와 함께 앱을 새 버전으로 바꿔 주세요.</p>
-    {storeUrl && <a className="kids-button play-app-big" href={storeUrl} aria-label="새 버전 받기"><Download size={56} aria-hidden /></a>}
+    <h1 className="play-app-title">A new island map is here!</h1>
+    <p className="play-app-note">Ask a grown-up to update the app.</p>
+    {storeUrl && <a className="kids-button play-app-big" href={storeUrl} aria-label="Get the new version"><Download size={56} aria-hidden /></a>}
   </main>
 }
 

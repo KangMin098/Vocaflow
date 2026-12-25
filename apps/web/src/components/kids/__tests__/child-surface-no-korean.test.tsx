@@ -1,0 +1,161 @@
+// apps/web/src/components/kids/__tests__/child-surface-no-korean.test.tsx
+// @vitest-environment happy-dom
+// R9: 아이가 혼자 보는 화면에는 한국어 글이 보이지 않는다(보호자 화면만 한국어).
+// 두 겹으로 본다.
+//  ① 정적 검사(앱 전체): components/kids 의 모든 .tsx JSX 에서 보이는 글(글 마디 · 자식 자리 문자열 · placeholder · title)의 한국어를 찾는다.
+//     보호자 화면은 명시 허용 목록(파일 또는 파일#함수)에, 아직 고치지 않은 아이 화면은 「남은 아이 화면」 목록에 이름으로 둔다.
+//     두 목록 밖의 파일(새 파일 포함)에 한국어가 보이면 실패한다 — 고친 화면이 다시 한국어를 갖거나, 새 아이 화면이 한국어로 시작하지 못하게.
+//  ② R9 로 고친 화면(동료 장난감·재주·기억 놀이 · 정원 · 탐험 · 패드 앱 여는/끊김/새 버전 화면)은 더 엄격하게:
+//     파일의 한국어 글은 데이터 속성(ko)·보호자 함수 안에만 있어야 하고, 실제로 그려 본 화면의 보이는 글과 aria-label·title·alt 에 한국어가 없다.
+// 한계: ① 은 JSX 밖 상수에서 오는 글을 못 본다 — 그 몫은 ② 의 렌더 검사가 고친 화면에 한해 맡는다.
+import React, { act } from 'react'
+import path from 'node:path'
+import { existsSync } from 'node:fs'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { componentFiles, HANGUL, koreanLiteralsIn, visibleKoreanIn } from './child-text-scan'
+
+vi.mock('@/lib/play-content/speak', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/play-content/speak')>()), speakEnglish: vi.fn() }))
+vi.mock('@/lib/play-content/sfx', () => ({ sfx: () => {}, sfxContext: () => null, sfxLevel: () => 'off', speechPlaying: () => false }))
+
+import { PetCommandPlay, PetRecallPlay, PetToyPlay } from '../PetPlay'
+import { PlayGarden } from '../PlayGarden'
+import { PlayAppOffline, PlayAppSplash, PlayAppUpdate } from '../app/PlayApp'
+import type { PlayGrowth } from '@/lib/play-content/growth'
+
+const REPO = path.resolve(__dirname, '../../../../../..')
+const KIDS = path.resolve(__dirname, '..')
+const rel = (file: string) => path.relative(KIDS, file).split(path.sep).join('/')
+
+/** 보호자 화면(한국어 허용): 파일 전체 또는 파일#최상위 함수 */
+const GUARDIAN = new Set([
+  'KidsGuardian.tsx', 'PlayAccessibilitySettings.tsx', 'PlayCurriculumPreview.tsx', 'PlayDeviceSetup.tsx',
+  'PlayGuardianAccount.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianNotifications.tsx',
+  'PlayGuardianScope.tsx', 'PlayGuardianWorksheets.tsx', 'PlayLearningPlan.tsx', 'PlayListenOnlySetting.tsx', 'PlayWeeklyReport.tsx',
+  'app/ParentalGate.tsx', 'guide/AdultBand.tsx', 'guide/GuardianExploreCard.tsx', 'guide/GuardianGuideToday.tsx', 'guide/GuideWeekReport.tsx',
+  'KidsApp.tsx#AdultDialog', 'KidsJourney.tsx#KidsParentGate', 'PlayPraiseVoice.tsx#PlayPraiseRecorder',
+  'app/PlayApp.tsx#PlayAppLogin', 'app/PlayApp.tsx#GuardianCorner', 'app/PlayApp.tsx#WeeklyNudgeToggle',
+])
+/** 아직 한국어가 보이는 아이 화면(R9 다음 차례) — 고치면 여기서 뺀다. 새 파일은 여기에 넣지 않는다 */
+const CHILD_PENDING = new Set([
+  'KidsJourney.tsx', 'PlayBedtimeStory.tsx', 'PlayChantLibrary.tsx', 'PlayCompanions.tsx', 'PlayDuoGame.tsx', 'PlayExpedition.tsx',
+  'PlayFreeChoice.tsx', 'PlayFriendsBook.tsx', 'PlayGhostRun.tsx', 'PlayGraduationRoute.tsx', 'PlayGrowthTree.tsx', 'PlayHome.tsx',
+  'PlayInterestPicker.tsx', 'PlayLocalRecordings.tsx', 'PlayMarket.tsx', 'PlayMission.tsx', 'PlayMonthlyCollection.tsx', 'PlayMuseum.tsx',
+  'PlayOffline.tsx', 'PlayOpenCinema.tsx', 'PlayOpenRoom.tsx', 'PlayOriginalBooks.tsx', 'PlayReadAloud.tsx', 'PlaySeasonTrack.tsx',
+  'PlaySpaces.tsx', 'guide/GuideDictation.tsx',
+])
+/** R9 로 고친 아이 화면 — 남은 아이 화면 목록에 다시 넣을 수 없다 */
+const R9_FIXED = ['PetPlay.tsx', 'PlayGarden.tsx', 'guide/StemJourney.tsx', 'guide/StemEvidence.tsx', 'app/PlayApp.tsx']
+
+describe('R9 정적 검사 — 아이 화면 JSX 에 보이는 한국어', () => {
+  const files = componentFiles(KIDS)
+
+  it('허용·남은 목록의 파일이 실제로 있고, 고친 화면은 남은 목록에 없다', () => {
+    for (const entry of [...GUARDIAN, ...CHILD_PENDING]) expect(existsSync(path.join(KIDS, entry.split('#')[0])), entry).toBe(true)
+    for (const fixed of R9_FIXED) expect(CHILD_PENDING.has(fixed), fixed).toBe(false)
+  })
+
+  it('보호자 허용 목록 · 남은 아이 화면 밖의 모든 화면 파일에 보이는 한국어가 없다', () => {
+    expect(files.length).toBeGreaterThan(100)
+    const offenders = files.flatMap(file => visibleKoreanIn(file, REPO).map(hit => ({ ...hit, key: rel(file) })))
+      .filter(hit => !GUARDIAN.has(hit.key) && !GUARDIAN.has(`${hit.key}#${hit.owner}`) && !CHILD_PENDING.has(hit.key))
+      .map(hit => `${hit.key}:${hit.line} (${hit.owner}) ${hit.text}`)
+    expect(offenders).toEqual([])
+  })
+
+  it('검사기가 실제로 한국어를 찾는다(보호자 로그인 화면 · 숨김 칸은 빼고)', () => {
+    const app = visibleKoreanIn(path.join(KIDS, 'app/PlayApp.tsx'), REPO)
+    expect(app.some(hit => hit.owner === 'PlayAppLogin')).toBe(true)
+    expect(app.every(hit => ['PlayAppLogin', 'GuardianCorner', 'WeeklyNudgeToggle'].includes(hit.owner))).toBe(true)
+  })
+
+  it('R9 로 고친 화면 파일: 한국어 글은 데이터의 ko 속성 · 보호자 함수 · 개발자 오류 문구에만 있다', () => {
+    // SIGN_IN_ERROR = 보호자 로그인 실패 문구 · usePlayApp = 개발자 오류 문구
+    const guardianOwners = new Set(['PlayAppLogin', 'GuardianCorner', 'WeeklyNudgeToggle', 'SIGN_IN_ERROR', 'usePlayApp'])
+    const stray = R9_FIXED.flatMap(file => koreanLiteralsIn(path.join(KIDS, file))
+      .filter(item => item.prop !== 'ko' && !guardianOwners.has(item.owner))
+      .map(item => `${file}:${item.line} (${item.owner}) ${item.text}`))
+    expect(stray).toEqual([])
+  })
+})
+
+// ── ② 렌더 검사 ───────────────────────────────────────────────
+const HIDDEN = '.kids-sr, .sr-only, [hidden], script, style, template'
+function textNodes(node: Node, out: Text[] = []): Text[] { if (node.nodeType === 3) out.push(node as Text); node.childNodes.forEach(child => textNodes(child, out)); return out }
+/** 보이는 글 + 화면 읽기 이름(aria-label) + title · alt · placeholder 의 한국어 */
+function koreanOn(root: Element): string[] {
+  const found = textNodes(root).filter(node => node.parentElement && !node.parentElement.closest(HIDDEN) && HANGUL.test(node.data)).map(node => `text: ${node.data.trim()}`)
+  for (const el of [root, ...root.querySelectorAll('*')]) {
+    for (const name of ['aria-label', 'title', 'alt', 'placeholder', 'aria-description']) {
+      const value = el.getAttribute(name)
+      if (value && HANGUL.test(value)) found.push(`${el.tagName.toLowerCase()}[${name}]: ${value}`)
+    }
+  }
+  return found
+}
+
+let host: HTMLDivElement, root: Root
+beforeEach(() => {
+  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+  host = document.createElement('div'); document.body.append(host); root = createRoot(host)
+})
+afterEach(async () => { await act(async () => root.unmount()); host.remove(); localStorage.clear() })
+
+const s = (n: number) => ({ total: n, today: 0, week: n })
+const growth: PlayGrowth = { skills: { listen: s(41), speak: s(12), read: s(0), write: s(0) }, words: { known: 0, met: 0, next: 10, previous: 0 }, listening: { week: null, lastWeek: null }, daysThisWeek: 0, playDays: 10, learnedWords: ['bag', 'bed', 'box'], knownWords: ['bed', 'box'] }
+
+describe('R9 렌더 검사 — 고친 아이 화면에 한국어가 없다', () => {
+  it('동료 장난감 놀이 넷(공·털실·오리·별)', async () => {
+    for (const toy of ['ball', 'yarn', 'duck', 'wand'] as const) {
+      await act(async () => root.render(<PetToyPlay key={toy} toy={toy} petArt="/kids/sera-1.webp" petName="Sera" color="#5ed6aa" onClose={() => {}} keyboard />))
+      expect(koreanOn(host), toy).toEqual([])
+    }
+  })
+
+  it('영어 재주(부르기 · 듣고 맞히기)', async () => {
+    await act(async () => root.render(<PetCommandPlay companionId="sera" petName="Sera" onAct={() => {}} speakTotal={40} />))
+    expect(host.querySelector('.play-command')).not.toBeNull()
+    expect(koreanOn(host)).toEqual([])
+    const listen = [...host.querySelectorAll('button')].find(button => button.textContent?.startsWith('Listen and pick'))!
+    await act(async () => listen.click())
+    expect(koreanOn(host)).toEqual([])
+  })
+
+  it('기억 놀이: 그림 셋 중 고르기 — 고르기 전·틀린 뒤·맞힌 뒤', async () => {
+    await act(async () => root.render(<PetRecallPlay growth={growth} petName="Sera" petArt="/kids/sera-1.webp" companionId="sera" onAct={() => {}} />))
+    expect(host.querySelector('.play-recall')?.getAttribute('data-show')).toBe('picture')
+    expect(koreanOn(host)).toEqual([])
+    const choices = [...host.querySelectorAll<HTMLButtonElement>('.play-recall-choices button')]
+    await act(async () => choices.find(button => button.dataset.word !== 'bag')!.click())
+    expect(koreanOn(host)).toEqual([])
+    await act(async () => choices.find(button => button.dataset.word === 'bag')!.click())
+    expect(koreanOn(host)).toEqual([])
+  })
+
+  it('정원: 첫 화면 · 거두기 듣고 고르기 · 팻말 물 주기', async () => {
+    localStorage.setItem('everyen-play-garden:kid-r9', JSON.stringify({
+      plots: [{ seed: 'tulip', plantedAt: 0, quality: 2 }, { seed: 'sunflower', plantedAt: 9, sign: 'bag', signDays: [] }, null, null, null, null],
+      vase: ['tulip'], vaseStars: [3], paid: 24, refunded: 0, decor: [], seenPlots: 9, book: { 'orange-tulip': 1 },
+    }))
+    await act(async () => root.render(<PlayGarden growth={growth} childId="kid-r9" day={20434} />))
+    expect(host.querySelector('.play-garden')).not.toBeNull()
+    expect(koreanOn(host)).toEqual([])
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-garden-plots > li[data-plot="0"] .play-garden-plot-art')!.click())
+    expect(host.querySelector('.play-garden-check')).not.toBeNull()
+    expect(koreanOn(host)).toEqual([])
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-garden-check-choices button')!.click())
+    expect(koreanOn(host)).toEqual([])
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-garden-check .play-garden-cancel')?.click())
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-garden-plots > li[data-plot="1"] .play-garden-water')!.click())
+    expect(host.querySelector('.play-garden-signquiz')).not.toBeNull()
+    expect(koreanOn(host)).toEqual([])
+    await act(async () => host.querySelector<HTMLButtonElement>('.play-garden-signquiz .play-garden-check-choices button')!.click())
+    expect(koreanOn(host)).toEqual([])
+  })
+
+  it('패드 앱: 여는 중 · 연결 끊김 · 새 버전', async () => {
+    await act(async () => root.render(<><PlayAppSplash /><PlayAppOffline onRetry={() => {}} /><PlayAppUpdate storeUrl="https://example.com/app" /></>))
+    expect(host.querySelectorAll('main')).toHaveLength(3)
+    expect(koreanOn(host)).toEqual([])
+  })
+})
