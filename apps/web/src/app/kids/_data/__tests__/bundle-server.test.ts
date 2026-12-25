@@ -14,10 +14,14 @@ const manifest={schemaVersion:1,id:'sound',revision:'1',islands:[{id:'sound',tit
 
 type Release={channel:string;bundle_id:string;bundle_revision:string}
 type Row={id:string;revision:string;manifest:unknown;created_by?:string|null}
-/** 표 두 개 흉내: 출시 행은 select() 로 전부, 꾸러미 행은 select().eq('status','published'). */
-function tables({releases=[{channel:'default',bundle_id:'sound',bundle_revision:'1'}] as Release[],rows=[{id:'sound',revision:'1',manifest}] as Row[],count,releaseError=null as unknown,bundleError=null as unknown}:{releases?:Release[];rows?:Row[];count?:number|null;releaseError?:unknown;bundleError?:unknown}={}){
+/**
+ * 표 흉내: 출시 행은 select() 로 전부, 꾸러미 행은 select().eq('status','published').
+ * 출시 이력(play_bundle_release_log)은 log 를 주면 그 행, 안 주면 표가 없는 DB(logError 기본 PGRST205 = 이력 SQL 적용 전).
+ */
+function tables({releases=[{channel:'default',bundle_id:'sound',bundle_revision:'1'}] as Release[],rows=[{id:'sound',revision:'1',manifest}] as Row[],count,releaseError=null as unknown,bundleError=null as unknown,log,logCount,logError}:{releases?:Release[];rows?:Row[];count?:number|null;releaseError?:unknown;bundleError?:unknown;log?:Release[];logCount?:number|null;logError?:unknown}={}){
  mocks.from.mockImplementation((table:string)=>{
   if(table==='play_bundle_releases') return {select:(columns:string)=>{expect(columns).toBe('channel,bundle_id,bundle_revision');return releaseError?{data:null,error:releaseError}:{data:releases,error:null}}}
+  if(table==='play_bundle_release_log') return {select:(columns:string,options:unknown)=>{expect(columns).toBe('channel,bundle_id,bundle_revision');expect(options).toEqual({count:'exact'});const error=logError??(log?null:{code:'PGRST205'});return error?{data:null,error,count:null}:{data:log,error:null,count:logCount===undefined?log!.length:logCount}}}
   expect(table).toBe('play_content_bundles')
   return {select:()=>({eq:(column:string,value:string)=>{expect([column,value]).toEqual(['status','published']);return bundleError?{data:null,error:bundleError,count:null}:{data:rows,count:count===undefined?rows.length:count,error:null}}})}
  })
@@ -54,10 +58,10 @@ describe('per-child bundle channel (dev channel)',()=>{
  const DEFAULT_ROW={channel:'default',bundle_id:'sound',bundle_revision:'1'}, DEV_ROW={channel:'dev',bundle_id:'letter',bundle_revision:'1'}
  let rpc:Mock
  /** DB 함수 play_active_manifest 흉내: 명단(listed)에 있고 dev 발행 행(devRelease)이 있으면 dev 꾸러미, 아니면 default. */
- function db({listed=[CHILD],devRelease=true,rows}:{listed?:string[];devRelease?:boolean;rows?:Row[]}={}){
+ function db({listed=[CHILD],devRelease=true,rows,log}:{listed?:string[];devRelease?:boolean;rows?:Row[];log?:Release[]}={}){
   rpc=vi.fn(async(name:string,args:{p_child:string})=>{expect(name).toBe('play_active_manifest');return {data:listed.includes(args.p_child)&&devRelease?devManifest:manifest,error:null}})
   mocks.admin.mockReturnValue({from:mocks.from,rpc})
-  tables({releases:devRelease?[DEFAULT_ROW,DEV_ROW]:[DEFAULT_ROW],rows:rows??[{id:'sound',revision:'1',manifest,created_by:null},{id:'letter',revision:'1',manifest:devManifest,created_by:null}]})
+  tables({releases:devRelease?[DEFAULT_ROW,DEV_ROW]:[DEFAULT_ROW],rows:rows??[{id:'sound',revision:'1',manifest,created_by:null},{id:'letter',revision:'1',manifest:devManifest,created_by:null}],log})
  }
  const ids=(history:readonly PlayBundle[]|undefined)=>history?.map(bundle=>`${bundle.id}@${bundle.revision}`)
  beforeEach(()=>{vi.clearAllMocks();vi.stubEnv('PLAY_BUNDLES_ENABLED','1');vi.stubEnv('NODE_ENV','development');vi.stubEnv('VERCEL_ENV','');vi.stubEnv('NEXT_PUBLIC_VERCEL_ENV','');vi.stubEnv('PLAY_DEV_BUNDLE_CHANNEL','dev');mocks.guardian.mockResolvedValue({db:{},guardianId:'g'});owned.mockResolvedValue(undefined);db()})
@@ -113,6 +117,66 @@ describe('per-child bundle channel (dev channel)',()=>{
    tables({releases:[DEFAULT_ROW,{channel:'dev',bundle_id:'sound',bundle_revision:'1'}],rows:[{id:'sound',revision:'1',manifest}]})
    const c=await loadPlayCatalog(OTHER)
    expect(ids(c.history)).toEqual(['sound@1'])
+  })
+ })
+
+ describe('release history log (play_bundle_release_log)',()=>{
+  const OLD_ROWS=():Row[]=>[{id:'sound',revision:'0',manifest:{...manifest,id:'sound',revision:'0'},created_by:null},{id:'sound',revision:'1',manifest,created_by:null},{id:'letter',revision:'1',manifest:devManifest,created_by:null}]
+  // 백필(지금 default + 예전 default) 뒤 dev 출시 INSERT 가 트리거로 남긴 이력.
+  const LOG:Release[]=[DEFAULT_ROW,{channel:'default',bundle_id:'sound',bundle_revision:'0'},DEV_ROW]
+  it('after a dev rollback (dev release row deleted) the dev bundle stays out of default history',async()=>{
+   db({devRelease:false,rows:OLD_ROWS(),log:LOG})
+   for(const child of [CHILD,OTHER,undefined]){
+    const c=await loadPlayCatalog(child)
+    expect(c.channel).toBe('default')
+    expect(ids(c.history)).toEqual(['sound@0','sound@1'])
+    expect(catalogCourse(c,I2_COURSE,'1')).toBeUndefined()
+    expect(catalogQuiz(c,I2_UNIT,'1')).toBeUndefined()
+   }
+  })
+  it('old default bundles a default child may be pinned to stay in history (log and no log)',async()=>{
+   const pinned=KIDS_COURSES[0]
+   for(const log of [LOG,undefined]){
+    db({rows:OLD_ROWS(),log})
+    const c=await loadPlayCatalog(OTHER)
+    expect(c.channel).toBe('default')
+    expect(ids(c.history)).toEqual(['sound@0','sound@1'])
+    expect(catalogCourse(c,pinned.id,pinned.revision)).toEqual(pinned)
+   }
+  })
+  it('a bundle that was ever default stays even when it was later released to dev',async()=>{
+   db({devRelease:false,rows:OLD_ROWS(),log:[...LOG,{channel:'default',bundle_id:'letter',bundle_revision:'1'},DEFAULT_ROW]})
+   const c=await loadPlayCatalog(OTHER)
+   expect(ids(c.history)).toEqual(['sound@0','sound@1','letter@1'])
+  })
+  it('a dev bundle pointed by the current dev row is hidden even before its log row is read back',async()=>{
+   db({rows:OLD_ROWS(),log:[DEFAULT_ROW]})
+   const c=await loadPlayCatalog(OTHER)
+   expect(ids(c.history)).toEqual(['sound@0','sound@1'])
+  })
+  it('the dev child still sees the dev bundle and its whole history',async()=>{
+   db({rows:OLD_ROWS(),log:LOG})
+   const c=await loadPlayCatalog(CHILD)
+   expect(c.channel).toBe('dev')
+   expect(ids(c.history)).toEqual(['sound@0','sound@1','letter@1'])
+  })
+  it.each(['PGRST205','42P01'])('falls back to the current-release + created_by rule with a log when the table is missing (%s)',async(code)=>{
+   const warn=vi.spyOn(console,'warn').mockImplementation(()=>{})
+   db({rows:OLD_ROWS()})
+   tables({releases:[DEFAULT_ROW,DEV_ROW],rows:OLD_ROWS(),logError:{code}})
+   const hidden=await loadPlayCatalog(OTHER)
+   expect(ids(hidden.history)).toEqual(['sound@0','sound@1'])
+   expect(warn).toHaveBeenCalledWith(expect.stringContaining('play_bundle_release_log'))
+   // 옛 규칙의 남은 구멍: 표가 없으면 dev 행을 지운 뒤에는 다시 보인다.
+   tables({releases:[DEFAULT_ROW],rows:OLD_ROWS(),logError:{code}})
+   expect(ids((await loadPlayCatalog(OTHER)).history)).toEqual(['sound@0','sound@1','letter@1'])
+   warn.mockRestore()
+  })
+  it('fails closed on any other log error or a truncated log',async()=>{
+   tables({releases:[DEFAULT_ROW],rows:OLD_ROWS(),logError:{code:'57014'}})
+   await expect(loadPlayCatalog(OTHER)).rejects.toThrow('확인')
+   tables({releases:[DEFAULT_ROW],rows:OLD_ROWS(),log:LOG,logCount:LOG.length+1})
+   await expect(loadPlayCatalog(OTHER)).rejects.toThrow('확인')
   })
  })
 

@@ -1,6 +1,6 @@
 **주의: `play_content_bundles` 에 넣은 꾸러미 행은 영구적이다 — 불변 트리거 `play_publication_immutable` 가 UPDATE·DELETE 를 막으므로 `letter-island-release@1` 행은 한 번 넣으면 고치거나 지울 수 없다.**
 
-# 섬 2(글자 섬) 개발 채널 열기 — 계획 (2026-12-25 · 23차 개정 · 적용 안 함)
+# 섬 2(글자 섬) 개발 채널 열기 — 계획 (2026-12-25 · 25차 개정 · 적용 안 함)
 
 상태: 초안. DB 에 아무것도 적용하지 않았다. 아래 SQL 은 단계마다 SQL 전문·sha256 을 보고 사용자가 승인한 뒤에만 적용한다.
 **지금 차단: 3단계 release.sql 은 아직 없다** — 섬 이름을 고쳐 manifest sha 가 바뀌었고, 새 sha 에 결속된 독립 검수(review.json)가 없다(§3).
@@ -53,6 +53,7 @@ DB 정본(읽기 전용 SELECT, 2026-12-25)의 키별 `md5(value::text)` 와 새
 |---|---|---|---|---|
 | 1 DDL | `ddl.sql` | fd4857d5c8bf119166f4f70a0baff3ee3a73c6ebe53db7c3936f3cedd9c20ae6 | `rollback.sql` 3a6e21922ac5910fbd5298cf9a03638df1db608b606225f4c599cad735f1b235(dev 행 삭제 + check 를 'default' 로) | 없음 |
 | 2 함수 | `functions.sql` | 3352e7580210c1401f49a476d4b89b0b97c9314f8918f53e0d0670509f9c7811 | `functions.rollback.sql` 75365484fb1cb2a961638f204aaf636a9dc1a5adf168b2d90e3b83db91ab07ea(네 함수 원래 본문 · `play_active_manifest`·명단 표 DROP = 데이터 삭제 · 명시 승인) | 없음(명단 행은 표 DROP 과 함께 사라짐) |
+| 2b 출시 이력 | `release-history.sql`(이력 표 `play_bundle_release_log` · `play_bundle_releases` INSERT/UPDATE 트리거 · 백필 4행) | 2466f904cd212e0ddc18f3307c2fdbabfcb6d8a32e586ca813961930297263e5 | `release-history.rollback.sql` f29703eb1653bfb5845d8f5aefe6ab05cba996fc2eb3eb367e1efa06405902a8(트리거·두 함수 DROP · **이력 표 DROP = 데이터 삭제 · 따로 명시 승인**) | 없음(표를 지우면 그 이력은 되살릴 수 없다 — 다시 적용하면 그때 출시 행으로 새로 백필) |
 | 3 발행(dev) | `release.sql` — **아직 없음**(검수 대기 · 틀 `release.sql.template` d3d4a387a4d01e76f2c3662d904c855e1d2c29d9313ef147bb53e20fc2b0fc5c) | 검수 뒤 새로 냄 | dev 행만: `rollback.sql` 3a6e2192…f1b235 | **`letter-island-release@1` 꾸러미 행(manifest sha `c4808bc0…f525c`) — 영구** |
 | 4 개발 아이 명단 | `dev-children.sql`(아이 `eae65f0b-c39d-4b0b-81b7-27dbfbcf2381`) | 129d045e4b2f3a0766a7b646718f3f7e78432decf809cf3f1d16a849dc87f302 | `dev-children.rollback.sql` 2fb9239b91323fe799b0a90dfba1ca950ffa0449885f973a35e72687039b6a32(행 1개 삭제 = 데이터 삭제 · 따로 승인) | 없음 |
 | 5 다 위치 | `assign-da.sql`(`letter-level-1` · 요청 id `81a7ea95-e26e-408c-9ccf-cc7a4148083d`) | 6b28df6b1570a91b259ed0c5bbcd2e82acb3a718f469b6f12cf56338724921b0 | `assign-da.rollback.sql` 30ec039f81cb5987bc5254974776a889bcf92c25631b1c0179095e1eaae32a3d(행 1개 삭제 = 데이터 삭제 · 따로 승인) | 없음(그 사이 아이가 남긴 학습 기록은 남음) |
@@ -88,6 +89,8 @@ DB 정본(읽기 전용 SELECT, 2026-12-25)의 키별 `md5(value::text)` 와 새
 2. `dev-children.rollback.sql` — 명단 행 삭제(데이터 삭제 · 따로 승인). 섬 2 진행(ordinal 155 이상)이 있으면 default 코스 목록에 없어 쓰기 함수가 막을 수 있다.
 3. `functions.rollback.sql` — 네 함수를 지금 본문으로, `play_active_manifest`·명단 표 DROP(표 DROP = 데이터 삭제 · 명시 승인).
 4. `rollback.sql` — dev 채널 행 삭제, check 를 'default' 로.
+   - 이 dev 행 삭제는 이력 표에 남지 않고(트리거는 INSERT/UPDATE 만), 이력의 dev 행이 남아 `letter-island-release@1` 은 default history 에서 계속 빠진다.
+   - 2b `release-history.rollback.sql`(이력 표 DROP = 데이터 삭제 · 명시 승인)은 되도록 하지 않는다 — 지우면 앱이 옛 규칙으로 돌아가 dev 행이 없는 dev 꾸러미가 다시 보인다.
 5. `letter-island-release@1` 꾸러미 행은 **되돌릴 수 없다**(불변 트리거). 남아도 dev/default 행이 가리키지 않으면 쓰이지 않는다. 다만 `play_resolve_course` 의 「시작한 개정」 찾기는 모든 꾸러미를 보므로 섬 2 를 시작한 아이의 그 코스는 계속 열린다.
 
 ## 7. 건드리지 않는 것
@@ -106,4 +109,4 @@ DB 정본(읽기 전용 SELECT, 2026-12-25)의 키별 `md5(value::text)` 와 새
 ## 23차 앱 쪽 확인(c93e9b8bf) — 적용 전 꼭 볼 것
 
 - 앱은 비운영 + `PLAY_DEV_BUNDLE_CHANNEL=dev` + 아이 id 가 있을 때만 `play_active_manifest(p_child)` 를 부른다(service role). 명단 INSERT(4단계)는 개발 서버 env 설정과 짝으로 한다. 명단만 넣고 env 를 안 켜면 쓰기는 dev · 화면은 default 로 어긋나 섬 2 진행이 막힌다. 운영 배포가 같은 DB 를 쓰면 운영 화면에서 그 아이의 쓰기만 dev 로 간다 — 다(eae65f0b)는 운영에서 쓰지 않는다.
-- history 누출: 앱 history 는 `status='published'` 행 전부를 읽으므로 release(3단계) 뒤 default 아이도 id·rev 를 지정하면 섬 2 코스 내용을 읽을 수 있다(쓰기는 함수가 막고 퀴즈 정답은 공개 투영에서 지워짐). 24차에 막음: default 채널 history 에서 dev 행이 가리키고 · 지금 default 가 아니고 · `created_by` 가 빈 꾸러미를 뺀다(`created_by` 는 `play_factory_publish` 만 채우고 그 함수는 default 로 옮기므로 「한때 default」의 증거). 남는 구멍: 출시 이력 표가 없어 `rollback.sql` 로 dev 행을 지우면 이 꾸러미가 default history 에 다시 나타난다 — 되돌릴 때는 앱 배포를 먼저 되돌리거나 DB 쪽 표시(이력 표)를 따로 만든다.
+- history 누출: 앱 history 는 `status='published'` 행 전부를 읽으므로 release(3단계) 뒤 default 아이도 id·rev 를 지정하면 섬 2 코스 내용을 읽을 수 있다(쓰기는 함수가 막고 퀴즈 정답은 공개 투영에서 지워짐). 24차에 막음: default 채널 history 에서 dev 행이 가리키고 · 지금 default 가 아니고 · `created_by` 가 빈 꾸러미를 뺀다(`created_by` 는 `play_factory_publish` 만 채우고 그 함수는 default 로 옮기므로 「한때 default」의 증거). 25차: 그 규칙의 구멍(출시 이력이 없어 `rollback.sql` 로 dev 행을 지우면 이 꾸러미가 default history 에 다시 나타남)을 2b단계 `release-history.sql` 로 막는다 — 덧붙이기 전용 표 `play_bundle_release_log`(channel · bundle_id · bundle_revision · source trigger/backfill · logged_at) 에 `play_bundle_releases` INSERT/UPDATE 마다 트리거(SECURITY DEFINER)가 한 행을 남기고, UPDATE·DELETE 는 트리거가 막는다. RLS 켬 · 정책 없음 · service_role SELECT 만. 앱(`bundle-server.ts`)은 표가 있으면 「dev 로 나간 적이 있고(이력 또는 지금 행) · default 로 나간 적이 없고 · 지금 default 가 아니고 · created_by 도 없는」 꾸러미만 빼고, 표가 없으면(PGRST205 · 42P01 등 같은 누락 판정) 옛 규칙으로 돌아간다. dev 로 나간 적 없는 꾸러미(예전 default)는 늘 남으므로 default 아이가 묶인 개정을 숨기지 않는다. 백필(2026-12-25 읽기 전용 SELECT 로 미리 본 행): 지금 출시 행 default `colors-race-01-release@1` + legacy default `sound-island-launch@1`·`@2`·`@3`(어느 출시 행도 안 가리킴 · ddl 전 CHECK 가 'default' 만 허락했으므로 출시됐다면 default) = 4행. 남는 가장자리: 2b 를 3단계(release) **뒤**에 적용하면 백필은 지금 dev 행이 가리키는 꾸러미를 dev 로만 남긴다(옛 규칙과 같음) — 그래서 3단계 앞에 둔다. 2b 를 되돌리면(표 DROP) 옛 규칙의 구멍이 돌아온다.
