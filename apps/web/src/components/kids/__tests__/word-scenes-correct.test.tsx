@@ -7,7 +7,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { KidsAttempt, KidsCourse, KidsWord } from '../contracts'
 
-const mocks = vi.hoisted(() => ({ correct: true as boolean | null, show: vi.fn<(index: number) => Promise<void>>(async () => undefined) }))
+const mocks = vi.hoisted(() => ({ correct: true as boolean | null, show: vi.fn<[number], Promise<void>>(async () => undefined) }))
 vi.mock('../useKidsAudio', () => ({ useKidsAudio: () => ({ play: vi.fn(), stop: vi.fn(), retry: vi.fn(), failed: false, playing: false, activeSrc: null, position: () => 0 }) }))
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
 vi.mock('@/lib/play-device/art-mode', async importOriginal => ({ ...(await importOriginal<object>()), usePlayArt: () => 'classic' }))
