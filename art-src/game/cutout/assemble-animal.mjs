@@ -40,7 +40,7 @@ export const ANIMALS = {
   bird: {
     pieces: ['body', 'wing-near', 'wing-far', 'tail', 'leg-l', 'leg-r'],
     parts: {
-      'wing-near': { at: [0.05, -0.05], anchor: [-0.3, -0.35], z: 6 },
+      'wing-near': { at: [0.18, 0.08], anchor: [-0.3, -0.35], z: 6 },
       'wing-far': { at: [0.12, -0.12], anchor: [-0.3, -0.35], z: 2 },
       tail: { at: [0.45, 0.1], anchor: [-0.4, 0], z: 1 },
       'leg-l': { at: [-0.1, 0.42], anchor: 'disc', z: 1.5 },
@@ -77,7 +77,9 @@ async function topDisc(f) {
 
 // 1차 판정(18회차): 반투명 가장자리 화소에 청록 바탕이 섞여(43~61%) 흰 바탕에서 초록 실선이 보였다 →
 //   (1) 알파 < 250 인 화소의 색을 반경 2 안 불투명 화소 평균으로 바꾸고 (2) 남은 청록 기운을 깎는다(assemble-symbol 과 같은 규칙).
-function decontaminate(px, W, H) {
+// cyanish: 몸 색이 하늘색·파랑인 동물(bird) — (2) 청록 눌러 줄이기와 (3) 청록 가장자리 바꾸기가 제 몸 색을 회색으로 만든다 → 건너뛰고 (4) 띠 다시 칠하기만 쓴다
+const CYANISH = new Set(['bird'])
+function decontaminate(px, W, H, cyanish = false) {
   const src = Buffer.from(px)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = (y * W + x) * 4, a = src[i + 3]
@@ -92,6 +94,7 @@ function decontaminate(px, W, H) {
       }
       if (n) { px[i] = Math.round(r / n); px[i + 1] = Math.round(g / n); px[i + 2] = Math.round(b / n) }
     }
+    if (cyanish) continue
     const t = px[i] + 30 + Math.max(0, Math.abs(px[i + 1] - px[i + 2]) - 40)
     if (Math.min(px[i + 1], px[i + 2]) > t) { px[i + 1] = Math.min(px[i + 1], t); px[i + 2] = Math.min(px[i + 2], t) }
   }
@@ -101,7 +104,7 @@ function decontaminate(px, W, H) {
   const snap = Buffer.from(px)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = (y * W + x) * 4
-    if (snap[i + 3] < 40 || !(snap[i + 1] > snap[i] + 10 && snap[i + 2] > snap[i]) || !edge(x, y)) continue
+    if (cyanish || snap[i + 3] < 40 || !(snap[i + 1] > snap[i] + 10 && snap[i + 2] > snap[i]) || !edge(x, y)) continue
     let r = 0, g = 0, b = 0, n = 0
     for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
       const xx = x + dx, yy = y + dy
@@ -194,7 +197,7 @@ export async function assemble(animal, piecesDir, outDir, override = {}) {
     const W = Math.round(m.width * s * k), H = Math.round(m.height * s * k)
     const file = path.join(outDir, `${n}.png`)
     const { data: px, info } = await sharp(P(n)).resize(W, H).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-    decontaminate(px, info.width, info.height)
+    decontaminate(px, info.width, info.height, CYANISH.has(animal))
     await sharp(px, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toFile(file)
     const [cx, cy] = T([l.cx, l.cy])
     rig.parts[n] = { file: `${n}.png`, size: [W, H], center: [cx, cy], rotation_deg: 0, z: l.z, parent: l.parent, joint: T(l.joint) }
