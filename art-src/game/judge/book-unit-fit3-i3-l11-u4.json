@@ -1,13 +1,13 @@
 {
   "model": "claude-opus-5-5 · ai_review",
-  "reviewed_at": "2026-12-25T05:28:57.886Z",
+  "reviewed_at": "2026-12-25T06:15:11.488Z",
   "stories": [
     {
       "id": "unit-fit3-i3-l11-u4",
       "verdict": "fail",
       "question_ok": true,
       "consistent": false,
-      "why": "기타는 7쪽에만 있고 6·8쪽에는 없어 물음은 맞다. 그러나 2쪽만 하늘이 훨씬 옅은 크림빛 살구색이고 풀밭이 다른 쪽의 둥근 언덕 대신 수평선이 곧은 평평한 초록 바닥이라 장소·하늘이 다른 쪽과 어긋난다(3쪽 아가미 색이 산호빛으로 조금 옅은 것은 경미).",
+      "why": "기타는 7쪽에만 있고 6·8쪽에는 없어 물음은 성립한다. 다만 3쪽은 풀밭이 굴곡 없는 낮고 납작한 짙은 올리브색 띠이고 하늘도 종이 결이 드러난 더 진한 연어색이며 아가미가 다른 쪽의 분홍 대신 산호색이라, 다른 쪽(밝은 연두 둥근 언덕·고른 살구색 하늘)과 같은 장소·인물로 보이지 않는다.",
       "question": {
         "prompt_ko": "기타는 어느 그림에 있었나요?",
         "target": "guitar",
@@ -47,7 +47,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "빨간 티셔츠, 양쪽 아가미 세 개씩, 두 팔을 활짝 벌리고 웃는 아홀로틀 아이 하나가 살구색 하늘 아래 언덕 풀밭에 서 있다.",
+          "why": "빨간 티셔츠 아홀로틀 아이 한 명이 두 팔을 활짝 벌리고 웃으며 살구색 하늘 아래 연두 언덕에 서 있다(아가미 양쪽 셋).",
           "image": "story/unit-fit3-i3-l11-u4/p1.png",
           "image_sha256": "bf55266e8773f208298a5345358813576089de96621988a320c0698423d60104",
           "list": {
@@ -85,17 +85,17 @@
           "gaze_ok": true,
           "seven": {
             "paper": true,
-            "style": false,
+            "style": true,
             "pip": true,
             "no-text": true,
             "original": true,
             "edges": true,
             "sentence": true
           },
-          "verdict": "fail",
-          "why": "금색 세 갈래 왕관과 긴 빨간 망토의 웃는 왕은 맞지만, 하늘이 다른 쪽보다 눈에 띄게 옅고 풀밭이 언덕 없는 평평한 바닥이라 같은 장소로 보이지 않는다.",
+          "verdict": "pass",
+          "why": "금색 세 뾰족 왕관과 긴 빨간 망토의 분홍 아홀로틀 왕 한 명이 웃으며 같은 풀밭에 서 있다.",
           "image": "story/unit-fit3-i3-l11-u4/p2.png",
-          "image_sha256": "f8d8ef295656ccd6d631bb52c531a0b259b1f8e54c6cce8745b023f86dab2e8a",
+          "image_sha256": "b50d1ec2ee7de63e8e7e43e9f1808295a1d6a9f16e6bf0abdddb411b3fbe9324",
           "list": {
             "must": [
               "axolotl king, 1, gold three-point crown, long red cape, smiling, on the meadow"
@@ -131,15 +131,15 @@
           "gaze_ok": true,
           "seven": {
             "paper": true,
-            "style": true,
+            "style": false,
             "pip": true,
             "no-text": true,
             "original": true,
             "edges": true,
             "sentence": true
           },
-          "verdict": "pass",
-          "why": "둥근 보석이 박힌 금관과 긴 보라 드레스의 웃는 여왕 하나가 풀밭에 서 있고 왕·옥좌·음표는 없다.",
+          "verdict": "fail",
+          "why": "보석 왕관·보라 드레스 여왕은 맞지만 풀밭이 언덕 없는 짙은 올리브색 납작한 띠이고 하늘 결·색과 산호색 아가미가 다른 쪽과 달라 책 안에서 장소·인물이 어긋난다.",
           "image": "story/unit-fit3-i3-l11-u4/p3.png",
           "image_sha256": "6688c31441232a37aea21a6f348b3531b6d6cb56942c29329b622b2e78b6e9b4",
           "list": {
@@ -185,7 +185,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "겹겹이 둥근 주황 갈기의 사자 하나가 풀밭에 앉아 웃고 있다.",
+          "why": "크고 둥근 겹겹 주황 갈기의 사자 한 마리가 앉아 웃으며 풀밭 위에 있다(뒤 언덕 녹색이 조금 짙지만 같은 계열).",
           "image": "story/unit-fit3-i3-l11-u4/p4.png",
           "image_sha256": "2cda77674dddee40b2ae04c2bd4db8c5aa053e5e1d57fce6004b2d37d1dad57a",
           "list": {
@@ -230,7 +230,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "둥근 분홍 몸, 둥근 코, 말린 꼬리의 웃는 돼지 하나가 풀밭에 서 있고 진흙·울타리는 없다.",
+          "why": "둥근 분홍 돼지 한 마리가 둥근 코·말린 꼬리로 웃으며 풀밭에 서 있고 진흙·울타리는 없다.",
           "image": "story/unit-fit3-i3-l11-u4/p5.png",
           "image_sha256": "a94f4c1ac2ae79bcbcd64e9c1178c38c96741c76a246a8bc0db7e54eb73c73ab",
           "list": {
@@ -276,7 +276,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "노란 오리 하나가 풀밭에 서서 웃고 있으며 새끼 오리·음표·기타는 없다.",
+          "why": "노란 오리 한 마리가 풀밭에 서서 웃고 있으며 새끼나 두 번째 오리는 없다.",
           "image": "story/unit-fit3-i3-l11-u4/p6.png",
           "image_sha256": "6145734708c34e35a05bd2cc19d025a27f2650d361f2283d5e343ede156ac1a5",
           "list": {
@@ -321,7 +321,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "줄·줄감개·울림구멍 없이 뒷면이 보이는 따뜻한 갈색 나무 기타 하나가 풀밭에 비스듬히 서 있고 연주하는 이는 없다.",
+          "why": "따뜻한 갈색 나무 기타 한 대가 뒷면(줄·줄감개·울림구멍 없음)으로 풀밭에 똑바로 기대 서 있고 연주자는 없다.",
           "image": "story/unit-fit3-i3-l11-u4/p7.png",
           "image_sha256": "2fe0c60196fba5fa3b7a61dc8c3c68a5a0c4ce930f16af007fc690eb6e3471f2",
           "list": {
@@ -366,7 +366,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "둥근 그릴, 손잡이 두 개, 짧은 안테나의 작은 주홍 레트로 라디오 하나가 풀밭에 있고 글자·소리선·기타는 없다.",
+          "why": "둥근 그릴·손잡이 둘·짧은 안테나의 작은 주황빨강 레트로 라디오 한 대가 풀밭에 있고 음표·글자는 없다.",
           "image": "story/unit-fit3-i3-l11-u4/p8.png",
           "image_sha256": "c0a66d92575b920b6c84b651b3682e4af0cd7e39053b5b0fdc265191fc067815",
           "list": {
