@@ -21,7 +21,7 @@ export function frequentWordsByUnit(island: 3 | 4 | 5, words: readonly FrequentW
 
 /**
  * 섬 3 몫 100낱말의 아이 화면용 짧은 뜻(띄어쓰기는 _). 그림은 P 낱말만 받는다(나머지는 그림으로 뜻이 서지 않는 말).
- * die 는 교육과정 목록에서 「죽음 — 5~8세 부적합」으로 뺀 낱말이라(curriculum-plan KCURR1_EXCLUSIONS) 문장 과녁으로 쓰지 않고 보기에만 둔다 — 사용자 결정 거리.
+ * die 는 교육과정 목록에서 「죽음 — 5~8세 부적합」으로 뺀 낱말이라(curriculum-plan KCURR1_EXCLUSIONS) 섬 3 활동에 아예 싣지 않는다(FREQUENT_EXCLUDED) — 목록(sha 고정)에는 남아 있고 최종 처리는 사용자 결정 거리.
  * colour·favourite 은 목록(책 말뭉치) 철자 그대로다(교육과정은 color·favorite 로 가르침).
  */
 const KO_TABLE = `me:나 them:그들 him:그 don't:하지_않다 oh:오(놀람) more:더 us:우리 i'm:나는_~이다 everyone:모두 these:이것들 teacher:선생님 can't:할_수_없다
@@ -36,7 +36,8 @@ farmer:농부 giggle:킥킥_웃다 aren't:~이_아니다 faster:더_빠른`
 export const FREQUENT_KO: Readonly<Record<string, string>> = Object.fromEntries(KO_TABLE.split(/\s+/).filter(Boolean).map(cell => { const at = cell.indexOf(':'); return [cell.slice(0, at), cell.slice(at + 1).replace(/_/g, ' ')] }))
 
 /**
- * 「문장 속 듣고 고르기」 문장 — 과녁 낱말만. 과녁 = 유닛의 그림 아닌 낱말 중 빈도 순위가 높은 것(그림 낱말이 있는 유닛 1개 · 없는 유닛 2개).
+ * 「문장 속 듣고 고르기」 문장 — 그림 아닌 낱말 전부(die 제외 68). 5일째 과녁 = 유닛의 그림 아닌 낱말 중 빈도 순위가 높은 것(그림 낱말이 있는 유닛 1개 · 없는 유닛 2개),
+ * 나머지 36은 그 레벨 되짚기 유닛(자리가 모자라면 다음 레벨 되짚기)의 과녁이다(phonics-island.ts reviewFrequent).
  * 문장은 짧은 생활 문형(Look at ___ · I ___ … · 부름말 + 명령)으로 쓰고, 정답은 문장 소리로 하나로 정해진다(보기 낱말이 문장 틀에 맞아도 들은 낱말이 정답).
  */
 export const FREQUENT_SENTENCES: Readonly<Record<string, string>> = {
@@ -65,9 +66,32 @@ export const FREQUENT_SENTENCES: Readonly<Record<string, string>> = {
   "i've": "I've got a new hat.", okay: 'Are you okay?',
   wonderful: 'What a wonderful day!', carefully: 'Hold the cup carefully.',
   giggle: 'The babies giggle and play.',
+  // 되짚기 유닛 과녁(5일째 과녁이 아닌 그림 아닌 낱말) — 유닛 순.
+  him: 'I gave him a hat.', "don't": "I don't like rain.",
+  us: 'Come with us.', "i'm": "I'm happy.",
+  these: 'These are my shoes.', "can't": "I can't find my bag.",
+  through: 'The cat ran through the door.', different: 'The two hats are different.',
+  special: 'Today is a special day.',
+  really: 'I really like you.', mr: 'Hello, Mr. Brown!',
+  ma: 'Ma, I am home!', sometimes: 'Sometimes I eat fish.',
+  grandpa: 'Grandpa, look at my kite!', scold: 'Please do not scold the dog.',
+  papa: 'Papa, look at the bird!',
+  mistake: 'Oops, I made a mistake.',
+  better: 'This one is better.', bigger: 'The dog is bigger than the cat.',
+  later: 'See you later!', suddenly: 'Suddenly, it began to rain.',
+  himself: 'He did it himself.', finally: 'We are finally home.',
+  someone: 'Someone is at the door.',
+  dear: 'Dear Mom, I love you.', grandmother: 'My grandmother bakes bread.',
+  "won't": "I won't be late.",
+  splash: 'Splash! The frog jumps in.', flap: 'Birds flap their wings.',
+  "doesn't": "She doesn't like milk.",
+  everywhere: 'There are toys everywhere.',
+  glow: 'The stars glow at night.',
+  roar: 'The lion can roar.', loudly: 'The dog barks loudly.',
+  "aren't": "We aren't sleepy.", faster: 'I can run faster.',
 }
-/** 문장 과녁으로 쓰지 않는 낱말(보기에만). */
-export const FREQUENT_NOT_TARGET: ReadonlySet<string> = new Set(['die'])
+/** 섬 3 활동에 싣지 않는 낱말(과녁·보기 모두) — die(교육과정 제외 낱말 · 사용자 결정 거리). */
+export const FREQUENT_EXCLUDED: ReadonlySet<string> = new Set(['die'])
 
 /** 파일 이름용(isKidsAsset 은 ' 를 받지 않는다): don't → don_t. 섬 3 낱말에 _ 는 없다. */
 export const frequentSlug = (word: string) => word.replace(/'/g, '_')

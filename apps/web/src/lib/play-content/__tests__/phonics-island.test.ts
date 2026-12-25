@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 import { validatePlayBundle } from '@/app/kids/_data/bundles'
 import { activityWords, expectedActivityResponse, rime, sentenceTokens, validSayFrame, validSentenceBlank } from '@/components/kids/contracts'
-import { FREQUENT_WORDS, FREQUENT_WORDS_SHA256 } from '../frequent-words'
+import { FREQUENT_EXCLUDED, FREQUENT_SENTENCES, FREQUENT_WORDS, FREQUENT_WORDS_SHA256 } from '../frequent-words'
 import { PHONICS_ISLAND_ART_ORDER, PHONICS_ISLAND_FREQUENT, PHONICS_ISLAND_FREQUENT_ART_ORDER, buildPhonicsIsland, phonicsFrequentWord, phonicsIslandAudioManifest, phonicsIslandFrequentArt, phonicsIslandUnits, phonicsIslandWord, phonicsIslandWordArt } from '../phonics-island'
 
 describe('파닉스 섬(섬 3) 생성기', () => {
@@ -24,11 +24,16 @@ describe('파닉스 섬(섬 3) 생성기', () => {
   it('계획한 활동 종류를 그대로 쓰고, 섬 3 새 활동(글자 바꾸기·철자·문장 그림·소리 나누기)이 모두 나온다', () => {
     const kinds = new Set(activities.map(a => a.kind))
     for (const kind of ['word-change', 'spell-pick', 'sentence-picture', 'word-sort'] as const) expect(kinds.has(kind), kind).toBe(true)
-    // 가르치는 유닛 5일째는 4번째 칸(따라 말하기) 자리와 7번째 칸이 자주 쓰는 낱말 활동이다(아래 describe).
-    const planned = phonicsIslandUnits().flatMap(u => u.activities.flatMap((kinds, day) => kinds.filter((_, slot) => !(u.kind === 'teach' && day === 4 && slot === 4))))
-    const frequent = manifest.courses.filter(c => c.dayInUnit === 5 && c.activities.length === 7).flatMap(c => [c.activities[4], c.activities[6]])
-    expect(frequent).toHaveLength(50)
-    expect(activities.filter(a => !frequent.includes(a)).map(a => a.kind).sort()).toEqual([...planned].sort())
+    // 자주 쓰는 낱말 활동(아래 describe)은 5번째 칸(따라 말하기) 자리를 바꾸거나 7번째 칸으로 붙는다 — 그 밖 칸은 계획 그대로 같은 자리.
+    const frequentSet = new Set(FREQUENT_WORDS.filter(e => e.island === 3).map(e => e.word))
+    const isFrequent = (a: (typeof activities)[number]) => activityWords(a).some(w => frequentSet.has(w.word))
+    for (const unit of phonicsIslandUnits()) for (const [day, kinds] of unit.activities.entries()) {
+      const course = manifest.courses.find(c => c.unitId === unit.id && c.dayInUnit === day + 1)!
+      const swapped = course.activities[4] && isFrequent(course.activities[4])
+      if (swapped) expect(kinds[4], course.id).toBe('repeat')
+      expect(course.activities.filter(a => !isFrequent(a)).map(a => a.kind), course.id).toEqual(kinds.filter((_, slot) => !(swapped && slot === 4)))
+    }
+    expect(activities.filter(isFrequent)).toHaveLength(50 + 36)
   })
 
   it('모든 새 낱말에 뜻·그림 칸이 있고 그림 순서는 251칸이다', () => {
@@ -109,15 +114,18 @@ describe('파닉스 섬 5일째 — 자주 쓰는 낱말 300 중 섬 3 몫', () 
     expect([...PHONICS_ISLAND_FREQUENT.keys()].sort()).toEqual([...teach].sort())
   })
 
-  it('섬 3 100낱말이 모두 제 유닛 5일째 활동에 실리고 다른 날·다른 유닛·되짚기 유닛에는 없다', () => {
+  it('섬 3 99낱말(die 제외)이 제 유닛 5일째에 실리고, 가르치는 유닛 1~4일·퀴즈에는 없으며 되짚기 유닛에는 이미 가르친 낱말만 온다', () => {
     const frequentSet = new Set(island3.map(e => e.word))
-    for (const unit of phonicsIslandUnits()) {
-      const mine = island3.filter(e => e.unit === unit.id).map(e => e.word)
+    const units = phonicsIslandUnits()
+    const taughtAt = new Map(island3.map(e => [e.word, units.findIndex(u => u.id === e.unit)]))
+    for (const [index, unit] of units.entries()) {
+      const mine = island3.filter(e => e.unit === unit.id && !FREQUENT_EXCLUDED.has(e.word)).map(e => e.word)
       for (const course of manifest.courses.filter(c => c.unitId === unit.id)) {
         const words = new Set(course.activities.flatMap(activityWords).map(w => w.word))
         const found = [...words].filter(w => frequentSet.has(w))
         if (course.dayInUnit === 5 && unit.kind === 'teach') expect(found.sort(), course.id).toEqual([...mine].sort())
-        else expect(found, course.id).toEqual([])
+        else if (unit.kind === 'teach') expect(found, course.id).toEqual([])
+        else for (const w of found) expect(taughtAt.get(w)!, `${course.id} ${w}`).toBeLessThan(index)
       }
       expect(manifest.quizzes.find(q => q.unitId === unit.id)!.questions.flatMap(q => q.choices.map(w => w.word)).filter(w => frequentSet.has(w)), unit.id).toEqual([])
     }
@@ -129,6 +137,43 @@ describe('파닉스 섬 5일째 — 자주 쓰는 낱말 300 중 섬 3 몫', () 
       const targets = course.activities.flatMap(a => expectedActivityResponse(a) ?? [])
       for (const e of island3.filter(e => e.unit === unit.id && e.kind === 'P')) expect(targets, `${unit.id} ${e.word}`).toContain(e.word)
     }
+  })
+
+  it('die 를 뺀 99낱말이 모두 어딘가의 정답이고, 정답 자리는 그 낱말을 가르친 유닛이거나 그 뒤다', () => {
+    const units = phonicsIslandUnits()
+    const unitIndex = new Map(units.map((u, i) => [u.id, i]))
+    // 정답 = 문장 빈칸 과녁 · 그림 잇기 차례(sound-compare 의 same/different 같은 응답 값은 낱말이 아니다).
+    const answeredAt = new Map<string, number[]>()
+    for (const course of manifest.courses) for (const a of course.activities) for (const w of a.kind === 'sentence-blank' || a.kind === 'picture-match' ? expectedActivityResponse(a) ?? [] : []) answeredAt.set(w, [...(answeredAt.get(w) ?? []), unitIndex.get(course.unitId ?? '')!])
+    const expected = island3.filter(e => !FREQUENT_EXCLUDED.has(e.word))
+    expect(expected).toHaveLength(99)
+    for (const e of expected) {
+      const at = answeredAt.get(e.word) ?? []
+      expect(at.length, e.word).toBeGreaterThan(0)
+      expect(Math.min(...at), e.word).toBeGreaterThanOrEqual(unitIndex.get(e.unit)!)
+    }
+    // 되짚기 유닛 과녁은 그 레벨 되짚기(자리·낱말 상한이 모자라면 다음 레벨 되짚기)다.
+    for (const e of expected) {
+      const at = answeredAt.get(e.word)!
+      if (!at.includes(unitIndex.get(e.unit)!)) for (const i of at) {
+        expect(units[i].kind, e.word).toBe('review')
+        expect(units[i].levelOrder - units[unitIndex.get(e.unit)!].levelOrder, e.word).toBeLessThanOrEqual(1)
+      }
+    }
+  })
+
+  it('die(교육과정 제외 낱말)는 섬 3 어디에도 실리지 않고 문장·소리도 없다', () => {
+    expect([...FREQUENT_EXCLUDED]).toEqual(['die'])
+    for (const course of manifest.courses) for (const a of course.activities) expect(activityWords(a).map(w => w.word), course.id).not.toContain('die')
+    expect(FREQUENT_SENTENCES.die).toBeUndefined()
+    expect(phonicsIslandAudioManifest(manifest).some(c => c.path.endsWith('/words/die.wav'))).toBe(false)
+  })
+
+  it('그림 아닌 낱말 68(die 제외)은 모두 문장이 있고 문장 속 그 낱말이 빈칸 하나다', () => {
+    const plain = island3.filter(e => e.kind !== 'P' && !FREQUENT_EXCLUDED.has(e.word))
+    expect(plain).toHaveLength(68)
+    expect(Object.keys(FREQUENT_SENTENCES).sort()).toEqual(plain.map(e => e.word).sort())
+    for (const e of plain) expect(sentenceTokens(FREQUENT_SENTENCES[e.word]).filter(t => t === e.word), e.word).toHaveLength(1)
   })
 
   it('모든 코스는 활동 7개 이하이고 계약·validatePlayBundle 을 통과한다', () => {
@@ -147,6 +192,7 @@ describe('파닉스 섬 5일째 — 자주 쓰는 낱말 300 중 섬 3 몫', () 
     }
     for (const unit of manifest.units) expect(unit.wordIds.length, unit.id).toBeLessThanOrEqual(24)
     for (const unit of phonicsIslandUnits().filter(u => u.kind === 'teach')) expect(day5(unit.id).activities, unit.id).toHaveLength(7)
+    for (const unit of phonicsIslandUnits().filter(u => u.kind === 'review')) for (const course of manifest.courses.filter(c => c.unitId === unit.id)) expect(course.activities, course.id).toHaveLength(7)
   })
 
   it('그림 규칙: P 낱말만 그림 칸(words-17 부터)을 받고 그림 아닌 낱말은 그림이 없다', () => {
@@ -170,11 +216,18 @@ describe('파닉스 섬 5일째 — 자주 쓰는 낱말 300 중 섬 3 몫', () 
     expect(PHONICS_ISLAND_ART_ORDER.some(w => PHONICS_ISLAND_FREQUENT_ART_ORDER.includes(w))).toBe(false)
   })
 
+  it('가르치는 유닛 1~4일 코스는 자주 쓰는 낱말 되짚기 전 그대로다(해시 고정)', () => {
+    const teach = new Set(phonicsIslandUnits().filter(u => u.kind === 'teach').map(u => u.id))
+    const courses = manifest.courses.filter(c => teach.has(c.unitId ?? '') && (c.dayInUnit ?? 0) <= 4)
+    expect(courses).toHaveLength(100)
+    expect(createHash('sha256').update(JSON.stringify(courses)).digest('hex')).toBe('1c3e902a8fc759857860a48f2d0b1bf629654373498e63275543b4940a7a1f96')
+  })
+
   it('줄임말 소리 파일은 _ 로 바꾼 이름이고 음성 목록 원고는 원래 꼴·문장이다', () => {
     const clips = phonicsIslandAudioManifest(manifest)
     expect(phonicsFrequentWord("don't").audio).toBe('/kids/media/phonics-island/words/don_t.wav')
     expect(clips.find(c => c.path.endsWith('/words/don_t.wav'))?.text).toBe("don't")
-    for (const e of island3) expect(clips.some(c => c.role === 'word' && c.text === e.word), e.word).toBe(true)
+    for (const e of island3) expect(clips.some(c => c.role === 'word' && c.text === e.word), e.word).toBe(!FREQUENT_EXCLUDED.has(e.word))
     for (const a of manifest.courses.flatMap(c => c.activities)) if (a.kind === 'sentence-blank') expect(clips.find(c => c.path === a.audio)?.text, a.id).toBe(a.text)
   })
 })

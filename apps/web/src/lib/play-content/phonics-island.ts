@@ -8,7 +8,7 @@ import { KIDS_UNIT_QUIZZES } from '@/app/kids/_data/quiz-catalog'
 import { activityWords, isKidsWordReady, rime, sentenceTokens, type KidsActivity, type KidsLetter, type KidsWord } from '@/components/kids/contracts'
 import { appendFactoryUnit, assemblePlayUnit, factoryAssets, type FactoryManifest, type PlayUnitSpec } from '@/lib/play-factory/model'
 import { CURRICULUM_UNITS, type CurriculumUnitPlan } from './curriculum-plan'
-import { FREQUENT_KO, FREQUENT_NOT_TARGET, FREQUENT_SENTENCES, frequentFromSlug, frequentSlug, frequentWordsByUnit, type FrequentWord } from './frequent-words'
+import { FREQUENT_EXCLUDED, FREQUENT_KO, FREQUENT_SENTENCES, frequentFromSlug, frequentSlug, frequentWordsByUnit, type FrequentWord } from './frequent-words'
 import { josa } from './josa'
 import { letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, readPickActivity, rhymeMatchActivity, sentencePictureActivity, spellPickActivity, wordChangeActivity } from './letter-frames'
 import { LETTERS } from './letters'
@@ -22,7 +22,7 @@ const CURRICULUM_MEDIA = '/kids/media/curriculum'
 /** 섬 3 레벨(교육과정 레벨 11~15)을 섬 안 순서 1~5로. */
 const FIRST_LEVEL = 11
 const LEVEL_TITLES = ['두 글자 한 소리 항구 sh ch th ck', '이어진 자음 다리 bl cr st nd', '마법의 e 등대 a_e i_e o_e', '모음 짝꿍 시장 ai ee oa oo ou', 'r 모음 축제 ar or er oi y'] as const
-/** 유닛에 쓰이는 낱말 상한 — 교육과정 낱말 20 + 5일째 자주 쓰는 낱말 넷. */
+/** 유닛에 쓰이는 낱말 상한 — 교육과정 낱말 20 + 5일째 자주 쓰는 낱말 넷(되짚기 유닛은 레벨 낱말 + 되짚는 자주 쓰는 낱말). 공장(model.ts)도 24에서 멈춘다. */
 const SPEC_CAP = 24
 
 /**
@@ -361,37 +361,75 @@ function activityFor(kind: Kind, ctx: UnitContext, day: number, slot: number): K
  * · 그 밖(S·R·A·C·F·N) → sentence-blank(문장을 듣고 빈칸 낱말 고르기). 줄임말(R)은 문장 속에서만 뜻이 서고, 소리 흉내(N splash)·동작(A)·비교(C)·부름말(F)도
  *   그림 하나로 고정되지 않아 문장 소리로 듣게 한다. say-frame 은 보기를 그림으로만 보여 그림 없는 낱말끼리 구별되지 않고, sight-pop 은 줄임말을 막고 V0 검사를 건너뛰어 쓰지 않는다.
  * · 문장 과녁은 그림 아닌 낱말 중 빈도 순위가 높은 것(그림 낱말 있는 유닛 1 · 없는 유닛 2) — 나머지 그림 아닌 낱말은 같은 활동의 보기로 실린다.
- * 보기를 채울 낱말은 이 유닛에서 이미 쓴 섬 3 낱말만 써서 유닛 낱말 수는 꼭 넷만 는다.
+ * 보기를 채울 낱말은 이 유닛에서 이미 쓴 섬 3 낱말만 써서 유닛 낱말 수는 꼭 넷만 는다(die 는 빼서 셋).
+ * 과녁이 되지 못한 그림 아닌 낱말(leftover)은 되짚기 유닛의 과녁으로 넘긴다(reviewFrequent).
  */
 const FREQUENT_DAY = 4
+const frequentOrder = <T extends { word: string }>(items: T[], key: string) => [...items].sort((a, b) => seed(a.word + key) % 7 - seed(b.word + key) % 7 || a.word.localeCompare(b.word))
 const FREQUENT_SWAP_SLOT = 4
-function frequentActivities(ctx: UnitContext, frequent: readonly FrequentWord[], known: readonly KidsWord[]): [KidsActivity, KidsActivity] {
+function frequentActivities(ctx: UnitContext, frequent: readonly FrequentWord[], known: readonly KidsWord[]): { activities: [KidsActivity, KidsActivity]; leftover: FrequentWord[] } {
   const unitId = ctx.unit.id
   if (frequent.length !== 4) throw new Error(`${unitId}: 자주 쓰는 낱말은 넷이어야 합니다(${frequent.length}).`)
   const pictured = frequent.filter(entry => entry.kind === 'P').map(entry => phonicsFrequentWord(entry.word))
-  const plain = frequent.filter(entry => entry.kind !== 'P')
-  const targets = plain.filter(entry => !FREQUENT_NOT_TARGET.has(entry.word)).sort((x, y) => x.rank - y.rank).slice(0, pictured.length ? 1 : 2)
+  const plain = frequent.filter(entry => entry.kind !== 'P' && !FREQUENT_EXCLUDED.has(entry.word))
+  const targets = [...plain].sort((x, y) => x.rank - y.rank).slice(0, pictured.length ? 1 : 2)
   const rest = plain.filter(entry => !targets.includes(entry)).map(entry => phonicsFrequentWord(entry.word))
-  const order = <T extends { word: string }>(items: T[], key: string) => [...items].sort((a, b) => seed(a.word + key) % 7 - seed(b.word + key) % 7 || a.word.localeCompare(b.word))
-  const blank = (entry: FrequentWord, slot: number): KidsActivity => {
-    const text = FREQUENT_SENTENCES[entry.word]
-    if (!text) throw new Error(`${unitId}: 과녁 낱말 「${entry.word}」의 문장이 frequent-words.ts FREQUENT_SENTENCES 에 없습니다.`)
-    const tokens = sentenceTokens(text)
-    const target = phonicsFrequentWord(entry.word)
-    const pads = known.filter(w => !tokens.includes(w.word))
-    const choices = uniqueByWord([target, ...rest, ...pads]).slice(0, 3)
-    const guide = guideFor('sentence-blank')
-    return { id: `draft-${FREQUENT_DAY}-${slot}`, kind: 'sentence-blank', instruction: guide.text, instructionAudio: guide.audio, audio: frequentSentenceAudio(entry.word), text, blank: tokens.indexOf(entry.word), target, choices: order(choices, unitId) }
-  }
+  const blank = (entry: FrequentWord, slot: number): KidsActivity => frequentBlank(entry, rest, known, FREQUENT_DAY, slot, unitId)
   const match = (slot: number): KidsActivity => {
     const pads = uniqueByWord([...known.filter(w => KO[w.word]?.pos === 'n'), ...known]).filter(w => w.picture)
     const sequence = pictured.length >= 2 ? pictured : [...pictured, pads[0]]
     const choices = uniqueByWord([...sequence, ...pads]).slice(0, 4)
     const guide = guideFor('picture-match')
-    return { id: `draft-${FREQUENT_DAY}-${slot}`, kind: 'picture-match', instruction: guide.text, instructionAudio: guide.audio, sequence: order(sequence, `${unitId}-s`), choices: order(choices, unitId) }
+    return { id: `draft-${FREQUENT_DAY}-${slot}`, kind: 'picture-match', instruction: guide.text, instructionAudio: guide.audio, sequence: frequentOrder(sequence, `${unitId}-s`), choices: frequentOrder(choices, unitId) }
   }
   const last = ctx.unit.activities[FREQUENT_DAY].length
-  return pictured.length ? [match(FREQUENT_SWAP_SLOT), blank(targets[0], last)] : [blank(targets[0], FREQUENT_SWAP_SLOT), blank(targets[1], last)]
+  const activities: [KidsActivity, KidsActivity] = pictured.length ? [match(FREQUENT_SWAP_SLOT), blank(targets[0], last)] : [blank(targets[0], FREQUENT_SWAP_SLOT), blank(targets[1], last)]
+  return { activities, leftover: plain.filter(entry => !targets.includes(entry)) }
+}
+
+/** 문장 속 듣고 고르기 하나 — 보기 = 과녁 + others(앞) + pads, 문장 안 낱말은 보기에서 뺀다(정답 하나). */
+function frequentBlank(entry: FrequentWord, others: readonly KidsWord[], pads: readonly KidsWord[], day: number, slot: number, key: string): KidsActivity {
+  const text = FREQUENT_SENTENCES[entry.word]
+  if (!text) throw new Error(`${key}: 과녁 낱말 「${entry.word}」의 문장이 frequent-words.ts FREQUENT_SENTENCES 에 없습니다.`)
+  const tokens = sentenceTokens(text)
+  const target = phonicsFrequentWord(entry.word)
+  const choices = uniqueByWord([target, ...[...others, ...pads].filter(w => !tokens.includes(w.word))]).slice(0, 3)
+  const guide = guideFor('sentence-blank')
+  return { id: `draft-${day}-${slot}`, kind: 'sentence-blank', instruction: guide.text, instructionAudio: guide.audio, audio: frequentSentenceAudio(entry.word), text, blank: tokens.indexOf(entry.word), target, choices: frequentOrder(choices, key) }
+}
+
+/**
+ * 되짚기 유닛의 자주 쓰는 낱말 — 앞 가르치는 유닛에서 과녁이 못 된 그림 아닌 낱말(가르친 순)을 문장 속 듣고 고르기 과녁으로 다시 만난다.
+ * 자리: 날마다 7번째 칸을 하나 더하고, 낱말이 다섯보다 많으면 5번째 칸 따라 말하기(repeat) 자리를 앞 날부터 바꾼다(가르치는 유닛 5일째와 같은 바꿈).
+ * 보기는 같은 유닛에 실린 다른 자주 쓰는 낱말(모두 이미 가르친 말)로 채워 유닛 낱말 수는 과녁 수만큼만 는다.
+ * 넣을 수 있는 수 = min(자리 9, 낱말 상한 24 − 이미 쓴 낱말) — 못 넣은 낱말은 다음 레벨 되짚기 유닛으로 넘긴다.
+ */
+const REVIEW_SWAP_SLOT = 4
+function reviewFrequentCapacity(unit: CurriculumUnitPlan, usedCount: number): number {
+  const swappable = unit.activities.filter(kinds => kinds[REVIEW_SWAP_SLOT] === 'repeat' && kinds.length < 7).length
+  return Math.max(0, Math.min(unit.activities.filter(kinds => kinds.length < 7).length + swappable, SPEC_CAP - usedCount))
+}
+function reviewFrequent(ctx: UnitContext, dayPlans: { objective: string; activities: KidsActivity[] }[], words: readonly FrequentWord[]): void {
+  const unit = ctx.unit
+  const placed = words.map(entry => phonicsFrequentWord(entry.word))
+  const swapDays = unit.activities.flatMap((kinds, day) => (kinds[REVIEW_SWAP_SLOT] === 'repeat' ? [day] : [])).slice(0, Math.max(0, words.length - unit.activities.length))
+  // 자리 차례: 날 순 · 그날 안에서는 바꾸는 5번째 칸 → 새 7번째 칸.
+  const slots = unit.activities.flatMap((kinds, day) => [...(swapDays.includes(day) ? [{ day, slot: REVIEW_SWAP_SLOT }] : []), { day, slot: kinds.length }])
+  if (slots.length < words.length) throw new Error(`${unit.id}: 되짚기 자리 ${slots.length}칸에 자주 쓰는 낱말 ${words.length}개를 다 넣지 못합니다.`)
+  const touched = new Set<number>()
+  words.forEach((entry, i) => {
+    const { day, slot } = slots[i]
+    const others = rotate(placed.filter(w => w.word !== entry.word), i)
+    const activity = frequentBlank(entry, others, [], day, slot, unit.id)
+    const list = dayPlans[day].activities
+    if (slot === REVIEW_SWAP_SLOT) list[slot] = activity
+    else list.push(activity)
+    touched.add(day)
+  })
+  for (const day of touched) {
+    if (dayPlans[day].activities.length > 7) throw new Error(`${unit.id}: ${day + 1}일 활동이 7개를 넘습니다.`)
+    dayPlans[day].objective = `${dayPlans[day].objective} · 자주 쓰는 낱말`
+  }
 }
 
 const DAY_OBJECTIVES = ['소리 글자 만나기', '끝소리 짝과 다른 소리', '글자 바꿔 새 낱말 읽기', '읽고 잇고 문장 그림 고르기', '책 읽고 소리 무리 나누기'] as const
@@ -399,7 +437,11 @@ const REVIEW_OBJECTIVES = ['레벨 낱말 읽고 고르기', '소리 무리 나�
 
 /** 섬 3의 30 유닛 명세 — 활동 종류는 계획(unit.activities)을 그대로 따른다. */
 export function phonicsIslandSpecs(): PlayUnitSpec[] {
-  return unitContexts().map(ctx => {
+  // 가르치는 유닛에서 과녁이 못 된 자주 쓰는 낱말 — 되짚기 유닛이 가르친 순으로 받는다.
+  let waiting: FrequentWord[] = []
+  const contexts = unitContexts()
+  const lastReview = contexts.filter(c => c.unit.kind === 'review').at(-1)?.unit.id
+  return contexts.map(ctx => {
     const { unit } = ctx
     const label = PATTERNS[unit.id]?.ko ?? unit.title
     const objectives = unit.kind === 'review' ? REVIEW_OBJECTIVES : DAY_OBJECTIVES
@@ -413,10 +455,11 @@ export function phonicsIslandSpecs(): PlayUnitSpec[] {
       const kept = dayPlans.flatMap((d, i) => d.activities.filter((_, slot) => !(i === FREQUENT_DAY && slot === FREQUENT_SWAP_SLOT)))
       const usedWords = new Set(kept.flatMap(activityWords).map(w => w.word))
       const known = ctx.pool.filter(w => usedWords.has(w.word))
-      const [swap, added] = frequentActivities(ctx, frequent, known)
+      const { activities: [swap, added], leftover } = frequentActivities(ctx, frequent, known)
+      waiting = [...waiting, ...leftover]
       day.activities = [...day.activities.slice(0, FREQUENT_SWAP_SLOT), swap, ...day.activities.slice(FREQUENT_SWAP_SLOT + 1), added]
       day.objective = `${day.objective} · 자주 쓰는 낱말`
-    } else if (frequent) throw new Error(`${unit.id}: 되짚기 유닛에는 자주 쓰는 낱말을 두지 않습니다.`)
+    } else if (frequent) throw new Error(`${unit.id}: 되짚기 유닛은 자주 쓰는 낱말 목록에 없어야 합니다(앞 유닛 낱말을 되짚기만 한다).`)
     const quizQuestions = Array.from({ length: 5 }, (_, q) => {
       const answer = ctx.core[(q * 3 + ctx.index) % ctx.core.length]
       const others = rotate(ctx.pool.filter(w => w.word !== answer.word), q * 2 + ctx.index).slice(0, 2)
@@ -424,6 +467,12 @@ export function phonicsIslandSpecs(): PlayUnitSpec[] {
       choices.splice((ctx.index + q) % 3, 0, answer)
       return { id: `${unit.id}-q-${q + 1}`, answer: answer.word, promptAudio: `${PHONICS_ISLAND_MEDIA}/check-${unit.id}-${q + 1}.wav`, choices }
     })
+    if (unit.kind === 'review' && waiting.length) {
+      const before = new Set([...dayPlans.flatMap(d => d.activities.flatMap(activityWords).map(w => w.word)), ...quizQuestions.flatMap(q => q.choices.map(w => w.word))])
+      const take = unit.id === lastReview ? waiting.length : reviewFrequentCapacity(unit, before.size)
+      reviewFrequent(ctx, dayPlans, waiting.slice(0, take))
+      waiting = waiting.slice(take)
+    }
     const order = new Map(ctx.pool.map((w, i) => [w.word, i]))
     const used = [...new Set([...dayPlans.flatMap(d => d.activities.flatMap(activityWords).map(w => w.word)), ...quizQuestions.flatMap(q => q.choices.map(w => w.word))])].sort((x, y) => (order.get(x) ?? 99) - (order.get(y) ?? 99) || x.localeCompare(y))
     if (used.length > SPEC_CAP) throw new Error(`${unit.id}: 쓰인 낱말 ${used.length}개가 유닛 상한 ${SPEC_CAP}을 넘습니다(${used.filter(w => !order.has(w)).join(",")} · 묶음 ${[...order.keys()].join(",")}).`)
