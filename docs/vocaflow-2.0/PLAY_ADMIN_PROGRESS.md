@@ -2,6 +2,22 @@
 
 **2026-12-24 오늘 열린 책 27권 더함(개발 · 누계 읽어 줄 책 56) — 섬 1 유닛 1~5 다섯 편 모두 열림(처음 코스 1→2 · 2→6 · 3→11 · 4→16 · 5→21) · 낭독 요청 92 → publish 꾸러미 27 · 관문 통과 27/79(유닛 맞춤 15 · 구간 가 2 · 섬 2 유닛 맞춤 10) · 개발 발행 27 · 클립 점검 92/92 · course-baseline 같음 · 섬 2·3 남은 47편은 12-25~12-31 어림** (12-23: 29권 · 10차)
 
+## 열리는 책 21차(2026-12-25 오후) — Elephant 내림 · 전수 듣기 · 이름 5권 · 섬 3 다시 쓰기 · 섬 3 사전 계획 · 배치 다 거둠
+
+- **적용(승인)**: The Elephant and Me 개발 발행 내림(계획 sha `f85615df…`) → 새 sha `02eb55e4…`(status draft 그대로 · 운영에 안 열림). p07s1 한 문장은 고침 길 맨 앞(`c68e8be296c96351` · 승인)으로 넣었다. 앞선 넣기가 대기열·장부에서 사라져 13:3x에 다시 넣고 다시 읽어 확인했다(원인 아래).
+- **premeet.names 5권 적용(승인 · sha `08b391f5…` · 백업 5행)**: 앞뒤 다리 판정은 5/5 같음. 고르기는 영향 없음(`readAloudChoice`는 premeet.words만 씀). 아는 낱말 비율 +1~5점 → 되돌릴 것 없음. 이름 없는 76권 중 71권은 정말 이름이 없고, 5권은 규칙이 놓쳤다(사전에 있는 낱말이 이름으로 쓰임: Mr Sloth · Pula · Pip ×3, Pip Snack은 제목에만 있어 못 더함) — `reviews/r21/names/`.
+- **전수 듣기(쓰기 0 · `reviews/r21/audit/`)**: 개발 열린 책 중 문장 낭독이 있는 85권 전부(표본 아님). clear 958클립 + story 82클립을 러너와 다른 모델로 받아 적음(앞 13권 gemini-pro-latest, 나머지 gemini-3.7-flash — pro 두 이름 모두 오늘 한도 429).
+  - 읽어 줄 책 73권: **732/732 일치**.
+  - 뜻이 바뀐 어긋남: 부정어 0 · 수 1 · 다른 문장 7 → **3권**. Gappu Can't Dance(clear 4: 이웃 문장으로 밀림) · Cube Cat, Cone Cat(clear 「PYRAMID 5.」→「Cube」, story 「RHOMBUS kite」→「square board」) · Angry Akku(story p13s6 다른 문장).
+  - 이름만 어긋남 1(Hugs in the City story p02s1 「Ben」 빠짐) → 기록만.
+  - **내리기 계획(쓰기 멈춤)** `unrelease-plan-21.json` 묶음 sha `f5cef8efe3d2fec004754e6c98a4807bc3f29cc36ed3f3ab4319bbbd16a79aa0`. 책별 sha: Angry Akku `92a9710d…` · Gappu `63abe238…` · Cube Cat `728e270a…` → `dev-unrelease.mts --bundle <id> --commit --confirm-sha <책별 sha>`.
+  - no_clip(clear 195 · story 326)은 읽어 줄 책이 아닌 12권의 낭독 범위 빈칸이다. 제품이 `narrationMissing`/`clearMissing`으로 표시하고 섬 1~2 듣기에서 뺀다(계약 §12) → 내리기 사유에서 뺌.
+  - **관문 제안** `GATE_PROPOSAL_meaning.md`: 다른 모델 · 전수 · 같은 clips sha · 뜻 바뀐 어긋남 0인 판정 기록을 관문 입력으로(적용 안 함).
+- **배치**: 새 제출 없음. 거두기 61회로 **남은 요청 0**. 책 길 판정 `batch-lanes` 계획만 → 대화형으로 옮길 책 다수(섞임 책 포함) · 옆으로 옮길 클립 1,357 · 다시 넣을 문장 1,357, 계획 sha `082faeb3…` (`lanes-plan-21.json`). 적용하면 대화형 몫으로 며칠 분량이라 쓰기 전 결정이 필요하다. 묶음 상한 9문장(메인 `65cda4446`) · 받아 적은 토막으로 자르기(`e0a9f75fd`).
+- **대기열 덮어쓰기 원인과 고침(메인)**: `readJsonFile`이 어떤 오류에든 fallback을 돌려줬고, 장부 fallback은 잠금 전에 읽은 옛 장부였다. Windows에서 막 rename된 큰 파일을 읽다 실패하면 옛 값으로 덮을 수 있었다. 이제 파일이 없을 때만 fallback을 쓰고, 그 밖에는 다시 읽다 멈춘다. requeue는 쓴 뒤 다시 읽어 확인한다. 시험 164/164. 정확히 어느 run이 덮었는지는 잠금 순서로는 확정하지 못함.
+- **섬 3 보류 3편 다시 쓰기**(3-3 · 3-21 · 3-23, 3-23은 premeet birthday·for 사용): 검사 스크립트는 3/3 통과. Codex(실제 실행) 판정 0/3 — 각각 그림에 없는 내용을 단정하는 한 문장('The weather is hot.' · 'old'/'Kick the ball low!' · 'My house is in the town.'). Claude 판정은 쓴 쪽과 같은 에이전트라 독립이 아님. 계속 보류 — `reviews/r21/isl3-rewrite/`.
+- **섬 3 사전(계획만 · 쓰기 멈춤)**: 두 AI 모두 OK 185낱말(level 2→0 154 · 새로 넣음 31 · kid_safe NULL→true 84) — `20261225150000_play_phonics_island_words.sql` sha `38c8b2e1…`. 되돌리기 sha `3e2b40bd…`는 새로 넣은 31행을 DELETE하므로 따로 명시 승인이 필요하다. 자주 쓰는 낱말 `…150100` 44낱말 sha `397c072b…`(18낱말은 shared_dictionary 행 없음). Gemini 2청크(02·05)는 429로 판정이 없어 50낱말이 빠짐 → 17시 이후 다시. 소리 범위: 자주 쓰는 100 포함 667클립 · 재사용 뒤 30요청(9문장 상한) — `reviews/r21/isl3dict/`.
+
 ## 열리는 책 20차(2026-12-25 낮) — 낭독 12권 적용 · 개발 발행 11 · 배치 원인 · R3 · 섬 3 준비 · 이야기 없는 유닛
 
 - **적용(승인 · 계획 sha `4c0b5f9d…`)**: `cli.mjs publish --set clear --books <12> --commit` → 꾸러미 씀 12(앞 백업 12행). 관문 개발 발행은 유닛 맞춤·구간 가·나만 — 12권 중 Alidu's family visits the zoo(r17 `band:'da'`)는 뺌 → `read-aloud-release-r6.mts --only`(새 거름 · 커밋 `7c4a4590e`) 후보 11 · 통과 11 · 계획 sha `0cb11cfc…` → **개발 발행 11**(섬 2 유닛 맞춤 8 · 섬 3 유닛 맞춤 2 · 자체 The Elephant and Me 1 · 앞 백업 11행) · `reviews/r20/release-plan-20.json`.
