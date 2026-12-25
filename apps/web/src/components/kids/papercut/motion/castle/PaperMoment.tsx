@@ -4,6 +4,7 @@
 'use client'
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
+import { guardedCover } from '../guard'
 import { PixiStage } from '../PixiStage'
 import { STAGE, type Fit, type GateAssets } from './gate-scene'
 import { buildMomentScene, type MomentHandle, type MomentHooks, type MomentName } from './moment-scene'
@@ -86,7 +87,7 @@ export const PaperTransition = forwardRef<PaperTransitionHandle, { atlas: string
       const s = scene.current
       if (!s || busy.current) { await onCovered(); return } // 그림이 없으면 전환 없이 바로 넘어간다
       busy.current = true; setOn(true)
-      try { await s.run(kind, onCovered) } finally { busy.current = false; setOn(false) }
+      try { await guardedCover(f => s.run(kind, f), onCovered) } finally { busy.current = false; setOn(false) }
     },
   }), [])
   return <div aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 40, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }}><PixiStage name="paper-transition" build={build} reduced={reduced} paused={!on} onReady={onReady} /></div>

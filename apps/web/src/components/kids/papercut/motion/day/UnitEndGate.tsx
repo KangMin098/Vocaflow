@@ -1,0 +1,79 @@
+// apps/web/src/components/kids/papercut/motion/day/UnitEndGate.tsx
+// 유닛 마침 — 유닛의 마지막 날, 하루 마침 화면 앞에서 그 섬에 깃발 하나가 꽂힌다(지도가 마친 유닛에 세우는 깃발과 같은 그림).
+// 매일의 마침(책이 덮이고 도장)은 앱의 것이고 여기서 겹치지 않는다. 기록·보상을 만들지 않는다.
+// 꺼짐(enabled=false) · 마지막 날이 아님 · 표에 없는 유닛 · 그림이 늦음 → 곧바로 children. 마침 화면을 막지 않는다.
+'use client'
+import dynamic from 'next/dynamic'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import type { KidsCourse } from '@/components/kids/contracts'
+import { useKidsAudio } from '@/components/kids/useKidsAudio'
+import { reducedMotion } from '../../PapercutRoot'
+import type { FlagInput } from '../world/island-scene'
+import { endsUnit, unitFlagLength, unitPlace, unitWord } from './unit-end'
+
+const P = '/kids/papercut'
+const loadFlag = () => import('../world/IslandOpening').then(m => m.UnitFlag)
+const loadPlan = () => Promise.all([import('@/lib/play-content/curriculum-plan'), import('../../game-art/word-art.generated')])
+const UnitFlag = dynamic(loadFlag, { ssr: false })
+const SEA = {
+  bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const,
+  clouds: [`${P}/map-cloud-a.webp`, `${P}/map-cloud-b.webp`, `${P}/map-cloud-c.webp`] as const, boat: `${P}/map-boat.webp`,
+  pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit.webp`, pipCheer: `${P}/pip-pose-cheer.webp`,
+}
+const FLAGS = [`${P}/flag-a.webp`, `${P}/flag-b.webp`, `${P}/flag-c.webp`] as const
+const islandArt = (n: number) => `${P}/map-island-${n}.webp`
+/** 이보다 오래 준비가 안 되면 기다리지 않고 마침 화면으로 */
+export const FLAG_WAIT_MS = 1800
+/** 소리가 끝났다는 소식이 없어도 이만큼만 기다린다 */
+const SAY_LIMIT_MS = 5000
+/** 다 본 뒤 잠깐 머무는 시간 */
+const REST_MS = 700
+
+async function plan(course: KidsCourse) {
+  const [table, art] = await loadPlan()
+  const place = unitPlace(course.unitId ?? '', table.CURRICULUM_UNITS)
+  return place ? { place, said: unitWord(course, art.WORD_ART) } : null
+}
+/** 마지막 활동에 들어갈 때 부른다 — 깃발 장면의 코드와 그림을 미리 받아 빈 화면을 없앤다. 유닛의 마지막 날이 아니면 아무것도 받지 않는다. */
+export function prefetchUnitEnd(course: KidsCourse): void {
+  if (!endsUnit(course)) return
+  void Promise.all([plan(course), loadFlag(), import('pixi.js')]).then(([p]) => {
+    if (!p) return
+    for (const src of [SEA.bg, ...SEA.waves, ...SEA.clouds, SEA.boat, SEA.pipSheet, SEA.pipSit, SEA.pipCheer, ...FLAGS, islandArt(p.place.islandNo), ...(p.said ? [p.said.picture] : [])]) { const img = new Image(); img.src = src }
+  }).catch(() => undefined)
+}
+
+type Show = { flag: FlagInput; line?: { text: string; audio: string }; length: 'full' | 'short'; reduced: boolean }
+export function UnitEndGate({ course, enabled, children }: { course: KidsCourse; /** 움직임이 켜졌는가(코스 스냅샷의 motion) */ enabled: boolean; children: ReactNode }) {
+  const [state, setState] = useState<'ask' | Show | 'done'>(() => (enabled && endsUnit(course) ? 'ask' : 'done'))
+  const { play } = useKidsAudio(4000)
+  const ready = useRef(false), rest = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const finish = useCallback(() => setState('done'), [])
+  const waiting = state !== 'done'
+  useEffect(() => {
+    if (state !== 'ask') return
+    let live = true
+    plan(course).then(p => {
+      if (!live) return
+      if (!p) { finish(); return }
+      let storage: Storage | null = null
+      try { storage = window.localStorage } catch { storage = null }
+      setState({ flag: { ...p.place, flags: FLAGS, picture: p.said?.picture }, line: p.said ? { text: p.said.word.word, audio: p.said.word.audio } : undefined, length: unitFlagLength(storage, new Date()), reduced: reducedMotion() })
+    }, () => { if (live) finish() })
+    return () => { live = false }
+  }, [course, finish, state])
+  useEffect(() => {
+    if (!waiting) return
+    const late = setTimeout(() => { if (!ready.current) finish() }, FLAG_WAIT_MS)
+    return () => { clearTimeout(late); if (rest.current) clearTimeout(rest.current) }
+  }, [finish, waiting])
+  if (state === 'done') return <>{children}</>
+  const line = state === 'ask' ? undefined : state.line
+  return (
+    <div data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
+      {state !== 'ask' && <UnitFlag assets={SEA} island={islandArt(state.flag.islandNo)} flag={state.flag} length={state.length} reduced={state.reduced}
+        line={line && { text: line.text, play: () => new Promise<void>(res => { setTimeout(res, SAY_LIMIT_MS); void play(line.audio, { rate: 1, onEnd: () => res() }) }) }}
+        onReady={() => { ready.current = true }} onEnd={() => { rest.current = setTimeout(finish, REST_MS) }} />}
+    </div>
+  )
+}

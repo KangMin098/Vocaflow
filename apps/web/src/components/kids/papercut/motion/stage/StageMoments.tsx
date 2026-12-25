@@ -2,6 +2,7 @@
 // SentenceTrain: 완성한 문장이 기차가 되어 떠난다 · BookPopup: 책을 펼치고 덮는 순간 · WorldTransition: 책장 넘김·굴림길·접힘.
 'use client'
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { guardedCover } from '../guard'
 import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import { PixiStage, type SceneContext } from '../PixiStage'
 import type { CoverKind } from './covers'
@@ -30,7 +31,7 @@ export const WorldTransition = forwardRef<WorldTransitionRef, { art: StageArtUrl
       const s = scene.current
       if (!s || busy.current) { await onCovered(); return }
       busy.current = true; setOn(true)
-      try { await s.run(kind, onCovered) } finally { busy.current = false; setOn(false) }
+      try { await guardedCover(f => s.run(kind, f), onCovered) } finally { busy.current = false; setOn(false) }
     },
   }), [])
   return <div aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 42, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }}><PixiStage name="world-transition" build={build} reduced={reduced} paused={!on} onReady={onReady} /></div>

@@ -10,7 +10,9 @@
 | 3 | 앱 | R16: 섬 1 듣기 활동의 정답 자리가 고정돼 있다 | **닫음** |
 | 4 | 어드민 | 섬 1 이야기 아홉 편에 모자란 낭독 19문장 | 기다림 |
 | 5 | 조율 | 합치기 요청 · 통합 설계서 고칠 곳 | 합치기 받음 · 설계서 기다림 |
-| 6 | 앱 | 통합 가지의 `test:play` 실패 둘 | 기다림 |
+| 6 | 앱 | 통합 가지의 `test:play` 실패 둘 | **닫음** |
+| 7 | 앱 | **유닛 깃발 — `PlayCourseView` 세 줄 + 이 가지 합치기** | 기다림 |
+| 8 | 앱 | 「한 번 더」 화면만 옛 그림이다 | 기다림 |
 
 ---
 
@@ -122,5 +124,21 @@
 | `child-surface-no-korean` | `PlayGuardianDecodeCheck.tsx` 의 한국어 열 곳이 보호자 허용 목록에 없다. 보호자 화면이면 목록에 더하고, 아이가 보는 화면이면 글을 바꾼다 |
 | `play-spaces` 「uses the current source unit for free chants」 | 「다른 유닛 챈트 고르기」라는 단추를 찾지 못한다. 화면 글을 영어로 바꾼 뒤 시험이 옛 이름으로 남은 것으로 보인다(확인하지 않음) |
 
+- **상태:** 닫음
+- **답:** 앱 세션이 고침(`9842917b8` 등). 다시 돌려 둘 다 통과.
+
+## 7. 앱 ← 유닛 깃발
+
+- **왜:** 유닛 마침을 비워 둔 까닭(섬 1에 맞는 그림이 없음)이 풀렸다. 성 대신 **지도와 같은 깃발**이 그 섬에 꽂힌다.
+- **할 것:** ① 이 가지를 합친다(새 파일과 움직임 폴더뿐). ② `git apply docs/vocaflow-2.0/play-world/unit-end-gate.patch` — `PlayCourseView.tsx` 에서 `renderComplete` 를 `UnitEndGate` 로 감싸고, 마지막 활동에서 `prefetchUnitEnd` 를 부른다. `PLAY_MOTION_ENABLED` 가 꺼져 있으면(`data.motion` 없음) 지금과 똑같다.
+- **같이 들어오는 것:** 전환 셋의 안전줄(`motion/guard.ts`). `useMotionCover` 는 고치지 않아도 된다.
+- **보는 법:** `/dev/play-day` · `?unit=first-picnic`(레벨 끝) · `?motion=off`.
+- **상태:** 기다림
+- **답:**
+
+## 8. 앱 ← 「한 번 더」 화면만 옛 그림이다
+
+- 종이 모습(papercut)으로 코스를 하다가 틀린 낱말이 있으면, 끝에 `PlayOnceMore` 가 **옛 모습**(만화풍 나무와 흰 카드)으로 나온다. 앞뒤 화면과 그림체가 갑자기 달라진다. `KidsCoursePlayer` 가 `PapercutRoot` 밖에서 그리기 때문으로 보인다.
+- 움직임과는 상관없고, 켜고 끄는 것과도 상관없다. `/dev/play-day` 에서 첫 문제를 일부러 틀리면 볼 수 있다.
 - **상태:** 기다림
 - **답:**

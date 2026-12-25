@@ -10,5 +10,27 @@
   "island-open-short": { "seq": "island-open-short", "ms": 1000, "skippable": true, "steps": [
     { "at": 0, "part": "clouds", "move": "part", "sound": "swish" },
     { "at": 0, "part": "island", "move": "appear" },
+    { "at": 600, "part": "pip", "move": "cheer" } ] },
+  "unit-flag": { "seq": "unit-flag", "ms": 2500, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 100, "part": "flag", "move": "fly", "sound": "swish" },
+    { "at": 850, "part": "flag", "move": "stand", "sound": "drop" },
+    { "at": 1000, "part": "pip", "move": "cheer" },
+    { "at": 1200, "part": "line", "move": "say" } ] },
+  "unit-flag-short": { "seq": "unit-flag-short", "ms": 1000, "skippable": true, "steps": [
+    { "at": 0, "part": "flag", "move": "fly" },
+    { "at": 600, "part": "flag", "move": "stand", "sound": "drop" },
+    { "at": 600, "part": "pip", "move": "cheer" } ] },
+  "level-flags": { "seq": "level-flags", "ms": 4000, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 100, "part": "flag", "move": "fly", "sound": "swish" },
+    { "at": 850, "part": "flag", "move": "stand", "sound": "drop" },
+    { "at": 1400, "part": "flags", "move": "wave", "sound": "finish" },
+    { "at": 1500, "part": "pip", "move": "cheer" },
+    { "at": 2000, "part": "line", "move": "say" } ] },
+  "level-flags-short": { "seq": "level-flags-short", "ms": 1000, "skippable": true, "steps": [
+    { "at": 0, "part": "flag", "move": "fly" },
+    { "at": 600, "part": "flag", "move": "stand", "sound": "drop" },
+    { "at": 600, "part": "flags", "move": "wave" },
     { "at": 600, "part": "pip", "move": "cheer" } ] }
 }
