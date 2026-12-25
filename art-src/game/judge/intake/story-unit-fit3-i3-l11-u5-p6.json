@@ -1,7 +1,7 @@
 {
   "id": "story-unit-fit3-i3-l11-u5-p6",
   "image": "art-src/game/story/unit-fit3-i3-l11-u5/p6.png",
-  "sha256": "0950ff93b6091392dd96e65d7cbd53f24bf105daade0da4cf206aca8cc21d328",
+  "sha256": "711902cf19db98ae89cfe89d9e68555465d5926177548f134a15db0e4ce1c673",
   "must_show": [
     "horse, 1 (horse master), left, side-on, all four legs visible",
     "soccer ball, exactly 1 (soccer master), lower right, far from the horse"
@@ -29,15 +29,17 @@
   },
   "verdict": "pass",
   "seen": [
-    "갈색 말 1마리(다리 4개)",
-    "흑백 축구공 1개"
+    "horse 1 (brown, left, side-on, 4 legs)",
+    "soccer ball 1 (black-and-white, lower right)",
+    "green grass field",
+    "plain light-blue sky"
   ],
   "_meta": {
-    "model": "default",
-    "at": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
     "judge": "codex-cli-independent (ai_review)",
     "table": "r13-unified(seven+admin)",
-    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p6-r2.json",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u5-p6-r3.json",
     "question": {
       "prompt_ko": "고양이는 어느 그림에 있었나요?",
       "target": "cat",
