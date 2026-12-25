@@ -36,7 +36,7 @@ export const ANIMALS = {
   cat: quad(),
   dog: quad(),
   bear: quad({ tail: [0.48, -0.15], legX: 0.28 }),
-  mouse: quad({ tail: [0.48, 0.05], tailAnchor: [-0.45, 0.3] }),
+  mouse: quad({ head: [-0.36, -0.08], headAnchor: [0.32, 0.22], tail: [0.48, 0.05], tailAnchor: [-0.45, 0.3] }),
   bird: {
     pieces: ['body', 'wing-near', 'wing-far', 'tail', 'leg-l', 'leg-r'],
     parts: {
@@ -51,9 +51,9 @@ export const ANIMALS = {
     pieces: ['body', 'tail', 'fin-back', 'fin-side', 'fin-belly'],
     parts: {
       tail: { at: [0.47, 0], anchor: [-0.42, 0], z: 4 },
-      'fin-back': { at: [0.08, -0.42], anchor: [0, 0.4], z: 4 },
+      'fin-back': { at: [-0.02, -0.3], anchor: [-0.32, 0.2], z: 4 },
       'fin-side': { at: [-0.05, 0.12], anchor: [-0.35, -0.3], z: 6 },
-      'fin-belly': { at: [0.1, 0.42], anchor: [0, -0.4], z: 4 },
+      'fin-belly': { at: [0.05, 0.32], anchor: [0, -0.3], z: 4 },
     },
   },
 }
