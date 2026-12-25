@@ -149,8 +149,10 @@ export async function buildMomentScene(ctx: SceneContext, input: { assets: GateA
         break
       }
       case 'guest.leave': {
-        const g = guestPic, x0 = g?.x ?? 0, y0 = g?.y ?? 0
-        over(instant, 0.65, k => { guest.y = GUEST.top - 620 * k; if (g) { g.position.set(x0 + (pip.view.x + 70 - x0) * k, y0 + (500 - y0) * k) } }, EASE.inOut)
+        // 빈 상자는 먼저 납작하게 접혀 사라지고, 손님은 핍 옆(가리지 않는 자리)으로 뛰어내린다
+        const g = guestPic, x0 = g?.x ?? 0, y0 = g?.y ?? 0, x1 = pip.view.x + 112, box = guestBox
+        if (box) over(instant, 0.2, k => { box.view.scale.y = 1 - k; box.view.alpha = 1 - k * k }, EASE.in)
+        over(instant, 0.65, k => { guest.y = GUEST.top - 620 * Math.max(0, (k - 0.3) / 0.7); if (g) g.position.set(x0 + (x1 - x0) * k, y0 + (490 - y0) * k - 50 * Math.sin(Math.PI * k)) }, EASE.inOut)
         break
       }
     }

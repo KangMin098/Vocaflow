@@ -32,7 +32,7 @@ export type MomentCommon = {
 }
 
 /** first 를 틀고, afterTap 이 있으면 아이가 누를 때까지 기다렸다가 튼다(재촉하지 않는다) */
-export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', afterLine, captions = true, overlay, line, reduced = false, hold = false, onReady, onEnd, onUsed }: MomentCommon & {
+export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', afterLine, captions = true, captionTop, overlay, line, reduced = false, hold = false, onReady, onEnd, onUsed }: MomentCommon & {
   name: string
   build: (ctx: SceneContext, io: ShellIO) => Promise<ShellHandle>
   first: string | null
@@ -42,6 +42,8 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
   afterLine?: string
   /** 거짓이면 위쪽 자막을 띄우지 않는다(글이 장면 안에 이미 있을 때) */
   captions?: boolean
+  /** 자막의 세로 자리(장면 좌표). 없으면 위쪽 */
+  captionTop?: number
   /** 장면 좌표(1280×800) 위에 얹는 글자 */
   overlay?: ReactNode
 }) {
@@ -84,7 +86,7 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
       {!waiting && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
         {waiting && hit && afterTap && <button type="button" className="gb-hit" aria-label={tapLabel} style={{ left: hit.x, top: hit.y, width: hit.w, height: hit.h }} onClick={() => { setWaiting(false); void run(afterTap) }} />}
-        <div className="gb-word" aria-live="polite" data-on={text && captions ? '' : undefined} style={{ whiteSpace: 'nowrap' }}>{captions ? text : null}</div>
+        <div className="gb-word" aria-live="polite" data-on={text && captions ? '' : undefined} style={{ whiteSpace: 'nowrap', ...(captionTop === undefined ? {} : { top: captionTop }) }}>{captions ? text : null}</div>
         {overlay}
       </div>
     </div>

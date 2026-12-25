@@ -3,6 +3,7 @@
 // 무엇을 왜 받는지(금화·보상)는 정하지 않는다. 이미 받은 것을 보여 줄 뿐이다.
 'use client'
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { guardedCover } from '../guard'
 import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import { PixiStage, type SceneContext } from '../PixiStage'
 import { buildGearTransition, type GearTransitionHandle } from './gear-transition'
@@ -31,7 +32,7 @@ export const GearTransition = forwardRef<GearTransitionRef, { atlas: string; red
       const s = scene.current
       if (!s || busy.current) { await onCovered(); return }
       busy.current = true; setOn(true)
-      try { await s.run(onCovered) } finally { busy.current = false; setOn(false) }
+      try { await guardedCover(f => s.run(f), onCovered) } finally { busy.current = false; setOn(false) }
     },
   }), [])
   return <div aria-hidden="true" data-gears="" style={{ position: 'absolute', inset: 0, zIndex: 41, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }}><PixiStage name="gear-transition" build={build} reduced={reduced} paused={!on} onReady={onReady} /></div>
