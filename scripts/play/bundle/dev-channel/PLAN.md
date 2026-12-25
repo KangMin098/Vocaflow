@@ -102,3 +102,8 @@ DB 정본(읽기 전용 SELECT, 2026-12-25)의 키별 `md5(value::text)` 와 새
 
 - 독립 검수: 새 sha `c4808bc0…f525c` 의 review.json 없음 → release.sql 없음(§3 · Codex 2026-12-27 07:33 이후).
 - 앱 화면: `apps/web/src/app/kids/_data/bundle-server.ts` 가 `channel='default'` 를 직접 읽는다(다른 작업자가 고치는 중). 그 읽기가 아이별(`play_active_manifest` 또는 같은 규칙)이 되기 전에 2·3단계를 적용하면 개발 아이의 화면(default)과 쓰기 함수(dev)가 어긋난다. 관리 화면(`play-pipeline.ts` · `admin-catalog.ts`)은 default 그대로 둔다.
+
+## 23차 앱 쪽 확인(c93e9b8bf) — 적용 전 꼭 볼 것
+
+- 앱은 비운영 + `PLAY_DEV_BUNDLE_CHANNEL=dev` + 아이 id 가 있을 때만 `play_active_manifest(p_child)` 를 부른다(service role). 명단 INSERT(4단계)는 개발 서버 env 설정과 짝으로 한다. 명단만 넣고 env 를 안 켜면 쓰기는 dev · 화면은 default 로 어긋나 섬 2 진행이 막힌다. 운영 배포가 같은 DB 를 쓰면 운영 화면에서 그 아이의 쓰기만 dev 로 간다 — 다(eae65f0b)는 운영에서 쓰지 않는다.
+- history 누출: 앱 history 는 `status='published'` 행 전부를 읽으므로 release(3단계) 뒤 default 아이도 id·rev 를 지정하면 섬 2 코스 내용을 읽을 수 있다(쓰기는 함수가 막고 퀴즈 정답은 공개 투영에서 지워짐). 3단계 전에 앱 history 에서 「dev 출시가 가리키고 default 출시였던 적 없는 꾸러미」를 default 채널에서 빼는 코드를 넣는다(아직 안 함).
