@@ -8,6 +8,7 @@ import { KidsActivityView } from '../Activities'
 import { letterTilesActivity, missingLetterActivity } from '@/lib/play-content/letter-frames'
 import { scoredWords } from '@/app/kids/_data/word-memory'
 import { ACTIVITY_REGISTRY } from '../activities/registry'
+import { PaperScreenContext } from '../papercut/screen-context'
 
 const kid = (word: string) => ({ word, ko: word, kind: 'shape', value: 'sun', audio: `/kids/media/t/${word}.wav` }) as KidsWord
 const guide = '/kids/media/t/guide.wav'
@@ -66,6 +67,24 @@ describe('letter frame views', () => {
     act(() => host.querySelector<HTMLButtonElement>('.kids-response-dock button:not(.kids-blend)')!.click())
     expect(onComplete).toHaveBeenCalledWith({ independent: true, activityId: 't', kind: 'letter-tiles', firstCorrect: false, assisted: true, firstResponse: ['g', 'o', 'd'] })
     expect(host.querySelector('.kids-blend')?.getAttribute('aria-label')).toBe('글자 소리를 이어 붙여 dog 듣기')
+  })
+  it('letter tiles on the paper stage (27차): same judgement and record, cut-paper tiles instead of the old cards', () => {
+    const onComplete = vi.fn()
+    const activity = letterTilesActivity(kid('dog'), 't', guide)!
+    act(() => root.render(<PaperScreenContext.Provider value="activity"><KidsActivityView activity={activity} play={vi.fn()} onComplete={onComplete} /></PaperScreenContext.Provider>))
+    expect(host.querySelector('.pc-tiles')).not.toBeNull()
+    expect(host.querySelector('.kids-letter-tiles, .kids-answer, .kids-card-art')).toBeNull()
+    const build = (order: string[]) => { for (const letter of order) act(() => button(`글자 ${letter}`).click()) }
+    build(['g', 'o', 'd'])
+    expect(host.querySelectorAll('.pc-tiles-slot[data-filled]')).toHaveLength(0)
+    expect(host.querySelector('.pc-tiles')?.getAttribute('data-state')).toBe('retry')
+    build(['o', 'd', 'g'])
+    expect(host.querySelector('.pc-tile[data-choice-state=hint]')?.getAttribute('aria-label')).toBe('글자 d')
+    build(['d', 'o', 'g'])
+    expect(host.querySelectorAll('.pc-tiles-slot[data-filled]')).toHaveLength(3)
+    expect(host.querySelector('.kids-blend')?.getAttribute('aria-label')).toBe('글자 소리를 이어 붙여 dog 듣기')
+    act(() => host.querySelector<HTMLButtonElement>('.pc-tiles-dock .kids-next')!.click())
+    expect(onComplete).toHaveBeenCalledWith({ independent: true, activityId: 't', kind: 'letter-tiles', firstCorrect: false, assisted: true, firstResponse: ['g', 'o', 'd'] })
   })
   it('missing letter: shows the blank word and records an unassisted first correct pick', () => {
     const onComplete = vi.fn()
