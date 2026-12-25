@@ -19,6 +19,8 @@ export type WordScene =
   | { scene: 'size'; word: 'big' | 'small' }
   | { scene: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' }
   | { scene: 'home'; word: 'bed' | 'tree' }
+  | { scene: 'do'; word: 'run' | 'sit' | 'eat' }
+  | { scene: 'family'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' }
   | { scene: 'crane'; word: 'up' | 'down' }
   | { scene: 'oven'; word: 'bread' | 'cake' }
   | { scene: 'count'; word: string; count: CountTo }
@@ -38,6 +40,8 @@ const ANIMALS = new Set(['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 
 const BODY = new Set(['head', 'hand', 'eye', 'mouth', 'ear', 'foot', 'arm', 'leg'])
 /** 흰 물건을 그 색으로 칠한다. white 는 칠해도 달라지지 않아 없다 */
 const COLORS = new Set(['red', 'blue', 'green', 'yellow', 'orange', 'pink', 'brown', 'black'])
+/** 앱의 가족 그림(핍과 같은 아홀로틀 가족)이 다 있어야 선다. 사람은 나오지 않는다 */
+const KIN = new Set(['mom', 'dad', 'baby', 'brother', 'sister', 'family'])
 const NO_PICTURE = new Set(['rain', 'snow', 'wind'])
 const COUNTS: Readonly<Record<string, CountTo>> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
 /** 기계에서 나와도 어색하지 않은 물건. 살아 있는 것 · 사람 · 몸 · 색은 넣지 않는다 */
@@ -54,6 +58,8 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   if (word === 'big' || word === 'small') return { scene: 'size', word }
   if (word === 'egg' || word === 'milk' || word === 'water' || word === 'rice') return { scene: 'food', word }
   if (word === 'bed' || word === 'tree') return { scene: 'home', word }
+  if (word === 'run' || word === 'sit' || word === 'eat') return { scene: 'do', word }
+  if (KIN.has(word)) return ['mom', 'dad', 'baby', 'brother', ...(word === 'sister' ? ['sister'] : [])].every(k => art[k]) ? { scene: 'family', word: word as 'mom' } : null
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null
@@ -107,11 +113,14 @@ export function sceneOptions(a: KidsActivity, art: Art): PlannedScene[] {
 }
 
 export const SCENES_PER_COURSE = 2
+/** 유닛의 첫째 날 끝에만 나와, 앞선 낱말에 밀리면 한 번도 장면이 없는 낱말. 첫째 날에는 이것부터 잡고 둘째 날에는 앞선 낱말에 자리를 준다
+ *  (이런 유닛은 두 날에 같은 두 낱말 자리를 다룬다. 시험이 섬 1 의 뜻 장면이 모두 한 번은 나오는지 지킨다) */
+const LATE = new Set(['sit', 'sad', 'leg', 'mouse', 'rice'])
 /** 코스 하나의 계획: 활동 번호(0부터) → 그 활동을 마친 뒤의 장면 */
 export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>, art: Art, limit = SCENES_PER_COURSE): ScenePlan {
-  const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({ index, plan, rank: plan.scene === 'item' ? 1 : 0 })))
+  const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({ index, plan, rank: course.dayInUnit === 1 && LATE.has(plan.word) ? 0 : plan.scene === 'item' ? 2 : 1 })))
   const out = new Map<number, PlannedScene>()
-  for (const rank of [0, 1]) {
+  for (const rank of [0, 1, 2]) {
     const words = [...new Set(options.filter(o => o.rank === rank).map(o => o.plan.word))]
     // 같은 유닛의 다섯 날에 같은 낱말만 되풀이되지 않게 날마다 두 칸씩 밀어 고른다
     const shift = words.length ? (((course.dayInUnit ?? 1) - 1) * SCENES_PER_COURSE) % words.length : 0

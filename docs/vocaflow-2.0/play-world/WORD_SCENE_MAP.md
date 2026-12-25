@@ -9,8 +9,9 @@
 2. 하루(코스 하나)에 **둘까지**. 이어진 두 활동 뒤에 잇달아 넣지 않는다.
 3. **마지막 활동 뒤에는 넣지 않는다.** 거기는 「한 번 더」 · 유닛 깃발 · 마침 화면의 자리다.
 4. 앱은 그 활동의 **첫 응답을 맞혔을 때만** 띄운다(앱 세션이 정함, `6a16cb53e`). 그래서 맞고 틀림을 남기지 않는 활동(카드 보기 · 챈트 · 그림 짝 · 빙고 · 따라 말하기 · 따라 쓰기 · 책) 뒤에는 잡지 않는다. 아래 표는 다 맞힌 날의 모습이다. 상이 아니라 뜻이고, 기록과 보상을 만들지 않는다.
-5. 소리는 그 활동이 이미 쓰는 녹음이다.
-6. 2초 안에 준비되지 않으면 보여 주지 않고 넘어간다. 화면을 누르면 끝 모습으로 건너뛴다.
+5. 유닛 **첫째 날**에는 sit · sad · leg · mouse · rice 를 먼저 잡는다(`LATE`). 첫 이틀의 끝 자리에만 나와, 그대로 두면 앞선 낱말에 밀려 한 번도 나오지 않는다. 섬 1 의 뜻 장면은 모두 한 번은 나온다(시험이 지킨다).
+6. 소리는 그 활동이 이미 쓰는 녹음이다.
+7. 2초 안에 준비되지 않으면 보여 주지 않고 넘어간다. 화면을 누르면 끝 모습으로 건너뛴다.
 
 ## 어떤 낱말에 어떤 장면
 
@@ -20,6 +21,8 @@
 | 동물 `AnimalWord` | horse · cow · bird · fish · mouse · cat · dog · bear |
 | 몸 `BodyWordScene` | head · hand · eye · mouth · ear · foot · arm · leg |
 | 색 `ColorWordScene` | red · blue · green · yellow · orange · pink · brown · black |
+| 동작 `DoWordScene` | run · sit · eat |
+| 가족 `FamilyWordScene` | mom · dad · baby · brother · sister · family (앱의 가족 낱말 그림을 그대로 쓴다) |
 | 먹을 것 `FoodWordScene` | egg · milk · water · rice |
 | 집과 정원 `HomeWordScene` | bed · tree |
 | 기분 `FeelWordScene` | happy · sad |
@@ -36,7 +39,7 @@
 
 숫자는 몇째 활동 뒤인지다. 「1 sun」은 첫 활동을 마친 뒤 해가 뜬다는 뜻이다.
 
-### 섬 1 — 150일 가운데 134일, 장면 139번
+### 섬 1 — 150일 가운데 146일, 장면 152번
 
 | 유닛 | 1일 | 2일 | 3일 | 4일 | 5일 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,29 +50,29 @@
 | 내 방에서 `my-room` | 3 bed | 3 bed | 2 book | 1 cup | 1 book |
 | 소풍 되짚기 `first-picnic` | 2 moon | 2 one | 2 bag | 1 cup · 3 moon | 1 bag |
 | 내 몸 친구 `body-friends` | 2 hand | 2 ear | 2 head | 1 mouth | 1 head |
-| 우리 가족 `my-family` | — | — | — | — | — |
-| 아침 식탁 `breakfast` | 2 bread | 2 milk | 2 egg | 1 cake | 1 egg |
-| 같이 움직여 `move-together` | — | — | 2 up | 1 down | 1 up |
+| 우리 가족 `my-family` | 2 mom | 2 brother | 2 baby | 1 family | 1 baby |
+| 아침 식탁 `breakfast` | 3 rice | 2 milk | 2 egg | 1 cake | 1 egg |
+| 같이 움직여 `move-together` | 3 sit | 2 eat | 2 up | 1 down | 1 up |
 | 크고 작은 세상 `big-small` | 2 big | 2 tree | 2 horse | 2 horse | 1 horse |
 | 하루 되짚기 `everyday-review` | 2 hand | 2 bread | 2 big | 1 small | 1 big |
 | 외출 준비 `dress-up` | 2 hat | 2 bag | 2 head | 1 foot | 1 head |
-| 동물의 집 `animal-homes` | 2 horse | 2 cat | 2 cow | 1 bird | 1 cow |
+| 동물의 집 `animal-homes` | 3 mouse | 2 cat | 2 cow | 1 bird | 1 cow |
 | 따뜻하고 시원해 `warm-cold` | 2 hot | 2 sun | 2 milk | 1 water | 1 milk |
-| 마음 날씨 `feelings` | 2 happy | 3 sad | — | — | — |
+| 마음 날씨 `feelings` | 3 sad | 2 family | 2 mom | 1 dad | 1 mom |
 | 정원 산책 `garden-trip` | 2 tree | 2 yellow | 2 rain | 2 rain | 1 rain |
 | 바깥 되짚기 `outside-review` | 2 hat | 2 horse | 2 happy | 1 tree | 1 happy |
 | 손으로 함께 `hands-help` | 2 hand | 3 arm | 2 cup | 2 cup | 1 cup |
-| 발로 출발 `feet-go` | 2 foot | 3 leg | 2 up | 1 down | 1 up |
+| 발로 출발 `feet-go` | 3 leg | 2 run | 2 up | 1 down | 1 up |
 | 보고 들어요 `look-listen` | 2 eye | 2 mouth | — | 1 hand | — |
-| 낮에서 밤으로 `night-day` | 2 sun | 2 star | 2 bed | 2 bed | 1 bed |
+| 낮에서 밤으로 `night-day` | 2 sun | 2 star | 2 bed | 1 baby | 1 bed |
 | 간식 잔치 `snack-party` | 2 cake | 2 milk | 2 egg | 1 happy | 1 egg |
-| 함께 되짚기 `together-review` | 2 arm | 2 eye | 2 cake | 1 happy | 1 cake |
+| 함께 되짚기 `together-review` | 3 leg | 2 eye | 2 cake | 1 happy | 1 cake |
 | 알록달록 내 방 `color-room` | 2 red | 2 green | 2 bed | 2 bed | 1 bed |
 | 소풍에서 세기 `count-picnic` | 2 one | 2 three | 2 cup | 1 bread | 1 cup |
-| 가족 나들이 `family-trip` | — | — | 2 car | 1 tree | 1 car |
+| 가족 나들이 `family-trip` | 2 family | 2 dad | 2 car | 1 tree | 1 car |
 | 동물 다시 듣기 `animal-sounds` | 2 bear | 2 horse | 2 fish | 1 cow | 1 fish |
 | 반대말 놀이 `opposite-play` | 2 up | 2 big | 2 hot | 1 cold | 1 hot |
-| 소리 섬 되짚기 `island-review` | 2 red | 3 two | 2 cold | 1 happy | 1 cold |
+| 소리 섬 되짚기 `island-review` | 2 red | 2 family | 2 cold | 1 happy · 3 family | 1 cold |
 
 ### 섬 2 — 150일 가운데 19일, 장면 19번
 
@@ -100,7 +103,7 @@
 | 글자 이름 N~Z `i2-l09-u5` | — | — | — | — | — |
 | j z w v y x qu · 글자 이름 되짚기 `i2-l09-u6` | — | — | — | — | — |
 | 짧은 a 이어 읽기 `i2-l10-u1` | — | — | 2 hat | — | — |
-| 짧은 i 이어 읽기 `i2-l10-u2` | — | 3 big | — | 3 big | — |
+| 짧은 i 이어 읽기 `i2-l10-u2` | — | 3 big | — | 3 sit | — |
 | 짧은 o 이어 읽기 `i2-l10-u3` | — | 3 hot | 3 hot | — | 4 box |
 | 짧은 u 이어 읽기 `i2-l10-u4` | 3 up | 3 run | — | 2 run | 4 cup |
 | 짧은 e 이어 읽기 `i2-l10-u5` | — | — | 2 bed | 3 red | 2 leg |
@@ -112,12 +115,10 @@
 
 섬 1 의 활동에 나오는데 장면이 없는 낱말을 셌다(괄호 = 활동 수, 많은 차례).
 
-mom(8) · family(8) · dad(6) · baby(5) · run(3) · hair(3) · nine(2) · brother(2) · sit(2) · eat(2) · door(2) · six(1) · seven(1) · eight(1)
+hair(3) · nine(2) · door(2) · six(1) · seven(1) · eight(1)
 
-(숫자는 묶음 T 에서 다시 셌다. 맞고 틀림을 남기는 활동만, 한 활동에서 한 낱말을 한 번만 셌다.)
+(숫자는 묶음 U 에서 다시 셌다.)
 
-- **비어 있는 유닛 하나:** my-family.
-- 묶어 보면 **가족**(mom · family · dad · baby · brother), **동작**(run · sit · eat), **수**(six · seven · eight · nine), door 차례로 크다.
-- rice 는 장면이 있으나 지금 코스에서는 같은 날 다른 낱말이 먼저 잡혀 나오지 않는다.
-- 가족은 사람 얼굴 없이 어떻게 보일지(앱이 쓰는 가족 그림을 그대로 쓸지) 먼저 정해야 한다.
+- **비어 있는 유닛 없음.** 비어 있는 날은 넷이다: `numbers` 4·5일(seven·eight·nine), `look-listen` 3·5일(hair).
+- 섬 2 는 새 낱말(sand · nose · house …)의 뜻 장면이 거의 없어 19일뿐이다. 섬 3 은 그림이 있는 낱말이 거의 없다.
 - hair 는 핍도 동물 친구도 보여 줄 머리카락이 없어 만들지 않았다.

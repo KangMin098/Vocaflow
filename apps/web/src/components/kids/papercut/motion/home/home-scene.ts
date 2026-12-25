@@ -5,14 +5,14 @@ import { EASE } from '../castle/tweens'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { stageAct, type Act, type Desk } from './act'
-import { cutHome, type Cut, type HomeArt, type HomeWord } from './parts'
+import { cutHome, HOME_SEQUENCES, type Cut, type HomeArt, type HomeWord } from './parts'
 
 export type HomeAssets = { pip: string; home: string; room: string; sky: string; field: string }
 const GROUND = 650, lerp = (a: number, b: number, k: number) => a + (b - a) * k
 
 export function buildHomeScene(ctx: SceneContext, io: ShellIO, input: { assets: HomeAssets; word: HomeWord }): Promise<ShellHandle> {
   const A = input.assets, bed = input.word === 'bed'
-  return stageAct(ctx, io, { back: bed ? { kind: 'room', url: A.room } : { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: A.home, height: bed ? 380 : 300 }, (d, sheet) => (bed ? bedAct : treeAct)(ctx, d, cutHome(ctx.PIXI, sheet)))
+  return stageAct(ctx, io, { back: bed ? { kind: 'room', url: A.room } : { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: A.home, height: bed ? 380 : 300, plays: HOME_SEQUENCES }, (d, sheet) => (bed ? bedAct : treeAct)(ctx, d, cutHome(ctx.PIXI, sheet)))
 }
 const shade = (ctx: SceneContext, x: number, w: number) => new ctx.PIXI.Graphics().ellipse(x, GROUND + 2, w, 11).fill({ color: 0x33303c, alpha: 0.24 })
 

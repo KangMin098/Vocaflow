@@ -1,15 +1,14 @@
 // apps/web/src/components/kids/papercut/motion/home/act.ts
-// 여섯 낱말이 같이 쓰는 틀 — 관절 핍, 시계, 흩어지는 조각, 시간표 돌리기. 장면마다 다른 것은 그림을 놓는 일(draw)과 동작(perform)뿐이다.
+// 여러 낱말 장면이 같이 쓰는 틀 — 관절 핍, 시계, 흩어지는 조각, 시간표 돌리기. 장면마다 다른 것은 그림을 놓는 일(draw)과 동작(perform)뿐이다.
 import type { Container, Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
-import { SequencePlayer, type Step } from '../castle/sequence'
+import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
-import { HOME_SEQUENCES } from './parts'
 
 export type Ease = (t: number) => number
 export type Act = { draw: () => void; perform: (move: string, n: number, instant: boolean) => void }
@@ -27,8 +26,8 @@ export type Desk = {
 export type Back = { kind: 'kitchen'; url: string } | { kind: 'room'; url: string } | { kind: 'field'; sky: string; field: string }
 const LINE = { kitchen: 566, room: 600, field: 548 } as const
 
-export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Back; pip: string; sheet: string; height: number }, set: (d: Desk, sheet: Texture) => Act): Promise<ShellHandle> {
-  const { PIXI, root, size, reduced } = ctx, B = input.back, backs = B.kind === 'field' ? [B.sky, B.field] : [B.url], urls = [input.sheet, input.pip, ...backs]
+export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Back; pip: string; sheet: string; height: number; plays: Readonly<Record<string, Sequence>>; /** 더 받을 그림 */ more?: string[] }, set: (d: Desk, sheet: Texture, tex: (url: string) => Texture) => Act): Promise<ShellHandle> {
+  const { PIXI, root, size, reduced } = ctx, B = input.back, backs = B.kind === 'field' ? [B.sky, B.field] : [B.url], urls = [input.sheet, input.pip, ...backs, ...(input.more ?? [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(input.pip))
   const bg = backs.map((u, i) => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(0.5, B.kind === 'field' && i === 1 ? (558 - 380) / 520 : 0.62); root.addChild(s); return s })
@@ -44,7 +43,7 @@ export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Ba
       pip.joint('head').rotation = 0.018 * b + 0.04 * joy * flap; pip.joint('tail').rotation = 0.05 * b + 0.14 * joy * flap
       if (joy > 0) { for (const [side, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${side}`, true); pip.joint(`arm-upper-${side}`).rotation = d * 1.5 * joy; pip.joint(`arm-lower-${side}`).rotation = d * joy * (0.35 + 0.3 * flap) } if (joy > 0.5) pip.mouth('mouthOpen') }
     },
-  }, tex(input.sheet)); world.addChild(fx)
+  }, tex(input.sheet), tex); world.addChild(fx)
   const perform = (s: Step, instant: boolean, hooks: ShellHooks) => { if (!instant && s.sound) hooks.sound(s.sound); if (s.part === 'line') { if (!instant) hooks.say() } else act.perform(`${s.part}.${s.move}`, s.n ?? 1, instant) }
   const relayout = (w: number, h: number) => {
     const fit = fitStage(w, h); world.position.set(fit.x, fit.y); world.scale.set(fit.scale)
@@ -63,7 +62,7 @@ export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Ba
       clock += dt; tw.advance(dt); player?.advance(dt); act.draw()
       for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.life += dt; if (p.life > p.max) { p.s.destroy(); bits.splice(i, 1); continue } p.vy += p.g * dt; p.s.x += p.vx * dt; p.s.y += p.vy * dt; p.s.alpha = 1 - (p.life / p.max) ** 4 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = HOME_SEQUENCES[name as keyof typeof HOME_SEQUENCES]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = input.plays[name]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

@@ -23,7 +23,7 @@ export const HOME_CATALOG: Record<string, PartSpec> = { ...HOME_PARTS, pip: { mo
 export type FoodArt = keyof typeof food.frames
 export type HomeArt = keyof typeof home.frames
 export type Cut<N extends string> = (name: N, ax?: number, ay?: number) => Sprite
-const cutter = <N extends string>(PIXI: SceneContext['PIXI'], sheet: Texture, atlas: { scale: number; frames: Record<N, { x: number; y: number; w: number; h: number; pad: number }> }): Cut<N> => (name, ax = 0.5, ay = 0.5) => {
+export const cutter = <N extends string>(PIXI: SceneContext['PIXI'], sheet: Texture, atlas: { scale: number; frames: Record<N, { x: number; y: number; w: number; h: number; pad: number }> }): Cut<N> => (name, ax = 0.5, ay = 0.5) => {
   const f = atlas.frames[name], pad = f.pad * atlas.scale, s = new PIXI.Sprite(new PIXI.Texture({ source: sheet.source, frame: new PIXI.Rectangle(f.x, f.y, f.w, f.h) }))
   s.anchor.set((pad + (f.w - 2 * pad) * ax) / f.w, (pad + (f.h - 2 * pad) * ay) / f.h); s.scale.set(1 / atlas.scale); return s
 }
