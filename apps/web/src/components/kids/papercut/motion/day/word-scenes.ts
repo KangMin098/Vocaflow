@@ -15,6 +15,10 @@ export type WordScene =
   | { scene: 'animal'; word: 'horse' | 'cow' | 'bird' | 'fish' | 'mouse' | 'cat' | 'dog' | 'bear' }
   | { scene: 'body'; word: 'head' | 'hand' | 'eye' | 'mouth' | 'ear' | 'foot' | 'arm' | 'leg' }
   | { scene: 'color'; word: 'red' | 'blue' | 'green' | 'yellow' | 'orange' | 'pink' | 'brown' | 'black' }
+  | { scene: 'feel'; word: 'happy' | 'sad' }
+  | { scene: 'size'; word: 'big' | 'small' }
+  | { scene: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' }
+  | { scene: 'home'; word: 'bed' | 'tree' }
   | { scene: 'crane'; word: 'up' | 'down' }
   | { scene: 'oven'; word: 'bread' | 'cake' }
   | { scene: 'count'; word: string; count: CountTo }
@@ -46,6 +50,10 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   if (ANIMALS.has(word)) return art[word] ? { scene: 'animal', word: word as 'cat' } : null
   if (BODY.has(word)) return word !== 'ear' || art.mouse ? { scene: 'body', word: word as 'head' } : null
   if (COLORS.has(word)) return { scene: 'color', word: word as 'red' }
+  if (word === 'happy' || word === 'sad') return { scene: 'feel', word }
+  if (word === 'big' || word === 'small') return { scene: 'size', word }
+  if (word === 'egg' || word === 'milk' || word === 'water' || word === 'rice') return { scene: 'food', word }
+  if (word === 'bed' || word === 'tree') return { scene: 'home', word }
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null

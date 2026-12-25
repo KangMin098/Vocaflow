@@ -1,0 +1,17 @@
+{
+  "happy": { "seq": "happy", "ms": 3400, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "balloon", "move": "come", "sound": "swish" },
+    { "at": 1880, "part": "face", "move": "feel", "sound": "gift" },
+    { "at": 1960, "part": "pip", "move": "hop" } ] },
+  "sad": { "seq": "sad", "ms": 3900, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "balloon", "move": "leave", "sound": "swish" },
+    { "at": 2000, "part": "face", "move": "feel", "sound": "back" } ] },
+  "size": { "seq": "size", "ms": 3600, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "pip", "move": "size", "sound": "swish" },
+    { "at": 1300, "part": "pairs", "move": "pick", "n": 1, "sound": "lift" },
+    { "at": 1800, "part": "pairs", "move": "pick", "n": 2, "sound": "lift" },
+    { "at": 2300, "part": "pairs", "move": "pick", "n": 3, "sound": "lift" } ] }
+}

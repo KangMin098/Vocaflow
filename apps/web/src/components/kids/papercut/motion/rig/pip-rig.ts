@@ -7,7 +7,9 @@ import { buildJoints, type RigData } from './joints'
 
 export type { RigData } from './joints'
 export type Side = 'l' | 'r'
-export type Mouth = 'mouthSmile' | 'mouthOpen' | 'mouthChew'
+type Drawn = 'mouthSmile' | 'mouthOpen' | 'mouthChew'
+/** none = 입 그림을 감춘다(다른 입을 그릴 때) */
+export type Mouth = Drawn | 'none'
 /** 조립 판의 자리: 입 · 두 눈 사이 · 손 가운데 · 발 */
 export const PIP_AT = { mouth: [966, 838], eyes: [966, 735], hand: { l: [714, 1346], r: [1214, 1344] }, foot: { l: [776, 1760], r: [1152, 1760] }, middle: 963 } as const
 
@@ -43,7 +45,7 @@ export type PipRig = {
 export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name: string, ax?: number, ay?: number) => Sprite, h: number): PipRig {
   const view = new PIXI.Container(), made = buildJoints(PIXI, data, sprite, PIP_AT.middle), joints = made.joint, rest = made.rest
   view.scale.set(h / data.height); view.addChild(made.root)
-  const head = data.parts.head.joint, mouths = {} as Record<Mouth, Sprite>, palms = {} as Record<Side, Sprite>
+  const head = data.parts.head.joint, mouths = {} as Record<Drawn, Sprite>, palms = {} as Record<Side, Sprite>
   for (const m of ['mouthSmile', 'mouthOpen', 'mouthChew'] as const) { const s = sprite(m), k = m === 'mouthOpen' ? 1.75 : 1.6; s.scale.set(s.scale.x * k); s.position.set(PIP_AT.mouth[0] - head[0], PIP_AT.mouth[1] - head[1] + (m === 'mouthOpen' ? 14 : 0)); s.zIndex = 1; joints.head.addChild(s); mouths[m] = s }
   for (const side of ['l', 'r'] as const) { const e = data.parts[`arm-lower-${side}`].joint, p = PIP_AT.hand[side], s = sprite('palm', 0.5, 0.86); s.scale.set(s.scale.x * 2.3 * (side === 'l' ? -1 : 1), s.scale.y * 2.3); s.position.set((p[0] - e[0]) * 0.72, (p[1] - e[1]) * 0.72); s.rotation = Math.atan2(p[1] - e[1], p[0] - e[0]) + Math.PI / 2; s.zIndex = 2; joints[`arm-lower-${side}`].addChild(s); palms[side] = s }
   const eyes = { open: joints['eyes-open'], closed: joints['eyes-closed'] }, mid = [PIP_AT.eyes[0] - head[0], PIP_AT.eyes[1] - head[1]]
@@ -52,7 +54,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     reset() { made.reset(); rig.eyes(true); rig.mouth('mouthSmile'); rig.openHand('l', false); rig.openHand('r', false) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { eyes.open.visible = open; eyes.closed.visible = !open; for (const e of [eyes.open, eyes.closed]) { e.scale.set(size); e.position.set(dx + mid[0] * (1 - size), dy + mid[1] * (1 - size)) } },
-    mouth(m) { for (const k of Object.keys(mouths) as Mouth[]) mouths[k].visible = k === m },
+    mouth(m) { for (const k of Object.keys(mouths) as Drawn[]) mouths[k].visible = k === m },
     reach(side, x, y, bend = side === 'l' ? -1 : 1) {
       const s = data.parts[`arm-upper-${side}`].joint, e = data.parts[`arm-lower-${side}`].joint, q = PIP_AT.hand[side], v = (a: readonly number[]) => ({ x: a[0], y: a[1] })
       const r = reachAngles(v(s), v(e), v(q), { x, y }, bend); joints[`arm-upper-${side}`].rotation = r.upper; joints[`arm-lower-${side}`].rotation = r.lower

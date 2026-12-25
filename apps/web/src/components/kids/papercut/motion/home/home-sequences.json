@@ -1,0 +1,35 @@
+{
+  "drink": { "seq": "drink", "ms": 4500, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "vessel", "move": "tip", "sound": "swish" },
+    { "at": 1300, "part": "vessel", "move": "pour", "sound": "water" },
+    { "at": 2450, "part": "vessel", "move": "stand" },
+    { "at": 2700, "part": "pip", "move": "sip" },
+    { "at": 3750, "part": "pip", "move": "cheer", "sound": "lift" } ] },
+  "rice": { "seq": "rice", "ms": 4500, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "vessel", "move": "tip", "sound": "swish" },
+    { "at": 1300, "part": "vessel", "move": "pour", "sound": "rustle" },
+    { "at": 2550, "part": "vessel", "move": "stand" },
+    { "at": 2800, "part": "pip", "move": "bite", "sound": "paper-swish" },
+    { "at": 3850, "part": "pip", "move": "cheer", "sound": "lift" } ] },
+  "egg": { "seq": "egg", "ms": 4300, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "egg", "move": "hop", "sound": "lift" },
+    { "at": 1600, "part": "egg", "move": "crack", "sound": "drop" },
+    { "at": 2250, "part": "egg", "move": "fry", "sound": "rustle" },
+    { "at": 3100, "part": "pip", "move": "cheer", "sound": "lift" } ] },
+  "bed": { "seq": "bed", "ms": 4200, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "bed", "move": "build", "n": 1, "sound": "drop" },
+    { "at": 1220, "part": "bed", "move": "build", "n": 2, "sound": "drop" },
+    { "at": 1520, "part": "bed", "move": "build", "n": 3 },
+    { "at": 1780, "part": "bed", "move": "build", "n": 4, "sound": "paper-flap" },
+    { "at": 2450, "part": "pip", "move": "lie", "sound": "lift" } ] },
+  "tree": { "seq": "tree", "ms": 4000, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "tree", "move": "grow", "n": 1, "sound": "grow" },
+    { "at": 1850, "part": "tree", "move": "grow", "n": 2, "sound": "lift" },
+    { "at": 2300, "part": "tree", "move": "grow", "n": 3, "sound": "lift" },
+    { "at": 2950, "part": "pip", "move": "cheer" } ] }
+}
