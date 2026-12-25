@@ -7,25 +7,32 @@
   "gemini-3.6-flash"
  ],
  "runner_model": "gemini-3.8-flash-tts",
- "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
- "clips_sha": "e77873af41e6d25838b731f243b7d9635b93448e7ff0ca7fa08a3844d8b9e550",
+ "elements_sha256": "7a6eb776dea80a244e51c11440ee32ab33a321c1b3617cbf0bd86c13f60d7c82",
+ "clips_sha": "aeb6925ae88283ffb28469b226a6c1c658b28a05a47ab90c025d9b23ce4db979",
  "sets": [
   "clear",
   "story"
  ],
- "clips": 12,
- "heard": 12,
+ "clips": 24,
+ "heard": 24,
  "meaning_changes": [],
  "name_only": [],
  "minor": [
   {
-   "id": "p08s1",
+   "id": "p06s1",
    "set": "clear",
-   "text": "4 butterflies flit and fly, 5 butterflies wave bye-bye.",
-   "heard": "Four butterflies flit and fly. Five butterflies wave goodbye.",
+   "text": "3 pigs playing in the sun, 4 pigs join the fun!",
+   "heard": "Three pigs playing in the sand. Four pigs join the fun.",
+   "kinds": []
+  },
+  {
+   "id": "p15s1",
+   "set": "clear",
+   "text": "1 +1 +1 +1 +1 +1 =6",
+   "heard": "1 + 1 + 1 + 1 + 1 + 1 = 6",
    "kinds": []
   }
  ],
- "at": "2026-12-25T05:17:23.229Z",
+ "at": "2026-12-25T09:37:14.870Z",
  "tool": "scripts/play/open-books/narration-audit.mts"
 }

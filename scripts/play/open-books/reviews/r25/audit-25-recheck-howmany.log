@@ -1,0 +1,4 @@
+How Many? (b0290d59 r4): 클립 24 · 받음 24 · 예상 호출 3+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 24/24 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 2 · 관문 통과
+{"model":"gemini-3.5-flash","bundles":1,"pass":1,"fail":0,"calls":23,"dry":false}
