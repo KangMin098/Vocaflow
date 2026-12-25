@@ -30,11 +30,19 @@ const RULES = (key) => [
 ].join(' ')
 
 const PIP = 'PIP, the pink paper axolotl from the attached reference image (same colours, same proportions, same paper look)'
+const CONCH_REFS = ['F/prop-conch.png', 'ref/ref-pip.png']
+const CONCH = 'Cut-out pieces for the island-1 SOUND monument in the same papercraft world as the attached conch (first attached image) and PIP (second attached image, style only — do not draw Pip):'
 export const SHEETS = {
   'pip-head': { refs: ['ref/ref-pip.png'], text: `Cut-out puppet parts of ${PIP}, laid out flat in a row, front view, same scale as the reference: (1) the HEAD only — the round pink face with its pink cheek blush, WITHOUT eyes, WITHOUT mouth, WITHOUT the beanie and WITHOUT the gills (a blank smooth pink face shape, with a rounded neck tab at the bottom); (2) the BEANIE only — the green ribbed beanie with the two cream stripes and the small yellow shell on top, empty inside (no head under it).` },
   'pip-gills': { refs: ['ref/ref-pip.png'], text: `Cut-out puppet parts of ${PIP}, laid out flat in two rows, same scale as the reference: SIX single feathery pink gill stalks, each one separate — top row three LEFT-side gills (upper, middle, lower), bottom row three RIGHT-side gills (upper, middle, lower, mirror images). Each gill has a rounded root tab where it joins the head.` },
   'pip-body': { refs: ['ref/ref-pip.png'], text: `Cut-out puppet parts of ${PIP}, laid out flat, front view, same scale as the reference: (1) the TORSO only — the yellow sleeveless top with the navy-and-red compass pendant on its yellow cord, and the navy cuffed shorts with the yellow button, WITHOUT head, arms, legs or tail (rounded tabs at the neck, shoulders and hips); (2) the TAIL only — the pink tail as one piece with a rounded root tab.` },
   'pip-limbs': { refs: ['ref/ref-pip.png'], text: `Cut-out puppet parts of ${PIP}, laid out flat in a grid, same scale as the reference, all pink skin: EIGHT separate limb pieces — left upper arm, left lower arm with a simple round hand (no fingers), right upper arm, right lower arm with a simple round hand, left upper leg, left lower leg with a simple round foot (no toes), right upper leg, right lower leg with a simple round foot. Each piece is a short rounded paper capsule with rounded joint caps at both ends.` },
+  // 섬 1 소라 상징물 — 부분(레벨) 다섯 × 유닛 조각 여섯. 판마다 두 줄 세 칸, 읽는 차례(위 줄 왼→오, 아래 줄 왼→오)가 쌓는 차례다.
+  'conch-l1': { refs: CONCH_REFS, text: `${CONCH} SIX separate pieces for the BASE of a monument, laid out in two rows of three, in this reading order: six round corrugated-cardboard disc layers seen from the front and slightly above, each a thick flat disc with visible corrugated edge, going from the LARGEST (piece 1) to the SMALLEST (piece 6), each about 12% narrower than the one before, alternating kraft-brown and pale sand colours.` },
+  'conch-l2': { refs: CONCH_REFS, text: `${CONCH} SIX separate pieces that stack into ONE big spiral conch shell like the attached conch (same pink and orange bands, same paper look), laid out in two rows of three, in this reading order: (1) the big round body whorl with the open cream-peach mouth, (2) the next spiral ring, (3) a smaller spiral ring, (4) a smaller spiral ring, (5) a small spiral ring, (6) the tiny pointed tip. Each ring is a short thick round band (pink or orange, alternating), each smaller than the one before.` },
+  'conch-l3': { refs: CONCH_REFS, text: `${CONCH} SIX separate curling paper WIND RIBBONS (soft swirling strips of cream and pale-peach paper, like a breeze drawn in cut paper, each with one curled end), laid out in two rows of three, in this reading order from the SHORTEST (piece 1) to the LONGEST (piece 6). No faces, no birds.` },
+  'conch-l4': { refs: CONCH_REFS, text: `${CONCH} SIX separate pieces that join end to end into ONE golden-yellow paper HORN (a long tube that widens into a round open flared mouth; it is a horn, not a bell — no bells anywhere), laid out in two rows of three, in this reading order: (1) the small round mouthpiece, (2) a short straight tube, (3) a short straight tube, (4) a slightly wider tube, (5) a wider cone-shaped tube, (6) the big round flared open end. Each piece has rounded overlapping joint ends.` },
+  'conch-l5': { refs: CONCH_REFS, text: `${CONCH} SIX separate pieces of ONE small paper FLAG for the top of a monument, laid out in two rows of three, in this reading order: (1) a straight thin brown paper flag pole, (2) a red paper triangle pennant, (3) a yellow paper triangle pennant, (4) a pink paper triangle pennant, (5) an orange paper triangle pennant (pennants 2-5 the same size and shape, plain, no symbols), (6) one round golden paper ball for the top of the pole.` },
 }
 
 function run(cmd, args, input) {
@@ -76,7 +84,7 @@ export async function draw(id, key = 'alpha', fix = '') {
   return row
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const ids = (argv.find((a, i) => !a.startsWith('--') && !['--key', '--fix'].includes(argv[i - 1])) || '').split(',').filter(Boolean)
   await Promise.all(ids.map(async (id) => console.log(JSON.stringify(await draw(id, opt('--key', 'alpha'), opt('--fix', ''))))))
 }
