@@ -2,6 +2,7 @@
 // 음성 대기열 명령(PLAY_TTS_QUOTA_DESIGN §2). TTS 호출은 `run` 만 한다 — 나머지는 파일만 읽고 쓴다.
 //   node scripts/kids/voice/queue/cli.mjs plan [--json]            글 검사(무료) + 대기열 범위(요청·분·금액·날) 출력. 아무것도 쓰지 않는다.
 //   node scripts/kids/voice/queue/cli.mjs enqueue [--inbox-only]   계획 범위(+ 어드민 「대기열에 넣기」 inbox)를 queue.json 에 넣는다(재실행 안전: 같은 요청 id 는 건너뜀).
+//   node scripts/kids/voice/queue/cli.mjs enqueue-plan --file <plan.json> --confirm-sha <파일 sha256> --by <지시> [--dry]  리뷰 계획 json 의 segments 를 생산 길로(막힌 종류 거절 · 장부·대기 열쇠 뺌 · 새 요청만 승인 · 대기열 잠금).
 //   node scripts/kids/voice/queue/cli.mjs approve --confirm-sha <sha>  사용자 승인 범위 기록(대기 중 생산·시험 요청 id 목록의 sha). 범위가 바뀌면 sha 가 달라 거부.
 //   node scripts/kids/voice/queue/cli.mjs status                   오늘 한 줄 기록 + 하루 낭독 완성 책 수(A4).
 //   run·status 는 재고 파일(--stock <json>, 기본 scripts/play/stock/band-stock.latest.json)이 있으면 그 차례(모자란 구간·일부 통과 책 먼저)로 몫을 쓴다.
@@ -197,6 +198,26 @@ async function main() {
       const res = enqueueProbe(fresh, readJsonFile(path.resolve(file), null), ctx.cfg, at, by)
       if (!flag('dry')) writeJsonFile(QUEUE_FILE, fresh)
       console.log(`${flag('dry') ? '(dry) ' : ''}시험 넣음 ${res.added} · 이미 있음 ${res.skipped} · 막힘 ${res.blocked} · 승인 ${res.ids.join(',') || '없음'}`)
+    } finally { lock.release() }
+    return
+  }
+  if (cmd === 'enqueue-plan') {
+    // 계획 파일 넣기(27차): 파일 바이트 sha = --confirm-sha 일 때만 · 대기열 잠금 안에서 다시 읽고 넣고 쓴다 · 생산 길 · 새 요청만 승인(--by).
+    const file = val('file'), sha = val('confirm-sha'), by = val('by')
+    if (!file || !sha || !by) { console.error('enqueue-plan --file <plan.json> --confirm-sha <sha256> --by <지시> [--dry] 필요'); process.exit(2) }
+    const bytes = fs.readFileSync(path.resolve(file))
+    const got = crypto.createHash('sha256').update(bytes).digest('hex')
+    if (got !== sha) { console.error(`계획 파일 sha 가 다르다 — 파일 ${got}`); process.exit(2) }
+    const { acquireLock } = await import('./lock.mjs')
+    const lock = acquireLock()
+    if (!lock.ok) { console.error(`다른 run 이 돌고 있다(pid ${lock.holder?.pid ?? '?'}) — 멈춤`); process.exit(5) }
+    try {
+      const { enqueuePlan } = await import('./plan-enqueue.mjs')
+      const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
+      const res = enqueuePlan(fresh, JSON.parse(bytes.toString('utf8')), ledger.clips, ctx.cfg, at, by)
+      if (!flag('dry')) writeJsonFile(QUEUE_FILE, fresh)
+      console.log(`${flag('dry') ? '(dry) ' : ''}계획 넣음 ${res.added} · 이미 있음 ${res.skipped} · 막힘 ${res.blocked} · 장부 재사용 조각 ${res.reused} · 승인 ${res.ids.join(',') || '없음'}${res.expected.length ? ` · 계획 요청 ${res.expected.join(',')}${res.expected.join() === res.requests.map((r) => r.id).join() ? ' (같음)' : ' (다름)'}` : ''}`)
+      console.log(JSON.stringify(res.requests))
     } finally { lock.release() }
     return
   }
