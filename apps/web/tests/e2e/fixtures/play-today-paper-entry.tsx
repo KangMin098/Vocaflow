@@ -7,7 +7,7 @@
 //   #listen    21차: 섬 4+ 들으며 읽기(listen_read · together) — 쪽 글의 세 글자 이상 낱말(최대 16 — 한 문장에 단추가 많은 경우)을 눌러 들을 낱말로, 이름 Pip 을 책 앞에서 만난다
 //   #solo      21차: 섬 4+ 혼자 읽기(solo) — 입구 「Read by myself」 리본
 //   #decode    보완 10.4: 섬 3 끝 「New words!」(처음 보는 낱말 열 개 · 글자만 · 그림 셋) — 책 자료(__PIP_ROWS) 없이 뜬다. 섬 3 코스가 개발에 아직 없어 고정 아이 id 로 띄운다.
-//              기록은 화면 안 #decode-result 에만 적는다(저장소·쿠키·서버 0). 소리는 고른 뒤에만(기기 음성 대신 #decode-said 에 적는다).
+//              기록은 화면 안 #decode-result 에만 적는다(저장소·쿠키·서버 0). 확인 중에는 낱말 소리가 없다(보완 11).
 import { createRoot } from 'react-dom/client'
 import { PlayTodayBook } from '../../../src/components/kids/PlayTodayBook'
 import { PapercutRoot } from '../../../src/components/kids/papercut/PapercutRoot'
@@ -16,16 +16,14 @@ import { todayMeetWords, type TodayBookPick } from '../../../src/lib/play-conten
 import { PaperDecodeCheck } from '../../../src/components/kids/papercut/PaperDecodeCheck'
 
 function renderDecode(): void {
-  const said: string[] = []
   const note = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text }
   createRoot(document.getElementById('root')!).render(
     <PapercutRoot screen="activity">
       <div style={{ position: 'relative', width: '100vw', height: '100vh' }}>
         <PaperDecodeCheck childId="00000000-0000-4000-8000-000000000010" attempt={1}
-          say={word => { said.push(word); note('decode-said', said.join(' ')) }}
           onDone={({ score }) => note('decode-result', `${score.correct}/${score.total} ${score.passed ? 'pass' : 'again'} ${score.wrong.join(',')}`)}
           onClose={() => note('decode-result', 'closed')} />
-        <output id="decode-said" hidden /><output id="decode-result" hidden />
+        <output id="decode-result" hidden />
       </div>
     </PapercutRoot>)
 }
