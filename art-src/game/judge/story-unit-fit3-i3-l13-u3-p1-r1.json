@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l13-u3-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "강아지 1",
+    "fix": null,
+    "note": "크림색 몸에 늘어진 연갈색 귀, 한쪽 눈 둘레 연갈색 무늬, 짧은 꼬리, 검은 코의 강아지 하나가 풀밭에 앉아 웃고 있다. 집·다른 동물·물건·글자가 없다(어깨의 작은 갈색 무늬는 몸의 일부).",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "강아지 1",
+      "초록 풀밭",
+      "하늘색 하늘"
+    ],
+    "gaze": "강아지가 혼자 정면을 향해 앉아 있다(대상 하나만 있는 쪽)."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u3/p1.r1.png",
+    "image_sha256": "441acf5513f8e72517ffad28a508a2e7e93933ce4b28d614795fa15c45feef93",
+    "list": {
+      "must": [
+        "puppy, exactly 1, cream-white with floppy light-brown ears, sitting, smiling",
+        "light-blue sky and green meadow"
+      ],
+      "not": [
+        "a house or doghouse",
+        "a second puppy or other animals",
+        "a phone",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+        "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+        "place = the same soft-green paper meadow on every page",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "공은 어느 그림에 있었나요?",
+      "target": "ball",
+      "choicePages": [
+        3,
+        4,
+        5
+      ],
+      "answerPage": 4
+    }
+  }
+}

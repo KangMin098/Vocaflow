@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u3-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞게 한쪽 눈에 얼룩이 있는 크림색 강아지 한 마리가 풀밭에 앉아 있는 모습이 종이 공예 질감으로 깔끔하게 표현되었습니다.",
+    "seen": [
+      "puppy 1마리",
+      "풀밭",
+      "하늘"
+    ],
+    "gaze": "강아지가 앞을 바라보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:22:35.834Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u3/p1.r1.png",
+    "image_sha256": "441acf5513f8e72517ffad28a508a2e7e93933ce4b28d614795fa15c45feef93",
+    "seconds": 9,
+    "tokens": 8948
+  }
+}

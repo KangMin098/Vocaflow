@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l12-u6-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "4",
+    "fix": null,
+    "note": "family4 원화와 같은 네 식구(보라 원피스·꽃 엄마, 콧수염 초록 티 아빠, 파란 티 남자아이, 노란 원피스 여자아이)가 나란히 서서 웃고 있으며 원화의 왼쪽 위 해 빛은 빠졌다. 탈것·가방·다섯째 인물·글자가 없고 아가미는 모두 양쪽 3가닥이다.",
+    "gills": "3/3 (네 식구 모두)",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "아홀로틀 가족 4",
+      "초록 풀밭",
+      "하늘색 하늘"
+    ],
+    "gaze": "네 식구가 함께 정면을 보고 나란히 선다(보는 대상이 있는 동작 아님)."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p1.r1.png",
+    "image_sha256": "75291aa2fbb08dc44ac4a93d35b317faa37229709b68691a459c69f5a293bdbc",
+    "list": {
+      "must": [
+        "family (family4 master), exactly 4 axolotls, standing, smiling",
+        "green ground and light-blue sky visible"
+      ],
+      "not": [
+        "any vehicle",
+        "suitcases",
+        "a fifth member",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "family = the family4 master (four axolotls)",
+        "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+        "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+        "shoe = the shoe master shape colored all yellow, exactly one",
+        "place = the same green paper ground on every page",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "택시는 어느 그림에 있었나요?",
+      "target": "taxi",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}
