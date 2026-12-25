@@ -1238,3 +1238,11 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - **2) 섬 1 유닛 맞춤 이야기 31편 표:** 이미 계약 판 17(PLAY_CONTRACT_HANDOFF §43~45 · `reviews/r23/isl1-story-motion/timetable.json` · 커밋 f1c927904). 새 그림 5 · R14 30 · 셋 다 4(유닛 2·4·7·11). 쪽 바꾸기 10편 계획 sha `5a028bd0…`(두 AI 새 판정 · 판정 쪽 sha 결속) 승인 대기.
 - **3) 17시 뒤:** 예약 하나(17:25)로 정리 — publish → 다른 모델 전수 판정(`gemini-3.5-flash`, 응답 모델 확인) → 새 관문 발행. 429 면 다음 날. 내린 네 권(Angry Akku · Gappu · Cube Cat · Ammachi)은 고친 문장이 새 클립으로 오고 전수 판정이 통과할 때만 다시 연다. 옛 17:07 예약(옛 관문 문구)은 지웠다.
 - **4) 지워진 임시 폴더:** 산출물은 이제 admin `reviews/` 에만 쓴다. 잃은 것은 이미 적용한 쓰기의 「앞 모습」 백업(r5·r6·r8·r10·r11·r13·r15·r17·r18 꾸러미·대기열·쓰임 사진)뿐이다. **다시 만들 것 없음** — 승인 대기 SQL 로 적혀 있던 approval3b(giraffe)·stem-units(52행)·아이용 판정(157권 중 kids 153)은 DB 조회로 모두 적용돼 있음을 확인했다. 되돌리기는 저장소에 있는 rollback.sql·계획 파일과 DB 꾸러미 revision 이력으로 한다(대기열·장부는 git 밖 런타임 파일이라 항목 history 로만).
+
+### 24차 적용(사용자 「적용 승인」 · 2026-12-25 저녁)
+
+- **권리 표기**: MCP `apply_migration` `play_band_ga_rights_credit_fix`(SQL sha256 `183e5a9a…2089`) 성공 · 뒤 조회 Dog's Day credit「Author: Sunando C · Illustrator: Sunando C」· illustrators ["Sunando C"] · I Like 원 출판 구절 빠짐 · sources 1개. 되돌리기 `reviews/r23/rights-sql/_rollback_*`(삭제 없음).
+- **이름 4권**: `premeet-names-apply.mts --commit --confirm-sha d1cfd50d…` → 4/4 씀(Pula · Pip · Pip · Mr Sloth) · 앞 모습 `reviews/r23/names/premeet-names-backup-r23.json`.
+- **섬 1 쪽 그림 10편**: `upload-pages.mjs --commit` 63(올림 39 · 이미 있음 24 · 실패 0) → `swap-pages-r9.mts --require-sha --commit --confirm-sha 5a028bd0…` 10편 새 revision · 앞 모습 `reviews/r23/isl1-swap/backup-r23-swap-before.json` · 되돌리기 `rollback.sql`(sha `370664a1…`). 새 revision 이라 관문이 `narration.audit_missing` 으로 다시 열기를 막음(설계대로).
+- **다시 듣기·다시 열기(R14)**: 10편 + 이름 넣은 Pip 2권 = 12권을 `narration-audit.mts`(AUDIT_MODEL `gemini-3.5-flash` · 응답 `gemini-3.6-flash` · 러너 아님) → 12/12 전수·뜻 어긋남 0 · 12호출(`reviews/r24/audit-reopen-12.log`). `read-aloud-release-r6.mts --only reviews/r24/reopen-12.txt` 계획 sha `80f33dd3…dbab9` → 10권 개발 발행(dev). Pip 2권은 발행 표시가 그대로라 후보가 아니고, 판정 기록 elements sha 가 새 값(4cd83d73 · d5c67a97)과 같아 관문 통과 상태.
+

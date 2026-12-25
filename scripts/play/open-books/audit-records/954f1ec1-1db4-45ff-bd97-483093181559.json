@@ -7,7 +7,7 @@
   "gemini-3.6-flash"
  ],
  "runner_model": "gemini-3.8-flash-tts",
- "elements_sha256": "bbac8067dc411bbb422e40af29832e51b905cd8aa215a51bad8879d1eb9da5c2",
+ "elements_sha256": "a60ad43473ac6dbd3b77d3b65b8be080991a4902600bfec00e510623e20bbf30",
  "clips_sha": "73c86ca9ba71075a0bbf5c8f397b12a285e2a9a4c26f4ea7f4eaae2da45c7a17",
  "sets": [
   "clear"
@@ -17,6 +17,6 @@
  "meaning_changes": [],
  "name_only": [],
  "minor": [],
- "at": "2026-12-25T05:36:54.509Z",
+ "at": "2026-12-25T07:39:25.604Z",
  "tool": "scripts/play/open-books/narration-audit.mts"
 }
