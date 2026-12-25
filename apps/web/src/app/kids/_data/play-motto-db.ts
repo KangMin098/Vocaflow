@@ -10,6 +10,7 @@ import { bookReadMottoEvents, type BookReadRecord, type BookReadsPort, type Ques
 import { MOTTO_SKILL_OF } from '@/lib/play-content/growth'
 import { READ_SOURCES, READ_WAYS, READING_LIMITS } from '@/lib/play-content/reading-amount'
 import type { MottoEvent } from './rewards'
+import { isPreShuffle } from '@/lib/play-content/pre-shuffle'
 import { confirmationKey, receiptConfirmKeys, validCoursePair, type OutputConfirmation, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
 
 const ID = /^[a-zA-Z0-9:_-]{1,120}$/
@@ -126,9 +127,11 @@ export function createSupabaseOutputConfirmations(db: SupabaseClient, guardianId
 
 /** 보호자 네 칸(§7.4) 근거 한 건씩 — 듣기·읽기·쓰기는 「스스로」(independent && unseen) 첫 응답이 맞은 기록, 읽기는 혼자 읽은 책(책마다 한 번), 말하기는 기기 인식기 확인(heard) 또는 보호자 「들었어요」. */
 export interface MottoReceipt { activityId?: string; courseId?: string; revision?: string; kind: string; correct: boolean | null; independent?: boolean; unseen?: boolean; heard?: boolean; at: string }
-export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: readonly BookReadRecord[], confirmations: readonly OutputConfirmation[]): MottoEvent[] {
+export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: readonly BookReadRecord[], confirmations: readonly OutputConfirmation[], shuffleSince: Date | null = null): MottoEvent[] {
   const events: MottoEvent[] = []
   for (const receipt of receipts) {
+    // 「섞기 전」(pre-shuffle.ts) 섞는 종류 첫 응답은 정답 자리만 외워도 맞았다 — 네 칸 근거가 아니다
+    if (isPreShuffle(receipt.kind, new Date(receipt.at), shuffleSince)) continue
     const skill = MOTTO_SKILL_OF[receipt.kind] ?? (receipt.kind.startsWith('write-') ? 'write' : undefined)
     if ((skill === 'listen' || skill === 'read' || skill === 'write') && receipt.correct === true && countsAsIndependent(receipt) && Number.isFinite(Date.parse(receipt.at))) events.push({ skill, at: new Date(receipt.at).toISOString() })
   }

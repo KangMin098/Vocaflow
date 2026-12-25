@@ -4,6 +4,7 @@
 import { createEmptyCard, fsrs, generatorParameters, Rating, type Card } from 'ts-fsrs'
 import { VOCAFLOW_DEFAULT_PARAMS } from '@/lib/srs/fsrs'
 import type { KidsActivity } from '@/components/kids/contracts'
+import { isPreShuffle } from '@/lib/play-content/pre-shuffle'
 
 export type WordEvidence = { word: string; correct: boolean; at: Date }
 /**
@@ -28,9 +29,13 @@ export function scoredWords(activity: KidsActivity): string[] {
   }
 }
 
-/** 활동 영수증 하나 → 낱말 증거. 도움받음·노출(correct=null)은 증거가 아니다. */
-export function receiptEvidence(activity: KidsActivity, response: { correct?: unknown; assisted?: unknown }, at: Date): WordEvidence[] {
+/**
+ * 활동 영수증 하나 → 낱말 증거. 도움받음·노출(correct=null)은 증거가 아니다.
+ * shuffleSince: 「섞기 전」 기준 시각(pre-shuffle.ts) — 그 앞의 섞는 종류 첫 응답은 정답 자리만 외워도 맞았으므로 복습 근거가 아니다.
+ */
+export function receiptEvidence(activity: KidsActivity, response: { correct?: unknown; assisted?: unknown }, at: Date, shuffleSince: Date | null = null): WordEvidence[] {
   if (response.assisted !== false || typeof response.correct !== 'boolean') return []
+  if (isPreShuffle(activity.kind, at, shuffleSince)) return []
   const correct = response.correct
   return [...new Set(scoredWords(activity))].map(word => ({ word, correct, at }))
 }

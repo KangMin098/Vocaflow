@@ -12,6 +12,7 @@ import type { MottoEvent } from './rewards'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import type { BookReadRecord } from '@/lib/play-content/book-reads'
 import { readingWeek } from '@/lib/play-content/reading-amount'
+import { choiceShuffleSince } from './shuffle-since-server'
 import { kidsBookIdentity, previousKstWeek, projectKidsRewards, unavailableKidsRewards, type KidsBookReceipt, type KidsGuardianSettings, type KidsPurchaseReceipt, type KidsUsageReceipt, type KidsRewardsState, type KidsCourseStart } from './rewards'
 
 export const REWARDS_ERROR = '별과 이용 기록을 확인하지 못했어요. 잠시 뒤 다시 열어 주세요.'
@@ -43,7 +44,7 @@ async function readMottoEvents(db: SupabaseClient, guardianId: string, childId: 
     const rows: MottoReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
       ? [{ activityId: row.activity_id, courseId: row.course_id, revision: row.revision, kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, at: row.created_at }]
       : [])
-    return { events: mottoEventsFrom(rows, bookReads, confirmations), bookReads }
+    return { events: mottoEventsFrom(rows, bookReads, confirmations, choiceShuffleSince()), bookReads }
   } catch { return undefined }
 }
 

@@ -24,7 +24,7 @@ export const SKILL_OF: Readonly<Record<string, Skill>> = {
 export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
 const WORD_MILESTONES_LADDER = [...WORD_MILESTONES, 800, 1000, 1300, 1600] as const
 
-export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; courseId?: string; revision?: string; independent?: boolean; unseen?: boolean; stair?: number; heard?: boolean }
+export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; courseId?: string; revision?: string; independent?: boolean; unseen?: boolean; stair?: number; heard?: boolean; /** R16 전 섞는 종류의 코스 첫 응답(pre-shuffle.ts) — 계단·정답률 근거가 아니다. 리포트는 「섞기 전」으로 따로 */ preShuffle?: boolean }
 /** everKnown 이 없으면(기기 계산 등) 지금 기억 기준만 본다. */
 export interface GrowthMemory { retrievability: number; reviews: number; everKnown?: boolean }
 
@@ -66,7 +66,7 @@ export interface PlayGrowth {
   /** 읽은 양(PLAY_METHOD_ALIGNMENT §3.4): Read 가지의 책장 한 줄(최근 읽은 책)과 지나온 낱말 이정표. 계단·보상 조건이 아니다. 서버 기록에서 왔을 때만. */
   readingShelf?: { books: { id: string; title: string; cover: string | null }[]; milestones: number[] }
 }
-export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
+export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null; /** 그 주의 「섞기 전」 듣기 첫 시도 정답률(5회 미만 null) — 「듣고 한 번에」와 섞지 않는다 */ listeningBefore?: number | null }
 
 const DAY = 86400000
 const KNOWN_RETRIEVABILITY = 0.9
@@ -178,7 +178,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
   const allDays = new Set<number>()
   const listenTries = { week: [0, 0], lastWeek: [0, 0] }
   const readTries = { week: [0, 0], lastWeek: [0, 0] }
-  const weeks = Array.from({ length: TREND_WEEKS }, (_, i) => ({ start: weekStart - 7 * (TREND_WEEKS - 1 - i), skills: { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>, tries: [0, 0] }))
+  const weeks = Array.from({ length: TREND_WEEKS }, (_, i) => ({ start: weekStart - 7 * (TREND_WEEKS - 1 - i), skills: { listen: 0, speak: 0, read: 0, write: 0 } as Record<Skill, number>, tries: [0, 0], before: [0, 0] }))
   for (const receipt of receipts) {
     const day = seoulDay(receipt.at)
     if (day > today) continue
@@ -190,10 +190,11 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     allDays.add(day)
     if (day >= weekStart) { growth.week++; days.add(day) }
     const bucketWeek = weeks.find(item => day >= item.start && day < item.start + 7)
-    if (bucketWeek) { bucketWeek.skills[skill]++; if (skill === 'listen' && receipt.correct !== null) { bucketWeek.tries[1]++; if (receipt.correct && !receipt.assisted) bucketWeek.tries[0]++ } }
+    if (bucketWeek) { bucketWeek.skills[skill]++; if (skill === 'listen' && receipt.correct !== null) { const t = receipt.preShuffle ? bucketWeek.before : bucketWeek.tries; t[1]++; if (receipt.correct && !receipt.assisted) t[0]++ } }
     // 첫 시도 정답률: 듣기·읽기 중 정답이 있는 응답(correct 가 참/거짓)만 센다 — 그림책 넘기기처럼 정답이 없는 활동은 빠진다
     const tries = skill === 'listen' ? listenTries : skill === 'read' ? readTries : null
-    if (tries && receipt.correct !== null) {
+    // 「섞기 전」 응답은 정답 자리만 외워도 맞았다 — 첫 시도 정답률에 넣지 않는다(활동 수는 위에서 그대로 셈)
+    if (tries && receipt.correct !== null && !receipt.preShuffle) {
       const bucket = day >= weekStart ? tries.week : day >= weekStart - 7 ? tries.lastWeek : null
       if (bucket) { bucket[1]++; if (receipt.correct && !receipt.assisted) bucket[0]++ }
     }
@@ -208,7 +209,7 @@ export function computeGrowth(receipts: readonly GrowthReceipt[], memory: readon
     listening: { week: rate(listenTries.week), lastWeek: rate(listenTries.lastWeek) },
     reading: { week: rate(readTries.week), lastWeek: rate(readTries.lastWeek) },
     daysThisWeek: days.size,
-    weeks: weeks.map(item => ({ start: item.start, skills: item.skills, listening: rate(item.tries) })),
+    weeks: weeks.map(item => ({ start: item.start, skills: item.skills, listening: rate(item.tries), ...(item.before[1] ? { listeningBefore: rate(item.before) } : {}) })),
     playDays: allDays.size,
   }
 }
@@ -447,6 +448,7 @@ export function independentStair(receipts: readonly GrowthReceipt[], confirmed?:
  * 말하기·쓰기는 확인된 산출만 세고(맞음으로), 듣기·읽기는 정답이 있는 첫 응답만 센다.
  */
 function independentHit(receipt: GrowthReceipt, skill: Skill, confirmedSet: ReadonlySet<string>): boolean | null {
+  if (receipt.preShuffle) return null // 「섞기 전」 첫 응답은 스스로 근거가 아니다(pre-shuffle.ts)
   if (!countsAsIndependent({ independent: receipt.independent, unseen: receipt.unseen })) return null
   if (skill === 'speak' || skill === 'write') {
     // 말하기 확인 두 길(§7.3): 1) 기기 인식기가 첫 시도에 알아들음(heard) 2) 보호자 「들었어요」.

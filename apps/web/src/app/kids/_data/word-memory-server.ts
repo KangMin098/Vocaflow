@@ -13,6 +13,8 @@ import { createSupabaseBookReads, createSupabaseOutputConfirmations } from './pl
 import { passedMilestones, readingTotals, readShelfIds } from '@/lib/play-content/reading-amount'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { kstDayStartOf, metReviewDue, sceneReviewDue, newWordsToday, REVIEW_DAILY_MIN, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
+import { isPreShuffle } from '@/lib/play-content/pre-shuffle'
+import { choiceShuffleSince } from './shuffle-since-server'
 import { computeGrowth, independentMonthDays, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
@@ -77,6 +79,7 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
     courses.set(key, await safeCourse(id, revision, childId))
   }
   const latest = new Map<string, KidsCourse | null>()
+  const shuffleSince = choiceShuffleSince()
   const evidence: WordEvidence[] = []
   const words = new Map<string, KidsWord>()
   let missing = 0
@@ -90,7 +93,7 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
     }
     if (!activity) { missing++; continue }
     for (const word of activityWords(activity)) if (!words.has(word.word)) words.set(word.word, word)
-    evidence.push(...receiptEvidence(activity, row.response, new Date(row.created_at)))
+    evidence.push(...receiptEvidence(activity, row.response, new Date(row.created_at), shuffleSince))
   }
   const sceneEvidence: WordEvidence[] = []
   for (const row of reviewRows) {
@@ -246,9 +249,11 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
     // 이끎 책 짚기 첫 응답(A7) — 못 읽으면 더하지 않는다(나무·계단은 나머지 기록으로 그대로).
     guideMomentsStore(db, guardianId).list(childId).catch(() => []),
   ]).then(([evidenceResult, receiptRows, confirmed, guideRows]) => [evidenceResult, receiptRows, confirmed, guideGrowthReceipts(guideRows), guideMetWords(guideRows), guideMetWords(guideRows.filter(row => new Date(row.readAt).getTime() >= kstDayStartOf(now).getTime()))] as const)
+  const shuffleSince = choiceShuffleSince()
   const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap<GrowthReceipt>(row => typeof row.response?.kind === 'string'
     ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at),
-      ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), ...(row.course_id && row.revision ? { courseId: row.course_id, revision: row.revision } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
+      ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), ...(row.course_id && row.revision ? { courseId: row.course_id, revision: row.revision } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}),
+      ...(isPreShuffle(row.response.kind, new Date(row.created_at), shuffleSince) ? { preShuffle: true } : {}) }]
     : []).concat(guideReceipts)
   const memory = [...wordMemory(evidence, now).values()]
   const growth = computeGrowth(growthReceipts, memory, now)

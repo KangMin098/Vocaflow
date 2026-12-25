@@ -232,18 +232,24 @@ export function wordsLine(growth: Pick<PlayGrowth, 'words'>): string {
   return `기억한 낱말 ${learned}개${detail}.`
 }
 
-/** 최근 4주 추이: 주마다 기능별 활동 수(막대 + 숫자 — 색만으로 알리지 않음)와 듣기 첫 시도 정답률. */
+/**
+ * 최근 4주 추이: 주마다 기능별 활동 수(막대 + 숫자 — 색만으로 알리지 않음)와 듣기 첫 시도 정답률.
+ * 「섞기 전」(R16 전 보기 차례가 늘 같던 때) 첫 시도는 「듣고 한 번에」에 넣지 않고, 그런 기록이 있는 주가 있을 때만 따로 한 칸으로 보인다.
+ */
 export function GrowthTrend({ weeks }: { weeks: readonly GrowthWeek[] }) {
+  const before = weeks.some(week => week.listeningBefore !== undefined)
   const max = Math.max(1, ...weeks.flatMap(week => SKILLS.map(skill => week.skills[skill])))
   const label = (week: GrowthWeek, index: number) => index === weeks.length - 1 ? '이번 주' : `${weeks.length - 1 - index}주 전`
   return <>
     <h4>최근 4주 성장 흐름</h4>
     <table className="play-weekly-trend">
-      <thead><tr><th scope="col">주</th>{SKILLS.map(skill => <th key={skill} scope="col">{SKILL_LABEL[skill]}</th>)}<th scope="col">듣고 한 번에</th></tr></thead>
+      <thead><tr><th scope="col">주</th>{SKILLS.map(skill => <th key={skill} scope="col">{SKILL_LABEL[skill]}</th>)}<th scope="col">듣고 한 번에</th>{before && <th scope="col">섞기 전</th>}</tr></thead>
       <tbody>{weeks.map((week, index) => <tr key={week.start}><th scope="row">{label(week, index)}</th>
         {SKILLS.map(skill => <td key={skill} data-skill={skill}><span className="play-weekly-bar" style={{ width: `${Math.round((week.skills[skill] / max) * 100)}%` }} aria-hidden />{week.skills[skill]}</td>)}
-        <td>{week.listening === null ? '—' : `${week.listening}%`}</td></tr>)}</tbody>
+        <td>{week.listening === null ? '—' : `${week.listening}%`}</td>
+        {before && <td data-before-shuffle="">{week.listeningBefore === undefined || week.listeningBefore === null ? '—' : `${week.listeningBefore}%`}</td>}</tr>)}</tbody>
     </table>
+    {before && <p className="play-weekly-note break-keep">섞기 전: 보기 차례가 늘 같던 때의 듣기 첫 시도예요. 자리만 기억해도 맞힐 수 있어 「듣고 한 번에」와 성장 계단에는 넣지 않았어요.</p>}
   </>
 }
 
