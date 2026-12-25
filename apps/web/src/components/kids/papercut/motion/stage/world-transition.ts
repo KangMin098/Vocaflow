@@ -22,6 +22,7 @@ export async function buildWorldTransition(ctx: SceneContext, art: StageArtUrls)
   return {
     urls: [art.atlas, art.paper], tick: dt => tw.advance(dt), destroy: () => { tw.clear(); clear() },
     async run(kind, onCovered) {
+      tw.clear() // 앞 전환이 중간에 멈췄으면(아래 장면이 캔버스를 가져감) 남은 움직임이 새 층을 부수지 않게
       clear(); layer = new PIXI.Container(); root.addChild(layer)
       const { w, h } = size(), tones = TONES[kind]
       if (reduced) {

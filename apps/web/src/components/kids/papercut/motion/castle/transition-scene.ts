@@ -65,6 +65,7 @@ export async function buildTransitionScene(ctx: SceneContext, input: { atlas: st
   return {
     urls: [input.atlas], used: () => [...used], tick: dt => tw.advance(dt), destroy: () => { tw.clear(); clear() },
     async run(kind, onCovered) {
+      tw.clear() // 앞 전환이 중간에 멈췄으면(아래 장면이 캔버스를 가져감) 남은 움직임이 새 층을 부수지 않게
       clear(); layer = new PIXI.Container(); root.addChild(layer)
       if (reduced) { // 옮김 없이: 부드럽게 덮였다 걷힌다
         const { w, h } = size(); const g = new PIXI.Graphics().rect(0, 0, w, h).fill(kind === 'blocks' ? 0xa9d8c5 : 0xe9a85b); g.alpha = 0; layer.addChild(g)

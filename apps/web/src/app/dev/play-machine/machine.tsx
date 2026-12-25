@@ -5,11 +5,18 @@ import { useEffect, useRef, useState } from 'react'
 import type { SpokenLine } from '@/components/kids/papercut/motion/castle/PaperMoment'
 import { AnimalWord } from '@/components/kids/papercut/motion/animals/AnimalMoment'
 import { ANIMALS, type AnimalName } from '@/components/kids/papercut/motion/animals/animals-scene'
+import { BodyWordScene } from '@/components/kids/papercut/motion/body/BodyMoment'
+import { BODY_WORDS, type BodyWord } from '@/components/kids/papercut/motion/body/body-scene'
+import { ColorWordScene } from '@/components/kids/papercut/motion/color/ColorMoment'
+import { COLOR_WORDS, type ColorWord } from '@/components/kids/papercut/motion/color/parts'
+import { friendArt, friendOf } from '@/components/kids/papercut/motion/rig/friend-rig'
 import { WordBuild, WordSwap } from '@/components/kids/papercut/motion/letters/LetterMoment'
 import { CraneWord, GearTransition, ItemMachine, type GearTransitionRef } from '@/components/kids/papercut/motion/machine/MachineMoment'
 import { CountScale, GiveWord, InBasket, MoreScale, OvenBake, type CountTo } from '@/components/kids/papercut/motion/market/MarketMoment'
 import type { CoverKind } from '@/components/kids/papercut/motion/stage/covers'
 import { BookPopup, SentenceTrain, WorldTransition, type WorldTransitionRef } from '@/components/kids/papercut/motion/stage/StageMoments'
+import { SYMBOLS, type SymbolIsland } from '@/components/kids/papercut/motion/symbol/plan'
+import { SymbolGrow } from '@/components/kids/papercut/motion/symbol/SymbolMoment'
 import { WeatherWord } from '@/components/kids/papercut/motion/weather/WeatherMoment'
 import { IslandOpening } from '@/components/kids/papercut/motion/world/IslandOpening'
 import '@/components/kids/papercut/fonts/play-fonts.css'
@@ -21,6 +28,9 @@ const MACHINE = { atlas: `${P}/machine/machine-atlas.webp`, bg: `${P}/machine/ma
 const MARKET = { atlas: `${P}/market/market-atlas.webp`, kitchen: `${P}/market/kitchen-bg.webp`, market: `${P}/market/market-bg.webp`, ...PIP }
 const WEATHER = { atlas: `${P}/weather/weather-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, snowField: `${P}/weather/field-snow.webp`, ...PIP }
 const ANIMAL = { atlas: `${P}/animals/animals-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, ...PIP }
+const BODY = { atlas: `${P}/body/body-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, butterfly: `${P}/prop-butterfly.webp` }
+const symbolArt = (i: SymbolIsland) => ({ atlas: `${P}/symbol/${SYMBOLS[i].name}-atlas.webp`, pip: BODY.atlas, machine: MACHINE.atlas, sky: WEATHER.sky, field: WEATHER.field, ...((name = friendOf(i)) => (name ? { friend: { name, atlas: friendArt(name) } } : {}))() })
+const COLOR = { atlas: `${P}/color/color-atlas.webp`, bg: `${P}/color/color-bg.webp`, pip: BODY.atlas }
 const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
 const COUNT = ['one', 'two', 'three', 'four', 'five'] as const
 const SEA = { bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const, clouds: [`${P}/map-cloud-a.webp`, `${P}/map-cloud-b.webp`, `${P}/map-cloud-c.webp`] as const, boat: `${P}/map-boat.webp`, ...PIP }
@@ -32,7 +42,7 @@ const word = (w: string) => clip(w, voiceSrc(`/kids/media/expansion/${w}.wav`))
 const spell = (w: string) => ({ units: w.split(''), picture: w === 'map' ? '/kids/icons/map.webp' : `${P}/words/${w}.webp` })
 const letterWord = (w: string) => clip(w, voiceSrc(`/kids/media/letter-island/words/${w}.wav`))
 const HORSE = clip('I see a big horse.', '/kids/media/narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p01s1-clear.wav')
-type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
+type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'body'; word: BodyWord } | { id: 'symbol'; island: SymbolIsland; n: number } | { id: 'color'; word: ColorWord } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
 
 export function PlayMachineDev() {
   const [view, setView] = useState<{ key: number; kind: Kind }>({ key: 0, kind: { id: 'item', word: 'hat' } })
@@ -67,6 +77,9 @@ export function PlayMachineDev() {
         {k.id === 'build' && <WordBuild key={view.key} assets={DESK} {...spell(k.word)} line={k.word === 'map' ? letterWord('map') : word(k.word)} {...common} />}
         {k.id === 'swap' && <WordSwap key={view.key} assets={DESK} from={spell(k.a)} to={spell(k.b)} line={word(k.b)} {...common} />}
         {k.id === 'animal' && <AnimalWord key={view.key} assets={ANIMAL} animal={k.word} picture={`${P}/words/${k.word}.webp`} line={word(k.word)} {...common} />}
+        {k.id === 'body' && <BodyWordScene key={view.key} assets={BODY} word={k.word} mouse={`${P}/words/mouse.webp`} line={word(k.word)} {...common} />}
+        {k.id === 'symbol' && <SymbolGrow key={view.key} assets={symbolArt(k.island)} island={k.island} n={k.n} picture={`${P}/words/hat.webp`} line={word('hat')} {...common} />}
+        {k.id === 'color' && <ColorWordScene key={view.key} assets={COLOR} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'island' && <IslandOpening key={view.key} assets={SEA} island={`${P}/map-island-${k.n}.webp`} {...common} />}
         {k.id === 'train' && <SentenceTrain key={view.key} assets={STAGE} words={HORSE.text.split(' ')} line={HORSE} {...common} />}
         {k.id === 'book' && <BookPopup key={view.key} assets={STAGE} picture={`${P}/story/unit-fit-big-small/p1.webp`} way={k.way} {...common} />}
@@ -81,6 +94,9 @@ export function PlayMachineDev() {
         {(['sun', 'moon', 'star', 'hot', 'cold'] as const).map(w => button(w, { id: 'sky', word: w }))}{(['rain', 'snow', 'wind'] as const).map(w => button(w, { id: 'air', word: w }))}
         {['cat', 'map', 'dog', 'sun', 'bed'].map(w => button(w.split('').join('·'), { id: 'build', word: w }))}{button('cat → hat', { id: 'swap', a: 'cat', b: 'hat' })}
         {ANIMALS.map(w => button(`동물 ${w}`, { id: 'animal', word: w }))}
+        {BODY_WORDS.map(w => button(`몸 ${w}`, { id: 'body', word: w }))}
+        {([[1, 3], [1, 30], [2, 9], [2, 30], [3, 24], [4, 18], [4, 30], [5, 18], [5, 30]] as const).map(([i, n]) => button(`상징물 ${i}섬 ${n}조각`, { id: 'symbol', island: i, n }))}
+        {COLOR_WORDS.map(w => button(`색 ${w}`, { id: 'color', word: w }))}
         {[2, 3, 4, 5, 6].map(n => button(`섬 ${n}`, { id: 'island', n }))}
         {button('기차(굴림길)', { id: 'train' }, 'roll')}{button('책 펼침(접힘)', { id: 'book', way: 'open' }, 'fold')}{button('책 덮음(책장)', { id: 'book', way: 'close' }, 'page')}
       </nav>
