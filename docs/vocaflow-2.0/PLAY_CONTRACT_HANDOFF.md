@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **16** (판 16 = 2026-12-25 읽어 줄 책·이끎 개발 발행 관문에 낭독 듣기 판정 기록 · 꾸러미 칸 변경 없음 — 판 1~15 칸은 그대로)
+현재 판: **17** (판 17 = 2026-12-25 보는 이야기 낭독 넘김표 — 섬 1 유닛 맞춤 이야기 31편 · 꾸러미 칸 변경 없음 — 판 1~16 칸은 그대로)
 
 > **그림 판정 — 지금 쓰는 길(2026-12-25 19차 · PLAY_GAME_ART_DESIGN 보완 3 · 칸 변경 없음)**
 > - Codex 주간 한도가 풀릴 때까지(초기화 **2026-12-27 07:33 KST** · `scripts/play/open-books/reviews/r17/judge/codex/weekly.jsonl` resetsAt) 그림은 **Claude + Gemini** 로 받는다. 둘 다 pass 받음 · **Gemini 만 fail = 「Codex 대기」**(받지 않음 · 풀리면 Codex 로) · Claude fail 보류. 모두 ai_review(사람 검수 아님).
@@ -423,6 +423,60 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 관리 화면(`/api/admin/play/dev-release` POST)은 기록 파일을 읽지 않는다 → 읽어 줄 책 발행은 `narration.audit_missing` 과 풀이(`NARRATION_AUDIT_HINT`)로 거절된다(의도). 해제는 그대로 된다. 현황판·상태 화면도 같은 까닭을 보인다.
 - 이미 개발 발행된 책은 이 판으로 자동 내려가지 않는다(내리기는 `dev-unrelease.mts` 계획 sha 로 따로).
 
+## 판 17 (2026-12-25 · 23차-2 — 보는 이야기 낭독 넘김표 · 섬 1)
+
+> 움직임 공장(`feat/play-world`)이 「보는 이야기」(mp4 + 문장 시간표 · PLAY_MASTER_DESIGN §5–6 · R14·R17)에 쓸 섬 1 유닛 맞춤 이야기 31편(유닛 1~31 · `library_books` source `manual` · source_id `own-unitfit-<unit>` · 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json`)의 낭독·그림·문장 시각을 넘긴다.
+> **꾸러미 칸은 바뀌지 않는다**(앱이 읽을 것 없음 · DB 쓰기 0). 넘기는 것은 읽기만 한 표 둘이다. 판 1~16 그대로.
+
+### 43. 넘기는 파일
+
+- 문장별 시간표(정본): `scripts/play/open-books/reviews/r23/isl1-story-motion/timetable.json`(schema `isl1-story-motion/1`) — 이야기마다 `bundle_id`·`revision`·`elements_sha256`·`r14_ok`·`new_art_complete`·`usable`, 문장마다 `id`·`page`·`text`·`clear{url,sha256,start,end,seconds}`·`story`·`seq_clear`·`page_clear`.
+- 행 상세·표: 같은 폴더 `rows.json`(쪽마다 그림 sha·판정 근거) · `table.md`. 만든 도구 `build.mts`(읽기만 · 다시 돌리면 같은 DB·같은 커밋에서 같은 표).
+
+### 44. 조건 — 공장은 R14 통과 행만 쓴다
+
+- **R14(낭독 뜻 검증)**: `narrationAuditGate(audit-records/<bundle_id>.json, 지금 elements, 지금 elements_sha256).ok`(§40·§41 그대로) — 기록이 있고 지금 꾸러미의 `elements_sha256`·`clips_sha` 와 같음 · `served_models` 가 러너(`gemini-3.8-flash`) 계열 아님 · 클립 전수 들음 · `meaning_changes` 0. **`r14_ok = false` 행은 쓰지 않는다.** 꾸러미가 새 revision 이 되면 표가 낡는다 — `elements_sha256` 이 다르면 쓰지 말고 표를 다시 만든다.
+- **R17(쪽 그림)**: 쪽마다 ① `library_books.illustrations[].art.source` 가 그래픽 가지 ② 그래픽 가지 `feat/play-papercut` 커밋 `a7dae0f02` 의 `art-src/game/story/manifest.json` 같은 쪽 `webp_sha256` = DB `sha256` · 판정 `pass` ③ 그 커밋의 webp 바이트 sha = DB sha ④ Storage 바이트 sha = DB sha — 넷 다 맞아야 「새 그림」. **앞 판** = 그래픽 앞 커밋 manifest 에 같은 sha·pass·바이트로 있었으나 그 뒤 그래픽이 다시 그려 지금 판과 다른 쪽(바이트 결속은 맞지만 지금 그림 아님) · **옛** = 그래픽 출처 없는 낱말 카드 나란히 그림. 쪽 그림을 영상에 쓰려면 새 그림 다 된 행만.
+- **시각 기준**: 검증된 낭독 = 문장 클립(`narration_v2.sentences[].clear`). `clear.start = 0`·`end = seconds` 는 **그 클립 파일 안**의 초. `seq_clear` = clear 클립을 문장 차례로 **틈 0** 으로 이은 줄의 시각(쉼은 공장이 정한다). `page_clear` = clear 쪽 소리(`elements.narration[set=clear]` 의 쪽 wav) 안의 초 — `start` = `narration_v2.sentences[].start`(publish `nextElementsV2` 가 쪽 소리 `sentence_starts` 에서 옮김) · `end` = 같은 쪽 다음 문장 `start`(마지막은 쪽 `seconds`). **쪽 wav 는 R14 듣기 판정에 들어 있지 않다**(`auditClips` = 문장 클립만) — R14 낭독만 쓰려면 문장 클립을 쓴다. 쪽 소리가 있는 문장은 144/208뿐이다. story 벌 클립은 31편 모두 0이다(clear 한 벌만).
+
+### 45. 지금 값 (2026-12-25 · 그래픽 커밋 `a7dae0f02`)
+
+이야기 31 · 새 그림 다 됨 5(유닛 2·4·7·8·11) · R14 통과 30 · 문장마다 clear 클립 30 · R14+시각 30 · **셋 다(R14·R17·시각) 4 — 유닛 2·4·7·11**. 유닛 8 은 듣기 판정 기록 없음 + clear 클립 없는 문장 2(꾸러미 draft · 개발 안 열림). 그래픽 지금 판에 pass 로 있으나 DB 에 아직 안 바뀐 쪽: 유닛 1·3·5·9·10·13·15·16·19·20 은 바꾸면 다 됨(쪽 바꾸기는 `swap-pages-r9.mts` 계획 sha · DB 승인 따로).
+
+| 유닛 | 이야기 | 꾸러미(앞 8) · rev | 새 그림/쪽 | R14 | 문장 · clear 클립 | clear 클립 합(초) | 공장 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | The Sun, the Moon, and My Egg | `08e4491e` · 2 | 4/8 (앞 판 4) | 통과 | 8 · 8 | 15.64 | 낭독 예 · 그림 앞 판 |
+| 2 | Pip Is Pink | `e62cd349` · 2 | 7/7 | 통과 | 7 · 7 | 23.06 | **예** |
+| 3 | One, Two, Three | `8e6cef95` · 2 | 1/6 (앞 판 5) | 통과 | 6 · 6 | 17.71 | 낭독 예 · 그림 앞 판 |
+| 4 | Is It a Bird? | `dfd4dfa3` · 2 | 7/7 | 통과 | 7 · 7 | 18.84 | **예** |
+| 5 | Here Is My Box | `954f1ec1` · 2 | 4/6 (앞 판 2) | 통과 | 6 · 6 | 15.09 | 낭독 예 · 그림 앞 판 |
+| 6 | Pip and the Yellow Bag | `ea20651d` · 1 | 0/6 | 통과 | 6 · 6 | 19.71 | 낭독 예 · 그림 옛 |
+| 7 | This Is My Head | `41a90264` · 2 | 7/7 | 통과 | 7 · 7 | 17.01 | **예** |
+| 8 | We Are a Family | `f36fe08b` · 2 | 6/6 | audit_missing | 6 · 4 | 10.59 | 아니오 |
+| 9 | Here Is My Bread | `cadd01c1` · 1 | 0/7 | 통과 | 7 · 7 | 13.93 | 낭독 예 · 그림 옛 |
+| 10 | I Run and I Sit | `eae9a5ef` · 1 | 0/6 | 통과 | 6 · 6 | 14.68 | 낭독 예 · 그림 옛 |
+| 11 | A Horse and a Mouse | `80ccc3b8` · 2 | 7/7 | 통과 | 7 · 7 | 20.9 | **예** |
+| 12 | The Sun and the Moon | `c7ccc19d` · 1 | 0/8 | 통과 | 8 · 8 | 23.17 | 낭독 예 · 그림 옛 |
+| 13 | My Hat and My Shoe | `81cd9c89` · 2 | 5/6 (앞 판 1) | 통과 | 6 · 6 | 19.63 | 낭독 예 · 그림 앞 판 |
+| 14 | I See a Mouse and My Shoe | `97dcdb55` · 1 | 0/6 | 통과 | 6 · 6 | 24.07 | 낭독 예 · 그림 옛 |
+| 15 | A Hot Cup | `816bd532` · 1 | 0/6 | 통과 | 6 · 6 | 20.1 | 낭독 예 · 그림 옛 |
+| 16 | Rain or Sun, I Am Happy | `543fbe82` · 1 | 0/6 | 통과 | 6 · 6 | 20.81 | 낭독 예 · 그림 옛 |
+| 17 | My Yellow Shoe | `4ccae302` · 1 | 0/6 | 통과 | 6 · 6 | 18.4 | 낭독 예 · 그림 옛 |
+| 18 | Sun, Rain, and Me | `0e8507d4` · 1 | 0/8 | 통과 | 8 · 8 | 20.97 | 낭독 예 · 그림 옛 |
+| 19 | This Is My Arm | `2e299f40` · 2 | 5/6 (앞 판 1) | 통과 | 6 · 6 | 19.41 | 낭독 예 · 그림 앞 판 |
+| 20 | My Leg and Me | `0e960fb1` · 2 | 5/6 (앞 판 1) | 통과 | 6 · 6 | 16.72 | 낭독 예 · 그림 앞 판 |
+| 21 | Is This My Leg? | `5803ceec` · 1 | 0/7 | 통과 | 7 · 7 | 15.75 | 낭독 예 · 그림 옛 |
+| 22 | The Sun and the Moon | `e40f918c` · 1 | 0/6 | 통과 | 6 · 6 | 21.26 | 낭독 예 · 그림 옛 |
+| 23 | Bread and Milk | `89b03e99` · 1 | 0/6 | 통과 | 6 · 6 | 15.12 | 낭독 예 · 그림 옛 |
+| 24 | My Happy Family | `07459d9d` · 1 | 0/7 | 통과 | 7 · 7 | 19.03 | 낭독 예 · 그림 옛 |
+| 25 | My Yellow Shoe | `47028155` · 1 | 0/7 | 통과 | 7 · 7 | 19.11 | 낭독 예 · 그림 옛 |
+| 26 | One, Two, Three | `2bb7acb0` · 1 | 0/7 | 통과 | 7 · 7 | 20.77 | 낭독 예 · 그림 옛 |
+| 27 | My Family and Our Car | `15a4b22b` · 1 | 0/8 | 통과 | 8 · 8 | 22.88 | 낭독 예 · 그림 옛 |
+| 28 | My Ear | `3903538b` · 1 | 0/7 | 통과 | 7 · 7 | 23.24 | 낭독 예 · 그림 옛 |
+| 29 | Big and Small | `4494b876` · 1 | 0/7 | 통과 | 7 · 7 | 19.78 | 낭독 예 · 그림 옛 |
+| 30 | The Sun and the Moon | `d76c4954` · 1 | 0/8 | 통과 | 8 · 8 | 23.1 | 낭독 예 · 그림 옛 |
+| 31 | I Can Run | `c1d3cc46` · 1 | 0/7 | 통과 | 7 · 7 | 22.08 | 낭독 예 · 그림 옛 |
+
 ## 그림 받기 규칙 (2026-12-24 · 16차 사용자 결정 · 칸 변경 없음)
 
 - **커밋 해시가 적힌 그림만** 받는다: 어드민은 `git show <커밋>:<경로>` 바이트만 읽고(작업 트리 그림은 쓰지 않음), 판정 JSON 의 sha256 = 그 바이트의 sha256 이어야 한다.
@@ -580,3 +634,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 14 | 2026-12-24 | 이름 판정 규칙·목록 `data/names-v14.json`(§33) · 책마다 `premeet.names` 값 채우기(§34) · 개발 열림 `nameWords`·`listenReadChoice`(섬 4부터 95% 들으며 읽기 · 98% 혼자 · §35) · 자주 쓰는 낱말 300 확정안(§36) — 선택 칸, 앞 판 그대로 |
 | 15 | 2026-12-25 | 꾸러미 `listen_read`(눌러 들을 낱말 `press_words` · `basis` · `checkListenRead`·`readListenRead` · 해시에서 뺌 · §37) · 개발 열림 `pressWords`·`listenReadChoice({ pressWords })`(§38) · 채우는 규칙·낱말 클립 `word/<w>` 별도 TTS 승인(§39) — 선택 칸, 앞 판 그대로 |
 | 16 | 2026-12-25 | 읽어 줄 책·이끎 개발 발행 관문에 낭독 듣기 판정 기록(다른 모델 — 응답 `served_models` 포함 · 전수 · 같은 `clips_sha` · 뜻 어긋남 0 · §40) · 기록은 꾸러미 밖 `audit-records/<bundle_id>.json`(`narration-audit/1` · §41) · 도구 `narration-audit.mts`·발행 길(§42) · no_clip 은 까닭 아님(§12) — 꾸러미 칸 변경 없음, 앞 판 그대로 |
+| 17 | 2026-12-25 | 보는 이야기 낭독 넘김표 — 섬 1 유닛 맞춤 이야기 31편(§43–45) · 시각 기준 = 문장 clear 클립 파일 안 0..seconds(쪽 wav 기준 `page_clear` 는 R14 밖) · R14 = `narrationAuditGate` 통과 · R17 = 그래픽 커밋 manifest·커밋 바이트·Storage 바이트 sha 가 DB 쪽 sha 와 같음 · 파일 `scripts/play/open-books/reviews/r23/isl1-story-motion/timetable.json` · **움직임 공장은 R14 통과 행만 쓴다** — 꾸러미 칸 변경 없음, 앞 판 그대로 |
