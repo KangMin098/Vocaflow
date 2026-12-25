@@ -14,6 +14,7 @@ export type WordScene =
   | { scene: 'weather'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' | 'rain' | 'snow' | 'wind' }
   | { scene: 'animal'; word: 'horse' | 'cow' | 'bird' | 'fish' | 'mouse' | 'cat' | 'dog' | 'bear' }
   | { scene: 'body'; word: 'head' | 'hand' | 'eye' | 'mouth' | 'ear' | 'foot' | 'arm' | 'leg' }
+  | { scene: 'color'; word: 'red' | 'blue' | 'green' | 'yellow' | 'orange' | 'pink' | 'brown' | 'black' }
   | { scene: 'crane'; word: 'up' | 'down' }
   | { scene: 'oven'; word: 'bread' | 'cake' }
   | { scene: 'count'; word: string; count: CountTo }
@@ -31,6 +32,8 @@ const WEATHER = new Set(['sun', 'moon', 'star', 'hot', 'cold', 'rain', 'snow', '
 const ANIMALS = new Set(['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'])
 /** 핍의 몸으로 보여 주므로 낱말 그림이 없어도 된다. ear 만 쥐 그림이 있어야 한다 */
 const BODY = new Set(['head', 'hand', 'eye', 'mouth', 'ear', 'foot', 'arm', 'leg'])
+/** 흰 물건을 그 색으로 칠한다. white 는 칠해도 달라지지 않아 없다 */
+const COLORS = new Set(['red', 'blue', 'green', 'yellow', 'orange', 'pink', 'brown', 'black'])
 const NO_PICTURE = new Set(['rain', 'snow', 'wind'])
 const COUNTS: Readonly<Record<string, CountTo>> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
 /** 기계에서 나와도 어색하지 않은 물건. 살아 있는 것 · 사람 · 몸 · 색은 넣지 않는다 */
@@ -42,6 +45,7 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   if (WEATHER.has(word)) return NO_PICTURE.has(word) || art[word] ? { scene: 'weather', word: word as 'sun' } : null
   if (ANIMALS.has(word)) return art[word] ? { scene: 'animal', word: word as 'cat' } : null
   if (BODY.has(word)) return word !== 'ear' || art.mouse ? { scene: 'body', word: word as 'head' } : null
+  if (COLORS.has(word)) return { scene: 'color', word: word as 'red' }
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null

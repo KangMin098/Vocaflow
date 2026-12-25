@@ -10,12 +10,13 @@ import { ambientScale, seeded, type Feature } from '../core'
 import { makeMachineKit } from '../machine/parts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
+import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { pipRig } from '../rig/pip-rig'
 import { SYMBOLS, viewOf, type SymbolIsland } from './plan'
 import sequences from './symbol-sequences.json'
 
 /** atlas = 그 섬의 조각 한 장(<이름>-atlas). 핍은 관절 핍(body-atlas), 갈고리와 색종이는 기계 부품(machine-atlas) */
-export type SymbolAssets = { atlas: string; pip: string; machine: string; sky: string; field: string }
+export type SymbolAssets = { atlas: string; pip: string; machine: string; sky: string; field: string; /** 그 섬의 친구(있는 섬만) */ friend?: FriendInput }
 export const SYMBOL_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
 export const SYMBOL_CATALOG: Record<string, PartSpec> = {
   crane: { moves: ['bring', 'place'], uses: ['growth', 'learn', 'story'] },
@@ -26,7 +27,7 @@ export const SYMBOL_CATALOG: Record<string, PartSpec> = {
 }
 export const GROUND = 640
 /** 상징물이 서는 자리와 채울 넓이 · 새 조각을 크게 보여 주는 자리 */
-export const SITE = { x: 800, w: 620, h: 500 } as const
+export const SITE = { x: 772, w: 620, h: 500 } as const
 export const SHOW = { x: 470, y: 330, size: 210 } as const
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k, clamp = (k: number) => Math.min(1, Math.max(0, k))
 /** 한 번 솟았다 내려오는 물결: i 번째가 조금씩 늦게 */
@@ -34,7 +35,7 @@ export const ripple = (k: number, i: number, n: number) => Math.sin(Math.PI * cl
 
 export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { assets: SymbolAssets; island: SymbolIsland; /** 이번 것까지 붙은 조각 수(1~30) */ n: number; picture?: string; /** 실로폰 건반 하나가 울릴 때(0~4) */ note?: (step: number) => void }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, plan = SYMBOLS[input.island], n = Math.min(30, Math.max(1, Math.round(input.n))), urls = [A.atlas, A.pip, A.machine, A.sky, A.field, ...(input.picture ? [input.picture] : [])]
+  const A = input.assets, plan = SYMBOLS[input.island], n = Math.min(30, Math.max(1, Math.round(input.n))), urls = [A.atlas, A.pip, A.machine, A.sky, A.field, ...(input.picture ? [input.picture] : []), ...(A.friend ? [A.friend.atlas] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), body = makeBodyKit(PIXI, tex(A.pip)), tools = makeMachineKit(PIXI, tex(A.machine)), sheet = tex(A.atlas)
   const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
@@ -69,8 +70,11 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   // ── 핍 ──
   const pip = pipRig(PIXI, BODY_RIG, body.sprite, 330), feet = { x: 196, y: GROUND }; pip.view.position.set(feet.x, feet.y)
   const shade = new PIXI.Graphics().ellipse(feet.x, GROUND, 70, 10).fill({ color: 0x2c4a1c, alpha: 0.28 }); back.addChild(shade); front.addChildAt(pip.view, 0)
+  const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 290) : null, spot = { x: 1186, y: GROUND + 6 }
+  if (pal) { back.addChild(new PIXI.Graphics().ellipse(spot.x, spot.y, 58, 9).fill({ color: 0x2c4a1c, alpha: 0.28 })); front.addChildAt(pal.view, 0); pal.view.position.set(spot.x, spot.y) }
   let joy = 0, clock = 0
   const pose = () => {
+    if (pal) { pal.pose(clock, { joy, look: held ? -1 : -0.4, still: reduced }); pal.view.y = spot.y - (feet.y - pip.view.y) * 0.8 }
     pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), up = joy
     pip.joint('head').rotation = 0.018 * b + (held ? -0.05 + 0.07 * clamp((carry.x - SHOW.x) / 300) : 0); pip.joint('tail').rotation = 0.05 * b + 0.12 * up * Math.sin(clock * 9)
     if (held) { pip.front('arm-upper-r', true); pip.joint('arm-upper-r').rotation = -1.35; pip.joint('arm-lower-r').rotation = -0.2 + 0.08 * b } // 저기 — 조각을 가리킨다

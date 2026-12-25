@@ -10,9 +10,10 @@ import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import sequences from './letters-sequences.json'
+import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { layoutX, makeLettersKit, moveOf, swapAt } from './parts'
 
-export type LettersAssets = { atlas: string; bg: string; pipSheet: string; pipSit: string; pipCheer: string }
+export type LettersAssets = { atlas: string; bg: string; pipSheet: string; pipSit: string; pipCheer: string; /** 곁에서 보는 섬 친구(있으면) */ friend?: FriendInput }
 export const LETTERS_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
 /** 글자 하나의 모습: 밑줄 가운데가 (x, y) */
 export type Pose = { x: number; y: number; sx: number; sy: number; r: number; on: boolean }
@@ -33,7 +34,7 @@ export const CARD = { x: MID, y: 200, w: 340 } as const
 
 export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: LettersInput): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, input.picture, ...(input.from ? [input.from.picture] : [])]
+  const A = input.assets, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, input.picture, ...(input.from ? [input.from.picture] : []), ...(A.friend ? [A.friend.atlas] : [])]
   await PIXI.Assets.load(urls)
   const widths = await input.measure()
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(29), kit = makeLettersKit(PIXI, tex(A.atlas))
@@ -57,6 +58,11 @@ export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: L
   const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)(190)
   const feet = { x: 178, y: LINE }
   const shade = put(actors, new PIXI.Graphics().ellipse(0, 0, 50, 9).fill({ color: 0x5b3516, alpha: 0.26 }), feet.x, LINE + 3); put(actors, pip.view, feet.x, feet.y)
+
+  // ── 섬 친구: 오른쪽에서 글자를 보다가 같이 기뻐한다 ──
+  const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 236) : null, spot = { x: 1186, y: LINE }
+  let joy = 0, nod = 0
+  if (pal) { put(actors, new PIXI.Graphics().ellipse(0, 0, 46, 8).fill({ color: 0x5b3516, alpha: 0.26 }), spot.x, LINE + 3); put(actors, pal.view, spot.x, spot.y) }
 
   // ── 글자 ──
   const N = input.units.length, at = input.from ? swapAt(input.from.units, input.units) : null, swap = input.from !== undefined && at !== null
@@ -89,8 +95,8 @@ export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: L
     switch (`${s.part}.${s.move}`) {
       case 'line.say': if (!instant) hooks.say(); break
       case 'pip.look': pip.set('stand'); break
-      case 'pip.cheer': pip.cheer(); if (!instant) void tw.run(0.45, k => { pip.view.y = feet.y - 42 * Math.sin(Math.PI * k) }, EASE.linear); break
-      case 'letter.wake': { const l = letters[s.n ?? 0]; if (l) wake(l, instant); break }
+      case 'pip.cheer': if (pal) over(instant, 0.2, k => { joy = k }, EASE.out); pip.cheer(); if (!instant) void tw.run(0.45, k => { pip.view.y = feet.y - 42 * Math.sin(Math.PI * k) }, EASE.linear); break
+      case 'letter.wake': { const l = letters[s.n ?? 0]; if (l) wake(l, instant); if (pal && !instant) void tw.run(0.34, k => { nod = Math.sin(Math.PI * k) }, EASE.linear); break }
       case 'letter.leave': if (swap) { const l = letters[N], x0 = l.x; over(instant, 0.5, k => { l.x = x0 - side * 300 * k; l.hop = 210 * Math.sin(Math.PI * Math.min(1, k * 0.62)) + 620 * Math.max(0, k - 0.5); l.r = -side * 50 * k; if (k >= 1) l.on = false }, EASE.linear) } break
       case 'letter.arrive': if (swap) { const l = letters[at]; l.on = true; const x1 = joined[at]; over(instant, 0.42, k => { l.x = x1 - side * 250 * (1 - k); l.hop = 250 * (1 - k) + 40 * Math.sin(Math.PI * k); l.r = -side * 24 * (1 - k) }, EASE.out); if (!instant) void tw.wait(0.4).then(() => { wake(l, false); burst('puff', x1, LINE - 6, 6, 90) }) } break
       case 'letters.join':
@@ -120,7 +126,7 @@ export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: L
     spots.clear()
     letters.forEach((l, i) => { input.place(i, { x: l.x, y: l.y - l.hop, sx: l.sx, sy: l.sy, r: l.r + l.lean, on: l.on }); if (l.on) { const near = Math.max(0, 1 - l.hop / 240); spots.ellipse(l.x, LINE + 6, (widths[i] ?? 120) * 0.46 * l.sx * (0.6 + 0.4 * near), 9).fill({ color: 0x5b3516, alpha: 0.26 * near }) } })
   }
-  show()
+  show(); pal?.pose(0, { look: -0.8 })
   let player: SequencePlayer | null = null
   return {
     urls, used: () => ['letter', ...kit.used()], ambient: reduced ? [] : ['breath', 'card'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
@@ -128,6 +134,7 @@ export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: L
     tick(dt, clock) {
       tw.advance(dt); player?.advance(dt)
       card.rotation = Math.sin(clock * 1.1) * 0.014 * ambientScale(io.listening(), reduced)
+      if (pal) { pal.pose(clock, { joy, nod, look: -0.8, still: reduced }); pal.view.y = spot.y - (feet.y - pip.view.y) * 0.8 }
       pip.tick(dt, clock); shade.alpha = Math.max(0.25, 1 - (feet.y - pip.view.y) / 160); show()
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },

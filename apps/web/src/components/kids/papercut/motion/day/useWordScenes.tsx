@@ -17,24 +17,29 @@ const MARKET = { atlas: `${P}/market/market-atlas.webp`, kitchen: `${P}/market/k
 const MACHINE = { atlas: `${P}/machine/machine-atlas.webp`, bg: `${P}/machine/machine-bg.webp`, ...PIP }
 const ANIMAL = { atlas: `${P}/animals/animals-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, ...PIP }
 const BODY = { atlas: `${P}/body/body-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, butterfly: `${P}/prop-butterfly.webp` }
+const COLOR = { atlas: `${P}/color/color-atlas.webp`, bg: `${P}/color/color-bg.webp`, pip: BODY.atlas }
 const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
 const load = {
-  weather: () => import('../weather/WeatherMoment'), market: () => import('../market/MarketMoment'), machine: () => import('../machine/MachineMoment'), letters: () => import('../letters/LetterMoment'), animals: () => import('../animals/AnimalMoment'), body: () => import('../body/BodyMoment'),
+  weather: () => import('../weather/WeatherMoment'), market: () => import('../market/MarketMoment'), machine: () => import('../machine/MachineMoment'), letters: () => import('../letters/LetterMoment'), animals: () => import('../animals/AnimalMoment'), body: () => import('../body/BodyMoment'), color: () => import('../color/ColorMoment'),
 }
 const WeatherWord = dynamic(() => load.weather().then(m => m.WeatherWord), { ssr: false })
 const OvenBake = dynamic(() => load.market().then(m => m.OvenBake), { ssr: false }), CountScale = dynamic(() => load.market().then(m => m.CountScale), { ssr: false }), MoreScale = dynamic(() => load.market().then(m => m.MoreScale), { ssr: false }), GiveWord = dynamic(() => load.market().then(m => m.GiveWord), { ssr: false }), InBasket = dynamic(() => load.market().then(m => m.InBasket), { ssr: false })
 const AnimalWord = dynamic(() => load.animals().then(m => m.AnimalWord), { ssr: false })
 const BodyWordScene = dynamic(() => load.body().then(m => m.BodyWordScene), { ssr: false })
+const ColorWordScene = dynamic(() => load.color().then(m => m.ColorWordScene), { ssr: false })
 const CraneWord = dynamic(() => load.machine().then(m => m.CraneWord), { ssr: false }), ItemMachine = dynamic(() => load.machine().then(m => m.ItemMachine), { ssr: false })
 const WordBuild = dynamic(() => load.letters().then(m => m.WordBuild), { ssr: false }), WordSwap = dynamic(() => load.letters().then(m => m.WordSwap), { ssr: false })
 
 type Art = Readonly<Record<string, string>>
+/** 섬 2 의 글자 활동에는 그 섬의 친구(연필 고슴도치)가 곁에서 본다. 섬 1 에서는 아직 만나지 않았다 */
+export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => (course.unitId?.startsWith('i2-') ? { ...DESK, friend: { name: 'hedgehog' as const, atlas: `${P}/friends/hedgehog-atlas.webp` } } : DESK)
 /** 그 장면이 쓰는 코드 묶음과 그림(미리 받기) */
 export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
   const pip = Object.values(PIP), pic = (...w: string[]) => w.flatMap(x => (art[x] ? [art[x]] : []))
   if (s.scene === 'weather') return { code: 'weather', images: [WEATHER.atlas, WEATHER.sky, WEATHER.field, ...(s.word === 'snow' ? [WEATHER.snowField] : []), ...pip, ...(['rain', 'snow', 'wind'].includes(s.word) ? [] : pic(s.word))] }
   if (s.scene === 'animal') return { code: 'animals', images: [ANIMAL.atlas, ANIMAL.sky, ANIMAL.field, ...pip, ...pic(s.word)] }
   if (s.scene === 'body') return { code: 'body', images: [BODY.atlas, BODY.sky, BODY.field, ...(s.word === 'eye' ? [BODY.butterfly] : []), ...(s.word === 'ear' ? pic('mouse') : [])] }
+  if (s.scene === 'color') return { code: 'color', images: Object.values(COLOR) }
   if (s.scene === 'crane' || s.scene === 'item') return { code: 'machine', images: [MACHINE.atlas, MACHINE.bg, ...pip, ...(s.scene === 'item' ? pic(s.word) : [])] }
   if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...pic(s.word), ...(s.scene === 'swap' ? pic(s.from.word) : [])] }
   return { code: 'market', images: [MARKET.atlas, s.scene === 'oven' ? MARKET.kitchen : MARKET.market, ...pip, ...(s.scene === 'oven' ? pic(s.word) : s.scene === 'count' ? pic('cup') : s.scene === 'give' ? pic('bread', 'cat') : pic('bread'))] }
@@ -67,9 +72,10 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     const next = plan.get(activityIndex)
     if (!next || !art) return
     const { code, images } = sceneAssets(next, art)
+    if (code === 'letters') { const desk = deskFor(course); if ('friend' in desk) images.push(desk.friend.atlas) }
     void Promise.all([load[code](), import('pixi.js')]).catch(() => undefined)
     for (const src of images) { const img = new Image(); img.src = src }
-  }, [activityIndex, art, plan])
+  }, [activityIndex, art, course, plan])
   const settle = useCallback(() => { timers.current.forEach(clearTimeout); timers.current = []; const f = done.current; done.current = null; f?.() }, [])
   useEffect(() => () => settle(), [settle])
   const clear = useCallback(() => { stop(); setNow(null); setReady(false); shown.current = false }, [stop])
@@ -93,7 +99,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     reduced: now.reduced, onReady: () => { shown.current = true; setReady(true) }, onEnd: () => { timers.current.push(setTimeout(settle, REST_MS)) },
     line: { text: now.plan.word, play: () => new Promise<void>(r => { setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }) }) },
   } : null
-  const s = now?.plan, a = art ?? {}
+  const s = now?.plan, a = art ?? {}, desk = useMemo(() => deskFor(course), [course])
   const layer = enabled && now && s && p ? (
     <div ref={frame} data-word-scene={s.scene} data-word={s.word} data-ready={ready ? '' : undefined} style={{ position: 'fixed', left: 0, top: 0, width: '100%', height: '100%', zIndex: 55, opacity: ready ? 1 : 0, transition: now.reduced ? 'none' : 'opacity .2s', pointerEvents: ready ? 'auto' : 'none' }}>
       {/* .kids-course > div 를 가운데 모음 격자로 바꾸는 앱 규칙(play-screens.css)이 있어, 안쪽 틀을 자리로 못 박는다 — 안 그러면 장면 크기가 0 이 된다 */}
@@ -101,6 +107,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'weather' && (s.word === 'rain' || s.word === 'snow' || s.word === 'wind' ? <WeatherWord key={now.key} assets={WEATHER} word={s.word} {...p} /> : <WeatherWord key={now.key} assets={WEATHER} word={s.word} picture={a[s.word]} {...p} />)}
       {s.scene === 'animal' && <AnimalWord key={now.key} assets={ANIMAL} animal={s.word} picture={a[s.word]} {...p} />}
       {s.scene === 'body' && <BodyWordScene key={now.key} assets={BODY} word={s.word} mouse={s.word === 'ear' ? a.mouse : undefined} {...p} />}
+      {s.scene === 'color' && <ColorWordScene key={now.key} assets={COLOR} word={s.word} {...p} />}
       {s.scene === 'crane' && <CraneWord key={now.key} assets={MACHINE} word={s.word} {...p} />}
       {s.scene === 'item' && <ItemMachine key={now.key} assets={MACHINE} item={a[s.word]} auto {...p} />}
       {s.scene === 'oven' && <OvenBake key={now.key} assets={MARKET} item={a[s.word]} auto {...p} />}
@@ -108,8 +115,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'more' && <MoreScale key={now.key} assets={MARKET} item={a.bread} {...p} />}
       {s.scene === 'give' && <GiveWord key={now.key} assets={MARKET} item={a.bread} guest={a.cat} {...p} />}
       {s.scene === 'in' && <InBasket key={now.key} assets={MARKET} item={a.bread} {...p} />}
-      {s.scene === 'build' && <WordBuild key={now.key} assets={DESK} units={s.units} picture={a[s.word]} {...p} />}
-      {s.scene === 'swap' && <WordSwap key={now.key} assets={DESK} from={{ units: s.from.units, picture: a[s.from.word] }} to={{ units: s.units, picture: a[s.word] }} {...p} />}
+      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={a[s.word]} {...p} />}
+      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: a[s.from.word] }} to={{ units: s.units, picture: a[s.word] }} {...p} />}
       </div>
     </div>
   ) : null

@@ -3,9 +3,9 @@
 // 좌표는 조각을 조립한 판(2006×2006) 그대로다. 자세는 날마다가 아니라 프레임마다 새로 준다: reset() → 자세 → 그림. 그래서 앞 자세가 남지 않는다.
 import type { Container, Sprite } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
+import { buildJoints, type RigData } from './joints'
 
-export type RigPart = { parent: string | null; joint: number[]; center: number[]; off: number[]; rot: number; z: number }
-export type RigData = { scale: number; ground: number; height: number; parts: Record<string, RigPart> }
+export type { RigData } from './joints'
 export type Side = 'l' | 'r'
 export type Mouth = 'mouthSmile' | 'mouthOpen' | 'mouthChew'
 /** 조립 판의 자리: 입 · 두 눈 사이 · 손 가운데 · 발 */
@@ -41,29 +41,15 @@ export type PipRig = {
 
 /** h = 장면 단위 키. view 의 원점은 두 발 사이 땅 */
 export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name: string, ax?: number, ay?: number) => Sprite, h: number): PipRig {
-  const view = new PIXI.Container(), root = new PIXI.Container(), joints: Record<string, Container> = {}, rest: Record<string, P & { z: number }> = {}
-  view.scale.set(h / data.height); view.addChild(root)
-  const names = Object.keys(data.parts)
-  for (const n of names) { const c = new PIXI.Container(); c.sortableChildren = true; joints[n] = c }
-  for (const n of names) {
-    const d = data.parts[n], up = d.parent ? data.parts[d.parent].joint : [PIP_AT.middle, data.ground], me = joints[n]
-    const x = d.joint[0] - up[0], y = d.joint[1] - up[1]
-    // 몸통보다 뒤에 있는 것(꼬리·다리)은 몸 그림 뒤로
-    const z = d.parent === 'body' || d.parent === 'head' ? d.z - data.parts[d.parent].z : 1
-    me.position.set(x, y); me.zIndex = z; rest[n] = { x, y, z }; (d.parent ? joints[d.parent] : root).addChild(me)
-    const hold = new PIXI.Container(), s = sprite(n); s.scale.set(1 / data.scale); s.position.set(d.off[0], d.off[1]); hold.addChild(s); hold.position.set(d.center[0] - d.joint[0], d.center[1] - d.joint[1]); hold.rotation = (d.rot * Math.PI) / 180; hold.zIndex = 0
-    me.addChild(hold)
-  }
+  const view = new PIXI.Container(), made = buildJoints(PIXI, data, sprite, PIP_AT.middle), joints = made.joint, rest = made.rest
+  view.scale.set(h / data.height); view.addChild(made.root)
   const head = data.parts.head.joint, mouths = {} as Record<Mouth, Sprite>, palms = {} as Record<Side, Sprite>
   for (const m of ['mouthSmile', 'mouthOpen', 'mouthChew'] as const) { const s = sprite(m), k = m === 'mouthOpen' ? 1.75 : 1.6; s.scale.set(s.scale.x * k); s.position.set(PIP_AT.mouth[0] - head[0], PIP_AT.mouth[1] - head[1] + (m === 'mouthOpen' ? 14 : 0)); s.zIndex = 1; joints.head.addChild(s); mouths[m] = s }
   for (const side of ['l', 'r'] as const) { const e = data.parts[`arm-lower-${side}`].joint, p = PIP_AT.hand[side], s = sprite('palm', 0.5, 0.86); s.scale.set(s.scale.x * 2.3 * (side === 'l' ? -1 : 1), s.scale.y * 2.3); s.position.set((p[0] - e[0]) * 0.72, (p[1] - e[1]) * 0.72); s.rotation = Math.atan2(p[1] - e[1], p[0] - e[0]) + Math.PI / 2; s.zIndex = 2; joints[`arm-lower-${side}`].addChild(s); palms[side] = s }
   const eyes = { open: joints['eyes-open'], closed: joints['eyes-closed'] }, mid = [PIP_AT.eyes[0] - head[0], PIP_AT.eyes[1] - head[1]]
   const rig: PipRig = {
     view, joint: n => joints[n],
-    reset() {
-      for (const n of names) { const j = joints[n], r = rest[n]; j.position.set(r.x, r.y); j.rotation = 0; j.scale.set(1); j.visible = true; j.zIndex = r.z }
-      root.position.set(0, 0); root.rotation = 0; rig.eyes(true); rig.mouth('mouthSmile'); rig.openHand('l', false); rig.openHand('r', false)
-    },
+    reset() { made.reset(); rig.eyes(true); rig.mouth('mouthSmile'); rig.openHand('l', false); rig.openHand('r', false) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { eyes.open.visible = open; eyes.closed.visible = !open; for (const e of [eyes.open, eyes.closed]) { e.scale.set(size); e.position.set(dx + mid[0] * (1 - size), dy + mid[1] * (1 - size)) } },
     mouth(m) { for (const k of Object.keys(mouths) as Mouth[]) mouths[k].visible = k === m },
