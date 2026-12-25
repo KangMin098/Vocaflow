@@ -9,8 +9,10 @@ const AXO = 'in the same papercraft style as PIP (same pink paper axolotl body s
 const GILLS = 'exactly three feathery gill stalks on EACH side of the head'
 
 // l11-u6: 아빠에게 하나를 고르는 집 안 — 모든 쪽이 같은 밝은 나무 탁자 · 같은 크림색 벽
-const ROOM = 'on the same plain light wooden paper tabletop in front of the same plain warm-cream paper wall (about #F3E6C8) — the same table and wall on every page of this book'
-const FLOOR = 'on the same plain light wooden paper floor in front of the same plain warm-cream paper wall (about #F3E6C8)'
+// 16회차 u6 p1 r1 판정: 사진 같은 나뭇결 · 눈높이 카메라로 탁자 윗면이 안 보임 → 카드 종이 탁자 · 살짝 위에서
+const WOOD = 'thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer)'
+const ROOM = `on the same plain tabletop of ${WOOD}, seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper wall (about #F3E6C8) — the same table and wall on every page of this book`
+const FLOOR = `on the same plain floor of ${WOOD} in front of the same plain warm-cream paper wall (about #F3E6C8)`
 // l12-u1: 저녁 들판 — 모든 쪽이 같은 저녁 하늘 · 같은 들판
 const DUSK = 'standing on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars)'
 
