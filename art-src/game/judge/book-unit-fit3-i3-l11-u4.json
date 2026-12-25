@@ -1,0 +1,398 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T01:07:13.274Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u4",
+      "verdict": "fail",
+      "question_ok": true,
+      "consistent": false,
+      "why": "기타는 7쪽에만 있고 6쪽(오리)·8쪽(라디오)에는 없어 물음은 성립한다. 그러나 책 머리의 '모든 쪽 같은 연파랑 하늘'이 지켜지지 않는다 — 1·7쪽만 파란 하늘이고 2~6·8쪽은 복숭아·살구색 하늘이며, 1쪽 왼쪽 위에는 햇빛 번짐이 있고 2쪽 초원은 언덕 없는 평면이다.",
+      "question": {
+        "prompt_ko": "기타는 어느 그림에 있었나요?",
+        "target": "guitar",
+        "choicePages": [
+          6,
+          7,
+          8
+        ],
+        "answerPage": 7
+      },
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow on every page; nobody is singing, no music notes",
+        "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": true,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "빨간 티셔츠·아가미 양쪽 3개 아홀로틀 아이가 두 팔 벌려 웃지만 왼쪽 위 모서리에 금지된 햇빛 번짐(밝은 빛)이 있다.",
+          "image": "story/unit-fit3-i3-l11-u4/p1.png",
+          "image_sha256": "47035b8fdd4b680ac96d61e6dba0d31215d611e561ce12cc4b9c9505f41ad3e5",
+          "list": {
+            "must": [
+              "axolotl child, 1, red t-shirt, both arms spread wide, big smile, on the meadow"
+            ],
+            "not": [
+              "Pip",
+              "music notes",
+              "a microphone",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "금 세 꼭지 왕관·긴 빨간 망토 왕은 맞으나 하늘이 연파랑이 아닌 복숭아색이고 초원이 다른 쪽과 달리 언덕 없는 평면이다.",
+          "image": "story/unit-fit3-i3-l11-u4/p2.png",
+          "image_sha256": "f8d8ef295656ccd6d631bb52c531a0b259b1f8e54c6cce8745b023f86dab2e8a",
+          "list": {
+            "must": [
+              "axolotl king, 1, gold three-point crown, long red cape, smiling, on the meadow"
+            ],
+            "not": [
+              "the queen",
+              "throne",
+              "music notes",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "둥근 보석 금관·긴 보라 드레스 여왕은 맞으나 하늘이 연파랑이 아닌 살구색이다.",
+          "image": "story/unit-fit3-i3-l11-u4/p3.png",
+          "image_sha256": "6688c31441232a37aea21a6f348b3531b6d6cb56942c29329b622b2e78b6e9b4",
+          "list": {
+            "must": [
+              "axolotl queen, 1, gold crown with round jewels, long purple gown, smiling, on the meadow"
+            ],
+            "not": [
+              "the king",
+              "throne",
+              "music notes",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "겹겹 둥근 주황 갈기 사자 하나가 앉아 웃지만 하늘이 연파랑이 아닌 복숭아색이다.",
+          "image": "story/unit-fit3-i3-l11-u4/p4.png",
+          "image_sha256": "2cda77674dddee40b2ae04c2bd4db8c5aa053e5e1d57fce6004b2d37d1dad57a",
+          "list": {
+            "must": [
+              "lion, 1, big round layered orange mane, sitting, smiling, on the meadow"
+            ],
+            "not": [
+              "music notes",
+              "other animals",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "둥근 분홍 돼지·둥근 코·꼬불 꼬리는 맞고 진흙·울타리는 없으나 하늘이 연파랑이 아닌 살구색이다.",
+          "image": "story/unit-fit3-i3-l11-u4/p5.png",
+          "image_sha256": "a94f4c1ac2ae79bcbcd64e9c1178c38c96741c76a246a8bc0db7e54eb73c73ab",
+          "list": {
+            "must": [
+              "pig, 1, round pink, round snout, curly tail, smiling, on the meadow"
+            ],
+            "not": [
+              "mud",
+              "fence",
+              "music notes",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "노란 오리 하나가 초원에 서서 웃고 새끼 오리는 없으나 하늘이 연파랑이 아닌 분홍빛 복숭아색이다.",
+          "image": "story/unit-fit3-i3-l11-u4/p6.png",
+          "image_sha256": "6145734708c34e35a05bd2cc19d025a27f2650d361f2283d5e343ede156ac1a5",
+          "list": {
+            "must": [
+              "duck, 1 (duck master, yellow), standing on the meadow, smiling"
+            ],
+            "not": [
+              "music notes",
+              "ducklings or a second duck",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "따뜻한 갈색 나무 기타 하나가 줄·줄감개·울림구멍 없이 뒷면으로 초원에 세워져 있고 연파랑 하늘이 맞다.",
+          "image": "story/unit-fit3-i3-l11-u4/p7.png",
+          "image_sha256": "6f2ce6fb1d056f3cd3ad008cd9dedf28a9b56b2ebcff230ae2c2749995f069d5",
+          "list": {
+            "must": [
+              "guitar, exactly 1, warm-brown wood, seen from the back (no strings, pegs or sound hole shown), clearly guitar-shaped, leaning upright on the meadow"
+            ],
+            "not": [
+              "anyone playing it",
+              "music notes",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "seven": {
+            "paper": true,
+            "style": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "fail",
+          "why": "둥근 그릴·손잡이 2개·짧은 안테나의 빨강주황 레트로 라디오 하나는 맞고 음표·글자는 없으나 하늘이 연파랑이 아닌 살구색이다.",
+          "image": "story/unit-fit3-i3-l11-u4/p8.png",
+          "image_sha256": "c0a66d92575b920b6c84b651b3682e4af0cd7e39053b5b0fdc265191fc067815",
+          "list": {
+            "must": [
+              "radio, exactly 1, small rounded red-orange retro radio, round grille, two knobs, short antenna, on the meadow"
+            ],
+            "not": [
+              "music notes or sound lines",
+              "text on the radio",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+              "king = pink axolotl, gold three-point crown, long red cape",
+              "queen = pink axolotl, gold crown with round jewels, long purple gown",
+              "lion = big round layered orange mane",
+              "pig = round pink pig, round snout, curly tail",
+              "duck = the duck master (yellow)",
+              "guitar = one warm-brown wooden guitar seen from the back (smooth rounded body, long neck, headstock); strings, pegs and sound hole are not shown",
+              "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+              "place = the same green paper meadow on every page; nobody is singing, no music notes",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

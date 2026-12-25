@@ -1,13 +1,13 @@
 {
   "model": "claude-opus-5-5 · ai_review",
-  "reviewed_at": "2026-12-24T21:07:31.642Z",
+  "reviewed_at": "2026-12-25T01:07:13.157Z",
   "stories": [
     {
       "id": "unit-fit3-i3-l11-u2",
-      "verdict": "fail",
+      "verdict": "pass",
       "question_ok": true,
-      "consistent": false,
-      "why": "피자는 2쪽에만 있고 3·4쪽에는 없어 물음은 성립한다. 그러나 5쪽에는 책 머리의 나무 탁자가 아예 없고(크림색 배경에 햄버거만 떠 있음) 4쪽 탁자는 굵은 물결 나뭇결의 진한 주황빛이라 다른 쪽의 민무늬 연한 나무 탁자와 달라, 탁자가 모든 쪽에서 같지 않다. 엄마(연보라 원피스·흰 꽃)와 케이크(7·8쪽)는 같은 모양이다.",
+      "consistent": true,
+      "why": "피자 조각은 2쪽에만 있고 3·4쪽(샐러드·수프)에는 없다. 엄마(연보라 원피스·흰 꽃)와 나무 식탁·크림 벽, 케이크(분홍 물결 크림·노란 2단·빨간 열매 고리)가 쪽마다 같게 유지된다(케이크 열매 개수 7쪽 12개·8쪽 11개의 작은 차이만 있음).",
       "question": {
         "prompt_ko": "피자는 어느 그림에 있었나요?",
         "target": "pizza",
@@ -20,7 +20,8 @@
       },
       "look": [
         "Mom = the mom master (light-purple dress, white flower)",
-        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+        "sky = indoors on every page: no window, no sky, even soft light, no glow",
         "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
         "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
         "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -44,7 +45,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "연보라 원피스·흰 꽃의 엄마가 빈 탁자 뒤에서 허리 위로 웃고 있고 음식·핍·글자는 없다.",
+          "why": "연보라 원피스·흰 꽃 엄마가 빈 식탁 뒤에서 허리 위로 웃고 있고 음식·핍·글자는 없다.",
           "image": "story/unit-fit3-i3-l11-u2/p1.png",
           "image_sha256": "4a24de9e1b16eae42d0be5814433356a69fbd0a2e758e8e17751ba259621819e",
           "list": {
@@ -62,7 +63,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -87,7 +89,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "황금 빵 테두리·빨간 소스·노란 치즈·둥근 페퍼로니 5개의 삼각 조각 하나가 접시 없이 탁자 위에 있다(테두리가 두루마리처럼 말린 모양이지만 피자로 읽힌다).",
+          "why": "황금 크러스트·빨간 소스·노란 치즈·빨간 페퍼로니 5개의 삼각 조각 하나가 접시 없이 식탁 위에 있다(크러스트가 두루마리처럼 말린 모양은 다소 독특).",
           "image": "story/unit-fit3-i3-l11-u2/p2.png",
           "image_sha256": "1a3ad0d4ffe2e0dd83dea2eca3ce50ddd473dc73de47576b220339b4b36a1ca9",
           "list": {
@@ -105,7 +107,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -130,7 +133,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "둥근 흰 그릇 하나에 초록 상추·빨간 토마토·주황 당근 띠가 담겨 탁자 위에 있고 포크·다른 음식은 없다.",
+          "why": "흰 둥근 그릇 하나에 초록 상추·빨간 토마토·주황 당근 띠가 담겨 식탁 위에 있고 포크는 없다(왼쪽 위 모서리가 아주 약하게 밝음).",
           "image": "story/unit-fit3-i3-l11-u2/p3.png",
           "image_sha256": "afa162b1c872a20cfcebd85315c883d6bdedbee78dc5cc3f6c8d8ff7e2b40c45",
           "list": {
@@ -147,7 +150,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -172,9 +176,9 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "파란 둥근 그릇의 주황빨강 수프와 흰 김 리본 3개가 있고 숟가락은 없으나, 탁자가 굵은 나뭇결의 다른 질감이고 왼쪽 위 모서리에 노란 빛 번짐이 약하게 있다.",
+          "why": "파란 둥근 그릇 하나에 주황빨강 수프와 흰 김 리본 3개가 있고 숟가락은 없다.",
           "image": "story/unit-fit3-i3-l11-u2/p4.png",
-          "image_sha256": "bad20b0748beb8815d45ca4b00dc2fa81f633a85099bde28ab50e702d17fcf09",
+          "image_sha256": "7bf8a770444588531cb2aac4e624af8e698e47c0989bb0ac36542d582a3cce5c",
           "list": {
             "must": [
               "soup, 1 round blue bowl of orange-red soup",
@@ -190,7 +194,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -202,7 +207,7 @@
         },
         {
           "page": 5,
-          "match": false,
+          "match": true,
           "extra": false,
           "kid_ok": true,
           "seven": {
@@ -212,12 +217,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "참깨빵·패티·상추·치즈·토마토의 햄버거 하나는 맞지만 탁자가 전혀 없어 'on the table'과 책 머리의 탁자 장면을 보여 주지 못한다.",
+          "verdict": "pass",
+          "why": "참깨 빵·갈색 패티·초록 상추·노란 치즈·빨간 토마토의 햄버거 하나가 접시·감자튀김 없이 식탁 위에 있다.",
           "image": "story/unit-fit3-i3-l11-u2/p5.png",
-          "image_sha256": "73b7c5b4266d559e14eb28fcf24580b89a0be7de319f4f15d4c5cc57f3ff8581",
+          "image_sha256": "b590118d1b5c5e4587c5d8d33d4de9cd116fa135c07bc4a0ea69076d28a41095",
           "list": {
             "must": [
               "hamburger, exactly 1 (sesame bun, patty, lettuce, cheese, tomato), on the table"
@@ -233,7 +238,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -258,7 +264,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "초콜릿 칩 쿠키 하나가 접시 없이 연한 나무 탁자 위에 서 있다.",
+          "why": "초코칩 쿠키 하나가 접시 없이 식탁 위에 세워져 있다.",
           "image": "story/unit-fit3-i3-l11-u2/p6.png",
           "image_sha256": "6e55a45d0ace232db94c9d89d19a6da4cd116bbe63ffa1c40e5fc1beb5a05267",
           "list": {
@@ -275,7 +281,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -300,7 +307,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "분홍 물결 크림·빨간 열매 고리의 노란 2단 케이크 하나가 접시·초 없이 탁자 위에 있다.",
+          "why": "분홍 물결 크림·노란 2단·빨간 열매 고리 케이크 하나가 초·접시 없이 식탁 위에 있다.",
           "image": "story/unit-fit3-i3-l11-u2/p7.png",
           "image_sha256": "6a9590da4d415676e8358e073c08d744809fa2bd2d8b01535062ce4a1bda8c43",
           "list": {
@@ -318,7 +325,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
@@ -343,7 +351,7 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "엄마가 탁자 뒤에서 허리 위로 손을 볼에 대고 생각하며 앞에 놓인 7쪽과 같은 케이크 하나를 바라보고, 핍·접시·다른 음식은 없다.",
+          "why": "엄마가 식탁 뒤 허리 위로 턱에 손을 대고 생각하며 앞의 같은 케이크 하나를 바라보고, 핍·접시·다른 음식은 없다.",
           "image": "story/unit-fit3-i3-l11-u2/p8.png",
           "image_sha256": "b72b9032edd3a6a66a16126bf6fbd430c9541d3df1fe6151b06d95f5c908356f",
           "list": {
@@ -363,7 +371,8 @@
             ],
             "look": [
               "Mom = the mom master (light-purple dress, white flower)",
-              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+              "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page, clearly visible under the food",
+              "sky = indoors on every page: no window, no sky, even soft light, no glow",
               "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
               "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
               "soup = one round blue bowl of orange-red soup with white steam ribbons",
