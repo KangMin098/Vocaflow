@@ -670,6 +670,9 @@ export type PublicEvent =
     }
   /** Play 소리 해시 대조 실패(B5) — 이유 · 클립 종류만. 클립 id·책 id 는 보내지 않는다. */
   | { name: 'play_stem_step'; props: { step: number; island: number } }
+  /** 보완 10.4 섬 3 끝 「New words!」 — 열림(몇 번째) · 끝(맞은 수 0~10 · 통과). 낱말·아이 id 는 보내지 않는다. */
+  | { name: 'play_decode_check_opened'; props: { attempt: number } }
+  | { name: 'play_decode_check_done'; props: { attempt: number; correct: number; passed: boolean } }
   | { name: 'play_clip_check'; props: { result: 'mismatch' | 'fetch'; kind: 'guide' | 'word' | 'narration' | 'other' } }
   /**
    * 파닉스(`/phonics`, 초등 V1~V2) — 단원 표 진입. `units` 는 낱말이 한 개 이상인 단원 수(사전 실측).
@@ -944,6 +947,8 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   play_kid_action: true,
   play_clip_check: true,
   play_stem_step: true,
+  play_decode_check_opened: true,
+  play_decode_check_done: true,
   phonics_viewed: true,
   phonics_board_action: true,
   start_viewed: true,

@@ -303,7 +303,7 @@ function rotateAloud<T extends { book: TodayBook }>(ranked: readonly T[], meetin
   return ranked.map((item, order) => ({ item, order })).sort((a, b) => last.get(a.item.book.id)! - last.get(b.item.book.id)! || a.order - b.order)[0]?.item
 }
 
-export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords: Iterable<string>; readBookIds: Iterable<string>; now: Date; island?: number; meetings?: readonly BookMeeting[] }): TodayBookPick | null {
+export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords: Iterable<string>; readBookIds: Iterable<string>; now: Date; island?: number; meetings?: readonly BookMeeting[]; /** 보완 10.4: 섬 3 끝 「New words!」 확인을 통과했는가(통과 전·모름은 지금 그대로). */ decodePassed?: boolean }): TodayBookPick | null {
   const read = new Set(input.readBookIds)
   const learned = [...input.learnedWords]
   const unread = books.filter(book => !read.has(book.id))
@@ -320,6 +320,10 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
       const picture = rotateAloud(rankAloud(all, learned), meetings, input.now)
       return picture ? withMeet({ book: picture.book, coverage: bookCoverage(picture.book, learned, input.now, picture.book.names), mode: 'aloud', independentEligible: false, levelShortage: false, aloudFit: picture.fit.ratio }, learned, input.island!) : null
     }
+    // 보완 10.4: 섬 3에서 처음 보는 낱말 확인을 통과했으면 「Read by myself」(solo — 뜻 낱말 98%) 책을 먼저 권한다.
+    // 통과하지 못했거나 solo 책이 없으면 아래 지금 차례 그대로(막지 않는다). 섬 3 은 혼자 읽은 책 근거가 아니다(storedBookMode 가 aloud 로 남긴다).
+    const solo = input.decodePassed && input.island === 3 ? soloFirst(own, learned) : null
+    if (solo) return solo
     const scoredOwn = own.map(book => ({ book, coverage: bookCoverage(book, learned, input.now, book.names) }))
       .sort((a, b) => b.coverage - a.coverage || a.book.id.localeCompare(b.book.id))
     const top = scoredOwn[0]
@@ -361,6 +365,18 @@ export function pickListenRead(books: readonly TodayBook[], learned: readonly st
     independentEligible: solo && island >= 5, levelShortage: false,
     ...(top.pressWords.length ? { pressWords: top.pressWords } : {}),
   })
+}
+
+/**
+ * 보완 10.4 — 섬 3 확인 통과 뒤: 같은 구간의 읽지 않은 책 중 solo 판정(섬 4 규칙 · 뜻 낱말 98%)이 되는 책을 비율 높은 순 → id 로 하나.
+ * mode alone(입구 「Read by myself」 리본 · 쉬운 방식으로 바꿀 수 있다) · independentEligible false(섬 3 은 근거로 세지 않는다).
+ */
+function soloFirst(books: readonly TodayBook[], learned: readonly string[]): TodayBookPick | null {
+  const top = books.flatMap(book => {
+    const choice = bookListenRead(book, learned, LISTEN_READ_MIN_ISLAND)
+    return choice.mode === 'solo' && choice.ratio !== null ? [{ book, ratio: choice.ratio }] : []
+  }).sort((a, b) => b.ratio - a.ratio || a.book.id.localeCompare(b.book.id))[0]
+  return top ? withNames({ book: top.book, coverage: top.ratio, mode: 'alone', reading: 'solo', independentEligible: false, levelShortage: false }) : null
 }
 
 /** 책 이름(premeet.names) — 앞뒤 공백 뺌 · 같은 이름 한 번(원래 글꼴). 셈은 bookCoverage·readAloudChoice 가 소문자로. */

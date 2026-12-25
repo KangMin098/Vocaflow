@@ -38,6 +38,8 @@ export interface PaperHomeProps {
   /** 소리 재생(활동 안내·핍 인사) */
   play: (src: string) => void
   playingAudio: string | null
+  /** 보완 10.4 섬 3 끝 「New words!」 — 권할 때만(decodeCheckOffer.due). 없으면 표지를 세우지 않는다. */
+  onNewWords?: (() => void) | null
 }
 
 export interface PaperMapProps {

@@ -23,6 +23,7 @@ import { wordClipSrc } from '@/lib/play-content/voice'
 import { devGuideBranchOpen } from './guide-server'
 import { cookies } from 'next/headers'
 import { BOOK_SHOWN_COOKIE, bookShownMeetings } from '@/lib/play-device/book-shown'
+import { DECODE_PASS_COOKIE, decodePassedIn } from '@/lib/play-content/decode-check'
 import type { BookMeeting } from '@/lib/play-content/book-reads'
 
 /**
@@ -135,6 +136,12 @@ async function shownMeetingsOf(childId: string, shelfIds: readonly string[]): Pr
   catch { return [] }
 }
 
+/** 보완 10.4: 이 기기에서 아이가 섬 3 「New words!」 확인을 통과했는가(쿠키 — 못 읽으면 통과 전). 오늘의 책 차례만 바꾼다. */
+async function decodePassOf(childId: string): Promise<boolean> {
+  try { return decodePassedIn((await cookies()).get(DECODE_PASS_COOKIE)?.value, childId) }
+  catch { return false }
+}
+
 /** 보호자 설정의 예산 칸(daily_limit · daily_limit_chosen). 칸이 없는 옛 DB(42703)면 daily_limit 만 다시 읽는다. 읽지 못하면 행 없음. */
 async function guardianLimitOf(childId: string): Promise<{ storedLimit: number | null; chosen: boolean | null }> {
   const { db, guardianId } = await guardianClient()
@@ -182,7 +189,8 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   const pickIsland = bookPickIsland(island)
   // 12차 만남: 서버의 읽은 책 기록 먼저, 읽지 않고 지나간 날은 기기에 적힌 「책 자리에 내보인 날」(쿠키 — 못 읽으면 읽은 기록만).
   const meetings: BookMeeting[] = [...reads.map(read => ({ bookId: read.bookId, at: read.at })), ...await shownMeetingsOf(childId, shelves.today.map(book => book.id))]
-  const pickFrom = (books: typeof shelves.today) => pickTodayBook(books, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland, meetings })
+  const decodePassed = pickIsland === 3 ? await decodePassOf(childId) : false
+  const pickFrom = (books: typeof shelves.today) => pickTodayBook(books, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: pickIsland, meetings, decodePassed })
   const firstShelf = devFirst.length ? devFirst.flatMap(id => shelves.today.filter(book => book.id === id)) : []
   const pick = (firstShelf.length ? pickFrom(firstShelf) : null) ?? pickFrom(shelves.today)
   // 읽어 줄 책이 없으면 그림 산책(보완 2026-12-22 — 첫 걷기 §1). 그림 산책 책은 구간 가 책이라(섬 값 없음 · 계약 판 10) 구간 가에만 — 구간 나는 맞는 책이 없으면 자리를 비운다(§2 구간 일치).

@@ -9,6 +9,7 @@ import { BookOpen, Check, Clock3, Ear, RefreshCw, Settings2 } from 'lucide-react
 import { PlayGuardianNotifications } from './PlayGuardianNotifications'
 import { PlayGuardianMission } from './PlayMission'
 import { PlayGuardianExport } from './PlayGuardianExport'
+import { PlayGuardianDecodeCheck } from './PlayGuardianDecodeCheck'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 import { SKILLS, type Skill } from '@/lib/play-content/growth'
 import { stageLabelKo } from '@/lib/play-content/stages'
@@ -91,6 +92,7 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
     <header className="kids-guardian-heading"><span className="kids-guardian-symbol"><Ear aria-hidden="true" /></span><div><h3>{profileName}의 소리 발자국</h3><p>스스로 고른 낱말과 함께 만난 낱말</p></div></header>
     <PlayGuardianMission mission={snapshot.mission} />
     <GuardianGuideToday childId={profileId} actions={guardianGuideActions(profileId)} />
+    <PlayGuardianDecodeCheck childId={profileId} />
     <PlayGuardianScope load={scopeLoader(profileId)} exportCarry={() => exportPlayCarryOver(profileId)} saveGrade={grade => saveChildGrade(profileId, grade)} />
     <SelfWeekLine selfWeek={selfWeek} />
     <PlayGuardianNotifications feed={snapshot.notifications} refreshing={busy} onReload={onReload ? async () => {
