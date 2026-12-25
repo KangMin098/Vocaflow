@@ -4,6 +4,8 @@
 import type { Sprite, Texture } from 'pixi.js'
 import type { PartSpec } from '../castle/sequence'
 import type { SceneContext } from '../PixiStage'
+import { seedOf } from '../../cut-shapes'
+import { CUT_LETTER_PAPERS } from '../../PaperCutWord'
 import atlas from './letters-atlas.json'
 
 export type LettersArt = keyof typeof atlas.frames
@@ -24,6 +26,21 @@ export type Move = 'pop' | 'long' | 'round'
 const LONG = new Set(['f', 'h', 'l', 'm', 'n', 'r', 's', 'v', 'w', 'y', 'z', 'sh', 'th', 'ng', 'ph', 'wh', 'ss', 'll', 'ff'])
 export const isVowel = (unit: string) => /^[aeiou]+$/.test(unit)
 export const moveOf = (unit: string): Move => (isVowel(unit) ? 'round' : LONG.has(unit) ? 'long' : 'pop')
+
+/** 글자 한 장의 색과 오린 모양 — 앱의 PaperCutWord 와 같은 셈이라 같은 낱말이면 활동에서 본 그 색 그대로다 */
+export type Tile = { fill: string; seed: number }
+export const TILE_ASPECT = 0.86
+export const TILE_GAP = 6
+export const wordTiles = (word: string): Tile[] => { const seed = seedOf(word); return [...word].map((_, i) => ({ fill: CUT_LETTER_PAPERS[(seed + i) % CUT_LETTER_PAPERS.length], seed: seed + i * 13 })) }
+/** 바꾸기: 남는 글자는 바꾸기 전 색을 지킨다(그대로인 것이 눈에 보이게). 새 글자는 떠난 글자와도 옆 글자와도 다른 색. 끝에 나갈 조각이 붙는다 */
+export function swapTiles(from: readonly string[], to: readonly string[], at: number): Tile[] {
+  const old = wordTiles(from.join('')), start = from.slice(0, at).join('').length, gone = old.slice(start, start + from[at].length), kept = [old.slice(0, start), old.slice(start + from[at].length)]
+  const near = new Set([...gone, ...kept[0].slice(-1), ...kept[1].slice(0, 1)].map(t => t.fill)), free = CUT_LETTER_PAPERS.filter(c => !near.has(c)), seed = seedOf(to.join(''))
+  return [...kept[0], ...[...to[at]].map((_, i) => ({ fill: free[(seed + i) % free.length], seed: seed + i * 13 })), ...kept[1], ...gone]
+}
+/** 글자 수가 많으면 작게. 핍과 카드를 가리지 않는 크기 */
+export const tileHeight = (units: readonly string[]) => Math.min(200, 750 / (units.join('').length || 1))
+export const tileWidth = (unit: string, h: number) => unit.length * h * TILE_ASPECT + (unit.length - 1) * TILE_GAP
 
 /** 바뀐 조각 하나의 자리. 하나만 다르지 않으면 null(그 짝에는 이 장면을 쓰지 않는다) */
 export function swapAt(from: readonly string[], to: readonly string[]): number | null {
