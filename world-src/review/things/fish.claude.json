@@ -1,0 +1,42 @@
+{
+ "id": "thing.fish",
+ "word": "fish",
+ "renders": {
+  "front": "cd5b78ee649176600103cb692b414882787512c7e222f2d1e7dcb4998f81faa5",
+  "side": "3a107841b211b72565821c213696e72fedaa362bd2a5f928c907808a15bba3b5",
+  "top": "b5fb4ab2eac6976acc0202407e0b20b454336980c362c307e701f752eed7ca7d",
+  "back": "14127d04544aa8ae7488dca7da7177dc69b15e5174e586c5cda9781e892d2df5"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "fish",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt body with appliqued scales and stitched paper tail on a stand.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "비늘·꼬리지느러미로 물고기가 확실히 읽힌다.",
+   "fix": "",
+   "blind_key": "x11"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 겹겹이 쌓인 큰 비늘과 부드럽게 갈라진 꼬리·지느러미인데 3D 는 동그란 점 몇 개와 각진 납작 꼬리에 받침대까지 있어 훨씬 단순하고 다르다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}

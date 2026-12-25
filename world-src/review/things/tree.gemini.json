@@ -1,0 +1,41 @@
+{
+ "id": "thing.tree",
+ "word": "tree",
+ "renders": {
+  "front": "2a9a7075e193ff36e59309b250a8af68bbff1c630ad2e8b6a3919aa15e1da82b",
+  "side": "96cb524ff0c9303afa0753105d909927189c8e89a84db2cc3cf987662bde501e",
+  "top": "3763a5d9753b5fadfc0ac1300146e5e78ecd818e64284c296d620114a900e80b",
+  "back": "c33b7ce32ccccb1400d1dfdc3b6d5599580cdfa5e1d6b5be48deb478aeb92e85"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": false,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "tree",
+   "papercraft_ok": false,
+   "papercraft_note": "종이나 펠트 고유의 질감, 접힘선, 질감 표현이 부족하고 매끄러운 3D 그래픽 렌더링처럼 보입니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "나무의 형태는 뚜렷하지만 잎 부분에 붙은 나선형 장식이 다소 어색하며 질감이 인공적입니다.",
+   "fix": "종이 공예나 펠트 느낌의 질감과 이음새를 더하고 앞면의 어색한 나선 장식을 정리해 주세요."
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원작의 웅장하게 뻗은 나뭇가지와 겹겹이 말린 종이 공예 질감에 비해, 3D 모델은 줄기가 너무 빈약하고 잎의 나선형 디테일과 종이 질감이 잘 살아있지 않습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:14:19.145Z",
+ "pass": false
+}

@@ -1,0 +1,42 @@
+{
+ "id": "thing.bird",
+ "word": "bird",
+ "renders": {
+  "front": "3beae09bb6a509f73b751e9a6d1d25fa540965ca246b05fd04800eddeb53e08d",
+  "side": "c9fbfcc7c5a6ac401052dc46a481f74f73419987e7681fdf140dec3ccf623ca3",
+  "top": "2a965def5459d8e0c579be64e4f2aeb85c20a24e0d6ab92ed8dd8669321bbae6",
+  "back": "d2bae6c46ab343c052db20d1d44a7c0d46b445f1586ab462055fa8573a43a859"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "bird",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt ball body with paper wings and seams; handmade feel.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "병아리형 새로 잘 읽히나 날개가 작아 둥근 몸통만 보면 공처럼 느껴질 수 있다.",
+   "fix": "날개를 조금 더 크고 뚜렷하게 키우기",
+   "blind_key": "x03"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "노란 구형 몸·말린 머리깃·주황 부리와 다리가 맞지만 3D 는 원화의 크고 겹친 깃털 날개 대신 작고 옅은 날개 조각만 있다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": true
+}

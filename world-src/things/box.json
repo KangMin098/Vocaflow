@@ -1,0 +1,11 @@
+{
+  "word": "box",
+  "rev": 1,
+  "note": "뚜껑 날개 넷이 벌어진 골판지 상자(원화 box.png). 안이 비어 있어 box.in 자리가 된다.",
+  "parts": [
+    { "id": "body", "prim": "box", "args": { "size": [0.12, 0.10, 0.075], "thick": 0.003, "open_top": true, "bevel": 0.0012 }, "mat": "card", "color": "card" },
+    { "id": "flap-front", "prim": "plate", "args": { "shape": "rounded_rect", "w": 1, "h": 1, "r": 0.06, "size": [0.06, 0.026], "thick": 0.0025, "bevel": 0.0008 }, "pivot": [0, -0.026, 0], "at": [0, -0.05, 0.075], "rot": [128, 0, 0], "mat": "card", "color": "card" },
+    { "id": "flap-back", "prim": "plate", "args": { "shape": "rounded_rect", "w": 1, "h": 1, "r": 0.06, "size": [0.06, 0.026], "thick": 0.0025, "bevel": 0.0008 }, "pivot": [0, -0.026, 0], "at": [0, 0.05, 0.075], "rot": [52, 0, 0], "mat": "card", "color": "card" },
+    { "id": "flap-side", "prim": "plate", "args": { "shape": "rounded_rect", "w": 1, "h": 1, "r": 0.06, "size": [0.05, 0.03], "thick": 0.0025, "bevel": 0.0008 }, "pivot": [0, -0.03, 0], "at": [0.06, 0, 0.075], "rot": [118, 0, 90], "mirror": "x", "mat": "card", "color": "card" }
+  ]
+}

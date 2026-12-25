@@ -1,0 +1,268 @@
+{
+ "word": "dog",
+ "rev": 3,
+ "note": "앉은 갈색 펠트 강아지: 몸·큰 머리 덩어리, 아래로 늘어진 진한 갈색 귀, 복숭아색 주둥이, 검은 코·점 눈, 실 웃음, 분홍 볼, 위로 휜 꼬리(원화 dog.png). 사람 얼굴 아님.",
+ "parts": [
+  {
+   "id": "body",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.033,
+     0.03,
+     0.034
+    ],
+    "seg": 18,
+    "rings": 12,
+    "squash": 0.35
+   },
+   "at": [
+    0,
+    0.004,
+    0
+   ],
+   "mat": "felt",
+   "color": "brown-light",
+   "seams": 6
+  },
+  {
+   "id": "haunch",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.014,
+     0.019,
+     0.014
+    ],
+    "seg": 14,
+    "rings": 8,
+    "squash": 0.4
+   },
+   "at": [
+    0.026,
+    0.006,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "brown-light",
+   "seams": 3
+  },
+  {
+   "id": "paw",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.01,
+     0.013,
+     0.008
+    ],
+    "seg": 12,
+    "rings": 8,
+    "squash": 0.4
+   },
+   "at": [
+    0.013,
+    -0.028,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "brown-light",
+   "seams": 3
+  },
+  {
+   "id": "head",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.042,
+     0.036,
+     0.036
+    ],
+    "seg": 20,
+    "rings": 12
+   },
+   "at": [
+    0,
+    -0.004,
+    0.055
+   ],
+   "mat": "felt",
+   "color": "brown-light",
+   "seams": 6
+  },
+  {
+   "id": "ear",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.016,
+     0.007,
+     0.032
+    ],
+    "seg": 12,
+    "rings": 8
+   },
+   "pivot": [
+    0,
+    0,
+    0.062
+   ],
+   "at": [
+    0.034,
+    0.002,
+    0.122
+   ],
+   "rot": [
+    0,
+    -18,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "brown"
+  },
+  {
+   "id": "muzzle",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.021,
+     0.016,
+     0.013
+    ],
+    "seg": 16,
+    "rings": 8
+   },
+   "at": [
+    0,
+    -0.032,
+    0.062
+   ],
+   "mat": "felt",
+   "color": "orange-light"
+  },
+  {
+   "id": "nose",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.006,
+     0.004,
+     0.0045
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0,
+    -0.0475,
+    0.079
+   ],
+   "mat": "felt",
+   "color": "ink"
+  },
+  {
+   "id": "smile",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.007,
+      -0.0475,
+      0.07
+     ],
+     [
+      0,
+      -0.0495,
+      0.066
+     ],
+     [
+      0.007,
+      -0.0475,
+      0.07
+     ]
+    ],
+    "radius": 0.0009,
+    "tseg": 6
+   },
+   "mat": "thread",
+   "color": "ink"
+  },
+  {
+   "id": "eye",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0045,
+     0.002,
+     0.005
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0.017,
+    -0.035,
+    0.093
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "ink"
+  },
+  {
+   "id": "cheek",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0055,
+     0.0018,
+     0.0055
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0.027,
+    -0.03,
+    0.077
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "rose"
+  },
+  {
+   "id": "tail",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0.0,
+      0.03,
+      0.012
+     ],
+     [
+      0.03,
+      0.04,
+      0.02
+     ],
+     [
+      0.045,
+      0.038,
+      0.045
+     ],
+     [
+      0.038,
+      0.03,
+      0.062
+     ]
+    ],
+    "radius": 0.0055,
+    "tseg": 8
+   },
+   "mat": "felt",
+   "color": "brown-light"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "id": "pip",
+ "renders": {
+  "views": "25773aa70b6345d2cc77a0fe4b55e56067ebc069e3a2f1e507e41ed19c8fd15a",
+  "poses": "f01a6cda4bd67fb8c8c5540ae69123c42af30e51e71327c740b5dc5306ddaa1f"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "same_character": true,
+  "gills": false,
+  "beanie_and_shell": false,
+  "outfit_and_compass": false,
+  "face": true,
+  "palette": true,
+  "proportions": false,
+  "papercraft": false
+ },
+ "poses": {
+  "idle": true,
+  "walk": false,
+  "listen": true,
+  "tilt": true,
+  "point": false,
+  "cheer": false,
+  "sit": true,
+  "sleep": false,
+  "receive": false,
+  "talk": false
+ },
+ "raw": {
+  "items": {
+   "same_character": {
+    "ok": true,
+    "note": "분홍 아홀로틀·초록 모자·노란 조끼·남색 반바지 조합으로 같은 Pip 으로 알아볼 수 있다."
+   },
+   "gills": {
+    "ok": false,
+    "note": "양쪽 3가닥 배치는 맞지만 원화의 고사리잎처럼 갈라진 깃털형 아가미가 아니라 납작한 물결 띠로 단순화됐다."
+   },
+   "beanie_and_shell": {
+    "ok": false,
+    "note": "원화의 세로 골이 진 니트 비니가 매끈한 반구형 캡으로 바뀌었고 꼭대기 부채꼴 조개도 납작한 작은 조각에 그친다."
+   },
+   "outfit_and_compass": {
+    "ok": false,
+    "note": "노란 조끼·남색 반바지·나침반은 있으나 목끈(랜야드)·반바지 노란 단추와 바느질 고리가 없고 나침반이 너무 작다."
+   },
+   "face": {
+    "ok": true,
+    "note": "검은 점 눈·가는 미소·볼터치 배치가 원화와 거의 같다."
+   },
+   "palette": {
+    "ok": true,
+    "note": "분홍·초록·노랑·남색 주조색은 맞지만 피부가 원화보다 약간 연어색이고 아가미가 더 붉다."
+   },
+   "proportions": {
+    "ok": false,
+    "note": "다리가 짧고 몸이 납작해 원화보다 땅딸막하며, 원화의 크고 넓게 말린 꼬리가 가는 갈고리 꼬리로 줄었다."
+   },
+   "papercraft": {
+    "ok": false,
+    "note": "종이·펠트 섬유 질감과 잘린 가장자리·겹 층이 없고 매끈한 비닐 장난감 렌더처럼 보이며 골판지 받침도 없다."
+   }
+  },
+  "poses": {
+   "idle": {
+    "reads": true,
+    "note": "정면으로 가만히 서 있는 모습으로 읽힌다."
+   },
+   "walk": {
+    "reads": false,
+    "note": "한쪽 발이 살짝 들렸을 뿐 걸음 중간 자세로 보기에는 동작이 너무 작다."
+   },
+   "listen": {
+    "reads": true,
+    "note": "머리를 기울이고 손을 귀 쪽으로 올려 듣는 동작으로 대체로 읽힌다."
+   },
+   "tilt": {
+    "reads": true,
+    "note": "고개를 갸웃하는 모습이 분명하다."
+   },
+   "point": {
+    "reads": false,
+    "note": "몸이 옆으로 돌았을 뿐 한 팔을 뻗어 가리키는 동작이 보이지 않는다."
+   },
+   "cheer": {
+    "reads": false,
+    "note": "살짝 뛰고 한 팔만 올라가 두 팔 들어 환호하는 모습으로는 약하다."
+   },
+   "sit": {
+    "reads": true,
+    "note": "다리를 앞으로 뻗고 앉은 자세로 읽힌다."
+   },
+   "sleep": {
+    "reads": false,
+    "note": "고개를 숙여 축 처졌지만 감은 눈이 보이지 않아 잠든 것인지 시무룩한 것인지 모호하다."
+   },
+   "receive": {
+    "reads": false,
+    "note": "두 손을 앞으로 내미는 모양이 분명하지 않아 받는 동작으로 읽히지 않는다."
+   },
+   "talk": {
+    "reads": false,
+    "note": "입이 아주 작게 벌어져 이 크기에서는 말하는 표정이 거의 구분되지 않는다."
+   }
+  },
+  "safe_ok": true,
+  "shortfalls": [
+   "종이·펠트 재질감(섬유 질감, 잘린 가장자리, 겹친 종이 층, 골판지 받침)이 없어 papercraft 스타일이 성립하지 않는다 — 재질·셰이딩 전면 보정 필요.",
+   "모자를 원화처럼 세로 골이 진 니트 비니로 다시 만들고 꼭대기 부채꼴 조개를 입체적으로 크게 키운다.",
+   "아가미를 원화의 깃털형(중심줄 + 좌우 갈라진 잎) 모양으로 다시 조형한다.",
+   "point·cheer·receive·walk·talk·sleep 포즈를 과장해 아이가 한눈에 읽게 한다(가리키는 팔 뻗기, 두 팔 위로, 두 손 앞으로, 큰 보폭, 크게 벌린 입, 감은 눈 곡선 표시).",
+   "비례 보정: 다리·몸통을 원화처럼 조금 길게, 꼬리를 크고 넓게 말린 형태로 키운다.",
+   "의상 세부: 나침반 목끈, 반바지 노란 단추와 바느질 고리를 추가하고 나침반을 원화 크기로 키운다.",
+   "피부색을 원화의 부드러운 분홍으로, 아가미 색을 원화 톤으로 맞춘다."
+  ]
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00"
+}

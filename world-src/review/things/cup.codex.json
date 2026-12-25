@@ -1,0 +1,42 @@
+{
+ "id": "thing.cup",
+ "word": "cup",
+ "renders": {
+  "front": "66eeced92fde4d51eb89ae99d530b2656e564bdcf39bb0bb861305f201c2b6c4",
+  "side": "175986f824c643c5378358138ed925c505be0b262b8de3b50ca6cdad53595dfd",
+  "top": "1605725a3b123b4c1b590698fa76c8a451a4165465a385bac0fd832783881ae9",
+  "back": "5e300313627337a17717c4941b0e97f5936cfdca75c65b76ee87c3b5eb4a8750"
+ },
+ "reviewer": {
+  "model": "codex-cli",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cup",
+   "papercraft_ok": true,
+   "papercraft_note": "무광 표면과 종이 접합선이 수공예 느낌을 잘 살린다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "무서운 요소나 문자, 숫자, 사람 얼굴이 없다.",
+   "quality_note": "컵의 형태는 명확하지만 손잡이가 두꺼운 도넛처럼 보인다.",
+   "fix": "손잡이를 얇은 펠트 띠를 구부린 형태로 바꾼다."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 컵은 원화보다 몸통이 직선적이고 종이의 섬유 질감이 덜 드러납니다."
+  }
+ },
+ "weekly_used_percent": 80.0,
+ "at": "2026-12-25T00:52:32.730Z",
+ "pass": true,
+ "note": "이 호출 직후 Codex 주간 사용 80% 도달 → 이후 Codex 판정 멈춤(지시 §1)"
+}

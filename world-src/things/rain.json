@@ -1,0 +1,23 @@
+{
+  "word": "rain",
+  "rev": 2,
+  "note": "비: 흰 펠트 구름(덩어리 넷) 아래로 파란 물방울 판 넷이 실에 매달려 내려온다. 방울마다 앞에 밝은 작은 방울을 겹쳐 볼록하게. 가장 낮은 방울이 바닥에 닿는다(원화 rain.png). 얼굴 없음.",
+  "parts": [
+    {"id": "cloud-base", "prim": "blob", "args": {"size": [0.056, 0.016, 0.013], "seg": 24, "rings": 10, "squash": 0.4}, "at": [0, 0.002, 0.104], "mat": "felt", "color": "white"},
+    {"id": "cloud-mid", "prim": "blob", "args": {"size": [0.03, 0.018, 0.028], "seg": 22, "rings": 12}, "at": [0.004, 0.0, 0.106], "mat": "felt", "color": "white"},
+    {"id": "cloud-left", "prim": "blob", "args": {"size": [0.022, 0.016, 0.019], "seg": 18, "rings": 10}, "at": [-0.032, 0.002, 0.105], "mat": "felt", "color": "white"},
+    {"id": "cloud-right", "prim": "blob", "args": {"size": [0.024, 0.016, 0.022], "seg": 18, "rings": 10}, "at": [0.036, 0.002, 0.105], "mat": "felt", "color": "white"},
+    {"id": "drop-a", "prim": "plate", "args": {"shape": "drop", "n": 28, "size": [0.014, 0.02], "thick": 0.004, "bevel": 0.0}, "at": [-0.038, 0.002, 0.058], "rot": [90, 180, 0], "mat": "felt", "color": "blue"},
+    {"id": "drop-a-puff", "prim": "plate", "args": {"shape": "drop", "n": 24, "size": [0.00952, 0.013600000000000001], "thick": 0.003, "bevel": 0.0}, "at": [-0.038, -0.002, 0.0561], "rot": [90, 180, 0], "mat": "felt", "color": "blue-light"},
+    {"id": "thread-a", "prim": "thread", "args": {"pts": [[-0.038, 0.004, 0.077], [-0.038, 0.004, 0.106]], "radius": 0.0006, "tseg": 4}, "mat": "thread", "color": "cream"},
+    {"id": "drop-b", "prim": "plate", "args": {"shape": "drop", "n": 28, "size": [0.014, 0.02], "thick": 0.004, "bevel": 0.0}, "at": [-0.012, 0.002, 0.02], "rot": [90, 180, 0], "mat": "felt", "color": "blue-light"},
+    {"id": "drop-b-puff", "prim": "plate", "args": {"shape": "drop", "n": 24, "size": [0.00952, 0.013600000000000001], "thick": 0.003, "bevel": 0.0}, "at": [-0.012, -0.002, 0.0181], "rot": [90, 180, 0], "mat": "felt", "color": "sky"},
+    {"id": "thread-b", "prim": "thread", "args": {"pts": [[-0.012, 0.004, 0.039], [-0.012, 0.004, 0.106]], "radius": 0.0006, "tseg": 4}, "mat": "thread", "color": "cream"},
+    {"id": "drop-c", "prim": "plate", "args": {"shape": "drop", "n": 28, "size": [0.014, 0.02], "thick": 0.004, "bevel": 0.0}, "at": [0.015, 0.002, 0.068], "rot": [90, 180, 0], "mat": "felt", "color": "blue"},
+    {"id": "drop-c-puff", "prim": "plate", "args": {"shape": "drop", "n": 24, "size": [0.00952, 0.013600000000000001], "thick": 0.003, "bevel": 0.0}, "at": [0.015, -0.002, 0.0661], "rot": [90, 180, 0], "mat": "felt", "color": "blue-light"},
+    {"id": "thread-c", "prim": "thread", "args": {"pts": [[0.015, 0.004, 0.087], [0.015, 0.004, 0.106]], "radius": 0.0006, "tseg": 4}, "mat": "thread", "color": "cream"},
+    {"id": "drop-d", "prim": "plate", "args": {"shape": "drop", "n": 28, "size": [0.014, 0.02], "thick": 0.004, "bevel": 0.0}, "at": [0.041, 0.002, 0.036], "rot": [90, 180, 0], "mat": "felt", "color": "blue-light"},
+    {"id": "drop-d-puff", "prim": "plate", "args": {"shape": "drop", "n": 24, "size": [0.00952, 0.013600000000000001], "thick": 0.003, "bevel": 0.0}, "at": [0.041, -0.002, 0.0341], "rot": [90, 180, 0], "mat": "felt", "color": "sky"},
+    {"id": "thread-d", "prim": "thread", "args": {"pts": [[0.041, 0.004, 0.055], [0.041, 0.004, 0.106]], "radius": 0.0006, "tseg": 4}, "mat": "thread", "color": "cream"}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "thing.cup",
+ "word": "cup",
+ "renders": {
+  "front": "66eeced92fde4d51eb89ae99d530b2656e564bdcf39bb0bb861305f201c2b6c4",
+  "side": "175986f824c643c5378358138ed925c505be0b262b8de3b50ca6cdad53595dfd",
+  "top": "1605725a3b123b4c1b590698fa76c8a451a4165465a385bac0fd832783881ae9",
+  "back": "5e300313627337a17717c4941b0e97f5936cfdca75c65b76ee87c3b5eb4a8750"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cup",
+   "papercraft_ok": true,
+   "papercraft_note": "무광의 펠트 및 종이 재질 느낌과 이음매가 잘 드러나 있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "선명한 빨간색 손잡이 컵의 형태가 4개 각도에서 일관되고 명확하게 표현되었습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원작에 비해 3D 모델의 몸체 비율이 위아래로 약간 더 길고 손잡이 형태가 조금 더 얇고 둥글게 표현되었습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:10:22.405Z",
+ "pass": true
+}

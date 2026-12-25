@@ -1,0 +1,42 @@
+{
+ "id": "thing.star",
+ "word": "star",
+ "renders": {
+  "front": "5656902e96fdd87bee8494737b4f718f9d7c14ea7a21289c9b8f755b5c7e0552",
+  "side": "39303fae5fa14bc00236dc5fb3c48c176df7e45593ae7734028e6d7a4375842f",
+  "top": "94052b2a1638bcdec76c0fae2be3db8ca4aa0e42b043ce870ab9558e7b6f9ec8",
+  "back": "cdcea276bafe855e0b7b4f812dcb22693751c1b9d4eae540703f47705a2db09b"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "star",
+   "papercraft_ok": true,
+   "papercraft_note": "Layered felt star ornament with stitching and loop.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "다섯 꼭짓점 별로 바로 읽힌다.",
+   "fix": "",
+   "blind_key": "x19"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 가운데로 접힌 입체 면이 있는 두꺼운 별인데 3D 는 접힘 없이 납작한 두 겹 판에 점선 바느질과 고리가 붙어 형태·재질이 다르다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}

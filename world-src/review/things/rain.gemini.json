@@ -1,0 +1,41 @@
+{
+ "id": "thing.rain",
+ "word": "rain",
+ "renders": {
+  "front": "927dd634c16d4b7406131bbc3d05b42f5dc4c369dde017fa1ba221c2fec0bf50",
+  "side": "e082d7785dcf18adb3be1fc2dce24400a579b0151f74ce7a5dfd9fe8b914d2b4",
+  "top": "af95a633583a703887e4cec6db35d0db6efcf1abfbd69ff62260f4152855244a",
+  "back": "bb2858459e230dc460c3b291f7d260ffb1e52e6ae1d90ddf137099f8491cba7b"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "rain",
+   "papercraft_ok": true,
+   "papercraft_note": "부드러운 펠트와 종이 공예 모빌 느낌이 잘 표현되어 있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "구름 아래로 빗방울이 떨어지는 형태를 모빌 스타일로 깔끔하고 명확하게 나타냈습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원작은 종이를 반으로 접어 입체감을 준 빗방울들이 내리는 풍경인 반면, 3D 모델은 푹신한 구름 아래에 실로 빗방울이 매달린 모빌 형태로 제작되었습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:09:53.708Z",
+ "pass": true
+}

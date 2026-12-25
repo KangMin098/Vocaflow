@@ -1,0 +1,42 @@
+{
+ "id": "thing.hat",
+ "word": "hat",
+ "renders": {
+  "front": "aceb37a9d776c37776870e267f06540ea73356bb3a3f0c5cd2af8758c26b525c",
+  "side": "f7653bd365505d20164342f821c6ee90cae62584af86262ddd36aa67f2e11f5b",
+  "top": "a605a53d50e474086e37851849ffe6c6c3b8c3d89fc9d33d51c8e34a1f46a0c9",
+  "back": "30af7074ed7ac3c5f9cb67e60cc3a57ad23609f3c549549eed85355aa72d8182"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": false,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "hat",
+   "papercraft_ok": true,
+   "papercraft_note": "Seamed felt bucket hat, but flat saturated green looks close to plastic.",
+   "confusable_with": "cup",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "모자로 읽히지만 장식 없는 원통형이라 뒤집은 컵·화분처럼 보일 수 있다.",
+   "fix": "다른 색 리본 띠를 둘러 모자임을 분명히",
+   "blind_key": "x08"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "연두 펠트 버킷햇 형태와 이음선이 맞고, 3D 는 챙 위에 원화에 없는 둥근 띠 테두리가 한 줄 더 있고 결이 매끈하다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}

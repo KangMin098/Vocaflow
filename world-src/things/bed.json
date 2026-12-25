@@ -1,0 +1,600 @@
+{
+ "word": "bed",
+ "rev": 3,
+ "note": "나무 골판지 침대(원화 bed.png): 둥근 머리판·발판과 공 장식 기둥 넷, 크림 매트와 베개, 파란 펠트 이불(밝은 파랑 접단). 이불 윗면은 평평한 한 판(물건 놓는 자리), 다리 사이 아래는 비어(바닥~틀 밑 0.068) 모자가 들어간다.",
+ "parts": [
+  {
+   "id": "post-head",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.0135,
+    "h": 0.205,
+    "seg": 10,
+    "bevel": 0.002
+   },
+   "at": [
+    -0.212,
+    -0.112,
+    0
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "post-head-b",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.0135,
+    "h": 0.205,
+    "seg": 10,
+    "bevel": 0.002
+   },
+   "at": [
+    -0.212,
+    0.112,
+    0
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "post-foot",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.0135,
+    "h": 0.145,
+    "seg": 10,
+    "bevel": 0.002
+   },
+   "at": [
+    0.212,
+    -0.112,
+    0
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "post-foot-b",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.0135,
+    "h": 0.145,
+    "seg": 10,
+    "bevel": 0.002
+   },
+   "at": [
+    0.212,
+    0.112,
+    0
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "knob-head",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.018,
+     0.018,
+     0.017
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    -0.212,
+    -0.112,
+    0.207
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "knob-head-b",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.018,
+     0.018,
+     0.017
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    -0.212,
+    0.112,
+    0.207
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "knob-foot",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.018,
+     0.018,
+     0.017
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0.212,
+    -0.112,
+    0.147
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "knob-foot-b",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.018,
+     0.018,
+     0.017
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0.212,
+    0.112,
+    0.147
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "headboard",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1,
+    "n": 14,
+    "size": [
+     0.1,
+     0.07
+    ],
+    "thick": 0.008,
+    "bevel": 0.0015
+   },
+   "at": [
+    -0.216,
+    0,
+    0.138
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "wood-dark"
+  },
+  {
+   "id": "head-panel",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1,
+    "n": 14,
+    "size": [
+     0.084,
+     0.056
+    ],
+    "thick": 0.003,
+    "bevel": 0.001
+   },
+   "at": [
+    -0.208,
+    0,
+    0.135
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "footboard",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1,
+    "n": 14,
+    "size": [
+     0.1,
+     0.036
+    ],
+    "thick": 0.008,
+    "bevel": 0.0015
+   },
+   "at": [
+    0.208,
+    0,
+    0.104
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "wood-dark"
+  },
+  {
+   "id": "foot-panel",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1,
+    "n": 14,
+    "size": [
+     0.084,
+     0.026
+    ],
+    "thick": 0.003,
+    "bevel": 0.001
+   },
+   "at": [
+    0.216,
+    0,
+    0.102
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "base",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.4,
+     0.2,
+     0.016
+    ],
+    "bevel": 0.001
+   },
+   "at": [
+    0,
+    0,
+    0.07
+   ],
+   "mat": "card",
+   "color": "card"
+  },
+  {
+   "id": "rail-front",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.4,
+     0.012,
+     0.03
+    ],
+    "bevel": 0.0015
+   },
+   "at": [
+    0,
+    -0.106,
+    0.068
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "rail-back",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.4,
+     0.012,
+     0.03
+    ],
+    "bevel": 0.0015
+   },
+   "at": [
+    0,
+    0.106,
+    0.068
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "flute",
+   "prim": "strip",
+   "args": {
+    "length": 0.38,
+    "width": 0.007,
+    "folds": 21,
+    "depth": 0.002,
+    "thick": 0.0008
+   },
+   "at": [
+    0,
+    -0.1125,
+    0.074
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "card"
+  },
+  {
+   "id": "mattress",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.392,
+     0.198,
+     0.03
+    ],
+    "bevel": 0.004
+   },
+   "at": [
+    0,
+    0,
+    0.086
+   ],
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "pillow",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.04,
+     0.08,
+     0.022
+    ],
+    "seg": 14,
+    "rings": 7,
+    "squash": 0.3
+   },
+   "at": [
+    -0.156,
+    0,
+    0.11
+   ],
+   "mat": "felt",
+   "color": "white",
+   "seams": 0,
+   "rot": [
+    0,
+    -12,
+    0
+   ]
+  },
+  {
+   "id": "blanket",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.29,
+     0.212,
+     0.007
+    ],
+    "bevel": 0.002
+   },
+   "at": [
+    0.052,
+    0,
+    0.116
+   ],
+   "mat": "felt",
+   "color": "blue"
+  },
+  {
+   "id": "drape-front",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.29,
+     0.004,
+     0.032
+    ],
+    "bevel": 0.001
+   },
+   "at": [
+    0.052,
+    -0.106,
+    0.09
+   ],
+   "mat": "felt",
+   "color": "blue"
+  },
+  {
+   "id": "drape-back",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.29,
+     0.004,
+     0.032
+    ],
+    "bevel": 0.001
+   },
+   "at": [
+    0.052,
+    0.106,
+    0.09
+   ],
+   "mat": "felt",
+   "color": "blue"
+  },
+  {
+   "id": "drape-foot",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.004,
+     0.212,
+     0.032
+    ],
+    "bevel": 0.001
+   },
+   "at": [
+    0.197,
+    0,
+    0.09
+   ],
+   "mat": "felt",
+   "color": "blue"
+  },
+  {
+   "id": "cuff",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.036,
+     0.218,
+     0.009
+    ],
+    "bevel": 0.003
+   },
+   "at": [
+    -0.093,
+    0,
+    0.115
+   ],
+   "mat": "felt",
+   "color": "blue-light"
+  },
+  {
+   "id": "head-slat0",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1.6,
+    "n": 8,
+    "size": [
+     0.012,
+     0.01875
+    ],
+    "thick": 0.002,
+    "bevel": 0.0006
+   },
+   "at": [
+    -0.2055,
+    -0.05,
+    0.122
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "yellow-light"
+  },
+  {
+   "id": "head-slat1",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1.6,
+    "n": 8,
+    "size": [
+     0.012,
+     0.024999999999999998
+    ],
+    "thick": 0.002,
+    "bevel": 0.0006
+   },
+   "at": [
+    -0.2055,
+    -0.017,
+    0.126
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "yellow-light"
+  },
+  {
+   "id": "head-slat2",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1.6,
+    "n": 8,
+    "size": [
+     0.012,
+     0.024999999999999998
+    ],
+    "thick": 0.002,
+    "bevel": 0.0006
+   },
+   "at": [
+    -0.2055,
+    0.017,
+    0.126
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "yellow-light"
+  },
+  {
+   "id": "head-slat3",
+   "prim": "plate",
+   "args": {
+    "shape": "arch",
+    "w": 1,
+    "h": 1.6,
+    "n": 8,
+    "size": [
+     0.012,
+     0.01875
+    ],
+    "thick": 0.002,
+    "bevel": 0.0006
+   },
+   "at": [
+    -0.2055,
+    0.05,
+    0.122
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "mat": "card",
+   "color": "yellow-light"
+  }
+ ]
+}

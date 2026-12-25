@@ -1,0 +1,41 @@
+{
+ "id": "thing.egg",
+ "word": "egg",
+ "renders": {
+  "front": "2675d1fb4e210a3d15d72cd8c5bd3922bff5a32c95e78ec9dde4ea6315c38e82",
+  "side": "79cc1ea9a83d1bdcd503e0676234b286499e137a81a3fbe411bdc8b48874f9eb",
+  "top": "566abb417b07f83d5119153508cc98a56a0d6ca4b2a78e7d9a4517e50d0f3f25",
+  "back": "7603c6b50d87b818bcfd3d07fff8505948c84c9d1935dec71e42a677c72f3424"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "egg",
+   "papercraft_ok": true,
+   "papercraft_note": "무광의 펠트 또는 종이 질감과 봉제선이 표현되어 있어 공예품 느낌을 줍니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "형태가 너무 단순하여 달걀의 특징이 두드러지지 않고 심심해 보입니다.",
+   "fix": "달걀 받침대나 둥지를 추가하고 종이/펠트 특유의 질감과 색감을 더 살려주세요."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델에는 종이를 이어 붙인 듯한 세로 접합선(이음매)이 보이는 반면 2D 일러스트는 이음매 없이 매끄럽게 표현되어 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:10:47.880Z",
+ "pass": true
+}

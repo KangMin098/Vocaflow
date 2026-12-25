@@ -1,0 +1,41 @@
+{
+ "id": "thing.dog",
+ "word": "dog",
+ "renders": {
+  "front": "ef5a05489d92f3bdcbf532b32842d4fc09612db67605a7cb5284771e23bad7e7",
+  "side": "76a72a14e60ef216ea05fc1b998e34d6784df5a2e3068118efe8c9db2062ca7b",
+  "top": "22939ee2a2f5227ce2fcfea7c886bed327fa007fe523a503a186a1d44ccc23c8",
+  "back": "1842bf7bbfaddc27a20c433379e3ae385b775f44d301702e2f10b1fbbe19a35b"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "dog",
+   "papercraft_ok": true,
+   "papercraft_note": "스티치 라인과 매트한 재질감이 펠트 및 종이 공예 느낌을 잘 살렸습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "강아지의 특징이 아기자기하고 명확하게 잘 표현되었습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델은 앞다리가 바닥에 작고 둥글게 붙어 있는 형태인 반면, 원작은 앞다리를 곧게 뻗고 듬직하게 앉아 있는 자세라는 점이 가장 큰 차이입니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:12:37.866Z",
+ "pass": true
+}

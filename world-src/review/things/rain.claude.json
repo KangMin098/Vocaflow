@@ -1,0 +1,42 @@
+{
+ "id": "thing.rain",
+ "word": "rain",
+ "renders": {
+  "front": "927dd634c16d4b7406131bbc3d05b42f5dc4c369dde017fa1ba221c2fec0bf50",
+  "side": "e082d7785dcf18adb3be1fc2dce24400a579b0151f74ce7a5dfd9fe8b914d2b4",
+  "top": "af95a633583a703887e4cec6db35d0db6efcf1abfbd69ff62260f4152855244a",
+  "back": "bb2858459e230dc460c3b291f7d260ffb1e52e6ae1d90ddf137099f8491cba7b"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "rain",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt cloud mobile with layered paper raindrops on strings.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "구름과 빗방울 모빌로 비가 분명히 읽히는 좋은 작품이다.",
+   "fix": "",
+   "blind_key": "x07"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 가운데 접힘선이 있는 파란 빗방울들만 있는데 3D 는 원화에 없는 크림색 구름 모빌에 접힘 없는 납작한 빗방울을 실로 매달아 구성 자체가 다르다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}

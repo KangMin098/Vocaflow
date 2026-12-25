@@ -1,0 +1,41 @@
+{
+ "id": "thing.book",
+ "word": "book",
+ "renders": {
+  "front": "22e79cc5a89af6f36f855d2bc40bc2cde5b7669ce1a07863adc9fd8eda4e8af2",
+  "side": "dd4c872cdaa2c991d0f2c523d0ac0d57c24849e718551d9f14466deb00d98496",
+  "top": "13ff2c42f59e1a032079fafda63648bd88c7970bcb765cfb3d59a73657d0a0bd",
+  "back": "0e179df6a76afc0b5463d225a994a623d0b1fc5a66b63adb7266f8cef561b72d"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "book",
+   "papercraft_ok": true,
+   "papercraft_note": "종이접기보다는 부드러운 펠트나 클레이 공예 느낌에 가깝지만 수공예 질감이 잘 느껴집니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "펼쳐진 책의 형태가 직관적이며 글자 없이도 깔끔하게 표현되었습니다.",
+   "fix": "책장 가장자리를 조금 더 얇게 표현해 종이 재질 느낌을 강화하면 좋습니다."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원화는 종이 페이지가 자연스럽게 둥글게 휘어진 곡선 형태인 반면, 3D 모델은 페이지가 두껍고 각진 블록 형태로 단순화되어 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:10:07.621Z",
+ "pass": true
+}

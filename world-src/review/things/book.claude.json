@@ -1,0 +1,42 @@
+{
+ "id": "thing.book",
+ "word": "book",
+ "renders": {
+  "front": "22e79cc5a89af6f36f855d2bc40bc2cde5b7669ce1a07863adc9fd8eda4e8af2",
+  "side": "dd4c872cdaa2c991d0f2c523d0ac0d57c24849e718551d9f14466deb00d98496",
+  "top": "13ff2c42f59e1a032079fafda63648bd88c7970bcb765cfb3d59a73657d0a0bd",
+  "back": "0e179df6a76afc0b5463d225a994a623d0b1fc5a66b63adb7266f8cef561b72d"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "book",
+   "papercraft_ok": true,
+   "papercraft_note": "Cream paper pages are fine; red cover is very smooth and plastic-looking.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "위쪽 시점은 펼친 책으로 명확하지만 앞·옆 시점은 납작해 쟁반이나 상자처럼 보인다.",
+   "fix": "표지에 천·종이 질감과 책등 두께를 주고 페이지를 더 펼쳐 세우기",
+   "blind_key": "x10"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "빨간 표지·크림 종이 겹·아래 탭까지 같지만 3D 는 종이가 휘지 않고 평평한 판으로 쌓여 원화의 부드럽게 굽은 펼친 면보다 딱딱하다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": true
+}

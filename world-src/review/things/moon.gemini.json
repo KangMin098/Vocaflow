@@ -1,0 +1,41 @@
+{
+ "id": "thing.moon",
+ "word": "moon",
+ "renders": {
+  "front": "27c2ac186c17055d042eedfdcced3a2c3eed610a38b37ac7eec9fd594e5ad95c",
+  "side": "cf70b541912e053ae93161af6a01d9a32944f14d60cc7c11656493b458f04080",
+  "top": "1303747109887e4a28aeafced8e4bc1d3d999574be7c94b82b9cedeb66c16984",
+  "back": "1358c6327eb86729ad79f256ffdb721aa2bbdde261ba1b6181521f649b40e327"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "moon",
+   "papercraft_ok": true,
+   "papercraft_note": "종이 공예 느낌의 레이어와 스티치 디테일이 잘 표현되어 있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "초승달 형태의 종이 모빌 질감이 깔끔하고 명확하게 잘 나타나 있습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델에는 상단 걸이 고리와 흰색 점선 스티치 장식이 추가되어 있어 단순한 단색 종이 형태인 2D 원작과 차이가 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:09:25.349Z",
+ "pass": true
+}

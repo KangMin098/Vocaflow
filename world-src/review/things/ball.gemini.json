@@ -1,0 +1,38 @@
+{
+ "id": "thing.ball",
+ "word": "ball",
+ "renders": {
+  "front": "35af276d1f11dbb5053adbaf1f2433eba368808103c0148cad5c7fa0c498d5eb",
+  "side": "095570a8a24bc29ce050db45d17165750f0649ffa4a2c9717d9750e2be6077ed",
+  "top": "13a664098dff5011989126dc5887835e6abae6ea4331902086a9d892df06331e",
+  "back": "463f143b3b6503fed9fe680dfa49469051f7daa66a8896faf55b629a4c8e9309"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": null
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "ball",
+   "papercraft_ok": true,
+   "papercraft_note": "펠트 및 종이 재질의 매트한 질감과 스티치/이음새가 핸드메이드 느낌을 잘 살려줍니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "선명한 원색 배색과 입체감이 우수하며 아이들이 공으로 바로 인지하기 좋습니다.",
+   "fix": ""
+  },
+  "world": null
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:13:40.129Z",
+ "pass": true
+}

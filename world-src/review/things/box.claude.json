@@ -1,0 +1,42 @@
+{
+ "id": "thing.box",
+ "word": "box",
+ "renders": {
+  "front": "cde4a27b893056fef95884ed695e4e8c8f8a1c300c6a2f98ecc2fa6d0087d04a",
+  "side": "c5cf9896bea76a14e5ad21b973b300a47dd026d7c387086de1401820921dc281",
+  "top": "0b63fe5d1fd776f1887d58998b8ef3673efb1d0950e252c2509b15f7bf477fde",
+  "back": "02936f4f86fa1c653597e01f61bca7c964b03e92cebc0dc4defb8145602f967b"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": false,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "box",
+   "papercraft_ok": false,
+   "papercraft_note": "Reads as a realistic cardboard shipping box, not a handmade craft model.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "상자로는 명확하지만 사실적인 택배 상자라 다른 자산과 스타일이 어긋난다.",
+   "fix": "색종이·펠트 색과 바느질/리본 장식으로 공작품 느낌 주기",
+   "blind_key": "x18"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 둥근 모서리와 골판지 단면이 보이는 손맛 있는 상자인데 3D 는 골 단면 없는 얇고 각진 판으로 만든 일반 CG 상자처럼 보인다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}

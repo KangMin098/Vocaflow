@@ -1,0 +1,42 @@
+{
+ "id": "thing.cake",
+ "word": "cake",
+ "renders": {
+  "front": "11b0e558918e0efed303ec5a245454ac8f9224b3b7ec47c3ca3fe6d105452c01",
+  "side": "ecc7ed47242c697944c037c4293b6e2089bf1344ac7e72faef601f0ad958241e",
+  "top": "cefeaf10382ee36f342831029d8f5db55742d28e239c5e98e949d87c25844e0b",
+  "back": "72be28fb9ac3c3acba756605e9e6030aa57524f38af7aceaef9a95a472d65bf6"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cake",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt cylinder, scalloped felt icing and pompom cherries; craft-like.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "체리와 크림 장식으로 케이크가 확실히 읽힌다.",
+   "fix": "",
+   "blind_key": "x05"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "노란 시트·분홍 크림 물결·가운데 분홍 띠·빨간 열매 원형 배치가 같고, 3D 열매가 원화의 세로 조각 펠트 공보다 매끈한 각진 구다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": true
+}

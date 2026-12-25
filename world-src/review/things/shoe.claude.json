@@ -1,0 +1,42 @@
+{
+ "id": "thing.shoe",
+ "word": "shoe",
+ "renders": {
+  "front": "410c3244d15b7147cbaadafabeaa320bc142cf11ecafc603097c66cd1ca4d488",
+  "side": "89df2a41719c0fd79d3cb321f4efe6542b4c44adb7ce0fab1081c546725b8ba1",
+  "top": "04291560513b14d2660ffc5edb686ce6db70a124f1659f5687b4aa63263ebe36",
+  "back": "78804beb0a13927213552c7cde10d6692f65ff69c245304d506218a5334b72b7"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "shoe",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt upper with dashed stitching and layered card sole; reads handmade.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "끈·바느질·밑창까지 신발로 바로 읽히는 좋은 완성도다.",
+   "fix": "",
+   "blind_key": "x01"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 앞코 덧댐·끈 구멍·노란 리본 끈과 두툼한 둥근 밑창의 운동화인데 3D 는 흰 끈과 얇은 판 밑창의 뭉툭한 모카신이라 다른 신발로 보인다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}

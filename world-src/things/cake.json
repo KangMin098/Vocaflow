@@ -1,0 +1,32 @@
+{
+  "word": "cake",
+  "rev": 5,
+  "note": "둥근 두 층 펠트 케이크: 노란 빵 두 층 사이 분홍 크림 띠, 위는 분홍 덮개와 둥근 물결 흘림, 위 둘레에 빨간 펠트 열매(원화 cake.png). 글자·초 없음.",
+  "parts": [
+    {"id": "layer-low", "prim": "cylinder", "args": {"r": 0.05, "h": 0.031, "seg": 28, "bevel": 0.0015}, "mat": "felt", "color": "yellow", "seams": 10},
+    {"id": "filling", "prim": "cylinder", "args": {"r": 0.0508, "h": 0.007, "seg": 28, "bevel": 0.001}, "at": [0, 0, 0.0305], "mat": "felt", "color": "pink"},
+    {"id": "layer-top", "prim": "cylinder", "args": {"r": 0.05, "h": 0.027, "seg": 28, "bevel": 0.0015}, "at": [0, 0, 0.037], "mat": "felt", "color": "yellow", "seams": 10},
+    {"id": "frosting", "prim": "cylinder", "args": {"r": 0.0515, "h": 0.009, "seg": 28, "bevel": 0.002}, "at": [0, 0, 0.0625], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-0", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [0.01325, -0.04946, 0.0635], "rot": [90, 0, 15.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-1", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [0.0362, -0.0362, 0.0635], "rot": [90, 0, 45.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-2", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [0.04946, -0.01325, 0.0635], "rot": [90, 0, 75.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-3", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [0.04946, 0.01325, 0.0635], "rot": [90, 0, 105.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-4", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [0.0362, 0.0362, 0.0635], "rot": [90, 0, 135.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-5", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [0.01325, 0.04946, 0.0635], "rot": [90, 0, 165.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-6", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [-0.01325, 0.04946, 0.0635], "rot": [90, 0, 195.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-7", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [-0.0362, 0.0362, 0.0635], "rot": [90, 0, 225.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-8", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [-0.04946, 0.01325, 0.0635], "rot": [90, 0, 255.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-9", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [-0.04946, -0.01325, 0.0635], "rot": [90, 0, 285.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-10", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [-0.0362, -0.0362, 0.0635], "rot": [90, 0, 315.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "drip-11", "prim": "plate", "args": {"shape": "circle", "n": 12, "size": [0.013, 0.0095], "thick": 0.0022, "bevel": 0.0}, "at": [-0.01325, -0.04946, 0.0635], "rot": [90, 0, 345.0], "mat": "felt", "color": "pink-deep"},
+    {"id": "berry-0", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [0.00715, -0.03528, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-1", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [0.02816, -0.02243, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-2", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [0.03599, 0.00092, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-3", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [0.02698, 0.02384, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-4", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [0.00535, 0.0356, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-5", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [-0.01879, 0.03071, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-6", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [-0.03413, 0.01145, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-7", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [-0.0335, -0.01317, 0.0708], "mat": "felt", "color": "red", "seams": 6},
+    {"id": "berry-8", "prim": "blob", "args": {"size": [0.0078, 0.0078, 0.0074], "seg": 8, "rings": 6, "squash": 0.3}, "at": [-0.0172, -0.03163, 0.0708], "mat": "felt", "color": "red", "seams": 6}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "thing.bird",
+ "word": "bird",
+ "renders": {
+  "front": "3beae09bb6a509f73b751e9a6d1d25fa540965ca246b05fd04800eddeb53e08d",
+  "side": "c9fbfcc7c5a6ac401052dc46a481f74f73419987e7681fdf140dec3ccf623ca3",
+  "top": "2a965def5459d8e0c579be64e4f2aeb85c20a24e0d6ab92ed8dd8669321bbae6",
+  "back": "d2bae6c46ab343c052db20d1d44a7c0d46b445f1586ab462055fa8573a43a859"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "bird",
+   "papercraft_ok": true,
+   "papercraft_note": "종이 접합선과 매트한 질감이 잘 살아있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "새의 형태가 귀엽고 단순하게 잘 표현되었습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원화에 표현된 겹겹의 날개 디테일과 꼬리 깃털이 3D 모델에서는 크게 단순화되거나 생략되었습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:13:07.386Z",
+ "pass": true
+}

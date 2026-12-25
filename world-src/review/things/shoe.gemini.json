@@ -1,0 +1,41 @@
+{
+ "id": "thing.shoe",
+ "word": "shoe",
+ "renders": {
+  "front": "410c3244d15b7147cbaadafabeaa320bc142cf11ecafc603097c66cd1ca4d488",
+  "side": "89df2a41719c0fd79d3cb321f4efe6542b4c44adb7ce0fab1081c546725b8ba1",
+  "top": "04291560513b14d2660ffc5edb686ce6db70a124f1659f5687b4aa63263ebe36",
+  "back": "78804beb0a13927213552c7cde10d6692f65ff69c245304d506218a5334b72b7"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "shoe",
+   "papercraft_ok": true,
+   "papercraft_note": "펠트 및 클레이 공예 느낌의 매트한 질감과 스티치 디테일이 핸드메이드 느낌을 잘 살려줍니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "노란색 신발의 특징과 신발끈 형태가 깔끔하고 명확하게 구현되었습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원본의 커다란 종이 리본 끈이 달린 세련된 스니커즈 형태와 달리, 3D 모델은 흰색 실 끈과 뭉툭한 모카신 형태로 제작되어 전체적인 실루엣과 디테일 차이가 큽니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T01:12:03.684Z",
+ "pass": false
+}

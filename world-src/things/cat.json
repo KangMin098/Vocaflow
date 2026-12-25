@@ -1,0 +1,20 @@
+{
+  "word": "cat",
+  "rev": 1,
+  "note": "앉은 주황 줄무늬 펠트 고양이: 몸·머리 덩어리, 세모 귀, 크림 주둥이·가슴, 분홍 코, 검은 눈, 말린 꼬리(원화 cat.png). 사람 얼굴 아님.",
+  "parts": [
+    { "id": "body", "prim": "blob", "args": { "size": [0.038, 0.034, 0.036], "seg": 20, "rings": 12, "squash": 0.35 }, "at": [0, 0.004, 0], "mat": "felt", "color": "orange", "seams": 6 },
+    { "id": "chest", "prim": "plate", "args": { "shape": "circle", "n": 20, "size": [0.016, 0.02], "thick": 0.002, "bevel": 0.0006 }, "at": [0, -0.031, 0.04], "rot": [100, 0, 0], "mat": "felt", "color": "cream" },
+    { "id": "head", "prim": "blob", "args": { "size": [0.04, 0.032, 0.031], "seg": 22, "rings": 12 }, "at": [0, -0.004, 0.06], "mat": "felt", "color": "orange", "seams": 4 },
+    { "id": "ear", "prim": "cone", "args": { "r": 0.013, "h": 0.024, "seg": 10 }, "at": [0.022, -0.002, 0.108], "rot": [0, 18, 0], "mirror": "x", "mat": "felt", "color": "orange" },
+    { "id": "ear-in", "prim": "cone", "args": { "r": 0.007, "h": 0.015, "seg": 8 }, "at": [0.022, -0.011, 0.111], "rot": [0, 18, 0], "mirror": "x", "mat": "felt", "color": "pink" },
+    { "id": "muzzle", "prim": "blob", "args": { "size": [0.017, 0.009, 0.01], "seg": 14, "rings": 8 }, "at": [0, -0.032, 0.066], "mat": "felt", "color": "cream" },
+    { "id": "nose", "prim": "blob", "args": { "size": [0.004, 0.003, 0.003], "seg": 8, "rings": 6 }, "at": [0, -0.041, 0.081], "mat": "felt", "color": "pink-deep" },
+    { "id": "eye", "prim": "blob", "args": { "size": [0.0042, 0.002, 0.005], "seg": 10, "rings": 6 }, "at": [0.014, -0.033, 0.086], "mirror": "x", "mat": "felt", "color": "ink" },
+    { "id": "stripe-head", "prim": "strip", "args": { "length": 0.016, "width": 0.004, "folds": 0, "depth": 0, "thick": 0.0012 }, "at": [0.0, -0.022, 0.118], "rot": [60, 0, 90], "mat": "felt", "color": "orange-dark" },
+    { "id": "stripe-body", "prim": "ring", "args": { "r": 0.037, "tube": 0.0024, "seg": 24, "tseg": 6, "arc": 150 }, "at": [0, 0.006, 0.022], "rot": [90, 0, 15], "mat": "felt", "color": "orange-dark" },
+    { "id": "stripe-body2", "prim": "ring", "args": { "r": 0.035, "tube": 0.0024, "seg": 24, "tseg": 6, "arc": 150 }, "at": [0, 0.006, 0.036], "rot": [90, 0, 15], "mat": "felt", "color": "orange-dark" },
+    { "id": "paw", "prim": "blob", "args": { "size": [0.01, 0.012, 0.007], "seg": 12, "rings": 8, "squash": 0.4 }, "at": [0.015, -0.03, 0], "mirror": "x", "mat": "felt", "color": "cream" },
+    { "id": "tail", "prim": "thread", "args": { "pts": [[0.025, 0.03, 0.01], [0.058, 0.02, 0.012], [0.068, -0.012, 0.03], [0.055, -0.026, 0.055]], "radius": 0.0065, "tseg": 8 }, "mat": "felt", "color": "orange" }
+  ]
+}

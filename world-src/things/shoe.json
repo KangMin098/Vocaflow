@@ -1,0 +1,321 @@
+{
+ "word": "shoe",
+ "rev": 7,
+ "note": "노란 펠트 운동화: 두 겹 크림 밑창, 둥근 앞코, 높은 뒤꿈치와 발 넣는 구멍, 혀, 흰 끈 세 줄과 나비 매듭(원화 shoe.png). 글자·상표 없음.",
+ "parts": [
+  {
+   "id": "sole",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.55,
+    "n": 8,
+    "size": [
+     0.046,
+     0.021
+    ],
+    "thick": 0.004,
+    "bevel": 0.0012
+   },
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "sole2",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.55,
+    "n": 8,
+    "size": [
+     0.0455,
+     0.0205
+    ],
+    "thick": 0.004,
+    "bevel": 0.0012
+   },
+   "at": [
+    0,
+    0,
+    0.0042
+   ],
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "shell",
+   "prim": "lathe",
+   "args": {
+    "profile": [
+     [
+      0.017,
+      0.0
+     ],
+     [
+      0.0198,
+      0.01
+     ],
+     [
+      0.0195,
+      0.022
+     ],
+     [
+      0.018,
+      0.03
+     ]
+    ],
+    "seg": 24,
+    "thick": 0.003,
+    "cap_bottom": true
+   },
+   "at": [
+    0.014,
+    0,
+    0.008
+   ],
+   "scale": [
+    1.5,
+    1.08,
+    1
+   ],
+   "mat": "felt",
+   "color": "yellow",
+   "stitch": "top"
+  },
+  {
+   "id": "collar",
+   "prim": "ring",
+   "args": {
+    "r": 0.0178,
+    "tube": 0.0027,
+    "seg": 24,
+    "tseg": 6
+   },
+   "at": [
+    0.014,
+    0,
+    0.038
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "scale": [
+    1.5,
+    1.08,
+    1
+   ],
+   "mat": "felt",
+   "color": "yellow"
+  },
+  {
+   "id": "lining",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 20,
+    "size": [
+     0.024,
+     0.014
+    ],
+    "thick": 0.002,
+    "bevel": 0.0005
+   },
+   "at": [
+    0.016,
+    0,
+    0.011
+   ],
+   "mat": "felt",
+   "color": "orange-dark"
+  },
+  {
+   "id": "vamp",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.034,
+     0.0215,
+     0.026
+    ],
+    "seg": 20,
+    "rings": 12,
+    "squash": 0.5
+   },
+   "at": [
+    -0.012,
+    0,
+    -0.0055
+   ],
+   "mat": "felt",
+   "color": "yellow",
+   "seams": 0
+  },
+  {
+   "id": "lace1",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.022,
+      -0.0135,
+      0.04
+     ],
+     [
+      -0.02,
+      0,
+      0.047
+     ],
+     [
+      -0.018000000000000002,
+      0.0135,
+      0.041
+     ]
+    ],
+    "radius": 0.0015,
+    "tseg": 6
+   },
+   "mat": "thread",
+   "color": "white"
+  },
+  {
+   "id": "lace2",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.012,
+      -0.0135,
+      0.0415
+     ],
+     [
+      -0.01,
+      0,
+      0.0477
+     ],
+     [
+      -0.008,
+      0.0135,
+      0.0413
+     ]
+    ],
+    "radius": 0.0015,
+    "tseg": 6
+   },
+   "mat": "thread",
+   "color": "white"
+  },
+  {
+   "id": "lace3",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.002,
+      -0.0135,
+      0.04
+     ],
+     [
+      0.0,
+      0,
+      0.046
+     ],
+     [
+      0.002,
+      0.0135,
+      0.0385
+     ]
+    ],
+    "radius": 0.0015,
+    "tseg": 6
+   },
+   "mat": "thread",
+   "color": "white"
+  },
+  {
+   "id": "knot",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0035,
+     0.003,
+     0.0028
+    ],
+    "seg": 8,
+    "rings": 6
+   },
+   "at": [
+    0,
+    -0.001,
+    0.0438
+   ],
+   "mat": "thread",
+   "color": "white"
+  },
+  {
+   "id": "bow",
+   "prim": "ring",
+   "args": {
+    "r": 0.006,
+    "tube": 0.0015,
+    "seg": 16,
+    "tseg": 6
+   },
+   "at": [
+    0.0058,
+    -0.002,
+    0.0493
+   ],
+   "rot": [
+    0,
+    -40,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    0.75
+   ],
+   "mirror": "x",
+   "mat": "thread",
+   "color": "white"
+  },
+  {
+   "id": "lace-end",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0,
+      -0.003,
+      0.0448
+     ],
+     [
+      -0.003,
+      -0.013,
+      0.041
+     ],
+     [
+      -0.005,
+      -0.0205,
+      0.0274
+     ]
+    ],
+    "radius": 0.0013,
+    "tseg": 6
+   },
+   "mat": "thread",
+   "color": "white"
+  }
+ ]
+}

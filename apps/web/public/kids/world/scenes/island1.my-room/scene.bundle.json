@@ -1,0 +1,677 @@
+{
+ "scene": {
+  "scene": "island1.my-room",
+  "rev": 1,
+  "set": "pip-room",
+  "palette": "island1-dawn",
+  "note": "설계 §12 모양. 좌표 단위 m · Blender 기준 Z 위 · 앞 −Y. 자리(slot)의 xy 는 주인(host) 기준. 높이는 장면 빌드가 내려놓기 검사로 정한다. 카메라는 오른쪽 앞에서(왼쪽 벽이 뒤 배경이 되게 — 2.5D 에서 벽이 물건을 가리지 않음).",
+  "camera": {
+   "mode": "tabletop",
+   "az": 16,
+   "el": 36,
+   "render": [
+    1536,
+    1024
+   ],
+   "fov_deg": 32
+  },
+  "places": {
+   "floor.left": {
+    "xy": [
+     -0.235,
+     0.172
+    ]
+   },
+   "floor.center": {
+    "xy": [
+     0.12,
+     -0.1
+    ]
+   },
+   "floor.front": {
+    "xy": [
+     0.06,
+     -0.27
+    ]
+   },
+   "floor.pip": {
+    "xy": [
+     -0.17,
+     -0.15
+    ]
+   }
+  },
+  "pip": {
+   "at": "floor.pip",
+   "clip": "idle"
+  },
+  "things": [
+   {
+    "id": "bed",
+    "word": "bed",
+    "at": "floor.left",
+    "fixed": true
+   },
+   {
+    "id": "box",
+    "word": "box",
+    "at": "floor.center",
+    "fixed": true,
+    "can": [
+     "hold"
+    ],
+    "front_cut": 0.3
+   },
+   {
+    "id": "hat",
+    "word": "hat",
+    "at": "bed.on",
+    "owner": "pip"
+   },
+   {
+    "id": "cup",
+    "word": "cup",
+    "at": "floor.front"
+   }
+  ],
+  "slots": {
+   "bed.on": {
+    "host": "bed",
+    "rel": "on",
+    "xy": [
+     0.02,
+     0.0
+    ],
+    "accepts": [
+     "hat",
+     "cup"
+    ],
+    "phrase": "on the bed"
+   },
+   "bed.under": {
+    "host": "bed",
+    "rel": "under",
+    "xy": [
+     0.02,
+     -0.07
+    ],
+    "accepts": [
+     "hat",
+     "cup"
+    ],
+    "phrase": "under the bed"
+   },
+   "box.in": {
+    "host": "box",
+    "rel": "in",
+    "xy": [
+     0.0,
+     0.0
+    ],
+    "accepts": [
+     "cup"
+    ],
+    "phrase": "in the box"
+   },
+   "box.on": {
+    "host": "box",
+    "rel": "on",
+    "xy": [
+     0.0,
+     0.0
+    ],
+    "accepts": [
+     "hat"
+    ],
+    "phrase": "on the box"
+   },
+   "desk.on": {
+    "host": "desk",
+    "rel": "on",
+    "xy": [
+     0.0,
+     0.0
+    ],
+    "accepts": [
+     "hat",
+     "cup"
+    ],
+    "phrase": "on the desk"
+   },
+   "pip.head": {
+    "host": "pip",
+    "rel": "on",
+    "xy": [
+     0.0,
+     0.0
+    ],
+    "accepts": [
+     "hat"
+    ],
+    "phrase": "on Pip"
+   },
+   "pip.hands": {
+    "host": "pip",
+    "rel": "with",
+    "xy": [
+     0.0,
+     -0.07
+    ],
+    "accepts": [
+     "cup"
+    ],
+    "phrase": "with Pip",
+    "clip": "receive"
+   }
+  },
+  "tasks": [
+   {
+    "say": "Put the hat on Pip.",
+    "goal": {
+     "hat": "pip.head"
+    }
+   },
+   {
+    "say": "Put the cup on the desk.",
+    "goal": {
+     "cup": "desk.on"
+    }
+   },
+   {
+    "say": "Put the cup in the box.",
+    "goal": {
+     "cup": "box.in"
+    }
+   },
+   {
+    "say": "Put the hat under the bed.",
+    "goal": {
+     "hat": "bed.under"
+    }
+   },
+   {
+    "say": "Give the cup to Pip.",
+    "goal": {
+     "cup": "pip.hands"
+    }
+   },
+   {
+    "say": "The cup is in the box.",
+    "mode": "make",
+    "tiles": [
+     "The",
+     "cup",
+     "is",
+     "in",
+     "on",
+     "the",
+     "box"
+    ],
+    "goal": {
+     "cup": "box.in"
+    }
+   }
+  ],
+  "narrate": {
+   "moved": "The {thing} is {phrase}."
+  }
+ },
+ "scene_sha": "41b2f3a2168e7788d42e2baf85925c21e8f1380be10586aa5ff689f080a44753",
+ "set_sha": "a01b5b5f9f728c27898b2b9974aa862bd508244c5421142e3636faffb2b9e25c",
+ "units": "m",
+ "axes": "blender Z-up; gltf = (x, z, -y)",
+ "room": {
+  "glb": "room.glb",
+  "tris": 1364,
+  "bytes": 64104
+ },
+ "glb": {
+  "bed": "../../things/bed.glb",
+  "box": "../../things/box.glb",
+  "hat": "../../things/hat.glb",
+  "cup": "../../things/cup.glb",
+  "pip": "../../pip/pip.glb"
+ },
+ "fixed": {
+  "bed": [
+   -0.235,
+   0.172,
+   0.0125
+  ],
+  "box": [
+   0.12,
+   -0.1,
+   0.01425
+  ],
+  "pip": [
+   -0.17,
+   -0.15,
+   0.01472
+  ]
+ },
+ "start": {
+  "hat": [
+   -0.215,
+   0.172,
+   0.13581
+  ],
+  "cup": [
+   0.06,
+   -0.27,
+   0.01442
+  ]
+ },
+ "floor_z": 0.012,
+ "resolved": {
+  "bed.on": {
+   "hat": {
+    "pos": [
+     -0.215,
+     0.172,
+     0.13581
+    ],
+    "true_here": true,
+    "why": "받침=bed 안쪽=True 바닥 0.1358 > 0.1089",
+    "screen": [
+     532.78,
+     298.13
+    ],
+    "depth": -6.24335,
+    "pick": [
+     -0.215,
+     0.172
+    ]
+   },
+   "cup": {
+    "pos": [
+     -0.215,
+     0.172,
+     0.13615
+    ],
+    "true_here": true,
+    "why": "받침=bed 안쪽=True 바닥 0.1361 > 0.1089",
+    "screen": [
+     532.78,
+     297.73
+    ],
+    "depth": -6.24335,
+    "pick": [
+     -0.215,
+     0.172
+    ]
+   }
+  },
+  "bed.under": {
+   "hat": {
+    "pos": [
+     -0.215,
+     0.102,
+     0.0125
+    ],
+    "true_here": true,
+    "why": "위=bed 받침=set 안쪽=True",
+    "screen": [
+     504.29,
+     503.88
+    ],
+    "depth": -6.25135,
+    "pick": [
+     -0.215,
+     0.102
+    ]
+   },
+   "cup": {
+    "pos": [
+     -0.215,
+     0.102,
+     0.0125
+    ],
+    "true_here": true,
+    "why": "위=bed 받침=set 안쪽=True",
+    "screen": [
+     504.29,
+     503.88
+    ],
+    "depth": -6.25135,
+    "pick": [
+     -0.215,
+     0.102
+    ]
+   }
+  },
+  "box.in": {
+   "cup": {
+    "pos": [
+     0.12,
+     -0.1,
+     0.01812
+    ],
+    "true_here": true,
+    "why": "받침=box 안쪽=True 바닥 0.0181 < 0.0528",
+    "screen": [
+     897.66,
+     745.89
+    ],
+    "depth": -5.95563,
+    "pick": [
+     0.12,
+     -0.1
+    ]
+   }
+  },
+  "box.on": {
+   "hat": {
+    "pos": [
+     0.12,
+     -0.1,
+     0.09911
+    ],
+    "true_here": true,
+    "why": "받침=box 안쪽=True 바닥 0.0991 > 0.0656",
+    "screen": [
+     897.66,
+     649.12
+    ],
+    "depth": -5.95163,
+    "pick": [
+     0.12,
+     -0.1
+    ]
+   }
+  },
+  "desk.on": {
+   "hat": {
+    "pos": [
+     0.3,
+     0.2,
+     0.1525
+    ],
+    "true_here": true,
+    "why": "받침=set 안쪽=True 바닥 0.1525 윗면 0.152",
+    "screen": [
+     1275.33,
+     378.06
+    ],
+    "depth": -6.06953,
+    "pick": [
+     0.3,
+     0.2
+    ]
+   },
+   "cup": {
+    "pos": [
+     0.3,
+     0.2,
+     0.1525
+    ],
+    "true_here": true,
+    "why": "받침=set 안쪽=True 바닥 0.1525 윗면 0.152",
+    "screen": [
+     1275.33,
+     378.06
+    ],
+    "depth": -6.06953,
+    "pick": [
+     0.3,
+     0.2
+    ]
+   }
+  },
+  "pip.head": {
+   "hat": {
+    "pos": [
+     -0.17,
+     -0.15,
+     0.28119
+    ],
+    "true_here": true,
+    "why": "받침=pip 바닥 0.2812",
+    "screen": [
+     465.58,
+     403.9
+    ],
+    "depth": -5.97701,
+    "pick": [
+     -0.17,
+     -0.15
+    ]
+   }
+  },
+  "pip.hands": {
+   "cup": {
+    "pos": [
+     -0.16997,
+     -0.27366,
+     0.0999
+    ],
+    "true_here": true,
+    "why": "두 손에서 물건까지 [0.0013, 0.0019] m",
+    "screen": [
+     415.29,
+     723.71
+    ],
+    "depth": -5.97701,
+    "pick": [
+     -0.16997,
+     -0.27366
+    ]
+   }
+  }
+ },
+ "truth": [
+  {
+   "say": "Put the hat on Pip.",
+   "thing": "hat",
+   "slot": "pip.head",
+   "ok": true,
+   "why": "받침=pip 바닥 0.2812",
+   "also_true_at": []
+  },
+  {
+   "say": "Put the cup on the desk.",
+   "thing": "cup",
+   "slot": "desk.on",
+   "ok": true,
+   "why": "받침=set 안쪽=True 바닥 0.1525 윗면 0.152",
+   "also_true_at": []
+  },
+  {
+   "say": "Put the cup in the box.",
+   "thing": "cup",
+   "slot": "box.in",
+   "ok": true,
+   "why": "받침=box 안쪽=True 바닥 0.0181 < 0.0528",
+   "also_true_at": []
+  },
+  {
+   "say": "Put the hat under the bed.",
+   "thing": "hat",
+   "slot": "bed.under",
+   "ok": true,
+   "why": "위=bed 받침=set 안쪽=True",
+   "also_true_at": []
+  },
+  {
+   "say": "Give the cup to Pip.",
+   "thing": "cup",
+   "slot": "pip.hands",
+   "ok": true,
+   "why": "두 손에서 물건까지 [0.0013, 0.0019] m",
+   "also_true_at": []
+  },
+  {
+   "say": "The cup is in the box.",
+   "thing": "cup",
+   "slot": "box.in",
+   "ok": true,
+   "why": "받침=box 안쪽=True 바닥 0.0181 < 0.0528",
+   "also_true_at": []
+  }
+ ],
+ "planted": {
+  "claim": "cup@bed.on 을 box.in 이라 적은 표",
+  "caught": true,
+  "why": "받침=bed 안쪽=False 바닥 0.1362 < 0.0528"
+ },
+ "camera": {
+  "az": 16,
+  "el": 36,
+  "fov_deg": 32,
+  "ortho_scale": 1.0399999618530273,
+  "size": [
+   1536,
+   1024
+  ],
+  "location": [
+   1.3379719257354736,
+   -4.666062355041504,
+   3.6467113494873047
+  ],
+  "projection": [
+   [
+    1419.71,
+    407.1,
+    0.0,
+    768.0
+   ],
+   [
+    239.29,
+    -834.48,
+    -1194.85,
+    655.38
+   ]
+  ]
+ },
+ "background": "pieces/background.png",
+ "pieces": {
+  "bed": {
+   "rect": {
+    "x": 131,
+    "y": 2,
+    "w": 747,
+    "h": 594
+   },
+   "anchor": [
+    504.39,
+    440.68
+   ],
+   "depth": -6.24935,
+   "png": "pieces/bed.png"
+  },
+  "pip": {
+   "rect": {
+    "x": 232,
+    "y": 376,
+    "w": 451,
+    "h": 392
+   },
+   "anchor": [
+    466.36,
+    722.83
+   ],
+   "depth": -5.98301,
+   "png": "pieces/pip.png"
+  },
+  "box": {
+   "rect": {
+    "x": 750,
+    "y": 528,
+    "w": 296,
+    "h": 278
+   },
+   "anchor": [
+    897.66,
+    750.51
+   ],
+   "depth": -5.95763,
+   "png": "pieces/box.png"
+  },
+  "box.front": {
+   "rect": {
+    "x": 750,
+    "y": 615,
+    "w": 258,
+    "h": 191
+   },
+   "anchor": [
+    897.66,
+    750.51
+   ],
+   "depth": -5.95363,
+   "png": "pieces/box.front.png"
+  },
+  "pip.receive": {
+   "rect": {
+    "x": 227,
+    "y": 388,
+    "w": 452,
+    "h": 380
+   },
+   "anchor": [
+    466.36,
+    722.83
+   ],
+   "depth": -5.98301,
+   "png": "pieces/pip.receive.png"
+  },
+  "hat": {
+   "rect": {
+    "x": 449,
+    "y": 202,
+    "w": 167,
+    "h": 143
+   },
+   "anchor": [
+    532.78,
+    298.13
+   ],
+   "depth": -6.17241,
+   "png": "pieces/hat.png"
+  },
+  "cup": {
+   "rect": {
+    "x": 669,
+    "y": 771,
+    "w": 147,
+    "h": 125
+   },
+   "anchor": [
+    743.27,
+    877.82
+   ],
+   "depth": -5.8387,
+   "png": "pieces/cup.png"
+  }
+ },
+ "start_screen": {
+  "hat": {
+   "screen": [
+    532.78,
+    298.13
+   ],
+   "depth": -6.17241
+  },
+  "cup": {
+   "screen": [
+    743.27,
+    877.82
+   ],
+   "depth": -5.8387
+  }
+ },
+ "pick_radius": {
+  "world_m": 0.07,
+  "screen_px": 103.4
+ },
+ "cards": {
+  "bed": "cards/bed.png",
+  "box": "cards/box.png",
+  "hat": "cards/hat.png",
+  "cup": "cards/cup.png"
+ },
+ "render": "render.png",
+ "composite_vs_render": {
+  "mean_abs": 0.045,
+  "p99": 0.4118
+ }
+}

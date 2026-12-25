@@ -1,0 +1,489 @@
+{
+ "word": "fish",
+ "rev": 5,
+ "note": "주황 펠트 물고기: 옆으로 긴 몸, 크림 배, 두 갈래 분홍 꼬리판, 노란 등지느러미·옆지느러미 판, 점 눈, 실 웃음, 분홍 볼, 아가미 실. 작은 나무 받침에 서 있다(원화 fish.png).",
+ "parts": [
+  {
+   "id": "stand",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.4,
+    "size": [
+     0.026,
+     0.013
+    ],
+    "thick": 0.004,
+    "bevel": 0.001
+   },
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "mat": "card",
+   "color": "wood"
+  },
+  {
+   "id": "post",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.0025,
+    "h": 0.016,
+    "seg": 8,
+    "bevel": 0.0005
+   },
+   "at": [
+    0,
+    0,
+    0.003
+   ],
+   "mat": "card",
+   "color": "wood-dark"
+  },
+  {
+   "id": "body",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.044,
+     0.018,
+     0.029
+    ],
+    "seg": 24,
+    "rings": 12
+   },
+   "at": [
+    0,
+    0,
+    0.014
+   ],
+   "mat": "felt",
+   "color": "orange",
+   "seams": 6
+  },
+  {
+   "id": "belly",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.036,
+     0.0172,
+     0.017
+    ],
+    "seg": 22,
+    "rings": 10
+   },
+   "at": [
+    -0.004,
+    0,
+    0.016
+   ],
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "tail",
+   "prim": "plate",
+   "args": {
+    "shape": "tail",
+    "size": [
+     0.03,
+     0.027
+    ],
+    "thick": 0.004,
+    "bevel": 0
+   },
+   "at": [
+    0.036,
+    0.002,
+    0.043
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "rose",
+   "stitch": "edge"
+  },
+  {
+   "id": "fin-top",
+   "prim": "plate",
+   "args": {
+    "shape": "fan",
+    "ribs": 4,
+    "n": 48,
+    "size": [
+     0.024,
+     0.024
+    ],
+    "thick": 0.004,
+    "bevel": 0
+   },
+   "at": [
+    0.004,
+    0.002,
+    0.068
+   ],
+   "rot": [
+    90,
+    0,
+    -10
+   ],
+   "mat": "felt",
+   "color": "yellow"
+  },
+  {
+   "id": "scale00",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 14,
+    "size": [
+     0.0062,
+     0.0062
+    ],
+    "thick": 0.0016,
+    "bevel": 0.0004
+   },
+   "at": [
+    -0.004,
+    -0.0151,
+    0.055
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "orange-light"
+  },
+  {
+   "id": "scale01",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 14,
+    "size": [
+     0.0062,
+     0.0062
+    ],
+    "thick": 0.0016,
+    "bevel": 0.0004
+   },
+   "at": [
+    0.006,
+    -0.015,
+    0.055
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "yellow"
+  },
+  {
+   "id": "scale02",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 14,
+    "size": [
+     0.0062,
+     0.0062
+    ],
+    "thick": 0.0016,
+    "bevel": 0.0004
+   },
+   "at": [
+    0.016,
+    -0.0138,
+    0.055
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "rose"
+  },
+  {
+   "id": "scale03",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 14,
+    "size": [
+     0.0062,
+     0.0062
+    ],
+    "thick": 0.0016,
+    "bevel": 0.0004
+   },
+   "at": [
+    0.026,
+    -0.0113,
+    0.055
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "orange-light"
+  },
+  {
+   "id": "scale10",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 14,
+    "size": [
+     0.0062,
+     0.0062
+    ],
+    "thick": 0.0016,
+    "bevel": 0.0004
+   },
+   "at": [
+    0.001,
+    -0.0168,
+    0.045
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "yellow"
+  },
+  {
+   "id": "scale11",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 14,
+    "size": [
+     0.0062,
+     0.0062
+    ],
+    "thick": 0.0016,
+    "bevel": 0.0004
+   },
+   "at": [
+    0.011,
+    -0.0162,
+    0.045
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "rose"
+  },
+  {
+   "id": "scale12",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 14,
+    "size": [
+     0.0062,
+     0.0062
+    ],
+    "thick": 0.0016,
+    "bevel": 0.0004
+   },
+   "at": [
+    0.021,
+    -0.0146,
+    0.045
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "mat": "felt",
+   "color": "orange-light"
+  },
+  {
+   "id": "fin-side",
+   "prim": "plate",
+   "args": {
+    "shape": "leaf",
+    "n": 24,
+    "size": [
+     0.017,
+     0.009
+    ],
+    "thick": 0.0025,
+    "bevel": 0
+   },
+   "at": [
+    0.008,
+    -0.017,
+    0.032
+   ],
+   "rot": [
+    90,
+    -25,
+    0
+   ],
+   "mat": "felt",
+   "color": "yellow-light"
+  },
+  {
+   "id": "fin-side-b",
+   "prim": "plate",
+   "args": {
+    "shape": "leaf",
+    "n": 24,
+    "size": [
+     0.017,
+     0.009
+    ],
+    "thick": 0.0025,
+    "bevel": 0
+   },
+   "at": [
+    0.008,
+    0.017,
+    0.032
+   ],
+   "rot": [
+    -90,
+    25,
+    0
+   ],
+   "mat": "felt",
+   "color": "yellow-light"
+  },
+  {
+   "id": "gill",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.016,
+      -0.0125,
+      0.062
+     ],
+     [
+      -0.014,
+      -0.0172,
+      0.045
+     ],
+     [
+      -0.016,
+      -0.0136,
+      0.026
+     ]
+    ],
+    "radius": 0.0014,
+    "tseg": 6
+   },
+   "mat": "thread",
+   "color": "orange-dark"
+  },
+  {
+   "id": "eye",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.004,
+     0.0018,
+     0.0045
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    -0.029,
+    -0.0125,
+    0.05
+   ],
+   "mat": "felt",
+   "color": "ink"
+  },
+  {
+   "id": "eye-b",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.004,
+     0.0018,
+     0.0045
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    -0.029,
+    0.0125,
+    0.05
+   ],
+   "mat": "felt",
+   "color": "ink"
+  },
+  {
+   "id": "cheek",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0045,
+     0.0016,
+     0.0045
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    -0.024,
+    -0.0145,
+    0.037
+   ],
+   "mat": "felt",
+   "color": "rose"
+  },
+  {
+   "id": "smile",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.039,
+      -0.008,
+      0.04
+     ],
+     [
+      -0.035,
+      -0.0115,
+      0.037
+     ],
+     [
+      -0.031,
+      -0.0125,
+      0.039
+     ]
+    ],
+    "radius": 0.0009,
+    "tseg": 6
+   },
+   "mat": "thread",
+   "color": "ink"
+  }
+ ]
+}

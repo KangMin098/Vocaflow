@@ -1,0 +1,42 @@
+{
+ "id": "thing.moon",
+ "word": "moon",
+ "renders": {
+  "front": "27c2ac186c17055d042eedfdcced3a2c3eed610a38b37ac7eec9fd594e5ad95c",
+  "side": "cf70b541912e053ae93161af6a01d9a32944f14d60cc7c11656493b458f04080",
+  "top": "1303747109887e4a28aeafced8e4bc1d3d999574be7c94b82b9cedeb66c16984",
+  "back": "1358c6327eb86729ad79f256ffdb721aa2bbdde261ba1b6181521f649b40e327"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "moon",
+   "papercraft_ok": true,
+   "papercraft_note": "Layered felt crescent with dashed stitching and hanging loop.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "초승달 모양으로 달이 바로 읽힌다.",
+   "fix": "",
+   "blind_key": "x13"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 바느질 자국 없는 두툼한 단색 초승달인데 3D 는 흰 점선 바느질이 있는 두 겹 얇은 판에 매다는 고리까지 붙은 오너먼트라 재질 언어가 다르다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}

@@ -1,0 +1,42 @@
+{
+ "id": "thing.bed",
+ "word": "bed",
+ "renders": {
+  "front": "9cdf3511621ef8862097aba0021cb33395e17814929c9d79ae80577e8e8abd4d",
+  "side": "b2445e15bf16bb349239a8907c57db0ff4842188f68ac8a02c30ec5fb46fd705",
+  "top": "468b3a67a02e4997c9677ae8c92f8e21e7ee9dec184b818035f2325ddf66dae4",
+  "back": "593a503f17025388eb3b9cf0346ddd4e485802436cdf64eb4bf6991938a721c0"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": false,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "bed",
+   "papercraft_ok": false,
+   "papercraft_note": "Smooth turned-wood/clay toy look; little paper or felt texture.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "침대로 명확하지만 일반 3D 장난감 렌더처럼 보여 수공예 느낌이 약하다.",
+   "fix": "이불을 펠트 바느질선·천 질감으로, 틀을 종이 판 겹침으로 바꾸기",
+   "blind_key": "x16"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 두툼한 노란 펠트 기둥과 양쪽 부채꼴 머리판의 통통한 침대인데 3D 는 가늘고 긴 주황 다리와 낮은 발판의 앙상한 침대라 형태 언어가 다르다."
+  }
+ },
+ "at": "2026-12-25T01:21:54.415190+00:00",
+ "pass": false
+}
