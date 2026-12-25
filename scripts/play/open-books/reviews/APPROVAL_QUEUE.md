@@ -1,0 +1,93 @@
+# Play 어드민 승인 대기열 — 한 곳 모음
+
+> 처음 만든 날 2026-12-25(27차). **승인 기록이 아니다.** 사용자가 대화에서 승인해야 하는 일을 한곳에 모은 목록이다. 이 파일을 고쳐도 아무것도 적용되지 않는다.
+> sha 는 해당 파일 바이트에 `sha256sum` 을 돌린 값이고 경로는 `D:/workspace/Vocaflow-play-method-admin` 기준이다. 따로 적은 것만 main-serving 이다. 승인할 때는 sha 전문을 그대로 말한다. 파일이 바뀌면 sha 도 바뀌므로 다시 셈한다.
+> 새 항목은 아래 표에 한 줄, 그 밑에 절 하나를 더한다. 끝난 항목은 지우지 말고 상태만 「적용됨(날짜 · 커밋)」이나 「거절」로 바꾼다.
+
+| # | 무엇 | 계획 파일 | sha256 | 종류 | 상태 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 구간 가 15권 운영 확정 | `docs/vocaflow-2.0/PLAY_BAND_GA_PROD_CONFIRM.md` | 자료 `f34610864696c5e61e214632861a855280691a0e5621e0e49fa9b7129e9dac0c` · **적용 계획 sha 는 고른 뒤 계산** | DB 쓰기(30행 · 삭제 0) | 권마다 확정/빼기 고르기 대기 |
+| 2 | 섬 3 사전 되돌리기(필요할 때만) | `supabase/migrations/_rollback_20261225150000_play_phonics_island_words.sql` | `d18256795ad0d03e914a442ef216994a50e0567cc5bf68360ca53cea08fd811f` | DB 쓰기 + **DELETE 42행**(별도 명시 승인) | 쓰지 않음 — 필요해지면 그때 |
+| 3 | 낱소리 생산 = 정본 개정 결정 | 개정안 아직 없음(근거 `reviews/r26/phoneme-test-result.md`) | 근거 `b0c2c78a6ee6d839744a8f5737e9399a9806031eba9d2cd31ec3f569c2cad7e0` · **개정안 sha 는 쓴 뒤** | 제품 정본 개정 + TTS 생산 | 27차 시험 결과 대기 |
+| 4 | 섬 3 낱말 9 + `in` 소리 만들기 | `scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json` | `c7638c7578b5ad88c672d25edb7292d313e244689f1ed0fda1ac6024d0ab6b89` | TTS 생산 1요청(대기열 넣기) | 승인 대기 + 넣는 명령 없음 |
+| 5 | voice-g1 낱말 색인 쓰기(775클립) | `scripts/play/open-books/reviews/r27/voice-word-map-proposal.md` · 생성기 `scripts/kids/voice/queue/word-index.mjs` | 제안 `6cb994fa86ac3ed8bf9f7efa6d597254bdc88da15d052988d2fa699167cd9bf9` · 생성기 `d2d7ca3c2a5ee26d7186c07e253042c5d72969858067c29b2edd3bc05297fdc0` · DRY-RUN 결과 `dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460`(대기열이 바뀌면 다시 셈) | 저장소 파일 쓰기(`voice-g1-words.json`) · DB 0 · TTS 0 | 코드 통합 뒤 승인 |
+
+## 1. 구간 가 15권 운영 확정
+
+- **무엇:** 그림 산책 12권과 읽어 줄 책 3권을 운영에 연다. 바뀌는 칸은 둘이다.
+  - 쓰임 `library_seed_catalog.curation_meta.play_usage.<walk|aloud>.status`: draft → confirmed. `confirmed_by` · `confirmed_at` 도 적는다.
+  - 꾸러미 `play_book_bundles`: draft · release dev → approved · prod. `release` · `dev_gates` 키를 빼고 `reviewed_*` 를 적는다.
+- **계획 파일:** `docs/vocaflow-2.0/PLAY_BAND_GA_PROD_CONFIRM.md`(sha 위 표). 후보 근거는 `reviews/r11/prod-candidates-ga.json`(`2c682189a6a65b7b2b9161b0c01718b920ed253747a10d30992ccfe26b332124`)이다.
+- **sha:** 적용 SQL·러너 계획은 **아직 없다.** 표의 「확정」 칸에서 권마다 확정/빼기를 고르면(번호로 답해도 된다), 확정 권만으로 계획을 만든다. 계획에는 앞 스냅숏, 전·후 값, 새 `elements_sha256`, 앞/뒤 검사, 되돌리기를 넣는다. 그때 sha 를 계산해 이 칸에 적는다.
+- **되돌리기:** 앞 스냅숏으로 정확히 되쓴다(삭제 0).
+  - 카탈로그는 `jsonb_set(curation_meta,'{play_usage}',<앞 값>)` 한 키만 되쓴다.
+  - 꾸러미는 `elements` · `elements_sha256` · `status` · `revision` · `reviewed_*` 를 앞 값으로 돌리고, `WHERE elements_sha256=<적용 뒤 sha>` 조건을 건다. 자세한 것은 문서 §5.
+- **영향:** 15권 × 2테이블 = 30행이다.
+  - 운영 아이 화면에는 지금 코드로 새로 보이는 곳이 없다(문서 §4). 「오늘의 책」은 `motto_questions` 를 요구하고, 「이끎」은 `elements.guide` 를 요구하기 때문이다.
+  - 바뀌는 것은 운영 재고 숫자다(구간 가 `walk.prod` +12 · `prod` +3). 운영 승인 꾸러미를 읽는 앱 계약도 영향을 받는다.
+  - 읽어 줄 책 3권은 적용 뒤 R14 기록을 새 sha 에 다시 묶어야 한다(외부 모델 3호출 · 따로).
+
+## 2. 섬 3 사전 되돌리기 — 필요할 때만
+
+- **무엇:** 23차에 적용한 `20261225150000_play_phonics_island_words`(235어)를 되돌린다. 할 일은 셋이다.
+  - `shared_dictionary.kid_safe` true → NULL(101어)
+  - `dictionary_kid_core.kid_v_level` 0 → 2(193어 · evidence 키 제거)
+  - 넣은 `dictionary_kid_core` **42행 DELETE**
+- **계획 파일:** `supabase/migrations/_rollback_20261225150000_play_phonics_island_words.sql`. r23 사본 `reviews/r23/isl3dict/_rollback_…sql` 과 바이트가 같다.
+- **sha:** `d18256795ad0d03e914a442ef216994a50e0567cc5bf68360ca53cea08fd811f`.
+- **적용됐던 SQL:** `reviews/r23/isl3dict/20261225150000_play_phonics_island_words.sql` 이고 sha 는 `188ff54b21e9069058243e46b89b04a6f1bc824f176779af57750e70bbbf72ba` 다(커밋 `91b656cb2`, MCP 적용).
+  - `supabase/migrations/` 사본은 첫 줄 주석만 「적용됨」으로 바꿔 sha 가 `4b7ce535c2ca37440e50ead8746beb85e01cf51e8834fd052dc290ca25cca464` 다. 본문은 같다.
+- **승인:** 데이터 삭제가 들어 있다. 그래서 다른 승인과 묶지 않고 **DELETE 42행을 밝힌 별도 명시 승인**을 받는다. 지금은 되돌릴 까닭이 없다.
+- **되돌리기의 되돌리기:** 적용 SQL(`188ff54b…`)을 다시 적용한다. 멱등인지는 다시 쓰기 전에 확인한다.
+- **영향:** 섬 3 꾸러미 사전 관문(`kid_safe=true` · `kid_v_level=0`)이 다시 막힌다. 섬 3 낱말 235어가 관문에 걸린다.
+
+## 3. 낱소리 생산 = 정본 개정 결정
+
+- **무엇:** 글자 낱소리(/s/ · /ʃ/ · /t/ …) 클립을 TTS 로 **생산**할지 정한다. 지금 정본은 막고 있다.
+  - main-serving `docs/vocaflow-2.0/PLAY_ADMIN_MASTER_DESIGN.md:96` 「글자 낱소리와 챈트는 합성하지 않는다」
+  - `PLAY_TTS_DESIGN.md §13`(233줄~) 「합성으로 믿을 수 없다 · 새로 필요하면 사람이 하나하나 듣는다」
+  - 대기열 코드 `targets.mjs BLOCKED_KINDS`(phoneme · letter_phoneme)
+- **계획 파일:** 개정안은 **아직 없다.** 정본 두 곳의 지금 sha(main-serving HEAD 블롭)는 다음과 같다.
+  - `PLAY_TTS_DESIGN.md` `60501f7c741eec1f07430de0ffc9aeb7ae4efc81bfb9e74f2ff23b3eeef9a54e`
+  - `PLAY_ADMIN_MASTER_DESIGN.md` `ef62e233ad4ac02a0cf05412c81da3c66dbb45430a11eb24db9c2133c0df453f`
+- **근거:**
+  - `reviews/r26/phoneme-test-result.md`(`b0c2c78a…`): R1 2/5 · R2 4/5(d 실패) · R3 4/4 · ai_review 만, 사람 듣기 0.
+  - 계획 `reviews/r26/phoneme-plan-isl3.json`(`3e2af0215c76e54f613943c746884aecb291beb6ab2db0cc6b2f79ec0ca93ee1`).
+  - **27차 시험 결과는 아직 오는 중이다**(r27 `phoneme-probe-*` · 다른 작업). 결과를 본 뒤 개정안과 sha 를 낸다.
+- **sha:** 개정안을 쓴 뒤 계산한다.
+- **되돌리기:** 정본 개정 커밋을 되돌리고, `BLOCKED_KINDS` 를 원래대로 둔다. 생산된 클립은 색인에서 빼면 앱이 소리 없이 둔다(삭제 불필요).
+- **영향:**
+  - 생산은 최소 3요청(섬 3 20 낱소리 · 섬 2 까지 26)이고, 고침이 3요청 이하로 붙는다.
+  - 앱이 글자 친구 장면에 낱소리를 붙인다. 섬 2 는 바로 들리고, 섬 3 은 그림이 생긴 뒤 들린다.
+  - 정본 「사람이 듣는다」 조항을 AI 판정으로 바꿀지가 핵심 결정이다. 교육 효과는 검증되지 않았다(EDUCATION_EFFECT_UNVERIFIED).
+
+## 4. 섬 3 낱말 9 + `in` 소리 만들기
+
+- **무엇:** 섬 3 코스 낱말 클립 9개(cash · climb · fresh · rich · ship · sick · staff · thank · track → `/kids/media/phonics-island/words/<w>.wav`)와 게시판 9 의 `word/in` → `/kids/media/voice-g1/word/in.wav` 를 만든다. 합쳐서 생산 **1요청**(10조각 · Sulafat · 낱말 말투)이다.
+- **계획 파일:** `scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json`. 설명은 같은 이름의 `.md` 에 있다.
+- **sha:** `c7638c7578b5ad88c672d25edb7292d313e244689f1ed0fda1ac6024d0ab6b89`.
+  - 9어가 섬 3 범위(`d03dcf90…`) 안에 있다는 것을 낱말마다 확인했다(567클립 다시 셈 · sha 일치).
+  - `in` 은 범위 밖이다.
+- **막힘:** 공식으로 넣는 명령이 없다. 소리 도구 담당 세션이 `enqueue-plan`(가칭)을 더해야 한다. 명령 순서는 계획 json `enqueue.command_after_approval` 에 있다.
+- **차례:** 기본 안은 front 를 쓰지 않는다. 모의상 2027-01-04 이고, 낱말 하루 6요청 상한 앞에 낱말 고침 36요청이 있어서다. 섬 2 와 고침 7 은 밀리지 않는다.
+  - 앞당기는 안(front 끝)을 쓰면 12-26 이 되고, 낭독 4요청(da80 · ra80 · other)이 하루씩 밀린다.
+- **되돌리기:**
+  - 보내기 전이면 그 요청을 대기열에서 빼는 공식 길이 필요하다(지금은 없음).
+  - 만든 뒤에는 색인 · 꾸러미에 넣지 않으면 쓰이지 않는다. 파일은 남겨도 해가 없다.
+- **영향:** 하루 몫 생산 70 가운데 1, 낱말 6 가운데 1. DB 0.
+  - 대안: 섬 3 소리 범위 전부(27/30요청)를 승인하면 9어는 거기에 포함된다.
+
+## 5. voice-g1 낱말 색인 쓰기
+
+- **무엇:** 장부의 통과 낱말 클립을 앱 색인에 넣는다. publish 판정과 디스크 sha 일치를 거친 **775**개다(DRY-RUN). `word/drink` · `word/go` 는 sha 가 달라 빠진다.
+  - 넣는 곳은 `voice-g1.json` 이 아니라 따로 만든 `apps/web/src/lib/play-content/voice-g1-words.json` 이다. `voice-g1.json` 은 다른 세션이 고치는 중이라 섞이지 않게 했다.
+  - 그 뒤 `wordClipSrc('word/more')` 같은 낱말 눌러 듣기가 소리를 낸다.
+- **계획 파일:** `reviews/r27/voice-word-map-proposal.md`. 코드(생성기 · 함께 읽기 · 시험)는 이 가지에 커밋돼 있다. 생성물은 지금 빈 씨앗(`20e1d1371122188973561fa382eddb859457910a60d1b845322eee83fe879e13`)이다.
+- **sha:** 생성기 `d2d7ca3c…`. 쓰기 명령은 `--confirm-sha <DRY-RUN 결과 sha>` 를 요구한다. 위 표의 `dc9504c7…` 는 2026-12-25 21:5x 대기열 기준이고, 승인 때 main-serving 에서 다시 돌려 나온 sha 로 승인한다.
+- **명령(코드 main 통합 뒤 · main-serving):**
+  - `node scripts/kids/voice/queue/word-index.mjs`
+  - `VOICE_PUBLISH_APPROVED=1 node scripts/kids/voice/queue/word-index.mjs --commit --confirm-sha <sha>`
+- **되돌리기:** `voice-g1-words.json` 을 빈 씨앗으로 되돌린다(코드 그대로 · 동작은 지금과 같음).
+- **영향:**
+  - 아이 화면의 책 읽기 낱말 눌러 듣기 · 미리 만나기 · 책 평가의 낱말 소리가 켜진다. DB 0 · TTS 0.
+  - **넘길 것:** `voice-g1/word/*.wav` 파일은 main-serving 에서 git 밖이다. 3000 서빙 밖(다른 가지 · 배포)에서는 파일이 없다. 파일 커밋은 따로 정한다.
