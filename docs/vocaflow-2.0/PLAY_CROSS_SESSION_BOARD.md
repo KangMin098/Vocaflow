@@ -132,6 +132,7 @@
 - **왜:** 유닛 마침을 비워 둔 까닭(섬 1에 맞는 그림이 없음)이 풀렸다. 성 대신 **지도와 같은 깃발**이 그 섬에 꽂힌다.
 - **할 것:** ① 이 가지를 합친다(새 파일과 움직임 폴더뿐). ② `git apply docs/vocaflow-2.0/play-world/unit-end-gate.patch` — `PlayCourseView.tsx` 에서 `renderComplete` 를 `UnitEndGate` 로 감싸고, 마지막 활동에서 `prefetchUnitEnd` 를 부른다. `PLAY_MOTION_ENABLED` 가 꺼져 있으면(`data.motion` 없음) 지금과 똑같다.
 - **같이 들어오는 것:** 전환 셋의 안전줄(`motion/guard.ts`). `useMotionCover` 는 고치지 않아도 된다.
+- **더해진 것(묶음 J):** 깃발이 배에서 크게 올라와 꽂히고, 기중기·깜짝 손님을 고쳤다. 부르는 법은 그대로이고 patch 도 그대로다. 가지 끝까지 합치면 된다.
 - **보는 법:** `/dev/play-day` · `?unit=first-picnic`(레벨 끝) · `?motion=off`.
 - **상태:** 기다림
 - **답:**

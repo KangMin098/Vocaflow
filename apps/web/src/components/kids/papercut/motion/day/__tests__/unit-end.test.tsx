@@ -28,6 +28,7 @@ describe('유닛 깃발 — 언제, 어디에, 무엇을', () => {
     for (const k of ['unit-flag', 'level-flags'] as const) { const s = ISLAND_SEQUENCES[k], say = s.steps.find(x => x.part === 'line')!; expect(validateSequence(s, ISLAND_CATALOG)).toEqual([]); expect(s.steps.filter(x => x.at > say.at)).toEqual([]); expect(ISLAND_SEQUENCES[`${k}-short`].ms).toBe(1000) }
     expect([ISLAND_SEQUENCES['unit-flag'].ms, ISLAND_SEQUENCES['level-flags'].ms]).toEqual([2500, 4000])
   })
+  it('새 깃발은 크게 보여 준 뒤 날아가 꽂힌다', () => { for (const k of ['unit-flag', 'level-flags'] as const) expect(ISLAND_SEQUENCES[k].steps.filter(x => x.part === 'flag').map(x => x.move)).toEqual(['show', 'fly', 'stand']) })
   it('긴 깃발은 하루 한 번', () => { const m = new Map<string, string>(), s = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v) } }; expect([25, 25, 26].map(d => unitFlagLength(s, new Date(2026, 11, d)))).toEqual(['full', 'short', 'full']) })
 })
 describe('마침 화면을 막지 않는다', () => {

@@ -24,8 +24,8 @@ export const BENCH = 604
 export const TRAIN: Placed[] = chain({ gear: 'gearL', x: 470, y: 442 }, [{ gear: 'gearM', deg: -24 }, { gear: 'gearS', deg: 40 }])
 export const BELT = { from: 800, to: 1190, y: 508 } as const
 export const ITEM_X = 1040
-/** 크레인: 상자의 바닥 높이 — 아래는 작업대, 위는 선반 */
-export const CRANE = { x: 930, low: BENCH, high: 322 } as const
+/** 크레인: 상자의 바닥 높이 — 아래는 작업대, 위는 도르래 바로 밑. 선반은 두지 않는다: 상자가 선반을 뚫고 지나가 보였다 */
+export const CRANE = { x: 930, low: BENCH, high: 306 } as const
 
 /** 그림의 빈 여백을 뺀 발 높이(0~1) — 물건이 띠에 딱 놓이게. 읽지 못하면 여백 없음으로 본다 */
 export function artFoot(t: Texture): number {
@@ -109,7 +109,6 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
   if (!isItem) {
     shadow(back, 1120, BENCH + 2, 54)
     const mast = put(back, kit.sprite('mast', 0.5, 1), 1120, BENCH); mast.scale.y *= 1.13; put(back, kit.sprite('boom', 1, 0.5), 1150, 120)
-    const s = put(back, kit.sprite('shelf', 0.5, 0), 962, CRANE.high); s.scale.x *= 1.05
     cargo.addChild(rope)
     for (const [x, y] of [[812, 102], [CRANE.x, 102]] as const) put(cargo, kit.sprite('roller'), x, y + 4)
     const h = kit.sprite('hook', 0.5, 0), c = kit.sprite('crate', 0.5, 1), sling = new PIXI.Graphics().moveTo(-56, -114).lineTo(0, -136).lineTo(56, -114).stroke({ width: 5, color: 0x7a5230, cap: 'round', join: 'round' })

@@ -18,7 +18,7 @@ export const ISLAND_CATALOG: Record<string, PartSpec> = {
   boat: { moves: ['arrive'], uses: ['transition', 'story', 'growth'] },
   clouds: { moves: ['part'], uses: ['transition', 'story', 'growth'] },
   island: { moves: ['appear', 'stand'], uses: ['growth'] },
-  flag: { moves: ['fly', 'stand'], uses: ['growth', 'event', 'story'] },
+  flag: { moves: ['show', 'fly', 'stand'], uses: ['growth', 'event', 'story'] },
   flags: { moves: ['wave'], uses: ['growth'] },
   pip: { moves: ['look', 'cheer'], uses: ['learn', 'story', 'growth'] },
   line: { moves: ['say'], uses: ['growth'] },
@@ -36,6 +36,8 @@ export const CLOUDS: readonly { art: 0 | 1 | 2; x: number; y: number; w: number;
 export type FlagInput = { islandNo: 1 | 2 | 3 | 4 | 5 | 6; unitInLevel: number; flags: readonly [string, string, string]; picture?: string }
 /** 깃발 장면에서는 섬을 크게 본다 */
 export const ISLAND_NEAR = { x: 760, y: 664, w: 690 } as const
+/** 새 깃발을 크게 보여 주는 자리(핍의 배 뒤 — 깃대 밑의 풀은 물결에 가린다)와 배율 · 꽂힌 뒤의 배율 */
+const HELD = { x: 268, y: 676, k: 3.4 } as const, NEW_K = 1.25
 
 export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { assets: IslandAssets; island: string; flag?: FlagInput }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
@@ -55,7 +57,7 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
   const mirror = new PIXI.Graphics().ellipse(ISLE.x, ISLE.y - 26, ISLE.w * 0.47, 34).fill({ color: 0x0f5f5f, alpha: 0.32 }); far.addChildAt(mirror, 0)
 
   // ── 깃발: 앞서 마친 유닛은 이미 서 있고, 이번 것이 날아와 꽂힌다 ──
-  type Flag = { view: Container; cloth: Container; seed: number }
+  type Flag = { view: Container; cloth: Container; seed: number; no: number }
   const poles: Flag[] = [], wave = { k: 0 }
   let fresh: (Flag & { x: number; y: number }) | null = null
   if (F) {
@@ -66,7 +68,7 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
       if (i === standing && F.picture) { const p = new PIXI.Sprite(tex(F.picture)), c = FLAG_CLOTH[tone]; p.anchor.set(0.5); p.scale.set((c.w * t.width) / Math.max(p.texture.width, p.texture.height)); p.position.set((c.x - 0.2) * t.width, (c.y - 0.93) * t.height); cloth.addChild(p) }
       const x = ISLE.x + (spots[i][0] - 0.5) * ISLE.w, y = ISLE.y + (spots[i][1] - 0.965) * isle.texture.height * unit
       view.position.set(x, y); far.addChild(view)
-      const f = { view, cloth, seed: i * 1.7 }; poles.push(f)
+      const f = { view, cloth, seed: i * 1.7, no: i }; poles.push(f)
       if (i === standing) { fresh = { ...f, x, y }; view.visible = false }
     }
   }
@@ -100,7 +102,7 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
     }
   }
   const over = (instant: boolean, dur: number, on: (k: number) => void, ease = EASE.out) => { if (instant) on(1); else void tw.run(dur, on, ease) }
-  let short = false
+  let short = false, shown = false
   const perform = (s: Step, instant: boolean, hooks: ShellHooks) => {
     if (!instant && s.sound) hooks.sound(s.sound)
     switch (`${s.part}.${s.move}`) {
@@ -110,9 +112,22 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
       case 'pip.cheer': pip.cheer(); if (!instant) void tw.run(0.5, k => { pip.view.y = pipBase.y - 34 * Math.sin(Math.PI * k) }, EASE.linear); break
       case 'clouds.part': over(instant, short ? 0.8 : 1.7, setClouds, EASE.inOut); break
       case 'island.appear': over(instant, short ? 0.6 : 1.2, k => setIsle(k * 0.7), EASE.inOut); break
-      case 'flag.fly': if (fresh) { const f = fresh; f.view.visible = true; over(instant, 0.75, k => { f.view.position.set(f.x - 420 * (1 - k), f.y - 420 * (1 - k) * (1 - 0.35 * k)); f.view.rotation = -0.5 * (1 - k); f.view.scale.set(1 + 0.8 * (1 - k)) }, EASE.inOut) } break
-      case 'flag.stand': if (fresh) { const f = fresh; over(instant, 0.35, k => { f.view.scale.set(1 + 0.12 * Math.sin(Math.PI * k), 1 - 0.18 * Math.sin(Math.PI * k)) }, EASE.linear); if (!instant) burst(f.x, f.y, 7, 40) } break
-      case 'flags.wave': over(instant, 0.5, k => { wave.k = k }); if (!instant) for (const q of poles) burst(q.view.x, q.view.y - 60, 4, 40); break
+      // 먼저 크게 보여 준다: 작은 채로 꽂히면 새 깃발인지, 무슨 그림인지 아이가 모른다(판정 모델 둘이 같은 곳을 짚었다)
+      case 'flag.show': if (fresh) { const f = fresh; shown = true; f.view.visible = true; far.addChild(f.view); f.view.position.set(HELD.x, HELD.y); over(instant, 0.35, k => f.view.scale.set(HELD.k * k), EASE.back) } break
+      case 'flag.fly': if (fresh) {
+        const f = fresh, from = shown ? HELD : { x: f.x - 420, y: f.y - 420, k: 1.8 }; f.view.visible = true
+        over(instant, 0.55, k => { f.view.position.set(from.x + (f.x - from.x) * k, from.y + (f.y - from.y) * k - 90 * Math.sin(Math.PI * k)); f.view.rotation = -0.3 * Math.sin(Math.PI * k); f.view.scale.set(from.k + (NEW_K - from.k) * k) }, EASE.inOut)
+      } break
+      case 'flag.stand': if (fresh) { const f = fresh; over(instant, 0.35, k => { f.view.scale.set(NEW_K * (1 + 0.12 * Math.sin(Math.PI * k)), NEW_K * (1 - 0.18 * Math.sin(Math.PI * k))) }, EASE.linear); if (!instant) burst(f.x, f.y, 7, 40) } break
+      // 레벨 끝: 첫 깃발부터 길을 따라 차례로 커졌다 선다 — 「여섯이 다 찼다」
+      case 'flags.wave':
+        over(instant, 0.5, k => { wave.k = k })
+        ;[...poles].sort((p, q) => p.no - q.no).forEach((q, i) => {
+          const base = q.view === fresh?.view ? NEW_K : 1, on = (k: number) => q.view.scale.set(base + (NEW_K - base) * k + 0.6 * Math.sin(Math.PI * k))
+          if (instant) { on(1); return }
+          void tw.run(short ? 0.3 : 0.45, on, EASE.linear, short ? 0 : i * 0.1); if (!short) void tw.wait(0.01 + i * 0.1).then(() => burst(q.view.x, q.view.y - 60, 4, 40))
+        })
+        break
       case 'island.stand': over(instant, 0.5, k => setIsle(0.7 + 0.3 * k), EASE.back); if (!instant) burst(ISLE.x, ISLE.y, 18); break
     }
     if (short) setSail(1)
