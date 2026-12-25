@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:29:45.700Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-frog.r3.png": "f5563f08f52919d0e2867980c995e32e673223c368823e99c42a32d330cb3c45"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "머리 위로 튀어나온 둥근 눈, 넓은 입, 초록 반점 몸, 세 갈래 손발로 바로 개구리로 읽힌다. 주황 귀마개와 노란 목 주머니(머리와 몸 사이 조각)로 맡은 일이 보인다. 눈은 동그랗게 다 뜬 호박색 눈동자로 반쯤 감기거나 거만한 표정이 아니고, 흰 눈에 검은 점뿐인 케로피와도 다르며 밈 개구리와도 닮지 않았다. 바늘땀 있는 펠트 결과 통통한 비율이 PIP 과 같다. 조각(머리·주머니·몸·팔 둘·다리 둘)은 각각 온전하고 흰 바탕에 얹어 보면 테두리가 깨끗하다. 참고: 떼어 놓은 팔 조각은 어깨 덮개가 둥근 원통 모양이라 단독으로 보이면 어색할 수 있으나 조립하면 가려진다.",
+  "seen": [
+    "머리: 주황 꽃잎 모양 귀마개+머리띠, 머리 위 잎 세 장, 호박색 둥근 눈, 분홍 볼, 웃는 입",
+    "노란 줄무늬 목 주머니 공 모양 조각",
+    "몸: 초록 반점, 노란 배",
+    "팔 둘: 어깨 덮개+반점 팔+세 손가락",
+    "다리 둘: 원통 정강이+네 발가락 발",
+    "알파 투명 바탕, 글자·사람·로고 없음"
+  ]
+}

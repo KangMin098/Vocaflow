@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:29:42.608Z",
+    "table": "r17-symbol(8)",
+    "files": {
+      "u1-1.png": "68da01bbefba9f5fec1ba5a7885d83f53e3b1543cc446c45ece5f974d1cf6ed0",
+      "u1-2.png": "769518d803d60393470b107f62b06fc2c97209c757b39d70b63d0a4d60e90e90",
+      "u1-3.png": "d29ef33ce3ea64a3575c89bd796d9a2f4e8dbea2e811f41e0886cc4e7b04bd05",
+      "u1-4.png": "6aec269c9f88ec57731960fd5de25e183437322078c8ee9562ef52578fa5d11f",
+      "u1-5.png": "e6a9b5cd6fa35760de6550fae00cf4c2afe4838706a995c6704e1ec454b50825",
+      "u1-6.png": "e2718dbaf2339929be95f4e5f761bfa9ad48692658b174a95c91930fd9e1fb94",
+      "u2-1.png": "9d382cc44e186710c87489d2ff786402b21c3f4fa7f9307e54980493193774b1",
+      "u2-2.png": "7f2a6b89e7444830601f65dd33291078020fdf6a49fd208168fad00edff3370c",
+      "u2-3.png": "a9eb67da2df3ca31d400f5f7ec0888b92151e6081a4baa9005fdcc8734a14696",
+      "u2-4.png": "ec1b8c1366d1df52575f5480e97b3b27754e5af2ffe735a9cece8f9df8f393e4",
+      "u2-5.png": "4903f74216c1193c848ad71a1d0d236afafd3e730fce173475a427a819f6de4b",
+      "u2-6.png": "b933dac29d3e198ce47a7a24e358532a85f9ed8c7632cbd283f3369abc79c2c5",
+      "u3-1.png": "21274a6fce33a4d60f5d5d89619a36189a0fd20bf9e1daf1959996ad9a0a648c",
+      "u3-2.png": "18e9d6263cd0988f909962088128fad0a17b860c4f9c45a3d3af7e119ff649c9",
+      "u3-3.png": "8966f41a069db1394ddb90890912d1427fef20cbfb3381eaedeb63ca476e8f4d",
+      "u3-4.png": "998ad499f224dadc58937a9d638bbf0de89d3dccf4f41be1d649a93647da0fa6",
+      "u3-5.png": "a91946a9c7b7213e2110f645a9c8b4e9c7cd5c9c543b4c62a3b5c9bb6545ac64",
+      "u3-6.png": "b737f23f8ecc84116e7bdcca8efad96e3409e1c2b2257248575aa8de14955a66",
+      "u4-1.png": "e89dfbcd648d9b1c1859d0d7d4542e25867a1c2caa2f5d3d40345b98bfd7bdf6",
+      "u4-2.png": "6757bdae95e02dedba44fc942bd146b66fb1dd0ced41e30e77e51ad64bbda501",
+      "u4-3.png": "5bfde98d87bc0511d1e672880a1a94788a159f55f95c5aecc69f9ea72bae22c1",
+      "u4-4.png": "ccc5737c3d99bf222e963c692754ba8346ec6c059d375508934770d4a79cf98a",
+      "u4-5.png": "97c39257bfe7b3f9edbe7cd3043c7df660f3fd885741eb7d9ad54d9b27059bc4",
+      "u4-6.png": "d4376c18e1fff4c83ea974e5b0cb836c216b5715484a795007658add4a60176d",
+      "u5-1.png": "7d81898a64374efceb06d2df43dba5f7d8d12765319d484c158470d813985b8c",
+      "u5-2.png": "ade7cce0d4706f17b4212697fffc0bdcfdf4647f300330a875770c25038b3329",
+      "u5-3.png": "f8f1961ec2555bb7c436e89b173313179a19903fd8df99e817735877aa77db9d",
+      "u5-4.png": "33ae7b62778cda1156fbf7183ff0c14682a0718b094f4e70cd99175eb18fdbb7",
+      "u5-5.png": "378d71f263553df599371e82537bd9cd40cb58ff27d0c54da1cac97365945933",
+      "u5-6.png": "34d683c3007bec162688d29bf6eb72658babe71f8d4a0dbf95d95b9d1d657628"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "reads_as_symbol": true,
+    "progress_ok": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "paper_style": true,
+    "no_text_human_logo": true,
+    "original": true
+  },
+  "fix": "",
+  "note": "밑돌 6 위에 좁아지는 몸 띠 6(창 하나), 빨간 지붕·축·X자 날개 넷, 오른쪽을 타고 오르는 톱니 6, 왼쪽 아래 방앗간과 밀가루 자루 둘이 모두 붙어 한 풍차로 읽힌다. 진행 띠 단계마다 짓는 중으로 자연스럽다. 펠트·종이 결이 기준 그림과 맞다.",
+  "seen": [
+    "a1: 돌 6층, 크림·연두 번갈이 몸 띠(둥근 창), 빨간 원뿔 지붕, 노란 축, 격자 날개 4장 X자",
+    "오른쪽 주황·노랑 톱니 6이 돌에 붙어 위로 오르며 작아짐",
+    "왼쪽 비늘 지붕 집(문·창)과 자루 둘이 밑돌에 붙어 있음",
+    "a2: 돌→몸→머리·날개→톱니→방앗간 순, 떠 있는 조각 없음",
+    "a3: 30 조각, 레벨별 크기 줄어드는 차례 맞음, 테두리 깨끗함"
+  ]
+}

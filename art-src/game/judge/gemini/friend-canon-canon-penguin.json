@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:30:25.846Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-penguin.r1.png": "74e61159443e07583d975047eb41663c528c3bc14f6e06cf6ecb9e09a1d9f7a9"
+    },
+    "seconds": 15
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "펭귄 종과 차장 역할이 명확하며 PIP 화풍의 종이 공예 질감과 분할 조각 상태가 양호합니다.",
+  "seen": [
+    "빨간색 차장 모자 조각",
+    "동그란 펭귄 머리 조각",
+    "호루라기 목걸이를 건 몸통 조각",
+    "좌우 날개 조각",
+    "두 개의 주황색 발 조각"
+  ]
+}

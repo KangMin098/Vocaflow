@@ -23,7 +23,8 @@ export async function keyed(file) {
     for (let i = 0; i < data.length; i += 4) {
       const r = data[i], g = data[i + 1], b = data[i + 2]
       // 청록 정도: g·b 가 r 보다 얼마나 큰가(종이 분홍·초록·노랑·남색은 작다)
-      const c = Math.min(g, b) - r
+      // g·b 차이가 크면(파랑·초록) 청록이 아니다 — 파랑 블록·건반이 투명·검게 되던 것(17회차 섬 2·3)
+      const c = Math.min(g, b) - r - Math.max(0, Math.abs(g - b) - 40)
       const a = c > 150 ? 0 : c > 60 ? Math.round(255 * (150 - c) / 90) : 255
       data[i + 3] = a
       // 청록 번짐 제거: 알파와 상관없이 청록 쪽으로 기운 색은 g·b 를 r 쪽으로 내린다(투명 화소도 — 크기 바꿈 때 번지지 않게)

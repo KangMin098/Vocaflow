@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:29:43.968Z",
+    "questions": [
+      "species_reads",
+      "role_reads",
+      "same_world",
+      "original",
+      "pieces_clean",
+      "no_text_human_logo",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/_wip/friend/friend-squirrel.r2.png": "c69fc36ebb124705f77941452d09bac251bba74f7a229394679d16b3625b420d"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "species_reads": true,
+    "role_reads": true,
+    "same_world": true,
+    "original": true,
+    "pieces_clean": true,
+    "no_text_human_logo": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "귀 끝 술, 앞니 두 개, 볼 줄무늬, 크게 말린 꼬리 덕분에 여우가 아니라 다람쥐로 바로 읽힌다. 주둥이가 짧고 둥글어 여우 인상은 없다. 파란 모자와 갈색 가방끈·도토리 가방으로 우편 역할이 보인다. 다만 모자는 우편모보다 야구모에 가깝다. 큰 꼬리는 별도 조각이다. 펠트 질감과 통통한 비율이 PIP과 맞는다. 특정 상표·만화 캐릭터(칩과 데일 등)와 닮은 특징은 보이지 않는다. 조각은 온전하고 바탕은 깨끗하다.",
+  "seen": [
+    "head piece: brown squirrel head with tufted ears, blue cap, big dark eyes, cream muzzle, two buck teeth, cheek stripes, pink cheeks, neck stub",
+    "body piece: brown torso with cream belly, back stripe, brown crossbody strap and satchel with acorn emblem, small leg stubs",
+    "two arms with cream paws, two legs with cream feet",
+    "separate large curled bushy tail with layered felt fur",
+    "transparent background, clean edges on light composite, no text/logo/human"
+  ]
+}
