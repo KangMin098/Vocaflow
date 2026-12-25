@@ -2,6 +2,20 @@
 
 **2026-12-24 오늘 열린 책 27권 더함(개발 · 누계 읽어 줄 책 56) — 섬 1 유닛 1~5 다섯 편 모두 열림(처음 코스 1→2 · 2→6 · 3→11 · 4→16 · 5→21) · 낭독 요청 92 → publish 꾸러미 27 · 관문 통과 27/79(유닛 맞춤 15 · 구간 가 2 · 섬 2 유닛 맞춤 10) · 개발 발행 27 · 클립 점검 92/92 · course-baseline 같음 · 섬 2·3 남은 47편은 12-25~12-31 어림** (12-23: 29권 · 10차)
 
+## 열리는 책 20차(2026-12-25 낮) — 낭독 12권 적용 · 개발 발행 11 · 배치 원인 · R3 · 섬 3 준비 · 이야기 없는 유닛
+
+- **적용(승인 · 계획 sha `4c0b5f9d…`)**: `cli.mjs publish --set clear --books <12> --commit` → 꾸러미 씀 12(앞 백업 12행). 관문 개발 발행은 유닛 맞춤·구간 가·나만 — 12권 중 Alidu's family visits the zoo(r17 `band:'da'`)는 뺌 → `read-aloud-release-r6.mts --only`(새 거름 · 커밋 `7c4a4590e`) 후보 11 · 통과 11 · 계획 sha `0cb11cfc…` → **개발 발행 11**(섬 2 유닛 맞춤 8 · 섬 3 유닛 맞춤 2 · 자체 The Elephant and Me 1 · 앞 백업 11행) · `reviews/r20/release-plan-20.json`.
+- **문장 클립 점검** 표본 8권 132문장(sha256(`r20-audit:`+bookId) 차례): 바이트 sha 132/132 · flash·pro 받아 적기 글 일치 **131/132**. 걸린 것 = The Elephant and Me p07s1 「He can sleep.」 → 두 모델 모두 「He can't sleep.」(뜻 뒤집힘). 자동 고른 pro 이름이 404 라 `AUDIT_MODEL=gemini-pro-latest`. **내리기 계획(쓰기 멈춤)** `reviews/r20/unrelease-elephant-plan.json` 계획 sha `f85615df…` — setDevRelease unrelease(elements_sha256 조건) → p07s1 한 문장 고침 → publish → 관문 → 다시 발행.
+- **course-baseline --check**(`course-baseline-20261225.json`): 녹음 1,208 견줌 · 더함 0 · **같음**.
+- **배치 길(새 제출 없음)**: 34작업 중 24 끝 · 아직 걷지 않은 요청 183(걷기 루프 12개씩 진행 중 · 받아 적기 때문에 약 4시간) — 책 길 판정은 다 걷은 뒤 `batch-lanes` 다시. 걷은 첫 통과 **2,454/3,711 = 66.1%**(대화형 기준 91.5%).
+  - 원인(`reviews/r20/cause-30.json` · 30 표본 sha256(`r20-cause:`+조각) / 전체 1,257): **이웃 문장 붙음 16 / 605(48%)** · 받아 적은 글 다름 7 / 375 · 빠르기·높낮이 흔들림 7 / 277. 붙음 591/605 가 9~15문장 요청.
+  - 고칠 수 있는 것(문장마다 한 요청 · 쉼 표시): 붙음(자르기 경계) 전부 · 같은 요청 안 견줌인 drift_*(한 문장 요청이면 없어짐). 상한 어림: 붙음 없앰 82% · drift 까지 약 85% → 여전히 90% 관문 아래.
+  - 못 고치는 것(생성 쪽으로): 이름·숫자 표기 140(Ratshipi→Rachipi · 10 o'clock→10:00 = 검증 names·say_as 몫) · 문턱 근처 빠르기(0.24~0.25s/낱말) · 말 빠짐/더함 235 중 일부.
+  - **대화형 날 다시 어림**: book-order `share_lanes:true` 라 생산·고침 한 줄 90/일(status 의 「예상 끝 01-08」은 고침 20/일로 따로 세어 늦게 나옴). 대기 353(생산 62 · 고침 291) + 걷을 배치에서 올 고침 약 86, 날마다 새 고침 비율 실측 0.27~0.44(평균 0.37) → **약 8일 · 12-30~01-02**.
+- **R3**(`reviews/r20/premeet-names-plan.json` · `premeet-pages-check.json`): 쪽 글(`page_words`)을 넘기면 실패 **49/712** — 모두 page_words 없는 꾸러미(개발 열림 0). 개발 열림 읽어 줄 책은 63 이 아니라 **90** · names 빈 86 → 계획 **5행**(Ammachi's Amazing Machines · How Do You Eat? · Can We Count Our Cats? · Angry Akku · Hugs in the City) · 뺌 81(이름 못 찾음 76 · premeet 없음 5) · **계획 sha `08b391f5…`**(쓰기 멈춤). 기존 `names: []` 를 바꾸는 것 · 되돌리기 = `[]` 로(새 sha 조건). 위험: 넣을 이름 5권 모두 premeet.met 에도 있어 bridge 셈이 줄 수 있음(다시 계산 안 함).
+- **섬 3 준비(대기열 넣지 않음)** `reviews/r20/isl3-audio-scope.json` · `isl3-dict-criteria.json` · `REVIEW_REQUEST_isl3_readiness.md`: `phonicsIslandAudioManifest` 클립 567(낱말 251 · 퀴즈 150 · 책 쪽 133 · 문장 29 · 한국어 안내 4) → 요청 29(재사용 빼면 21) · 범위 sha 클립 `d03dcf90…` / 조각 `7676cc4b…`(목소리 대응은 가정). 한국어 안내 4는 대기열이 막음(섬 2 는 로컬 SAPI). 자주 쓰는 낱말 100 을 넣으면 sha 가 바뀜 → 음성 전에 순서 결정. 사전: 섬 2 관문(kid_v_level 0 · kid_safe true)으로 **통과 2/251**(층 2 125 · 층 2+kid_safe NULL 74 · kid_core 없음+NULL 36 · kid_core 없음 14). 제안(확정 아님): 섬 1·2 와 같은 관문 · `20261213150000` 방식 층 2→0 199 · 새로 50 · kid_safe NULL→true 110(두 AI 판정분만 · DB 승인 필요) · 품사 x 118 따로 표시. 독립 검수 요청서는 보내지 않음.
+- **이야기 없는 유닛 7**: 섬 2 U7 The King and the Camp · U8 The Elephant and Me(둘 다 개발 열림) · U16 The Lion and the Letter · U29 Sell, Sell, Sell!(책·꾸러미 있음 · 낭독 대기) — 다시 쓴 판이 들어갔다(`reviews/r12/unit-fit2-held-rewrite-*`). 섬 3 3-3 Think, Think! A Thing!(Claude fail snow coat) · 3-21 Go, Go to the Park(Codex fail) · 3-23 I Like the Town(Claude fail 나열) — `reviews/r13/unit-fit3-held-r13.json` 「13차가 마지막」 규칙으로 보류 · 낱말 12·9·6개로 적고 추상적. 한 줄 고쳐 다시 판정하려면 그 규칙을 바꿀 사용자 결정이 먼저.
+
 ## 열리는 책 19차(2026-12-25) — 설계 점검 · 낭독 배치 길 · 그림 받기 Claude + Gemini
 
 ### 설계 점검(PLAY_METHOD_ALIGNMENT_DESIGN 보완 10.6 · 어드민 몫 · 근거 못 대면 어긋남)
