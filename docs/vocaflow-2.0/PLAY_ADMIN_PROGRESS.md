@@ -2,6 +2,25 @@
 
 **2026-12-24 오늘 열린 책 27권 더함(개발 · 누계 읽어 줄 책 56) — 섬 1 유닛 1~5 다섯 편 모두 열림(처음 코스 1→2 · 2→6 · 3→11 · 4→16 · 5→21) · 낭독 요청 92 → publish 꾸러미 27 · 관문 통과 27/79(유닛 맞춤 15 · 구간 가 2 · 섬 2 유닛 맞춤 10) · 개발 발행 27 · 클립 점검 92/92 · course-baseline 같음 · 섬 2·3 남은 47편은 12-25~12-31 어림** (12-23: 29권 · 10차)
 
+## 열리는 책 22차(2026-12-25 저녁) — 섬 3 보류 3편 마지막 고침 · 두 AI 판정 · 설계 예외
+
+- **사용자 결정 22차-2**: 21차 Codex 가 짚은 문장만 한 번 더 고친다 · 판정은 글쓴이(Claude)와 다른 두 모델(Codex · Gemini)만 · 둘 다 통과해야 들어감 · 하나라도 fail 이면 그 유닛은 이야기 없이 두고 설계 예외로 적는다. DB·꾸러미 쓰기 없음.
+- **고친 문장**(단정 → 생각·바람 말, `reviews/r22/isl3/stories-isl3-r22.json` sha `53bd5770…93f7`): 3-3 1쪽 'The weather is hot.' → 'I think the weather is hot.' · 3-21 1쪽 'My old soccer ball!' → 'I think my soccer ball is old.' · 7쪽 'Kick the ball low!' → 'I want to kick the ball low!' · 3-23 2쪽 'My house is in the town.' → 'I think my house is in the town.'. 검사기 3/3 OK(파닉스 65.7 · 89.5 · 52.6% · 혼자 읽기★ 3-3·3-21 · premeet 0·0·2) — `check-isl3-r22.txt`.
+- **판정**(같은 기준 `judge-prompt-r22.md` · 그림 17장 첨부 · 글쓴이 근거 뺌): Codex `gpt-6.3-astra`(codex-cli 0.169.0) **0/3** · Gemini `gemini-3.7-flash` 요청(REST 응답 modelVersion `gemini-3.8-flash`) **3/3**. 두 모델 동시 통과 0 → 셋 모두 보류.
+
+### 설계 예외 — 이야기 없는 섬 3 유닛(22차 확정)
+
+R5(유닛마다 한 편 · 두 AI 통과)의 예외. 아래 세 유닛은 유닛 맞춤 이야기 **없이** 둔다(선택표·DB 넣지 않음). 다시 쓰려면 새 사용자 결정이 먼저다(22차가 마지막 고침 회차).
+
+| 유닛 | 편 | Codex(gpt-6.3-astra) | Gemini(gemini-3.7-flash) | 예외 까닭 |
+|---|---|---|---|---|
+| 섬3-3 th `i3-l11-u3` | Think, Think! The Weather Can Change | fail — 1쪽 'I think the weather is hot.' 해 그림만으로 더운 날씨인지 확인 불가 · 5쪽 'The weather is cold.' 도 기온을 직접 보이지 않음 | pass | 유닛 낱말 weather 의 성질(덥다·춥다)을 섬 1~2 카드(해·눈)로는 보일 수 없음 — 섬 3 그림이 생기기 전엔 그림 맞춤이 어렵다 |
+| 섬3-21 긴 o `i3-l14-u3` | Go, Go to the Park | fail — 1쪽 'I think my soccer ball is old.' 공이 낡았다는 것·화자 소유를 그림으로 확인 불가 (7쪽 고친 문장은 지적 없음) | pass | 유닛 낱말 old 를 보일 낡은 사물 카드가 없음 |
+| 섬3-23 ou·ow `i3-l14-u5` | A Flower in the Town | fail — 2쪽 'I think my house is in the town.' 집 한 채뿐이라 화자의 집인지·동네 안인지 확인 불가 | pass | 유닛 낱말 town 을 보일 동네 카드가 없음 |
+
+- 공통: Codex 는 생각 말(I think)로 감싸도 속 내용(성질·위치)이 그림에 보여야 한다고 판정했다. 섬 3 낱말 그림이 들어오면(그림 칸 추가) 그때 다시 쓸 후보다 — 자동으로 다시 열지 않는다.
+- 기록: `scripts/play/open-books/reviews/r22/isl3/` — `stories-isl3-r22.json` · `check-isl3-r22.txt` · `judge-prompt-r22.md` · `review-codex-r22.json` · `review-gemini-r22.json`(ai_review · 모델·actor·sha·판정·까닭) · `codex-r22-run.log`.
+
 ## 열리는 책 21차(2026-12-25 오후) — Elephant 내림 · 전수 듣기 · 이름 5권 · 섬 3 다시 쓰기 · 섬 3 사전 계획 · 배치 다 거둠
 
 - **적용(승인)**: The Elephant and Me 개발 발행 내림(계획 sha `f85615df…`) → 새 sha `02eb55e4…`(status draft 그대로 · 운영에 안 열림). p07s1 한 문장은 고침 길 맨 앞(`c68e8be296c96351` · 승인)으로 넣었다. 앞선 넣기가 대기열·장부에서 사라져 13:3x에 다시 넣고 다시 읽어 확인했다(원인 아래).

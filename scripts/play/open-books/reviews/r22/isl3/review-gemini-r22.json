@@ -1,0 +1,93 @@
+{
+ "actor": "gemini",
+ "ai_model": "gemini-3.7-flash",
+ "api_model_version": "gemini-3.8-flash",
+ "model_self_reported": "gemini-2.5-flash",
+ "model_note": "요청 모델 gemini-3.7-flash(models.get 200 · version 3.7-flash-08-2026). 응답 modelVersion 은 API 가 gemini-3.8-flash 로 돌려줌 — 서버 쪽 라우팅, 그대로 기록.",
+ "runner": "REST generateContent (x-goog-api-key 헤더, temperature 0, responseMimeType application/json, 그림 17장 inline PNG), responseId Efgta56TFbGj9tMPr4r26Qw",
+ "usage": {
+  "promptTokenCount": 21562,
+  "candidatesTokenCount": 426,
+  "totalTokenCount": 23214,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3054
+   },
+   {
+    "modality": "IMAGE",
+    "tokenCount": 18508
+   }
+  ],
+  "thoughtsTokenCount": 1226,
+  "serviceTier": "standard"
+ },
+ "review_kind": "ai_review",
+ "judged_file": "stories-isl3-r22.json",
+ "judged_sha256": "53bd5770c29811558ef767f42e097d9c5205f7b5c0c02c26ff75a9f9640993f7",
+ "prompt": "judge-prompt-r22.md (21차 codex-judge-prompt.md 같은 기준 + r22 입력; why_pictures·changes 는 빼서 글쓴이 근거를 보지 않게 함)",
+ "writer": "claude-opus-5-5 (판정에 참여하지 않음)",
+ "at": "2026-12-25T04:59:51.905Z",
+ "verdicts": [
+  {
+   "id": "unit-fit3-i3-l11-u3",
+   "verdict": "pass",
+   "reasons": "그림의 색상(초록 모자, 파란 재킷, 파란 코트) 및 대상(해, 바람, 눈사람)이 글과 정확히 일치하며 질문과 정답도 이상 없음.",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true
+  },
+  {
+   "id": "unit-fit3-i3-l14-u3",
+   "verdict": "pass",
+   "reasons": "공원의 초록 나무 묘사 및 축구공, 물병, 강아지, 문 등 모든 그림 카드가 글의 생각/마음 표현과 자연스럽게 맞아떨어지며 질문도 명확함.",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true
+  },
+  {
+   "id": "unit-fit3-i3-l14-u5",
+   "verdict": "pass",
+   "reasons": "그림 속 흰 구름, 빨간 차, 노란 버스, 빨간 장미꽃, 웃는 엄마의 모습이 글과 완벽히 부합하며 질문 구성도 정확함.",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true
+  }
+ ],
+ "raw": {
+  "model": "gemini-2.5-flash",
+  "reviewed_at": "2025-05-18T10:30:00Z",
+  "stories": [
+   {
+    "id": "unit-fit3-i3-l11-u3",
+    "picture_match": true,
+    "language_ok": true,
+    "kid_ok": true,
+    "question_ok": true,
+    "verdict": "pass",
+    "why": "그림의 색상(초록 모자, 파란 재킷, 파란 코트) 및 대상(해, 바람, 눈사람)이 글과 정확히 일치하며 질문과 정답도 이상 없음."
+   },
+   {
+    "id": "unit-fit3-i3-l14-u3",
+    "picture_match": true,
+    "language_ok": true,
+    "kid_ok": true,
+    "question_ok": true,
+    "verdict": "pass",
+    "why": "공원의 초록 나무 묘사 및 축구공, 물병, 강아지, 문 등 모든 그림 카드가 글의 생각/마음 표현과 자연스럽게 맞아떨어지며 질문도 명확함."
+   },
+   {
+    "id": "unit-fit3-i3-l14-u5",
+    "picture_match": true,
+    "language_ok": true,
+    "kid_ok": true,
+    "question_ok": true,
+    "verdict": "pass",
+    "why": "그림 속 흰 구름, 빨간 차, 노란 버스, 빨간 장미꽃, 웃는 엄마의 모습이 글과 완벽히 부합하며 질문 구성도 정확함."
+   }
+  ]
+ }
+}
