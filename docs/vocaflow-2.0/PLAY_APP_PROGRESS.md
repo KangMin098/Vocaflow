@@ -2517,3 +2517,239 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - 이미 DB 에 있는 것: 방법 정렬 칸(`schema_migrations` 미기록), 읽기 기록 함수 17차 판, 검사 아이 셋.
 - 승인 대기 SQL 은 A1~A6 · B1/B1′ · C1 이다.
 - 운영에서 보이는 것: 아이 여정·오프라인 영어, 첫 읽기만 별 앱 계산. 이 별 계산은 DB 쪽 B1 과 같은 날 넣어야 12-26 부터 어긋나지 않는다.
+
+## 2026-12-25 · 26차 — R16 보기 섞기 · 움직임 묶음 합치기 · 접점 놓기 · 10.3 구현
+
+통합 가지(`feat/play-integration`)에서 작업했다. DB 쓰기 없음 · main 그대로 · push 없음. 10.4 표와 출시 이력은 25차 계획과 sha 그대로다.
+
+커밋:
+- `46ec4e7fb` feat/play-world 합치기
+- `7533013ff` R16
+- `f4ea1d613` 10.4 소리 끔
+- `9a12e9279` 10.3
+- `e0ddac90f` 움직임 부품
+- `b63095a35` 오늘의 책 잇기
+- `9842917b8` 챈트 시험 라벨
+- `e20de2c31` read-paper 를 main 판으로
+- 17:30 조율 뒤:
+  - `405e7ddce` feat/play-world `bd1ec3729` 다시 합치기(묶음 I)
+  - `726920b83` `unit-end-gate.patch`
+  - `d82133a37` 게시판 8
+  - `d583b1d74` e2e 보기 fixture `say` 빼기(보완 11 뒤 타입 오류)
+  - `c90fa9ec6` 유닛 깃발이 앞 장면 붙잡기에 가려지던 것(/dev/play-day 에서 찾음)
+  - `b6bcef842` feat/play-world `5da210b1c` 가지 끝까지 합치기(묶음 J·K·L, 충돌 없음, `UnitEndGate` 는 그대로)
+
+**1) R16 — 듣기 보기 차례를 화면에서 섞는다**
+- `lib/play-content/choice-order.ts`
+  - 씨앗은 「활동 id + 시도 번호」다. FNV-1a 와 mulberry32 로 Fisher–Yates 를 돈다. 시계와 `Math.random` 은 쓰지 않는다.
+  - 섞는 것:
+    - `listen` · `listen-find` · `listen-move` · `listen-order` 의 `choices`
+    - `listen-color` 의 `palette`
+    - `sound-compare` 의 같은·다른 단추 좌우(화면 전용 칸 `sides`)
+  - 정답 칸(target · answer · sequence · pair)과 발행본은 그대로다. 섬 1 과 섬 2 에 같이 듣는다.
+- 시도 번호는 `KidsActivityView` 가 열릴 때마다 기기 안에서 하나씩 오른다(`everyen-play-choice-try:v1`, 2,000개 상한).
+  - 한 시도 안에서는 차례가 바뀌지 않는다. 그래서 첫 응답 근거가 흔들리지 않는다.
+  - 저장소를 못 쓰면 0 이다. 그래도 활동마다 씨앗이 다르다.
+- 재기: `art-src/game/r16-probe/`
+  - `hook.mjs` 에 `server-only` 스텁을 더했다.
+  - `dump-ordered.mjs` 는 시도별 정답 자리를 낸다. `sim-ordered.py` 는 가상 아이 넷과 동전으로 잰다.
+  - 가상 아이 넷: fixed = 한 자리 · rotate = 돌아가며 · k-last = 같은 종류 바로 앞 정답 자리 · retake = 같은 활동 지난 시도 정답 자리.
+  - 값은 시도 1,000번의 평균(기대 통과율)이다.
+
+| 섬 | 종류 | 문항 | 우연 | 한 자리 | 돌아가며 | 앞 자리 | 지난 시도 | 동전 | 판정 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | listen | 72 | .380 | .382 | .382 | .377 | .381 | .384 | PASS |
+| 1 | listen-find | 52 | .333 | .336 | .336 | .333 | .333 | .334 | PASS |
+| 1 | listen-move | 26 | .333 | .335 | .335 | .334 | .327 | .332 | PASS |
+| 1 | listen-order | 52 | .167 | .168 | .168 | .169 | .168 | .165 | PASS |
+| 1 | listen-color | 3 | .333 | .341 | .342 | .325 | .334 | .337 | PASS |
+| 1 | sound-compare | 49 | .500 | .503 | .502 | .500 | .498 | .501 | PASS |
+| 2 | listen | 60 | .333 | .334 | .337 | .337 | .335 | .334 | PASS |
+| 2 | listen-find | 25 | .333 | .337 | .335 | .334 | .335 | .337 | PASS |
+| 2 | listen-order | 25 | .167 | .169 | .171 | .163 | .169 | .162 | PASS |
+| 2 | sound-compare | 30 | .500 | .501 | .507 | .505 | .501 | .508 | PASS |
+
+- 고치기 전(`NOSHUFFLE=1`): 섬 1 은 listen-find · listen-move 의 한 자리 1.000, listen 의 한 자리 0.875, 지난 시도는 모두 1.000 이었다. 섬 1·2 모두 FAIL.
+- 한계: 섞은 판 하나에서 가장 유리한 전략을 나중에 고르면 +0.18~+0.67 까지 나온다(worst1). 문항 수가 적은 데서 생기는 운이고, 기대값은 위 표다.
+- 수가 게시판과 다르다: 지금 섬 1 꾸러미는 30유닛이고, 세 종류 150문항이다(게시판은 26유닛 130문항).
+- 시험: `choice-order.test.ts` 8개(300시도로 전략 넷이 우연 ±5%p) · 화면 `choice-order-view.test.tsx` 5개 · 기존 활동 시험 165개 통과. 좁힌 tsc 0 · eslint 0.
+- 서버 렌더 위험: 섞는 활동을 서버가 그리면 시도 번호가 달라 차례가 어긋날 수 있다. 코스는 「시작」을 누른 뒤에 그려서 지금은 해당이 없다.
+
+**지난 「처음 맞힘」 기록이 어디에 쓰였나**
+- 코스 활동의 첫 응답은 영수증 `correct` · `assisted` · `independent` · `unseen` 으로 남는다(`receipt-response.ts`). 이것을 네 곳이 읽었다.
+  - 성장 계단(`growth.ts` `independentHit`): 「스스로」(independent && unseen)이고 맞은 첫 응답이 듣기 계단의 근거다.
+  - 보호자 네 칸(`play-motto-db.ts` `mottoEventsFrom`): 같은 기준의 듣기 사건이다.
+  - 주간 리포트: 듣기 첫 시도 정답률(`weeks[].listening` · `listenTries`)이다. 도움 없이 맞힌 몫이다.
+  - 복습(`word-memory.ts` `receiptEvidence`): 맞은 첫 응답은 FSRS `Good`, 틀린 것은 `Again` 이다. 부풀려진 정답은 다음 복습을 뒤로 민다.
+- 섬 1 의 정답 자리가 늘 같았으므로, 고치기 전 기록의 듣기 첫 시도 정답률과 「스스로 들음」 근거는 실제보다 높게 나왔을 수 있다. 자리만 외워도 맞기 때문이다.
+  - 가장 무거운 곳은 복습이다. 계단·네 칸·리포트는 보여 주는 값이지만, 복습은 다음에 무엇을 언제 낼지를 바꾼다.
+- 지금 실사용 학습자는 0 이다(DB 통계: 검증된 외부 0). 그래서 지난 기록은 내부·검사 계정 것뿐이다.
+- **다룰 안(제안, 아직 안 함):**
+  - 앱 쪽 기준 시각을 둔다. R16 이 배포되는 시각보다 앞선 섞는 종류(`listen` · `listen-find` · `listen-move` · `listen-order` · `listen-color` · `sound-compare`)의 영수증은 계단·네 칸·복습 근거로 세지 않는다. 리포트에서는 「섞기 전」으로 따로 둔다.
+  - 기준 시각은 배포 때 환경값 하나로 정한다. DB 쓰기와 지난 기록 고치기는 없다.
+  - 실사용 학습자가 0 인 동안에는 이 안 없이도 해가 없다. 그래서 출시 전에 넣는 것으로 잡고, 이번 차수에는 만들지 않았다.
+- 고친 뒤부터 쌓이는 기록만 「들어서 안다」의 근거로 읽는다. 지난 기록에 표를 달거나 다시 세는 일은 DB 쓰기라 하지 않았다.
+
+**보완 11 — 10.4 확인 중 낱말 소리를 끈다**
+- `PaperDecodeCheck` 는 고른 뒤에도 낱말을 말하지 않는다. `say` 속성과 `speakEnglish` 호출을 뺐다. 효과음은 그대로다.
+- 시험 8개 통과(고르기 전·후 말소리 0).
+
+**2) feat/play-world 합치기**
+- `46ec4e7fb`: 새 파일 230개와 `.gitignore` 다. `da346639c` · `baf317a4b` 가 함께 들어왔다(조상 확인).
+- mp4 는 `art-src/game/story-anim` 에만 있다. `apps/web/public` 에는 없다. 그래픽 가지의 stage-engine 은 합치지 않았다.
+- 검사:
+  - `pnpm test:play`: 440파일 5,079개 가운데 1개 실패.
+    - 실패한 것은 `play-spaces` 챈트 시험이다. 같은 날 앞선 영어 화면 정리(`d7dd32867`, 26차 전)가 라벨을 바꿨다.
+    - 시험 라벨을 고쳐(`9842917b8`) 27개 통과.
+  - 17:30 조율 뒤 사용자 PC 에서 전체를 돌렸다. 최종 상태는 `b6bcef842` 다.
+    - `pnpm test:play`: **445파일 5,110개 모두 통과.** 묶음 J·K·L 을 합치기 전 `d583b1d74` 에서는 442파일 5,097개 통과였다.
+    - 전체 `tsc --noEmit -p .`(힙 16GB): `d583b1d74` 전에는 오류 15개였고, `b6bcef842` 에서는 13개다.
+      - 2개는 e2e fixture `play-today-paper-entry.tsx` 의 `say` 였다. 보완 11 에서 생긴 것이라 `d583b1d74` 에서 고쳤다.
+      - 7개는 `tests/e2e/play-motion.toys.ts` 의 암묵 any 다. `da5282bd1` 부터 있었고 main 에는 없는 파일이다.
+      - 6개는 admin 여섯 화면의 `.next/types` PageProps 오류다. 코드가 main 과 같다.
+      - 26차가 만든 오류는 남지 않았다. 남은 13개는 26차 전부터 있던 것이다.
+    - Next 빌드:
+      - 그냥 `next build` 는 lint(`csat/bundle/[id]/page.tsx` 의 안 쓰는 `bound`)와 타입(admin `.next/types`)에서 멈춘다. 둘 다 main 과 같은 코드다.
+      - 처음 빌드는 `lib/csat/reflow/read-paper.ts` 의 pdfjs ESM 에서 멈췄다. main 판으로 맞췄다(`e20de2c31`).
+      - CI 판(`CI=true` · `GITHUB_SHA` = `VOCAFLOW_STATIC_CHECK_SHA` = HEAD. lint·타입은 위에서 따로 셌다): `b6bcef842` 에서 **컴파일 성공 · 383/383 페이지 · 종료 0.**
+
+**3) 접점 — 플래그 `PLAY_MOTION_ENABLED` 뒤(값이 정확히 `'1'`)**
+- 꺼져 있으면 코스 스냅샷·오늘의 책 값에 `motion` 키가 없다. 화면은 지금과 같다(시험으로 확인).
+- 활동 사이 = 톱니문(`KidsCoursePlayer.advance`).
+  - 저장이 성공한 뒤, 화면이 다 덮이면 바꾼다.
+  - 저장이 실패하거나 마지막 활동 → 마침으로 갈 때는 전환이 없다.
+- 레벨 사이 = 문짝. 레벨 소리 찾기를 통과했을 때만 결과로 넘어가며 쓴다.
+  - 코스 쪽 레벨 변경은 서버 redirect 라 화면 안에서 바뀌는 순간이 없다.
+  - 홈 허브 평가 시트와 패드 앱 평가 화면에는 아직 잇지 않았다.
+- 책 = 책장 넘김(`useBookTransition`). 종이 화면 오늘의 책의 단계 사이에서만 쓴다: 미리 만나기→읽기 · 읽기→질문 · 질문→다시 말하기/마침. 책 속 쪽 넘김은 감싸지 않는다.
+- 책 앞 「보는 이야기」(`PlayWatchStory`)
+  - 주소가 있는 책만 연다(`PLAY_STORY_VIDEO_BASE` + `watch-stories.json`). 주소가 없으면 그리지 않는다.
+  - 누를 것이 없다(N8). 보호자 길게 누르기(0.8초)·Enter·Esc 로 건너뛴다.
+  - 자동 재생이 거부되거나 8초 동안 멈추면 책으로 간다(M7).
+  - 끝나면 그때 쪽 시계를 켠다. 영상 시간은 쪽 시간에 넣지 않는다.
+  - R15: 말이 나온 구간에서 실제로 들은 시간만 센다(되감은 곳은 한 번). 기기 장부 `everyen-play-watch:<child>` 에만 둔다.
+  - 서버 읽기 기록(`play_record_book_read`)은 부르지 않는다. 그 길은 읽은 책 길이로 다시 정해 가짜 읽기가 된다.
+- 「한 번 더」 성문 다리(`PlayGateOffer`)
+  - 1-11 을 마친 아이부터 코스 마친 화면 위에 단추 하나로 나온다.
+  - 판정은 유닛 id `big-small` 의 코스를 모두 마쳤는지다. 게시판의 `unit-fit-big-small` 은 그 유닛의 맞춤 이야기 이름이다.
+  - 마친 화면과 책을 막지 않는다(M7). 첫 시도만 기기 장부 `everyen-play-gate:<child>` 에 남긴다(N5 · 최근 30판).
+  - 소리는 검증된 `/kids/media/expansion/<낱말>.wav` 여덟이다.
+- 유닛 마침은 섬 1 에 놓지 않았다. 소라 조각 그림을 기다린다.
+- 스위치 이름:
+  - `PLAY_MOTION_ENABLED`(정확히 `'1'` 일 때만 켜짐)
+  - `PLAY_STORY_VIDEO_BASE`(보는 이야기 영상 주소. 없으면 보는 이야기 없음)
+  - 둘 다 `app/kids/_data/motion-server.ts` 에서 읽는다.
+  - `/dev/play-day?motion=off` 는 개발 화면에서만 끄는 길이다.
+- 시험: 움직임 4파일 45개 · 영향 범위 기존 110개 · 오늘의 책 잇기 4개.
+- mp4 — Storage 올리기 계획(실행 안 함)
+  - 버킷 `play-story-anim`(공개 읽기, 쓰기는 service role) · 경로 `v1/<file>`.
+  - 환경값 `PLAY_STORY_VIDEO_BASE=https://<project>.supabase.co/storage/v1/object/public/play-story-anim/v1`.
+  - 헤더 `Content-Type: video/mp4` · `Cache-Control: public, max-age=31536000, immutable`.
+  - 올린 뒤 받은 파일의 sha256 을 아래 값과 대조한다.
+
+| storyId | file | sha256 | bytes |
+| --- | --- | --- | --- |
+| unit-fit-move-together | i-run-and-i-sit-2d-v2.mp4 | e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2 | 7,035,816 |
+| unit-fit-big-small | a-horse-and-a-mouse-2d-v1.mp4 | 42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d | 6,431,571 |
+| unit-fit-my-family | we-are-a-family-2d-v1.mp4 | a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda | 6,429,867 |
+| unit-fit-dress-up | my-hat-and-my-shoe-2d-v1.mp4 | 137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f | 5,016,820 |
+| unit-fit-warm-cold | a-hot-cup-2d-v1.mp4 | 52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea | 4,257,629 |
+| unit-fit-feelings | rain-or-sun-2d-v1.mp4 | 679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217 | 5,895,266 |
+
+  - 합계 35,066,969 바이트. 해시와 크기는 실제 파일에서 셌고 `stories.json` 과 같다(시험도 대조한다).
+
+**4) 보완 10.3 구현(25차 결정 그대로)**
+- 흐름: 오늘의 책 읽기 기록을 지금처럼 한 번 보낸 뒤 `retell` 단계가 열린다.
+  - 섬 6(열린 바다 포함): ① 그림 셋 차례 놓기 → ② 그림 보며 말하기 → ③ WriteFrame 낱말 타일 한 문장. 자판은 보류.
+  - 섬 5: 차례 놓기만.
+  - 섬 1~4 · 섬을 모를 때 · 한 권 더: 없음.
+  - 재료가 없는 걸음은 뺀다. 입구와 모든 걸음에 Skip 이 있다.
+- 저장은 기기만이다(`lib/play-device/retell-done.ts` `{bookId, steps, skipped, at}`). 같은 책은 이 기기에서 한 번 연다. 서버 요청·보상·점수·말한 글은 없다.
+- C1: 다시 말하기를 거친 날의 끝 화면(`PaperTodayRetellDone`)은 별·도장·도장 소리 없이 닫는다.
+- 아이의 섬은 서버 `loadDayBookFor` 가 고른 책에 `island` 로 싣는다.
+- First/Then 첫머리 녹음은 저장소에 없어 단추를 숨겼다. 합성하지 않았다.
+- 시험: 새 42개 · 영향 253개 통과.
+  - 실패 1건은 10.4 의 `PlayGuardianDecodeCheck` 가 보호자 허용 목록에 없어서였다. 목록에 넣어 통과.
+
+**5) 17:30 조율 — 게시판 7 · 8 과 /dev/play-day 확인**
+- 게시판 7: feat/play-world `bd1ec3729` 를 다시 합치고(`405e7ddce`), `unit-end-gate.patch` 를 그대로 적용했다(`726920b83`).
+  - `PlayCourseView` 세 줄이다. 마침 화면을 `UnitEndGate` 로 감싸고, 마지막 활동에 들어갈 때 `prefetchUnitEnd` 를 부른다.
+- 게시판 8: `KidsCoursePlayer` 가 「한 번 더」를 `PapercutRoot` 밖에서 그리고 있었다(`d82133a37`).
+  - papercut 이면 `<PapercutRoot screen="activity">` 안에 그린다.
+  - `PlayOnceMore` 에 `paper` 를 주어 `pc-course` 를 붙인다. classic 은 그대로다.
+  - 시험 `once-more-paper.test.tsx` 2개.
+- /dev/play-day(1180×820, Playwright Chromium, 개발 서버 3017). 처음 하나를 틀리게 눌러 「한 번 더」를 열었다.
+
+| 실행 | 「한 번 더」 | 톱니문 | 유닛 깃발 | 마침 | 페이지 오류 |
+| --- | --- | --- | --- | --- | --- |
+| 기본(움직임 켬) | 종이 무대 안 · `pc-course` | 보임 | 약 4.8초(캔버스 1) | 도착 | 0 |
+| `?unit=first-picnic` | 종이 무대 안 · `pc-course` | 보임 | — | 도착 | 0 |
+| `?motion=off` | 종이 무대 안 · `pc-course` | 없음 | 없음 | 도착 | 0 |
+
+- 찾은 결함과 고침(`c90fa9ec6`):
+  - 깃발 틀은 DOM 에 있고 맨 위였다. 그런데 화면에는 멈춘 「한 번 더」 그림이 남아 있었다.
+  - 원인: 떠난 종이 장면의 붙잡기(`data-pc-held`, z 2147483000, 누름 통과)가 깃발 위에 약 3.8초(붙잡기 상한) 남았다. 깃발은 그 뒤 1초쯤만 보였다.
+  - 깃발 틀은 종이 장면이 아니라서 붙잡기를 걷지 않았다. 「한 번 더」가 종이 무대로 들어온 게시판 8 뒤에도, 틀리지 않은 날의 마지막 활동 뒤에도 같다.
+  - 고침: 깃발이 준비되면(`onReady`) 깃발 틀로 `releaseHold` 를 부른다. 준비 전에는 붙잡은 앞 장면이 빈 바탕을 가린다.
+  - 떠날 때 붙잡기는 걸지 않았다. 종이가 아닌 마침 화면을 3.8초 덮을 수 있어서다.
+  - 고친 뒤 같은 지점의 화면은 섬과 새 깃발(오늘 낱말 그림), 배 탄 핍이다. 누름 통과 큰 층은 0개다.
+  - 시험 `unit-end-hold.test.tsx` 2개. `unit-end.test.tsx` 16개와 함께 통과.
+
+**남은 것**
+- 실제 패드로 보지 않았다: Bridge 단추 겹침, iOS 소리 자동 재생. 전환 층은 /dev/play-day 에서만 봤다.
+- 보는 이야기의 들은 시간과 성문 다리 첫 시도는 기기에만 있다. 주간 리포트에 넣으려면 서버 기록 길이 필요하다(DB 변경 · 승인).
+- mp4 를 Storage 에 올리는 일(승인 · 위 표로 대조), 섬 1 유닛 마침 그림, 레벨 문짝을 허브·패드 평가 화면에 잇는 일.
+
+### 게시판 답
+
+**2. 앱 ← 넘길 접점 넷**
+- **상태:** 답함
+- **답:**
+  - `PLAY_MOTION_ENABLED === '1'` 뒤에 놓았다(통합 가지 `e0ddac90f` · `b63095a35`).
+  - 전환은 자리마다 하나로 고정했다: 톱니문 = 활동 사이 · 문짝 = 레벨 소리 찾기 통과 뒤 · 책장 넘김 = 오늘의 책 단계 사이.
+  - 보는 이야기:
+    - 오늘의 책 앞에서 주소가 있을 때만 튼다. 누를 것이 없다.
+    - 들은 시간(말 구간)만 기기 장부에 둔다(R15). 읽기 기록은 보내지 않는다.
+  - 성문 다리는 유닛 id `big-small`(1-11)을 마친 아이부터 코스 마친 화면 위에 단추 하나로 나온다. 첫 시도만 기기에 둔다.
+  - **유닛 마침은 섬 1 에 놓지 않는다** — 소라 조각 그림이 온 뒤 놓는다.
+  - **mp4 는 앱 번들에 넣지 않는다.** Storage 버킷 `play-story-anim/v1/<file>` 계획과 sha 여섯은 26차 기록 3) 표에 있다. 올리기는 승인 뒤다.
+  - 브라우저: /dev/play-day 에서 톱니문과 유닛 깃발이 켬일 때만 나오는 것을 봤다(26차 기록 5) 표).
+  - 빠진 것: 레벨 문짝을 홈 허브 평가 시트·패드 앱에 잇는 일, 실제 패드 확인.
+
+**3. 앱 ← 섬 1 듣기 활동의 정답 자리가 고정돼 있다 (R16)**
+- **상태:** 답함
+- **답:**
+  - 통합 가지 `7533013ff`.
+  - `lib/play-content/choice-order.ts` 가 그릴 때 「활동 id + 시도 번호」 씨앗으로 섞는다. 섞는 것: `choices`(listen · listen-find · listen-move · listen-order), `palette`(listen-color), 단추 좌우(sound-compare).
+  - 발행본은 다시 내지 않았다. 섬 2 에도 같이 듣는다.
+  - `r16-probe` 에 `dump-ordered.mjs` · `sim-ordered.py` 를 더했다(시도 1,000번 평균). 섬 1·2 의 열 종류 모두 네 전략과 동전이 우연 ±5%p 안이다.
+  - 지금 섬 1 꾸러미는 30유닛 150문항이다.
+  - 지난 「처음 맞힘」은 계단·네 칸·리포트·복습(FSRS) 넷이 읽는다. 다룰 안은 배포 시각 기준으로 섞기 전 영수증을 근거에서 빼는 앱 쪽 기준이다(DB 쓰기 없음, 출시 전, 기록 1) 참고).
+  - 다시 재 주면 받는다. 재는 법: `SRC=<통합 가지>/apps/web/src ISLAND=1 ATTEMPTS=1000 OUT=o1.json node --experimental-strip-types --no-warnings --import ./hook.mjs dump-ordered.mjs` 다음에 `python -I sim-ordered.py o1.json`.
+
+**6. 앱 ← 통합 가지의 `test:play` 실패 둘**
+- **상태:** 닫음(play-world 가 닫았다). 앱 쪽 몫도 끝났다.
+- **답:**
+  - 통합 가지에서 깨진 둘을 고쳤다.
+    - `play-spaces` 챈트 시험의 라벨: `9842917b8`.
+    - 아이 화면 한국어 검사의 보호자 목록에 `PlayGuardianDecodeCheck.tsx` 를 넣었다: `9a12e9279`.
+  - 최종 `pnpm test:play` 는 445파일 5,110개 모두 통과다.
+
+**7. 앱 ← 유닛 깃발**
+- **상태:** 답함
+- **답:**
+  - `bd1ec3729` 를 합쳤다(`405e7ddce`). 패치는 손대지 않고 적용했다(`726920b83`, `PlayCourseView` 세 줄).
+  - 그 뒤 가지 끝 `5da210b1c`(묶음 J·K·L)까지 합쳤다(`b6bcef842`). 충돌은 없었다.
+  - /dev/play-day 확인: 움직임을 켜면 마지막 날 마침 앞에 깃발이 약 4.8초 나오고 마침 화면으로 간다. `?motion=off` 면 깃발이 없다. 페이지 오류는 0 이다.
+  - **패치 쪽에 알릴 결함 하나(앱에서 고침 `c90fa9ec6`):**
+    - 앞 종이 장면이 떠나며 남긴 붙잡기 층(`data-pc-held`, 최고 z, 누름 통과)이 깃발 틀 위에 붙잡기 상한(약 3.8초) 동안 남았다. 깃발 대부분이 가려졌다.
+    - `UnitEndGate` 는 종이 장면이 아니라 붙잡기를 걷지 않았다.
+    - 고침: 깃발의 `onReady` 에서 깃발 틀로 `releaseHold` 를 부른다. 시험 `unit-end-hold.test.tsx` 를 더했다.
+    - play-world 가 `UnitEndGate.tsx` 를 다시 고치면 이 한 줄을 지켜 주기 바란다.
+
+**8. 앱 ← 「한 번 더」 화면만 옛 그림이다**
+- **상태:** 고침
+- **답:**
+  - 맞다. `KidsCoursePlayer` 가 「한 번 더」를 `PapercutRoot` 밖에서 그렸다.
+  - `d82133a37`: papercut 이면 `<PapercutRoot screen="activity">` 안에 그리고, `PlayOnceMore` 에 `pc-course` 를 붙인다. classic 은 그대로다.
+  - 시험 2개 통과. /dev/play-day 세 실행 모두 「한 번 더」가 종이 무대 안(`.pc-root` · `pc-course`)이었다.
