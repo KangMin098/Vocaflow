@@ -45,6 +45,17 @@ describe('PaperComplete — the book closes and the stamp lands', () => {
     expect(host.querySelector('.pc-complete')?.getAttribute('aria-label')).not.toContain('처음')
   })
 
+  it('a sprite-cell cover (island 2 word picture) shows one cell, and its load probe stays hidden even under img display rules (27차)', async () => {
+    await render(props({ bookCover: '/kids/media/letter-island/words-01.webp#cell=2,1,4,4' }))
+    const cover = host.querySelector<HTMLElement>('.pc-complete-cover[data-cover-cell]')!
+    expect(cover).not.toBeNull()
+    const cell = cover.querySelector<HTMLElement>('span[aria-hidden]')!
+    expect(cell.style.backgroundSize).toBe('400% 400%')
+    expect(cell.style.backgroundImage).toContain('words-01.webp')
+    expect(cell.style.backgroundImage).not.toContain('#cell')
+    const probe = cover.querySelector<HTMLImageElement>('img')!
+    expect(probe.style.display).toBe('none')
+  })
   it('draws the closing book with the cover, the stamp and stars rising to the sky', async () => {
     await render(props())
     const book = host.querySelector('.pc-complete-book')!

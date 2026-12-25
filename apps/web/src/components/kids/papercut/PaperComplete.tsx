@@ -146,7 +146,7 @@ function Cover({ src, onFail, on }: { src: string; onFail: () => void; on?: bool
   // 그림판 한 칸(섬 2 낱말 그림): 종이 바탕 가운데 정사각 칸으로 오려 보인다. 못 읽었는지는 숨긴 <img> 로 안다.
   if (cell) return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover" data-cover-cell="" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fbf4e4' }}>
     <span aria-hidden="true" style={{ width: '82%', aspectRatio: '1', backgroundImage: `url(${cell.url})`, backgroundSize: `${cell.columns * 100}% ${cell.rows * 100}%`, backgroundPosition: `${cell.x / (cell.columns - 1) * 100}% ${cell.y / (cell.rows - 1) * 100}%` }} />
-    <img src={cell.url} alt="" hidden onError={onFail} />
+    <img src={cell.url} alt="" hidden style={{ display: 'none' }} onError={onFail} />
   </span>
   return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover"><img className="pc-complete-cover-img" src={src} alt="" draggable={false} onError={onFail} /></span>
 }
