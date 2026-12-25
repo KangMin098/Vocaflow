@@ -45,6 +45,7 @@ import type { DailyLimit, KidsRewardsState, RoomSlot } from '@/app/kids/_data/re
 import { autoCueSrc, replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
 import { PipDemoLayer } from './PipDemoLayer'
 import { useMotionCover } from './papercut/motion/day/useMotionCover'
+import { useWordScenes } from './papercut/motion/day/useWordScenes'
 import type { PlayMotionView } from '@/lib/play-content/motion-places'
 import { usePlayArt } from '@/lib/play-device/art-mode'
 import { PaperHome } from './papercut/PaperHome'
@@ -292,6 +293,8 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   // 활동 사이 = 톱니문(자리마다 하나로 고정). 꺼져 있으면 layer 는 null 이고 아래 advance 는 지금 그대로다.
   const stageRef = useRef<HTMLElement>(null)
   const activityCover = useMotionCover('activity', !!motion, stageRef)
+  // 방금 다룬 낱말의 뜻 장면(하루 둘까지) — 톱니문 앞에. 꺼져 있거나 계획에 없으면 곧바로 풀린다.
+  const wordScenes = useWordScenes(course, !!motion, session.index)
   useEffect(() => () => { generation.current += 1 }, [])
   useEffect(() => {
     const identity = `${courseId}:${revision}`
@@ -333,7 +336,12 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     try {
       if (onProgress) await onProgress(next.index, attempt); else saveSession(next)
       if (token !== generation.current) return
-      if (motion && next.index < activityCount) await activityCover.cover(() => { if (token === generation.current) { retryAttempt.current = null; setSession(next); setBegun(false) } })
+      if (motion && next.index < activityCount) {
+        // 낱말 뜻 장면은 맞힌 뒤에만(26차 조율 19:20) — 틀렸거나 맞고 틀림이 없는 활동(firstCorrect null) 뒤에는 그 자리를 건너뛴다
+        if (attempt.firstCorrect === true) await wordScenes.show(session.index)
+        if (token !== generation.current) return
+        await activityCover.cover(() => { wordScenes.clear(); if (token === generation.current) { retryAttempt.current = null; setSession(next); setBegun(false) } })
+      }
       else { retryAttempt.current = null; setSession(next); setBegun(false) }
       track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
     } catch { if (token === generation.current) { setSaveError(true); sayTryAgain() } }
@@ -359,6 +367,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
     {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
     {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
+    {wordScenes.layer}
     {activityCover.layer}
   </main>
   return paper ? <PapercutRoot screen="activity">{courseMain}</PapercutRoot> : courseMain

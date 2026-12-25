@@ -38,6 +38,8 @@ function fakeCover(cover: string) {
 vi.mock('@/components/kids/papercut/motion/machine/MachineMoment', () => ({ GearTransition: fakeCover('gears') }))
 vi.mock('@/components/kids/papercut/motion/castle/PaperMoment', () => ({ PaperTransition: fakeCover('doors') }))
 vi.mock('@/components/kids/papercut/motion/stage/StageMoments', () => ({ WorldTransition: fakeCover('page') }))
+// 낱말 뜻 장면은 제 시험(motion/day/__tests__/word-scenes.test.tsx)이 본다 — 여기서는 띄울 것이 없는 날로 둔다
+vi.mock('@/components/kids/papercut/motion/day/useWordScenes', () => ({ useWordScenes: () => ({ show: async () => undefined, clear: () => undefined, layer: null }) }))
 vi.mock('@/components/kids/papercut/motion/castle/GateBridge', () => ({ GateBridge: ({ onDone }: { onDone: (a: unknown[]) => void }) => { mocks.gateDone = onDone; return <div data-fake-gate="" /> } }))
 vi.mock('../PlayCompleteView', () => ({ PlayCourseFinish: () => <main data-testid="course-finish"><button type="button">Today’s book</button></main>, prefetchCourseFinish: vi.fn() }))
 
