@@ -1,0 +1,183 @@
+{
+ "made": "2026-12-25 read-only",
+ "db": "jajenrevcbmrpaliomxv",
+ "rule": "name-words.judgeNameList (§33 + 22차-3 R1·R2·g1~g3, NAME_RULE_PROPOSAL 수락 2026-12-25) on elements.page_words[].text",
+ "in_dict": "shared_dictionary(non-archived 50762) + CURRICULUM_UNITS newWords/sightWords(1597) + FUNCTION_WORDS/READ_ALOUD_FUNCTION_WORDS + -s/-ves bases",
+ "common_g3": "NAME_COMMON_DEFAULT + function words + r16 frequent-300-final + course words (1916)",
+ "hash_method": "book-bundle-hash.bundleSha256",
+ "plan_sha256": "d1cfd50d66b4dafd438b5248fb997ca382ef864ba134f724f38f91906a36b270",
+ "plan_sha_method": "sha256(JSON.stringify(rows.map(r=>[bundle_id,current_elements_sha256,names_to_add]).sort()))",
+ "counts": {
+  "books": 76,
+  "plan_rows": 4,
+  "hits_other": 0,
+  "not_in_pages": 0,
+  "dev_open_total": 85
+ },
+ "rollback": "premeet-names-apply.mts --plan <this> --rollback --commit --confirm-sha <plan_sha256> --backup <file> — names → [] where elements_sha256 = new_elements_sha256 (0 rows = changed since, do not force)",
+ "apply_command": "cd apps/web && node --env-file=D:/workspace/Vocaflow-main-serving/apps/web/.env.local --tls-max-v1.2 ../../node_modules/tsx/dist/cli.mjs --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/open-books/premeet-names-apply.mts --plan ../../scripts/play/open-books/reviews/r23/names/premeet-names-plan-r23.json --commit --confirm-sha d1cfd50d66b4dafd438b5248fb997ca382ef864ba134f724f38f91906a36b270 --backup ../../scripts/play/open-books/reviews/r23/names/premeet-names-backup-r23.json",
+ "approval": "승인 대기 — DB 쓰기(play_book_bundles.elements.premeet.names 4행 · 같은 개정 제자리 갱신 · 삭제 없음). 이 파일을 만든 실행은 쓰지 않았다.",
+ "dev_open_note": "쓰기는 같은 개정을 제자리 갱신한다(revision·status·release·dev_gates 그대로). 관문 판정(evalOpenBook)은 쓰기 전후 같다(gate_before = gate_after) — 앱 개발 열림 목록(devOpenOf)은 그대로다. 단 듣기 판정 기록(narration-audit)은 elements_sha256 에 묶이므로, 지금 열린 책(dev_open_now)은 쓰기 뒤 다시 발행·관문을 돌리면 narration.audit_stale — 새 sha 로 듣기 판정 기록을 다시 묶어야 한다(narration-audit.mts → read-aloud-release-r6.mts).",
+ "rows": [
+  {
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "title": "How Do You Sleep?",
+   "revision": 3,
+   "status": "draft",
+   "current_elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Pula"
+   ],
+   "new_elements_sha256": "f0f3657ea9f2f9d20f5d9726a82888c10c540a067e535c7d20539cf1dd75cf2a",
+   "judged": [
+    {
+     "key": "pula",
+     "where": "mid",
+     "form": "Pula",
+     "rule": "dict_mid"
+    }
+   ],
+   "latest_revision": true,
+   "dev_open_now": false,
+   "release": "dev",
+   "dev_gates": null,
+   "gate_before": {
+    "ok": false,
+    "reasons": [
+     "question.none",
+     "premeet.clip_or_point",
+     "text_picture"
+    ]
+   },
+   "gate_after": {
+    "ok": false,
+    "reasons": [
+     "question.none",
+     "premeet.clip_or_point",
+     "text_picture"
+    ]
+   },
+   "premeet_check_after": []
+  },
+  {
+   "bundle_id": "ea20651d-82a1-40e8-b4fc-f7cc586b9a6b",
+   "book_id": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+   "title": "Pip and the Yellow Bag",
+   "revision": 1,
+   "status": "draft",
+   "current_elements_sha256": "3b511cee717c62cd3da036ed14776bbf9cb86e1c587d6119bf72308826e18e81",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Pip"
+   ],
+   "new_elements_sha256": "d5c67a9746fd14e4078e2feca3cbdc0a920020550ce128f8b5d4732218812379",
+   "judged": [
+    {
+     "key": "pip",
+     "where": "mid",
+     "form": "Pip",
+     "rule": "dict_mid"
+    }
+   ],
+   "latest_revision": true,
+   "dev_open_now": true,
+   "release": "dev",
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "gate_before": {
+    "ok": true,
+    "reasons": []
+   },
+   "gate_after": {
+    "ok": true,
+    "reasons": []
+   },
+   "premeet_check_after": []
+  },
+  {
+   "bundle_id": "e62cd349-880e-436f-9483-640fa0ab0930",
+   "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "title": "Pip Is Pink",
+   "revision": 2,
+   "status": "draft",
+   "current_elements_sha256": "5a4c3084a0f7a3cd97a05b8f7b574558f9ccd26edd814b663e16eab9ca65e12f",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Pip"
+   ],
+   "new_elements_sha256": "4cd83d73685be5dad8cac7d6f7000e30b0b1ae34a88abf9f5012169389205707",
+   "judged": [
+    {
+     "key": "pip",
+     "where": "mid",
+     "form": "Pip",
+     "rule": "dict_mid"
+    }
+   ],
+   "latest_revision": true,
+   "dev_open_now": true,
+   "release": "dev",
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "gate_before": {
+    "ok": true,
+    "reasons": []
+   },
+   "gate_after": {
+    "ok": true,
+    "reasons": []
+   },
+   "premeet_check_after": []
+  },
+  {
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "title": "Sleepy Mr Sloth",
+   "revision": 4,
+   "status": "draft",
+   "current_elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Mr Sloth"
+   ],
+   "new_elements_sha256": "03c4f3b0e77871d092a5e755c562a8a9089e127612223ff7cde21e61f9c63a11",
+   "judged": [
+    {
+     "key": "mr sloth",
+     "where": "mid",
+     "form": "Mr Sloth",
+     "rule": "title"
+    }
+   ],
+   "latest_revision": true,
+   "dev_open_now": false,
+   "release": "dev",
+   "dev_gates": null,
+   "gate_before": {
+    "ok": false,
+    "reasons": [
+     "narration.clear_all",
+     "question.none",
+     "premeet.clip_or_point",
+     "text_picture"
+    ]
+   },
+   "gate_after": {
+    "ok": false,
+    "reasons": [
+     "narration.clear_all",
+     "question.none",
+     "premeet.clip_or_point",
+     "text_picture"
+    ]
+   },
+   "premeet_check_after": []
+  }
+ ],
+ "hits_other": [],
+ "not_in_pages": []
+}

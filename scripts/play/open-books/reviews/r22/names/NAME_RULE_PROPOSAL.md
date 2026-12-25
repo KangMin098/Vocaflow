@@ -1,6 +1,6 @@
 # 제안 — premeet.names 규칙 보완 (22차-3 · 2026-12-25)
 
-상태: **제안**(규칙 코드·꾸러미를 바꾸지 않음). 시험 스크립트 `names-rule.mjs` · 결과 `names-rule-test.json`(읽기 전용, 76권).
+상태: **수락·코드 적용(2026-12-25) · DB 적용은 계획 sha 승인 대기** — 코드 `apps/web/src/lib/play-factory/name-words.ts`(judgeNameList · judgeNames) · 계획 `reviews/r23/names/premeet-names-plan-r23.json`. 시험 스크립트 `names-rule.mjs` · 결과 `names-rule-test.json`(읽기 전용, 76권).
 
 ## 놓친 까닭(21차 분류)
 
