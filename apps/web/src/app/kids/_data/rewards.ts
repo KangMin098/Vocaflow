@@ -50,6 +50,26 @@ export function kidsBookIdentity(course: KidsCourse): { bookId: string; pages: n
   return { bookId, pages: book.pages.length }
 }
 
+/**
+ * R10 — 책 별은 그 아이가 그 책을 처음 끝까지 읽었을 때 한 번만(날이 바뀌어도 다시 읽기는 별 0).
+ * 별은 저장하지 않고 기록에서 매번 다시 센다. 그래서 이 날(KST) 전에 끝낸 읽기는 옛 규칙(같은 책 하루 한 번)으로
+ * 그대로 세어, 이미 받은 별·남은 별이 줄지 않게 한다. 이 날부터 끝낸 읽기는 그 책의 앞선 완독(이 날 전 포함)이 없을 때만 별.
+ */
+export const FIRST_READ_STARS_FROM = '2026-12-26'
+export function bookStars(books: readonly KidsBookReceipt[], from: string = FIRST_READ_STARS_FROM): number {
+  const done = books.filter((row): row is KidsBookReceipt & { completed_at: string } => row.completed_at !== null)
+    .map(row => ({ row, at: instant(row.completed_at) })).sort((a, b) => a.at - b.at)
+  const finishedBefore = new Set<string>(), legacyDays = new Set<string>()
+  let stars = 0
+  for (const { row } of done) {
+    const day = kstDate(row.completed_at)
+    if (day < from) { const key = `${row.book_id}:${day}`; if (!legacyDays.has(key)) { legacyDays.add(key); stars++ } }
+    else if (!finishedBefore.has(row.book_id)) stars++
+    finishedBefore.add(row.book_id)
+  }
+  return stars
+}
+
 export function previousKstWeek(now: Date): { from: string; to: string } {
   const day = kstDate(now), dayStart = dateStart(day)
   const weekday = new Date(dayStart + KST_MS).getUTCDay()
@@ -94,9 +114,10 @@ export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewar
   const completed = progress.filter(row => row.completed_at !== null)
   const firstPass = new Map<string, CurriculumQuizReceipt>()
   for (const row of [...quizzes].sort((a, b) => a.attempt_no - b.attempt_no)) if (row.score >= 4 && !firstPass.has(row.unit_id)) firstPass.set(row.unit_id, row)
+  // 리포트의 「읽은 책」(같은 책 하루 한 번)은 읽은 양이라 다시 읽기도 센다. 별은 bookStars(처음 완독만, R10).
   const finishedBooks = new Map<string, KidsBookReceipt>()
   for (const row of books) if (row.completed_at) finishedBooks.set(`${row.book_id}:${kstDate(row.completed_at)}`, row)
-  const earnedStars = new Set(completed.map(row => row.course_id)).size * 3 + firstPass.size * 5 + finishedBooks.size
+  const earnedStars = new Set(completed.map(row => row.course_id)).size * 3 + firstPass.size * 5 + bookStars(books)
   const purchasedItemIds = purchases.map(row => row.item_id)
   if (new Set(purchasedItemIds).size !== purchasedItemIds.length || purchases.some(row => ROOM_ITEMS.find(item => item.id === row.item_id)?.price !== row.price)) throw new Error('Invalid purchase receipt')
   const spentStars = purchases.reduce((sum, row) => sum + row.price, 0)
@@ -134,7 +155,7 @@ export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewar
     return {date,completedCourses:day.completedCourses,finishedBooks:day.finishedBooks,activeSeconds:day.activeSeconds}
   })
   const bookReadCounts:Record<string,number>={}
-  // Every finished read is counted; stars still deduplicate a book within one KST day.
+  // Every finished read is counted here (reading amount); stars count only a book's first finish (bookStars, R10).
   for(const row of books) if(row.completed_at) bookReadCounts[row.book_id]=(bookReadCounts[row.book_id]??0)+1
   const report: KidsGuardianReport = { today: period(today, today), lastWeek: period(week.from, week.to), month:period(monthStart,today),calendar,bookReadCounts,currentWords: words(courses[index]), nextWords: index >= 0 ? words(courses[index + 1]) : [], exposureOnly: true }
   return { available: true, earnedStars, spentStars, balance: earnedStars - spentStars, purchasedItemIds, equipped, items: ROOM_ITEMS, timeBudget, report, mission: projectPlayMission(progress, now),

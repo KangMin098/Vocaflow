@@ -185,7 +185,7 @@ export function KidsBookReplay({ activity, play, stopAudio, onClose, onBookBegin
     <button type="button" className="kids-button kids-dialog-close" aria-label="그림책 닫기" onClick={onClose}><X /></button>
     <KidsActivityView stopAudio={stopAudio} key={activity.id} activity={activity} play={play} playingAudio={playingAudio} audioPosition={audioPosition} onComplete={onClose} onBookBegin={onBookBegin} onBookPage={onBookPage} />
     {audioRecovery}
-    <p className="kids-sr">다시 읽기는 코스 위치를 바꾸지 않아요.{onBookPage ? ' 같은 책을 끝까지 읽은 별은 하루 한 번이에요.' : ' 완료 별을 바꾸지 않아요.'}</p>
+    <p className="kids-sr" lang="en">Reading again keeps your place in the course.{onBookPage ? ' A book gives a star only the first time you finish it.' : ' Your stars stay the same.'}</p>
   </dialog>
 }
 
