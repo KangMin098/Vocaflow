@@ -1,0 +1,3792 @@
+{
+ "made_at": "2026-12-25",
+ "made_by": "claude-opus-5-5 subagents (draft) · checked by main session",
+ "source": "Vocaflow-play-method-admin scripts/play/open-books/reviews r12/r13 (two-AI passed)",
+ "books": [
+  {
+   "sid": "unit-fit3-i3-l12-u2",
+   "unitNo": 8,
+   "source": "r13",
+   "title": "A Clean Place to Play",
+   "backdrop": "on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "ball = one round plain solid RED paper ball (no pattern)",
+    "puppy = one small light-brown paper puppy with floppy ears",
+    "room = one small cut-away paper room (two walls + floor) with one bed, one book and one lamp, standing on the grass",
+    "toys = one small brown teddy bear + a few stacked coloured building blocks",
+    "place = the same green paper grass on every page; window page = one paper house wall standing on the grass",
+    "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "곰 인형은 어느 그림에 있었나요?",
+    "target": "teddy bear",
+    "choicePages": [
+     5,
+     6,
+     7
+    ],
+    "answerPage": 7
+   },
+   "newMasters": {
+    "l12u2-ball": {
+     "from": "unit-fit3-i3-l12-u2/p1"
+    },
+    "l12u2-room": {
+     "from": "unit-fit3-i3-l12-u2/p6"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "A red ball! I plan to play ball.",
+     "scene": "one single round plain solid RED paper ball (one solid red colour, no pattern), large and centered, resting on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book. Only the ball, the grass and the sky, no characters, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "ball, exactly 1, plain solid red, no pattern, on the grass",
+      "grass and light-blue sky clearly visible"
+     ],
+     "not": [
+      "a second ball",
+      "a soccer pattern",
+      "any character kicking it"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "The park! Is the park a clean place?",
+     "scene": "a small paper PARK: on the LEFT the SAME tree as the tree master, in the middle one plain wooden paper park bench, and one winding light-sand paper path running through the grass, on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book. The park is empty and tidy. Only the tree, the bench and the path, no characters, no ball, no litter.",
+     "masters": [
+      "tree"
+     ],
+     "chain": true,
+     "must": [
+      "park: 1 tree (tree master), 1 bench, 1 winding path",
+      "empty and tidy"
+     ],
+     "not": [
+      "the red ball",
+      "litter",
+      "any character"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Grass! Can we play ball on the grass?",
+     "scene": "a wide close view of fresh GREEN paper GRASS: many layered cut-paper grass blades filling the lower half, large and clearly readable, on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book. Only the grass and the sky, no ball, no characters, no flowers, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "a wide patch of layered green paper grass blades"
+     ],
+     "not": [
+      "the red ball",
+      "flowers",
+      "any character"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Rain! Can we play in the rain?",
+     "scene": "the SAME rain as the rain master: two soft grey paper rain clouds with many falling blue paper raindrops, falling onto the grass, on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book. Only the clouds, the raindrops and the grass, no characters, no ball, no umbrella, no puddle characters.",
+     "masters": [
+      "rain"
+     ],
+     "chain": true,
+     "must": [
+      "rain (rain master): grey paper clouds and many blue raindrops falling on the grass"
+     ],
+     "not": [
+      "the red ball",
+      "umbrella",
+      "any character",
+      "lightning"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "A window! Close the window!",
+     "scene": "one plain paper house wall standing on the grass with one single large WINDOW in it, the window wide OPEN (both paper shutters swung fully outward), large and centered, on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book. Nobody is closing it. Only the wall and the open window, no characters, no rain, no toys, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "window, exactly 1, wide open, in a plain paper house wall on the grass"
+     ],
+     "not": [
+      "the window closed",
+      "a hand or character at the window",
+      "teddy bear",
+      "toys",
+      "rain"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "A room! Is the room a clean place?",
+     "scene": "one small cut-away paper ROOM (two plain pale-yellow paper walls and a light-wood paper floor, like an open doll-house room) standing on the grass, large and centered, on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book; inside: one small bed with a blue blanket, one closed book on the bed and one small lamp beside it; the room is neat and tidy. Only the room with the bed, the book and the lamp, no characters, no toys, no teddy bear, no ball.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one cut-away paper room standing on the grass",
+      "inside: 1 bed, 1 book, 1 lamp, neat"
+     ],
+     "not": [
+      "teddy bear",
+      "building blocks or other toys",
+      "the red ball",
+      "any character"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "Toys! Can we play with the toys?",
+     "scene": "the SAME room as the l12u2-room master standing on the grass, on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book; on its floor, large and clearly readable: one small brown paper TEDDY BEAR sitting, and beside it a small stack of coloured paper building blocks (red, yellow, blue cubes with no letters or numbers). Only the room, the teddy bear and the blocks, no characters, no ball.",
+     "masters": [
+      "l12u2-room"
+     ],
+     "chain": true,
+     "must": [
+      "teddy bear, exactly 1, brown, sitting on the room floor",
+      "a small stack of plain coloured blocks (no letters)",
+      "the room (l12u2-room master)"
+     ],
+     "not": [
+      "letters or numbers on the blocks",
+      "the red ball",
+      "any character playing"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "A puppy and a ball! I am glad.",
+     "scene": "two things side by side, both large and clearly readable, on the same simple green paper grass under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same grass and sky on every page of this book: on the LEFT one small light-brown paper PUPPY with floppy ears, sitting and smiling, its head and eyes turned toward the ball (not at the viewer); on the RIGHT the SAME red ball as the l12u2-ball master. Only the puppy and the ball, no other characters, no toys, no room.",
+     "masters": [
+      "l12u2-ball"
+     ],
+     "chain": true,
+     "must": [
+      "puppy, exactly 1, small light-brown, left, looking at the ball (not at the viewer)",
+      "the red ball (l12u2-ball master), exactly 1, right"
+     ],
+     "not": [
+      "a second ball",
+      "teddy bear",
+      "the puppy chewing or carrying the ball"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l12-u3",
+   "unitNo": 9,
+   "source": "r12",
+   "title": "Can I Draw It?",
+   "backdrop": "on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "paper = one small neat stack of plain white drawing paper sheets (blank)",
+    "pencil = one long yellow paper pencil with a pink eraser",
+    "sun = the sun master as a flat cut-paper object (no glow, no light rays across the sky)",
+    "tree = the tree master, big · car = the car master colored all red · baby = the baby master",
+    "road = one long curving grey paper road",
+    "place = the same light-green paper meadow on every page; nothing is drawn on the paper",
+    "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+   ],
+   "question": {
+    "prompt_ko": "장미는 어느 그림에 있었나요?",
+    "target": "rose",
+    "choicePages": [
+     2,
+     6,
+     7
+    ],
+    "answerPage": 6
+   },
+   "newMasters": {
+    "l12u3-paper": {
+     "from": "unit-fit3-i3-l12-u3/p1"
+    },
+    "l12u3-pencil": {
+     "from": "unit-fit3-i3-l12-u3/p1"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Paper and a pencil! Can I draw?",
+     "scene": "two things side by side, both large and clearly readable, lying flat on the meadow seen from slightly above, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book: on the LEFT one small neat stack of plain BLANK white drawing PAPER sheets, on the RIGHT one long yellow paper PENCIL with a pink eraser lying beside it. Nothing is drawn on the paper. Only the paper and the pencil, no characters, no hands, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "paper: 1 small stack of blank white sheets",
+      "pencil, exactly 1, yellow with pink eraser"
+     ],
+     "not": [
+      "any drawing on the paper",
+      "hands",
+      "crayons or other pencils"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Can I draw the bright sun? I can try!",
+     "scene": "the SAME sun as the sun master, as one flat cut-paper sun object with a round yellow face and short paper ray points, large and centered high above the meadow, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The sky colour stays the same flat light blue — no glow, no light beams. Only the paper sun, the sky and the meadow, no characters, no rose, no other objects.",
+     "masters": [
+      "sun"
+     ],
+     "chain": true,
+     "must": [
+      "sun (sun master), exactly 1, flat yellow cut-paper object, large",
+      "same flat light-blue sky, no glow"
+     ],
+     "not": [
+      "rose",
+      "a glowing halo or light beams",
+      "paper or pencil"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Can I draw a big tree? Trees grow and grow!",
+     "scene": "the SAME tree as the tree master but BIG and tall, large and centered, standing on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the one tree, no characters, no other trees, no other objects.",
+     "masters": [
+      "tree"
+     ],
+     "chain": true,
+     "must": [
+      "tree (tree master), exactly 1, big and tall, on the meadow"
+     ],
+     "not": [
+      "a second tree",
+      "fruit",
+      "any character"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Can I draw a red car? I think Dad can drive it!",
+     "scene": "the SAME car as the car master but colored bright RED all over, side view, large and centered, standing on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The car is empty and parked. Only the car, no driver, no Dad, no characters, no road, no other objects.",
+     "masters": [
+      "car"
+     ],
+     "chain": true,
+     "must": [
+      "car (car master shape), exactly 1, all red, side view, empty"
+     ],
+     "not": [
+      "Dad or any driver",
+      "a road",
+      "a second car"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "Can I draw a long road? I think a car can travel on it.",
+     "scene": "one long curving grey paper ROAD with a thin white dashed centre line (just short dashes, no letters), winding from the front into the distance across on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The road is empty. Only the road, the meadow and the sky, no car, no characters, no signs.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "road, 1, long and curving, grey, empty"
+     ],
+     "not": [
+      "a car on the road",
+      "road signs",
+      "any character"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Can I draw a pretty red rose? I can try!",
+     "scene": "one single pretty RED paper ROSE with layered red paper petals, one green stem and two green leaves, growing upright, large and centered, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the one rose, no other flowers, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "rose, exactly 1, red layered petals, green stem and leaves"
+     ],
+     "not": [
+      "other flowers",
+      "a vase",
+      "any character"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "This is a baby. Can the baby draw?",
+     "scene": "the SAME baby as the baby master, sitting on the meadow, smiling, large and centered, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The baby holds nothing. Only the baby, no pencil, no paper, no rose, no other characters or objects.",
+     "masters": [
+      "baby"
+     ],
+     "chain": true,
+     "must": [
+      "baby (baby master), exactly 1, sitting, smiling, empty hands"
+     ],
+     "not": [
+      "rose",
+      "a pencil",
+      "paper",
+      "grown-up characters"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "The baby and a pencil! Try it, brave baby!",
+     "scene": "the SAME baby as the baby master sitting on the meadow on the LEFT, its head, eyes and body turned toward the pencil (not at the viewer), and on the RIGHT, lying on the meadow in front of the baby, the SAME pencil as the l12u3-pencil master, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The baby is not drawing yet. Only the baby and the pencil, no paper, no other characters or objects.",
+     "masters": [
+      "baby",
+      "l12u3-pencil"
+     ],
+     "chain": true,
+     "must": [
+      "baby (baby master), left, looking at the pencil (not at the viewer)",
+      "the yellow pencil (l12u3-pencil master), exactly 1, right"
+     ],
+     "not": [
+      "paper",
+      "any drawing",
+      "a second pencil"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "I think the baby can draw the sun. We can draw and draw!",
+     "scene": "the SAME stack of blank white drawing paper as the l12u3-paper master, a little bigger stack, lying flat on the meadow seen from slightly above, large and centered, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Nothing is drawn on the paper. Only the paper, no baby, no pencil, no characters, no other objects.",
+     "masters": [
+      "l12u3-paper"
+     ],
+     "chain": true,
+     "must": [
+      "paper stack (l12u3-paper master), blank white, on the meadow"
+     ],
+     "not": [
+      "a sun drawn on the paper",
+      "the baby",
+      "a pencil"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l12-u4",
+   "unitNo": 10,
+   "source": "r12",
+   "title": "Stop and Smile!",
+   "backdrop": "on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book",
+   "refPage": 1,
+   "look": [
+    "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+    "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+    "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+    "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+    "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+   ],
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "target": "fish",
+    "choicePages": [
+     3,
+     4,
+     5
+    ],
+    "answerPage": 4
+   },
+   "newMasters": {},
+   "pages": [
+    {
+     "n": 1,
+     "text": "This is a camera. Stand and smile!",
+     "scene": "one single blue paper CAMERA with one round black lens, standing on a small three-legged paper stand, large and centered, seen from the side so the lens points to the right, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the camera and its stand, no characters, no photos, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "camera, exactly 1, blue with round black lens, on a three-legged stand",
+      "mint wall and wood floor visible"
+     ],
+     "not": [
+      "any character",
+      "photos or a flash burst",
+      "a second camera"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Stop, cat! Stay and smile.",
+     "scene": "the SAME orange paper cat as the cat master, sitting still with a big happy smile, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the cat, no camera, no other animals, no fishbowl, no other objects.",
+     "masters": [
+      "cat"
+     ],
+     "chain": true,
+     "must": [
+      "cat (cat master), exactly 1, sitting, smiling"
+     ],
+     "not": [
+      "fish or a fishbowl",
+      "the camera",
+      "other animals"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Stop, dog! The dog is happy.",
+     "scene": "the SAME brown paper dog as the dog master, standing still with a big happy smile and its tongue a little out, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the dog, no camera, no other animals, no fishbowl, no other objects.",
+     "masters": [
+      "dog"
+     ],
+     "chain": true,
+     "must": [
+      "dog (dog master), exactly 1, standing, happy smile"
+     ],
+     "not": [
+      "fish or a fishbowl",
+      "the cat",
+      "the camera"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Swim, fish! Swim and smile!",
+     "scene": "one round clear paper FISHBOWL of light-blue water standing on the floor, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book; inside it the SAME fish as the fish master swimming, with a happy smile. Only the fishbowl and the one fish, no other animals, no camera, no other objects.",
+     "masters": [
+      "fish"
+     ],
+     "chain": true,
+     "must": [
+      "fish (fish master), exactly 1, smiling, swimming in one round clear fishbowl of water"
+     ],
+     "not": [
+      "a second fish",
+      "the cat or other animals",
+      "the camera"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "Stop, monkey! Stay and smile.",
+     "scene": "one small brown paper MONKEY with a beige face and a long curly tail, sitting on the floor with a happy smile, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the monkey, no tree, no banana, no fishbowl, no other animals or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "monkey, exactly 1, brown with beige face, sitting, smiling"
+     ],
+     "not": [
+      "fish or a fishbowl",
+      "banana",
+      "tree"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Stop, rabbit! Stand and smile.",
+     "scene": "one white paper RABBIT with long upright ears and a pink nose, standing up on its back legs with a happy smile, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the rabbit, no carrot, no other animals or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "rabbit, exactly 1, white, long ears, standing up, smiling"
+     ],
+     "not": [
+      "carrot",
+      "other animals",
+      "the camera"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "Stop, family! Stand, stay, and smile!",
+     "scene": "the SAME family of four axolotls as the family4 master (each in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head), standing still side by side in a row, all smiling, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the family of four, no camera, no animals, no other objects.",
+     "masters": [
+      "family4"
+     ],
+     "chain": true,
+     "must": [
+      "family (family4 master), exactly 4 axolotls, standing in a row, all smiling"
+     ],
+     "not": [
+      "a fifth member",
+      "animals",
+      "the camera"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "Speak, baby! The baby is happy.",
+     "scene": "the SAME baby as the baby master, sitting on the floor with a big happy open-mouth smile, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the baby, no other characters, no toys, no other objects.",
+     "masters": [
+      "baby"
+     ],
+     "chain": true,
+     "must": [
+      "baby (baby master), exactly 1, sitting, big happy smile"
+     ],
+     "not": [
+      "grown-up characters",
+      "toys",
+      "speech bubble"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "Stop and smile! This is a happy face.",
+     "scene": "a close-up of the HAPPY FACE of the SAME axolotl kid as the kid master (in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head), head and shoulders, big wide smile, large and centered, on the same plain floor of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer) in front of the same plain soft-mint paper photo-studio wall (about #CFEBDD), evenly lit — the same floor and wall on every page of this book. Only the one happy face, no other characters, no camera, no other objects.",
+     "masters": [
+      "kid"
+     ],
+     "chain": true,
+     "must": [
+      "kid (kid master) face close-up, exactly 1, big wide smile"
+     ],
+     "not": [
+      "Pip",
+      "other characters",
+      "the camera"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l12-u5",
+   "unitNo": 11,
+   "source": "r12",
+   "title": "I Want a Kind Friend",
+   "backdrop": "on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+    "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+    "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+    "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+    "place = the same green paper meadow on every page",
+    "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "편지는 어느 그림에 있었나요?",
+    "target": "letter",
+    "choicePages": [
+     3,
+     6,
+     7
+    ],
+    "answerPage": 6
+   },
+   "newMasters": {
+    "l12u5-boy": {
+     "from": "unit-fit3-i3-l12-u5/p1"
+    },
+    "l12u5-girl": {
+     "from": "unit-fit3-i3-l12-u5/p8"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "I want a friend. Can I find a kind friend?",
+     "scene": "one pink paper axolotl BOY in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt, full body, standing on the meadow with one hand raised high, smiling, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. He is alone. Only the boy, no other characters, no animals, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "axolotl boy, exactly 1, blue t-shirt, one hand raised, alone, 3 gill stalks each side"
+     ],
+     "not": [
+      "a friend or second character",
+      "animals",
+      "Pip"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "This is a horse. I think it is fast.",
+     "scene": "the SAME horse as the horse master, standing on the meadow side view, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The horse is standing, not running. Only the horse, no rider, no characters, no other animals or objects.",
+     "masters": [
+      "horse"
+     ],
+     "chain": true,
+     "must": [
+      "horse (horse master), exactly 1, standing, side view"
+     ],
+     "not": [
+      "a rider",
+      "motion lines",
+      "other animals"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "This is a rabbit. I think it is soft.",
+     "scene": "one soft white paper RABBIT with long ears and a fluffy round tail, sitting on the meadow, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the rabbit, no envelope, no letter, no characters, no other animals or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "rabbit, exactly 1, white, long ears, sitting"
+     ],
+     "not": [
+      "a letter or envelope",
+      "carrot",
+      "other animals"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I think the lion can hunt. I want a kind friend!",
+     "scene": "the SAME lion as the lion master, sitting calmly on the meadow, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The lion is not hunting. Only the lion, no prey, no other animals, no characters, no other objects.",
+     "masters": [
+      "lion"
+     ],
+     "chain": true,
+     "must": [
+      "lion (lion master), exactly 1, sitting calmly"
+     ],
+     "not": [
+      "prey or other animals",
+      "the lion running or pouncing",
+      "the boy"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "Can the duck talk? I think it can walk.",
+     "scene": "the SAME duck as the duck master, standing on the meadow on its two feet, beak closed, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the duck, no water, no other animals, no characters, no other objects.",
+     "masters": [
+      "duck"
+     ],
+     "chain": true,
+     "must": [
+      "duck (duck master), exactly 1, standing on the meadow, beak closed"
+     ],
+     "not": [
+      "water or a pond",
+      "ducklings",
+      "speech bubble"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I want to send my friend a letter.",
+     "scene": "one single white paper ENVELOPE LETTER, closed, with one small red paper heart seal on the flap and no writing at all, lying on the meadow seen from slightly above, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the one letter, no hands, no characters, no mailbox, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "letter, exactly 1, closed white envelope with a small red heart seal, no writing"
+     ],
+     "not": [
+      "writing or stamps with text",
+      "hands",
+      "a mailbox"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I think the bird can find a friend!",
+     "scene": "the SAME paper bird as the bird master but colored bright YELLOW all over, perched on one short plain paper fence post on the meadow, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. It is alone. Only the one bird and the post, no envelope, no letter, no other birds, no characters.",
+     "masters": [
+      "bird"
+     ],
+     "chain": true,
+     "must": [
+      "bird (bird master shape), exactly 1, all yellow, on a fence post, alone"
+     ],
+     "not": [
+      "a letter or envelope",
+      "a second bird",
+      "a nest"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "This is a girl. I think she is kind and honest.",
+     "scene": "one pink paper axolotl GIRL in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow, full body, standing on the meadow with a gentle kind smile, large and centered, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the girl, no boy, no other characters, no animals, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "axolotl girl, exactly 1, yellow dress, red bow, kind smile, 3 gill stalks each side"
+     ],
+     "not": [
+      "the boy",
+      "animals",
+      "Pip"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "A boy and a girl! We can walk and talk.",
+     "scene": "two axolotls side by side, both full body and clearly readable, standing on the meadow, on the same simple green paper meadow under the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book: on the LEFT the SAME boy as the l12u5-boy master (blue t-shirt), on the RIGHT the SAME girl as the l12u5-girl master (yellow dress, red bow); both smiling, turned a little toward each other. Only the boy and the girl, no animals, no other characters or objects.",
+     "masters": [
+      "l12u5-boy",
+      "l12u5-girl"
+     ],
+     "chain": true,
+     "must": [
+      "boy (l12u5-boy master) left",
+      "girl (l12u5-girl master) right",
+      "both smiling, turned a little toward each other"
+     ],
+     "not": [
+      "animals",
+      "a letter",
+      "a third character"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l12-u6",
+   "unitNo": 12,
+   "source": "r12",
+   "title": "We Plan to Travel",
+   "backdrop": "on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "family = the family4 master (four axolotls)",
+    "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+    "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+    "shoe = the shoe master shape colored all yellow, exactly one",
+    "place = the same green paper ground on every page",
+    "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "택시는 어느 그림에 있었나요?",
+    "target": "taxi",
+    "choicePages": [
+     2,
+     6,
+     7
+    ],
+    "answerPage": 6
+   },
+   "newMasters": {
+    "l12u6-shoe": {
+     "from": "unit-fit3-i3-l12-u6/p7"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "We plan to travel. We want to start!",
+     "scene": "the SAME family of four axolotls as the family4 master (each in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head), full body, standing side by side on the ground, all smiling, large and centered, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. They carry nothing and are not moving. Only the family of four, no vehicles, no suitcases, no other objects.",
+     "masters": [
+      "family4"
+     ],
+     "chain": false,
+     "must": [
+      "family (family4 master), exactly 4 axolotls, standing, smiling",
+      "green ground and light-blue sky visible"
+     ],
+     "not": [
+      "any vehicle",
+      "suitcases",
+      "a fifth member"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "This is a train. Is it fast?",
+     "scene": "the SAME train as the train master, side view, standing on one short straight paper track across the ground, large and centered, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. The train is empty. Only the train and its track, no passengers, no characters, no other vehicles.",
+     "masters": [
+      "train"
+     ],
+     "chain": true,
+     "must": [
+      "train (train master), exactly 1, on a short track, empty"
+     ],
+     "not": [
+      "taxi",
+      "passengers or driver",
+      "other vehicles"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "This is a yellow bus. I think it is slow.",
+     "scene": "one single YELLOW paper BUS with a row of plain square windows and black round wheels, side view, parked on the ground, large and centered, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. The bus is empty. Only the bus, no driver, no passengers, no signs, no other vehicles.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "bus, exactly 1, yellow, side view, empty"
+     ],
+     "not": [
+      "taxi",
+      "driver or passengers",
+      "text on the bus"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Can we travel in a boat? I want to try!",
+     "scene": "the SAME boat as the boat master (one small sailboat with one white triangle sail), floating on one small calm strip of blue paper water lying across the ground, large and centered, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. The boat is empty. Only the boat and the water, no characters, no other boats.",
+     "masters": [
+      "boat"
+     ],
+     "chain": true,
+     "must": [
+      "boat (boat master), exactly 1, small sailboat floating on blue water",
+      "empty"
+     ],
+     "not": [
+      "anyone in the boat",
+      "a big ship",
+      "a second boat"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "This is a red bike. I think it is fast!",
+     "scene": "one single RED paper BICYCLE with two black round wheels, side view, standing on its kickstand on the ground, large and centered, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. Nobody is riding it. Only the bike, no rider, no characters, no other vehicles.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "bike, exactly 1, red, two wheels, side view, no rider"
+     ],
+     "not": [
+      "a rider",
+      "taxi",
+      "motion lines"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Stop, taxi, stop! We want to travel!",
+     "scene": "one single YELLOW paper TAXI car with a plain black-and-white checked stripe along its side and one plain small roof light (no letters), side view, stopped on the ground, large and centered, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. The taxi is empty. Only the taxi, no driver, no family, no characters, no other vehicles.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "taxi, exactly 1, yellow with checked stripe and roof light, stopped, empty"
+     ],
+     "not": [
+      "letters on the roof light",
+      "driver or family",
+      "the yellow bus"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "This is a yellow shoe. We can walk!",
+     "scene": "the SAME shoe as the shoe master but colored YELLOW all over, exactly one shoe, standing on the ground side view, large and centered, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. Only the one shoe, no foot in it, no characters, no taxi, no other objects.",
+     "masters": [
+      "shoe"
+     ],
+     "chain": true,
+     "must": [
+      "shoe (shoe master shape), exactly 1, all yellow, on the ground"
+     ],
+     "not": [
+      "taxi",
+      "a second shoe",
+      "a foot inside"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "My family and a shoe! We can walk, talk, and smile!",
+     "scene": "the SAME family of four axolotls as the family4 master (each in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head), full body, standing side by side on the LEFT, all smiling, and on the RIGHT the SAME one yellow shoe as the l12u6-shoe master standing on the ground, on the same simple green paper ground under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same ground and sky on every page of this book. Only the family of four and the one shoe, no vehicles, no other objects.",
+     "masters": [
+      "family4",
+      "l12u6-shoe"
+     ],
+     "chain": true,
+     "must": [
+      "family (family4 master), 4 axolotls, smiling, left",
+      "the yellow shoe (l12u6-shoe master), exactly 1, right"
+     ],
+     "not": [
+      "a second loose shoe",
+      "any vehicle",
+      "a fifth member"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l13-u1",
+   "unitNo": 13,
+   "source": "r13",
+   "title": "We Make a Cake",
+   "backdrop": "on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book",
+   "refPage": 1,
+   "look": [
+    "kitchen = one white paper oven with one red pot on top, on the counter",
+    "butter = one yellow block of butter on one small white plate · egg = the egg master · milk = the milk master (one cup of milk)",
+    "banana = one single yellow paper banana · clock = one round red paper clock with plain hands and NO numbers",
+    "cake = the cake master with a few plain candles on top · puppy = one small light-brown paper puppy with floppy ears · bone = one white paper bone",
+    "place = the same light-wood paper counter top (seen from slightly above) and the same plain warm-cream paper kitchen wall (about #F3E6C8) on every page; no window, no sun"
+   ],
+   "question": {
+    "prompt_ko": "바나나는 어느 그림에 있었나요?",
+    "target": "banana",
+    "choicePages": [
+     4,
+     5,
+     6
+    ],
+    "answerPage": 5
+   },
+   "newMasters": {
+    "l13u1-cake": {
+     "from": "unit-fit3-i3-l13-u1/p7"
+    },
+    "l13u1-puppy": {
+     "from": "unit-fit3-i3-l13-u1/p8"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "The kitchen! I hope to bake a cake.",
+     "scene": "a small paper KITCHEN corner, large and centered, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book: one white paper oven with a closed oven door and plain round knobs (no numbers), with one red paper pot standing on top of it. The oven is cold and empty. Only the oven and the pot, no characters, no cake, no food, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "kitchen: 1 white oven with 1 red pot on top",
+      "cream wall and wood counter visible"
+     ],
+     "not": [
+      "a cake",
+      "food",
+      "any character"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Butter! Can I take the butter?",
+     "scene": "one yellow paper block of BUTTER on one small round white paper plate, large and centered on the counter, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the butter and the plate, no knife, no hands, no other food or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "butter, exactly 1 yellow block, on 1 small white plate"
+     ],
+     "not": [
+      "knife",
+      "hands",
+      "other food"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "An egg! Can I take the egg?",
+     "scene": "the SAME egg as the egg master, one single whole white egg, lying on the counter, large and centered, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the one egg, no bowl, no hands, no other food or objects.",
+     "masters": [
+      "egg"
+     ],
+     "chain": true,
+     "must": [
+      "egg (egg master), exactly 1, white, whole"
+     ],
+     "not": [
+      "a cracked egg",
+      "a second egg",
+      "bowl"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Milk! Can I take the milk?",
+     "scene": "the SAME milk as the milk master (one cup of white milk), standing on the counter, large and centered, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the one cup of milk, no banana, no hands, no other food or objects.",
+     "masters": [
+      "milk"
+     ],
+     "chain": true,
+     "must": [
+      "milk (milk master), exactly 1 cup, on the counter"
+     ],
+     "not": [
+      "banana",
+      "a second cup",
+      "other food"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "A banana! Can I take the banana?",
+     "scene": "one single curved YELLOW paper BANANA lying on the counter, large and centered, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the one banana, no bunch, no plate, no hands, no other food or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "banana, exactly 1, yellow, on the counter"
+     ],
+     "not": [
+      "a bunch of bananas",
+      "plate",
+      "other food"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Is it late? Can we make the cake?",
+     "scene": "one single round red paper CLOCK with a white face, two plain black hands and NO numbers or marks, hanging on the cream kitchen wall above the empty counter, large and centered, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the clock, no banana, no cake, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "clock, exactly 1, round red with white face, two hands, no numbers"
+     ],
+     "not": [
+      "numbers on the clock",
+      "banana",
+      "cake"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "A cake! Can we take the cake to Dad?",
+     "scene": "the SAME cake as the cake master with a few plain paper candles standing on top (candles unlit), one single cake, large and centered on the counter, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the one cake, no Dad, no characters, no plates, no other food.",
+     "masters": [
+      "cake"
+     ],
+     "chain": true,
+     "must": [
+      "cake (cake master), exactly 1, with a few unlit candles, on the counter"
+     ],
+     "not": [
+      "Dad or any character",
+      "a slice cut out",
+      "other food"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "A puppy! Can we save the cake?",
+     "scene": "one small light-brown paper PUPPY with floppy ears, sitting on the counter with a happy smile, large and centered, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the puppy, no cake, no bone, no other characters or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "puppy, exactly 1, small light-brown, floppy ears, smiling"
+     ],
+     "not": [
+      "the cake",
+      "a bone",
+      "other animals"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "A cake and a puppy! Is the cake safe?",
+     "scene": "two things on the counter, both large and clearly readable, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book: on the LEFT the SAME puppy as the l13u1-puppy master sitting, its head, eyes and body turned toward the cake (not at the viewer); on the RIGHT the SAME cake with candles as the l13u1-cake master, whole and untouched. Only the puppy and the cake, no bone, no other characters or objects.",
+     "masters": [
+      "l13u1-puppy",
+      "l13u1-cake"
+     ],
+     "chain": true,
+     "must": [
+      "puppy (l13u1-puppy master), left, looking at the cake (not at the viewer)",
+      "cake (l13u1-cake master), right, whole and untouched"
+     ],
+     "not": [
+      "the puppy eating the cake",
+      "a bone",
+      "crumbs"
+     ]
+    },
+    {
+     "n": 10,
+     "text": "A bone! Take the bone, puppy!",
+     "scene": "one single white paper dog BONE, large and centered, lying on the counter, on the same plain counter top of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain warm-cream paper kitchen wall (about #F3E6C8), evenly lit — the same counter and wall on every page of this book. Only the bone, no puppy, no cake, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "bone, exactly 1, white, on the counter"
+     ],
+     "not": [
+      "the puppy",
+      "the cake",
+      "a second bone"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l13-u2",
+   "unitNo": 14,
+   "source": "r12",
+   "title": "It Is Time to Hike",
+   "backdrop": "on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+    "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+    "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+    "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+    "mom = the mom master",
+    "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+    "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+   ],
+   "question": {
+    "prompt_ko": "물은 어느 그림에 있었나요?",
+    "target": "water",
+    "choicePages": [
+     4,
+     5,
+     2
+    ],
+    "answerPage": 4
+   },
+   "newMasters": {},
+   "pages": [
+    {
+     "n": 1,
+     "text": "The sun is bright. It is time to hike!",
+     "scene": "the SAME sun as the sun master, as one flat cut-paper sun object with a round yellow face and short paper ray points, large, high above the meadow, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The sky colour stays the same flat light blue — no glow, no light beams. Only the paper sun, the sky and the meadow, no characters, no other objects.",
+     "masters": [
+      "sun"
+     ],
+     "chain": false,
+     "must": [
+      "sun (sun master), exactly 1, flat yellow cut-paper object",
+      "same flat light-blue sky and green meadow, no glow"
+     ],
+     "not": [
+      "a glowing halo or light beams",
+      "any character",
+      "clouds"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "I like to hike. It is fun!",
+     "scene": "one pink paper axolotl BOY in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt, full body, standing on the meadow, waving one hand and smiling, large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. He holds nothing. Only the boy, no bag, no cup, no water, no other characters or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "axolotl boy, exactly 1, orange t-shirt, waving, smiling, empty hands"
+     ],
+     "not": [
+      "water or a cup",
+      "a bag",
+      "Pip"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "This is my green bag. I decide to take it.",
+     "scene": "the SAME bag as the bag master but colored GREEN all over, one single bag standing on the meadow, large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the one green bag, no hands, no characters, no water bottle, no other objects.",
+     "masters": [
+      "bag"
+     ],
+     "chain": true,
+     "must": [
+      "bag (bag master shape), exactly 1, green, on the meadow"
+     ],
+     "not": [
+      "a water bottle or cup",
+      "hands",
+      "a second bag"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I decide to take water. I like ice in my water!",
+     "scene": "the SAME water as the water master: one clear paper cup of light-blue water, standing on one flat paper rock on the meadow, large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. There is no ice. Only the one cup of water, no hands, no characters, no other objects.",
+     "masters": [
+      "water"
+     ],
+     "chain": true,
+     "must": [
+      "water (water master), exactly 1 cup of blue water"
+     ],
+     "not": [
+      "ice cubes",
+      "a second cup",
+      "hands"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "This is my shoe. It is a nice yellow shoe.",
+     "scene": "the SAME shoe as the shoe master but colored YELLOW all over, exactly one shoe, standing on the meadow side view, large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the one shoe, no foot in it, no water, no characters, no other objects.",
+     "masters": [
+      "shoe"
+     ],
+     "chain": true,
+     "must": [
+      "shoe (shoe master shape), exactly 1, all yellow"
+     ],
+     "not": [
+      "water or a cup",
+      "a second shoe",
+      "a foot inside"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "This is the map. I like the map!",
+     "scene": "one single folded paper MAP opened flat on the meadow, seen from slightly above, showing simple green and blue paper patches and one red dashed path (no letters, no numbers, no symbols with text), large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the map, no hands, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "map, exactly 1, opened flat, green and blue patches, a dashed path, no letters"
+     ],
+     "not": [
+      "letters or numbers on the map",
+      "hands",
+      "a compass"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "This is a big mountain. I hope we arrive on time!",
+     "scene": "one single BIG layered green paper MOUNTAIN with a small white paper snow cap, large and centered, rising from the meadow, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the one mountain, no characters, no path of hikers, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "mountain, exactly 1, big, layered green with white cap"
+     ],
+     "not": [
+      "hikers or any character",
+      "a second mountain",
+      "a clock"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "This is a hill. I want to hike up the hill!",
+     "scene": "one single gentle rounded green paper HILL, small and low (clearly much smaller than a mountain), large and centered on the meadow, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the one hill, no characters, no mountain, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "hill, exactly 1, small, low, rounded, green"
+     ],
+     "not": [
+      "a big snowy mountain",
+      "any character climbing",
+      "a second hill"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "A pen and a letter! I want to write to Mom.",
+     "scene": "two things side by side lying flat on the meadow, seen from slightly above, both large and clearly readable, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book: on the LEFT one blue paper PEN, on the RIGHT one closed white paper envelope LETTER with no writing at all. Only the pen and the letter, no hands, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "pen, exactly 1, blue, left",
+      "letter, exactly 1, closed white envelope, no writing, right"
+     ],
+     "not": [
+      "writing on the envelope",
+      "hands",
+      "Mom"
+     ]
+    },
+    {
+     "n": 10,
+     "text": "Mom, life is nice! I like to hike.",
+     "scene": "the SAME mom as the mom master, full body, standing on the meadow with a warm happy smile, large and centered, on the same simple green paper meadow under the same plain evenly lit light-blue paper sky (about #A6D8F2), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only Mom, no Pip, no letter, no other characters or objects.",
+     "masters": [
+      "mom"
+     ],
+     "chain": true,
+     "must": [
+      "Mom (mom master), exactly 1, standing, warm smile"
+     ],
+     "not": [
+      "Pip",
+      "the boy",
+      "a letter"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l13-u3",
+   "unitNo": 15,
+   "source": "r13",
+   "title": "Is the Puppy Home Alone?",
+   "backdrop": "standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+    "Mom = the mom master (light-purple dress, white flower)",
+    "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+    "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+    "place = the same soft-green paper meadow on every page",
+    "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "공은 어느 그림에 있었나요?",
+    "target": "ball",
+    "choicePages": [
+     3,
+     4,
+     5
+    ],
+    "answerPage": 4
+   },
+   "newMasters": {
+    "l13u3-puppy": {
+     "from": "unit-fit3-i3-l13-u3/p1"
+    },
+    "l13u3-house": {
+     "from": "unit-fit3-i3-l13-u3/p6"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "A puppy! Is the puppy home alone?",
+     "scene": "one small cream-white paper PUPPY with floppy light-brown ears, one light-brown patch around one eye, a short wagging tail and a small black nose, sitting on the grass with a happy smile, large and centered, standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the puppy, no house, no other animals, characters or objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "puppy, exactly 1, cream-white with floppy light-brown ears, sitting, smiling",
+      "light-blue sky and green meadow"
+     ],
+     "not": [
+      "a house or doghouse",
+      "a second puppy or other animals",
+      "a phone"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Mom, can we phone home?",
+     "scene": "the SAME mom as the mom master (light-purple dress, white flower), full body, standing on the grass with a warm smile, large and centered, standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. She is not holding anything. Only Mom, no phone, no house, no Pip, no other characters or objects.",
+     "masters": [
+      "mom"
+     ],
+     "chain": true,
+     "must": [
+      "Mom (mom master), 1, full body, smiling, empty hands"
+     ],
+     "not": [
+      "a phone in her hand or anywhere",
+      "a house",
+      "the puppy",
+      "Pip"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "A bone! I want to take the bone home.",
+     "scene": "one single plain white cartoon paper dog BONE (rounded knobs at both ends), lying on the grass, large and centered, standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the bone, no puppy, no house, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "bone, exactly 1, white cartoon dog bone, on the grass"
+     ],
+     "not": [
+      "any ball",
+      "the puppy",
+      "a house",
+      "a bag or basket"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "A ball! I want to take the ball home.",
+     "scene": "one single round plain RED paper ball (one solid red colour, no pattern), resting on the grass, large and centered, standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the ball, no puppy, no house, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "ball, exactly 1, solid red, on the grass"
+     ],
+     "not": [
+      "the bone",
+      "toys or teddy bear",
+      "the puppy",
+      "a house",
+      "a second ball"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "Toys! I want to take the toys home.",
+     "scene": "a few TOYS together on the grass, large and centered, standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book: on the LEFT one small sitting brown paper teddy bear with a round face and dot eyes, on the RIGHT one short stack of three plain paper toy blocks (one red, one yellow, one blue, plain faces with no letters or numbers). Only the teddy bear and the blocks, no ball, no puppy, no house, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one brown teddy bear",
+      "a stack of three plain coloured blocks with no letters",
+      "on the grass"
+     ],
+     "not": [
+      "any ball",
+      "the bone",
+      "letters or numbers on the blocks",
+      "the puppy",
+      "a house"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "A house! I want to come home.",
+     "scene": "one small paper HOUSE with cream walls, a red triangle roof, one brown door and one square window, standing on the grass, large and centered, standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the house, no puppy, no characters, no fence, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "house, exactly 1, cream walls, red roof, one door, one window"
+     ],
+     "not": [
+      "the puppy",
+      "any character in the window or door",
+      "a second house",
+      "a doghouse"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "A house and a puppy! The puppy is happy.",
+     "scene": "the SAME house as the l13u3-house master standing on the LEFT, and the SAME puppy as the l13u3-puppy master sitting on the grass on the RIGHT in front of it, the puppy smiling with its mouth open and tail up (happy), standing on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the house and the puppy, no other characters, animals or objects.",
+     "masters": [
+      "l13u3-house",
+      "l13u3-puppy"
+     ],
+     "chain": true,
+     "must": [
+      "house (l13u3-house master), left",
+      "puppy (l13u3-puppy master), right, open-mouth happy smile"
+     ],
+     "not": [
+      "the ball, bone or toys",
+      "a second puppy",
+      "Mom or any character"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l13-u4",
+   "unitNo": 16,
+   "source": "r12",
+   "title": "I Introduce My Robot",
+   "backdrop": "on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+    "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+    "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+    "camera = one blue camera with a big round lens",
+    "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+    "place = the same dark-green paper meadow on every page",
+    "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "카메라는 어느 그림에 있었나요?",
+    "target": "camera",
+    "choicePages": [
+     3,
+     5,
+     6
+    ],
+    "answerPage": 5
+   },
+   "newMasters": {
+    "l13u4-robot": {
+     "from": "unit-fit3-i3-l13-u4/p1"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "This is my robot. I want to introduce my robot!",
+     "scene": "one small friendly paper ROBOT with a rounded square silver-grey head, round black dot eyes and a curved smile, one short antenna with a round red tip, a boxy silver-grey body with one round blue button, short bendy arms and short legs (plain shapes, no letters, numbers or screens), standing on the grass with a happy smile, large and centered, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the robot, no Pip, no other characters or objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "robot, exactly 1, silver-grey, dot eyes, smile, red-tipped antenna, blue button",
+      "smiling, standing on the meadow",
+      "lavender evening sky"
+     ],
+     "not": [
+      "Pip",
+      "a second robot",
+      "a screen or numbers on the robot",
+      "moon or stars"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "My robot is happy. I believe it can compute!",
+     "scene": "the SAME robot as the l13u4-robot master, standing on the grass with a big happy smile and both arms raised a little, large and centered, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the robot, no calculator, no screen, no other characters or objects.",
+     "masters": [
+      "l13u4-robot"
+     ],
+     "chain": true,
+     "must": [
+      "robot (l13u4-robot master), 1, big happy smile, arms a little up"
+     ],
+     "not": [
+      "a calculator, screen or computer",
+      "any numbers or symbols",
+      "the camera",
+      "moon or stars"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "This is a clock. I believe the robot can tell the time.",
+     "scene": "one single round paper CLOCK with a red rim, a white face with short tick marks only (no numbers) and two dark hands, standing upright on the grass, large and centered, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the clock, no robot, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "clock, exactly 1, round, red rim, two hands, tick marks only"
+     ],
+     "not": [
+      "the camera",
+      "the robot",
+      "numbers on the clock face",
+      "a second clock"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "This is a map. I think the robot can use the map.",
+     "scene": "one single unfolded paper MAP lying flat on the grass, seen from slightly above so the map is clearly visible, large and centered, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book: cream paper with green land shapes, one blue river and one dotted path (no letters, no numbers, no symbols). Only the map, no robot, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "map, exactly 1, unfolded, green land, blue river, dotted path, no writing"
+     ],
+     "not": [
+      "the robot",
+      "the camera",
+      "letters, compass rose with letters, or numbers on the map"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "This is a camera. Can the robot use a camera?",
+     "scene": "one single BLUE paper CAMERA with one big round dark lens on the front and one small round button on top, standing on the grass, large and centered, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the camera, no robot, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "camera, exactly 1, blue, big round lens, on the grass"
+     ],
+     "not": [
+      "the robot",
+      "a flash burst or photo",
+      "a second camera"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "This is a cake. Can the robot make a cake?",
+     "scene": "the SAME cake as the cake master, one single cake standing on the grass, large and centered, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the cake, no robot, no plate, no candles, no other objects.",
+     "masters": [
+      "cake"
+     ],
+     "chain": true,
+     "must": [
+      "cake, exactly 1 (cake master), on the grass"
+     ],
+     "not": [
+      "the camera",
+      "the robot",
+      "plate or candles",
+      "baking tools or oven"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "The moon and a star! I believe in the future.",
+     "scene": "one large pale-yellow paper crescent MOON high in the sky on the LEFT and the SAME star as the star master (one single star) in the sky on the RIGHT, above the empty meadow, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the moon and the one star, no other stars, no characters, no robot, no other objects.",
+     "masters": [
+      "star"
+     ],
+     "chain": true,
+     "must": [
+      "moon, 1, crescent, in the sky, left",
+      "star, exactly 1 (star master), in the sky, right",
+      "empty meadow below"
+     ],
+     "not": [
+      "a second star or many stars",
+      "the robot",
+      "a rocket or spaceship",
+      "any character"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "A boy and a robot! They are happy.",
+     "scene": "on the LEFT one axolotl BOY — the SAME brother as the brother master (plain BLUE t-shirt and blue shorts) in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), exactly three feathery gill stalks on EACH side of the head, full body; on the RIGHT the SAME robot as the l13u4-robot master; both stand on the grass side by side, both with big happy smiles, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the boy and the robot, no other characters or objects.",
+     "masters": [
+      "brother",
+      "l13u4-robot"
+     ],
+     "chain": true,
+     "must": [
+      "boy axolotl (brother master, blue t-shirt), left, smiling, three gill stalks each side",
+      "robot (l13u4-robot master), right, smiling"
+     ],
+     "not": [
+      "Pip",
+      "a second robot",
+      "the camera",
+      "moon or stars"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "I like my robot. It is my friend!",
+     "scene": "the SAME robot as the l13u4-robot master standing on the grass with a warm friendly smile and one arm raised in a small wave, large and centered, on the same simple dark-green paper meadow under the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF, no stars unless the sentence names a star), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the robot, no other characters or objects.",
+     "masters": [
+      "l13u4-robot"
+     ],
+     "chain": true,
+     "must": [
+      "robot (l13u4-robot master), 1, friendly smile"
+     ],
+     "not": [
+      "the boy or Pip",
+      "a heart symbol",
+      "moon or stars"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l13-u5",
+   "unitNo": 17,
+   "source": "r12",
+   "title": "I Want to Play a Game",
+   "backdrop": "on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "ball = one plain solid red ball (l13u5-ball)",
+    "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+    "shoe = the shoe master shape coloured all yellow, exactly one",
+    "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+    "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+    "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "카드는 어느 그림에 있었나요?",
+    "target": "card",
+    "choicePages": [
+     1,
+     5,
+     3
+    ],
+    "answerPage": 5
+   },
+   "newMasters": {
+    "l13u5-ball": {
+     "from": "unit-fit3-i3-l13-u5/p1"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "This is a red ball. I want to play a game!",
+     "scene": "one single round plain RED paper ball (one solid red colour, no pattern) resting on the grass, large and centered, on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book. Only the ball, no characters, no goal, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "ball, exactly 1, solid red, on the grass",
+      "apricot sky and green field"
+     ],
+     "not": [
+      "the heart card or any card",
+      "a second ball",
+      "any character",
+      "a goal"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "A boy and a girl! Can they play the game?",
+     "scene": "on the LEFT one axolotl BOY — the SAME brother as the brother master (plain BLUE t-shirt and blue shorts) in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), exactly three feathery gill stalks on EACH side of the head; on the RIGHT one axolotl GIRL — the SAME sister as the sister master (plain YELLOW dress) in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), exactly three feathery gill stalks on EACH side of the head; both full body, standing still side by side on the grass, smiling, on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book. Only the boy and the girl, no ball, no other characters or objects.",
+     "masters": [
+      "brother",
+      "sister"
+     ],
+     "chain": true,
+     "must": [
+      "boy axolotl (brother master), left",
+      "girl axolotl (sister master), right",
+      "standing still, smiling"
+     ],
+     "not": [
+      "the ball",
+      "Pip",
+      "running or playing"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "This is a yellow shoe. Can I run to the base?",
+     "scene": "exactly ONE shoe: the SAME shoe shape as the shoe master but coloured bright YELLOW all over, standing on the grass, large and centered, on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book. Only the one shoe, no base, no foot, no characters, no other objects.",
+     "masters": [
+      "shoe"
+     ],
+     "chain": true,
+     "must": [
+      "shoe, exactly 1, shoe-master shape, all yellow, on the grass"
+     ],
+     "not": [
+      "any card",
+      "a second shoe",
+      "a base or bases",
+      "a foot inside"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "A pen and paper! Can we draw a line?",
+     "scene": "two things on the grass, seen from slightly above so the paper is clearly visible, both large and clearly readable, on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book: one single BLANK white paper sheet lying flat in the centre-left, and one single BLUE PEN lying beside it on the right. The paper is completely blank, no line drawn. Only the paper and the pen, no hands, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one blank white sheet of paper",
+      "one blue pen beside it"
+     ],
+     "not": [
+      "any card",
+      "a line or drawing on the paper",
+      "hands"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "This is a card. Can I write the game date?",
+     "scene": "one single folded paper CARD standing upright on the grass, white with one big RED HEART on the front and nothing else on it, large and centered, on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book. Only the card, no pen, no hands, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "card, exactly 1, white, folded, one red heart on the front, blank otherwise"
+     ],
+     "not": [
+      "writing, dates or numbers on the card",
+      "a pen",
+      "a second card"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Mom, can you play the game? Can you play on this side?",
+     "scene": "the SAME mom as the mom master (light-purple dress, white flower), full body, standing still on the grass with a warm smile, large and centered, on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book. Only Mom, no ball, no lines on the grass, no Pip, no other characters or objects.",
+     "masters": [
+      "mom"
+     ],
+     "chain": true,
+     "must": [
+      "Mom (mom master), 1, full body, smiling, standing still"
+     ],
+     "not": [
+      "the ball",
+      "the card",
+      "field lines",
+      "Pip"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "The ball and the boy! The boy is happy.",
+     "scene": "the SAME red ball as the l13u5-ball master resting on the grass on the LEFT, and the SAME boy as the brother master in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), exactly three feathery gill stalks on EACH side of the head, standing on the RIGHT with a big happy open-mouth smile, looking at the ball (not at the viewer), on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book. The boy is not kicking. Only the ball and the boy, no other characters or objects.",
+     "masters": [
+      "l13u5-ball",
+      "brother"
+     ],
+     "chain": true,
+     "must": [
+      "ball (l13u5-ball master), 1, red, left",
+      "boy (brother master), right, big happy smile, looking at the ball (not at the viewer)"
+     ],
+     "not": [
+      "kicking",
+      "the girl or Mom",
+      "a second ball",
+      "the card"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "The moon and a star! Can we play the game in space?",
+     "scene": "one large pale-yellow paper crescent MOON high in the sky on the LEFT and the SAME star as the star master (one single star) in the sky on the RIGHT, above the empty grass field, on the same simple green paper grass field under the same plain evenly lit soft apricot (light peach-orange) paper sky (about #FABD9D), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same field and sky on every page of this book. Only the moon and the one star, no other stars, no planets, no rocket, no characters, no other objects.",
+     "masters": [
+      "star"
+     ],
+     "chain": true,
+     "must": [
+      "moon, 1, crescent, in the sky, left",
+      "star, exactly 1 (star master), right",
+      "empty field below"
+     ],
+     "not": [
+      "a second star or many stars",
+      "planets, rocket or space background",
+      "any character",
+      "the ball"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l13-u6",
+   "unitNo": 18,
+   "source": "r13",
+   "title": "A Nice Place to Skate",
+   "backdrop": "on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "lake = one oval calm blue paper lake (about #4FA3D9) ringed by a few dark-green paper pine trees (l13u6-lake)",
+    "snow = one small snowman with a carrot nose and coal dot eyes + a few falling white paper snowflakes",
+    "coat = one fluffy BLUE coat; shoe = the shoe master shape coloured all yellow (a plain sneaker, no blade)",
+    "juice = one clear glass of orange juice with one straw; clock = one round red-rimmed clock, tick marks only",
+    "girl = the sister master (yellow dress)",
+    "place = the same snowy white paper ground with pine trees far behind on every page; nobody is skating, no ice skates anywhere",
+    "sky = the same plain evenly lit pale winter-blue paper sky (about #BFE3F5) on every page; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "target": "juice",
+    "choicePages": [
+     5,
+     3,
+     6
+    ],
+    "answerPage": 5
+   },
+   "newMasters": {
+    "l13u6-lake": {
+     "from": "unit-fit3-i3-l13-u6/p1"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "This is a lake. I like the lake!",
+     "scene": "one oval calm blue paper LAKE (about #4FA3D9) with a few dark-green paper pine trees around its far edge, seen from slightly above so the lake surface is clearly visible, large and centered, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. Only the lake and the trees, no characters, no skaters, no boats, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "lake, 1, oval, calm blue, pine trees around it",
+      "snowy white ground and pale winter-blue sky"
+     ],
+     "not": [
+      "the juice",
+      "skaters or any character",
+      "boats",
+      "ice skates"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Snow! I hope we can skate on the lake.",
+     "scene": "one small paper SNOWMAN (two white snowballs, coal dot eyes, small orange carrot nose) standing on the snowy ground, large and centered, with a few white paper snowflakes falling around it, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. Only the snowman and the snowflakes, no lake, no skates, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one snowman with carrot nose",
+      "a few falling white snowflakes"
+     ],
+     "not": [
+      "the lake",
+      "ice skates or skating",
+      "any character",
+      "hat or scarf on the snowman"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "A blue coat! I want to take the coat.",
+     "scene": "one single fluffy BLUE paper winter COAT hanging from one plain light-wood paper coat-stand post standing in the snow, large and centered, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. Only the coat and the post, no characters, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "coat, exactly 1, fluffy, blue, hanging on a post"
+     ],
+     "not": [
+      "the juice or any cup",
+      "a person or axolotl wearing it",
+      "a second coat",
+      "a bag"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "This is a shoe. I want ice skates!",
+     "scene": "exactly ONE shoe: the SAME shoe shape as the shoe master but coloured bright YELLOW all over (a plain sneaker with a flat sole, no blade), standing on the snowy ground, large and centered, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. Only the one shoe, no ice skates, no blades, no other objects.",
+     "masters": [
+      "shoe"
+     ],
+     "chain": true,
+     "must": [
+      "shoe, exactly 1, shoe-master shape, all yellow, flat sole"
+     ],
+     "not": [
+      "ice skates or a skate blade",
+      "a second shoe",
+      "a foot inside",
+      "the juice"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "Juice! Can we take the juice?",
+     "scene": "one single clear paper GLASS of bright ORANGE JUICE with one striped straw in it, standing on the snowy ground, large and centered, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. Only the glass of juice, no bottle, no hands, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "juice, exactly 1 clear glass of orange juice with one straw"
+     ],
+     "not": [
+      "a juice bottle or a second glass",
+      "oranges",
+      "hands",
+      "the coat"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "A clock! Is it time to skate?",
+     "scene": "one single round paper CLOCK with a RED rim, a white face with short tick marks only (no numbers) and two dark hands, standing upright on the snowy ground, large and centered, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. Only the clock, no lake, no skates, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "clock, exactly 1, round, red rim, two hands, tick marks only"
+     ],
+     "not": [
+      "the juice or any cup",
+      "numbers on the clock face",
+      "ice skates",
+      "the lake"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "This is a girl. Can she skate?",
+     "scene": "one axolotl GIRL — the SAME sister as the sister master (plain YELLOW dress) in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), exactly three feathery gill stalks on EACH side of the head, full body, standing still on the snowy ground with a happy smile, wearing ordinary shoes, large and centered, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. Only the girl, no skates, no lake, no other characters or objects.",
+     "masters": [
+      "sister"
+     ],
+     "chain": true,
+     "must": [
+      "girl axolotl (sister master, yellow dress), 1, full body, smiling, standing still",
+      "three gill stalks each side"
+     ],
+     "not": [
+      "ice skates or skating",
+      "the lake",
+      "Pip",
+      "a coat on her"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "A girl and a lake! I hope we can skate.",
+     "scene": "the SAME girl as the sister master in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), exactly three feathery gill stalks on EACH side of the head, standing on the snowy shore on the LEFT, turned toward the lake and looking at it (not at the viewer), and the SAME lake as the l13u6-lake master on the RIGHT, on the same snowy white paper ground with a few dark-green paper pine trees far behind, under the same plain evenly lit pale winter-blue paper sky (about #BFE3F5), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same snowy ground, trees and sky on every page of this book. The girl is standing still, not skating. Only the girl and the lake, no other characters or objects.",
+     "masters": [
+      "sister",
+      "l13u6-lake"
+     ],
+     "chain": true,
+     "must": [
+      "girl (sister master), left, standing on the shore",
+      "lake (l13u6-lake master), right",
+      "girl looking at the lake (not at the viewer)"
+     ],
+     "not": [
+      "skating or ice skates",
+      "other characters",
+      "the juice"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l14-u1",
+   "unitNo": 19,
+   "source": "r13",
+   "title": "A Gray Day",
+   "backdrop": "on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "rain = one blue paper cloud with exactly three falling raindrops",
+    "road = one gray paper road curving across the meadow",
+    "paper = a few blank white paper sheets lying flat (l14u1-paper); pencil = one yellow pencil with a pink eraser",
+    "sun = the sun master, ONLY on pages 5, 8 and 9 where the sentence names the sun (exempt these pages from the common no-sun rule)",
+    "bird = the bird master shape coloured all yellow; cat = the cat master (orange)",
+    "place = the same soft-green paper meadow on every page; nobody is painting",
+    "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun and no glow except the sun master on pages 5, 8, 9"
+   ],
+   "question": {
+    "prompt_ko": "연필은 어느 그림에 있었나요?",
+    "target": "pencil",
+    "choicePages": [
+     3,
+     4,
+     6
+    ],
+    "answerPage": 4
+   },
+   "newMasters": {
+    "l14u1-paper": {
+     "from": "unit-fit3-i3-l14-u1/p3"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Rain! I want to play.",
+     "scene": "one soft BLUE paper rain CLOUD in the sky with exactly three blue paper RAINDROPS falling below it onto the meadow, large and centered, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the cloud and the three raindrops, no characters, no umbrella, no puddles, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "one blue cloud",
+      "exactly three raindrops",
+      "light-blue sky and green meadow"
+     ],
+     "not": [
+      "the sun",
+      "the pencil",
+      "any character or umbrella",
+      "more than three raindrops"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "The road is gray. I want the sun!",
+     "scene": "one GRAY paper ROAD curving from the front of the picture across the meadow into the distance, large and clearly readable, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the road, no sun, no cars, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "road, 1, gray, curving across the meadow"
+     ],
+     "not": [
+      "the sun",
+      "cars",
+      "road markings with letters or numbers",
+      "any character"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Paper! I want to paint.",
+     "scene": "a few (three) BLANK white paper SHEETS lying flat and slightly fanned on the grass, seen from slightly above so the sheets are clearly visible, large and centered, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The sheets are completely blank. Only the paper sheets, no pencil, no paint, no brush, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "three blank white paper sheets, slightly fanned, on the grass"
+     ],
+     "not": [
+      "a pencil",
+      "paint, brush or crayons",
+      "drawings on the paper",
+      "the sun"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Paper and a pencil! Can I paint?",
+     "scene": "the SAME blank paper sheets as the l14u1-paper master lying flat on the grass in the centre-left, seen from slightly above, and one single YELLOW PENCIL with a pink eraser lying beside them on the right, both large and clearly readable, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. The paper is blank. Only the paper and the pencil, no paint, no brush, no hands, no other objects.",
+     "masters": [
+      "l14u1-paper"
+     ],
+     "chain": true,
+     "must": [
+      "blank paper sheets (l14u1-paper master)",
+      "pencil, exactly 1, yellow with pink eraser"
+     ],
+     "not": [
+      "paint or brush",
+      "drawing on the paper",
+      "a second pencil",
+      "hands",
+      "the sun"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I want to paint the sun. It is yellow!",
+     "scene": "the SAME yellow sun as the sun master, large, high in the light-blue sky above the empty meadow, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the sun, the sky and the meadow, no paper, no paint, no characters, no other objects.",
+     "masters": [
+      "sun"
+     ],
+     "chain": true,
+     "must": [
+      "the sun (sun master), 1, yellow, in the sky"
+     ],
+     "not": [
+      "paper, paint or brush",
+      "a painted picture of the sun",
+      "any character",
+      "clouds"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I want to paint a yellow bird.",
+     "scene": "the SAME paper bird as the bird master but coloured bright YELLOW all over, perched on one short plain paper fence post on the meadow, large and centered, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the bird and the post, no paper, no paint, no sun, no other animals or objects.",
+     "masters": [
+      "bird"
+     ],
+     "chain": true,
+     "must": [
+      "bird, exactly 1, bird-master shape, all yellow, on a post"
+     ],
+     "not": [
+      "the pencil",
+      "paper or paint",
+      "the sun",
+      "a second bird"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "Wait, cat! Can you paint?",
+     "scene": "the SAME orange paper cat as the cat master, sitting on the grass with a happy smile, large and centered, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the cat, no paint, no brush, no paper, no sun, no other animals or objects.",
+     "masters": [
+      "cat"
+     ],
+     "chain": true,
+     "must": [
+      "cat (cat master), 1, orange, sitting, smiling"
+     ],
+     "not": [
+      "paint, brush or paper",
+      "the cat painting",
+      "the sun",
+      "other animals"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "A blue sky and a yellow sun! Is it a fine day?",
+     "scene": "the wide light-blue paper SKY above the meadow with the SAME yellow sun as the sun master high on the upper right and two small soft white paper clouds, on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the sky, the sun and the two white clouds, no rain, no characters, no other objects.",
+     "masters": [
+      "sun"
+     ],
+     "chain": true,
+     "must": [
+      "wide blue sky",
+      "the sun (sun master), yellow, upper right",
+      "two small white clouds"
+     ],
+     "not": [
+      "rain or a blue rain cloud",
+      "the cat",
+      "any character"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "The sun and the cat! I like this day!",
+     "scene": "the SAME yellow sun as the sun master high in the sky on the upper left, and the SAME orange cat as the cat master sitting on the grass on the right, looking up at the sun with a happy smile (not at the viewer), on the same simple soft-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same meadow and sky on every page of this book. Only the sun and the cat, no rain, no other animals, characters or objects.",
+     "masters": [
+      "sun",
+      "cat"
+     ],
+     "chain": true,
+     "must": [
+      "the sun (sun master), upper left",
+      "cat (cat master), right, smiling, looking up at the sun (not at the viewer)"
+     ],
+     "not": [
+      "rain",
+      "paper, pencil or paint",
+      "the bird",
+      "a second cat"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l14-u2",
+   "unitNo": 20,
+   "source": "r12",
+   "title": "Lunch at the Beach",
+   "backdrop": "on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "bag = the bag master shape coloured all green",
+    "bread = the bread master; meat = one raw red beef steak with a thin white fat edge",
+    "cake = the cake master with white cream on top",
+    "bee = one round smiling yellow-and-black striped bee, two small white wings (l14u2-bee)",
+    "place = the same pale-sand paper beach beside the same turquoise-teal sea (about #2FB0CC) on every page; nobody is eating",
+    "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "고기는 어느 그림에 있었나요?",
+    "target": "meat",
+    "choicePages": [
+     4,
+     5,
+     6
+    ],
+    "answerPage": 5
+   },
+   "newMasters": {
+    "l14u2-bee": {
+     "from": "unit-fit3-i3-l14-u2/p7"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "I see the sea. Is it deep?",
+     "scene": "the wide calm turquoise-teal paper SEA with layered gentle waves filling most of the picture, seen from the edge of the beach, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the sea, the beach and the sky, no boats, no fish, no characters, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "wide calm turquoise-teal sea with gentle waves",
+      "strip of sand beach in front",
+      "light-blue sky"
+     ],
+     "not": [
+      "the meat",
+      "boats or ships",
+      "fish or animals",
+      "any character"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Sand, sand, sand! I like the beach.",
+     "scene": "three soft rounded piles of pale paper SAND on the beach, large and clearly readable in the front, with the sea behind, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the sand piles, no sandcastle, no bucket, no shells, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "three rounded sand piles in front",
+      "the sea behind"
+     ],
+     "not": [
+      "sandcastle, bucket or spade",
+      "shells",
+      "any character",
+      "food"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "A green bag! I need a bag.",
+     "scene": "exactly ONE bag: the SAME bag shape as the bag master but coloured GREEN all over, standing on the sand, large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. The bag is closed. Only the bag, no food, no characters, no other objects.",
+     "masters": [
+      "bag"
+     ],
+     "chain": true,
+     "must": [
+      "bag, exactly 1, bag-master shape, all green, on the sand"
+     ],
+     "not": [
+      "food coming out of the bag",
+      "a second bag",
+      "any character"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I see bread. I need bread!",
+     "scene": "the SAME bread as the bread master, one single loaf resting on the sand, large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the bread, no meat, no plate, no cheese, no other objects.",
+     "masters": [
+      "bread"
+     ],
+     "chain": true,
+     "must": [
+      "bread, exactly 1 loaf (bread master), on the sand"
+     ],
+     "not": [
+      "meat or a steak",
+      "cheese",
+      "plate",
+      "the bag"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I see meat. I think it is beef.",
+     "scene": "one single raw red paper beef STEAK (MEAT) with a thin white fat edge, lying on one small plain white paper sheet on the sand, large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the meat on its paper sheet, no cow, no grill, no other food, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "meat, exactly 1 raw red beef steak with a white fat edge, on the sand"
+     ],
+     "not": [
+      "a cow",
+      "a grill or fire",
+      "the bread",
+      "the cake",
+      "a second piece of meat"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I see a cake. I see white cream!",
+     "scene": "the SAME cake as the cake master with thick fluffy WHITE CREAM on top, one single cake standing on the sand, large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the cake, no meat, no plate, no candles, no bee, no other objects.",
+     "masters": [
+      "cake"
+     ],
+     "chain": true,
+     "must": [
+      "cake, exactly 1 (cake master), white cream on top"
+     ],
+     "not": [
+      "meat or a steak",
+      "the bee",
+      "plate or candles",
+      "other food"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I see a bee. Can we meet?",
+     "scene": "one round smiling paper BEE with yellow and black stripes, two small white wings, dot eyes and two short antennae, hovering just above the sand, large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the bee, no flowers, no cake, no characters, no other animals or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "bee, exactly 1, round, yellow-and-black stripes, small white wings, smiling"
+     ],
+     "not": [
+      "the cake",
+      "flowers or a hive",
+      "a second bee",
+      "any character"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "Do you want cream, bee?",
+     "scene": "the SAME bee as the l14u2-bee master, hovering above the sand with a curious smile, large and centered, on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. Only the bee, no cake, no cream, no characters, no other objects.",
+     "masters": [
+      "l14u2-bee"
+     ],
+     "chain": true,
+     "must": [
+      "bee (l14u2-bee master), 1, hovering, curious smile"
+     ],
+     "not": [
+      "the cake or cream",
+      "a second bee",
+      "any character"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "A bee and a cake! Eat, bee, eat!",
+     "scene": "the SAME cake as the cake master (white cream on top) standing on the sand on the RIGHT, and the SAME bee as the l14u2-bee master hovering on the LEFT just above it, turned toward the cake and looking at it (not at the viewer), on the same soft pale-sand-coloured paper beach (about #EED9A8) beside the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) under the same plain evenly lit light-blue paper sky (about #9CD3F0), all made of cut paper and cardstock with soft paper fibre texture and paper edge shadows (NOT photographic) — the same beach, sea and sky on every page of this book. The bee is not eating yet. Only the bee and the cake, no other characters or objects.",
+     "masters": [
+      "l14u2-bee",
+      "cake"
+     ],
+     "chain": true,
+     "must": [
+      "bee (l14u2-bee master), left, looking at the cake (not at the viewer)",
+      "cake (cake master), right, white cream"
+     ],
+     "not": [
+      "the meat",
+      "a second bee",
+      "bites taken out of the cake",
+      "any character"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l14-u4",
+   "unitNo": 22,
+   "source": "r13",
+   "title": "I Want Good Soup",
+   "backdrop": "on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book",
+   "refPage": 1,
+   "look": [
+    "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+    "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+    "clock = one round red-rimmed clock on the wall, tick marks only",
+    "soup = the soup master with white steam ribbons",
+    "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+    "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "당근은 어느 그림에 있었나요?",
+    "target": "carrot",
+    "choicePages": [
+     2,
+     3,
+     4
+    ],
+    "answerPage": 3
+   },
+   "newMasters": {
+    "l14u4-moon": {
+     "from": "unit-fit3-i3-l14-u4/p7"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Look, a kitchen! I want to cook this afternoon.",
+     "scene": "a wide view of one cosy papercraft KITCHEN, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window (the window shows the same plain pale-blue paper afternoon sky (about #BFE3F5) and nothing else): simple light-wood paper cupboards on the wall, one plain white paper sink set in the light-wood countertop on the left, and one small white paper stove on the right with one RED paper pot sitting on it (lid on, no steam). Only the kitchen, the cupboards, the sink, the stove and the red pot, no characters, no food, no clock, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "kitchen with light-wood cupboards, countertop and sink",
+      "one stove with one red pot",
+      "mint-green wall and one window with pale-blue sky"
+     ],
+     "not": [
+      "any character cooking",
+      "a carrot or other vegetables",
+      "a clock",
+      "the moon",
+      "steam"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "I want to cook good soup. I need a potato.",
+     "scene": "one single brown paper POTATO with a few small dark spots, resting on the countertop, large and centered, on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book; the window shows the same plain pale-blue paper afternoon sky (about #BFE3F5) and nothing else. Only the potato, no soup, no pot, no carrot, no other food or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "potato, exactly 1, brown, on the countertop"
+     ],
+     "not": [
+      "a carrot",
+      "soup or a pot",
+      "a second potato",
+      "knife or board"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "Look, a carrot! I need the carrot.",
+     "scene": "one single bright ORANGE paper CARROT with a bunch of green leaves at the top, lying on the countertop, large and centered, on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book; the window shows the same plain pale-blue paper afternoon sky (about #BFE3F5) and nothing else. Only the carrot, no potato, no knife, no other food or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "carrot, exactly 1, orange, green leaves, on the countertop"
+     ],
+     "not": [
+      "the potato",
+      "a second carrot",
+      "knife or board",
+      "the spoon"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Look, a spoon! I need a spoon to cook.",
+     "scene": "one single LIGHT-BLUE paper SPOON lying on the countertop, large and centered, on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book; the window shows the same plain pale-blue paper afternoon sky (about #BFE3F5) and nothing else. Only the spoon, no carrot, no pot, no bowl, no other food or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "spoon, exactly 1, light blue, on the countertop"
+     ],
+     "not": [
+      "a carrot",
+      "a pot or bowl",
+      "a second spoon or fork"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "Look, a clock! Is it time to cook?",
+     "scene": "one single round paper CLOCK with a RED rim, a white face with short tick marks only (no numbers) and two dark hands, hanging on the mint-green wall beside the window, large and clearly readable, above the empty countertop, on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book; the window shows the same plain pale-blue paper afternoon sky (about #BFE3F5) and nothing else. Only the clock, no food, no pot, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "clock, exactly 1, round, red rim, two hands, tick marks only, on the wall",
+      "empty countertop"
+     ],
+     "not": [
+      "numbers on the clock face",
+      "food or a pot",
+      "the moon"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Look, soup! It is hot.",
+     "scene": "the SAME bowl of soup as the soup master, one single bowl on the countertop with soft curling white paper STEAM ribbons rising to show it is HOT, large and centered, on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book; the window shows the same plain pale-blue paper afternoon sky (about #BFE3F5) and nothing else. Only the bowl of soup and its steam, no spoon, no pot, no other food or objects.",
+     "masters": [
+      "soup"
+     ],
+     "chain": true,
+     "must": [
+      "soup, exactly 1 bowl (soup master)",
+      "white steam ribbons rising (hot)"
+     ],
+     "not": [
+      "the moon",
+      "spoon or pot",
+      "a second bowl",
+      "any character"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "Look, the moon! Is it time to eat?",
+     "scene": "the empty countertop in front of the mint-green wall, and in the square window one pale-yellow paper crescent MOON in the night sky, the window large and clearly readable, on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book; the window shows a plain deep night-blue paper sky (about #2E3B6E). Only the window with the moon and the empty countertop, no soup, no food, no characters, no stars, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "crescent moon, 1, pale yellow, in the window",
+      "night-blue sky in the window",
+      "empty countertop"
+     ],
+     "not": [
+      "soup or food",
+      "stars",
+      "any character",
+      "a clock"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "The moon and the soup! I like good soup.",
+     "scene": "the SAME crescent moon as the l14u4-moon master in the square window on the upper LEFT, and the SAME bowl of soup as the soup master with soft white steam ribbons on the countertop on the RIGHT, on the same plain kitchen countertop of thick cut light-wood-coloured paper cardstock with soft paper fibre texture and paper edge shadows (NOT photographic wood-grain veneer), seen from slightly above so its top surface is clearly visible, in front of the same plain soft mint-green paper kitchen wall (about #CFE8D8) with one square white-framed paper window — the same countertop, wall and window on every page of this book; the window shows a plain deep night-blue paper sky (about #2E3B6E). Only the moon in the window and the one bowl of soup, no spoon, no characters, no stars, no other objects.",
+     "masters": [
+      "l14u4-moon",
+      "soup"
+     ],
+     "chain": true,
+     "must": [
+      "crescent moon (l14u4-moon master) in the window, upper left",
+      "soup, exactly 1 bowl (soup master) with steam, right"
+     ],
+     "not": [
+      "stars",
+      "a second bowl",
+      "spoon",
+      "any character"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l14-u6",
+   "unitNo": 24,
+   "source": "r12",
+   "title": "My Good Day",
+   "backdrop": "standing on the same plain light-wood-coloured paper cardstock ground strip (soft paper fibre texture, NOT photographic wood grain) in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4), papercraft diorama style, NOT photographic — the same ground strip and backdrop on every page of this book",
+   "refPage": 1,
+   "look": [
+    "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+    "road = one gray paper road curving across the ground strip",
+    "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+    "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+    "juice = one clear paper glass of orange juice",
+    "bed = one small wooden bed with a blue blanket and a white pillow",
+    "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+    "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "target": "juice",
+    "choicePages": [
+     5,
+     6,
+     7
+    ],
+    "answerPage": 6
+   },
+   "newMasters": {
+    "l14u6-park": {
+     "from": "unit-fit3-i3-l14-u6/p3"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Look, a door! Can I open it?",
+     "scene": "the SAME door as the door master, one single CLOSED warm-brown wooden paper door with a round gold knob standing in a small cream paper door frame, large and centered, standing on the same plain light-wood-coloured paper cardstock ground strip (NOT photographic wood grain) in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4). The door is fully closed. Only the one closed door and its frame, no hands, no characters, no other objects.",
+     "masters": [
+      "door"
+     ],
+     "chain": false,
+     "must": [
+      "exactly one door, large and centered",
+      "the door is fully closed",
+      "pale butter-yellow backdrop and light-wood ground strip"
+     ],
+     "not": [
+      "open door or a gap showing a room behind",
+      "a hand or character reaching for the knob",
+      "a house around the door"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Look, a gray road! Can we go?",
+     "scene": "one gray paper ROAD curving gently from the front of the picture toward the back, large and filling the middle, laid on the same plain light-wood-coloured paper cardstock ground strip in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4). The road is empty. Only the gray road, no cars, no characters walking, no signs, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one gray road clearly visible",
+      "the road is empty"
+     ],
+     "not": [
+      "cars or vehicles on the road",
+      "anyone walking on the road",
+      "road signs or painted lane numbers"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "I see a park. I feel good!",
+     "scene": "one small papercraft PARK diorama, large and centered, standing on the same plain light-wood-coloured paper cardstock ground strip in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4): one small green paper lawn patch with the SAME round green tree as the tree master on the LEFT, one small wooden paper bench in the middle, and exactly two flowers on the RIGHT — one pink and one yellow. Only the tree, the bench and the two flowers on the lawn patch, no characters, no other objects.",
+     "masters": [
+      "tree"
+     ],
+     "chain": true,
+     "must": [
+      "one tree, one bench, one pink flower, one yellow flower",
+      "they sit together on one small green lawn patch as a park"
+     ],
+     "not": [
+      "more than two flowers",
+      "a playground slide or swing",
+      "characters sitting on the bench",
+      "orange juice"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "Look, I see flowers! They are pink and yellow.",
+     "scene": "the SAME park as the l14u6-park master seen closer, with the two flowers large in the front and centered: one PINK paper flower on the LEFT and one YELLOW paper flower on the RIGHT, both with green paper stems and leaves; the same bench and tree smaller behind them, standing on the same plain light-wood-coloured paper cardstock ground strip in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4). Only the two flowers with the bench and tree behind, no characters, no other objects.",
+     "masters": [
+      "l14u6-park",
+      "tree"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one pink flower and one yellow flower, large in front",
+      "same park bench and tree behind"
+     ],
+     "not": [
+      "flowers in other colours",
+      "a bouquet or vase",
+      "more than two flowers"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I see a happy boy. Can we play?",
+     "scene": "one happy axolotl BOY in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, wearing a plain green paper t-shirt, standing large and centered with a big smile and one hand raised in a friendly wave, standing on the same plain light-wood-coloured paper cardstock ground strip in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4). Only the one boy, no Pip, no toys, no ball, no other characters or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one smiling axolotl boy in a green t-shirt",
+      "one hand raised",
+      "three gill stalks on each side of the head"
+     ],
+     "not": [
+      "a human boy",
+      "a ball or toys (playing is only asked)",
+      "a second character",
+      "orange juice or a glass"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "Look, orange juice! I need a drink.",
+     "scene": "one single clear paper GLASS full of bright ORANGE JUICE, large and centered, standing on the same plain light-wood-coloured paper cardstock ground strip in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4). Only the one glass of orange juice, no straw, no orange fruit, no hands, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one glass of orange juice, large and centered"
+     ],
+     "not": [
+      "a second glass or a jug",
+      "whole oranges",
+      "a hand holding the glass",
+      "someone drinking"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I like the green tree.",
+     "scene": "the SAME round green tree as the tree master, one single tree, large and centered, standing on the same plain light-wood-coloured paper cardstock ground strip in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4). Only the one green tree, no bench, no flowers, no characters, no other objects.",
+     "masters": [
+      "tree"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one green tree, large and centered"
+     ],
+     "not": [
+      "orange juice or a glass",
+      "the bench or flowers",
+      "fruit on the tree",
+      "more than one tree"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "A bed! I need sleep.",
+     "scene": "the SAME bed as the bed master, one single small wooden paper bed with a BLUE paper blanket and a white pillow, large and centered, empty and neatly made, standing on the same plain light-wood-coloured paper cardstock ground strip in front of the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4). Only the one bed, no one in it, no lamp, no other objects.",
+     "masters": [
+      "bed"
+     ],
+     "chain": true,
+     "must": [
+      "one bed with a blue blanket",
+      "the bed is empty"
+     ],
+     "not": [
+      "anyone sleeping in the bed",
+      "a moon or stars",
+      "a lamp or nightstand"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l15-u1",
+   "unitNo": 25,
+   "source": "r12",
+   "title": "Is the Market Far?",
+   "backdrop": "on the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0), layered papercut cardstock, NOT photographic — the same grass and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "car = the car master shape, colored all red",
+    "road = one gray paper road",
+    "hill = one rounded green paper hill",
+    "tree = the tree master (green)",
+    "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+    "bag = the bag master",
+    "apple = one shiny red paper apple with a green leaf",
+    "banana = one curved yellow paper banana",
+    "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+    "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "달은 어느 그림에 있었나요?",
+    "target": "moon",
+    "choicePages": [
+     2,
+     5,
+     7
+    ],
+    "answerPage": 5
+   },
+   "newMasters": {
+    "l15u1-apple": {
+     "from": "unit-fit3-i3-l15-u1/p7"
+    },
+    "l15u1-banana": {
+     "from": "unit-fit3-i3-l15-u1/p8"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "I see a red car. Can we go to the market?",
+     "scene": "one single car the SAME shape as the car master, colored all RED, large and centered, parked still on the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0), layered papercut cardstock, NOT photographic. Only the one red car, no driver, no market, no other objects.",
+     "masters": [
+      "car"
+     ],
+     "chain": false,
+     "must": [
+      "exactly one red car, large and centered",
+      "light-blue sky and green grass fully visible"
+     ],
+     "not": [
+      "a market, shop or stalls",
+      "a driver or passengers",
+      "a road (it comes later)"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "I see a gray road. Is the market far?",
+     "scene": "one empty gray paper ROAD winding from the front across the same simple light-green paper grass ground toward the far edge, under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the gray road and the grass, no market at the end, no cars, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one gray road clearly visible",
+      "the road is empty"
+     ],
+     "not": [
+      "a moon or a dark circle",
+      "a market or shop at the end of the road",
+      "cars on the road"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "I see a green hill. Is it hard to go up?",
+     "scene": "one large rounded GREEN paper HILL, centered, rising from the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0); the hill is a darker green layered paper so it stands out from the grass. Only the one hill, no one climbing, no path signs, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one green hill, large and centered"
+     ],
+     "not": [
+      "anyone climbing the hill",
+      "mountains with snow",
+      "a house on the hill"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I see a green tree. Is it part of a forest?",
+     "scene": "the SAME green tree as the tree master, one single tree, large and centered, standing on the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one tree, no forest, no other trees, no other objects.",
+     "masters": [
+      "tree"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one green tree"
+     ],
+     "not": [
+      "a forest or several trees",
+      "animals in the tree"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I see the moon in the dark. Is the market far?",
+     "scene": "one round dark navy-blue paper CIRCLE card (about #1F2A5A), large and centered, standing upright on the same simple light-green paper grass ground, with one pale-yellow paper CRESCENT MOON inside the dark circle; around the circle the same plain evenly lit light-blue paper sky (about #9CD3F0) stays unchanged. Only the dark circle with the crescent moon, no stars, no market, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one crescent moon inside one dark navy circle",
+      "the surrounding sky stays the same light blue"
+     ],
+     "not": [
+      "the whole sky turned dark",
+      "stars",
+      "a full round moon outside the circle",
+      "a market"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I see a bag. Can we go to the market?",
+     "scene": "the SAME bag as the bag master, one single bag, large and centered, sitting on the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0). The bag is closed and empty-looking. Only the one bag, no food, no market, no characters, no other objects.",
+     "masters": [
+      "bag"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one bag, large and centered"
+     ],
+     "not": [
+      "food or fruit spilling out of the bag",
+      "a market",
+      "a moon"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I see a red apple. I want it!",
+     "scene": "one single shiny RED paper APPLE with a short brown stem and one green leaf, large and centered, sitting on the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one red apple, no hands, no basket, no other fruit, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one red apple, large and centered"
+     ],
+     "not": [
+      "a moon or a dark circle",
+      "a bite mark or a hand",
+      "a banana or other fruit"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "I see a yellow banana. I want a banana!",
+     "scene": "one single curved YELLOW paper BANANA, large and centered, lying on the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one banana, no hands, no other fruit, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one yellow banana, large and centered"
+     ],
+     "not": [
+      "a peeled banana",
+      "a bunch of bananas",
+      "the apple"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "An apple and a banana! Can we make a market at home?",
+     "scene": "two plain white paper CARDS standing upright side by side on the same simple light-green paper grass ground under the same plain evenly lit light-blue paper sky (about #9CD3F0): the LEFT card shows the SAME red apple as the l15u1-apple master, the RIGHT card shows the SAME yellow banana as the l15u1-banana master, both large and clearly readable. Only the two cards with the one apple and the one banana, no house, no market stall, no other objects.",
+     "masters": [
+      "l15u1-apple",
+      "l15u1-banana"
+     ],
+     "chain": true,
+     "must": [
+      "two cards side by side",
+      "apple on the left card, banana on the right card"
+     ],
+     "not": [
+      "a market stall or a house",
+      "extra fruit",
+      "a basket"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l15-u2",
+   "unitNo": 26,
+   "source": "r12",
+   "title": "My Sport at the Store",
+   "backdrop": "inside the same simple papercraft sports store: on the same low plain light-wood-coloured paper cardstock display table (soft paper fibre texture, NOT photographic wood grain), seen from slightly above so its top surface is clearly visible, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD) — the same table and wall on every page of this book",
+   "refPage": 2,
+   "look": [
+    "door = the door master (closed wooden door) set in the pale-mint wall",
+    "soccer ball = the soccer master (black-and-white soccer ball)",
+    "red ball = one plain solid red paper ball, no pattern",
+    "skis = one pair of red skis with one yellow stripe each",
+    "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+    "box = the box master, lid slightly open, inside not visible",
+    "shoe = the shoe master shape, colored all yellow",
+    "helmet = one rounded blue paper helmet",
+    "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "축구공은 어느 그림에 있었나요?",
+    "target": "soccer ball",
+    "choicePages": [
+     2,
+     4,
+     6
+    ],
+    "answerPage": 2
+   },
+   "newMasters": {
+    "l15u2-helmet": {
+     "from": "unit-fit3-i3-l15-u2/p8"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Can we go to the sports store? I want to play!",
+     "scene": "the SAME door as the door master, one single CLOSED wooden paper door, large and centered, set into the same plain evenly lit pale-mint paper wall (about #CFEBDD), with the same low plain light-wood-coloured paper display table (NOT photographic wood grain) seen from slightly above standing empty in front of the wall to one side. The door is closed. Only the door, the wall and the empty table, no balls, no sports things, no characters, no sign, no other objects.",
+     "masters": [
+      "door"
+     ],
+     "chain": true,
+     "must": [
+      "one closed door in the pale-mint wall",
+      "the table is empty"
+     ],
+     "not": [
+      "open door",
+      "balls or sports equipment",
+      "a shop sign with letters",
+      "a soccer ball"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "I see a soccer ball. Is soccer my sport?",
+     "scene": "the SAME black-and-white soccer ball as the soccer master, one single ball, large and centered, resting on the same low plain light-wood-coloured paper cardstock display table (NOT photographic wood grain), seen from slightly above so its top surface is clearly visible, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD). Only the one soccer ball, no goal, no players, no other objects.",
+     "masters": [
+      "soccer"
+     ],
+     "chain": false,
+     "must": [
+      "exactly one black-and-white soccer ball",
+      "table top surface clearly visible",
+      "pale-mint wall"
+     ],
+     "not": [
+      "a second ball",
+      "a goal net",
+      "anyone kicking"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "I see a red ball. Can I kick it far?",
+     "scene": "one single plain solid RED paper ball (one colour, no pattern), large and centered, resting still on the same low plain light-wood-coloured paper display table, seen from slightly above, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD). Only the one red ball, no foot, no motion lines, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one plain red ball, resting still"
+     ],
+     "not": [
+      "a soccer pattern on the ball",
+      "a foot or motion lines (kicking is only asked)",
+      "a second ball"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I see red skis. Can I ski?",
+     "scene": "one PAIR of RED paper SKIS, each with one yellow stripe along its length, lying side by side diagonally across the same low plain light-wood-coloured paper display table, seen from slightly above, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD). Only the two red skis, no poles, no snow, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly two red skis with yellow stripes, lying on the table"
+     ],
+     "not": [
+      "a soccer ball",
+      "snow or a mountain",
+      "someone skiing",
+      "ski poles"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I see a blue coat. I need a warm coat to ski.",
+     "scene": "one single BLUE paper COAT with a soft white fluffy paper trim on the hood and cuffs, hanging large and centered from one small wooden peg on the same plain evenly lit pale-mint paper wall (about #CFEBDD), above the same low plain light-wood-coloured paper display table seen from slightly above, which is empty. Only the one blue coat, no one wearing it, no skis, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one blue coat with white fluffy trim hanging on the wall"
+     ],
+     "not": [
+      "someone wearing the coat",
+      "skis or snow",
+      "a second coat"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I see a box. Is a board inside?",
+     "scene": "the SAME box as the box master, one single cardboard box, large and centered, on the same low plain light-wood-coloured paper display table, seen from slightly above, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD); its lid flaps are slightly open but the inside is hidden in shadow, nothing sticks out. Only the one box, no board, no other objects.",
+     "masters": [
+      "box"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one box with slightly open flaps",
+      "nothing visible inside"
+     ],
+     "not": [
+      "a soccer ball",
+      "a skateboard or board visible",
+      "things sticking out of the box"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I see a yellow shoe. Can I skate?",
+     "scene": "one single sneaker the SAME shape as the shoe master, colored all YELLOW, large and centered, standing on the same low plain light-wood-coloured paper display table, seen from slightly above, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD). Only the one yellow shoe, no skateboard, no wheels, no other objects.",
+     "masters": [
+      "shoe"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one yellow shoe"
+     ],
+     "not": [
+      "a pair of shoes",
+      "a skateboard or roller wheels",
+      "someone skating"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "I see a blue helmet. I need it, of course!",
+     "scene": "one single rounded BLUE paper HELMET with a small strap, large and centered, sitting on the same low plain light-wood-coloured paper display table, seen from slightly above, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD). Only the one blue helmet, no one wearing it, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one blue helmet"
+     ],
+     "not": [
+      "someone wearing the helmet",
+      "a skateboard",
+      "a second helmet"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "A box and a helmet! I want to skate on a board!",
+     "scene": "two plain white paper CARDS standing upright side by side on the same low plain light-wood-coloured paper display table, seen from slightly above, in front of the same plain evenly lit pale-mint paper wall (about #CFEBDD): the LEFT card shows the SAME box as the box master (flaps slightly open, inside hidden), the RIGHT card shows the SAME blue helmet as the l15u2-helmet master, both large and clearly readable. Only the two cards with the one box and the one helmet, no board, no characters, no other objects.",
+     "masters": [
+      "box",
+      "l15u2-helmet"
+     ],
+     "chain": true,
+     "must": [
+      "two cards side by side",
+      "box on the left card, blue helmet on the right card"
+     ],
+     "not": [
+      "a skateboard (skating is only wished)",
+      "someone skating",
+      "extra objects"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l15-u3",
+   "unitNo": 27,
+   "source": "r12",
+   "title": "Hurry, Hurry!",
+   "backdrop": "on the same simple light-green paper lawn of a front yard under the same plain evenly lit light-blue paper sky (about #9CD3F0), layered papercut cardstock, NOT photographic — the same lawn and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+    "sock = one blue sock",
+    "shoe = the shoe master shape, colored all yellow",
+    "jacket = one blue zip-up jacket",
+    "hat = the hat master shape, colored all green",
+    "bag = the bag master shape, colored all green (teal-green)",
+    "book = the book master, open, green cover",
+    "bus = one yellow paper bus, no number, no letters",
+    "door = the door master (closed wooden front door) in a small pale-cream house front",
+    "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+    "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "모자는 어느 그림에 있었나요?",
+    "target": "hat",
+    "choicePages": [
+     4,
+     5,
+     8
+    ],
+    "answerPage": 5
+   },
+   "newMasters": {},
+   "pages": [
+    {
+     "n": 1,
+     "text": "Look at the clock! I need to hurry.",
+     "scene": "one single round paper ALARM CLOCK with a RED rim, a white face with only two black hands and small tick marks (NO numbers), two small bells on top, large and centered, standing on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0), layered papercut cardstock, NOT photographic. Only the one clock, no characters, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "exactly one red-rimmed alarm clock",
+      "clock face has hands and tick marks only",
+      "light-blue sky and green lawn visible"
+     ],
+     "not": [
+      "numbers on the clock face",
+      "a wall clock or a watch",
+      "a second clock"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "First, I need my blue sock. Hurry, hurry!",
+     "scene": "one single BLUE paper SOCK, large and centered, lying flat on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one blue sock, no feet, no other clothes, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one blue sock"
+     ],
+     "not": [
+      "a pair of socks",
+      "a foot wearing the sock",
+      "other clothes"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "I need my yellow shoe. Hurry, hurry!",
+     "scene": "one single sneaker the SAME shape as the shoe master, colored all YELLOW, large and centered, standing on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one yellow shoe, no feet, no other objects.",
+     "masters": [
+      "shoe"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one yellow shoe"
+     ],
+     "not": [
+      "a pair of shoes",
+      "the blue sock",
+      "a foot"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I need my blue jacket. Hurry, hurry!",
+     "scene": "one single BLUE paper zip-up JACKET with a hood, laid flat, large and centered, on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one blue jacket, no one wearing it, no hat, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one blue jacket, laid flat"
+     ],
+     "not": [
+      "a hat or cap",
+      "someone wearing the jacket",
+      "other clothes"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I need my green hat. Hurry, hurry!",
+     "scene": "one single hat the SAME shape as the hat master, colored all GREEN, large and centered, resting on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0); the hat is a deeper green than the lawn so it stands out clearly. Only the one green hat, no one wearing it, no other objects.",
+     "masters": [
+      "hat"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one green hat, clearly darker than the lawn"
+     ],
+     "not": [
+      "the blue jacket",
+      "someone wearing the hat",
+      "a second hat"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I need my green bag. I remember the book!",
+     "scene": "one single bag the SAME shape as the bag master, colored all teal-GREEN, closed, large and centered, sitting on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one green bag, no book, no other objects.",
+     "masters": [
+      "bag"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one green bag, closed"
+     ],
+     "not": [
+      "a book (it is only remembered)",
+      "things spilling from the bag",
+      "a thought bubble"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I need to return the book. Look at the green cover!",
+     "scene": "the SAME book as the book master with a GREEN cover, one single book lying closed with its green front cover facing up, large and centered, on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0); the cover is plain with no title or letters. Only the one book, no library, no other objects.",
+     "masters": [
+      "book"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one book with a green cover clearly visible"
+     ],
+     "not": [
+      "letters or a title on the cover",
+      "a stack of books",
+      "a library building"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "I see a yellow bus. Hurry, hurry!",
+     "scene": "one single YELLOW paper BUS with round black wheels and plain empty windows, large and centered, parked on one short gray paper road strip at the edge of the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). No number and no letters on the bus. Only the one yellow bus, no passengers, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one yellow bus"
+     ],
+     "not": [
+      "a hat",
+      "a number or letters on the bus",
+      "passengers in the windows",
+      "other vehicles"
+     ]
+    },
+    {
+     "n": 9,
+     "text": "Wait! I need my shirt first!",
+     "scene": "the SAME door as the door master, one single CLOSED wooden paper front door set in a small plain pale-cream paper house front, large and centered, standing at the back of the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the closed door and the bit of house front around it, no shirt, no characters, no other objects.",
+     "masters": [
+      "door"
+     ],
+     "chain": true,
+     "must": [
+      "one closed front door in a pale-cream house front"
+     ],
+     "not": [
+      "a shirt (it is only needed)",
+      "an open door",
+      "a whole house with windows and roof",
+      "the bus"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l15-u4",
+   "unitNo": 28,
+   "source": "r12",
+   "title": "I Want to Draw Autumn",
+   "backdrop": "on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), layered papercut cardstock, NOT photographic — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "paper = a small neat stack of three light-blue paper sheets, blank",
+    "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+    "tree = the tree master (green)",
+    "bird = the bird master shape, colored all yellow",
+    "sun = the sun master (flat paper object, only on page 5)",
+    "soccer ball = the soccer master",
+    "Mom = the mom master (light-purple dress, white flower)",
+    "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+    "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+   ],
+   "question": {
+    "prompt_ko": "새는 어느 그림에 있었나요?",
+    "target": "bird",
+    "choicePages": [
+     2,
+     4,
+     7
+    ],
+    "answerPage": 4
+   },
+   "newMasters": {
+    "l15u4-paper": {
+     "from": "unit-fit3-i3-l15-u4/p1"
+    },
+    "l15u4-pencil": {
+     "from": "unit-fit3-i3-l15-u4/p2"
+    }
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "I see paper. I want to draw autumn!",
+     "scene": "one small neat stack of exactly three blank LIGHT-BLUE paper sheets, slightly fanned, large and centered, lying on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), layered papercut cardstock, NOT photographic; the sheets are a paler blue than the sky with soft paper edge shadows so they read clearly. The sheets are blank. Only the paper, no pencil, no drawings, no characters, no other objects.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "one small stack of three blank light-blue sheets",
+      "light-blue sky and green meadow visible"
+     ],
+     "not": [
+      "drawings on the paper",
+      "a pencil or crayons",
+      "autumn leaves"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "I see a yellow pencil. Look at the point!",
+     "scene": "one single YELLOW paper PENCIL lying diagonally, large and centered, with its sharp dark graphite POINT clearly visible on the right and a small pink eraser on the left, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one pencil, no paper, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one yellow pencil",
+      "the sharp point clearly visible"
+     ],
+     "not": [
+      "a bird",
+      "a hand holding the pencil",
+      "lines being drawn",
+      "a second pencil"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "I see a green tree. I want to draw a tall tree.",
+     "scene": "the SAME green tree as the tree master, one single tree, large and centered, standing on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one tree, no birds, no drawings, no other objects.",
+     "masters": [
+      "tree"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one green tree"
+     ],
+     "not": [
+      "a bird in the tree",
+      "a drawing of a tree",
+      "autumn-coloured leaves"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I see a yellow bird. I want to draw the bird.",
+     "scene": "one single bird the SAME shape as the bird master, colored all YELLOW, large and centered, standing on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one yellow bird, no tree, no drawings, no other objects.",
+     "masters": [
+      "bird"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one yellow bird, large and centered"
+     ],
+     "not": [
+      "a second bird",
+      "a drawing of the bird",
+      "the pencil or paper"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I see a yellow sun. I want to draw the sun.",
+     "scene": "the SAME yellow sun as the sun master, one single flat cut-paper sun disc with simple paper ray points, large and placed in the upper middle of the same plain evenly lit light-blue paper sky (about #9CD3F0), above the same simple light-green paper meadow; the sun is a flat paper object with NO glow, NO light beams and NO lens flare, and the sky stays evenly lit. Only the one paper sun, no drawings, no other objects.",
+     "masters": [
+      "sun"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one yellow paper sun",
+      "the sky stays evenly lit light blue"
+     ],
+     "not": [
+      "glow, light beams or a bright halo",
+      "a face on the sun",
+      "a drawing of the sun"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I see a soccer ball. I want to draw a football game.",
+     "scene": "the SAME black-and-white soccer ball as the soccer master, one single ball, large and centered, resting on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one soccer ball, no goal, no players, no other objects.",
+     "masters": [
+      "soccer"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one soccer ball"
+     ],
+     "not": [
+      "a football game, players or goal (it is only wished)",
+      "a second ball"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "Mom, can I call autumn fall?",
+     "scene": "the SAME mom as the mom master (light-purple dress, white flower), from the waist up, large and centered, standing on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), with a gentle listening smile, head tilted and eyes looking down toward the front-left as if at the small one asking her (not straight at the viewer). Only Mom, no Pip, no falling leaves, no other characters or objects.",
+     "masters": [
+      "mom"
+     ],
+     "chain": true,
+     "must": [
+      "the mom master from the waist up",
+      "Mom looks down toward the front-left, not at the viewer"
+     ],
+     "not": [
+      "a bird",
+      "falling leaves",
+      "a human woman",
+      "a second character"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "Paper and a pencil! I want to draw a fall day.",
+     "scene": "two plain white paper CARDS standing upright side by side on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0): the LEFT card shows the SAME stack of light-blue paper as the l15u4-paper master, the RIGHT card shows the SAME yellow pencil as the l15u4-pencil master, both large and clearly readable. Only the two cards with the paper and the pencil, no drawings, no other objects.",
+     "masters": [
+      "l15u4-paper",
+      "l15u4-pencil"
+     ],
+     "chain": true,
+     "must": [
+      "two cards side by side",
+      "light-blue paper on the left card, yellow pencil on the right card"
+     ],
+     "not": [
+      "a finished drawing",
+      "someone drawing",
+      "autumn leaves"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l15-u5",
+   "unitNo": 29,
+   "source": "r12",
+   "title": "Party Day",
+   "backdrop": "standing on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE), papercraft diorama style, NOT photographic — the same ground strip and backdrop on every page of this book",
+   "refPage": 1,
+   "look": [
+    "kitchen = one small papercraft kitchen corner: cream counter, small white stove, one light-wood cupboard; no food, no party things",
+    "Mom = the mom master (light-purple dress, white flower)",
+    "bank = one small papercraft bank building with white columns and one large round gold coin emblem on the front (no letters)",
+    "cake = the cake master, one single cake with one candle",
+    "candy = two candies the same shape as the candy master, one pink and one yellow",
+    "juice = one clear paper glass of orange juice",
+    "dog = the dog master (brown), sitting",
+    "place = papercraft diorama pieces on the same light-gray paper ground strip on every page",
+    "backdrop = the same plain evenly lit pale-pink paper backdrop (about #F6D6DE) on every page; no sky, no sun, no glow"
+   ],
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "target": "cake",
+    "choicePages": [
+     2,
+     4,
+     7
+    ],
+    "answerPage": 4
+   },
+   "newMasters": {},
+   "pages": [
+    {
+     "n": 1,
+     "text": "I want a party! Are we ready?",
+     "scene": "one small papercraft KITCHEN corner diorama, large and centered, standing on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE): one cream paper counter, one small white paper stove, one light-wood paper cupboard above. The counter is empty and tidy. Only the kitchen corner, no food, no balloons, no party things, no characters.",
+     "masters": [],
+     "chain": false,
+     "must": [
+      "one small kitchen corner (counter, stove, cupboard)",
+      "the counter is empty",
+      "pale-pink backdrop and light-gray ground strip"
+     ],
+     "not": [
+      "party balloons, banners or hats",
+      "a cake or food",
+      "a window with sky"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "Mom, are you busy? I want a party!",
+     "scene": "the SAME mom as the mom master (light-purple dress, white flower), from the waist up, large and centered, standing on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE), with a warm smile, head turned and eyes looking down toward the front-left as if at the small one asking her (not straight at the viewer). Only Mom, no Pip, no cake, no other characters or objects.",
+     "masters": [
+      "mom"
+     ],
+     "chain": true,
+     "must": [
+      "the mom master from the waist up, smiling",
+      "Mom looks down toward the front-left, not at the viewer"
+     ],
+     "not": [
+      "a cake",
+      "Mom doing chores or holding things",
+      "a human woman"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "I see a bank. We need money!",
+     "scene": "one small papercraft BANK building diorama, large and centered, standing on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE): a pale-gray paper building with three white columns, a triangle roof and one large round gold paper COIN emblem on the front above the door; no letters or sign. Only the bank, no characters, no piles of money, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "one small bank building with columns and a gold coin emblem"
+     ],
+     "not": [
+      "the word BANK or any sign letters",
+      "paper money or a dollar sign",
+      "people at the bank"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I see a cake. Can we buy the cake?",
+     "scene": "the SAME cake as the cake master, one single cake with exactly ONE candle on top, large and centered, standing on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE). The candle is not lit. Only the one cake, no shop counter, no hands, no money, no other objects.",
+     "masters": [
+      "cake"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one cake with one candle, large and centered"
+     ],
+     "not": [
+      "a lit candle flame",
+      "a price tag or money",
+      "a second cake or slices"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I see pink and yellow candy. Can we buy it?",
+     "scene": "exactly two candies side by side, both the SAME wrapped shape as the candy master: on the LEFT one PINK swirl candy, on the RIGHT one YELLOW swirl candy, both large and clearly readable, standing on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE). Only the pink candy and the yellow candy, no jar, no hands, no money, no other objects.",
+     "masters": [
+      "candy"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one pink candy and one yellow candy"
+     ],
+     "not": [
+      "red-and-white candy",
+      "a candy jar or pile",
+      "money or a price tag"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I see orange juice. Can we buy it?",
+     "scene": "one single clear paper GLASS full of bright ORANGE JUICE, large and centered, standing on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE). Only the one glass of orange juice, no straw, no hands, no money, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one glass of orange juice"
+     ],
+     "not": [
+      "a juice carton or jug",
+      "whole oranges",
+      "money or a price tag"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I see a brown dog. Is the dog lazy?",
+     "scene": "the SAME brown dog as the dog master, one single dog SITTING upright with a calm face, large and centered, on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE). Only the one brown dog, no bed, no cake, no other animals or objects.",
+     "masters": [
+      "dog"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one brown dog, sitting upright"
+     ],
+     "not": [
+      "a cake",
+      "the dog lying down asleep (laziness is only asked)",
+      "a dog bed"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "A dog and a cake! I think we are ready.",
+     "scene": "two plain white paper CARDS standing upright side by side on the same plain light-gray paper cardstock ground strip in front of the same plain evenly lit pale-pink paper backdrop (about #F6D6DE): the LEFT card shows the SAME brown dog as the dog master (sitting), the RIGHT card shows the SAME cake as the cake master with one unlit candle, both large and clearly readable. Only the two cards with the dog and the cake, no party decorations, no other objects.",
+     "masters": [
+      "dog",
+      "cake"
+     ],
+     "chain": true,
+     "must": [
+      "two cards side by side",
+      "brown dog on the left card, cake on the right card"
+     ],
+     "not": [
+      "party balloons or banners",
+      "the dog eating the cake",
+      "extra food"
+     ]
+    }
+   ]
+  },
+  {
+   "sid": "unit-fit3-i3-l15-u6",
+   "unitNo": 30,
+   "source": "r12",
+   "title": "An Autumn Party",
+   "backdrop": "on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0), layered papercut cardstock, NOT photographic — the same meadow and sky on every page of this book",
+   "refPage": 1,
+   "look": [
+    "sun = the sun master (flat paper object, only on page 1)",
+    "bag = the bag master shape, colored all teal",
+    "juice = one clear paper glass of orange juice (no watermelon)",
+    "pizza = the pizza master, one slice",
+    "guitar = the guitar master",
+    "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+    "rain = the rain master (gray cloud with raindrops)",
+    "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+    "place = the same light-green paper meadow on every page; no party decorations, no market",
+    "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+   ],
+   "question": {
+    "prompt_ko": "토끼는 어느 그림에 있었나요?",
+    "target": "rabbit",
+    "choicePages": [
+     4,
+     6,
+     7
+    ],
+    "answerPage": 6
+   },
+   "newMasters": {},
+   "pages": [
+    {
+     "n": 1,
+     "text": "I see a yellow sun. I want an autumn party!",
+     "scene": "the SAME yellow sun as the sun master, one single flat cut-paper sun disc with simple paper ray points, large and placed in the upper middle of the same plain evenly lit light-blue paper sky (about #9CD3F0), above the same simple light-green paper meadow, layered papercut cardstock, NOT photographic; the sun is a flat paper object with NO glow, NO light beams and NO lens flare, and the sky stays evenly lit. Only the one paper sun over the meadow, no party things, no characters, no other objects.",
+     "masters": [
+      "sun"
+     ],
+     "chain": false,
+     "must": [
+      "exactly one yellow paper sun",
+      "light-blue sky and green meadow visible, evenly lit"
+     ],
+     "not": [
+      "glow, light beams or a bright halo",
+      "a face on the sun",
+      "party balloons or tables"
+     ]
+    },
+    {
+     "n": 2,
+     "text": "First, I need a bag. Can we go to the market?",
+     "scene": "one single bag the SAME shape as the bag master, colored all TEAL, closed, large and centered, sitting on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one teal bag, no market, no food, no characters, no other objects.",
+     "masters": [
+      "bag"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one teal bag"
+     ],
+     "not": [
+      "a market or shop",
+      "food in or around the bag",
+      "a sun in the sky"
+     ]
+    },
+    {
+     "n": 3,
+     "text": "I want orange juice and a watermelon!",
+     "scene": "one single clear paper GLASS full of bright ORANGE JUICE, large and centered, standing on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one glass of orange juice, no watermelon, no straw, no hands, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one glass of orange juice"
+     ],
+     "not": [
+      "a watermelon or watermelon slice (it is only wished)",
+      "a second glass",
+      "whole oranges"
+     ]
+    },
+    {
+     "n": 4,
+     "text": "I want pizza. I remember the pizza store!",
+     "scene": "the SAME pizza slice as the pizza master, one single slice, large and centered, resting on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one pizza slice, no store, no box, no plate, no other objects.",
+     "masters": [
+      "pizza"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one pizza slice"
+     ],
+     "not": [
+      "a white rabbit",
+      "a pizza store or pizza box (it is only remembered)",
+      "a whole pizza"
+     ]
+    },
+    {
+     "n": 5,
+     "text": "I see a guitar. Can we play it at the party?",
+     "scene": "the SAME guitar as the guitar master, one single guitar lying still, large and centered, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one guitar, no one playing it, no music notes, no other objects.",
+     "masters": [
+      "guitar"
+     ],
+     "chain": true,
+     "must": [
+      "exactly one guitar, lying still"
+     ],
+     "not": [
+      "someone playing the guitar",
+      "party decorations",
+      "a second instrument"
+     ]
+    },
+    {
+     "n": 6,
+     "text": "I see a white rabbit. Is it ready?",
+     "scene": "one single WHITE paper RABBIT with long upright ears with pink inner ears, a small pink nose and a round fluffy tail, SITTING calmly, large and centered, on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the one white rabbit, no carrot, no party hat, no other animals or objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one white rabbit, sitting, large and centered"
+     ],
+     "not": [
+      "a second rabbit",
+      "a party hat or bow on the rabbit",
+      "rain clouds"
+     ]
+    },
+    {
+     "n": 7,
+     "text": "I see rain. Hurry, hurry!",
+     "scene": "the SAME rain as the rain master: one gray paper rain CLOUD with falling blue paper RAINDROPS, large and centered in the same plain evenly lit light-blue paper sky (about #9CD3F0), above the same simple light-green paper meadow with a few small blue raindrops landing on the grass. Only the rain cloud and raindrops, no characters, no umbrella, no other objects.",
+     "masters": [
+      "rain"
+     ],
+     "chain": true,
+     "must": [
+      "one gray rain cloud with falling raindrops",
+      "the sky around the cloud stays light blue"
+     ],
+     "not": [
+      "a white rabbit",
+      "lightning",
+      "an umbrella",
+      "the whole sky turned dark gray"
+     ]
+    },
+    {
+     "n": 8,
+     "text": "I see a house. Our party can start inside!",
+     "scene": "one small papercraft HOUSE, large and centered, standing on the same simple light-green paper meadow under the same plain evenly lit light-blue paper sky (about #9CD3F0): cream paper walls, a red paper triangle roof, one closed wooden paper door and one small window with nothing visible behind it. Only the one house, no party decorations outside, no characters, no other objects.",
+     "masters": [],
+     "chain": true,
+     "must": [
+      "exactly one small house with a red roof and a closed door"
+     ],
+     "not": [
+      "party scene visible through the window",
+      "balloons or banners",
+      "a second house"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -12,6 +12,7 @@ const U1 = 'unit-fit3-i3-l11-u1'
 const U2 = 'unit-fit3-i3-l11-u2'
 const U4 = 'unit-fit3-i3-l11-u4'
 const U5 = 'unit-fit3-i3-l11-u5'
+import { R16B } from './story-r16b.mjs'
 const U6 = 'unit-fit3-i3-l11-u6' // 16회차 책 단위
 const L12U1 = 'unit-fit3-i3-l12-u1'
 
@@ -140,9 +141,18 @@ const L = {
   [`${L12U1}/9`]: { must: ['baby (baby master), 1, sitting on the grass, left, looking up at the moon (not at the viewer)', 'moon (moon master), 1, high in the sky, right'], not: ['music notes', 'other characters', 'a ring'] },
 }
 
+// 16회차 나머지 21편 — books-r16.json(story-r16b.mjs 와 같은 원본)
+for (const b of R16B) {
+  LOOK[b.sid] = b.look
+  QUESTION[b.sid] = b.question
+  for (const p of b.pages) if (!p.skip) L[`${b.sid}/${p.n}`] = { must: p.must, not: p.not, sunOk: /\bsun\b/i.test(p.text) }
+}
+
+// 문장이 해를 말하는 쪽(예: 「The sun is bright」)은 해 하나를 그린다 — 공통 NO 의 「해 금지」만 뺀다(빛 번짐·광선은 여전히 금지)
+const NO_SUN_OK = [...NO.filter((x) => !x.startsWith('a visible sun')), 'sun rays, glow or a bright corner around the sun']
 export const listFor = (sid, n) => {
   const x = L[`${sid}/${n}`]
-  return x ? { must: x.must, not: [...x.not, ...NO], look: LOOK[sid] ?? [] } : null
+  return x ? { must: x.must, not: [...x.not, ...(x.sunOk ? NO_SUN_OK : NO)], look: LOOK[sid] ?? [] } : null
 }
 
 /** 프롬프트 끝에 붙이는 같은 목록(영어) */
