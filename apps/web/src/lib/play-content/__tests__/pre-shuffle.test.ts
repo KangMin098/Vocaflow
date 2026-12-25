@@ -39,7 +39,8 @@ describe('계단 · 리포트', () => {
     const old = Array.from({ length: 6 }, (_, i) => receipt(before, true, { preShuffle: true, activityId: `o${i}` }))
     const fresh = Array.from({ length: 5 }, (_, i) => receipt(after, i < 2, { activityId: `n${i}` }))
     const g = computeGrowth([...old, ...fresh], [], now)
-    const week = g.weeks[g.weeks.length - 1]
+    const weeks = g.weeks ?? []
+    const week = weeks[weeks.length - 1]
     expect(week.start).toBe(seoulWeekStart(seoulDay(now)))
     expect(week.listening).toBe(40) // 섞인 뒤 5회 중 2회
     expect(week.listeningBefore).toBe(100) // 섞기 전 6회 모두 맞음 — 따로
@@ -48,7 +49,7 @@ describe('계단 · 리포트', () => {
   })
   it('섞기 전 기록이 없으면 「섞기 전」 칸이 없다', () => {
     const g = computeGrowth(Array.from({ length: 5 }, () => receipt(after, true)), [], after)
-    expect(g.weeks.every(week => !('listeningBefore' in week))).toBe(true)
+    expect((g.weeks ?? []).every(week => !('listeningBefore' in week))).toBe(true)
   })
 })
 
