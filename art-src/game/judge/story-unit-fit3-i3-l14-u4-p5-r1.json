@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l14-u4-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "빨간 테 둥근 시계 한 개가 창 옆 민트 벽에 크게 걸려 있고, 흰 판에 눈금 12개와 검은 바늘 두 개만 있으며 숫자는 없다. 조리대는 비어 있다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "clock x1 (red rim, tick marks, 2 hands, no numbers)",
+      "window x1 (plain pale-blue)",
+      "empty countertop"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u4/p5.r1.png",
+    "image_sha256": "91f4276dfb81c2056cd18b3a75c30fd6fbacf313200c759f265766d36b217886",
+    "list": {
+      "must": [
+        "clock, exactly 1, round, red rim, two hands, tick marks only, on the wall",
+        "empty countertop"
+      ],
+      "not": [
+        "numbers on the clock face",
+        "food or a pot",
+        "the moon",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "kitchen = light-wood paper countertop, mint-green wall (about #CFE8D8), one square window; on page 1 also cupboards, a sink and a stove with one red pot",
+        "potato = one brown potato; carrot = one orange carrot with green leaves; spoon = one light-blue spoon",
+        "clock = one round red-rimmed clock on the wall, tick marks only",
+        "soup = the soup master with white steam ribbons",
+        "moon = one pale-yellow crescent moon seen in the window (l14u4-moon), only on pages 7 and 8",
+        "window sky = plain pale-blue (about #BFE3F5) on pages 1-6, plain deep night-blue (about #2E3B6E) on pages 7-8 (afternoon to evening); no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "당근은 어느 그림에 있었나요?",
+      "target": "carrot",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

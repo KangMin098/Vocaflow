@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l14-u1-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "pencil 1",
+    "fix": null,
+    "note": "원화(l14u1-paper)의 백지 세 장 구성 및 배경 언덕이 동일하게 유지되었고, 문장에 명시된 노란 연필 한 자루가 불필요한 요소 없이 정확하게 묘사되어 질문 및 화풍 기준을 완벽히 만족합니다.",
+    "seen": [
+      "blank paper 3",
+      "yellow pencil 1"
+    ],
+    "gaze": "해당 없음(정물)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:35:39.164Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p4.r1.png",
+    "image_sha256": "857827a9c5286b526aec9982562767c7799508e7af7dd8b1fbc84f6b2404ae0b",
+    "seconds": 10,
+    "tokens": 11083
+  }
+}

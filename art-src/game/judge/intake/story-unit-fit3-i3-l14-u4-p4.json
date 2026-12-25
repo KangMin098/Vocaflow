@@ -1,0 +1,55 @@
+{
+  "id": "story-unit-fit3-i3-l14-u4-p4",
+  "image": "art-src/game/story/unit-fit3-i3-l14-u4/p4.png",
+  "sha256": "8f0bf7ce42acd7352d54fe0022796386c064759721923900be529ddef6634562",
+  "must_show": [
+    "spoon, exactly 1, light blue, on the countertop"
+  ],
+  "must_not_show": [
+    "a carrot",
+    "a pot or bowl",
+    "a second spoon or fork",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "spoon x1 (light blue)",
+    "countertop",
+    "mint wall",
+    "window x1 (plain pale-blue)"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l14-u4-p4-r1.json",
+    "question": {
+      "prompt_ko": "당근은 어느 그림에 있었나요?",
+      "target": "carrot",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

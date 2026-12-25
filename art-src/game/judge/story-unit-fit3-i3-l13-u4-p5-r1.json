@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l13-u4-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "camera 1",
+    "fix": null,
+    "note": "가운데에 큰 둥근 검은 렌즈와 위 둥근 단추 하나가 있는 파란 종이 카메라 하나가 초원 위에 크게 서 있다. 플래시·사진·로봇·손·글자 없음. 정답 쪽으로서 카메라가 분명히 보인다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "camera 1 (blue, big round lens, top button)",
+      "dark-green meadow + lavender sky"
+    ],
+    "gaze": "인물 없음 — 해당 없음."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u4/p5.r1.png",
+    "image_sha256": "aaf9fd914d446c42b5d0fd59c54b794aae11ddddee96ba8a99dafe571f668bac",
+    "list": {
+      "must": [
+        "camera, exactly 1, blue, big round lens, on the grass"
+      ],
+      "not": [
+        "the robot",
+        "a flash burst or photo",
+        "a second camera",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+        "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+        "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+        "camera = one blue camera with a big round lens",
+        "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+        "place = the same dark-green paper meadow on every page",
+        "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "카메라는 어느 그림에 있었나요?",
+      "target": "camera",
+      "choicePages": [
+        3,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}
