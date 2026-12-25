@@ -20,6 +20,8 @@
 | 동물 `AnimalWord` | horse · cow · bird · fish · mouse · cat · dog · bear |
 | 몸 `BodyWordScene` | head · hand · eye · mouth · ear · foot · arm · leg |
 | 색 `ColorWordScene` | red · blue · green · yellow · orange · pink · brown · black |
+| 먹을 것 `FoodWordScene` | egg · milk · water · rice |
+| 집과 정원 `HomeWordScene` | bed · tree |
 | 기분 `FeelWordScene` | happy · sad |
 | 크기 `SizeWordScene` | big · small |
 | 크레인 `CraneWord` | up · down |
@@ -34,37 +36,37 @@
 
 숫자는 몇째 활동 뒤인지다. 「1 sun」은 첫 활동을 마친 뒤 해가 뜬다는 뜻이다.
 
-### 섬 1 — 150일 가운데 121일, 장면 125번
+### 섬 1 — 150일 가운데 134일, 장면 139번
 
 | 유닛 | 1일 | 2일 | 3일 | 4일 | 5일 |
 | --- | --- | --- | --- | --- | --- |
-| 하늘과 내 물건 `sky-things` | 1 sun | 1 rain | 1 book | 1 hat | 1 red |
+| 하늘과 내 물건 `sky-things` | 1 sun | 1 rain | 1 book | 1 hat | 1 red · 3 egg |
 | 색깔 정원 `colors` | 1 red | 1 blue | 1 yellow | 1 green | 1 orange |
 | 하나부터 열까지 `numbers` | 1 one · 3 two | 1 three · 3 four | 1 five | — | — |
 | 동물 친구들 `animals` | 1 bear | 1 cat | 1 dog | 1 fish | 1 bird · 3 moon |
-| 내 방에서 `my-room` | 2 bag | 2 box | 2 book | 1 cup | 1 book |
+| 내 방에서 `my-room` | 3 bed | 3 bed | 2 book | 1 cup | 1 book |
 | 소풍 되짚기 `first-picnic` | 2 moon | 2 one | 2 bag | 1 cup · 3 moon | 1 bag |
 | 내 몸 친구 `body-friends` | 2 hand | 2 ear | 2 head | 1 mouth | 1 head |
 | 우리 가족 `my-family` | — | — | — | — | — |
-| 아침 식탁 `breakfast` | 2 bread | — | — | 1 cake | — |
+| 아침 식탁 `breakfast` | 2 bread | 2 milk | 2 egg | 1 cake | 1 egg |
 | 같이 움직여 `move-together` | — | — | 2 up | 1 down | 1 up |
-| 크고 작은 세상 `big-small` | 2 big | 3 small | 2 horse | 2 horse | 1 horse |
+| 크고 작은 세상 `big-small` | 2 big | 2 tree | 2 horse | 2 horse | 1 horse |
 | 하루 되짚기 `everyday-review` | 2 hand | 2 bread | 2 big | 1 small | 1 big |
 | 외출 준비 `dress-up` | 2 hat | 2 bag | 2 head | 1 foot | 1 head |
 | 동물의 집 `animal-homes` | 2 horse | 2 cat | 2 cow | 1 bird | 1 cow |
-| 따뜻하고 시원해 `warm-cold` | 2 hot | 2 sun | — | — | — |
+| 따뜻하고 시원해 `warm-cold` | 2 hot | 2 sun | 2 milk | 1 water | 1 milk |
 | 마음 날씨 `feelings` | 2 happy | 3 sad | — | — | — |
-| 정원 산책 `garden-trip` | 3 bird | 2 yellow | 2 rain | 2 rain | 1 rain |
-| 바깥 되짚기 `outside-review` | 2 hat | 2 horse | 2 happy | 2 happy | 1 happy |
+| 정원 산책 `garden-trip` | 2 tree | 2 yellow | 2 rain | 2 rain | 1 rain |
+| 바깥 되짚기 `outside-review` | 2 hat | 2 horse | 2 happy | 1 tree | 1 happy |
 | 손으로 함께 `hands-help` | 2 hand | 3 arm | 2 cup | 2 cup | 1 cup |
 | 발로 출발 `feet-go` | 2 foot | 3 leg | 2 up | 1 down | 1 up |
 | 보고 들어요 `look-listen` | 2 eye | 2 mouth | — | 1 hand | — |
-| 낮에서 밤으로 `night-day` | 2 sun | 2 star | — | — | — |
-| 간식 잔치 `snack-party` | 2 cake | 3 bread | — | 1 happy | — |
+| 낮에서 밤으로 `night-day` | 2 sun | 2 star | 2 bed | 2 bed | 1 bed |
+| 간식 잔치 `snack-party` | 2 cake | 2 milk | 2 egg | 1 happy | 1 egg |
 | 함께 되짚기 `together-review` | 2 arm | 2 eye | 2 cake | 1 happy | 1 cake |
-| 알록달록 내 방 `color-room` | 2 red | 2 green | — | 1 box | — |
+| 알록달록 내 방 `color-room` | 2 red | 2 green | 2 bed | 2 bed | 1 bed |
 | 소풍에서 세기 `count-picnic` | 2 one | 2 three | 2 cup | 1 bread | 1 cup |
-| 가족 나들이 `family-trip` | — | — | 2 car | 2 car | 1 car |
+| 가족 나들이 `family-trip` | — | — | 2 car | 1 tree | 1 car |
 | 동물 다시 듣기 `animal-sounds` | 2 bear | 2 horse | 2 fish | 1 cow | 1 fish |
 | 반대말 놀이 `opposite-play` | 2 up | 2 big | 2 hot | 1 cold | 1 hot |
 | 소리 섬 되짚기 `island-review` | 2 red | 3 two | 2 cold | 1 happy | 1 cold |
@@ -110,11 +112,12 @@
 
 섬 1 의 활동에 나오는데 장면이 없는 낱말을 셌다(괄호 = 활동 수, 많은 차례).
 
-bed(9) · mom(8) · family(8) · egg(7) · milk(7) · tree(7) · dad(6) · baby(5) · run(3) · hair(3) · nine(2) · brother(2) · rice(2) · sit(2) · eat(2) · water(2) · door(2) · six(1) · seven(1) · eight(1)
+mom(8) · family(8) · dad(6) · baby(5) · run(3) · hair(3) · nine(2) · brother(2) · sit(2) · eat(2) · door(2) · six(1) · seven(1) · eight(1)
 
-(숫자는 묶음 S 에서 다시 셌다. 이번에는 그날 다른 장면이 이미 잡힌 활동까지 모두 세어 앞 판보다 조금 크다. 맞고 틀림을 남기는 활동만, 한 활동에서 한 낱말을 한 번만 셌다.)
+(숫자는 묶음 T 에서 다시 셌다. 맞고 틀림을 남기는 활동만, 한 활동에서 한 낱말을 한 번만 셌다.)
 
 - **비어 있는 유닛 하나:** my-family.
-- 묶어 보면 **가족**(mom · family · dad · baby · brother), **먹을 것**(egg · milk · rice · water), **잠자리와 정원**(bed · tree), **동작**(run · sit · eat) 차례로 크다.
+- 묶어 보면 **가족**(mom · family · dad · baby · brother), **동작**(run · sit · eat), **수**(six · seven · eight · nine), door 차례로 크다.
+- rice 는 장면이 있으나 지금 코스에서는 같은 날 다른 낱말이 먼저 잡혀 나오지 않는다.
 - 가족은 사람 얼굴 없이 어떻게 보일지(앱이 쓰는 가족 그림을 그대로 쓸지) 먼저 정해야 한다.
 - hair 는 핍도 동물 친구도 보여 줄 머리카락이 없어 만들지 않았다.

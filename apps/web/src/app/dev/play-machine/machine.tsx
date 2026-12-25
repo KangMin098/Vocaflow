@@ -8,6 +8,7 @@ import { ANIMALS, type AnimalName } from '@/components/kids/papercut/motion/anim
 import { BodyWordScene } from '@/components/kids/papercut/motion/body/BodyMoment'
 import { BODY_WORDS, type BodyWord } from '@/components/kids/papercut/motion/body/body-scene'
 import { ColorWordScene } from '@/components/kids/papercut/motion/color/ColorMoment'
+import { FoodWordScene, HomeWordScene } from '@/components/kids/papercut/motion/home/HomeMoment'
 import { FeelWordScene, SizeWordScene } from '@/components/kids/papercut/motion/state/StateMoment'
 import { COLOR_WORDS, type ColorWord } from '@/components/kids/papercut/motion/color/parts'
 import { friendArt, friendOf } from '@/components/kids/papercut/motion/rig/friend-rig'
@@ -32,6 +33,7 @@ const ANIMAL = { atlas: `${P}/animals/animals-atlas.webp`, sky: WEATHER.sky, fie
 const BODY = { atlas: `${P}/body/body-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, butterfly: `${P}/prop-butterfly.webp` }
 const symbolArt = (i: SymbolIsland) => ({ atlas: `${P}/symbol/${SYMBOLS[i].name}-atlas.webp`, pip: BODY.atlas, machine: MACHINE.atlas, sky: WEATHER.sky, field: WEATHER.field, ...((name = friendOf(i)) => (name ? { friend: { name, atlas: friendArt(name) } } : {}))() })
 const COLOR = { atlas: `${P}/color/color-atlas.webp`, bg: `${P}/color/color-bg.webp`, pip: BODY.atlas }
+const FOOD = { pip: BODY.atlas, food: `${P}/home/food-atlas.webp`, kitchen: `${P}/market/kitchen-bg.webp` }, HOME = { pip: BODY.atlas, home: `${P}/home/home-atlas.webp`, room: COLOR.bg, sky: BODY.sky, field: BODY.field }
 const FEEL = { pip: BODY.atlas, things: COLOR.atlas, sky: BODY.sky, field: BODY.field }, SIZE = { pip: BODY.atlas, things: COLOR.atlas, bg: COLOR.bg }
 const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
 const COUNT = ['one', 'two', 'three', 'four', 'five'] as const
@@ -44,7 +46,7 @@ const word = (w: string) => clip(w, voiceSrc(`/kids/media/expansion/${w}.wav`))
 const spell = (w: string) => ({ units: w.split(''), picture: w === 'map' ? '/kids/icons/map.webp' : `${P}/words/${w}.webp` })
 const letterWord = (w: string) => clip(w, voiceSrc(`/kids/media/letter-island/words/${w}.wav`))
 const HORSE = clip('I see a big horse.', '/kids/media/narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p01s1-clear.wav')
-type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'body'; word: BodyWord } | { id: 'symbol'; island: SymbolIsland; n: number } | { id: 'color'; word: ColorWord } | { id: 'feel'; word: 'happy' | 'sad' } | { id: 'size'; word: 'big' | 'small' } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
+type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'body'; word: BodyWord } | { id: 'symbol'; island: SymbolIsland; n: number } | { id: 'color'; word: ColorWord } | { id: 'feel'; word: 'happy' | 'sad' } | { id: 'size'; word: 'big' | 'small' } | { id: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' } | { id: 'home'; word: 'bed' | 'tree' } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
 
 export function PlayMachineDev() {
   const [view, setView] = useState<{ key: number; kind: Kind }>({ key: 0, kind: { id: 'item', word: 'hat' } })
@@ -81,6 +83,8 @@ export function PlayMachineDev() {
         {k.id === 'animal' && <AnimalWord key={view.key} assets={ANIMAL} animal={k.word} picture={`${P}/words/${k.word}.webp`} line={word(k.word)} {...common} />}
         {k.id === 'body' && <BodyWordScene key={view.key} assets={BODY} word={k.word} mouse={`${P}/words/mouse.webp`} line={word(k.word)} {...common} />}
         {k.id === 'symbol' && <SymbolGrow key={view.key} assets={symbolArt(k.island)} island={k.island} n={k.n} picture={`${P}/words/hat.webp`} line={word('hat')} {...common} />}
+        {k.id === 'food' && <FoodWordScene key={view.key} assets={FOOD} word={k.word} line={word(k.word)} {...common} />}
+        {k.id === 'home' && <HomeWordScene key={view.key} assets={HOME} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'feel' && <FeelWordScene key={view.key} assets={FEEL} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'size' && <SizeWordScene key={view.key} assets={SIZE} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'color' && <ColorWordScene key={view.key} assets={COLOR} word={k.word} line={word(k.word)} {...common} />}
@@ -100,6 +104,8 @@ export function PlayMachineDev() {
         {ANIMALS.map(w => button(`동물 ${w}`, { id: 'animal', word: w }))}
         {BODY_WORDS.map(w => button(`몸 ${w}`, { id: 'body', word: w }))}
         {([[1, 3], [1, 30], [2, 9], [2, 30], [3, 24], [4, 18], [4, 30], [5, 18], [5, 30]] as const).map(([i, n]) => button(`상징물 ${i}섬 ${n}조각`, { id: 'symbol', island: i, n }))}
+        {(['egg', 'milk', 'water', 'rice'] as const).map(w => button(`먹을 것 ${w}`, { id: 'food', word: w }))}
+        {(['bed', 'tree'] as const).map(w => button(`집·정원 ${w}`, { id: 'home', word: w }))}
         {(['happy', 'sad'] as const).map(w => button(`기분 ${w}`, { id: 'feel', word: w }))}
         {(['big', 'small'] as const).map(w => button(`크기 ${w}`, { id: 'size', word: w }))}
         {COLOR_WORDS.map(w => button(`색 ${w}`, { id: 'color', word: w }))}

@@ -17,6 +17,8 @@ export type WordScene =
   | { scene: 'color'; word: 'red' | 'blue' | 'green' | 'yellow' | 'orange' | 'pink' | 'brown' | 'black' }
   | { scene: 'feel'; word: 'happy' | 'sad' }
   | { scene: 'size'; word: 'big' | 'small' }
+  | { scene: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' }
+  | { scene: 'home'; word: 'bed' | 'tree' }
   | { scene: 'crane'; word: 'up' | 'down' }
   | { scene: 'oven'; word: 'bread' | 'cake' }
   | { scene: 'count'; word: string; count: CountTo }
@@ -50,6 +52,8 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   if (COLORS.has(word)) return { scene: 'color', word: word as 'red' }
   if (word === 'happy' || word === 'sad') return { scene: 'feel', word }
   if (word === 'big' || word === 'small') return { scene: 'size', word }
+  if (word === 'egg' || word === 'milk' || word === 'water' || word === 'rice') return { scene: 'food', word }
+  if (word === 'bed' || word === 'tree') return { scene: 'home', word }
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null
