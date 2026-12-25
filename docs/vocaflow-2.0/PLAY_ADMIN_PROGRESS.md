@@ -21,6 +21,12 @@
 - **23차-3 섬 3 사전**(`reviews/r23/isl3dict/` · 쓰기 멈춤): Gemini 못 본 50낱말 판정(`gemini-3.5-flash` → 응답 `gemini-3.6-flash`) 50/50 OK → 두 AI 모두 OK **235낱말**. 마이그레이션 sha `188ff54b21e9069058243e46b89b04a6f1bc824f176779af57750e70bbbf72ba`(층 2→0 193 · 새 행 42 · kid_safe NULL→true 101) · 되돌리기 sha `d18256795ad0d03e914a442ef216994a50e0567cc5bf68360ca53cea08fd811f`(새 행 42 DELETE → 따로 명시 승인). 다시 볼 것: knife · hate · hunt · kind(앱 뜻 「친절한」 ↔ 사전 첫 뜻 「종류」).
 - **23차-4 구간 가 권리 표기**(`reviews/r23/band-ga-rights-fix.md`): Dog's Day → GDL EPUB로 지은이·그린이 Sunando C 확인 → 고침안. I Like → 원 출처 값 자체가 `/#` → 「originally published at」 구절만 빼는 고침안. Day with my doll(33035) · We Play to Learn(9765) → 원 출처(africanstorybook.org)에 닿지 못해 **후보에서 뺌**. DB 고침(`curation_metadata.publication_attribution`·`attribution`)은 SQL·sha·승인 뒤.
 
+### 23차 승인 적용(2026-12-25 저녁 · 사용자 「승인」)
+
+- **Ammachi's Amazing Machines 내림**: `dev-unrelease.mts --bundle 97ed006c-… --commit --confirm-sha 4ac13dd6…` → done · 꾸러미 draft · release dev 표시 빠짐(`prod` = dev 아님, 운영 열림 아님) · 새 sha `6944a7da…`. 고친 문장(p03s4)이 오면 새 관문으로 다시 연다.
+- **섬 3 사전 235낱말 적용**: MCP `apply_migration`(`play_phonics_island_words`, SQL sha256 `188ff54b21e9069058243e46b89b04a6f1bc824f176779af57750e70bbbf72ba`) 성공 · 뒤 검증 층2→0 **193** · kid_core 넣기 **42** · 표본 6낱말 관문 통과 6. 파일 `supabase/migrations/20261225150000_*`(되돌리기는 42행 DELETE 포함 — 별도 승인).
+- **구간 가 권리 표기**: #13 Day with my doll(33035) · #17 We Play to Learn(9765) 후보에서 뺌(확정 문서 15권). Dog's Day · I Like DB 고침 SQL `reviews/r23/rights-sql/20261225160000_*.sql` sha256 `183e5a9a3b2322367bffedab2a7862d4f55bf949f4a7ce4e2a3ee1964be32089` · 되돌리기 `064f3244…`(삭제 없음) — **적용 승인 대기(SQL 처음 냄)**.
+
 ## 열리는 책 22차(2026-12-25 저녁) — 섬 3 보류 3편 마지막 고침 · 두 AI 판정 · 설계 예외
 
 - **사용자 결정 22차-2**: 21차 Codex 가 짚은 문장만 한 번 더 고친다 · 판정은 글쓴이(Claude)와 다른 두 모델(Codex · Gemini)만 · 둘 다 통과해야 들어감 · 하나라도 fail 이면 그 유닛은 이야기 없이 두고 설계 예외로 적는다. DB·꾸러미 쓰기 없음.
