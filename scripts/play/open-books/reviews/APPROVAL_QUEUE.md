@@ -10,7 +10,7 @@
 | 2 | 섬 3 사전 되돌리기(필요할 때만) | `supabase/migrations/_rollback_20261225150000_play_phonics_island_words.sql` | `d18256795ad0d03e914a442ef216994a50e0567cc5bf68360ca53cea08fd811f` | DB 쓰기 + **DELETE 42행**(별도 명시 승인) | 쓰지 않음 — 필요해지면 그때 |
 | 3 | 낱소리 생산 = 정본 개정 결정 | 개정안 아직 없음(근거 `reviews/r26/phoneme-test-result.md`) | 근거 `b0c2c78a6ee6d839744a8f5737e9399a9806031eba9d2cd31ec3f569c2cad7e0` · **개정안 sha 는 쓴 뒤** | 제품 정본 개정 + TTS 생산 | 27차 시험 결과 대기 |
 | 4 | 섬 3 낱말 9 + `in` 소리 만들기 | `scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json` | `c7638c7578b5ad88c672d25edb7292d313e244689f1ed0fda1ac6024d0ab6b89` | TTS 생산 1요청(대기열 넣기) | 승인 대기 + 넣는 명령 없음 |
-| 5 | voice-g1 낱말 색인 쓰기(775클립) | `scripts/play/open-books/reviews/r27/voice-word-map-proposal.md` · 생성기 `scripts/kids/voice/queue/word-index.mjs` | 제안 `6cb994fa86ac3ed8bf9f7efa6d597254bdc88da15d052988d2fa699167cd9bf9` · 생성기 `d2d7ca3c2a5ee26d7186c07e253042c5d72969858067c29b2edd3bc05297fdc0` · DRY-RUN 결과 `dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460`(대기열이 바뀌면 다시 셈) | 저장소 파일 쓰기(`voice-g1-words.json`) · DB 0 · TTS 0 | 코드 통합 뒤 승인 |
+| 5 | voice-g1 낱말 색인 쓰기(775클립) | `scripts/play/open-books/reviews/r27/voice-word-map-proposal.md` · 생성기 `scripts/kids/voice/queue/word-index.mjs` | 제안 `6cb994fa86ac3ed8bf9f7efa6d597254bdc88da15d052988d2fa699167cd9bf9` · 생성기 `d2d7ca3c2a5ee26d7186c07e253042c5d72969858067c29b2edd3bc05297fdc0` · DRY-RUN 결과 `dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460`(대기열이 바뀌면 다시 셈) | 저장소 파일 쓰기(`voice-g1-words.json`) · DB 0 · TTS 0 | 적용함 `dc9504c7…` · 커밋 `8def30be7`(main) |
 | 6 | 구간 다·라 옆칸 문장 다시 넣기(A) · 배치 길 17권 batch-submit(B) | `scripts/play/open-books/reviews/r27/band-da-ra-refill-plan.json` · 적용 `r27/band-da-ra-refill-plan.mjs` | plan 배열 `8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153`(파일 sha 는 만든 시각 때문에 바뀜 · 기준 queue c37af4b1… · ledger 5349e905… · book-order ae9f30aa… — E 적용 뒤라 적용 때 다시 셈) | 대기열 쓰기 772문장 → 100요청 · DB 0 · TTS 는 하루 몫 안 | 승인 대기 |
 
 ## 1. 구간 가 15권 운영 확정
@@ -80,6 +80,7 @@
 
 ## 5. voice-g1 낱말 색인 쓰기
 
+- **상태:** 적용함 `dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460` · 커밋 `8def30be7`(main-serving main · 코드 cherry-pick `5aa2ddcfd` ← `f4555db63`). 넣음 775 · 빠짐 2(`word/drink` · `word/go` sha 불일치). 파일 sha `f365943a929ecebf936409c7d99e3207084698a5ead84ab5f201bcf7e1ab4dc8`. 기록 `reviews/r27/word-index-apply.log`.
 - **무엇:** 장부의 통과 낱말 클립을 앱 색인에 넣는다. publish 판정과 디스크 sha 일치를 거친 **775**개다(DRY-RUN). `word/drink` · `word/go` 는 sha 가 달라 빠진다.
   - 넣는 곳은 `voice-g1.json` 이 아니라 따로 만든 `apps/web/src/lib/play-content/voice-g1-words.json` 이다. `voice-g1.json` 은 다른 세션이 고치는 중이라 섞이지 않게 했다.
   - 그 뒤 `wordClipSrc('word/more')` 같은 낱말 눌러 듣기가 소리를 낸다.
