@@ -12,6 +12,8 @@ const U1 = 'unit-fit3-i3-l11-u1'
 const U2 = 'unit-fit3-i3-l11-u2'
 const U4 = 'unit-fit3-i3-l11-u4'
 const U5 = 'unit-fit3-i3-l11-u5'
+const U6 = 'unit-fit3-i3-l11-u6' // 16회차 책 단위
+const L12U1 = 'unit-fit3-i3-l12-u1'
 
 /** 책 머리: 이 책에서 두 번 이상 나오거나 원화가 되는 것의 정해진 색·모양 */
 export const LOOK = {
@@ -57,6 +59,20 @@ export const LOOK = {
     'place = the same green paper grass field on every page; no animal is kicking',
     'sky = the same plain evenly lit light-blue paper sky on every page (never pink); no sun, no glow, no bright corner',
   ],
+  [U6]: [
+    'Dad = the dad master (brown moustache, teal shirt)',
+    'cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper',
+    'doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball',
+    'gold = one chunky rounded gold nugget with a few flat gold coins',
+    'place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page',
+  ],
+  [L12U1]: [
+    'moon = the moon master; bird = the bird master shape colored all yellow; king = the king master (gold three-point crown, long red cape)',
+    'ring = one gold ring with one round blue jewel, on a small round red cushion; cup = the cup master shape colored all red',
+    'cat = the cat master; baby = one tiny axolotl baby in a white onesie',
+    'place = the same simple dark-green paper meadow on every page',
+    'sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; no stars; the moon only where the sentence names it',
+  ],
 }
 
 /** 책 물음(정본) — choicePages·answerPage 는 1부터 센 쪽 */
@@ -65,13 +81,15 @@ export const QUESTION = {
   [U2]: { prompt_ko: '피자는 어느 그림에 있었나요?', target: 'pizza', choicePages: [2, 3, 4], answerPage: 2 },
   [U4]: { prompt_ko: '기타는 어느 그림에 있었나요?', target: 'guitar', choicePages: [6, 7, 8], answerPage: 7 },
   [U5]: { prompt_ko: '고양이는 어느 그림에 있었나요?', target: 'cat', choicePages: [2, 3, 6], answerPage: 3 },
+  [U6]: { prompt_ko: '인형은 어느 그림에 있었나요?', target: 'doll', choicePages: [2, 3, 4], answerPage: 3 },
+  [L12U1]: { prompt_ko: '반지는 어느 그림에 있었나요?', target: 'ring', choicePages: [2, 4, 6], answerPage: 4 },
 }
 
 // 13회차: 화풍의 「왼쪽 위 해에서 오는 빛」을 그림 속 해로 그려 extra 로 떨어짐(u4-p1·p2·p3) — 해는 그림 밖 빛일 뿐 그리지 않는다
 const NO = ['any text, letters or numbers', 'humans or human hands', 'any other character, animal or object not listed above', 'a visible sun or sun glow in the sky (the sunlight comes from outside the picture)']
 /** 쪽 목록: [sid, page] → { must: [...], not: [...] } (not 끝에 NO 공통을 붙인다) */
 const L = {
-  [`${U1}/1`]: { must: ['Dad (dad master), 1, full body, on the pier, looking out to sea', 'empty calm sea'], not: ['any ship or boat', 'Pip'] },
+  [`${U1}/1`]: { must: ['Dad (dad master), 1, full body, on the pier, body and head turned toward the sea, eyes looking out over the water (not at the viewer)', 'empty calm sea'], not: ['any ship or boat', 'Pip'] },
   [`${U1}/2`]: { must: ['the fish (fish master), 1, leaping a little out of the sea beside the pier'], not: ['any ship or boat', 'a second fish'] },
   [`${U1}/3`]: { must: ['duck, 1, small round bright yellow, orange beak, floating on the sea by the pier'], not: ['any ship or boat', 'ducklings or a second duck'] },
   [`${U1}/4`]: { must: ['toy train, 1: red engine + 2 blue cars, on a short wooden track, on the pier'], not: ['any ship or boat', 'passengers or driver'] },
@@ -104,6 +122,22 @@ const L = {
   [`${U5}/6`]: { must: ['horse, 1 (horse master), left, side-on, all four legs visible, head turned toward the ball with neck lowered and muzzle pointing down at it (eyes on the ball, not on the viewer)', 'soccer ball, exactly 1 (soccer master), lower right, far from the horse'], not: ['kicking', 'a second ball'] },
   [`${U5}/7`]: { must: ['horse, 1 (horse master), close view, looking down at the ball', 'soccer ball, exactly 1 (soccer master), on the grass just in front of the front hooves', 'all hooves on the ground'], not: ['kicking', 'a second ball'] },
   [`${U5}/8`]: { must: ['horse, 1 (horse master), left', 'medal, exactly 1, round gold with a red ribbon, hanging on a small wooden post, right'], not: ['the horse wearing the medal', 'ball', 'podium'] },
+  [`${U6}/1`]: { must: ['Dad (dad master), 1, waist up, behind the table, smiling, looking down at the empty tabletop (not at the viewer)', 'the tabletop is empty'], not: ['any food, toy or gold', 'Pip'] },
+  [`${U6}/2`]: { must: ['cookie, exactly 1 (cookie master), left', 'candy, exactly 1, red-and-white swirl in a clear twisted wrapper, right'], not: ['plate', 'a doll or a ball', 'other food'] },
+  [`${U6}/3`]: { must: ['doll, exactly 1, small rag doll (round face, yellow yarn hair, pink dress), sitting, left', 'ball, exactly 1, plain solid red, right'], not: ['a soccer ball or patterned ball', 'food', 'the doll as an axolotl or a person'] },
+  [`${U6}/4`]: { must: ['pizza, exactly 1 slice (pizza master), left', 'soup, 1 bowl (soup master) with white steam ribbons, right'], not: ['plate', 'spoon', 'a doll', 'other food'] },
+  [`${U6}/5`]: { must: ['dog, 1 (dog master), sitting, left', 'cat, 1 (cat master), sitting, right', 'on the wooden floor before the same cream wall'], not: ['a doll', 'hands touching', 'other animals'] },
+  [`${U6}/6`]: { must: ['gold, 1 small pile: one chunky gold nugget + a few flat gold coins, on the table'], not: ['treasure chest', 'bag', 'a doll', 'other objects'] },
+  [`${U6}/7`]: { must: ['Dad (dad master), waist up, behind the table, thinking face, eyes looking down at the two things on the table (not at the viewer)', 'cookie, exactly 1 (cookie master), left', 'gold (gold master), 1 small pile, right'], not: ['Pip', 'a doll', 'other food or objects'] },
+  [`${L12U1}/1`]: { must: ['moon (moon master), 1, high in the dusk-lavender evening sky', 'the dark-green meadow below'], not: ['any character or animal', 'stars', 'music notes'] },
+  [`${L12U1}/2`]: { must: ['bird, 1, bird-master shape colored all yellow, beak a little open, perched on one short fence post'], not: ['flying', 'music notes', 'the moon', 'a ring'] },
+  [`${L12U1}/3`]: { must: ['king (king master), 1, full body, gold three-point crown, long red cape, smiling'], not: ['queen', 'throne', 'music notes', 'the moon', 'a ring'] },
+  [`${L12U1}/4`]: { must: ['ring, exactly 1, gold with one round blue jewel, upright on a small round red cushion on a short stump'], not: ['hands or fingers', 'a second ring', 'the moon'] },
+  [`${L12U1}/5`]: { must: ['king (king master), 1, left, looking at the ring (not at the viewer)', 'ring (ring master) on its red cushion and stump, right'], not: ['queen', 'wedding scene or guests', 'music notes', 'the moon'] },
+  [`${L12U1}/6`]: { must: ['cup, exactly 1, cup-master shape colored all red, upright and empty on a short stump'], not: ['the king', 'hands', 'drink spilling', 'a ring', 'the moon'] },
+  [`${L12U1}/7`]: { must: ['cat (cat master), 1, sitting on the grass at the bottom of one small tree, looking up at the branches (not at the viewer)'], not: ['the cat climbing', 'music notes', 'a ring', 'the moon'] },
+  [`${L12U1}/8`]: { must: ['baby axolotl, 1, tiny, white onesie, sitting, big smile, both arms up'], not: ['Pip', 'adults', 'music notes', 'a ring', 'the moon'] },
+  [`${L12U1}/9`]: { must: ['baby (baby master), 1, sitting on the grass, left, looking up at the moon (not at the viewer)', 'moon (moon master), 1, high in the sky, right'], not: ['music notes', 'other characters', 'a ring'] },
 }
 
 export const listFor = (sid, n) => {
