@@ -184,6 +184,22 @@ async function main() {
   }
   const q = readJsonFile(QUEUE_FILE, emptyQueue())
   const at = new Date().toISOString()
+  if (cmd === 'enqueue-probe') {
+    // 낱소리 시험(시험 몫만) — 대기열 잠금 안에서 읽고 넣고 쓴다. 넣은 시험 요청만 승인 표시(--by = 사용자 지시 이름).
+    const file = val('file'), by = val('by')
+    if (!file || !by) { console.error('enqueue-probe --file <segments.json> --by <사용자 지시> 필요'); process.exit(2) }
+    const { acquireLock } = await import('./lock.mjs')
+    const lock = acquireLock()
+    if (!lock.ok) { console.error(`다른 run 이 돌고 있다(pid ${lock.holder?.pid ?? '?'}) — 멈춤`); process.exit(5) }
+    try {
+      const { enqueueProbe } = await import('./probe.mjs')
+      const fresh = readJsonFile(QUEUE_FILE, emptyQueue())
+      const res = enqueueProbe(fresh, readJsonFile(path.resolve(file), null), ctx.cfg, at, by)
+      if (!flag('dry')) writeJsonFile(QUEUE_FILE, fresh)
+      console.log(`${flag('dry') ? '(dry) ' : ''}시험 넣음 ${res.added} · 이미 있음 ${res.skipped} · 막힘 ${res.blocked} · 승인 ${res.ids.join(',') || '없음'}`)
+    } finally { lock.release() }
+    return
+  }
   if (cmd === 'enqueue') {
     const inbox = readJsonFile(INBOX_FILE, { requests: [] })
     const pending = inbox.requests.filter((r) => r.state === 'new')

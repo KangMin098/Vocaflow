@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { assemble } from './assemble.mjs'
-import { blockedReason } from './targets.mjs'
+import { PROBE_KIND, blockedReason } from './targets.mjs'
 import { HERE } from './config.mjs'
 
 export const QUEUE_FILE = path.join(HERE, 'queue.json')
@@ -151,6 +151,8 @@ export function halve(q, item, why, at) {
 
 /** 고침 묶음: 검증 실패 조각들을 목소리·말투별로 고침 길(fix) 요청으로 다시 묶어 넣는다. */
 export function enqueueFixes(q, failedSegments, cfg, at) {
+  // 낱소리 시험(phoneme_probe)은 받아 적기 대조가 늘 어긋난다 — 다시 보내지 않는다(판정은 따로).
+  failedSegments = failedSegments.filter((s) => s.kind !== PROBE_KIND)
   if (!failedSegments.length) return { added: 0 }
   const segs = failedSegments.map(({ n, ...s }) => ({ ...s, lane: s.lane === 'test' ? 'test' : 'fix', group: s.group === 'narration' ? 'narration' : s.group, priority: s.priority }))
   return enqueue(q, retryIds(q, assemble(segs, cfg)), at)

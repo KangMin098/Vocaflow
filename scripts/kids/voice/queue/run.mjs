@@ -12,6 +12,7 @@ import { HERE, ROOT } from './config.mjs'
 import { LANES, budgetLane, canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, remaining, stopFor429 } from './queue.mjs'
 import { alignChunks, chunkEdges, cutForTexts, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromGroups, rangesFromTimes, slice, timesPrompt } from './split.mjs'
 import { confirmSingles, parseNumbered, transcribePrompt, verifyRequest } from './verify.mjs'
+import { finishProbe, isProbe } from './probe.mjs'
 
 const API = 'https://generativelanguage.googleapis.com/v1beta'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -96,7 +97,8 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
     try { res = await postOnce(`${API}/interactions`, requestBody(item, cfg), key) } catch (e) { res = { status: 0, detail: String(e.message ?? e) } }
     if (res.status === 429) { stopFor429(q, qd, item); save(); log(`429 — ${qd} 멈춤`); break }
     const audio = res.status === 200 ? decodeAudio(res.json) : null
-    if (!audio) { halve(q, item, `HTTP ${res.status} ${res.detail ?? ''}`.trim(), now().toISOString()); retryNow(); save(); continue }
+    if (!audio && isProbe(item)) { item.state = 'failed'; item.why = `HTTP ${res.status}`; item.history.push({ at: now().toISOString(), event: 'fail', why: item.why }); save(); continue }
+    if (!audio) { halve(q, item,`HTTP ${res.status} ${res.detail ?? ''}`.trim(), now().toISOString()); retryNow(); save(); continue }
     try {
       await finishItem(q, ledger, cfg, item, audio, { key, listenName, qd, now })
     } catch (e) {
@@ -169,6 +171,12 @@ export async function judgePieces(q, cfg, item, pieces, rate, listen, preHeard =
 
 export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName, qd, now }) {
   const d = day(q, qd)
+  if (isProbe(item)) { // 낱소리 시험: 검증·장부·고침 없이 checks/ 에 남긴다(판정은 따로)
+    saveRaw(item, pcm, rate)
+    d.made_seconds += pcm.length / 2 / rate
+    finishProbe(item, { pcm, rate }, { at: now().toISOString() })
+    return
+  }
   const samples = pcmToFloat(pcm)
   d.made_seconds += samples.length / rate
   saveRaw(item, pcm, rate)
