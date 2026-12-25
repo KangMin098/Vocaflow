@@ -11,6 +11,7 @@ import { CutButton, CutPaper } from './CutPaper'
 import { seedOf } from './cut-shapes'
 import { wobble } from './PapercutRoot'
 import { HornBird } from './art'
+import { CUT_LETTER_PAPERS } from './PaperCutWord'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import { useRegisterActiveScene } from './game-art/active-scene'
 import './paper-letter-tiles.css'
@@ -32,6 +33,21 @@ export type PaperLetterTilesProps = {
   next: ReactNode
 }
 
+/**
+ * 글자 조각 종이 색(28차): 앱의 오린 글자 여섯 색(CUT_LETTER_PAPERS)을 낱말 씨앗 + 글자 자리로 돌린다 — PaperCutWord · 글자 친구와 같은 셈.
+ * 조각마다 그 글자가 들어갈 낱말 자리(같은 글자는 앞 자리부터)의 색이라, 맞게 놓으면 칸이 그 낱말 그대로의 색 줄이 된다.
+ * 낱말에 없는 글자(헷갈리게 하는 조각)는 낱말 뒤 자리 색을 이어 쓴다.
+ */
+export function letterTileFills(word: string, tiles: readonly { letter: string }[]): string[] {
+  const seed = seedOf(word), letters = [...word.toLowerCase()], taken = new Set<number>()
+  let extra = letters.length
+  return tiles.map(tile => {
+    const at = letters.findIndex((letter, i) => !taken.has(i) && letter === tile.letter.toLowerCase())
+    const slot = at >= 0 ? (taken.add(at), at) : extra++
+    return CUT_LETTER_PAPERS[(seed + slot) % CUT_LETTER_PAPERS.length]
+  })
+}
+
 export function PaperLetterTiles(props: PaperLetterTilesProps) {
   useRegisterActiveScene('write')
   return <ArtScene name="write"><Scene {...props} /></ArtScene>
@@ -42,6 +58,7 @@ function Scene({ activity, placed, hint, solved, mistakes, speaking, promptRef, 
   const artOn = useGameArtOn()
   const stage = useLayer('stage-desk-island1')
   const seed = seedOf(activity.id)
+  const fills = letterTileFills(word, activity.tiles)
   return (
     <div className="pc-tiles" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-count={activity.tiles.length} {...artSceneAttrs('write', artOn)}>
       {stage && <img className="pc-tiles-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" />}
@@ -58,7 +75,7 @@ function Scene({ activity, placed, hint, solved, mistakes, speaking, promptRef, 
           {[...word].map((_, position) => {
             const tile = placed[position]
             return <CutPaper key={position} kind="pebble" seed={seed + 11 + position} aspect={0.9} lift={tile === undefined ? 1 : 2}
-              fill={tile === undefined ? 'color-mix(in srgb, var(--pc-paper) 55%, transparent)' : 'var(--pc-accent)'}
+              fill={tile === undefined ? 'color-mix(in srgb, var(--pc-paper) 55%, transparent)' : fills[tile]}
               className="pc-tiles-slot" data-filled={tile !== undefined || undefined} data-sounding={sounding(position) || undefined}>
               <span className="pc-word pc-tiles-glyph" lang="en">{tile !== undefined ? activity.tiles[tile].letter : ''}</span>
             </CutPaper>
@@ -69,7 +86,7 @@ function Scene({ activity, placed, hint, solved, mistakes, speaking, promptRef, 
         <div className="pc-tiles-pieces">
           {activity.tiles.map((tile, index) => {
             const used = placed.includes(index)
-            return <CutButton key={index} kind="pebble" seed={seed + 31 + index} aspect={0.9} lift={used ? 1 : 2} fill="var(--pc-paper)"
+            return <CutButton key={index} kind="pebble" seed={seed + 31 + index} aspect={0.9} lift={used ? 1 : 2} fill={fills[index]}
               className={`pc-tile${index === hint ? ' pc-glint' : ''}`} data-choice-state={used ? 'out' : index === hint ? 'hint' : 'idle'}
               aria-label={`글자 ${tile.letter}`} disabled={solved || used}
               onClick={e => { wobble(e.currentTarget, 'paper-tick'); onPlace(index) }}>
