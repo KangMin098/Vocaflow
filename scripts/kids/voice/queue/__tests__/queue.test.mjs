@@ -20,7 +20,7 @@ test('설정: quota-defaults 가 출발값을 고치고 cast.quota 가 그 위�
   assert.equal(cfg.request_max_seconds, 360)
   const real = mergeConfig(null, JSON.parse(fs.readFileSync(new URL('../../quota-defaults.json', import.meta.url), 'utf8')))
   assert.equal(real.request_max_seconds, 180)
-  assert.equal(real.sentences_per_request_max, 14)
+  assert.equal(real.sentences_per_request_max, 9)
   assert.deepEqual(real.silence_fallback_seconds, [0.5, 0.8])
   assert.equal(real.max_voices_per_request, 2)
   assert.equal(real.spacing_ms, 7000)

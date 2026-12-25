@@ -132,8 +132,9 @@ export async function transcriptCut(samples, rate, texts, listen, cfg) {
   const heard = []
   for (let at = 0; at < bits.length; at += cfg.transcribe_batch) {
     const part = bits.slice(at, at + cfg.transcribe_batch)
-    const lines = parseNumbered(await listen([...part.map((p) => wavPart(p, rate)), { text: transcribePrompt(part.length) }]), part.length)
-    if (!lines) return { ok: false, why: '토막 받아 적기 번호 어긋남' }
+    let lines = parseNumbered(await listen([...part.map((p) => wavPart(p, rate)), { text: transcribePrompt(part.length) }]), part.length)
+    // 짧은 토막(숨·쉼)이 섞이면 번호가 어긋난다(실측 10요청 중 5) — 그 묶음만 하나씩 다시 듣는다. 빈 토막은 '' 로 둔다(alignChunks 가 이웃에 붙인다).
+    if (!lines) { lines = []; for (const p of part) lines.push((await listen([wavPart(p, rate), { text: LISTEN_ONE }])) || '') }
     heard.push(...lines)
   }
   const a = alignChunks(heard, texts)
@@ -247,7 +248,9 @@ export async function batchCollect(q, ledger, cfg, { now = () => new Date(), sav
  */
 export async function recutRecover(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, maxItems = Infinity, dry = false, readRaw = (id) => fs.readFileSync(path.join(RAW_DIR, `${id}.wav`)) } = {}) {
   if (!dry && env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
-  const cand = q.items.filter((i) => i.state === 'fix' && i.split?.how === 'aligned' && !i.recut && i.segments.length > 1 && fs.existsSync(path.join(RAW_DIR, `${i.id}.wav`)))
+  // 번호 어긋남으로만 못 한 요청은 한 번 더(하나씩 다시 듣기가 생겼다) — 그 밖에는 한 번만.
+  const again = (i) => !i.recut || (i.recut.ok === false && /번호 어긋남/.test(i.recut.why ?? '') && !i.recut.retried)
+  const cand = q.items.filter((i) => i.state === 'fix' && i.split?.how === 'aligned' && again(i) && i.segments.length > 1 && fs.existsSync(path.join(RAW_DIR, `${i.id}.wav`)))
   const out = { candidates: cand.length, done: 0, recovered: 0, fixes_trimmed: 0, fixes_superseded: 0, cut_fail: 0, stopped: false }
   if (dry) return out
   const key = loadKey()
@@ -263,7 +266,7 @@ export async function recutRecover(q, ledger, cfg, { now = () => new Date(), sav
       const { pcm, rate } = riffPcm(readRaw(item.id))
       const samples = pcmToFloat(pcm)
       const t = await transcriptCut(samples, rate, item.segments.map((s) => s.text), listen, cfg)
-      if (!t.ok) { item.recut = { at, ok: false, why: t.why }; out.cut_fail++; out.done++; save?.(); continue }
+      if (!t.ok) { item.recut = { at, ok: false, why: t.why, ...(item.recut ? { retried: true } : {}) }; out.cut_fail++; out.done++; save?.(); continue }
       const pieces = slice(samples, rate, t.ranges)
       const verdicts = await judgePieces(q, cfg, item, pieces, rate, listen, t.heard)
       const before = new Map((item.verdicts ?? []).map((v) => [v.id, v.pass]))

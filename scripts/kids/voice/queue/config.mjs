@@ -22,7 +22,7 @@ export const FALLBACK = Object.freeze({
   transcribe_batch: 10, // 받아 적기 한 번에 조각 수
   single_confirm: true, // 여러 조각 요청의 통과 조각을 하나씩 다시 받아 적어 이웃 문장 섞임을 거른다(3차 §3 · 2026-12-21)
   max_voices_per_request: 2,
-  sentences_per_request_max: 14, // 첫날 확인: 문장 10 은 10/10, 49 이상은 긴 쉼이 줄어 무음 자르기 실패 · 12-19 실측 15~20문장 exact 33% vs 11~14문장 75% → 14
+  sentences_per_request_max: 9, // 21차(2026-12-25 사용자): 문장 9개 넘는 묶음은 만들지 않는다 — 배치 실측 이웃 붙음 591/605 가 9~15문장 요청 · 옛 값 14(12-19 실측 15~20 exact 33% vs 11~14 75%)
   silence_fallback_seconds: [0.5, 0.8], // 무음 조각 수가 문장 수와 안 맞으면 차례로 다시 자른다
   per_segment_style: true, // 첫날 확인 2가 「조각 수만큼 센다」면 false — 이야기 낭독도 책 한 줄 연출 하나로
   pause_mark: '<long pause>',
