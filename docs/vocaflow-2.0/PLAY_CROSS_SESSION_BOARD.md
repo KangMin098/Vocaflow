@@ -143,3 +143,10 @@
 - 움직임과는 상관없고, 켜고 끄는 것과도 상관없다. `/dev/play-day` 에서 첫 문제를 일부러 틀리면 볼 수 있다.
 - **상태:** 기다림
 - **답:**
+
+## 9. 앱·어드민 ← 가게와 부엌 장면
+
+- **앱:** `motion/market/MarketMoment.tsx` 의 `OvenBake`(bread · cake) 와 `CountScale`(one~five) 은 소리가 이미 있어 바로 쓸 수 있다. 맞힌 뒤의 뜻 보여 주기 자리다. 보는 법: `/dev/play-machine`.
+- **어드민:** `more` · `give` · `in` 은 낱말 녹음 파일을 찾지 못했다(`public/kids/media` 에서 확인). 장면은 있으니 녹음이 생기면 `line` 으로 넘기면 된다. 급하지 않다(섬 3·4 낱말).
+- **상태:** 기다림
+- **답:**

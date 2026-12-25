@@ -57,7 +57,7 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
   const mirror = new PIXI.Graphics().ellipse(ISLE.x, ISLE.y - 26, ISLE.w * 0.47, 34).fill({ color: 0x0f5f5f, alpha: 0.32 }); far.addChildAt(mirror, 0)
 
   // ── 깃발: 앞서 마친 유닛은 이미 서 있고, 이번 것이 날아와 꽂힌다 ──
-  type Flag = { view: Container; cloth: Container; seed: number; no: number }
+  type Flag = { view: Container; cloth: Container; seed: number; no: number; art: Sprite }
   const poles: Flag[] = [], wave = { k: 0 }
   let fresh: (Flag & { x: number; y: number }) | null = null
   if (F) {
@@ -68,10 +68,18 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
       if (i === standing && F.picture) { const p = new PIXI.Sprite(tex(F.picture)), c = FLAG_CLOTH[tone]; p.anchor.set(0.5); p.scale.set((c.w * t.width) / Math.max(p.texture.width, p.texture.height)); p.position.set((c.x - 0.2) * t.width, (c.y - 0.93) * t.height); cloth.addChild(p) }
       const x = ISLE.x + (spots[i][0] - 0.5) * ISLE.w, y = ISLE.y + (spots[i][1] - 0.965) * isle.texture.height * unit
       view.position.set(x, y); far.addChild(view)
-      const f = { view, cloth, seed: i * 1.7, no: i }; poles.push(f)
+      const f = { view, cloth, seed: i * 1.7, no: i, art }; poles.push(f)
       if (i === standing) { fresh = { ...f, x, y }; view.visible = false }
     }
   }
+
+  // 깃대 밑의 풀은 땅에 꽂힌 뒤에만 보인다(바다 위를 풀이 날아가지 않게)
+  const bare = (f: Flag): (() => void) => {
+    const full = f.art.texture, h = Math.round(full.frame.height * 0.75)
+    f.art.texture = new PIXI.Texture({ source: full.source, frame: new PIXI.Rectangle(full.frame.x, full.frame.y, full.frame.width, h) }); f.art.anchor.set(0.2, (0.93 * full.frame.height) / h)
+    return () => { f.art.texture = full; f.art.anchor.set(0.2, 0.93) }
+  }
+  const root0 = fresh ? bare(fresh) : () => undefined
 
   const puffs = (F ? [] : CLOUDS).map(c => { const s = new PIXI.Sprite(tex(A.clouds[c.art])); s.anchor.set(0.5); const u = c.w / s.texture.width; s.scale.set(c.flip ? -u : u, u); s.position.set(c.x, c.y); sky.addChild(s); return { s, c, away: 0 } })
   const setClouds = (k: number) => { for (const p of puffs) { p.away = k; p.s.alpha = k > 0.75 ? 1 - (k - 0.75) / 0.25 : 1 } }
@@ -113,12 +121,12 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
       case 'clouds.part': over(instant, short ? 0.8 : 1.7, setClouds, EASE.inOut); break
       case 'island.appear': over(instant, short ? 0.6 : 1.2, k => setIsle(k * 0.7), EASE.inOut); break
       // 먼저 크게 보여 준다: 작은 채로 꽂히면 새 깃발인지, 무슨 그림인지 아이가 모른다(판정 모델 둘이 같은 곳을 짚었다)
-      case 'flag.show': if (fresh) { const f = fresh; shown = true; f.view.visible = true; far.addChild(f.view); f.view.position.set(HELD.x, HELD.y); over(instant, 0.35, k => f.view.scale.set(HELD.k * k), EASE.back) } break
+      case 'flag.show': if (fresh) { const f = fresh; shown = true; f.view.visible = true; far.addChild(f.view); f.view.position.set(HELD.x, HELD.y); if (!instant) f.view.scale.set(0); over(instant, 0.35, k => f.view.scale.set(HELD.k * k), EASE.back) } break
       case 'flag.fly': if (fresh) {
         const f = fresh, from = shown ? HELD : { x: f.x - 420, y: f.y - 420, k: 1.8 }; f.view.visible = true
         over(instant, 0.55, k => { f.view.position.set(from.x + (f.x - from.x) * k, from.y + (f.y - from.y) * k - 90 * Math.sin(Math.PI * k)); f.view.rotation = -0.3 * Math.sin(Math.PI * k); f.view.scale.set(from.k + (NEW_K - from.k) * k) }, EASE.inOut)
       } break
-      case 'flag.stand': if (fresh) { const f = fresh; over(instant, 0.35, k => { f.view.scale.set(NEW_K * (1 + 0.12 * Math.sin(Math.PI * k)), NEW_K * (1 - 0.18 * Math.sin(Math.PI * k))) }, EASE.linear); if (!instant) burst(f.x, f.y, 7, 40) } break
+      case 'flag.stand': if (fresh) { const f = fresh; root0(); over(instant, 0.35, k => { f.view.scale.set(NEW_K * (1 + 0.12 * Math.sin(Math.PI * k)), NEW_K * (1 - 0.18 * Math.sin(Math.PI * k))) }, EASE.linear); if (!instant) burst(f.x, f.y, 7, 40) } break
       // 레벨 끝: 첫 깃발부터 길을 따라 차례로 커졌다 선다 — 「여섯이 다 찼다」
       case 'flags.wave':
         over(instant, 0.5, k => { wave.k = k })
