@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **15** (판 15 = 2026-12-25 꾸러미 `listen_read`(눌러 들을 낱말) · 개발 열림 `pressWords` — 판 1~14 칸은 그대로)
+현재 판: **16** (판 16 = 2026-12-25 읽어 줄 책·이끎 개발 발행 관문에 낭독 듣기 판정 기록 · 꾸러미 칸 변경 없음 — 판 1~15 칸은 그대로)
 
 > **그림 판정 — 지금 쓰는 길(2026-12-25 19차 · PLAY_GAME_ART_DESIGN 보완 3 · 칸 변경 없음)**
 > - Codex 주간 한도가 풀릴 때까지(초기화 **2026-12-27 07:33 KST** · `scripts/play/open-books/reviews/r17/judge/codex/weekly.jsonl` resetsAt) 그림은 **Claude + Gemini** 로 받는다. 둘 다 pass 받음 · **Gemini 만 fail = 「Codex 대기」**(받지 않음 · 풀리면 Codex 로) · Claude fail 보류. 모두 ai_review(사람 검수 아님).
@@ -391,6 +391,38 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 소리: 눌러 들은 낱말은 공용 낱말 클립 `word/<w>`(색인 `voice-g1.json` `word` 맵 · `wordClipSrc`)이 있으면 그 소리, 없으면 그 문장의 또렷한 벌 클립을 다시 듣는다(소리 없음으로 막지 않음 · §7). 판 3 §7 의 `word/<w>@<bookId>` 는 아직 만든 것도 만드는 도구도 없다.
 - **낱말 클립 생성은 영어 TTS 라 별도 승인**이다. 범위 계산 `scripts/play/open-books/press-clips-r18.mts` → `reviews/r18/press-clips.{json,md}`(읽기만 · 대기열에 넣지 않음). 한국어 음성은 만들지 않는다. 클립은 원형을 읽는다(쪽 글 꼴 barked 를 눌러도 `bark`).
 
+## 판 16 (2026-12-25 · 21차 사용자 결정 — 개발 발행 관문에 「뜻이 바뀌는 어긋남 0」 듣기 판정)
+
+> 근거: `scripts/play/open-books/reviews/r21/audit/GATE_PROPOSAL_meaning.md`(사용자 수락 2026-12-25). 러너는 낭독을 만든 모델(flash)로 스스로 받아 적어 통과시키므로 같은 실수(can/can't)를 놓친다 — 21차 전수 듣기에서 발행된 클립 8개(책 3권)의 뜻이 바뀌어 있었다.
+> 꾸러미 칸은 바뀌지 않는다(앱이 읽을 것 없음). 바뀌는 것은 어드민 개발 발행 관문의 입력뿐이다. 판 11 관문 조건 일곱·이끎 관문·운영 관문은 그대로다.
+
+### 40. 관문 조건 — 읽어 줄 책 · 이끎
+
+- 개발 발행(`setDevRelease release`) 때 읽어 줄 책(`kind = read_aloud`)은 **읽어 줄 책 관문과 이끎 관문 모두** 그 꾸러미의 듣기 판정 기록을 통과해야 한다: **다른 모델 · 전수 · 같은 clips sha · 뜻이 바뀐 어긋남 0**. 그림 산책은 낭독이 없어 보지 않는다.
+- 판정 `narrationAuditGate(record | null, elements, elements_sha256)` → `{ ok, reasons }`(`apps/web/src/lib/play-factory/narration-audit.ts` · 순수). `devGateFor(row, client, { audit })`·`setDevRelease(…, { audit })` 가 이것을 부르고, 실패 까닭을 읽어 줄 책 `reasons` 와 이끎 `guide.reasons`(현황판 `guide:…`) 둘 다에 더한다. 기록을 주지 않으면 `audit_missing` 이라 발행되지 않는다.
+- 까닭(닫힌 목록):
+  - `narration.audit_missing` — 기록 없음 · `narration.audit_invalid` — 기록 모양(schema `narration-audit/1`)이 아님
+  - `narration.audit_stale` — 기록의 `elements_sha256` 또는 `clips_sha` 가 지금 꾸러미와 다름(낭독·꾸러미가 바뀌면 기록이 낡는다)
+  - `narration.audit_same_model` — 받아 적은 모델이 러너 계열: 요청 `model` **또는 응답 `served_models` 중 하나라도** `gemini-3.8-flash`(접두·접미 포함)·`flash-latest` 별칭·`runner_model`·클립 `model` 과 같음. `served_models` 가 없거나 비어도 이 까닭(다른 모델이 들었다고 볼 수 없다). 2026-12-25 시험: `gemini-3.7-flash` 로 요청했는데 응답 `modelVersion` 이 `gemini-3.8-flash` 였다 → 이 기록은 막힌다.
+  - `narration.audit_partial` — 클립 있는 (문장, 벌)을 다 듣지 않음(`heard < clips` · `clips` ≠ 꾸러미 클립 수 · 꾸러미에 있는 벌을 `sets` 가 빠뜨림). 표본은 통과가 아니다.
+  - `narration.audit_meaning` — `meaning_changes` 가 하나 이상
+- 뜻 가르기 `classifyMismatch(text, heard, names)`(러너와 같은 `sameSpeech` 로 같지 않은 것만): 부정어 수 다름(not/no/never…, n't·cannot 풀어 셈) · 수 다름(숫자·수 낱말을 값 여럿 모음으로) · 다른 문장(글 낱말 중 받아 적기에 있는 비율 < 0.5) → 뜻 바뀜. 내려받기 실패·sha 불일치도 뜻 바뀜으로 적는다. **이름만 어긋남(Gapu/Gappu 같은 표기)과 그 밖의 작은 차이는 실패가 아니다** — `name_only`·`minor` 에 기록만.
+- **클립 없는 문장(no_clip)은 이 관문의 까닭이 아니다.** 앱이 이미 `narrationMissing`·`clearMissing` 으로 표시하고 섬 1~2 아이에게 「듣기」로 열지 않는다(§12 · `guide-server.ts`). 낭독 범위의 빈칸으로 따로 센다. `clips`·`clips_sha` 는 클립 있는 문장만 센다.
+
+### 41. 기록 — `scripts/play/open-books/audit-records/<bundle_id>.json`(꾸러미 밖 파일)
+
+- `elements` 에 넣지 않는다 — 넣으면 `elements_sha256` 이 바뀌어 기록이 묶인 해시와 결속이 깨지고, 꾸러미 쓰기(DB 승인)가 된다.
+- 모양(`NarrationAuditRecord`): `{ schema: 'narration-audit/1', bundle_id?, book_id?, model, served_models: string[], runner_model, elements_sha256, clips_sha, sets: ('clear'|'story')[], clips, heard, meaning_changes: Change[], name_only: Change[], minor?: Change[], at, tool }` · `Change = { id, set, text, heard | null, kinds: string[] }`.
+  - `served_models` = 응답마다 받은 `modelVersion` 모음(요청 모델과 다른 모델이 응답하는 일이 있다).
+  - `clips_sha` = `clipsSha(elements)` = sha256(JSON.stringify(`narration_v2.sentences` 에서 `url` 있는 클립마다 `[문장 id, 벌, sha256 소문자]` 를 id·벌 문자열 차례로 정렬한 목록)) — clear·story 두 벌 모두, 되풀이 문장도 문장마다.
+- 만드는 도구: `scripts/play/open-books/narration-audit.mts`(`--bundle <id>` | `--books <책 id 목록 파일>` · `--dry` · `--max-calls N` · `--force`). 모델 = 환경 `AUDIT_MODEL`(기본 `gemini-3.7-flash` · 러너 계열이면 시작 거부) · 열쇠 = 환경 `GEMINI_API_KEY` 만(헤더 `x-goog-api-key` · 로그·파일에 적지 않음) · 10클립 한 번 받아 적기 · 어긋난 것만 하나씩 다시 · 429/5xx 기다렸다 다시. DB 읽기만. 같은 `elements_sha256`·`clips_sha`·모델 기록이 있으면 건너뛴다. 뜻 가르기·clips_sha 는 관문과 같은 함수.
+
+### 42. 발행 길
+
+- 일일 순서: 낭독 publish → 듣기 판정(`narration-audit.mts`, 다른 모델) → 관문 → 발행(`read-aloud-release-r6.mts` 가 `audit-records/<bundle_id>.json` 을 읽어 `devGateFor`·`setDevRelease` 에 넘긴다 — 없으면 후보에서 빠진다).
+- 관리 화면(`/api/admin/play/dev-release` POST)은 기록 파일을 읽지 않는다 → 읽어 줄 책 발행은 `narration.audit_missing` 과 풀이(`NARRATION_AUDIT_HINT`)로 거절된다(의도). 해제는 그대로 된다. 현황판·상태 화면도 같은 까닭을 보인다.
+- 이미 개발 발행된 책은 이 판으로 자동 내려가지 않는다(내리기는 `dev-unrelease.mts` 계획 sha 로 따로).
+
 ## 그림 받기 규칙 (2026-12-24 · 16차 사용자 결정 · 칸 변경 없음)
 
 - **커밋 해시가 적힌 그림만** 받는다: 어드민은 `git show <커밋>:<경로>` 바이트만 읽고(작업 트리 그림은 쓰지 않음), 판정 JSON 의 sha256 = 그 바이트의 sha256 이어야 한다.
@@ -547,3 +579,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 13 | 2026-12-22 | 앱의 그림 산책 「가리킬 것 없음」 쪽 다루기(§30) — 그림만 보여 주고 넘기기, 가리키기 물음·소리·기록 없음 · 칸 변경 없음, 앞 판 그대로 |
 | 14 | 2026-12-24 | 이름 판정 규칙·목록 `data/names-v14.json`(§33) · 책마다 `premeet.names` 값 채우기(§34) · 개발 열림 `nameWords`·`listenReadChoice`(섬 4부터 95% 들으며 읽기 · 98% 혼자 · §35) · 자주 쓰는 낱말 300 확정안(§36) — 선택 칸, 앞 판 그대로 |
 | 15 | 2026-12-25 | 꾸러미 `listen_read`(눌러 들을 낱말 `press_words` · `basis` · `checkListenRead`·`readListenRead` · 해시에서 뺌 · §37) · 개발 열림 `pressWords`·`listenReadChoice({ pressWords })`(§38) · 채우는 규칙·낱말 클립 `word/<w>` 별도 TTS 승인(§39) — 선택 칸, 앞 판 그대로 |
+| 16 | 2026-12-25 | 읽어 줄 책·이끎 개발 발행 관문에 낭독 듣기 판정 기록(다른 모델 — 응답 `served_models` 포함 · 전수 · 같은 `clips_sha` · 뜻 어긋남 0 · §40) · 기록은 꾸러미 밖 `audit-records/<bundle_id>.json`(`narration-audit/1` · §41) · 도구 `narration-audit.mts`·발행 길(§42) · no_clip 은 까닭 아님(§12) — 꾸러미 칸 변경 없음, 앞 판 그대로 |

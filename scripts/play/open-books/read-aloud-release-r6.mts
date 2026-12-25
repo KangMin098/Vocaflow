@@ -2,15 +2,20 @@
 // 열리는 책 6차 §1 — 낭독을 올린 뒤 읽어 줄 책 관문(devGateFor · 파일 sha 대조 포함)을 다시 돌려, 통과한 책만 개발 발행한다.
 // 대상: 판 없는 책 꾸러미(edition_id null)의 책마다 최신 개정 · draft/in_review · read_aloud 층이 있고 아직 발행 표시가 없는 것.
 // 기본은 계획만(쓰기 0) — 책마다 관문 결과와 계획 sha 를 낸다.
+// 계약 판 16: 꾸러미마다 듣기 판정 기록 audit-records/<bundle_id>.json(narration-audit.mts 가 만든다)을 읽어 관문에 넘긴다 — 없으면 narration.audit_missing 으로 후보에서 빠진다.
 // 쓰기: --commit --confirm-sha <계획 sha> (sha 가 같을 때만 · setDevRelease 가 elements_sha256 조건으로 그 행만 UPDATE · 삭제 없음).
 // 실행(apps/web): node --env-file=<.env.local> --tls-max-v1.2 <tsx> --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/open-books/read-aloud-release-r6.mts [--out <파일>] [--course-fit <course-fit.mts --out 결과>]
 import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { devGateFor, setDevRelease } from '../../../apps/web/src/lib/play-factory/dev-release-server'
 
+const AUDIT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'audit-records')
+/** 듣기 판정 기록(파일) — 없으면 null(관문이 audit_missing), JSON 이 깨졌으면 그 값 그대로 넘겨 audit_invalid. */
+const auditOf = (bundleId: string): unknown => { const f = path.join(AUDIT_DIR, `${bundleId}.json`); if (!fs.existsSync(f)) return null; try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return { broken: true } } }
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const args = process.argv.slice(2)
 const val = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined }
@@ -41,7 +46,7 @@ const pass: { id: string; bookId: string; title: string; sha: string; first_cour
 const lines: string[] = []
 const reasons = new Map<string, number>()
 for (const r of cand) {
-  const g = await devGateFor(r as never, db, { verifyFiles: true })
+  const g = await devGateFor(r as never, db, { verifyFiles: true, audit: auditOf(r.id) })
   const title = r.book?.title ?? r.book_id.slice(0, 8)
   if (g.ok && g.kind === 'read_aloud') { const f = fits.get(r.book_id); pass.push({ id: r.id, bookId: r.book_id, title, sha: r.elements_sha256, ...(fits.size ? { first_course: f?.first ?? null, first_unit: f?.unitNo ?? null } : {}) }); lines.push(`✓ ${r.book_id.slice(0, 8)} ${title} r${r.revision}${courseOf(r.book_id)}`) }
   else { for (const x of g.reasons) reasons.set(x.split(':')[0], (reasons.get(x.split(':')[0]) ?? 0) + 1); lines.push(`· ${r.book_id.slice(0, 8)} ${title}: ${g.reasons.slice(0, 4).join(', ')}`) }
@@ -54,6 +59,6 @@ if (val('out')) fs.writeFileSync(val('out')!, JSON.stringify({ plan_sha: sha, pa
 if (args.includes('--commit')) {
   if (val('confirm-sha') !== sha) { console.error(`계획 sha 가 다르다: 지금 ${sha}`); process.exit(2) }
   for (const p of pass) {
-    try { const x = await setDevRelease(p.id, p.sha, 'release', db); console.log(`개발 발행 ${p.title}: ${x.release}`) } catch (e) { console.log(`발행 거절 ${p.title}: ${(e as Error).message}`) }
+    try { const x = await setDevRelease(p.id, p.sha, 'release', db, { audit: auditOf(p.id) }); console.log(`개발 발행 ${p.title}: ${x.release}`) } catch (e) { console.log(`발행 거절 ${p.title}: ${(e as Error).message}`) }
   }
 }
