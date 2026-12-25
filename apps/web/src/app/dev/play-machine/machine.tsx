@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from 'react'
 
 import type { SpokenLine } from '@/components/kids/papercut/motion/castle/PaperMoment'
+import { WordBuild, WordSwap } from '@/components/kids/papercut/motion/letters/LetterMoment'
 import { CraneWord, GearTransition, ItemMachine, type GearTransitionRef } from '@/components/kids/papercut/motion/machine/MachineMoment'
 import { CountScale, GiveWord, InBasket, MoreScale, OvenBake, type CountTo } from '@/components/kids/papercut/motion/market/MarketMoment'
 import type { CoverKind } from '@/components/kids/papercut/motion/stage/covers'
 import { BookPopup, SentenceTrain, WorldTransition, type WorldTransitionRef } from '@/components/kids/papercut/motion/stage/StageMoments'
 import { WeatherWord } from '@/components/kids/papercut/motion/weather/WeatherMoment'
 import { IslandOpening } from '@/components/kids/papercut/motion/world/IslandOpening'
+import '@/components/kids/papercut/fonts/play-fonts.css'
 import { voiceSrc } from '@/lib/play-content/voice'
 
 const P = '/kids/papercut'
@@ -16,15 +18,18 @@ const PIP = { pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit
 const MACHINE = { atlas: `${P}/machine/machine-atlas.webp`, bg: `${P}/machine/machine-bg.webp`, ...PIP }
 const MARKET = { atlas: `${P}/market/market-atlas.webp`, kitchen: `${P}/market/kitchen-bg.webp`, market: `${P}/market/market-bg.webp`, ...PIP }
 const WEATHER = { atlas: `${P}/weather/weather-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, snowField: `${P}/weather/field-snow.webp`, ...PIP }
+const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
 const COUNT = ['one', 'two', 'three', 'four', 'five'] as const
 const SEA = { bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const, clouds: [`${P}/map-cloud-a.webp`, `${P}/map-cloud-b.webp`, `${P}/map-cloud-c.webp`] as const, boat: `${P}/map-boat.webp`, ...PIP }
 const STAGE = { atlas: `${P}/stage/stage-atlas.webp`, paper: `${P}/stage/paper.webp`, bg: `${P}/castle/castle-bg.webp`, ...PIP }
 /** 검증된 녹음만 튼다. 파일이 없으면 소리 없이 글자만 남는다(합성하지 않는다) */
 const clip = (text: string, src: string): SpokenLine => ({ text, play: () => new Promise<void>((done, fail) => { const a = new Audio(src); a.onended = () => done(); a.onerror = () => fail(new Error(text)); a.play().catch(fail) }) })
 const word = (w: string) => clip(w, voiceSrc(`/kids/media/expansion/${w}.wav`))
+/** 그 낱말의 조각(한 글자가 한 소리인 낱말만)과 그림 */
+const spell = (w: string) => ({ units: w.split(''), picture: w === 'map' ? '/kids/icons/map.webp' : `${P}/words/${w}.webp` })
 const letterWord = (w: string) => clip(w, voiceSrc(`/kids/media/letter-island/words/${w}.wav`))
 const HORSE = clip('I see a big horse.', '/kids/media/narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p01s1-clear.wav')
-type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
+type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
 
 export function PlayMachineDev() {
   const [view, setView] = useState<{ key: number; kind: Kind }>({ key: 0, kind: { id: 'item', word: 'hat' } })
@@ -56,6 +61,8 @@ export function PlayMachineDev() {
         {k.id === 'in' && <InBasket key={view.key} assets={MARKET} item={`${P}/words/bread.webp`} {...common} />}
         {k.id === 'sky' && <WeatherWord key={view.key} assets={WEATHER} word={k.word} picture={`${P}/words/${k.word}.webp`} line={word(k.word)} {...common} />}
         {k.id === 'air' && <WeatherWord key={view.key} assets={WEATHER} word={k.word} line={k.word === 'rain' ? word('rain') : letterWord(k.word)} {...common} />}
+        {k.id === 'build' && <WordBuild key={view.key} assets={DESK} {...spell(k.word)} line={k.word === 'map' ? letterWord('map') : word(k.word)} {...common} />}
+        {k.id === 'swap' && <WordSwap key={view.key} assets={DESK} from={spell(k.a)} to={spell(k.b)} line={word(k.b)} {...common} />}
         {k.id === 'island' && <IslandOpening key={view.key} assets={SEA} island={`${P}/map-island-${k.n}.webp`} {...common} />}
         {k.id === 'train' && <SentenceTrain key={view.key} assets={STAGE} words={HORSE.text.split(' ')} line={HORSE} {...common} />}
         {k.id === 'book' && <BookPopup key={view.key} assets={STAGE} picture={`${P}/story/unit-fit-big-small/p1.webp`} way={k.way} {...common} />}
@@ -68,6 +75,7 @@ export function PlayMachineDev() {
         {(['bread', 'cake'] as const).map(w => button(`굽기 ${w}`, { id: 'bake', word: w }))}{([1, 2, 3, 4, 5] as const).map(n => button(COUNT[n - 1], { id: 'count', n }))}
         {button('more', { id: 'more' })}{button('give', { id: 'give' })}{button('in', { id: 'in' })}
         {(['sun', 'moon', 'star', 'hot', 'cold'] as const).map(w => button(w, { id: 'sky', word: w }))}{(['rain', 'snow', 'wind'] as const).map(w => button(w, { id: 'air', word: w }))}
+        {['cat', 'map', 'dog', 'sun', 'bed'].map(w => button(w.split('').join('·'), { id: 'build', word: w }))}{button('cat → hat', { id: 'swap', a: 'cat', b: 'hat' })}
         {[2, 3, 4, 5, 6].map(n => button(`섬 ${n}`, { id: 'island', n }))}
         {button('기차(굴림길)', { id: 'train' }, 'roll')}{button('책 펼침(접힘)', { id: 'book', way: 'open' }, 'fold')}{button('책 덮음(책장)', { id: 'book', way: 'close' }, 'page')}
       </nav>
