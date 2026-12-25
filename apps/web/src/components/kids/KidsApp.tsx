@@ -342,7 +342,8 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   if (!loaded) return <main className="kids-world kids-loading" aria-busy="true"><Moru /></main>
   if (!activity && !onceMoreDone) {
     const again = onceMoreWords(course, session.attempts)
-    if (again.words.length) return <PlayOnceMore words={again.words} pool={again.pool} play={src => void play(src)} stop={stop} onDone={() => setOnceMoreDone(true)} />
+    // 종이 모습이면 「한 번 더」도 코스와 같은 종이 무대에 그린다(게시판 8 — 앞뒤 화면과 그림체가 갈리지 않게).
+    if (again.words.length) { const once = <PlayOnceMore paper={art === 'papercut'} words={again.words} pool={again.pool} play={src => void play(src)} stop={stop} onDone={() => setOnceMoreDone(true)} />; return art === 'papercut' ? <PapercutRoot screen="activity">{once}</PapercutRoot> : once }
   }
   if (!activity) return renderComplete ? <>{renderComplete()}</> : <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   const paper = art === 'papercut'
