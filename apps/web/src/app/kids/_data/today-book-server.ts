@@ -25,6 +25,7 @@ import { cookies } from 'next/headers'
 import { BOOK_SHOWN_COOKIE, bookShownMeetings } from '@/lib/play-device/book-shown'
 import { DECODE_PASS_COOKIE, decodePassedIn } from '@/lib/play-content/decode-check'
 import type { BookMeeting } from '@/lib/play-content/book-reads'
+import { playMotionEnabled, playStoryVideoBase } from './motion-server'
 
 /**
  * 개발 확인용 그림 산책 앞세우기(10차 — 실제 화면 확인): 개발 가지가 열린 자녀(devGuideBranchOpen)에게만 PLAY_DEV_WALK_FIRST 의 책 id 를 앞에 세운다.
@@ -197,5 +198,7 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   // 섬을 모르면(끝낸 유닛 없음 · 유닛이 섬 목록에 없음) 섬 1·구간 가로 본다(7차 bookPickIsland) — 학년으로 짐작하지 않는다.
   const pictureWalks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && pickIsland === 1), slotOpen: true, hasReadAloud: !!pick, walks: walksFirst(shelves.walks, devWalkFirstIds(childId)), readBookIds: reads.map(read => read.bookId) })
   // 보완 10.3: 아이의 섬을 함께 보낸다 — 책 끝 다시 말하기 걸음(섬 5·6)을 화면이 고른다.
-  return { todayBook: pick ? { ...withoutAnswers(pick), island: pickIsland } : null, pictureWalks }
+  // 움직임(PLAY_MOTION_ENABLED): 켜져 있을 때만 motion 을 싣는다 — 꺼져 있으면 값이 지금과 같다.
+  const motion = playMotionEnabled() ? { motion: { videoBase: playStoryVideoBase() } } : {}
+  return { todayBook: pick ? { ...withoutAnswers(pick), island: pickIsland, ...motion } : null, pictureWalks }
 }

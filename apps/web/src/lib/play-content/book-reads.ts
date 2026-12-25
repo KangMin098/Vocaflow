@@ -336,6 +336,11 @@ export interface TodayBookPick {
    * 화면은 이 값으로 책 끝 다시 말하기 걸음을 고른다(retellStepsFor). 없으면 다시 말하기 없음.
    */
   island?: number
+  /**
+   * 움직임 공장 부품(PLAY_MOTION_ENABLED === '1' 일 때만 서버가 싣는다 — 없으면 전환·보는 이야기 없음).
+   * videoBase = 보는 이야기 mp4 를 둔 곳(PLAY_STORY_VIDEO_BASE · 앱 번들 밖). 없으면 보는 이야기를 건너뛴다.
+   */
+  motion?: { videoBase: string | null }
 }
 
 /**

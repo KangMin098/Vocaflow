@@ -10,6 +10,8 @@
  * 모르는 낱말(pressWords)만 눌러 듣는다. 책 이름(meetNames)이 있으면 책 앞 만나기에서 먼저 만난다(채점·녹음 없음).
  * 보완 10.3: 읽기 기록을 보낸 뒤(지금 그대로 · 한 번) 섬 6 은 차례 놓기 → 다시 말하기 → 다시 쓰기, 섬 5 는 차례 놓기만(island prop = 아이의 섬).
  * 오늘의 책만 · 같은 책은 이 기기에서 한 번(lib/play-device/retell-done) · 서버 요청·보상 없음 · 거친 날은 별·도장 없이 닫는다(C1).
+ * 움직임(pick.motion — PLAY_MOTION_ENABLED 일 때만 서버가 싣는다 · 종이 화면만): 책 앞 「보는 이야기」(누를 것 없음 · 들은 시간만 기기 장부, R15)와
+ * 단계 사이 책장 넘김(미리 만나기→읽기 · 읽기→질문 · 질문/읽기→다시 말하기·마침). 책 속 쪽 넘김은 감싸지 않는다. 기록 호출은 바꾸지 않는다.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { markBookShown } from '@/lib/play-device/book-shown'
@@ -36,6 +38,9 @@ import { PaperTodayReader } from './papercut/PaperTodayReader'
 import { PaperTodayAsk, PaperTodayBookmark, PaperTodayDone, PaperTodayRetell, PaperTodayRetellDone, RETELL_ACTIVITY } from './papercut/PaperTodayBookSteps'
 import { PaperStoryMeet } from './papercut/PaperStoryMeet'
 import { ClosedBook } from './papercut/art'
+import { useBookTransition } from './papercut/motion/day/useMotionCover'
+import { PlayWatchStory } from './papercut/motion/day/PlayWatchStory'
+import { watchStoryFor, watchStoryUrl } from '@/lib/play-content/watch-story'
 import './today-book.css'
 import './papercut/paper-today-flow.css'
 
@@ -73,6 +78,11 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
   const { play, stop, playing, activeSrc } = useKidsAudio()
   // 17차: 새 그래픽(papercut)에서는 책 화면 전체(만나기·읽어 주기·질문·끝·책갈피)를 종이 무대에서 연다.
   const paper = usePlayArt() === 'papercut'
+  // 움직임은 종이 화면에서만(전환 층이 종이 흐름 안에 있다). 꺼져 있으면 turn 은 바로 바꾼다.
+  const motionOn = paper && !!todayPick.motion
+  const flowRef = useRef<HTMLElement>(null)
+  const bookTurn = useBookTransition(motionOn, flowRef)
+  const [watching, setWatching] = useState(false)
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState<TodayBookMode>(pick.mode)
   const turn = useRef(0)
@@ -103,7 +113,8 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
     saveRetellDone(deviceChild, { bookId, steps: Math.min(3, retellCount.current), skipped, at: nowRef.current().toISOString() })
   }
   /** 기록을 보낸 뒤의 다음 장면 — 다시 말하기 걸음이 있고 이 기기에서 이 책을 아직 안 했으면 retell, 아니면 끝. */
-  const afterRecord = () => {
+  const afterRecord = () => { void bookTurn.turn(afterRecordNow) }
+  const afterRecordNow = () => {
     const steps = retellStepsFor(book, island, source)
     if (!steps.length || retellDoneFor(deviceChild, book.id)) { setStep('done'); return }
     retellCount.current = 0; retellOpen.current = true
@@ -123,6 +134,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
   }
   function close() {
     leaveRetell(book.id, true)
+    setWatching(false)
     turn.current++
     pending.current = false
     stopBudget()
@@ -134,7 +146,10 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
     turn.current++
     const meet = todayPick.meet?.length || todayPick.meetNames?.length ? 'meet' : 'read'
     // 쪽 시간(읽은 양)은 책을 펼칠 때부터 — 미리 만나기는 세지 않는다.
-    if (meet === 'read') startClock(book.pages.length)
+    // 책 앞 보는 이야기(오늘의 책 · 주소가 있을 때만) — 다 보거나 건너뛰면 그때 쪽 시계를 켠다(영상 시간은 쪽 시간이 아니다).
+    const watch = motionOn && !!watchStoryUrl(watchStoryFor(book.id), todayPick.motion?.videoBase)
+    setWatching(watch)
+    if (meet === 'read' && !watch) startClock(book.pages.length)
     setOpen(true); setStep(meet); setAnswers([]); setPicked(null); setShown(null); setRetellDay(false)
     track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: openActivity(todayPick) } })
   }
@@ -162,7 +177,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
     pageSeconds.current = clock.current?.finish() ?? []
     if (source === 'more' && childId) clearBookmark(childId, book.id)
     if (!questions.length) { keepRecord(book.id, mode, [], { source, pageSeconds: pageSeconds.current }); afterRecord(); return }
-    setStep('ask'); void play(questions[0].promptAudio)
+    void bookTurn.turn(() => { setStep('ask'); void play(questions[0].promptAudio) })
   }
   function choose(choice: string) {
     if (!question || picked || pending.current) return
@@ -203,13 +218,14 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
   if (open && paper) {
     const moreNode = onMore && childId ? <PlayMoreBooks paper key={book.id} load={loadMore} bookmarkId={readBookmark(childId)?.bookId ?? null} onPick={startMore} /> : undefined
     // 완료 화면의 .pc-complete 는 크기 기준(container)이라 fixed 가 그 안에 갇힌다 — 몸(body)에 띄운다.
-    const flow = <section className="kids-today-book pt-flow" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-step={step} data-mode={mode}>
+    const flow = <section ref={flowRef} className="kids-today-book pt-flow" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-step={step} data-mode={mode}>
       <PapercutRoot screen="activity" className="pt-root">
         <button type="button" className="pc-touch pt-close" aria-label="오늘의 책 닫기" onClick={close}><X size={36} aria-hidden="true" /></button>
-        {step === 'meet' && <PaperStoryMeet words={todayPick.meet ?? []} names={todayPick.meetNames} pages={book.pages} play={src => { void play(src) }} onDone={() => { startClock(book.pages.length); setStep('read') }} />}
+        {watching && <PlayWatchStory bookId={book.id} base={todayPick.motion?.videoBase} childId={childId} onEnd={() => { void bookTurn.turn(() => { setWatching(false); if (step === 'read') startClock(book.pages.length) }) }} />}
+        {!watching && step === 'meet' && <PaperStoryMeet words={todayPick.meet ?? []} names={todayPick.meetNames} pages={book.pages} play={src => { void play(src) }} onDone={() => { void bookTurn.turn(() => { startClock(book.pages.length); setStep('read') }) }} />}
         {/* 읽어 주기 책은 종이 책 무대에서 문장마다 읽어 준다. 같이·혼자 읽기 방식은 옛 읽기 도구(방식 바꾸기·줄 누르기)를 종이 무대 안에서 그대로 쓴다. */}
         {/* 들으며 읽기(listen_read)도 종이 책 무대 — 이어 읽기 + 불빛 + 모르는 낱말 단추. 기록 방식은 together 그대로. */}
-        {step === 'read' && (mode === 'aloud' || pressWords
+        {!watching && step === 'read' && (mode === 'aloud' || pressWords
           ? <PaperTodayReader key={`${source}-${book.id}`} book={book} childId={childId} onPage={onPage} startPage={current.startPage} onFinish={finishReading} pressWords={pressWords} />
           : <div className="pt-classic-reader"><TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage} onFinish={finishReading} /></div>)}
         {step === 'ask' && question && <PaperTodayAsk question={question} index={answers.length} total={questions.length} picked={picked} shown={shown}
@@ -217,6 +233,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
         {step === 'retell' && retellNode(true)}
         {step === 'done' && (retellDay ? <PaperTodayRetellDone onClose={close} more={moreNode} /> : <PaperTodayDone onClose={close} more={moreNode} />)}
         {step === 'bookmark' && <PaperTodayBookmark onClose={close} />}
+        {bookTurn.layer}
       </PapercutRoot>
     </section>
     return typeof document === 'undefined' ? flow : createPortal(flow, document.body)
