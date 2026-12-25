@@ -1,0 +1,76 @@
+{
+  "story-unit-fit3-i3-l12-u2-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "무늬 없는 한 색 빨간 공 하나가 가운데 크고 분명하며, 단순한 초록 종이 풀밭(작은 풀잎 몇 개)과 연한 하늘색 하늘만 있다. 해·캐릭터·글자·다른 물건이 없고 종이 결·가장자리 그림자가 기준 재료와 같은 세계다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "빨간 공 1"
+    ],
+    "gaze": "인물 없음 — 대상 하나뿐"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u2/p1.r1.png",
+    "image_sha256": "0ab1c461e8cb0d83282b8b8828b67460cc93cccede4843259e8f11098ff9d925",
+    "list": {
+      "must": [
+        "ball, exactly 1, plain solid red, no pattern, on the grass",
+        "grass and light-blue sky clearly visible"
+      ],
+      "not": [
+        "a second ball",
+        "a soccer pattern",
+        "any character kicking it",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "ball = one round plain solid RED paper ball (no pattern)",
+        "puppy = one small light-brown paper puppy with floppy ears",
+        "room = one small cut-away paper room (two walls + floor) with one bed, one book and one lamp, standing on the grass",
+        "toys = one small brown teddy bear + a few stacked coloured building blocks",
+        "place = the same green paper grass on every page; window page = one paper house wall standing on the grass",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "곰 인형은 어느 그림에 있었나요?",
+      "target": "teddy bear",
+      "choicePages": [
+        5,
+        6,
+        7
+      ],
+      "answerPage": 7
+    }
+  }
+}
