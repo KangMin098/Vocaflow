@@ -1,13 +1,13 @@
 {
   "model": "claude-opus-5-5 · ai_review",
-  "reviewed_at": "2026-12-24T21:07:31.530Z",
+  "reviewed_at": "2026-12-25T06:11:32.706Z",
   "stories": [
     {
       "id": "unit-fit3-i3-l11-u1",
       "verdict": "fail",
       "question_ok": true,
-      "consistent": true,
-      "why": "오리는 3쪽에만 있고 보기 쪽 2·5에는 없으며, 아빠(갈색 콧수염·청록 셔츠)·돛단배·나무 부두·푸른 종이 바다가 쪽마다 같은 모양·색으로 유지된다. 다만 3·4·5·7·8쪽은 왼쪽 위 하늘에 노란 해 빛무리가 보여 금지 항목을 어긴다.",
+      "consistent": false,
+      "why": "오리는 3쪽에만 있고 2·5쪽에는 없어 물음은 성립한다. 그러나 5·6·7쪽 바다가 청록(#2FB0CC)이 아닌 짙은 코발트 파랑에 다른 물결 모양이라 다른 쪽(1~4·8·9)과 장소가 어긋나고, 1쪽 Dad는 바다가 아니라 보는 사람을 정면으로 본다.",
       "question": {
         "prompt_ko": "오리는 어느 그림에 있었나요?",
         "target": "duck",
@@ -27,14 +27,16 @@
         "shoe = the shoe master shape, colored all yellow",
         "cookie = one round golden-brown cookie with dark-brown chocolate chips",
         "boat = one small wooden sailboat with one white triangle sail",
-        "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+        "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+        "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
       ],
       "pages": [
         {
           "page": 1,
-          "match": true,
+          "match": false,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": false,
           "seven": {
             "paper": true,
             "style": true,
@@ -44,8 +46,8 @@
             "edges": true,
             "sentence": true
           },
-          "verdict": "pass",
-          "why": "아빠 한 명이 부두 위에서 온몸으로 빈 바다를 보고 있고 배·핍·해 빛무리가 없다.",
+          "verdict": "fail",
+          "why": "Dad 전신·부두·빈 바다는 맞지만 얼굴과 눈이 보는 사람 쪽 정면이라 「looking out to sea」를 어긴다.",
           "image": "story/unit-fit3-i3-l11-u1/p1.png",
           "image_sha256": "a44f608199a23d03e6e591bc9d4202332dfe73762f75b5559680f6b5e7599bd9",
           "list": {
@@ -70,7 +72,8 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
@@ -79,6 +82,7 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -89,9 +93,9 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "물고기 한 마리가 부두 옆 바다 위로 살짝 뛰어올랐고 배·둘째 물고기·해가 없다.",
+          "why": "물고기 한 마리가 부두 옆 바다 위로 뛰어오르며 물방울이 튄다; 바다가 다소 파랑 쪽이나 청록 범위 안이다.",
           "image": "story/unit-fit3-i3-l11-u1/p2.png",
-          "image_sha256": "006fb825b7f03498857534eeeace54a16debde5b4fb32a222417ba5c9ba4e4e0",
+          "image_sha256": "270af195229484314ba1020098861607f62a96b7260b622d53b3601c96af3f70",
           "list": {
             "must": [
               "the fish (fish master), 1, leaping a little out of the sea beside the pier"
@@ -113,15 +117,17 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 3,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -129,12 +135,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "주황 부리의 노란 오리 한 마리가 부두 옆에 떠 있지만 왼쪽 위 하늘에 노란 해 빛무리가 뚜렷이 보인다.",
+          "verdict": "pass",
+          "why": "둥근 노란 오리 한 마리·주황 부리가 부두 기둥 옆 청록 바다에 떠 있다.",
           "image": "story/unit-fit3-i3-l11-u1/p3.png",
-          "image_sha256": "100e291b61a7f0e82dd5f1c1afa429250597a906a69e76f5a8f8e057bd8eba02",
+          "image_sha256": "a7b55edf04d9fa5efebb38c09925845f0bd6419dacbcdd24a76bc9ca85318968",
           "list": {
             "must": [
               "duck, 1, small round bright yellow, orange beak, floating on the sea by the pier"
@@ -156,15 +162,17 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 4,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -172,12 +180,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "둥근 굴뚝의 빨간 기관차와 파란 객차 두 칸이 부두 위 짧은 선로에 있으나 왼쪽 위에 해 빛무리가 보인다.",
+          "verdict": "pass",
+          "why": "둥근 굴뚝의 빨간 기관차와 파란 객차 두 칸·검은 둥근 바퀴가 부두 위 짧은 나무 선로에 있다.",
           "image": "story/unit-fit3-i3-l11-u1/p4.png",
-          "image_sha256": "152740413c369cda69e800255a78dd6619f280a53755e17feff5804c28b744e7",
+          "image_sha256": "22e7463b10ba9df4f8f129b27d966224997d8ef616896d17f58cdb96aba7f0eb",
           "list": {
             "must": [
               "toy train, 1: red engine + 2 blue cars, on a short wooden track, on the pier"
@@ -199,28 +207,30 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 5,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
-            "style": true,
+            "style": false,
             "pip": true,
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
           "verdict": "fail",
-          "why": "빈 짐칸의 주황 트럭 한 대가 옆모습으로 부두에 있으나 왼쪽 위에 노란 해 빛무리가 보인다.",
+          "why": "주황 트럭 옆모습·빈 짐칸은 맞지만 바다가 청록이 아닌 짙은 코발트 파랑이라 다른 쪽과 장소 색이 다르다.",
           "image": "story/unit-fit3-i3-l11-u1/p5.png",
-          "image_sha256": "b76503cea3a4a5c5622a9c4a3079b7437e6e85bf23b6de9ec8bc56de18a78260",
+          "image_sha256": "99f7cc5502bff66895ab9d6277874e410d88c1da31d563689061bfaf9628979c",
           "list": {
             "must": [
               "truck, 1, orange, side view, empty cargo bed, on the pier"
@@ -243,18 +253,20 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 6,
-          "match": false,
+          "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
-            "style": true,
+            "style": false,
             "pip": true,
             "no-text": true,
             "original": true,
@@ -262,9 +274,9 @@
             "sentence": true
           },
           "verdict": "fail",
-          "why": "부두 위 신발은 한 짝이지만 밑창이 크림색이라 「all yellow」 조건을 완전히 채우지 못한다.",
+          "why": "온통 노란 신발 한 짝은 맞지만 바다가 5쪽과 같은 짙은 파랑으로 책의 청록 바다와 어긋난다.",
           "image": "story/unit-fit3-i3-l11-u1/p6.png",
-          "image_sha256": "530b35db44abe01ed20212caf49dacc8c1fb537e3835e7308f964b11891bf51d",
+          "image_sha256": "2bb3d36e3f259f90d5721209028dda5c967a7782dcd1888fd80354d372021775",
           "list": {
             "must": [
               "shoe, exactly 1, shoe-master shape, all yellow, on the pier"
@@ -287,28 +299,30 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 7,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
-            "style": true,
+            "style": false,
             "pip": true,
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
           "verdict": "fail",
-          "why": "초코칩 쿠키 하나가 접시 없이 부두에 서 있으나 왼쪽 위에 노란 해 빛무리가 보인다.",
+          "why": "초코칩 쿠키 한 개는 맞지만 바다가 짙은 코발트 파랑이라 청록 바다 정본과 다르다.",
           "image": "story/unit-fit3-i3-l11-u1/p7.png",
-          "image_sha256": "9a5dcdfc0d344dfcbd450f1ff4e239489039c1014b546fc951122728fbf3b4ed",
+          "image_sha256": "d660f80ad1545f1ca004dcd7e6000a7de9b4cd96e815e5a24f2cc5762e38b1d0",
           "list": {
             "must": [
               "cookie, 1, round golden-brown with dark chocolate chips, on the pier"
@@ -331,15 +345,17 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
         {
           "page": 8,
           "match": true,
-          "extra": true,
+          "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -347,12 +363,12 @@
             "no-text": true,
             "original": true,
             "edges": true,
-            "sentence": false
+            "sentence": true
           },
-          "verdict": "fail",
-          "why": "흰 삼각 돛의 작은 나무 돛단배가 부두 옆에 빈 채로 떠 있으나 왼쪽 위에 해 빛무리가 보인다.",
+          "verdict": "pass",
+          "why": "흰 삼각 돛 하나의 작은 나무 돛단배가 빈 채로 부두 옆 청록 바다에 떠 있다.",
           "image": "story/unit-fit3-i3-l11-u1/p8.png",
-          "image_sha256": "5161daeeb87476df81f1a0e64c0ee0d89a732ce1d32f677f3204d84fcc055f53",
+          "image_sha256": "7a93b51ce0f3d13a151c2d60939c42e0c4fe4b0d9072f7da0dae87a9baa136e1",
           "list": {
             "must": [
               "boat, 1, small wooden sailboat with one white triangle sail, floating by the pier"
@@ -375,7 +391,8 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         },
@@ -384,6 +401,7 @@
           "match": true,
           "extra": false,
           "kid_ok": true,
+          "gaze_ok": true,
           "seven": {
             "paper": true,
             "style": true,
@@ -394,9 +412,9 @@
             "sentence": true
           },
           "verdict": "pass",
-          "why": "왼쪽 부두의 아빠가 오른쪽 바다의 같은 돛단배를 바라보고 큰 배·핍·해가 없다.",
+          "why": "왼쪽 부두의 Dad가 머리와 눈을 오른쪽 배 쪽으로 돌려 보고 있다; 배 돛대가 8쪽 크라프트색과 달리 주황이고 선체 모양이 조금 다르다.",
           "image": "story/unit-fit3-i3-l11-u1/p9.png",
-          "image_sha256": "9aea7e2833a1310a511cbb9252e120861b08b1c113ac50f75fa3268f9013c6a4",
+          "image_sha256": "021e0f0e6d88d3d8553d950a2b085328365af69fa21d83d78b563831c9626a2d",
           "list": {
             "must": [
               "Dad (dad master) on the pier, left",
@@ -421,7 +439,8 @@
               "shoe = the shoe master shape, colored all yellow",
               "cookie = one round golden-brown cookie with dark-brown chocolate chips",
               "boat = one small wooden sailboat with one white triangle sail",
-              "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship"
+              "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+              "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
             ]
           }
         }
@@ -430,7 +449,7 @@
   ],
   "_meta": {
     "judge": "claude-subagent-independent (ai_review)",
-    "table": "r13-unified(seven+admin)",
+    "table": "r16-unified(seven+admin+gaze)",
     "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
   }
 }
