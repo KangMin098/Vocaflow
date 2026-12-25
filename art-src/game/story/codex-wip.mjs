@@ -20,7 +20,9 @@ const GAME = path.resolve(HERE, '..')
 const CX = process.env.CODEX_HOME || path.join(process.env.USERPROFILE || '', '.codex')
 const argv = process.argv.slice(2)
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d }
-const ids = (argv.find((a, i) => !a.startsWith('--') && !['--conc', '--wait'].includes(argv[i - 1])) || '').split(',').filter(Boolean)
+const ids = (argv.find((a, i) => !a.startsWith('--') && !['--conc', '--wait', '--fix'].includes(argv[i - 1])) || '').split(',').filter(Boolean)
+const REDO = argv.includes('--redo')
+const FIX = opt('--fix', '')
 const CONC = Number(opt('--conc', 3))
 const WAIT_MIN = Number(opt('--wait', 120))
 const LOG = path.join(HERE, 'codex-runs.jsonl')
@@ -99,14 +101,15 @@ async function page(id) {
   const p = ALL_PAGES.find((x) => pageId(x) === id)
   if (!p) return { id, error: '없는 쪽' }
   const [sid, , n] = p
-  if (passed(sid, n)) return { id, skipped: 'already-passed' }
+  // --redo: 권 판정에서 떨어진 통과 쪽을 다시 그린다(--fix 문장을 붙임 · 통과본은 promote 가 새 통과본으로 바꿀 때까지 그대로)
+  if (passed(sid, n) && !REDO) return { id, skipped: 'already-passed' }
   for (let w = 0; refs8(p).some((f) => !fs.existsSync(path.join(GAME, f))); w++) {
     if (w >= WAIT_MIN * 3 || stopReason) return { id, skipped: 'ref-missing', refs: refs8(p).filter((f) => !fs.existsSync(path.join(GAME, f))) }
     await new Promise((r) => setTimeout(r, 20000))
   }
   if (stopReason) return { id, stopped: stopReason }
   const k = nextK(sid, n)
-  const g = await generate(p, k, lastFix(sid, n))
+  const g = await generate(p, k, [FIX, lastFix(sid, n)].filter(Boolean).join(' '))
   const hs = hardStop(g.after, g.out)
   if (hs) stopReason = hs
   return { id, k, saved: !!g.row.saved, gen_sec: g.row.gen_sec, week_after: g.row.week_after }
