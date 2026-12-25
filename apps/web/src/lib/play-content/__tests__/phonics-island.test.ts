@@ -24,14 +24,20 @@ describe('파닉스 섬(섬 3) 생성기', () => {
   it('계획한 활동 종류를 그대로 쓰고, 섬 3 새 활동(글자 바꾸기·철자·문장 그림·소리 나누기)이 모두 나온다', () => {
     const kinds = new Set(activities.map(a => a.kind))
     for (const kind of ['word-change', 'spell-pick', 'sentence-picture', 'word-sort'] as const) expect(kinds.has(kind), kind).toBe(true)
-    // 자주 쓰는 낱말 활동(아래 describe)은 5번째 칸(따라 말하기) 자리를 바꾸거나 7번째 칸으로 붙는다 — 그 밖 칸은 계획 그대로 같은 자리.
+    // 자주 쓰는 낱말 활동(아래 describe)은 칸 하나를 바꾸거나 7번째 칸으로 붙는다 — 그 밖 칸은 계획 그대로 같은 자리.
+    // 바꾸는 칸: 가르치는 유닛 5일째는 5번째 칸 따라 말하기(22차), 되짚기 유닛은 말하기가 아닌 읽기 칸(23차 보정 — 따라 말하기를 지킨다).
     const frequentSet = new Set(FREQUENT_WORDS.filter(e => e.island === 3).map(e => e.word))
     const isFrequent = (a: (typeof activities)[number]) => activityWords(a).some(w => frequentSet.has(w.word))
     for (const unit of phonicsIslandUnits()) for (const [day, kinds] of unit.activities.entries()) {
       const course = manifest.courses.find(c => c.unitId === unit.id && c.dayInUnit === day + 1)!
-      const swapped = course.activities[4] && isFrequent(course.activities[4])
-      if (swapped) expect(kinds[4], course.id).toBe('repeat')
-      expect(course.activities.filter(a => !isFrequent(a)).map(a => a.kind), course.id).toEqual(kinds.filter((_, slot) => !(swapped && slot === 4)))
+      const swapped = kinds.findIndex((_, slot) => course.activities[slot] && isFrequent(course.activities[slot]))
+      if (swapped >= 0 && unit.kind === 'teach') expect([day, swapped, kinds[swapped]], course.id).toEqual([4, 4, 'repeat'])
+      if (swapped >= 0 && unit.kind === 'review') {
+        expect(['repeat', 'say-picture', 'say-frame', 'chant', 'book'], course.id).not.toContain(kinds[swapped])
+        // 바꾼 읽기 활동 종류는 같은 유닛 다른 날에 남는다.
+        expect(manifest.courses.filter(c => c.unitId === unit.id).flatMap(c => c.activities).filter(a => !isFrequent(a)).map(a => a.kind), course.id).toContain(kinds[swapped])
+      }
+      expect(course.activities.filter(a => !isFrequent(a)).map(a => a.kind), course.id).toEqual(kinds.filter((_, slot) => slot !== swapped))
     }
     expect(activities.filter(isFrequent)).toHaveLength(50 + 36)
   })
@@ -221,6 +227,23 @@ describe('파닉스 섬 5일째 — 자주 쓰는 낱말 300 중 섬 3 몫', () 
     const courses = manifest.courses.filter(c => teach.has(c.unitId ?? '') && (c.dayInUnit ?? 0) <= 4)
     expect(courses).toHaveLength(100)
     expect(createHash('sha256').update(JSON.stringify(courses)).digest('hex')).toBe('1c3e902a8fc759857860a48f2d0b1bf629654373498e63275543b4940a7a1f96')
+  })
+
+  it('꺼내 말하기: 모든 유닛에 말하기 활동이 있고, 계획의 말하기 칸은 가르치는 유닛 5일째 5번째 칸(22차) 말고는 그날 그 자리에 남는다', () => {
+    // 말하기 = 아이가 영어를 소리 내 말하는 활동(contracts.ts 의 repeat · say-picture · say-frame — 다시 말하기 retell 은 say-frame 안).
+    const SPEAK = new Set(['repeat', 'say-picture', 'say-frame'])
+    for (const unit of phonicsIslandUnits()) {
+      const courses = [1, 2, 3, 4, 5].map(d => manifest.courses.find(c => c.unitId === unit.id && c.dayInUnit === d)!)
+      const perDay = courses.map(c => c.activities.filter(a => SPEAK.has(a.kind)).length)
+      expect(perDay.reduce((x, y) => x + y, 0), unit.id).toBeGreaterThanOrEqual(1)
+      for (const [day, kinds] of unit.activities.entries()) for (const [slot, kind] of kinds.entries()) {
+        if (!SPEAK.has(kind) || (unit.kind === 'teach' && day === 4 && slot === 4)) continue
+        expect(courses[day].activities[slot]?.kind, `${unit.id} ${day + 1}일 ${slot + 1}번째`).toBe(kind)
+      }
+      // 되짚기 유닛: 23차 전(계획)과 같은 날 수 — I3_REVIEW 는 1·3·4·5일에 따라 말하기.
+      if (unit.kind === 'review') expect(perDay, unit.id).toEqual(unit.activities.map(kinds => kinds.filter(k => SPEAK.has(k)).length))
+      else expect(perDay, unit.id).toEqual([0, 1, 1, 1, 0])
+    }
   })
 
   it('줄임말 소리 파일은 _ 로 바꾼 이름이고 음성 목록 원고는 원래 꼴·문장이다', () => {

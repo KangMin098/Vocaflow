@@ -400,29 +400,48 @@ function frequentBlank(entry: FrequentWord, others: readonly KidsWord[], pads: r
 
 /**
  * 되짚기 유닛의 자주 쓰는 낱말 — 앞 가르치는 유닛에서 과녁이 못 된 그림 아닌 낱말(가르친 순)을 문장 속 듣고 고르기 과녁으로 다시 만난다.
- * 자리: 날마다 7번째 칸을 하나 더하고, 낱말이 다섯보다 많으면 5번째 칸 따라 말하기(repeat) 자리를 앞 날부터 바꾼다(가르치는 유닛 5일째와 같은 바꿈).
+ * 자리: 날마다 7번째 칸을 하나 더하고, 낱말이 다섯보다 많으면 따라 말하기(repeat)가 있는 날을 앞 날부터 골라 그날 읽기 활동 한 칸을 바꾼다.
+ * 따라 말하기(꺼내 말하기)는 바꾸지 않는다(23차 보정 — 22·23차에 바꾼 되짚기 repeat 11칸을 그날 그 자리로 되돌림).
+ * 바꾸는 칸은 유닛 안 다른 날에도 같은 종류가 남는 읽기 활동(reviewDropSlot) — 활동 종류가 유닛에서 사라지지 않는다.
  * 보기는 같은 유닛에 실린 다른 자주 쓰는 낱말(모두 이미 가르친 말)로 채워 유닛 낱말 수는 과녁 수만큼만 는다.
  * 넣을 수 있는 수 = min(자리 9, 낱말 상한 24 − 이미 쓴 낱말) — 못 넣은 낱말은 다음 레벨 되짚기 유닛으로 넘긴다.
  */
 const REVIEW_SWAP_SLOT = 4
+/** 말하기 활동(아이가 영어를 소리 내 말한다) — 되짚기 자리 바꿈에서 건드리지 않는다. chant·book 은 유닛의 뼈대라 같이 남긴다. */
+export const PHONICS_SPEAKING_KINDS: ReadonlySet<Kind> = new Set(['repeat', 'say-picture', 'say-frame'])
+const REVIEW_KEEP_KINDS: ReadonlySet<string> = new Set<string>([...PHONICS_SPEAKING_KINDS, 'chant', 'book'])
 function reviewFrequentCapacity(unit: CurriculumUnitPlan, usedCount: number): number {
   const swappable = unit.activities.filter(kinds => kinds[REVIEW_SWAP_SLOT] === 'repeat' && kinds.length < 7).length
   return Math.max(0, Math.min(unit.activities.filter(kinds => kinds.length < 7).length + swappable, SPEC_CAP - usedCount))
+}
+/**
+ * 바꿀 칸 고르기(결정적): 그날 칸 중 말하기·chant·book 이 아니고 유닛에 같은 종류가 둘 이상 남은 것 — 남은 수가 많은 것 → 뒤 칸 순.
+ * I3_REVIEW 에서는 1일 word-change · 3일 read-pick · 4일 odd-one-out · 5일 spell-pick(모두 다른 날에 하나씩 남는다).
+ */
+function reviewDropSlot(kinds: readonly string[], remaining: Map<string, number>, unitId: string, day: number): number {
+  const candidates = kinds.map((kind, slot) => ({ kind, slot })).filter(({ kind }) => !REVIEW_KEEP_KINDS.has(kind) && (remaining.get(kind) ?? 0) >= 2)
+  const best = candidates.sort((x, y) => remaining.get(y.kind)! - remaining.get(x.kind)! || y.slot - x.slot)[0]
+  if (!best) throw new Error(`${unitId}: ${day + 1}일에 말하기를 지키며 바꿀 읽기 칸이 없습니다.`)
+  remaining.set(best.kind, remaining.get(best.kind)! - 1)
+  return best.slot
 }
 function reviewFrequent(ctx: UnitContext, dayPlans: { objective: string; activities: KidsActivity[] }[], words: readonly FrequentWord[]): void {
   const unit = ctx.unit
   const placed = words.map(entry => phonicsFrequentWord(entry.word))
   const swapDays = unit.activities.flatMap((kinds, day) => (kinds[REVIEW_SWAP_SLOT] === 'repeat' ? [day] : [])).slice(0, Math.max(0, words.length - unit.activities.length))
-  // 자리 차례: 날 순 · 그날 안에서는 바꾸는 5번째 칸 → 새 7번째 칸.
-  const slots = unit.activities.flatMap((kinds, day) => [...(swapDays.includes(day) ? [{ day, slot: REVIEW_SWAP_SLOT }] : []), { day, slot: kinds.length }])
+  const remaining = new Map<string, number>()
+  for (const kinds of unit.activities) for (const kind of kinds) remaining.set(kind, (remaining.get(kind) ?? 0) + 1)
+  const dropSlot = new Map(swapDays.map(day => [day, reviewDropSlot(unit.activities[day], remaining, unit.id, day)]))
+  // 자리 차례: 날 순 · 그날 안에서는 바꾸는 읽기 칸 → 새 7번째 칸.
+  const slots = unit.activities.flatMap((kinds, day) => [...(dropSlot.has(day) ? [{ day, slot: dropSlot.get(day)!, swap: true }] : []), { day, slot: kinds.length, swap: false }])
   if (slots.length < words.length) throw new Error(`${unit.id}: 되짚기 자리 ${slots.length}칸에 자주 쓰는 낱말 ${words.length}개를 다 넣지 못합니다.`)
   const touched = new Set<number>()
   words.forEach((entry, i) => {
-    const { day, slot } = slots[i]
+    const { day, slot, swap } = slots[i]
     const others = rotate(placed.filter(w => w.word !== entry.word), i)
     const activity = frequentBlank(entry, others, [], day, slot, unit.id)
     const list = dayPlans[day].activities
-    if (slot === REVIEW_SWAP_SLOT) list[slot] = activity
+    if (swap) list[slot] = activity
     else list.push(activity)
     touched.add(day)
   })
