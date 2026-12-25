@@ -1,0 +1,33 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+ "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+ "model": "gemini-3.5-flash",
+ "served_models": [
+  "gemini-3.6-flash"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+ "clips_sha": "9d61f1e66ec7d5a050a4388050d8fcc1213246b69f5a86f8c2ae2e402e2a4be8",
+ "sets": [
+  "clear",
+  "story"
+ ],
+ "clips": 30,
+ "heard": 30,
+ "meaning_changes": [],
+ "name_only": [
+  {
+   "id": "p02s1",
+   "set": "story",
+   "text": "I hugged the neighbor’s cat, Ben.",
+   "heard": "I hugged the neighbor's cat.",
+   "kinds": [
+    "name"
+   ]
+  }
+ ],
+ "minor": [],
+ "at": "2026-12-25T05:31:23.672Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

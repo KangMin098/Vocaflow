@@ -1,0 +1,31 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+ "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+ "model": "gemini-3.5-flash",
+ "served_models": [
+  "gemini-3.6-flash"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+ "clips_sha": "e77873af41e6d25838b731f243b7d9635b93448e7ff0ca7fa08a3844d8b9e550",
+ "sets": [
+  "clear",
+  "story"
+ ],
+ "clips": 12,
+ "heard": 12,
+ "meaning_changes": [],
+ "name_only": [],
+ "minor": [
+  {
+   "id": "p08s1",
+   "set": "clear",
+   "text": "4 butterflies flit and fly, 5 butterflies wave bye-bye.",
+   "heard": "Four butterflies flit and fly. Five butterflies wave goodbye.",
+   "kinds": []
+  }
+ ],
+ "at": "2026-12-25T05:17:23.229Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

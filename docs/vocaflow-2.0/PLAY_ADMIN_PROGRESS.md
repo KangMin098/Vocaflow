@@ -12,6 +12,15 @@
 
 - 남은 위험: 이 세션의 임시 폴더가 14:03에 통째로 지워졌다(r18·r20·r21). 주요 산출물은 admin에 옮겨 두어 남아 있다. names 쓰기는 `premeet.names` 키를 빼면 되돌아가고(원래 없음 · `reviews/r20/premeet-names-plan.json`), 개발 발행은 내리기로 되돌아간다. 앞으로 산출물은 admin `reviews/`에 바로 쓴다.
 
+### 23차 진행(2026-12-25 저녁)
+
+- **개발 열린 82권 다시 듣기(새 관문 도구 `narration-audit.mts`)**: `AUDIT_MODEL=gemini-3.5-flash`(응답 `gemini-3.6-flash` · 러너 아님) · 284호출 · 판정 기록 82개(`audit-records/`) · **통과 81 · 막힘 1**. 오늘 pro는 429로 못 씀.
+  - How Do You Eat? p05s1: 첫 판정에서 받아 적기가 비어 막힘 → 다시 들으니 「How do you eat, Earthworm?」 → `--force`로 다시 판정해 통과(`reviews/r23/audit/recheck-2.log`).
+  - **Ammachi's Amazing Machines** story p03s4 「said Ammachi.」(0.97초) → 두 번 모두 「Seramachi」(뜻 가르기상 다른 문장 · 이름만 어긋남일 수도 있음) → 문장을 고침 길 맨 앞에 다시 넣음(`493189367b99f59f` · 다시 읽어 확인). **내리기 계획(쓰기 멈춤)**: `dev-unrelease.mts --bundle 97ed006c-bc06-4f10-bb5a-eb5a2c562be4 --commit --confirm-sha 4ac13dd60221f30256af3dd3f3e9a12ed3aa09c44804399308424e53cde6ad35`.
+- **23차-2 낭독 표**(`reviews/r23/narration-progress-isl23.md`): 안 열린 섬 2 12편 · 섬 3 25편(이야기 없음 3유닛 따로). 12-24 배치 길로 묶여 고침이 건너뛰어지던 24편을 22차 결정 범위로 대화형으로 옮김(sha `4140b618…` · 배치 클립 301 옆칸 · 301문장 다시 넣음). 옮긴 뒤 어림으로는 12-25~12-27 run 안에 끝(그 뒤 판정·관문·발행이 따로).
+- **23차-3 섬 3 사전**(`reviews/r23/isl3dict/` · 쓰기 멈춤): Gemini 못 본 50낱말 판정(`gemini-3.5-flash` → 응답 `gemini-3.6-flash`) 50/50 OK → 두 AI 모두 OK **235낱말**. 마이그레이션 sha `188ff54b21e9069058243e46b89b04a6f1bc824f176779af57750e70bbbf72ba`(층 2→0 193 · 새 행 42 · kid_safe NULL→true 101) · 되돌리기 sha `d18256795ad0d03e914a442ef216994a50e0567cc5bf68360ca53cea08fd811f`(새 행 42 DELETE → 따로 명시 승인). 다시 볼 것: knife · hate · hunt · kind(앱 뜻 「친절한」 ↔ 사전 첫 뜻 「종류」).
+- **23차-4 구간 가 권리 표기**(`reviews/r23/band-ga-rights-fix.md`): Dog's Day → GDL EPUB로 지은이·그린이 Sunando C 확인 → 고침안. I Like → 원 출처 값 자체가 `/#` → 「originally published at」 구절만 빼는 고침안. Day with my doll(33035) · We Play to Learn(9765) → 원 출처(africanstorybook.org)에 닿지 못해 **후보에서 뺌**. DB 고침(`curation_metadata.publication_attribution`·`attribution`)은 SQL·sha·승인 뒤.
+
 ## 열리는 책 22차(2026-12-25 저녁) — 섬 3 보류 3편 마지막 고침 · 두 AI 판정 · 설계 예외
 
 - **사용자 결정 22차-2**: 21차 Codex 가 짚은 문장만 한 번 더 고친다 · 판정은 글쓴이(Claude)와 다른 두 모델(Codex · Gemini)만 · 둘 다 통과해야 들어감 · 하나라도 fail 이면 그 유닛은 이야기 없이 두고 설계 예외로 적는다. DB·꾸러미 쓰기 없음.
