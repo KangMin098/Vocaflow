@@ -64,7 +64,7 @@ export async function recordTodayBookRead(childId: string, bookId: string, mode:
   const now = new Date()
   // 보낼 함의 다시 보내기(응답을 못 받은 앞선 보내기가 이미 들어감)는 두 번 쓰지 않는다(보완 2026-12-22 — 첫 걷기 §3).
   if (alreadyRecordedRead(await createSupabaseBookReads(db, guardianId).list(childId), { bookId, source, readAt: reading?.readAt, now })) return { recorded: true }
-  const learned = await learnedWordsOf((await loadKidsCurriculum(childId)).completedCourseIds)
+  const learned = await learnedWordsOf((await loadKidsCurriculum(childId)).completedCourseIds, childId)
   // 20차 N1: 섬 4+ 책은 고를 때와 같은 판정 비율(계약 판 14 — 고유 뜻 낱말 · 이름은 아는 낱말)을 기록한다. 섬 1~3 은 지금 셈에 이름만 더한다.
   const coverage = book.level >= LISTEN_READ_MIN_ISLAND ? (bookListenRead(book, learned, book.level).ratio ?? bookCoverage(book, learned, now, book.names)) : bookCoverage(book, learned, now, book.names)
   // 읽은 양 칸: 방식은 섬 기본을 넘지 못하게, 낱말 수·낭독 길이·쪽 수는 서버의 책 자료로(클라이언트 값을 믿지 않는다).
@@ -99,7 +99,7 @@ export async function loadMoreBooks(childId: string, afterBookId: string, bookma
   }
   const now = new Date()
   const [curriculum, shelf] = await Promise.all([kidsCurriculumContext(childId, now), loadTodayBookShelf()])
-  const learnedWords = await learnedWordsOf(curriculum.state.completedCourseIds)
+  const learnedWords = await learnedWordsOf(curriculum.state.completedCourseIds, childId)
   const island = curriculum.state.unitId ? stairOfCourse({ unitId: curriculum.state.unitId }, curriculum.catalog.islands) : undefined
   const after = shelf.find(book => book.id === afterBookId) ?? null
   const picks = pickMoreBooks(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), after, now, island: bookPickIsland(island), bookmarkId })
@@ -116,7 +116,7 @@ export async function loadCourseFinishBook(childId: string, courseId: string): P
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
   const [day, curriculum] = await Promise.all([loadDayBookFor('complete', childId, new Date(), courseId), loadKidsCurriculum(childId)])
-  return { ...day, metBefore: await loadWordsMetBefore(curriculum.completedCourseIds, courseId) }
+  return { ...day, metBefore: await loadWordsMetBefore(curriculum.completedCourseIds, courseId, childId) }
 }
 
 /**

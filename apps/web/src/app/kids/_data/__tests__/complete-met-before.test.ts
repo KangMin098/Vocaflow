@@ -30,7 +30,7 @@ describe('loadWordsMetBefore(15차 — 고정 표 밖 코스)', () => {
     const roomDay1 = { ...KIDS_COURSES[0], id: 'my-room-day-1' }
     loadMany.mockResolvedValueOnce([roomDay1])
     const met = await loadWordsMetBefore([KIDS_COURSES[0].id, 'my-room-day-1', 'my-room-day-2'], 'my-room-day-2')
-    expect(loadMany).toHaveBeenCalledWith(['my-room-day-1'])
+    expect(loadMany).toHaveBeenCalledWith(['my-room-day-1'], undefined, undefined)
     expect(new Set(met)).toEqual(wordsOf(0))
   })
   it('카탈로그를 못 읽으면 고정 표만', async () => {

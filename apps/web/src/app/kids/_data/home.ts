@@ -28,12 +28,12 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
     return { mode: 'legacy', ...base, availability, initialProgress }
   }
   const curriculum = account.selectedId ? await loadKidsCurriculum(account.selectedId) : undefined
-  const availability = curriculum?.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(curriculum?.courseId ?? undefined, curriculum?.courseRevision)
+  const availability = curriculum?.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(curriculum?.courseId ?? undefined, curriculum?.courseRevision, account.selectedId ?? undefined)
   const child = account.selectedId
-  const books = curriculum && child ? await loadKidsLibrary(curriculum) : []
+  const books = curriculum && child ? await loadKidsLibrary(curriculum, child) : []
   const expansionState = playBundlesEnabled() && child ? await loadPlayExpansion(child) : null
-  const publicCatalog = expansionState?.available ? await loadPlayCatalog() : null
-  const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id)) : []
+  const publicCatalog = expansionState?.available && child ? await loadPlayCatalog(child) : null
+  const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id), undefined, child ?? undefined) : []
   const magazineWords = Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values())
   const worksheets = child && expansionState?.available ? await loadPlayWorksheets(child) : undefined
   const stories = child && expansionState?.available ? await loadPublishedPlayStories(child) : []

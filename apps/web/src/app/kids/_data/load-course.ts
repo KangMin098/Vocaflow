@@ -48,10 +48,10 @@ async function selectSafeCourses(source: KidsDictionarySource, courses: readonly
 }
 
 /** A shelf uses the same live approval/media gate in two batched dictionary reads. */
-export async function loadKidsCourses(courseIds: readonly string[], revisions: ReadonlyMap<string,string> = new Map()): Promise<KidsCourse[]> {
+export async function loadKidsCourses(courseIds: readonly string[], revisions: ReadonlyMap<string,string> = new Map(), childId?: string): Promise<KidsCourse[]> {
   const requested = new Set(courseIds)
   try {
-    const catalog = await loadPlayCatalog()
+    const catalog = await loadPlayCatalog(childId)
     const candidates = catalog.courses.filter(course=>requested.has(course.id)).map(course=>catalogCourse(catalog,course.id,revisions.get(course.id))).filter((course):course is KidsCourse=>!!course).filter(course=>courseAssets(course).every(asset=>isKidsAsset(asset)&&existsSync(join(process.cwd(),'public',asset))))
     if (!candidates.length) return []
     return await withReadAlong((await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses, readAlongSource)
@@ -59,10 +59,10 @@ export async function loadKidsCourses(courseIds: readonly string[], revisions: R
   catch { return [] }
 }
 
-export async function loadKidsCourse(courseId?: string, revision?: string): Promise<KidsAvailability> {
+export async function loadKidsCourse(courseId?: string, revision?: string, childId?: string): Promise<KidsAvailability> {
   if (courseId !== undefined && !courseId) return { course: null, reason: 'content_pending' }
   try {
-    const catalog = await loadPlayCatalog()
+    const catalog = await loadPlayCatalog(childId)
     const candidates = courseId ? [catalogCourse(catalog, courseId, revision)].filter((course): course is KidsCourse => !!course) : catalog.courses
     const withMedia = candidates.filter(course => courseAssets(course).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset))))
     if (withMedia.length === 0) return { course: null, reason: 'content_pending' }
@@ -90,9 +90,9 @@ export async function selectSafeQuiz(source: KidsDictionarySource, quiz: KidsUni
   } catch { return { quiz: null, reason: 'source_unavailable' } }
 }
 
-export async function loadKidsUnitQuiz(unitId: string, revision?: string): Promise<QuizAvailability> {
+export async function loadKidsUnitQuiz(unitId: string, revision?: string, childId?: string): Promise<QuizAvailability> {
   try {
-  const authored = catalogQuiz(await loadPlayCatalog(), unitId, revision)
+  const authored = catalogQuiz(await loadPlayCatalog(childId), unitId, revision)
   if (!authored) return { quiz: null, reason: 'content_pending' }
   const quiz = publicKidsQuiz(authored)
   if (!quizAssets(quiz).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset)))) return { quiz: null, reason: 'content_pending' }

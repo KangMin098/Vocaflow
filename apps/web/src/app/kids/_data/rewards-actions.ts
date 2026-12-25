@@ -29,7 +29,7 @@ export async function reloadKidsRewards(childId: string): Promise<KidsRewardsSta
 
 export async function beginKidsCourse(childId: string, courseId: string, revision: string): Promise<void> {
   const context = await kidsRewardsContext(childId)
-  const { course } = await loadKidsCourse(courseId, revision)
+  const { course } = await loadKidsCourse(courseId, revision, childId)
   if (!course || course.revision !== revision || context.curriculumState.status !== 'course' || context.curriculumState.courseId !== courseId) throw new Error(REWARDS_ERROR)
   if (context.starts.some(row => row.course_id === courseId && row.revision === revision)) return
   if (!context.state.timeBudget.mayContinueCourse) throw new Error(REWARDS_ERROR)
@@ -73,7 +73,7 @@ export async function setKidsDailyLimit(childId: string, minutes: DailyLimit): P
 async function bookContext(childId: string, courseId: string, revision: string, readId: string) {
   if (!UUID.test(readId)) throw new Error(REWARDS_ERROR)
   const context = await kidsRewardsContext(childId)
-  const { course } = await loadKidsCourse(courseId, revision)
+  const { course } = await loadKidsCourse(courseId, revision, childId)
   const progress = context.progress.find(row => row.course_id === courseId && row.revision === revision)
   if (!course || course.revision !== revision || (!playBundlesEnabled() && context.curriculumState.courseId !== courseId && (!progress || progress.activity_index < course.activities.findIndex(activity => activity.kind === 'book')))) throw new Error(REWARDS_ERROR)
   const identity = kidsBookIdentity(course)

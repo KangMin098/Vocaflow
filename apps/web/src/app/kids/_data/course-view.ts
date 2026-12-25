@@ -27,7 +27,7 @@ export async function loadPlayCourse(): Promise<PlayCourseData> {
   // 섬 2~3 유닛 들머리 확인(§3.5) — 뜨는 아이·때만. 읽기 실패·표 없음이면 끈다(코스가 바로 열린다).
   const check = await loadUnitCheckFor(child, state)
   if (check.due) return { view: 'unit-check', key: `${child}:${check.due.quiz.id}:${check.due.quiz.revision}`, childId: child, quiz: check.due.quiz }
-  const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined, state.courseRevision)
+  const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined, state.courseRevision, child)
   if (!availability.course) return { view: 'home', availability, curriculum: state }
   const course = availability.course
   const shared = { key: `${child}:${course.id}:${course.revision}`, childId: child, course, rewardsEnabled: kidsRewardsEnabled() }

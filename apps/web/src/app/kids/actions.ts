@@ -69,7 +69,7 @@ export async function saveKidsProgress(childId: string, courseId: string, revisi
   }
   const context = await kidsCurriculumContext(childId)
   const { guardianId, state, progress } = context
-  const { course } = await loadKidsCourse(courseId, revision)
+  const { course } = await loadKidsCourse(courseId, revision, childId)
   if (!course || course.id !== courseId || course.revision !== revision || !Number.isInteger(activityIndex) || activityIndex < 0 || activityIndex > course.activities.length) throw new Error('코스와 진행 위치를 확인하지 못했습니다.')
   const previous = progress.find(row => row.course_id === courseId)
   if (previous && previous.revision === revision && activityIndex <= previous.activity_index) return

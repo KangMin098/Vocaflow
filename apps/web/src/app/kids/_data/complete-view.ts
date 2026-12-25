@@ -21,11 +21,11 @@ export async function loadPlayComplete(): Promise<PlayCompleteData> {
   }
   const state = child ? await loadKidsCurriculum(child) : null
   const completedId = state?.completedCourseIds.at(-1)
-  const { course } = completedId ? await loadKidsCourse(completedId) : { course: null }
+  const { course } = completedId ? await loadKidsCourse(completedId, undefined, child ?? undefined) : { course: null }
   if (!course) return { view: 'none' }
   // 오늘의 책(§3.2) — 오늘 아직 읽지 않았으면 코스 뒤에 둔다(다음 날로 밀지 않는다). 실패해도 완료 화면은 그대로 연다.
   const day = child && state ? await loadDayBookFor('complete', child, new Date()).catch(() => null) : null
-  return { view: 'complete', childId: child, course, rewardsEnabled: kidsRewardsEnabled() && !!child, todayBook: day?.todayBook ?? null, pictureWalks: day?.pictureWalks ?? [], metBefore: await loadWordsMetBefore(state?.completedCourseIds ?? [], course.id) }
+  return { view: 'complete', childId: child, course, rewardsEnabled: kidsRewardsEnabled() && !!child, todayBook: day?.todayBook ?? null, pictureWalks: day?.pictureWalks ?? [], metBefore: await loadWordsMetBefore(state?.completedCourseIds ?? [], course.id, child ?? undefined) }
 }
 
 /**
@@ -43,8 +43,8 @@ export function wordsMetBefore(completedCourseIds: readonly string[], currentCou
 }
 
 /** wordsMetBefore 에 고정 표 밖의 끝낸 코스를 카탈로그에서 읽어 넘긴다. 읽지 못하면 고정 표만(지금처럼). */
-export async function loadWordsMetBefore(completedCourseIds: readonly string[], currentCourseId: string): Promise<string[]> {
+export async function loadWordsMetBefore(completedCourseIds: readonly string[], currentCourseId: string, childId?: string): Promise<string[]> {
   const missing = [...new Set(completedCourseIds)].filter(id => id !== currentCourseId && !KIDS_COURSES.some(item => item.id === id))
-  const extra = missing.length ? await loadKidsCourses(missing).catch(() => [] as KidsCourse[]) : []
+  const extra = missing.length ? await loadKidsCourses(missing, undefined, childId).catch(() => [] as KidsCourse[]) : []
   return wordsMetBefore(completedCourseIds, currentCourseId, extra)
 }

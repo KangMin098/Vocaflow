@@ -86,8 +86,8 @@ export async function loadBookReads(childId: string) {
   return createSupabaseBookReads(db, guardianId).list(childId)
 }
 
-export async function learnedWordsOf(completedCourseIds: readonly string[]): Promise<string[]> {
-  const courses = await Promise.all([...new Set(completedCourseIds)].map(id => loadKidsCourse(id).then(result => result.course).catch(() => null)))
+export async function learnedWordsOf(completedCourseIds: readonly string[], childId?: string): Promise<string[]> {
+  const courses = await Promise.all([...new Set(completedCourseIds)].map(id => loadKidsCourse(id, undefined, childId).then(result => result.course).catch(() => null)))
   return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityWords).map(word => word.word.toLowerCase()) : []))]
 }
 
@@ -177,7 +177,7 @@ export async function loadDayBookFor(place: 'complete' | 'home', childId: string
   if (slot === 'none') return { todayBook: null, pictureWalks: [] }
   // 마지막 활동에서 미리 고를 때(9차): 지금 하는 코스(이 아이의 열린 코스일 때만)를 마친 것으로 보고 고른다 — 완료 뒤 고른 것과 같다.
   const done = finishing && finishing === context.state.courseId ? [...context.state.completedCourseIds, finishing] : context.state.completedCourseIds
-  const [learnedWords, shelves] = await Promise.all([learnedWordsOf(done), loadBookShelves('empty', now.getTime())])
+  const [learnedWords, shelves] = await Promise.all([learnedWordsOf(done, childId), loadBookShelves('empty', now.getTime())])
   // 아이 화면으로 나가는 값 — 정답은 지운다(채점·정답 보여 주기는 서버 액션).
   const pickIsland = bookPickIsland(island)
   // 12차 만남: 서버의 읽은 책 기록 먼저, 읽지 않고 지나간 날은 기기에 적힌 「책 자리에 내보인 날」(쿠키 — 못 읽으면 읽은 기록만).

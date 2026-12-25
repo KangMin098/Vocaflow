@@ -74,7 +74,7 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
   const courses = new Map<string, KidsCourse | null>()
   for (const key of new Set(rows.map(row => `${row.course_id}\u0000${row.revision}`))) {
     const [id, revision] = key.split('\u0000')
-    courses.set(key, await safeCourse(id, revision))
+    courses.set(key, await safeCourse(id, revision, childId))
   }
   const latest = new Map<string, KidsCourse | null>()
   const evidence: WordEvidence[] = []
@@ -85,7 +85,7 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
     let activity: KidsActivity | null = courses.get(`${row.course_id}\u0000${row.revision}`)?.activities.find(item => item.id === row.activity_id) ?? null
     if (!activity) {
       // 그 판을 못 읽었거나(정적 카탈로그에서 빠진 옛 판·사전 확인 실패) 활동이 없다 → 같은 코스의 최신 판에서 같은 활동을 찾아 살린다.
-      if (!latest.has(row.course_id)) latest.set(row.course_id, await safeCourse(row.course_id))
+      if (!latest.has(row.course_id)) latest.set(row.course_id, await safeCourse(row.course_id, undefined, childId))
       activity = rescuedActivity(latest.get(row.course_id)?.activities.find(item => item.id === row.activity_id), row.response)
     }
     if (!activity) { missing++; continue }
@@ -102,8 +102,8 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
 }
 
 type KidsCourse = NonNullable<Awaited<ReturnType<typeof loadKidsCourse>>['course']>
-async function safeCourse(id: string, revision?: string): Promise<KidsCourse | null> {
-  try { return (await loadKidsCourse(id, revision)).course } catch { return null }
+async function safeCourse(id: string, revision?: string, childId?: string): Promise<KidsCourse | null> {
+  try { return (await loadKidsCourse(id, revision, childId)).course } catch { return null }
 }
 
 /**

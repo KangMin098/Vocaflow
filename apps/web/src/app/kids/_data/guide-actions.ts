@@ -85,7 +85,7 @@ export async function loadGuideBooksFor(childId: string): Promise<GuideBook[]> {
   const island = bookPickIsland(context?.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined)
   if (island > 3) return books
   const { learnedWordsOf } = await import('./today-book-server')
-  const [learnedWords, readBookIds] = await Promise.all([context ? learnedWordsOf(context.state.completedCourseIds) : Promise.resolve([] as string[]), Promise.resolve().then(() => store.list(childId)).then(finishedBookIds, () => [])])
+  const [learnedWords, readBookIds] = await Promise.all([context ? learnedWordsOf(context.state.completedCourseIds, childId) : Promise.resolve([] as string[]), Promise.resolve().then(() => store.list(childId)).then(finishedBookIds, () => [])])
   return fitGuideShelf(books, { island, learnedWords, readBookIds })
 }
 
