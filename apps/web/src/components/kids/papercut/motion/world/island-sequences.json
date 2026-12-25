@@ -1,0 +1,14 @@
+{
+  "island-open": { "seq": "island-open", "ms": 6000, "skippable": true, "steps": [
+    { "at": 0, "part": "boat", "move": "arrive", "sound": "water" },
+    { "at": 1500, "part": "pip", "move": "look" },
+    { "at": 1900, "part": "clouds", "move": "part", "sound": "swish" },
+    { "at": 2100, "part": "island", "move": "appear" },
+    { "at": 3300, "part": "island", "move": "stand", "sound": "drop" },
+    { "at": 3600, "part": "pip", "move": "cheer", "sound": "finish" },
+    { "at": 4000, "part": "line", "move": "say" } ] },
+  "island-open-short": { "seq": "island-open-short", "ms": 1000, "skippable": true, "steps": [
+    { "at": 0, "part": "clouds", "move": "part", "sound": "swish" },
+    { "at": 0, "part": "island", "move": "appear" },
+    { "at": 600, "part": "pip", "move": "cheer" } ] }
+}
