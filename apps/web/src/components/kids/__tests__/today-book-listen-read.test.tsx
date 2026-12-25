@@ -146,7 +146,7 @@ describe('책 이름 미리 만나기(meetNames)', () => {
     ['classic', 'island 1 aloud', aloudIsland1],
     ['papercut', 'island 3 together', { ...island3, meetNames: ['Pip'] }],
     ['classic', 'island 3 together', { ...island3, meetNames: ['Pip'] }],
-  ] as const)('%s · %s: names meeting first (English only on screen), then the book', async (art, _label, pick) => {
+  ] as Array<['papercut' | 'classic', string, TodayBookPick]>)('%s · %s: names meeting first (English only on screen), then the book', async (art, _label, pick) => {
     mocks.art = art
     await render(<PlayTodayBook pick={pick} />)
     await click(entry())
