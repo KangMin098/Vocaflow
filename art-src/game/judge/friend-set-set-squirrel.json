@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:55:56.365Z",
+    "questions": [
+      "same_as_canon",
+      "pieces_complete",
+      "joints_overlap",
+      "no_shadow_bg",
+      "face_overlays",
+      "original",
+      "no_text_human",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/friends/squirrel/arm-lower-l.png": "6e54fd68257df68a63db6f0e490179a485eae652babbb20a7854852c42582a90",
+      "cutout/friends/squirrel/arm-lower-r.png": "1c654da4719a7eb09dc5dd4503cddafc1f99c3b555ca20777df28c7da1dcb5ec",
+      "cutout/friends/squirrel/arm-upper-l.png": "1f237b5c1b0cdd893dc2e2b5ab2c6b8d0eee558d0d596a07194be1a05c43f4a4",
+      "cutout/friends/squirrel/arm-upper-r.png": "1abe15baee217b7f19cf75f2c932f13faee743445c16fbe9b9e134ff1e236011",
+      "cutout/friends/squirrel/bag.png": "2812da18d27cec57601eb293338bcce23863413a4b583d3744346cc63a8a3ea6",
+      "cutout/friends/squirrel/body.png": "62ebfa897e6d65b99bb69cea8140aeaef89a7669eb090d379324989e1311a2e6",
+      "cutout/friends/squirrel/cap.png": "3219ebee60463f901938e2ad328d9e6eaf95468cfca0b2166a8d4e097353e5a5",
+      "cutout/friends/squirrel/eyes-closed.png": "a2da52f9df2d4bfc7da280c0f9c6a3003e7778bf983fa43275295147954e27af",
+      "cutout/friends/squirrel/eyes-open.png": "f2ed5ef2c0c8e7cf6f6ba49271ec490a3aa2dacb926d0a5f3b1b3542b4b87383",
+      "cutout/friends/squirrel/head.png": "8dbe1146aec232d15c994885bfa47c5badc941ec7ff35d2d9a9cbfdcb063671f",
+      "cutout/friends/squirrel/leg-lower-l.png": "95cb4f476f49fc9bd3b4cc86c31d07548167609ae797dbff26af6eeaac7d1bd1",
+      "cutout/friends/squirrel/leg-lower-r.png": "212939c1d23cb4502bb758296a97f062210e4674005928edb92c0165d7c7915a",
+      "cutout/friends/squirrel/leg-upper-l.png": "3a454fe4baad0bb978bf82672f15ca30358e81fbcb424ef37db66cd7aa642d51",
+      "cutout/friends/squirrel/leg-upper-r.png": "407d28c2d54f47ee5286fbcb42616801b2d3aeb4f260c124abcf78a7e9b69e9c",
+      "cutout/friends/squirrel/mouth-closed.png": "648299a0118c1d54a39e76b8f4e726d6f9ff039757b8d0d90ad98abef650c874",
+      "cutout/friends/squirrel/mouth-open.png": "7a9883c73bed46015baeacc8cae83435289757e561362492481486a256a7ccf3",
+      "cutout/friends/squirrel/rig.json": "ddc702b5c540e134170bd7aa7822e87615d236f087fec95a2a21796641beb39f",
+      "cutout/friends/squirrel/tail.png": "e5f7d316bfc49c85bc63c712263caa85d6e8d766a1c2d9f0e9da2e74e9bc5194",
+      "cutout/friends/squirrel/_assembled-closed-open.png": "37b57f82429bb588003351f1f9ab3e6d6bbecd164c729385218a904ca9938677",
+      "cutout/friends/squirrel/_assembled.png": "dfd65e56fc5288927b55401ecb03cf12862d2a5f0405b2e8e3c4243dbe54a105",
+      "cutout/friends/squirrel/_pieces.png": "054df49fcae12b6a4c8ac4d357565a87cac555bf1ef66b2980d6b0c0d8b414ff"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "same_as_canon": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "face_overlays": true,
+    "original": true,
+    "no_text_human": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "정본과 같은 파란 모자·도토리 갈색 가방·큰 꼬리의 다람쥐로 읽힌다(눈은 정본보다 작은 흰 눈이지만 같은 인물). 가방 끈 위 끝은 가슴 한가운데서 끊기지 않고 왼팔 윗조각 밑으로 들어가 어깨 쪽으로 이어진 것처럼 보인다. 감은 눈 호·벌린 입(분홍 혀)이 뜬 눈·닫은 입과 같은 자리에 맞고 머리 조각에는 눈이 없다. 다만 위팔 윗면이 목 높이까지 올라와 어깨가 솟아 보이는 점은 참고.",
+  "seen": [
+    "조각 17: 위팔 2·아래팔(손) 2·위다리 2·아래다리(발) 2·몸·머리(눈 없음)·모자·가방(끈 포함)·꼬리·뜬 눈·감은 눈·닫은 입·벌린 입",
+    "조립 2장: 얼굴 겹 어긋남 없음, 관절 틈 없음",
+    "가방 끈 끝이 왼쪽 위팔 아래로 숨음",
+    "그림자·받침 없음, 글자 없음"
+  ]
+}

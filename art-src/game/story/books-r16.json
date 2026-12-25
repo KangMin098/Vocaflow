@@ -3267,16 +3267,19 @@
     {
      "n": 9,
      "text": "Wait! I need my shirt first!",
-     "scene": "the SAME door as the door master, one single CLOSED wooden paper front door set in a small plain pale-cream paper house front, large and centered, standing at the back of the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the closed door and the bit of house front around it, no shirt, no characters, no other objects.",
+     "scene": "one single plain paper SHIRT (no letters, no pictures) laid flat on the lawn, large and centered in front, with the SAME closed wooden door (door master) in a small plain pale-cream paper house front standing small at the back, on the same simple light-green paper lawn under the same plain evenly lit light-blue paper sky (about #9CD3F0). Only the shirt and the closed door with the bit of house front around it, no characters, no other objects.",
      "masters": [
       "door"
      ],
      "chain": true,
      "must": [
-      "one closed front door in a pale-cream house front"
+      "one plain shirt, large, in front (the sentence's object)",
+      "one closed front door in a pale-cream house front, small at the back"
      ],
      "not": [
-      "a shirt (it is only needed)",
+      "letters or pictures on the shirt",
+      "a second shirt",
+      "a hat",
       "an open door",
       "a whole house with windows and roof",
       "the bus"

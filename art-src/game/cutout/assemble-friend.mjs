@@ -24,14 +24,14 @@ const BIRD = ['wing-l', 'wing-r', 'leg-l', 'leg-r']
 export const FRIENDS = {
   hedgehog: { kind: 'mammal', head: ['head'], body: ['body'], extra: { scarf: { sheet: 'head', at: 'neck', dy: 0.07, z: 6.8 } }, limbRatio: 0.27, armIn: 1.1,
     face: { eyeL: [0.36, 0.56], eyeR: [0.63, 0.56], eye: 'dot', d: 0.055, mouth: [0.5, 0.84], mouthW: 0.1 } },
-  squirrel: { kind: 'mammal', head: ['head'], body: ['body'], extra: { cap: { sheet: 'head', at: 'crown', v: 0.3, z: 9 }, bag: { sheet: 'head', at: 'hip', z: 6.6 }, tail: { sheet: 'head', at: 'tail', z: 0 } }, limbRatio: 0.33,
+  squirrel: { kind: 'mammal', head: ['head'], body: ['body'], extra: { cap: { sheet: 'head', at: 'crown', v: 0.3, z: 9 }, bag: { sheet: 'head', at: 'hip', x: -0.02, y: -0.08, rot: -18, z: 5.5 }, tail: { sheet: 'head', at: 'tail', z: 0 } }, limbRatio: 0.33,
     face: { eyeL: [0.32, 0.48], eyeR: [0.68, 0.48], eye: 'ring', d: 0.115, ringColor: '#FFF8EC', mouth: [0.5, 0.63], mouthW: 0.1 } },
   frog: { kind: 'mammal', head: ['head'], body: ['body'], extra: { earmuffs: { sheet: 'head', at: 'ears', v: 0.42, z: 7.8 } }, limbRatio: 0.34, elbowShift: 0.02,
     face: { eyeL: [0.23, 0.35], eyeR: [0.76, 0.35], eye: 'iris', d: 0.2, ringColor: '#FFF8EC', irisColor: '#D98A2B', mouth: [0.5, 0.63], mouthW: 0.26 } },
   penguin: { kind: 'bird', head: ['head'], body: ['body'], extra: { cap: { sheet: 'head', at: 'crown', v: 0.14, z: 9 } }, wingRatio: 0.45, legRatio: 0.48,
     face: { eyeL: [0.31, 0.46], eyeR: [0.69, 0.46], eye: 'dot', d: 0.075, mouth: [0.5, 0.63], mouthW: 0.12, beak: true } },
   owl: { kind: 'bird', head: ['head'], body: ['body'], extra: { bowtie: { sheet: 'head', at: 'neck', z: 7.5 } }, wingRatio: 0.62, legRatio: 0.38,
-    face: { eyeL: [0.3, 0.44], eyeR: [0.71, 0.44], eye: 'ring', d: 0.2, ringColor: '#FFF4DC', pupil: 0.5, mouth: [0.5, 0.68], mouthW: 0.1, beak: true } },
+    face: { eyeL: [0.3, 0.44], eyeR: [0.71, 0.44], eye: 'ring', d: 0.2, ringColor: '#FFF4DC', pupil: 0.5, mouth: [0.5, 0.735], mouthW: 0.07, beak: true } },
 }
 
 function faceSvg(F, kind, W, H) {
@@ -40,7 +40,7 @@ function faceSvg(F, kind, W, H) {
   const P = (u, v) => [bx + u * bw, by + v * bh]
   const d = F.d * bw
   const ink = d * (F.eye === 'dot' ? 1 : F.pupil ?? 0.55)
-  const rough = `<filter id="p"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="${Math.max(1, d * 0.03).toFixed(1)}"/></filter>`
+  const rough = `<filter id="p" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="${Math.max(1, d * 0.03).toFixed(1)}"/></filter>`
   let g = ''
   if (kind === 'eyes-open') g = [F.eyeL, F.eyeR].map((e) => {
     const [x, y] = P(...e)
@@ -52,7 +52,7 @@ function faceSvg(F, kind, W, H) {
     s += `<circle cx="${x + pr * 0.35}" cy="${y - pr * 0.4}" r="${pr * 0.3}" fill="#FFFFFF"/>`
     return s
   }).join('')
-  if (kind === 'eyes-closed') g = [F.eyeL, F.eyeR].map((e) => { const [x, y] = P(...e); const w = (F.eye === 'dot' ? d : d * 0.8) * 0.62; return `<path d="M ${x - w} ${y} Q ${x} ${y + w} ${x + w} ${y}" stroke="${INK}" stroke-width="${Math.max(3, w * 0.38)}" stroke-linecap="round" fill="none"/>` }).join('')
+  if (kind === 'eyes-closed') g = [F.eyeL, F.eyeR].map((e) => { const [x, y] = P(...e); const w = (F.eye === 'dot' ? d * 0.62 : d * 0.42); const sw2 = F.eye === 'dot' ? Math.max(3, w * 0.38) : Math.max(3, d * 0.07); return `<path d="M ${x - w} ${y} Q ${x} ${y + w * 0.7} ${x + w} ${y}" stroke="${INK}" stroke-width="${sw2}" stroke-linecap="round" fill="none"/>` }).join('')
   const [mx, my] = P(...F.mouth)
   const mw = F.mouthW * bw
   const sw = Math.max(3, mw * 0.12)
@@ -118,9 +118,9 @@ export async function assemble(friend, piecesDir, outDir) {
     if (e.at === 'neck') { cy = top + (0.06 + (e.dy || 0)) * Bh; parent = 'head' }
     if (e.at === 'crown') { cy = hTop + head.h * e.v - p.h / 2 + p.h * 0.25; parent = 'head' }
     if (e.at === 'ears') { cy = hTop + head.h * e.v; parent = 'head' }
-    if (e.at === 'hip') { cx = 0.18 * B; cy = 0.12 * Bh }
+    if (e.at === 'hip') { cx = (e.x ?? 0.18) * B; cy = (e.y ?? 0.12) * Bh }
     if (e.at === 'tail') { cx = B * 0.5 + p.w * 0.3; cy = bot - p.h / 2 - 0.05 * Bh }
-    L[n] = { s: s1, cx, cy, rot: 0, z: e.z, parent, joint: [cx, cy] }
+    L[n] = { s: s1, cx, cy, rot: e.rot || 0, z: e.z, parent, joint: [cx, cy] }
   }
   // 단위 좌표 → 조립 캔버스: 키 HEIGHT 로 맞추고 가운데
   const boxes = []
