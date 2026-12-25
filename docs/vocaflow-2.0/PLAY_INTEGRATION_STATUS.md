@@ -1,21 +1,21 @@
 # Play 통합 가지 상태 — main 통합 계획의 바탕 자료
 
-> 2026-12-25 27차 이어서(22:40 조율) 기준(25차 판을 고침). 가지 `feat/play-integration`(`D:/workspace/Vocaflow-play-integration`) · 비교 대상 로컬 `main`.
-> DB 상태는 개발 DB `jajenrevcbmrpaliomxv` 를 읽기 전용 SELECT 로 확인했다(25차). 26·27차에는 DB·Storage 에 쓴 것이 없다.
+> 2026-12-26 28차 기준(27차 판을 고침). **main `0758a1d2f` 을 통합 가지로 합쳤다(main 은 그대로).** 가지 `feat/play-integration`(`D:/workspace/Vocaflow-play-integration`) · 비교 대상 로컬 `main`.
+> DB 상태는 개발 DB `jajenrevcbmrpaliomxv` 를 읽기 전용 SELECT 로 확인했다(25차). 26~28차에는 DB·Storage 에 쓴 것이 없다. DB·Storage 쓰기 계획은 한 파일 [PLAY_APPROVAL_QUEUE](./PLAY_APPROVAL_QUEUE.md) 에 모았다(28차).
 
 ## 1. main 과의 거리
 
 | 항목 | 값 |
 | --- | --- |
-| 통합 가지 HEAD | 27차 이어서 기록 합치기 뒤에서 셈(이 문서 커밋은 빼고) |
-| main HEAD | `0758a1d2f`(27차 예행 때 `2dbe9c364` 에서 voice 커밋 3개 더) |
-| 통합 가지에만 있는 커밋 | **428**(병합 커밋 포함) |
-| main 에만 있는 커밋 | **75**(merge-base `df7222f1b` 이후) |
-| 바뀐 파일(main...HEAD) | 4,008 · 약 72만 줄 추가 · 1,371줄 삭제 |
-| 합친 가지 | feat/play-world `258468a0f`(묶음 O·P·Q·R 까지) · feat/play-papercut `3db05e121` · feat/play-method(진행 기록 26차 이어서까지) |
+| 통합 가지 HEAD | `b88d599a7`(28차 · 이 문서 커밋은 빼고) |
+| main HEAD | `0758a1d2f` — **통합 가지에 합침**(`46cc85ac1`) |
+| 통합 가지에만 있는 커밋 | **439**(병합 커밋 포함) |
+| main 에만 있는 커밋 | **0** — main 이 통합 가지의 조상이라 main 에 합칠 때 충돌이 없다(빨리 감기 가능) |
+| 바뀐 파일(main...HEAD) | 4,022 · 약 72만 줄 추가 · 1,347줄 삭제 |
+| 합친 가지 | main `0758a1d2f` · feat/play-world `36bb4d99d`(묶음 S·T 까지) · feat/play-papercut `3db05e121` · feat/play-method(진행 기록 26차 이어서까지) |
 | 뺀 것 | papercut 의 stage-engine 묶음(`e7d3b2efd` · `a685a3ebd` · `f109a5c7f`) — 앱 코드만 `0fdb0094d` 로 되돌림(papercut 기록 「통합 보류」) |
 
-### 1-1. main 합치기 예행(27차 · 합치지 않음)
+### 1-1. main 합치기 — 27차 예행 → 28차 실제로 합침(`46cc85ac1`)
 
 `git merge-tree --write-tree main HEAD` → 충돌 6개(작업 트리·인덱스 변경 없음). 27차 이어서에 main `0758a1d2f` 로 다시 돌려도 같은 6개다 — 아래 판정은 `2dbe9c364` 기준이므로 실제로 합칠 때 voice 다섯 파일을 한 번 더 대조한다. 각 파일을 merge-base·main·통합 세 판으로 꺼내 `git merge-file` 로 충돌 덩어리를 보고, 통합 가지가 더한 줄이 main 판에 있는지 줄마다 대조했다.
 
@@ -28,7 +28,11 @@
 | `scripts/kids/voice/queue/verify.mjs` | 3 | **main** | 이웃 문장 섞임 검사(`1524d1a5b`)는 main `9e09d5426` 에 같은 꼴로 있다. 빠진 1줄은 `single_transcript_mismatch` 의 옛 조건 — main 은 같은 소리 낱말(`homophoneOf`) 예외를 더했다 |
 | `docs/vocaflow-2.0/PLAY_CONTRACT_HANDOFF.md` | 1 | **둘 다** | 충돌 덩어리는 통합 쪽 요청 표 57줄 · main 쪽 빈 덩어리다. main 의 판 4 절(`next_app`)·12-16 표 두 줄은 충돌 없이 들어온다 → 통합 쪽 덩어리를 그대로 둔다 |
 
-정리: 음성 대기열 다섯 개는 **main 판을 그대로 쓰고 통합 쪽에서 다시 얹을 것이 없다**(줄 대조 기준 · 실제 합치기 뒤 `scripts/kids/voice` 시험을 돌려 확인해야 한다). 문서 하나는 통합 쪽 덩어리를 남긴다.
+정리: 음성 대기열 다섯 개는 **main 판을 그대로 쓰고 통합 쪽에서 다시 얹을 것이 없다**. 문서 하나는 통합 쪽 덩어리를 남긴다.
+
+28차 실제 합치기: 위 표대로 풀었다(다섯은 `--theirs` 뒤 `main:` 과 바이트 같음 확인 · 계약 문서는 표지 줄만 지움).
+- 합친 뒤 `scripts/kids/voice` 시험이 13파일에서 `@/lib` 를 못 찾았다 — 통합 쪽 `narration.ts` 가 별칭 import(`@/lib/play-factory/band-stock`)를 갖고 있어 node 로는 읽히지 않았다. `narrationStateOf` 를 `narration.ts` 로 옮기고 `band-stock.ts` 가 다시 내보내게 고쳤다(`1e1636c03`). 그 뒤 **196/196 통과**(통합 worktree 에는 `.env.local` 이 없어 `GEMINI_API_KEY=test-dummy` 로 — 시험은 fetch 를 흉내 낸다 · main-serving 도 196/196).
+- 다른 세션이 고쳐 둔 통합 worktree 파일 10개(`output/claude-team/*pc-current*` · `scripts/audit/*.result.json`)가 합치기를 막아, 바이트 그대로 따로 두었다가 합친 뒤 되돌려 놓았다(sha 같음 확인). 그중 4개는 내용이 main 판과 같아져 「바뀜」 표시가 사라졌다.
 
 ## 2. DB — 이미 들어간 것과 승인 대기
 
@@ -100,7 +104,7 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 
 ## 5. 알려진 가장자리
 
-- 10.4 「New words!」의 낱말 풀은 **14낱말**이다. 저장소에 그림이 있고, 섬 3 규칙으로 읽히고, 코스에 없는 낱말만 넣었다. `crown` 은 뺐다 — 섬 3 은 `ow` 를 긴 o 로 가르친다. 다시 할 때는 낱말이 겹치므로 그림을 더 들여와야 풀이 넓어진다.
+- 10.4 「New words!」는 28차에 **실제 섬 3 꾸러미 초안에 대 보았다**(`scripts/kids/phonics-island/build-release.cjs`): 섬 3 30유닛을 다 마쳐야 열리고 하나 남기면 안 열린다 · 확인 낱말 14 는 섬 1~3 꾸러미 어디서도 안 가르친다 · 그림 14 모두 있다. 낱말 풀은 **14낱말**이다. 저장소에 그림이 있고, 섬 3 규칙으로 읽히고, 코스에 없는 낱말만 넣었다. `crown` 은 뺐다 — 섬 3 은 `ow` 를 긴 o 로 가르친다. 다시 할 때는 낱말이 겹치므로 그림을 더 들여와야 풀이 넓어진다.
 - 10.4 결과는 기기(localStorage)에 두고, 통과 표시는 아이 id 로 묶은 쿠키에 둔다. DB 계획(`play_decode_checks` 와 쓰기 RPC 두 개)은 25차 진행 기록에 있다.
 - 10.3 다시 말하기: 계획만 있다. 기존 응답 칸에는 담을 수 없어서 기기 저장이 기본안이다.
 
@@ -121,7 +125,7 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 | (환경값 아님) 이야기 날 | `app/kids/_data/story-day-server.ts` · `useStoryDay` | `PLAY_STORY_VIDEO_BASE` 가 없으면 이야기 날도 없다. 있으면 보는 이야기는 그 책을 처음 펼칠 때 한 번만, 그날은 뜻 장면 0 · 유닛 마침 짧은 판(M5 안 1·2) |
 | `PLAY_CHOICE_SHUFFLE_SINCE`(시간대 있는 ISO) | `app/kids/_data/shuffle-since-server.ts` | 아무것도 빼지 않는다. 있으면 그 앞의 섞는 종류(R16 `ORDERED_KINDS`) 코스 영수증을 계단 · 보호자 네 칸 · 복습 근거에서 빼고 주간 리포트에 「섞기 전」 칸으로 따로 보인다. DB 는 고치지 않는다 |
 
-26차 이어서 `8adb3e91b` 에서: `pnpm test:play` 451파일 5,149 시험 통과 · 전체 tsc 13건(모두 기존 — admin `.next/types` 6 · `tests/e2e/play-motion.toys.ts` 7) · CI 모드 `next build` 383/383 쪽. 27차 HEAD 의 전체 검사는 27차 진행 기록에 적는다. 27차 이어서 `0cfb63f5f`: test:play 462파일 5,199 통과 · 전체 tsc 기존 13건만 · CI 모드 build 383/383.
+26차 이어서 `8adb3e91b` 에서: `pnpm test:play` 451파일 5,149 시험 통과 · 전체 tsc 13건(모두 기존 — admin `.next/types` 6 · `tests/e2e/play-motion.toys.ts` 7) · CI 모드 `next build` 383/383 쪽. 27차 HEAD 의 전체 검사는 27차 진행 기록에 적는다. 27차 이어서 `0cfb63f5f`: test:play 462파일 5,199 통과 · 전체 tsc 기존 13건만 · CI 모드 build 383/383. **28차 main 합친 뒤 `1e1636c03`: test:play 465파일 5,211 통과 · 전체 tsc 기존 13건만 · CI 모드 build 통과(BUILDEXIT 0)** · voice 196/196.
 
 ## 8. 26·27차 커밋(통합 가지)
 
@@ -142,3 +146,42 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 | `0cfb63f5f` | 섬 2 표지 칸 — 숨긴 확인 그림 |
 | (병합) | feat/play-method `c57e69805` 27차 이어서 기록 |
 | (이 문서) | 27차 이어서 상태 |
+
+## 9. 28차 커밋(통합 가지)
+
+| 커밋 | 내용 |
+| --- | --- |
+| (병합) | feat/play-world `36bb4d99d` — 묶음 S·T |
+| `c681d88da` | 뜻 장면은 틀린 뒤에만 건너뛴다(게시판 14 다시 정함 · `UNGRADED` = trace·book) |
+| `46cc85ac1` | main `0758a1d2f` 합치기(§1-1) |
+| `1e1636c03` | `narration.ts` 별칭 import 없애기 — voice 스크립트가 node 로 읽힌다 |
+| `ab3d5c07c` | 승인 묶음 [PLAY_APPROVAL_QUEUE](./PLAY_APPROVAL_QUEUE.md) · mp4 버킷 SQL · 올리기 표 |
+| `9b1565922` | 들으며 읽기에서 누른 낱말이 공용 낱말 색인(voice-g1-words.json)까지 찾는다 |
+| `1ea9ebbd8` | 섬 3 꾸러미 초안 `phonics-island-release@1`(manifest `2803b9ad…` · draft) · 요청 표 3줄 |
+| `b88d599a7` | 섬 2 글자 조각 종이를 앱의 여섯 색으로 |
+| (병합) · (이 문서) | feat/play-method 28차 기록 · 28차 상태 |
+
+## 10. 운영에 올리기 전에 닫아야 하는 것(28차)
+
+「누가 정하는가」는 결정·승인 주체다. 일을 하는 세션과 다를 수 있다. 승인 대상 SQL·sha 는 [PLAY_APPROVAL_QUEUE](./PLAY_APPROVAL_QUEUE.md).
+
+| 항목 | 지금 상태 | 누가 정하는가 |
+| --- | --- | --- |
+| 통합 가지 → 로컬 main 합치기 | main 쪽 새 커밋 0 · 통합 가지 439 앞섬 · 전체 검사 통과(§7) · 아직 안 합침 | 사용자(합치기 지시) |
+| EnKo(보이는 글 영어 · 화면 읽기 한국어) 와 영어 aria 중 하나 | 결정 대기 | 사용자 |
+| R10 첫 읽기 별 DB(B1′) — 앱과 같은 날 | SQL·sha 준비 · 승인 대기 · 지금 자료로 72 = 72 | 사용자(승인) · 기준일 12-26 유지 여부도 |
+| 섬 2 개발 채널 단계 3(A4 꾸러미 넣기) | `release.sql` 없음 — 새 manifest sha 에 묶인 독립 검토 대기(Codex · 12-27 07:33 뒤) | Codex 검토 → 사용자 승인 |
+| 섬 2 단계 4·5(A5·A6 개발 아이 배정) | A4 뒤 | 사용자(승인) |
+| `20261221100000` 을 `schema_migrations` 에 기록할지 | 이미 적용 · 기록 없음 | 사용자 |
+| 보는 이야기 mp4 버킷·올리기 + `PLAY_STORY_VIDEO_BASE` | 버킷 SQL·올리기 표 준비 · 승인 대기 | 사용자(Storage 승인) |
+| M5 이야기 날 보는 시간 약 32%(목표 25% 이하) | 안 3(영상 다시 자르기)을 기다림 · 받으면 약 24% | 움직임 공장 → 조율 |
+| 운영 플래그(`KIDS_CURRICULUM_ENABLED` · `PLAY_BUNDLES_ENABLED` · `KIDS_REWARDS_ENABLED` · `PLAY_MOTION_ENABLED`) | 저장소에 켜는 곳 없음 · 운영 env 는 볼 수 없음 | 사용자(Vercel env) |
+| 낱말 색인 wav 775 가 git 에 없음 | main 색인은 들어왔고 파일은 main-serving 에 추적 안 된 채 — 파일 없는 환경에서 누른 낱말이 빈 소리 | 어드민(커밋 또는 Storage) |
+| 섬 3 발행 — 소리 735 · 그림 70 · V0 사전 확인 | 꾸러미 초안만(draft) · 요청 표에 적음 | 어드민 · 그래픽 → 독립 검수 → 사용자 승인 |
+| 10.4 확인 결과 저장(`play_decode_checks`) | 설계만 · SQL 없음 · 지금은 기기 저장 | 앱(SQL 쓰기) → 독립 검토 → 사용자 승인 |
+| 아는 유닛 건너뛰기(C1) | SQL 있음 · 섬 2~3 발행 뒤에야 의미 | 사용자(승인) |
+| 출시 이력 1,000행 상한 | 지금 4행 · 상한 전에 집계 RPC 로 바꿈 | 앱 |
+| 게시판 14 그래픽 몫(뜻 장면 그림) | 앱 몫 답함 · 그래픽 기다림 | 그래픽 |
+| 남은 한국어 아이 화면 18(모두 플래그 뒤) | 통합을 막지 않음 | 조율 |
+| 실제 학습자 효과(영어 네 기능 성장) | 실사용 학습자 0 — 코드 완료와 별개(LIVE_UNVERIFIED) | 사용자(외부 검증) |
+
