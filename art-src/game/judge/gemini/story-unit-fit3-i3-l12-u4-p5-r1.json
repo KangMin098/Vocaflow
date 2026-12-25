@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞춰 갈색 원숭이 한 마리가 바닥에 앉아 미소 짓고 있으며, 종이 질감과 스튜디오 배경 일관성이 완벽합니다.",
+    "seen": [
+      "monkey 1"
+    ],
+    "gaze": "원숭이가 정면을 바라보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:37:53.974Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p5.r1.png",
+    "image_sha256": "0118e7c0268614e26def6163be18c3869fbb9365534e3eaa5e42a3b3b0efebd3",
+    "seconds": 8,
+    "tokens": 9906
+  }
+}

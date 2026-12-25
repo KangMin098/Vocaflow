@@ -1,0 +1,45 @@
+{
+  "story-unit-fit3-i3-l13-u6-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "앞 쪽(p1)과 동일한 눈 덮인 바닥 및 소나무 배경 위에 줄무늬 빨대가 꽂힌 주스 한 잔이 종이 질감으로 깔끔하게 표현되었습니다.",
+    "seen": [
+      "orange juice glass 1",
+      "straw 1",
+      "pine trees 5",
+      "snow ground",
+      "sky"
+    ],
+    "gaze": "없음(사물 단독)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:44:30.063Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p5.r1.png",
+    "image_sha256": "c032c547c0f6e0ca262d10f8b8e5a903ae2a478011c8513ac095437535d76fa9",
+    "seconds": 7,
+    "tokens": 9947
+  }
+}

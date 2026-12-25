@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l13-u1-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "앞 쪽(p1)과 동일한 카운터 및 배경 위에 흰 접시와 노란 버터 한 덩이가 깔끔하고 종이 공예 질감으로 완벽하게 표현되었습니다.",
+    "seen": [
+      "접시 1개",
+      "버터 1덩어리"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:39:50.902Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p2.r1.png",
+    "image_sha256": "9e4799a68ab2fa8efd44ed5ea4780cf75937b0563d28e6a72a83b5d7316a2f4e",
+    "seconds": 8,
+    "tokens": 9973
+  }
+}

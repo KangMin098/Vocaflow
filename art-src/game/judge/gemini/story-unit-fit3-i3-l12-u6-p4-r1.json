@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l12-u6-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 일치하는 종이 돛단배 1척이 물줄기 위에 비어 있는 상태로 화면 중앙에 잘 표현되었으며, 앞 쪽과 동일한 배경 톤을 유지하고 있습니다.",
+    "seen": [
+      "boat 1",
+      "blue paper water strip 1"
+    ],
+    "gaze": "사물 단독 장면으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:39:13.571Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p4.r1.png",
+    "image_sha256": "21ad73e156416e99ea22fc3d3c685103ae997c845b405a54e844b1da46d7d04d",
+    "seconds": 8,
+    "tokens": 11095
+  }
+}

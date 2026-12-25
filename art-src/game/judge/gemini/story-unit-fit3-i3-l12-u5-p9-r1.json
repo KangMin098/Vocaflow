@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l12-u5-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "boy 1, girl 1",
+    "fix": null,
+    "note": "원화와 일치하는 소년과 소녀 아홀로틀이 양옆 3개씩 정확한 수의 아가미를 가지고 풀밭 위에 단정하게 서 있습니다.",
+    "seen": [
+      "pink axolotl boy in blue t-shirt 1",
+      "pink axolotl girl in yellow dress and red bow 1",
+      "green paper meadow",
+      "pale yellow paper sky"
+    ],
+    "gaze": "소년과 소녀 아홀로틀이 서로를 살짝 향해 서 있으며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:38:46.661Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u5/p9.r1.png",
+    "image_sha256": "24528dab84be9755d95b85d008b7984c5a0a0f9652ccfdd2767f6382a9da02fa",
+    "seconds": 9,
+    "tokens": 12520
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u1-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장대로 조리대 위에 놓인 온전한 흰 달걀 하나만 원화와 앞 쪽 배경에 일관되게 잘 표현되었습니다.",
+    "seen": [
+      "white egg 1"
+    ],
+    "gaze": "대상만 있는 장면",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:39:58.897Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p3.r1.png",
+    "image_sha256": "2be99599027f6e93b1b77de2ad30afa2949784e7b10919df7a8078026b5bebd0",
+    "seconds": 7,
+    "tokens": 10943
+  }
+}

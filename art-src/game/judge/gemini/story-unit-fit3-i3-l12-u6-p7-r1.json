@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 형태가 일치하는 전체 노란색 신발 한 짝이 책 공통 배경(풀밭과 하늘) 위에 단독으로 깔끔하게 표현되었습니다.",
+    "seen": [
+      "yellow shoe 1"
+    ],
+    "gaze": "사물 단독 컷으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:39:42.002Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p7.r1.png",
+    "image_sha256": "0c4265ac2469021f634ac2e961fba0c7d3eafd102caadc95c321045b951d8b35",
+    "seconds": 8,
+    "tokens": 11037
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l13-u6-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "girl 1, lake 1",
+    "fix": null,
+    "note": "왼쪽에 노란 드레스 누나가 서서 몸과 눈을 오른쪽 호수로 향하고, 오른쪽에 원화와 같은 타원 파란 호수. 스케이트·주스·다른 인물 없음.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "girl axolotl 1",
+      "lake 1",
+      "background pine trees"
+    ],
+    "gaze": "여자아이가 오른쪽 호수를 본다"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p8.r1.png",
+    "image_sha256": "e5ec12070103f96f5c947550519d90d4af9da65b0e7882b26a3294580fef4f89",
+    "list": {
+      "must": [
+        "girl (sister master), left, standing on the shore",
+        "lake (l13u6-lake master), right",
+        "girl looking at the lake (not at the viewer)"
+      ],
+      "not": [
+        "skating or ice skates",
+        "other characters",
+        "the juice",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "lake = one oval calm blue paper lake (about #4FA3D9) ringed by a few dark-green paper pine trees (l13u6-lake)",
+        "snow = one small snowman with a carrot nose and coal dot eyes + a few falling white paper snowflakes",
+        "coat = one fluffy BLUE coat; shoe = the shoe master shape coloured all yellow (a plain sneaker, no blade)",
+        "juice = one clear glass of orange juice with one straw; clock = one round red-rimmed clock, tick marks only",
+        "girl = the sister master (yellow dress)",
+        "place = the same snowy white paper ground with pine trees far behind on every page; nobody is skating, no ice skates anywhere",
+        "sky = the same plain evenly lit pale winter-blue paper sky (about #BFE3F5) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        3,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

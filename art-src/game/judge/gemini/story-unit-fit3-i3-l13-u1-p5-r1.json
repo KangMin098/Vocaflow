@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u1-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장에 맞는 노란 종이 바나나 한 개가 깔끔하게 중앙에 놓여 있으며, 조리대 및 벽면의 질감과 색감이 앞 쪽과 완벽히 일치합니다.",
+    "seen": [
+      "banana 1"
+    ],
+    "gaze": "사물 단독 컷으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:40:15.364Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p5.r1.png",
+    "image_sha256": "d3dd0c8b47d2a04c97493356d6689b84061c4f3039da7e811bcb0fa9cf5801f1",
+    "seconds": 7,
+    "tokens": 9930
+  }
+}

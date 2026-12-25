@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u2-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 형태 및 색상이 정확히 일치하는 물 한 컵이 화면 중앙에 배치되어 있으며, 배경 언덕과 하늘의 일관성 및 종이 공예 질감이 훌륭합니다.",
+    "seen": [
+      "water cup 1"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:42:32.435Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p4.r1.png",
+    "image_sha256": "9f986a9d60bfec74787b346feb2923e2db84e7206929e8328a351282acd963ae",
+    "seconds": 7,
+    "tokens": 11030
+  }
+}

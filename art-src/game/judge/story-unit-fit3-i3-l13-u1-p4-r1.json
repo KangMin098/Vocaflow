@@ -1,0 +1,76 @@
+{
+  "story-unit-fit3-i3-l13-u1-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "우유 원화와 같은 민트 테두리 흰 컵 한 개(흰 우유 윗면)가 조리대 가운데에 서 있다. 바나나·둘째 컵·글자 없음. 물음 보기 4쪽으로 바나나가 없어 맞다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "milk cup 1 (mint rim, white milk)",
+      "counter",
+      "cream wall"
+    ],
+    "gaze": "인물·동물 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p4.r1.png",
+    "image_sha256": "21762752c291f31754681613fb0a5355eb67262c79d22b4b454daee68f545854",
+    "list": {
+      "must": [
+        "milk (milk master), exactly 1 cup, on the counter"
+      ],
+      "not": [
+        "banana",
+        "a second cup",
+        "other food",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "kitchen = one white paper oven with one red pot on top, on the counter",
+        "butter = one yellow block of butter on one small white plate · egg = the egg master · milk = the milk master (one cup of milk)",
+        "banana = one single yellow paper banana · clock = one round red paper clock with plain hands and NO numbers",
+        "cake = the cake master with a few plain candles on top · puppy = one small light-brown paper puppy with floppy ears · bone = one white paper bone",
+        "place = the same light-wood paper counter top (seen from slightly above) and the same plain warm-cream paper kitchen wall (about #F3E6C8) on every page; no window, no sun"
+      ]
+    },
+    "question": {
+      "prompt_ko": "바나나는 어느 그림에 있었나요?",
+      "target": "banana",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}
