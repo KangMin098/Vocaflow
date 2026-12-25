@@ -9,7 +9,7 @@ import { BodyWordScene } from '@/components/kids/papercut/motion/body/BodyMoment
 import { BODY_WORDS, type BodyWord } from '@/components/kids/papercut/motion/body/body-scene'
 import { ColorWordScene } from '@/components/kids/papercut/motion/color/ColorMoment'
 import { DoWordScene, FamilyWordScene } from '@/components/kids/papercut/motion/life/LifeMoment'
-import { FoodWordScene, HomeWordScene } from '@/components/kids/papercut/motion/home/HomeMoment'
+import { FoodWordScene, HomeWordScene, NumberWordScene } from '@/components/kids/papercut/motion/home/HomeMoment'
 import { FeelWordScene, SizeWordScene } from '@/components/kids/papercut/motion/state/StateMoment'
 import { COLOR_WORDS, type ColorWord } from '@/components/kids/papercut/motion/color/parts'
 import { friendArt, friendOf } from '@/components/kids/papercut/motion/rig/friend-rig'
@@ -48,7 +48,7 @@ const word = (w: string) => clip(w, voiceSrc(`/kids/media/expansion/${w}.wav`))
 const spell = (w: string) => ({ units: w.split(''), picture: w === 'map' ? '/kids/icons/map.webp' : `${P}/words/${w}.webp` })
 const letterWord = (w: string) => clip(w, voiceSrc(`/kids/media/letter-island/words/${w}.wav`))
 const HORSE = clip('I see a big horse.', '/kids/media/narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p01s1-clear.wav')
-type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'body'; word: BodyWord } | { id: 'symbol'; island: SymbolIsland; n: number } | { id: 'color'; word: ColorWord } | { id: 'feel'; word: 'happy' | 'sad' } | { id: 'size'; word: 'big' | 'small' } | { id: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' } | { id: 'home'; word: 'bed' | 'tree' } | { id: 'do'; word: 'run' | 'sit' | 'eat' } | { id: 'kin'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
+type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'body'; word: BodyWord } | { id: 'symbol'; island: SymbolIsland; n: number } | { id: 'color'; word: ColorWord } | { id: 'feel'; word: 'happy' | 'sad' } | { id: 'size'; word: 'big' | 'small' } | { id: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' } | { id: 'home'; word: 'bed' | 'tree' } | { id: 'number'; word: 'six' | 'seven' | 'eight' | 'nine' | 'ten' } | { id: 'do'; word: 'run' | 'sit' | 'eat' } | { id: 'kin'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
 
 export function PlayMachineDev() {
   const [view, setView] = useState<{ key: number; kind: Kind }>({ key: 0, kind: { id: 'item', word: 'hat' } })
@@ -88,6 +88,7 @@ export function PlayMachineDev() {
         {k.id === 'do' && <DoWordScene key={view.key} assets={DO} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'kin' && <FamilyWordScene key={view.key} assets={KIN} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'food' && <FoodWordScene key={view.key} assets={FOOD} word={k.word} line={word(k.word)} {...common} />}
+        {k.id === 'number' && <NumberWordScene key={view.key} assets={FOOD} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'home' && <HomeWordScene key={view.key} assets={HOME} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'feel' && <FeelWordScene key={view.key} assets={FEEL} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'size' && <SizeWordScene key={view.key} assets={SIZE} word={k.word} line={word(k.word)} {...common} />}
@@ -111,6 +112,7 @@ export function PlayMachineDev() {
         {(['run', 'sit', 'eat'] as const).map(w => button(`동작 ${w}`, { id: 'do', word: w }))}
         {(['mom', 'dad', 'baby', 'brother', 'sister', 'family'] as const).map(w => button(`가족 ${w}`, { id: 'kin', word: w }))}
         {(['egg', 'milk', 'water', 'rice'] as const).map(w => button(`먹을 것 ${w}`, { id: 'food', word: w }))}
+        {(['six', 'seven', 'eight', 'nine', 'ten'] as const).map(w => button(`큰 수 ${w}`, { id: 'number', word: w }))}
         {(['bed', 'tree'] as const).map(w => button(`집·정원 ${w}`, { id: 'home', word: w }))}
         {(['happy', 'sad'] as const).map(w => button(`기분 ${w}`, { id: 'feel', word: w }))}
         {(['big', 'small'] as const).map(w => button(`크기 ${w}`, { id: 'size', word: w }))}

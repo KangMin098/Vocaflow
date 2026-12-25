@@ -87,7 +87,7 @@ function sitAct(ctx: SceneContext, d: Desk, cut: Cut): Act {
 }
 
 function eatAct(ctx: SceneContext, d: Desk, cut: Cut, bits: Bits): Act {
-  const X = 700, own = shade(ctx, 104), apples = (['apple0', 'apple1', 'apple2', 'apple3'] as const).map(n => cut(n, 0.5, 0.55)); own.position.set(X, GROUND + 2); d.pip.view.position.set(X, GROUND); d.world.addChild(own, d.pip.view, ...apples)
+  const X = 900, own = shade(ctx, 104), apples = (['apple0', 'apple1', 'apple2', 'apple3'] as const).map(n => cut(n, 0.5, 0.55)); own.position.set(X, GROUND + 2); d.pip.view.position.set(X, GROUND); d.world.addChild(own, d.pip.view, ...apples)
   let near = 0, left = 0, chew = 0, joy = 0
   return {
     draw() {

@@ -5,7 +5,7 @@
 //   · 방금 끝낸 활동에서 아이가 다룬 그 낱말만(M1). 보기로 스친 낱말은 쓰지 않는다.
 //   · 한 코스에 둘까지, 이어진 두 활동 뒤에 잇달아 넣지 않는다(M4 · M5).
 //   · 마지막 활동 뒤에는 넣지 않는다 — 거기는 「한 번 더」 · 유닛 깃발 · 마침 화면의 자리다.
-//   · 앱은 첫 응답을 맞혔을 때만 띄운다(KidsApp advance). 그래서 맞고 틀림을 가리지 않는 활동 뒤에는 잡지 않는다 — 잡아도 나오지 않는다.
+//   · 앱은 첫 응답이 틀린 활동 뒤에는 띄우지 않는다(KidsApp advance). 맞고 틀림이 없는 활동 뒤에는 띄운다(게시판 14 의 답).
 //   · 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
 import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contracts'
 
@@ -19,6 +19,7 @@ export type WordScene =
   | { scene: 'size'; word: 'big' | 'small' }
   | { scene: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' }
   | { scene: 'home'; word: 'bed' | 'tree' }
+  | { scene: 'number'; word: 'six' | 'seven' | 'eight' | 'nine' | 'ten' }
   | { scene: 'do'; word: 'run' | 'sit' | 'eat' }
   | { scene: 'family'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' }
   | { scene: 'crane'; word: 'up' | 'down' }
@@ -43,6 +44,8 @@ const COLORS = new Set(['red', 'blue', 'green', 'yellow', 'orange', 'pink', 'bro
 /** 앱의 가족 그림(핍과 같은 아홀로틀 가족)이 다 있어야 선다. 사람은 나오지 않는다 */
 const KIN = new Set(['mom', 'dad', 'baby', 'brother', 'sister', 'family'])
 const NO_PICTURE = new Set(['rain', 'snow', 'wind'])
+/** 저울에 다 올라가지 않는 수는 다섯 칸 두 줄 달걀판이 센다 */
+const BIG_COUNTS = new Set(['six', 'seven', 'eight', 'nine', 'ten'])
 const COUNTS: Readonly<Record<string, CountTo>> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
 /** 기계에서 나와도 어색하지 않은 물건. 살아 있는 것 · 사람 · 몸 · 색은 넣지 않는다 */
 const ITEMS = new Set(['book', 'cup', 'hat', 'bag', 'box', 'shoe', 'car'])
@@ -63,6 +66,7 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   if (word === 'up' || word === 'down') return { scene: 'crane', word }
   if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
   if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null
+  if (BIG_COUNTS.has(word)) return { scene: 'number', word: word as 'six' }
   if (word === 'more' || word === 'in') return art.bread ? { scene: word, word } : null
   if (word === 'give') return art.bread && art.cat ? { scene: 'give', word } : null
   return ITEMS.has(word) && art[word] ? { scene: 'item', word } : null
@@ -92,8 +96,11 @@ export function handledWords(a: KidsActivity): KidsWord[] {
   }
 }
 const SPELLING: ReadonlySet<KidsActivity['kind']> = new Set(['letter-tiles', 'missing-letter', 'spell-pick', 'write-picture', 'read-pick'])
-/** 맞고 틀림을 가리지 않는 활동(attempt.firstCorrect 가 늘 null — ExpandedActivity · RepeatActivity) */
-export const UNGRADED: ReadonlySet<KidsActivity['kind']> = new Set(['picture-card', 'chant', 'picture-match', 'word-bingo', 'repeat', 'trace', 'book'])
+/**
+ * 뜻 장면을 잡지 않는 활동. 28차 조율(00:10) 게시판 14 결정: 맞고 틀림이 없는 활동(카드 보기 · 챈트 · 그림 짝 · 빙고 · 따라 말하기,
+ * firstCorrect 가 늘 null) 뒤에도 띄운다(앱은 firstCorrect !== false 면 띄운다). 따라 쓰기 · 책 읽기만 남는다(다룬 낱말도 없다).
+ */
+export const UNGRADED: ReadonlySet<KidsActivity['kind']> = new Set(['trace', 'book'])
 type Option = { index: number; plan: PlannedScene; rank: number }
 
 /** 한 활동 뒤에 놓을 수 있는 장면들. rank 0 = 뜻 · 글자, 1 = 물건 기계(뜻이 옅다) */

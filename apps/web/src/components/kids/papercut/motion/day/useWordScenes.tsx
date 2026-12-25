@@ -31,7 +31,7 @@ const AnimalWord = dynamic(() => load.animals().then(m => m.AnimalWord), { ssr: 
 const BodyWordScene = dynamic(() => load.body().then(m => m.BodyWordScene), { ssr: false })
 const ColorWordScene = dynamic(() => load.color().then(m => m.ColorWordScene), { ssr: false })
 const FeelWordScene = dynamic(() => load.state().then(m => m.FeelWordScene), { ssr: false }), SizeWordScene = dynamic(() => load.state().then(m => m.SizeWordScene), { ssr: false })
-const FoodWordScene = dynamic(() => load.home().then(m => m.FoodWordScene), { ssr: false }), HomeWordScene = dynamic(() => load.home().then(m => m.HomeWordScene), { ssr: false })
+const FoodWordScene = dynamic(() => load.home().then(m => m.FoodWordScene), { ssr: false }), HomeWordScene = dynamic(() => load.home().then(m => m.HomeWordScene), { ssr: false }), NumberWordScene = dynamic(() => load.home().then(m => m.NumberWordScene), { ssr: false })
 const DoWordScene = dynamic(() => load.life().then(m => m.DoWordScene), { ssr: false }), FamilyWordScene = dynamic(() => load.life().then(m => m.FamilyWordScene), { ssr: false })
 const CraneWord = dynamic(() => load.machine().then(m => m.CraneWord), { ssr: false }), ItemMachine = dynamic(() => load.machine().then(m => m.ItemMachine), { ssr: false })
 const WordBuild = dynamic(() => load.letters().then(m => m.WordBuild), { ssr: false }), WordSwap = dynamic(() => load.letters().then(m => m.WordSwap), { ssr: false })
@@ -49,7 +49,7 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
   if (s.scene === 'color') return { code: 'color', images: Object.values(COLOR) }
   if (s.scene === 'feel') return { code: 'state', images: Object.values(FEEL) }
   if (s.scene === 'size') return { code: 'state', images: Object.values(SIZE) }
-  if (s.scene === 'food') return { code: 'home', images: Object.values(FOOD) }
+  if (s.scene === 'food' || s.scene === 'number') return { code: 'home', images: Object.values(FOOD) }
   if (s.scene === 'home') return { code: 'home', images: [HOME.pip, HOME.home, ...(s.word === 'bed' ? [HOME.room] : [HOME.sky, HOME.field])] }
   if (s.scene === 'do') return { code: 'life', images: [DO.pip, DO.life, ...(s.word === 'run' ? [DO.home, DO.sky, DO.field] : [DO.room])] }
   if (s.scene === 'family') return { code: 'life', images: [DO.pip, DO.life, DO.room, ...pic('mom', 'dad', 'baby', 'brother', ...(s.word === 'sister' ? ['sister'] : []))] }
@@ -124,6 +124,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'feel' && <FeelWordScene key={now.key} assets={FEEL} word={s.word} {...p} />}
       {s.scene === 'size' && <SizeWordScene key={now.key} assets={SIZE} word={s.word} {...p} />}
       {s.scene === 'food' && <FoodWordScene key={now.key} assets={FOOD} word={s.word} {...p} />}
+      {s.scene === 'number' && <NumberWordScene key={now.key} assets={FOOD} word={s.word} {...p} />}
       {s.scene === 'home' && <HomeWordScene key={now.key} assets={HOME} word={s.word} {...p} />}
       {s.scene === 'do' && <DoWordScene key={now.key} assets={DO} word={s.word} {...p} />}
       {s.scene === 'family' && <FamilyWordScene key={now.key} assets={family} word={s.word} {...p} />}
