@@ -1,13 +1,13 @@
 {
- "made_at": "2026-12-25T07:52:59.306Z",
+ "made_at": "2026-12-25T08:01:57.061Z",
  "summary": {
   "stories": 31,
   "new_art_complete": 15,
-  "r14_pass": 20,
+  "r14_pass": 30,
   "fully_timed": 30,
   "fully_page_timed": 6,
-  "r14_and_timed": 20,
-  "usable": 4,
+  "r14_and_timed": 30,
+  "usable": 14,
   "art": {
    "repo": "Vocaflow-play-papercut",
    "ref": "feat/play-papercut",
@@ -126,10 +126,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/08e4491e-01a5-4485-9d38-0b663a5020c4.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -164,11 +162,9 @@
     "clear_clip_seconds_total": 15.64,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 2,
@@ -397,10 +393,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/8e6cef95-881b-4f2d-be28-b0cbd881c4ec.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -433,11 +427,9 @@
     "clear_clip_seconds_total": 17.71,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 4,
@@ -666,10 +658,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/954f1ec1-1db4-45ff-bd97-483093181559.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -702,11 +692,9 @@
     "clear_clip_seconds_total": 15.09,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 6,
@@ -1217,10 +1205,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/cadd01c1-3174-49b1-8ac0-34c265c74af9.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -1254,11 +1240,9 @@
     "clear_clip_seconds_total": 13.93,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 10,
@@ -1349,10 +1333,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/eae9a5ef-4f65-473a-8efd-3d2b53cef777.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -1385,11 +1367,9 @@
     "clear_clip_seconds_total": 14.68,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 11,
@@ -1783,10 +1763,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/81cd9c89-faa3-4ac1-8366-abf7be4e0cff.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -1819,11 +1797,9 @@
     "clear_clip_seconds_total": 19.63,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 14,
@@ -2053,10 +2029,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/816bd532-5ef9-4404-8be2-cfb9e18961e1.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2089,11 +2063,9 @@
     "clear_clip_seconds_total": 20.1,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 16,
@@ -2184,10 +2156,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/543fbe82-b1be-41e5-867d-6efe77081037.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2220,11 +2190,9 @@
     "clear_clip_seconds_total": 20.81,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 17,
@@ -2619,10 +2587,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/2e299f40-080c-4ed7-952f-747a3f737144.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2655,11 +2621,9 @@
     "clear_clip_seconds_total": 19.41,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 20,
@@ -2750,10 +2714,8 @@
     ]
    },
    "r14": {
-    "ok": false,
-    "reasons": [
-     "narration.audit_stale"
-    ],
+    "ok": true,
+    "reasons": [],
     "record": "scripts/play/open-books/audit-records/0e960fb1-6ba2-4cfd-9a87-04acf17b7079.json",
     "model": "gemini-3.5-flash",
     "served_models": [
@@ -2786,11 +2748,9 @@
     "clear_clip_seconds_total": 16.72,
     "story_clip_seconds_total": 0
    },
-   "usable": false,
-   "r14_usable": false,
-   "unusable": [
-    "R14 audit_stale"
-   ]
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
   },
   {
    "unitNo": 21,
