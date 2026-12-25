@@ -1576,7 +1576,7 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 |---|---|---|---|
 | 핍 조각 22(시범) | `art-src/game/cutout/pip/` | `5d088070b` | `judge/cutout-pip-set1.json` · `judge/gemini/cutout-pip-set1.json` |
 | 섬 1 큰 소라 30 | `cutout/conch/` | `427a16431` | `judge/symbol-conch-set1.json` · `judge/gemini/…` |
-| 섬 2 종탑 30 | `cutout/tower/` | `dfe1abc6c` | `judge/symbol-tower-set1.json` · `judge/gemini/…` |
+| 섬 2 블록 탑 30(옛 이름표 「종탑」은 오기) | `cutout/tower/` | `dfe1abc6c` | `judge/symbol-tower-set1.json` · `judge/gemini/…` |
 | 섬 3 실로폰 다리 30 | `cutout/xylo/` | `0eb9d419e` | `judge/symbol-xylo-set1.json` · `judge/codex/…` |
 | 섬 4 낱말 풍차 30 | `cutout/mill/` | `dfe1abc6c` | `judge/symbol-mill-set1.json` · `judge/gemini/…` |
 | 섬 5 종이 기차역 30 | `cutout/station/` | `cdaf715bb` | `judge/symbol-station-set1.json` · `judge/codex/…` |
