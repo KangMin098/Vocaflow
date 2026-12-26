@@ -1,0 +1,268 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "01efa98cfe019b142bb9192cf743f1c60be2b2707b06dffddac8441d89aec2fd",
+  "scope": "최종 18개 교육 도식의 원화 판정. first/form/part 최종 PNG와 140px 축소 직접 재검토; 나머지 15개는 동일 SVG·PNG SHA의 이전 PASS를 재사용. 앱과 책 전체 판정은 아니다.",
+  "items": [
+    {
+      "word": "base",
+      "meaning": "바탕",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/base.svg",
+      "input_sha256": "24a89a5de5d556c3d168eb72e2fa9da9fcc8bd0394c417067afcd7b18f36170a",
+      "preview": "output/phonics-finish/r36/base.png",
+      "preview_sha256": "ba0a773970ae7926271c11e8eddb94cfb832ef5f72c2d8df471cc9bec08ee823",
+      "verdict": "PASS",
+      "reason": "쌓은 블록의 맨 아래 받침만 점선과 화살표로 지목한다."
+    },
+    {
+      "word": "center",
+      "meaning": "가운데",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/center.svg",
+      "input_sha256": "6eae977476d33c57f15361d0094a13de2c4c2811f6133e6fe7c78bacc9e6a6dd",
+      "preview": "output/phonics-finish/r36/center.png",
+      "preview_sha256": "66414f9d0de6adbfbd601e35d78ca8a936d5d23aa472565b83e141e00c5ec52a",
+      "verdict": "PASS",
+      "reason": "같은 세 물체 중 가운데만 지목한다."
+    },
+    {
+      "word": "corner",
+      "meaning": "모퉁이",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/corner.svg",
+      "input_sha256": "f34162fc0fbc6058bae41b227826a75d9c0e654087b5a6cea186bdc2658cac31",
+      "preview": "output/phonics-finish/r36/corner.png",
+      "preview_sha256": "70eda95736c3d722b7b3f607d994cfb6acdbff888f4ff31dfece5d300d7e8aeb",
+      "verdict": "PASS",
+      "reason": "꺾인 길 또는 벽의 한 구부러진 지점을 지목한다."
+    },
+    {
+      "word": "deep",
+      "meaning": "깊은",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/deep.svg",
+      "input_sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486",
+      "preview": "output/phonics-finish/r36/deep.png",
+      "preview_sha256": "d2997c5634052ee3318e87b62c8ac0bdcba9d8ea6277b625e471772d8693b08d",
+      "verdict": "PASS",
+      "reason": "같은 표면에서 얕은 곳과 깊은 곳을 비교하며 아래쪽을 지목한다."
+    },
+    {
+      "word": "first",
+      "meaning": "첫째인",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/first.r2.svg",
+      "input_sha256": "a5cdb49d01be81cf2e9a15a963a4163f375d16c2e98cc931ecdebcd6d3c051cd",
+      "preview": "output/phonics-finish/r36/first.r2.png",
+      "preview_sha256": "51e0d39cb0d07634c9b51ee623b867eaa11ad99abc0a729cfafbf4106a587151",
+      "verdict": "PASS",
+      "reason": "오른쪽을 향하는 물고기와 오른쪽 진행 화살표가 일치하고 오른쪽 선두가 점선으로 표시되어 첫째가 구분된다."
+    },
+    {
+      "word": "floor",
+      "meaning": "바닥",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/floor.svg",
+      "input_sha256": "ec65fb9d514c00d7a94d04faaf87faace5a5a37993316ad174a98f235cd3bcc3",
+      "preview": "output/phonics-finish/r36/floor.png",
+      "preview_sha256": "3c7a99a38530adf222bb78d1a44d31a0dd30b9dbdd361c6be2bc7703559dc579",
+      "verdict": "PASS",
+      "reason": "방의 벽과 구분되는 아래 수평 바닥을 지목한다."
+    },
+    {
+      "word": "form",
+      "meaning": "모양",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/form.r2.svg",
+      "input_sha256": "411a82fe609d03f01576cae69f540753afbe7f3873e5e7efe9392d34913782e6",
+      "preview": "output/phonics-finish/r36/form.r2.png",
+      "preview_sha256": "a1660408b1ad9c280ab3fc52517f9b87fe12d86c2cfab3d4048ef4dc99db68f4",
+      "verdict": "PASS",
+      "reason": "원·삼각형·네모가 동일한 남색과 선 굵기의 외곽으로 나타나며 형태 비교가 읽힌다."
+    },
+    {
+      "word": "line",
+      "meaning": "줄",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/line.svg",
+      "input_sha256": "9884823019780dc3d1a65294888693bab65e83d13f3ec8b87719dac791330110",
+      "preview": "output/phonics-finish/r36/line.png",
+      "preview_sha256": "4c1bb8f950c96f67710c14002615f3b71951ff401eee88d6af8108b445cf6919",
+      "verdict": "PASS",
+      "reason": "양 끝점이 있는 한 가닥의 곡선을 지목한다."
+    },
+    {
+      "word": "part",
+      "meaning": "부분",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/part.r2.svg",
+      "input_sha256": "5d9db389eec471a04cf2214c6d6846cc86c7f89121cd1d32751c107b3dedba80",
+      "preview": "output/phonics-finish/r36/part.r2.png",
+      "preview_sha256": "50629cccf81bcd68e0bc2881f3f0a1664d5fe70c2188601b3b28dad815be9b18",
+      "verdict": "PASS",
+      "reason": "떨어진 조각이 빈칸과 같은 크기이고 화살표가 연결 관계를 보여 전체 중 부분을 가리킨다."
+    },
+    {
+      "word": "same",
+      "meaning": "같은",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/same.svg",
+      "input_sha256": "f81461cd3d5167af44316bd4f871b38235f0bbdfa8a0b106952a140db88084e7",
+      "preview": "output/phonics-finish/r36/same.png",
+      "preview_sha256": "3dcbb32736d52a775ea012df7688adcc1d080cccb3c926ec01da4aa767f910d3",
+      "verdict": "PASS",
+      "reason": "같은 모양·크기·색의 두 원을 묶고 다른 삼각형과 대조한다."
+    },
+    {
+      "word": "side",
+      "meaning": "옆",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/side.svg",
+      "input_sha256": "5d8beecdc47e3ec5794eb3ce85ed3a2fff541c6fc2b61db310e7cd8932d0a581",
+      "preview": "output/phonics-finish/r36/side.png",
+      "preview_sha256": "a7891da4f5eb1af667dd194be7a58b1cd998f3369ccc9113ded7d7381640958d",
+      "verdict": "PASS",
+      "reason": "중앙 물체 옆의 위치를 표시해 가운데와 구분한다."
+    },
+    {
+      "word": "short",
+      "meaning": "짧은",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/short.svg",
+      "input_sha256": "952f515cb0a5f770853c221dd80a90f1ee9eba731970ade9f78e21c3aeeecda9",
+      "preview": "output/phonics-finish/r36/short.png",
+      "preview_sha256": "6e4fdd3582bce3e90ae5fb3cd4086974326ce96a6ffb8f066afc28891868fb45",
+      "verdict": "PASS",
+      "reason": "같은 굵기의 두 연필 중 짧은 연필을 지목한다."
+    },
+    {
+      "word": "number",
+      "meaning": "수",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/number.svg",
+      "input_sha256": "fbeb650313308f385586fa2e5652cf629f510500a2f68639595a454c4f1270b6",
+      "preview": "output/phonics-finish/r36/number.png",
+      "preview_sha256": "89921486d4a003ecf69860f94788ca96b70011d4bdd49e9ed0f3e64f46aab597",
+      "verdict": "PASS",
+      "reason": "다섯 물체와 다섯 화살표가 하나씩 대응하고 괄호가 전체 수량을 묶는다."
+    },
+    {
+      "word": "twenty",
+      "meaning": "스물",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/twenty.svg",
+      "input_sha256": "4e96382a0bfa61b27c883292993c09e9fea48913106d21826850a6e88e381ccc",
+      "preview": "output/phonics-finish/r36/twenty.png",
+      "preview_sha256": "d9161901b3cfc4b1ad1b776a983a127ccc38faf327faa331dffadeceafa0d87b",
+      "verdict": "PASS",
+      "reason": "2열 5개씩 두 묶음으로 정확히 20개이며 서른과 묶음 수가 다르다."
+    },
+    {
+      "word": "thirty",
+      "meaning": "서른",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/thirty.svg",
+      "input_sha256": "897a92a2788c52e8d95c94690346b5fbabb6bfcbeb3d900b130d855eb0f1c5f0",
+      "preview": "output/phonics-finish/r36/thirty.png",
+      "preview_sha256": "3bb151a1509581add20d3bcf8bb711b7773ade9fa2e495c791d09a412979718f",
+      "verdict": "PASS",
+      "reason": "2열 5개씩 세 묶음으로 정확히 30개이며 스물과 묶음 수가 다르다."
+    },
+    {
+      "word": "date",
+      "meaning": "날짜",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/date.svg",
+      "input_sha256": "afceaaa02d0611abd0bf178cac4422ccaecc20252efa5954b20325457e14ed9f",
+      "preview": "output/phonics-finish/r36/date.png",
+      "preview_sha256": "a61f2e711931de138773df25caf76d123a5d53cb6254d9481c2894084e10042f",
+      "verdict": "PASS",
+      "reason": "31칸 달력 중 한 칸을 표시해 달 전체 표시와 구분한다."
+    },
+    {
+      "word": "month",
+      "meaning": "달(한 달)",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/month.svg",
+      "input_sha256": "f496b37c2b97b985a7031a8a38b0dffdc81eade7538c39271dee570b9c5c10f2",
+      "preview": "output/phonics-finish/r36/month.png",
+      "preview_sha256": "0d95dbbcbd9e433fad10aa0ef0c2a36a44acf1cf0a17149ffc4ac977bdc0c0b4",
+      "verdict": "PASS",
+      "reason": "31칸 달력의 전체를 함께 묶어 한 날짜 표시와 구분한다."
+    },
+    {
+      "word": "hour",
+      "meaning": "시간(한 시간)",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/hour.svg",
+      "input_sha256": "595eba21b6902c7d9f763b93861bdcd56aad73c2a734438409c5280378872ae7",
+      "preview": "output/phonics-finish/r36/hour.png",
+      "preview_sha256": "4fa186c5e747073ae2bbff4e35407fbd69fa9da3f31038879e397f3774bba52a",
+      "verdict": "PASS",
+      "reason": "두 시계의 분침은 12시로 돌아오고 시침은 3시에서 4시로 한 눈금 전진한다. 회전·전후 화살표로 한 시간을 표현한다."
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-finish/r36/base.png",
+      "sha256": "ba0a773970ae7926271c11e8eddb94cfb832ef5f72c2d8df471cc9bec08ee823"
+    },
+    {
+      "path": "output/phonics-finish/r36/center.png",
+      "sha256": "66414f9d0de6adbfbd601e35d78ca8a936d5d23aa472565b83e141e00c5ec52a"
+    },
+    {
+      "path": "output/phonics-finish/r36/corner.png",
+      "sha256": "70eda95736c3d722b7b3f607d994cfb6acdbff888f4ff31dfece5d300d7e8aeb"
+    },
+    {
+      "path": "output/phonics-finish/r36/deep.png",
+      "sha256": "d2997c5634052ee3318e87b62c8ac0bdcba9d8ea6277b625e471772d8693b08d"
+    },
+    {
+      "path": "output/phonics-finish/r36/first.r2.png",
+      "sha256": "51e0d39cb0d07634c9b51ee623b867eaa11ad99abc0a729cfafbf4106a587151"
+    },
+    {
+      "path": "output/phonics-finish/r36/floor.png",
+      "sha256": "3c7a99a38530adf222bb78d1a44d31a0dd30b9dbdd361c6be2bc7703559dc579"
+    },
+    {
+      "path": "output/phonics-finish/r36/form.r2.png",
+      "sha256": "a1660408b1ad9c280ab3fc52517f9b87fe12d86c2cfab3d4048ef4dc99db68f4"
+    },
+    {
+      "path": "output/phonics-finish/r36/line.png",
+      "sha256": "4c1bb8f950c96f67710c14002615f3b71951ff401eee88d6af8108b445cf6919"
+    },
+    {
+      "path": "output/phonics-finish/r36/part.r2.png",
+      "sha256": "50629cccf81bcd68e0bc2881f3f0a1664d5fe70c2188601b3b28dad815be9b18"
+    },
+    {
+      "path": "output/phonics-finish/r36/same.png",
+      "sha256": "3dcbb32736d52a775ea012df7688adcc1d080cccb3c926ec01da4aa767f910d3"
+    },
+    {
+      "path": "output/phonics-finish/r36/side.png",
+      "sha256": "a7891da4f5eb1af667dd194be7a58b1cd998f3369ccc9113ded7d7381640958d"
+    },
+    {
+      "path": "output/phonics-finish/r36/short.png",
+      "sha256": "6e4fdd3582bce3e90ae5fb3cd4086974326ce96a6ffb8f066afc28891868fb45"
+    },
+    {
+      "path": "output/phonics-finish/r36/number.png",
+      "sha256": "89921486d4a003ecf69860f94788ca96b70011d4bdd49e9ed0f3e64f46aab597"
+    },
+    {
+      "path": "output/phonics-finish/r36/twenty.png",
+      "sha256": "d9161901b3cfc4b1ad1b776a983a127ccc38faf327faa331dffadeceafa0d87b"
+    },
+    {
+      "path": "output/phonics-finish/r36/thirty.png",
+      "sha256": "3bb151a1509581add20d3bcf8bb711b7773ade9fa2e495c791d09a412979718f"
+    },
+    {
+      "path": "output/phonics-finish/r36/date.png",
+      "sha256": "a61f2e711931de138773df25caf76d123a5d53cb6254d9481c2894084e10042f"
+    },
+    {
+      "path": "output/phonics-finish/r36/month.png",
+      "sha256": "0d95dbbcbd9e433fad10aa0ef0c2a36a44acf1cf0a17149ffc4ac977bdc0c0b4"
+    },
+    {
+      "path": "output/phonics-finish/r36/hour.png",
+      "sha256": "4fa186c5e747073ae2bbff4e35407fbd69fa9da3f31038879e397f3774bba52a"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

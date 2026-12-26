@@ -3,12 +3,13 @@
 import approved from './reviewed-phonics-pictures.generated.json'
 import additions from './reviewed-phonics-pictures-r34.generated.json'
 import contextReuse from './reviewed-phonics-pictures-r35.generated.json'
+import diagrams from './reviewed-phonics-pictures-r36.generated.json'
 
 export type DisplayPicture = { src: string; x: number; y: number; columns: number; rows: number }
 export type PictureCue = 'payment' | 'route' | 'distance' | 'voice'
 type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }
-const bindings = [...approved, ...additions, ...contextReuse] as readonly Binding[]
+const bindings = [...approved, ...additions, ...contextReuse, ...diagrams] as readonly Binding[]
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
 
 /** Never guess by word alone, change authored answers, or override another sense. */

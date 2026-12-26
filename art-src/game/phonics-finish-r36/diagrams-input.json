@@ -1,0 +1,365 @@
+{
+  "round": 36,
+  "scope": "18 native educational diagrams, not bitmap or placeholder character art",
+  "production_model_variant": null,
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "records": [
+    {
+      "word": "base",
+      "meaning": "바탕",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "물체를 받치는 바탕/기초",
+      "contrast": "옆·선·윗부분과 구별",
+      "minimum_art": "쌓은 블록의 아래 받침만 강조한 구조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/base.svg",
+      "sha256": "24a89a5de5d556c3d168eb72e2fa9da9fcc8bd0394c417067afcd7b18f36170a",
+      "preview": "output/phonics-finish/r36/base.png",
+      "preview_sha256": "ba0a773970ae7926271c11e8eddb94cfb832ef5f72c2d8df471cc9bec08ee823",
+      "references": []
+    },
+    {
+      "word": "center",
+      "meaning": "가운데",
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "여러 대상/영역의 가운데",
+      "contrast": "한쪽 끝·옆과 구별",
+      "minimum_art": "같은 세 물체 중 가운데 하나만 비색상 표식으로 강조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/center.svg",
+      "sha256": "6eae977476d33c57f15361d0094a13de2c4c2811f6133e6fe7c78bacc9e6a6dd",
+      "preview": "output/phonics-finish/r36/center.png",
+      "preview_sha256": "66414f9d0de6adbfbd601e35d78ca8a936d5d23aa472565b83e141e00c5ec52a",
+      "references": []
+    },
+    {
+      "word": "corner",
+      "meaning": "모퉁이",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "길/벽이 꺾이는 모퉁이",
+      "contrast": "가운데·경주 길 전체와 구별",
+      "minimum_art": "굽은 벽/길의 꺾임 한 곳을 강조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/corner.svg",
+      "sha256": "f34162fc0fbc6058bae41b227826a75d9c0e654087b5a6cea186bdc2658cac31",
+      "preview": "output/phonics-finish/r36/corner.png",
+      "preview_sha256": "70eda95736c3d722b7b3f607d994cfb6acdbff888f4ff31dfece5d300d7e8aeb",
+      "references": []
+    },
+    {
+      "word": "deep",
+      "meaning": "깊은",
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "표면에서 아래로 깊은",
+      "contrast": "낮은 높이·큰 크기와 구별",
+      "minimum_art": "얕은 웅덩이/깊은 웅덩이를 같은 수면에서 비교",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/deep.svg",
+      "sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486",
+      "preview": "output/phonics-finish/r36/deep.png",
+      "preview_sha256": "d2997c5634052ee3318e87b62c8ac0bdcba9d8ea6277b625e471772d8693b08d",
+      "references": []
+    },
+    {
+      "word": "first",
+      "meaning": "첫째인",
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "순서상 첫째인",
+      "contrast": "가운데·가장 큰 물체와 구별",
+      "minimum_art": "같은 경로의 세 동물 중 선두만 비색상 표식으로 강조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/first.svg",
+      "sha256": "e0a5bc4ce45a560029d8651b6d359a592bb866dfa4be3c391e01ee4567db6ad8",
+      "preview": "output/phonics-finish/r36/first.png",
+      "preview_sha256": "4a9852db1ded930fc9cb60baca738ea88807269c44024183905d789d0f8b52d1",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/curriculum/objects.svg",
+          "sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+          "picture": {
+            "src": "/kids/media/curriculum/objects.svg",
+            "x": 1,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ]
+    },
+    {
+      "word": "floor",
+      "meaning": "바닥",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "실내에서 발을 딛는 바닥",
+      "contrast": "실외 흙·천장·벽과 구별",
+      "minimum_art": "방 단면에서 수평 바닥 부분만 강조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/floor.svg",
+      "sha256": "ec65fb9d514c00d7a94d04faaf87faace5a5a37993316ad174a98f235cd3bcc3",
+      "preview": "output/phonics-finish/r36/floor.png",
+      "preview_sha256": "3c7a99a38530adf222bb78d1a44d31a0dd30b9dbdd361c6be2bc7703559dc579",
+      "references": []
+    },
+    {
+      "word": "form",
+      "meaning": "모양",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "대상의 모양",
+      "contrast": "서식 문서라는 뜻 제외; 색/크기와 구별",
+      "minimum_art": "같은 색의 원·삼각·네모 외곽선 비교",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/form.svg",
+      "sha256": "3006ccb1d5631c904768d3b82beabd06a390ea2ddd2083c44b6dc56bb5358ccf",
+      "preview": "output/phonics-finish/r36/form.png",
+      "preview_sha256": "2c463e9adcb907cfe4638095a0b2c45799b40822bfb45989fee203e12b8b7006",
+      "references": []
+    },
+    {
+      "word": "line",
+      "meaning": "줄",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "길게 이어진 선/줄",
+      "contrast": "문장 한 줄/차례 줄은 이 범위에서 제외; 옆/바탕과 구별",
+      "minimum_art": "한 가닥으로 길게 이어진 줄의 양 끝을 명시하고 그 줄만 강조한다. 대기 행렬·넓은 바탕·옆 영역은 이 낱말 그림의 해석에서 제외한다.",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/line.svg",
+      "sha256": "9884823019780dc3d1a65294888693bab65e83d13f3ec8b87719dac791330110",
+      "preview": "output/phonics-finish/r36/line.png",
+      "preview_sha256": "4c1bb8f950c96f67710c14002615f3b71951ff401eee88d6af8108b445cf6919",
+      "references": []
+    },
+    {
+      "word": "part",
+      "meaning": "부분",
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "전체 중의 한 부분",
+      "contrast": "옆 위치·전체와 구별",
+      "minimum_art": "온전한 퍼즐과 그중 떼어낸 한 조각의 연결",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/part.svg",
+      "sha256": "e199e3607447fced9881662a190dfd99f12e224843d971c62ebf48664b06be6b",
+      "preview": "output/phonics-finish/r36/part.png",
+      "preview_sha256": "f8b1fadb1c063f249ae91418b3df6fc850b152d68c684c67a96482a9bdaa6513",
+      "references": []
+    },
+    {
+      "word": "same",
+      "meaning": "같은",
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "대상 속성이 서로 같은",
+      "contrast": "크기만 비슷함·부분 일치와 구별",
+      "minimum_art": "같은 색/형태/크기의 물건 두 개와 다른 하나",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/same.svg",
+      "sha256": "f81461cd3d5167af44316bd4f871b38235f0bbdfa8a0b106952a140db88084e7",
+      "preview": "output/phonics-finish/r36/same.png",
+      "preview_sha256": "3dcbb32736d52a775ea012df7688adcc1d080cccb3c926ec01da4aa767f910d3",
+      "references": []
+    },
+    {
+      "word": "side",
+      "meaning": "옆",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "대상 바로 옆의 위치",
+      "contrast": "가운데·아래 바탕·선 자체와 구별",
+      "minimum_art": "중심 물체의 좌우에 있는 동물 중 옆 위치만 강조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/side.svg",
+      "sha256": "5d8beecdc47e3ec5794eb3ce85ed3a2fff541c6fc2b61db310e7cd8932d0a581",
+      "preview": "output/phonics-finish/r36/side.png",
+      "preview_sha256": "a7891da4f5eb1af667dd194be7a58b1cd998f3369ccc9113ded7d7381640958d",
+      "references": []
+    },
+    {
+      "word": "short",
+      "meaning": "짧은",
+      "original": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "길이가 짧은",
+      "contrast": "작은 부피·키가 작은 것과 구별",
+      "minimum_art": "같은 굵기의 두 연필 중 짧은 쪽만 강조; long 원본 재사용 금지",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/short.svg",
+      "sha256": "952f515cb0a5f770853c221dd80a90f1ee9eba731970ade9f78e21c3aeeecda9",
+      "preview": "output/phonics-finish/r36/short.png",
+      "preview_sha256": "6e4fdd3582bce3e90ae5fb3cd4086974326ce96a6ffb8f066afc28891868fb45",
+      "references": []
+    },
+    {
+      "word": "number",
+      "meaning": "수",
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "물건의 수량을 가리키는 수",
+      "contrast": "숫자 글자 자체·순서 first와 구별",
+      "minimum_art": "한 묶음의 물건 각각에 세기 표식을 하나씩 대응해 정확한 총수를 지목한다. 많고 적음 비교나 줄의 순서 first로 대신하지 않는다.",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/number.svg",
+      "sha256": "fbeb650313308f385586fa2e5652cf629f510500a2f68639595a454c4f1270b6",
+      "preview": "output/phonics-finish/r36/number.png",
+      "preview_sha256": "89921486d4a003ecf69860f94788ca96b70011d4bdd49e9ed0f3e64f46aab597",
+      "references": []
+    },
+    {
+      "word": "twenty",
+      "meaning": "스물",
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "정확히 스무 개의 수량",
+      "contrast": "서른·열과 정확한 총수로 구별",
+      "minimum_art": "같은 물건 10개씩 두 묶음; 숫자 글자는 UI로 분리",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/twenty.svg",
+      "sha256": "4e96382a0bfa61b27c883292993c09e9fea48913106d21826850a6e88e381ccc",
+      "preview": "output/phonics-finish/r36/twenty.png",
+      "preview_sha256": "d9161901b3cfc4b1ad1b776a983a127ccc38faf327faa331dffadeceafa0d87b",
+      "references": []
+    },
+    {
+      "word": "thirty",
+      "meaning": "서른",
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "정확히 서른 개의 수량",
+      "contrast": "스물·열과 정확한 총수로 구별",
+      "minimum_art": "같은 물건 10개씩 세 묶음; 숫자 글자는 UI로 분리",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/thirty.svg",
+      "sha256": "897a92a2788c52e8d95c94690346b5fbabb6bfcbeb3d900b130d855eb0f1c5f0",
+      "preview": "output/phonics-finish/r36/thirty.png",
+      "preview_sha256": "3bb151a1509581add20d3bcf8bb711b7773ade9fa2e495c791d09a412979718f",
+      "references": []
+    },
+    {
+      "word": "date",
+      "meaning": "날짜",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "달력에서 특정한 날짜",
+      "contrast": "한 달 전체·한 시간·현재 시각과 구별",
+      "minimum_art": "글자 없는 달력 한 칸만 테두리와 핀으로 강조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/date.svg",
+      "sha256": "afceaaa02d0611abd0bf178cac4422ccaecc20252efa5954b20325457e14ed9f",
+      "preview": "output/phonics-finish/r36/date.png",
+      "preview_sha256": "a61f2e711931de138773df25caf76d123a5d53cb6254d9481c2894084e10042f",
+      "references": []
+    },
+    {
+      "word": "month",
+      "meaning": "달(한 달)",
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "한 달이라는 시간 단위",
+      "contrast": "달 천체·달력 한 날짜와 구별",
+      "minimum_art": "글자 없는 한 달 달력의 전체 칸을 함께 묶어 강조",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/month.svg",
+      "sha256": "f496b37c2b97b985a7031a8a38b0dffdc81eade7538c39271dee570b9c5c10f2",
+      "preview": "output/phonics-finish/r36/month.png",
+      "preview_sha256": "0d95dbbcbd9e433fad10aa0ef0c2a36a44acf1cf0a17149ffc4ac977bdc0c0b4",
+      "references": []
+    },
+    {
+      "word": "hour",
+      "meaning": "시간(한 시간)",
+      "original": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "한 시간이라는 길이",
+      "contrast": "시계 물건 자체·하루/한 달과 구별",
+      "minimum_art": "같은 시계에서 분침이 한 바퀴 돌아 원위치가 되고 시침이 눈금 한 칸 진행한 전후를 연결해 정확히 한 시간 구간을 보인다. 숫자 글자는 그림에 굽지 않는다.",
+      "file": "art-src/game/phonics-finish-r36/_wip/diagrams/hour.svg",
+      "sha256": "595eba21b6902c7d9f763b93861bdcd56aad73c2a734438409c5280378872ae7",
+      "preview": "output/phonics-finish/r36/hour.png",
+      "preview_sha256": "4fa186c5e747073ae2bbff4e35407fbd69fa9da3f31038879e397f3774bba52a",
+      "references": []
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "verdict": "PASS",
+  "scope": "1180x820 및 1024x768 reduced 갤러리 18도식, 실제 선택된 7개 활동과 이어 읽기 한 쪽의 화면 표시만 독립 판정. 다른 활동, 전체 책, 터치, 채점, 마이크, Auth 및 DB는 범위 밖.",
+  "checks": [
+    {
+      "id": "asset_binding",
+      "verdict": "PASS",
+      "findings": "18 승인 SVG와 앱 파일의 SHA, 첫째 물고기 참조, 기존 세 대응표 및 신규 대응표의 SHA가 납품 자료와 일치한다."
+    },
+    {
+      "id": "gallery_18",
+      "verdict": "PASS",
+      "findings": "두 화면 크기에서 18도식이 잘리지 않고 구별된다. first 물고기와 화살표의 방향이 같고 선두 표시가 일치한다. form의 세 선 색이 같으며 part 조각 크기가 빈칸과 맞는다. twenty 20개 및 thirty 30개의 묶음이 각각 보이고 날짜·한 달·한 시간 도식이 분리된다."
+    },
+    {
+      "id": "read_pick",
+      "verdict": "PASS",
+      "findings": "short 그림과 다른 선택지가 가려지지 않고 표시된다."
+    },
+    {
+      "id": "spell_pick",
+      "verdict": "PASS",
+      "findings": "date 달력과 세 철자 선택지가 표시된다."
+    },
+    {
+      "id": "word_change",
+      "verdict": "PASS",
+      "findings": "same 도식과 글자 선택지가 가려지지 않는다."
+    },
+    {
+      "id": "letter_tiles",
+      "verdict": "PASS",
+      "findings": "side 도식과 글자 타일이 표시된다."
+    },
+    {
+      "id": "repeat",
+      "verdict": "PASS",
+      "findings": "same 도식과 말하기 단추가 보인다. 실제 녹음·음성 인식은 검토하지 않았다."
+    },
+    {
+      "id": "read_match",
+      "verdict": "PASS",
+      "findings": "date 도식과 다른 선택지가 구별된다."
+    },
+    {
+      "id": "book_resume",
+      "verdict": "PASS",
+      "findings": "이어 읽은 해당 한 쪽에서 short 도식과 다른 그림이 보인다. 전체 책의 다른 쪽은 판정하지 않았다."
+    },
+    {
+      "id": "listen",
+      "verdict": "NOT_TESTED",
+      "findings": "완전한 기존 활동을 선택하지 못해 실제 듣기 화면은 검토하지 않았다."
+    }
+  ],
+  "input": {
+    "path": "art-src/game/phonics-finish-r36/diagrams-final-input.json",
+    "sha256": "01efa98cfe019b142bb9192cf743f1c60be2b2707b06dffddac8441d89aec2fd"
+  },
+  "delivery": {
+    "path": "art-src/game/phonics-finish-r36/diagrams-delivery.json",
+    "sha256": "61fd954c01d359dec22623cef262800341e0c6d3b7337d305f404cef0fc234fb"
+  },
+  "assets": [
+    {
+      "word": "base",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/base.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/base.svg",
+      "sha256": "24a89a5de5d556c3d168eb72e2fa9da9fcc8bd0394c417067afcd7b18f36170a",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "center",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/center.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/center.svg",
+      "sha256": "6eae977476d33c57f15361d0094a13de2c4c2811f6133e6fe7c78bacc9e6a6dd",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "corner",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/corner.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/corner.svg",
+      "sha256": "f34162fc0fbc6058bae41b227826a75d9c0e654087b5a6cea186bdc2658cac31",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "deep",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/deep.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/deep.svg",
+      "sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "first",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/first.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/first.r2.svg",
+      "sha256": "a5cdb49d01be81cf2e9a15a963a4163f375d16c2e98cc931ecdebcd6d3c051cd",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "floor",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/floor.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/floor.svg",
+      "sha256": "ec65fb9d514c00d7a94d04faaf87faace5a5a37993316ad174a98f235cd3bcc3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "form",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/form.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/form.r2.svg",
+      "sha256": "411a82fe609d03f01576cae69f540753afbe7f3873e5e7efe9392d34913782e6",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "line",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/line.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/line.svg",
+      "sha256": "9884823019780dc3d1a65294888693bab65e83d13f3ec8b87719dac791330110",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "part",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/part.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/part.r2.svg",
+      "sha256": "5d9db389eec471a04cf2214c6d6846cc86c7f89121cd1d32751c107b3dedba80",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "same",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/same.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/same.svg",
+      "sha256": "f81461cd3d5167af44316bd4f871b38235f0bbdfa8a0b106952a140db88084e7",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "side",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/side.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/side.svg",
+      "sha256": "5d8beecdc47e3ec5794eb3ce85ed3a2fff541c6fc2b61db310e7cd8932d0a581",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "short",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/short.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/short.svg",
+      "sha256": "952f515cb0a5f770853c221dd80a90f1ee9eba731970ade9f78e21c3aeeecda9",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "number",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/number.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/number.svg",
+      "sha256": "fbeb650313308f385586fa2e5652cf629f510500a2f68639595a454c4f1270b6",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "twenty",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/twenty.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/twenty.svg",
+      "sha256": "4e96382a0bfa61b27c883292993c09e9fea48913106d21826850a6e88e381ccc",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "thirty",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/thirty.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/thirty.svg",
+      "sha256": "897a92a2788c52e8d95c94690346b5fbabb6bfcbeb3d900b130d855eb0f1c5f0",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "date",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/date.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/date.svg",
+      "sha256": "afceaaa02d0611abd0bf178cac4422ccaecc20252efa5954b20325457e14ed9f",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "month",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/month.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/month.svg",
+      "sha256": "f496b37c2b97b985a7031a8a38b0dffdc81eade7538c39271dee570b9c5c10f2",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "hour",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r36/hour.svg",
+      "source": "art-src/game/phonics-finish-r36/_wip/diagrams/hour.svg",
+      "sha256": "595eba21b6902c7d9f763b93861bdcd56aad73c2a734438409c5280378872ae7",
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "references": [
+    {
+      "path": "apps/web/public/kids/media/curriculum/objects.svg",
+      "sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+      "picture": {
+        "src": "/kids/media/curriculum/objects.svg",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      }
+    }
+  ],
+  "source_and_renderer_files": [
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484",
+      "lf_sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/WordPictureCue.tsx",
+      "sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496",
+      "lf_sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496"
+    },
+    {
+      "path": "apps/web/src/components/kids/word-picture-cue.css",
+      "sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6",
+      "lf_sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966",
+      "lf_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-screens.css",
+      "sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda",
+      "lf_sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/BookActivity.tsx",
+      "sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67",
+      "lf_sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ChoiceActivity.tsx",
+      "sha256": "455b5a2bcf7f08b82c03a388b65915d736fef434a45013c7d1a61e936a43b0c7",
+      "lf_sha256": "455b5a2bcf7f08b82c03a388b65915d736fef434a45013c7d1a61e936a43b0c7"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/LetterFrames.tsx",
+      "sha256": "a65dba1fc11d4648cc0dc685648d47c8de865998316a48bb40946be20ac94fe3",
+      "lf_sha256": "a65dba1fc11d4648cc0dc685648d47c8de865998316a48bb40946be20ac94fe3"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/RepeatActivity.tsx",
+      "sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272",
+      "lf_sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695",
+      "lf_sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperLetterTiles.tsx",
+      "sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7",
+      "lf_sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperActivityStage.tsx",
+      "sha256": "9a57582d9982ccc31908650a59f9d6c5899f646349f2a0ec40794734ee984bfe",
+      "lf_sha256": "9a57582d9982ccc31908650a59f9d6c5899f646349f2a0ec40794734ee984bfe"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book.css",
+      "sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c",
+      "lf_sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-letter-tiles.css",
+      "sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43",
+      "lf_sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity.css",
+      "sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29",
+      "lf_sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity-stage.css",
+      "sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f",
+      "lf_sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e",
+      "lf_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "1db27690e110fd9dd0c8b1f280e720a7a9044471a14a4db93b662e17e74a6ef2",
+      "lf_sha256": "1db27690e110fd9dd0c8b1f280e720a7a9044471a14a4db93b662e17e74a6ef2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+      "lf_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+      "lf_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d",
+      "lf_sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    }
+  ],
+  "inspected_captures": [
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "97cb3fbbdf6edf26fd2e4bb0aadcc4e055ba94e6d86b77c39fe0dac7311552dc"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-gallery-1.png",
+      "sha256": "57560f6dc73297898dcc99bc7bdac9cea8b350d769bac47dda60970df460d3f9"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-read-pick.png",
+      "sha256": "e5419a3ce912fa3a518112637d8ec3ffddca85392953bd2a7e4f1baff3a3d0b5"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-spell-pick.png",
+      "sha256": "49f18285aec613b49ff2243f8b2d5d2f839af34d8d1c4c5887cad7bac86b3ad5"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-word-change.png",
+      "sha256": "e64969290335cb9923f17b09935e0fce22b55ad55252529190dc00edf1bc20a1"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "7b3bcb0f8cfc512109a11ba9e075bf916f82a397baaf8b15089e0e88bf6e3136"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-repeat.png",
+      "sha256": "794c2174bab816b5cc4bfef3b8040cfbcfaae4b658db7cb2c21153024c902b90"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-read-match.png",
+      "sha256": "44a91a8957445f83c7c8f9870e720929c8cc1a9708633f50559e6b8c20f41e54"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1180x820-reduced-book-resume.png",
+      "sha256": "f5f6f2a92dc5dcf38821f29e5640bceb2590ee35e3cd4e092f283c9cc370c505"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "3df2db8b8a249d7e6fcdff90278a2a6df5fc970a46c1fd53525c0b78780698e4"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-gallery-1.png",
+      "sha256": "f50f5b3cd97a999c1cad095304d7c4089e1d99cff1235e86f61c572d2986c7ee"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-read-pick.png",
+      "sha256": "390423c6bf102f4874c9bd5e221324293865442e4f73aec15889c7d4a9047dd1"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-spell-pick.png",
+      "sha256": "9dfd46aa14b4f7c141d15ff3ffd66da45908832d45430c1da0e1e2dff8f72a92"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-word-change.png",
+      "sha256": "2ec168677b77e76688b4f4ac50c5d3b0f473500a65f53ed8b51e8f2aa09266ba"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "e4f34b23f503b5638e4993300dbe25db3e979d44c202a9f092959650b63fb127"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-repeat.png",
+      "sha256": "93c6aa9a7256d294510ef10d54338f152715b7c49ede3957d20d7ac4d69e19b1"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-read-match.png",
+      "sha256": "545f4136b27f07696ca90743d669581ef1422bd616436dc65a1495583302bcd5"
+    },
+    {
+      "path": "output/phonics-finish/r36/browser/1024x768-reduced-book-resume.png",
+      "sha256": "58d00e63dd908994e1186576462c56c00e38952e52aaa42edd463e96b76a3f34"
+    }
+  ],
+  "browser_results": {
+    "path": "output/phonics-finish/r36/browser/results.json",
+    "sha256": "9f688a2c08a67d97e86f64d1ee6150d5633d34de206105d9d086da73908ed2d4",
+    "fixture_only": true,
+    "failures": 0,
+    "errors": 0,
+    "missing": 0,
+    "writes": 0
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "01efa98cfe019b142bb9192cf743f1c60be2b2707b06dffddac8441d89aec2fd",
+  "review_scope": "현재 18개 학습 도식의 독립 시각 판정이다. first·form·part의 최종 PNG를 512px와 140px에서 직접 확인하고 SVG 렌더링과 RGBA가 일치함을 검증했다. 나머지 15개는 동일한 최초 승인 SVG·PNG의 바이트 해시, 뜻 및 보기 기준을 대조하여 판정을 재사용했다. 판정 범위는 원화이며 실제 앱과 책은 별도 검토다.",
+  "context_source": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "shared_checks": "18개 모두 사람 얼굴, 그림 속 글자·숫자 또는 로고가 보이지 않고 SVG 텍스트 요소도 없다. first의 기존 물고기 스프라이트는 원본 시트 SHA와 세 내장 데이터의 바이트 해시가 같다.",
+  "source_bindings": [
+    {
+      "path": "apps/web/public/kids/media/curriculum/objects.svg",
+      "sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+      "picture": {
+        "src": "/kids/media/curriculum/objects.svg",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      }
+    }
+  ],
+  "items": [
+    {
+      "word": "base",
+      "meaning": "바탕",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/base.svg",
+      "input_sha256": "24a89a5de5d556c3d168eb72e2fa9da9fcc8bd0394c417067afcd7b18f36170a",
+      "preview": "output/phonics-finish/r36/base.png",
+      "preview_sha256": "ba0a773970ae7926271c11e8eddb94cfb832ef5f72c2d8df471cc9bec08ee823",
+      "verdict": "PASS",
+      "reason": "세 단 중 위 두 단을 직접 받치는 아래 블록 하나만 점선으로 묶고 아래에서 위로 가리킨다. 140px에서도 가느다란 line이나 옆 위치 side와 구별된다.",
+      "visual_uses_checked": 14,
+      "display_groups_checked": 13,
+      "learning_peers": [
+        "line",
+        "side",
+        "game",
+        "sale",
+        "space",
+        "date",
+        "fine"
+      ],
+      "assessment_peers": [],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "center",
+      "meaning": "가운데",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/center.svg",
+      "input_sha256": "6eae977476d33c57f15361d0094a13de2c4c2811f6133e6fe7c78bacc9e6a6dd",
+      "preview": "output/phonics-finish/r36/center.png",
+      "preview_sha256": "66414f9d0de6adbfbd601e35d78ca8a936d5d23aa472565b83e141e00c5ec52a",
+      "verdict": "PASS",
+      "reason": "같은 폭과 높이의 직사각형 세 개 중 두 끝에서 같은 거리에 있는 한 개만 점선과 아래 화살표로 지목했다. first·number와 대비된다.",
+      "visual_uses_checked": 11,
+      "display_groups_checked": 10,
+      "learning_peers": [
+        "number",
+        "remember",
+        "fool",
+        "return",
+        "shirt",
+        "first"
+      ],
+      "assessment_peers": [
+        "number",
+        "return"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "corner",
+      "meaning": "모퉁이",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/corner.svg",
+      "input_sha256": "f34162fc0fbc6058bae41b227826a75d9c0e654087b5a6cea186bdc2658cac31",
+      "preview": "output/phonics-finish/r36/corner.png",
+      "preview_sha256": "70eda95736c3d722b7b3f607d994cfb6acdbff888f4ff31dfece5d300d7e8aeb",
+      "verdict": "PASS",
+      "reason": "직각으로 꺾인 길의 두 구간이 만나는 한 곳에 원과 화살촉이 모인다. 코스 전체를 따라가는 course와 다른 국소 위치가 140px에서도 보인다.",
+      "visual_uses_checked": 10,
+      "display_groups_checked": 10,
+      "learning_peers": [
+        "sport",
+        "board",
+        "course",
+        "form",
+        "forest"
+      ],
+      "assessment_peers": [
+        "sport",
+        "course"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "deep",
+      "meaning": "깊은",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/deep.svg",
+      "input_sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486",
+      "preview": "output/phonics-finish/r36/deep.png",
+      "preview_sha256": "d2997c5634052ee3318e87b62c8ac0bdcba9d8ea6277b625e471772d8693b08d",
+      "verdict": "PASS",
+      "reason": "두 웅덩이의 수면이 일치하고 오른쪽 바닥까지의 수직 간격이 길다. 아래로 향한 화살표와 해당 영역의 테두리로 low·large와 구분된다.",
+      "visual_uses_checked": 28,
+      "display_groups_checked": 25,
+      "learning_peers": [
+        "compute",
+        "see",
+        "meet",
+        "free",
+        "beef",
+        "street",
+        "cheese",
+        "beach",
+        "space",
+        "know",
+        "skate",
+        "borrow",
+        "low",
+        "hold",
+        "textbook",
+        "fruit",
+        "large"
+      ],
+      "assessment_peers": [
+        "compute",
+        "cheese",
+        "beach",
+        "low",
+        "textbook",
+        "cook",
+        "know",
+        "dark"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "first",
+      "meaning": "첫째인",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/first.r2.svg",
+      "input_sha256": "a5cdb49d01be81cf2e9a15a963a4163f375d16c2e98cc931ecdebcd6d3c051cd",
+      "preview": "output/phonics-finish/r36/first.r2.png",
+      "preview_sha256": "51e0d39cb0d07634c9b51ee623b867eaa11ad99abc0a729cfafbf4106a587151",
+      "verdict": "PASS",
+      "reason": "세 물고기가 모두 오른쪽을 향하고 위의 화살표도 오른쪽을 가리킨다. 맨 앞인 오른쪽 물고기 한 마리에만 점선이 보인다. 140px에서 같은 크기 세 대상의 선두가 center·number와 구별된다. 기존 시트 (1,3) 참조 세 건의 내장 바이트는 원본과 일치한다.",
+      "visual_uses_checked": 12,
+      "display_groups_checked": 12,
+      "learning_peers": [
+        "skirt",
+        "number",
+        "turn",
+        "watermelon",
+        "hurry",
+        "shirt",
+        "center",
+        "return"
+      ],
+      "assessment_peers": [
+        "skirt",
+        "number"
+      ],
+      "verification": "direct_512_and_140"
+    },
+    {
+      "word": "floor",
+      "meaning": "바닥",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/floor.svg",
+      "input_sha256": "ec65fb9d514c00d7a94d04faaf87faace5a5a37993316ad174a98f235cd3bcc3",
+      "preview": "output/phonics-finish/r36/floor.png",
+      "preview_sha256": "3c7a99a38530adf222bb78d1a44d31a0dd30b9dbdd361c6be2bc7703559dc579",
+      "verdict": "PASS",
+      "reason": "벽 세 면의 아래에서 앞쪽으로 펼쳐진 면만 채색하고 화살표를 두어 실내 바닥이 분명하다. yard·board·form과 함께 표시할 때 바닥에 놓인 단일 물건과도 구별된다.",
+      "visual_uses_checked": 12,
+      "display_groups_checked": 11,
+      "learning_peers": [
+        "forest",
+        "form",
+        "store",
+        "board",
+        "dark",
+        "hard",
+        "hungry",
+        "yard"
+      ],
+      "assessment_peers": [
+        "form",
+        "course"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "form",
+      "meaning": "모양",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/form.r2.svg",
+      "input_sha256": "411a82fe609d03f01576cae69f540753afbe7f3873e5e7efe9392d34913782e6",
+      "preview": "output/phonics-finish/r36/form.r2.png",
+      "preview_sha256": "a1660408b1ad9c280ab3fc52517f9b87fe12d86c2cfab3d4048ef4dc99db68f4",
+      "verdict": "PASS",
+      "reason": "원, 삼각형, 사각형은 각 120×120 범위에 동일한 남색 5단위 외곽선으로 표시된다. 140px에서도 선의 굵기와 색이 균일하고 곡선, 세 변, 네 변이 구별되어 대상의 모양을 비교할 수 있다.",
+      "visual_uses_checked": 30,
+      "display_groups_checked": 27,
+      "learning_peers": [
+        "dark",
+        "large",
+        "forest",
+        "floor",
+        "open",
+        "hold",
+        "board",
+        "corner",
+        "store",
+        "hard",
+        "go",
+        "warm",
+        "hat",
+        "hurry",
+        "watermelon",
+        "point"
+      ],
+      "assessment_peers": [
+        "course",
+        "floor",
+        "sport",
+        "board",
+        "open",
+        "tomato",
+        "dark",
+        "forest"
+      ],
+      "verification": "direct_512_and_140"
+    },
+    {
+      "word": "line",
+      "meaning": "줄",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/line.svg",
+      "input_sha256": "9884823019780dc3d1a65294888693bab65e83d13f3ec8b87719dac791330110",
+      "preview": "output/phonics-finish/r36/line.png",
+      "preview_sha256": "4c1bb8f950c96f67710c14002615f3b71951ff401eee88d6af8108b445cf6919",
+      "verdict": "PASS",
+      "reason": "한 줄이 굽어지며 두 끝의 점까지 끊기지 않는다. 화살표가 양 끝 사이의 줄 자체에 향해 side·base의 위치나 넓은 받침과 구분된다.",
+      "visual_uses_checked": 32,
+      "display_groups_checked": 27,
+      "learning_peers": [
+        "side",
+        "base",
+        "fine",
+        "game",
+        "skate",
+        "feather",
+        "crow",
+        "pumpkin",
+        "bake",
+        "knife",
+        "hope",
+        "alone",
+        "believe",
+        "telephone",
+        "write"
+      ],
+      "assessment_peers": [
+        "date",
+        "space",
+        "side",
+        "sale",
+        "bake"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "part",
+      "meaning": "부분",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/part.r2.svg",
+      "input_sha256": "5d9db389eec471a04cf2214c6d6846cc86c7f89121cd1d32751c107b3dedba80",
+      "preview": "output/phonics-finish/r36/part.r2.png",
+      "preview_sha256": "50629cccf81bcd68e0bc2881f3f0a1664d5fe70c2188601b3b28dad815be9b18",
+      "verdict": "PASS",
+      "reason": "주황 조각과 점선 빈자리 및 세 원래 조각의 크기가 모두 136×136이다. 주황 조각에서 왼쪽 빈칸으로 향하는 화살표와 같은 높이의 배열이 140px에서도 한 부분과 전체의 대응을 보여 준다.",
+      "visual_uses_checked": 11,
+      "display_groups_checked": 12,
+      "learning_peers": [
+        "apartment",
+        "market",
+        "far",
+        "borrow",
+        "know"
+      ],
+      "assessment_peers": [
+        "market",
+        "large",
+        "low",
+        "borrow"
+      ],
+      "verification": "direct_512_and_140"
+    },
+    {
+      "word": "same",
+      "meaning": "같은",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/same.svg",
+      "input_sha256": "f81461cd3d5167af44316bd4f871b38235f0bbdfa8a0b106952a140db88084e7",
+      "preview": "output/phonics-finish/r36/same.png",
+      "preview_sha256": "3dcbb32736d52a775ea012df7688adcc1d080cccb3c926ec01da4aa767f910d3",
+      "verdict": "PASS",
+      "reason": "앞의 두 원은 지름과 색이 같고 점선이 그 둘만 묶는다. 세 번째 삼각형은 같은 색이지만 모양이 달라 동일한 쌍을 고르는 기준이 보인다.",
+      "visual_uses_checked": 11,
+      "display_groups_checked": 10,
+      "learning_peers": [
+        "case",
+        "safe",
+        "save",
+        "late",
+        "bake"
+      ],
+      "assessment_peers": [],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "side",
+      "meaning": "옆",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/side.svg",
+      "input_sha256": "5d8beecdc47e3ec5794eb3ce85ed3a2fff541c6fc2b61db310e7cd8932d0a581",
+      "preview": "output/phonics-finish/r36/side.png",
+      "preview_sha256": "a7891da4f5eb1af667dd194be7a58b1cd998f3369ccc9113ded7d7381640958d",
+      "verdict": "PASS",
+      "reason": "중앙 블록 양옆의 원 중 왼쪽 하나만 점선과 화살표로 표시했다. 원이 양쪽 대상 역할을 맡아 기준 블록 바로 옆이라는 위치가 분명하다. line·base와 구별된다.",
+      "visual_uses_checked": 31,
+      "display_groups_checked": 28,
+      "learning_peers": [
+        "line",
+        "base",
+        "fine",
+        "skate",
+        "sale",
+        "space",
+        "game",
+        "arrive",
+        "bake",
+        "time",
+        "believe"
+      ],
+      "assessment_peers": [
+        "nice",
+        "fine",
+        "line",
+        "sale",
+        "bake",
+        "take",
+        "write"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "short",
+      "meaning": "짧은",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/short.svg",
+      "input_sha256": "952f515cb0a5f770853c221dd80a90f1ee9eba731970ade9f78e21c3aeeecda9",
+      "preview": "output/phonics-finish/r36/short.png",
+      "preview_sha256": "6e4fdd3582bce3e90ae5fb3cd4086974326ce96a6ffb8f066afc28891868fb45",
+      "verdict": "PASS",
+      "reason": "같은 굵기의 두 연필이 같은 밑선에 놓이고 오른쪽의 짧은 연필만 표시된다. long이 함께 나오는 평가에서 반대 방향을 지목할 위험이 적다.",
+      "visual_uses_checked": 21,
+      "display_groups_checked": 20,
+      "learning_peers": [
+        "shy",
+        "fresh",
+        "wish",
+        "top",
+        "push",
+        "shop",
+        "ship",
+        "finish",
+        "clothes",
+        "chocolate",
+        "child",
+        "come",
+        "pick"
+      ],
+      "assessment_peers": [
+        "finish",
+        "wish",
+        "shy",
+        "fresh",
+        "long",
+        "sing",
+        "college",
+        "kick"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "number",
+      "meaning": "수",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/number.svg",
+      "input_sha256": "fbeb650313308f385586fa2e5652cf629f510500a2f68639595a454c4f1270b6",
+      "preview": "output/phonics-finish/r36/number.png",
+      "preview_sha256": "89921486d4a003ecf69860f94788ca96b70011d4bdd49e9ed0f3e64f46aab597",
+      "verdict": "PASS",
+      "reason": "원 5개에 아래 화살표가 1개씩 대응하고 하나의 괄호가 전체를 합친다. 140px에서도 5개의 대응 관계를 세며 first·center처럼 특정 순서를 고르지 않는다.",
+      "visual_uses_checked": 10,
+      "display_groups_checked": 10,
+      "learning_peers": [
+        "skirt",
+        "first",
+        "center",
+        "remember",
+        "fool",
+        "return"
+      ],
+      "assessment_peers": [
+        "first",
+        "skirt",
+        "return",
+        "center"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "twenty",
+      "meaning": "스물",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/twenty.svg",
+      "input_sha256": "4e96382a0bfa61b27c883292993c09e9fea48913106d21826850a6e88e381ccc",
+      "preview": "output/phonics-finish/r36/twenty.png",
+      "preview_sha256": "d9161901b3cfc4b1ad1b776a983a127ccc38faf327faa331dffadeceafa0d87b",
+      "verdict": "PASS",
+      "reason": "점선 두 묶음 각각에서 두 열에 다섯 개씩 직접 세어 10+10=20개다. SVG 원 중심 20개가 서로 다른 좌표이고 140px에서도 점 사이가 분리돼 thirty와 구별된다.",
+      "visual_uses_checked": 9,
+      "display_groups_checked": 8,
+      "learning_peers": [
+        "thirty",
+        "oil",
+        "history",
+        "buy"
+      ],
+      "assessment_peers": [
+        "history",
+        "thirty"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "thirty",
+      "meaning": "서른",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/thirty.svg",
+      "input_sha256": "897a92a2788c52e8d95c94690346b5fbabb6bfcbeb3d900b130d855eb0f1c5f0",
+      "preview": "output/phonics-finish/r36/thirty.png",
+      "preview_sha256": "3bb151a1509581add20d3bcf8bb711b7773ade9fa2e495c791d09a412979718f",
+      "verdict": "PASS",
+      "reason": "점선 세 묶음에 각각 두 열 다섯 줄이 보인다. 각 열 5개씩 여섯 열로 총 30개이며 SVG 중심 좌표도 30개로 중복이 없다. 같은 보기의 twenty와 묶음 수가 다르다.",
+      "visual_uses_checked": 9,
+      "display_groups_checked": 7,
+      "learning_peers": [
+        "twenty"
+      ],
+      "assessment_peers": [
+        "city",
+        "company",
+        "history",
+        "twenty"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "date",
+      "meaning": "날짜",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/date.svg",
+      "input_sha256": "afceaaa02d0611abd0bf178cac4422ccaecc20252efa5954b20325457e14ed9f",
+      "preview": "output/phonics-finish/r36/date.png",
+      "preview_sha256": "a61f2e711931de138773df25caf76d123a5d53cb6254d9481c2894084e10042f",
+      "verdict": "PASS",
+      "reason": "7·7·7·7·3칸으로 모두 31칸이다. 점선 하나가 셋째 줄 넷째 칸만 감싸고 화살촉이 그 위 경계를 가리킨다. 선이 위 칸 일부를 지나지만 140px에서 한 칸을 가리키는 범위는 분명하다.",
+      "visual_uses_checked": 12,
+      "display_groups_checked": 9,
+      "learning_peers": [
+        "sale",
+        "space",
+        "base",
+        "skate"
+      ],
+      "assessment_peers": [
+        "line",
+        "space"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "month",
+      "meaning": "달(한 달)",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/month.svg",
+      "input_sha256": "f496b37c2b97b985a7031a8a38b0dffdc81eade7538c39271dee570b9c5c10f2",
+      "preview": "output/phonics-finish/r36/month.png",
+      "preview_sha256": "0d95dbbcbd9e433fad10aa0ef0c2a36a44acf1cf0a17149ffc4ac977bdc0c0b4",
+      "verdict": "PASS",
+      "reason": "같은 무문자 달력의 7·7·7·7·3칸을 모두 세었다. 전체 31칸을 한 테두리로 감싸 특정 날짜를 지목한 date와 확실히 다르다.",
+      "visual_uses_checked": 6,
+      "display_groups_checked": 7,
+      "learning_peers": [
+        "thing",
+        "grandfather"
+      ],
+      "assessment_peers": [
+        "weather",
+        "thing"
+      ],
+      "verification": "same_sha_prior_pass"
+    },
+    {
+      "word": "hour",
+      "meaning": "시간(한 시간)",
+      "input_file": "art-src/game/phonics-finish-r36/_wip/diagrams/hour.svg",
+      "input_sha256": "595eba21b6902c7d9f763b93861bdcd56aad73c2a734438409c5280378872ae7",
+      "preview": "output/phonics-finish/r36/hour.png",
+      "preview_sha256": "4fa186c5e747073ae2bbff4e35407fbd69fa9da3f31038879e397f3774bba52a",
+      "verdict": "PASS",
+      "reason": "좌우 각 12눈금에서 긴 분침은 같은 꼭대기 위치에 있으며 위의 시계 방향 회전 표시가 한 바퀴를 가리킨다. 짧은 시침이 오른쪽에서 오른쪽 아래로 30° 진행해 3시에서 4시가 된다. 앞뒤를 잇는 화살표와 함께 한 시간 구간이 식별된다.",
+      "visual_uses_checked": 29,
+      "display_groups_checked": 26,
+      "learning_peers": [
+        "cloud",
+        "power",
+        "hat",
+        "horse",
+        "sound",
+        "go",
+        "old",
+        "goal",
+        "hold",
+        "cook",
+        "cheese",
+        "open"
+      ],
+      "assessment_peers": [
+        "cloud",
+        "power",
+        "flower",
+        "know",
+        "see",
+        "borrow"
+      ],
+      "verification": "same_sha_prior_pass"
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-finish/r36/base.png",
+      "sha256": "ba0a773970ae7926271c11e8eddb94cfb832ef5f72c2d8df471cc9bec08ee823"
+    },
+    {
+      "path": "output/phonics-finish/r36/center.png",
+      "sha256": "66414f9d0de6adbfbd601e35d78ca8a936d5d23aa472565b83e141e00c5ec52a"
+    },
+    {
+      "path": "output/phonics-finish/r36/corner.png",
+      "sha256": "70eda95736c3d722b7b3f607d994cfb6acdbff888f4ff31dfece5d300d7e8aeb"
+    },
+    {
+      "path": "output/phonics-finish/r36/deep.png",
+      "sha256": "d2997c5634052ee3318e87b62c8ac0bdcba9d8ea6277b625e471772d8693b08d"
+    },
+    {
+      "path": "output/phonics-finish/r36/first.r2.png",
+      "sha256": "51e0d39cb0d07634c9b51ee623b867eaa11ad99abc0a729cfafbf4106a587151"
+    },
+    {
+      "path": "output/phonics-finish/r36/floor.png",
+      "sha256": "3c7a99a38530adf222bb78d1a44d31a0dd30b9dbdd361c6be2bc7703559dc579"
+    },
+    {
+      "path": "output/phonics-finish/r36/form.r2.png",
+      "sha256": "a1660408b1ad9c280ab3fc52517f9b87fe12d86c2cfab3d4048ef4dc99db68f4"
+    },
+    {
+      "path": "output/phonics-finish/r36/line.png",
+      "sha256": "4c1bb8f950c96f67710c14002615f3b71951ff401eee88d6af8108b445cf6919"
+    },
+    {
+      "path": "output/phonics-finish/r36/part.r2.png",
+      "sha256": "50629cccf81bcd68e0bc2881f3f0a1664d5fe70c2188601b3b28dad815be9b18"
+    },
+    {
+      "path": "output/phonics-finish/r36/same.png",
+      "sha256": "3dcbb32736d52a775ea012df7688adcc1d080cccb3c926ec01da4aa767f910d3"
+    },
+    {
+      "path": "output/phonics-finish/r36/side.png",
+      "sha256": "a7891da4f5eb1af667dd194be7a58b1cd998f3369ccc9113ded7d7381640958d"
+    },
+    {
+      "path": "output/phonics-finish/r36/short.png",
+      "sha256": "6e4fdd3582bce3e90ae5fb3cd4086974326ce96a6ffb8f066afc28891868fb45"
+    },
+    {
+      "path": "output/phonics-finish/r36/number.png",
+      "sha256": "89921486d4a003ecf69860f94788ca96b70011d4bdd49e9ed0f3e64f46aab597"
+    },
+    {
+      "path": "output/phonics-finish/r36/twenty.png",
+      "sha256": "d9161901b3cfc4b1ad1b776a983a127ccc38faf327faa331dffadeceafa0d87b"
+    },
+    {
+      "path": "output/phonics-finish/r36/thirty.png",
+      "sha256": "3bb151a1509581add20d3bcf8bb711b7773ade9fa2e495c791d09a412979718f"
+    },
+    {
+      "path": "output/phonics-finish/r36/date.png",
+      "sha256": "a61f2e711931de138773df25caf76d123a5d53cb6254d9481c2894084e10042f"
+    },
+    {
+      "path": "output/phonics-finish/r36/month.png",
+      "sha256": "0d95dbbcbd9e433fad10aa0ef0c2a36a44acf1cf0a17149ffc4ac977bdc0c0b4"
+    },
+    {
+      "path": "output/phonics-finish/r36/hour.png",
+      "sha256": "4fa186c5e747073ae2bbff4e35407fbd69fa9da3f31038879e397f3774bba52a"
+    }
+  ],
+  "prior_review": {
+    "path": "art-src/game/phonics-finish-r36/judge/sol-diagrams.json",
+    "sha256": "ba5afc36907d6d2b65037d8344b1b11960ebed5c12758431689aef05a39bb119"
+  }
+}
