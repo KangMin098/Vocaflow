@@ -9,13 +9,17 @@
       "path": "art-src/game/I3/judge/terra-map-r2.json",
       "sha256": "7a72282eef041ec0a2659bae81783cd83bc7611de0d81c633d4d08b4b58e6e07",
       "visual_verdict": "PASS",
-      "actual_model": "unconfirmed"
+      "actual_model": "unconfirmed",
+      "git_sha256": "610c6ec71f552a7a2a1a9260f9c97e67b9c6c43ed38038547d78844d6879eb93",
+      "sha256_basis": "working file; git_sha256 binds the CRLF-normalized committed evidence separately"
     },
     {
       "path": "art-src/game/I3/judge/sol-map-r2.json",
       "sha256": "26545868e130801dfb716fccc7f1116c2fd551469fb5ab4bf84ce3bbadcdeceb",
       "visual_verdict": "PASS",
-      "actual_model": "unconfirmed"
+      "actual_model": "unconfirmed",
+      "git_sha256": "26545868e130801dfb716fccc7f1116c2fd551469fb5ab4bf84ce3bbadcdeceb",
+      "sha256_basis": "working file; git_sha256 binds the CRLF-normalized committed evidence separately"
     }
   ],
   "acceptance": "BLOCKED_MODEL_IDENTIFICATION",
