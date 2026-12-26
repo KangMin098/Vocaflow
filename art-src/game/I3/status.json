@@ -22,12 +22,39 @@
       "sha256_basis": "working file; git_sha256 binds the CRLF-normalized committed evidence separately"
     }
   ],
-  "acceptance": "BLOCKED_MODEL_IDENTIFICATION",
+  "acceptance": "BLOCKED_VISUAL_REVIEW_DISAGREEMENT",
   "delivery_allowed": false,
   "app_connected": false,
-  "reason": "Review sessions do not expose their actual model identifiers; distinct-model requirement is unverified. Do not infer identities from agent nicknames.",
+  "reason": "Explicitly selected independent review sessions disagree: FAIL on distinct five-zone scenery and route termination; PASS on general capacity and continuity. The stricter verdict governs; no artwork shipped.",
   "additional_acceptance": "Thirty live unit markers and their hit areas require separate app coordinate verification.",
   "new_art_types": 1,
   "generation_calls": 1,
-  "edit_calls": 1
+  "edit_calls": 1,
+  "acceptance_history": [
+    {
+      "state": "BLOCKED_MODEL_IDENTIFICATION",
+      "reason": "Review sessions do not expose their actual model identifiers; distinct-model requirement is unverified. Do not infer identities from agent nicknames."
+    }
+  ],
+  "bound_reviews": [
+    {
+      "path": "art-src/game/I3/judge/terra-map-r2-bound.json",
+      "sha256": "5b9ba95acc9b8689388de621f856a16a6d285db3b8275c131d290d26f222370a",
+      "configured_model": "gpt-6.1-terra",
+      "model_binding": "explicit spawn_agent model override, fork_turns=none",
+      "response_model": null,
+      "visual_verdict": "FAIL",
+      "git_sha256": "5b9ba95acc9b8689388de621f856a16a6d285db3b8275c131d290d26f222370a"
+    },
+    {
+      "path": "art-src/game/I3/judge/sol-map-r2-bound.json",
+      "sha256": "8c8d6c4397b866f81120c6718e39c42f3da2e2fdb3ce693455e8f06386c605d6",
+      "configured_model": "gpt-6.2-sol",
+      "model_binding": "explicit spawn_agent model override, fork_turns=none",
+      "response_model": null,
+      "visual_verdict": "PASS",
+      "git_sha256": "8c8d6c4397b866f81120c6718e39c42f3da2e2fdb3ce693455e8f06386c605d6"
+    }
+  ],
+  "follow_up": "Confirm five-zone route layout and the final landmark before any further image correction. No additional generation in this turn."
 }
