@@ -13,7 +13,8 @@
 //
 // pnpm 별칭: pnpm wt <subcommand>
 //
-// 규약: 디렉터리 = <parent>/Vocaflow-<suffix>, 브랜치 = feat/<suffix> (뒤처지지 않은 main 기준)
+// 규약: 신규 디렉터리 = <workspace>/projects/vocaflow/worktrees/Vocaflow-<suffix>.
+//       기존 등록 경로는 재사용하며 브랜치 = feat/<suffix> (뒤처지지 않은 main 기준).
 //       new 시 pnpm install --frozen-lockfile 자동 실행 (worktree 마다 node_modules 필요).
 
 import { execSync, execFileSync } from 'node:child_process'
@@ -23,7 +24,6 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(__dirname, '..')
-const PARENT = path.dirname(REPO_ROOT)
 const NAME_PREFIX = 'Vocaflow-'
 const MAIN_BRANCH = 'main'
 
@@ -59,6 +59,16 @@ function listWorktrees() {
   }
   if (cur) entries.push(cur)
   return entries
+}
+
+function worktreeParent(registered) {
+  if (process.env.VOCAFLOW_WORKTREE_ROOT) return path.resolve(process.env.VOCAFLOW_WORKTREE_ROOT)
+  const main = registered.find(w => w.branch === MAIN_BRANCH) ?? registered[0]
+  const workspace = path.dirname(main ? path.resolve(main.dir) : REPO_ROOT)
+  for (let current = workspace; path.dirname(current) !== current; current = path.dirname(current)) {
+    if (path.basename(current).toLowerCase() === 'vocaflow' && path.basename(path.dirname(current)).toLowerCase() === 'projects') return path.join(current, 'worktrees')
+  }
+  return path.join(workspace, 'projects', 'vocaflow', 'worktrees')
 }
 
 // main 대비 ahead/behind 카운트 (origin/main 우선, 없으면 로컬 main)
@@ -119,10 +129,10 @@ function cmdNew(suffix, base, install = true) {
   validSuffix(suffix)
   if (base !== undefined && (!/^[a-zA-Z0-9][a-zA-Z0-9/_.-]*$/.test(base) || base.includes('..'))) fail('base 는 유효한 ref 이름이어야 합니다.')
 
-  const dir = path.join(PARENT, `${NAME_PREFIX}${suffix}`)
   const branch = `feat/${suffix}`
 
   const registered = listWorktrees()
+  const dir = path.join(worktreeParent(registered), `${NAME_PREFIX}${suffix}`)
   const existing = registered.find(w => w.branch === branch)
   if (existing) {
     console.log(`기존 작업 공간 재사용: ${existing.dir} [${branch}] (변경·브랜치·서버 유지)`)
@@ -139,6 +149,7 @@ function cmdNew(suffix, base, install = true) {
   }
 
   console.log(`\x1b[1m▸ worktree 생성\x1b[0m  ${dir}  [${branch}]  (base: ${base})`)
+  fs.mkdirSync(path.dirname(dir), { recursive: true })
   if (branchExists) {
     // 기존 브랜치 체크아웃
     shLoud(`git worktree add "${dir}" ${branch}`)
@@ -164,18 +175,21 @@ function cmdNew(suffix, base, install = true) {
 function cmdRemove(suffix, opts) {
   if (!suffix) fail('suffix 필요. 예: node scripts/worktree.mjs remove payments')
   validSuffix(suffix)
-  const dir = path.join(PARENT, `${NAME_PREFIX}${suffix}`)
+  const registered = listWorktrees()
+  const matches = registered.filter(w => path.basename(w.dir).toLowerCase() === `${NAME_PREFIX}${suffix}`.toLowerCase())
+  if (matches.length !== 1) fail(matches.length ? '같은 이름의 등록 공간이 여러 곳입니다. 경로를 확인하세요.' : `등록된 worktree 가 없습니다: ${NAME_PREFIX}${suffix}`)
+  const entry = matches[0]
+  const dir = entry.dir
   const sameDirectory = (left, right) => {
     const a = fs.statSync(left, { bigint: true }), b = fs.statSync(right, { bigint: true })
     return a.dev === b.dev && a.ino === b.ino
   }
   if (!fs.existsSync(dir)) fail(`디렉터리 없음: ${dir}`)
-  const entry = listWorktrees().find(w => sameDirectory(w.dir, dir))
-  if (!entry) fail(`등록된 worktree 가 아닙니다: ${dir}`)
   const branch = entry.branch
 
   if (!fs.existsSync(dir)) fail(`디렉터리 없음: ${dir}`)
   if (sameDirectory(dir, REPO_ROOT)) fail('루트 worktree 는 제거할 수 없습니다.')
+  if (sameDirectory(dir, registered[0].dir) || ['main', 'local/integration', 'ai-control'].includes(branch) || ['vocaflow-main-serving', 'vocaflow-ai-control', 'vocaflow-integration'].includes(path.basename(dir).toLowerCase())) fail('운영·통합·공용 저장소 worktree 는 제거할 수 없습니다.')
   if (fs.existsSync(path.join(dir, '.agent-lock'))) fail('소유 잠금이 있습니다. 담당자가 해제한 뒤 정리하세요.')
   if (!branch || branch === '(detached)') fail('분리 HEAD의 보존 여부를 먼저 확인하세요.')
   try { execFileSync('git', ['merge-base', '--is-ancestor', branch, defaultBase()], { cwd: REPO_ROOT, stdio: 'pipe' }) }
