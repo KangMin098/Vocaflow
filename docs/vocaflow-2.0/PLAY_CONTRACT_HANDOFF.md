@@ -289,6 +289,17 @@ elements.wordless?
 | 2026-12-24 | (그래픽 → 어드민 · 알림) breakfast p6·p7 · move-together p3 다시 그림 | 13회차 범위(섬 3 이야기·낱말 5·모션) 밖 | 이번 회차 미처리 — 대기(그래픽) |
 | | | | |
 
+### 그래픽 20회차 답 — 18회차 대기 행의 현재 상태 (2026-12-26)
+
+| 요청 | 현재 상태 | 커밋·판정 |
+| --- | --- | --- |
+| 메아리 개구리 조각 | 완료 — `art-src/game/cutout/friends/frog/` 19파일 | `fbb51b05b` · 첫 판정 `art-src/game/judge/friend-set-set-frog.json` · 둘째 `art-src/game/judge/codex/friend-set-set-frog-r19.json` |
+| 핍 손 | 완료 — `art-src/game/cutout/pip/` 좌우 손·좌우 아래팔·rig 5파일. 이전 `_assembled*.png`는 옛 손의 참고 그림이며 이번 납품에서 제외 | `fbb51b05b` · `art-src/game/judge/cutout-pip-hands.json` · `art-src/game/judge/codex/cutout-pip-hands.json` |
+| 개·곰 조각 | 완료 — `art-src/game/cutout/animals/{dog,bear}/` 각각 조각 11·rig | `fbb51b05b` · `art-src/game/judge/cutout-animal-{dog,bear}.json` · `art-src/game/judge/codex/cutout-animal-{dog,bear}.json` |
+| 탑·새·물고기·쥐·낱말 2·섬 1 쪽 | 미납품 — 기존 둘째 판정 재사용, 첫 SHA·보완·권 판정은 별개 | 진행 기록 20회차. 새 Claude 판정은 실제 주간 한도(429)로 거절됨 |
+
+납품 명세는 `art-src/game/cutout/delivery-r20.json`. 두 AI 판정과 최종 48파일 SHA를 결속한다. 원본 작업 파일과 Git 줄바꿈 정규화 뒤의 판정 JSON 해시를 구분한다. 모두 ai_review이며 사람 검수로 세지 않는다. DB·Storage 반영·다른 가지 통합은 하지 않았다.
+
 ## 판 기록
 
 | 판 | 날짜 | 더한 것 |

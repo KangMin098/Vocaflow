@@ -6,7 +6,8 @@
       "first_review": {
         "model": "claude-opus-5-5",
         "sha256": "e8e4f7bcc93f1dc2a11889a840b2231c93bbfae6f10f210dae352f827efd3536",
-        "path": "judge/friend-set-set-frog.json"
+        "path": "judge/friend-set-set-frog.json",
+        "git_sha256": "e8e4f7bcc93f1dc2a11889a840b2231c93bbfae6f10f210dae352f827efd3536"
       },
       "name": "frog",
       "files": [
@@ -109,14 +110,16 @@
       "second_review": {
         "model": "GPT-6.2 (exact subvariant unavailable)",
         "sha256": "5299b8b1e0d68912cb9538172e81f6b5673ffb49e73c6d93869a08fd24ec1957",
-        "path": "judge/codex/friend-set-set-frog-r19.json"
+        "path": "judge/codex/friend-set-set-frog-r19.json",
+        "git_sha256": "0d105e2a3ffeff0324cf22a06e2689625a171376ec35f2445a9725c5e705a048"
       }
     },
     {
       "first_review": {
         "model": "claude-opus-5-5",
         "sha256": "033acda05f1cbbf3595d0b7186cae3206232e88f8758b2fd30a3cab0b69bdbd3",
-        "path": "judge/cutout-pip-hands.json"
+        "path": "judge/cutout-pip-hands.json",
+        "git_sha256": "033acda05f1cbbf3595d0b7186cae3206232e88f8758b2fd30a3cab0b69bdbd3"
       },
       "name": "pip-hands",
       "files": [
@@ -149,14 +152,16 @@
       "second_review": {
         "model": "GPT-6.2 (exact subvariant unavailable)",
         "sha256": "773e2e7086338b41b66f8913dd5a5373379d7427d2fbf39dea2fb12e5c910587",
-        "path": "judge/codex/cutout-pip-hands.json"
+        "path": "judge/codex/cutout-pip-hands.json",
+        "git_sha256": "4d6d7a24df8033ef00ba74b3c99174232d51362875cd85eaf31a3da0e3aaf6f4"
       }
     },
     {
       "first_review": {
         "model": "claude-opus-5-5",
         "sha256": "e991c3522ff0fd3f1788f6ed1ac6f3356817f37923514e09be2ea9f5f13f8767",
-        "path": "judge/cutout-animal-dog.json"
+        "path": "judge/cutout-animal-dog.json",
+        "git_sha256": "e991c3522ff0fd3f1788f6ed1ac6f3356817f37923514e09be2ea9f5f13f8767"
       },
       "name": "dog",
       "files": [
@@ -224,14 +229,16 @@
       "second_review": {
         "model": "GPT-6.2 (exact variant not exposed)",
         "sha256": "ed01b56f9b96ce33322fc2eb83e6af29134c4f1586ac8fab28bca1d3f44189a5",
-        "path": "judge/codex/cutout-animal-dog.json"
+        "path": "judge/codex/cutout-animal-dog.json",
+        "git_sha256": "4b3093b1360df8f1997717b98139d1c644a6149b0dff7745c55248ded4a0bfb0"
       }
     },
     {
       "first_review": {
         "model": "claude-opus-5-5",
         "sha256": "29524a5bea10e9cf73609e5109d5bad514a12747993c78c45628958cbe87ae5c",
-        "path": "judge/cutout-animal-bear.json"
+        "path": "judge/cutout-animal-bear.json",
+        "git_sha256": "29524a5bea10e9cf73609e5109d5bad514a12747993c78c45628958cbe87ae5c"
       },
       "name": "bear",
       "files": [
@@ -299,10 +306,11 @@
       "second_review": {
         "model": "GPT-6.2 (exact variant not exposed)",
         "sha256": "78208a194e66c22ba66ebd13ea490f0f7bdc45088a02c67fc883849503511899",
-        "path": "judge/codex/cutout-animal-bear.json"
+        "path": "judge/codex/cutout-animal-bear.json",
+        "git_sha256": "f67d109980e278961c9facbf03f1dccc3adf6d1439fefdb97623ee62808b6f88"
       }
     }
   ],
   "schema": 1,
-  "note": "Historical review files preserved. Source-to-destination mapping verified at delivery. Dog and bear preview sheets are not delivered."
+  "note": "Historical review files preserved. Source-to-destination mapping verified at delivery. Dog and bear preview sheets are not delivered. Review sha256 binds original working bytes; git_sha256 binds the committed text after Git newline normalization. No verdict or historical image SHA was changed."
 }

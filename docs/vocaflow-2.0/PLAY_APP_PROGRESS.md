@@ -1712,3 +1712,84 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 - Codex 둘째 판정은 한도 초기화(12-27 07:33) 대기. Claude 가 그린 것이라 Codex 판정이 유효하다.
 - 판정표와 장면 설계가 부딪힌다: family-trip p2. 「our」 규칙(둘 이상이 나눔)과 「빈 차」 장면이 맞지 않아 r1·r3 이 탈락했다. r4(가족 둘이 차 옆)로 통과했다. 이 판정을 장면 설계로 받아들일지 조율에 묻는다.
 - main 통합 안 함: main-serving 에 다른 세션의 미커밋 변경이 있다.
+
+## 19회차 준비 — Codex 사용률 자체 중단 기준 폐지 (2026-12-26)
+
+- 사용자 결정: 사용률 기준(5시간 70%, 주간 75%·80%)에 따른 선제 중단 및 초기화 대기 폐지. 서비스의 실제 사용 한도·요청 거절은 그대로 존중한다.
+- 인수인계 확인: 가지 끝 `6cd4051db`, 추적 파일 수정 0, 대기열 109건(쪽 99 · 조각 8 · 낱말 2), 누락 쪽 파일 0.
+- 정본 인수인계서의 공통 사용량 규칙과 앱·그래픽 초기화 대기 문구를 수정했다. 과거 회차 기록은 보존한다.
+- 다음 순서: 대기 그림의 독립 둘째 판정 → 통과본 커밋 → §5.3 1~5. 모델 독립성·DB/Storage 쓰기 금지·push 금지 유지.
+- 검증: 두 실행기 `node --check` 통과, 사용률 99%·89%와 경고 문구는 차단하지 않고 실제 거절/도달은 차단하는 5개 단언 통과. 실제 Codex 생성·판정 호출은 하지 않았다.
+
+## 19회차 — 인수인계 대기 원화 둘째 시각 판정 109건 (2026-12-26)
+
+- §5.3-6: 대기 목록 109건을 빠짐없이 판정했다. CLI는 init 앱 서버 접근 거부(OS 5)로 출력하지 못해 첫 판정을 보지 않은 새 독립 GPT-6.2 세션 셋으로 그림·요청만 검수했다(세부 모델 변형명은 노출되지 않음). ai_review이며 사람 검수가 아니다.
+- 결과: 쪽 99 = 통과 93 · 탈락 6, 조각 8 = 통과 6 · 탈락 2, 낱말 2 = 통과 2 · 탈락 0. 합계 101/109 시각 통과. 저장한 109개 결과의 판정 대상 SHA와 현재 파일 대조: 누락 0 · 불일치 0. 대기 원본 및 기존 판정 기록은 그대로 보존했다.
+- **납품 차단:** 섬 1 쪽 99 및 낱말 2의 Claude 첫 판정에 그림 SHA가 없다. 99쪽은 관련 책 질문·목록도 현재 r13 기준 자료에 없어 실제 퀴즈 수용은 확인하지 못했다. 새 Claude 재판정 시험 1건은 API DNS ENOTFOUND(토큰 0). 첫 판정의 과거 SHA를 소급 작성하지 않는다. 권 판정은 미실행.
+- 도구 고침: `story/judge.mjs`가 목록 유무와 무관하게 요청·결과에 이미지 SHA를 기록하고, SHA 없는 이전 요청·불일치·새 요청보다 오래된 답·판정 중 바뀐 그림을 거부하도록 했다. `node --check`, `git diff --check`, 옛 요청 ingest 거부 및 원래 판정 바이트 변경 없음 확인. 실제 신규 첫 판정 성공은 미확인.
+- Git: HEAD `6cd4051db` 그대로. Git Bash 자체 실행이 OS 종료 코드 -1073741502로 실패하고 pre-commit도 동일 실패하여 커밋 0(훅 우회 안 함). 이전 사용률 제한 폐지 변경도 미커밋. 통과 원화의 정본 이동·요청 표 완료 변경은 하지 않았다. DB·Storage 쓰기·push·main 통합 없음.
+
+### 게시판 답 — 움직임 원화
+
+| 묶음 | 독립 둘째 시각 판정 | 판정 JSON(`art-src/game/judge/codex/` 아래) |
+| --- | --- | --- |
+| 개구리 | PASS | `friend-set-set-frog-r19.json`(옛 실패 판정 보존) |
+| 핍 손 | PASS | `cutout-pip-hands.json` |
+| 개·곰·물고기·쥐 | PASS | `cutout-animal-{dog,bear,fish,mouse}.json` |
+| 글자 블록 탑 | FAIL — 노란 블록 외곽 잔여 녹청 띠 | `symbol-tower-set2.json` |
+| 새 | FAIL — 노란 다리 원형 관절·발가락 외곽 녹청 번짐 | `cutout-animal-bird.json` |
+| 낱말 fish·mouse | PASS(첫 SHA 누락) | `word-{fish,mouse}-r19.json` |
+
+모두 미납품이다. 커밋 전 다른 세션에서 가져가지 않는다. 탑 첫 판정의 SHA 목록은 조립본과 rig 두 파일만 포함해 개별 30조각까지 결속하지 못했다. 물고기·쥐 조각의 참조 낱말도 첫 SHA 복구 대기.
+
+### 쪽 보완 목록 — 모두 문장/일곱 기본 항목 통과, 책 연속성 실패
+
+- everyday-review p2 r1: 하늘 살구색 → p1·p3~p6 파랑.
+- together-review p6 r1: 같은 초원 하늘 살구색 → 파랑.
+- together-review p7 r1: family4 원화와는 일치하나 p2 형제 반바지·자매 원피스와 불일치.
+- count-picnic p7 r2: 하늘 살구색 → p1~p3 파랑.
+- family-trip p5 r1: 개별 brother/sister 원화의 반바지·원피스 주름이 p1·p2·p8 가족 원화와 충돌.
+- opposite-play p7 r1: p5·p6 야외 파란 하늘과 다른 살구색.
+- family-trip p2 r4는 our의 둘 이상 단서로 통과(빈 차 장면 설계와 충돌하는 기존 조율 질문 유지). 가족 원화 충돌 두 건은 어느 원화를 고칠지 결정 후 수정한다.
+- 각 쪽 판정: `judge/codex/story-<sid>-p<n>-r<k>.json`. 99개의 그림 SHA를 다시 확인했다.
+
+### 남은 §5.3-1~5 제작 목록(그리기 전)
+
+1. 섬 1: 처음 그릴 11쪽 중 colors-race-01 p1 달리는 핍 · p2 빨간 차 · p3 갈색 말 · p4 노란 새 · p5 맨다리와 파란 신발 · p6 노란 신발 두 짝 · p7 달리는 핍과 별 하나. island-review p5 r2 팔과 손(사람 손 금지) · p6 r2 다리 전체와 둥근 발 · p7 달과 별 하나 · p8 침대 속 잠든 핍. 위 둘째 판정 탈락 6쪽은 그 뒤 보완한다.
+2. 말·소·고양이 조각 3묶음 — 자홍 바탕 또는 가장자리 띠 도구. 차단 원인 확인 뒤 독립 두 판정.
+3. 섬 3 요청 그림 70장(앱 요청 표 기록: words-06·17·18, pics 67). 최신 요청 표와 실제 재고 대조 후 시트/개별 목록 확정.
+4. 섬 2 큰 판 29: `W2/_wip/jobs.json`의 29개 참조/프롬프트 확인. 한 변 1024 이상, 투명, 자홍 키잉.
+5. 고슴도치 연필 따로, 이야기 부엉이 소품 — 움직임 공장 요청과 정본 확인 후 목록 확정.
+
+신규 제작은 서로 다른 독립 판정 모델 확보와 Git 커밋 환경 문제 해결 전에는 시작하지 않았다.
+
+## 20회차 — 검수 완료 조각 네 묶음 납품 · 다음 제작 목록 확정 (2026-12-26)
+
+### §5.3-6 — 실제 납품
+
+- 시작 HEAD `6cd4051db`, 가지 `feat/play-papercut`. 이전 회차의 추적 수정 네 파일과 미추적 산출물을 보존했다. 작업 잠금을 획득했다. 이번 실행에서는 Git Bash와 기존 pre-commit 훅이 정상 동작했다(훅 우회·설정 변경 없음).
+- `fbb51b05b`: 개구리·핍 손·개·곰 네 묶음, 판정에 결속된 파일 48개를 커밋했다. 개구리 19(조각 15·rig·확인 그림 3), 핍 손 5(좌우 손·좌우 아래팔·rig), 개·곰 각각 12(조각 11·rig). 개·곰의 해시 미결속 확인 그림은 납품에서 제외했다.
+- 첫 판정 `judge/friend-set-set-frog.json`, `judge/cutout-pip-hands.json`, `judge/cutout-animal-{dog,bear}.json`; 둘째 판정 `judge/codex/friend-set-set-frog-r19.json`, `judge/codex/cutout-pip-hands.json`, `judge/codex/cutout-animal-{dog,bear}.json`. 네 묶음 모두 실제 파일 SHA·두 판정 SHA 목록·항목별 true·pass를 대조했다. 모두 ai_review이며 사람 검수가 아니다. 새 시각 판정으로 세지 않는다.
+- `cutout/delivery-r20.json`은 판정 경로와 원본→납품 경로를 명시한다. 핍의 `_wip/pip/hands-out` 원본은 그대로 두고 정본 `cutout/pip`에 복사했다. 판정 JSON은 바꾸지 않았다. Git의 CRLF→LF 정규화 때문에 판정 기록의 작업 파일 해시(`sha256`)와 커밋 파일 해시(`git_sha256`)를 구분했다. 조각과 rig의 기존 판정 SHA는 바꾸지 않았다.
+- `cutout/verify-delivery.mjs`로 작업 원본·납품본과 커밋된 48파일을 검증했다. 판정 해시·각 항목·모델·파일 목록·SHA·rig 파일/부모 참조를 검사한다. 이미지 SHA를 거짓 값으로 바꾼 명세는 실제 거부했다. `node --check`, `git diff --check` 통과. 앱 코드 변경이 없어 앱 전체 테스트·빌드는 실행하지 않았다.
+- 19회차에 미커밋이던 `story/judge.mjs`의 SHA 가드를 소스 리뷰하고 이번 작업에 수용했다. 목록 없는 옛 책도 SHA를 기록하며, SHA 누락·불일치·오래된 답·판정 중 이미지 변경을 거부한다. 옛 SHA 없는 first-picnic p1 요청의 ingest가 실제 실패하고 기존 판정 파일의 바이트가 그대로임을 확인했다. 기존 사용률 실행기 수정 두 파일(`codex-gen.mjs`, `r8-watch.mjs`)은 이번 커밋에 섞지 않는다.
+- `_codexwait.txt` 109줄은 19회차 시작 목록으로 보존한다. 현재 납품 네 묶음을 차감한 미납품은 105건(쪽 99·조각 4·낱말 2)이다. 조각 네 묶음은 탑·새(보완), 물고기·쥐(참조 낱말 첫 판정 SHA 대기)다. 별도 11쪽은 이 109건에 포함되지 않는다.
+
+### 독립 판정 경로 — 실제 차단
+
+- 원본 이미지와 질문만 새 Claude CLI 세션에 보내는 첫 판정 시험을 했다. 파일 읽기·쓰기 도구와 다른 판정 결과는 전달하지 않았다. 서비스가 `429 rate_limit_error / usage_limit_reached`, 주간 한도 소진으로 거절했다. 성공한 응답 모델·판정은 없으며 통과로 세지 않는다. 거절 뒤 재시도·계정 변경·추가 결제·API 우회 없음. 시험용 실행 파일은 삭제했다.
+- 따라서 쪽 99·낱말 2의 새 SHA 결속 첫 판정, 별도 11쪽의 독립 두 판정, 권 판정과 신규 제작은 대기한다. 과거 첫 판정에 현재 해시를 소급해서 넣지 않는다. §5.2의 두 독립 모델을 확보하기 전 새 그림을 만들지 않는 조건을 유지한다.
+- 현재 Codex 주간 사용률은 도구 실측 7%(회차 초). 이 대화 사용자의 주간 80% 중단 지시를 적용한다. 19회차의 과거 사용률 정책 기록은 보존한다.
+
+### §5.3-1~5 — 다음 제작 목록(이번 회차 신규 그림 0)
+
+1. **섬 1 기존 11쪽**: colors-race-01 p1~7 r1, island-review p5·p6 r2와 p7·p8 r1. 모두 인수인계서 §0의 SHA와 일치한다. 기존 그림은 보존하고 `_wip/_judgeq/story-<책>-pN-rK.req.json` 11개에 새 요청 SHA를 결속했다. 아직 판정 답은 만들지 않았다. 새로 그리는 대신 이 원본의 판정부터 재개한다. 그 뒤 연속성 보완 여섯 쪽: everyday-review p2, together-review p6·p7, count-picnic p7, family-trip p5, opposite-play p7. 가족 옷은 같은 책에서 이미 통과한 다수 쪽을 기준으로 맞춘다. family-trip p2 r4는 인수인계서의 채택 결정을 따른다.
+2. **말·소·고양이 조각**: horse·cow·cat 각 11조각. 기존 청록 잔여 원본과 탈락 기록을 보존한다. 자홍 바탕 새 판 또는 기존 띠 재칠하기 도구를 쓰되, 같은 원인 두 번 실패한 기존 판을 다시 통과로 세지 않는다. 고친 최종 바이트에 독립 두 판정이 필요하다.
+3. **섬 3**: 앱 통합 가지 `scripts/kids/phonics-island/missing-assets.json`의 `picture` 70경로를 실제 `apps/web/public`과 대조해 70개 모두 없음 확인. 시트 words-06·17·18 세 장, 개별 67: afraid, arrive, baseball, board, busy, cheese, chicken, chocolate, class, clothes, cover, cry, customer, decide, drive, earth, fall, far, fast, feel, flower, fly, forest, future, go, good, grandfather, gray, hard, hunt, ice, introduce, knife, know, large, lazy, long, low, need, new, place, plan, ready, safe, say, school, shop, sick, smile, space, stand, street, swim, talk, tall, teach, think, ticket, touch, town, track, turn, wait, wake, watch, way, wish. 납작한 카드 그림체. words-06의 16칸과 words-17·18의 31칸은 앱 요청 표 §②의 좌표를 그대로 쓴다. 사람 역할 낱말도 사람 얼굴을 넣지 않는 구도로 설계한다.
+4. **섬 2 큰 판 29**: bus, taxi, van, truck, train, bike, boat, banana, carrot, apple, pizza, cookie, candy, meat, hamburger, grape, potato, doughnut, elephant, bee, duck, lion, fox, pig, puppy, tiger, rabbit, monkey, bat. `W2/_wip/jobs.json` 29건·참조 29개 모두 존재, 생성 r1 파일 0. 한 변 1024 이상·투명·그림자 분리, 기존 참조와 같은 납작한 그림체. 자홍 키잉 뒤 최종 PNG를 판정한다.
+5. **소품**: 연필 고슴도치의 연필 한 자루, 이야기 부엉이의 책 한 권. `cutout/codex-sheet.mjs`의 정본 인물 프롬프트가 각각 pencil/book을 나중에 별도 제작한다고 명시한다. 인물과 분리하고 글자·상표·붙은 그림자 없이 만든다. 투명 배경·10% 여백·종이 공예 질감. 원화 인물과 손/날개 크기를 참조하되 잡는 손과 소품을 합치지 않는다.
+
+### 게시판 답
+
+- 요청 1: 개구리·핍 손·개·곰은 `fbb51b05b`와 `cutout/delivery-r20.json`으로 전달한다. 개구리·개·곰은 이미 정본 경로, 핍 손은 `cutout/pip`이다. 핍의 종전 `_assembled*.png`는 옛 손의 참고 그림이며 이번 손 납품 대상이 아니다. 움직임은 새 rig와 조각을 쓴다. 다른 세션의 게시판·파일은 고치지 않았다.
+- 미완료: 나머지 원화·첫 판정·권 판정은 위 조건대로 대기. DB·Storage 쓰기 0, push 0, main·앱 통합 가지 통합 없음. 현재 명시 계약에 따라 그래픽 가지의 커밋만 전달한다.

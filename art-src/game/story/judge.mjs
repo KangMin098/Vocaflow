@@ -27,6 +27,9 @@ if (!fs.existsSync(path.join(GAME, attempt))) throw new Error(`없음: ${attempt
 // 18회차: 같은 책 앞 쪽이 아직 책 폴더에 없으면(둘째 판정 Codex 대기) _wip 의 첫 판정 통과본을 본다
 const refs = refsFor(page).map((r) => { const m = /^story\/([\w-]+)\/(p\d+\.png)$/.exec(r); return m && !fs.existsSync(path.join(GAME, r)) && fs.existsSync(path.join(GAME, `story/_wip/${m[1]}/${m[2]}`)) ? `story/_wip/${m[1]}/${m[2]}` : r })
 const images = [attempt, ...refs]
+// R17: 쪽 목록이 없는 옛 책도 그림 바이트를 판정 요청·결과에 묶는다.
+const imageSha = () => crypto.createHash('sha256').update(fs.readFileSync(path.join(GAME, attempt))).digest('hex')
+const requestSha = imageSha()
 // 8회차: 다섯째 첨부부터 원화·같은 책 앞 쪽 — 판정자에게 무엇인지 알린다
 const extra = refs.slice(3).map((f, i) => `${i + 5}번째 첨부: ${f.startsWith('story/masters/') ? `원화(${path.basename(f, '.png')}) — 이 대상은 원화와 같은 모양·비율·색이어야 한다(문장이 다른 색을 말하면 그 색)` : `같은 책 앞 쪽 통과 그림 ${f} — 같은 인물·대상이 같아 보여야 한다`}`).join('\n')
 const brief = fs.readFileSync(path.join(GAME, 'story/JUDGE_BRIEF.md'), 'utf8')
@@ -66,7 +69,7 @@ const QDIR = path.join(GAME, 'story/_wip/_judgeq')
 const qBase = path.join(QDIR, `story-${sid}-p${n}-r${k}`)
 if (ENGINE === 'prepare') {
   fs.mkdirSync(QDIR, { recursive: true })
-  fs.writeFileSync(`${qBase}.req.json`, JSON.stringify({ id, k, attempt, images: images.map((f) => path.join(GAME, f).split(path.sep).join('/')), prompt: prompt.replace('명령을 실행하거나 파일을 쓰지 말고, 위 형식의 JSON 하나만 답한다.', '위 형식의 JSON 하나만 답한다.') }, null, 2) + '\n')
+  fs.writeFileSync(`${qBase}.req.json`, JSON.stringify({ id, k, attempt, image_sha256: requestSha, images: images.map((f) => path.join(GAME, f).split(path.sep).join('/')), prompt: prompt.replace('명령을 실행하거나 파일을 쓰지 말고, 위 형식의 JSON 하나만 답한다.', '위 형식의 JSON 하나만 답한다.') }, null, 2) + '\n')
   console.log(`요청 ${qBase}.req.json`)
   process.exit(0)
 }
@@ -75,6 +78,12 @@ const tmp = path.join(GAME, 'story', `.judge-${id}-r${k}.txt`)
 const JUDGE_MODEL = process.env.JUDGE_MODEL || ''
 const args = ['exec', '--skip-git-repo-check', '-s', 'read-only', ...(JUDGE_MODEL ? ['-m', JUDGE_MODEL] : []), '-C', GAME, '-o', tmp, ...images.flatMap((f) => ['-i', path.join(GAME, f)]), '-']
 const r = ENGINE === 'ingest' ? { status: 0, stderr: '' } : spawnSync('codex', args, { input: prompt, encoding: 'utf8', shell: true, maxBuffer: 64 * 1024 * 1024, timeout: 900000 })
+if (ENGINE === 'ingest') {
+  const reqFile = `${qBase}.req.json`, ansFile = `${qBase}.ans.json`
+  const req = JSON.parse(fs.readFileSync(reqFile, 'utf8'))
+  if (req.image_sha256 !== requestSha) throw new Error('판정 요청 그림 SHA 누락 또는 불일치 — 새 요청·독립 재판정 필요')
+  if (fs.existsSync(ansFile) && fs.statSync(ansFile).mtimeMs < fs.statSync(reqFile).mtimeMs) throw new Error('판정 답이 새 요청보다 오래됨 — 독립 재판정 필요')
+}
 const raw = ENGINE === 'ingest' ? (fs.existsSync(`${qBase}.ans.json`) ? fs.readFileSync(`${qBase}.ans.json`, 'utf8') : '') : fs.existsSync(tmp) ? fs.readFileSync(tmp, 'utf8') : ''
 try { fs.rmSync(tmp, { force: true }) } catch {} // Windows: 끝난 직후 잠깐 잠겨 EPERM — 판정은 계속(임시 파일만 남음)
 const m = raw.match(/\{[\s\S]*\}/)
@@ -90,7 +99,8 @@ const adminOk = !LIST || (ad.match === true && ad.extra === false && ad.kid_ok =
 const pass = six.every((x) => c[x] === true) && c.sentence === true && adminOk
 const verdict = pass ? 'pass' : 'fail'
 const key = pass ? id : `${id}.r${k}`
-const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict, ...(LIST ? { admin: ad, seen: v.seen ?? null, gaze: v.gaze ?? null } : {}) }, _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10), ...(LIST ? { table: 'r16-unified(seven+admin+gaze)', image: attempt, image_sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(GAME, attempt))).digest('hex'), list: LIST, question: Q ?? null } : {}) } }
+if (imageSha() !== requestSha) throw new Error('판정 중 그림 바이트 변경 — 독립 재판정 필요')
+const out = { [key]: { verdict, checks: c, count: v.count ?? null, fix: pass ? null : v.fix || null, note: v.note ?? '', ...(v.gills !== undefined ? { gills: v.gills } : {}), ...(v.shoes !== undefined ? { shoes: v.shoes } : {}), ...(v.foot !== undefined ? { foot: v.foot } : {}), ...(v.hand !== undefined ? { hand: v.hand } : {}), judged_verdict: v.verdict, ...(LIST ? { admin: ad, seen: v.seen ?? null, gaze: v.gaze ?? null } : {}) }, _meta: { judge: ENGINE === 'ingest' ? `${process.env.JUDGE_BY || 'independent-agent'} (ai_review)` : 'codex-cli-independent (ai_review)', model: JUDGE_MODEL || 'default', round: `story-r${k}`, date: new Date().toISOString().slice(0, 10), image: attempt, image_sha256: requestSha, ...(LIST ? { table: 'r16-unified(seven+admin+gaze)', list: LIST, question: Q ?? null } : {}) } }
 fs.writeFileSync(path.join(GAME, 'judge', `story-${sid}-p${n}-r${k}.json`), JSON.stringify(out, null, 2) + '\n')
 if (pass) fs.copyFileSync(path.join(GAME, attempt), path.join(GAME, wip ? `${WIPDIR}/p${n}.png` : `story/${sid}/p${n}.png`))
 // 8회차: 새 낱말 원화의 원본 쪽이 통과하면 원화로 복사(얼린 원화는 건드리지 않는다)
