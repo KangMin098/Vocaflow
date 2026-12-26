@@ -12,7 +12,8 @@ import { seedOf } from './cut-shapes'
 import { ArtSvg, Piece, blob, capsule, C, type ArtProps } from './art/paper'
 import { Crayon, HornBird, Megaphone, OpenBook, PipFigure } from './art'
 import type { KidsActivity } from '../contracts'
-import { ArtScene, artSceneAttrs, gameAsset, useGameArtOn, useLayer } from './game-art/context'
+import { ArtScene, artSceneAttrs, useGameArtOn } from './game-art/context'
+import { useActivityStage } from './game-art/use-activity-stage'
 import { useRegisterActiveScene } from './game-art/active-scene'
 import type { ArtSceneName } from './game-art/scenes'
 import { press } from './PaperChoice'
@@ -67,7 +68,6 @@ export function invitationSceneOf(kind: KidsActivity['kind']): ArtSceneName | nu
   if (Art === Crayon) return 'write'
   return null
 }
-const INVITE_STAGE: Partial<Record<ArtSceneName, string>> = { choose: 'stage-stump-island1', book: 'stage-book-island1', speak: 'stage-cave-island1', write: 'stage-desk-island1' }
 
 /** 활동 시작 — 그 활동의 물건이 조약돌 위에서 반짝인다. 누름 의미는 옛 시작 단추와 같다.
  *  이어지는 활동 화면의 그림이 다 모였으면 그 화면과 같은 새 그림(무대 한 장 + 핍·물건 그림)으로 그린다 — 시작에서 활동으로 넘어갈 때 그림 출처가 바뀌지 않게. */
@@ -80,17 +80,17 @@ export function PaperInvitation(props: { activity: KidsActivity; onStart: () => 
 function InvitationScene({ activity, onStart, busy, scene }: { activity: KidsActivity; onStart: () => void; busy: boolean; scene: ArtSceneName | null }) {
   const Art = activityArtOf(activity.kind)
   const artOn = useGameArtOn()
-  const stage = useLayer(scene ? INVITE_STAGE[scene] ?? '' : '')
+  const { stage, onStageError } = useActivityStage(scene)
   // 시작을 누르면 이 시작 화면을 활동 화면 그림이 풀릴 때까지 붙잡고, 핍은 같은 핍이 제자리로 옮겨 간다(r5 §1·§3)
   const self = useRef<HTMLDivElement>(null)
   useHoldScene(self)
   // r9: 시작을 누르기 전에 활동 화면 그림(그루터기 무대 · 보기 낱말 원화)을 받아 풀어 둔다 — 누른 뒤 앞 화면을 붙잡는 시간이 짧아진다
   const choiceWords = 'choices' in activity && Array.isArray(activity.choices) ? (activity.choices as readonly { word?: string }[]).map(c => c?.word) : []
   const nextArt = wordArtScreen(choiceWords, artOn)
-  usePrewarm(artOn ? [gameAsset('stage-stump-island1')?.src, ...Object.values(nextArt ?? {})] : [])
+  usePrewarm(artOn ? [stage?.src, ...Object.values(nextArt ?? {})] : [])
   return (
     <div ref={self} className="pc-invite" data-kind={activity.kind} data-testid="kids-activity-invitation" {...(scene ? artSceneAttrs(scene, artOn) : {})}>
-      {stage && <img className="pc-invite-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
+      {stage && <img className="pc-invite-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onError={onStageError} onPointerDown={event => press(event.currentTarget)} />}
       <span className="pc-invite-pip pc-stand" style={{ ['--pc-stand-i' as string]: 0 }} onClick={e => wobble(e.currentTarget, 'paper-flap')}>
         <PipFigure state="point" size={190} />
       </span>

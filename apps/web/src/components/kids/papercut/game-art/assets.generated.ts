@@ -90,5 +90,7 @@ export const GAME_ASSETS = {
   'home2-far': { src: '/kids/papercut/home2-far.webp', w: 1536, h: 1024, bytes: 93932 },
   'home2-mid': { src: '/kids/papercut/home2-mid.webp', w: 1536, h: 1024, bytes: 267722 },
   'home3-mid': { src: '/kids/papercut/home3-mid.webp', w: 1536, h: 1024, bytes: 264252 },
+  'stage-stump-island2': { src: '/kids/papercut/stage-stump-island2.webp', w: 1536, h: 1024, bytes: 289434 },
+  'stage-stump-island3': { src: '/kids/papercut/stage-stump-island3.webp', w: 1536, h: 1024, bytes: 307848 },
 } as const
 export type GameAssetKey = keyof typeof GAME_ASSETS

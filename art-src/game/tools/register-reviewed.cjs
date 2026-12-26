@@ -4,13 +4,14 @@ const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const ROOT = path.resolve(__dirname, '../../..')
-const RECEIPTS = ['art-src/game/I3/delivery.json', 'art-src/game/I2/home/delivery-home2-far.json', 'art-src/game/I2/home/delivery-home2-mid.json', 'art-src/game/I3/home/delivery.json']
+const RECEIPTS = ['art-src/game/I3/delivery.json', 'art-src/game/I2/home/delivery-home2-far.json', 'art-src/game/I2/home/delivery-home2-mid.json', 'art-src/game/I3/home/delivery.json', 'art-src/game/I2/stage/delivery.json', 'art-src/game/I3/stage/delivery.json']
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 
 function reviewedAssets(root = ROOT, receipts = RECEIPTS) {
   const assets = {}
-  for (const file of receipts) {
-    const receipt = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'))
+  for (const input of receipts) {
+    const file = typeof input === 'string' ? input : input.asset ?? 'candidate receipt'
+    const receipt = typeof input === 'string' ? JSON.parse(fs.readFileSync(path.join(root, input), 'utf8')) : input
     const models = new Set()
     for (const row of receipt.reviews) {
       const bytes = fs.readFileSync(path.join(root, row.path))

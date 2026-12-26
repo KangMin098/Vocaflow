@@ -13,7 +13,8 @@ import { Bush, CloudPuff, Flower, HornBird, Hill, PaperMoon, PaperStar, PaperSun
 import { PaperCutWord } from './PaperCutWord'
 import './paper-word-motion.css'
 import { wordCount, wordMotion } from './motion/word-motion'
-import { ArtScene, artSceneAttrs, gameAsset, useGameArtOn, useLayer } from './game-art/context'
+import { ArtScene, artSceneAttrs, gameAsset, useGameArtOn } from './game-art/context'
+import { useActivityStage } from './game-art/use-activity-stage'
 import { useRegisterActiveScene } from './game-art/active-scene'
 import { useMouthPose } from './game-art/lipsync'
 import { wordArtScreen } from './game-art/word-art'
@@ -135,7 +136,7 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
   useEffect(() => { replayRef.current = onReplay })
   const change = sceneChangeOf(answer)
   // 게임 그림 무대(그루터기 들판) — 있으면 언덕·덤불·땅·그루터기 SVG 대신 한 장 그림 위에 보기를 얹는다
-  const stage = useLayer('stage-stump-island1')
+  const { stage, onStageError } = useActivityStage('choose')
   // 틀리면 고른 그 보기만 고개를 숙이듯 접힌다 — 고르는 그 순간, 틀린 보기 요소에만(맞힌 보기는 절대 접지 않는다).
   // 그 뒤로는 접힌 채 누워 있다(회색 종이, 빨간 × 없음).
   const pick = (value: string, el: HTMLButtonElement) => {
@@ -209,7 +210,7 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
       data-word-motion={solved ? wordMotion(answer) : undefined}
       data-listening={anySpeaking || undefined}
       style={{ ['--pc-n' as string]: activity.choices.length, ['--wm-n' as string]: wordCount(answer), ['--wm-color' as string]: WORD_COLORS[answer] ?? '#ffd34e' }}>
-      {stage && <img className="pc-choice-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
+      {stage && <img className="pc-choice-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onError={onStageError} onPointerDown={event => press(event.currentTarget)} />}
       {/* 그림에 박힌 나무 잎·구름이 바람에 흔들린다(r3 모션 채점) — 같은 그림을 잎·구름 자리만 남겨(가림 그림) 겹쳐 아주 조금 움직인다. 누름은 아래 무대가 받는다 */}
       {stage?.key === 'stage-stump-island1' && SWAY_PARTS.map(part => <img key={part} className={`pc-choice-stage pc-choice-sway pc-choice-sway-${part}`} src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} aria-hidden="true" />)}
       {/* 먼 층: 하늘 · 구름 · (맞히면) 해/달/별/구름 */}

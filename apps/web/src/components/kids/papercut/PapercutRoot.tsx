@@ -8,7 +8,7 @@ import './game-art/ambient.css'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PaperDefs } from './CutPaper'
 import { sfx } from '@/lib/play-content/sfx'
-import { PaperScreenContext } from './screen-context'
+import { PaperIslandContext, PaperScreenContext } from './screen-context'
 import { FollowScene, GameArtSwitchContext, gameAsset } from './game-art/context'
 import { useActiveScene } from './game-art/active-scene'
 import { sceneReady } from './game-art/scenes'
@@ -108,7 +108,7 @@ export function useFirstTimes(key: string, limit = 3): boolean {
 }
 
 /** 화면 루트. data-papercut-screen 은 자동 검사가 화면을 찾는 표식이다. */
-export function PapercutRoot({ screen, island = 1, children, className, inert }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; children: ReactNode; className?: string; /** 위에 겹 화면(지도·놀이·핍의 집)이 떠 있으면 이 화면을 초점 순서·보조 기술에서 뺀다 */ inert?: boolean }) {
+export function PapercutRoot({ screen, island = 1, islandId = null, children, className, inert }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; islandId?: string | null; children: ReactNode; className?: string; /** 위에 겹 화면(지도·놀이·핍의 집)이 떠 있으면 이 화면을 초점 순서·보조 기술에서 뺀다 */ inert?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const parallax = usePaperParallax(ref)
   // 화면이 바뀔 때 앞 화면을 다음 화면 그림이 풀릴 때까지 붙잡는다(빈 바탕 프레임 0 — r5 §1)
@@ -127,7 +127,7 @@ export function PapercutRoot({ screen, island = 1, children, className, inert }:
       {...(inert ? ({ inert: '' } as unknown as { inert: boolean }) : {})}>
       <PaperDefs />
       <GameArtSwitchContext.Provider value={gameArt}>
-        <PaperScreenContext.Provider value={screen}><FollowScene name={screen === 'activity' ? activeScene : null}>{children}</FollowScene></PaperScreenContext.Provider>
+        <PaperIslandContext.Provider value={islandId}><PaperScreenContext.Provider value={screen}><FollowScene name={screen === 'activity' ? activeScene : null}>{children}</FollowScene></PaperScreenContext.Provider></PaperIslandContext.Provider>
       </GameArtSwitchContext.Provider>
     </div>
   )

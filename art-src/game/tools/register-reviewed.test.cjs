@@ -27,6 +27,7 @@ test('changed review/art bytes and one-model reviews are rejected', () => {
     const receipt={reviews,files:[{path:file,sha256:sha(bytes),size:[2,2],bytes:bytes.length}]}
     const write=()=>fs.writeFileSync(path.join(root,'receipt.json'),JSON.stringify(receipt))
     write();assert.equal(reviewedAssets(root,['receipt.json']).map.w,2)
+    assert.equal(reviewedAssets(root,[receipt]).map.w,2)
     fs.appendFileSync(path.join(root,file),'changed');assert.throws(()=>reviewedAssets(root,['receipt.json']),/Art bytes changed/)
     fs.writeFileSync(path.join(root,file),bytes);fs.appendFileSync(path.join(root,'review-0.json'),' ')
     assert.throws(()=>reviewedAssets(root,['receipt.json']),/Review bytes changed/)
