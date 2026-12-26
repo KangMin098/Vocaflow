@@ -176,3 +176,5 @@ docs/             ← Claude Project attachment 후보 (16 영역)
 - Supabase project: `jajenrevcbmrpaliomxv` (vocaflow-dev)
 - License: ISC
 - CEFR-J Wordlist v1.6 Citation: Yukio Tono, Tokyo University of Foreign Studies
+
+중앙 AI-Control 제어 기능과 예약 자동화는 2026-12-26 사용자 결정으로 폐기했습니다. 개발 설정은 `agents/config/dev-mode.json`, 통합은 `agents/scripts/local-merge.mjs`를 사용합니다. 목표 정본·미커밋 변경·기존 상태는 `D:/workspace/projects/_workspace-archive/retired-vocaflow-20261226`에 복구용으로 보존합니다.

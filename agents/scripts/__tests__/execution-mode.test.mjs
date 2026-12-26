@@ -6,26 +6,26 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
-import { centralControlDirectory, executionMode, executionNotice } from '../execution-mode.mjs'
+import { developmentConfigFile, executionMode, executionNotice } from '../execution-mode.mjs'
 
-test('중앙 설정을 읽고 명시적 환경 모드가 우선한다', () => {
+test('저장소 설정을 읽고 명시적 환경 모드가 우선한다', () => {
   let requested
   const read = file => { requested = file; return '{"mode":"LOCAL_FAST"}' }
-  assert.equal(executionMode({ env: { VFC_ROOT: '/control' }, read }), 'LOCAL_FAST')
-  assert.equal(requested, path.join('/control', 'config', 'dev-mode.json'))
+  assert.equal(executionMode({ env: { VFC_DEV_MODE_FILE: '/local/dev-mode.json' }, read }), 'LOCAL_FAST')
+  assert.equal(requested, '/local/dev-mode.json')
   assert.equal(executionMode({ env: { VFC_DEV_MODE: 'GITHUB' }, read: () => { throw Error('must not read') } }), 'GITHUB')
   assert.equal(executionMode({ env: {}, read: () => '{"mode":"GITHUB"}' }), 'GITHUB')
 })
 
-test('중첩 이전한 작업 공간도 실제 중앙 설정을 읽는다', () => {
+test('이전 위치와 오래된 VFC_ROOT에 관계없이 저장소 자체 설정을 읽는다', () => {
   const workspace = path.resolve(os.tmpdir(), 'vf-moved-workspace')
-  const expected = path.join(workspace, 'Vocaflow-AI-Control')
   for (const repoRoot of [path.join(workspace, 'Vocaflow-feature'), path.join(workspace, 'projects', 'vocaflow', 'worktrees', 'Vocaflow-feature')]) {
-    assert.equal(centralControlDirectory(repoRoot), expected)
+    const expected = path.join(repoRoot, 'agents', 'config', 'dev-mode.json')
+    assert.equal(developmentConfigFile(repoRoot), expected)
     let requested
     assert.equal(executionMode({ repoRoot, env: {}, read: file => { requested=file;return '{"mode":"GITHUB"}' } }), 'GITHUB')
-    assert.equal(requested, path.join(expected, 'config', 'dev-mode.json'))
-    assert.equal(executionMode({ repoRoot, env: { VFC_ROOT: path.join(workspace, 'explicit') }, read: file => { assert.equal(file,path.join(workspace,'explicit','config','dev-mode.json'));return '{"mode":"LOCAL_FAST"}' } }), 'LOCAL_FAST')
+    assert.equal(requested, expected)
+    assert.equal(executionMode({ repoRoot, env: { VFC_ROOT: path.join(workspace, 'retired-control') }, read: file => { assert.equal(file,expected);return '{"mode":"LOCAL_FAST"}' } }), 'LOCAL_FAST')
   }
 })
 
@@ -53,18 +53,19 @@ test('LOCAL_FAST safe-merge는 git/gh가 없는 환경에서도 dry-run·wait �
   }
 })
 
-test('세션 시작에 중앙 LOCAL_FAST를 알리고 오래된 원격 정책 동기화로 유도하지 않는다', () => {
+test('세션 시작에 저장소 LOCAL_FAST를 알리고 폐기한 중앙 명령으로 유도하지 않는다', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vfc-mode-'))
   try {
     fs.mkdirSync(path.join(root, 'config'))
     fs.writeFileSync(path.join(root, 'config', 'dev-mode.json'), '{"mode":"LOCAL_FAST"}')
     const script = fileURLToPath(new URL('../handoff-inject.mjs', import.meta.url))
     const result = spawnSync(process.execPath, [script, '--agent', 'codex'], {
-      encoding:'utf8', timeout:5000, env:{...process.env, VFC_ROOT:root, VFC_DEV_MODE:''},
+      encoding:'utf8', timeout:5000, env:{...process.env, VFC_DEV_MODE_FILE:path.join(root,'config','dev-mode.json'), VFC_ROOT:root, VFC_DEV_MODE:''},
     })
     assert.equal(result.status, 0, result.stderr)
     assert.match(result.stdout, /개발 모드 LOCAL_FAST/)
     assert.doesNotMatch(result.stdout, /\[정책 낡음\]/)
+    assert.doesNotMatch(result.stdout, /AI-Control\/bin\/local-integrate|Vocaflow-AI-Control/)
   } finally {
     assert.ok(path.resolve(root).startsWith(path.resolve(os.tmpdir()) + path.sep))
     fs.rmSync(root, {recursive:true, force:true})

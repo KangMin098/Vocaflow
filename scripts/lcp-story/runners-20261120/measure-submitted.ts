@@ -13,7 +13,7 @@ const base=__dirname, slug=process.argv[2]; assert(slug && /^[a-z0-9-]+$/.test(s
 const folder=resolve(base,'production',slug), read=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 function save(file:string,value:any){if(existsSync(file))assert.equal(sha256Canonical(read(file)),sha256Canonical(value));else writeFileSync(file,JSON.stringify(value,null,2)+'\n',{flag:'wx'})}
 const env=parseEnv(readFileSync('D:/workspace/projects/vocaflow/main/apps/web/.env.local','utf8'))
-const credentials=parseEnv(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local','utf8'))
+const credentials=parseEnv(readFileSync('D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local','utf8'))
 assert.equal(new URL(env.NEXT_PUBLIC_SUPABASE_URL!).hostname,'jajenrevcbmrpaliomxv.supabase.co')
 const {createClient}=createRequire('D:/workspace/projects/vocaflow/main/apps/web/package.json')('@supabase/supabase-js')
 const client=createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.NEXT_PUBLIC_SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}})

@@ -25,7 +25,7 @@ export function checkDevServerOrigin({ mainWorktree, owner, listenerPids }) {
 
 export function verifyLocalMainServer() {
   if (process.platform !== 'win32') throw new Error('The local main server check requires Windows Get-NetTCPConnection.')
-  const config = JSON.parse(fs.readFileSync('D:/workspace/Vocaflow-AI-Control/config/dev-mode.json', 'utf8'))
+  const config = JSON.parse(fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../agents/config/dev-mode.json'), 'utf8'))
   if (typeof config.main_worktree !== 'string') throw new Error('main_worktree is missing from dev-mode.json.')
   const ownerFile = path.join(config.main_worktree, 'apps/web/.next-dev/.dev-server-owner.json')
   const owner = fs.existsSync(ownerFile) ? JSON.parse(fs.readFileSync(ownerFile, 'utf8')) : null

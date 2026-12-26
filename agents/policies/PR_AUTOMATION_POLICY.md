@@ -5,7 +5,7 @@
 > 적용 대상: 모든 Claude Code · Codex · AI-Control 세션과 모든 워크트리.
 
 > v1.2(2026-10-20): 사용자 개발환경 자동화 지시. 운영 DB가 없는 개발 단계이며 저위험 개발/원격 납품을 상시 승인한다. 파괴적 변경·DB 배포·중대 보안 통제와 제품/OS의 강제 권한은 유지한다. 이 정책은 관리형 실행 권한을 변경하지 않는다. 이력 DD-PR-AUTO-1.2.
-> 개발 절차의 우선 정본은 중앙 `D:/workspace/Vocaflow-AI-Control/config/dev-mode.json`의 `development_policy`다. 이 문서의 PR·CI·범위 계약은 원격 통합에 적용하며 일반 개발에 TASK·PR·AI 리뷰를 강제하지 않는다.
+> 개발 절차의 우선 정본은 중앙 `agents/config/dev-mode.json`의 `development_policy`다. 이 문서의 PR·CI·범위 계약은 원격 통합에 적용하며 일반 개발에 TASK·PR·AI 리뷰를 강제하지 않는다.
 
 ## 1. 기본값 = AUTO_CONTINUE
 
@@ -13,9 +13,9 @@
 
 **실행 모드와 승인 범위를 구분한다.** 일반 개발은 LOCAL_FAST다. 요청→목표 확인→기획·설계→구현→영향 범위 테스트→제품 검증→커밋→로컬 통합을 한 작업으로 수행한다. 단계 변경이나 AI 교대에 TASK·브랜치·워크트리·세션·PR을 추가하지 않는다. 기존 TASK는 이어 쓰고 여러 세션의 공식 분담·추적에만 등록한다. 완료 기준은 요청한 제품 기능의 실제 달성이다.
 
-- LOCAL_FAST: TASK 없는 일반 개발은 [WORKTREE §2](../../docs/WORKTREE.md)의 기존 잠금·검증 SHA 병합으로 로컬 main에 통합한다. 등록 작업만 중앙 `bin/local-integrate.mjs --task <ID>`를 사용한다. 작업별 push·PR·Actions 조회·CI 대기는 요구하지 않는다. 검증은 L1~L4의 영향 범위만 실행하고 HEAD·범위·환경이 같은 통과 증거를 재사용한다. 미실행·skip·차단된 브라우저 검증은 미검증으로 남기며 중단 지침을 준수한다.
+- 2026-12-26 사용자 결정: 중앙 제어·TASK 큐·예약 자동화는 폐기했다. 로컬 통합은 main의 `agents/scripts/local-merge.mjs`, 검증은 `agents/config/dev-mode.json`을 따른다. 원격은 명시적 요청과 기존 보호 조건이 있을 때만 수행한다.
 - 백업은 중앙 `bin/backup.mjs`만 사용하고 중앙 설정의 하루 상한·복구 시점을 따른다. 백업 실패로 로컬 개발을 중단하지 않는다. Work Bridge는 기존 설계 요청 범위로 사용한다.
-- 원격 동기화: 기존 `VocaflowMainSync` 예약 작업이 매일 22시 중앙 `bin/main-sync.mjs`를 실행한다. 미반영 커밋이 있을 때 하루 PR 하나로 묶어 GITHUB 모드의 필수 CI·범위 계약·safe-merge를 거친다. 네트워크·CI 실패는 로컬 개발을 막지 않는다. 원격 보호·필수 체크·중앙 백업 정책은 유지한다. 새 세션부터 공통 지침을 사용하며 이미 실행 중인 세션이 자동 갱신됐다고 간주하지 않는다.
+- 2026-12-26 사용자 결정: 중앙 제어·TASK 큐·예약 자동화는 폐기했다. 로컬 통합은 main의 `agents/scripts/local-merge.mjs`, 검증은 `agents/config/dev-mode.json`을 따른다. 원격은 명시적 요청과 기존 보호 조건이 있을 때만 수행한다.
 
 사용자에게 매번 진행 여부를 묻지 않는다. 위 실행 모드에 맞춰 구현 → 검증 → 수정 → 문서화 → 커밋 → 해당 모드의 통합까지 이어서 한다.
 

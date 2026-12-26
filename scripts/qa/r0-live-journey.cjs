@@ -104,7 +104,7 @@ const PIN = {
   },
 }
 
-const ENV_FILE = 'D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'
+const ENV_FILE = 'D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local'
 const ACCOUNTS = { A: { prefix: 'VFC_STORY_DEV_LEARNER_A', width: 1280 }, B: { prefix: 'VFC_STORY_DEV_LEARNER_B', width: 1440 } }
 const KEY_SUFFIXES = ['_EMAIL', '_PASSWORD', '_USER_ID']
 const SUPABASE_HOST = 'jajenrevcbmrpaliomxv.supabase.co'

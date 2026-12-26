@@ -58,7 +58,7 @@ if (cmd === 'plan') {
   })
   if (g.stop) { console.log(JSON.stringify(g)); process.exitCode = 2 } else {
     const loadCreds = (who) => {
-      const env = Object.fromEntries(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local', 'utf8').split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).replace(/^"|"$/g, '')]))
+      const env = Object.fromEntries(readFileSync('D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local', 'utf8').split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).replace(/^"|"$/g, '')]))
       const p = 'VFC_STORY_DEV_LEARNER_' + who
       return { email: env[p + '_EMAIL'], password: env[p + '_PASSWORD'] }
     }

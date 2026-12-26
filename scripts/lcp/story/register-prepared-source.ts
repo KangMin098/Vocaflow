@@ -29,7 +29,7 @@ if (!process.argv.includes('--commit')) { console.log(JSON.stringify({ prepared:
 const requireWeb = createRequire(resolve(repo, 'apps/web/package.json'))
 const { createClient } = requireWeb('@supabase/supabase-js')
 const config = parseEnv(readFileSync('D:/workspace/projects/vocaflow/main/apps/web/.env.local', 'utf8'))
-const credentials = parseEnv(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local', 'utf8'))
+const credentials = parseEnv(readFileSync('D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local', 'utf8'))
 assert(new URL(config.NEXT_PUBLIC_SUPABASE_URL!).hostname === 'jajenrevcbmrpaliomxv.supabase.co', 'Development project mismatch')
 assert(credentials.VFC_STORY_DEV_COHORT === 'lcp-story-dev-e2e-20261026-01', 'Development cohort mismatch')
 const client = createClient(config.NEXT_PUBLIC_SUPABASE_URL, config.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
