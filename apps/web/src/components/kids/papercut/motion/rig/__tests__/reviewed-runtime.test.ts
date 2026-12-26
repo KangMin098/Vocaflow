@@ -7,6 +7,7 @@ import { ANIMAL_RIGS, animalArt } from '../animal-rig'
 import { FRIENDS } from '../friend-rig'
 import { BODY_RIG } from '../../body/parts'
 import { phonicsIslandWordArt, phonicsIslandFrequentArt } from '@/lib/play-content/phonics-island'
+import { GAME_ASSETS } from '../../../game-art/assets.generated'
 
 describe('reviewed runtime media contract', () => {
   it('ships every runtime output with the bytes recorded by the source-preserving publisher', () => {
@@ -15,6 +16,12 @@ describe('reviewed runtime media contract', () => {
     expect(contract.accepted_art_commit).toBe('89f05f9a8342d6e1f4bd9e7658fc207e9b1c3b09')
     for (const row of contract.outputs) {
       const bytes = readFileSync(resolve(root, row.file))
+      // The shared index grows with later deliveries. Preserve R24's own book binding,
+      // while every R24 image and geometry file still requires the exact recorded bytes.
+      if (row.file.endsWith('/game-art/assets.generated.ts')) {
+        expect(GAME_ASSETS['prop-openbook']).toEqual({src:'/kids/papercut/prop-openbook.webp',w:512,h:512,bytes:readFileSync(resolve(root,'apps/web/public/kids/papercut/prop-openbook.webp')).length})
+        continue
+      }
       expect(createHash('sha256').update(bytes).digest('hex'), row.file).toBe(row.sha256)
     }
   })

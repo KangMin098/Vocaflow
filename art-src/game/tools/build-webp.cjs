@@ -84,6 +84,8 @@ const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 �
       console.log(`${'pip-sheet-walk'.padEnd(24)} ${m.width}x${m.height} ${(bytes / 1024).toFixed(0)}KB (${best})`)
     }
   }
+  // Independently delivered files already have accepted encodings; retain their exact bytes.
+  Object.assign(assets, require('./register-reviewed.cjs').reviewedAssets())
   // 통과에서 빠진 옛 webp 는 지운다(앱이 낡은 그림을 쓰지 않게)
   for (const f of fs.readdirSync(OUT)) if (f.endsWith('.webp') && !assets[f.replace(/\.webp$/, '')]) fs.unlinkSync(path.join(OUT, f))
   const lines = Object.entries(assets).map(([k, a]) => `  '${k}': { src: '${a.src}', w: ${a.w}, h: ${a.h}, bytes: ${a.bytes} },`)

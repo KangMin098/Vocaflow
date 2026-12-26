@@ -135,7 +135,7 @@ function nearestDist(pts, p) {
   const line = zones.map(z => z.filter((_, i) => i % 3 === 0 || i === z.length - 1).map(pct))
   fs.writeFileSync(OUT_TS, `// apps/web/src/components/kids/papercut/game-art/${NAME}-path.ts
 // 생성물 — art-src/game/tools/path-trace.cjs 가 ${NAME} 길 지도(${path.basename(GUIDE.src)}, ${W}×${H})의 크림색 길 띠에서 잰 중심선과 자리. 손으로 고치지 않는다.
-// 값: [left %, top %] — 그림 전체 기준. 구역 ${zones.length}(선착장 → 꼭대기), 구역마다 자리 ${spots.map(z => z.length).join('·')}${GUIDE.spotsGuide ? '(그림에 그려진 빈 자리 원의 중심)' : '(문 근처 비움)'}.
+// 값: [left %, top %] — 그림 전체 기준. 구역 ${zones.length}(선착장 → 꼭대기), 구역마다 자리 ${spots.map(z => z.length).join('·')}${GUIDE.spotsGuide ? (GUIDE.spotsGuideKind === 'path' ? '(길잡이 점 주변의 길 띠 중심)' : '(그림에 그려진 빈 자리 원의 중심)') : '(문 근처 비움)'}.
 // 잰 값: 길 폭 중앙값 ${pathWidth}px(그림의 ${((pathWidth / W) * 100).toFixed(2)}% 너비) · 띠를 못 찾은 점 ${misses}/${total}
 export const ${K}_PATH_ASPECT = ${W} / ${H}
 /** 길 폭(그림 너비 대비 %) */

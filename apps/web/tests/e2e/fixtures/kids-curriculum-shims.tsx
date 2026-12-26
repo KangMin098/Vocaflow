@@ -9,5 +9,5 @@ export default function NextElement(props: AnchorHTMLAttributes<HTMLAnchorElemen
   // eslint-disable-next-line @next/next/no-img-element
   return <img {...native} alt={native.alt ?? ''} />
 }
-export function useRouter() { return { refresh: () => window.dispatchEvent(new CustomEvent('kids-fixture-refresh')) } }
+export function useRouter() { return { refresh: () => window.dispatchEvent(new CustomEvent('kids-fixture-refresh')), push: (href: string) => window.dispatchEvent(new CustomEvent('kids-fixture-navigate', { detail: href })) } }
 export function track() { /* Analytics deliberately has no network transport in this fixture. */ }

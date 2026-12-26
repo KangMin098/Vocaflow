@@ -23,7 +23,7 @@ import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
-import { GameIsland1, GameSea, ISLAND2_LAYOUT, fitsLayout, type IslandNode } from './game-art/GameMap'
+import { GameIsland1, GameSea, ISLAND2_LAYOUT, ISLAND3_LAYOUT, fitsLayout, fitsIsland3Layout, type IslandNode } from './game-art/GameMap'
 import { diveMs } from './motion/device-tier'
 import { pauseStagesIn, redrawStagesIn } from './motion/PixiStage'
 import { holdLeaving, releaseHold } from './game-art/hold'
@@ -431,6 +431,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   const island1Art = artSwitch && sceneReady('island') ? gameAsset('island1-path-map') : null
   // 섬 2 길 그림 — 섬 안 화면의 다른 그림(자리·깃발·핍·배)은 섬 1 과 같으므로 같은 화면 판정에 그 바탕 하나만 더 본다
   const island2Art = island1Art ? gameAsset('island2-level-map') : null
+  const island3Art = island1Art ? gameAsset('island3-level-map') : null
 
   // 옛 지도와 같이 열 때 지도 안내 소리를 한 번 낸다.
   useEffect(() => { play(MAP_AUDIO) }, [play])
@@ -666,7 +667,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         requestAnimationFrame(() => { if (el.classList.contains('gm-warm')) for (const a of el.getAnimations?.({ subtree: true }) ?? []) a.pause() })
       }} className={`pm-root pm-inside pm-game pm-tone-${index + 1}${mode === 'dive' ? ' gm-zoom-in' : ''}${live ? '' : ' gm-warm'}`} style={{ transformOrigin: `${SEA7_SLOTS[index]?.x ?? 50}% ${SEA7_SLOTS[index]?.y ?? 50}%` }} data-island-no={index + 1} data-game-art="on" {...attrs}>
         <GameIsland1
-          layout={index === 1 ? ISLAND2_LAYOUT : undefined}
+          layout={index === 2 ? ISLAND3_LAYOUT : index === 1 ? ISLAND2_LAYOUT : undefined}
           active={live}
           paused={mode !== 'live'}
           deferCanvas={mode === 'dive' || (mode === 'warm' && warmCold)}
@@ -696,6 +697,9 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     }
     if (no === 2 && island2Art && fitsLayout(island.levels, ISLAND2_LAYOUT)) {
       return <ArtScene name="island">{island1Game('live', 1)}</ArtScene>
+    }
+    if (no === 3 && island3Art && fitsIsland3Layout(island.levels)) {
+      return <ArtScene name="island">{island1Game('live', 2)}</ArtScene>
     }
     const bends = hillBends(island.levels.length)
     const n = Math.max(bends.length - 1, 1)
