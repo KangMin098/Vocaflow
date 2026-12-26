@@ -1,0 +1,292 @@
+{
+ "parts": [
+  {
+   "model": "claude-opus-5-5",
+   "reviewed_at": "2026-12-24T00:00:00+09:00",
+   "stories": [
+    {
+     "id": "unit-fit3-i3-l11-u1",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "아빠·물고기·노란 오리·작은 기차·트럭·노란 신발·초코칩 쿠키·돛단배 카드가 글과 맞다. 'A ship is my wish'는 조금 어색하지만 문법은 맞다. 질문: 오리(2쪽) 하나뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l11-u2",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "빈 탁자·피자 조각·샐러드·김 나는 수프(hot 맞음)·햄버거·엄마·초코칩 쿠키·촛불 케이크가 글과 맞다. 'It is lunch!'는 구어로 허용. 질문: 피자(1쪽) 하나뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l11-u3",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "해·초록 모자·비구름·오리·눈사람과 눈송이·파란 외투·지도·모래 그림과 맞고 날씨 성질은 I think 로 감쌌다. 8쪽 'Hot, wet, cold!'는 앞 쪽 정리 감탄으로 봄. 질문: 모자(1쪽) 하나뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l11-u4",
+     "picture_match": false,
+     "language_ok": false,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "5쪽 'It is a morning sandwich.' — 그림은 떨어진 빵 덩이와 잼 병 두 장뿐이고 샌드위치가 없다(없는 사물). 0쪽 'It is morning'도 해 카드로 아침이 보이지 않는다. 7쪽 'A dog can sing? Is it wrong?'은 어색한 영어."
+    },
+    {
+     "id": "unit-fit3-i3-l11-u5",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "축구공·개·고양이·오리·돼지·말·말·메달 카드와 글이 맞다(부르기·초대는 말하는 이의 말). 질문: 고양이(2쪽) 하나뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l11-u6",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "탁자(가게 놀이)·사탕·초코칩 쿠키·인형·빨간 공·아빠·금괴·쿠키+사탕이 글과 맞고 값·부자는 I think 로 감쌌다. 질문: 인형(3쪽) 하나뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l12-u1",
+     "picture_match": false,
+     "language_ok": false,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "0쪽 'It is a spring evening.' — 달 카드에 봄이 보이지 않는다(그림에 없는 배경 단정, 8쪽 'Thank you, spring evening!'도 같음). 3쪽 'It is a wedding ring!'은 결혼 장면 없이 단정. 7쪽 아기를 'it'으로 받는 것(왕은 he)이 어색하다."
+    },
+    {
+     "id": "unit-fit3-i3-l12-u2",
+     "picture_match": false,
+     "language_ok": false,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "6쪽 'It is rain! It is wet and cold.' — 비구름 카드에 차가움(온도)은 보이지 않고, 'It is rain!'은 'It is raining!'이 자연스럽다. 나머지(창문 맑은 하늘·공원·풀·빨간 공·개·노란 오리·방)는 맞다."
+    },
+    {
+     "id": "unit-fit3-i3-l12-u3",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "종이+연필·해·큰 나무·빨간 차·구불긴 길·빨간 장미·아기·아기+연필·종이가 글과 맞고 운전·여행·그리기 능력은 질문이나 I think 로 감쌌다. 질문: 장미(5쪽) 하나뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l12-u4",
+     "picture_match": true,
+     "language_ok": false,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "3쪽 'Stop, fish! Stop and smile, and swim!' — 멈추라 하고 헤엄치라 해 앞뒤가 어긋나는 어색한 영어. 6쪽 'story book'은 'storybook'이 바르다. 그림(카메라·고양이·웃는 개·물고기·원숭이·피자·책·웃는 아기·웃는 얼굴)은 맞다."
+    }
+   ]
+  },
+  {
+   "model": "claude-opus-5-5",
+   "reviewed_at": "2026-12-24T00:00:00+09:00",
+   "stories": [
+    {
+     "id": "unit-fit3-i3-l12-u5",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "소년·말·토끼·사자·오리·편지 봉투·노란 새·소녀 카드 모두 글과 맞음(fast·soft·can hunt 는 I think 생각 말). 친구 찾기→소녀로 흐름. 질문 2/5/6 그림 다르고 편지는 5쪽뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l12-u6",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "가족·기차·노란 버스·배·빨간 자전거·택시·노란 신발 카드가 글의 색·사물과 일치, 7쪽 가족 웃는 얼굴로 smile 맞음. 여행 탈것 흐름. 질문 1/5/6 다르고 택시는 5쪽뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l13-u1",
+     "picture_match": false,
+     "language_ok": false,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "6쪽 아빠 카드만 있는데 'Dad, this is our cake!' 라며 케이크가 앞에 있다고 함(그림에 케이크 없음) · 같은 쪽 Dad 부르다 바로 'Dad is happy' 3인칭 전환 어색. 4쪽 'It is the same white!' 부자연(→ It is white too!)."
+    },
+    {
+     "id": "unit-fit3-i3-l13-u2",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "해·소년·초록(청록) 가방·물컵·노란 신발·지도·산·언덕·펜+편지·엄마 카드가 글과 맞음(ice 는 I like 마음 말). 등산 준비→엄마로 흐름. 질문 3/4/1 다르고 물은 3쪽뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l13-u3",
+     "picture_match": false,
+     "language_ok": true,
+     "kid_ok": false,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "1쪽 강아지 얼굴 카드뿐인데 'He is home alone.' 이라며 집 안·혼자 있는 장소를 단정(그림에 집 없음). 8쪽 개에게 쪽지를 써 'I hope the dog likes my note' 로 끝나 흐름이 성립 안 함(엄마에게 전화→돌·장미 줍기→개에게 쪽지)."
+    },
+    {
+     "id": "unit-fit3-i3-l13-u4",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "웃는 로봇(happy)·시계·지도·카메라·케이크·달+별·소년+로봇(둘 다 웃음) 카드가 글과 맞고 능력은 I believe/I think·질문형. 6쪽 'I believe in the future' 는 약간 뜬금없으나 로봇 소개 흐름 유지. 질문 2/4/5 다르고 카메라는 4쪽뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l13-u5",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": false,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "그림·글은 맞으나(빨간 공·빨간 자전거·눈사람 눈·달+별·하트 카드) 이야기 흐름이 없음 — 게임→자전거 세일(3쪽)→스케이트(4쪽)→우주(5쪽)→선 긋기→날짜 쓰기 카드→엄마로 쪽마다 주제가 끊겨 제목 'Play a Game' 과 이어지지 않음."
+    },
+    {
+     "id": "unit-fit3-i3-l13-u6",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "호수·소녀·가방·물+주스·돌·공·시계·집·눈(눈사람)+호수 카드가 글과 맞음(like·hope 마음 말). 호숫가 나들이→늦어서 집→스케이트 바람으로 약하지만 흐름 있음. 질문 3/5/0 다르고 주스는 3쪽뿐."
+    },
+    {
+     "id": "unit-fit3-i3-l14-u1",
+     "picture_match": true,
+     "language_ok": false,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "0쪽 'But it is rain, rain, rain!' 비문(→ it is raining / it rains). 1쪽 'I say, it is a gray day.' 도 어색. 그림은 비구름·회색 길·종이·연필·해·노란 새·고양이·파란 하늘로 맞고 질문(연필 3쪽뿐)도 맞음."
+    },
+    {
+     "id": "unit-fit3-i3-l14-u2",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "바다·모래+삽·청록 가방·빵·고기·흰 크림 케이크·웃는 벌 카드가 글과 맞음(cheese·cream 바람은 I need/I think 마음 말). 해변 점심 준비→벌이 케이크로 흐름. 질문 3/4/5 다르고 고기는 4쪽뿐."
+    }
+   ]
+  },
+  {
+   "model": "claude-opus-5-5",
+   "reviewed_at": "2026-12-24T00:00:00+09:00",
+   "stories": [
+    {
+     "id": "unit-fit3-i3-l14-u3",
+     "picture_match": false,
+     "language_ok": false,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "2쪽 'I hold it.'·4쪽 'I hold it low.' — 공·코트 카드만 있고 잡는 손·동작이 그림에 없음. 7쪽 'my old dog' — 강아지 카드는 어리고 귀여운 얼굴이라 old가 보이지 않음. 'I hold it low'는 어색한 영어. 질문(코트=4쪽)은 정답 하나."
+    },
+    {
+     "id": "unit-fit3-i3-l14-u4",
+     "picture_match": false,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "0쪽 'It is the afternoon.' — 부엌 카드(찬장·싱크대·냄비 레인지)에 오후라는 때가 보이지 않음(7쪽 달로 저녁은 보임). 5쪽 'a big, good fruit' — 바나나 한 개, 크기 비교 근거 없음. 나머지(파란 숟가락·김 나는 수프·빨간 사과·포도) 일치, 질문(바나나=5쪽) 정답 하나."
+    },
+    {
+     "id": "unit-fit3-i3-l14-u5",
+     "picture_match": false,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "8쪽 'I sing and dance.' — 라디오 카드만 있고 노래·춤추는 사람이 없음(그림에 없는 동작). 1~7쪽(흰 구름과 해·빨간 차·노란 버스·웃는 소·작은 회색 쥐·빨간 장미·라디오)은 일치, 질문(쥐=5쪽) 정답 하나."
+    },
+    {
+     "id": "unit-fit3-i3-l14-u6",
+     "picture_match": false,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "0쪽 'I open the door!' — 문 카드는 닫힌 문이고 여는 사람이 없음. 1쪽 'I go down the street'·4쪽 'I meet a boy'도 말하는 이의 동작이 그림에 없음. 5쪽 'cool drink' — 얼음 등 차가움 근거 없음. 꽃 빨강·노랑·큰 초록 나무는 일치, 질문(주스=5쪽) 정답 하나."
+    },
+    {
+     "id": "unit-fit3-i3-l15-u1",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "빨간 차(시장 가고 싶다·멀까 질문)·구불 긴 도로·큰 나무·초록 언덕·남색 원 안 달(어둡다)·사과와 바나나(I think)·가방(need)·집 모두 그림과 맞음. 두 카드 사이 관계 주장 없음. 질문 선택 나무/달/가방 서로 다르고 달=4쪽 하나."
+    },
+    {
+     "id": "unit-fit3-i3-l15-u2",
+     "picture_match": true,
+     "language_ok": false,
+     "kid_ok": false,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "0쪽 'I want a sport!'·4쪽 'I want a warm sport.' — 자연스럽지 않은 영어(I want to play a sport 등). 흐름: 가게에서 운동을 고르다 5쪽 'I see the sea.'로 바다가 나와 장소가 끊김. 그림(빨간 공·자전거·스키·털 코트·바다·상자·헬멧)과 직접 모순은 없음, 질문(스키=3쪽) 정답 하나."
+    },
+    {
+     "id": "unit-fit3-i3-l15-u3",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "시계·파란 양말·노란 신발·파란 재킷(warm)·초록 모자·초록 가방·펼친 책(초록 표지 가장자리 보임)·노란 버스(번호는 I think로 감쌈)·문(셔츠는 need) — 서두르는 아침 흐름이 이어지고 웃긴 끝. 질문 재킷/모자/버스 서로 다르고 모자=4쪽 하나. 8쪽 'my shirt, first' 쉼표는 사소."
+    },
+    {
+     "id": "unit-fit3-i3-l15-u4",
+     "picture_match": true,
+     "language_ok": true,
+     "kid_ok": true,
+     "question_ok": true,
+     "verdict": "pass",
+     "why": "나무·노란 새·축구공·박쥐(동물 카드, 'Can it play baseball?'는 말장난 질문)·연필 끝·종이(그릴 수 있다)·엄마(목소리를 안다) 모두 그림과 모순 없음. 7쪽 나무+새 두 카드 관계 주장 없음. 흐름은 가을에 좋아하는 것들 나열로 느슨하지만 틀은 있음. 질문 새/박쥐/엄마 서로 다르고 박쥐=3쪽 하나."
+    },
+    {
+     "id": "unit-fit3-i3-l15-u5",
+     "picture_match": false,
+     "language_ok": true,
+     "kid_ok": false,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "1쪽 'Mom is busy.' — 엄마 카드는 가만히 웃는 얼굴뿐이라 바쁜 모습이 보이지 않음. 흐름: 파티 준비(은행·케이크·사탕) 중 6쪽 'I want a history book… at the library.'가 파티와 이어지지 않음. 질문(케이크=4쪽) 정답 하나, 선택 엄마/케이크/책 서로 다름."
+    },
+    {
+     "id": "unit-fit3-i3-l15-u6",
+     "picture_match": false,
+     "language_ok": true,
+     "kid_ok": false,
+     "question_ok": true,
+     "verdict": "fail",
+     "why": "4쪽 'The forest is far.' — 초록 산 카드뿐 숲·거리가 보이지 않음. 7쪽 'We are home with pizza.' — 피자 한 조각 카드에 집·우리가 없음. 흐름: 상자·주스·기타·산·토끼·비·피자가 '파티'로 이어지는 까닭이 없어 끝에서 갑자기 파티가 나옴. 질문(토끼=5쪽) 정답 하나."
+    }
+   ]
+  }
+ ]
+}

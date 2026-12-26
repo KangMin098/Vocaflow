@@ -1,0 +1,1106 @@
+{
+ "rule": "art-intake-r16",
+ "repo": "Vocaflow-play-papercut",
+ "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+ "adapter": "words-isl3",
+ "entries": [
+  {
+   "id": "ship",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/ship.webp",
+   "sha256": "da188f8f5da5abf3fa0cc0aac5516e7aa741ddadf9f721eeed537286a36259ce",
+   "must_show": [
+    "one big red ship with ONE funnel and NO sails on blue sea water (clearly not a sailboat)"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "굴뚝 하나와 돛 없는 빨간 배, 파란 바다가 명확하다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/ship.webp"
+  },
+  {
+   "id": "choose",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/choose.webp",
+   "sha256": "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955",
+   "must_show": [
+    "a girl pointing her finger at one red apple, choosing it; one apple and one banana lie in front of her"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "사과와 바나나 중 빨간 사과를 손가락으로 가리킨다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/choose.webp"
+  },
+  {
+   "id": "lunch",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/lunch.webp",
+   "sha256": "8d35fd9b0a9c16bd7ba9ac567525a51447c4b10aac5a033d3254433f6e268aa1",
+   "must_show": [
+    "one tray holding a lunch: one bowl of rice, one sandwich and one cup of milk"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "쟁반 위에 밥 한 그릇, 샌드위치, 우유 한 컵이 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/lunch.webp"
+  },
+  {
+   "id": "weather",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/weather.webp",
+   "sha256": "7df5cc83db61d3faa2fe33f229adb532c089e58691f91b94970b9d7439983ee7",
+   "must_show": [
+    "one weather chart board with THREE boxes side by side, all three visible: a sun, a cloud, rain drops"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "세 칸에 해, 구름, 빗방울이 각각 구분된다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/weather.webp"
+  },
+  {
+   "id": "south",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/south.webp",
+   "sha256": "36555fdcf9ec2f6c42ccb4eccd54a20aad887f9b90b99300de7b728ed51b63ec",
+   "must_show": [
+    "one paper map with ONE red arrow pointing DOWN, and a sun over sand at the bottom of the map (top part of the map empty)"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "지도 아래쪽의 모래와 해를 빨간 화살표가 가리킨다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/south.webp"
+  },
+  {
+   "id": "north",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/north.webp",
+   "sha256": "627cf9379eddccefe7e21f2adc6574e07922af4d97acd6c651f371238c336410",
+   "must_show": [
+    "one paper map with ONE blue arrow pointing UP, and a snowy mountain at the top of the map (bottom part of the map empty)"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "지도 위쪽의 눈 덮인 산을 파란 화살표가 가리킨다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/north.webp"
+  },
+  {
+   "id": "sing",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/sing.webp",
+   "sha256": "636201a6c949ee6ea6967aee08c9153454c5e4ff0e471850b18f59d96b5ea8de",
+   "must_show": [
+    "a boy singing with his mouth wide open, three music notes above his head"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "입을 크게 벌린 남자아이 머리 위에 음표 세 개가 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/sing.webp"
+  },
+  {
+   "id": "bring",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/bring.webp",
+   "sha256": "35f00eace389c7e1b598f434b9d2d0565a0b21b01309e97e5b8be92ac33efd18",
+   "must_show": [
+    "a girl walking toward the viewer holding one plate of bread with both hands"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "여자아이가 양손으로 빵 접시를 들고 앞으로 걸어온다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/bring.webp"
+  },
+  {
+   "id": "kick",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/kick.webp",
+   "sha256": "cb6358ae5d4a8dcb2e3b0c514d38b44e378e9efb590c16b063d5041d981b2b32",
+   "must_show": [
+    "a boy kicking a soccer ball, the ball just leaving his foot and flying away"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "축구공이 뻗은 발에서 떨어져 날아가는 순간이 표현됐다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/kick.webp"
+  },
+  {
+   "id": "pick",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/pick.webp",
+   "sha256": "21c824dcd81f0e5ff64b1660acfadb7ae61899e3996e71fa3bcfb97e433f8b9a",
+   "must_show": [
+    "a girl picking one red apple from a tree with her hand"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "여자아이가 나무에 달린 빨간 사과를 손으로 따고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/pick.webp"
+  },
+  {
+   "id": "drink",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/drink.webp",
+   "sha256": "876f6dd488091f3ceb9a57376271c8fbd65f189d2987e7d2c1819f23f7153d0b",
+   "must_show": [
+    "a boy drinking water from a blue cup"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "남자아이가 파란 컵을 입에 대고 마시는 동작이 명확하다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/drink.webp"
+  },
+  {
+   "id": "play",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/play.webp",
+   "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+   "must_show": [
+    "two children (a girl and a boy) playing in a yard, tossing one red ball to each other"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "잔디밭에서 두 아이가 빨간 공 하나를 주고받는다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/play.webp"
+  },
+  {
+   "id": "clean",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/clean.webp",
+   "sha256": "6ef924a1aa427dbbf742af6c012f42d0f06343e1d0f59d4a1096b84d519a0897",
+   "must_show": [
+    "a tidy room: a neatly made bed, toys put away inside a box, an empty floor and three small sparkle marks"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "정돈된 침대와 장난감 상자, 깨끗한 바닥과 반짝임 세 개가 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/clean.webp"
+  },
+  {
+   "id": "clear",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/clear.webp",
+   "sha256": "54d995b5731352232525e4daa1c4cd7e9905c3f6cef07b16979064e40612a091",
+   "must_show": [
+    "one window showing a clear blue sky with one sun and NO clouds at all"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "창문 안에 구름 없이 파란 하늘과 해 하나만 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/clear.webp"
+  },
+  {
+   "id": "draw",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/draw.webp",
+   "sha256": "7f0f08a231b63d2ac92a9693e54697a605c499cf41f58fa813682e1b2f22d25f",
+   "must_show": [
+    "a girl drawing a house on paper with a crayon"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "여자아이가 빨간 크레용으로 종이에 집을 그리고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/draw.webp"
+  },
+  {
+   "id": "score",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/score.webp",
+   "sha256": "920bfdb03c537990a831a3b7cec1a01d397f5ae61aa646c118cd013c86c11b5d",
+   "must_show": [
+    "a ball inside the net of a soccer goal and a boy raising both arms in joy"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "골대 그물 안의 축구공과 양팔을 들어 기뻐하는 남자아이가 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-1.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/score.webp"
+  },
+  {
+   "id": "friend",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/friend.webp",
+   "sha256": "418a2cf312842d67572f77a19cfabf8d96488175ec7eeed54d707c0af8a4e00a",
+   "must_show": [
+    "two children (a girl and a boy) standing arm in arm, smiling"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "여자아이와 남자아이가 어깨동무하고 웃고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/friend.webp"
+  },
+  {
+   "id": "bake",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/bake.webp",
+   "sha256": "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba",
+   "must_show": [
+    "a mom and a girl in a kitchen, wearing oven mitts, putting a cake pan into an oven"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "엄마와 여자아이가 오븐 장갑을 끼고 오븐 앞에서 케이크 틀을 함께 들고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/bake.webp"
+  },
+  {
+   "id": "take",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/take.webp",
+   "sha256": "03dce0ed6663080f6280e7b355c911b5073321894d41f0434c8904fa75f2e9ca",
+   "must_show": [
+    "a boy taking one book from a table and putting it into his bag"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "남자아이가 책 한 권을 가방에 넣는 동작이 분명하다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/take.webp"
+  },
+  {
+   "id": "make",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/make.webp",
+   "sha256": "5a9ff3f31f0cda5c7ee857284ccdfc7099acea8cbcc3c53f8542ad571d553684",
+   "must_show": [
+    "a girl shaping a small snowman figure out of clay with her hands"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "여자아이가 양손으로 작은 눈사람 형태를 만들고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/make.webp"
+  },
+  {
+   "id": "write",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/write.webp",
+   "sha256": "099a3e440bb06d1066340ecd0a91a067d95603449dad769dd4a3d1d3424ab45e",
+   "must_show": [
+    "a boy writing with a pencil on a sheet of paper (only wavy scribble lines on the paper, no real letters)"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "남자아이가 연필로 종이에 물결선을 쓰고 있으며 실제 글자는 없다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/write.webp"
+  },
+  {
+   "id": "hike",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/hike.webp",
+   "sha256": "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92",
+   "must_show": [
+    "a girl with a backpack walking up a mountain trail"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "배낭을 멘 여자아이가 산길을 오르고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/hike.webp"
+  },
+  {
+   "id": "alone",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/alone.webp",
+   "sha256": "cdeb96494ef3ce9d045097e504d5cad857d8d4142e0d24e16da954092587968d",
+   "must_show": [
+    "one dog sitting all alone in the front yard of a house, no people"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "울타리가 있는 마당에 강아지 한 마리만 앉아 있고 사람은 없다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/alone.webp"
+  },
+  {
+   "id": "home",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/home.webp",
+   "sha256": "c120fbd036478ecd086798d648104670bbf3430b88d38300d26bf5eb06680e0f",
+   "must_show": [
+    "one small house with a red roof, one door and two lit windows"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "빨간 지붕과 문 하나, 불이 켜진 창문 두 개가 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/home.webp"
+  },
+  {
+   "id": "note",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/note.webp",
+   "sha256": "e084341c13ee950affd27ddb5410f41c7201bbebcdb711cd33c07f88975bfad6",
+   "must_show": [
+    "one yellow note with EXACTLY THREE short blue wavy lines (count them: three) and one small red heart, no letters, stuck to a fridge door with one magnet"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "냉장고 문에 초록색 자석 하나로 붙인 노란 메모지에 파란 물결선이 정확히 3개, 빨간 하트가 1개 보인다. 글자는 없다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-4-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-4.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/note.webp"
+  },
+  {
+   "id": "phone",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/phone.webp",
+   "sha256": "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e",
+   "must_show": [
+    "one mobile phone held in a hand, its screen lit (plain glowing screen, no text or icons)"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "손에 든 휴대전화의 화면이 밝고 글자나 아이콘이 없다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/phone.webp"
+  },
+  {
+   "id": "use",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/use.webp",
+   "sha256": "1084c6a84f6d0bbfc2826eec26108d29a5725d68ea0247d0d01bb1b1c4627b79",
+   "must_show": [
+    "a boy using a spoon to eat soup from a bowl"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "남자아이가 숟가락으로 그릇의 수프를 떠먹고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/use.webp"
+  },
+  {
+   "id": "game",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/game.webp",
+   "sha256": "9d06597e89749878b156642b600368442a3690e4a71cdccac0bf0ccd255477f1",
+   "must_show": [
+    "two children (a girl and a boy) at a table playing a board game with one die"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "두 아이가 탁자에서 말과 주사위 한 개로 보드게임을 하고 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/game.webp"
+  },
+  {
+   "id": "skate",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/skate.webp",
+   "sha256": "b7d5b7e23c304305e65b125d44467d38471ceba1fbfdff941bbd62566a9a661c",
+   "must_show": [
+    "a girl ice skating on ice wearing a pair of white ice skates with blades (not sneakers)"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "여자아이가 날이 달린 흰색 스케이트를 양발에 신고 얼음 위를 달린다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/skate.webp"
+  },
+  {
+   "id": "paint",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/paint.webp",
+   "sha256": "72cc509b7de1d395dcd38aba12d24079b815b7158e9fb50473074200f7d2d7ae",
+   "must_show": [
+    "a boy painting a wooden board blue with a brush, half painted and half not painted yet"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "남자아이가 붓으로 나무판을 파랗게 칠하며 칠하지 않은 부분도 뚜렷하다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/paint.webp"
+  },
+  {
+   "id": "beach",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/beach.webp",
+   "sha256": "d51c350644fde89408a11da95b0171f589b723ec92c61a7a48443aa92e5f1e93",
+   "must_show": [
+    "a beach with sand, waves and one beach umbrella"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "모래사장과 파도, 비치파라솔 한 개가 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/beach.webp"
+  },
+  {
+   "id": "goal",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/goal.webp",
+   "sha256": "410c39c9ab6e7bc2916baa6d96aaef68055e2da78441eb26e615df88389ec3af",
+   "must_show": [
+    "one soccer goal with white posts and a net, NO ball"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "흰색 골대와 그물이 분명하며 공은 없다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-2.r1.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/goal.webp"
+  },
+  {
+   "id": "tomato",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/tomato.webp",
+   "sha256": "72a6fd9ee436474a99ef44a266fcaac1d93d9629b39e593246c226abcaaaa737",
+   "must_show": [
+    "one round shiny red tomato with a green stem on top"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "둥근 빨간 토마토와 초록색 꼭지가 선명하다. 광택은 약하다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/tomato.webp"
+  },
+  {
+   "id": "fruit",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/fruit.webp",
+   "sha256": "4d44270ef153c87410560015fae72e3c041af58cf880cb26ba79c1ac15bacad8",
+   "must_show": [
+    "one basket with three kinds of fruit: an apple, a banana and grapes"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "바구니에 사과, 바나나, 포도가 모두 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/fruit.webp"
+  },
+  {
+   "id": "sound",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/sound.webp",
+   "sha256": "3b3acdde14a97790ebcbf7b6b3610515aa81acf4f22468ff7bc75e7958544308",
+   "must_show": [
+    "one radio with three curved sound wave lines and one music note coming out of it"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "라디오에서 곡선 음파 세 줄과 음표 하나가 나온다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/sound.webp"
+  },
+  {
+   "id": "market",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/market.webp",
+   "sha256": "7c34b75b9f5fe7a14b1e6ede4b2d7f45992976ee1a84962ebaf862fd4b0610c0",
+   "must_show": [
+    "a market with two stalls under cloth awnings and crates of fruit and vegetables"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "천막을 씌운 가판대 두 곳에 과일과 채소가 진열되어 있다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/market.webp"
+  },
+  {
+   "id": "store",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/store.webp",
+   "sha256": "71d5d01dce27c866baf0cfbe7b0840f5b774c2b2cb1ec4af419a8fcf158c3783",
+   "must_show": [
+    "one shop building with a blank sign board (no letters), a glass door and a display window"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "빈 간판과 유리문, 진열창이 있는 상점이 명확하다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/store.webp"
+  },
+  {
+   "id": "shirt",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/shirt.webp",
+   "sha256": "04d3d188ff63c0f5dab2ee52863b3c5b2e875354bc277bc0c0620ade2324a7fc",
+   "must_show": [
+    "one blue shirt with buttons and a collar"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "파란 셔츠의 옷깃과 단추가 뚜렷하다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/shirt.webp"
+  },
+  {
+   "id": "oil",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/oil.webp",
+   "sha256": "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7",
+   "must_show": [
+    "one yellow oil bottle pouring a thin stream of oil into a frying pan"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "노란 기름병에서 프라이팬으로 가느다란 기름 줄기가 흐른다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/oil.webp"
+  },
+  {
+   "id": "party",
+   "image": "apps/web/public/kids/papercut/phonics-island/pics/party.webp",
+   "sha256": "76018896fec75a7ded898fc05dd97fd08b53f95e02eece005b0ac5592ed77ece",
+   "must_show": [
+    "a party table with three balloons, one cake and two party hats"
+   ],
+   "codex": {
+    "verdict": "pass",
+    "items": {
+     "cell": true,
+     "style": true,
+     "grid": true,
+     "no-text": true
+    },
+    "note": "파티 테이블에 풍선 세 개, 케이크 한 개, 고깔모자 두 개가 정확히 보인다.",
+    "fix": null,
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "judged_image": "art-src/game/words-isl3/isl3-gen-3.r2.png",
+    "meta": {
+     "judge": "codex-cli-independent (ai_review)",
+     "model": "default",
+     "date": "2026-12-24"
+    }
+   },
+   "file": "images/party.webp"
+  }
+ ],
+ "rejected": [],
+ "sheets": {
+  "words-01.webp": "8246ef945c6ac0abbec9bcca2fec22f20240743b82e8c148815b79cdc975fafd",
+  "words-02.webp": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+  "words-03.webp": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+  "words-04.webp": "146d695d2b8dae0fa5fbfc53e556dc51dfe1bc49693403a8d62b78b680f42373",
+  "words-05.webp": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+  "words-07.webp": "dbe617884e41bc3a035cc3742f22f593f784780661dbb83a84ecb4d99a632651",
+  "words-08.webp": "47abe98003d794fb9d506abcb443b6c4929f4a3abc7a3091d3522917cfe2c651",
+  "words-09.webp": "fc65a9159cc41ba1da69b82d469ae26810a6841b77c20d9682a10c0adfd65b27",
+  "words-10.webp": "015c8e220951588529328bb58539b23b6ddf8c54dc5b4ac3863b68d18f10577d",
+  "words-11.webp": "4d323fe05d47ed4f7d34b018a83801d701c26731f98f00911f143c8b2060c113",
+  "words-12.webp": "8620cf88f88344110531d11f2b29996c55263901b78bf0cd3f96cd547cee0dec",
+  "words-13.webp": "f6f4a759acc24c0e84ffb83964f6a59b7dfa4a3047a55ad26c745f644fabbcaf",
+  "words-14.webp": "ac8a7ff8685ab6ffff6619cc0652e98555c8bd3cb091e7b83ecfff050b3567c6",
+  "words-15.webp": "774b7461d21c1e2188e7c39a9d1ca1d9a31db1ce76f445f96e39033cfe43b8d4",
+  "words-16.webp": "819ecf1e96e46ce50b34587a37cbe86a82c4aab4db8e8f204c8ac9fae5fc5a71"
+ }
+}

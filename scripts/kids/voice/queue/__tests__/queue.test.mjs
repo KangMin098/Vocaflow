@@ -20,7 +20,7 @@ test('설정: quota-defaults 가 출발값을 고치고 cast.quota 가 그 위�
   assert.equal(cfg.request_max_seconds, 360)
   const real = mergeConfig(null, JSON.parse(fs.readFileSync(new URL('../../quota-defaults.json', import.meta.url), 'utf8')))
   assert.equal(real.request_max_seconds, 180)
-  assert.equal(real.sentences_per_request_max, 14)
+  assert.equal(real.sentences_per_request_max, 9)
   assert.deepEqual(real.silence_fallback_seconds, [0.5, 0.8])
   assert.equal(real.max_voices_per_request, 2)
   assert.equal(real.spacing_ms, 7000)
@@ -246,14 +246,16 @@ test('올리기: 기본 DRY-RUN 은 쓰지 않고, --commit 은 승인 변수 �
     storage: { from: () => ({ upload: async (p) => { calls.push(['upload', p]); return { error: null } } }) },
   }
   const deps = { log: () => {}, connect: async () => ({ origin: 'o', db }), fileSha: (out) => (out === '/p1.wav' ? 'a'.repeat(64) : 'b'.repeat(64)), env: {} }
-  const dry = await publish({ ledger: ledgerOf(), queue: { items: [] } }, deps)
+  await assert.rejects(publish({ ledger: ledgerOf(), queue: { items: [] } }, deps), /책 목록/)
+  await assert.rejects(publish({ ledger: ledgerOf(), queue: { items: [] }, bookIds: [] }, deps), /책 목록/)
+  const dry = await publish({ ledger: ledgerOf(), queue: { items: [] }, bookIds: ['B'] }, deps)
   assert.equal(dry.written, 0)
   assert.equal(calls.length, 0)
-  await assert.rejects(publish({ ledger: ledgerOf(), queue: { items: [] }, commit: true }, deps), /VOICE_PUBLISH_APPROVED/)
+  await assert.rejects(publish({ ledger: ledgerOf(), queue: { items: [] }, bookIds: ['B'], commit: true }, deps), /VOICE_PUBLISH_APPROVED/)
   const bytes = Buffer.from('wav')
   const sha = createHash('sha256').update(bytes).digest('hex')
   const L = ledgerOf(); L.pages['B/clear/1'].sha256 = sha
-  const res = await publish({ ledger: L, queue: { items: [] }, commit: true }, { ...deps, env: { VOICE_PUBLISH_APPROVED: '1' }, fileSha: () => sha, readFile: () => bytes })
+  const res = await publish({ ledger: L, queue: { items: [] }, bookIds: ['B'], commit: true }, { ...deps, env: { VOICE_PUBLISH_APPROVED: '1' }, fileSha: () => sha, readFile: () => bytes })
   assert.equal(res.written, 1)
   assert.deepEqual(calls.filter((c) => c[0] === 'upload').map((c) => c[1]), [`B/clear/page-01-${sha.slice(0, 12)}.wav`])
   assert.ok(calls.some((c) => c[0] === 'elements_sha256' && c[1] === bundleSha256(elements)))
@@ -281,4 +283,13 @@ test('낱말 하루 몫: quota-defaults 의 word_daily_max 를 읽고 pickToday�
   assert.equal(mergeConfig(null, null).word_daily_max, null)
   const { projection } = await import('../queue.mjs')
   assert.equal(projection(q, '2026-12-17', cfg).days, 2) // 낱말 3요청 ÷ 하루 2
+})
+
+test('올리기 책 목록(7차): --book 쉼표·--books 파일(줄·JSON)을 합치고, 비면 거절', async () => {
+  const { publishBookIds } = await import('../cli.mjs')
+  assert.deepEqual(publishBookIds('a,b', null), ['a', 'b'])
+  assert.deepEqual(publishBookIds(null, 'f', () => 'b\r\nc\n\n'), ['b', 'c'])
+  assert.deepEqual(publishBookIds('a', 'f', () => '["a","d"]'), ['a', 'd'])
+  assert.throws(() => publishBookIds(null, null), /책 목록/)
+  assert.throws(() => publishBookIds(' , ', 'f', () => '\n'), /책 목록/)
 })

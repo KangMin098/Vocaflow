@@ -1,0 +1,42 @@
+{
+ "id": "thing.egg",
+ "word": "egg",
+ "renders": {
+  "front": "5dde94b6cbfcf3aedcbca144b59dbc32129f4c8174b975ebe9130ee9ad9cf37d",
+  "side": "0eab2c480c311482d3aa862ef82e6de41aad33dd93f2f4ab701abc3b40ea60ee",
+  "top": "9befad27d7e9321995ac3782584f70551f20409b0beb8a070677065f882ca84a",
+  "back": "573fd6b93a37e78c20a767bf8b0f4a860d3cb4f45480dc2a5d1042bab59e1d3e"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": false,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "egg",
+   "papercraft_ok": false,
+   "papercraft_note": "Plain smooth matte ovoid; reads as wooden or plaster egg, no craft cues.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "달걀 모양은 맞지만 아무 디테일 없는 매끈한 덩어리라 공예 느낌이 없고 꼭대기에 뾰족한 메시 자국이 있다.",
+   "fix": "종이 조각을 이어 붙인 이음선(패널)을 넣고 꼭대기 뾰족 자국을 없앤다.",
+   "blind_key": "x16"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 흰 종이 질감의 매끈한 달걀인데 3D는 베이지·살구빛에 꼭대기가 뾰족하게 꼬집힌 자국이 있어 색과 형태가 다르다."
+  }
+ },
+ "at": "2026-12-25T03:46:05.150Z",
+ "pass": false
+}

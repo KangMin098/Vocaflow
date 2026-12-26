@@ -11,8 +11,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { BundleCriterion, PublicBundle } from '@/lib/csat/bundles/model'
 import { markBundleProgress, nextBundleAfter, readBundleProgress, type BundleEntry } from '@/lib/csat/bundles/progress'
+import type { GateLecture } from '@/lib/csat/method/gate-lectures'
 import { bundleStudyIndex, scaffoldModeOf } from '@/lib/csat/method/process'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
+
+import { focusFirst, TypeGate } from '@/components/csat/imprint/TypeGate'
 
 import { gradeTaskPick } from './bundle-api'
 import { ContrastStage, PaperReadyContext, StudyItem, TransferItem, trackStep, type StudyResult } from './BundleSteps'
@@ -31,11 +34,12 @@ const STAGE_NAME: Record<Stage, string> = {
   finish: '마침',
 }
 
-export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null, entries = [] }: { bundle: PublicBundle; signedIn: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; entries?: BundleEntry[] }) {
+export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null, entries = [], gateLecture = null }: { bundle: PublicBundle; signedIn: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; entries?: BundleEntry[]; /** 유형 관문 강의(26유형 대본) — 서버가 이 유형 것 하나만 넘긴다 */ gateLecture?: GateLecture | null }) {
   const [stage, setStage] = useState<Stage>('start')
   const [results, setResults] = useState<StudyResult[]>([])
   const [criterion, setCriterion] = useState<BundleCriterion | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
+  const startRef = useRef<HTMLDivElement>(null)
   const first = useRef(true)
   const study = bundle.items.filter((x) => x.role === 'study')
   const transfer = bundle.items.find((x) => x.role === 'transfer') ?? null
@@ -106,6 +110,9 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
       ) : (
         <PaperReadyContext.Provider value={ready}>
           {stage === 'start' ? (
+            <div ref={startRef}>
+            {/* 유형 관문(seq 12 A2) — 이 유형을 이 기기에서 처음 만났으면 펼치고, 다음부터는 한 줄 띠 */}
+            <TypeGate typeId={bundle.typeId} criteria={bundle.criteria} lecture={gateLecture} onAct={() => focusFirst(startRef.current)} />
             <StartStage
               bundle={bundle}
               prep={paperCatalog ? <PaperPrep catalog={paperCatalog} items={bundle.items} onChange={onPrep} /> : null}
@@ -114,6 +121,7 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
               onNoPaper={() => setNoPaper(true)}
               onStart={() => go('item0')}
             />
+            </div>
           ) : null}
           {stage === 'item0' && study[0] ? (
             <StudyItem

@@ -1,0 +1,239 @@
+[
+ {
+  "id": "unit-fit3-i3-l11-u4",
+  "unitNo": 4,
+  "ok": true,
+  "issues": [],
+  "aloud": {
+   "n": 321,
+   "island": 3,
+   "unitInIsland": 4,
+   "unitNo": 65,
+   "day": 1
+  },
+  "alone": {
+   "n": 321,
+   "island": 3,
+   "unitInIsland": 4,
+   "unitNo": 65,
+   "day": 1
+  },
+  "unitMatch": true,
+  "aloneInUnit": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "morning",
+   "child",
+   "sing",
+   "bring"
+  ],
+  "phonicsPct": 100,
+  "coverageAtUnitEnd": 100,
+  "coverageAtIslandEnd": 100,
+  "pages": 8
+ },
+ {
+  "id": "unit-fit3-i3-l12-u2",
+  "unitNo": 8,
+  "ok": true,
+  "issues": [],
+  "aloud": {
+   "n": 341,
+   "island": 3,
+   "unitInIsland": 8,
+   "unitNo": 69,
+   "day": 1
+  },
+  "alone": {
+   "n": 341,
+   "island": 3,
+   "unitInIsland": 8,
+   "unitNo": 69,
+   "day": 1
+  },
+  "unitMatch": true,
+  "aloneInUnit": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "plan",
+   "play",
+   "clean",
+   "place",
+   "close",
+   "glad"
+  ],
+  "phonicsPct": 89.7,
+  "coverageAtUnitEnd": 100,
+  "coverageAtIslandEnd": 100,
+  "pages": 8
+ },
+ {
+  "id": "unit-fit3-i3-l13-u1",
+  "unitNo": 13,
+  "ok": true,
+  "issues": [],
+  "aloud": {
+   "n": 366,
+   "island": 3,
+   "unitInIsland": 13,
+   "unitNo": 74,
+   "day": 1
+  },
+  "alone": {
+   "n": 366,
+   "island": 3,
+   "unitInIsland": 13,
+   "unitNo": 74,
+   "day": 1
+  },
+  "unitMatch": true,
+  "aloneInUnit": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "hope",
+   "bake",
+   "take",
+   "late",
+   "make",
+   "save",
+   "safe"
+  ],
+  "phonicsPct": 64.7,
+  "coverageAtUnitEnd": 100,
+  "coverageAtIslandEnd": 100,
+  "pages": 10
+ },
+ {
+  "id": "unit-fit3-i3-l13-u3",
+  "unitNo": 15,
+  "ok": true,
+  "issues": [],
+  "aloud": {
+   "n": 376,
+   "island": 3,
+   "unitInIsland": 15,
+   "unitNo": 76,
+   "day": 1
+  },
+  "alone": {
+   "n": 376,
+   "island": 3,
+   "unitInIsland": 15,
+   "unitNo": 76,
+   "day": 1
+  },
+  "unitMatch": true,
+  "aloneInUnit": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "home",
+   "alone",
+   "phone"
+  ],
+  "phonicsPct": 93.3,
+  "coverageAtUnitEnd": 100,
+  "coverageAtIslandEnd": 100,
+  "pages": 7
+ },
+ {
+  "id": "unit-fit3-i3-l13-u6",
+  "unitNo": 18,
+  "ok": true,
+  "issues": [],
+  "aloud": {
+   "n": 386,
+   "island": 3,
+   "unitInIsland": 17,
+   "unitNo": 78,
+   "day": 1
+  },
+  "alone": {
+   "n": 386,
+   "island": 3,
+   "unitInIsland": 17,
+   "unitNo": 78,
+   "day": 1
+  },
+  "unitMatch": false,
+  "aloneInUnit": true,
+  "addsWords": false,
+  "fresh": [],
+  "unitWordsUsed": [],
+  "phonicsPct": 92.9,
+  "coverageAtUnitEnd": 100,
+  "coverageAtIslandEnd": 100,
+  "pages": 8
+ },
+ {
+  "id": "unit-fit3-i3-l14-u1",
+  "unitNo": 19,
+  "ok": true,
+  "issues": [],
+  "aloud": {
+   "n": 396,
+   "island": 3,
+   "unitInIsland": 19,
+   "unitNo": 80,
+   "day": 1
+  },
+  "alone": {
+   "n": 396,
+   "island": 3,
+   "unitInIsland": 19,
+   "unitNo": 80,
+   "day": 1
+  },
+  "unitMatch": true,
+  "aloneInUnit": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "gray",
+   "paint",
+   "wait",
+   "day"
+  ],
+  "phonicsPct": 64.7,
+  "coverageAtUnitEnd": 100,
+  "coverageAtIslandEnd": 100,
+  "pages": 9
+ },
+ {
+  "id": "unit-fit3-i3-l14-u4",
+  "unitNo": 22,
+  "ok": true,
+  "issues": [],
+  "aloud": {
+   "n": 411,
+   "island": 3,
+   "unitInIsland": 22,
+   "unitNo": 83,
+   "day": 1
+  },
+  "alone": {
+   "n": 411,
+   "island": 3,
+   "unitInIsland": 22,
+   "unitNo": 83,
+   "day": 1
+  },
+  "unitMatch": true,
+  "aloneInUnit": true,
+  "addsWords": true,
+  "fresh": [],
+  "unitWordsUsed": [
+   "look",
+   "cook",
+   "afternoon",
+   "good"
+  ],
+  "phonicsPct": 88.9,
+  "coverageAtUnitEnd": 100,
+  "coverageAtIslandEnd": 100,
+  "pages": 8
+ }
+]

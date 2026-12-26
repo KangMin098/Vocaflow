@@ -6,6 +6,7 @@
 import { LOOP_KIND_KO, parsePlayLoop } from './loop-classify'
 import type { LoopKind } from './guide-pack'
 import { playLicenseOk } from './play-license'
+import { knowledgeWords } from '../play-content/word-tokens'
 
 /** 그림책 원천 — 아동 출판 출처라 내용에 걸림이 없으면 기준 §3 에 따라 kids 후보다. */
 export const KID_JUDGE_SOURCES = ['storyweaver', 'african_storybook', 'lets_read', 'gdl', 'book_dash'] as const
@@ -53,7 +54,8 @@ export function rightsOk(license: string | null): boolean {
 
 /** 기계 제안 — 판정이 아니다. 걸림 낱말이 있거나 아동 출처가 아니면 band=null(사람이 본문으로 판단). */
 export function suggestKidBand(row: Pick<KidJudgeRow, 'source' | 'title' | 'pages'>): KidSuggestion {
-  const words = [row.title, ...row.pages].join(' ').toLowerCase().match(/[a-z]+/g) ?? []
+  // 앎 판정(knowledgeWords) — 걸림 낱말 찾기: 줄임꼴은 풀어 부분마다, 굽은 따옴표도 같게.
+  const words = knowledgeWords([row.title, ...row.pages].join(' '))
   const seen = new Set<string>()
   const flags: { word: string; topic: string }[] = []
   for (const w of words) {
@@ -71,7 +73,7 @@ export function suggestKidBand(row: Pick<KidJudgeRow, 'source' | 'title' | 'page
 export function flaggedPages(pages: readonly string[], flags: readonly { word: string }[]): number[] {
   if (flags.length === 0) return []
   const set = new Set(flags.map((f) => f.word))
-  return pages.flatMap((p, i) => ((p.toLowerCase().match(/[a-z]+/g) ?? []).some((w) => set.has(w)) ? [i + 1] : []))
+  return pages.flatMap((p, i) => (knowledgeWords(p).some((w) => set.has(w)) ? [i + 1] : []))
 }
 
 export interface KidDecisionInput { id: string; band: KidBand }

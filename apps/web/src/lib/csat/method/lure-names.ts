@@ -6,6 +6,7 @@
 //   · 화면이 함정 이름을 보일 때는 이 모듈의 `lureName` 을 거친다 — 옛 이름이 그대로 화면에 나가지 않는다.
 //   · 갈래별 물음은 원장(`getCriteria(typeId).lure_questions`)에서 읽는다. 이 파일에 문장을 쓰지 않는다.
 import table from './ledger/lure-names.json'
+import sayTable from './lure-say.json'
 import { getCriteria } from './ledger'
 import ledgerRaw from './ledger/criteria.json'
 
@@ -28,6 +29,15 @@ export const lureKeysOf = N.lureKeysOf
 export const foldByBranch = N.foldByBranch
 export const trapLabel = N.trapLabel
 
+/** 갈래를 소리 내어 부르는 말(강의 조각이 부르는 말과 같다 · `lure-say.json`) — 화면에 **보이는** 이름은 이것을 쓴다. 갈래 원이름은 키로만 쓴다. */
+const SAY = (sayTable as { say: Record<string, string> }).say
+export const lureSay = (branch: string): string => SAY[branch] ?? branch
+/** 받은 함정 이름(옛 이름 · 갈래 이름) → 화면 · 강의가 같이 쓰는 말. 이름이 없으면 null */
+export const trapSay = (raw: string | null | undefined): string | null => {
+  const b = N.trapLabel(raw)
+  return b ? lureSay(b) : null
+}
+
 /** 그 유형에서 이 갈래를 거르는 원장 물음 — 원장에 없으면 null. */
 export function lureAsk(typeId: string | null | undefined, branch: string | null | undefined): string | null {
   if (!typeId || !branch) return null
@@ -42,5 +52,5 @@ export function lureAskAny(branch: string | null | undefined): string | null {
   for (const t of LEDGER_TYPE_IDS) {
     for (const q of getCriteria(t)?.lure_questions ?? []) if (q.group === branch && (!best || (q.n ?? 0) > best.n)) best = { ask: q.ask, n: q.n ?? 0 }
   }
-  return best?.ask ?? null
+  return best?.ask ?? LURE_NAME_TABLE.added?.[branch] ?? null
 }

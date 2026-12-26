@@ -1,0 +1,41 @@
+{
+ "id": "thing.moon",
+ "word": "moon",
+ "renders": {
+  "front": "86ef3db2dcba5aee5c4f4a63510b8154e01cc120a77c5194828bd03cd7b4f323",
+  "side": "1000d81a130c7f97a4b6fc4322cae65fd3cfaaeac1a7792d041b3cdcaf76991d",
+  "top": "e7b40dc2a84b2ef0d0caf7d67e5571ae5d29a4f5919a39452bda0686e8a78bac",
+  "back": "d0c93bd0779848fa0513a2675e4525319b559d8aa18045f07f37a5d66e7e0575"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "moon",
+   "papercraft_ok": true,
+   "papercraft_note": "부드러운 펠트 또는 종이 질감이 느껴지는 깔끔한 제작물입니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "초승달의 형태와 노란 색감이 매우 뚜렷하고 직관적입니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델의 초승달 양 끝 모서리가 2D 원화에 비해 둥글지 않고 다소 뾰족하게 표현되어 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:36:22.876Z",
+ "pass": true
+}

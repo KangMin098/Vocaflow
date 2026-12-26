@@ -28,7 +28,7 @@ import { JudgmentShell, judgmentStyles as s } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import m from './MoodTool.module.css'
-import { lureAsk, trapLabel } from '@/lib/csat/method/lure-names'
+import { lureAsk, trapSay } from '@/lib/csat/method/lure-names'
 
 const SIDE_LABEL: Record<Side, string> = { before: '앞 칸', after: '뒤 칸' }
 const pol = (p: Polarity) => (p === '+' ? '+' : '−')
@@ -252,7 +252,7 @@ function MoodToolBody({ item, reveal }: JudgmentToolProps) {
               const mineText = mine?.conflicts.length ? `내 비교: ${mine.conflicts.map((x) => SIDE_LABEL[x]).join('·')} 어긋남` : '내 비교: 어긋난 칸 없음(또는 미표시)'
               return (
                 <div key={c.n} className={m.revealChoice} data-reveal-choice={c.n}>
-                  <strong>{'①②③④⑤⑥'[c.n - 1] ?? c.n} {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${trapLabel(c.trap)}` : ''}`}</strong>
+                  <strong>{'①②③④⑤⑥'[c.n - 1] ?? c.n} {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${trapSay(c.trap)}` : ''}`}</strong>
                   <span className={s.note}>{mineText}</span>
                   <div>
                     {c.verdict === 'correct' ? (

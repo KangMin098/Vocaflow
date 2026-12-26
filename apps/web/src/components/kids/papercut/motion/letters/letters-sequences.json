@@ -1,0 +1,43 @@
+{
+  "build-2": { "seq": "build-2", "ms": 1540, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 150, "part": "letter", "move": "wake", "n": 0, "sound": "tap" },
+    { "at": 470, "part": "letter", "move": "wake", "n": 1, "sound": "tap" },
+    { "at": 890, "part": "letters", "move": "join", "sound": "drop" },
+    { "at": 1200, "part": "line", "move": "say" } ] },
+  "build-3": { "seq": "build-3", "ms": 1860, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 150, "part": "letter", "move": "wake", "n": 0, "sound": "tap" },
+    { "at": 470, "part": "letter", "move": "wake", "n": 1, "sound": "tap" },
+    { "at": 790, "part": "letter", "move": "wake", "n": 2, "sound": "tap" },
+    { "at": 1210, "part": "letters", "move": "join", "sound": "drop" },
+    { "at": 1520, "part": "line", "move": "say" } ] },
+  "build-4": { "seq": "build-4", "ms": 2180, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 150, "part": "letter", "move": "wake", "n": 0, "sound": "tap" },
+    { "at": 470, "part": "letter", "move": "wake", "n": 1, "sound": "tap" },
+    { "at": 790, "part": "letter", "move": "wake", "n": 2, "sound": "tap" },
+    { "at": 1110, "part": "letter", "move": "wake", "n": 3, "sound": "tap" },
+    { "at": 1530, "part": "letters", "move": "join", "sound": "drop" },
+    { "at": 1840, "part": "line", "move": "say" } ] },
+  "build-5": { "seq": "build-5", "ms": 2500, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 150, "part": "letter", "move": "wake", "n": 0, "sound": "tap" },
+    { "at": 470, "part": "letter", "move": "wake", "n": 1, "sound": "tap" },
+    { "at": 790, "part": "letter", "move": "wake", "n": 2, "sound": "tap" },
+    { "at": 1110, "part": "letter", "move": "wake", "n": 3, "sound": "tap" },
+    { "at": 1430, "part": "letter", "move": "wake", "n": 4, "sound": "tap" },
+    { "at": 1850, "part": "letters", "move": "join", "sound": "drop" },
+    { "at": 2160, "part": "line", "move": "say" } ] },
+  "swap": { "seq": "swap", "ms": 1900, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 250, "part": "letter", "move": "leave", "sound": "swish" },
+    { "at": 250, "part": "card", "move": "hide" },
+    { "at": 780, "part": "letter", "move": "arrive", "sound": "drop" },
+    { "at": 1250, "part": "letters", "move": "join", "sound": "tap" },
+    { "at": 1540, "part": "line", "move": "say" } ] },
+  "become": { "seq": "become", "ms": 1300, "skippable": true, "steps": [
+    { "at": 0, "part": "card", "move": "turn", "sound": "flip" },
+    { "at": 320, "part": "letters", "move": "dance" },
+    { "at": 420, "part": "pip", "move": "cheer", "sound": "finish" } ] }
+}

@@ -736,6 +736,8 @@ export function PlanClient({
     <div className="plan-reference flex w-full flex-col gap-5 py-6 md:py-8">
       {/* Hero */}
       <header className="account-reference__intro">
+        {/* Tines 머리 문법 — 모노 눈썹 → 큰 제목(.account-reference__intro p 의 16px 를 이기려고 전용 클래스) */}
+        <span className="account-reference__eyebrow block font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Plan · 주간 보드</span>
         {/* v07 — 둥근 아이콘 칩 + `Sparkles` 를 주묵 획으로. `Sparkles` 는 지금 AI 생성 UI 의
             공통 표식이라 화면마다 붙이면 출신 표시가 된다(00-inventory C4). */}
         <h1 ref={setHeading} tabIndex={-1} data-testid="plan-heading" className="flex items-center gap-2.5 rounded-[var(--r-sm)] font-editorial text-[24px] font-[600] text-[var(--t1)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 md:text-[28px]">
@@ -751,7 +753,7 @@ export function PlanClient({
           자료를 고르고 — 챕터·활동·요일을 클릭, 주간 보드에 쌓여요.
         </p>
         {/* eslint-disable-next-line @next/next/no-img-element -- 자체 장면, PC 머리에서만 표시. */}
-        <img src="/illustrations/tines/scene-plan-board-v1.webp" alt="" width={1200} height={800} className="account-reference__scene hidden lg:block" />
+        <img src="/illustrations/tines/scene-plan-board-v1.webp" alt="" width={1200} height={800} className="account-reference__scene vf-illo hidden lg:block" />
       </header>
 
       {error && (
@@ -853,7 +855,7 @@ export function PlanClient({
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
       >
         {/* 좌: 고르기 */}
-        <div className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)]">
+        <div className="flex flex-col gap-3 tone-lavender rounded-[20px] p-6">
           <h2 className="flex items-center gap-2 font-display text-[14px] font-[800] text-[var(--t1)]">
             <Plus size={15} strokeWidth={2} className="text-[var(--p)]" aria-hidden /> 자료 고르기
           </h2>
@@ -986,7 +988,7 @@ export function PlanClient({
         </div>
 
         {/* 우: 구성 */}
-        <div className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)]">
+        <div className="flex flex-col gap-3 tone-green rounded-[20px] p-6">
           {draft ? (
             <DraftConfig
               draft={draft}

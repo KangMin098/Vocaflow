@@ -1,0 +1,1159 @@
+{
+ "items": [
+  {
+   "bookId": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+   "title": "A Gray Day",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Rain! I want to play."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The road is gray. I want the sun!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Paper! I want to paint."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Paper and a pencil! Can I paint?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I want to paint the sun. It is yellow!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I want to paint a yellow bird."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Wait, cat! Can you paint?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A blue sky and a yellow sun! Is it a fine day?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The sun and the cat! I like this day!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "bird",
+    "blue",
+    "can",
+    "cat",
+    "day",
+    "i",
+    "is",
+    "it",
+    "like",
+    "paint",
+    "paper",
+    "pencil",
+    "play",
+    "rain",
+    "sun",
+    "the",
+    "this",
+    "to",
+    "wait",
+    "want",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bird",
+    "blue",
+    "can",
+    "cat",
+    "day",
+    "fine",
+    "i",
+    "it",
+    "like",
+    "paint",
+    "paper",
+    "pencil",
+    "play",
+    "rain",
+    "road",
+    "sky",
+    "sun",
+    "the",
+    "this",
+    "to",
+    "wait",
+    "want",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "day",
+     "page": 8
+    },
+    {
+     "word": "fine",
+     "page": 8
+    },
+    {
+     "word": "like",
+     "page": 9
+    },
+    {
+     "word": "paint",
+     "page": 3
+    },
+    {
+     "word": "paper",
+     "page": 3
+    },
+    {
+     "word": "pencil",
+     "page": 4
+    },
+    {
+     "word": "play",
+     "page": 1
+    },
+    {
+     "word": "rain",
+     "page": 1
+    },
+    {
+     "word": "road",
+     "page": 2
+    },
+    {
+     "word": "sky",
+     "page": 8
+    },
+    {
+     "word": "sun",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 9
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "wait",
+     "page": 7
+    },
+    {
+     "word": "want",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+   "title": "Is the Puppy Home Alone?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "A puppy! Is the puppy home alone?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Mom, can we phone home?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "A bone! I want to take the bone home."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "A ball! I want to take the ball home."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Toys! I want to take the toys home."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "A house! I want to come home."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "A house and a puppy! The puppy is happy."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "can",
+    "come",
+    "happy",
+    "home",
+    "house",
+    "i",
+    "is",
+    "mom",
+    "phone",
+    "take",
+    "the",
+    "to",
+    "want",
+    "we"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "alone",
+    "and",
+    "ball",
+    "bone",
+    "can",
+    "come",
+    "happy",
+    "home",
+    "house",
+    "i",
+    "mom",
+    "phone",
+    "puppy",
+    "take",
+    "the",
+    "to",
+    "toys",
+    "want",
+    "we"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "alone",
+     "page": 1
+    },
+    {
+     "word": "ball",
+     "page": 4
+    },
+    {
+     "word": "bone",
+     "page": 3
+    },
+    {
+     "word": "come",
+     "page": 6
+    },
+    {
+     "word": "happy",
+     "page": 7
+    },
+    {
+     "word": "home",
+     "page": 1
+    },
+    {
+     "word": "house",
+     "page": 6
+    },
+    {
+     "word": "mom",
+     "page": 2
+    },
+    {
+     "word": "phone",
+     "page": 2
+    },
+    {
+     "word": "puppy",
+     "page": 1
+    },
+    {
+     "word": "take",
+     "page": 3
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "toys",
+     "page": 5
+    },
+    {
+     "word": "want",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "40787b43-462d-4471-be2c-217463351e79",
+   "title": "A Nice Place to Skate",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is a lake. I like the lake!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Snow! I hope we can skate on the lake."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "A blue coat! I want to take the coat."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "This is a shoe. I want ice skates!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Juice! Can we take the juice?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "A clock! Is it time to skate?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "This is a girl. Can she skate?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A girl and a lake! I hope we can skate."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "blue",
+    "can",
+    "girl",
+    "hope",
+    "i",
+    "ice",
+    "is",
+    "it",
+    "like",
+    "on",
+    "she",
+    "shoe",
+    "take",
+    "the",
+    "this",
+    "time",
+    "to",
+    "want",
+    "we"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "blue",
+    "can",
+    "clock",
+    "coat",
+    "girl",
+    "hope",
+    "i",
+    "ice",
+    "it",
+    "juice",
+    "lake",
+    "like",
+    "on",
+    "she",
+    "shoe",
+    "snow",
+    "take",
+    "the",
+    "this",
+    "time",
+    "to",
+    "want",
+    "we"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "clock",
+     "page": 6
+    },
+    {
+     "word": "coat",
+     "page": 3
+    },
+    {
+     "word": "girl",
+     "page": 7
+    },
+    {
+     "word": "hope",
+     "page": 2
+    },
+    {
+     "word": "ice",
+     "page": 4
+    },
+    {
+     "word": "juice",
+     "page": 5
+    },
+    {
+     "word": "lake",
+     "page": 1
+    },
+    {
+     "word": "like",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 2
+    },
+    {
+     "word": "she",
+     "page": 7
+    },
+    {
+     "word": "shoe",
+     "page": 4
+    },
+    {
+     "word": "snow",
+     "page": 2
+    },
+    {
+     "word": "take",
+     "page": 3
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "time",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "want",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "9636a967-908c-4cb5-8382-95941c6ecf41",
+   "title": "I Want Good Soup",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Look, a kitchen! I want to cook this afternoon."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I want to cook good soup. I need a potato."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Look, a carrot! I need the carrot."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Look, a spoon! I need a spoon to cook."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Look, a clock! Is it time to cook?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Look, soup! It is hot."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Look, the moon! Is it time to eat?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The moon and the soup! I like good soup."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "afternoon",
+    "and",
+    "cook",
+    "eat",
+    "good",
+    "i",
+    "is",
+    "it",
+    "kitchen",
+    "like",
+    "look",
+    "moon",
+    "need",
+    "the",
+    "this",
+    "time",
+    "to",
+    "want"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "afternoon",
+    "and",
+    "carrot",
+    "clock",
+    "cook",
+    "eat",
+    "good",
+    "hot",
+    "i",
+    "it",
+    "kitchen",
+    "like",
+    "look",
+    "moon",
+    "need",
+    "potato",
+    "soup",
+    "spoon",
+    "the",
+    "this",
+    "time",
+    "to",
+    "want"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "afternoon",
+     "page": 1
+    },
+    {
+     "word": "carrot",
+     "page": 3
+    },
+    {
+     "word": "clock",
+     "page": 5
+    },
+    {
+     "word": "cook",
+     "page": 1
+    },
+    {
+     "word": "eat",
+     "page": 7
+    },
+    {
+     "word": "good",
+     "page": 2
+    },
+    {
+     "word": "hot",
+     "page": 6
+    },
+    {
+     "word": "kitchen",
+     "page": 1
+    },
+    {
+     "word": "like",
+     "page": 8
+    },
+    {
+     "word": "look",
+     "page": 1
+    },
+    {
+     "word": "moon",
+     "page": 7
+    },
+    {
+     "word": "need",
+     "page": 2
+    },
+    {
+     "word": "potato",
+     "page": 2
+    },
+    {
+     "word": "soup",
+     "page": 2
+    },
+    {
+     "word": "spoon",
+     "page": 4
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "time",
+     "page": 5
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "want",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+   "title": "We Make a Cake",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "The kitchen! I hope to bake a cake."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Butter! Can I take the butter?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "An egg! Can I take the egg?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Milk! Can I take the milk?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "A banana! Can I take the banana?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Is it late? Can we make the cake?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "A cake! Can we take the cake to Dad?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A puppy! Can we save the cake?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "A cake and a puppy! Is the cake safe?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "A bone! Take the bone, puppy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "can",
+    "dad",
+    "egg",
+    "hope",
+    "i",
+    "is",
+    "it",
+    "kitchen",
+    "late",
+    "make",
+    "save",
+    "take",
+    "the",
+    "to",
+    "we"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "bake",
+    "banana",
+    "bone",
+    "butter",
+    "cake",
+    "can",
+    "dad",
+    "egg",
+    "hope",
+    "i",
+    "it",
+    "kitchen",
+    "late",
+    "make",
+    "milk",
+    "puppy",
+    "safe",
+    "save",
+    "take",
+    "the",
+    "to",
+    "we"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 3
+    },
+    {
+     "word": "bake",
+     "page": 1
+    },
+    {
+     "word": "banana",
+     "page": 5
+    },
+    {
+     "word": "bone",
+     "page": 10
+    },
+    {
+     "word": "butter",
+     "page": 2
+    },
+    {
+     "word": "cake",
+     "page": 1
+    },
+    {
+     "word": "dad",
+     "page": 7
+    },
+    {
+     "word": "egg",
+     "page": 3
+    },
+    {
+     "word": "hope",
+     "page": 1
+    },
+    {
+     "word": "kitchen",
+     "page": 1
+    },
+    {
+     "word": "late",
+     "page": 6
+    },
+    {
+     "word": "make",
+     "page": 6
+    },
+    {
+     "word": "milk",
+     "page": 4
+    },
+    {
+     "word": "puppy",
+     "page": 8
+    },
+    {
+     "word": "safe",
+     "page": 9
+    },
+    {
+     "word": "save",
+     "page": 8
+    },
+    {
+     "word": "take",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+   "title": "Morning! Can You Sing?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Morning, child! Can you sing?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Morning, king! Can you sing?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Morning, queen! Can you sing?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Morning, lion! Can you sing?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Morning, pig! Can you sing?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Morning, duck! Can you sing?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Bring the guitar! Can we sing?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A radio! Can the radio sing?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "bring",
+    "can",
+    "child",
+    "morning",
+    "sing",
+    "the",
+    "we",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "bring",
+    "can",
+    "child",
+    "duck",
+    "guitar",
+    "king",
+    "lion",
+    "morning",
+    "pig",
+    "queen",
+    "radio",
+    "sing",
+    "the",
+    "we",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bring",
+     "page": 7
+    },
+    {
+     "word": "child",
+     "page": 1
+    },
+    {
+     "word": "guitar",
+     "page": 7
+    },
+    {
+     "word": "king",
+     "page": 2
+    },
+    {
+     "word": "morning",
+     "page": 1
+    },
+    {
+     "word": "queen",
+     "page": 3
+    },
+    {
+     "word": "radio",
+     "page": 8
+    },
+    {
+     "word": "sing",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+   "title": "A Clean Place to Play",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "A red ball! I plan to play ball."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The park! Is the park a clean place?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Grass! Can we play ball on the grass?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Rain! Can we play in the rain?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "A window! Close the window!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "A room! Is the room a clean place?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Toys! Can we play with the toys?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A puppy and a ball! I am glad."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "can",
+    "clean",
+    "close",
+    "i",
+    "in",
+    "is",
+    "on",
+    "place",
+    "play",
+    "rain",
+    "red",
+    "room",
+    "the",
+    "to",
+    "we",
+    "window",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "ball",
+    "can",
+    "clean",
+    "close",
+    "grass",
+    "i",
+    "in",
+    "on",
+    "park",
+    "place",
+    "plan",
+    "play",
+    "puppy",
+    "rain",
+    "red",
+    "room",
+    "the",
+    "to",
+    "toys",
+    "we",
+    "window",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ball",
+     "page": 1
+    },
+    {
+     "word": "clean",
+     "page": 2
+    },
+    {
+     "word": "close",
+     "page": 5
+    },
+    {
+     "word": "grass",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "park",
+     "page": 2
+    },
+    {
+     "word": "place",
+     "page": 2
+    },
+    {
+     "word": "plan",
+     "page": 1
+    },
+    {
+     "word": "play",
+     "page": 1
+    },
+    {
+     "word": "puppy",
+     "page": 8
+    },
+    {
+     "word": "rain",
+     "page": 4
+    },
+    {
+     "word": "room",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "toys",
+     "page": 7
+    },
+    {
+     "word": "we",
+     "page": 3
+    },
+    {
+     "word": "window",
+     "page": 5
+    },
+    {
+     "word": "with",
+     "page": 7
+    }
+   ]
+  }
+ ]
+}

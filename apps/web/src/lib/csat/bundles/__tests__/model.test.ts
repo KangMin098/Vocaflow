@@ -63,7 +63,7 @@ describe('짚기 · 멈춤 · 전이 결과', () => {
   })
   it('전이 결과는 점수 없이 세 갈래', () => {
     expect(transferOutcome(true, true)).toBe('held')
-    expect(transferOutcome(true, null)).toBe('held')
+    expect(transferOutcome(true, null)).toBe('no_evidence')
     expect(transferOutcome(true, false)).toBe('answer_only')
     expect(transferOutcome(false, true)).toBe('missed')
   })

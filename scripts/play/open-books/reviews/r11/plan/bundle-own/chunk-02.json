@@ -1,0 +1,1081 @@
+{
+ "items": [
+  {
+   "bookId": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+   "title": "My Uncle and a Puppy",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is my uncle. He is happy!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a big truck. It is red and white."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see bread and butter. The butter is yellow."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a pink button. It is a big button."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is a brush. It is a small brush."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a puppy! It is a small puppy."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see my uncle and a puppy. Is it my puppy?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "It is my puppy, my small puppy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "is",
+    "it",
+    "pink",
+    "red",
+    "see",
+    "small",
+    "the",
+    "white",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "bread",
+    "brush",
+    "butter",
+    "button",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "it",
+    "pink",
+    "puppy",
+    "red",
+    "see",
+    "small",
+    "the",
+    "truck",
+    "uncle",
+    "white",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bread",
+     "page": 3
+    },
+    {
+     "word": "brush",
+     "page": 5
+    },
+    {
+     "word": "butter",
+     "page": 3
+    },
+    {
+     "word": "button",
+     "page": 4
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "puppy",
+     "page": 6
+    },
+    {
+     "word": "truck",
+     "page": 2
+    },
+    {
+     "word": "uncle",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+   "title": "I Am Mad",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I am mad. It is bad!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see my cap. It is a red cap."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is my map. It is a big map!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a van. It is a blue van."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a duck. It is a yellow duck."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a pig and a top."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a pen and a bell."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a doll and a sock."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Here is pink gum! I am happy."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "We are happy. It is fun!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "are",
+    "bad",
+    "big",
+    "blue",
+    "fun",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "it",
+    "map",
+    "pink",
+    "red",
+    "see",
+    "top",
+    "we",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bad",
+    "bell",
+    "big",
+    "blue",
+    "cap",
+    "doll",
+    "duck",
+    "fun",
+    "gum",
+    "happy",
+    "here",
+    "i",
+    "it",
+    "mad",
+    "map",
+    "pen",
+    "pig",
+    "pink",
+    "red",
+    "see",
+    "sock",
+    "top",
+    "van",
+    "we",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bad",
+     "page": 1
+    },
+    {
+     "word": "bell",
+     "page": 7
+    },
+    {
+     "word": "cap",
+     "page": 2
+    },
+    {
+     "word": "doll",
+     "page": 8
+    },
+    {
+     "word": "fun",
+     "page": 10
+    },
+    {
+     "word": "gum",
+     "page": 9
+    },
+    {
+     "word": "happy",
+     "page": 9
+    },
+    {
+     "word": "mad",
+     "page": 1
+    },
+    {
+     "word": "map",
+     "page": 3
+    },
+    {
+     "word": "pen",
+     "page": 7
+    },
+    {
+     "word": "sock",
+     "page": 8
+    },
+    {
+     "word": "top",
+     "page": 6
+    },
+    {
+     "word": "van",
+     "page": 4
+    },
+    {
+     "word": "we",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "bookId": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+   "title": "Is the Ring Here?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is a king. Is his ring here?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a room and a monkey. Is the ring here?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a kitchen and a rabbit. Is the ring here?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a desk and an elephant. Is the ring here?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a house and a doctor. Is the ring here?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see the monkey and a ring!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "It is the ring of the king!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The monkey is a hero!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see the hero and a medal. It is his medal!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "desk",
+    "doctor",
+    "here",
+    "hi",
+    "house",
+    "i",
+    "is",
+    "it",
+    "kitchen",
+    "of",
+    "ring",
+    "room",
+    "see",
+    "the"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "desk",
+    "doctor",
+    "elephant",
+    "here",
+    "hero",
+    "house",
+    "i",
+    "it",
+    "king",
+    "kitchen",
+    "medal",
+    "monkey",
+    "of",
+    "rabbit",
+    "ring",
+    "room",
+    "see",
+    "the"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 4
+    },
+    {
+     "word": "desk",
+     "page": 4
+    },
+    {
+     "word": "doctor",
+     "page": 5
+    },
+    {
+     "word": "hero",
+     "page": 8
+    },
+    {
+     "word": "house",
+     "page": 5
+    },
+    {
+     "word": "king",
+     "page": 1
+    },
+    {
+     "word": "kitchen",
+     "page": 3
+    },
+    {
+     "word": "medal",
+     "page": 9
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "ring",
+     "page": 1
+    },
+    {
+     "word": "room",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+   "title": "My Pencil and My Page",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a pencil and paper."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is my pencil. It is yellow and pink."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see the park. Here is a big tree."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is pizza. It is red and yellow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is a potato. It is brown."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a piano. It is blue."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is a pilot. He is happy!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here is a page. It is my page!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a page and a pencil."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "blue",
+    "brown",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "is",
+    "it",
+    "paper",
+    "pencil",
+    "pink",
+    "red",
+    "see",
+    "the",
+    "tree",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "blue",
+    "brown",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "it",
+    "page",
+    "paper",
+    "park",
+    "pencil",
+    "piano",
+    "pilot",
+    "pink",
+    "pizza",
+    "potato",
+    "red",
+    "see",
+    "the",
+    "tree",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "happy",
+     "page": 7
+    },
+    {
+     "word": "he",
+     "page": 7
+    },
+    {
+     "word": "page",
+     "page": 8
+    },
+    {
+     "word": "paper",
+     "page": 1
+    },
+    {
+     "word": "park",
+     "page": 3
+    },
+    {
+     "word": "pencil",
+     "page": 1
+    },
+    {
+     "word": "piano",
+     "page": 6
+    },
+    {
+     "word": "pilot",
+     "page": 7
+    },
+    {
+     "word": "pizza",
+     "page": 4
+    },
+    {
+     "word": "potato",
+     "page": 5
+    },
+    {
+     "word": "tree",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+   "title": "Is It a Toy?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I can see a toy. Is it my toy?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Is it a toy? It is a yellow taxi!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Is it a toy? It is a red and blue train!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Is it a toy? It is a black tire!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Is it a toy? It is a yellow tent!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a table and the tape."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Is it a toy? It is an orange tail!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here is my toy. It is a brown bear!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "bear",
+    "black",
+    "blue",
+    "brown",
+    "can",
+    "here",
+    "i",
+    "is",
+    "it",
+    "orange",
+    "red",
+    "see",
+    "table",
+    "the",
+    "train",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "bear",
+    "black",
+    "blue",
+    "brown",
+    "can",
+    "here",
+    "i",
+    "it",
+    "orange",
+    "red",
+    "see",
+    "table",
+    "tail",
+    "tape",
+    "taxi",
+    "tent",
+    "the",
+    "tire",
+    "toy",
+    "train",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 7
+    },
+    {
+     "word": "table",
+     "page": 6
+    },
+    {
+     "word": "tail",
+     "page": 7
+    },
+    {
+     "word": "tape",
+     "page": 6
+    },
+    {
+     "word": "taxi",
+     "page": 2
+    },
+    {
+     "word": "tent",
+     "page": 5
+    },
+    {
+     "word": "tire",
+     "page": 4
+    },
+    {
+     "word": "toy",
+     "page": 1
+    },
+    {
+     "word": "train",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+   "title": "Up the Mountain",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a mountain. It is big and green."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is my mother. She is happy."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is my father. Up, up, up!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a banana. It is yellow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a carrot. It is orange."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a cookie. It is a big cookie!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is a fork. It is my fork."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a finger and a cookie. One cookie!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "My mother and father are happy. We are a family!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "big",
+    "family",
+    "father",
+    "green",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "it",
+    "mother",
+    "mountain",
+    "one",
+    "orange",
+    "see",
+    "she",
+    "up",
+    "we",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "banana",
+    "big",
+    "carrot",
+    "cookie",
+    "family",
+    "father",
+    "finger",
+    "fork",
+    "green",
+    "happy",
+    "here",
+    "i",
+    "it",
+    "mother",
+    "mountain",
+    "one",
+    "orange",
+    "see",
+    "she",
+    "up",
+    "we",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "banana",
+     "page": 4
+    },
+    {
+     "word": "carrot",
+     "page": 5
+    },
+    {
+     "word": "cookie",
+     "page": 6
+    },
+    {
+     "word": "family",
+     "page": 9
+    },
+    {
+     "word": "father",
+     "page": 3
+    },
+    {
+     "word": "finger",
+     "page": 8
+    },
+    {
+     "word": "fork",
+     "page": 7
+    },
+    {
+     "word": "happy",
+     "page": 2
+    },
+    {
+     "word": "mother",
+     "page": 2
+    },
+    {
+     "word": "mountain",
+     "page": 1
+    },
+    {
+     "word": "she",
+     "page": 2
+    },
+    {
+     "word": "up",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "bookId": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+   "title": "Uncle and the Puppy",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is my uncle. He is happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is a puppy. It is small."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is a truck. It is red and white."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is a garden. I see green grass."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a girl and a guitar."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see grapes and butter. They are food!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a ball and a bee."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a lion. Is it a big lion?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a clock. It is red."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "I see the puppy and a bone. The puppy is happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "big",
+    "food",
+    "garden",
+    "girl",
+    "green",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "is",
+    "it",
+    "red",
+    "see",
+    "small",
+    "the",
+    "they",
+    "white"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "ball",
+    "bee",
+    "big",
+    "bone",
+    "butter",
+    "clock",
+    "food",
+    "garden",
+    "girl",
+    "grapes",
+    "grass",
+    "green",
+    "guitar",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "it",
+    "lion",
+    "puppy",
+    "red",
+    "see",
+    "small",
+    "the",
+    "they",
+    "truck",
+    "uncle",
+    "white"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ball",
+     "page": 7
+    },
+    {
+     "word": "bone",
+     "page": 10
+    },
+    {
+     "word": "butter",
+     "page": 6
+    },
+    {
+     "word": "clock",
+     "page": 9
+    },
+    {
+     "word": "food",
+     "page": 6
+    },
+    {
+     "word": "garden",
+     "page": 4
+    },
+    {
+     "word": "girl",
+     "page": 5
+    },
+    {
+     "word": "grapes",
+     "page": 6
+    },
+    {
+     "word": "grass",
+     "page": 4
+    },
+    {
+     "word": "guitar",
+     "page": 5
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "puppy",
+     "page": 2
+    },
+    {
+     "word": "they",
+     "page": 6
+    },
+    {
+     "word": "truck",
+     "page": 3
+    },
+    {
+     "word": "uncle",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "word": "book",
+ "rev": 2,
+ "note": "펼쳐 바닥에 놓인 빨간 펠트 책(원화 book.png · ref-props): 둥근 모서리 빨간 표지, 앞 가운데 등 혹, 좌우 크림 종이 더미가 등 쪽으로 기울어 겹친 결이 보인다. 글자 없음.",
+ "parts": [
+  {
+   "id": "cover",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.09,
+    "n": 5,
+    "size": [
+     0.05,
+     0.034
+    ],
+    "thick": 0.0035,
+    "bevel": 0.001
+   },
+   "mat": "felt",
+   "color": "red",
+   "stitch": "edge"
+  },
+  {
+   "id": "spine-tab",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.4,
+    "n": 4,
+    "size": [
+     0.009,
+     0.006
+    ],
+    "thick": 0.003,
+    "bevel": 0.001
+   },
+   "at": [
+    0,
+    -0.034,
+    0
+   ],
+   "mat": "felt",
+   "color": "red"
+  },
+  {
+   "id": "stack",
+   "prim": "box",
+   "args": {
+    "size": [
+     0.042,
+     0.06,
+     0.0065
+    ],
+    "bevel": 0.0015
+   },
+   "pivot": [
+    -0.021,
+    0,
+    0
+   ],
+   "at": [
+    0.002,
+    0,
+    0.003
+   ],
+   "rot": [
+    0,
+    -3,
+    0
+   ],
+   "mirror": "x",
+   "mat": "paper",
+   "color": "cream"
+  },
+  {
+   "id": "page-mid",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.06,
+    "n": 4,
+    "size": [
+     0.0205,
+     0.0295
+    ],
+    "thick": 0.0014,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    -0.0205,
+    0,
+    0
+   ],
+   "at": [
+    0.0015,
+    0.0005,
+    0.0094
+   ],
+   "rot": [
+    0,
+    -5.5,
+    0
+   ],
+   "mirror": "x",
+   "mat": "paper",
+   "color": "white"
+  },
+  {
+   "id": "page-top",
+   "prim": "plate",
+   "args": {
+    "shape": "rounded_rect",
+    "w": 1,
+    "h": 1,
+    "r": 0.06,
+    "n": 4,
+    "size": [
+     0.02,
+     0.029
+    ],
+    "thick": 0.0014,
+    "bevel": 0.0004
+   },
+   "pivot": [
+    -0.02,
+    0,
+    0
+   ],
+   "at": [
+    0.001,
+    0.001,
+    0.0106
+   ],
+   "rot": [
+    0,
+    -8,
+    0
+   ],
+   "mirror": "x",
+   "mat": "paper",
+   "color": "cream"
+  },
+  {
+   "id": "gutter",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.0028,
+    "h": 0.058,
+    "seg": 10,
+    "bevel": 0.0004
+   },
+   "at": [
+    0,
+    -0.029,
+    0.0068
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "mat": "paper",
+   "color": "cream"
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "segments": 88,
+ "requests": 22,
+ "by": {
+  "narration/clear": 80,
+  "narration/story": 2,
+  "check/check7_yesno": 3,
+  "guide/guide_line": 3
+ },
+ "items": [
+  {
+   "id": "5d888f69ae70df21",
+   "lane": "fix",
+   "group": "guide",
+   "book_id": null,
+   "segments": [
+    "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q1",
+    "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q2"
+   ]
+  },
+  {
+   "id": "098f166ed0983505-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "baf4745b-d959-4e49-8951-172818239f9b",
+   "segments": [
+    "narr/baf4745b-d959-4e49-8951-172818239f9b/p01s1-clear",
+    "narr/baf4745b-d959-4e49-8951-172818239f9b/p02s1-clear",
+    "narr/baf4745b-d959-4e49-8951-172818239f9b/p02s2-clear"
+   ]
+  },
+  {
+   "id": "1799ac3bd36eaf2d-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "segments": [
+    "narr/ad27fc90-c32e-44bd-b496-09755c5901d3/p08s1-clear",
+    "narr/ad27fc90-c32e-44bd-b496-09755c5901d3/p08s2-clear",
+    "narr/ad27fc90-c32e-44bd-b496-09755c5901d3/p08s3-clear"
+   ]
+  },
+  {
+   "id": "377dc08e5ec8cb69-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+   "segments": [
+    "narr/d8a70d68-05b5-406f-a33d-d4c25dfbc6b2/p06s1-clear",
+    "narr/d8a70d68-05b5-406f-a33d-d4c25dfbc6b2/p10s1-clear"
+   ]
+  },
+  {
+   "id": "44cf560d376a97bd",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "segments": [
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s3-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s4-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s5-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p02s1-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p02s3-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p02s4-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s1-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s2-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s3-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p04s1-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p04s2-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p04s3-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p04s4-clear"
+   ]
+  },
+  {
+   "id": "578b93e593785858-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "529a89a3-4c6d-4d34-8997-25966c02695c",
+   "segments": [
+    "narr/529a89a3-4c6d-4d34-8997-25966c02695c/p06s2-clear"
+   ]
+  },
+  {
+   "id": "6110ad8e07ad8301",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "segments": [
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p03s1-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p03s2-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p06s1-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p06s2-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p06s3-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p09s2-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p12s1-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p12s3-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p13s1-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p13s2-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p13s3-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p13s4-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p13s5-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p13s6-clear"
+   ]
+  },
+  {
+   "id": "78293a8f9d75e248-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+   "segments": [
+    "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p01s1-clear",
+    "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p05s1-clear",
+    "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s2-clear"
+   ]
+  },
+  {
+   "id": "7e007f96ee569902",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "segments": [
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p04s5-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p04s6-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p05s1-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p14s3-clear",
+    "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p14s4-clear"
+   ]
+  },
+  {
+   "id": "9cc4cf3da212f56f",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "segments": [
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p14s2-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p14s3-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p14s4-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p14s6-clear",
+    "narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p15s1-clear"
+   ]
+  },
+  {
+   "id": "c1037ba3787de81d-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "segments": [
+    "narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p05s1-clear",
+    "narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p06s1-clear",
+    "narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p07s1-clear",
+    "narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p09s1-clear"
+   ]
+  },
+  {
+   "id": "d1dcfd6011093cfa-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "segments": [
+    "narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p11s1-clear",
+    "narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p12s2-clear"
+   ]
+  },
+  {
+   "id": "d7af32d30f7a7340",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "segments": [
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p08s2-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p09s1-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p09s2-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p10s1-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s1-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s2-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s3-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s4-clear",
+    "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s5-clear"
+   ]
+  },
+  {
+   "id": "e8f015a4ba5d6db1-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "segments": [
+    "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p14s2-clear",
+    "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p15s1-clear"
+   ]
+  },
+  {
+   "id": "ecf86bfd5e4dd17a-t2",
+   "lane": "fix",
+   "group": "guide",
+   "book_id": null,
+   "segments": [
+    "book-questions/1d66f456-e0f0-4cef-92ff-e257560f7293-q3"
+   ]
+  },
+  {
+   "id": "efc56668ae8a8dbb",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "segments": [
+    "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p12s1-clear",
+    "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p12s2-clear",
+    "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p15s21-clear",
+    "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p15s23-clear"
+   ]
+  },
+  {
+   "id": "f54aafe53719b7d5-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+   "segments": [
+    "narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p01s1-clear",
+    "narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p05s1-clear",
+    "narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p08s1-clear",
+    "narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p08s2-clear"
+   ]
+  },
+  {
+   "id": "f718657b127b2d80-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "segments": [
+    "narr/d2955483-4c51-4176-89bd-f1f1feaae2d8/p07s1-clear"
+   ]
+  },
+  {
+   "id": "f741d9c8ba2abd8e-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "segments": [
+    "narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p05s1-clear",
+    "narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s1-clear",
+    "narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p07s1-clear"
+   ]
+  },
+  {
+   "id": "fcb70d1df335e69a-t2",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+   "segments": [
+    "narr/2321c86b-a6f0-4280-bf85-113c07070005/p07s1-clear"
+   ]
+  },
+  {
+   "id": "c672d99345816e37",
+   "lane": "fix",
+   "group": "narration",
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "segments": [
+    "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p12s1-story",
+    "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p12s2-story"
+   ]
+  },
+  {
+   "id": "e9eafc962dac84c1-t2",
+   "lane": "test",
+   "group": "check",
+   "book_id": null,
+   "segments": [
+    "check7/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s5",
+    "check7/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s1",
+    "check7/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p04s1"
+   ]
+  }
+ ]
+}

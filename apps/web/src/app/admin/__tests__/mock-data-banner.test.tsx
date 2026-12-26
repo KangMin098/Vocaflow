@@ -56,16 +56,16 @@ const STATS: DashboardStats = {
  * 아직 실측이 아닌 admin 화면 — **여기에 선언된 화면은 MockDataBanner 를 그려야 한다.**
  * `partial` 은 화면 일부만 실측이라는 뜻(배너 의무는 동일).
  */
-const MOCK_SCREENS: { slug: string; load: () => Promise<{ default: () => unknown }> }[] = [
+const MOCK_SCREENS: { slug: string; load: () => Promise<{ default: (props: { searchParams?: Record<string, string> }) => unknown }> }[] = [
   { slug: 'users', load: () => import('../users/page') },
 ]
 
 /** 배너 본문의 고정 문구 — 컴포넌트를 바꾸면 여기도 같이 바뀌어야 한다(그게 의도). */
 const BANNER_HEADLINE = '이 화면의 수치는 실측이 아닙니다.'
 
-async function renderScreen(load: () => Promise<{ default: () => unknown }>): Promise<string> {
+async function renderScreen(load: () => Promise<{ default: (props: { searchParams?: Record<string, string> }) => unknown }>): Promise<string> {
   const mod = await load()
-  const el = await mod.default()
+  const el = await mod.default({}) // Next 는 늘 props 를 넘긴다(페이지 기본값 = {} 는 .next/types PageProps 검사를 깨서 뺐다)
   // SSR 텍스트 경계 주석(<!-- -->)이 문자열 어서션을 끊으므로 제거 후 검사
   return renderToString(el as React.ReactElement).replaceAll('<!-- -->', '')
 }

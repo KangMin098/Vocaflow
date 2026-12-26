@@ -14,7 +14,7 @@
 //
 // 실행(apps/web 에서):
 //   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/bundle/bundle-drain.mts measure
-//   … export --n 30 --size 6 --dir ../../scripts/play/bundle/drain
+//   … export --n 30 --size 6 --dir ../../scripts/play/bundle/drain [--ids <id 또는 앞 8자리,…>] [--no-slate — 슬레이트 밖 책, 전체 id · 단계 0]
 //   … import --dir ../../scripts/play/bundle/drain [--commit --actor <제작자 uid>]
 import fs from 'node:fs'
 import path from 'node:path'
@@ -26,9 +26,11 @@ import { splitPremeet, type PremeetCandidate } from '../../../apps/web/src/lib/p
 import { bookFrequencyOf, withBookCounts } from '../../../apps/web/src/lib/play-factory/story-words'
 import { englishTokens } from '../../../apps/web/src/lib/play-factory/guide-words'
 import { ISLAND_WORDS } from '../../../apps/web/src/lib/play-factory/guide-templates'
+import { loadLocalRows, withLocalBooks } from '../open-books/local-books-overlay.mts'
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
-for (const line of fs.readFileSync(path.join(repo, 'apps/web/.env.local'), 'utf8').split(/\r?\n/)) {
+const envFile = path.join(repo, 'apps/web/.env.local') // worktree 에는 없을 수 있다 — 그때는 --env-file 로 받은 값을 쓴다
+for (const line of (fs.existsSync(envFile) ? fs.readFileSync(envFile, 'utf8') : '').split(/\r?\n/)) {
   const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/)
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '')
 }
@@ -36,7 +38,11 @@ const args = process.argv.slice(2)
 const cmd = args[0]
 const arg = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined }
 const DIR = path.resolve(arg('dir') ?? path.join(repo, 'scripts/play/bundle/drain'))
-const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } }) as unknown as SupabaseClient
+const realDb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } }) as unknown as SupabaseClient
+// 13차: --local-books <rows.json,…> — 아직 넣지 않은 책 행(build-unit-fit --rows-out)을 읽기 전용으로 덧씌운다(export 계획 전용 · import --commit 금지).
+const LOCAL = arg('local-books')
+if (LOCAL && cmd === 'import' && args.includes('--commit')) throw new Error('--local-books 는 계획 전용(--commit 금지)')
+const db = LOCAL ? withLocalBooks(realDb, loadLocalRows(LOCAL.split(','))) : realDb
 
 interface Slate { stage: number; type: string; stem: boolean; shelf?: string; excluded?: unknown }
 interface Book { id: string; title: string; status: string; age_band: string | null; illustrations: { alt?: string; idx?: number }[] | null; curation_metadata: { play_slate_p500?: Slate } }
@@ -50,6 +56,12 @@ async function slateBooks(): Promise<Book[]> {
     if (!data || data.length < 200) break
   }
   return out.filter((b) => b.curation_metadata.play_slate_p500 && !('excluded' in b.curation_metadata.play_slate_p500!))
+}
+async function booksById(ids: string[]): Promise<Book[]> {
+  if (!ids.length || ids.some((x) => x.length !== 36)) throw new Error('--no-slate 에는 --ids <전체 id,…>')
+  const { data, error } = await db.from('library_books').select('id,title,status,age_band,illustrations,curation_metadata').in('id', ids)
+  if (error) throw new Error(error.message)
+  return ((data ?? []) as Book[]).map((b) => ({ ...b, curation_metadata: { ...b.curation_metadata, play_slate_p500: b.curation_metadata?.play_slate_p500 ?? { stage: 0, type: 'story', stem: false } } }))
 }
 const pagesOf = (b: Book) => [...(Array.isArray(b.illustrations) ? b.illustrations : [])].sort((a, c) => (a.idx ?? 0) - (c.idx ?? 0)).map((i) => (i.alt ?? '').trim())
 
@@ -93,9 +105,13 @@ function firstPages(pages: string[]): Map<string, number> {
 async function exportChunks() {
   const N = Number(arg('n') ?? 30)
   const SIZE = Number(arg('size') ?? 6)
-  const books = await slateBooks()
+  // --no-slate --ids <전체 id,…> — 슬레이트 밖 책(열리는 책 5차: 자체 이야기·섬 1 새 본문). 단계는 0(섬 1)으로 둔다.
+  const NO_SLATE = args.includes('--no-slate')
+  const books = NO_SLATE ? await booksById(arg('ids')?.split(',').map((x) => x.trim()).filter(Boolean) ?? []) : await slateBooks()
   const bundles = await latestBundles()
-  const ok = books.filter((b) => ['ready', 'published'].includes(b.status) && b.age_band === 'kids' && !bundles.has(b.id)).filter((b) => {
+  // --ids a,b — 고른 책만(앞 8자리도 됨, 2026-12-21 섬 1 후보). 슬레이트·kids·꾸러미 없음 조건은 그대로.
+  const IDS = arg('ids')?.split(',').map((x) => x.trim()).filter(Boolean) ?? null
+  const ok = books.filter((b) => ['ready', 'published'].includes(b.status) && b.age_band === 'kids' && !bundles.has(b.id) && (!IDS || IDS.some((x) => b.id.startsWith(x)))).filter((b) => {
     const p = pagesOf(b)
     return p.length >= 4 && p.length <= 40 && p.filter((t) => t.length > 0).length >= Math.ceil(p.length * 0.6)
   }).sort((a, c) => a.id.localeCompare(c.id))

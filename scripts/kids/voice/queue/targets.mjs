@@ -13,10 +13,19 @@ import { ROOT } from './config.mjs'
 export const BLOCKED_KINDS = new Set(['letter_phoneme', 'phoneme', 'chant', 'song'])
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힯]/
 
+/** 낱소리 가능성 시험(26차-3 사용자 지시) — 시험 길 · checks/ 출력에서만. 아이 화면 소리(/kids/media)·생산·고침 길은 막는다. */
+export const PROBE_KIND = 'phoneme_probe'
+export const PROBE_OUT_PREFIX = 'scripts/kids/voice/checks/'
+
 /** 막힘 사유(없으면 null) — 한국어 음성·글자 낱소리·챈트. */
 export function blockedReason(seg) {
   if (seg.lang && seg.lang !== 'en') return 'korean_voice_blocked'
   if (HANGUL.test(String(seg.text ?? ''))) return 'korean_voice_blocked'
+  if (seg.kind === PROBE_KIND) {
+    if (seg.lane !== 'test') return 'phoneme_probe_test_lane_only'
+    const out = String(seg.out ?? '')
+    if (!out.startsWith(PROBE_OUT_PREFIX) || out.includes('..')) return 'phoneme_probe_checks_out_only'
+  }
   if (BLOCKED_KINDS.has(seg.kind)) return seg.kind === 'chant' || seg.kind === 'song' ? 'chant_blocked' : 'letter_phoneme_blocked'
   return null
 }

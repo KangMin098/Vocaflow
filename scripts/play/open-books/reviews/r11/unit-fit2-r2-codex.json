@@ -1,0 +1,159 @@
+{
+  "model": "GPT-6 (Codex)",
+  "reviewed_at": "2026-12-23T19:41:35Z",
+  "stories": [
+    {
+      "id": "unit-fit2-i2-l06-u1",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "8쪽 ‘Sea or snow?’에는 웃는 아이만 있고 두 선택지인 바다와 눈이 모두 없다. 7쪽의 빨간 스키 두 개와 노란 줄무늬는 맞고, 보기 중 눈은 6쪽에만 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l06-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "손을 들고 웃는 아이와 말풍선이 질문하는 장면을 뒷받침한다. 4쪽은 고양이와 개 두 마리이고, 보기 중 빨간 사과는 3쪽에만 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l06-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "노란 연필 끝의 분홍 지우개, 공원의 큰 나무, 빨간 토핑과 노란 피자가 보인다. 감자·피아노·조종사 중 5쪽만 파란 피아노다."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u1",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "8쪽 ‘I see a tent and a camp.’에서 한 카드는 텐트이고 다른 카드는 장작불과 마시멜로다. 모닥불 하나를 별도의 야영지라고 부르기는 어렵다. 열쇠는 5쪽에만 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "두 팔을 올린 아이, 달리는 아이, 잠든 아이의 자세가 글에 맞는다. 보기 중 끝을 나타내는 흑백 체크 깃발은 4쪽에만 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u3",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "6쪽 ‘He is a husband and a dad.’에는 장을 보고 온 남자만 보여 두 가족 관계를 확인할 수 없다. 7쪽 ‘My dad is my hero!’의 하트는 애정만 나타낸다. 헬멧은 2쪽이 유일하다."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "7쪽 빨간 우편함 안에 노란 봉투가 보이므로 ‘inside’가 맞다. 보기 중 2쪽에만 파란 보석이 달린 노란 반지가 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "빨강과 파랑이 들어간 모형 비행기, 상자 밑면을 가리키는 화살표, 아이가 그린 해와 언덕이 보인다. 빨간 시계는 보기 중 5쪽뿐이다."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u3",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "0쪽 ‘My mom is his sister.’에는 손을 흔드는 남자 한 명만 나온다. 엄마나 두 사람의 남매 관계를 보여 주는 단서가 없다. 분홍 단추는 3쪽에만 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u4",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "1쪽 ‘I see a red farm.’에서 빨간 것은 헛간이다. 농장 전체에 색을 붙인 표현은 그림을 정확히 설명하지 못하고 영어로도 어색하다. 불은 5쪽에만 보인다."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "트럭의 빨간 운전석과 밝은 짐칸, 초록빛 정원, 웃는 강아지와 별도 뼈 카드가 글과 맞는다. 보기 중 4쪽에만 기타가 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "5쪽 한 그림 안에서 남자아이 둘과 여자아이 하나가 손을 잡고 있다. 6쪽에만 오렌지 조각과 주스 잔이 함께 보인다."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u2",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "8쪽 ‘My dad is her husband.’에는 물뿌리개를 든 여성만 있고 아빠나 부부 관계는 보이지 않는다. 바이올린은 6쪽만 맞지만 근거 인용문의 ‘Is it her violin?’은 본문의 ‘It is brown.’과 다르다."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "수프 위에 김이 오르고 소금통 속은 하얗다. 마지막 두 카드의 로봇과 호랑이는 각각 웃고 있다. 보기 중 빨간 장미는 3쪽뿐이다."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "지도 안에 강이 있고 모자는 빨강·하양·파랑이다. 중간에 화나고 슬픈 표정이 나오지만 웃는 남자로 끝난다. 보기 중 파란 밴은 3쪽뿐이다."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u3",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "4쪽 ‘It is his job!’ 앞에는 안전모를 쓴 아이만 소개되어 있어 it이 가리킬 일이 없다. 그림에도 렌치를 든 모습만 보인다. 5쪽은 양말 두 장이 맞고 돌은 2쪽만 정답이다."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u5",
+      "picture_match": true,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "4쪽 ‘The boy can tell.’은 문맥상 ‘알아차릴 수 있다’로 읽히기 쉽다. 그림처럼 다른 아이에게 귓속말한다는 뜻으로는 누구에게 무엇을 말하는지 빠져 어색하다. 노란 종은 2쪽뿐이다."
+    }
+  ]
+}

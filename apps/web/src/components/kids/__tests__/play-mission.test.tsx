@@ -17,7 +17,9 @@ describe('Play mission receipts', () => {
     expect(host.querySelectorAll('.play-mission-steps>span')).toHaveLength(5)
     expect(host.querySelectorAll('[data-earned=true]')).toHaveLength(2)
     expect(host.querySelectorAll('button,a')).toHaveLength(0)
-    expect(host.querySelector('[role=group]')?.getAttribute('aria-label')).toContain('이번 주 2일, 목표 5일')
+    expect(host.querySelector('[role=group]')?.getAttribute('aria-label')).toContain('이번 주 발자국 2일')
+    expect(host.querySelector('[role=group]')?.getAttribute('aria-label')).not.toContain('목표')
+    expect(host.querySelector('.play-mission-count')?.textContent).toBe('2') // 14차: 「2/5」 같은 남은 수 꼴을 쓰지 않는다
   })
   it('caps pictures at five even after seven recorded days', () => {
     act(() => root.render(<PlayMission mission={mission(7, true)} />))
@@ -43,5 +45,8 @@ describe('Play mission receipts', () => {
     expect(host.textContent).toContain('쉰 날의 분량은 쌓이지 않아요')
     expect(host.textContent).toContain('숙달로 세지 않아요')
     expect(host.textContent).toContain('별을 더 주거나')
+    // 14차: 보호자 글에 목표·남은 수가 없다 — 지금까지 채운 발자국 날만
+    expect(host.textContent).toContain('이번 주 발자국 2일')
+    expect(host.textContent).not.toMatch(/목표|\d+\/\d+|번 더|남은/)
   })
 })

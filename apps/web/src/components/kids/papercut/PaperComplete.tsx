@@ -3,8 +3,12 @@
 // 보이는 숫자 없음 — 만난 낱말 수는 화면 읽기 라벨에만, 눈에는 책 둘레의 오린 글자 낱말이 보인다. 보이는 한글·선 아이콘 없음 — 단추는 땅 위에 선 물건이다.
 // 오늘 만난 낱말(코스 자료에서 최대 4개)은 책 둘레에 선 오린 글자(PaperCutWord) — 글자를 누르면 흔들리며 제 음을 낸다.
 // 끝낸 것이 없을 때(PaperCompleteEmpty): 언덕 위에 덮인 오늘의 책이 반짝이고, 핍이 그 책을 가리키며, 집으로 돌아갈 수 있다.
+// 16차 표 3: 오늘 자란 것(옛 TodayGrowthStrip)은 오른쪽 위 오린 꼬리표 줄 — 기능마다 그 활동의 물건 + 영어 한 낱말 + 한 번에 종이 점 하나(숫자 없음).
+//            오늘 만난 낱말(옛 TodayMetWords)은 처음 만난 낱말을 앞에, 처음 만난 낱말에는 오린 별을 붙인다(색만이 아니라 모양으로).
+// 16차 표 5: 가운데 책 표지는 그림을 못 읽으면 다음 실제 표지(오늘의 책 · 그림 산책 · 코스 책 다른 쪽)로 넘어가고, 다 없을 때만 덮인 책 그림.
 'use client'
 import Link from 'next/link'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import type { PaperCompleteProps } from './contracts'
 import { activityWords } from '../contracts'
 import { CutPaper } from './CutPaper'
@@ -13,11 +17,15 @@ import { press } from './PaperChoice'
 import { PaperCutWord } from './PaperCutWord'
 import './paper-reward.css'
 import { useEffect, useRef, useState } from 'react'
-import { Bush, ClosedBook, CloudPuff, Flower, Hill, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
+import { Bush, ClosedBook, CloudPuff, Crayon, Flower, HornBird, Hill, Megaphone, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
+import type { ArtProps } from './art'
+import { courseGrowth, SKILLS, type Skill } from '@/lib/play-content/growth'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import { TimelinePlayer } from './motion/core'
 import { REWARD_COMPLETE } from './motion/timelines'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { wordArt } from './game-art/word-art'
+import { WORD_ART } from './game-art/word-art.generated'
 import './paper-activity.css'
 
 type Sound = Parameters<typeof sfx>[0]
@@ -47,18 +55,101 @@ function useBackdrop() {
   return { node, ground: !!mid }
 }
 
-/** 오늘 만난 낱말 — 코스 순서대로, 겹침 없이, 최대 4개 */
+/** 오늘 만난 낱말 — 코스 순서대로, 겹침 없이, 최대 4개. metBefore 가 있으면 처음 만난 낱말을 앞에(코스 순서는 그 안에서 유지). */
 export const MET_WORDS_MAX = 4
-export function metWordsOf(course: PaperCompleteProps['course']): string[] {
+export function metWordsOf(course: PaperCompleteProps['course'], metBefore?: readonly string[]): string[] {
   const seen: string[] = []
   for (const activity of course.activities) {
     for (const word of activityWords(activity)) {
       const text = word.word.trim()
       if (text && /^[a-z' -]+$/i.test(text) && !seen.includes(text)) seen.push(text)
-      if (seen.length >= MET_WORDS_MAX) return seen
     }
   }
-  return seen
+  if (!metBefore) return seen.slice(0, MET_WORDS_MAX)
+  const before = new Set(metBefore.map(word => word.toLowerCase()))
+  const fresh = seen.filter(word => !before.has(word.toLowerCase()))
+  return [...fresh, ...seen.filter(word => before.has(word.toLowerCase()))].slice(0, MET_WORDS_MAX)
+}
+
+/** 기능마다 그 활동의 물건(활동 시작 화면과 같은 물건) · 영어 한 낱말 · 화면 읽기 이름 */
+const GROWTH_VIEW: Record<Skill, { Art: (props: ArtProps) => JSX.Element; en: string; ko: string }> = {
+  listen: { Art: HornBird, en: 'Listen', ko: '듣기' },
+  speak: { Art: Megaphone, en: 'Speak', ko: '말하기' },
+  read: { Art: OpenBook, en: 'Read', ko: '읽기' },
+  write: { Art: Crayon, en: 'Write', ko: '쓰기' },
+}
+/** 보이는 종이 점의 상한 — 더 많이 해도 점은 이만큼(수는 화면 읽기 이름에) */
+export const GROWTH_DOTS_MAX = 4
+
+/** 오늘 자란 것 — 오늘 코스에서 해 본 기능만, 숫자 없이 종이 점으로. 옛 TodayGrowthStrip 과 같은 셈(courseGrowth). */
+export function PaperTodayGrowth({ kinds }: { kinds: readonly string[] }) {
+  const counts = courseGrowth(kinds)
+  const grown = SKILLS.filter(skill => counts[skill] > 0)
+  if (!grown.length) return null
+  return (
+    <section className="pc-growth" aria-label="오늘 자란 것">
+      <ul className="pc-growth-list">
+        {grown.map((skill, i) => {
+          const { Art, en, ko } = GROWTH_VIEW[skill]
+          return (
+            <li key={skill} className="pc-growth-item" data-skill={skill} aria-label={`${ko} ${counts[skill]}번`}>
+              <CutPaper kind="tag" seed={17 + i * 11} fill="var(--pc-paper)" aspect={2.6} lift={2} className="pc-growth-tag" aria-hidden="true" onPointerDown={react()}>
+                <span className="pc-growth-row">
+                  <span className="pc-growth-art pc-sized"><Art /></span>
+                  <span className="pc-growth-en" lang="en">{en}</span>
+                  <span className="pc-growth-dots">{Array.from({ length: Math.min(counts[skill], GROWTH_DOTS_MAX) }, (_, dot) => <span key={dot} className="pc-growth-dot" />)}</span>
+                </span>
+              </CutPaper>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+/**
+ * 책 쪽들에서 표지 후보를 뽑는다. 낱말 그림을 무대 위에 올리는 쪽(wordArt — 섬 2 책)의 그림은 빈 무대 배경이라 표지가 되지 않는다(27차 /dev/play-day 빈 표지).
+ * 그런 쪽은 그 쪽 낱말의 종이 그림(WORD_ART)을 후보로 쓰고, 없으면 건너뛴다 — 다 없으면 덮인 책 그림이 선다.
+ */
+type CoverWord = { word: string; picture?: { src: string; x: number; y: number; columns: number; rows: number } }
+export function bookPageCovers(pages: readonly { image: string; line?: { text: string }; wordArt?: boolean; words?: readonly CoverWord[] }[], flat: (src: string) => string, table: Readonly<Record<string, string>> = WORD_ART): string[] {
+  return pages.flatMap((page, index) => page.wordArt ? (page.words ?? []).flatMap(w => { const src = wordArt(w.word, true, table) ?? (w.picture ? spriteCell(w.picture, flat) : null); return src ? [src] : [] }) : page.image ? [flat(reviewedStoryImage(page.image, index, page.line?.text ?? ''))] : [])
+}
+
+/** 낱말 그림판(가로세로 칸)의 한 칸을 표지 후보 주소로 — 주소 뒤 #cell=x,y,가로칸,세로칸(그림 파일 받기에는 영향이 없다) */
+export function spriteCell(picture: NonNullable<CoverWord['picture']>, flat: (src: string) => string = s => s): string {
+  return `${flat(picture.src)}#cell=${picture.x},${picture.y},${picture.columns},${picture.rows}`
+}
+export function parseCell(src: string): { url: string; x: number; y: number; columns: number; rows: number } | null {
+  const m = /^(.*)#cell=(\d+),(\d+),(\d+),(\d+)$/.exec(src)
+  if (!m) return null
+  const [x, y, columns, rows] = m.slice(2).map(Number)
+  return columns > 1 && rows > 1 && x < columns && y < rows ? { url: m[1], x, y, columns, rows } : null
+}
+
+/** 가운데 책 표지 — 후보를 차례로 읽어 보고, 그림을 못 읽으면 다음 후보로. 다 없으면 null(덮인 책 그림). */
+export function coverCandidates(bookCover: string | null, fallbacks: readonly string[] = []): string[] {
+  const all = [bookCover, ...fallbacks].filter((src): src is string => !!src && src.trim() !== '')
+  return all.filter((src, i) => all.indexOf(src) === i)
+}
+function useCover(list: readonly string[]): { src: string | null; fail: () => void } {
+  const key = list.join('|')
+  const [failed, setFailed] = useState<{ key: string; n: number }>({ key, n: 0 })
+  const n = failed.key === key ? failed.n : 0
+  return { src: list[n] ?? null, fail: () => setFailed({ key, n: n + 1 }) }
+}
+
+function Cover({ src, onFail, on }: { src: string; onFail: () => void; on?: boolean }) {
+  // 표지는 <img> 로 그린다 — 배경 그림은 못 읽어도 알 길이 없어 빈 종이로 남았다(16차 표 5)
+  // eslint-disable-next-line @next/next/no-img-element
+  const cell = parseCell(src)
+  // 그림판 한 칸(섬 2 낱말 그림): 종이 바탕 가운데 정사각 칸으로 오려 보인다. 못 읽었는지는 숨긴 <img> 로 안다.
+  if (cell) return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover" data-cover-cell="" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fbf4e4' }}>
+    <span aria-hidden="true" style={{ width: '82%', aspectRatio: '1', backgroundImage: `url(${cell.url})`, backgroundSize: `${cell.columns * 100}% ${cell.rows * 100}%`, backgroundPosition: `${cell.x / (cell.columns - 1) * 100}% ${cell.y / (cell.rows - 1) * 100}%` }} />
+    <img src={cell.url} alt="" hidden style={{ display: 'none' }} onError={onFail} />
+  </span>
+  return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover"><img className="pc-complete-cover-img" src={src} alt="" draggable={false} onError={onFail} /></span>
 }
 
 /**
@@ -93,11 +184,14 @@ function useRewardSounds() {
   return ref
 }
 
-function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
+function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, coverFallbacks, metBefore, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
   const artOn = useGameArtOn()
   const labels = useFirstTimes('complete')
   const fresh = wordsNew !== null && wordsNew > 0 ? wordsNew : null
-  const met = metWordsOf(course)
+  const met = metWordsOf(course, metBefore)
+  const before = metBefore ? new Set(metBefore.map(word => word.toLowerCase())) : null
+  const isNew = (word: string) => !!before && !before.has(word.toLowerCase())
+  const cover = useCover(coverCandidates(bookCover, coverFallbacks))
   const backdrop = useBackdrop()
   const blank = useLayer('prop-bookblank')
   // 보상 장면(2.5초) — 그 안에 누르면 0.2초 안에 끝 상태로(건너뛰기). 끝나면 표식을 지운다.
@@ -129,9 +223,9 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
             // 게임 그림: 홈 「오늘의 책」과 같은 두꺼운 종이 책(책등·책장 두께·풀밭 받침)에 표지를 붙인다(r4 §4 — 받침 없이 뜬 평면 카드였다)
             ? <span className="ph-tbook-art pc-complete-blank" data-papercut-book="cover">
                 <img className="ph-tbook-blank" src={blank.src} alt="" aria-hidden="true" data-game-layer={blank.key} draggable={false} />
-                <span className="ph-tbook-art-front">{bookCover ? <span className="pc-complete-cover pc-complete-cover-on" style={{ backgroundImage: `url(${bookCover})` }} /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}</span>
+                <span className="ph-tbook-art-front">{cover.src ? <Cover key={cover.src} src={cover.src} onFail={cover.fail} on /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}</span>
               </span>
-            : bookCover ? <span className="pc-complete-cover" data-papercut-book="cover" style={{ backgroundImage: `url(${bookCover})` }} /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}
+            : cover.src ? <Cover key={cover.src} src={cover.src} onFail={cover.fail} /> : <span className="pc-sized pc-complete-cover-art"><ClosedBook /></span>}
           <span className="pc-complete-stamp pc-sized"><Stamp /></span>
         </span>
       </div>
@@ -139,8 +233,16 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
       {/* 오늘 만난 낱말 — 앞 땅에 받침을 대고 선 오린 글자(정본 §4.4) · 누르면 글자가 연기한다 */}
       <div className="pc-complete-met" lang="en" aria-hidden="true">
         {/* 오린 글자는 도장과 함께 일어서 보상 2.5초 안에 다 선다(정본 §6 보상 길이) */}
-        {met.map((word, i) => <PaperCutWord key={word} word={word} base standDelay={1300 + i * 120} standStep={30} className={`pc-complete-met-word pc-complete-met-${i}`} />)}
+        {met.map((word, i) => (
+          <span key={word} className="pc-complete-met-slot" data-new={isNew(word) || undefined}>
+            <PaperCutWord word={word} base standDelay={1300 + i * 120} standStep={30} className={`pc-complete-met-word pc-complete-met-${i}`} />
+            {isNew(word) && <span className="pc-complete-met-new pc-sized"><PaperStar /></span>}
+          </span>
+        ))}
       </div>
+      {/* 화면 읽기: 오늘 만난 낱말 목록(처음 만난 것 표시) — 눈에는 위 오린 글자 */}
+      {met.length > 0 && <ul className="pc-sr kids-sr" aria-label="오늘 만난 낱말">{met.map(word => <li key={word} lang="en">{word}{isNew(word) ? <span lang="ko"> (처음)</span> : null}</li>)}</ul>}
+      <PaperTodayGrowth kinds={course.activities.map(activity => activity.kind)} />
 
       <nav className="pc-complete-actions" aria-label="다음에 할 것">
         <span className="pc-complete-action pc-complete-action-pip">

@@ -1,0 +1,285 @@
+{
+  "model": "GPT-6",
+  "reviewed_at": "2026-12-23T03:59:01Z",
+  "stories": [
+    {
+      "id": "unit-fit-sky-things",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "4쪽의 파란 빗방울과 5쪽의 빨간 컵이 선명하다. 7쪽 “Is it the moon?”은 흰 달걀을 보고 던진 질문이고 8쪽에서 바로 답한다. 보기 중 컵은 5쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-colors",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "1~3쪽 물감 통은 왼쪽부터 빨강·파랑·노랑, 초록·주황·분홍, 갈색·검정·하양 순이다. 핍은 분홍색이고 해·모자·달걀 중 초록 모자는 5쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-numbers",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "별 두 개, 초록 모자 두 개, 달걀 한 개와 두 개가 각각 맞다. 3쪽 돗자리 위쪽과 양쪽 아래에 컵이 하나씩 있어 이 보기만 세 개다."
+    },
+    {
+      "id": "unit-fit-animals",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "주황 고양이, 갈색 개, 노란 새, 흑백 소, 갈색 곰이 보인다. 5~6쪽은 청록색 물고기를 두고 묻고 답하며, 보기 중 노란 새는 3쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-my-room",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "6쪽 “The cat is in the box!”에서 고양이 얼굴과 열린 빈 상자는 좌우로 떨어져 있다. 상자 안에 있지는 않지만 고양이가 보이는 선택지는 6쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-first-picnic",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "해 아래 노란 주머니를 든 핍, 컵 세 개, 비, 열린 문, 네 식구와 주머니 한 개가 차례로 보인다. 3~5쪽 중 문 앞에 선 핍은 5쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-body-friends",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "7쪽 “My hand is on my head!”에서 손바닥은 머리 왼편의 별도 칸에 있고 머리에 닿지 않는다. 2쪽의 눈 두 개는 귀·입과 구별된다."
+    },
+    {
+      "id": "unit-fit-my-family",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "파란 옷의 남자아이와 노란 옷의 여자아이가 보인다. 가족 네 명에 아기 한 명을 더하면 다섯이며, 보기 중 노란 옷은 4쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-breakfast",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "빵·밥·우유·달걀·물이 구별되고 6쪽 촛불 케이크가 7쪽 가족 옆에 다시 나온다. 우유와 물을 제외하면 빵은 1쪽에만 있다."
+    },
+    {
+      "id": "unit-fit-move-together",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "5쪽 “Up, up, I am up!”에는 위쪽 화살표와 구름만 있고 일어난 아이가 없다. 3쪽에는 아이가 빵을 두 손으로 들고 먹는 모습이 뚜렷하다."
+    },
+    {
+      "id": "unit-fit-big-small",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "7쪽 “The small mouse is in the small box!”에서 쥐는 작은 상자 왼쪽의 별도 칸에 있고 상자는 테이프로 봉해져 있다. 보기 중 쥐는 2쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": false,
+      "verdict": "fail",
+      "why": "3쪽 “I sit in the red car.”와 6쪽 “I sit down on my bed.” 모두 아이가 따로 놓인 걸상에 앉아 있다. 7쪽 고양이도 눈을 뜨고 있다. 차에 탄 아이를 보여 주는 보기가 없다."
+    },
+    {
+      "id": "unit-fit-dress-up",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "5쪽 “My hat is on my hair.”는 모자와 머리카락이 따로 있고 착용 위치는 영어로 on my head가 자연스럽다. 6쪽 “I run in my yellow shoes!”에서 달리는 아이가 신은 신발은 남색이다."
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "1쪽 “The bird is in the tree.”부터 새와 나무가 별개다. 2~4쪽도 물속·상자 안·침대 위 관계가 없고 6쪽 “It is in my shoe!”의 쥐는 신발 밖에 있다. 물고기는 보기 중 2쪽에만 있다."
+    },
+    {
+      "id": "unit-fit-warm-cold",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "3쪽 “My water is cold.”와 5쪽 “The rain is cold.”에는 찬 온도를 알릴 단서가 없다. 6쪽 “Mom and I sit with a hot cup.”에는 엄마와 김 나는 컵만 있고 함께 앉은 아이가 없다."
+    },
+    {
+      "id": "unit-fit-feelings",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "5쪽 “Mom and I eat a cake!”에는 엄마 얼굴과 온전한 케이크만 보인다. 아이도 먹는 동작도 없다. 보기 중 3쪽에만 아이 뺨에 눈물이 있다."
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "6쪽 “The bird and I are happy!”에서 아이는 눈을 감고 활짝 웃지만, 새는 3쪽과 똑같이 부리를 벌리고 서 있어 기쁜 표정이나 행동이 분명하지 않다. 노란 신발은 5쪽에만 있다."
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "5쪽 “It is cold in the rain.”에는 눈송이와 겨울옷만 있다. 6쪽 “I am sad in the cold rain.”과 8쪽 “I am happy in the rain!”에도 얼굴만 있고 비가 없다."
+    },
+    {
+      "id": "unit-fit-hands-help",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "4쪽 “Her arm is up!”과 6쪽 “His arm is up!”에는 부모의 얼굴과 화살표만 보인다. 7쪽 “Up, up, our arms are up!”에도 팔이 하나뿐이다. 엄마에게 묻는 대사는 보기 중 3쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-feet-go",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "6쪽 “The horse can run, run, run!”에서 말은 서 있고 아이만 달린다. 7쪽 “I sit down, and my legs sleep.”은 앉아 있는 모습뿐이며 다리가 저리다는 뜻이라면 fall asleep이 자연스럽다."
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "2~5쪽은 정면을 보는 눈과 신체 부위가 따로 있고, 7쪽 “Mom can see my ear!”도 엄마가 아이의 귀를 보는 장면 없이 정면 얼굴과 귀만 나란히 있다. 다리 그림은 보기 중 3쪽뿐이다."
+    },
+    {
+      "id": "unit-fit-night-day",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "3쪽 “My legs are hot in the sun.”에는 다리 하나와 해만 있어 열감이 드러나지 않는다. 6쪽 “My legs and I can sleep.”은 자기 다리를 별도의 잠자는 주체로 나열해 일상 영어로 어색하다."
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "5쪽 “My arm is up, and I eat cake!”에는 굽힌 팔과 촛불 케이크만 있고 먹는 사람이 없다. 우유가 주전자에서 컵으로 흐르는 모습은 2쪽에만 보인다."
+    },
+    {
+      "id": "unit-fit-together-review",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "4쪽 “We run with our legs!”는 달리는 아이 한 명과 다리 한쪽, 5쪽 “We sit down.”은 걸상에 앉은 아이 한 명과 화살표다. 여러 사람이 함께 하는 동작이 보이지 않는다."
+    },
+    {
+      "id": "unit-fit-color-room",
+      "picture_match": false,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": false,
+      "verdict": "fail",
+      "why": "2~5쪽은 물건이 각각 분리돼 있다. 4쪽 “My yellow shoe is in the box.”의 신발은 빈 상자 옆이라 ‘어디에’의 정답을 그림으로 확인할 수 없다. 6쪽 “My legs are in blue shoes.”는 신발을 신는 부위를 legs로 표현해 어색하다."
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "1~6쪽의 달걀 하나, 케이크 둘, 컵 셋, 물고기·팔·다리 각 둘은 맞다. 7쪽 “We eat, and we are happy!”에서는 한 아이만 빵을 먹고 옆의 웃는 얼굴은 먹고 있지 않다."
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "3쪽 “Dad is in the car.”의 아빠는 차와 별도 칸에 있고 4쪽 “Mom and the baby are in the car.”에는 차가 없다. 7쪽 “The baby can sleep.”에서 이불을 덮고 자는 사람은 아기 옆의 큰 아이다."
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "5쪽 “The brown horse can run on four legs.”에서 갈색 말의 다리 넷은 보이지만 네 발을 모두 딛고 서 있어 달리기는 보이지 않는다. 개의 늘어진 귀와 쥐의 큰 둥근 귀에 비해 고양이 귀가 작다."
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "8쪽 “Up and down, my brother is happy!”에는 웃는 얼굴과 위쪽 화살표만 있고 아래 방향이나 오르내리는 동작이 없다. 5쪽 빨간 컵에만 뜨거운 김이 난다."
+    },
+    {
+      "id": "unit-fit-island-review",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "3쪽 “A horse runs on its legs.”에는 가만히 서 있는 갈색 말과 파란 운동화를 신은 사람 다리가 나란히 있다. 말이 달리는 모습은 없다. 파란 빗방울은 4쪽에서만 보인다."
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "2·3·5쪽의 말·쥐·새는 달리는 모습이 아니다. 6쪽 “I run in two yellow shoes!”에는 노란 신발 두 짝만 있고 달리는 아이가 없다. 질문이 묻는 신발 두 짝은 6쪽에만 있다."
+    }
+  ]
+}

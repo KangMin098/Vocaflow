@@ -11,7 +11,7 @@ import { bankOf } from '@/components/csat/bundle/Takeaway'
 import { criterionViewOf } from '../criteria/my-criteria'
 import { TEACHING_MODELS } from '../teaching-contract'
 import built from '../method/ledger/criteria.json'
-import { endingLines, isProvisionalTakeaway, isTakeawayLine, LEGACY_V1_LINES, LEGACY_V2_DRAFT_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
+import { endingLines, isProvisionalTakeaway, isTakeawayLine, LEGACY_V1_LINES, LEGACY_V2_DRAFT_LINES, RETIRED_V2_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
 
 import blank from '../bundles/blank-01.lecture.json'
 import gist from '../bundles/gist-01.lecture.json'
@@ -84,7 +84,7 @@ describe('가져갈 한 줄 — 정본', () => {
 
   it('후렴 = 한 줄 — 모든 묶음 강의의 후렴 · 맺음이 그 유형의 새 한 줄, 문항 강의의 맺음은 새 한 줄 또는 조건 갈래 맺음(core + but)이고 옛 v1 글자는 남지 않는다', () => {
     const dir = path.resolve(__dirname, '..')
-    const legacy = new Set([...Object.keys(LEGACY_V1_LINES), ...Object.keys(LEGACY_V2_DRAFT_LINES)])
+    const legacy = new Set([...Object.keys(LEGACY_V1_LINES), ...Object.keys(LEGACY_V2_DRAFT_LINES), ...Object.keys(RETIRED_V2_LINES)])
     // 본질만 따로 쓴 자리도 옛 글자가 남지 않는다 — 18:15 고침에서 그대로 둔 본질은 제외
     const nowCores = new Set(Object.values(TAKEAWAYS).map((t) => t.core))
     const legacyCores = new Set([...legacy].map((l) => l.slice(0, l.indexOf('. ') + 1)).filter((c) => !nowCores.has(c)))
@@ -124,6 +124,12 @@ describe('가져갈 한 줄 — 정본', () => {
       }
     }
     expect(endings).toBeGreaterThan(600)
+  })
+
+  it('화면에 줄이 나오는 유형은 모두 빈 곳 재료가 있다 — 없으면 채우기도 다시 떠올리기도 열리지 않는다', () => {
+    expect(Object.keys(TAKEAWAYS).filter((id) => !TAKEAWAYS[id].fill)).toEqual([])
+    // 떠올리기는 본질 마디의 빈 곳 하나 — 틀린 조각이 다른 마디의 정답과 겹치면 답이 둘이 된다
+    for (const [id, t] of Object.entries(TAKEAWAYS)) expect(new Set([...t.fill!.holes, ...t.fill!.decoys.map((d) => d.text)]).size, id).toBe(2 + t.fill!.decoys.length)
   })
 
   it('비울 두 낱말은 한 줄 안에 한 번씩만 나오고, 틀린 조각은 정답 조각과 겹치지 않으며 왜 아닌지 한 문장을 갖는다', () => {

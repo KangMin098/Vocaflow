@@ -7,6 +7,7 @@ import { savePlayLearningSchedule } from './learning-schedule-actions'
 import { submitPlayRecall, submitPlayReview } from './review-actions'
 import { beginKidsBookRead, beginKidsCourse, equipKidsRoomItem, purchaseKidsRoomItem, recordKidsBookPage, reloadKidsRewards, setKidsDailyLimit } from './rewards-actions'
 import { reloadPlayWorksheets } from './worksheets-actions'
+import { submitPlayUnitCheck } from './unit-check-actions'
 
 export const serverActionPort: PlayCommands = {
   createProfile: createKidsProfile, selectProfile: selectKidsProfile, loadProgress: loadKidsProgress, saveProgress: saveKidsProgress,
@@ -16,4 +17,5 @@ export const serverActionPort: PlayCommands = {
   saveLearningSchedule: savePlayLearningSchedule, submitReview: submitPlayReview, submitRecall: submitPlayRecall,
   reloadRewards: reloadKidsRewards, beginCourse: beginKidsCourse, purchaseRoomItem: purchaseKidsRoomItem, equipRoomItem: equipKidsRoomItem,
   setDailyLimit: setKidsDailyLimit, beginBookRead: beginKidsBookRead, recordBookPage: recordKidsBookPage, reloadWorksheets: reloadPlayWorksheets,
+  submitUnitCheck: submitPlayUnitCheck,
 }

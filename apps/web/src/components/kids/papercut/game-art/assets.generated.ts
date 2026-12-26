@@ -43,7 +43,7 @@ export const GAME_ASSETS = {
   'prop-crayon': { src: '/kids/papercut/prop-crayon.webp', w: 204, h: 512, bytes: 23250 },
   'prop-conch': { src: '/kids/papercut/prop-conch.webp', w: 485, h: 512, bytes: 41798 },
   'prop-megaphone': { src: '/kids/papercut/prop-megaphone.webp', w: 401, h: 512, bytes: 37030 },
-  'prop-openbook': { src: '/kids/papercut/prop-openbook.webp', w: 512, h: 362, bytes: 32126 },
+  'prop-openbook': { src: '/kids/papercut/prop-openbook.webp', w: 512, h: 512, bytes: 231272 },
   'stage-stump-island1': { src: '/kids/papercut/stage-stump-island1.webp', w: 1536, h: 1024, bytes: 173082 },
   'stage-line-island1': { src: '/kids/papercut/stage-line-island1.webp', w: 1536, h: 1024, bytes: 126942 },
   'stage-desk-island1': { src: '/kids/papercut/stage-desk-island1.webp', w: 1536, h: 1024, bytes: 94912 },

@@ -1,0 +1,1567 @@
+{
+ "model": "gpt-6.3-astra",
+ "reasoning_effort": "medium",
+ "cli": "codex-cli 0.169.0 exec --sandbox read-only --ephemeral",
+ "at": "2026-12-21T04:13:39.553Z",
+ "kind": "ai_review",
+ "prompt": "scripts/play/precheck/_REVIEW_PROMPT.md",
+ "chunks": 6,
+ "units": [
+  {
+   "unit_id": "i2-l06-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "7. fun은 추상적인 개념으로, 그림만으로 의미를 명확하게 식별하기 어렵습니다."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft). back, bark, bank 모두 a를 포함하며 /ɹ/과 /ŋ/의 유무만으로 정답을 고를 수 있어 짧은 a 소리의 판별력이 약합니다."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft). thin, think, thing 모두 i가 /ɪ/이며, 정답은 어말 /n/, /ŋk/, /ŋ/의 차이로 결정됩니다. thing의 ng는 기본 n 소리 /n/도 아닙니다."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "⑤ 약한 문제. shop·sharp·hop 모두 /ɑ/를 포함하며, /ʃ/와 /ɹ/의 유무만으로 정답을 고를 수 있어 짧은 o 소리를 직접 변별하지 않는다."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "⑤ 약한 문제. spot·sport·pot 모두 모음 철자가 o이며, /s/와 /ɹ/의 유무만으로 정답을 고를 수 있어 짧은 o 규칙을 몰라도 된다."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "⑤ 약한 문제. zero만 2음절이고 blow·dear는 1음절이며 모음과 끝소리 구성도 달라, 첫소리 /z/를 몰라도 정답을 구별할 수 있다."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "⑤ 약한 문제. voice·chase·force의 모음이 각각 /ɔɪ/·/eɪ/·/ɔɹ/로 달라, 첫소리 /v/를 몰라도 모음만으로 정답을 고를 수 있다."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "⑤ 경미: you, air, eye의 모음이 모두 달라 첫소리 y /j/를 몰라도 모음만으로 정답을 고를 수 있음."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "① click은 /kl/로 시작하며 복습 대상인 j·z·w·v·y·x·qu 중 어느 글자도 포함하지 않음."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "① spend는 /sp/로 시작하며 복습 대상인 j·z·w·v·y·x·qu 중 어느 글자도 포함하지 않음."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "⑤ 경미: brush, run, rush 모두 짧은 u /ʌ/를 공유해 자음만으로 정답을 고를 수 있음."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "⑤ 경미: such, touch, much 모두 /ʌtʃ/로 끝나 첫 자음만으로 정답이 결정됨."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "⑤ 경미: wet, web, well 모두 /wɛ/로 시작해 끝 자음만으로 정답이 결정됨."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "⑤ 경미: guess, less, leg 모두 /ɛ/를 공유해 짧은 e 소리를 구별할 필요가 없음."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "⑤ 경미: had, has, hat 모두 /hæ/로 시작해 짧은 a를 구별하지 않고 끝 자음만으로 풀 수 있음."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "⑤ 경미: click, kick, thick 모두 /ɪk/로 끝나 짧은 i를 구별하지 않고 첫소리만으로 풀 수 있음."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5(경미): catch, match, march 모두 /tʃ/로 끝나므로 첫소리와 모음만으로 정답을 고를 수 있음."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5(경미): spring, strong, string 모두 ng /ŋ/로 끝나므로 끝소리 규칙을 몰라도 정답을 고를 수 있음."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5(경미): three, tree, free 모두 /ɹi/가 같아 첫 자음 /f/만 알아도 정답을 고를 수 있음. r 이어 소리 구별이 필요하지 않음."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5(경미): greet, great, green 모두 gr /ɡɹ/로 시작하므로 모음과 끝소리만으로 정답을 고를 수 있음."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "1: scare는 /sk/로 시작하지만 철자가 sc로, 명시된 sk·sm·sn·sp·st·sw에 포함되지 않음. 학습어 score처럼 sc도 허용한다면 focus에 명시할 필요가 있음."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "1: scream의 첫 자음군은 scr /skɹ/로, 명시된 두 자음 이어 소리 범위를 벗어남."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5(경미): spice, spin, spine 모두 sp /sp/로 시작하므로 모음과 끝소리만으로 정답을 고를 수 있음."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5(경미): pound, round, sound 모두 /aʊnd/가 같아 첫 자음만으로 정답을 고를 수 있음."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5(경미): most, past, post 모두 st /st/로 끝나므로 첫소리와 모음만으로 정답을 고를 수 있음."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5(경미): tree, true, truth 모두 tr /tɹ/로 시작하므로 모음과 끝소리만으로 정답을 고를 수 있음."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5(경미): spine, spice, space 모두 sp /sp/로 시작하므로 모음과 끝소리만으로 정답을 고를 수 있음."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5(경미): pound, round, sound 모두 /aʊnd/가 같아 첫 자음만으로 정답을 고를 수 있음."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): say, safe, sale all have /eɪ/. The final /l/ alone identifies sale."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): way, wave, cave all have /eɪ/. Consonants alone distinguish wave."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): plate, place, late all use a_e /eɪ/. Only consonants distinguish them."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): line, lie, fine all have /aɪ/. Consonants alone distinguish line."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): hole, hold, home all have /oʊ/. The ending alone determines the answer."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): bone, phone, cone all use o_e /oʊ/. Only the initial consonant differs."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): huge is the only option ending in /dʒ/. The child can choose it using the final consonant without decoding u_e."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): cool, rule, pool all rhyme /ul/. Initial /r/ alone identifies rule."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): complete is the only option ending in /t/, so the e_e vowel need not be decoded. Its rule key also says u_e despite the actual e_e spelling."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): shake, shape, shade all use a_e /eɪ/. Only the final consonant differs."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): cage, cave, cake all use a_e /eɪ/. Only the final consonant differs."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): cage, cake, came all use a_e /eɪ/. Only the final consonant differs."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): side, site, size all use i_e /aɪ/. Only the final consonant differs."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): hole, hold, hope all have /oʊ/. The ending alone determines the answer."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): cool, rule, roof all have /u/ in the supplied IPA. Consonants alone distinguish rule."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): make, may, day all have /eɪ/. Initial and final consonant cues alone identify may."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): cool, poor, pool all contain oo and share /u/ in the supplied IPA. Initial and final consonants alone identify pool."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): art, arm, heart all share /ɑɹ/. The initial and final consonants alone identify art."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): dark, mark, park all share -ark /ɑɹk/. Only the initial consonant determines the answer."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "1: warn has /ɔɹ/ but uses war, outside the stated or·oar·our spelling patterns."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

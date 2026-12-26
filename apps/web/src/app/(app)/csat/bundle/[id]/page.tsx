@@ -26,6 +26,7 @@ import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadCsatItemExplain } from '@/lib/csat/learner'
 import { railExams } from '@/lib/csat/rail-data'
 import { teachingModelOf } from '@/lib/csat/teaching-contract'
+import { getGateLecture } from '@/lib/csat/method/gate-lectures'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
@@ -80,7 +81,7 @@ export default async function CsatBundlePage({ params }: { params: Promise<{ id:
 
   return (
     <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 묶음</>}>
-      <BundleFlow bundle={bundle} signedIn={viewer != null} paperCatalog={catalog} entries={bundleEntries()} />
+      <BundleFlow bundle={bundle} signedIn={viewer != null} paperCatalog={catalog} entries={bundleEntries()} gateLecture={getGateLecture(bundle.typeId)} />
     </CsatShell>
   )
 }

@@ -1,0 +1,365 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.916Z",
+ "series": [
+  {
+   "series_id": "author:all-children-reading-cambodia",
+   "verdict": "reject",
+   "reason": "All Children Reading - Cambodia는 사업·단체 이름으로 개인 글쓴이가 아니고 시리즈 근거도 없음",
+   "members": [
+    {
+     "book_id": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    },
+    {
+     "book_id": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+     "keep": false,
+     "order": null,
+     "reason": "묶음 reject"
+    }
+   ]
+  },
+  {
+   "series_id": "author:kanchan-bannerjee",
+   "verdict": "accept",
+   "reason": "7권 모두 Kanchan Bannerjee 글",
+   "members": [
+    {
+     "book_id": "b0cfe86a-9950-41d5-a574-729bf69e4221",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "e4886200-0a88-4863-9324-b004f98238be",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    },
+    {
+     "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+     "keep": true,
+     "order": 6,
+     "reason": ""
+    },
+    {
+     "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+     "keep": true,
+     "order": 7,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:nina-orange",
+   "verdict": "accept",
+   "reason": "5권 모두 written by Nina Orange(Africa Unity Race는 Ursula Nafula와 공동 글쓴이)",
+   "members": [
+    {
+     "book_id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:rohini-nilekani",
+   "verdict": "accept",
+   "reason": "5권 모두 Rohini Nilekani 글",
+   "members": [
+    {
+     "book_id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "e7439829-20fa-44d8-8938-88d67b4beffe",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "38215e15-e68d-45e1-85d9-31036008d353",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:sam-wilson",
+   "verdict": "accept",
+   "reason": "Book Dash 5권 모두 Written by Sam Wilson",
+   "members": [
+    {
+     "book_id": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    },
+    {
+     "book_id": "70744de7-e574-4399-b392-e3668bdeb9f5",
+     "keep": true,
+     "order": 5,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:marion-drew",
+   "verdict": "accept",
+   "reason": "4권 모두 written by Marion Drew",
+   "members": [
+    {
+     "book_id": "9068c946-3273-4d20-9850-ea5a2e941174",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:natasha-sharma",
+   "verdict": "accept",
+   "reason": "4권 모두 Natasha Sharma 글",
+   "members": [
+    {
+     "book_id": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:shabnam-minwalla",
+   "verdict": "accept",
+   "reason": "4권 모두 written by Shabnam Minwalla",
+   "members": [
+    {
+     "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    },
+    {
+     "book_id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+     "keep": true,
+     "order": 4,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:diane-awerbuck",
+   "verdict": "accept",
+   "reason": "Julia Loves Books·How Do You Eat?는 Diane Awerbuck 글로 확인 — How do you sleep?는 근거가 엇갈려 두 사본 모두 뺌",
+   "members": [
+    {
+     "book_id": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+     "keep": false,
+     "order": null,
+     "reason": "Book Dash 판권에 Diane Awerbuck은 편집자(Edited by)로만 나오고 글쓴이가 불분명 — 같은 작품 사본과 함께 뺌"
+    },
+    {
+     "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+     "keep": false,
+     "order": null,
+     "reason": "같은 작품(How Do You Sleep?)의 다른 사본이 글쓴이 근거가 엇갈려 둘 다 뺌"
+    },
+    {
+     "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:jaco-jacobs",
+   "verdict": "accept",
+   "reason": "3권 모두 written by Jaco Jacobs(LAPA 기증 동물 유래담)",
+   "members": [
+    {
+     "book_id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "21c1471d-5314-417c-93f8-e2c1e2fa5b79",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

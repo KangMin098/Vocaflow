@@ -233,7 +233,7 @@ describe('PlayExpedition postcard read-aloud recording (device only)', () => {
     await flush()
     const pairs = host.querySelectorAll('.play-postcard-thennow .play-then-now')
     expect(pairs).toHaveLength(1)
-    expect(pairs[0].textContent).toContain('9일')
+    expect(pairs[0].textContent).toContain('9 days')
     expect(pairs[0].querySelectorAll('button')).toHaveLength(2)
     // 녹음이 하나뿐이거나 7일이 안 된 곳은 지난 목소리 하나와 안내
     const last = host.querySelector('.play-postcard-voice-last')!

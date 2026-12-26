@@ -1,0 +1,358 @@
+{
+ "batches": [
+  {
+   "label": "5권(4 ASB · Bloom 1권 열쇠 없음)",
+   "at": "2026-12-21T21:44:13.142Z",
+   "books": [
+    {
+     "id": "45579",
+     "title": "I Lost My Puppy",
+     "author": "Vuyiswa Kubalasa",
+     "illustrator": "Vuyiswa Kubalasa",
+     "year": 2023,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "45579"
+      ]
+     },
+     "book_id": "46ea5250-0d41-4b94-ac0c-5fd7f416864f",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "32011",
+     "title": "Can you see them?",
+     "author": "Little Zebra Books",
+     "illustrator": "Leo Daly and Magriet Brink",
+     "year": 2018,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "32011"
+      ]
+     },
+     "book_id": "8178ca5c-26f6-441c-a3ec-020074a7d2e1",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "21486",
+     "title": "What Is Green",
+     "author": "Elias Macuacua",
+     "illustrator": "Wiehan de Jager, Rijuta Ghate and Jesse Breytenbach",
+     "year": 2017,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "21486"
+      ]
+     },
+     "book_id": "23056e1a-02d5-450f-b4a3-423e0d327057",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "9266",
+     "title": "What Colors Do You Like?",
+     "author": "Annet Ssebaggala",
+     "illustrator": "Sandy Lightly, Catherine Groenewald, Wiehan de Jager, Sue Kramer, Rijuta Ghate and Amir Bachir Ant&Atilde;&sup3;nio Necas",
+     "year": 2014,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "9266"
+      ]
+     },
+     "book_id": "2906deca-444e-414c-b82c-3ae6cc33a317",
+     "action": "넣음(queued)"
+    }
+   ]
+  },
+  {
+   "label": "14권",
+   "at": "2026-12-21T21:48:35.571Z",
+   "books": [
+    {
+     "id": "7449",
+     "title": "Where is the Rat?",
+     "author": "Ritah Katetemera",
+     "illustrator": "Michael Nakuwa, Benjamin Mitchley, Wiehan de Jager, Bronwen Heath, Catherine Groenewald and Rijuta Ghate",
+     "year": 2014,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "7449"
+      ]
+     },
+     "book_id": "594ccde3-8659-4613-9bbc-b6879b449878",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "50635",
+     "title": "Ennie the elephant",
+     "author": "Mufunwa Queeneth Khashane",
+     "illustrator": "Mufunwa Queeneth Khashane",
+     "year": 2025,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "50635"
+      ]
+     },
+     "book_id": "2c8240df-6a0d-4137-ac98-70230057eac0",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "48623",
+     "title": "My family and pets.",
+     "author": "Leynette Coetzer",
+     "illustrator": "Anjee Howley, Wiehan de Jager and Kathy Arbuckle",
+     "year": 2024,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "48623"
+      ]
+     },
+     "book_id": "fcc0b8c5-79cc-4f97-a257-ea1028925129",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "39401",
+     "title": "Khady's Trip to the Market",
+     "author": "Zara Elmi",
+     "illustrator": "Julia Brown",
+     "year": 2022,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "39401"
+      ]
+     },
+     "book_id": "2032edab-a395-4e2c-8742-c27beff2d7ff",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "49581",
+     "title": "My school uniform",
+     "author": "African Storybook, Clare Verbeek, Thembani Dladla and Zanele Buthelezi",
+     "illustrator": "Mlungisi Dlamini",
+     "year": 2018,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "49581"
+      ]
+     },
+     "book_id": "fd2d88a0-8df9-41e9-bbef-c523b15b3963",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "9761",
+     "title": "My Picture Reading Book",
+     "author": "Illustration - Alice Toich, Wiehan de Jager, N/A and Joseph Ejoyi",
+     "illustrator": "Alice Toich, Wiehan de Jager, N/A and Joseph Ejoyi",
+     "year": 2015,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "9761"
+      ]
+     },
+     "book_id": "1f96190b-7912-461c-a8de-fc9086d4e72c",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "9765",
+     "title": "We Play to Learn",
+     "author": "Jacan Oyenya Ismail",
+     "illustrator": "Wiehan de Jager, Catherine Groenewald, N/A, Felicity Bell and Vusi Malindi",
+     "year": 2015,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "9765"
+      ]
+     },
+     "book_id": "655bb0f3-2072-4b2c-90f0-cd9bcd181d57",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "9756",
+     "title": "My Vocabulary Book",
+     "author": "Yiiki Jackson",
+     "illustrator": "Karen Lilje, Wiehan de Jager, N/A and Catherine Groenewald",
+     "year": 2015,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "9756"
+      ]
+     },
+     "book_id": "7a79ffcf-49e9-4e6c-9594-fb85cdf61432",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "9733",
+     "title": "Domestic Birds",
+     "author": "Illustration - Wiehan de Jager and N/A",
+     "illustrator": "Wiehan de Jager and N/A",
+     "year": 2015,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "9733"
+      ]
+     },
+     "book_id": "9902fc9b-969f-43f6-a49b-89546c06cce2",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "33047",
+     "title": "I like",
+     "author": "Busisiwe Nombuso and Silindile Immaculate Mtsweni",
+     "illustrator": "Wiehan de Jager",
+     "year": 2019,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "33047"
+      ]
+     },
+     "book_id": "dfbcf2c4-00eb-4900-8ea3-7d8ee2bf5250",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "7259",
+     "title": "Children Like to Play",
+     "author": "Annet Ssebaggala",
+     "illustrator": "Sue Kramer, Wiehan de Jager, Mlungisi Dlamini, Angie & Upesh, Eden Daniels, Felicity Bell and Catherine Groenewald",
+     "year": 2014,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "7259"
+      ]
+     },
+     "book_id": "0465b125-a4db-450e-863b-92e51834a4e4",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "13998",
+     "title": "We Have Fun",
+     "author": "Phellow Mmbuni",
+     "illustrator": "PHELLOW MMBUNI",
+     "year": 2015,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "13998"
+      ]
+     },
+     "book_id": "95a814fd-e791-434a-803c-2693c3561684",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "33035",
+     "title": "Day with my doll",
+     "author": "SophyMasimula FikileLekhuleni",
+     "illustrator": "Natalie Propa",
+     "year": 2019,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "33035"
+      ]
+     },
+     "book_id": "3c3cb594-cf48-44fc-8283-1bde5e9b83e5",
+     "action": "넣음(queued)"
+    },
+    {
+     "id": "6369",
+     "title": "Fruits",
+     "author": "Ritah Katetemera",
+     "illustrator": "Wiehan de Jager and Catherine Groenewald",
+     "year": 2014,
+     "license": "CC BY 4.0",
+     "evidence": "Creative Commons: Attribution 4.0",
+     "ok": true,
+     "seed": {
+      "inserted": 1,
+      "skipped": 0,
+      "insertedIds": [
+       "6369"
+      ]
+     },
+     "book_id": "8c6d750d-c9cf-4b89-94fb-34bf1821d68e",
+     "action": "넣음(queued)"
+    }
+   ]
+  }
+ ]
+}

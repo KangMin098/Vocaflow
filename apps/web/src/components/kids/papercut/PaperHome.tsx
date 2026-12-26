@@ -24,6 +24,7 @@ import {
 import { ArtSvg } from './art/paper'
 import { WordToys, type WordToySpec } from './game-art/WordToys'
 import { wordArt } from './game-art/word-art'
+import { NewWordsSign } from './PaperDecodeCheck'
 
 type Kind = KidsActivity['kind']
 type Thing = 'listen' | 'sound' | 'write' | 'speak' | 'read' | 'flower'
@@ -356,7 +357,7 @@ function homeToysOf(artOn: boolean): WordToySpec[] | null {
   ]
 }
 
-function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio }: PaperHomeProps) {
+function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio, onNewWords }: PaperHomeProps) {
   const artOn = useGameArtOn()
   // 세계 이벤트(날씨·깜짝 손님) — 오늘 날짜는 여기서 한 번 읽어 넘긴다(이벤트 계산은 날짜를 받는다)
   const [today] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })
@@ -479,7 +480,7 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
       <div className="pc-layer pc-layer-far">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 0 }}>
           {farArt
-            ? <img className="ph-game-far" src={farArt.src} width={farArt.w} height={farArt.h} alt="" draggable={false} data-react="sea" data-game-layer="home1-far" />
+            ? <img className="ph-game-far" src={farArt.src} width={farArt.w} height={farArt.h} alt="" draggable={false} data-game-layer="home1-far" />
             : <div className="ph-sea-wrap">
                 <Sheet d={SEA} fill="var(--ph-sea)" className="ph-sea" react="sea">
                   {WAVES.map(w => <path key={w} d={w} fill="none" stroke="var(--pc-paper)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.85" />)}
@@ -605,6 +606,8 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
             </span>
           )}
 
+          {/* 보완 10.4: 섬 3 끝(또는 유닛 넷 뒤 다시) 「New words!」 표지 — 권할 때만 서고, 길·책·코스는 그대로 열려 있다 */}
+          {onNewWords && <span className="ph-at ph-place ph-newwords" style={at(27, 50, '10vmin')}><NewWordsSign onOpen={() => { hopThen(); onNewWords() }} /></span>}
           {shopOpen && onShop && (
             <span className="ph-at ph-place ph-shop" style={at(64, 1, '15vmin')}>
               <button type="button" className="ph-btn pc-touch" aria-label="금화 쓰는 곳" data-destination="shop" onClick={event => place(event, onShop)}>

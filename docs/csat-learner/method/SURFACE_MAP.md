@@ -896,3 +896,20 @@
 | 34 | 지시어 선행사 앞당김 / 받을 말보다 지시어가 먼저 온다 | `criteria.<type>.entry` |
 | 35 | 연결어의 방향과 앞뒤 내용이 어긋난다 | `criteria.<type>.method` |
 | 40 | 겹치는 낱말이 단서가 아니라 미끼다 | `criteria.<type>.entry` |
+
+## 각인 층 새 표면(seq 12 A2 · A3 · 2026-12-22) — 손으로 쓴 방법 문장 0
+
+새 표면의 방법 글자는 모두 원장에서 읽는다(손으로 쓴 방법 문장 추가 0). 화면 꼬리표 · 조작 안내만 코드에 있다.
+
+| 표면 | 화면 글자 | 원장 키 | 판단 전/뒤 |
+|---|---|---|---|
+| `components/csat/imprint/TypeGate.tsx` 자막 1박 | 유형 꼬리표 · 뿌리 이름 | `roots.json roots[].name` (꼬리표 `lib/csat/imprint/roots.ts TYPE_NAME`) | 전 |
+| 〃 자막 2박 | 뿌리 동작 한 문장 | `roots.json roots[].act` | 전 |
+| 〃 자막 끝 박 | 유형 본질 | `criteria.<type>.essence` (판단 전 조각 `CriteriaSlice.essence`) | 전 |
+| 〃 걸음 조각 | 걸음 이름(기본 갈래 차례) | `criteria.<type>.method[].say` · `entry.otherwise.then_method_index` | 전 |
+| 〃 잠금 조각 | 「오답이 만들어지는 법 · 가져갈 한 줄은 … 판단한 뒤에 열려요」 | 라벨 — 제외(방법 문장 아님) | 전 |
+| 〃 무대 예문 | 지은 영어 문장 | `lib/csat/imprint/samples.ts GATE` (원장 아님 · 기출 원문 아님) | 전 |
+| `components/csat/theater/LedgerProcess.tsx` 걸음 띠 | 걸음 이름 | `criteria.<type>.method[].say` | 전 |
+| `components/csat/theater/ProcessReveal.tsx` 줄 그림 | 「내가 짚은 곳」 · 「근거 자리」 · 기기 문제지 원문 | 라벨 — 제외 · 원문은 학습자 기기에서만(D15) | 뒤 |
+
+판단 전 조각(`sliceOfCriteria`)에 `essence` 를 더했다 — 유형 수준 문장이라 문항 정답이 아니다. 오답 물음 · 통념 · 조건 · 한 줄은 그대로 공개 뒤(`lureBundleOf`)에만 실린다(`chunk-leak.mjs` 로 확인).

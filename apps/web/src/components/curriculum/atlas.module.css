@@ -57,30 +57,35 @@
   gap: 8px 24px;
   margin-top: 24px;
 }
+/* Tines 알약 짝 — 진한 보라 알약(주) + 보라 테두리 알약(보조). 각진 검정 버튼 + 밑줄 링크였다(2026-12-22 참조 홈 대조). */
 .actions a {
-  color: var(--t1);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  padding: 0 22px;
+  border: 1.5px solid var(--p);
+  border-radius: 999px;
+  color: var(--p);
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: var(--fs-15);
+  text-decoration: none;
+  transition: background var(--dur-normal), color var(--dur-normal);
+}
+.actions a:hover {
+  background: var(--tint-lavender);
 }
 .actions a:first-child {
-  color: var(--bg);
-  background: var(--t1);
-  text-decoration: none;
   min-height: 52px;
-  border-radius: var(--r-md);
-  padding: 12px 22px;
-  transition: background var(--dur-normal);
+  color: var(--on-p);
+  background: var(--p);
 }
 .actions a:first-child::after {
   content: '→';
-  font-size: var(--fs-20);
-  margin-left: 12px;
+  font-size: var(--fs-17);
+  margin-left: 4px;
 }
 .actions a:first-child:hover {
   color: var(--on-p);
   background: var(--p);
+  opacity: 0.9;
 }
 .actions a:focus-visible,
 .hero a:focus-visible,
@@ -345,7 +350,13 @@
   letter-spacing: -0.03em;
   margin: 36px 0 8px;
 }
-.mapPage [data-testid='course-progress'],
+/* 과정 구획은 Tines 옅은 초록 면(CourseProgress variant=map) — 흰 상자만 이어지던 지도에 색 구획 리듬 */
+.mapPage [data-testid='course-progress'] {
+  background: var(--tint-green);
+  border: 0;
+  border-radius: 20px;
+  padding: 28px 32px;
+}
 .mapBlock {
   background: var(--bg);
   border: 1px solid var(--atlas-edge);
@@ -361,12 +372,15 @@
   background: var(--tint-lavender);
   box-shadow: inset 4px 0 var(--p);
 }
+/* 「이렇게 배워요」 세 걸음 = Tines 옅은 색 면 셋(선 하나로 갈라지던 칸 · 2026-12-21) */
 .band .demo li {
   border: 0;
-  border-top: 1px solid var(--atlas-edge);
-  padding: 20px 0;
-  border-radius: 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--tint-lavender);
 }
+.band .demo li:nth-child(3n + 2) { background: var(--tint-green); }
+.band .demo li:nth-child(3n) { background: var(--tint-peach); }
 .demo li > p:first-child {
   color: var(--t1);
   font-size: var(--fs-17);
@@ -393,9 +407,14 @@
 }
 .band [aria-labelledby='band-open'] dl {
   max-width: none;
-  background: var(--atlas-sheet);
-  border-radius: var(--r-xl);
-  padding: 24px;
+  /* Tines 수치 띠 — 회색 종이 대신 라벤더 색 면, 숫자는 크게 */
+  background: var(--tint-lavender);
+  border-radius: 20px;
+  padding: 28px 32px;
+}
+.band [aria-labelledby='band-open'] dd {
+  font-size: 40px;
+  line-height: 1.1;
 }
 .band [aria-labelledby='band-open'] li {
   border-left: 4px solid var(--p);
@@ -511,5 +530,48 @@
 @media (max-width: 1120px) {
   .navItem > svg:first-child {
     display: none;
+  }
+}
+
+/* Tines 눈썹 · 제목 대비(2026-12-21) — 모노 대문자 눈썹, 굵은 산세리프 제목 안의 세리프 한 낱말 */
+.mapHeading p.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mapHeading h1 .soft {
+  font-family: var(--font-serif), var(--font-ko-display), serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* 머리 첫 줄 = Tines 모노 눈썹(과정 지도 .mapHeading p.eyebrow 와 같은 문법) */
+.copy > p:first-child {
+  font-family: var(--font-mono), var(--font-body), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 오늘 화면 머리 — Tines 제품 화면의 머리 면처럼 큰 색 면 안에 제목과 그림을 둔다(PC).
+   바로 아래 무늬 띠가 라벤더라 머리는 복숭아로 갈라 둔다. 줄 대신 면이 경계라 아래 선은 지운다. */
+@media (min-width: 1024px) {
+  .hero[data-scene='today']:not([data-compact='true']) {
+    padding: 40px 48px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--tint-peach);
+  }
+}
+/* 사다리 지도 = Tines 옅은 색 면(흰 테두리 상자 → 28px 노랑 면 · PC). 고른 칸(라벤더)과 옆 설명 판이 면 위에서 또렷하다. */
+@media (min-width: 1024px) {
+  .mapBlock {
+    padding: 36px 40px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--tint-yellow);
   }
 }

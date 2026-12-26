@@ -89,7 +89,7 @@ export function ContinueCard({ text }: ContinueCardProps) {
       <div
         className="flex items-center justify-center gap-2 p-3 font-display text-[14px] font-[700] text-[var(--on-p)] transition-all duration-[var(--dur-normal)]"
         style={{
-          background: 'linear-gradient(135deg, var(--p) 0%, var(--p-dark) 100%)',
+          background: 'var(--p)',
         }}
       >
         <Play size={14} strokeWidth={2.5} fill="currentColor" aria-hidden="true" />

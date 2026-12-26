@@ -18,6 +18,7 @@ import {
   type PageNotes,
   type PlayGuidePack,
 } from './guide-pack'
+import { surfaceWords } from '../play-content/word-tokens'
 
 export interface DraftPage {
   page: number // 0부터 — 꾸러미 쪽 번호와 같다
@@ -100,8 +101,9 @@ const countRe = (re: RegExp, s: string) => (s.match(re) ?? []).length
 function repeatedFrame(pages: DraftPage[]): { frame: string; pages: number } | null {
   const m = new Map<string, number>()
   for (const p of pages) {
-    const w = p.text.toLowerCase().match(/[a-z']+/g)
-    if (!w || w.length < 2) continue
+    // 겉 낱말(surfaceWords) — 문장 틀은 글에 보이는 꼴 그대로(don't 한 낱말), 굽은 따옴표도 같게.
+    const w = surfaceWords(p.text)
+    if (w.length < 2) continue
     const f = w.slice(0, 2).join(' ')
     m.set(f, (m.get(f) ?? 0) + 1)
   }

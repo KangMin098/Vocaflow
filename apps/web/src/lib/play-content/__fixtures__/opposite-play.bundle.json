@@ -1,0 +1,621 @@
+{
+ "bundle": {
+  "book_id": "468710dc-f493-4220-a351-b51025cb6f57",
+  "revision": 1,
+  "status": "draft",
+  "elements": {
+   "try": {
+    "kind": "repeat",
+    "note_ko": "up에 손을 올리고 down에 손을 내리며 따라 말해 보세요."
+   },
+   "level": 1,
+   "story": {
+    "source": "original"
+   },
+   "words": [
+    "up",
+    "down",
+    "big",
+    "small",
+    "hat",
+    "cup"
+   ],
+   "schema": "vocaflow/play-book-bundle@1",
+   "series": {
+    "id": "theme:island-1",
+    "kind": "theme",
+    "name": "Sound Island stories",
+    "order": 29,
+    "judged": []
+   },
+   "opening": {
+    "word": "up",
+    "illustration": 0
+   },
+   "premeet": {
+    "met": [
+     "box",
+     "cold",
+     "cup",
+     "down",
+     "hat",
+     "hot",
+     "this",
+     "up"
+    ],
+    "names": [],
+    "words": [
+     {
+      "page": 1,
+      "word": "go",
+      "clips": [
+       "word/go",
+       "word/go@468710dc-f493-4220-a351-b51025cb6f57"
+      ],
+      "layer": "story"
+     }
+    ]
+   },
+   "release": "dev",
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "narration": [
+    {
+     "set": "clear",
+     "page": 1,
+     "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/page-01-80e75caa65ff.wav",
+     "model": "gemini-3.8-flash-tts",
+     "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+     "sha256": "80e75caa65fff813f57176e4aed0e05d52f5f32c968f710341d4eb1e91359758",
+     "seconds": 2.6,
+     "sentence_starts": [
+      {
+       "start": 0,
+       "sentence": "p01s1"
+      }
+     ]
+    },
+    {
+     "set": "clear",
+     "page": 2,
+     "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/page-02-a979df096e18.wav",
+     "model": "gemini-3.8-flash-tts",
+     "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+     "sha256": "a979df096e189a46f178ea3b9ae031dc9ed2ff4e7b3e547e7e81535999429c03",
+     "seconds": 3.24,
+     "sentence_starts": [
+      {
+       "start": 0,
+       "sentence": "p02s1"
+      }
+     ]
+    },
+    {
+     "set": "clear",
+     "page": 5,
+     "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/page-05-ca18322563a0.wav",
+     "model": "gemini-3.8-flash-tts",
+     "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+     "sha256": "ca18322563a05825c9586e498578cfccbefa0ce2266a95c4fd27f69594cf6725",
+     "seconds": 2.04,
+     "sentence_starts": [
+      {
+       "start": 0,
+       "sentence": "p05s1"
+      }
+     ]
+    },
+    {
+     "set": "clear",
+     "page": 6,
+     "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/page-06-d21809cde110.wav",
+     "model": "gemini-3.8-flash-tts",
+     "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+     "sha256": "d21809cde1102364b8e3ec2144119a7489c05bc426859bb40ab01c5d3b8ba7d2",
+     "seconds": 3.85,
+     "sentence_starts": [
+      {
+       "start": 0,
+       "sentence": "p06s1"
+      },
+      {
+       "start": 1.752,
+       "sentence": "p06s2"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "answer": 1,
+     "choices": [
+      2,
+      3
+     ],
+     "prompt_ko": "작은 상자가 나온 그림은?"
+    },
+    {
+     "answer": 1,
+     "choices": [
+      0,
+      1,
+      4
+     ],
+     "prompt_ko": "아래로 내려가는 그림은?"
+    },
+    {
+     "answer": 0,
+     "choices": [
+      5,
+      4
+     ],
+     "prompt_ko": "파란 모자가 나온 그림은?"
+    }
+   ],
+   "talk_card": {
+    "answer_en": "Go up!",
+    "question_ko": "손을 위로 올리며 뭐라고 할까요?"
+   },
+   "page_words": [
+    {
+     "page": 1,
+     "text": "Go up, up, up!",
+     "words": [
+      "go",
+      "up"
+     ]
+    },
+    {
+     "page": 2,
+     "text": "Go down, down, down!",
+     "words": [
+      "go",
+      "down"
+     ]
+    },
+    {
+     "page": 3,
+     "text": "This box is big.",
+     "words": [
+      "this",
+      "box",
+      "is",
+      "big"
+     ]
+    },
+    {
+     "page": 4,
+     "text": "This box is small.",
+     "words": [
+      "this",
+      "box",
+      "is",
+      "small"
+     ]
+    },
+    {
+     "page": 5,
+     "text": "This cup is hot.",
+     "words": [
+      "this",
+      "cup",
+      "is",
+      "hot"
+     ]
+    },
+    {
+     "page": 6,
+     "text": "Cold, cold! My blue hat!",
+     "words": [
+      "cold",
+      "my",
+      "blue",
+      "hat"
+     ]
+    },
+    {
+     "page": 7,
+     "text": "Cold? This cup is hot!",
+     "words": [
+      "cold",
+      "this",
+      "cup",
+      "is",
+      "hot"
+     ]
+    }
+   ],
+   "read_aloud": {
+    "version": 1,
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       3
+      ],
+      "evidence": {
+       "basis": "text",
+       "quote": "This cup is hot.",
+       "illustration": 4
+      },
+      "prompt_ko": "뜨거운 컵은 어느 그림일까요?"
+     }
+    ],
+    "point_only": [
+     "go"
+    ],
+    "question_judges": [
+     {
+      "at": "2026-12-21T22:39:53.892Z",
+      "sha": "446dc588c3c86a4f648f46d29443f26d201e2c5e2fec989d9e0be0c2982c636c",
+      "kind": "ai_review",
+      "note": "질문 작성 · 1회차",
+      "actor": "claude-r5-own-2",
+      "model": "claude-opus-5-5",
+      "verdict": "agree"
+     },
+     {
+      "at": "2026-12-21T22:49:25.249Z",
+      "sha": "446dc588c3c86a4f648f46d29443f26d201e2c5e2fec989d9e0be0c2982c636c",
+      "kind": "ai_review",
+      "note": "정답 모른 채 풀어 일치(qid 0)",
+      "actor": "codex-r5-r2",
+      "model": "GPT-6",
+      "verdict": "agree"
+     }
+    ],
+    "text_picture_judges": [
+     {
+      "at": "2026-12-21T22:39:53.892Z",
+      "sha": "6d1f68fb4eb0f27ca85fff81c0010a3e149e7a8385d33934e6687dd4eec30c66",
+      "kind": "ai_review",
+      "actor": "claude-r5-own-2",
+      "model": "claude-opus-5-5",
+      "verdict": "agree"
+     },
+     {
+      "at": "2026-12-21T22:39:49.494Z",
+      "sha": "6d1f68fb4eb0f27ca85fff81c0010a3e149e7a8385d33934e6687dd4eec30c66",
+      "kind": "ai_review",
+      "actor": "codex-r5-own",
+      "model": "GPT-6",
+      "verdict": "agree"
+     }
+    ]
+   },
+   "word_count": 30,
+   "narration_v2": {
+    "schema": "vocaflow/play-narration@2",
+    "direction": {
+     "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+     "pace": "slow",
+     "grade": "B",
+     "title": "Opposite Play",
+     "flavor": "everyday",
+     "say_as": [],
+     "schema": "vocaflow/play-narration@2",
+     "status": "draft",
+     "book_id": "468710dc-f493-4220-a351-b51025cb6f57",
+     "narrator": "warm",
+     "refrains": [
+      "p05s1"
+     ],
+     "own_story": true,
+     "sentences": [
+      {
+       "id": "p01s1",
+       "kind": "exclaim",
+       "page": 1,
+       "text": "Go up, up, up!",
+       "style": "A happy little exclamation, bright but gentle.",
+       "speaker": "narrator",
+       "say_text": "Go up, up, up!"
+      },
+      {
+       "id": "p02s1",
+       "kind": "exclaim",
+       "page": 2,
+       "text": "Go down, down, down!",
+       "style": "A happy little exclamation, bright but gentle.",
+       "speaker": "narrator",
+       "say_text": "Go down, down, down!"
+      },
+      {
+       "id": "p03s1",
+       "kind": "statement",
+       "page": 3,
+       "text": "This box is big.",
+       "speaker": "narrator",
+       "say_text": "This box is big."
+      },
+      {
+       "id": "p04s1",
+       "kind": "statement",
+       "page": 4,
+       "text": "This box is small.",
+       "speaker": "narrator",
+       "say_text": "This box is small."
+      },
+      {
+       "id": "p05s1",
+       "kind": "statement",
+       "page": 5,
+       "text": "This cup is hot.",
+       "speaker": "narrator",
+       "say_text": "This cup is hot."
+      },
+      {
+       "id": "p06s1",
+       "kind": "exclaim",
+       "page": 6,
+       "text": "Cold, cold!",
+       "style": "A happy little exclamation, bright but gentle.",
+       "speaker": "narrator",
+       "say_text": "Cold, cold!"
+      },
+      {
+       "id": "p06s2",
+       "kind": "exclaim",
+       "page": 6,
+       "text": "My blue hat!",
+       "style": "A happy little exclamation, bright but gentle.",
+       "speaker": "narrator",
+       "say_text": "My blue hat!"
+      },
+      {
+       "id": "p07s1",
+       "kind": "yesno",
+       "page": 7,
+       "text": "Cold?",
+       "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+       "speaker": "narrator",
+       "say_text": "Cold?"
+      },
+      {
+       "id": "p07s2",
+       "kind": "exclaim",
+       "page": 7,
+       "text": "This cup is hot!",
+       "style": "A happy little exclamation, bright but gentle.",
+       "speaker": "narrator",
+       "say_text": "This cup is hot!",
+       "refrain_of": "p05s1"
+      }
+     ],
+     "characters": [],
+     "drafted_by": "auto"
+    },
+    "sentences": [
+     {
+      "id": "p01s1",
+      "page": 1,
+      "text": "Go up, up, up!",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/16c2ba690d427df1b42c01b4db738a9f757b003aff6177729fe91715c2e7bfc8.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "16c2ba690d427df1b42c01b4db738a9f757b003aff6177729fe91715c2e7bfc8",
+       "made_at": "2026-12-22",
+       "seconds": 2.6
+      },
+      "start": 0,
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s1",
+      "page": 2,
+      "text": "Go down, down, down!",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/a979df096e189a46f178ea3b9ae031dc9ed2ff4e7b3e547e7e81535999429c03.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "a979df096e189a46f178ea3b9ae031dc9ed2ff4e7b3e547e7e81535999429c03",
+       "made_at": "2026-12-22",
+       "seconds": 3.24
+      },
+      "start": 0,
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s1",
+      "page": 3,
+      "text": "This box is big.",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/7b9416e25b302bee74525d65b6688c9e392e681d763dca5145b70f8b2649623e.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "7b9416e25b302bee74525d65b6688c9e392e681d763dca5145b70f8b2649623e",
+       "made_at": "2026-12-22",
+       "seconds": 1.62
+      },
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s1",
+      "page": 4,
+      "text": "This box is small.",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/5f60b95149d238c8b78132dee51def193dcf287febb54c98b8b3997c7dd65619.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "5f60b95149d238c8b78132dee51def193dcf287febb54c98b8b3997c7dd65619",
+       "made_at": "2026-12-22",
+       "seconds": 1.68
+      },
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s1",
+      "page": 5,
+      "text": "This cup is hot.",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/35c9f57f8d7c151bfa2234a659b0a45da3b1398077d766497a67b38ffb2a04a9.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "35c9f57f8d7c151bfa2234a659b0a45da3b1398077d766497a67b38ffb2a04a9",
+       "made_at": "2026-12-22",
+       "seconds": 2.06
+      },
+      "start": 0,
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s1",
+      "page": 6,
+      "text": "Cold, cold!",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/47414756b6e0aa828c702e6f090771d38ac3fae05ef542085cba3b444e00862a.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "47414756b6e0aa828c702e6f090771d38ac3fae05ef542085cba3b444e00862a",
+       "made_at": "2026-12-22",
+       "seconds": 1.4
+      },
+      "start": 0,
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s2",
+      "page": 6,
+      "text": "My blue hat!",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/8d9b3e8a11583f69dc879813cab56f168be1a9a2b98103b8ddbd442624907b83.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "8d9b3e8a11583f69dc879813cab56f168be1a9a2b98103b8ddbd442624907b83",
+       "made_at": "2026-12-22",
+       "seconds": 2.1
+      },
+      "start": 1.752,
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s1",
+      "page": 7,
+      "text": "Cold?",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/10add6676c64e83cb8ebc514b903791fa37837676357563b5af0f6be49d52d48.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "10add6676c64e83cb8ebc514b903791fa37837676357563b5af0f6be49d52d48",
+       "made_at": "2026-12-22",
+       "seconds": 0.66
+      },
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s2",
+      "page": 7,
+      "text": "This cup is hot!",
+      "clear": {
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/468710dc-f493-4220-a351-b51025cb6f57/clear/35c9f57f8d7c151bfa2234a659b0a45da3b1398077d766497a67b38ffb2a04a9.wav",
+       "model": "gemini-3.8-flash-tts",
+       "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+       "voice": "Sulafat",
+       "sha256": "35c9f57f8d7c151bfa2234a659b0a45da3b1398077d766497a67b38ffb2a04a9",
+       "made_at": "2026-12-22",
+       "seconds": 2.06
+      },
+      "speaker": "narrator"
+     }
+    ]
+   },
+   "narration_sets": [
+    "clear"
+   ],
+   "home_mission_ko": "물건을 들어 올렸다 내리며 up, down 말해 보기",
+   "word_count_basis": {
+    "pages": 7,
+    "counts": [
+     30,
+     30
+    ],
+    "method": "pages@1",
+    "excluded": [],
+    "counted_at": "2026-12-21T22:54:51.878Z"
+   }
+  }
+ },
+ "book": {
+  "id": "468710dc-f493-4220-a351-b51025cb6f57",
+  "title": "Opposite Play",
+  "author": "Vocaflow",
+  "cover_image_url": null,
+  "illustrations": [
+   {
+    "alt": "Go up, up, up!",
+    "idx": 0,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-opposite-play/b9bef8743620e5d6dea4e3643c7c516565416cba42c37c0e872af503a534930f.webp",
+    "words": [
+     "up"
+    ],
+    "sha256": "b9bef8743620e5d6dea4e3643c7c516565416cba42c37c0e872af503a534930f"
+   },
+   {
+    "alt": "Go down, down, down!",
+    "idx": 1,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-opposite-play/f21f553df034a7258a7d39fac1819e3831749ae07724915079750711aa1231f8.webp",
+    "words": [
+     "down"
+    ],
+    "sha256": "f21f553df034a7258a7d39fac1819e3831749ae07724915079750711aa1231f8"
+   },
+   {
+    "alt": "This box is big.",
+    "idx": 2,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-opposite-play/a23aeb1860361bb79018084bcec483a9ddb803e3a2a653d23bcb562d0da843de.webp",
+    "words": [
+     "big"
+    ],
+    "sha256": "a23aeb1860361bb79018084bcec483a9ddb803e3a2a653d23bcb562d0da843de"
+   },
+   {
+    "alt": "This box is small.",
+    "idx": 3,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-opposite-play/9e9b34d4f55e275eb130b042c16e868ba64222f750d49916418e9caf4effa0fe.webp",
+    "words": [
+     "small"
+    ],
+    "sha256": "9e9b34d4f55e275eb130b042c16e868ba64222f750d49916418e9caf4effa0fe"
+   },
+   {
+    "alt": "This cup is hot.",
+    "idx": 4,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-opposite-play/76561a262db32ff5205f633b9eaede5e37d0f1ae1ed434961029aa46debfac19.webp",
+    "words": [
+     "hot"
+    ],
+    "sha256": "76561a262db32ff5205f633b9eaede5e37d0f1ae1ed434961029aa46debfac19"
+   },
+   {
+    "alt": "Cold, cold! My blue hat!",
+    "idx": 5,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-opposite-play/a26bb1a8b3a0f7b9e101a1e379f7f726509dd162f5e99d0ad68c5117eec432dd.webp",
+    "words": [
+     "cold"
+    ],
+    "sha256": "a26bb1a8b3a0f7b9e101a1e379f7f726509dd162f5e99d0ad68c5117eec432dd"
+   },
+   {
+    "alt": "Cold? This cup is hot!",
+    "idx": 6,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/island-one-opposite-play/698adab0da9deadd7ad2aa63dea09fd472c0f1dbb22909dbf890eebc04538e82.webp",
+    "words": [
+     "cold",
+     "hot"
+    ],
+    "sha256": "698adab0da9deadd7ad2aa63dea09fd472c0f1dbb22909dbf890eebc04538e82"
+   }
+  ]
+ }
+}

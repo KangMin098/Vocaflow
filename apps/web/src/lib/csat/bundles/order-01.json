@@ -190,14 +190,14 @@
       "pairs": {
         "answer": [
           {
-            "from": "different areas of knowledge",
-            "to": "서로 다른 학문 사이를 잇는다",
+            "from": "bridge gaps between different disciplines",
+            "to": "different areas of knowledge",
             "k": "주어진 글 → (C)",
             "link": "bare"
           },
           {
-            "from": "a non-empirical approach",
-            "to": "답 대신 질문을 던진다",
+            "from": "ask questions rather than",
+            "to": "a non-empirical approach",
             "k": "(C) → (B)",
             "link": "bare"
           },

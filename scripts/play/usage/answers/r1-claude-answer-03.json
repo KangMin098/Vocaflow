@@ -1,0 +1,281 @@
+{
+  "chunk": 3,
+  "books": [
+    {
+      "book_id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "2쪽 diseases·COVID-19, 4쪽 serving spoon 긴 두 문장 등 훈계형 설명 — 섬 1~2 읽어 주기에 길고 추상적",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "Let us 되풀이는 있으나 2·4쪽 긴 설명"
+      }
+    },
+    {
+      "book_id": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~9쪽 물고기 1~10 세기 — 그림만으로 셀 수 있다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~15쪽 과일 이름·수 이름표 — 그림으로 세기 산책에 알맞다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "쪽마다 낱말 하나·짧은 이름표뿐이라 그림이 뜻을 다 싣는다 — 그림 산책에 맞다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    }
+  ]
+}

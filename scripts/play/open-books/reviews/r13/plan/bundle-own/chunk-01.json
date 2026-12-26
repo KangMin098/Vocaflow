@@ -1,0 +1,1069 @@
+{
+ "items": [
+  {
+   "bookId": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+   "title": "Can I Draw It?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Paper and a pencil! Can I draw?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Can I draw the bright sun? I can try!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Can I draw a big tree? Trees grow and grow!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Can I draw a red car? I think Dad can drive it!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Can I draw a long road? I think a car can travel on it."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Can I draw a pretty red rose? I can try!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "This is a baby. Can the baby draw?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The baby and a pencil! Try it, brave baby!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I think the baby can draw the sun. We can draw and draw!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "baby",
+    "big",
+    "can",
+    "car",
+    "dad",
+    "draw",
+    "drive",
+    "i",
+    "is",
+    "it",
+    "long",
+    "on",
+    "paper",
+    "pencil",
+    "pretty",
+    "red",
+    "sun",
+    "the",
+    "think",
+    "this",
+    "tree",
+    "try",
+    "we"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "baby",
+    "big",
+    "brave",
+    "bright",
+    "can",
+    "car",
+    "dad",
+    "draw",
+    "drive",
+    "grow",
+    "i",
+    "it",
+    "long",
+    "on",
+    "paper",
+    "pencil",
+    "pretty",
+    "red",
+    "road",
+    "rose",
+    "sun",
+    "the",
+    "think",
+    "this",
+    "travel",
+    "tree",
+    "trees",
+    "try",
+    "we"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "baby",
+     "page": 7
+    },
+    {
+     "word": "brave",
+     "page": 8
+    },
+    {
+     "word": "bright",
+     "page": 2
+    },
+    {
+     "word": "car",
+     "page": 4
+    },
+    {
+     "word": "dad",
+     "page": 4
+    },
+    {
+     "word": "draw",
+     "page": 1
+    },
+    {
+     "word": "drive",
+     "page": 4
+    },
+    {
+     "word": "grow",
+     "page": 3
+    },
+    {
+     "word": "on",
+     "page": 5
+    },
+    {
+     "word": "paper",
+     "page": 1
+    },
+    {
+     "word": "pencil",
+     "page": 1
+    },
+    {
+     "word": "pretty",
+     "page": 6
+    },
+    {
+     "word": "road",
+     "page": 5
+    },
+    {
+     "word": "rose",
+     "page": 6
+    },
+    {
+     "word": "sun",
+     "page": 2
+    },
+    {
+     "word": "think",
+     "page": 4
+    },
+    {
+     "word": "this",
+     "page": 7
+    },
+    {
+     "word": "travel",
+     "page": 5
+    },
+    {
+     "word": "tree",
+     "page": 3
+    },
+    {
+     "word": "trees",
+     "page": 3
+    },
+    {
+     "word": "try",
+     "page": 2
+    },
+    {
+     "word": "we",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "bookId": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+   "title": "Can I Choose My Lunch?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Mom, can I choose lunch?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Pizza? Can I choose pizza?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Salad? Can I choose salad?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Hot soup? Can I choose soup?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "A hamburger? Can I choose a hamburger?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "A chocolate cookie? Can I choose a cookie?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "A cake! Can I change lunch to cake?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Mom, is cake lunch? Can I choose cake?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "can",
+    "i",
+    "is",
+    "lunch",
+    "mom",
+    "to"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "cake",
+    "can",
+    "change",
+    "choose",
+    "cookie",
+    "hamburger",
+    "hot",
+    "i",
+    "lunch",
+    "mom",
+    "pizza",
+    "salad",
+    "soup",
+    "to"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "cake",
+     "page": 7
+    },
+    {
+     "word": "change",
+     "page": 7
+    },
+    {
+     "word": "choose",
+     "page": 1
+    },
+    {
+     "word": "cookie",
+     "page": 6
+    },
+    {
+     "word": "hamburger",
+     "page": 5
+    },
+    {
+     "word": "hot",
+     "page": 4
+    },
+    {
+     "word": "lunch",
+     "page": 1
+    },
+    {
+     "word": "mom",
+     "page": 1
+    },
+    {
+     "word": "pizza",
+     "page": 2
+    },
+    {
+     "word": "salad",
+     "page": 3
+    },
+    {
+     "word": "soup",
+     "page": 4
+    },
+    {
+     "word": "to",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+   "title": "An Autumn Party",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a yellow sun. I want an autumn party!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "First, I need a bag. Can we go to the market?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I want orange juice and a watermelon!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I want pizza. I remember the pizza store!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a guitar. Can we play it at the party?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a white rabbit. Is it ready?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see rain. Hurry, hurry!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a house. Our party can start inside!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "at",
+    "autumn",
+    "bag",
+    "can",
+    "first",
+    "go",
+    "house",
+    "i",
+    "inside",
+    "is",
+    "it",
+    "need",
+    "orange",
+    "play",
+    "rain",
+    "ready",
+    "remember",
+    "see",
+    "start",
+    "store",
+    "sun",
+    "the",
+    "to",
+    "want",
+    "we",
+    "white",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "at",
+    "bag",
+    "can",
+    "first",
+    "go",
+    "guitar",
+    "house",
+    "hurry",
+    "i",
+    "inside",
+    "it",
+    "juice",
+    "market",
+    "need",
+    "orange",
+    "party",
+    "pizza",
+    "play",
+    "rabbit",
+    "rain",
+    "ready",
+    "remember",
+    "see",
+    "start",
+    "store",
+    "sun",
+    "the",
+    "to",
+    "want",
+    "watermelon",
+    "we",
+    "white",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 1
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "bag",
+     "page": 2
+    },
+    {
+     "word": "go",
+     "page": 2
+    },
+    {
+     "word": "guitar",
+     "page": 5
+    },
+    {
+     "word": "house",
+     "page": 8
+    },
+    {
+     "word": "hurry",
+     "page": 7
+    },
+    {
+     "word": "inside",
+     "page": 8
+    },
+    {
+     "word": "juice",
+     "page": 3
+    },
+    {
+     "word": "market",
+     "page": 2
+    },
+    {
+     "word": "need",
+     "page": 2
+    },
+    {
+     "word": "party",
+     "page": 1
+    },
+    {
+     "word": "pizza",
+     "page": 4
+    },
+    {
+     "word": "play",
+     "page": 5
+    },
+    {
+     "word": "rain",
+     "page": 7
+    },
+    {
+     "word": "ready",
+     "page": 6
+    },
+    {
+     "word": "remember",
+     "page": 4
+    },
+    {
+     "word": "start",
+     "page": 8
+    },
+    {
+     "word": "store",
+     "page": 4
+    },
+    {
+     "word": "sun",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "watermelon",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "title": "Sell, Sell, Sell!",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "The boy can sell juice. The girl is happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a pen. It is a blue pen."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a bell. It is a yellow bell."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a neck! It is yellow and brown."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see two boys. The boy in blue is happy!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see rain and a boy. He is wet."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "He is wet, but he is happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "blue",
+    "boy",
+    "brown",
+    "but",
+    "can",
+    "girl",
+    "happy",
+    "he",
+    "i",
+    "in",
+    "is",
+    "it",
+    "rain",
+    "see",
+    "sell",
+    "the",
+    "two",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bell",
+    "blue",
+    "boy",
+    "boys",
+    "brown",
+    "but",
+    "can",
+    "girl",
+    "happy",
+    "he",
+    "i",
+    "in",
+    "it",
+    "juice",
+    "neck",
+    "pen",
+    "rain",
+    "see",
+    "sell",
+    "the",
+    "two",
+    "wet",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bell",
+     "page": 3
+    },
+    {
+     "word": "boy",
+     "page": 1
+    },
+    {
+     "word": "boys",
+     "page": 5
+    },
+    {
+     "word": "but",
+     "page": 7
+    },
+    {
+     "word": "girl",
+     "page": 1
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 6
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "juice",
+     "page": 1
+    },
+    {
+     "word": "neck",
+     "page": 4
+    },
+    {
+     "word": "pen",
+     "page": 2
+    },
+    {
+     "word": "rain",
+     "page": 6
+    },
+    {
+     "word": "sell",
+     "page": 1
+    },
+    {
+     "word": "wet",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "69981517-a85e-4cb5-aff6-4765ca95e707",
+   "title": "I Want to Draw Autumn",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see paper. I want to draw autumn!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a yellow pencil. Look at the point!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a green tree. I want to draw a tall tree."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a yellow bird. I want to draw the bird."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a yellow sun. I want to draw the sun."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a soccer ball. I want to draw a football game."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Mom, can I call autumn fall?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Paper and a pencil! I want to draw a fall day."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "at",
+    "autumn",
+    "bird",
+    "call",
+    "can",
+    "day",
+    "draw",
+    "fall",
+    "game",
+    "green",
+    "i",
+    "look",
+    "mom",
+    "paper",
+    "pencil",
+    "point",
+    "see",
+    "sun",
+    "the",
+    "to",
+    "tree",
+    "want",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "at",
+    "ball",
+    "bird",
+    "call",
+    "can",
+    "day",
+    "draw",
+    "fall",
+    "game",
+    "green",
+    "i",
+    "look",
+    "mom",
+    "paper",
+    "pencil",
+    "point",
+    "see",
+    "soccer",
+    "sun",
+    "tall",
+    "the",
+    "to",
+    "tree",
+    "want",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "at",
+     "page": 2
+    },
+    {
+     "word": "ball",
+     "page": 6
+    },
+    {
+     "word": "call",
+     "page": 7
+    },
+    {
+     "word": "day",
+     "page": 8
+    },
+    {
+     "word": "draw",
+     "page": 1
+    },
+    {
+     "word": "fall",
+     "page": 7
+    },
+    {
+     "word": "game",
+     "page": 6
+    },
+    {
+     "word": "look",
+     "page": 2
+    },
+    {
+     "word": "mom",
+     "page": 7
+    },
+    {
+     "word": "paper",
+     "page": 1
+    },
+    {
+     "word": "pencil",
+     "page": 2
+    },
+    {
+     "word": "point",
+     "page": 2
+    },
+    {
+     "word": "soccer",
+     "page": 6
+    },
+    {
+     "word": "sun",
+     "page": 5
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "tree",
+     "page": 3
+    },
+    {
+     "word": "want",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+   "title": "The Evening Song",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is the moon. Can we sing an evening song?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is a yellow bird. Can it fly and sing?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This is a king. Can he sing a long song?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "This is a ring. Is it a wedding ring?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The king and the ring! Can we sing a wedding song?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "This is a red cup. Can the king drink and sing?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "This is a cat. Can the cat climb and sing?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "This is a happy baby. Can the baby sing a song?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The baby and the moon! Sing an evening song, baby!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "baby",
+    "bird",
+    "can",
+    "cat",
+    "cup",
+    "drink",
+    "evening",
+    "happy",
+    "he",
+    "i",
+    "is",
+    "it",
+    "long",
+    "moon",
+    "red",
+    "ring",
+    "sing",
+    "song",
+    "the",
+    "this",
+    "we",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "baby",
+    "bird",
+    "can",
+    "cat",
+    "climb",
+    "cup",
+    "drink",
+    "evening",
+    "fly",
+    "happy",
+    "he",
+    "it",
+    "king",
+    "long",
+    "moon",
+    "red",
+    "ring",
+    "sing",
+    "song",
+    "the",
+    "this",
+    "we",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 1
+    },
+    {
+     "word": "baby",
+     "page": 8
+    },
+    {
+     "word": "climb",
+     "page": 7
+    },
+    {
+     "word": "cup",
+     "page": 6
+    },
+    {
+     "word": "drink",
+     "page": 6
+    },
+    {
+     "word": "evening",
+     "page": 1
+    },
+    {
+     "word": "fly",
+     "page": 2
+    },
+    {
+     "word": "happy",
+     "page": 8
+    },
+    {
+     "word": "he",
+     "page": 3
+    },
+    {
+     "word": "king",
+     "page": 3
+    },
+    {
+     "word": "moon",
+     "page": 1
+    },
+    {
+     "word": "ring",
+     "page": 4
+    },
+    {
+     "word": "sing",
+     "page": 1
+    },
+    {
+     "word": "song",
+     "page": 1
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

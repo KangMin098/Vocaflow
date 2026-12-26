@@ -8,6 +8,8 @@ import { PlayTodayBook } from '../src/components/kids/PlayTodayBook'
 import { GuideBookFlow, type GuideFlowActions } from '../src/components/kids/guide/GuideBookFlow'
 import type { GuideBook } from '../src/components/kids/guide/guide-types'
 import type { GuideView } from '../src/lib/play-content/guide-view'
+import { COURSE_2_TO_5, openedSky, skyShelf } from '../src/lib/play-content/__fixtures__/sky-things-open'
+import { pickTodayBook, withoutAnswers } from '../src/lib/play-content/book-reads'
 
 const fixture = new URLSearchParams(window.location.search).get('fixture')
 const reread = fixture === 'reread'
@@ -89,7 +91,14 @@ const collection: GuideBook[] = fixture === 'collection' || failHistory ? [
     pages: [{ ...book.pages[1], text: VOICE[0].text, voice: [{ ...VOICE[0], clear: null }] }] },
   { ...book, id: 'full', title: 'On My Way', pages: book.pages.slice(2) },
 ] : []
-createRoot(host).render(collection.length || fixture === 'shelf' || fixture === 'shelf-long' || fixture === 'shelf-voice' ? <GuideHomeShelf childId={childId} actions={{
+// /?fixture=sky · sky-meet — 13차: 유닛 맞춤 이야기 sky-things 실제 꾸러미 + 시험 안 낭독 자리(play-audio.test). sky-meet 은 blue 를 모르는 아이 + point_only 미리 만나기.
+const sky = fixture === 'sky' || fixture === 'sky-meet'
+/** spec 이 play-audio.test 에 채우는 1초 무음 wav(8kHz·8bit)의 sha256 — 해시 대조를 지나 실제로 재생되게 */
+const SILENT_WAV_SHA = 'dd9165ab3909873fc83f23fb627ce58f8ad2623d8847dbfcecb8df034ac46131'
+const skyServer = sky ? pickTodayBook(skyShelf(openedSky({ premeetBlue: fixture === 'sky-meet', clipSha: SILENT_WAV_SHA })), { learnedWords: fixture === 'sky-meet' ? COURSE_2_TO_5.filter(w => w !== 'blue') : COURSE_2_TO_5, readBookIds: [], now: new Date('2026-12-23T03:00:00Z'), island: 1 }) : null
+if (sky && !skyServer) throw new Error('sky-things 가 골라지지 않았다')
+createRoot(host).render(skyServer ? <PlayTodayBook childId={childId} pick={withoutAnswers(skyServer)} onRecord={async (id, mode, responses) => { walk.saves.push({ id, mode, responses }) }}
+  onCheck={async (_id, index) => ({ answer: skyServer.book.questions[index].answer })} /> : collection.length || fixture === 'shelf' || fixture === 'shelf-long' || fixture === 'shelf-voice' ? <GuideHomeShelf childId={childId} actions={{
   ...actions, books: async () => collection, mail: async () => [], linkDone: async () => null,
   readBooks: async () => {
     if (failHistory) { failHistory = false; throw new Error('history offline') }

@@ -1,0 +1,1184 @@
+{
+ "word": "pip",
+ "rev": 5,
+ "note": "핍 정본 = Vocaflow-play-papercut art-src/game/ref/ref-pip.png. 분홍 아홀로틀 · 옆 아가미 깃 세 쌍 · 초록 줄무늬 비니 + 노란 조개 · 노란 민소매 · 남색 반바지 · 목걸이 나침반 · 둥근 발 · 뭉툭한 손. 조각마다 뼈 하나(종이 인형식 단단한 묶음).",
+ "jitter_deg": 0.3,
+ "parts": [
+  {
+   "id": "foot",
+   "bone": "foot.R",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.024,
+     0.031,
+     0.013
+    ],
+    "seg": 16,
+    "rings": 10,
+    "squash": 0.5
+   },
+   "at": [
+    0.03,
+    -0.008,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink"
+  },
+  {
+   "id": "leg",
+   "bone": "thigh.R",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.016,
+    "r_top": 0.018,
+    "h": 0.04,
+    "seg": 14,
+    "bevel": 0.002
+   },
+   "at": [
+    0.029,
+    0,
+    0.012
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink"
+  },
+  {
+   "id": "cuff",
+   "bone": "thigh.R",
+   "prim": "lathe",
+   "args": {
+    "profile": [
+     [
+      0.022,
+      0.0
+     ],
+     [
+      0.024,
+      0.004
+     ],
+     [
+      0.024,
+      0.016
+     ]
+    ],
+    "seg": 18,
+    "cap_bottom": true,
+    "cap_top": true,
+    "bevel": 0.001
+   },
+   "at": [
+    0.03,
+    0,
+    0.034
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "navy"
+  },
+  {
+   "id": "shorts",
+   "bone": "hips",
+   "prim": "lathe",
+   "args": {
+    "profile": [
+     [
+      0.044,
+      0.0
+     ],
+     [
+      0.05,
+      0.012
+     ],
+     [
+      0.05,
+      0.03
+     ],
+     [
+      0.047,
+      0.042
+     ]
+    ],
+    "seg": 22,
+    "cap_bottom": true,
+    "cap_top": true,
+    "bevel": 0.001
+   },
+   "at": [
+    0,
+    0,
+    0.042
+   ],
+   "mat": "felt",
+   "color": "navy",
+   "seams": 2,
+   "stitch": "bottom"
+  },
+  {
+   "id": "button",
+   "bone": "hips",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.005,
+     0.0025,
+     0.005
+    ],
+    "seg": 10,
+    "rings": 6
+   },
+   "at": [
+    0,
+    -0.049,
+    0.07
+   ],
+   "mat": "felt",
+   "color": "yellow"
+  },
+  {
+   "id": "lace",
+   "bone": "hips",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.001,
+      0.012
+     ],
+     [
+      0.0,
+      0.0,
+      0.024
+     ]
+    ],
+    "radius": 0.0011,
+    "tseg": 5
+   },
+   "at": [
+    0.035,
+    -0.036,
+    0.046
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "mirror": "x",
+   "mat": "thread",
+   "color": "cream"
+  },
+  {
+   "id": "tank",
+   "bone": "chest",
+   "prim": "lathe",
+   "args": {
+    "profile": [
+     [
+      0.049,
+      0.0
+     ],
+     [
+      0.05,
+      0.02
+     ],
+     [
+      0.047,
+      0.038
+     ],
+     [
+      0.036,
+      0.05
+     ]
+    ],
+    "seg": 22,
+    "cap_bottom": true,
+    "cap_top": true,
+    "bevel": 0.001
+   },
+   "at": [
+    0,
+    0,
+    0.08
+   ],
+   "mat": "felt",
+   "color": "yellow",
+   "seams": 2
+  },
+  {
+   "id": "strap",
+   "bone": "chest",
+   "prim": "strip",
+   "args": {
+    "length": 0.032,
+    "width": 0.012,
+    "folds": 0,
+    "depth": 0,
+    "thick": 0.003
+   },
+   "at": [
+    0.026,
+    0,
+    0.131
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "yellow"
+  },
+  {
+   "id": "neck",
+   "bone": "chest",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.03,
+    "r_top": 0.034,
+    "h": 0.022,
+    "seg": 16,
+    "bevel": 0.001
+   },
+   "at": [
+    0,
+    0,
+    0.122
+   ],
+   "mat": "felt",
+   "color": "pink"
+  },
+  {
+   "id": "cord",
+   "bone": "chest",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      -0.033,
+      0.006,
+      0.134
+     ],
+     [
+      -0.026,
+      -0.03,
+      0.122
+     ],
+     [
+      -0.008,
+      -0.05,
+      0.108
+     ],
+     [
+      0.0,
+      -0.052,
+      0.104
+     ],
+     [
+      0.008,
+      -0.05,
+      0.108
+     ],
+     [
+      0.026,
+      -0.03,
+      0.122
+     ],
+     [
+      0.033,
+      0.006,
+      0.134
+     ]
+    ],
+    "radius": 0.0016,
+    "tseg": 5
+   },
+   "mat": "thread",
+   "color": "yellow-light"
+  },
+  {
+   "id": "compass",
+   "bone": "chest",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.016,
+    "h": 0.004,
+    "seg": 20,
+    "bevel": 0.001
+   },
+   "at": [
+    0,
+    -0.051,
+    0.096
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "jitter": false,
+   "mat": "felt",
+   "color": "navy"
+  },
+  {
+   "id": "compass-face",
+   "bone": "chest",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.0118,
+    "h": 0.0015,
+    "seg": 18
+   },
+   "at": [
+    0,
+    -0.055,
+    0.096
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "jitter": false,
+   "mat": "paper",
+   "color": "cream"
+  },
+  {
+   "id": "needle-n",
+   "bone": "chest",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0.45
+     ],
+     [
+      0,
+      0.9
+     ]
+    ],
+    "size": [
+     0.0042,
+     0.0095
+    ],
+    "thick": 0.0012
+   },
+   "pivot": [
+    0.0021,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0,
+    -0.0568,
+    0.096
+   ],
+   "rot": [
+    90,
+    0,
+    30
+   ],
+   "jitter": false,
+   "mat": "felt",
+   "color": "red"
+  },
+  {
+   "id": "needle-s",
+   "bone": "chest",
+   "prim": "plate",
+   "args": {
+    "shape": "points",
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      -0.45
+     ],
+     [
+      0,
+      -0.9
+     ]
+    ],
+    "size": [
+     0.0042,
+     0.0095
+    ],
+    "thick": 0.0012
+   },
+   "pivot": [
+    0.0021,
+    0.0,
+    0.0
+   ],
+   "at": [
+    0,
+    -0.0568,
+    0.096
+   ],
+   "rot": [
+    90,
+    0,
+    30
+   ],
+   "jitter": false,
+   "mat": "felt",
+   "color": "navy"
+  },
+  {
+   "id": "arm",
+   "bone": "arm.R",
+   "prim": "cylinder",
+   "args": {
+    "r": 0.013,
+    "r_top": 0.015,
+    "h": 0.054,
+    "seg": 12,
+    "bevel": 0.002
+   },
+   "pivot": [
+    0,
+    0,
+    0.054
+   ],
+   "at": [
+    0.046,
+    0,
+    0.122
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink"
+  },
+  {
+   "id": "hand",
+   "bone": "hand.R",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.016,
+     0.014,
+     0.015
+    ],
+    "seg": 14,
+    "rings": 9
+   },
+   "at": [
+    0.074,
+    0,
+    0.064
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink"
+  },
+  {
+   "id": "tail",
+   "bone": "tail.1",
+   "prim": "thread",
+   "args": {
+    "pts": [
+     [
+      0.0,
+      0.03,
+      0.05
+     ],
+     [
+      0.012,
+      0.07,
+      0.052
+     ],
+     [
+      0.04,
+      0.095,
+      0.075
+     ],
+     [
+      0.052,
+      0.092,
+      0.108
+     ],
+     [
+      0.044,
+      0.08,
+      0.128
+     ]
+    ],
+    "radius": 0.013,
+    "tseg": 10
+   },
+   "mat": "felt",
+   "color": "pink"
+  },
+  {
+   "id": "tail-fin",
+   "bone": "tail.1",
+   "prim": "plate",
+   "args": {
+    "shape": "leaf",
+    "n": 22,
+    "size": [
+     0.042,
+     0.03
+    ],
+    "thick": 0.003,
+    "bevel": 0.001
+   },
+   "at": [
+    0.034,
+    0.084,
+    0.085
+   ],
+   "rot": [
+    0,
+    -55,
+    60
+   ],
+   "mat": "felt",
+   "color": "pink-deep"
+  },
+  {
+   "id": "head",
+   "bone": "head",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.078,
+     0.064,
+     0.062
+    ],
+    "seg": 26,
+    "rings": 16
+   },
+   "at": [
+    0,
+    -0.002,
+    0.128
+   ],
+   "mat": "felt",
+   "color": "pink",
+   "seams": 5
+  },
+  {
+   "id": "eye",
+   "bone": "head",
+   "prim": "blob",
+   "args": {
+    "size": [
+     0.0082,
+     0.003,
+     0.0092
+    ],
+    "seg": 12,
+    "rings": 8
+   },
+   "at": [
+    0.033,
+    -0.0575,
+    0.176
+   ],
+   "mirror": "x",
+   "jitter": false,
+   "mat": "felt",
+   "color": "ink"
+  },
+  {
+   "id": "cheek",
+   "bone": "head",
+   "prim": "plate",
+   "args": {
+    "shape": "circle",
+    "n": 18,
+    "size": [
+     0.0105,
+     0.0095
+    ],
+    "thick": 0.0014,
+    "bevel": 0.0004
+   },
+   "at": [
+    0.054,
+    -0.0365,
+    0.16
+   ],
+   "rot": [
+    90,
+    0,
+    46
+   ],
+   "mirror": "x",
+   "jitter": false,
+   "mat": "felt",
+   "color": "rose"
+  },
+  {
+   "id": "beanie",
+   "bone": "head",
+   "prim": "lathe",
+   "args": {
+    "profile": [
+     [
+      0.0755,
+      0.0
+     ],
+     [
+      0.0762,
+      0.02
+     ],
+     [
+      0.071,
+      0.044
+     ],
+     [
+      0.058,
+      0.063
+     ],
+     [
+      0.036,
+      0.075
+     ],
+     [
+      0.012,
+      0.079
+     ],
+     [
+      0.0,
+      0.0795
+     ]
+    ],
+    "seg": 32,
+    "cap_bottom": true,
+    "bevel": 0.0
+   },
+   "at": [
+    0,
+    -0.002,
+    0.212
+   ],
+   "mat": "felt",
+   "color": "green-dark",
+   "seams": 24,
+   "scale": [
+    1,
+    1,
+    0.84
+   ]
+  },
+  {
+   "id": "band",
+   "bone": "head",
+   "prim": "lathe",
+   "args": {
+    "profile": [
+     [
+      0.0775,
+      0.0
+     ],
+     [
+      0.0785,
+      0.003
+     ],
+     [
+      0.0785,
+      0.021
+     ],
+     [
+      0.0775,
+      0.024
+     ]
+    ],
+    "seg": 32,
+    "cap_bottom": true,
+    "cap_top": true
+   },
+   "at": [
+    0,
+    -0.002,
+    0.209
+   ],
+   "mat": "felt",
+   "color": "green-dark",
+   "seams": 30
+  },
+  {
+   "id": "stripe",
+   "bone": "head",
+   "prim": "ring",
+   "args": {
+    "r": 0.0788,
+    "tube": 0.0022,
+    "seg": 32,
+    "tseg": 5
+   },
+   "at": [
+    0,
+    -0.002,
+    0.2165
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "jitter": false,
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "stripe2",
+   "bone": "head",
+   "prim": "ring",
+   "args": {
+    "r": 0.0788,
+    "tube": 0.0022,
+    "seg": 32,
+    "tseg": 5
+   },
+   "at": [
+    0,
+    -0.002,
+    0.2255
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "jitter": false,
+   "mat": "felt",
+   "color": "cream"
+  },
+  {
+   "id": "shell",
+   "bone": "shell",
+   "prim": "plate",
+   "args": {
+    "shape": "fan",
+    "ribs": 7,
+    "n": 60,
+    "size": [
+     0.034,
+     0.034
+    ],
+    "thick": 0.004,
+    "bevel": 0.0012
+   },
+   "at": [
+    0,
+    -0.002,
+    0.272
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "jitter": false,
+   "mat": "felt",
+   "color": "yellow"
+  },
+  {
+   "id": "gill-1",
+   "bone": "gill.R1",
+   "prim": "plate",
+   "args": {
+    "shape": "frond",
+    "lobes": 5,
+    "n": 8,
+    "width": 0.5,
+    "size": [
+     0.04,
+     0.03
+    ],
+    "thick": 0.003,
+    "bevel": 0.0008,
+    "round": true
+   },
+   "pivot": [
+    -0.04,
+    0,
+    0
+   ],
+   "at": [
+    0.07,
+    0.004,
+    0.206
+   ],
+   "rot": [
+    90,
+    -44,
+    -12
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink-deep"
+  },
+  {
+   "id": "gill-2",
+   "bone": "gill.R2",
+   "prim": "plate",
+   "args": {
+    "shape": "frond",
+    "lobes": 5,
+    "n": 8,
+    "width": 0.5,
+    "size": [
+     0.042,
+     0.03
+    ],
+    "thick": 0.003,
+    "bevel": 0.0008,
+    "round": true
+   },
+   "pivot": [
+    -0.042,
+    0,
+    0
+   ],
+   "at": [
+    0.076,
+    0.006,
+    0.184
+   ],
+   "rot": [
+    90,
+    -8,
+    -12
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink-deep"
+  },
+  {
+   "id": "gill-3",
+   "bone": "gill.R3",
+   "prim": "plate",
+   "args": {
+    "shape": "frond",
+    "lobes": 5,
+    "n": 8,
+    "width": 0.5,
+    "size": [
+     0.038,
+     0.03
+    ],
+    "thick": 0.003,
+    "bevel": 0.0008,
+    "round": true
+   },
+   "pivot": [
+    -0.038,
+    0,
+    0
+   ],
+   "at": [
+    0.072,
+    0.006,
+    0.162
+   ],
+   "rot": [
+    90,
+    30,
+    -12
+   ],
+   "mirror": "x",
+   "mat": "felt",
+   "color": "pink-deep"
+  }
+ ],
+ "mouth": {
+  "bone": "head",
+  "at": [
+   0,
+   -0.0592,
+   0.161
+  ],
+  "width": 0.0145,
+  "color": "ink"
+ },
+ "bones": {
+  "root": {
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.04,
+    0
+   ]
+  },
+  "hips": {
+   "head": [
+    0,
+    0,
+    0.05
+   ],
+   "tail": [
+    0,
+    0,
+    0.08
+   ],
+   "parent": "root"
+  },
+  "chest": {
+   "head": [
+    0,
+    0,
+    0.08
+   ],
+   "tail": [
+    0,
+    0,
+    0.128
+   ],
+   "parent": "hips"
+  },
+  "head": {
+   "head": [
+    0,
+    0,
+    0.128
+   ],
+   "tail": [
+    0,
+    0,
+    0.26
+   ],
+   "parent": "chest"
+  },
+  "shell": {
+   "head": [
+    0,
+    0,
+    0.27
+   ],
+   "tail": [
+    0,
+    0,
+    0.3
+   ],
+   "parent": "head"
+  },
+  "gill.R1": {
+   "head": [
+    0.07,
+    0.004,
+    0.206
+   ],
+   "tail": [
+    0.13,
+    0.004,
+    0.246
+   ],
+   "parent": "head"
+  },
+  "gill.R2": {
+   "head": [
+    0.076,
+    0.006,
+    0.184
+   ],
+   "tail": [
+    0.136,
+    0.006,
+    0.192
+   ],
+   "parent": "head"
+  },
+  "gill.R3": {
+   "head": [
+    0.072,
+    0.006,
+    0.162
+   ],
+   "tail": [
+    0.132,
+    0.006,
+    0.137
+   ],
+   "parent": "head"
+  },
+  "gill.L1": {
+   "head": [
+    -0.07,
+    0.004,
+    0.206
+   ],
+   "tail": [
+    -0.13,
+    0.004,
+    0.246
+   ],
+   "parent": "head"
+  },
+  "gill.L2": {
+   "head": [
+    -0.076,
+    0.006,
+    0.184
+   ],
+   "tail": [
+    -0.136,
+    0.006,
+    0.192
+   ],
+   "parent": "head"
+  },
+  "gill.L3": {
+   "head": [
+    -0.072,
+    0.006,
+    0.162
+   ],
+   "tail": [
+    -0.132,
+    0.006,
+    0.137
+   ],
+   "parent": "head"
+  },
+  "arm.R": {
+   "head": [
+    0.046,
+    0,
+    0.122
+   ],
+   "tail": [
+    0.073,
+    0,
+    0.075
+   ],
+   "parent": "chest"
+  },
+  "hand.R": {
+   "head": [
+    0.073,
+    0,
+    0.075
+   ],
+   "tail": [
+    0.078,
+    0,
+    0.058
+   ],
+   "parent": "arm.R"
+  },
+  "arm.L": {
+   "head": [
+    -0.046,
+    0,
+    0.122
+   ],
+   "tail": [
+    -0.073,
+    0,
+    0.075
+   ],
+   "parent": "chest"
+  },
+  "hand.L": {
+   "head": [
+    -0.073,
+    0,
+    0.075
+   ],
+   "tail": [
+    -0.078,
+    0,
+    0.058
+   ],
+   "parent": "arm.L"
+  },
+  "thigh.R": {
+   "head": [
+    0.029,
+    0,
+    0.055
+   ],
+   "tail": [
+    0.029,
+    0,
+    0.014
+   ],
+   "parent": "hips"
+  },
+  "foot.R": {
+   "head": [
+    0.029,
+    0,
+    0.014
+   ],
+   "tail": [
+    0.029,
+    -0.03,
+    0.006
+   ],
+   "parent": "thigh.R"
+  },
+  "thigh.L": {
+   "head": [
+    -0.029,
+    0,
+    0.055
+   ],
+   "tail": [
+    -0.029,
+    0,
+    0.014
+   ],
+   "parent": "hips"
+  },
+  "foot.L": {
+   "head": [
+    -0.029,
+    0,
+    0.014
+   ],
+   "tail": [
+    -0.029,
+    -0.03,
+    0.006
+   ],
+   "parent": "thigh.L"
+  },
+  "tail.1": {
+   "head": [
+    0,
+    0.03,
+    0.05
+   ],
+   "tail": [
+    0,
+    0.08,
+    0.06
+   ],
+   "parent": "hips"
+  }
+ }
+}

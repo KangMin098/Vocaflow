@@ -1,0 +1,2398 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "round": "play-open-books-r13",
+ "source_file": "scripts/play/own-stories/unit-fit3-passed-20261224.json",
+ "source_file_sha256": "c1ba33861228a9c22747308c8d9d5a59763145a5b0befce7fb86e4691abe20b2",
+ "island": 3,
+ "review_kind": "ai_review",
+ "reviewers": [
+  "claude-opus-5-5",
+  "GPT-6 Codex"
+ ],
+ "stories": [
+  {
+   "id": "unit-fit3-i3-l11-u1",
+   "unitNo": 1,
+   "unit": "i3-l11-u1",
+   "title": "Show Me a Ship!",
+   "title_ko": "배를 보여 줘요!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "Dad, can you show me a ship? Can we watch a ship?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "Is it a ship? It is a fish."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "duck"
+      ]
+     },
+     "text": "Is it a ship? It is a yellow duck."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "train"
+      ]
+     },
+     "text": "Is it a ship? It is a train."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "truck"
+      ]
+     },
+     "text": "Is it a ship? It is a truck."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "Is it a ship? It is a yellow shoe."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cookie"
+      ]
+     },
+     "text": "Is it a ship? It is a chocolate cookie."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "boat"
+      ]
+     },
+     "text": "Is it a ship? It is a boat!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "dad",
+       "boat"
+      ]
+     },
+     "text": "Dad, is a boat a ship? Can we watch it?"
+    }
+   ],
+   "question": {
+    "prompt_ko": "오리는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "It is a yellow duck."
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 310,
+   "first_unit": "섬3-1",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l11-u2",
+   "unitNo": 2,
+   "unit": "i3-l11-u2",
+   "title": "Can I Choose My Lunch?",
+   "title_ko": "점심, 내가 골라도 돼요?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom, can I choose lunch?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "pizza"
+      ]
+     },
+     "text": "Pizza? Can I choose pizza?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "salad"
+      ]
+     },
+     "text": "Salad? Can I choose salad?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "soup"
+      ]
+     },
+     "text": "Hot soup? Can I choose soup?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hamburger"
+      ]
+     },
+     "text": "A hamburger? Can I choose a hamburger?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cookie"
+      ]
+     },
+     "text": "A chocolate cookie? Can I choose a cookie?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "A cake! Can I change lunch to cake?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "mom",
+       "cake"
+      ]
+     },
+     "text": "Mom, is cake lunch? Can I choose cake?"
+    }
+   ],
+   "question": {
+    "prompt_ko": "피자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Can I choose pizza?"
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 311,
+   "first_unit": "섬3-2",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l11-u5",
+   "unitNo": 5,
+   "unit": "i3-l11-u5",
+   "title": "Come and Kick!",
+   "title_ko": "와서 차 봐!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "soccer"
+      ]
+     },
+     "text": "It is a ball. Call the animals!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "Come, dog! Can you kick the ball?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "Come, cat! Can you kick the ball?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "duck"
+      ]
+     },
+     "text": "Come, duck! Can you kick the ball?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "pig"
+      ]
+     },
+     "text": "Come, pig! Can you kick the ball?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "Come, horse! Can you kick the ball?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "Pick the horse! Can the horse kick?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "horse",
+       "medal"
+      ]
+     },
+     "text": "A horse and a medal! Can the horse win?"
+    }
+   ],
+   "question": {
+    "prompt_ko": "고양이는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Come, cat!"
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 326,
+   "first_unit": "섬3-5",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l11-u6",
+   "unitNo": 6,
+   "unit": "i3-l11-u6",
+   "title": "Can I Pick the Gold?",
+   "title_ko": "금을 골라도 돼요?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "Dad, can I choose one thing?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cookie",
+       "candy"
+      ]
+     },
+     "text": "A chocolate cookie or candy? Can I pick the cookie?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "doll",
+       "ball"
+      ]
+     },
+     "text": "A doll or a red ball? Can I pick the ball?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "pizza",
+       "soup"
+      ]
+     },
+     "text": "Pizza or hot soup? Can I pick the soup?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "dog",
+       "cat"
+      ]
+     },
+     "text": "A dog or a cat? Can I touch the cat?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "gold"
+      ]
+     },
+     "text": "Gold! Dad, can I pick the gold?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "Dad, can I choose? Is it the gold or the cookie?"
+    }
+   ],
+   "question": {
+    "prompt_ko": "인형은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "A doll or a red ball?"
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 326,
+   "first_unit": "섬3-5",
+   "unit_match": false
+  },
+  {
+   "id": "unit-fit3-i3-l12-u1",
+   "unitNo": 7,
+   "unit": "i3-l12-u1",
+   "title": "The Evening Song",
+   "title_ko": "저녁 노래",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "This is the moon. Can we sing an evening song?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "This is a yellow bird. Can it fly and sing?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "king"
+      ]
+     },
+     "text": "This is a king. Can he sing a long song?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "ring"
+      ]
+     },
+     "text": "This is a ring. Is it a wedding ring?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "king",
+       "ring"
+      ]
+     },
+     "text": "The king and the ring! Can we sing a wedding song?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "This is a red cup. Can the king drink and sing?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "This is a cat. Can the cat climb and sing?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "baby"
+      ]
+     },
+     "text": "This is a happy baby. Can the baby sing a song?"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "baby",
+       "moon"
+      ]
+     },
+     "text": "The baby and the moon! Sing an evening song, baby!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "반지는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "This is a ring. Is it a wedding ring?"
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 336,
+   "first_unit": "섬3-7",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l12-u3",
+   "unitNo": 9,
+   "unit": "i3-l12-u3",
+   "title": "Can I Draw It?",
+   "title_ko": "그릴 수 있을까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "paper",
+       "pencil"
+      ]
+     },
+     "text": "Paper and a pencil! Can I draw?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "Can I draw the bright sun? I can try!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "Can I draw a big tree? Trees grow and grow!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "Can I draw a red car? I think Dad can drive it!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "road"
+      ]
+     },
+     "text": "Can I draw a long road? I think a car can travel on it."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "rose"
+      ]
+     },
+     "text": "Can I draw a pretty red rose? I can try!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "baby"
+      ]
+     },
+     "text": "This is a baby. Can the baby draw?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "baby",
+       "pencil"
+      ]
+     },
+     "text": "The baby and a pencil! Try it, brave baby!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "paper"
+      ]
+     },
+     "text": "I think the baby can draw the sun. We can draw and draw!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "장미는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Can I draw a pretty red rose?"
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 346,
+   "first_unit": "섬3-9",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l12-u4",
+   "unitNo": 10,
+   "unit": "i3-l12-u4",
+   "title": "Stop and Smile!",
+   "title_ko": "멈추고 웃어요!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "camera"
+      ]
+     },
+     "text": "This is a camera. Stand and smile!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "Stop, cat! Stay and smile."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "Stop, dog! The dog is happy."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "Swim, fish! Swim and smile!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "monkey"
+      ]
+     },
+     "text": "Stop, monkey! Stay and smile."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "rabbit"
+      ]
+     },
+     "text": "Stop, rabbit! Stand and smile."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "family"
+      ]
+     },
+     "text": "Stop, family! Stand, stay, and smile!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "baby"
+      ]
+     },
+     "text": "Speak, baby! The baby is happy."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "happy"
+      ]
+     },
+     "text": "Stop and smile! This is a happy face."
+    }
+   ],
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "Swim, fish!"
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 351,
+   "first_unit": "섬3-10",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l12-u5",
+   "unitNo": 11,
+   "unit": "i3-l12-u5",
+   "title": "I Want a Kind Friend",
+   "title_ko": "착한 친구를 원해요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "boy"
+      ]
+     },
+     "text": "I want a friend. Can I find a kind friend?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "This is a horse. I think it is fast."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "rabbit"
+      ]
+     },
+     "text": "This is a rabbit. I think it is soft."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "lion"
+      ]
+     },
+     "text": "I think the lion can hunt. I want a kind friend!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "duck"
+      ]
+     },
+     "text": "Can the duck talk? I think it can walk."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "letter"
+      ]
+     },
+     "text": "I want to send my friend a letter."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I think the bird can find a friend!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "girl"
+      ]
+     },
+     "text": "This is a girl. I think she is kind and honest."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "boy",
+       "girl"
+      ]
+     },
+     "text": "A boy and a girl! We can walk and talk."
+    }
+   ],
+   "question": {
+    "prompt_ko": "편지는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I want to send my friend a letter."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 356,
+   "first_unit": "섬3-11",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l12-u6",
+   "unitNo": 12,
+   "unit": "i3-l12-u6",
+   "title": "We Plan to Travel",
+   "title_ko": "우리는 여행할 거예요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "family"
+      ]
+     },
+     "text": "We plan to travel. We want to start!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "train"
+      ]
+     },
+     "text": "This is a train. Is it fast?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bus"
+      ]
+     },
+     "text": "This is a yellow bus. I think it is slow."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "boat"
+      ]
+     },
+     "text": "Can we travel in a boat? I want to try!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bike"
+      ]
+     },
+     "text": "This is a red bike. I think it is fast!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "taxi"
+      ]
+     },
+     "text": "Stop, taxi, stop! We want to travel!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "This is a yellow shoe. We can walk!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "family",
+       "shoe"
+      ]
+     },
+     "text": "My family and a shoe! We can walk, talk, and smile!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "택시는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Stop, taxi, stop!"
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 356,
+   "first_unit": "섬3-11",
+   "unit_match": false
+  },
+  {
+   "id": "unit-fit3-i3-l13-u2",
+   "unitNo": 14,
+   "unit": "i3-l13-u2",
+   "title": "It Is Time to Hike",
+   "title_ko": "산에 갈 시간이에요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "The sun is bright. It is time to hike!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "boy"
+      ]
+     },
+     "text": "I like to hike. It is fun!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "This is my green bag. I decide to take it."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "water"
+      ]
+     },
+     "text": "I decide to take water. I like ice in my water!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "This is my shoe. It is a nice yellow shoe."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "map"
+      ]
+     },
+     "text": "This is the map. I like the map!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "mountain"
+      ]
+     },
+     "text": "This is a big mountain. I hope we arrive on time!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "hill"
+      ]
+     },
+     "text": "This is a hill. I want to hike up the hill!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "pen",
+       "letter"
+      ]
+     },
+     "text": "A pen and a letter! I want to write to Mom."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom, life is nice! I like to hike."
+    }
+   ],
+   "question": {
+    "prompt_ko": "물은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     1
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I decide to take water."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 371,
+   "first_unit": "섬3-14",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l13-u4",
+   "unitNo": 16,
+   "unit": "i3-l13-u4",
+   "title": "I Introduce My Robot",
+   "title_ko": "내 로봇을 소개해요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "robot"
+      ]
+     },
+     "text": "This is my robot. I want to introduce my robot!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "robot"
+      ]
+     },
+     "text": "My robot is happy. I believe it can compute!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "This is a clock. I believe the robot can tell the time."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "map"
+      ]
+     },
+     "text": "This is a map. I think the robot can use the map."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "camera"
+      ]
+     },
+     "text": "This is a camera. Can the robot use a camera?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "This is a cake. Can the robot make a cake?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "moon",
+       "star"
+      ]
+     },
+     "text": "The moon and a star! I believe in the future."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "boy",
+       "robot"
+      ]
+     },
+     "text": "A boy and a robot! They are happy."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "robot"
+      ]
+     },
+     "text": "I like my robot. It is my friend!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "카메라는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "This is a camera."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 381,
+   "first_unit": "섬3-16",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l13-u5",
+   "unitNo": 17,
+   "unit": "i3-l13-u5",
+   "title": "I Want to Play a Game",
+   "title_ko": "게임하고 싶어요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "This is a red ball. I want to play a game!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "boy",
+       "girl"
+      ]
+     },
+     "text": "A boy and a girl! Can they play the game?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "This is a yellow shoe. Can I run to the base?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "pen",
+       "paper"
+      ]
+     },
+     "text": "A pen and paper! Can we draw a line?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "card"
+      ]
+     },
+     "text": "This is a card. Can I write the game date?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom, can you play the game? Can you play on this side?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "ball",
+       "boy"
+      ]
+     },
+     "text": "The ball and the boy! The boy is happy."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "moon",
+       "star"
+      ]
+     },
+     "text": "The moon and a star! Can we play the game in space?"
+    }
+   ],
+   "question": {
+    "prompt_ko": "카드는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "This is a card."
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 386,
+   "first_unit": "섬3-17",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l14-u2",
+   "unitNo": 20,
+   "unit": "i3-l14-u2",
+   "title": "Lunch at the Beach",
+   "title_ko": "바닷가 점심",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sea"
+      ]
+     },
+     "text": "I see the sea. Is it deep?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sand"
+      ]
+     },
+     "text": "Sand, sand, sand! I like the beach."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "A green bag! I need a bag."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bread"
+      ]
+     },
+     "text": "I see bread. I need bread!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "meat"
+      ]
+     },
+     "text": "I see meat. I think it is beef."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I see a cake. I see white cream!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "I see a bee. Can we meet?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "Do you want cream, bee?"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "bee",
+       "cake"
+      ]
+     },
+     "text": "A bee and a cake! Eat, bee, eat!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "고기는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see meat."
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 401,
+   "first_unit": "섬3-20",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l14-u6",
+   "unitNo": 24,
+   "unit": "i3-l14-u6",
+   "title": "My Good Day",
+   "title_ko": "나의 좋은 하루",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Look, a door! Can I open it?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "road"
+      ]
+     },
+     "text": "Look, a gray road! Can we go?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "park"
+      ]
+     },
+     "text": "I see a park. I feel good!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "park"
+      ]
+     },
+     "text": "Look, I see flowers! They are pink and yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "boy"
+      ]
+     },
+     "text": "I see a happy boy. Can we play?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "juice"
+      ]
+     },
+     "text": "Look, orange juice! I need a drink."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I like the green tree."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "A bed! I need sleep."
+    }
+   ],
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Look, orange juice!"
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 411,
+   "first_unit": "섬3-22",
+   "unit_match": false
+  },
+  {
+   "id": "unit-fit3-i3-l15-u1",
+   "unitNo": 25,
+   "unit": "i3-l15-u1",
+   "title": "Is the Market Far?",
+   "title_ko": "시장은 멀까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "I see a red car. Can we go to the market?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "road"
+      ]
+     },
+     "text": "I see a gray road. Is the market far?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hill"
+      ]
+     },
+     "text": "I see a green hill. Is it hard to go up?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a green tree. Is it part of a forest?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "I see the moon in the dark. Is the market far?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "I see a bag. Can we go to the market?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see a red apple. I want it!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "banana"
+      ]
+     },
+     "text": "I see a yellow banana. I want a banana!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "apple",
+       "banana"
+      ]
+     },
+     "text": "An apple and a banana! Can we make a market at home?"
+    }
+   ],
+   "question": {
+    "prompt_ko": "달은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see the moon in the dark."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 426,
+   "first_unit": "섬3-25",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l15-u2",
+   "unitNo": 26,
+   "unit": "i3-l15-u2",
+   "title": "My Sport at the Store",
+   "title_ko": "가게에서 찾는 내 운동",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Can we go to the sports store? I want to play!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "soccer"
+      ]
+     },
+     "text": "I see a soccer ball. Is soccer my sport?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I see a red ball. Can I kick it far?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "ski"
+      ]
+     },
+     "text": "I see red skis. Can I ski?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "coat"
+      ]
+     },
+     "text": "I see a blue coat. I need a warm coat to ski."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "I see a box. Is a board inside?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "I see a yellow shoe. Can I skate?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "helmet"
+      ]
+     },
+     "text": "I see a blue helmet. I need it, of course!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "box",
+       "helmet"
+      ]
+     },
+     "text": "A box and a helmet! I want to skate on a board!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "축구공은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I see a soccer ball."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 431,
+   "first_unit": "섬3-26",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l15-u3",
+   "unitNo": 27,
+   "unit": "i3-l15-u3",
+   "title": "Hurry, Hurry!",
+   "title_ko": "서둘러, 서둘러!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "Look at the clock! I need to hurry."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sock"
+      ]
+     },
+     "text": "First, I need my blue sock. Hurry, hurry!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "I need my yellow shoe. Hurry, hurry!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "jacket"
+      ]
+     },
+     "text": "I need my blue jacket. Hurry, hurry!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "I need my green hat. Hurry, hurry!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "I need my green bag. I remember the book!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "I need to return the book. Look at the green cover!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "bus"
+      ]
+     },
+     "text": "I see a yellow bus. Hurry, hurry!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Wait! I need my shirt first!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "모자는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     7
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I need my green hat."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 436,
+   "first_unit": "섬3-27",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l15-u4",
+   "unitNo": 28,
+   "unit": "i3-l15-u4",
+   "title": "I Want to Draw Autumn",
+   "title_ko": "가을을 그리고 싶어",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "paper"
+      ]
+     },
+     "text": "I see paper. I want to draw autumn!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "pencil"
+      ]
+     },
+     "text": "I see a yellow pencil. Look at the point!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a green tree. I want to draw a tall tree."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a yellow bird. I want to draw the bird."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see a yellow sun. I want to draw the sun."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "soccer"
+      ]
+     },
+     "text": "I see a soccer ball. I want to draw a football game."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom, can I call autumn fall?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "paper",
+       "pencil"
+      ]
+     },
+     "text": "Paper and a pencil! I want to draw a fall day."
+    }
+   ],
+   "question": {
+    "prompt_ko": "새는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a yellow bird."
+    }
+   },
+   "passed_round": "r3",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 441,
+   "first_unit": "섬3-28",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l15-u5",
+   "unitNo": 29,
+   "unit": "i3-l15-u5",
+   "title": "Party Day",
+   "title_ko": "파티 날",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "kitchen"
+      ]
+     },
+     "text": "I want a party! Are we ready?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom, are you busy? I want a party!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bank"
+      ]
+     },
+     "text": "I see a bank. We need money!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I see a cake. Can we buy the cake?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "candy"
+      ]
+     },
+     "text": "I see pink and yellow candy. Can we buy it?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "juice"
+      ]
+     },
+     "text": "I see orange juice. Can we buy it?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I see a brown dog. Is the dog lazy?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "dog",
+       "cake"
+      ]
+     },
+     "text": "A dog and a cake! I think we are ready."
+    }
+   ],
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a cake."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 446,
+   "first_unit": "섬3-29",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit3-i3-l15-u6",
+   "unitNo": 30,
+   "unit": "i3-l15-u6",
+   "title": "An Autumn Party",
+   "title_ko": "가을 파티",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see a yellow sun. I want an autumn party!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "First, I need a bag. Can we go to the market?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "juice"
+      ]
+     },
+     "text": "I want orange juice and a watermelon!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "pizza"
+      ]
+     },
+     "text": "I want pizza. I remember the pizza store!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "guitar"
+      ]
+     },
+     "text": "I see a guitar. Can we play it at the party?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "rabbit"
+      ]
+     },
+     "text": "I see a white rabbit. Is it ready?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "I see rain. Hurry, hurry!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. Our party can start inside!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "토끼는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a white rabbit."
+    }
+   },
+   "passed_round": "r2",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 446,
+   "first_unit": "섬3-29",
+   "unit_match": false
+  }
+ ]
+}

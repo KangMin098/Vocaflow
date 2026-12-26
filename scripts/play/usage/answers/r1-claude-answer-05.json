@@ -1,0 +1,238 @@
+{
+  "chunk": 5,
+  "books": [
+    {
+      "book_id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~9쪽 동작 낱말 하나씩(Driving, Rolling…) — 그림으로 동작을 이야기하기 좋다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "동작 이름표"
+      }
+    },
+    {
+      "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~9쪽 \"Where is the ant?\" 그림 속 찾기 — 그림 산책에 맞다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~7쪽 energy·turbines·electrical energy 개념 설명 — 그림만으로 섬 1~2 이야기가 되지 않는다",
+          "suggest": {
+            "bands": []
+          }
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "2~6쪽 resists·releasing·transform·electrical energy 추상 과학 어휘 밀집 — 섬 3~4 듣기에 어렵다",
+          "suggest": {
+            "bands": [
+              "5-6"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "disagree",
+          "why": "같은 까닭으로 섬 3~4 같이 읽기는 어렵다",
+          "suggest": {
+            "bands": [
+              "5-6",
+              "open"
+            ],
+            "mode": "together_to_alone"
+          }
+        }
+      }
+    }
+  ]
+}

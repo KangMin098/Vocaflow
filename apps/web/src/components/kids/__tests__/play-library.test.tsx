@@ -52,13 +52,13 @@ describe('Play picture-book library', () => {
     await act(async () => host.querySelectorAll<HTMLButtonElement>('.kids-library-book')[1].click())
     expect(begin).toHaveBeenCalledOnce()
     expect(other).not.toHaveBeenCalled()
-    expect(host.querySelector('[aria-label="그림책 다시 읽기"] [aria-label="5장 중 2장"]')).not.toBeNull()
+    expect(host.querySelector('dialog[aria-label="Read the book again"] [aria-label="5장 중 2장"]')).not.toBeNull()
     await click('다음 활동')
     expect(page).toHaveBeenCalledWith('past-book-read', 1)
-    expect(mocks.play).toHaveBeenCalledWith(entries[1].activity.instructionAudio)
-    await click('그림책 닫기')
+    expect(mocks.play).not.toHaveBeenCalledWith(entries[1].activity.instructionAudio)
+    await click('Close the book')
     expect(host.querySelector('dialog[aria-label="그림책 도서관"]')).not.toBeNull()
-    expect(host.querySelector('dialog[aria-label="그림책 다시 읽기"]')).toBeNull()
+    expect(host.querySelector('dialog[aria-label="Read the book again"]')).toBeNull()
   })
 
   it('does not start a free book after the time budget closes', async () => {
@@ -75,13 +75,13 @@ describe('Play picture-book library', () => {
     await act(async () => host.querySelector('.kids-library-book img')!.dispatchEvent(new Event('error')))
     expect(host.querySelector('.kids-library-book')!.querySelector('img')).toBeNull()
     await act(async () => host.querySelector<HTMLButtonElement>('.kids-library-book')!.click())
-    expect(host.querySelector('dialog[aria-label="그림책 다시 읽기"]')).not.toBeNull()
+    expect(host.querySelector('dialog[aria-label="Read the book again"]')).not.toBeNull()
   })
 
   it('preserves direct replay when the first course has only one book', async () => {
     await render(<KidsHome availability={{ course: KIDS_COURSES[0], reason: 'ready' }} initialProgress={0} library={books().slice(0, 1)} />)
     await click('그림책 다시 읽기')
     expect(host.querySelector('dialog[aria-label="그림책 도서관"]')).toBeNull()
-    expect(host.querySelector('dialog[aria-label="그림책 다시 읽기"]')).not.toBeNull()
+    expect(host.querySelector('dialog[aria-label="Read the book again"]')).not.toBeNull()
   })
 })

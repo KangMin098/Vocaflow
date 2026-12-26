@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/independent-stair.test.ts
 import { confirmationKey } from '../output-confirmations'
 import { describe, expect, it } from 'vitest'
-import { independentStair, type GrowthReceipt } from '../growth'
+import { independentMonthDays, independentStair, type GrowthReceipt } from '../growth'
 
 const at = new Date('2026-12-10T01:00:00Z')
 const r = (kind: string, stair: number, correct: boolean | null, over: Partial<GrowthReceipt> = {}): GrowthReceipt => ({ kind, correct, assisted: false, at, stair, independent: true, unseen: true, ...over })
@@ -37,5 +37,26 @@ describe('independentStair', () => {
     expect(independentStair(inCourse, keyed('course-b')).speak).toMatchObject({ stair: 2, independentCount: 0 })
     const writes = many(10, () => r('write-picture', 3, true))
     expect(independentStair(writes).write).toMatchObject({ stair: 4, ready: false, independentCount: 10 })
+  })
+})
+
+describe('independentMonthDays (14차 · 보호자 「이번 달 스스로 한 날」)', () => {
+  const now = new Date('2026-12-23T03:00:00Z') // 한국 12-23 12시
+  const day = (iso: string) => new Date(iso)
+  it('counts distinct Seoul days this month with counted independent evidence, per skill', () => {
+    const days = independentMonthDays([
+      r('listen', 1, true, { at: day('2026-12-02T01:00:00Z') }),
+      r('listen', 1, false, { at: day('2026-12-02T05:00:00Z') }), // 같은 날 두 번 → 하루
+      r('listen', 1, true, { at: day('2026-12-22T16:00:00Z') }), // 한국 12-23
+      r('listen', 1, true, { at: day('2026-11-30T16:00:00Z') }), // 한국 12-01 01시 → 이번 달
+      r('listen', 1, true, { at: day('2026-11-30T14:00:00Z') }), // 한국 11-30 → 지난달
+      r('listen', 1, true, { at: day('2026-12-24T01:00:00Z') }), // 미래 → 세지 않음
+      r('read', 1, true, { at: day('2026-12-05T01:00:00Z'), unseen: false }), // 스스로 아님
+      r('read', 1, null, { at: day('2026-12-06T01:00:00Z') }), // 정답 없는 응답
+      r('say-picture', 2, null, { at: day('2026-12-07T01:00:00Z') }), // 확인 안 된 말
+      r('say-picture', 2, null, { at: day('2026-12-08T01:00:00Z'), heard: true }), // 기기가 알아들음
+      r('write', 2, true, { at: day('2026-12-09T01:00:00Z'), stair: undefined }), // 계단 없음
+    ], [], now)
+    expect(days).toEqual({ listen: 3, speak: 1, read: 0, write: 0 })
   })
 })

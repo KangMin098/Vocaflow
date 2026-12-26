@@ -7,7 +7,7 @@ import { BANDS, typicalLabel, type BandSlug } from '@/lib/curriculum/bands'
 import { BandLink } from './CurriculumTrack'
 import s from './atlas.module.css'
 
-function Print({ scene, large = false }: { scene: BandSlug | 'today'; large?: boolean }) {
+function Print({ scene, large = false, lift = false }: { scene: BandSlug | 'today'; large?: boolean; lift?: boolean }) {
   if (large)
     return (
       <SceneArt
@@ -27,7 +27,8 @@ function Print({ scene, large = false }: { scene: BandSlug | 'today'; large?: bo
       width={508}
       height={508}
       sizes="(min-width: 900px) 240px, 100px"
-      className={s.print}
+      // 카드 안 그림 — 카드에 손을 올리면 한 칸 떠오른다(MOTION_BY_CONTENT §4 `.vf-illo-lift`)
+      className={lift ? `${s.print} vf-illo-lift` : s.print}
     />
   )
 }
@@ -65,7 +66,7 @@ export function CourseIndex({
             className={s.card}
           >
             <div>
-              <Print scene={b.slug} />
+              <Print scene={b.slug} lift />
             </div>
             <div>
               {name}
@@ -103,7 +104,8 @@ export function AtlasHeader({
     <div className={s.hero} data-compact={compact} data-scene={scene}>
       <div className={s.copy}>{children}</div>
       {!compact && (
-        <div className={s.picture} aria-hidden>
+        <div className={`${s.picture} vf-illo`} aria-hidden>
+          {/* 큰 그림은 도착 + 느린 떠다님(MOTION_BY_CONTENT §4 `.vf-illo`) */}
           <Print scene={scene} large />
         </div>
       )}

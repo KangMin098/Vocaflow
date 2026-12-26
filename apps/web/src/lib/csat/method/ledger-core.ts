@@ -128,12 +128,21 @@ export function criteriaFrom(typeId: string | null | undefined, ledger: Criteria
   }
 }
 
-/** 판단 전 화면이 받는 원장 조각 — 들머리 · 걸음(step · say) · 갈래 물음만. 오답 물음 · 통념 · 조건은 싣지 않는다(공개 뒤 `lureBundleOf`). */
-export type CriteriaSlice = Pick<TypeCriteria, 'typeId' | 'entry' | 'branches' | 'otherwise' | 'provisional'> & { method: Pick<LedgerStep, 'step' | 'say'>[] }
+/**
+ * 판단 전 화면이 받는 원장 조각 — 본질(`essence`) · 들머리 · 걸음(step · say) · 갈래 물음만. 오답 물음 · 통념 · 조건 · 한 줄은 싣지 않는다(공개 뒤 `lureBundleOf`).
+ * `essence` 는 유형 수준 문장(「출제자는 …만든다」)이라 문항 정답이 아니다 — 유형 관문(seq 12 A2) 마지막 자막이 이것을 그대로 쓴다.
+ */
+export type CriteriaSlice = Pick<TypeCriteria, 'typeId' | 'essence' | 'entry' | 'branches' | 'otherwise' | 'provisional'> & { method: Pick<LedgerStep, 'step' | 'say'>[] }
 
 export function sliceOfCriteria(c: TypeCriteria | null): CriteriaSlice | null {
   if (!c) return null
-  return { typeId: c.typeId, entry: c.entry, branches: c.branches, otherwise: c.otherwise, provisional: c.provisional, method: c.method.map((m) => (m.say ? { step: m.step, say: m.say } : { step: m.step })) }
+  return { typeId: c.typeId, essence: c.essence, entry: c.entry, branches: c.branches, otherwise: c.otherwise, provisional: c.provisional, method: c.method.map((m) => (m.say ? { step: m.step, say: m.say } : { step: m.step })) }
+}
+
+/** 기본 갈래의 걸음 차례 — 들머리 `otherwise` 순번, 없으면 원장 method 차례(유형 관문의 걸음 조각) */
+export function defaultStepOrder(c: Pick<CriteriaSlice, 'otherwise' | 'method'>): number[] {
+  const ok = c.otherwise.filter((i) => i < c.method.length)
+  return ok.length ? ok : c.method.map((_, i) => i)
 }
 
 /** 공개 뒤 원장 묶음 — reveal 응답의 `ledger` 칸(서버 `lureBundleOf`). 판단 전에는 오지 않는다. */

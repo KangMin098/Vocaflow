@@ -1,0 +1,41 @@
+{
+ "id": "thing.book",
+ "word": "book",
+ "renders": {
+  "front": "0ce17fe43502169baa06f9e5e896e2d9e009cf580ba4daff3908c4f04095d58b",
+  "side": "b33398e4aaa33ab7291e1d93b3bb426d090da5e614c24c626b8c4847d9d9218a",
+  "top": "7d49d5664939defa630a6900aca9b80d3ae061cdd1ebf7824d712db179c2c69e",
+  "back": "e93f89e015cc371de20522aab6f4c84e0039f1a3a4c55936fe1be98da73b963c"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "book",
+   "papercraft_ok": true,
+   "papercraft_note": "두꺼운 종이나 펠트를 겹쳐 만든 책의 느낌이 잘 살아있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "책의 페이지와 붉은색 표지가 깔끔한 공예 스타일로 직관적으로 잘 표현되어 있습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "2D 원화에서는 책장이 부드러운 곡선을 그리며 풍성하게 펼쳐져 있으나, 3D 모델은 페이지가 평평하고 두꺼운 덩어리 형태로 다소 각지게 표현되어 있습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:37:05.606Z",
+ "pass": true
+}

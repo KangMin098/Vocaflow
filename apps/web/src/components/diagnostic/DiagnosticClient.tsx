@@ -10,7 +10,7 @@
 
 'use client'
 
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { subscribeSet } from '@/app/(main)/library/vocab/actions'
@@ -933,7 +933,8 @@ export function DiagnosticClient({
       const p = TEST_PRESENTATION[presoKey(t)]
       if (!p) return null
       return (
-        <div className="rounded-[var(--r-2xl)] bg-gradient-to-br from-[var(--p-dark)] to-[var(--p)] p-6 text-[var(--on-p)] shadow-[var(--sh-md)]">
+        // Tines 진한 면 — 그라데이션 없이 단색 한 장(참조 보라 통판).
+        <div className="rounded-[var(--r-2xl)] bg-[var(--p)] p-6 text-[var(--on-p)] shadow-[var(--sh-md)]">
           <span className="inline-flex items-center gap-1 rounded-[var(--r-full)] bg-[var(--active)] px-3 py-1 font-display text-[11px] font-[700] text-[var(--on-active)]">
             처음이라면 여기서 시작
           </span>
@@ -944,6 +945,7 @@ export function DiagnosticClient({
           <p className="mt-3 inline-block rounded-[var(--r-full)] bg-white/15 px-3 py-1 font-body text-[12px]">
             {t.question_count}문항 · 약 {t.estimated_minutes}분
           </p>
+          <ScanRungs last={personalOk && lastLevel ? lastLevel.level : null} />
           <div className="mt-5 flex gap-2">
             <button
               onClick={() => void startTest(t)}
@@ -965,14 +967,16 @@ export function DiagnosticClient({
     }
 
     // 목표 기반 보조 진단 — 조용한 위계 (recognition over recall: 목표 라벨 우선)
-    const renderGoal = (t: TestInfo) => {
+    // 목표별 진단 — Tines 옅은 색 면을 돌려 쓴다(흰 상자만 이어지던 목록에 색 구획 리듬).
+    const GOAL_TINTS = ['tone-lavender', 'tone-green', 'tone-peach', 'tone-teal'] as const
+    const renderGoal = (t: TestInfo, i = 0) => {
       const p = TEST_PRESENTATION[presoKey(t)]
       if (!p) return null
       const goal = GOAL[presoKey(t)] ?? p.title
       return (
         <div
           key={t.id}
-          className="flex items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[var(--sh-sm)] transition-colors hover:border-[var(--p)]"
+          className={`${GOAL_TINTS[i % GOAL_TINTS.length]} flex items-center gap-3 rounded-[20px] border border-transparent p-5 transition-colors hover:border-[var(--p)]`}
         >
           <SealMark label={goal} />
           <div className="min-w-0 flex-1">
@@ -1003,8 +1007,10 @@ export function DiagnosticClient({
 
     return (
       <div className="mx-auto max-w-[var(--ios-content-wide-max)] px-4 py-6 md:px-6 md:py-8">
-        <header className="mb-6">
-          <h1 className="font-editorial text-[32px] font-[500] tracking-[-0.012em] text-[var(--t1)] md:text-[40px]">
+        <header className="tone-lavender mb-8 rounded-[28px] px-6 py-8 md:px-12 md:py-12">
+          {/* Tines 머리 문법 — 라벤더 머리 면 안에 모노 눈썹 → 큰 제목 */}
+          <p className="mb-3 font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Diagnostic · 단계 점검</p>
+          <h1 className="font-display text-[36px] font-[800] leading-[1.05] tracking-[-0.02em] text-[var(--t1)] md:text-[52px]">
             어휘 진단
           </h1>
           <p className="mt-3 font-body text-[15px] leading-relaxed text-[var(--t2)]">
@@ -1153,7 +1159,7 @@ export function DiagnosticClient({
                   </span>
                   <span className="h-px flex-1 bg-[var(--bd)]" aria-hidden />
                 </div>
-                <div className="flex flex-col gap-3">{secondary.map(renderGoal)}</div>
+                <div className="grid gap-3 md:grid-cols-2">{secondary.map((t, i) => renderGoal(t, i))}</div>
               </section>
             )}
           </>
@@ -1583,6 +1589,37 @@ export function DiagnosticClient({
 }
 
 // ── 유형별 안내 팝업 (배경 클릭 / X / Esc 닫기) ──
+/**
+ * 칸 훑기 — 진단이 하는 일(열두 칸을 훑어 내 칸을 찾는다)을 시작 전에 미리 보여 준다.
+ * 눈금이 V0→V11 로 한 번씩 밝아지고(`vf-scan`), 지난 결과가 있으면 그 칸만 밝게 남는다.
+ * 같은 사실(지난 결과 V)은 아래 요약 줄이 글로 말하므로 그림은 화면 읽기에서 숨긴다.
+ */
+function ScanRungs({ last }: { last: number | null }) {
+  return (
+    <div aria-hidden data-scan-rungs className="mt-5 flex items-end gap-1">
+      {Array.from({ length: 12 }, (_, lv) => (
+        <span key={lv} className="flex flex-1 flex-col items-center gap-1">
+          <span
+            // 지난 결과 칸은 훑기가 끝난 뒤(12칸 × 70ms + 한 박자) 찍힌다.
+            className={`w-full rounded-[3px] ${lv === last ? 'vf-pop' : 'vf-scan'}`}
+            style={{
+              height: `${10 + lv * 2.5}px`,
+              '--i': lv,
+              '--pop-delay': '1150ms',
+              '--scan-off': 'rgba(255,255,255,0.18)',
+              '--scan-on': 'var(--active)',
+              ...(lv === last ? { backgroundColor: 'var(--active)' } : null),
+            } as CSSProperties}
+          />
+          <span className={`font-mono text-[10px] tabular-nums ${lv === last ? 'font-[700]' : 'opacity-60'}`}>
+            {lv === last ? `V${lv}` : lv}
+          </span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function InfoModal({
   test,
   onClose,

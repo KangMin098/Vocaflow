@@ -5,6 +5,7 @@
 // 진한 면 타일 + 물건 소품을 한 줄로 얹는다. 문구는 새로 짓지 않는다 — 사이드바 흐름 단계 이름과 한 줄(`says`)을 쓴다.
 //
 // 화면의 h1 은 페이지가 그대로 갖는다(여기는 머리말 · 장식 층). 그림은 alt="" 장식이다.
+// 눈썹은 Tines 꼴(알약 없이 mono 대문자 · 보라 — 오늘 · Game Lab 머리와 같다), 면 모서리는 머리 면 28px.
 
 'use client'
 
@@ -44,18 +45,18 @@ export function ModuleBanner({ slot = 'main' }: { slot?: 'main' | 'library' }) {
   const desktopArt = getLearnerPalette(pathname) !== null ? editorialModuleArtwork(art.tile) : undefined
   return (
     <div data-module-banner className={`mx-auto w-full max-w-[var(--ios-content-wide-max)] ${slot === 'library' ? '' : 'px-4 pt-4 md:px-6 md:pt-5'}`}>
-      <div className={`${TINT_CLASS[art.tint]} relative flex min-h-[112px] items-center gap-4 overflow-hidden rounded-[24px] py-4 pl-5 pr-[120px] md:min-h-[128px] md:pl-7 md:pr-[200px]`}>
+      <div className={`${TINT_CLASS[art.tint]} relative flex min-h-[112px] items-center gap-4 overflow-hidden rounded-[28px] py-4 pl-5 pr-[120px] md:min-h-[128px] md:pl-7 md:pr-[200px]`}>
         <div className="min-w-0">
           {stage && (
-            <p className="inline-flex h-7 items-center rounded-full bg-[color-mix(in_srgb,var(--t1)_12%,transparent)] px-3 font-mono text-[12px] font-[700] uppercase tracking-[0.04em] text-[var(--t1)]">
+            <p className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">
               {stage.label} · {stage.item}
             </p>
           )}
           {stage && <p className="mt-2 break-keep font-serif text-[20px] leading-[1.25] text-[var(--t1)] md:text-[24px]">{stage.says}</p>}
         </div>
-        <Image src={`/illustrations/tines/${art.spot}.webp`} alt="" width={1328} height={1328} className={`pointer-events-none absolute bottom-2 right-[108px] hidden w-[64px] select-none md:right-[132px] md:block ${desktopArt ? 'lg:hidden' : ''}`} />
-        <Image src={`/illustrations/tines/${art.tile}.webp`} alt="" width={1328} height={1328} priority className={`pointer-events-none absolute right-3 top-1/2 w-[92px] -translate-y-1/2 select-none rounded-[14px] md:w-[108px] ${desktopArt ? 'lg:hidden' : ''}`} />
-        {desktopArt && <Image src={desktopArt} alt="" width={1536} height={1024} sizes="180px" className="pointer-events-none absolute right-3 top-1/2 hidden h-auto w-[180px] -translate-y-1/2 select-none object-contain lg:block" />}
+        <Image src={`/illustrations/tines/${art.spot}.webp`} alt="" width={1328} height={1328} className={`vf-illo pointer-events-none absolute bottom-2 right-[108px] hidden w-[64px] select-none [--illo-delay:420ms] md:right-[132px] md:block ${desktopArt ? 'lg:hidden' : ''}`} />
+        <Image src={`/illustrations/tines/${art.tile}.webp`} alt="" width={1328} height={1328} priority className={`vf-illo pointer-events-none absolute right-3 top-1/2 w-[92px] -translate-y-1/2 select-none rounded-[14px] md:w-[108px] ${desktopArt ? 'lg:hidden' : ''}`} />
+        {desktopArt && <Image src={desktopArt} alt="" width={1536} height={1024} sizes="180px" className="vf-illo pointer-events-none absolute right-3 top-1/2 hidden h-auto w-[180px] -translate-y-1/2 select-none object-contain lg:block" />}
       </div>
     </div>
   )

@@ -76,6 +76,17 @@ const CORE_TRAPS = ['어휘 함정', '반대 진술', '무관', '부분 사실',
 let TRAP_END_NAMES: string[] = [...CORE_TRAPS]
 const ATLAS = JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/trap-atlas.json'), 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
 TRAP_END_NAMES = [...new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key)])].filter((n) => n.length >= 2)
+// 2026-12-23 검수 세션: 오답 조각은 화면 도장과 같은 말을 부른다 — 분석 함정 이름 → 원장 오답 갈래(ledger/lure-names.json) → 부르는 말(method/lure-say.json).
+const LURE_ATLAS = (JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/method/ledger/lure-names.json'), 'utf8')) as { systems: { atlas: Record<string, string> } }).systems.atlas
+const LURE_SAY = (JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/method/lure-say.json'), 'utf8')) as { say: Record<string, string> }).say
+/** 갈래로 이어진 옛 이름(「무관」 「그 밖」은 일상어라 뺀다) — 조각에서 더는 부르지 않는다 */
+const OLD_LURE_NAMES = Object.entries(LURE_ATLAS).filter(([k, b]) => b !== '기타' && k !== '무관' && k !== '그 밖').map(([k]) => k)
+const LURE_BRANCHES = new Set(Object.keys(LURE_SAY))
+/** 화면 도장은 분석 overlay 를 먼저 읽고 없으면 DB 값을 쓴다(lib/csat/learner.ts · method/overlay.ts) — 검사도 같은 차례로 이름을 고른다. 뒤 줄이 이긴다. */
+const OVERLAY_TRAPS = new Map<string, Map<string, string | null>>()
+for (const e of (JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/method/ledger/overlay.json'), 'utf8')) as { entries: { item_id: string; field: string; value: unknown }[] }).entries)
+  if (e.field === 'choice_analysis' && Array.isArray(e.value)) OVERLAY_TRAPS.set(e.item_id, new Map((e.value as { n: number; trap?: string | null }[]).map((c) => [String(c.n), c.trap?.trim() || null])))
+const SAY_FORMS = Object.entries(LURE_SAY).filter(([b]) => b !== '기타').map(([, v]) => v)
 const BELITTLE = [/이걸\s*틀려/, /이것도\s*몰라/, /쉬운\s*문제/, /당연히\s*맞혀야/, /틀리면\s*안\s*돼/]
 const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/, /한\s*층\s*위/, /경우(?:예요|이에요|다(?![가-힣]))/] // 한 층 위 · 경우예요 · 경우다: 검수 세션 19:45 ㉯ — 조건 밖 문장은 걸음 자리에서 쉬운 말로 // 「얘들아」는 허용(SPEC_V2 §5 ⑥) — 막는 것은 실존 강사의 고유 호칭 · 구호뿐
 /** 단독 문항 길이(쉼 포함 초) — 대조 조각 없음. 하한은 금표본 심사(2026-12-05) 뒤 낮춤: 채우기 문장을 빼면 오답 긴 판 25~32초 · 짧은 판 6~10초가 실제 내용 길이였다(SCENE_DATA_SPEC §4) */
@@ -167,23 +178,26 @@ function trapIssues(ko: string, label: string | undefined, typeId: string, noSta
   if (noStamp) {
     // 도장 없는 문항: 분석본에 오답 함정 이름이 없다 — 어떤 함정 이름도, 「함정」이라는 말도 쓰지 않는다
     const f = flat(ko)
-    const said = [...new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key)])].filter((n) => f.includes(flat(n)))
+    const said = [...new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key), ...SAY_FORMS])].filter((n) => f.includes(flat(n)))
     const out: string[] = []
     if (said.length) out.push(`도장 없는 문항인데 함정 이름을 말한다: ${said.join(' · ')}`)
     if (f.includes('함정')) out.push('도장 없는 문항 오답 조각에 「함정」을 쓰지 않는다')
     return out
   }
   if (typeId === 'R-GRAMMAR') return flat(ko).includes('함정') ? ['어법 오답에 「함정」 이름을 쓰지 않는다'] : []
-  const names = [...new Set([...CORE_TRAPS, ...ATLAS.traps.filter((t) => t.by_type?.[typeId]).map((t) => t.key)])]
   const f = flat(ko)
   if (!label) return ['분석 자료에 함정 이름이 없다']
-  // 분석 메모의 괄호 꼬리표(「첫 등장 위반 (the upper gates 가 …)」)는 소리 내어 읽지 않는다 — 괄호 앞 이름만 요구(M2309 심사 5)
+  // 분석 메모의 괄호 꼬리표(「첫 등장 위반 (the upper gates 가 …)」)는 빼고 본다(M2309 심사 5)
   label = label.replace(/\s*[(（].*[)）]\s*/, ' ').trim()
+  const branch = LURE_BRANCHES.has(label) ? label : (LURE_ATLAS[label] ?? '기타')
+  const say = LURE_SAY[branch]
   const out: string[] = []
-  if (!f.includes(flat(label))) out.push(`분석 함정 이름 「${label}」을 말하지 않는다`)
-  const rest = f.split(flat(label)).join('')
-  const other = names.filter((n) => !flat(label).includes(flat(n)) && rest.includes(flat(n)))
-  if (other.length) out.push(`다른 함정 이름을 함께 말한다: ${other.join(' · ')}`)
+  const old = OLD_LURE_NAMES.filter((n) => f.includes(flat(n)))
+  if (old.length) out.push(`옛 함정 이름을 말한다(화면 도장과 다른 말): ${old.join(' · ')}`)
+  // 갈래가 「기타」인 이름은 화면 도장도 「기타」다 — 부르는 말을 요구하지 않는다(풀어서 말한다)
+  if (branch !== '기타' && say && !f.includes(flat(say))) out.push(`도장 말 「${say}」(${label} → ${branch})을 말하지 않는다`)
+  const other = branch === '기타' ? [] : SAY_FORMS.filter((v) => v !== say && f.includes(flat(v)))
+  if (other.length) out.push(`다른 갈래 말을 함께 말한다: ${other.join(' · ')}`)
   return out
 }
 
@@ -885,7 +899,8 @@ for (const [id, it] of Object.entries(file.items)) {
         p.push(`오답 ${n} 긴 판 · 짧은 판 누락`)
         continue
       }
-      const label = (src.choice_analysis ?? []).find((c) => String(c.n) === n)?.trap
+      const onScreen = OVERLAY_TRAPS.get(id)
+      const label = onScreen?.has(n) ? (onScreen.get(n) ?? undefined) : (src.choice_analysis ?? []).find((c) => String(c.n) === n)?.trap
       for (const [kind, f] of [['long', l.long], ['short', l.short]] as const) for (const m of trapIssues(stringsOf(f).join(' '), label, it.type_id, it.noStamp === true)) p.push(`오답 ${n} ${kind}: ${m}`)
     }
     // 6d 길이 · 문장 · 금지 낱말

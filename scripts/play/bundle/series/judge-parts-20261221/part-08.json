@@ -1,0 +1,593 @@
+{
+ "schema": "vocaflow/play-series-judge-input@1",
+ "proposals_file": "scripts/play/bundle/series/proposals-20261221.json",
+ "series_count": 10,
+ "series": [
+  {
+   "series_id": "author:thobile-gama",
+   "kind": "author",
+   "name": "Thobile Gama",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "e71836df-f36a-4724-b618-a8806812fa04",
+     "proposed_order": 1,
+     "title": "Disobedience!",
+     "source": "african_storybook",
+     "authors_all": [
+      "Thobile Gama",
+      "Ursula  Nafula"
+     ],
+     "illustrators": [
+      "Marion Drew"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Disobedience!, written by Thobile Gama, adapted by Ursula Nafula, illustrated by Marion Drew, language: English, © African Storybook Initiative 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=20907)",
+     "description": "This cheeky pig doesn\\'t want to listen to the farmer!",
+     "island_level": 2,
+     "word_count": 124,
+     "proposal_reason": "첫 글쓴이 Thobile Gama"
+    },
+    {
+     "book_id": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+     "proposed_order": 2,
+     "title": "Pig that wouldn't listen",
+     "source": "african_storybook",
+     "authors_all": [
+      "Thobile Gama",
+      "Zanele Mguye"
+     ],
+     "illustrators": [
+      "Marion Drew"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Pig that wouldn't listen, written by Thobile Gama, translated by Zanele Mguye, illustrated by Marion Drew, language: English, © African Storybook Initiative 2016, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19470)",
+     "description": "This cheeky pig doesn\\'t want to listen to the farmer!",
+     "island_level": 3,
+     "word_count": 289,
+     "proposal_reason": "첫 글쓴이 Thobile Gama"
+    }
+   ]
+  },
+  {
+   "series_id": "author:ubongo",
+   "kind": "author",
+   "name": "Ubongo",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+     "proposed_order": 1,
+     "title": "Our home",
+     "source": "african_storybook",
+     "authors_all": [
+      "Ubongo",
+      "Eza Kamiya"
+     ],
+     "illustrators": [
+      "Ubongo"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Our home, written by Ubongo, translated by Eza Kamiya, illustrated by Ubongo, language: English, © African Storybook Initiative 2021, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=48942)",
+     "description": "At Our Home. Learn a new word about furniture.",
+     "island_level": 2,
+     "word_count": 22,
+     "proposal_reason": "글쓴이 표기가 단체(Ubongo) — 같은 단체 시리즈"
+    },
+    {
+     "book_id": "631d996a-2584-4b27-ab8a-3d721da35368",
+     "proposed_order": 2,
+     "title": "Senses",
+     "source": "african_storybook",
+     "authors_all": [
+      "Ubongo",
+      "Eza Kamiya"
+     ],
+     "illustrators": [
+      "Ubongo"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Senses, written by Ubongo, translated by Eza Kamiya, illustrated by Ubongo, language: English, © African Storybook Initiative 2021, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=48914)",
+     "description": "Seeing, hearing, smelling, tasting and touching. How the human body receives sensory information.",
+     "island_level": 2,
+     "word_count": 128,
+     "proposal_reason": "글쓴이 표기가 단체(Ubongo) — 같은 단체 시리즈"
+    }
+   ]
+  },
+  {
+   "series_id": "author:varsha-joshi",
+   "kind": "author",
+   "name": "Varsha Joshi",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+     "proposed_order": 1,
+     "title": "Why Does A Poori Puff Up?",
+     "source": "gdl",
+     "authors_all": [
+      "Varsha Joshi"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Why Does A Poori Puff Up?”. Author: Varsha Joshi · Illustrator: Sonal Gupta. Publisher: StoryWeaver. This story: Why Does A Poori Puff Up? is written by Varsha Joshi . © Pratham Books , 2015. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/why-does-a-poori-puff-up/) — CC-BY-4.0",
+     "description": "Round, fat pooris are a treat in most Indian homes. Why do they puff? There is a whole lot of science behind this simple question.",
+     "island_level": 4,
+     "word_count": 770,
+     "proposal_reason": "첫 글쓴이 Varsha Joshi"
+    },
+    {
+     "book_id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+     "proposed_order": 2,
+     "title": "Under the Invisibility Cloak",
+     "source": "gdl",
+     "authors_all": [
+      "Varsha Joshi"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Under the Invisibility Cloak”. Publisher: Pratham Books. Via Global Digital Library (https://content.digitallibrary.io/en/book/under-the-invisibility-cloak/) — CC-BY-4.0",
+     "description": "What would you do if you had an invisibility cloak? For one, playing hide-and-seek would be great fun. But is anyone making invisibility cloaks? Or do they exist only in science fiction and fantasy stories? Arnav and Tanisha head to the library to find out. Let’s follow them quietly – they can’t see us, we are invisible in their world.",
+     "island_level": 5,
+     "word_count": 1026,
+     "proposal_reason": "첫 글쓴이 Varsha Joshi"
+    }
+   ]
+  },
+  {
+   "series_id": "author:vinayak-varma",
+   "kind": "author",
+   "name": "Vinayak Varma",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+     "proposed_order": 1,
+     "title": "Angry Akku",
+     "source": "storyweaver",
+     "authors_all": [
+      "Vinayak Varma"
+     ],
+     "illustrators": [
+      "Vinayak Varma"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Award Winning",
+      "Family & Friends",
+      "Fiction",
+      "Growing Up",
+      "Lifeskills",
+      "Read-Aloud Stories",
+      "STEM",
+      "Social Emotional Learning (SEL)"
+     ],
+     "credit_line": "Angry Akku (English), written by Vinayak Varma, illustrated by Vinayak Varma, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 2,
+     "word_count": 580,
+     "proposal_reason": "첫 글쓴이 Vinayak Varma"
+    },
+    {
+     "book_id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+     "proposed_order": 2,
+     "title": "Jadav and The Tree-Place",
+     "source": "lets_read",
+     "authors_all": [
+      "Vinayak Varma"
+     ],
+     "illustrators": [
+      "Vinayak Varma"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Jadav and The Tree-Place (English), written by Vinayak Varma, illustrated by Vinayak Varma, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/78df1e93-7da4-42a5-972b-b394d25a1fc6?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/5052-jadav-and-the-tree-place.",
+     "description": "Jadav has the best job in the world: he makes forests! How does he do it? Read this book to find out!",
+     "island_level": 4,
+     "word_count": 937,
+     "proposal_reason": "첫 글쓴이 Vinayak Varma"
+    }
+   ]
+  },
+  {
+   "series_id": "author:wong-chew-wee",
+   "kind": "author",
+   "name": "Wong Chew Wee",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+     "proposed_order": 1,
+     "title": "Dolly and Her Little Red Umbrella",
+     "source": "gdl",
+     "authors_all": [
+      "Wong Chew Wee"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Dolly and Her Little Red Umbrella”. Publisher: National Library Board, Singapore. Via Global Digital Library (https://content.digitallibrary.io/en/book/dolly-and-her-little-red-umbrella/) — CC-BY-4.0",
+     "description": "Dolly can't find her umbrella! Where could it be? Somebody must know...",
+     "island_level": 3,
+     "word_count": 254,
+     "proposal_reason": "첫 글쓴이 Wong Chew Wee"
+    },
+    {
+     "book_id": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+     "proposed_order": 2,
+     "title": "Three Gifts",
+     "source": "lets_read",
+     "authors_all": [
+      "Wong Chew Wee"
+     ],
+     "illustrators": [],
+     "publisher": "National Library Board, Singapore",
+     "categories": [],
+     "credit_line": "Three Gifts (English), written by Wong Chew Wee, published by National Library Board, Singapore, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/f5045539-3782-4189-94ca-e6d37dcc9e27?bookLang=4846240843956224, originally published at https://www.nlb.gov.sg/.",
+     "description": "One house is always filled with food, the other is full of gold, and the last one is filled with books. In your opinion, which house is the best among the three houses?",
+     "island_level": 5,
+     "word_count": 566,
+     "proposal_reason": "첫 글쓴이 Wong Chew Wee"
+    }
+   ]
+  },
+  {
+   "series_id": "author:yamini-vijayan",
+   "kind": "author",
+   "name": "Yamini Vijayan",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "863d9314-232a-4915-b9ce-b845bfc83eba",
+     "proposed_order": 1,
+     "title": "Satya, Watch Out!",
+     "source": "lets_read",
+     "authors_all": [
+      "Yamini Vijayan"
+     ],
+     "illustrators": [
+      "Vishnu M Nair"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "Satya, Watch Out! (English), written by Yamini Vijayan, illustrated by Vishnu M Nair, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/1de64e60-1553-44a0-b460-2389ac4eb3c1?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/11243-satya-watch-out.",
+     "description": "Jump and crawl and climb with Satya as he goes along with his mother to the farm where she works. A story about the different and wonderful ways in which we move.",
+     "island_level": 4,
+     "word_count": 425,
+     "proposal_reason": "첫 글쓴이 Yamini Vijayan"
+    },
+    {
+     "book_id": "1405cec3-121e-4249-928e-24eda19ef1fe",
+     "proposed_order": 2,
+     "title": "Stage Fright",
+     "source": "gdl",
+     "authors_all": [
+      "Yamini Vijayan"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Stage Fright”. Publisher: Storyweaver. Other Credits:. Via Global Digital Library (https://content.digitallibrary.io/en/book/stage-fright/) — CC-BY-4.0",
+     "description": "Stage Fright",
+     "island_level": 4,
+     "word_count": 560,
+     "proposal_reason": "첫 글쓴이 Yamini Vijayan"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:counting",
+   "kind": "theme",
+   "name": "Counting",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "c33be27e-539f-41af-a4ad-f7cc341bec1f",
+     "proposed_order": 1,
+     "title": "Learning to Count",
+     "source": "lets_read",
+     "authors_all": [
+      "Nouza Sayasane"
+     ],
+     "illustrators": [
+      "Ounla Santhi"
+     ],
+     "publisher": "Learn to Read",
+     "categories": [],
+     "credit_line": "Learning to Count (English), written by Nouza Sayasane, illustrated by Ounla Santhi, published by Learn to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/42fe1eab-c479-466b-8814-2cce540b1c47?bookLang=4846240843956224",
+     "description": "Mitsa doesn’t want to go to school because she is embarrassed that she cannot count.  What will she do when she gets to school?",
+     "island_level": 2,
+     "word_count": 158,
+     "proposal_reason": "제목이 수 세기를 다룬다"
+    },
+    {
+     "book_id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+     "proposed_order": 2,
+     "title": "This is How You Count Eggs",
+     "source": "storyweaver",
+     "authors_all": [
+      "Aparna Athreya"
+     ],
+     "illustrators": [
+      "Swati Agarwal"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Activity Books",
+      "Family & Friends",
+      "Fiction",
+      "Growing Up",
+      "Math",
+      "Place & Culture",
+      "STEM",
+      "School Stories",
+      "Science & Nature"
+     ],
+     "credit_line": "This is How You Count Eggs (English), written by Aparna Athreya, illustrated by Swati Agarwal, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 3,
+     "word_count": 390,
+     "proposal_reason": "제목이 수 세기를 다룬다"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:colours",
+   "kind": "theme",
+   "name": "Colours and Rainbows",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+     "proposed_order": 1,
+     "title": "The Rainbow",
+     "source": "african_storybook",
+     "authors_all": [
+      "Jane Tsharane",
+      "Mmapule Nkuna"
+     ],
+     "illustrators": [
+      "Benjamin Mitchley, Jesse Breytenbach, Marleen Visser, Michael Nakuwa and Wiehan de Jager"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "The Rainbow, written by Jane Tsharane, Mmapule Nkuna, illustrated by Benjamin Mitchley, Jesse Breytenbach, Marleen Visser, Michael Nakuwa, Wiehan de Jager, language: English, © Jane Tsharane and Mmapule Nkuna 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=10179)",
+     "description": "A child talks of her rainbow house.",
+     "island_level": 2,
+     "word_count": 61,
+     "proposal_reason": "제목이 색·무지개를 다룬다"
+    },
+    {
+     "book_id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+     "proposed_order": 2,
+     "title": "How the Insects Got Their Colors",
+     "source": "gdl",
+     "authors_all": [
+      "ສຸກສະດາ ສຸດທິໄຊ"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“How the Insects Got Their Colors”. Publisher: The Asia Foundation - Let's Read. Via Global Digital Library (https://content.digitallibrary.io/en/book/how-the-insects-got-their-colors/) — CC-BY-4.0",
+     "description": "When a group of insect friends visit a colorful flower garden, they decide to be colorful too. Which colors will they choose?",
+     "island_level": 2,
+     "word_count": 132,
+     "proposal_reason": "제목이 색·무지개를 다룬다"
+    },
+    {
+     "book_id": "294f4ba2-305b-46ae-9965-7421250583a3",
+     "proposed_order": 3,
+     "title": "I’m the Colour of Honey",
+     "source": "book_dash",
+     "authors_all": [
+      "Maïmouna Jallow"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“I’m the Colour of Honey”. Written by Maïmouna Jallow. Illustrated by Caroline Faysse. Designed by Charné Casey. Edited by Alison Ziki. Book Dash (https://bookdash.org/books/im-the-colour-of-honey/) — CC BY 4.0",
+     "description": "Is that your teacher? Is that your Aunty? Amanda is fed up with these questions and wishes that she looked just like her Mummy and Daddy. But maybe they are […]",
+     "island_level": 3,
+     "word_count": 278,
+     "proposal_reason": "제목이 색·무지개를 다룬다"
+    },
+    {
+     "book_id": "88b1d706-0218-4d78-b90a-9c684478ab8d",
+     "proposed_order": 4,
+     "title": "The Day All Colours Disappeared",
+     "source": "african_storybook",
+     "authors_all": [
+      "Nondlela Mthimkhulu"
+     ],
+     "illustrators": [
+      "and Offei Tettey Eugene"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "The Day All Colours Disappeared, written by Nondlela Mthimkhulu, illustrated by and Offei Tettey Eugene, language: English, © African Storybook Initiative 2025, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=50607)",
+     "description": "A story about the day all colours disappeared to teach grey a lesson.",
+     "island_level": 3,
+     "word_count": 412,
+     "proposal_reason": "제목이 색·무지개를 다룬다"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:birthday",
+   "kind": "theme",
+   "name": "Birthdays",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+     "proposed_order": 1,
+     "title": "Mina and the Birthday Dress",
+     "source": "book_dash",
+     "authors_all": [
+      "Ndidi Chiazor-Enenmor"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Mina and the Birthday Dress”. Written by Ndidi Chiazor-Enenmor. Illustrated by Nicci Nathanson. Designed by Lauren Mitchell. Edited by Elise Varga. Book Dash (https://bookdash.org/books/mina-and-the-birthday-dress/) — CC BY 4.0",
+     "description": "Mina finds it hard to choose a dress for her special day. After giving Mum a tough time, Mina finally makes a choice.",
+     "island_level": 3,
+     "word_count": 130,
+     "proposal_reason": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "517afe70-3165-4256-9e04-651f4d7b8b32",
+     "proposed_order": 2,
+     "title": "Puppy's Birthday Party",
+     "source": "lets_read",
+     "authors_all": [
+      "Bounhome Khensonema"
+     ],
+     "illustrators": [
+      "Alina Aphayvanh"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Puppy's Birthday Party (English), written by Bounhome Khensonema, illustrated by Alina Aphayvanh, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/fddde1e5-61ec-410b-b80f-d2e869b52c2e?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/34967-vankoed-khong-manony.",
+     "description": "Xongyee wants to thow a surprise birthday party for her puppy. But when the puppy sneaks away to invite her animal friends, Xongyee is the one who will be surprised.",
+     "island_level": 3,
+     "word_count": 136,
+     "proposal_reason": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+     "proposed_order": 3,
+     "title": "The Birthday Chocolate",
+     "source": "lets_read",
+     "authors_all": [
+      "Tariq Manzoor"
+     ],
+     "illustrators": [
+      "Tawfiq Ahmed Anwar"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "The Birthday Chocolate (English), written by Tariq Manzoor, illustrated by Tawfiq Ahmed Anwar, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/3002cadd-afde-4346-8ef4-a3f4b095a75e?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/37692-janmodiner-chocolate.",
+     "description": "Tutul wants to give her friend some chocolate for her birthday. But nobody in her family is ready to help her! Tutul needs a new plan! Can her clever idea convince the shopkeeper to give her some birthday chocolate?",
+     "island_level": 3,
+     "word_count": 198,
+     "proposal_reason": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+     "proposed_order": 4,
+     "title": "It’s my birthday!",
+     "source": "book_dash",
+     "authors_all": [
+      "Sinovuyo Mcunukelwa"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“It’s my birthday!”. Written by Sinovuyo Mcunukelwa. Illustrated by Josie Versfeld. Designed by Nkosingiphile Mazibuko. Edited by Diane Awerbuck. Book Dash (https://bookdash.org/books/its-my-birthday/) — CC BY 4.0",
+     "description": "Zingisile’s birthday falls on a school day this year. How will he celebrate?",
+     "island_level": 3,
+     "word_count": 262,
+     "proposal_reason": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+     "proposed_order": 5,
+     "title": "The Birthday Menu",
+     "source": "storyweaver",
+     "authors_all": [
+      "Meenu Thomas"
+     ],
+     "illustrators": [
+      "Aakanksha Mittra"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [
+      "Family & Friends",
+      "Growing Up",
+      "My Surroundings",
+      "Place & Culture"
+     ],
+     "credit_line": "The Birthday Menu (English), written by Meenu Thomas, illustrated by Aakanksha Mittra, various kinds of food, by Aakanksha Mittra, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 4,
+     "word_count": 644,
+     "proposal_reason": "제목이 생일을 다룬다"
+    },
+    {
+     "book_id": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+     "proposed_order": 6,
+     "title": "The Birthday Present",
+     "source": "lets_read",
+     "authors_all": [
+      "Vinaykumar Kasju"
+     ],
+     "illustrators": [
+      "Devendra Pandey"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "The Birthday Present (English), written by Vinaykumar Kasju, illustrated by Devendra Pandey, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/42c330f2-0f0d-4d3d-b76b-8de696994863?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/55328-janmadhin-ko-upahar.",
+     "description": "Maya the Tortoise tries everyday to get to school in time, but ends up being late. She needs a bicycle. But where ever will she find a bicycle for a tortoise? Read on to see what she receives as a birthday present.",
+     "island_level": 4,
+     "word_count": 975,
+     "proposal_reason": "제목이 생일을 다룬다"
+    }
+   ]
+  },
+  {
+   "series_id": "theme:alphabet",
+   "kind": "theme",
+   "name": "Alphabet Books",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+     "proposed_order": 1,
+     "title": "ABCD - A Nature Alphabet Book",
+     "source": "lets_read",
+     "authors_all": [
+      "Adrija Ghosh"
+     ],
+     "illustrators": [
+      "Adrija Ghosh"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "ABCD - A Nature Alphabet Book (English), written by Adrija Ghosh, illustrated by Adrija Ghosh, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/122d6035-0d32-4899-8203-5866f29ed348?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/131021-abcd-a-nature-alphabet-book.",
+     "description": "A is for Ant, B is for Bee, N is for Nature Words in this beautiful alphabet book.",
+     "island_level": 1,
+     "word_count": 0,
+     "proposal_reason": "제목이 알파벳 책이다"
+    },
+    {
+     "book_id": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+     "proposed_order": 2,
+     "title": "26 Letter Sign Language Alphabet",
+     "source": "african_storybook",
+     "authors_all": [
+      "Queen Francisca"
+     ],
+     "illustrators": [
+      "Benard Kilaghai"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "26 Letter Sign Language Alphabet, written by Queen Francisca, illustrated by Benard Kilaghai, language: English, © African Storybook Initiative 2026, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=52224)",
+     "description": "This are the 26 letters of the Kenyan Sign Language alphabet.",
+     "island_level": 3,
+     "word_count": 182,
+     "proposal_reason": "제목이 알파벳 책이다"
+    }
+   ]
+  }
+ ],
+ "part": 8
+}

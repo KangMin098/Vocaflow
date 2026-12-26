@@ -1,0 +1,126 @@
+{
+    "model":  "GPT-6",
+    "reviewed_at":  "2026-12-21T14:02:44.9634639Z",
+    "stories":  [
+                    {
+                        "id":  "pip-picnic",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "햇빛 아래 손에 든 노란 주머니와 비를 피하는 큰 나무가 보인다. 3~4쪽은 부모와 아기가 모두 웃고 있어 happy의 반복과 맞는다."
+                    },
+                    {
+                        "id":  "island-one-my-room",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "문과 파란 이불이 덮인 침대, 청록색 가방과 책 표지가 보인다. 마지막에는 앞서 소개한 빨간 컵과 갈색 상자가 함께 나온다."
+                    },
+                    {
+                        "id":  "island-one-first-picnic",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "3쪽의 달걀은 한 개이고 6쪽에는 녹색 계열 가방 하나와 개 한 마리가 있다. I have로 물건과 수를 짧게 되풀이한다."
+                    },
+                    {
+                        "id":  "island-one-move-together",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "달리기, 걸상에 앉기, 빵 먹기와 잠자는 모습이 뚜렷하다. 4~5쪽은 구름과 땅을 향한 화살표로 up과 down을 구별한다."
+                    },
+                    {
+                        "id":  "island-one-everyday-review",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "빵을 먹는 아이와 달리는 아이가 보인다. 6쪽은 두 상자의 크기를 대비하고 7쪽은 큰 점선 윤곽 앞에 작은 상자를 놓아 차이를 보여 준다."
+                    },
+                    {
+                        "id":  "island-one-dress-up",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "갈색 머리카락, 초록 모자, 노란 신발이 보인다. 마지막에 모자와 청록색 가방을 함께 가리키는 짧은 감탄이 자연스럽다."
+                    },
+                    {
+                        "id":  "island-one-animal-homes",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "고양이와 상자부터 생쥐와 신발까지 각 쌍이 두 칸에 보인다. I see를 반복한 뒤 소와 말을 함께 부르며 끝난다."
+                    },
+                    {
+                        "id":  "island-one-garden-trip",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "빨간 차와 웃는 아빠, 초록 나무, 노란 새와 해가 차례로 보인다. 마지막 빗방울과 달리는 아이가 짧은 외침에 맞는다."
+                    },
+                    {
+                        "id":  "island-one-hands-help",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "손과 팔, 빨간 컵, 펼친 책, 상자와 문이 각각 보인다. 마지막에 초가 꽂힌 케이크를 보여 주며 먹자고 권하는 말이 자연스럽다."
+                    },
+                    {
+                        "id":  "island-one-look-listen",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "처음에는 눈과 귀를 하나씩 보여 주고 마지막 얼굴에는 두 눈과 양쪽 귀, 입이 모두 보인다. 단수에서 복수로 바뀌는 표현이 정확하다."
+                    },
+                    {
+                        "id":  "island-one-night-day",
+                        "picture_match":  false,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "fail",
+                        "why":  "4쪽 “A star is up.”에는 별 하나만 있고 하늘이나 위치를 나타낼 기준이 없다. 앞쪽의 해·달과 달리 위쪽 화살표도 없어 up을 그림에서 확인할 수 없다."
+                    },
+                    {
+                        "id":  "island-one-snack-party",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "빵, 우유, 물, 달걀, 케이크가 순서대로 보인다. 4쪽 I like eggs는 음식 종류에 대한 선호라 달걀 한 개로도 표현되며 마지막에는 빵 먹는 아이와 웃는 얼굴이 보인다."
+                    },
+                    {
+                        "id":  "island-one-together-review",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "팔, 다리, 눈, 초승달과 케이크가 Here is에 맞춰 한 칸씩 나온다. 마지막 케이크 옆 활짝 웃는 얼굴이 기쁜 외침과 맞는다."
+                    },
+                    {
+                        "id":  "island-one-color-room",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "침대의 파란 이불, 빨간 컵, 초록 모자, 노란 신발이 보인다. 마지막 두 칸의 갈색 상자와 노란 별도 앞쪽 색 표현과 일치한다."
+                    },
+                    {
+                        "id":  "island-one-family-trip",
+                        "picture_match":  true,
+                        "language_ok":  true,
+                        "kid_ok":  true,
+                        "verdict":  "pass",
+                        "why":  "빨간 차와 초록 나무의 색이 맞고 부모와 아기, 가족 모두 웃고 있다. 마지막 가족과 자동차 그림에 맞춰 차를 응원하는 말로 끝난다."
+                    }
+                ]
+}

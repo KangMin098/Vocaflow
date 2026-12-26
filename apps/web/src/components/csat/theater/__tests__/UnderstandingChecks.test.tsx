@@ -125,7 +125,9 @@ describe('같은 원리 비교 쌍', () => {
       />,
     )
     expect(html).toContain('2025학년도 수능 22번')
-    expect(html).toContain('부분을 전체로 올리기')
+    // 보이는 이름은 강의가 부르는 말(lure-say.json) — 갈래 원이름 「부분을 전체로 올리기」는 화면에 나가지 않는다
+    expect(html).toContain('부분을 전체로')
+    expect(html).not.toContain('부분을 전체로 올리기')
     expect(html).toContain('결론 항을 빠뜨린다')
     expect(html).toContain('두 오답을 비교했어요')
   })

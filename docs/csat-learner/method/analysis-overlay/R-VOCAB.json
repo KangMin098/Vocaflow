@@ -1961,6 +1961,53 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-VOCAB"
+  },
+  {
+   "item_id": "M2606#30",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "좁혀 겨냥한다는 말이 넓게 알리려는 브랜드와 거꾸로 보인다.",
+     "how_to_reject": "경쟁자와 구별되려면 대상을 좁혀 겨냥해야 하므로 앞 문장 방향과 같다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "양보절 속 말이 주절과 어긋나 보인다.",
+     "how_to_reject": "While 양보절이라 주절과 반대가 정상이고 initially가 처음 인상으로 한정하므로 같은 흐름이다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "빈틈이 필자 쪽에 있다고 읽으면 어색하다.",
+     "how_to_reject": "빈틈은 기존 연구 쪽이고 these overlooked areas가 그것을 받으므로 같은 방향이다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "독자가 저자를 알아보는 게 쉽다는 상식이 끼어든다.",
+     "how_to_reject": "같은 문장의 인용이 그렇게 만드는 것을 과제로 못 박으므로 같은 방향이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "2번 문장이 브랜드의 목적을 'makes them memorable and distinct from their competitors' 로 규정했는데, 선지 ⑤가 든 마지막 문장은 unique voice 를 기르는 목적을 'temporary impression on your audience' 로 준다. 독자에게 남는 인상이라는 같은 자리에 memorable(기억에 남는)과 temporary(잠깐인)가 정반대 값으로 놓이므로 lasting 계열이 올 자리다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리(3차에 why_correct 에서 이관): impression 앞에 붙는 형용사로 temporary 가 문법적으로 자연스럽고, 한 문장만 떼어 읽으면 어색한 데가 없다.",
+      "sentence_index": [
+       2,
+       7
+      ]
+     }
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 1번 부분을 전체로 올리기→방향·극성 뒤집기"
   }
  ]
 }

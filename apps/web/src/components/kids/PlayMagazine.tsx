@@ -13,6 +13,7 @@ import { PlayStoryTheater } from './PlayStoryTheater'
 import { PLAY_STORIES, type PlayStory } from '@/lib/play-content/stories'
 import { track } from '@/lib/analytics/client'
 import './play-magazine.css'
+import { startCueSrc } from '@/lib/play-content/guide-cue'
 
 const visit = () => track({ name: 'kids_action', props: { action: 'magazine_select', activity: 'none' } })
 export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, audioRecovery, canStart = true, stories = PLAY_STORIES, playingAudio, audioPosition }: { playingAudio?: string | null; audioPosition?: () => number; stories?: readonly PlayStory[]; issue: Extract<Magazine, { available: true }>; books: PlayLibraryBook[]; play: (src: string) => void; stop: () => void; onClose: () => void; onGuardian: () => void; audioRecovery?: ReactNode; canStart?: boolean }) {
@@ -31,7 +32,7 @@ export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, au
     }
   }, [selected])
   function back() { if (capturePending.current) return; stop(); setSelected(null) }
-  function choose(value: string, audio: string, button: HTMLButtonElement) { if (!canStart || capturePending.current) return; returnTo.current = button; stop(); setSelected(value); play(audio); visit() }
+  function choose(value: string, audio: string | null, button: HTMLButtonElement) { if (!canStart || capturePending.current) return; returnTo.current = button; stop(); setSelected(value); if (audio) play(audio); visit() }
   const book = selectedBooks.find(item => `${item.courseId}:${item.revision}` === selected)
   return <dialog ref={dialog} className="play-magazine" aria-label="이번 주 매거진" data-theme={issue.theme} onCancel={event => { if (capturePending.current) event.preventDefault(); else { stop(); onClose() } }}>
     <header className="play-magazine-header"><span aria-hidden><BookOpen size={36} /></span><h2 className="kids-sr">{issue.title}</h2>
@@ -44,7 +45,7 @@ export function PlayMagazine({ issue, books, play, stop, onClose, onGuardian, au
         {story && <button className="play-magazine-story" aria-label={`이번 주 ${story.title} 이야기`} disabled={!canStart} onClick={event => choose('story', '/kids/media/expansion/space-theater.wav', event.currentTarget)}>
           <span className="play-magazine-story-crop">{!failedImages.includes(story.id) ? <img src={flatArt(story.image)} alt="" onError={() => setFailedImages(old => [...old, story.id])} /> : <Images size={84} />}</span><Images aria-hidden size={32} /></button>}
         <button className="play-magazine-chant" aria-label="이번 주 낱말 챈트" disabled={!canStart} onClick={event => choose('chant', '/kids/media/expansion/space-chant.wav', event.currentTarget)}><Music2 size={64} aria-hidden /><div>{issue.words.slice(0, 2).map(word => <KidsFigure key={word.word} word={word} size={78} />)}</div></button>
-        {selectedBooks.map((item, index) => { const key = `${item.courseId}:${item.revision}`; return <button className="play-magazine-book" key={key} aria-label={`이번 주 ${index + 1}번째 그림책 읽기`} disabled={!canStart} onClick={event => choose(key, item.activity.instructionAudio, event.currentTarget)}>{!failedImages.includes(key) ? <img src={flatArt(item.activity.pages[0].image)} alt="" onError={() => setFailedImages(old => [...old, key])} /> : <BookOpen size={80} />}<BookOpen size={30} aria-hidden /></button> })}
+        {selectedBooks.map((item, index) => { const key = `${item.courseId}:${item.revision}`; return <button className="play-magazine-book" key={key} aria-label={`이번 주 ${index + 1}번째 그림책 읽기`} disabled={!canStart} onClick={event => choose(key, startCueSrc(item.activity), event.currentTarget)}>{!failedImages.includes(key) ? <img src={flatArt(item.activity.pages[0].image)} alt="" onError={() => setFailedImages(old => [...old, key])} /> : <BookOpen size={80} />}<BookOpen size={30} aria-hidden /></button> })}
         <button className="play-magazine-parent" aria-label="보호자와 인쇄 놀이 확인" onClick={() => { stop(); visit(); onGuardian() }}><Scissors size={48} aria-hidden /><Users size={38} aria-hidden /><span className="kids-sr">{issue.worksheetStatus === 'ready' ? issue.worksheet?.title : '인쇄 자료 준비 상태는 보호자와 확인해요.'}</span></button>
       </div>
     </div>}

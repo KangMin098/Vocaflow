@@ -14,6 +14,7 @@
 // (curation_meta.pg_copyright_note)·삽화가(curation_meta.illustrators)를 2축 판정에 넘긴다.
 
 import { nonEnglishHoldReason } from './language'
+import { readLinkedBodyRightsRow } from './linked-body-rights'
 import { classifyTranslationRights } from '@vocaflow/library-pipeline/translation-rights'
 import { SOURCE_LICENSE, seTranslators } from '../sourcing/plan'
 import type { AnySeedSource } from '../seed-fetchers/types'
@@ -42,6 +43,7 @@ interface IllustratorMeta {
 export const DEATH_YEAR_EVIDENCE_KEY = 'death_year_evidence'
 
 export interface CatalogRightsRow {
+  title?: string
   source: string
   source_id: string | null
   author: string | null
@@ -91,13 +93,42 @@ export const SOURCE_ACCESS_HOLD: Readonly<Record<string, string>> = {
   bloom: 'Bloom API 키 필요(BLOOM_API_KEY) — 키 없이는 후보 제외',
 }
 
+function scheduledHoldReason(scheduled: unknown, now: Date): string | null {
+  if (scheduled == null) return null
+  const valid = typeof scheduled === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(scheduled)
+    && Number.isFinite(Date.parse(scheduled + 'T00:00:00Z'))
+    && new Date(scheduled + 'T00:00:00Z').toISOString().slice(0, 10) === scheduled
+  if (!valid) return 'us_pd_from 날짜 근거 확인 전 보류'
+  return now.toISOString().slice(0, 10) < scheduled ? 'us_pd_from=' + scheduled : null
+}
+
 /** 행 하나의 사전 권리 판정. decided_at 은 now. accessHold: 본문 접근이 막힌 소스 → 사유(기본 SOURCE_ACCESS_HOLD). */
 export function computeCatalogRights(
   row: CatalogRightsRow,
   now: Date,
   accessHold: Readonly<Record<string, string>> = SOURCE_ACCESS_HOLD,
 ): CatalogRights {
+  const linked = readLinkedBodyRightsRow(row)
+  if (linked) {
+    const computed = computeCatalogRights(linked, now, accessHold)
+    const hold = scheduledHoldReason(row.curation_meta?.['us_pd_from'], now)
+    const alternate: CatalogRights = computed.verdict !== 'reject' && hold
+      ? { ...computed, verdict: 'hold', reasons: [...computed.reasons, hold] } : computed
+    return { ...alternate, reasons: [...alternate.reasons, 'PG/FP의 정확히 일치하는 작품·저자 판본 본문으로 재판정'],
+      evidence_urls: [...new Set([...alternate.evidence_urls, ...(row.source_url ? [row.source_url] : [])])] }
+  }
   const base = dedicationRights(row, now) ?? computeLicenseRights(row, now)
+  // Offline PG RDF distinguishes copyrighted deposits from U.S. public-domain editions.
+  if (row.source === 'gutenberg' && row.curation_meta?.['pg_copyrighted'] === true) {
+    return { ...base, verdict: 'reject', commercial: false, derivatives: false, territory: null,
+      reasons: [...base.reasons, 'Project Gutenberg RDF: Copyrighted — 수집 대상 제외'] }
+  }
+  // A scheduled U.S. opening must never become a present-day pass through the KR death rule.
+  // Keep this date gate separate from rights_hold_reason so an elapsed date can be reevaluated.
+  const scheduledReason = scheduledHoldReason(row.curation_meta?.['us_pd_from'], now)
+  if (base.verdict !== 'reject' && scheduledReason) {
+    return { ...base, verdict: 'hold', reasons: [...base.reasons, scheduledReason] }
+  }
   const licenseEvidence = row.curation_meta?.['license_evidence']
   const siteOnly = typeof licenseEvidence === 'string' && /사이트 수준만|site-level statement|checked on sample page/i.test(licenseEvidence)
   // 수확기가 개별 확인 전이라고 표시한 행(만화 권리 이견·표시 형식 미지원·본국 불명 등)

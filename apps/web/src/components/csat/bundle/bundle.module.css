@@ -57,7 +57,7 @@
 
 /* 문장 지도 — 막대 = 문장 길이. 번호를 세지 않도록 공개 뒤 역할 이름표가 붙는다 */
 .map { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.bar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; text-align: left; color: var(--t1); }
+.bar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 112px; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; text-align: left; color: var(--t1); }
 button.bar:hover { border-color: var(--bd); }
 .barNo { font-size: 12px; color: var(--t2); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mapWrap { display: grid; gap: 6px; }
@@ -65,13 +65,13 @@ button.bar:hover { border-color: var(--bd); }
 .mapHead strong { color: var(--t1); font-weight: 600; }
 .barTrack { position: relative; height: 14px; }
 .barFill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--bg3, var(--bd)); transition: transform var(--dur-slow) var(--ease), background-color var(--dur-normal) var(--ease), opacity var(--dur-normal); }
-.barTag { font-size: 12px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barTag { font-size: 13px; line-height: 1.3; color: var(--t2); }
 .bar[data-picked='true'] { border-color: var(--t2); }
 .bar[data-picked='true'] .barFill { background: var(--t2); }
 .bar[data-evidence='true'] .barFill { background: var(--t1); }
 .bar[data-evidence='true'] .barTag { color: var(--t1); font-weight: 600; }
 /* 오답이 근거에서 어긋나는 순간 — 비튼 자리 막대가 점선 테두리로 바뀌며 오른쪽으로 비켜난다 */
-.bar[data-lure='true'] .barFill { background: transparent; outline: 2px dashed var(--t1); outline-offset: -2px; transform: translateX(14px); }
+.bar[data-lure='true'] .barFill { background: transparent; outline: 2px dashed var(--t1); outline-offset: -2px; max-width: calc(100% - 14px); transform: translateX(14px); }
 .bar[data-active='true'] { background: var(--bg2); border-color: var(--t1); }
 .bar[data-dim='true'] .barFill { opacity: .45; }
 
@@ -105,7 +105,7 @@ button.bar:hover { border-color: var(--bd); }
 @media (max-width: 640px) {
   .route { grid-template-columns: minmax(0, 1fr); }
   .twoCols { grid-template-columns: minmax(0, 1fr); }
-  .bar { grid-template-columns: 40px minmax(0, 1fr) 56px; }
+  .bar { grid-template-columns: 40px minmax(0, 1fr) 84px; }
   .chain li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 

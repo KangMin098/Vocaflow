@@ -2,6 +2,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element -- Render the selected published book page. */
 import { flatArt } from '@/lib/play-content/flat-art'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Ear, Mic, Play, RotateCcw, Square, X } from 'lucide-react'
 import type { KidsActivity } from './contracts'
@@ -59,26 +60,26 @@ export function PlayReadAloud({ activity, canRead, play, stop, onClose, audioRec
     const generation = ++playbackGeneration.current
     try { await replay.current.play(); if (alive.current && generation === playbackGeneration.current) track({ name: 'kids_action', props: { action: 'read_aloud_replay', activity: 'book' } }) } catch { if (alive.current && generation === playbackGeneration.current) setReplayError(true) }
   }
-  return <dialog ref={dialog} className="kids-book-dialog play-read-aloud-dialog" aria-label="그림책 소리 내어 읽기" onCancel={event => { event.preventDefault(); close() }}>
-    <header><BookOpen size={36} aria-hidden="true" /><button className="kids-button" aria-label="소리 내어 읽기 닫기" disabled={busy} onClick={close}><X size={36} /></button></header>
+  return <dialog ref={dialog} className="kids-book-dialog play-read-aloud-dialog" lang="en" aria-label="Read the book out loud" onCancel={event => { event.preventDefault(); close() }}>
+    <header><BookOpen size={36} aria-hidden="true" /><button className="kids-button" aria-label="Close" disabled={busy} onClick={close}><X size={36} /></button></header>
     <div className="play-read-aloud-page" style={{ width: `min(100%, ${44 * imageRatio}dvh)`, aspectRatio: imageRatio }}>
-      {!imageFailed ? <img key={page.image} src={flatArt(page.image)} alt={page.imageAlt} draggable={false} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth > 0 && image.naturalHeight > 0) setImageRatio(image.naturalWidth / image.naturalHeight) }} onError={() => { cancel(); setImageFailed(true) }} /> : <button className="kids-button" aria-label="책 그림 다시 불러오기" onClick={() => setImageFailed(false)}><RotateCcw size={40} /></button>}
-      {!imageFailed && page.hotspots.map((spot, index) => <button key={index} className="kids-button play-read-aloud-hotspot" aria-label={`${page.words[spot.wordIndex].word} 소리 듣기`} disabled={busy || !canRead} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { silence(); play(page.words[spot.wordIndex].audio) }}><Ear size={30} /></button>)}
+      {!imageFailed ? <img key={page.image} src={flatArt(reviewedStoryImage(page.image, pageIndex, page.line?.text ?? ''))} alt={page.imageAlt} draggable={false} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth > 0 && image.naturalHeight > 0) setImageRatio(image.naturalWidth / image.naturalHeight) }} onError={() => { cancel(); setImageFailed(true) }} /> : <button className="kids-button" aria-label="Load the picture again" onClick={() => setImageFailed(false)}><RotateCcw size={40} /></button>}
+      {!imageFailed && page.hotspots.map((spot, index) => <button key={index} className="kids-button play-read-aloud-hotspot" aria-label={`Hear ${page.words[spot.wordIndex].word}`} disabled={busy || !canRead} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { silence(); play(page.words[spot.wordIndex].audio) }}><Ear size={30} /></button>)}
     </div>
     <div className="play-read-aloud-controls">
-      <button className="kids-button" aria-label="이전 책장" disabled={busy || !canRead || pageIndex === 0} onClick={() => move(pageIndex - 1)}><ArrowLeft size={38} /></button>
-      <button className="kids-button" aria-label="이 책장 소리 듣기" disabled={busy || !canRead || imageFailed} onClick={() => { silence(); play(page.audio) }}><Ear size={38} /></button>
-      <span aria-label={`${activity.pages.length}장 중 ${pageIndex + 1}장`}>{pageIndex + 1} / {activity.pages.length}</span>
-      {pageIndex < activity.pages.length - 1 ? <button className="kids-button" aria-label="다음 책장" disabled={busy || !canRead || imageFailed} onClick={() => move(pageIndex + 1)}><ArrowRight size={38} /></button> : <button className="kids-button" aria-label="책장으로 돌아가기" disabled={busy} onClick={close}><BookOpen size={38} /></button>}
+      <button className="kids-button" aria-label="Previous page" disabled={busy || !canRead || pageIndex === 0} onClick={() => move(pageIndex - 1)}><ArrowLeft size={38} /></button>
+      <button className="kids-button" aria-label="Hear this page" disabled={busy || !canRead || imageFailed} onClick={() => { silence(); play(page.audio) }}><Ear size={38} /></button>
+      <span aria-label={`Page ${pageIndex + 1} of ${activity.pages.length}`}>{pageIndex + 1} / {activity.pages.length}</span>
+      {pageIndex < activity.pages.length - 1 ? <button className="kids-button" aria-label="Next page" disabled={busy || !canRead || imageFailed} onClick={() => move(pageIndex + 1)}><ArrowRight size={38} /></button> : <button className="kids-button" aria-label="Back to the books" disabled={busy} onClick={close}><BookOpen size={38} /></button>}
     </div>
-    <div className="play-read-aloud-controls" aria-label="내 목소리로 책 읽기">
-      {voice.status === 'requesting' || voice.status === 'finalizing' ? <button className="kids-button" aria-label="책 읽기 녹음 취소" onClick={cancel}><X size={38} /></button> : voice.status === 'recording' ? <button className="kids-button" aria-label="책 읽기 녹음 멈추기" onClick={voice.stopRecording}><Square size={38} /></button> : <button className="kids-button" aria-label="이 책장 내 목소리 녹음" disabled={!canRead || imageFailed} onClick={() => void record()}><Mic size={40} /></button>}
-      {voice.recording && <><audio ref={replay} src={voice.recording} preload="none" aria-label="이 책장에만 남는 내 목소리" /><button className="kids-button" aria-label={replayError ? '책 읽기 내 목소리 다시 재생' : '책 읽기 내 목소리 듣기'} disabled={busy || !canRead} onClick={() => void hear()}>{replayError ? <RotateCcw size={38} /> : <Play size={38} />}</button></>}
-      <button className="kids-button" aria-label="마이크 없이 책 소리 내어 읽기" aria-pressed={withoutMic} disabled={!canRead} onClick={() => { cancel(); setWithoutMic(true) }}><BookOpen size={38} /><Mic size={24} aria-hidden="true" /></button>
+    <div className="play-read-aloud-controls" aria-label="Read in my voice">
+      {voice.status === 'requesting' || voice.status === 'finalizing' ? <button className="kids-button" aria-label="Cancel recording" onClick={cancel}><X size={38} /></button> : voice.status === 'recording' ? <button className="kids-button" aria-label="Stop recording" onClick={voice.stopRecording}><Square size={38} /></button> : <button className="kids-button" aria-label="Record my voice for this page" disabled={!canRead || imageFailed} onClick={() => void record()}><Mic size={40} /></button>}
+      {voice.recording && <><audio ref={replay} src={voice.recording} preload="none" aria-label="My voice for this page" /><button className="kids-button" aria-label={replayError ? 'Play my voice again' : 'Hear my voice'} disabled={busy || !canRead} onClick={() => void hear()}>{replayError ? <RotateCcw size={38} /> : <Play size={38} />}</button></>}
+      <button className="kids-button" aria-label="Read out loud without the mic" aria-pressed={withoutMic} disabled={!canRead} onClick={() => { cancel(); setWithoutMic(true) }}><BookOpen size={38} /><Mic size={24} aria-hidden="true" /></button>
     </div>
-    {voice.status === 'unavailable' && <p role="status">마이크를 쓰지 않아도 그림을 보며 읽고 다음 장으로 갈 수 있어요.</p>}
-    {withoutMic && <p role="status">그림을 보며 내 목소리로 읽어요. 준비되면 다음 장으로 가요.</p>}
-    <p className="kids-sr">녹음은 최대 15초이며 이 기기에서만 다시 들어요. 책장을 바꾸거나 나가면 지워요. 발음 채점·업로드·완료 별은 없어요.</p>
+    {voice.status === 'unavailable' && <p role="status">No mic? You can still read with the pictures and turn the page.</p>}
+    {withoutMic && <p role="status">Look at the picture and read in your voice. Turn the page when you are ready.</p>}
+    <p className="kids-sr">You can record up to 15 seconds. It plays only on this device and goes away when you turn the page or leave. No scores, no uploads, no stars.</p>
     {audioRecovery}
   </dialog>
 }

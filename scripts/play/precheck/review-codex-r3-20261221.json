@@ -1,0 +1,719 @@
+{
+ "model": "gpt-6.3-astra",
+ "reasoning_effort": "medium",
+ "cli": "codex-cli 0.169.0 exec --sandbox read-only --ephemeral",
+ "at": "2026-12-21T10:30:29.973Z",
+ "kind": "ai_review",
+ "prompt": "scripts/play/precheck/_REVIEW_PROMPT.md",
+ "scope": "revision 3 — 27 units not in dev_unit_ids",
+ "chunks": 5,
+ "units": [
+  {
+   "unit_id": "i2-l06-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): cook, book, look 모두 oo가 /ʊ/로 발음되어 첫 자음만으로 정답을 고를 수 있습니다. oo 소리 규칙을 평가하지 못합니다."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "1. tongue ends in /ŋ/ but has the irregular spelling -ngue, so it does not directly test the target final -ng or -nk spelling."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "4. spent is the past-tense and past-participle form of spend, violating the restriction on another form of the same word."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): The initial /h/ and final /dʒ/ uniquely identify huge over hug and cage without recognizing the u_e vowel sound."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "1, 5: complete uses e_e /i/, but the rule key says u_e. Its final /t/ also distinguishes it from complain and computer without testing the target vowel (soft)."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

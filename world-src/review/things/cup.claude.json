@@ -1,0 +1,42 @@
+{
+ "id": "thing.cup",
+ "word": "cup",
+ "renders": {
+  "front": "1adf7e57dd8575a20dc6664f05f24a118f4d1552599066ba03b5a43e7d5d64fa",
+  "side": "bcc3f3303ae77aab74c2e726cb4102ff5d12ce10847516df56bd3a1a2d0ba2b9",
+  "top": "08faa07404ccbe5100fc9ea75be7c98186aff289a4be003cf1b1603fe7af30e3",
+  "back": "c77f89748ac8dfcb901c56b0a309a8462e1cbd52cea82acff21515844f4d9929"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cup",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt-textured surface with seam; reads as felt craft cup.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "컵으로 분명하지만 단색 빨강 하나라 단순하고 손잡이가 몸통과 어색하게 붙어 있다.",
+   "fix": "테두리나 무늬에 두 번째 색을 넣어 단조로움을 줄인다.",
+   "blind_key": "x13"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "빨간 펠트 컵·두꺼운 고리 손잡이·이음선까지 거의 같고 3D가 약간 더 매끈한 정도다."
+  }
+ },
+ "at": "2026-12-25T03:46:05.084Z",
+ "pass": true
+}

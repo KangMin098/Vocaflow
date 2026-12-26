@@ -49,7 +49,7 @@ function stats(): HoldStats | null {
 }
 
 function reduced(): boolean {
-  return typeof window !== 'undefined' && (document.documentElement.dataset.reducedMotion === 'true' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
+  return typeof window !== 'undefined' && (['true', 'on'].includes(document.documentElement.dataset.reducedMotion ?? '') || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
 }
 
 /** 화면에 보이는 가장 큰 핍(DOM 그림) 상자 */
@@ -93,8 +93,10 @@ function ensureHeldStyle() {
 
 function drop(h: Held) {
   window.clearTimeout(h.timer)
-  h.el.remove()
-  h.source.remove()
+  // 실제로 붙잡힌(마이크로태스크에서 다시 붙인) 요소만 뗀다. 붙잡기 전(같은 커밋 안)에 버려진 붙잡기의 요소는 아직 React 가 그리는
+  // 살아 있는 장면이다 — 개발 모드 효과 재실행(정리 → 다시 실행)에서 다음 holdLeaving 이 이것을 떼어 코스 시작 화면이 통째로 비었다(19차 걷기).
+  if (h.el.dataset.pcHeld) h.el.remove()
+  if (h.source.dataset.pcHeld) h.source.remove()
   if (held === h) held = null
 }
 

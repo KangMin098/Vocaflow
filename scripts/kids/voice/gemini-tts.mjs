@@ -180,7 +180,7 @@ const SPELLINGS = [
 ]
 const WORD_NUMBERS = new Map([...NUMBER_WORDS.map((w, i) => [w, String(i)]), ...Object.entries(TENS).map(([w, n]) => [w, String(n)])])
 /** 정규화한 낱말 목록(소문자·표기 맞춤). normalize 는 이것을 붙인 것 — 띄어쓰기·문장부호는 비교하지 않는다. */
-export function normalizeWords(text) {
+export function normalizeWords(text, opts = {}) {
   let t = String(text ?? '').toLowerCase().normalize('NFC').replace(/[‘’ʼ`´]/g, "'")
   for (const [re, to] of CONTRACTIONS) t = t.replace(re, to)
   for (const [re, to] of SPELLINGS) t = t.replace(re, to)
@@ -188,11 +188,19 @@ export function normalizeWords(text) {
   t = t.replace(/(\p{L})\1{2,}/gu, '$1$1').replace(/\bs+h+\b/g, 'shh').replace(/\bh+m+\b/g, 'hmm')
   // N4 수: 붙임표·띄어 쓴 두 자리 수(twenty-one·twenty one)는 통째로 21 — 「201」과는 여전히 다르다.
   t = t.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[-\s](one|two|three|four|five|six|seven|eight|nine)\b/g, (_, a, b) => String(TENS[a] + NUMBER_WORDS.indexOf(b)))
+  // N5 셈 기호(2026-12-21 · 셈 그림책 「Snail + Fish」 「1 + 1 = 2」): 띄어 쓴 + = 는 소리 그대로 plus · equals.
+  // 숫자에 붙여 쓴 기호(「1 +1 … =6」「1+1=2」 · 2026-12-23 8차 ①)도 띄어 쓴 것과 같다 — 숫자 옆의 + = 만 띄운다(「C++」 같은 글은 그대로).
+  t = t.replace(/([+=])(?=\d)/g, '$1 ').replace(/(\d)([+=])/g, '$1 $2')
+  t = t.replace(/(^|\s)\+(?=\s|$)/g, '$1plus').replace(/(^|\s)=(?=\s|$)/g, '$1equals')
+  // N5 숫자와 그 수 낱말을 나란히 쓴 책 글(「0 Zero cats.」 「3 Three」)은 한 번으로도 두 번으로도 읽힌다.
+  // opts.pairOnce 일 때만 「숫자 + 같은 값의 수 낱말」 짝을 숫자 하나로 — 대본 쪽에서만 쓴다(sameSpeech).
+  // 수 낱말을 숫자로 바꾸기 전에 원래 글에서 짝을 찾는다 — 「two two」·「one, one」 처럼 수 낱말 되풀이는 짝이 아니다(2026-12-21 독립 검토 D-V1).
+  if (opts.pairOnce) t = t.replace(/(?<![\w.])(\d+)[\s,.!?]+([a-z]+)(?![-\w])/g, (m, d, w) => (WORD_NUMBERS.get(w) === d ? d : m))
   // 홀로 선 수 낱말만 숫자로(someone·one-way 처럼 붙은 것은 그대로).
   t = t.replace(/(?<![-\w])[a-z]+(?![-\w])/g, (w) => WORD_NUMBERS.get(w) ?? w)
   return t.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 }
-export const normalize = (text) => normalizeWords(text).join('')
+export const normalize = (text, opts) => normalizeWords(text, opts).join('')
 
 /**
  * N3 고유명사 말뭉치: 대본(그 요청의 문장들)에서 문장 첫머리가 아닌 자리에 첫 글자 대문자로만 나오고
@@ -264,6 +272,8 @@ function sameWithNames(expected, heardCompact, names) {
 export function sameSpeech(expected, heard, lang, opts = {}) {
   const a = normalize(expected), b = normalize(heard)
   if (a === b) return true
+  // N5 대본의 「숫자 + 같은 수 낱말」 짝은 한 번 읽어도 같다(들은 말은 합치지 않는다 — 빠뜨린 되풀이 수는 그대로 걸린다).
+  if (lang !== 'ko' && normalize(expected, { pairOnce: true }) === b) return true
   if (lang === 'ko') {
     const d = Array.from({ length: b.length + 1 }, (_, j) => j)
     for (let i = 1; i <= a.length; i++) { let prev = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const tmp = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp } }

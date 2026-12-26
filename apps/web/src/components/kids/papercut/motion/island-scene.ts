@@ -139,7 +139,7 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   // 시차 입력: 누른 채 밀기·기울임 → -1..1 (PapercutRoot 와 같은 CSS 변수에서 읽는다)
   const parallax = { x: new Spring(0, SPRINGS.follow), y: new Spring(0, SPRINGS.follow) }
   // usePaperParallax 가 화면 뿌리(.pc-root)의 인라인 변수로 쓴다 — 인라인 값만 읽어 스타일 계산을 부르지 않는다
-  const rootEl = ctx.host.closest<HTMLElement>('.pc-root')
+  const rootEl = ctx.app.canvas.closest<HTMLElement>('.pc-root')
   const readParallax = () => {
     parallax.x.set(parseFloat(rootEl?.style.getPropertyValue('--pc-px') ?? '') || 0)
     parallax.y.set(parseFloat(rootEl?.style.getPropertyValue('--pc-py') ?? '') || 0)

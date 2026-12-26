@@ -7409,6 +7409,427 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-BLANK"
+  },
+  {
+   "item_id": "2015#33",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "작은 공동체와 엄한 규범이 지문에서 본 말처럼 읽힌다.",
+     "how_to_reject": "지문 방향은 인구 성장이 과학을 이끄는 쪽인데 이 선지는 과학이 규범을 만든다고 거꾸로 놓는다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "열정과 추론이 4번 문장에 그대로 나온다.",
+     "how_to_reject": "지문은 열정을 버리고 추론을 택했다고 하는데 이 선지는 두 항의 자리를 바꾼다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "큰 공동체는 여러 번 인정된 성분이라 절반이 맞는다.",
+     "how_to_reject": "이 선지를 넣어 읽으면 엄격한 위계를 담게 되어 그것을 부정한 6번 문장과 어긋난다."
+    },
+    {
+     "n": 4,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "작은 공동체와 생존이 2번 문장에 그대로 있다.",
+     "how_to_reject": "2번 문장은 과학 이전 단계이고, '오직'은 필요조건만 인정한 5번 문장과 맞지 않는다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "5문장의 large(필요) + 6문장이 부정한 rigid 의 반대항(loosely structured) + 8문장의 commerce(competitive)를 모두 담은 유일한 선지다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 4번 한 성분 바꾸기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2016#31",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "항목·요소 계열 낱말이 반복돼 분류가 지문에서 온 말처럼 보인다.",
+     "how_to_reject": "예시는 미터법이라는 문물이지 분류 행위가 아니어서 받아들여지는 대상이 맞지 않다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "6번 문장은 'Even when A is consistent with a society’s needs, there is still no guarantee that it will be accepted' 로, 필요에 맞는다는 장점이 있어도 수용이 보장되지 않는 대상 A 를 요구한다. 7번 문장의 미터법(효율적인데도 adopting 을 거부당함)이 그 A 의 사례이고, 미터법은 다른 문화에서 새로 들여오는 문물이다. innovation(새로 도입되는 것)은 3번 문장의 'cultural elements ever spread from one culture to another' 와 4번 문장의 'Which cultural item is accepted' 의 수용 대상을 한 낱말로 받는다.",
+     "confirmed_at": {
+      "note": "6번 문장의 양보 구조가 대상의 조건을, 7번 문장의 예시가 그 대상의 종류를 정한다.",
+      "sentence_index": [
+       3,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "학술적 어조라 조사·연구 계열 명사가 무난해 보인다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인지 보면, 조사를 하는 주체나 행위가 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "문화 비교 소재에서 인류학적 관찰이 떠오른다.",
+     "how_to_reject": "사회가 받아들이는 대상은 문물이고 관찰하는 사람은 지문에 나오지 않는다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "예시가 단위 규격이라 그 하나에는 맞는다.",
+     "how_to_reject": "이 선지를 넣어 읽으면 일반 진술이 미터법 한 사례로 좁아져 염색약 같은 다른 문물을 덮지 못한다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2022#34",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "옳고 그름을 분석한다는 구절이 평가 기준처럼 보인다.",
+     "how_to_reject": "그 구절은 역사가 지향하지 않는 것이고, 기준을 문제 삼는 문장은 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "빈칸 문장은 역사적 통찰을 'a continuous questioning of ___' 라 부르므로 빈칸에는 '의심의 대상'이 온다. 4번 문장 'It therefore aims at the unmasking of previous illusions of determinacy and precision' 이 그 대상을 적는다 — 선지의 precision 은 낱말 그대로이고 certainty 는 determinacy 의, seemingly … already 는 previous illusions 의 바꿔 쓰기다(환상이었으므로 '이미 얻은 줄 알았던'). 1번 문장이 'Precision and determinacy are a necessary requirement for all meaningful scientific debate' 로 그 두 낱말을 과학 쪽에 세워 두었기에 rather than 대비가 성립한다.",
+     "confirmed_at": {
+      "note": "4번 문장의 unmasking 목적어가 빈칸 내용을 준다",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "대안적 표상이라는 말이 그대로 있다.",
+     "how_to_reject": "대안 표상의 생산은 역사가 지향하는 수단이라 의심 대상에 넣으면 방향이 거꾸로 된다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "관점의 폭발과 다양한 표상이 지문에 있다.",
+     "how_to_reject": "그 낱말들은 역사가 만들어 내는 결과라 의심받는 자리에 놓으면 방향이 뒤집힌다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "확실성을 의심한다는 방향은 맞는다.",
+     "how_to_reject": "지문의 의심 대상은 이전 표상인데 이 선지는 대상을 사료로 바꿨다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 한 성분 바꾸기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "2025#31",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "빈칸은 1문장의 'because of the ___ it fosters in readers' — 문학이 독자 '안에' 기르는 것이다. 근거 문장 'he or she feels close to certain characters and shares their emotional responses' 는 독자가 인물에 끌려 들어가 감정을 함께 겪는 상태를 말하므로 ①의 involvement(관여)에 대응하고, 바로 뒤 'the fiction draws the whole person into its own world' 의 'the whole person' 이 3문장의 'fairly superficial' 과 맞서며 personal(사람 전체가 걸린) 을 확정한다. 지문 낱말을 그대로 쓴 것이 아니라 두 문장을 명사로 접은 패러프레이즈다. 근거는 빈칸에서 일곱 문장 뒤.",
+     "confirmed_at": {
+      "note": "8문장만으로는 ③ literary sensibility 도 들어갈 수 있다 — 9문장 'the whole person' 이 3문장 'fairly superficial' 과 대립해야 personal 이 확정된다",
+      "sentence_index": [
+       3,
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "문학은 다른 관점을 길러 준다는 표준 문구다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인지 보면, 관점을 바꾸거나 견주는 문장이 없다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "Literature can be helpful in the language learning process",
+     "why_tempting": "소재가 문학이라 문학적 감수성이 무난해 보인다.",
+     "how_to_reject": "지문은 사람 전체가 끌려 들어간다고 했으니 문학 한 영역의 감각은 범위가 맞지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Engaging imaginatively with literature",
+     "why_tempting": "4번 문장에 '상상하며'가 그대로 있다.",
+     "how_to_reject": "그 말은 방법을 꾸미는 말일 뿐이고 상상력이 길러진다는 서술은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "concentrate on how a language operates",
+     "why_tempting": "언어 학습을 말하니 언어적 통찰이 자연스럽다.",
+     "how_to_reject": "이 선지를 넣어 읽으면 낱말 뜻 짚기가 덜 중요해진다는 7번 문장과 방향이 거꾸로 된다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2206#33",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "인간이 관여한다는 방향이 맞아 환경 정책이 그럴듯하다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인지 보면, 정책이나 법을 말한 낱말이 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 we certainly can regulate where the lion feeds 에서 we(인간)가 행위 주체이고 where(장소)가 상호작용이 놓이는 자리이므로, 선지 'has increasingly been set by humanity' 의 set by humanity 와 주체·행위가 그대로 맞물린다. 앞 문장이 nature 를 independent of human intervention 이라고 인정한 뒤 But 으로 꺾이므로 빈칸은 그 independent 를 뒤집는 진술이어야 하고, set by humanity 가 정확히 그 자리다.",
+     "confirmed_at": {
+      "note": "6번 문장의 independent of human intervention 이 But 으로 부정되는 대상이고, 7번 문장이 그 부정의 내용을 사례로 확정한다",
+      "sentence_index": [
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "'문화'가 첫 문장과 겹친다.",
+     "how_to_reject": "지문의 행위 주체는 우리인데 이 선지는 주체와 역할을 문화 관습으로 바꿨다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "안정되지 않은 동역학을 이어 읽으면 너무 자주 바뀐다가 붙는다.",
+     "how_to_reject": "뒤 문장이 우리가 분명히 규정할 수 있다고 했으니 이 선지는 방향이 거꾸로다."
+    },
+    {
+     "n": 5,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "생태 관계는 자기 논리가 있다는 문장이 근거처럼 보인다.",
+     "how_to_reject": "그 문장은 But 앞 양보라 같은 말을 넣으면 꺾임이 사라져 방향이 거꾸로 된다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 5번 방향·극성 뒤집기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2609#31",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "1번 문장 manipulate the perceptions 와 7번 문장 appears smaller than it actually is 가 perceptual biases(지각이 실제에서 한쪽으로 치우치는 경향)로 대응한다. 8번 문장 now appears larger 가 그 치우침이 짝짓기에 쓰였음을 보여 2번 문장 in the mating domain 과 맞물린다.",
+     "confirmed_at": {
+      "note": "1번 문장이 일반 장치, 7~8번 문장이 짝짓기 영역에서의 같은 장치를 보여 준다",
+      "sentence_index": [
+       1,
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "'진화했다'가 유전 변이를 떠올리게 한다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인지 보면, 유전 차이를 이용한다는 진술이 없다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "짝짓기 과시가 새의 노랫소리를 연상시킨다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인지 보면, 장치는 모두 시각이고 소리는 없다."
+    },
+    {
+     "n": 4,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "수컷이 길을 장식한다는 말이 가장 가깝다.",
+     "how_to_reject": "장식은 수단일 뿐인데 이 선지는 그 일부를 핵심인 지각 조작 자리에 올린다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "가깝고 멀리 놓는다는 위치 말이 겹친다.",
+     "how_to_reject": "위치는 착시를 만드는 배열일 뿐이고 좋은 장소의 이점이라는 진술은 없다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 4번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2609#33",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "4번 문장 turning them(wetlands) into forests 가 선지 converting nonforests into forests 로, 2번 문장의 「습지·초원도 고유하다」가 should not … be a justification 의 부정 이유로 대응한다. 3번 문장 this process 가 받을 수 있는 실제 행위도 이 전환뿐이다.",
+     "confirmed_at": {
+      "note": "2번 문장이 부정의 이유, 3~4번 문장이 과정의 정체, 6번 문장이 그 과정의 피해를 준다",
+      "sentence_index": [
+       2,
+       3,
+       4,
+       6
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "숲 확장과 가치라는 말이 지문 논의처럼 보인다.",
+     "how_to_reject": "이 선지를 넣어 읽으면 조사를 막아야 한다는, 지문에 없는 서술을 얹는다."
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "산림위원회라는 기관이 나와 기관 지원과 맞닿아 보인다.",
+     "how_to_reject": "이 선지를 넣어 읽으면 기관 지원을 생태계 전체로 넓힌다는, 지문에 없는 내용을 얹는다."
+    },
+    {
+     "n": 3,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "why_tempting": "외래 수종이 6번 문장에 직접 나온다.",
+     "how_to_reject": "외래종은 세 불만 중 하나일 뿐인데 이 선지는 그 일부를 핵심 과정으로 올린다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "'다양한'과 '풍부한'이 풍요라는 말과 겹친다.",
+     "how_to_reject": "지문의 쟁점은 풍요를 늘리는가가 아니라 다른 생태계를 숲으로 바꾸는 것이 정당한가다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 3번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2609#34",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거의 ‘Allowing lotteries as social outcomes hence seems like a necessity for impartial collective choice’ 에서 lotteries 가 선지의 randomization 과, a necessity 가 call for 와 대응한다. 다음 문장의 ‘as long as there is no tie, which is usually resolved by drawing a lot’ 이 선지의 tiebreaking 을 문자 그대로 준다. 빈칸은 For example 앞의 일반 진술이므로 예시의 문제만이 아니라 해법까지 담아야 하고, 근거는 빈칸에서 세 문장 아래다."
+    },
+    {
+     "n": 2,
+     "trap": "전체를 부분으로 줄이기",
+     "verdict": "distractor",
+     "lure_quote": "without violating one of two basic fairness conditions",
+     "why_tempting": "공정성 조건을 어기지 않고는 고를 방법이 없다는 말이 그대로 있다.",
+     "how_to_reject": "그것은 예시의 앞부분일 뿐인데 이 선지는 그 일부를 빈칸 전체로 올린다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "there is no deterministic way of selecting a single alternative",
+     "why_tempting": "'결정론적'이 지문에 두 번 나온다.",
+     "how_to_reject": "지문은 결정론적 방법이 없다고 했으니 이 선지는 방향이 거꾸로다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "neutrality requires impartiality towards the alternatives",
+     "why_tempting": "중립성이 공정성 조건 이름으로 나온다.",
+     "how_to_reject": "지문의 중립성은 대안에 대한 공평이지 중립적 행위자가 아니다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "widely regarded as a principal characteristic of democracy",
+     "why_tempting": "마지막 문장이 민주주의를 언급해 결론처럼 읽힌다.",
+     "how_to_reject": "그 문장은 역사 사례이고 빈칸은 특정 경우를 받는데 이 선지는 민주주의 일반으로 넓힌다."
+    }
+   ],
+   "basis": "갈래 「전체를 부분으로 줄이기」 추가(2026-12-23) — 2번 부분을 전체로 올리기→전체를 부분으로 줄이기"
+  },
+  {
+   "item_id": "M2109#33",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "6번 문장 앞 절 Equal rights do not mean identical rights 가 identical 을 부정하므로, 선지의 require different rights 가 그 반대항을 놓는다. 5번 문장의 it requires differential treatment 가 different 로, 4번 문장 Equality involves equal freedom or opportunity to be different 의 equality 가 선지의 to enjoy equality 로 이어져, 주어 individuals with different cultural backgrounds and needs 와 술어가 호응한다.",
+     "confirmed_at": {
+      "note": "7번 문장 full recognition of legitimate and relevant ones 가 차이의 인정이라는 방향을 다시 확인한다",
+      "sentence_index": [
+       4,
+       5,
+       7
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "평등을 위해 무언가를 포기한다는 통념이 있고 두 낱말이 지문에 있다.",
+     "how_to_reject": "지문에서 자유는 평등의 내용인데 이 선지는 둘의 관계를 뒤집는다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "'똑같은'이 빈칸 앞 절에 그대로 있다.",
+     "how_to_reject": "그 낱말은 부정된 말이고, 불평등을 환영한다는 서술은 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "문화가 다르면 사회 속 자리를 받아들인다는 말이 그럴듯하다.",
+     "how_to_reject": "선지 화제가 지문에 나온 화제인지 보면, 사회 구조나 수용을 말한 문장이 없다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 문장의 '차이의 거부'와 '완전한'이 그대로 있다.",
+     "how_to_reject": "지문은 상관없는 차이는 거부하되 상관있는 차이는 온전히 인정하라고 했는데, 이 선지는 상관있는 차이를 거부한다고 해 방향이 반대다."
+    }
+   ],
+   "basis": "오답 이름 · 설명 재판정 2차(2026-12-23) — 5번 부분을 전체로 올리기→방향·극성 뒤집기 · 5번 버리는 까닭 바로잡음"
   }
  ]
 }

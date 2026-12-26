@@ -20,8 +20,9 @@ export const FALLBACK = Object.freeze({
   words_per_request_fix: 10, // 끝 올라간 낱말 고침은 10개로 줄인다(§4)
   guide_lines_per_request: 20, // 이끎 영어 문장 한 요청에
   transcribe_batch: 10, // 받아 적기 한 번에 조각 수
+  single_confirm: true, // 여러 조각 요청의 통과 조각을 하나씩 다시 받아 적어 이웃 문장 섞임을 거른다(3차 §3 · 2026-12-21)
   max_voices_per_request: 2,
-  sentences_per_request_max: 14, // 첫날 확인: 문장 10 은 10/10, 49 이상은 긴 쉼이 줄어 무음 자르기 실패 · 12-19 실측 15~20문장 exact 33% vs 11~14문장 75% → 14
+  sentences_per_request_max: 9, // 21차(2026-12-25 사용자): 문장 9개 넘는 묶음은 만들지 않는다 — 배치 실측 이웃 붙음 591/605 가 9~15문장 요청 · 옛 값 14(12-19 실측 15~20 exact 33% vs 11~14 75%)
   silence_fallback_seconds: [0.5, 0.8], // 무음 조각 수가 문장 수와 안 맞으면 차례로 다시 자른다
   per_segment_style: true, // 첫날 확인 2가 「조각 수만큼 센다」면 false — 이야기 낭독도 책 한 줄 연출 하나로
   pause_mark: '<long pause>',
@@ -32,8 +33,10 @@ export const FALLBACK = Object.freeze({
   page_gap_seconds: 0.35,
   tokens_per_second: 25,
   dollars_per_million: 9,
-  drift_db: 3, // 같은 요청 앞 조각 중앙값과 크기 차
-  drift_semitones: 3, // 같은 요청 앞 조각 중앙값과 음높이 차
+  drift_db: 4.5, // 같은 요청 앞 조각 중앙값과 크기 차(8차 ④ 표본 20: 3~3.8dB 는 모두 들리는 문제 없음 → 4.5)
+  drift_semitones: 5, // 같은 요청 앞 조각 중앙값과 음높이 차(8차 ④: 느낌·물음 억양 3.4~4.7반음은 정상, 실제 문제 표본은 7.3·7.8반음 → 5)
+  drift_word_loudness_db: 6, // 낱말 클립(kind word)은 높이·빠르기 흔들림을 보지 않고 크기만 이 값으로(한 낱말 높이 ±5~15반음은 낱말 억양)
+  drift_pace_min_words: 4, // 말한 낱말이 이보다 적은 문장은 빠르기 흔들림을 보지 않는다(「Eat, eat!」「My family!」)
   drift_pace_ratio: 1.35, // 낱말당 길이 비
   word_end_rise_semitones: 1, // 낱말 끝이 이만큼 오르면 고침
   min_loudness_db: -35,

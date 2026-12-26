@@ -14,6 +14,7 @@
 .play-weekly-stats dt { font-size:14px; color:#5b6b78; }
 .play-weekly-stats dd { margin:2px 0 0; font-size:22px; font-weight:800; }
 .play-weekly-note { margin-top:14px !important; font-size:14px; color:#5b6b78; }
+.play-weekly-reading-period { margin:14px 0 0; font-size:15px; font-weight:700; color:#3a3560; }
 
 /* 인쇄: 본문 아래 복사본(#play-print-root.vf-sheet) 한 장만 — 숨김·흑백은 globals.css 공용 인쇄 규칙이 맡는다. */
 #play-print-root { display:none; }
@@ -57,3 +58,8 @@
 .play-weekly-report .play-weekly-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media (min-width:1000px) { .play-weekly-report .play-weekly-stats { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 .play-weekly-report .play-weekly-stats dt { word-break:keep-all; }
+/* 읽은 양 칸의 설명 줄(10차): 수치용 큰 글씨(.play-weekly-stats dd 34px)를 이어받아 설명이 수치처럼 크게 보였다 — 설명 크기로. */
+.play-weekly-report .play-weekly-stats dd.play-weekly-note { margin-top:6px !important; font-size:13px; font-weight:600; line-height:1.35; color:#5b6b78; word-break:keep-all; }
+/* 14차: 지금까지 한 것·다음 단계는 한 줄에 하나씩, 기능·단계 칸은 줄바꿈하지 않는다 */
+.play-weekly-report .play-weekly-stages .play-weekly-stage-fact { display:block; }
+.play-weekly-report .play-weekly-stages tbody tr > :is(:first-child, :nth-child(2)) { white-space:nowrap; }

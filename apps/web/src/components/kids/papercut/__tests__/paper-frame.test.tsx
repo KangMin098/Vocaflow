@@ -2,6 +2,8 @@
 // @vitest-environment happy-dom
 // 활동 틀의 작은 물건들 — 종이 화면 안에서는 선 아이콘 0 · 보이는 한글 0, 누름 의미(aria·busy·pressed·길게 누르기)는 옛 것 그대로.
 import React, { act } from 'react'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PapercutRoot } from '../PapercutRoot'
@@ -64,13 +66,24 @@ describe('papercut course frame pieces', () => {
     expect(host.querySelectorAll('button')).toHaveLength(1)
     expect(start.querySelector('[data-papercut-art="HornBird"]')).not.toBeNull()
     expect(start.querySelector('[data-cut="pebble"]')).not.toBeNull()
-    expect(start.classList.contains('pc-glint')).toBe(true)
+    // 16차 표 11: 단추 상자는 움직이지 않는다 — 서기·반짝임은 바깥 자리에, 숨쉬기는 안 그림에
+    const slot = start.parentElement!
+    expect(slot.classList.contains('pc-invite-start-slot')).toBe(true)
+    expect(slot.classList.contains('pc-glint')).toBe(true)
+    expect(slot.classList.contains('pc-stand')).toBe(true)
+    expect(start.className).not.toMatch(/pc-(stand|glint|breathe|wobble)/)
+    expect(start.querySelector('.pc-breathe')).not.toBeNull()
     expect(host.textContent).not.toContain('해')
     act(() => { start.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(onStart).toHaveBeenCalledTimes(1)
 
+    // 누르면 흔들리는 것도 바깥 자리 — 단추 상자는 그대로
+    expect(slot.classList.contains('pc-wobble')).toBe(true)
+    expect(start.classList.contains('pc-wobble')).toBe(false)
+
     paper(<ActivityInvitation activity={repeat} busy onStart={onStart} />)
     expectPaperClean()
+    expect(button('안내 듣고 활동 시작').parentElement!.classList.contains('pc-glint')).toBe(false)
     expect(button('안내 듣고 활동 시작').disabled).toBe(true)
     expect(button('안내 듣고 활동 시작').getAttribute('aria-busy')).toBe('true')
     expect(host.querySelector('[data-papercut-art="Megaphone"]')).not.toBeNull()
@@ -78,6 +91,22 @@ describe('papercut course frame pieces', () => {
     paper(<ActivityInvitation activity={trace} busy={false} onStart={onStart} />)
     expectPaperClean()
     expect(host.querySelector('.pc-invite-letter')?.textContent).toBe('S')
+  })
+
+  it('start button under reduced motion: the slot only fades, the glint and breathing stop (media query and the app attribute)', () => {
+    const frame = readFileSync(path.join(__dirname, '..', 'paper-frame.css'), 'utf8')
+    const base = readFileSync(path.join(__dirname, '..', 'play-papercut.css'), 'utf8')
+    // 단추 상자 자체에는 움직임이 없다
+    expect(frame).toMatch(/\.pc-root \.pc-invite-start \{ animation: none; \}/)
+    // 미디어 질의: 서기 = 페이드, 반짝임·숨쉬기 = 멈춤
+    const media = base.slice(base.indexOf('@media (prefers-reduced-motion: reduce)'))
+    expect(media).toMatch(/\.pc-root \.pc-stand[^{]*\{ animation: pc-fade/)
+    expect(media).toMatch(/\.pc-root \.pc-glint::after \{ animation: none/)
+    expect(media).toMatch(/\.pc-root \.pc-breathe \{ animation: none/)
+    // 앱이 html 에 다는 data-reduced-motion(on) 에서도 같게
+    expect(frame).toMatch(/html:is\(\[data-reduced-motion='on'\], \[data-reduced-motion='true'\]\) \.pc-root \.pc-invite-start-slot \{ animation: pc-fade/)
+    expect(frame).toMatch(/html:is\(\[data-reduced-motion='on'\], \[data-reduced-motion='true'\]\) \.pc-root \.pc-invite \.pc-breathe \{ animation: none/)
+    expect(frame).toMatch(/html:is\(\[data-reduced-motion='on'\], \[data-reduced-motion='true'\]\) \.pc-root \.pc-invite \.pc-glint::after \{ animation: none/)
   })
 
   it('slow toggle: a paper snail, ≥64px class, aria-pressed flips', () => {
@@ -95,7 +124,7 @@ describe('papercut course frame pieces', () => {
     const onOpen = vi.fn()
     paper(<KidsHoldExit onOpen={onOpen} />)
     expectPaperClean()
-    const exit = button('코스 나가기 확인')
+    const exit = button('Leave the course')
     expect(exit.querySelector('[data-papercut-art="PipHouse"]')).not.toBeNull()
     expect(exit.getAttribute('aria-describedby')).toBeTruthy()
     act(() => { exit.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) })
@@ -107,7 +136,7 @@ describe('papercut course frame pieces', () => {
     try {
       const onOpen = vi.fn()
       paper(<KidsHoldExit onOpen={onOpen} />)
-      const exit = button('코스 나가기 확인')
+      const exit = button('Leave the course')
       act(() => { exit.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })) })
       expect(exit.dataset.holding).toBe('true')
       act(() => { vi.advanceTimersByTime(800) })
@@ -134,7 +163,7 @@ describe('papercut course frame pieces', () => {
   it('classic stays unchanged outside the papercut root', () => {
     act(() => root.render(<><ListenSlowToggle /><Next onClick={() => {}} /><KidsHoldExit onOpen={() => {}} /></>))
     expect(host.querySelectorAll('svg.lucide')).toHaveLength(3)
-    expect(host.querySelector('.kids-hold-exit')?.textContent).toContain('길게 눌러요')
+    expect(host.querySelector('.kids-hold-exit')?.textContent).toContain('Hold')
     expect(host.querySelector('.pc-frame-slow, .pc-frame-next, .pc-frame-exit')).toBeNull()
   })
 

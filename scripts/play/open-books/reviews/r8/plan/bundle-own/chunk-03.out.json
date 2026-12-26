@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "bookId": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+      "opening": { "illustration": 0, "word": "horse" },
+      "words": ["horse", "mouse", "tree", "car", "big", "small"],
+      "questions": [
+        { "prompt_ko": "나무가 있는 그림은 어느 것일까요?", "choices": [0, 1, 3], "answer": 1 },
+        { "prompt_ko": "빨간 자동차가 있는 그림은 어느 것일까요?", "choices": [3, 1], "answer": 0 },
+        { "prompt_ko": "생쥐가 있는 그림은 어느 것일까요?", "choices": [0, 2], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "마지막 그림에서 말과 생쥐를 찾아 손가락으로 가리켜 보세요." },
+      "home_mission_ko": "집에서 큰 것과 작은 것을 하나씩 찾아 'big', 'small' 로 말해 보세요.",
+      "talk_card": { "question_ko": "무엇이 보이니?", "answer_en": "I see a big horse." },
+      "taught": [],
+      "names": []
+    },
+    {
+      "bookId": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+      "opening": { "illustration": 0, "word": "egg" },
+      "words": ["egg", "cup", "fish", "arm", "leg", "eat"],
+      "questions": [
+        { "prompt_ko": "물고기가 있는 그림은 어느 것일까요?", "choices": [3, 0, 4], "answer": 0 },
+        { "prompt_ko": "달걀이 있는 그림은 어느 것일까요?", "choices": [1, 0], "answer": 1 },
+        { "prompt_ko": "다리가 있는 그림은 어느 것일까요?", "choices": [4, 5, 3], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'I see two ...' 를 함께 따라 말하며 손가락 두 개를 펴 보세요." },
+      "home_mission_ko": "식탁 위 컵이나 달걀을 'one, two, three' 하고 함께 세어 보세요.",
+      "talk_card": { "question_ko": "하얀 달걀이 몇 개 보이니?", "answer_en": "I see one white egg." },
+      "taught": [],
+      "names": []
+    },
+    {
+      "bookId": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+      "opening": { "illustration": 1, "word": "sun" },
+      "words": ["happy", "sad", "sun", "rain", "mom", "cake"],
+      "questions": [
+        { "prompt_ko": "비가 오는 그림은 어느 것일까요?", "choices": [2, 1, 0], "answer": 0 },
+        { "prompt_ko": "케이크가 있는 그림은 어느 것일까요?", "choices": [3, 4], "answer": 1 },
+        { "prompt_ko": "해가 있는 그림은 어느 것일까요?", "choices": [1, 2], "answer": 0 }
+      ],
+      "try": { "kind": "order", "note_ko": "해, 비, 엄마, 케이크 순서로 그림을 다시 넘기며 기분이 어떻게 바뀌는지 살펴보세요." },
+      "home_mission_ko": "오늘 기분을 'I am happy.' 또는 'I am sad.' 로 말해 보세요.",
+      "talk_card": { "question_ko": "해를 보면 기분이 어때?", "answer_en": "I see the sun and I am happy." },
+      "taught": [],
+      "names": []
+    },
+    {
+      "bookId": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+      "opening": { "illustration": 1, "word": "hat" },
+      "words": ["hair", "hat", "shoe", "bag", "green", "yellow"],
+      "questions": [
+        { "prompt_ko": "가방이 있는 그림은 어느 것일까요?", "choices": [4, 0, 2], "answer": 0 },
+        { "prompt_ko": "머리카락이 있는 그림은 어느 것일까요?", "choices": [1, 0], "answer": 1 },
+        { "prompt_ko": "모자가 있는 그림은 어느 것일까요?", "choices": [2, 1, 4], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "마지막 그림에서 모자와 신발을 찾아 가리켜 보세요." },
+      "home_mission_ko": "옷장에서 모자나 신발을 꺼내 'This is my hat.' 하고 말해 보세요.",
+      "talk_card": { "question_ko": "이건 무슨 색 모자야?", "answer_en": "This is a green hat." },
+      "taught": [],
+      "names": []
+    },
+    {
+      "bookId": "e12bf339-936a-45e5-8c8a-a910649e7423",
+      "opening": { "illustration": 1, "word": "dog" },
+      "words": ["ear", "dog", "cat", "horse", "bird"],
+      "questions": [
+        { "prompt_ko": "고양이가 있는 그림은 어느 것일까요?", "choices": [2, 1, 5], "answer": 0 },
+        { "prompt_ko": "새가 있는 그림은 어느 것일까요?", "choices": [4, 5], "answer": 1 },
+        { "prompt_ko": "말이 있는 그림은 어느 것일까요?", "choices": [3, 4, 1], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'I see a ...' 를 동물 이름만 바꿔 가며 함께 따라 말해 보세요." },
+      "home_mission_ko": "거울을 보며 자기 귀를 만지고 'ear' 라고 말해 보세요.",
+      "talk_card": { "question_ko": "무슨 색 새가 보이니?", "answer_en": "I see a yellow bird." },
+      "taught": [],
+      "names": []
+    },
+    {
+      "bookId": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+      "opening": { "illustration": 0, "word": "leg" },
+      "words": ["leg", "foot", "run", "sit", "horse", "four"],
+      "questions": [
+        { "prompt_ko": "말이 있는 그림은 어느 것일까요?", "choices": [4, 0, 5], "answer": 0 },
+        { "prompt_ko": "앉아 있는 그림은 어느 것일까요?", "choices": [3, 5], "answer": 1 },
+        { "prompt_ko": "달리는 그림은 어느 것일까요?", "choices": [3, 4], "answer": 0 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'I can run!' 하며 제자리에서 뛰고, 'I sit down.' 하며 앉아 보세요." },
+      "home_mission_ko": "집에서 'run' 과 'sit' 을 번갈아 외치며 달리고 앉는 놀이를 해 보세요.",
+      "talk_card": { "question_ko": "다리로 무엇을 할 수 있니?", "answer_en": "I can run." },
+      "taught": [],
+      "names": []
+    },
+    {
+      "bookId": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+      "opening": { "illustration": 0, "word": "arm" },
+      "words": ["arm", "hand", "up", "cup", "happy"],
+      "questions": [
+        { "prompt_ko": "컵이 있는 그림은 어느 것일까요?", "choices": [4, 3, 1], "answer": 1 },
+        { "prompt_ko": "손이 있는 그림은 어느 것일까요?", "choices": [0, 1], "answer": 1 },
+        { "prompt_ko": "케이크가 있는 그림은 어느 것일까요?", "choices": [4, 2], "answer": 0 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'Up, up!' 하고 따라 말하며 팔을 위로 쭉 올려 보세요." },
+      "home_mission_ko": "컵을 들며 'arm', 손을 흔들며 'hand' 라고 말해 보세요.",
+      "talk_card": { "question_ko": "팔 옆에 무엇이 보이니?", "answer_en": "I see a cup." },
+      "taught": [],
+      "names": []
+    }
+  ]
+}

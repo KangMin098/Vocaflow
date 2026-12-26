@@ -9,8 +9,8 @@ import './game-map.css'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfxStep } from '@/lib/play-content/sfx'
 import { PixiStage, pauseStagesIn } from '../motion/PixiStage'
-import { beginTransition, idle, preloadTextures } from '../motion/stage-engine'
 import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene'
+import { DIVE_NORMAL_MS } from '../motion/device-tier'
 import { buildSeaScene } from '../motion/sea-scene'
 import { ISLAND_OPEN } from '../motion/timelines'
 import { useTimelineSounds } from '../motion/cue-sounds'
@@ -120,23 +120,13 @@ export function freshlyOpened(ready: readonly boolean[], seenCount: number | nul
 const SAIL_MS = 480
 /** 바다 → 섬 당기기 배율(바다 카메라 끝 = 섬 화면 시작의 역수). 섬 자리 지름 13.5% × 2.6 ≈ 섬 화면 시작 크기 1/2.6 — 같은 카메라로 이어진다 */
 export const DIVE_SCALE = 2.6
-/** 바다 → 섬 당기기 시간(CSS gm-dive-cam · gm-zoom-in-soft 와 같다) */
-export const DIVE_MS = 640
+/** 보통 단계의 바다 → 섬 당기기 시간(느린 기기 단계는 motion/device-tier diveMs) */
+export const DIVE_MS = DIVE_NORMAL_MS
 
 /** 핍 걷기·뛰기 시트(4×4 · 10차 판정 통과 · sheet-prep.cjs 가 칸 313×341, 발밑 = 칸의 (0.5, 0.94)) — 걷기 여덟 칸이 위 두 줄. 몸 키 ≈ 칸의 86% */
 const PIP_SHEET = () => {
   const a = gameAsset('pip-sheet-walk')
   return a ? { url: a.src, cols: 4, rows: 4, walk: [0, 1, 2, 3, 4, 5, 6, 7], anchor: [0.5, 0.94] as const, fig: 0.865 } : undefined
-}
-
-/** 섬 1 장면이 쓰는 그림(GameIsland1 의 장면 짓기와 같은 이름표) — 바다에서 한가할 때 미리 받아 프레임마다 한 장씩 올린다 */
-export function island1TextureUrls(bg = 'island1-path-map'): string[] {
-  const src = (key: string, fallback: string) => gameAsset(key)?.src ?? gameAsset(fallback)?.src ?? ''
-  return [
-    src(bg, 'island1-level-map'), src('node-done', 'node-next'), src('node-now', 'node-next'), src('node-next', 'node-next'), src('node-locked', 'node-next'),
-    src('pip-pose-idle', 'pip-pose-point'), gameAsset('pip-pose-point')?.src ?? '', gameAsset('pip-eyes-closed')?.src ?? '',
-    src('pip-pose-walk-a', 'pip-pose-walk-b'), src('pip-pose-walk-b', 'pip-pose-idle'), PIP_SHEET()?.url ?? '',
-  ].filter(Boolean)
 }
 
 export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onBoat, onHome, onPoke, listening = false, paused = false }: {
@@ -155,13 +145,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
   /** 영어 소리가 나는 중 — 배경 움직임 절반 */
   listening?: boolean
 }) {
-  const { canvas, onReady: canvasReadyRaw, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused)
-  // r14: 바다 장면이 서면 한가할 때 섬 1 그림을 미리 올린다(프레임마다 한 장 · 전환 중이면 끝난 뒤) — 섬 장면은 같은 맥락에서 그대로 쓴다
-  const canvasReady = useCallback(() => {
-    canvasReadyRaw()
-    if (islands[0]?.ready && !reducedMotion()) idle(() => preloadTextures(island1TextureUrls()), 1500)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canvasReadyRaw])
+  const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused)
   const listeningRef = useRef(listening)
   useEffect(() => {
     const a = gameAsset('island1-path-map')
@@ -187,8 +171,6 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
     // 누른 프레임에는 읽기 → 누름 반응 → 쓰기 순서로 스타일 계산을 한 번만 한다(측정 ×4: 읽기·쓰기가 섞여 누른 프레임이 50~89ms).
     // 배는 지금 자리(left/top 그대로)에서 누른 섬 자리까지 translate 로 — 카메라 안 좌표(변환 전 크기)로 잰다
     const camW = cam?.clientWidth ?? 0, camH = cam?.clientHeight ?? 0
-    // 누른 순간부터 섬 안 자리 잡기까지는 전환 — 그리기 층의 미룰 수 있는 일(정리·미리 올리기·숨긴 장면 짓기)은 그 뒤로
-    beginTransition(SAIL_MS + DIVE_MS + 80 + 400)
     onSailStart?.(index, el)
     // 카메라가 CSS 로 당겨지는 동안 물결 그리기와 바다 소품 움직임(구름·갈매기·게·물보라)은 멈춘다 — 화면 전체가 커지며 움직이는 동안이라
     // 멈춤이 눈에 띄지 않고, 매 프레임 메인 스레드 일(물결 그리기·스타일 계산)이 빠진다(측정 ×4: 항해·당기기 프레임이 자주 33ms).

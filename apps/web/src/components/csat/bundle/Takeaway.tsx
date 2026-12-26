@@ -142,7 +142,7 @@ function TakeawayBody({ t, typeId, mode, itemCase, onDone, onSkip }: { t: Takeaw
     <div className={ui.panel} data-testid={mode === 'recall' ? 'bundle-recall' : 'bundle-take'} data-done={done}>
       <Stage testId="bundle-take-scene" label={mode === 'recall' ? '한 줄 떠올리기' : '가져갈 한 줄'} caption={caption} data={{ mode, done }}>
         <div className={styles.take}>
-          <p className={`${styles.takeAsk} break-keep`}>{mode === 'recall' ? '지난 문항에서 들고 나온 한 줄 — 빈 곳을 채우세요.' : '이 문항에서 들고 나갈 것. 빈 곳을 채워 직접 완성하세요.'}</p>
+          <p className={`${styles.takeAsk} break-keep`}>{mode === 'recall' ? '지난 문항에서 들고 나온 한 줄 — 빈 곳을 채우세요.' : t.fill ? '이 문항에서 들고 나갈 것. 빈 곳을 채워 직접 완성하세요.' : '이 문항에서 들고 나갈 한 줄이에요.'}</p>
           <p className={`${styles.takeLine} break-keep`} data-testid="bundle-take-line">
             {rows.map((row, r) => (
               <span key={row.k} className="block" data-k={row.k}>

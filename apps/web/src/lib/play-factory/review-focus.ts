@@ -4,6 +4,7 @@
 // 관문·검수 규칙(guidePublishGate·canReview·confirmPageNotes)은 바꾸지 않는다 — 보이는 순서만 정한다.
 
 import { MOMENTS, type GuideReview, type GuideVoice, type PageNotes, type PlayGuidePack, type ReviewRole } from './guide-pack'
+import { normalizeQuotes } from '../play-content/word-tokens'
 
 export interface AiFlag {
   role: ReviewRole
@@ -51,7 +52,8 @@ export interface ListenClip {
 const STOP_CAPS = new Set(['I', 'OK', 'Okay'])
 /** 영어 문장 안의 이름 후보 — 문장 첫 낱말이 아닌 대문자 낱말(I 등 제외). */
 export function namesIn(en: string): string[] {
-  const words = en.match(/[A-Za-z][A-Za-z'-]*/g) ?? []
+  // 겉 꼴 이름 — 굽은 따옴표는 곧은 ' 로, 소유격 's 는 뗀다(Pip’s · Pip's → Pip).
+  const words = (normalizeQuotes(en).match(/[A-Za-z][A-Za-z'-]*/g) ?? []).map((w) => w.replace(/'s$/, ''))
   const out: string[] = []
   words.forEach((w, i) => {
     if (i === 0 || STOP_CAPS.has(w)) return

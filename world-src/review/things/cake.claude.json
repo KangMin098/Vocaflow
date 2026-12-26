@@ -1,0 +1,42 @@
+{
+ "id": "thing.cake",
+ "word": "cake",
+ "renders": {
+  "front": "fe6291890ddf7845a0034a929a5f7ff6d57533145627500d15eac44ea05bc295",
+  "side": "7f3ec2bdff4017260af2fc6271b52086a07bd2852be0a910d007f8ec3a8578df",
+  "top": "dd07bc3a5ef8ebc13dd297410a7743d955c16300d711e225e60840b848c979ac",
+  "back": "19c213229a9370dea7f7b25c60f65b7269e8cffaddf61b83f7087c8d6e98b4d1"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cake",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt/clay-like layers with felt scallops and pom-pom berries; craft look.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "케이크로 분명하고 깔끔하지만 크림 부분이 납작한 원판 나열이라 다소 단조롭다.",
+   "fix": "위에 초 하나를 올려 케이크임을 더 즉시 알게 한다.",
+   "blind_key": "x08"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "노란 시트·분홍 크림 띠·물결 아이싱·빨간 체리 배치가 같고 3D 체리에 원화의 세로 홈이 없고 아이싱이 따로 붙인 원판처럼 보이는 정도다."
+  }
+ },
+ "at": "2026-12-25T03:46:04.999Z",
+ "pass": true
+}

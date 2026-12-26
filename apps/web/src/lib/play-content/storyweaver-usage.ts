@@ -36,6 +36,19 @@ export interface PlayUsage {
   drafted_at?: string
   confirmed_by?: string
   confirmed_at?: string
+  /** 개발 확정(PLAY_METHOD_ALIGNMENT_DESIGN 보완 2) — 서로 다른 AI 둘이 같은 쓰임에 일치한 기록. 운영 확정(status confirmed)과 따로다. */
+  ai_agreement?: UsageAiAgreement
+}
+
+/** 두 AI 일치 기록 — 일치한 칸만 entries 에, 갈린 칸은 까닭과 함께 disagreed 에. 기록은 ai_review(사람 확인 아님). */
+export interface UsageAiAgreement {
+  kind: 'ai_review'
+  judges: { model: string; at: string }[]
+  entries: Partial<Record<UsageKind, { bands: IslandBand[]; mode?: UsageMode }>>
+  disagreed?: { kind: UsageKind; why: string }[]
+  /** 판정 때의 초안 시각 — 초안이 다시 계산되면(다른 drafted_at) 낡은 일치로 세지 않는다. */
+  drafted_at?: string
+  at: string
 }
 
 /** 출발값(§3.2·§3.4·§3.6). */
@@ -77,7 +90,55 @@ export function readPlayUsage(meta: unknown): PlayUsage | null {
   if (isObj(u.basis)) out.basis = u.basis as PlayUsage['basis']
   if (Array.isArray(u.flags)) out.flags = u.flags.filter((f): f is string => typeof f === 'string')
   for (const k of ['drafted_at', 'confirmed_by', 'confirmed_at'] as const) if (typeof u[k] === 'string') out[k] = u[k] as string
+  const a = parseAgreement(u.ai_agreement)
+  if (a) out.ai_agreement = a
   return out
+}
+
+function parseAgreement(v: unknown): UsageAiAgreement | undefined {
+  if (!isObj(v) || v.kind !== 'ai_review' || !Array.isArray(v.judges) || !isObj(v.entries) || typeof v.at !== 'string') return undefined
+  const judges = v.judges.filter((j): j is { model: string; at: string } => isObj(j) && typeof j.model === 'string' && !!j.model && typeof j.at === 'string')
+  const entries: UsageAiAgreement['entries'] = {}
+  for (const k of USAGE_KINDS) {
+    const e = (v.entries as Record<string, unknown>)[k]
+    if (!isObj(e) || !Array.isArray(e.bands)) continue
+    const bands = e.bands.filter((b): b is IslandBand => ISLAND_BANDS.includes(b as IslandBand))
+    entries[k] = { bands, ...(typeof e.mode === 'string' ? { mode: e.mode as UsageMode } : {}) }
+  }
+  const disagreed = Array.isArray(v.disagreed) ? v.disagreed.filter((d): d is { kind: UsageKind; why: string } => isObj(d) && USAGE_KINDS.includes(d.kind as UsageKind) && typeof d.why === 'string') : undefined
+  return { kind: 'ai_review', judges, entries, ...(disagreed ? { disagreed } : {}), ...(typeof v.drafted_at === 'string' ? { drafted_at: v.drafted_at } : {}), at: v.at }
+}
+
+/** 모델 계열 — claude · openai · google · 그 밖은 첫 토막(dev-release.modelFamily 와 같은 규칙). */
+function family(model: string): string {
+  const m = model.trim().toLowerCase()
+  if (m.includes('claude') || m.includes('anthropic')) return 'claude'
+  if (/(^|[^a-z])(gpt|codex|openai|o\d)/.test(m)) return 'openai'
+  if (m.includes('gemini') || m.includes('google')) return 'google'
+  return m.split(/[^a-z0-9]+/).find(Boolean) ?? ''
+}
+
+/** 두 AI 일치가 유효한가 — 서로 다른 계열 둘 이상 · 지금 초안과 같은 drafted_at. */
+export function usageAiAgreed(u: PlayUsage | null): boolean {
+  const a = u?.ai_agreement
+  if (!a) return false
+  if (a.drafted_at && u?.drafted_at && a.drafted_at !== u.drafted_at) return false
+  return new Set(a.judges.map((j) => family(j.model)).filter(Boolean)).size >= 2
+}
+
+/** 개발에서 쓰임 판정이 있는가 — 운영 확정 또는 두 AI 일치(쓰임 하나 이상). 운영 관문은 usageHasUse 그대로. */
+export function usageHasDevUse(u: PlayUsage | null): boolean {
+  if (usageHasUse(u)) return true
+  return usageAiAgreed(u) && Object.values(u!.ai_agreement!.entries).some((e) => (e?.bands.length ?? 0) > 0)
+}
+
+/** 개발 기준으로 쓰이는 구간(두 AI 일치가 유효하면 그 칸, 아니면 확정 칸). */
+export function devUsageBands(u: PlayUsage | null): IslandBand[] {
+  if (!u) return []
+  const out = new Set<IslandBand>()
+  for (const k of USAGE_KINDS) if (u[k]?.status === 'confirmed') for (const b of u[k]!.bands) out.add(b)
+  if (usageAiAgreed(u)) for (const e of Object.values(u.ai_agreement!.entries)) for (const b of e?.bands ?? []) out.add(b)
+  return [...out]
 }
 
 /** curation_meta 에 play_usage 키 하나만 바꿔 넣는다 — 다른 키는 그대로. */

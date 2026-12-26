@@ -19,8 +19,9 @@
 
 import { Fragment, useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 
-import { WordLookupPopover, type WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
+import type { WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
 import type { WordLookup } from '@/lib/library/reader-queries'
 import type { StoryIllustration, StoryUnitMedia } from '@/lib/library/story/learner-types'
 
@@ -38,6 +39,15 @@ export interface StoryWordLookupProps {
   nonmodalFocus?: boolean
   footer?: (lookup: WordLookup | null) => ReactNode
 }
+
+// 사전과 배지 코드는 본문을 여는 데 필요하지 않다. 단어 모드를 켤 때부터 준비한다.
+const loadLookup = () => import('@/components/library/reader/WordLookupPopover').then(m => m.WordLookupPopover)
+const WordLookupPopover = dynamic<StoryWordLookupProps>(loadLookup, {
+  ssr: false,
+  loading: ({ error, retry }) => error ? (
+    <button type="button" className={styles.toolButton} onClick={retry}>사전 다시 불러오기</button>
+  ) : <span role="status">사전 불러오는 중</span>,
+})
 
 export interface StoryUnitTextProps {
   text: string
@@ -151,6 +161,7 @@ export function StoryUnitText({ text, media, mediaUnavailable, tracing, lookup: 
               className={styles.toolButton}
               aria-pressed={wordMode}
               onClick={() => {
+                if (!wordMode) void loadLookup().catch(() => undefined)
                 setWordMode((on) => !on)
                 setOpen(null)
               }}
@@ -282,7 +293,7 @@ function IllustrationFigure({ image }: { image: StoryIllustration }) {
           <button type="button" className={styles.toolButton} onClick={() => setFailed(false)}>삽화 다시 불러오기</button>
         </div>
       ) : (
-        <Image src={image.url} alt={image.altKo} width={image.width} height={image.height} unoptimized onError={() => setFailed(true)} />
+        <Image src={image.url} alt={image.altKo} width={image.width} height={image.height} loading={image.inherited ? 'eager' : 'lazy'} unoptimized onError={() => setFailed(true)} />
       )}
       <figcaption>{image.inherited ? '원서 삽화 · ' : image.role === 'character_reference' ? '인물 기준화 · ' : '새로 제작한 삽화 · '}{image.altKo}</figcaption>
     </figure>

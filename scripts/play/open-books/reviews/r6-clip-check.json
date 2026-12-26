@@ -1,0 +1,171 @@
+{
+ "listen_model": "gemini-transcribe-1",
+ "clips": 53,
+ "missing_clip": [],
+ "sha_mismatch": [],
+ "release_not_dev": [],
+ "sample": [
+  {
+   "book": "Family Trip",
+   "id": "p04s1",
+   "text": "The baby is happy.",
+   "heard": "The baby is happy.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "I like",
+   "id": "p01s1",
+   "text": "hello my name is Lulu I like skipping rope.",
+   "heard": "Hello, my name is Lulu. I like skipping rope.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Snack Party",
+   "id": "p02s1",
+   "text": "I like milk.",
+   "heard": "I like milk.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Family Trip",
+   "id": "p03s1",
+   "text": "Dad is happy.",
+   "heard": "Dad is happy.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Opposite Play",
+   "id": "p06s2",
+   "text": "My blue hat!",
+   "heard": "my blue hat",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Snack Party",
+   "id": "p03s1",
+   "text": "I like water.",
+   "heard": "I like water.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "I like",
+   "id": "p05s1",
+   "text": "I like to have friends.",
+   "heard": "I like to have friends.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "I like",
+   "id": "p09s1",
+   "text": "I like to sleep enough.",
+   "heard": "I like to sleep enough.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Pip Snack",
+   "id": "p04s1",
+   "text": "We drink the milk.",
+   "heard": "We drink the milk.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "My Family",
+   "id": "p02s1",
+   "text": "I like my dad.",
+   "heard": "I like my dad.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "My Family",
+   "id": "p03s1",
+   "text": "I like my brother.",
+   "heard": "I like my brother.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Snack Party",
+   "id": "p06s1",
+   "text": "I eat bread.",
+   "heard": "I eat bread.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "I like",
+   "id": "p02s1",
+   "text": "Because it helps me to exercise my body",
+   "heard": "Because it helps me to exercise my body.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Pip Snack",
+   "id": "p01s2",
+   "text": "Here is the cup.",
+   "heard": "Here is the cup.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Family Trip",
+   "id": "p06s1",
+   "text": "The tree is green.",
+   "heard": "The tree is green.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "My Family",
+   "id": "p05s1",
+   "text": "I like the baby.",
+   "heard": "I like the baby.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Family Trip",
+   "id": "p02s1",
+   "text": "Mom is happy.",
+   "heard": "Mom is happy.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Family Trip",
+   "id": "p05s1",
+   "text": "The family is happy.",
+   "heard": "The family is happy.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "Pip Snack",
+   "id": "p02s1",
+   "text": "Here is the milk.",
+   "heard": "Here is the milk.",
+   "same": true,
+   "bleed": []
+  },
+  {
+   "book": "I like",
+   "id": "p08s1",
+   "text": "I like to eat fruits.",
+   "heard": "I like to eat fruits.",
+   "same": true,
+   "bleed": []
+  }
+ ],
+ "sample_same": 20,
+ "sample_bleed": 0
+}

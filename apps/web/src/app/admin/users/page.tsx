@@ -59,7 +59,7 @@ export default async function AdminUsersPage({
   searchParams,
 }: {
   searchParams?: Record<string, string | string[] | undefined>
-} = {}) {
+}) {
   await requireAdmin('/admin/users')
   const band = parseBand(searchParams?.band)
   const q = cleanSearch(searchParams?.q)

@@ -14,6 +14,9 @@ export const STAIRS: readonly Stair[] = [1, 2, 3, 4, 5, 6]
 export const STAIR_NAMES: Record<Stair, string> = { 1: '씨앗', 2: '새싹', 3: '줄기', 4: '잎', 5: '꽃', 6: '열매' }
 /** 화면·리포트 표기: 「3계단 · 줄기」. */
 export const stairLabel = (stair: Stair) => `${stair}계단 · ${STAIR_NAMES[stair]}`
+/** 아이 화면에 보이는 계단 이름(영어) — 한국어 stairLabel 은 화면 읽기·보호자용(방법 정렬 3차 §5). */
+export const STAIR_NAMES_EN: Record<Stair, string> = { 1: 'Seed', 2: 'Sprout', 3: 'Stem', 4: 'Leaf', 5: 'Flower', 6: 'Fruit' }
+export const stairLabelEn = (stair: Stair) => `Step ${stair} · ${STAIR_NAMES_EN[stair]}`
 
 /** §1 모토 — 모습마다 한 문장 정의와 세는 것. */
 export const MOTTO: Record<MottoSkill, { title: string; line: string; counts: string; notCounted: string }> = {
@@ -58,7 +61,11 @@ export type MottoFlags = { independent?: boolean; unseen?: boolean; stair?: Stai
 export const countsAsIndependent = (flags: MottoFlags) => flags.independent === true && flags.unseen === true
 
 /** §6 책 한 권 = 네 기능의 재료. 선택 키 — 없으면 그 재료가 없는 것. */
-export type BookQuestion = { promptAudio: string; prompt?: string; choices: { image: string; imageAlt: string }[]; answer: string }
+export type BookQuestion = {
+  promptAudio: string; prompt?: string; choices: { image: string; imageAlt: string }[]; answer: string
+  /** 읽어 주기 층 질문만(16차): read_aloud.questions 안 위치와 보기마다의 원래 삽화 번호 — 서버 함수가 이 값으로 판정한다. 화면에는 보내지 않는다. */
+  layer?: { index: number; choices: number[] }
+}
 export type BookMaterials = {
   /** 낭독 소리(자체 음성) — 쪽마다. StoryWeaver Readalong 음성 금지. */
   narration?: { page: number; audio: string; set?: 'clear' | 'story'; sha256?: string; seconds?: number; sentence_starts?: { sentence: string; start: number }[]; model?: string | null; style?: string | null }[]

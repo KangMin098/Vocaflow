@@ -28,4 +28,13 @@ describe('factory active publication base',()=>{
   it('does not replace a missing active revision with legacy inventory',async()=>{
     await expect(loadFactoryBase(client({data:{bundle_id:'missing',bundle_revision:'1'},error:null},{data:null,error:{code:'PGRST116'}}))).rejects.toThrow('중단')
   })
+  it('stays on the default channel even when a dev child channel is configured',async()=>{
+    vi.stubEnv('NODE_ENV','development'); vi.stubEnv('PLAY_DEV_BUNDLE_CHANNEL','dev')
+    const filters:unknown[][]=[]
+    const db={ from:()=>{ const query={select:()=>query,eq:(...args:unknown[])=>{filters.push(args);return query},maybeSingle:async()=>({data:{bundle_id:base.id,bundle_revision:base.revision},error:null}),single:async()=>({data:{id:base.id,revision:base.revision,manifest:base},error:null})}; return query }, rpc:vi.fn() }
+    await loadFactoryBase(db as unknown as SupabaseClient)
+    expect(filters).toContainEqual(['channel','default'])
+    expect(filters.some(([column,value])=>column==='channel'&&value!=='default')).toBe(false)
+    expect(db.rpc).not.toHaveBeenCalled()
+  })
 })

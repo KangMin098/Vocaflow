@@ -15,10 +15,13 @@ import { ROOT } from './config.mjs'
 export const BUCKET = 'play-book-audio'
 const EDITABLE = ['draft', 'in_review'] // 승인·은퇴 꾸러미는 고치지 않는다
 
-/** apps/web/src/lib/play-factory/book-bundle-hash.ts bundleSha256 과 같은 계산(키 순서 무관). */
+/** apps/web/src/lib/play-factory/book-bundle-hash.ts bundleSha256 과 같은 계산(키 순서 무관, 판 8 카탈로그 칸 제외). */
+const HASH_EXCLUDED = ['word_count', 'word_count_basis', 'series', 'narration_sets'] // book-bundle.ts BUNDLE_HASH_EXCLUDED_KEYS 와 같게
 export function bundleSha256(elements) {
   const canon = (v) => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v
-  return crypto.createHash('sha256').update(JSON.stringify(canon(elements))).digest('hex')
+  const top = { ...elements }
+  for (const k of HASH_EXCLUDED) delete top[k]
+  return crypto.createHash('sha256').update(JSON.stringify(canon(top))).digest('hex')
 }
 
 /**
@@ -103,6 +106,14 @@ export function nextElements(elements, pages, origin) {
   return { ...elements, narration }
 }
 
+/** 꾸러미 연출표(없으면 통과)와 올릴 연출표의 문장 id·글·되풀이가 같은가. */
+export function sameDirection(stored, next) {
+  const s = stored?.sentences
+  if (!Array.isArray(s) || !s.length) return true
+  const k = (x) => JSON.stringify([x?.id, x?.page, x?.text, x?.refrain_of ?? null])
+  return s.length === (next?.sentences ?? []).length && s.every((x, i) => k(x) === k(next.sentences[i]))
+}
+
 /** 책별 계획(순수). bundles = 책마다 고칠 수 있는 최신 꾸러미 행 {id,book_id,revision,status,elements,elements_sha256}. */
 export function planPublish(pages, bundles, origin, { v2 = new Map() } = {}) {
   const byBook = new Map()
@@ -115,6 +126,8 @@ export function planPublish(pages, bundles, origin, { v2 = new Map() } = {}) {
     const row = bundles.find((b) => b.book_id === book_id)
     if (!row) { plans.push({ book_id, skip: 'no_editable_bundle', uploads: list, clipUploads }); continue }
     if (bundleSha256(row.elements) !== row.elements_sha256) { plans.push({ book_id, skip: 'stored_sha_mismatch', uploads: list, clipUploads }); continue }
+    // 10차: 연출표 파일이 여럿이 됐다 — 꾸러미에 이미 연출표가 있으면 문장(id·글)이 같을 때만 쓴다(다른 연출표로 덮지 않는다).
+    if (v && !sameDirection(row.elements?.narration_v2?.direction, v.direction)) { plans.push({ book_id, skip: 'direction_mismatch', uploads: list, clipUploads }); continue }
     let elements = list.length ? nextElements(row.elements, list, origin) : { ...row.elements }
     if (v) elements = nextElementsV2(elements, v.direction, v.clips, list, origin)
     const before = row.elements.narration ?? []
@@ -136,14 +149,16 @@ export const clipPath = (book_id, set, sha256) => `${book_id}/${set}/${sha256}.w
  * 들어가려면: 장부에 그 클립 id(또는 별칭)가 있고, 대기열 최신 시도가 그 장부 요청이며 통과, 파일 sha 가 장부와 같다.
  * 되풀이 구절(refrain_of)은 첫 문장의 클립을 그대로 쓴다(없으면 자기 클립).
  */
-export function selectSentenceClips(ledger, queue, direction, { fileSha = null, tailNoise = null, latest = latestBySegment(queue) } = {}) {
+export function selectSentenceClips(ledger, queue, direction, { fileSha = null, tailNoise = null, latest = latestBySegment(queue), keys = null } = {}) {
   const byId = new Map()
   for (const c of Object.values(ledger?.clips ?? {})) for (const id of [c.id, ...(c.aliases ?? [])]) if (!byId.has(id)) byId.set(id, c)
   const clips = new Map(), skipped = []
   const book = direction.book_id
   const pick = (sid, set) => {
     const id = `narr/${book}/${sid}-${set}`
-    const c = byId.get(id)
+    // 10차(2026-12-23): 담기(dedupe)가 장부에 같은 열쇠(글+목소리+말투+모델)가 있어 만들지 않은 문장은 별칭이 남지 않았다 —
+    // 같은 열쇠 = 같은 소리이므로 그 장부 클립을 쓴다(keys: 문장 id → { clear, story } 열쇠). 아래 검사(최신 통과·sha·끝 잡음)는 같다.
+    const c = byId.get(id) ?? (keys?.get(sid)?.[set] ? ledger?.clips?.[keys.get(sid)[set]] : null)
     if (!c) return null
     const l = latest.get(c.id)
     if (l && (l.request !== c.request || !l.pass)) { skipped.push({ id, why: 'clip_failed' }); return null }
@@ -200,7 +215,11 @@ export function nextElementsV2(elements, direction, clips, pages = [], origin = 
   const pw = [...byPage].map(([page, texts]) => { const text = texts.join(' '); const o = oldPw.get(page); return { page, text, words: Array.isArray(o?.words) && o.words.length ? o.words : pageWords(text) } })
   for (const [page, p] of oldPw) if (!byPage.has(page)) pw.push(p)
   pw.sort((a, b) => a.page - b.page)
-  return { ...elements, narration_v2: { schema: V2_SCHEMA, direction: dir, sentences }, page_words: pw }
+  // 계약 판 9 narration_sets — 모든 문장(연출표 문장)에 클립이 있는 벌(해시 밖 표시).
+  const clipOf = (id, set) => sentences.find((x) => x.id === id)?.[set]?.sha256
+  const full = (set) => dir?.sentences?.length > 0 && dir.sentences.every((d) => clipOf(d.id, set) || (d.refrain_of && clipOf(d.refrain_of, set)))
+  const narration_sets = full('clear') ? (full('story') ? ['clear', 'story'] : ['clear']) : []
+  return { ...elements, narration_v2: { schema: V2_SCHEMA, direction: dir, sentences }, page_words: pw, narration_sets }
 }
 
 /**
@@ -290,13 +309,15 @@ async function loadBundles(db, bookIds) {
 }
 
 /** cli.mjs publish. deps 로 클라이언트·파일 해시·로그를 바꿔 끼운다(시험). */
-export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false, directions = [] }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, tailNoise = tailNoiseOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
+export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false, directions = [], keysOf = null }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, tailNoise = tailNoiseOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
+  // 7차(2026-12-22 사용자 결정): 책 목록이 없으면 거절한다 — 6차에 목록 없이 돌려 장부의 쌓인 통과분이 승인 범위 밖 38권에 올라갔다.
+  if (!Array.isArray(bookIds) || !bookIds.length || bookIds.some((b) => typeof b !== 'string' || !b)) throw new Error('올리기 거절: 책 목록(bookIds)이 없다 — cli 는 --book <id[,id…]> 또는 --books <파일>')
   const { pages, skipped } = selectPages(ledger, queue, { set, bookIds, fileSha, tailNoise, directions })
   const latest = latestBySegment(queue)
   const v2 = new Map(), clipSkipped = []
   for (const d of directions ?? []) {
     if (bookIds && !bookIds.includes(d.book_id)) continue
-    const r = selectSentenceClips(ledger, queue, d, { fileSha, tailNoise, latest })
+    const r = selectSentenceClips(ledger, queue, d, { fileSha, tailNoise, latest, keys: keysOf ? keysOf(d) : null })
     clipSkipped.push(...r.skipped)
     if (r.clips.size) v2.set(d.book_id, { direction: d, clips: r.clips })
   }

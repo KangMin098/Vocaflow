@@ -1,0 +1,197 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.929Z",
+ "series": [
+  {
+   "series_id": "author:liesl-jobson",
+   "verdict": "accept",
+   "reason": "2권 모두 Liesl Jobson 글",
+   "members": [
+    {
+     "book_id": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:lorato-trok",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Lorato Trok",
+   "members": [
+    {
+     "book_id": "475d9b8c-d563-4cca-a37f-599f51363613",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:madhav-chavan",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Madhav Chavan",
+   "members": [
+    {
+     "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:manohar-chamoli",
+   "verdict": "accept",
+   "reason": "2권 모두 Manohar Chamoli 글",
+   "members": [
+    {
+     "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:matthew-kalil",
+   "verdict": "accept",
+   "reason": "2권 모두 Matthew Kalil 글(같은 주인공 Amir)",
+   "members": [
+    {
+     "book_id": "377135ae-9190-43dd-8583-6846a180ed57",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:melissa-fagan",
+   "verdict": "accept",
+   "reason": "2권 모두 Written by Melissa Fagan",
+   "members": [
+    {
+     "book_id": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "69985581-b57e-4f1a-ac58-04895ecb524d",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:nathalie-koenig",
+   "verdict": "accept",
+   "reason": "2권 모두 Written by Nathalie Koenig",
+   "members": [
+    {
+     "book_id": "ba9c8f31-9939-45fb-b766-a6448f316163",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:nicola-rijsdijk",
+   "verdict": "accept",
+   "reason": "2권 모두 Nicola Rijsdijk 글",
+   "members": [
+    {
+     "book_id": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:othong-khaminsou",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Othong KhamInsou",
+   "members": [
+    {
+     "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:penelope-smith",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Penelope Smith(수학 이야기)",
+   "members": [
+    {
+     "book_id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

@@ -201,9 +201,9 @@
   .pc-root .pm-island[data-peek='true'] .pm-cloud-r { animation: pm-thin 1700ms ease-in-out; }
   .pc-root .pm-flag-art, .pc-root .pm-cloud-l, .pc-root .pm-cloud-m, .pc-root .pm-cloud-r { transition: none; }
 }
-:root[data-reduced-motion='true'] .pm-boat-ride,
-:root[data-reduced-motion='true'] .pm-back-boat { animation: none; }
-:root[data-reduced-motion='true'] .pm-island[data-peek='true'] .pm-cloud-l,
-:root[data-reduced-motion='true'] .pm-island[data-peek='true'] .pm-cloud-m,
-:root[data-reduced-motion='true'] .pm-island[data-peek='true'] .pm-cloud-r { animation: pm-thin 1700ms ease-in-out; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-boat-ride,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-back-boat { animation: none; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-island[data-peek='true'] .pm-cloud-l,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-island[data-peek='true'] .pm-cloud-m,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-island[data-peek='true'] .pm-cloud-r { animation: pm-thin 1700ms ease-in-out; }
 @keyframes pm-thin { 0%, 100% { opacity: 1; } 16%, 84% { opacity: 0.3; } }

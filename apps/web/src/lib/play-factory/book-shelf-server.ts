@@ -14,6 +14,7 @@ import { hasSupersededAudio } from './book-question-pilot'
 import { appendGuideReview, confirmPageNotes, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
 import { playLicenseOk } from './play-license'
+import { knowledgeWords } from '../play-content/word-tokens'
 
 /** 「그 레벨까지의 낱말」 — Play V0 아이 기준으로 사전 V1 이하 kid_safe 낱말을 함께 안다고 본다. */
 export const PLAY_KNOWN_MAX_V = 1
@@ -82,8 +83,8 @@ export async function playAllowedWords(texts: readonly string[], client = create
   const allowed = new Set<string>(Object.keys(CONTENT_WORDS))
   const candidates = new Set<string>()
   for (const text of texts) {
-    for (const raw of text.toLowerCase().match(/[a-z']+/g) ?? []) {
-      const w = raw.replace(/'s$/, '')
+    // 앎 판정(knowledgeWords) — 범위 허용 집합: 줄임꼴은 풀어 부분마다 사전에서 찾는다(book-bundle 검사와 같은 갈래).
+    for (const w of knowledgeWords(text)) {
       candidates.add(w)
       if (w.endsWith('ies')) candidates.add(w.slice(0, -3) + 'y')
       if (w.endsWith('es')) candidates.add(w.slice(0, -2))

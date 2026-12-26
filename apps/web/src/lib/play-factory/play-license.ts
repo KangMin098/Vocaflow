@@ -13,3 +13,15 @@ export function normalizeCcBy(license: string | null | undefined): string | null
 export function playLicenseOk(license: string | null | undefined): boolean {
   return normalizeCcBy(license) !== null
 }
+
+/** 우리가 직접 쓴 자체 이야기(own-stories build-books)의 라이선스 표기 — 이 정확한 문자열만. */
+export const OWN_WORK_LICENSE = 'Vocaflow original (own work)'
+
+/**
+ * 열리는 책 관문(읽어 줄 책·그림 산책, 계약 판 11)의 권리 — CC BY 계열, 또는 source manual 의 자체 저작물.
+ * 운영 재고(band-stock-server 의 licenseOk)도 이 함수다(13차 결정 2026-12-24).
+ * 이끎 관문(guideGateFor)·kid-judge 는 playLicenseOk 그대로다(넓히지 않는다).
+ */
+export function openBookRightsOk(source: string | null | undefined, license: string | null | undefined): boolean {
+  return playLicenseOk(license) || (source === 'manual' && String(license ?? '').trim() === OWN_WORK_LICENSE)
+}

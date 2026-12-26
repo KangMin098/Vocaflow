@@ -16,6 +16,7 @@ import {
   loadStoryActivityAction,
   submitStoryActivityAction,
 } from '../actions'
+import { storyImagePreloads } from '@/lib/library/story/image-preloads'
 import { StoryReader } from '@/components/library/story/StoryReader'
 import { Screen } from '@/components/ui/ios'
 import { loadStoryReaderPage, type StoryLearnerClient } from '@/lib/library/story/learner'
@@ -46,13 +47,17 @@ export default async function LibraryStoryReaderPage({
   const unitParam = searchParams?.unit
   const client = (await createClient()) as unknown as StoryLearnerClient
   const state = await loadStoryReaderPage(
-    { client },
+    { client, useUnitPacket: true },
     { releaseKey, unitParam, returnPath: returnPathOf(releaseKey, unitParam) },
   )
 
   return (
     <Screen width="wide" background="bg2" padX="md">
       {/* 발행본이 바뀌면 화면 상태(진행 중 요청 · 결과)를 이어 쓰지 않는다 — 판본마다 진도가 따로다. */}
+      {/* 열람이 허용된 공개 원화만 먼저 요청한다. 본문과 진도는 브라우저 신원 확인 후에 표시한다. */}
+      {storyImagePreloads(state, releaseKey).map(href => (
+        <link key={href} rel="preload" as="image" href={href} />
+      ))}
       <StoryReader
         key={releaseKey}
         state={state}

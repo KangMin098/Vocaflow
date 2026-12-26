@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { assemble } from './assemble.mjs'
-import { blockedReason } from './targets.mjs'
+import { PROBE_KIND, blockedReason } from './targets.mjs'
 import { HERE } from './config.mjs'
 
 export const QUEUE_FILE = path.join(HERE, 'queue.json')
@@ -18,14 +18,28 @@ export const LANES = ['production', 'fix', 'test']
 
 export const emptyQueue = () => ({ version: 1, approved: null, items: [], days: {}, log: [] })
 
-export function readJsonFile(file, fallback) {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return fallback }
+/** 파일이 없을 때만 fallback. 있는데 못 읽거나(Windows EPERM/EBUSY — 막 rename 된 큰 파일) 깨졌으면 짧게 다시 읽고, 그래도 안 되면 던진다.
+ * 21차: 예전엔 어떤 오류든 fallback 을 돌려줘, 장부 fallback(잠금 전에 읽은 옛 장부)이 그대로 다시 쓰여 다른 run 의 변경(뜻 바뀐 문장 다시 넣기)이 사라질 수 있었다. */
+export function readJsonFile(file, fallback, { tries = 20, waitMs = 100 } = {}) {
+  for (let i = 0; ; i++) {
+    try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) {
+      if (e.code === 'ENOENT') return fallback
+      if (i >= tries) throw new Error(`${path.basename(file)} 를 읽지 못함(${e.code ?? e.name}) — 옛 값으로 덮지 않으려 멈춤`)
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, waitMs)
+    }
+  }
 }
 export function writeJsonFile(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
   const tmp = `${file}.tmp`
   fs.writeFileSync(tmp, JSON.stringify(value, null, 1) + '\n')
-  fs.renameSync(tmp, file)
+  // Windows: 다른 프로세스가 잠깐 읽고 있으면 rename 이 EPERM/EBUSY — 짧게 기다렸다 다시(19차 · 거두기 반복 중 한 번 남).
+  for (let i = 0; ; i++) {
+    try { fs.renameSync(tmp, file); return } catch (e) {
+      if (!['EPERM', 'EBUSY', 'EACCES'].includes(e.code) || i >= 20) throw e
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100)
+    }
+  }
 }
 
 /** 한도 날: 한국 시간 reset_hour 에 바뀐다. now = Date(주입). 반환 'YYYY-MM-DD'(그 한도 날이 시작된 한국 날짜). */
@@ -69,16 +83,30 @@ export function enqueue(q, requests, at) {
 
 export const remaining = (q, key, lane, cfg) => cfg.budget[lane] - day(q, key).tts_calls[lane]
 
-/** 오늘 보낼 차례(보내기 전 계획). 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록. */
-export function pickToday(q, key, cfg) {
+/** 생산·고침 몫을 한 줄로 쓸 때 같이 쓰는 길(시험 몫은 따로). */
+export const SHARED_LANES = ['production', 'fix']
+/** 이 요청이 쓸 몫의 길(10차 share): 제 길 몫이 있으면 제 길, share 면 생산↔고침 다른 길, 없으면 null. left = 길별 남은 몫. */
+export function budgetLane(left, lane, share = false) {
+  if (left[lane] > 0) return lane
+  if (share && SHARED_LANES.includes(lane)) { const other = SHARED_LANES.find((l) => l !== lane); if (left[other] > 0) return other }
+  return null
+}
+
+/** 오늘 보낼 차례(보내기 전 계획). order(선택)로 차례를 먼저 건다. 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록.
+ * share(10차 책 끝내기 차례): 생산·고침 몫을 한 줄로 — 차례 앞 요청이 제 길 몫이 없으면 다른 길(생산↔고침) 몫을 쓴다. 하루 합은 그대로. */
+export function pickToday(q, key, cfg, order = null, { share = false, skip = null } = {}) {
   const d = day(q, key)
   if (d.stopped) return []
   const left = Object.fromEntries(LANES.map((l) => [l, Math.max(0, remaining(q, key, l, cfg))]))
   const gLeft = {}
   const out = []
-  for (const it of q.items.filter((i) => i.state === 'queued').sort((a, b) => a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
+  // order(선택) = stock-order.mjs stockComparator(재고 차례) 또는 book-order.mjs bookOrderComparator(책 끝내기 차례). 없으면 옛 차례 그대로.
+  const sorted = q.items.filter((i) => i.state === 'queued' && !(skip && skip(i))).sort((a, b) => (order ? order(a, b) : 0) || a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))
+  // order.reorder(선택 · 26차 book-order front): 정렬 뒤 길별 자리 안에서만 앞당김 — 길별 자리 수가 같아 몫 쓰기는 그대로.
+  for (const it of order?.reorder ? order.reorder(sorted) : sorted) {
     gLeft[it.group] ??= Math.max(0, groupLeft(q, key, it.group, cfg))
-    if (left[it.lane] > 0 && gLeft[it.group] > 0) { out.push(it); left[it.lane]--; gLeft[it.group]-- }
+    const lane = budgetLane(left, it.lane, share)
+    if (lane && gLeft[it.group] > 0) { out.push(it); left[lane]--; gLeft[it.group]-- }
   }
   return out
 }
@@ -123,9 +151,27 @@ export function halve(q, item, why, at) {
 
 /** 고침 묶음: 검증 실패 조각들을 목소리·말투별로 고침 길(fix) 요청으로 다시 묶어 넣는다. */
 export function enqueueFixes(q, failedSegments, cfg, at) {
+  // 낱소리 시험(phoneme_probe)은 받아 적기 대조가 늘 어긋난다 — 다시 보내지 않는다(판정은 따로).
+  failedSegments = failedSegments.filter((s) => s.kind !== PROBE_KIND)
   if (!failedSegments.length) return { added: 0 }
   const segs = failedSegments.map(({ n, ...s }) => ({ ...s, lane: s.lane === 'test' ? 'test' : 'fix', group: s.group === 'narration' ? 'narration' : s.group, priority: s.priority }))
-  return enqueue(q, assemble(segs, cfg), at)
+  return enqueue(q, retryIds(q, assemble(segs, cfg)), at)
+}
+
+/**
+ * 고침 요청 id 는 조각 열쇠로 정해진다 — 같은 문장이 고침에서 또 실패하면 같은 id 가 되어 enqueue 가 「이미 있음」으로 버렸다
+ * (10차 2026-12-23 확인: 그 문장은 대기열에서 영영 빠졌다). 이미 있는 id 면 시도 번호를 붙인다(`<id>-t2`, `-t3` …).
+ */
+export function retryIds(q, requests) {
+  const have = new Set(q.items.map((i) => i.id))
+  return requests.map((r) => {
+    if (!have.has(r.id)) { have.add(r.id); return r }
+    let n = 2
+    while (have.has(`${r.id}-t${n}`)) n++
+    const id = `${r.id}-t${n}`
+    have.add(id)
+    return { ...r, id }
+  })
 }
 
 /** 남은 일과 예상 끝나는 날. 생산·고침·시험 길마다 남은 요청 ÷ 하루 몫, 가장 늦은 날. */

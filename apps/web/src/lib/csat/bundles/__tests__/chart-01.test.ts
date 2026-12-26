@@ -44,7 +44,7 @@ describe('noStamp — 도표 묶음에만', () => {
       const d = getBundle(id)!
       const r = itemRevealOf(d, d.items[0].id)!
       expect(r.noStamp, id).toBeUndefined()
-      expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '방향·극성 뒤집기' })
+      expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '방향 뒤집기' })
     }
   })
 

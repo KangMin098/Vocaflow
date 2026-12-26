@@ -1,0 +1,222 @@
+{
+ "model": "claude-sonnet-5-5",
+ "reviewed_at": "2026-12-23T04:06:56.320Z",
+ "stories": [
+  {
+   "id": "unit-fit-my-room",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "문, 파란 이불 침대, 청록 가방(green로 봄), 열린 상자, 상자+고양이 카드, 주황 고양이 얼굴 확인. 고양이 든 선택지는 5쪽(상자+고양이) 하나."
+  },
+  {
+   "id": "unit-fit-body-friends",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "머리, 눈 카드 둘, 귀, 입, 손, 발, 손+발 카드 확인. 선택지 중 발은 6쪽뿐."
+  },
+  {
+   "id": "unit-fit-move-together",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "위 화살표, 달리는 아이, 아래 화살표, 걸상에 앉은 아이, 식빵 먹는 아이, 엄마+자는 아이 확인. 먹는 그림은 5쪽 하나."
+  },
+  {
+   "id": "unit-fit-big-small",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "4쪽 \"I see a small red car.\" 자동차 그림에는 작다는 단서(비교 대상·장난감 표시)가 없고 차는 보통 크다 -> 크기 낱말이 그림으로 확인 안 됨. (1~3쪽 big horse/big tree/small mouse도 크기 단서 없이 상식에 의존하나 이 정도는 허용.) 5~7쪽, 질문은 문제 없음."
+  },
+  {
+   "id": "unit-fit-everyday-review",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "5쪽 \"I see a small red car.\" 자동차 그림에 작다는 단서 없음(보통 큰 차, 같은 크기 카드). 3·4·6쪽 big/small도 상식 의존. 질문(말)은 4쪽 하나로 문제 없음."
+  },
+  {
+   "id": "unit-fit-dress-up",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "갈색 머리카락, 올리브 초록 모자, 노란 운동화, 같은 신발 카드 둘, 가방, 모자+신발 카드 확인. 노란 신발 선택지는 3쪽뿐."
+  },
+  {
+   "id": "unit-fit-animal-homes",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "새+나무, 물고기+물컵, 개+상자, 고양이+침대, 노란 신발 둘, 쥐+신발 모두 나란한 카드로 관계 문장 없음. 물고기는 2쪽뿐."
+  },
+  {
+   "id": "unit-fit-warm-cold",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "김 나는 빨간 컵, 파란 털모자·목도리 아이+눈송이, 해+컵, 달+아이, 컵 둘, 엄마+컵 확인. 선택지 중 파란 모자는 2쪽뿐."
+  },
+  {
+   "id": "unit-fit-feelings",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "웃는 얼굴, 해+웃음, 비구름+눈물, 엄마+슬픈 얼굴, 엄마+케이크, 케이크+웃음 확인. 끝은 행복. 비구름은 3쪽뿐."
+  },
+  {
+   "id": "unit-fit-garden-trip",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "나무+웃음, 나무+노란 새, 노란 새, 노란 해, 노란 운동화 하나, 신발+웃음 확인. 선택지 중 신발은 5쪽뿐."
+  },
+  {
+   "id": "unit-fit-outside-review",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "해+김 나는 컵, 초록 모자, 노란 신발, 비구름, 비구름+눈물 얼굴, 파란 모자 아이, 달리는 아이, 웃는 얼굴 확인. 초록 모자는 2쪽뿐."
+  },
+  {
+   "id": "unit-fit-hands-help",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "소매 달린 팔(손이 위로 향함)+손/컵/케이크/웃음 카드 확인. 3쪽 \"arm is up\"은 팔뚝과 손이 위로 올라가 허용. 케이크는 5쪽뿐."
+  },
+  {
+   "id": "unit-fit-feet-go",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "다리, 다리+발, 파란 운동화 신은 다리, 다리+달리는 아이, 다리 넷 보이는 말, 걸상에 앉은 아이 확인. 말은 5쪽뿐."
+  },
+  {
+   "id": "unit-fit-look-listen",
+   "picture_match": true,
+   "language_ok": false,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "7쪽 \"Here is my leg and my foot!\" 주어가 둘(leg, foot)이라 \"Here are my leg and my foot!\"가 맞음(같은 책 계열 다른 편은 Here are 사용). 5쪽 \"Is this my leg?\"+발 그림은 질문이라 허용. 그림·질문은 문제 없음(귀=2쪽뿐)."
+  },
+  {
+   "id": "unit-fit-night-day",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "장면에 왼쪽 해·오른쪽 밤하늘 달, 해+달리는 아이, 해+다리, 달+별 하나, 침대, 달+자는 아이 확인. 별은 4쪽뿐."
+  },
+  {
+   "id": "unit-fit-snack-party",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "1쪽 접시 빵, 2쪽 주전자 우유가 컵으로 흐름, 3쪽 셋이 빵 조각을 손에 듦, 4쪽 셋이 우유 컵 들고 웃음, 빵 먹는 아이, 우유+웃음 확인. 따르는 그림은 2쪽뿐."
+  },
+  {
+   "id": "unit-fit-together-review",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "엄마+아빠, 오빠+여동생, 포대기 아기, 달리는 아이, 다리, 앉은 아이, 네 식구 확인. 아기는 3쪽뿐."
+  },
+  {
+   "id": "unit-fit-color-room",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "갈색 문, 침대, 청록 가방(green로 봄), 초록 모자, 노란 신발, 빨간 컵, 파란 신발 신은 다리 확인. 노란 신발은 5쪽뿐(7쪽은 파랑)."
+  },
+  {
+   "id": "unit-fit-count-picnic",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "흰 달걀 하나, 케이크 카드 둘, 소풍 장면 컵 정확히 셋(위·왼쪽 아래·오른쪽), 물고기 둘, 팔 둘, 다리 둘, 빵 먹는 아이 확인. 컵 셋은 3쪽뿐."
+  },
+  {
+   "id": "unit-fit-family-trip",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "네 식구, 빨간 차, 아빠+차, 엄마+아기, 오빠+여동생, 다리, 달리는 아이, 식구+차 확인. 선택지 중 아빠는 3쪽뿐."
+  },
+  {
+   "id": "unit-fit-animal-sounds",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "귀, 갈색 늘어진 귀 개, 주황 고양이, 큰 둥근 귀 쥐, 갈색 말, 노란 새, 귀+다리 확인. 쥐는 4쪽뿐."
+  },
+  {
+   "id": "unit-fit-opposite-play",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "큰 상자(옆 작은 상자), 점선 안 작은 상자, 눈송이 아이, 김 나는 빨간 컵, 눈물 얼굴, 팔+다리, 웃는 얼굴 확인. 뜨거운 컵은 4쪽뿐."
+  },
+  {
+   "id": "unit-fit-island-review",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "노란 해, 나무+소, 갈색 말, 파란 비구름, 팔+손, 다리, 달+별, 침대에서 자는 아이 확인. 비는 4쪽뿐."
+  },
+  {
+   "id": "unit-fit-colors-race-01",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "달리는 아이, 빨간 차, 갈색 말, 노란 새, 파란 신발 다리, 같은 노란 신발 카드 둘, 달리는 아이+별 확인. 노란 신발 두 짝은 6쪽뿐."
+  }
+ ]
+}

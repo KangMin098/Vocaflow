@@ -102,33 +102,33 @@ function StemLinePractice({ line, play, stop, childId, close }: {
     }
     start(source)
   }
-  return <dialog className="stem-practice" style={readingSpace(prefs)} ref={dialog} aria-label="한 문장 따라 말하기"
+  return <dialog className="stem-practice" style={readingSpace(prefs)} ref={dialog} aria-label="Say one sentence" lang="en"
     onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}>
-    <header><Speech aria-hidden size={32} />따라 말하기<button type="button" aria-label="연습 닫기" onClick={close}><X aria-hidden /></button></header>
+    <header><Speech aria-hidden size={32} />Say it with me<button type="button" aria-label="Close practice" onClick={close}><X aria-hidden /></button></header>
     <img src={line.page.image} alt="" />
     <p lang="en" data-active={speaking === 'book' || undefined} style={{ fontSize: 24 * prefs.size }}>{line.text}</p>
     <div className="stem-practice-tools">
       {repeat ? <>
-        <button type="button" className="stem-stop" onClick={interrupt}><Square aria-hidden />멈추기</button>
-        {repeat.advance && <button type="button" className="stem-ready" onClick={repeat.advance}><Speech aria-hidden />다 말했어요</button>}
-      </> : speaking ? <button type="button" className="stem-stop" onClick={interrupt}><Square aria-hidden />{speaking === 'book' ? '책 소리' : '내 목소리'} 멈추기</button> : <>
-        {!waiting && !recording && <button type="button" className="stem-model" onClick={() => listen('book')}><Volume2 aria-hidden />책 소리</button>}
-        {!waiting && !recording && <button type="button" className="stem-repeat" onClick={() => rehearse(1)}><Speech aria-hidden />{rounds}번 따라 말하기</button>}
+        <button type="button" className="stem-stop" onClick={interrupt}><Square aria-hidden />Stop</button>
+        {repeat.advance && <button type="button" className="stem-ready" onClick={repeat.advance}><Speech aria-hidden />I said it</button>}
+      </> : speaking ? <button type="button" className="stem-stop" onClick={interrupt}><Square aria-hidden />Stop {speaking === 'book' ? 'book voice' : 'my voice'}</button> : <>
+        {!waiting && !recording && <button type="button" className="stem-model" onClick={() => listen('book')}><Volume2 aria-hidden />Book voice</button>}
+        {!waiting && !recording && <button type="button" className="stem-repeat" onClick={() => rehearse(1)}><Speech aria-hidden />Say it {rounds} times</button>}
         {recorder.recording && !recording && !waiting ? <>
-          <button type="button" className="stem-take" onClick={() => listen('mine')}><Play aria-hidden />내 목소리</button>
-          <button type="button" className="stem-compare" aria-label="책 소리 다음에 내 목소리 듣기" onClick={() => listen('book', true)}>
-            <Volume2 aria-hidden /><ArrowRight aria-hidden /><Mic aria-hidden />이어 듣기
+          <button type="button" className="stem-take" onClick={() => listen('mine')}><Play aria-hidden />My voice</button>
+          <button type="button" className="stem-compare" aria-label="Hear the book, then my voice" onClick={() => listen('book', true)}>
+            <Volume2 aria-hidden /><ArrowRight aria-hidden /><Mic aria-hidden />Book, then me
           </button>
-          <button type="button" aria-label="내 녹음 지우기" onClick={recorder.cancel}><Trash2 aria-hidden /></button>
+          <button type="button" aria-label="Delete my recording" onClick={recorder.cancel}><Trash2 aria-hidden /></button>
         </> : <button type="button" className="stem-compare" onClick={() => {
           setFailed(false)
           if (waiting) recorder.cancel()
           else if (recording) recorder.stopRecording()
           else void recorder.start()
-        }}>{waiting ? <><X aria-hidden />녹음 취소</> : recording ? <><Square aria-hidden />녹음 끝내기</> : <><Mic aria-hidden />녹음하기</>}</button>}
+        }}>{waiting ? <><X aria-hidden />Cancel</> : recording ? <><Square aria-hidden />Stop recording</> : <><Mic aria-hidden />Record</>}</button>}
       </>}
     </div>
-    <p role="status">{repeat ? `${repeat.round} / ${rounds} · ${repeat.advance ? '이제 소리 내어 말해 봐.' : '책 소리를 들어 봐.'}` : failed ? '재생하지 못했어. 다시 들어 봐.' : recorder.status === 'unavailable' ? '마이크 없이 소리 내어 말해 봐.' : '녹음은 이 기기에서만 들을 수 있고 연습을 닫으면 지워져.'}</p>
+    <p role="status">{repeat ? `${repeat.round} / ${rounds} · ${repeat.advance ? 'Now say it out loud.' : 'Listen to the book.'}` : failed ? 'It did not play. Try again.' : recorder.status === 'unavailable' ? 'No mic? Just say it out loud.' : 'Your recording stays on this device and goes away when you close.'}</p>
   </dialog>
 }
 
@@ -147,20 +147,20 @@ export function StemPicks({ book, question, picks, prediction, revisit }: {
     prediction.question.choices.length === question.choices.length &&
     prediction.question.choices.every(choice => question.choices.includes(choice))) {
     const scene = (label: string, page: number) => <button type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({ preventScroll: true }); revisit(page) }}
-      aria-label={`${label}, ${page}쪽 다시 보기`}>
-      <b>{label}</b><img src={book.pages[page - 1].image} alt="" /><span><BookOpen size={19} aria-hidden />{page}쪽</span>
+      aria-label={`${label}, open page ${page}`}>
+      <b>{label}</b><img src={book.pages[page - 1].image} alt="" /><span><BookOpen size={19} aria-hidden />Page {page}</span>
     </button>
-    return <div className="stem-thoughts" role="group" aria-label="읽기 전과 후의 내 선택">
-      {before === after ? scene('읽기 전과 후', after) : <>
-        {scene('읽기 전', before)}<ArrowRight aria-hidden />{scene('읽은 뒤', after)}
+    return <div className="stem-thoughts" role="group" aria-label="My picks before and after reading" lang="en">
+      {before === after ? scene('Before and after', after) : <>
+        {scene('Before', before)}<ArrowRight aria-hidden />{scene('After', after)}
       </>}
     </div>
   }
-  return <div className="stem-picks" role="group" aria-label="내가 고른 답">
-    <b>내 선택</b>
+  return <div className="stem-picks" role="group" aria-label="My picks" lang="en">
+    <b>My picks</b>
     {picks.map((value, i) => question.pictures && typeof value === 'number' ?
-      <button key={value} type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({ preventScroll: true }); revisit(value) }} aria-label={`내 선택 ${i + 1}번째, ${value}쪽 다시 보기`}>
-        <img alt="" src={book.pages[value - 1].image} />{value}쪽
+      <button key={value} type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({ preventScroll: true }); revisit(value) }} aria-label={`My pick ${i + 1}, open page ${value}`}>
+        <img alt="" src={book.pages[value - 1].image} />Page {value}
       </button> : <span key={value} lang="en">{value}</span>)}
   </div>
 }
@@ -236,7 +236,7 @@ export function StemEvidence({ book, marks, pages, play, stop, childId, onOpen, 
       const speaking = active?.id.startsWith(n + '-')
       const whole = !!(speaking && active?.whole)
       return <figure key={n} data-speaking={speaking || undefined}>
-        <ReaderArt src={page.image} alt={page.imageAlt} label={n + '쪽 그림 확대'} onOpen={() => {
+        <ReaderArt src={page.image} alt={page.imageAlt} label={'Zoom page ' + n + ' picture'} onOpen={() => {
           ticket.current++
           stop()
           setActive(null)
@@ -249,10 +249,10 @@ export function StemEvidence({ book, marks, pages, play, stop, childId, onOpen, 
             setActive(null)
             setFailed(false)
             onOpen(n)
-          }}><BookOpen aria-hidden /> {n}쪽 펼치기</button> : <b>{n}쪽</b>}
+          }}><BookOpen aria-hidden /> Open page {n}</button> : <b>Page {n}</b>}
           {clips.length > 1 && clips.every(clip => clip.audio) && <button type="button" className="stem-listen-page"
-            aria-label={n + '쪽 전체 ' + (whole ? '멈추기' : '듣기')} aria-pressed={whole} onClick={() => listen(n, clips)}>
-            {whole ? <Square aria-hidden /> : <Play aria-hidden />}{whole ? '멈추기' : '한 쪽 듣기'}
+            aria-label={(whole ? 'Stop page ' : 'Hear page ') + n} aria-pressed={whole} onClick={() => listen(n, clips)}>
+            {whole ? <Square aria-hidden /> : <Play aria-hidden />}{whole ? 'Stop' : 'Hear page'}
           </button>}
           {clips.map(({ text, audio }, i) => {
             const id = n + '-' + i
@@ -265,31 +265,31 @@ export function StemEvidence({ book, marks, pages, play, stop, childId, onOpen, 
                 {audio ? <button type="button" className="stem-line" aria-pressed={selected}
                   onClick={() => listen(n, clips, i)}>
                   {selected ? <Square size={24} aria-hidden /> : <Volume2 size={24} aria-hidden />}
-                  <span className="kids-sr">{n}쪽 {i + 1}번째 {selected ? '멈추기' : '듣기'} </span>
+                  <span className="kids-sr">Page {n}, sentence {i + 1}: {selected ? 'stop' : 'hear'} </span>
                   <span lang="en">{text}</span>
                 </button> : <div className="stem-line">
-                  <BookOpen size={24} aria-hidden /><span className="kids-sr">글로 읽기 </span><span lang="en">{text}</span>
+                  <BookOpen size={24} aria-hidden /><span className="kids-sr">Read </span><span lang="en">{text}</span>
                 </div>}
                 {marks && aligned && <button type="button" className="stem-mark" aria-pressed={marked}
-                  aria-label={`${n}쪽 ${i + 1}번째 문장 표시 ${text}`} onClick={() => marks.toggle(markId)}>
+                  aria-label={`Mark page ${n}, sentence ${i + 1}: ${text}`} onClick={() => marks.toggle(markId)}>
                   <Highlighter aria-hidden />
                 </button>}
               </div>
               {audio && clear && heard.has(id + audio) && <button type="button" className="stem-practice-open"
-                aria-label={`${n}쪽 ${i + 1}번째 문장 따라 말하기`} aria-haspopup="dialog" onClick={event => {
+                aria-label={`Say page ${n}, sentence ${i + 1} with me`} aria-haspopup="dialog" onClick={event => {
                   event.currentTarget.focus({ preventScroll: true })
                   ticket.current++
                   stop()
                   setActive(null)
                   setFailed(false)
                   setPractice({ page, text, audio, seconds: clear.seconds })
-                }}><Speech aria-hidden /> 따라 말하기</button>}
+                }}><Speech aria-hidden /> Say it with me</button>}
             </Fragment>
           })}
         </figcaption>
       </figure>
     })}</div>
     {practice && <StemLinePractice line={practice} childId={childId} play={play} stop={stop} close={() => setPractice(null)} />}
-    {failed && <p role="status">소리를 불러오지 못했어. 그림과 글에서 단서를 찾아보자.</p>}
+    {failed && <p role="status">The sound did not load. Look for clues in the pictures and words.</p>}
   </>
 }

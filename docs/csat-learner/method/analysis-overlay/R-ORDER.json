@@ -3566,6 +3566,94 @@
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-ORDER"
+  },
+  {
+   "item_id": "2026#36",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "(A)의 Indeed 가 주어진 글의 the nature of that… 를 강조하며 잇는 것처럼 읽힌다.",
+     "how_to_reject": "「단락 첫 지시어가 받는 대상이 바로 앞 단락에 있는가?」로 보면, (A)의 The only example 은 일반 규정과 평범한 예시가 나온 뒤라야 유일한 예외가 되는데, 그 규정과 예시는 (C)에 있다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "lure_quote": "The use of radiocarbon dating is another, much longer scale clock",
+     "why_tempting": "(B)의 radiocarbon dating 이 시계의 새 사례로 보여 주어진 글 뒤에 바로 놓고 싶어진다.",
+     "how_to_reject": "「단락 첫 지시어가 받는 대상이 바로 앞 단락에 있는가?」로 보면, (B) 첫 문장의 another 와 like this 가 가리킬 앞 사례가 주어진 글에 없다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "(B)-(C)-(A)로 두면 (C)의 물시계·석영이 (B)의 사례에 이어지는 예시 목록처럼 보인다.",
+     "how_to_reject": "「단락 첫 지시어가 받는 대상이 바로 앞 단락에 있는가?」로 보면, (C)는 A clock can be… 이라는 정의문으로 시작한다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "이음매 둘이 표지로 잡힌다. ① 주어진 글이 'a clock is really a process embodied in a machine, and the nature of that process is repetitive' 로 그치고, (C)의 첫 문장 'A clock can be almost any process that repeats itself over and over again for an indefinite period.' 이 그 repetitive 를 일반 규정으로 펴며 물시계·석영이라는 눈에 보이는 예를 든다. ② (A)의 'Indeed, it is almost impossible to think of a clock that does not depend on a repetitive cycle of events.' 는 Indeed 로 그 규정을 받아 강조한 뒤 예외처럼 보이는 'a candle marked in hours' 를 들었다가 'but here too there is iteration' 으로 도로 규정 안에 넣는다. ③ (B)의 첫 문장 'The use of radiocarbon dating is another, much longer scale clock that also appears to be like this.' 에서 another 와 like this 가 요구하는 앞 사례는 뒤 문장이 규정한다 — 'It seems to yield a smooth time scale but in fact does not'. 곧 매끄러워 보이지만 실은 반복인 것이라야 하고, (C)의 물시계·석영은 눈에 보이게 반복하므로 자격이 없으며 (A)의 양초만 자격이 있다. 그래서 정답 선지는 (C) － (A) － (B) 다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "(C)를 첫 블록으로 옳게 잡은 뒤, 물시계·석영 다음에 radiocarbon dating 을 또 하나의 예로 붙이면 예시 나열이 자연스러워 보인다.",
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)의 like this 는 앞 사례가 appears 즉 겉보기와 실제가 다른 경우여야 함을 요구한다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 5번 덩이 가르기→차례 거꾸로 놓기"
+  },
+  {
+   "item_id": "M2309#37",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "(A)의 In some cases, however 가 주어진 글의 but also in ways… 를 바로 받는 것처럼 보인다.",
+     "how_to_reject": "「두 단락을 맞바꾸면 소개보다 설명이 먼저 오는가?」로 보면, (A)를 첫 자리에 두면 (B) 마지막 문장의 일반 진술이 (C)의 screwdriver 구체화보다 뒤에 온다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "(B)가 첫 자리인 것은 맞아서 앞 이음매만 확인한 학생이 (B)-(A)-(C) 로 굳히기 쉽다.",
+     "how_to_reject": "「단락 첫 지시어가 받는 대상이 바로 앞 단락에 있는가?」로 보면, (B)-(A) 로 놓으면 (C) 첫 문장의 the cultural notion 이 (A)의 Ideas about the social… 를 받게 된다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "주어진 글→(B) 이음매: (B)의 we consciously understand which excuses might prove acceptable 이 주어진 글의 ways we can consciously consider and discuss 를 consciously 라는 같은 낱말로 받아 앞쪽 갈래를 먼저 전개한다. (B)→(C) 이음매: (B) 마지막 문장 In such situations, we use cultural ideas as we would use a particular tool 의 a particular tool 을 (C) 첫 문장의 We select the cultural notion as we would select a screwdriver: certain jobs call for a Phillips head while others require an Allen wrench 가 구체 공구로 받는다. (C)→(A) 이음매: (C) 마지막 문장 They are not hidden 을 (A) 첫 문장의 In some cases, however, we are far less aware of why we believe a certain claim to be true 가 정면으로 뒤집어 주어진 글의 뒤쪽 갈래(far less cognizant)로 넘어간다.",
+     "confirmed_at": {
+      "note": "(A)의 however 가 뒤집을 대상은 (C) 마지막의 our motives are discursively available to us. They are not hidden 이다 — 그래서 (A)는 맨 뒤로만 갈 수 있다.",
+      "sentence_index": [
+       2
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "lure_quote": "We select the cultural notion as we would select a screwdriver",
+     "why_tempting": "(C)의 We select … 가 일반 진술처럼 들려 첫 자리로 놓기 쉽고, 뒤에 (A)의 however 를 붙이면 대조도 생긴다.",
+     "how_to_reject": "「단락 첫 지시어가 받는 대상이 바로 앞 단락에 있는가?」로 보면, (C)를 첫 자리에 두면 the cultural notion 의 정관사가 소개 없이 나오고, screwdriver 비유가 그 근거인 (B)의 도구 비유보다 앞선다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
+    },
+    {
+     "n": 5,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "(C)-(B) 는 「비유 → 그 비유의 적용」으로 읽혀 그럴듯하다.",
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B) 마지막 문장의 In such situations 는 (B) 첫 문장 When we have to… … 가 세운 상황을 받는다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
+    }
+   ],
+   "basis": "오답 이름 재판정(2026-12-23 승인) — 5번 덩이 가르기→받을 말 없이 잇기"
   }
  ]
 }

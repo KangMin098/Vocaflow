@@ -29,9 +29,9 @@ describe('나의 영어 나무', () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ stairs, playDays: 1 })} />))
     expect(spoken(host.querySelector('.play-growth-firstday'))).toMatch(/^오늘 만난 낱말 \d+개$/)
     const branches = [...host.querySelectorAll('.play-growth-branch')]
-    expect(branches[0].querySelector('.play-growth-stage')?.textContent).toContain('1계단 · 씨앗')
-    expect(branches[0].querySelector('.play-growth-stage')?.textContent).not.toContain('아직 재지 않음')
-    expect(branches[2].querySelector('.play-growth-stage')?.textContent).toContain('아직 재지 않음')
+    expect(branches[0].querySelector('.play-growth-stage')?.textContent).toContain('Step 1 · Seed')
+    expect(branches[0].querySelector('.play-growth-stage')?.textContent).not.toContain('Not yet')
+    expect(branches[2].querySelector('.play-growth-stage')?.textContent).toContain('Not yet')
   })
   it('shows 스스로 count, practice, stair or 준비, and 아직 재지 않음 when motto stairs exist', async () => {
     const stairs = {
@@ -43,13 +43,13 @@ describe('나의 영어 나무', () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ stairs })} />))
     const branches = [...host.querySelectorAll('.play-growth-branch')]
     expect(branches[0].querySelector('.play-growth-self')?.textContent).toBe('12')
-    expect(branches[0].querySelector('.play-growth-practice')?.textContent).toBe('연습 20')
-    expect(branches[0].getAttribute('aria-label')).toBe('듣기 2계단 · 새싹: 스스로 12번, 연습 20번, 다음 계단까지 4개')
-    expect(branches[1].querySelector('.play-growth-stage')?.textContent).toBe('스스로 · 준비')
-    // §4.1 첫 일주일: 1계단은 「1계단 · 씨앗」으로만 보인다.
-    expect(branches[2].querySelector('.play-growth-stage')?.textContent).toBe('1계단 · 씨앗 · 다음 계단까지 10개')
+    expect(branches[0].querySelector('.play-growth-practice')?.textContent).toBe('Practice 20')
+    expect(branches[0].getAttribute('aria-label')).toBe('듣기 2계단 · 새싹: 스스로 12번, 연습 20번')
+    expect(branches[1].querySelector('.play-growth-stage')?.textContent).toBe('By myself · Ready')
+    // §4.1 첫 일주일: 1계단은 「Step 1 · Seed」로만 보인다(한국어는 aria-label).
+    expect(branches[2].querySelector('.play-growth-stage')?.textContent).toBe('Step 1 · Seed')
     expect(branches[2].getAttribute('aria-label')).not.toContain('아직 재지 않음')
-    expect(branches[3].getAttribute('aria-label')).toContain('다음 계단까지 한 번에 맞히기 70%')
+    expect(branches[3].getAttribute('aria-label')).toBe('쓰기 3계단 · 줄기: 스스로 3번, 연습 2번')
     // 아무 가지도 재지 않은 것은 아니므로 첫날 안내는 없다.
     expect(host.querySelector('.play-growth-firstday')).toBeNull()
     expect(host.textContent).not.toMatch(/등수|순위/)
@@ -59,7 +59,7 @@ describe('나의 영어 나무', () => {
     const branches = [...host.querySelectorAll('.play-growth-branch')]
     expect(branches.map(b => b.getAttribute('data-skill'))).toEqual(['listen', 'speak', 'read', 'write'])
     expect(branches[0].getAttribute('aria-label')).toBe('듣기 2단계 새싹: 모두 20번, 오늘 3번 들었어요')
-    expect(branches[0].querySelector('.play-growth-stage')?.textContent).toBe('2단계 · 새싹 · 다음까지 20')
+    expect(branches[0].querySelector('.play-growth-stage')?.textContent).toBe('Stage 2 · Sprout')
     expect(branches[1].querySelector('.play-growth-today')).toBeNull()
     const bar = host.querySelector('.play-growth-bar[role=progressbar]')!
     expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax')]).toEqual(['18', '30'])
@@ -74,8 +74,9 @@ describe('나의 영어 나무', () => {
     expect(shown(water)).toContain('Watered!')
     expect(host.querySelector('.play-tree-live')?.getAttribute('data-watered')).toBe('true')
     const reward = host.querySelector('.play-tree-reward')!
-    expect(reward.querySelector('b')?.textContent).toBe('물 3개 · 나무가 쑥쑥!')
-    expect([...reward.querySelectorAll('li')].map(li => li.textContent)).toEqual(['듣기 +3'])
+    expect(reward.querySelector('b [lang="en"]')?.textContent).toBe('Water 3 · Grow, tree!')
+    expect(reward.querySelector('b .kids-sr')?.textContent).toBe('물 3개 · 나무가 쑥쑥!')
+    expect([...reward.querySelectorAll('li')].map(li => li.textContent)).toEqual(['Listen듣기 +3'])
     expect(reward.textContent).toContain('기억한 낱말 열매 18개')
   })
   it('earns a different care item from each kind of play, counted only from real records', async () => {
@@ -324,7 +325,7 @@ describe('나의 영어 나무', () => {
   it('shows first-try reading on the weekly card only when it was measured', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: 80, lastWeek: 60 } })} />))
     expect(spoken(host.querySelector('.play-hub-stats li[data-stat=reading]'))).toBe('읽기 한 번에 맞힘 80%지난주보다 올랐어요')
-    expect(host.querySelector('.play-growth-read')?.textContent).toBe('읽고 한 번에 맞힘: 이번 주 80% · 지난주 60%')
+    expect(host.querySelector('.play-growth-read')?.textContent).toBe('Read right first try읽고 한 번에 맞힘: 이번 주 80% · last week지난주 60%')
     await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: 50, lastWeek: 60 } })} />))
     expect(spoken(host.querySelector('.play-hub-stats li[data-stat=reading]'))).toBe('읽기 한 번에 맞힘 50%') // 내려간 것은 말하지 않는다
     await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: null, lastWeek: 60 } })} />))
@@ -406,7 +407,7 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
   beforeEach(() => { original = window.matchMedia; window.matchMedia = wideScreen() })
   afterEach(() => { window.matchMedia = original; vi.unstubAllGlobals() })
 
-  it('L8: shows earned badges and 「다음 배지까지 n」 from real records in a folded board, and keeps them when records drop', async () => {
+  it('L8: shows earned badges and the next badge name (no count left) from real records in a folded board, and keeps them when records drop', async () => {
     const rich = growth({ words: { known: 33, learned: 33, met: 50, next: 60, previous: 30 }, playDays: 8, listening: { week: null, lastWeek: null } })
     await act(async () => root.render(<PlayGrowthTree growth={rich} childId="kid-badges" />))
     const board = host.querySelector<HTMLDetailsElement>('.play-hub-hero > details.play-badges')!
@@ -418,12 +419,12 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
     expect(earned()).toEqual(['words-10', 'words-30', 'days-7'])
     expect(board.querySelector('li[data-badge=words-60]')?.getAttribute('aria-label')).toBe('낱말 60개 아직')
     expect(board.querySelector('li[data-badge=words-30]')?.getAttribute('aria-label')).toBe('낱말 30개 받았어요')
-    expect(spoken(board.querySelector('.play-badges-count'))).toBe('업적 배지 3/23') // 떠올리기 기록이 없으면 그 묶음(2개)은 세지 않는다
+    expect(spoken(board.querySelector('.play-badges-count'))).toBe('업적 배지 3') // 받은 수만 — 전체 수(남은 수로 읽히는 3/23)는 보이지 않는다(3차 독립 검토)
     // 다음 배지까지: 논 날 14일까지 6일(6/14) · 낱말 60개까지 27개(27/60) · 듣기 꽃까지 놀이 80번(80/100) · 듣기 70% 주 1주(1/1) → 남은 비율이 가장 작은 것
-    expect(spoken(board.querySelector('.play-badges-next'))).toBe('다음 배지까지 6일 · 논 날 14일')
-    expect(shown(board.querySelector('.play-badges-next'))).toBe('Next badge: 6 more')
+    expect(spoken(board.querySelector('.play-badges-next'))).toBe('다음 배지 「논 날 14일」')
+    expect(shown(board.querySelector('.play-badges-next'))).toBe('Next badge')
     expect([...board.querySelectorAll('.play-badges-families > li')].map(li => [li.getAttribute('data-family'), spoken(li.querySelector('.play-badges-left'))])).toEqual([
-      ['words', '다음 배지까지 27개 · 낱말 60개'], ['days', '다음 배지까지 6일 · 논 날 14일'], ['skills', '다음 배지까지 80번 · 듣기 꽃'], ['listen', '다음 배지까지 1주 · 듣기 70% 첫 주'],
+      ['words', '다음 배지 「낱말 60개」'], ['days', '다음 배지 「논 날 14일」'], ['skills', '다음 배지 「듣기 꽃」'], ['listen', '다음 배지 「듣기 70% 첫 주」'],
     ])
     expect(JSON.parse(localStorage.getItem('everyen-local-play-badges:kid-badges')!)).toMatchObject({ v: 1, words: 33, days: 8 })
     // 서버 값이 잠시 작아져도(낱말 33 → 12, 논 날 8 → 2) 받은 배지는 그대로
@@ -432,7 +433,7 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
     // 떠올리기 정답 기록이 오면 그 묶음을 그린다
     await act(async () => root.render(<PlayGrowthTree growth={rich} childId="kid-badges" recallCorrect={11} />))
     expect(earned()).toContain('recall-10')
-    expect(spoken(board.querySelector('.play-badges-count'))).toBe('업적 배지 4/25')
+    expect(spoken(board.querySelector('.play-badges-count'))).toBe('업적 배지 4')
   })
 
   it('L8: cheers a badge once through the celebration queue at the moment it is earned (not on the first visit)', async () => {
@@ -449,7 +450,7 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
     }
     const cheer = host.querySelector('.play-badges-cheer')!
     expect(cheer.getAttribute('role')).toBe('status')
-    expect(cheer.textContent).toBe('새 배지!낱말 30개')
+    expect(cheer.textContent).toBe('New badge!새 배지!30 words낱말 30개')
   })
 
   it('L10: the listening-gate gauge is a button that goes straight to the existing next-play entry (listening practice)', async () => {
@@ -629,5 +630,28 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
     expect(hubAlertCounts(words, 'kid-x', now, { track: [], owned: [], garden: EMPTY_GARDEN }, read).museum).toBe(2)
     store.set('everyen-play-museum-donated:kid-x', JSON.stringify(['cat']))
     expect(hubAlertCounts(words, 'kid-x', now, { track: [], owned: [], garden: EMPTY_GARDEN }, read).museum).toBe(1)
+  })
+})
+
+describe('아이 화면에 남은 수 문구가 없다(방법 정렬 2차 §2)', () => {
+  // 「다음 계단까지 n개」·「n more」·「놀이 n번 더」·「다음까지 n」 — 지나온 것만 보이고 남은 수는 보이지도 읽히지도 않는다
+  const REMAINING = /다음 계단까지|다음 배지까지|다음까지 \d|\d+\s*(개|번|일|주)\s*더|\d+\s+more\b|\bto go\b|\d+\s+left\b/i
+  const everything = () => [host.textContent ?? '', ...[...host.querySelectorAll('[aria-label]')].map(el => el.getAttribute('aria-label') ?? '')].join('\n')
+    .replace(/금화 \d+개 더 모으면/g, '') // 상점의 구매 조건(지갑 사실)은 이 검사 밖
+  it('stairs, legacy branches, tree gauge, listen gate and badge board say no count left', async () => {
+    const stairs = {
+      listen: { stair: 2 as const, ready: false, measured: true, independentCount: 12, nextNeed: { count: 4, rate: 80 } },
+      speak: { stair: 1 as const, ready: true, measured: false, independentCount: 0, nextNeed: null },
+      read: { stair: 1 as const, ready: false, measured: false, independentCount: 0, nextNeed: { count: 10, rate: null } },
+      write: { stair: 3 as const, ready: false, measured: true, independentCount: 3, nextNeed: { count: 0, rate: 60 } },
+    }
+    await act(async () => root.render(<PlayGrowthTree growth={growth({ stairs, playDays: 8, words: { known: 33, learned: 33, met: 50, next: 60, previous: 30 } })} childId="kid-left-a" />))
+    expect(host.querySelector('.play-badges-next')).not.toBeNull()
+    expect(everything()).not.toMatch(REMAINING)
+    // 옛 가지(계단 기록 없음) + 듣기 문턱에 막힌 나무
+    const gated = growth({ skills: { listen: { total: 60, today: 0, week: 0 }, speak: { total: 60, today: 0, week: 0 }, read: { total: 60, today: 0, week: 0 }, write: { total: 10, today: 0, week: 0 } }, listening: { week: 40, lastWeek: null } })
+    await act(async () => root.render(<PlayGrowthTree growth={gated} childId="kid-left-b" />))
+    expect(host.querySelectorAll('.play-growth-branch')).toHaveLength(4)
+    expect(everything()).not.toMatch(REMAINING)
   })
 })

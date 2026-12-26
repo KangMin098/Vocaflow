@@ -72,7 +72,7 @@ export async function buildSeaScene(ctx: SceneContext, input: SeaSceneInput): Pr
   if (beam) beam.sp.visible = !reduced
 
   const parallax = { x: new Spring(0, SPRINGS.follow), y: new Spring(0, SPRINGS.follow) }
-  const rootEl = ctx.host.closest<HTMLElement>('.pc-root')
+  const rootEl = ctx.app.canvas.closest<HTMLElement>('.pc-root')
   let W = 1, H = 1
   const layout = (w: number, h: number) => { W = w; H = h; bg.width = w * 1.03; bg.height = h * 1.03 }
   const sz = size(); layout(sz.w, sz.h)

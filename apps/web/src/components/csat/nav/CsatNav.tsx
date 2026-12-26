@@ -28,6 +28,8 @@ export function BundleNavProvider({ on, children }: { on: boolean; children: Rea
 export const useBundlesNav = () => useContext(BundleNavContext)
 
 const ICON: Record<MenuId, typeof Sun> = { today: Sun, map: MapIcon, kice: BookOpenCheck, note: NotebookPen }
+/** 메뉴마다 「왜 들어가나」 한 줄 — 글자는 CSS(::after)가 그린다(링크 이름 · 본문 글자는 그대로) */
+const MENU_SAYS: Record<MenuId, string> = { today: '오늘 다시 떠올릴 것부터', map: '목표 점수까지 남은 길', kice: '출제자의 손버릇을 익힌다', note: '내가 가져간 한 줄이 쌓인다' }
 const MENU_EVENT = { today: 'map', map: 'map', kice: 'browse', note: 'formulas' } as const
 
 function usePlace() {
@@ -45,10 +47,10 @@ function RailMenusInner({ dueCount }: { dueCount: number | null }) {
       {MENUS.map((m) => {
         const Icon = ICON[m.id]
         return (
-          <Link key={m.id} className={styles.railItem} href={menuHref(m, bundles)} aria-current={place.menu.id === m.id ? 'page' : undefined} data-testid={`rail-v3-${m.id}`}
+          <Link key={m.id} className={`${styles.railItem} ${n.railV3}`} data-says={MENU_SAYS[m.id]} href={menuHref(m, bundles)} aria-current={place.menu.id === m.id ? 'page' : undefined} data-testid={`rail-v3-${m.id}`}
             onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'menu', need: 'none', menu: MENU_EVENT[m.id] } })}>
             <Icon size={15} aria-hidden="true" />{m.label}
-            {m.id === 'today' && dueCount ? <span className={styles.railCount} title="오늘 다시 볼 것">{dueCount.toLocaleString('ko-KR')}</span> : null}
+            {m.id === 'today' && dueCount ? <span className={`${styles.railCount} ${n.due}`} title="오늘 다시 볼 것">{dueCount.toLocaleString('ko-KR')}</span> : null}
           </Link>
         )
       })}

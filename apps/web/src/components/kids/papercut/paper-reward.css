@@ -14,4 +14,4 @@
 /* 건너뛰기 — 모든 보상 움직임을 끝 상태로 */
 .pc-root .pc-complete[data-reward='skip'] :is(.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star) { animation-delay: 0s !important; animation-duration: 1ms !important; }
 @media (prefers-reduced-motion: reduce) { .pc-root .pc-complete[data-reward] { animation: none !important; } }
-:root[data-reduced-motion='true'] .pc-root .pc-complete[data-reward] { animation: none !important; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-complete[data-reward] { animation: none !important; }

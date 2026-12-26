@@ -1,0 +1,2715 @@
+{
+ "writers": {
+  "A": "claude-opus-5-5",
+  "B": "claude-opus-5-5",
+  "C": "claude-opus-5-5",
+  "D": "claude-opus-5-5"
+ },
+ "stories": [
+  {
+   "id": "unit-fit-sky-things",
+   "unitNo": 1,
+   "unit": "sky-things",
+   "title": "The Sun, the Moon, and My Egg",
+   "title_ko": "해와 달과 내 달걀",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see the sun."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "I see the moon."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "I see a star."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "I see blue rain."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "Here is my red cup."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "Here is my book."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "Is it the moon?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "It is my egg!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "빨간 컵은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Here is my red cup."
+    }
+   },
+   "why_pictures": "1 노란 해 · 2 초승달 · 3 노란 별 · 4 파란 구름과 파란 빗방울 · 5 빨간(산호빛) 컵 · 6 펼친 책 · 7~8 하얀 둥근 달걀(달처럼 보이는 수수께끼)"
+  },
+  {
+   "id": "unit-fit-colors",
+   "unitNo": 2,
+   "unit": "colors",
+   "title": "Pip Is Pink",
+   "title_ko": "핍은 분홍색",
+   "premeet": [
+    "pip"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\curriculum-colors.png",
+      "focus": "왼쪽 빨강·파랑·노랑 물감 통"
+     },
+     "text": "I see red, blue, and yellow."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\curriculum-colors.png",
+      "focus": "가운데 초록·주황·분홍 물감 통"
+     },
+     "text": "I see green, orange, and pink."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\curriculum-colors.png",
+      "focus": "오른쪽 갈색·검정·하양 물감 통"
+     },
+     "text": "I see brown, black, and white."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "The sun is yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "My hat is green."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "My egg is white."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\curriculum-colors.png",
+      "focus": "웃고 있는 분홍 아홀로틀 핍"
+     },
+     "text": "And Pip is pink!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "My hat is green."
+    }
+   },
+   "why_pictures": "1~3 물감 통 아홉 개(빨강·파랑·노랑·초록·주황·분홍·갈색·검정·하양 순서) · 4 노란 해 · 5 초록 모자(갈색 띠) · 6 하얀 달걀 · 7 같은 장면의 분홍 핍"
+  },
+  {
+   "id": "unit-fit-numbers",
+   "unitNo": 3,
+   "unit": "numbers",
+   "title": "One, Two, Three",
+   "title_ko": "하나, 둘, 셋",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see one sun."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "star",
+       "star"
+      ]
+     },
+     "text": "I see two stars."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\curriculum-numbers.png",
+      "focus": "돗자리 둘레의 컵 세 개"
+     },
+     "text": "I see three cups."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "hat",
+       "hat"
+      ]
+     },
+     "text": "Here are two green hats."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "Here is one egg."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "egg",
+       "egg"
+      ]
+     },
+     "text": "Here are two eggs!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "컵 세 개는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 2,
+     "basis": "picture",
+     "quote": "I see three cups."
+    }
+   },
+   "why_pictures": "1 해 하나 · 2 별 칸 둘 · 3 소풍 돗자리 장면에 컵 세 개(위 가운데·왼쪽 아래·오른쪽 아래) · 4 초록 모자 칸 둘 · 5 달걀 하나 · 6 달걀 칸 둘"
+  },
+  {
+   "id": "unit-fit-animals",
+   "unitNo": 4,
+   "unit": "animals",
+   "title": "Is It a Bird?",
+   "title_ko": "새일까요?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see an orange cat."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I see a brown dog."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a yellow bird."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cow"
+      ]
+     },
+     "text": "I see a black and white cow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "Is it a bird?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "It is a fish!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bear"
+      ]
+     },
+     "text": "And here is my brown bear!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 새는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a yellow bird."
+    }
+   },
+   "why_pictures": "1 주황 줄무늬 고양이 · 2 갈색 개 · 3 노란 새 · 4 검정·하양 얼룩소 · 5~6 물고기(새냐고 묻고 물고기라고 답함) · 7 갈색 곰"
+  },
+  {
+   "id": "unit-fit-my-room",
+   "unitNo": 5,
+   "unit": "my-room",
+   "title": "The Cat in the Box",
+   "title_ko": "상자 속 고양이",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Here is my door."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "Here is my bed."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "Here is my bag."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Here is my box."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Is the cat in the box?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cat",
+       "box"
+      ]
+     },
+     "text": "The cat is in the box!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "고양이는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "The cat is in the box!"
+    }
+   },
+   "why_pictures": "1 나무 문 · 2 파란 이불 침대 · 3 초록 가방 · 4 열린 상자 · 5 열린 상자(고양이 찾기) · 6 고양이와 상자 나란히"
+  },
+  {
+   "id": "unit-fit-first-picnic",
+   "unitNo": 6,
+   "unit": "first-picnic",
+   "title": "Pip and the Yellow Bag",
+   "title_ko": "핍과 노란 주머니",
+   "premeet": [
+    "pip"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-1.png",
+      "focus": "오른쪽 위 노란 해"
+     },
+     "text": "I see the sun."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-1.png",
+      "focus": "핍이 손에 든 노란 주머니"
+     },
+     "text": "Here is Pip with a yellow bag."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\curriculum-numbers.png",
+      "focus": "돗자리 둘레의 컵 세 개"
+     },
+     "text": "I see three cups."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-2.png",
+      "focus": "내리는 비"
+     },
+     "text": "Pip can see the rain."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-3.png",
+      "focus": "열린 문 앞의 핍"
+     },
+     "text": "Pip is at the door."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-4.png",
+      "focus": "안고 있는 아홀로틀 넷과 노란 주머니"
+     },
+     "text": "One, two, three, four, and one yellow bag!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "picture",
+     "quote": "Pip is at the door."
+    }
+   },
+   "why_pictures": "1 소풍길 장면 오른쪽 위 해 · 2 같은 장면 핍이 든 노란 주머니 · 3 돗자리 장면 컵 세 개 · 4 나무 밑에서 비를 보는 핍 · 5 열린 문 앞에서 손을 뻗는 핍 · 6 아홀로틀 넷이 노란 주머니를 함께 안음"
+  },
+  {
+   "id": "unit-fit-body-friends",
+   "unitNo": 7,
+   "unit": "body-friends",
+   "title": "My Hand Is on My Head",
+   "title_ko": "내 손이 머리 위에",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "head"
+      ]
+     },
+     "text": "This is my head."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "eye",
+       "eye"
+      ]
+     },
+     "text": "Here are my two eyes."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "ear"
+      ]
+     },
+     "text": "This is my ear."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "mouth"
+      ]
+     },
+     "text": "Here is my red mouth."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "foot"
+      ]
+     },
+     "text": "This is my foot."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "hand"
+      ]
+     },
+     "text": "This is my hand."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "hand",
+       "head"
+      ]
+     },
+     "text": "My hand is on my head!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "눈 두 개는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Here are my two eyes."
+    }
+   },
+   "why_pictures": "1 웃는 아이 머리 · 2 눈 칸 둘 · 3 귀 · 4 빨간 입술의 웃는 입 · 5 발 · 6 펼친 손 · 7 손과 머리 나란히"
+  },
+  {
+   "id": "unit-fit-my-family",
+   "unitNo": 8,
+   "unit": "my-family",
+   "title": "We Are a Family",
+   "title_ko": "우리는 가족",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "This is my mom."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "This is my dad."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "brother"
+      ]
+     },
+     "text": "My brother is in blue."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "sister"
+      ]
+     },
+     "text": "My sister is in yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "family"
+      ]
+     },
+     "text": "One, two, three, four in my family."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "family",
+       "baby"
+      ]
+     },
+     "text": "We are five with the baby!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 옷을 입은 사람은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     3
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "My sister is in yellow."
+    }
+   },
+   "why_pictures": "1 엄마 · 2 수염 난 아빠 · 3 파란 옷의 남동생 · 4 노란 옷의 여동생 · 5 가족 그림에 넷(엄마·아빠·남동생·여동생) · 6 가족 넷과 아기 나란히"
+  },
+  {
+   "id": "unit-fit-breakfast",
+   "unitNo": 9,
+   "unit": "breakfast",
+   "title": "Here Is My Bread",
+   "title_ko": "내 빵 여기 있어",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bread"
+      ]
+     },
+     "text": "Here is my bread."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "rice"
+      ]
+     },
+     "text": "Here is my rice."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "milk"
+      ]
+     },
+     "text": "Here is my milk."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "Here is my egg."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "water"
+      ]
+     },
+     "text": "Here is my water."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "Is it my cake?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cake",
+       "family"
+      ]
+     },
+     "text": "It is our cake!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "빵은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 0,
+     "basis": "text",
+     "quote": "Here is my bread."
+    }
+   },
+   "why_pictures": "1 빵 덩어리 · 2 파란 그릇의 밥 · 3 유리컵 우유 · 4 흰 달걀 · 5 유리컵 물 · 6 초 꽂힌 케이크 · 7 케이크와 웃는 가족 넷(우리 케이크)"
+  },
+  {
+   "id": "unit-fit-move-together",
+   "unitNo": 10,
+   "unit": "move-together",
+   "title": "I Run and Run",
+   "title_ko": "달리고 또 달려",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "run"
+      ]
+     },
+     "text": "I run and run."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sit",
+       "down"
+      ]
+     },
+     "text": "I sit down."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "eat"
+      ]
+     },
+     "text": "I eat my bread."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "I sleep in my bed."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "up"
+      ]
+     },
+     "text": "Up, up, I am up!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "run",
+       "mom"
+      ]
+     },
+     "text": "I run to Mom!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "아이가 빵을 먹는 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I eat my bread."
+    }
+   },
+   "why_pictures": "1 달리는 아이 · 2 의자에 앉은 아이와 아래 화살표 · 3 식빵을 먹는 아이 · 4 이불 덮고 자는 아이 · 5 위 화살표 · 6 달리는 아이와 엄마"
+  },
+  {
+   "id": "unit-fit-big-small",
+   "unitNo": 11,
+   "unit": "big-small",
+   "title": "A Big Horse and a Small Mouse",
+   "title_ko": "큰 말과 작은 쥐",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "I see a big horse."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "mouse"
+      ]
+     },
+     "text": "I see a small mouse."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a big tree."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "I see a small red car."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "big"
+      ]
+     },
+     "text": "This is a big box."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "small"
+      ]
+     },
+     "text": "This is a small box."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "mouse",
+       "small"
+      ]
+     },
+     "text": "The small mouse is in the small box!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "쥐는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I see a small mouse."
+    }
+   },
+   "why_pictures": "1 갈색 말 · 2 회색 쥐 · 3 초록 나무 · 4 빨간 장난감 차 · 5 큰 상자와 작은 상자(큰 쪽) · 6 점선 안의 작은 상자 · 7 쥐와 작은 상자"
+  },
+  {
+   "id": "unit-fit-everyday-review",
+   "unitNo": 12,
+   "unit": "everyday-review",
+   "title": "The Sun Is Up",
+   "title_ko": "해가 떴어",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun",
+       "up"
+      ]
+     },
+     "text": "Up, up, the sun is up!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "eat",
+       "milk"
+      ]
+     },
+     "text": "I eat bread with milk."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "car",
+       "sit"
+      ]
+     },
+     "text": "I sit in the red car."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "run",
+       "dog"
+      ]
+     },
+     "text": "I run with my dog."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tree",
+       "bird"
+      ]
+     },
+     "text": "I see a big tree and a bird."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sit",
+       "bed"
+      ]
+     },
+     "text": "I sit down on my bed."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sleep",
+       "cat"
+      ]
+     },
+     "text": "The cat and I sleep."
+    }
+   ],
+   "question": {
+    "prompt_ko": "아이가 빨간 차에 탄 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I sit in the red car."
+    }
+   },
+   "why_pictures": "1 노란 해와 위 화살표 · 2 빵 먹는 아이와 우유 · 3 빨간 차와 앉은 아이 · 4 달리는 아이와 개 · 5 초록 나무와 노란 새 · 6 앉은 아이와 침대 · 7 자는 아이와 고양이"
+  },
+  {
+   "id": "unit-fit-dress-up",
+   "unitNo": 13,
+   "unit": "dress-up",
+   "title": "My Yellow Shoes",
+   "title_ko": "내 노란 신발",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "hair"
+      ]
+     },
+     "text": "This is my brown hair."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "This is my green hat."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "This is my yellow shoe."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "shoe",
+       "shoe"
+      ]
+     },
+     "text": "I see two yellow shoes."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hat",
+       "hair"
+      ]
+     },
+     "text": "My hat is on my hair."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "run",
+       "shoe"
+      ]
+     },
+     "text": "I run in my yellow shoes!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "This is my green hat."
+    }
+   },
+   "why_pictures": "1 갈색 머리카락 · 2 초록 모자 · 3 노란 운동화 하나 · 4 노란 운동화 두 칸 · 5 초록 모자와 갈색 머리카락 · 6 달리는 아이와 노란 운동화"
+  },
+  {
+   "id": "unit-fit-animal-homes",
+   "unitNo": 14,
+   "unit": "animal-homes",
+   "title": "Is the Mouse in the Tree?",
+   "title_ko": "쥐는 나무에 있을까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bird",
+       "tree"
+      ]
+     },
+     "text": "The bird is in the tree."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "fish",
+       "water"
+      ]
+     },
+     "text": "The fish is in the water."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "dog",
+       "box"
+      ]
+     },
+     "text": "The dog is in the box."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cat",
+       "bed"
+      ]
+     },
+     "text": "The cat is on the bed."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "mouse",
+       "tree"
+      ]
+     },
+     "text": "Is the mouse in the tree?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "mouse",
+       "shoe"
+      ]
+     },
+     "text": "It is in my shoe!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "The fish is in the water."
+    }
+   },
+   "why_pictures": "1 노란 새와 나무 · 2 청록 물고기와 물컵 · 3 개와 열린 상자 · 4 고양이와 침대 · 5 쥐와 나무(묻는 쪽) · 6 쥐와 노란 운동화(답)"
+  },
+  {
+   "id": "unit-fit-warm-cold",
+   "unitNo": 15,
+   "unit": "warm-cold",
+   "title": "Hot and Cold",
+   "title_ko": "뜨겁고 차가워",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "The sun is hot."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hot"
+      ]
+     },
+     "text": "My red cup is hot."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "water"
+      ]
+     },
+     "text": "My water is cold."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cold"
+      ]
+     },
+     "text": "I am cold in my blue hat."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "The rain is cold."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "mom",
+       "hot"
+      ]
+     },
+     "text": "Mom and I sit with a hot cup."
+    }
+   ],
+   "question": {
+    "prompt_ko": "파란 모자를 쓴 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I am cold in my blue hat."
+    }
+   },
+   "why_pictures": "1 노란 해 · 2 김 나는 빨간 컵 · 3 유리컵 물 · 4 파란 털모자·목도리와 눈송이 · 5 파란 구름 비 · 6 엄마와 김 나는 빨간 컵"
+  },
+  {
+   "id": "unit-fit-feelings",
+   "unitNo": 16,
+   "unit": "feelings",
+   "title": "Rain or Sun, I Am Happy",
+   "title_ko": "비가 와도 해가 떠도",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "happy"
+      ]
+     },
+     "text": "I am happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sun",
+       "happy"
+      ]
+     },
+     "text": "The sun is up, and I am happy."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "rain",
+       "sad"
+      ]
+     },
+     "text": "The rain is here, and I am sad."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "mom",
+       "sad"
+      ]
+     },
+     "text": "Mom can see I am sad."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "mom",
+       "cake"
+      ]
+     },
+     "text": "Mom and I eat a cake!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "rain",
+       "happy"
+      ]
+     },
+     "text": "Rain or sun, I am happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "아이가 눈물을 흘리는 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "picture"
+    }
+   },
+   "why_pictures": "1 활짝 웃는 얼굴 · 2 해와 웃는 얼굴 · 3 비구름과 눈물 흘리는 얼굴 · 4 엄마와 슬픈 얼굴 · 5 엄마와 케이크 · 6 비구름과 웃는 얼굴(비와도 행복)"
+  },
+  {
+   "id": "unit-fit-garden-trip",
+   "unitNo": 17,
+   "unit": "garden-trip",
+   "title": "The Yellow Bird",
+   "title_ko": "노란 새",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a tree."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "tree",
+       "bird"
+      ]
+     },
+     "text": "I see a tree and a bird."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "The bird is yellow."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "The sun is yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "My shoe is yellow!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bird",
+       "happy"
+      ]
+     },
+     "text": "The bird and I are happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "My shoe is yellow!"
+    }
+   },
+   "why_pictures": "1 나무 칸 · 2 나무와 새 칸 · 3 새 칸(노랑) · 4 해 칸(노랑) · 5 신발 칸(노란 운동화 한 짝) · 6 새 칸과 웃는 아이 얼굴 칸"
+  },
+  {
+   "id": "unit-fit-outside-review",
+   "unitNo": 18,
+   "unit": "outside-review",
+   "title": "Happy in the Rain",
+   "title_ko": "비 속에서 신나요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "It is hot in the sun."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "Here is my green hat."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "Here is my yellow shoe."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "I see rain."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "cold"
+      ]
+     },
+     "text": "It is cold in the rain."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sad"
+      ]
+     },
+     "text": "I am sad in the cold rain."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "run",
+       "rain"
+      ]
+     },
+     "text": "I run in the rain!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "happy"
+      ]
+     },
+     "text": "I am happy in the rain!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Here is my green hat."
+    }
+   },
+   "why_pictures": "1 해 칸 · 2 모자 칸(초록 모자) · 3 신발 칸(노란 운동화 한 짝) · 4 비구름 칸 · 5 털모자·목도리 아이 칸(추움) · 6 우는 얼굴 칸 · 7 달리는 아이와 비구름 칸 · 8 웃는 얼굴 칸"
+  },
+  {
+   "id": "unit-fit-hands-help",
+   "unitNo": 19,
+   "unit": "hands-help",
+   "title": "Is Your Arm Up?",
+   "title_ko": "팔 들었어요?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "arm"
+      ]
+     },
+     "text": "This is my arm."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "arm",
+       "up"
+      ]
+     },
+     "text": "My arm is up!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom, is your arm up?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "mom",
+       "up"
+      ]
+     },
+     "text": "Her arm is up!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "Dad, is your arm up?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "dad",
+       "up"
+      ]
+     },
+     "text": "His arm is up!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "arm",
+       "up"
+      ]
+     },
+     "text": "Up, up, our arms are up!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "엄마에게 묻는 그림은 어느 쪽이었나요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Mom, is your arm up?"
+    }
+   },
+   "why_pictures": "1 팔 칸 · 2 팔과 위 화살표 칸 · 3 엄마 칸 · 4 엄마와 위 화살표 칸 · 5 아빠 칸 · 6 아빠와 위 화살표 칸 · 7 팔과 위 화살표 칸"
+  },
+  {
+   "id": "unit-fit-feet-go",
+   "unitNo": 20,
+   "unit": "feet-go",
+   "title": "My Legs Can Run",
+   "title_ko": "내 다리는 달릴 수 있어요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "leg"
+      ]
+     },
+     "text": "This is my leg."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "leg",
+       "foot"
+      ]
+     },
+     "text": "I see my leg and my foot."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "leg"
+      ]
+     },
+     "text": "My shoe is blue."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "run"
+      ]
+     },
+     "text": "My legs can run."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "Here is a horse with four legs."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "horse",
+       "run"
+      ]
+     },
+     "text": "The horse can run, run, run!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sit"
+      ]
+     },
+     "text": "I sit down, and my legs sleep."
+    }
+   ],
+   "question": {
+    "prompt_ko": "다리가 넷인 말은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Here is a horse with four legs."
+    }
+   },
+   "why_pictures": "1 다리 칸 · 2 다리와 발 칸 · 3 다리 칸(파란 운동화를 신음) · 4 달리는 아이 칸 · 5 말 칸(다리 넷이 보임) · 6 말과 달리기 칸 · 7 의자에 앉은 아이 칸"
+  },
+  {
+   "id": "unit-fit-look-listen",
+   "unitNo": 21,
+   "unit": "look-listen",
+   "title": "My Eye Can See",
+   "title_ko": "내 눈은 볼 수 있어요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "eye"
+      ]
+     },
+     "text": "Here is my eye."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "eye",
+       "hand"
+      ]
+     },
+     "text": "My eye can see my hand."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "eye",
+       "leg"
+      ]
+     },
+     "text": "My eye can see my leg."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "eye",
+       "arm"
+      ]
+     },
+     "text": "My eye can see my arm."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "eye",
+       "foot"
+      ]
+     },
+     "text": "My eye can see my foot."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "ear"
+      ]
+     },
+     "text": "Can my eye see my ear?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "mom",
+       "ear"
+      ]
+     },
+     "text": "Mom can see my ear!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "다리는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "My eye can see my leg."
+    }
+   },
+   "why_pictures": "1 눈 칸(한 개) · 2 눈과 손 칸 · 3 눈과 다리 칸 · 4 눈과 팔 칸 · 5 눈과 발 칸 · 6 귀 칸(한 개) · 7 엄마와 귀 칸"
+  },
+  {
+   "id": "unit-fit-night-day",
+   "unitNo": 22,
+   "unit": "night-day",
+   "title": "My Legs Can Sleep",
+   "title_ko": "내 다리도 잠들어요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\sun-moon-story.png",
+      "focus": "왼쪽 하늘의 해와 오른쪽 밤하늘의 달"
+     },
+     "text": "I see the sun and the moon."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sun",
+       "run"
+      ]
+     },
+     "text": "In the sun, I can run."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "leg",
+       "sun"
+      ]
+     },
+     "text": "My legs are hot in the sun."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "moon",
+       "star"
+      ]
+     },
+     "text": "The moon and a star are up."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "Here is my bed."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "My legs and I can sleep."
+    }
+   ],
+   "question": {
+    "prompt_ko": "달과 별은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "The moon and a star are up."
+    }
+   },
+   "why_pictures": "1 해와 달 장면(해·달이 함께 보임) · 2 해와 달리는 아이 칸 · 3 다리와 해 칸 · 4 달과 별(한 개) 칸 · 5 침대 칸 · 6 이불 덮고 자는 아이 칸"
+  },
+  {
+   "id": "unit-fit-snack-party",
+   "unitNo": 23,
+   "unit": "snack-party",
+   "title": "Bread and Milk",
+   "title_ko": "빵과 우유",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-snack-1.png",
+      "focus": "접시에 담긴 빵"
+     },
+     "text": "Here is the bread."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-snack-2.png",
+      "focus": "컵에 따르는 우유"
+     },
+     "text": "Milk is in the cup."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-snack-3.png",
+      "focus": "빵 조각을 손에 든 셋"
+     },
+     "text": "They eat bread with their hands."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-snack-4.png",
+      "focus": "우유 컵을 든 웃는 셋"
+     },
+     "text": "They are happy with the milk."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "arm",
+       "cake"
+      ]
+     },
+     "text": "My arm is up, and I eat cake!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+    "choices": [
+     0,
+     1,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "picture",
+     "quote": "Milk is in the cup."
+    }
+   },
+   "why_pictures": "1 접시 빵을 든 장면 · 2 우유를 컵에 따르는 장면 · 3 셋이 빵 조각을 손에 들고 먹는 장면 · 4 셋이 우유 컵을 들고 웃는 장면 · 5 팔 칸과 케이크 칸"
+  },
+  {
+   "id": "unit-fit-together-review",
+   "unitNo": 24,
+   "unit": "together-review",
+   "title": "My Happy Family",
+   "title_ko": "우리 행복한 가족",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "mom",
+       "dad"
+      ]
+     },
+     "text": "Here are Mom and Dad."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "brother",
+       "sister"
+      ]
+     },
+     "text": "Here are my brother and my sister."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "baby"
+      ]
+     },
+     "text": "Here is the baby."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "run",
+       "leg"
+      ]
+     },
+     "text": "We run with our legs!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "sit",
+       "down"
+      ]
+     },
+     "text": "We sit down."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "family",
+       "happy"
+      ]
+     },
+     "text": "We are a happy family!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "아기는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Here is the baby."
+    }
+   },
+   "why_pictures": "1 엄마와 아빠 칸 · 2 오빠(형)와 여동생(언니) 칸 · 3 아기 칸 · 4 달리는 아이와 다리 칸 · 5 앉은 아이와 아래 화살표 칸 · 6 가족 칸(아기 없음)과 웃는 얼굴 칸"
+  },
+  {
+   "id": "unit-fit-color-room",
+   "unitNo": 25,
+   "unit": "color-room",
+   "title": "My Room",
+   "title_ko": "알록달록 내 방",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "This is my brown door."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bag",
+       "bed"
+      ]
+     },
+     "text": "My green bag is on the bed."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hat",
+       "arm"
+      ]
+     },
+     "text": "My green hat is on my arm."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "shoe",
+       "box"
+      ]
+     },
+     "text": "My yellow shoe is in the box."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "cup",
+       "box"
+      ]
+     },
+     "text": "My red cup is on the box."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "leg",
+       "leg"
+      ]
+     },
+     "text": "My legs are in blue shoes."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "My legs sleep in my blue bed!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 신발은 어디에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "My yellow shoe is in the box."
+    }
+   },
+   "why_pictures": "1 갈색 문 · 2 초록 가방+파란 이불 침대 · 3 초록 모자+팔 · 4 노란 신발+갈색 상자 · 5 빨간 컵+상자 · 6 파란 신발 신은 다리 칸 둘 · 7 파란 이불 덮고 자는 아이(다리도 이불 속)"
+  },
+  {
+   "id": "unit-fit-count-picnic",
+   "unitNo": 26,
+   "unit": "count-picnic",
+   "title": "One, Two, Three",
+   "title_ko": "소풍에서 하나, 둘, 셋",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "I see one white egg."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cake",
+       "cake"
+      ]
+     },
+     "text": "I see two cakes."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "scene": "C:/Users/kille/AppData/Local/Temp/claude/409945cbfe235030/b5384fb1-8a39-419d-be38-567e22a37b41/scratchpad/own-stories/scenes/curriculum-numbers.png",
+      "focus": "돗자리 위와 옆의 컵 세 개"
+     },
+     "text": "I see three cups."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "fish",
+       "fish"
+      ]
+     },
+     "text": "I see two fish."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "arm",
+       "arm"
+      ]
+     },
+     "text": "I see two arms."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "leg",
+       "leg"
+      ]
+     },
+     "text": "I see two legs."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "eat",
+       "happy"
+      ]
+     },
+     "text": "We eat, and we are happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "컵 세 개가 있던 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     2,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "picture",
+     "quote": "I see three cups."
+    }
+   },
+   "why_pictures": "1 흰 달걀 하나 · 2 케이크 칸 둘 · 3 소풍 장면에 컵 셋(위·왼쪽 아래·오른쪽) · 4 청록 물고기 칸 둘 · 5 팔 칸 둘 · 6 다리 칸 둘 · 7 먹는 아이+웃는 얼굴"
+  },
+  {
+   "id": "unit-fit-family-trip",
+   "unitNo": 27,
+   "unit": "family-trip",
+   "title": "My Family in the Car",
+   "title_ko": "가족 나들이",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "family"
+      ]
+     },
+     "text": "This is my family."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "Here is our red car."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "dad",
+       "car"
+      ]
+     },
+     "text": "Dad is in the car."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "mom",
+       "baby"
+      ]
+     },
+     "text": "Mom and the baby are in the car."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "run",
+       "tree"
+      ]
+     },
+     "text": "My brother can run to the tree."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sister",
+       "leg"
+      ]
+     },
+     "text": "My sister can run on her legs."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "baby",
+       "sleep"
+      ]
+     },
+     "text": "The baby can sleep."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "family"
+      ]
+     },
+     "text": "We are a happy family!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "빨간 자동차가 처음 나온 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     1,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Here is our red car."
+    }
+   },
+   "why_pictures": "1 네 식구 그림 · 2 빨간 자동차 · 3 아빠+자동차 · 4 엄마+아기 · 5 달리는 아이+나무 · 6 여동생+다리 · 7 아기+잠자는 아이 · 8 웃는 네 식구"
+  },
+  {
+   "id": "unit-fit-animal-sounds",
+   "unitNo": 28,
+   "unit": "animal-sounds",
+   "title": "My Ears",
+   "title_ko": "동물 귀 다시 듣기",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "ear"
+      ]
+     },
+     "text": "This is my ear."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I see a dog with big ears."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat with small ears."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "mouse"
+      ]
+     },
+     "text": "I see a mouse with big ears."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "The brown horse can run on four legs."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "The yellow bird is on two legs."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "ear",
+       "happy"
+      ]
+     },
+     "text": "I am happy with my ears!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "귀가 작은 동물은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a cat with small ears."
+    }
+   },
+   "why_pictures": "1 귀 · 2 큰 귀가 늘어진 개 · 3 작은 삼각 귀 고양이 · 4 분홍 큰 귀 쥐 · 5 다리 넷이 보이는 갈색 말 · 6 두 다리로 선 노란 새 · 7 귀+웃는 얼굴"
+  },
+  {
+   "id": "unit-fit-opposite-play",
+   "unitNo": 29,
+   "unit": "opposite-play",
+   "title": "Up and Down",
+   "title_ko": "반대말 놀이",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "big"
+      ]
+     },
+     "text": "I see a big box."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "small"
+      ]
+     },
+     "text": "I see a small box."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "arm",
+       "up"
+      ]
+     },
+     "text": "My arm is up."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "leg",
+       "down"
+      ]
+     },
+     "text": "My leg is down."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hot"
+      ]
+     },
+     "text": "My red cup is hot."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cold"
+      ]
+     },
+     "text": "My brother is cold."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sad"
+      ]
+     },
+     "text": "Is my brother sad?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "happy",
+       "up"
+      ]
+     },
+     "text": "Up and down, my brother is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "뜨거운 것은 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "My red cup is hot."
+    }
+   },
+   "why_pictures": "1 큰 상자(옆에 작은 상자) · 2 점선 안 작은 상자 · 3 팔+위 화살표 · 4 다리+아래 화살표 · 5 김 나는 빨간 컵 · 6 털모자 쓴 추운 아이 · 7 눈물 흘리는 얼굴 · 8 웃는 얼굴+위 화살표"
+  },
+  {
+   "id": "unit-fit-island-review",
+   "unitNo": 30,
+   "unit": "island-review",
+   "title": "I See the Sun and the Moon",
+   "title_ko": "소리 섬 되짚기",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see the yellow sun."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "tree",
+       "cow"
+      ]
+     },
+     "text": "A cow is at the tree."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "horse",
+       "leg"
+      ]
+     },
+     "text": "A horse runs on its legs."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "I see blue rain."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hand",
+       "arm"
+      ]
+     },
+     "text": "My arm and my hand are up."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "moon",
+       "star"
+      ]
+     },
+     "text": "I see the moon and a star."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "I sleep in my bed."
+    }
+   ],
+   "question": {
+    "prompt_ko": "비는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see blue rain."
+    }
+   },
+   "why_pictures": "1 노란 해 · 2 나무+소 · 3 말+다리 · 4 파란 구름과 빗방울 · 5 펼친 손+든 팔 · 6 달+노란 별 · 7 침대에서 자는 아이"
+  },
+  {
+   "id": "unit-fit-colors-race-01",
+   "unitNo": 31,
+   "unit": "colors-race-01",
+   "title": "I Run",
+   "title_ko": "색깔과 달리기",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "run"
+      ]
+     },
+     "text": "I run on my legs."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "The brown horse can run."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "mouse"
+      ]
+     },
+     "text": "The small mouse can run on its legs."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "Here is a red car."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "The yellow bird can run."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "shoe",
+       "shoe"
+      ]
+     },
+     "text": "I run in two yellow shoes!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "run",
+       "star"
+      ]
+     },
+     "text": "I run to the yellow star!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 신발 두 짝은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "picture",
+     "quote": "I run in two yellow shoes!"
+    }
+   },
+   "why_pictures": "1 다리로 달리는 아이 · 2 갈색 말 · 3 작은 회색 쥐 · 4 빨간 자동차 · 5 노란 새 · 6 노란 신발 칸 둘 · 7 달리는 아이+노란 별"
+  }
+ ]
+}

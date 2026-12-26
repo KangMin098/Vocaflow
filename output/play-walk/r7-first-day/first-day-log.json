@@ -1,0 +1,39 @@
+{
+  "url": "http://localhost:3130/everyen/play",
+  "buttons": [
+    "보호자와 프로필 보기",
+    "듣고 고르기, 안내 듣기",
+    "글자 그리기, 안내 듣기",
+    "첫소리 찾기, 안내 듣기",
+    "따라 말하기, 안내 듣기",
+    "그림책 읽기, 안내 듣기",
+    "핍의 인사 듣기",
+    "보호자와 코스 준비",
+    "그림책 다시 읽기",
+    "핍의 방 미리보기",
+    "보호자 안내"
+  ],
+  "text": "everyEn Play | 소리 섬으로 출발! | 보호자와 프로필을 골라 주세요",
+  "imgs": [
+    {
+      "alt": "",
+      "src": "/_next/image?url=%2Fkids%2Fmedia%2Fisland%2Fmap-v2.webp&w=3840&q=75"
+    },
+    {
+      "alt": "",
+      "src": "/_next/image?url=%2Fkids%2Fpip-pose-point.webp&w=3840&q=75"
+    },
+    {
+      "alt": "",
+      "src": "/_next/image?url=%2Fkids%2Fpip-pose-listen.webp&w=3840&q=75"
+    },
+    {
+      "alt": "",
+      "src": "/_next/image?url=%2Fkids%2Fpip-pose-cheer.webp&w=3840&q=75"
+    },
+    {
+      "alt": "",
+      "src": "/kids/media/sun-moon/story.png"
+    }
+  ]
+}

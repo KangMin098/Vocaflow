@@ -1,0 +1,87 @@
+{
+  "model": "GPT-6",
+  "reviewed_at": "2026-12-24T04:48:12.5574425+09:00",
+  "stories": [
+    {
+      "id": "unit-fit2-i2-l06-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "3쪽의 모래는 노랗고 7쪽에는 노란 줄무늬가 있는 빨간 스키가 두 개다. 보기 중 6쪽에만 눈사람과 눈송이가 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "1~3쪽의 파란 외투와 카메라, 분홍색과 노란색 사탕이 글과 맞는다. 7쪽은 부엌과 케이크를 따로 나열하며, 보기 중 5쪽에만 노란 열쇠가 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "1쪽 아이는 두 팔을 들고 3쪽 아이는 달린다. 4쪽은 코끼리와 결승 깃발을 따로 보여 주며, 보기 중 깃발은 이 쪽에만 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l07-u3",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "0~4쪽은 영웅이 있는지 묻고 5~6쪽에서 웃으며 한 팔을 든 영웅이 보인다. 집과 병원에는 헬멧이 없고 1쪽에만 파란 헬멧이 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u3",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "1쪽 트럭은 빨간 운전석과 흰색에 가까운 연회색 짐칸으로 그려졌다. 2쪽 버터는 노랗고 보기 중 3쪽에만 분홍 단추가 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l08-u4",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "9쪽 “We are happy!”는 여러 사람이 행복하다고 말하지만 그림에는 웃는 아이 얼굴 하나만 보인다. 첫 문장 “I see a happy face.”는 맞고, 보기 중 불은 5쪽에만 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l09-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "0쪽 창밖에 하늘이 보이고 1쪽 바람은 파란 곡선으로 표현됐다. 8쪽 집 문은 갈색이며 보기 중 6쪽에만 갈색 바이올린과 활이 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u3",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "4쪽 아이는 노란 안전모를 쓰고 웃는다. 5쪽은 같은 파란 양말 카드 두 장이라 “I see two socks!”와 맞고, 보기 중 2쪽에만 돌이 있다."
+    },
+    {
+      "id": "unit-fit2-i2-l10-u5",
+      "picture_match": true,
+      "language_ok": false,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "3쪽 “I see a big neck!”은 기린의 길게 뻗은 목을 묘사하기에 어색하다. “I see a long neck!”이 자연스럽다. 목의 노란색과 갈색 무늬는 맞고 보기 중 2쪽에만 노란 종이 있다."
+    }
+  ]
+}

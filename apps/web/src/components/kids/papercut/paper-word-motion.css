@@ -58,7 +58,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pc-root .pc-choice[data-state='solved'] .pc-standee[data-choice-state='solved'] .pc-standee-art { animation: pc-wm-reduced 900ms ease both !important; }
 }
-:root[data-reduced-motion='true'] .pc-root .pc-choice[data-state='solved'] .pc-standee[data-choice-state='solved'] .pc-standee-art { animation: pc-wm-reduced 900ms ease both !important; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-choice[data-state='solved'] .pc-standee[data-choice-state='solved'] .pc-standee-art { animation: pc-wm-reduced 900ms ease both !important; }
 
 /* 들을 때는 조용히(정본 원칙 4·§3.4) — 영어 소리가 나는 동안 소리를 내는 것(나팔새·핍)만 움직이고 배경 층은 멈춘다(평소의 0%, 기준 50% 이하).
    효과음은 sfxGain 이 말소리 동안 35%로 낮춘다(lib/play-content/sfx.ts). */

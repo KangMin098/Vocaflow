@@ -1,0 +1,41 @@
+{
+ "id": "thing.egg",
+ "word": "egg",
+ "renders": {
+  "front": "5dde94b6cbfcf3aedcbca144b59dbc32129f4c8174b975ebe9130ee9ad9cf37d",
+  "side": "0eab2c480c311482d3aa862ef82e6de41aad33dd93f2f4ab701abc3b40ea60ee",
+  "top": "9befad27d7e9321995ac3782584f70551f20409b0beb8a070677065f882ca84a",
+  "back": "573fd6b93a37e78c20a767bf8b0f4a860d3cb4f45480dc2a5d1042bab59e1d3e"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": false,
+  "distinct_ok": false,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "egg",
+   "papercraft_ok": false,
+   "papercraft_note": "종이나 펠트 공예의 질감, 접힘선, 스티치가 전혀 없는 밋밋하고 매끄러운 3D 렌더링입니다.",
+   "confusable_with": "ball",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "달걀 형태는 명확하지만 단순한 3D 그래픽으로 보여 핸드메이드 질감이 크게 부족합니다.",
+   "fix": "종이 접기 면이나 펠트 천의 스티치 질감을 더해 수공예 느낌을 강화해야 합니다."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델의 꼭대기 부분이 2D 원화에 비해 약간 뾰족하게 도드라져 있고 색감이 조금 더 노르스름한 베이지 톤을 띱니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:38:27.195Z",
+ "pass": false
+}

@@ -1,0 +1,14 @@
+{
+  "word": "ball",
+  "rev": 2,
+  "note": "펠트 놀이공: 세로 조각 여섯(빨강·노랑·파랑 번갈아)을 꿰맨 둥근 공, 조각 사이 크림 실 이음선, 꼭대기 흰 단추. 바닥에서 살짝 눌림. 무늬·글자 없음.",
+  "parts": [
+    {"id": "panel-red", "prim": "ring", "args": {"r": 0.0012, "tube": 0.035, "seg": 10, "tseg": 22, "arc": 60}, "rot": [90, 0, 0], "scale": [1, 0.93, 1], "mat": "felt", "color": "red", "jitter": false},
+    {"id": "panel-yellow", "prim": "ring", "args": {"r": 0.0012, "tube": 0.035, "seg": 10, "tseg": 22, "arc": 60}, "rot": [90, 0, 60], "scale": [1, 0.93, 1], "mat": "felt", "color": "yellow", "jitter": false},
+    {"id": "panel-blue", "prim": "ring", "args": {"r": 0.0012, "tube": 0.035, "seg": 10, "tseg": 22, "arc": 60}, "rot": [90, 0, 120], "scale": [1, 0.93, 1], "mat": "felt", "color": "blue", "jitter": false},
+    {"id": "seam-0", "prim": "ring", "args": {"r": 0.03448, "tube": 0.0011, "seg": 36, "tseg": 4}, "rot": [0, 0, 0], "scale": [1, 1, 0.93], "mat": "thread", "color": "cream", "jitter": false},
+    {"id": "seam-1", "prim": "ring", "args": {"r": 0.03448, "tube": 0.0011, "seg": 36, "tseg": 4}, "rot": [0, 0, 60], "scale": [1, 1, 0.93], "mat": "thread", "color": "cream", "jitter": false},
+    {"id": "seam-2", "prim": "ring", "args": {"r": 0.03448, "tube": 0.0011, "seg": 36, "tseg": 4}, "rot": [0, 0, 120], "scale": [1, 1, 0.93], "mat": "thread", "color": "cream", "jitter": false},
+    {"id": "cap", "prim": "blob", "args": {"size": [0.0075, 0.0075, 0.0022], "seg": 12, "rings": 6}, "at": [0, 0, 0.03055], "mat": "felt", "color": "white", "stitch": "bottom", "jitter": false}
+  ]
+}

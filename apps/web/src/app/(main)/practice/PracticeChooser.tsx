@@ -25,9 +25,11 @@
 'use client'
 
 import { SceneArt } from '@/components/layout/SceneArt'
+import { PatternStrip } from '@/components/layout/PatternStrip'
 import { ArrowRight, Gamepad2 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 
 import { useFacetSummary } from '@/components/wordvault/hooks/useFacetSummary'
 import { FACETS, FACET_ORDER, type FacetId } from '@/lib/framework/axes'
@@ -121,8 +123,12 @@ export function PracticeChooser({
 
   return (
     <div className="flex flex-col gap-5 py-6">
-      <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 className="font-editorial text-[30px] font-[500] leading-[1.15] tracking-[-0.014em] text-[var(--t1)] md:text-[36px]">
+      {/* 머리 — Tines 구성 문법(모노 눈썹 → 큰 제목). 숫자는 제목 곁 모노 한 줄로만. */}
+      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <p className="w-full font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">
+          Practice · 여섯 면 연습
+        </p>
+        <h1 className="break-keep font-display text-[40px] font-[800] leading-[1.02] tracking-[-0.02em] text-[var(--t1)] md:text-[56px]">
           연습
         </h1>
         {ownedTotal != null && (
@@ -131,6 +137,7 @@ export function PracticeChooser({
           </span>
         )}
       </header>
+      <PatternStrip />
 
       {/* 가장 무른 면에 도구가 없을 때만 — 조용히 바꿔치기하지 않고 사실을 말한다. */}
       {weakest != null && !weakestHasTool && (
@@ -181,6 +188,7 @@ export function PracticeChooser({
               amount={amountOf(f)}
               progress={progressOf(f)}
               wide={rest.length % 2 === 1 && i === rest.length - 1}
+              order={i}
             />
           ))}
         </ul>
@@ -248,9 +256,10 @@ function LeadCard({
             aria-valuenow={progress.passed}
             className="h-2 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--t1)_10%,transparent)]"
           >
+            {/* 내용 모션 — 「왜 이것부터」의 근거(통과율)가 실측 비율까지 자란다. */}
             <div
-              className="h-full rounded-full bg-[var(--ju)] motion-safe:transition-[width] motion-safe:duration-[var(--dur-slow)]"
-              style={{ width: `${Math.round((progress.passed / progress.tried) * 100)}%` }}
+              className="vf-grow h-full rounded-full bg-[var(--ju)] motion-safe:transition-[width] motion-safe:duration-[var(--dur-slow)]"
+              style={{ width: `${Math.round((progress.passed / progress.tried) * 100)}%`, '--grow-delay': '300ms' } as CSSProperties}
             />
           </div>
           <span className="font-mono text-[13px] font-[700] tabular-nums text-[var(--t1)]">
@@ -301,6 +310,7 @@ function FacetCard({
   amount,
   progress,
   wide = false,
+  order = 0,
 }: {
   facet: FacetId
   tools: PracticeTool[]
@@ -308,6 +318,8 @@ function FacetCard({
   progress: { passed: number; tried: number } | null
   /** 마지막 홀수 카드 — 두 칸을 채운다 */
   wide?: boolean
+  /** 필요 순서(0 = 다음에 할 것) — 이 순서대로 올라온다 */
+  order?: number
 }) {
   const def = FACETS[facet]
 
@@ -319,7 +331,8 @@ function FacetCard({
   // (26-practice-chooser ⑤ 가 잡았다). 도구 하나하나가 링크여야 화면이 파는 것과
   // 실제로 갈 수 있는 곳이 같아진다. 앵커 중첩도 이걸로 함께 사라진다.
   return (
-    <li className={cell}>
+    // 내용 모션 — 카드가 「다음에 할 순서」대로 올라온다. 순서 자체가 권고다.
+    <li className={`${cell} vf-rise`} style={{ '--rise-delay': `${200 + order * 70}ms` } as CSSProperties}>
       <div
         data-design-card
         data-learner-tone={ACTIVITY_TINT[FACET_ACTIVITY[facet]]}

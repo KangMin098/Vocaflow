@@ -62,7 +62,7 @@ describe('ChantSingAlong', () => {
   it('plays the baked chant and lights the word being sung', async () => {
     const play = vi.fn(), stop = vi.fn()
     act(() => root.render(<ChantSingAlong words={group} play={play} stop={stop} />))
-    act(() => host.querySelector<HTMLButtonElement>('[aria-label="챈트 노래로 듣기"]')!.click())
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Sing the chant"]')!.click())
     expect(stop).toHaveBeenCalled(); expect(play).toHaveBeenCalledWith('/kids/media/chants/sun-moon-star-rain.mp3')
     expect(track).toHaveBeenCalledWith({ name: 'kids_action', props: { action: 'chant_sing', activity: 'chant' } })
     const cues = lines['/kids/media/chants/sun-moon-star-rain.mp3'].cues

@@ -1,19 +1,29 @@
 // apps/web/src/components/kids/PlayCourseView.tsx
 'use client'
-import { KidsComplete, KidsCoursePlayer, KidsHome } from './KidsApp'
+import { KidsCoursePlayer, KidsHome } from './KidsApp'
 import { KidsQuizSupport, KidsUnitQuiz } from './KidsUnitQuiz'
+import { PlayCourseFinish, prefetchCourseFinish } from './PlayCompleteView'
+import { PlayGateOffer } from './papercut/motion/day/PlayGateOffer'
+import { prefetchUnitEnd, UnitEndGate } from './papercut/motion/day/UnitEndGate'
+import { useStoryDay } from './papercut/motion/day/useStoryDay'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import type { PlayCourseData } from '@/lib/play-port/course'
 
 /** 코스 스냅샷 + 데이터 입구 → 지금 할 코스 화면. 이동(redirect)은 입구 바깥(웹: 서버 이동 · 앱: 셸 상태)에서 처리한다. */
 export function PlayCourseView({ data, port }: { data: Exclude<PlayCourseData, { view: 'redirect' }>; port: PlayCommands }) {
+  // 이야기가 나오는 날(M5): 뜻 장면 0 · 유닛 마침 짧은 판. 움직임이 꺼졌거나 오늘의 책에 이야기가 없으면 false
+  const storyDay = useStoryDay('childId' in data ? data.childId : '', 'motion' in data ? data.motion?.storyBookId : null)
   if (data.view === 'home') return <KidsHome availability={data.availability} curriculum={data.curriculum} />
   const child = data.childId
   if (data.view === 'legacy-player') return <KidsCoursePlayer course={data.course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, data.course.id, data.course.revision)} />
   if (data.view === 'quiz') return <KidsUnitQuiz quiz={data.quiz} onSubmit={port.submitUnitQuiz.bind(null, child, data.quiz.unitId, data.quiz.revision, data.attemptNo)} />
+  if (data.view === 'unit-check') return <KidsUnitQuiz quiz={data.quiz} onSubmit={port.submitUnitCheck.bind(null, child, data.quiz.unitId)} />
   if (data.view === 'support') return <KidsQuizSupport quiz={data.quiz} supportIndex={data.supportIndex} lastQuiz={data.lastQuiz} onContinue={port.submitQuizSupportStep.bind(null, child, data.quiz.unitId, data.lastQuiz.attemptId)} />
   const course = data.course
   const book = data.rewardsEnabled ? { onBookBegin: port.beginBookRead.bind(null, child, course.id, course.revision), onBookPage: port.recordBookPage.bind(null, child, course.id, course.revision) } : {}
-  if (data.view === 'complete') return <KidsComplete course={course} {...book} />
-  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} />
+  // 코스 뒤 오늘의 책 자리(8차): 완료 주소와 같은 책을 코스 화면 안의 완료에도 붙인다 — 첫날에도 비지 않게(읽어 주기 책 → 그림 산책).
+  // 움직임(PLAY_MOTION_ENABLED): data.motion 이 없으면 아래는 지금과 같다. 「한 번 더」는 마친 화면 위의 단추 하나 — 코스·책을 막지 않는다(M7).
+  const finish = () => data.motion?.gate ? <><PlayCourseFinish childId={child} course={course} {...book} /><PlayGateOffer childId={child} /></> : <PlayCourseFinish childId={child} course={course} {...book} />
+  if (data.view === 'complete') return finish()
+  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} renderComplete={() => <UnitEndGate course={course} enabled={!!data.motion} short={storyDay}>{finish()}</UnitEndGate>} onLastActivity={() => { void prefetchCourseFinish(child, course.id); if (data.motion) prefetchUnitEnd(course) }} {...(data.motion ? { motion: data.motion } : {})} quietScenes={storyDay} />
 }

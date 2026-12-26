@@ -147,6 +147,8 @@ export function DictationHubClient({ data, viewerId }: { data: DictationHubData;
         eyebrow="Dictation · 청각 인출"
         title="받아쓰기"
         note={heroNote}
+        // 모듈 머리띠(ModuleBanner)가 이미 색 면 머리다 — 보라 띠를 또 칠하면 머리 면이 두 겹으로 쌓인다(PairFlip 과 같은 조용한 면).
+        quiet
         gradient={{ from: DICTATION_ACCENT, to: 'var(--p-dark)' }}
         icon={Headphones}
         // 사이드바의 전체 학습 streak 과 다른 지표다 — 라벨에 '받아쓰기'를 박아 혼동을 막는다.
@@ -214,8 +216,8 @@ export function DictationHubClient({ data, viewerId }: { data: DictationHubData;
       {/* ─── 최근 세션 ─── */}
       {recent.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="font-display text-[15px] font-[700] text-[var(--t1)]">최근 받아쓰기</h2>
-          <ul className="flex flex-col divide-y divide-[var(--bg3)] rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)]">
+          <h2 className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Recent · 최근 받아쓰기</h2>
+          <ul className="flex flex-col divide-y divide-[var(--bg3)] rounded-[20px] border border-[var(--bd)] bg-[var(--bg)]">
             {recent.map((s) => {
               const acc = s.avgAccuracy
               const accColor =
@@ -326,20 +328,17 @@ function DailyCard({
 
   return (
     <section
-      className="flex flex-col gap-4 rounded-[var(--r-lg)] border border-[var(--bd)] bg-gradient-to-br from-[var(--bg)] to-[var(--bg2)] p-5 shadow-[var(--sh-sm)]"
+      className="tone-green flex flex-col gap-5 rounded-[20px] p-6 md:p-8"
       aria-labelledby="daily-dictation-title"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <span
-            className="font-display text-[11px] font-[600] tracking-[0.04em]"
-            style={{ color: DICTATION_ACCENT }}
-          >
-            오늘의 받아쓰기
+          <span className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--t1)]">
+            Today · 오늘의 받아쓰기
           </span>
           <h2
             id="daily-dictation-title"
-            className="font-display text-[19px] font-[700] text-[var(--t1)]"
+            className="font-display text-[26px] font-[800] leading-tight text-[var(--t1)] md:text-[32px]"
           >
             {daily.sentences.length}문장 · 약 {minutes}분
           </h2>
@@ -364,7 +363,7 @@ function DailyCard({
         onClick={onStart}
         disabled={starting}
         className="group inline-flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[14px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[var(--sh-md)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+        style={{ background: DICTATION_ACCENT }}
       >
         {starting ? (
           <>

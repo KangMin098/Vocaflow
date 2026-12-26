@@ -1,0 +1,42 @@
+{
+ "id": "thing.bird",
+ "word": "bird",
+ "renders": {
+  "front": "b2765643c5e8888967ad5595823ffc128bec247fe3f1b7a6fcd960161231f6aa",
+  "side": "1d4832e60a9f0e6b8c906ae62bd44b09906f7286d327a5fcb5b7e66f66a018df",
+  "top": "ec3dffc78c74ef06ed625e9a3f63a054668b4c2b085763a068e18a6327ec1e57",
+  "back": "1ba6a6ec08d16ac2a4b402afaa8593a568e0573fcb44a7b96d916853642aa688"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": false,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "bird",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt ball with sewn seams and felt wings; reads as felt plush.",
+   "confusable_with": "egg",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "병아리로 읽히지만 날개가 아주 작고 몸이 완전한 공이라 머리 장식과 함께 새보다 노란 공 캐릭터처럼 보일 수 있다.",
+   "fix": "날개를 키우고 꼬리깃을 더해 새 실루엣을 분명히 한다.",
+   "blind_key": "x06"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "노란 구형 몸·말린 볏·볼터치는 같지만 3D 날개가 작고 연한 조각이며 원화의 겹친 깃털 날개와 넓은 발이 빠져 있다."
+  }
+ },
+ "at": "2026-12-25T03:46:04.941Z",
+ "pass": false
+}

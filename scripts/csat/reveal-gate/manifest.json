@@ -1096,6 +1096,14 @@
         "expect": "embargo"
       }
     },
+    "csat/imprint": {
+      "class": "CORRECTNESS",
+      "gate": "app: 본인 유형 id 만 — 보류 문항 제외(embargoedItemIds)",
+      "probe": {
+        "method": "GET",
+        "expect": "no_canary"
+      }
+    },
     "csat/state": {
       "class": "CORRECTNESS_OWN_PRIOR",
       "gate": "본인 학습 상태 jsonb — 잔여 위험 O-3",
@@ -1255,6 +1263,26 @@
     "note": "앱 빌드 산출물(.next/static) 에서 문항 id(`연도#번호` · `M2509#33` 꼴)와 분석 키(why_tempting · how_to_reject · answer_locus)를 찾는다 — check-surfaces.mjs --bundle <.next 경로>. 하나라도 나오면 실패(함정 아틀라스 사례가 번들에 있으면 여기서 걸린다)"
   },
   "app_db_loaders": {
+    "app/api/csat/imprint/route.ts": {
+      "class": "CORRECTNESS",
+      "gate": "app 구현(2026-12-25): 서버 경로 · 본인 것만 — 막대 ② 의 전이 정오는 embargoedItemIds 로 보류 문항을 뺀 뒤 유형 id 만 낸다(문항 id · 정오 목록 없음). csat_learner_state 는 그 유형의 한 줄을 채웠는지 확인만 한다"
+    },
+    "lib/csat/patterns/latest-version.ts": {
+      "class": "OPS_META",
+      "gate": "csat_item_analyses 에서 item_id · version(발행 판본 번호)만 — 정답 · 해설 칸 없음"
+    },
+    "lib/track/load.ts": {
+      "class": "OPS_META",
+      "gate": "csat_items 의 문항 수만(head count) — 행을 돌려주지 않는다"
+    },
+    "lib/course/guardian-progress.ts": {
+      "class": "OPS_META",
+      "gate": "자체 교재 문항(csat_dcp_items · 기출 시험 아님)의 id · type · payload 로 풀 수 있는 모양인지만 확인 — answer_key 를 읽지 않고 문항 id · 응답 참조를 내보내지 않는다"
+    },
+    "lib/course/support-actions.ts": {
+      "class": "CORRECTNESS_OWN_PRIOR",
+      "gate": "자체 교재 문항(기출 시험 아님 · 보류 대상 없음) — 본인 수강 · 본인 오답 기록 확인 뒤, 정답은 그 단계 답을 저장한 다음에만 돌려준다(projectSupport 는 정답 칸을 빼고 낸다)"
+    },
     "app/api/csat/session/record/route.ts": {
       "class": "CORRECTNESS_OWN_PRIOR",
       "gate": "본인 연습 기록 — 정책이 보류 문항 제외"

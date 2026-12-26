@@ -1,0 +1,654 @@
+{
+  "model": "gpt-6.3-astra",
+  "reviewed_at": "2026-12-24T08:31:03.1555868+09:00",
+  "stories": [
+    {
+      "id": "unit-fit-colors",
+      "question_ok": true,
+      "consistent": true,
+      "why": "해·모자·달걀 중 5쪽에만 초록 모자가 있다. 색 원판은 모양이 일정하다. 5쪽 화자의 챙모자와 7쪽에 따로 소개되는 Pip의 털모자는 구별된다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "왼쪽부터 빨강·파랑·노랑 원판이 나란히 서 있다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "초록·주황·분홍 원판이 글 순서대로 보인다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "갈색과 검정이 뚜렷이 구분되고 오른쪽은 흰색이다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "파란 하늘 가운데 노란 해와 햇살이 크게 보인다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "챙까지 초록색인 모자 하나가 앞을 채운다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "흰 달걀 한 알이 탁자 위에 크게 보인다."
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Pip의 얼굴과 팔다리, 꼬리가 모두 분홍색이다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-body-friends",
+      "question_ok": true,
+      "consistent": true,
+      "why": "귀·입·발 중 6쪽에만 발이 나온다. 원숭이의 말린 앞머리와 둥근 귀, 세 갈래 발끝이 다시 나올 때도 같다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "둥근 귀와 말린 앞머리까지 머리 전체가 크게 보인다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "확대한 얼굴에 짙은 갈색 눈 두 개가 또렷하다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "얼굴 한쪽만 남기고 둥근 귀 하나를 크게 보여 준다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "얼굴 한가운데 웃는 입이 굵은 곡선으로 보인다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "얼굴 옆에 손바닥을 펴서 손가락까지 보여 준다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "다리 아래 발등과 발가락이 화면을 채운다."
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "앉아서 한 손을 들고 한 발을 앞으로 내밀었다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-my-family",
+      "question_ok": true,
+      "consistent": true,
+      "why": "보라색 엄마와 파란색 형제, 노란색 자매 중 4쪽만 노란 옷이다. 가족 그림에서도 꽃과 콧수염, 옷 색으로 네 명을 구별할 수 있다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "꽃을 꽂고 보라색 원피스를 입은 엄마가 혼자 크게 보인다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "콧수염과 청록색 윗옷이 특징인 아빠가 정면에 있다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "파란 티셔츠와 진한 파란 반바지를 입은 아이가 보인다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "노란 원피스를 입은 아이가 가운데 서 있다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "키 큰 둘과 작은 둘이 한 줄로 서 있어 넷을 셀 수 있다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "네 명 앞에 작은 아기가 앉아 모두 다섯이다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-breakfast",
+      "question_ok": true,
+      "consistent": true,
+      "why": "빵과 두 음료가 구별되며 빵은 1쪽뿐이다. 두 컵의 테두리가 같고 케이크의 분홍 장식과 빨간 열매가 이어진다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "갈색 가장자리가 있는 식빵 한 장이 크게 놓였다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "청록색 그릇 가득 흰 밥알이 낱낱이 보인다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "컵에 가득 찬 흰 우유가 앞에 크게 보인다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "탁자 중앙에 흰 달걀 한 알만 또렷하게 보인다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "컵 안의 연한 하늘색 물이 흰 우유와 구별된다."
+        },
+        {
+          "page": 6,
+          "match": false,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "케이크가 탁자 뒤쪽에 작게 놓여 앞에 크게 보여야 하는 my의 단서가 약하다."
+        },
+        {
+          "page": 7,
+          "match": false,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "케이크만 확대되어 있다. 함께 먹거나 나눠 가진다는 단서가 없어 my와 our를 구별하기 어렵다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-move-together",
+      "question_ok": true,
+      "consistent": true,
+      "why": "달리기·앉기·먹기 중 5쪽에서만 빵을 입에 댄다. 초록 털모자와 나침반 목걸이로 잠든 모습까지 같은 Pip임을 알 수 있다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "두 팔을 벌리고 두 발이 땅에서 높이 떠 있다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "팔을 굽히고 다리를 앞뒤로 뻗어 달리며 뒤에 속도선이 있다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "머리 위 움직임 선과 땅에 가까워진 발, 바로 아래 그림자가 착지를 보여 준다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "다리를 앞으로 뻗고 풀밭에 엉덩이를 대고 앉았다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "식빵을 양손으로 잡고 입에 대고 있다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "엄마가 침대 옆에 서 있고 Pip은 이불을 덮고 눈을 감았다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-big-small",
+      "question_ok": true,
+      "consistent": true,
+      "why": "말·나무·쥐 중 3쪽만 쥐가 보인다. 마지막에도 말의 굽이치는 갈기와 쥐의 분홍 귀와 꼬리가 그대로다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "갈색 말이 귀부터 발굽까지 화면을 거의 채운다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "굵은 줄기와 넓은 초록 잎이 화면 가득 펼쳐진다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "넓은 풀밭 한가운데 회색 쥐가 작게 앉아 있다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "빨간 차체와 바퀴가 선명하게 보인다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "뚜껑을 펼친 갈색 상자가 탁자 앞을 크게 차지한다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "같은 모양의 상자가 넓은 탁자 가운데 아주 작게 보인다."
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "갈색 말 옆에 작은 회색 쥐가 함께 서 있다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-dress-up",
+      "question_ok": true,
+      "consistent": true,
+      "why": "머리·모자·신발 중 3쪽에만 노란 신발이 있다. 마지막에도 초록 챙모자와 흰 밑창의 노란 끈 신발이 그대로 나온다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "머리 위로 동그랗게 말린 갈색 머리카락이 뚜렷하다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "초록색 챙모자 하나를 가까이 보여 준다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "노란 끈이 달린 노란 운동화 한 짝이 크게 보인다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "노란 운동화 두 짝이 겹치지 않고 나란히 놓였다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "앞주머니와 어깨끈이 달린 초록 배낭이 크게 보인다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "초록 모자 하나와 노란 신발 한 짝이 앞에 나란히 있다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-warm-cold",
+      "question_ok": true,
+      "consistent": false,
+      "why": "보기 중 2쪽만 파란 모자를 썼다. 빨간 컵과 Pip은 알아볼 수 있지만 같은 방울과 흰 줄이 달린 모자가 2쪽 파랑에서 4쪽 초록으로 바뀐다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "빨간 컵 위로 흰 김이 세 줄기 피어오른다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "파란 털모자를 쓴 Pip이 양팔을 모으고 떨고 있다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "왼쪽에 노란 해가 있고 빨간 컵에서 김이 난다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "초승달 아래 Pip이 팔을 감싸고 떨며 입술도 떨린다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "빨간 컵이 정확히 두 개이고 양쪽 모두 김이 난다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "꽃을 꽂은 엄마 옆에 김이 나는 빨간 컵이 있다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-feelings",
+      "question_ok": false,
+      "consistent": true,
+      "why": "세 보기는 구별되지만 정답으로 지정된 3쪽에는 빗방울만 있고 비구름은 어느 보기에도 없다. Pip의 모자와 엄마의 꽃, 케이크 장식은 일정하다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Pip이 두 팔을 들고 입을 크게 벌려 웃는다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "노란 해 쪽으로 고개를 기울이고 미소 짓는다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "파란 빗방울 사이에서 입꼬리가 내려가고 눈물이 흐른다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "눈물을 흘리는 Pip이 곁에 선 엄마를 올려다본다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "보라색 옷을 입은 엄마 옆에 분홍 장식 케이크가 있다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "케이크 옆에서 Pip이 입을 활짝 벌려 웃는다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-hands-help",
+      "question_ok": true,
+      "consistent": true,
+      "why": "팔과 손, 컵, 케이크가 구별되고 5쪽에만 케이크가 나온다. 팔을 뻗는 방향이 달라도 모자와 옷, 목걸이로 Pip을 알아볼 수 있다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "노란 옷의 어깨부터 손목까지 한 팔을 옆으로 길게 뻗었다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "뻗은 팔 끝에 크게 펼친 손이 구별된다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "한 팔을 머리보다 높이 곧게 들었다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "옆으로 내민 팔 끝 가까이에 빨간 컵이 놓였다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "분홍색 장식 케이크 쪽으로 한 팔을 뻗고 있다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "팔을 옆으로 쭉 펴고 입을 크게 벌려 웃는다."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-feet-go",
+      "question_ok": true,
+      "consistent": true,
+      "why": "다리를 든 Pip과 달리는 Pip, 네 다리의 말이 구별되고 말은 5쪽뿐이다. 초록 모자와 남색 반바지, 분홍 꼬리로 Pip을 알아볼 수 있다.",
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "한쪽 다리를 앞으로 수평으로 들어 올렸다."
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "앞으로 내민 다리 끝에 발가락까지 크게 보인다."
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "파란 끈과 파란 갑피의 운동화 한 짝이 화면을 채운다."
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "두 다리를 앞뒤로 크게 뻗고 달리며 뒤에 속도선이 보인다."
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "갈색 말의 다리와 발굽이 겹치지 않아 넷을 셀 수 있다."
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "두 발을 앞으로 뻗고 풀밭에 앉아 있다."
+        }
+      ]
+    }
+  ]
+}

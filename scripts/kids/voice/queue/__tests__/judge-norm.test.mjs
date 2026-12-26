@@ -112,7 +112,7 @@ test('J1 흔들림은 목소리별: 다른 목소리끼리 크기 차는 흔들�
   // ok 없이(앞 조각 기준)도 같은 목소리만
   assert.deepEqual(drift([loud, quiet], cfg, null, ['A', 'B']), [[], []])
   assert.ok(drift([loud, quiet], cfg)[1].some((x) => x.startsWith('drift_loudness')))
-  assert.equal(cfg.drift_db, 3)
+  assert.equal(cfg.drift_db, 4.5) // 8차 ④(2026-12-23) 표본 20 뒤 3 → 4.5
 })
 
 // 합성 소리: 낱말당 0.4초 200Hz.
@@ -176,9 +176,9 @@ test('J2 흔들림 높이: 중앙값과 아래 4분위가 둘 다 넘어야 — 
   const norm = { loudness: -20, pitch: 200, pitchLow: 180, perWord: 0.4, perWeight: 0.1 }
   const question = { ...norm, pitch: 260, pitchLow: 185 } // 중앙 +4.5반음, 바닥 그대로
   assert.deepEqual(drift([norm, norm, norm, question], cfg, [true, true, true, true])[3], [])
-  const shifted = { ...norm, pitch: 260, pitchLow: 240 } // 통째로 +4.5·+5 반음
+  const shifted = { ...norm, pitch: 280, pitchLow: 250 } // 통째로 +5.8·+5.8 반음
   assert.ok(drift([norm, norm, norm, shifted], cfg, [true, true, true, true])[3].some((x) => x.startsWith('drift_pitch')))
-  assert.equal(cfg.drift_semitones, 3)
+  assert.equal(cfg.drift_semitones, 5) // 8차 ④ 3 → 5
 })
 
 test('J2 metrics 는 perWeight·pitchLow 를 낸다', () => {

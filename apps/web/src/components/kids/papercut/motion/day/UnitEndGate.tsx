@@ -1,0 +1,101 @@
+// apps/web/src/components/kids/papercut/motion/day/UnitEndGate.tsx
+// 유닛 마침 — 유닛의 마지막 날, 하루 마침 화면 앞에서 섬의 상징물에 조각 하나가 붙는다(섬 1~5, 서른 조각이면 다 지어진다). 조각이 없는 섬 6 은 지도와 같은 깃발 하나가 꽂힌다.
+// 매일의 마침(책이 덮이고 도장)은 앱의 것이고 여기서 겹치지 않는다. 기록·보상을 만들지 않는다.
+// 꺼짐(enabled=false) · 마지막 날이 아님 · 표에 없는 유닛 · 그림이 늦음 → 곧바로 children. 마침 화면을 막지 않는다.
+'use client'
+import dynamic from 'next/dynamic'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import type { KidsCourse } from '@/components/kids/contracts'
+import { useKidsAudio } from '@/components/kids/useKidsAudio'
+import { reducedMotion } from '../../PapercutRoot'
+import { releaseHold } from '../../game-art/hold'
+import type { FlagInput } from '../world/island-scene'
+import { SYMBOLS, hasSymbol, pieceNumber, type SymbolIsland } from '../symbol/plan'
+import { friendArt, friendOf } from '../rig/friend-rig'
+import { endsUnit, unitFlagLength, unitPlace, unitWord } from './unit-end'
+
+const P = '/kids/papercut'
+const loadFlag = () => import('../world/IslandOpening').then(m => m.UnitFlag)
+const loadPlan = () => Promise.all([import('@/lib/play-content/curriculum-plan'), import('../../game-art/word-art.generated')])
+const UnitFlag = dynamic(loadFlag, { ssr: false })
+const loadSymbol = () => import('../symbol/SymbolMoment').then(m => m.SymbolGrow)
+const SymbolGrow = dynamic(loadSymbol, { ssr: false })
+const symbolAssets = (island: SymbolIsland) => { const friend = friendOf(island); return { atlas: `${P}/symbol/${SYMBOLS[island].name}-atlas.webp`, pip: `${P}/body/body-atlas.webp`, machine: `${P}/machine/machine-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, ...(friend ? { friend: { name: friend, atlas: friendArt(friend) } } : {}) } }
+const SEA = {
+  bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const,
+  clouds: [`${P}/map-cloud-a.webp`, `${P}/map-cloud-b.webp`, `${P}/map-cloud-c.webp`] as const, boat: `${P}/map-boat.webp`,
+  pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit.webp`, pipCheer: `${P}/pip-pose-cheer.webp`,
+}
+const FLAGS = [`${P}/flag-a.webp`, `${P}/flag-b.webp`, `${P}/flag-c.webp`] as const
+const flagFriend = (island: number) => { const name = friendOf(island); return name ? { name, atlas: friendArt(name) } : undefined }
+const islandArt = (n: number) => `${P}/map-island-${n}.webp`
+/** 이보다 오래 준비가 안 되면 기다리지 않고 마침 화면으로 */
+export const FLAG_WAIT_MS = 1800
+/** 소리가 끝났다는 소식이 없어도 이만큼만 기다린다 */
+const SAY_LIMIT_MS = 5000
+/** 다 본 뒤 잠깐 머무는 시간 */
+const REST_MS = 700
+
+async function plan(course: KidsCourse) {
+  const [table, art] = await loadPlan()
+  const place = unitPlace(course.unitId ?? '', table.CURRICULUM_UNITS)
+  const level = table.CURRICULUM_UNITS.find(u => u.id === course.unitId)?.levelOrder
+  const symbol = place && level && hasSymbol(place.islandNo) ? { island: place.islandNo, n: pieceNumber(level, place.unitInLevel) } : null
+  return place ? { place, symbol, said: unitWord(course, art.WORD_ART) } : null
+}
+/** 마지막 활동에 들어갈 때 부른다 — 깃발 장면의 코드와 그림을 미리 받아 빈 화면을 없앤다. 유닛의 마지막 날이 아니면 아무것도 받지 않는다. */
+export function prefetchUnitEnd(course: KidsCourse): void {
+  if (!endsUnit(course)) return
+  void Promise.all([plan(course), import('pixi.js')]).then(([p]) => {
+    if (!p) return
+    void (p.symbol ? loadSymbol() : loadFlag()).catch(() => undefined)
+    const friend = flagFriend(p.place.islandNo)
+    if (!p.symbol && friend) { const image = new Image(); image.src = friend.atlas }
+    for (const src of p.symbol ? [...Object.values(symbolAssets(p.symbol.island)).map(a => (typeof a === 'string' ? a : a.atlas)), ...(p.said ? [p.said.picture] : [])] : [SEA.bg, ...SEA.waves, ...SEA.clouds, SEA.boat, SEA.pipSheet, SEA.pipSit, SEA.pipCheer, ...FLAGS, islandArt(p.place.islandNo), ...(p.said ? [p.said.picture] : [])]) { const img = new Image(); img.src = src }
+  }).catch(() => undefined)
+}
+
+type Show = { flag: FlagInput; symbol: { island: SymbolIsland; n: number } | null; line?: { text: string; audio: string }; length: 'full' | 'short'; reduced: boolean }
+export function UnitEndGate({ course, enabled, short = false, children }: { course: KidsCourse; /** 움직임이 켜졌는가(코스 스냅샷의 motion) */ enabled: boolean; /** 이야기가 나오는 날 — 늘 짧은 판(M5). 하루 한 번 길게 기록은 남기지 않는다 */ short?: boolean; children: ReactNode }) {
+  const [state, setState] = useState<'ask' | Show | 'done'>(() => (enabled && endsUnit(course) ? 'ask' : 'done'))
+  const { play } = useKidsAudio(4000)
+  const frame = useRef<HTMLDivElement>(null)
+  const ready = useRef(false), rest = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const finish = useCallback(() => setState('done'), [])
+  const waiting = state !== 'done'
+  useEffect(() => {
+    if (state !== 'ask') return
+    let live = true
+    plan(course).then(p => {
+      if (!live) return
+      if (!p) { finish(); return }
+      let storage: Storage | null = null
+      try { storage = window.localStorage } catch { storage = null }
+      setState({ symbol: p.symbol, flag: { ...p.place, flags: FLAGS, picture: p.said?.picture, friend: flagFriend(p.place.islandNo) }, line: p.said ? { text: p.said.word.word, audio: p.said.word.audio } : undefined, length: short ? 'short' : unitFlagLength(storage, new Date()), reduced: reducedMotion() })
+    }, () => { if (live) finish() })
+    return () => { live = false }
+  }, [course, finish, short, state])
+  useEffect(() => {
+    if (!waiting) return
+    const late = setTimeout(() => { if (!ready.current) finish() }, FLAG_WAIT_MS)
+    return () => { clearTimeout(late); if (rest.current) clearTimeout(rest.current) }
+  }, [finish, waiting])
+  if (state === 'done') return <>{children}</>
+  const line = state === 'ask' ? undefined : state.line
+  const show = {
+    line: line && { text: line.text, play: () => new Promise<void>(res => { setTimeout(res, SAY_LIMIT_MS); void play(line.audio, { rate: 1, onEnd: () => res() }) }) },
+    onReady: () => {
+      // 앞 종이 장면(마지막 활동 · 한 번 더)은 떠날 때 붙잡기로 최고 층에 남는다. 이 틀은 종이 장면이 아니라 그것을 걷지 않아 붙잡기 상한(약 3.8초) 동안
+      // 깃발(약 4.8초)이 가려졌다(26차 /dev/play-day). 깃발이 그려질 준비가 되면 걷는다 — 그 전까지는 붙잡은 앞 장면이 빈 바탕을 가린다.
+      ready.current = true; releaseHold(frame.current)
+    },
+    onEnd: () => { rest.current = setTimeout(finish, REST_MS) },
+  }
+  return (
+    <div ref={frame} data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
+      {state !== 'ask' && (state.symbol
+        ? <SymbolGrow assets={symbolAssets(state.symbol.island)} island={state.symbol.island} n={state.symbol.n} picture={state.flag.picture} length={state.length} reduced={state.reduced} {...show} />
+        : <UnitFlag assets={SEA} island={islandArt(state.flag.islandNo)} flag={state.flag} length={state.length} reduced={state.reduced} {...show} />)}
+    </div>
+  )
+}

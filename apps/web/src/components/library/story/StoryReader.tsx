@@ -354,11 +354,11 @@ function ReadyReader({
   const header = (
     <header className={styles.head}>
       {unit && verified ? (
-        <Link href={readerHref(releaseKey, null)} className={styles.crumb}>
+        <Link prefetch={false} href={readerHref(releaseKey, null)} className={styles.crumb}>
           ← 목차로
         </Link>
       ) : (
-        <Link href={CATALOG_HREF} className={styles.crumb} onClick={leaveToCatalog} data-story-catalog-return>
+        <Link prefetch={false} href={CATALOG_HREF} className={styles.crumb} onClick={leaveToCatalog} data-story-catalog-return>
           ← Stories
         </Link>
       )}
@@ -491,7 +491,7 @@ function ReadyReader({
   const unitHeader = unit ? (
     <header className={`${styles.head} ${styles.headCompact}`} data-story-head="unit">
       <p className={styles.contextLine}>
-        <Link href={readerHref(releaseKey, null)} className={styles.crumb}>
+        <Link prefetch={false} href={readerHref(releaseKey, null)} className={styles.crumb}>
           ← 목차로
         </Link>
         <span className={styles.workContext}>
@@ -1175,7 +1175,7 @@ function PreviewReader({ state, emit, lookup }: { state: Extract<StoryReaderPage
   }, [emit, state.release])
   return <article className={styles.page} data-story-reader="preview">
     <header className={styles.head}>
-      <Link href={CATALOG_HREF} className={styles.crumb}>← Stories</Link>
+      <Link prefetch={false} href={CATALOG_HREF} className={styles.crumb}>← Stories</Link>
       <h1 className={styles.title} lang="en">{state.unit.unitTitle ?? state.release.title}</h1>
       <p className={styles.meta}>첫 회차 · {KIND_NAME_KO[state.release.kind]}</p>
       <StoryGuidance view={state.guidance} />
@@ -1209,7 +1209,7 @@ function SignedOut({
   return (
     <div className={styles.page} data-story-reader="signed_out">
       <header className={styles.head}>
-        <Link href={CATALOG_HREF} className={styles.crumb}>
+        <Link prefetch={false} href={CATALOG_HREF} className={styles.crumb}>
           ← Stories
         </Link>
         <h1 className={styles.title} lang={release ? 'en' : undefined}>

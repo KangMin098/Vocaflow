@@ -1,0 +1,48 @@
+// apps/web/src/components/kids/papercut/motion/rig/__tests__/reviewed-runtime.test.ts
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { ANIMAL_RIGS, animalArt } from '../animal-rig'
+import { FRIENDS } from '../friend-rig'
+import { BODY_RIG } from '../../body/parts'
+import { phonicsIslandWordArt, phonicsIslandFrequentArt } from '@/lib/play-content/phonics-island'
+
+describe('reviewed runtime media contract', () => {
+  it('ships every runtime output with the bytes recorded by the source-preserving publisher', () => {
+    const root = resolve(process.cwd(), '../..')
+    const contract = JSON.parse(readFileSync(resolve(root, 'art-src/game/runtime-r24.json'), 'utf8'))
+    expect(contract.accepted_art_commit).toBe('89f05f9a8342d6e1f4bd9e7658fc207e9b1c3b09')
+    for (const row of contract.outputs) {
+      const bytes = readFileSync(resolve(root, row.file))
+      expect(createHash('sha256').update(bytes).digest('hex'), row.file).toBe(row.sha256)
+    }
+  })
+  it('provides all eight complete animal rigs instead of a masked flat photograph', () => {
+    expect(Object.keys(ANIMAL_RIGS).sort()).toEqual(['bear', 'bird', 'cat', 'cow', 'dog', 'fish', 'horse', 'mouse'])
+    for (const [name, rig] of Object.entries(ANIMAL_RIGS)) {
+      expect(existsSync(resolve(process.cwd(), 'public', animalArt(name as keyof typeof ANIMAL_RIGS).slice(1)))).toBe(true)
+      expect(rig.height).toBeGreaterThan(0)
+      for (const [part, value] of Object.entries(rig.parts)) {
+        expect(rig.frames[part], `${name}/${part}`).toBeTruthy()
+        if (value.parent) expect(rig.parts[value.parent], `${name}/${part} parent`).toBeTruthy()
+      }
+    }
+  })
+  it('uses separate accepted hands and held pencil/book pieces', () => {
+    expect(BODY_RIG.parts['hand-l'].parent).toBe('arm-lower-l')
+    expect(BODY_RIG.parts['hand-r'].parent).toBe('arm-lower-r')
+    expect(FRIENDS.hedgehog.parts['held-pencil'].parent).toBe('arm-lower-r')
+    expect(FRIENDS.owl.parts['held-book'].parent).toBe('body')
+    expect(FRIENDS.frog.parts.body).toBeTruthy()
+  })
+  it('matches the actual phonics generator sprite coordinates to every delivered sheet cell', () => {
+    const input=JSON.parse(readFileSync(resolve(process.cwd(),'../../art-src/game/judge/codex-r23/input-initial.json'),'utf8'))
+    const art={...phonicsIslandWordArt(),...phonicsIslandFrequentArt()}
+    for(const cell of input.cards.filter((c:{crop?:number[]})=>c.crop)){
+      expect(art[cell.word]?.src,cell.word).toBe('/kids/media/phonics-island/'+cell.image.replace(/\\/g,'/').split('/').pop())
+      expect(art[cell.word]?.x,cell.word).toBe(cell.crop[0]/200)
+      expect(art[cell.word]?.y,cell.word).toBe(cell.crop[1]/200)
+    }
+  })
+})

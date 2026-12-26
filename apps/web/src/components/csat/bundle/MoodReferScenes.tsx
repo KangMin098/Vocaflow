@@ -28,7 +28,7 @@ function useScene(beat: number | null | undefined) {
   return { shown, total, lock: settled >= total, onReplay: () => setReplay((r) => r + 1) }
 }
 
-export function MoodTypeScene({ scene, answer, beat = null, caption = null }: Props<MoodScene>) {
+export function MoodTypeScene({ scene, answer, beat = null, caption }: Props<MoodScene>) {
   const { shown, total, lock, onReplay } = useScene(beat)
   const announce = shown === 0
     ? '감정이 바뀌는 자리를 찾습니다.'
@@ -79,7 +79,7 @@ export function MoodTypeScene({ scene, answer, beat = null, caption = null }: Pr
   )
 }
 
-export function ReferTypeScene({ scene, answer, beat = null, caption = null }: Props<ReferScene>) {
+export function ReferTypeScene({ scene, answer, beat = null, caption }: Props<ReferScene>) {
   const { shown, total, lock, onReplay } = useScene(beat)
   const odd = scene.marks.find((m) => m.odd)
   const main = scene.marks.find((m) => !m.odd)?.owner ?? ''

@@ -301,7 +301,7 @@ export function SpaceScreen({
                   id={`${listId}-q`}
                   type="search"
                   value={draft}
-                  placeholder="예: 빈칸 주체 역전 · 2026 수능 31"
+                  placeholder="예: 빈칸 방향 뒤집기 · 2026 수능 31"
                   onChange={(event) => setDraft(event.target.value)}
                 />
               </label>

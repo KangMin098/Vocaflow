@@ -6,7 +6,9 @@ vi.mock('server-only', () => ({}))
 import { buildLetterIsland, LETTER_ISLAND_ART_ORDER, letterIslandAudioManifest, letterIslandSpecs, letterIslandUnits, letterIslandWordArt } from '../letter-island'
 import { validatePlayBundle } from '@/app/kids/_data/bundles'
 import { activityWords, expectedActivityResponse, isCourseReady, isKidsAsset, isQuizReady } from '@/components/kids/contracts'
-import { factoryAssets } from '@/lib/play-factory/model'
+import { appendFactoryUnit, assemblePlayUnit, factoryAssets } from '@/lib/play-factory/model'
+import { KIDS_COURSES, KIDS_UNITS } from '@/app/kids/_data/catalog'
+import { KIDS_UNIT_QUIZZES } from '@/app/kids/_data/quiz-catalog'
 
 const publicDir = path.resolve(process.cwd(), 'public')
 const plans = letterIslandUnits()
@@ -121,6 +123,14 @@ describe('글자 섬(섬 2) 유닛 생성기', () => {
     }
   })
 
+  it('발행 빌더 경로(assemblePlayUnit → appendFactoryUnit)로 붙여도 섬 이름은 글자 섬이다', () => {
+    const source = { units: KIDS_UNITS, courses: KIDS_COURSES, quizzes: KIDS_UNIT_QUIZZES }
+    const first = assemblePlayUnit(specs[0], source)
+    expect(first.islands.map(i => [i.id, i.title])).toEqual([['letter-island', '글자 섬']])
+    const joined = appendFactoryUnit(first, assemblePlayUnit(specs[1], source))
+    expect(joined.islands.map(i => i.title)).toEqual(['글자 섬'])
+    expect(bundle.islands.map(i => i.title)).toEqual(['글자 섬'])
+  })
   it('결정적이다 — 두 번 만들어도 같다', () => {
     expect(buildLetterIsland()).toEqual(bundle)
     expect(letterIslandSpecs()).toEqual(specs)

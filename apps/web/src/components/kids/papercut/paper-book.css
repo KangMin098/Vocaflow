@@ -84,6 +84,52 @@
 }
 .pc-root .pb-line span { border-radius: 10px; transition: background-color var(--dur-fast, 160ms) ease; }
 .pc-root .pb-line span[data-lit] { background: var(--pc-a-yellow, #FFD34E); }
+/* 문장별 낭독 — 문장 하나가 누르는 단추(글 모양 그대로, 44px 이상, 초점 테두리 보임) */
+.pc-root .pb-sentence {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.pc-root .pb-sentence[data-active] { background: rgba(255, 211, 78, 0.28); }
+.pc-root .pb-sentence:focus-visible { outline: 4px solid var(--pc-ink, #2A2340); outline-offset: 2px; }
+/* 들으며 읽기(20차) — 누를 낱말이 있는 문장은 단추가 아닌 글. 모르는 낱말만 점선 밑줄 + 작은 귀 단추(64px), 문장 끝 귀 = 문장 다시 듣기 */
+.pc-root span.pb-sentence[data-press] { cursor: text; }
+.pc-root .pb-press,
+.pc-root .pb-sentence-ear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  vertical-align: middle;
+}
+.pc-root .pb-press {
+  text-decoration: underline dotted var(--pc-ink, #2A2340);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  transition: background-color var(--dur-fast, 160ms) ease;
+}
+.pc-root .pb-press-ear { flex: none; align-self: flex-start; margin-top: 8px; opacity: 0.75; }
+.pc-root .pb-press[data-lit] { background: var(--pc-a-yellow, #FFD34E); }
+.pc-root .pb-sentence-ear { background: var(--pc-paper, #FFF8EC); box-shadow: inset 0 0 0 2px var(--pc-edge-dark, #BFB3A1); border-radius: 50%; }
+.pc-root .pb-press:focus-visible,
+.pc-root .pb-sentence-ear:focus-visible { outline: 4px solid var(--pc-ink, #2A2340); outline-offset: 2px; border-radius: 12px; }
 .pc-root .pb-credit { position: absolute; left: 2cqw; bottom: 1cqh; margin: 0; font-family: var(--pc-font-read); font-size: 14px; color: var(--pc-ink); background: var(--pc-paper); padding: 2px 10px; border-radius: 999px; }
 
 /* 핍 — 책 옆에서 함께 읽는다 */
@@ -133,7 +179,7 @@
 .pc-root .pb-leaves i[data-active] { background: var(--pc-accent); scale: 1.25; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pc-root .pb-spot-dot, .pc-root .pb-line span { transition: none; }
+  .pc-root .pb-spot-dot, .pc-root .pb-line span, .pc-root .pb-press { transition: none; }
   .pc-root .pb-tools .kids-next .pc-art { animation: none; }
   .pc-root .pb-spot[data-active] .pb-spot-dot, .pc-root .pb-spot[data-art][data-active] { scale: 1; }
 }
@@ -232,6 +278,8 @@
 .pc-root .pb-scene[data-art-on='on'] .pb-book { grid-template-columns: 100%; }
 .pc-root .pb-scene[data-art-on='on'] .pb-line { position: absolute; left: 50%; translate: -50% 0; top: calc(var(--pb-w) * var(--pb-ratio, 0.75) + 4.2cqh); }
 .pc-root .pb-scene[data-art-on='on'] .pb-line { max-width: 64cqw; text-wrap: balance; }
+/* 18차: 두 줄 글에서 아랫줄 불 켜진 낱말 바탕(노랑)이 윗줄 글자의 아래 획(g·y·p)을 덮었다(「something」이 「somethina」로 보임) — 줄 간격을 넓혀 겹치지 않게 */
+.pc-root .pb-scene[data-art-on='on'] .pb-line { line-height: 1.42; }
 
 /* r5 §4 — 책 속 장면(평평한 벡터 그림)에 종이 결과 겹 그림자를 덧입힌다: 결 그림을 곱하기로 얹고, 가장자리 안쪽에 오린 종이 두께(위 밝은 선 · 아래 그늘 · 안쪽 옅은 그늘) */
 .pc-root .pb-scene[data-art-on='on'] .pb-picture { filter: saturate(0.9) contrast(0.96) sepia(0.06); }
@@ -266,3 +314,20 @@
 .pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-tools .kids-next { left: calc(50% + var(--pb-w) / 2 - 82px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio) + 26px); }
 /* 글 띠는 두 발자국 사이 폭 안에서 두 줄까지(긴 문장 「One, two, three, four in my family.」도 발자국과 겹치지 않게) */
 .pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line { max-width: calc(var(--pb-w) - 190px); }
+
+/* 17차: 낱말이 많은 쪽(data-long) — 4줄로 넘어가 아래 새·발자국과 겹치지 않게 띠를 넓히고 글자를 줄인다. */
+.pc-root .pb-scene[data-art-on='on'] .pb-line[data-long] { max-width: 76cqw; font-size: clamp(18px, 3.3cqh, 30px); }
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line[data-long] { max-width: calc(var(--pb-w) - 80px); }
+
+/* 21차: 들으며 읽기 — 누를 낱말이 있는 글 띠. 낱말 단추 여백 때문에 세 줄로 늘어 960×600 에서 화면 밖으로 나가고 나팔새와 겹쳤다.
+   낱말이 많은 쪽(data-long)과 같은 폭·글자 크기로 두 줄 안에 두고, 단추 안쪽 여백을 줄이고, 나팔새는 오른쪽 아래 빈 바닥으로 비킨다.
+   단추 높이는 pc-touch 의 손가락 크기를 그대로 둔다(1194×834 · 1366×1024 · 960×600 캡처로 확인).
+   960×600 에서는 책 폭(410px)의 두 발자국 사이가 330px 뿐이라 64px 낱말 단추가 세 줄(204px)로 화면 밑을 넘었다 —
+   이런 쪽만 앞/다음 발자국을 책 양옆 아래로 올리고, 글 띠는 핍과 나팔새 사이 폭(화면 − 양옆 170px)에서 두 줄로 둔다. */
+.pc-root .pb-scene[data-art-on='on'] .pb-line[data-press-line],
+.pc-root .pb-scene[data-art-on='on'][data-book-art='story'] .pb-line[data-press-line] { max-width: min(84cqw, calc(100cqw - 340px)); font-size: clamp(18px, 3.3cqh, 30px); line-height: 1.5; }
+.pc-root .pb-scene[data-art-on='on']:has(.pb-line[data-press-line]) .pb-back { left: calc(50% - var(--pb-w) / 2 - 92px - 14px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio, 0.75) - 92px); }
+.pc-root .pb-scene[data-art-on='on']:has(.pb-line[data-press-line]) .pb-tools .kids-next { left: calc(50% + var(--pb-w) / 2 + 14px); top: calc(var(--pb-top) + var(--pb-w) * var(--pb-ratio, 0.75) - 92px); }
+.pc-root .pb-line[data-press-line] .pb-press { padding: 0 3px; }
+.pc-root .pb-line[data-press-line] .pb-press-ear { margin-top: 4px; }
+.pc-root .pb-scene[data-art-on='on']:has(.pb-line[data-press-line]) .pb-read { left: auto; right: 3cqw; translate: none; }

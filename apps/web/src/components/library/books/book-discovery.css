@@ -133,7 +133,9 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 .book-title-card__art--image { background: #e7e7e5; }
 .book-title-card--landscape .book-title-card__art { aspect-ratio: 4 / 3; }
 .book-title-card__art::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid #0000000d; border-radius: inherit; }
-.book-title-card__backdrop { object-fit: cover; filter: blur(25px); transform: scale(1.25); opacity: .6; }
+.book-title-card__backdrop { object-fit: cover; filter: blur(25px); transform: scale(1.25); opacity: .6; transition: transform var(--dur-slow, 600ms) var(--ease-out-quint), opacity var(--dur-slow, 600ms) var(--ease-out-quint); }
+/* 두 층 깊이 — 손을 올리면 흐린 배경은 천천히 더 다가오고(1.25→1.4) 표지는 조금만 커진다. 다르게 움직여 표지가 떠 보인다. */
+.book-title-card__main:is(:hover, :focus-visible) .book-title-card__backdrop { transform: scale(1.4); opacity: .75; }
 .book-title-card__cover { position: absolute; inset: 0; }
 .book-title-card__cover img { object-fit: contain; filter: drop-shadow(0 6px 10px #0004); transition: transform var(--dur-normal) var(--ease); }
 .book-title-card__main:hover .book-title-card__cover img { transform: scale(1.035); }
@@ -304,6 +306,8 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-title-card__main:hover .book-title-card__cover img { transform: none; }
+  .book-title-card__backdrop { transition: none; }
+  .book-title-card__main:is(:hover, :focus-visible) .book-title-card__backdrop { transform: scale(1.25); opacity: .6; }
   .book-spotlight__mural { top: -12%; transform: none; }
   .book-spotlight__mural-track { animation-name: book-spotlight-reveal; animation-duration: var(--dur-loop-slow); animation-direction: alternate; will-change: opacity; }
   .book-spotlight__pagination { transform: none; left: auto; position: static; }
@@ -315,6 +319,21 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 .book-title-card__status { bottom: 14px; }
 .book-title-card__fit--pill { display: inline-flex; flex-wrap: wrap; gap: 0 4px; align-items: baseline; margin-top: 8px; padding: 3px 8px; border-radius: 999px; background: #f5f5f7; border: 1px solid currentColor; word-break: keep-all; }
 .book-title-card__fit--pill strong { font-weight: 700; }
+/* 아는 단어 막대 — 카드가 화면에 들어오며 비율까지 찬다(MOTION_BY_CONTENT §서가).
+   transform 만 움직이는 스크롤 타임라인이라 카드 수백 장에도 JS 가 없다. 미지원 · 줄이기에서는 끝 상태. */
+.book-title-card__fit-meter { flex-basis: 100%; height: 2px; margin: 3px 0 1px; border-radius: 1px; background: color-mix(in srgb, currentColor 18%, transparent); overflow: hidden; }
+.book-title-card__fit-meter > span { display: block; height: 100%; background: currentColor; transform-origin: left; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-reduced-motion='on']):not([data-motion-freeze]) .book-title-card__fit-meter > span {
+      animation: book-fit-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
+}
+@keyframes book-fit-fill { from { transform: scaleX(0); } }
+
 .books-reference__catalogue-count { margin-left: 6px; font-weight: 400; color: #626267; font-size: .8em; }
 @media (max-width: 700px) {
   .book-title-card__illustration span { display: none; }
@@ -322,3 +341,5 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
   .book-quick-picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .book-quick-picks > * { flex: 0 0 auto; }
 }
+
+[data-reduced-motion='on'] .book-title-card__backdrop { transition: none; }

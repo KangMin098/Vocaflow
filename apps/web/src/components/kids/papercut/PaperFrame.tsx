@@ -94,14 +94,18 @@ function InvitationScene({ activity, onStart, busy, scene }: { activity: KidsAct
       <span className="pc-invite-pip pc-stand" style={{ ['--pc-stand-i' as string]: 0 }} onClick={e => wobble(e.currentTarget, 'paper-flap')}>
         <PipFigure state="point" size={190} />
       </span>
-      <CutButton kind="pebble" seed={seedOf(activity.id)} fill="var(--pc-paper)" aspect={1.25} lift={3}
-        className={`pc-invite-start pc-stand${busy ? '' : ' pc-glint'}`} style={{ ['--pc-stand-i' as string]: 1 }}
-        aria-label="안내 듣고 활동 시작" aria-busy={busy} disabled={busy}
-        onClick={e => { wobble(e.currentTarget, 'paper-swish'); startTransition(() => onStart()) }}>
-        {activity.kind === 'trace'
-          ? <span className="pc-word pc-invite-letter" aria-hidden="true">{activity.letter}</span>
-          : <Art size={128} className="pc-breathe" />}
-      </CutButton>
+      {/* 16차 표 11: 단추 상자는 움직이지 않는다 — 서는 움직임(.pc-stand)과 반짝임(.pc-glint)은 바깥 자리(slot)에, 숨쉬기는 안의 그림에.
+          누를 자리가 쉬지 않고 흔들리면 자동 도구(멈춘 요소 기다림)와 떨리는 손가락 모두 놓친다. */}
+      <span className={`pc-invite-start-slot pc-stand${busy ? '' : ' pc-glint'}`} style={{ ['--pc-stand-i' as string]: 1 }}>
+        <CutButton kind="pebble" seed={seedOf(activity.id)} fill="var(--pc-paper)" aspect={1.25} lift={3}
+          className="pc-invite-start"
+          aria-label="안내 듣고 활동 시작" aria-busy={busy} disabled={busy}
+          onClick={e => { wobble(e.currentTarget.parentElement, 'paper-swish'); startTransition(() => onStart()) }}>
+          {activity.kind === 'trace'
+            ? <span className="pc-word pc-invite-letter" aria-hidden="true">{activity.letter}</span>
+            : <Art size={128} className="pc-breathe" />}
+        </CutButton>
+      </span>
     </div>
   )
 }

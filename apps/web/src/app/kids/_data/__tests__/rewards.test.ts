@@ -101,6 +101,21 @@ describe('Kids raw reward and guardian projections', () => {
     data.settings = { daily_limit: 45, equipped: {} }
     expect(projectKidsRewards(data, now).timeBudget.remainingSeconds).toBe(900)
   })
+  it('day plan (PLAY_METHOD_ALIGNMENT §3.2): stage default under the server limit, guardian choice wins, 다·라 stop the course at the limit', () => {
+    const data = input(); data.usage = fullLimit()
+    // 나 기본 20분 — 30분 서버 값보다 짧은 쪽, limitMinutes 는 서버 값 그대로(보호자 저장 확인용)
+    data.day = { stage: '나', schoolGrade: 1 }
+    expect(projectKidsRewards(data, now).timeBudget).toMatchObject({ limitMinutes: 30, planMinutes: 20, budgetSource: 'stage', stage: '나', dayOrder: 'course-first', remainingSeconds: 0, limitReached: true, mayStartTodayBook: true })
+    data.settings = { daily_limit: 45, equipped: {}, daily_limit_chosen: true }
+    expect(projectKidsRewards(data, now).timeBudget).toMatchObject({ limitMinutes: 45, planMinutes: 45, budgetSource: 'guardian', remainingSeconds: 900, limitReached: false })
+    data.settings = { daily_limit: 30, equipped: {}, daily_limit_chosen: false }
+    data.day = { stage: '다', schoolGrade: 2 }; data.curriculum.activityIndex = 2
+    expect(projectKidsRewards(data, now).timeBudget).toMatchObject({ planMinutes: 25, dayOrder: 'book-first', mayContinueCourse: false })
+    data.day = { stage: '나', schoolGrade: 2 }
+    expect(projectKidsRewards(data, now).timeBudget.mayContinueCourse).toBe(true)
+    data.day = { stage: '라', schoolGrade: 0 }
+    expect(projectKidsRewards(data, now).timeBudget.planMinutes).toBe(20)
+  })
   it('uses fixed prices and owned matching equipment, rejecting overdraw and duplicate purchase', () => {
     const data = input(); data.purchases = [{ item_id: 'shell-seat', price: 3, purchased_at: now.toISOString() }]
     expect(() => projectKidsRewards(data, now)).toThrow('balance')

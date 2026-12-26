@@ -1,0 +1,5223 @@
+{
+  "manifest_sha256": "2803b9ad7813c9c3044d3ce6e2bd78b600883e360ae3eb7c911a5b4087602c55",
+  "audio": [
+    {
+      "id": "phonics-island-check-i3-l11-u1-1",
+      "path": "/kids/media/phonics-island/check-i3-l11-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "push"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u1-2",
+      "path": "/kids/media/phonics-island/check-i3-l11-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wish"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u1-3",
+      "path": "/kids/media/phonics-island/check-i3-l11-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fresh"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u1-4",
+      "path": "/kids/media/phonics-island/check-i3-l11-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ship"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u1-5",
+      "path": "/kids/media/phonics-island/check-i3-l11-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wash"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u2-1",
+      "path": "/kids/media/phonics-island/check-i3-l11-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "catch"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u2-2",
+      "path": "/kids/media/phonics-island/check-i3-l11-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "touch"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u2-3",
+      "path": "/kids/media/phonics-island/check-i3-l11-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rich"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u2-4",
+      "path": "/kids/media/phonics-island/check-i3-l11-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "chair"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u2-5",
+      "path": "/kids/media/phonics-island/check-i3-l11-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "catch"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u3-1",
+      "path": "/kids/media/phonics-island/check-i3-l11-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thing"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u3-2",
+      "path": "/kids/media/phonics-island/check-i3-l11-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "south"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u3-3",
+      "path": "/kids/media/phonics-island/check-i3-l11-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "birth"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u3-4",
+      "path": "/kids/media/phonics-island/check-i3-l11-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "marathon"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u3-5",
+      "path": "/kids/media/phonics-island/check-i3-l11-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thing"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u4-1",
+      "path": "/kids/media/phonics-island/check-i3-l11-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hang"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u4-2",
+      "path": "/kids/media/phonics-island/check-i3-l11-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "strong"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u4-3",
+      "path": "/kids/media/phonics-island/check-i3-l11-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "morning"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u4-4",
+      "path": "/kids/media/phonics-island/check-i3-l11-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sandwich"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u4-5",
+      "path": "/kids/media/phonics-island/check-i3-l11-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "long"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u5-1",
+      "path": "/kids/media/phonics-island/check-i3-l11-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "check"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u5-2",
+      "path": "/kids/media/phonics-island/check-i3-l11-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "collect"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u5-3",
+      "path": "/kids/media/phonics-island/check-i3-l11-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "come"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u5-4",
+      "path": "/kids/media/phonics-island/check-i3-l11-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "kick"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u5-5",
+      "path": "/kids/media/phonics-island/check-i3-l11-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "check"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u6-1",
+      "path": "/kids/media/phonics-island/check-i3-l11-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "think"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u6-2",
+      "path": "/kids/media/phonics-island/check-i3-l11-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "track"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u6-3",
+      "path": "/kids/media/phonics-island/check-i3-l11-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wash"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u6-4",
+      "path": "/kids/media/phonics-island/check-i3-l11-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "grandfather"
+    },
+    {
+      "id": "phonics-island-check-i3-l11-u6-5",
+      "path": "/kids/media/phonics-island/check-i3-l11-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sandwich"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u1-1",
+      "path": "/kids/media/phonics-island/check-i3-l12-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "drink"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u1-2",
+      "path": "/kids/media/phonics-island/check-i3-l12-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "spring"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u1-3",
+      "path": "/kids/media/phonics-island/check-i3-l12-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "drink"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u1-4",
+      "path": "/kids/media/phonics-island/check-i3-l12-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "spring"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u1-5",
+      "path": "/kids/media/phonics-island/check-i3-l12-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "drink"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u2-1",
+      "path": "/kids/media/phonics-island/check-i3-l12-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "clever"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u2-2",
+      "path": "/kids/media/phonics-island/check-i3-l12-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "class"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u2-3",
+      "path": "/kids/media/phonics-island/check-i3-l12-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "climb"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u2-4",
+      "path": "/kids/media/phonics-island/check-i3-l12-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "slow"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u2-5",
+      "path": "/kids/media/phonics-island/check-i3-l12-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "clever"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u3-1",
+      "path": "/kids/media/phonics-island/check-i3-l12-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pretty"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u3-2",
+      "path": "/kids/media/phonics-island/check-i3-l12-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "brave"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u3-3",
+      "path": "/kids/media/phonics-island/check-i3-l12-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "drive"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u3-4",
+      "path": "/kids/media/phonics-island/check-i3-l12-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "try"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u3-5",
+      "path": "/kids/media/phonics-island/check-i3-l12-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pretty"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u4-1",
+      "path": "/kids/media/phonics-island/check-i3-l12-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "story"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u4-2",
+      "path": "/kids/media/phonics-island/check-i3-l12-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "spaghetti"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u4-3",
+      "path": "/kids/media/phonics-island/check-i3-l12-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "smile"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u4-4",
+      "path": "/kids/media/phonics-island/check-i3-l12-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "start"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u4-5",
+      "path": "/kids/media/phonics-island/check-i3-l12-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "story"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u5-1",
+      "path": "/kids/media/phonics-island/check-i3-l12-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "kind"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u5-2",
+      "path": "/kids/media/phonics-island/check-i3-l12-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "walk"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u5-3",
+      "path": "/kids/media/phonics-island/check-i3-l12-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "send"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u5-4",
+      "path": "/kids/media/phonics-island/check-i3-l12-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "friend"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u5-5",
+      "path": "/kids/media/phonics-island/check-i3-l12-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "kind"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u6-1",
+      "path": "/kids/media/phonics-island/check-i3-l12-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "evening"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u6-2",
+      "path": "/kids/media/phonics-island/check-i3-l12-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "draw"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u6-3",
+      "path": "/kids/media/phonics-island/check-i3-l12-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "swim"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u6-4",
+      "path": "/kids/media/phonics-island/check-i3-l12-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "drink"
+    },
+    {
+      "id": "phonics-island-check-i3-l12-u6-5",
+      "path": "/kids/media/phonics-island/check-i3-l12-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "climb"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u1-1",
+      "path": "/kids/media/phonics-island/check-i3-l13-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bake"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u1-2",
+      "path": "/kids/media/phonics-island/check-i3-l13-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "save"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u1-3",
+      "path": "/kids/media/phonics-island/check-i3-l13-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "safe"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u1-4",
+      "path": "/kids/media/phonics-island/check-i3-l13-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "case"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u1-5",
+      "path": "/kids/media/phonics-island/check-i3-l13-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bake"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u2-1",
+      "path": "/kids/media/phonics-island/check-i3-l13-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "like"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u2-2",
+      "path": "/kids/media/phonics-island/check-i3-l13-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "decide"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u2-3",
+      "path": "/kids/media/phonics-island/check-i3-l13-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fine"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u2-4",
+      "path": "/kids/media/phonics-island/check-i3-l13-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "write"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u2-5",
+      "path": "/kids/media/phonics-island/check-i3-l13-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ice"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u3-1",
+      "path": "/kids/media/phonics-island/check-i3-l13-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "alone"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u3-2",
+      "path": "/kids/media/phonics-island/check-i3-l13-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "phone"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u3-3",
+      "path": "/kids/media/phonics-island/check-i3-l13-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "alone"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u3-4",
+      "path": "/kids/media/phonics-island/check-i3-l13-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "phone"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u3-5",
+      "path": "/kids/media/phonics-island/check-i3-l13-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "alone"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u4-1",
+      "path": "/kids/media/phonics-island/check-i3-l13-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "use"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u4-2",
+      "path": "/kids/media/phonics-island/check-i3-l13-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "introduce"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u4-3",
+      "path": "/kids/media/phonics-island/check-i3-l13-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "believe"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u4-4",
+      "path": "/kids/media/phonics-island/check-i3-l13-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "compute"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u4-5",
+      "path": "/kids/media/phonics-island/check-i3-l13-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "future"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u5-1",
+      "path": "/kids/media/phonics-island/check-i3-l13-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "line"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u5-2",
+      "path": "/kids/media/phonics-island/check-i3-l13-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "game"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u5-3",
+      "path": "/kids/media/phonics-island/check-i3-l13-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "space"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u5-4",
+      "path": "/kids/media/phonics-island/check-i3-l13-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "side"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u5-5",
+      "path": "/kids/media/phonics-island/check-i3-l13-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sale"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u6-1",
+      "path": "/kids/media/phonics-island/check-i3-l13-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "believe"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u6-2",
+      "path": "/kids/media/phonics-island/check-i3-l13-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bake"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u6-3",
+      "path": "/kids/media/phonics-island/check-i3-l13-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "knife"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u6-4",
+      "path": "/kids/media/phonics-island/check-i3-l13-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "use"
+    },
+    {
+      "id": "phonics-island-check-i3-l13-u6-5",
+      "path": "/kids/media/phonics-island/check-i3-l13-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "side"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u1-1",
+      "path": "/kids/media/phonics-island/check-i3-l14-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "airplane"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u1-2",
+      "path": "/kids/media/phonics-island/check-i3-l14-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "holiday"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u1-3",
+      "path": "/kids/media/phonics-island/check-i3-l14-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pay"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u1-4",
+      "path": "/kids/media/phonics-island/check-i3-l14-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "way"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u1-5",
+      "path": "/kids/media/phonics-island/check-i3-l14-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "paint"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u2-1",
+      "path": "/kids/media/phonics-island/check-i3-l14-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "free"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u2-2",
+      "path": "/kids/media/phonics-island/check-i3-l14-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cheese"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u2-3",
+      "path": "/kids/media/phonics-island/check-i3-l14-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "meet"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u2-4",
+      "path": "/kids/media/phonics-island/check-i3-l14-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "street"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u2-5",
+      "path": "/kids/media/phonics-island/check-i3-l14-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "beach"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u3-1",
+      "path": "/kids/media/phonics-island/check-i3-l14-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "low"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u3-2",
+      "path": "/kids/media/phonics-island/check-i3-l14-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "go"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u3-3",
+      "path": "/kids/media/phonics-island/check-i3-l14-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hold"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u3-4",
+      "path": "/kids/media/phonics-island/check-i3-l14-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "low"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u3-5",
+      "path": "/kids/media/phonics-island/check-i3-l14-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "go"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u4-1",
+      "path": "/kids/media/phonics-island/check-i3-l14-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "school"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u4-2",
+      "path": "/kids/media/phonics-island/check-i3-l14-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "textbook"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u4-3",
+      "path": "/kids/media/phonics-island/check-i3-l14-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "good"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u4-4",
+      "path": "/kids/media/phonics-island/check-i3-l14-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "afternoon"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u4-5",
+      "path": "/kids/media/phonics-island/check-i3-l14-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "school"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u5-1",
+      "path": "/kids/media/phonics-island/check-i3-l14-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sound"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u5-2",
+      "path": "/kids/media/phonics-island/check-i3-l14-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hour"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u5-3",
+      "path": "/kids/media/phonics-island/check-i3-l14-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sound"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u5-4",
+      "path": "/kids/media/phonics-island/check-i3-l14-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hour"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u5-5",
+      "path": "/kids/media/phonics-island/check-i3-l14-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sound"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u6-1",
+      "path": "/kids/media/phonics-island/check-i3-l14-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "see"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u6-2",
+      "path": "/kids/media/phonics-island/check-i3-l14-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "textbook"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u6-3",
+      "path": "/kids/media/phonics-island/check-i3-l14-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hour"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u6-4",
+      "path": "/kids/media/phonics-island/check-i3-l14-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cheese"
+    },
+    {
+      "id": "phonics-island-check-i3-l14-u6-5",
+      "path": "/kids/media/phonics-island/check-i3-l14-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "borrow"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u1-1",
+      "path": "/kids/media/phonics-island/check-i3-l15-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "far"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u1-2",
+      "path": "/kids/media/phonics-island/check-i3-l15-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "market"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u1-3",
+      "path": "/kids/media/phonics-island/check-i3-l15-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "large"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u1-4",
+      "path": "/kids/media/phonics-island/check-i3-l15-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "part"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u1-5",
+      "path": "/kids/media/phonics-island/check-i3-l15-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dark"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u2-1",
+      "path": "/kids/media/phonics-island/check-i3-l15-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "course"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u2-2",
+      "path": "/kids/media/phonics-island/check-i3-l15-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "form"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u2-3",
+      "path": "/kids/media/phonics-island/check-i3-l15-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sport"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u2-4",
+      "path": "/kids/media/phonics-island/check-i3-l15-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "course"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u2-5",
+      "path": "/kids/media/phonics-island/check-i3-l15-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "form"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u3-1",
+      "path": "/kids/media/phonics-island/check-i3-l15-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "turn"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u3-2",
+      "path": "/kids/media/phonics-island/check-i3-l15-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "first"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u3-3",
+      "path": "/kids/media/phonics-island/check-i3-l15-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "return"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u3-4",
+      "path": "/kids/media/phonics-island/check-i3-l15-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "customer"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u3-5",
+      "path": "/kids/media/phonics-island/check-i3-l15-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "turn"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u4-1",
+      "path": "/kids/media/phonics-island/check-i3-l15-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fall"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u4-2",
+      "path": "/kids/media/phonics-island/check-i3-l15-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "baseball"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u4-3",
+      "path": "/kids/media/phonics-island/check-i3-l15-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "point"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u4-4",
+      "path": "/kids/media/phonics-island/check-i3-l15-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tall"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u4-5",
+      "path": "/kids/media/phonics-island/check-i3-l15-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "voice"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u5-1",
+      "path": "/kids/media/phonics-island/check-i3-l15-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "party"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u5-2",
+      "path": "/kids/media/phonics-island/check-i3-l15-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "company"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u5-3",
+      "path": "/kids/media/phonics-island/check-i3-l15-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "history"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u5-4",
+      "path": "/kids/media/phonics-island/check-i3-l15-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "busy"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u5-5",
+      "path": "/kids/media/phonics-island/check-i3-l15-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "party"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u6-1",
+      "path": "/kids/media/phonics-island/check-i3-l15-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "busy"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u6-2",
+      "path": "/kids/media/phonics-island/check-i3-l15-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "forest"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u6-3",
+      "path": "/kids/media/phonics-island/check-i3-l15-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hurry"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u6-4",
+      "path": "/kids/media/phonics-island/check-i3-l15-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "library"
+    },
+    {
+      "id": "phonics-island-check-i3-l15-u6-5",
+      "path": "/kids/media/phonics-island/check-i3-l15-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dark"
+    },
+    {
+      "id": "phonics-island-fsent-anything",
+      "path": "/kids/media/phonics-island/fsent-anything.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I do not see anything."
+    },
+    {
+      "id": "phonics-island-fsent-aren_t",
+      "path": "/kids/media/phonics-island/fsent-aren_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We aren't sleepy."
+    },
+    {
+      "id": "phonics-island-fsent-best",
+      "path": "/kids/media/phonics-island/fsent-best.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "You are my best friend."
+    },
+    {
+      "id": "phonics-island-fsent-better",
+      "path": "/kids/media/phonics-island/fsent-better.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This one is better."
+    },
+    {
+      "id": "phonics-island-fsent-bigger",
+      "path": "/kids/media/phonics-island/fsent-bigger.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The dog is bigger than the cat."
+    },
+    {
+      "id": "phonics-island-fsent-can_t",
+      "path": "/kids/media/phonics-island/fsent-can_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can't find my bag."
+    },
+    {
+      "id": "phonics-island-fsent-cannot",
+      "path": "/kids/media/phonics-island/fsent-cannot.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I cannot reach it."
+    },
+    {
+      "id": "phonics-island-fsent-carefully",
+      "path": "/kids/media/phonics-island/fsent-carefully.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Hold the cup carefully."
+    },
+    {
+      "id": "phonics-island-fsent-couldn_t",
+      "path": "/kids/media/phonics-island/fsent-couldn_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I couldn't find my hat."
+    },
+    {
+      "id": "phonics-island-fsent-dear",
+      "path": "/kids/media/phonics-island/fsent-dear.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Dear Mom, I love you."
+    },
+    {
+      "id": "phonics-island-fsent-didn_t",
+      "path": "/kids/media/phonics-island/fsent-didn_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I didn't see the cat."
+    },
+    {
+      "id": "phonics-island-fsent-different",
+      "path": "/kids/media/phonics-island/fsent-different.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The two hats are different."
+    },
+    {
+      "id": "phonics-island-fsent-doesn_t",
+      "path": "/kids/media/phonics-island/fsent-doesn_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "She doesn't like milk."
+    },
+    {
+      "id": "phonics-island-fsent-don_t",
+      "path": "/kids/media/phonics-island/fsent-don_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I don't like rain."
+    },
+    {
+      "id": "phonics-island-fsent-enjoy",
+      "path": "/kids/media/phonics-island/fsent-enjoy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I enjoy my lunch."
+    },
+    {
+      "id": "phonics-island-fsent-everyone",
+      "path": "/kids/media/phonics-island/fsent-everyone.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Everyone can sing."
+    },
+    {
+      "id": "phonics-island-fsent-everything",
+      "path": "/kids/media/phonics-island/fsent-everything.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can see everything."
+    },
+    {
+      "id": "phonics-island-fsent-everywhere",
+      "path": "/kids/media/phonics-island/fsent-everywhere.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "There are toys everywhere."
+    },
+    {
+      "id": "phonics-island-fsent-faster",
+      "path": "/kids/media/phonics-island/fsent-faster.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can run faster."
+    },
+    {
+      "id": "phonics-island-fsent-favourite",
+      "path": "/kids/media/phonics-island/fsent-favourite.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Red is my favourite colour."
+    },
+    {
+      "id": "phonics-island-fsent-feeling",
+      "path": "/kids/media/phonics-island/fsent-feeling.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I am feeling happy."
+    },
+    {
+      "id": "phonics-island-fsent-finally",
+      "path": "/kids/media/phonics-island/fsent-finally.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We are finally home."
+    },
+    {
+      "id": "phonics-island-fsent-flap",
+      "path": "/kids/media/phonics-island/fsent-flap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Birds flap their wings."
+    },
+    {
+      "id": "phonics-island-fsent-giggle",
+      "path": "/kids/media/phonics-island/fsent-giggle.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The babies giggle and play."
+    },
+    {
+      "id": "phonics-island-fsent-glow",
+      "path": "/kids/media/phonics-island/fsent-glow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The stars glow at night."
+    },
+    {
+      "id": "phonics-island-fsent-grandma",
+      "path": "/kids/media/phonics-island/fsent-grandma.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Grandma, come and see!"
+    },
+    {
+      "id": "phonics-island-fsent-grandmother",
+      "path": "/kids/media/phonics-island/fsent-grandmother.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "My grandmother bakes bread."
+    },
+    {
+      "id": "phonics-island-fsent-grandpa",
+      "path": "/kids/media/phonics-island/fsent-grandpa.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Grandpa, look at my kite!"
+    },
+    {
+      "id": "phonics-island-fsent-ha",
+      "path": "/kids/media/phonics-island/fsent-ha.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Ha, that is funny!"
+    },
+    {
+      "id": "phonics-island-fsent-happily",
+      "path": "/kids/media/phonics-island/fsent-happily.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The dog wags its tail happily."
+    },
+    {
+      "id": "phonics-island-fsent-herself",
+      "path": "/kids/media/phonics-island/fsent-herself.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "She can do it herself."
+    },
+    {
+      "id": "phonics-island-fsent-him",
+      "path": "/kids/media/phonics-island/fsent-him.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I gave him a hat."
+    },
+    {
+      "id": "phonics-island-fsent-himself",
+      "path": "/kids/media/phonics-island/fsent-himself.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "He did it himself."
+    },
+    {
+      "id": "phonics-island-fsent-i_ll",
+      "path": "/kids/media/phonics-island/fsent-i_ll.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I'll help you."
+    },
+    {
+      "id": "phonics-island-fsent-i_m",
+      "path": "/kids/media/phonics-island/fsent-i_m.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I'm happy."
+    },
+    {
+      "id": "phonics-island-fsent-i_ve",
+      "path": "/kids/media/phonics-island/fsent-i_ve.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I've got a new hat."
+    },
+    {
+      "id": "phonics-island-fsent-later",
+      "path": "/kids/media/phonics-island/fsent-later.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "See you later!"
+    },
+    {
+      "id": "phonics-island-fsent-lay",
+      "path": "/kids/media/phonics-island/fsent-lay.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The cat lay in the sun."
+    },
+    {
+      "id": "phonics-island-fsent-loudly",
+      "path": "/kids/media/phonics-island/fsent-loudly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The dog barks loudly."
+    },
+    {
+      "id": "phonics-island-fsent-ma",
+      "path": "/kids/media/phonics-island/fsent-ma.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Ma, I am home!"
+    },
+    {
+      "id": "phonics-island-fsent-mama",
+      "path": "/kids/media/phonics-island/fsent-mama.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Mama, look at the moon!"
+    },
+    {
+      "id": "phonics-island-fsent-me",
+      "path": "/kids/media/phonics-island/fsent-me.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at me."
+    },
+    {
+      "id": "phonics-island-fsent-mistake",
+      "path": "/kids/media/phonics-island/fsent-mistake.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Oops, I made a mistake."
+    },
+    {
+      "id": "phonics-island-fsent-more",
+      "path": "/kids/media/phonics-island/fsent-more.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I want more cake."
+    },
+    {
+      "id": "phonics-island-fsent-most",
+      "path": "/kids/media/phonics-island/fsent-most.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I like this one the most."
+    },
+    {
+      "id": "phonics-island-fsent-mr",
+      "path": "/kids/media/phonics-island/fsent-mr.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Hello, Mr. Brown!"
+    },
+    {
+      "id": "phonics-island-fsent-oh",
+      "path": "/kids/media/phonics-island/fsent-oh.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Oh, it is a big ship!"
+    },
+    {
+      "id": "phonics-island-fsent-okay",
+      "path": "/kids/media/phonics-island/fsent-okay.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Are you okay?"
+    },
+    {
+      "id": "phonics-island-fsent-outside",
+      "path": "/kids/media/phonics-island/fsent-outside.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Let's play outside."
+    },
+    {
+      "id": "phonics-island-fsent-papa",
+      "path": "/kids/media/phonics-island/fsent-papa.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Papa, look at the bird!"
+    },
+    {
+      "id": "phonics-island-fsent-quickly",
+      "path": "/kids/media/phonics-island/fsent-quickly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Run quickly!"
+    },
+    {
+      "id": "phonics-island-fsent-really",
+      "path": "/kids/media/phonics-island/fsent-really.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I really like you."
+    },
+    {
+      "id": "phonics-island-fsent-roar",
+      "path": "/kids/media/phonics-island/fsent-roar.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The lion can roar."
+    },
+    {
+      "id": "phonics-island-fsent-scold",
+      "path": "/kids/media/phonics-island/fsent-scold.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Please do not scold the dog."
+    },
+    {
+      "id": "phonics-island-fsent-someone",
+      "path": "/kids/media/phonics-island/fsent-someone.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Someone is at the door."
+    },
+    {
+      "id": "phonics-island-fsent-something",
+      "path": "/kids/media/phonics-island/fsent-something.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I see something in the box."
+    },
+    {
+      "id": "phonics-island-fsent-sometimes",
+      "path": "/kids/media/phonics-island/fsent-sometimes.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Sometimes I eat fish."
+    },
+    {
+      "id": "phonics-island-fsent-special",
+      "path": "/kids/media/phonics-island/fsent-special.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Today is a special day."
+    },
+    {
+      "id": "phonics-island-fsent-splash",
+      "path": "/kids/media/phonics-island/fsent-splash.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Splash! The frog jumps in."
+    },
+    {
+      "id": "phonics-island-fsent-suddenly",
+      "path": "/kids/media/phonics-island/fsent-suddenly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Suddenly, it began to rain."
+    },
+    {
+      "id": "phonics-island-fsent-them",
+      "path": "/kids/media/phonics-island/fsent-them.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I see them."
+    },
+    {
+      "id": "phonics-island-fsent-these",
+      "path": "/kids/media/phonics-island/fsent-these.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "These are my shoes."
+    },
+    {
+      "id": "phonics-island-fsent-those",
+      "path": "/kids/media/phonics-island/fsent-those.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at those birds."
+    },
+    {
+      "id": "phonics-island-fsent-through",
+      "path": "/kids/media/phonics-island/fsent-through.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The cat ran through the door."
+    },
+    {
+      "id": "phonics-island-fsent-us",
+      "path": "/kids/media/phonics-island/fsent-us.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Come with us."
+    },
+    {
+      "id": "phonics-island-fsent-won_t",
+      "path": "/kids/media/phonics-island/fsent-won_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I won't be late."
+    },
+    {
+      "id": "phonics-island-fsent-wonderful",
+      "path": "/kids/media/phonics-island/fsent-wonderful.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "What a wonderful day!"
+    },
+    {
+      "id": "phonics-island-fsent-you_re",
+      "path": "/kids/media/phonics-island/fsent-you_re.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "You're my friend."
+    },
+    {
+      "id": "phonics-island-guide-sentence-blank",
+      "path": "/kids/media/phonics-island/guide-sentence-blank.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "문장을 듣고 빈칸에 들어갈 낱말을 골라요."
+    },
+    {
+      "id": "phonics-island-guide-sentence-picture",
+      "path": "/kids/media/phonics-island/guide-sentence-picture.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "문장을 읽고 들어 보고 맞는 그림을 골라요."
+    },
+    {
+      "id": "phonics-island-guide-spell-pick",
+      "path": "/kids/media/phonics-island/guide-spell-pick.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "그림을 보고 바르게 쓴 낱말을 골라요."
+    },
+    {
+      "id": "phonics-island-guide-word-change",
+      "path": "/kids/media/phonics-island/guide-word-change.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "한 글자를 바꿔 그림 낱말을 만들어요."
+    },
+    {
+      "id": "phonics-island-guide-word-sort",
+      "path": "/kids/media/phonics-island/guide-word-sort.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "낱말을 읽고 같은 소리 글자 바구니에 넣어요."
+    },
+    {
+      "id": "phonics-island-pair-afraid-way",
+      "path": "/kids/media/phonics-island/pair-afraid-way.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "afraid. way."
+    },
+    {
+      "id": "phonics-island-pair-afternoon-fool",
+      "path": "/kids/media/phonics-island/pair-afternoon-fool.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "afternoon. fool."
+    },
+    {
+      "id": "phonics-island-pair-alone-home",
+      "path": "/kids/media/phonics-island/pair-alone-home.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "alone. home."
+    },
+    {
+      "id": "phonics-island-pair-apartment-part",
+      "path": "/kids/media/phonics-island/pair-apartment-part.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "apartment. part."
+    },
+    {
+      "id": "phonics-island-pair-arrive-decide",
+      "path": "/kids/media/phonics-island/pair-arrive-decide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "arrive. decide."
+    },
+    {
+      "id": "phonics-island-pair-autumn-fall",
+      "path": "/kids/media/phonics-island/pair-autumn-fall.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "autumn. fall."
+    },
+    {
+      "id": "phonics-island-pair-bake-take",
+      "path": "/kids/media/phonics-island/pair-bake-take.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bake. take."
+    },
+    {
+      "id": "phonics-island-pair-base-game",
+      "path": "/kids/media/phonics-island/pair-base-game.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "base. game."
+    },
+    {
+      "id": "phonics-island-pair-baseball-voice",
+      "path": "/kids/media/phonics-island/pair-baseball-voice.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "baseball. voice."
+    },
+    {
+      "id": "phonics-island-pair-birth-mathematics",
+      "path": "/kids/media/phonics-island/pair-birth-mathematics.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "birth. mathematics."
+    },
+    {
+      "id": "phonics-island-pair-bright-brave",
+      "path": "/kids/media/phonics-island/pair-bright-brave.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bright. brave."
+    },
+    {
+      "id": "phonics-island-pair-bring-hang",
+      "path": "/kids/media/phonics-island/pair-bring-hang.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bring. hang."
+    },
+    {
+      "id": "phonics-island-pair-call-congratulate",
+      "path": "/kids/media/phonics-island/pair-call-congratulate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "call. congratulate."
+    },
+    {
+      "id": "phonics-island-pair-cash-push",
+      "path": "/kids/media/phonics-island/pair-cash-push.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cash. push."
+    },
+    {
+      "id": "phonics-island-pair-chair-lunch",
+      "path": "/kids/media/phonics-island/pair-chair-lunch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "chair. lunch."
+    },
+    {
+      "id": "phonics-island-pair-change-rich",
+      "path": "/kids/media/phonics-island/pair-change-rich.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "change. rich."
+    },
+    {
+      "id": "phonics-island-pair-cheap-chance",
+      "path": "/kids/media/phonics-island/pair-cheap-chance.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cheap. chance."
+    },
+    {
+      "id": "phonics-island-pair-check-ticket",
+      "path": "/kids/media/phonics-island/pair-check-ticket.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "check. ticket."
+    },
+    {
+      "id": "phonics-island-pair-cheese-see",
+      "path": "/kids/media/phonics-island/pair-cheese-see.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cheese. see."
+    },
+    {
+      "id": "phonics-island-pair-chicken-collect",
+      "path": "/kids/media/phonics-island/pair-chicken-collect.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "chicken. collect."
+    },
+    {
+      "id": "phonics-island-pair-chocolate-catch",
+      "path": "/kids/media/phonics-island/pair-chocolate-catch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "chocolate. catch."
+    },
+    {
+      "id": "phonics-island-pair-city-company",
+      "path": "/kids/media/phonics-island/pair-city-company.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "city. company."
+    },
+    {
+      "id": "phonics-island-pair-class-clear",
+      "path": "/kids/media/phonics-island/pair-class-clear.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "class. clear."
+    },
+    {
+      "id": "phonics-island-pair-close-play",
+      "path": "/kids/media/phonics-island/pair-close-play.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "close. play."
+    },
+    {
+      "id": "phonics-island-pair-clothes-wish",
+      "path": "/kids/media/phonics-island/pair-clothes-wish.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "clothes. wish."
+    },
+    {
+      "id": "phonics-island-pair-cloud-hour",
+      "path": "/kids/media/phonics-island/pair-cloud-hour.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cloud. hour."
+    },
+    {
+      "id": "phonics-island-pair-come-college",
+      "path": "/kids/media/phonics-island/pair-come-college.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "come. college."
+    },
+    {
+      "id": "phonics-island-pair-compute-ice",
+      "path": "/kids/media/phonics-island/pair-compute-ice.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "compute. ice."
+    },
+    {
+      "id": "phonics-island-pair-cool-poor",
+      "path": "/kids/media/phonics-island/pair-cool-poor.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cool. poor."
+    },
+    {
+      "id": "phonics-island-pair-corner-course",
+      "path": "/kids/media/phonics-island/pair-corner-course.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "corner. course."
+    },
+    {
+      "id": "phonics-island-pair-cover-customer",
+      "path": "/kids/media/phonics-island/pair-cover-customer.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cover. customer."
+    },
+    {
+      "id": "phonics-island-pair-cream-meet",
+      "path": "/kids/media/phonics-island/pair-cream-meet.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cream. meet."
+    },
+    {
+      "id": "phonics-island-pair-cross-travel",
+      "path": "/kids/media/phonics-island/pair-cross-travel.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cross. travel."
+    },
+    {
+      "id": "phonics-island-pair-day-airplane",
+      "path": "/kids/media/phonics-island/pair-day-airplane.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "day. airplane."
+    },
+    {
+      "id": "phonics-island-pair-deep-compute",
+      "path": "/kids/media/phonics-island/pair-deep-compute.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "deep. compute."
+    },
+    {
+      "id": "phonics-island-pair-draw-cry",
+      "path": "/kids/media/phonics-island/pair-draw-cry.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "draw. cry."
+    },
+    {
+      "id": "phonics-island-pair-drink-evening",
+      "path": "/kids/media/phonics-island/pair-drink-evening.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "drink. evening."
+    },
+    {
+      "id": "phonics-island-pair-drive-print",
+      "path": "/kids/media/phonics-island/pair-drive-print.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "drive. print."
+    },
+    {
+      "id": "phonics-island-pair-fast-soft",
+      "path": "/kids/media/phonics-island/pair-fast-soft.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "fast. soft."
+    },
+    {
+      "id": "phonics-island-pair-feel-need",
+      "path": "/kids/media/phonics-island/pair-feel-need.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "feel. need."
+    },
+    {
+      "id": "phonics-island-pair-fine-time",
+      "path": "/kids/media/phonics-island/pair-fine-time.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "fine. time."
+    },
+    {
+      "id": "phonics-island-pair-finish-wish",
+      "path": "/kids/media/phonics-island/pair-finish-wish.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "finish. wish."
+    },
+    {
+      "id": "phonics-island-pair-floor-store",
+      "path": "/kids/media/phonics-island/pair-floor-store.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "floor. store."
+    },
+    {
+      "id": "phonics-island-pair-fly-climb",
+      "path": "/kids/media/phonics-island/pair-fly-climb.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "fly. climb."
+    },
+    {
+      "id": "phonics-island-pair-forest-form",
+      "path": "/kids/media/phonics-island/pair-forest-form.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "forest. form."
+    },
+    {
+      "id": "phonics-island-pair-free-beach",
+      "path": "/kids/media/phonics-island/pair-free-beach.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "free. beach."
+    },
+    {
+      "id": "phonics-island-pair-fresh-show",
+      "path": "/kids/media/phonics-island/pair-fresh-show.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "fresh. show."
+    },
+    {
+      "id": "phonics-island-pair-future-introduce",
+      "path": "/kids/media/phonics-island/pair-future-introduce.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "future. introduce."
+    },
+    {
+      "id": "phonics-island-pair-glad-clever",
+      "path": "/kids/media/phonics-island/pair-glad-clever.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "glad. clever."
+    },
+    {
+      "id": "phonics-island-pair-grandfather-think",
+      "path": "/kids/media/phonics-island/pair-grandfather-think.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "grandfather. think."
+    },
+    {
+      "id": "phonics-island-pair-grow-try",
+      "path": "/kids/media/phonics-island/pair-grow-try.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "grow. try."
+    },
+    {
+      "id": "phonics-island-pair-hard-dark",
+      "path": "/kids/media/phonics-island/pair-hard-dark.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "hard. dark."
+    },
+    {
+      "id": "phonics-island-pair-hike-nice",
+      "path": "/kids/media/phonics-island/pair-hike-nice.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "hike. nice."
+    },
+    {
+      "id": "phonics-island-pair-history-buy",
+      "path": "/kids/media/phonics-island/pair-history-buy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "history. buy."
+    },
+    {
+      "id": "phonics-island-pair-hold-beach",
+      "path": "/kids/media/phonics-island/pair-hold-beach.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "hold. beach."
+    },
+    {
+      "id": "phonics-island-pair-holiday-telephone",
+      "path": "/kids/media/phonics-island/pair-holiday-telephone.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "holiday. telephone."
+    },
+    {
+      "id": "phonics-island-pair-kind-honest",
+      "path": "/kids/media/phonics-island/pair-kind-honest.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "kind. honest."
+    },
+    {
+      "id": "phonics-island-pair-know-borrow",
+      "path": "/kids/media/phonics-island/pair-know-borrow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "know. borrow."
+    },
+    {
+      "id": "phonics-island-pair-large-far",
+      "path": "/kids/media/phonics-island/pair-large-far.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "large. far."
+    },
+    {
+      "id": "phonics-island-pair-lazy-ready",
+      "path": "/kids/media/phonics-island/pair-lazy-ready.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lazy. ready."
+    },
+    {
+      "id": "phonics-island-pair-library-busy",
+      "path": "/kids/media/phonics-island/pair-library-busy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "library. busy."
+    },
+    {
+      "id": "phonics-island-pair-life-kind",
+      "path": "/kids/media/phonics-island/pair-life-kind.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "life. kind."
+    },
+    {
+      "id": "phonics-island-pair-like-ice",
+      "path": "/kids/media/phonics-island/pair-like-ice.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "like. ice."
+    },
+    {
+      "id": "phonics-island-pair-line-side",
+      "path": "/kids/media/phonics-island/pair-line-side.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "line. side."
+    },
+    {
+      "id": "phonics-island-pair-long-bath",
+      "path": "/kids/media/phonics-island/pair-long-bath.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "long. bath."
+    },
+    {
+      "id": "phonics-island-pair-look-good",
+      "path": "/kids/media/phonics-island/pair-look-good.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "look. good."
+    },
+    {
+      "id": "phonics-island-pair-low-goal",
+      "path": "/kids/media/phonics-island/pair-low-goal.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "low. goal."
+    },
+    {
+      "id": "phonics-island-pair-make-hate",
+      "path": "/kids/media/phonics-island/pair-make-hate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "make. hate."
+    },
+    {
+      "id": "phonics-island-pair-market-low",
+      "path": "/kids/media/phonics-island/pair-market-low.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "market. low."
+    },
+    {
+      "id": "phonics-island-pair-name-age",
+      "path": "/kids/media/phonics-island/pair-name-age.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "name. age."
+    },
+    {
+      "id": "phonics-island-pair-new-fruit",
+      "path": "/kids/media/phonics-island/pair-new-fruit.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "new. fruit."
+    },
+    {
+      "id": "phonics-island-pair-north-earth",
+      "path": "/kids/media/phonics-island/pair-north-earth.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "north. earth."
+    },
+    {
+      "id": "phonics-island-pair-note-phone",
+      "path": "/kids/media/phonics-island/pair-note-phone.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "note. phone."
+    },
+    {
+      "id": "phonics-island-pair-number-center",
+      "path": "/kids/media/phonics-island/pair-number-center.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "number. center."
+    },
+    {
+      "id": "phonics-island-pair-oil-point",
+      "path": "/kids/media/phonics-island/pair-oil-point.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "oil. point."
+    },
+    {
+      "id": "phonics-island-pair-old-go",
+      "path": "/kids/media/phonics-island/pair-old-go.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "old. go."
+    },
+    {
+      "id": "phonics-island-pair-paint-fail",
+      "path": "/kids/media/phonics-island/pair-paint-fail.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "paint. fail."
+    },
+    {
+      "id": "phonics-island-pair-pants-walk",
+      "path": "/kids/media/phonics-island/pair-pants-walk.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pants. walk."
+    },
+    {
+      "id": "phonics-island-pair-party-money",
+      "path": "/kids/media/phonics-island/pair-party-money.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "party. money."
+    },
+    {
+      "id": "phonics-island-pair-pay-gray",
+      "path": "/kids/media/phonics-island/pair-pay-gray.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pay. gray."
+    },
+    {
+      "id": "phonics-island-pair-pick-sick",
+      "path": "/kids/media/phonics-island/pair-pick-sick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pick. sick."
+    },
+    {
+      "id": "phonics-island-pair-place-plan",
+      "path": "/kids/media/phonics-island/pair-place-plan.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "place. plan."
+    },
+    {
+      "id": "phonics-island-pair-power-town",
+      "path": "/kids/media/phonics-island/pair-power-town.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "power. town."
+    },
+    {
+      "id": "phonics-island-pair-pretty-dry",
+      "path": "/kids/media/phonics-island/pair-pretty-dry.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pretty. dry."
+    },
+    {
+      "id": "phonics-island-pair-push-wash",
+      "path": "/kids/media/phonics-island/pair-push-wash.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "push. wash."
+    },
+    {
+      "id": "phonics-island-pair-return-shirt",
+      "path": "/kids/media/phonics-island/pair-return-shirt.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "return. shirt."
+    },
+    {
+      "id": "phonics-island-pair-safe-late",
+      "path": "/kids/media/phonics-island/pair-safe-late.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "safe. late."
+    },
+    {
+      "id": "phonics-island-pair-sale-date",
+      "path": "/kids/media/phonics-island/pair-sale-date.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sale. date."
+    },
+    {
+      "id": "phonics-island-pair-same-case",
+      "path": "/kids/media/phonics-island/pair-same-case.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "same. case."
+    },
+    {
+      "id": "phonics-island-pair-say-wait",
+      "path": "/kids/media/phonics-island/pair-say-wait.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "say. wait."
+    },
+    {
+      "id": "phonics-island-pair-send-find",
+      "path": "/kids/media/phonics-island/pair-send-find.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "send. find."
+    },
+    {
+      "id": "phonics-island-pair-shop-ship",
+      "path": "/kids/media/phonics-island/pair-shop-ship.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "shop. ship."
+    },
+    {
+      "id": "phonics-island-pair-short-shy",
+      "path": "/kids/media/phonics-island/pair-short-shy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "short. shy."
+    },
+    {
+      "id": "phonics-island-pair-shy-fresh",
+      "path": "/kids/media/phonics-island/pair-shy-fresh.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "shy. fresh."
+    },
+    {
+      "id": "phonics-island-pair-sing-sandwich",
+      "path": "/kids/media/phonics-island/pair-sing-sandwich.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sing. sandwich."
+    },
+    {
+      "id": "phonics-island-pair-skirt-first",
+      "path": "/kids/media/phonics-island/pair-skirt-first.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "skirt. first."
+    },
+    {
+      "id": "phonics-island-pair-slow-clean",
+      "path": "/kids/media/phonics-island/pair-slow-clean.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "slow. clean."
+    },
+    {
+      "id": "phonics-island-pair-song-spring",
+      "path": "/kids/media/phonics-island/pair-song-spring.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "song. spring."
+    },
+    {
+      "id": "phonics-island-pair-sound-flower",
+      "path": "/kids/media/phonics-island/pair-sound-flower.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sound. flower."
+    },
+    {
+      "id": "phonics-island-pair-space-skate",
+      "path": "/kids/media/phonics-island/pair-space-skate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "space. skate."
+    },
+    {
+      "id": "phonics-island-pair-spaghetti-swim",
+      "path": "/kids/media/phonics-island/pair-spaghetti-swim.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "spaghetti. swim."
+    },
+    {
+      "id": "phonics-island-pair-speak-study",
+      "path": "/kids/media/phonics-island/pair-speak-study.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "speak. study."
+    },
+    {
+      "id": "phonics-island-pair-sport-board",
+      "path": "/kids/media/phonics-island/pair-sport-board.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sport. board."
+    },
+    {
+      "id": "phonics-island-pair-staff-score",
+      "path": "/kids/media/phonics-island/pair-staff-score.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "staff. score."
+    },
+    {
+      "id": "phonics-island-pair-stand-smile",
+      "path": "/kids/media/phonics-island/pair-stand-smile.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "stand. smile."
+    },
+    {
+      "id": "phonics-island-pair-start-stop",
+      "path": "/kids/media/phonics-island/pair-start-stop.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "start. stop."
+    },
+    {
+      "id": "phonics-island-pair-stay-story",
+      "path": "/kids/media/phonics-island/pair-stay-story.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "stay. story."
+    },
+    {
+      "id": "phonics-island-pair-street-beef",
+      "path": "/kids/media/phonics-island/pair-street-beef.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "street. beef."
+    },
+    {
+      "id": "phonics-island-pair-strong-child",
+      "path": "/kids/media/phonics-island/pair-strong-child.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "strong. child."
+    },
+    {
+      "id": "phonics-island-pair-talk-hunt",
+      "path": "/kids/media/phonics-island/pair-talk-hunt.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "talk. hunt."
+    },
+    {
+      "id": "phonics-island-pair-tall-football",
+      "path": "/kids/media/phonics-island/pair-tall-football.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "tall. football."
+    },
+    {
+      "id": "phonics-island-pair-telephone-hope",
+      "path": "/kids/media/phonics-island/pair-telephone-hope.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "telephone. hope."
+    },
+    {
+      "id": "phonics-island-pair-textbook-cook",
+      "path": "/kids/media/phonics-island/pair-textbook-cook.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "textbook. cook."
+    },
+    {
+      "id": "phonics-island-pair-thing-month",
+      "path": "/kids/media/phonics-island/pair-thing-month.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "thing. month."
+    },
+    {
+      "id": "phonics-island-pair-thirst-marathon",
+      "path": "/kids/media/phonics-island/pair-thirst-marathon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "thirst. marathon."
+    },
+    {
+      "id": "phonics-island-pair-thirty-twenty",
+      "path": "/kids/media/phonics-island/pair-thirty-twenty.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "thirty. twenty."
+    },
+    {
+      "id": "phonics-island-pair-tomato-open",
+      "path": "/kids/media/phonics-island/pair-tomato-open.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "tomato. open."
+    },
+    {
+      "id": "phonics-island-pair-tooth-school",
+      "path": "/kids/media/phonics-island/pair-tooth-school.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "tooth. school."
+    },
+    {
+      "id": "phonics-island-pair-touch-choose",
+      "path": "/kids/media/phonics-island/pair-touch-choose.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "touch. choose."
+    },
+    {
+      "id": "phonics-island-pair-track-kick",
+      "path": "/kids/media/phonics-island/pair-track-kick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "track. kick."
+    },
+    {
+      "id": "phonics-island-pair-turn-remember",
+      "path": "/kids/media/phonics-island/pair-turn-remember.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "turn. remember."
+    },
+    {
+      "id": "phonics-island-pair-use-believe",
+      "path": "/kids/media/phonics-island/pair-use-believe.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "use. believe."
+    },
+    {
+      "id": "phonics-island-pair-wake-save",
+      "path": "/kids/media/phonics-island/pair-wake-save.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wake. save."
+    },
+    {
+      "id": "phonics-island-pair-want-friend",
+      "path": "/kids/media/phonics-island/pair-want-friend.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "want. friend."
+    },
+    {
+      "id": "phonics-island-pair-warm-hold",
+      "path": "/kids/media/phonics-island/pair-warm-hold.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "warm. hold."
+    },
+    {
+      "id": "phonics-island-pair-wash-finish",
+      "path": "/kids/media/phonics-island/pair-wash-finish.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wash. finish."
+    },
+    {
+      "id": "phonics-island-pair-watch-teach",
+      "path": "/kids/media/phonics-island/pair-watch-teach.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "watch. teach."
+    },
+    {
+      "id": "phonics-island-pair-watermelon-hurry",
+      "path": "/kids/media/phonics-island/pair-watermelon-hurry.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "watermelon. hurry."
+    },
+    {
+      "id": "phonics-island-pair-weather-south",
+      "path": "/kids/media/phonics-island/pair-weather-south.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "weather. south."
+    },
+    {
+      "id": "phonics-island-pair-wedding-thank",
+      "path": "/kids/media/phonics-island/pair-wedding-thank.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wedding. thank."
+    },
+    {
+      "id": "phonics-island-pair-wish-short",
+      "path": "/kids/media/phonics-island/pair-wish-short.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wish. short."
+    },
+    {
+      "id": "phonics-island-pair-write-knife",
+      "path": "/kids/media/phonics-island/pair-write-knife.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "write. knife."
+    },
+    {
+      "id": "phonics-island-pair-wrong-morning",
+      "path": "/kids/media/phonics-island/pair-wrong-morning.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wrong. morning."
+    },
+    {
+      "id": "phonics-island-sent-alone",
+      "path": "/kids/media/phonics-island/sent-alone.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is alone."
+    },
+    {
+      "id": "phonics-island-sent-baseball",
+      "path": "/kids/media/phonics-island/sent-baseball.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the baseball."
+    },
+    {
+      "id": "phonics-island-sent-board",
+      "path": "/kids/media/phonics-island/sent-board.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the board."
+    },
+    {
+      "id": "phonics-island-sent-cheese",
+      "path": "/kids/media/phonics-island/sent-cheese.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cheese."
+    },
+    {
+      "id": "phonics-island-sent-chocolate",
+      "path": "/kids/media/phonics-island/sent-chocolate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the chocolate."
+    },
+    {
+      "id": "phonics-island-sent-drink",
+      "path": "/kids/media/phonics-island/sent-drink.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can drink."
+    },
+    {
+      "id": "phonics-island-sent-drive",
+      "path": "/kids/media/phonics-island/sent-drive.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can drive."
+    },
+    {
+      "id": "phonics-island-sent-earth",
+      "path": "/kids/media/phonics-island/sent-earth.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the earth."
+    },
+    {
+      "id": "phonics-island-sent-fast",
+      "path": "/kids/media/phonics-island/sent-fast.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is fast."
+    },
+    {
+      "id": "phonics-island-sent-fly",
+      "path": "/kids/media/phonics-island/sent-fly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fly."
+    },
+    {
+      "id": "phonics-island-sent-forest",
+      "path": "/kids/media/phonics-island/sent-forest.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the forest."
+    },
+    {
+      "id": "phonics-island-sent-good",
+      "path": "/kids/media/phonics-island/sent-good.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is good."
+    },
+    {
+      "id": "phonics-island-sent-gray",
+      "path": "/kids/media/phonics-island/sent-gray.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is gray."
+    },
+    {
+      "id": "phonics-island-sent-hard",
+      "path": "/kids/media/phonics-island/sent-hard.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is hard."
+    },
+    {
+      "id": "phonics-island-sent-ice",
+      "path": "/kids/media/phonics-island/sent-ice.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ice."
+    },
+    {
+      "id": "phonics-island-sent-lazy",
+      "path": "/kids/media/phonics-island/sent-lazy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is lazy."
+    },
+    {
+      "id": "phonics-island-sent-long",
+      "path": "/kids/media/phonics-island/sent-long.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is long."
+    },
+    {
+      "id": "phonics-island-sent-play",
+      "path": "/kids/media/phonics-island/sent-play.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can play."
+    },
+    {
+      "id": "phonics-island-sent-safe",
+      "path": "/kids/media/phonics-island/sent-safe.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is safe."
+    },
+    {
+      "id": "phonics-island-sent-sick",
+      "path": "/kids/media/phonics-island/sent-sick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is sick."
+    },
+    {
+      "id": "phonics-island-sent-skate",
+      "path": "/kids/media/phonics-island/sent-skate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can skate."
+    },
+    {
+      "id": "phonics-island-sent-stand",
+      "path": "/kids/media/phonics-island/sent-stand.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stand."
+    },
+    {
+      "id": "phonics-island-sent-street",
+      "path": "/kids/media/phonics-island/sent-street.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the street."
+    },
+    {
+      "id": "phonics-island-sent-tomato",
+      "path": "/kids/media/phonics-island/sent-tomato.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tomato."
+    },
+    {
+      "id": "phonics-island-sent-town",
+      "path": "/kids/media/phonics-island/sent-town.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the town."
+    },
+    {
+      "id": "phonics-island-sent-turn",
+      "path": "/kids/media/phonics-island/sent-turn.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can turn."
+    },
+    {
+      "id": "phonics-island-sent-watch",
+      "path": "/kids/media/phonics-island/sent-watch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can watch."
+    },
+    {
+      "id": "phonics-island-sent-wish",
+      "path": "/kids/media/phonics-island/sent-wish.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wish."
+    },
+    {
+      "id": "phonics-island-sent-write",
+      "path": "/kids/media/phonics-island/sent-write.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can write."
+    },
+    {
+      "id": "phonics-island-words-afraid",
+      "path": "/kids/media/phonics-island/words/afraid.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "afraid"
+    },
+    {
+      "id": "phonics-island-words-afternoon",
+      "path": "/kids/media/phonics-island/words/afternoon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "afternoon"
+    },
+    {
+      "id": "phonics-island-words-age",
+      "path": "/kids/media/phonics-island/words/age.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "age"
+    },
+    {
+      "id": "phonics-island-words-airplane",
+      "path": "/kids/media/phonics-island/words/airplane.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "airplane"
+    },
+    {
+      "id": "phonics-island-words-alone",
+      "path": "/kids/media/phonics-island/words/alone.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "alone"
+    },
+    {
+      "id": "phonics-island-words-angry",
+      "path": "/kids/media/phonics-island/words/angry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "angry"
+    },
+    {
+      "id": "phonics-island-words-anything",
+      "path": "/kids/media/phonics-island/words/anything.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "anything"
+    },
+    {
+      "id": "phonics-island-words-apartment",
+      "path": "/kids/media/phonics-island/words/apartment.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "apartment"
+    },
+    {
+      "id": "phonics-island-words-aren_t",
+      "path": "/kids/media/phonics-island/words/aren_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "aren't"
+    },
+    {
+      "id": "phonics-island-words-arrive",
+      "path": "/kids/media/phonics-island/words/arrive.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "arrive"
+    },
+    {
+      "id": "phonics-island-words-autumn",
+      "path": "/kids/media/phonics-island/words/autumn.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "autumn"
+    },
+    {
+      "id": "phonics-island-words-bake",
+      "path": "/kids/media/phonics-island/words/bake.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bake"
+    },
+    {
+      "id": "phonics-island-words-base",
+      "path": "/kids/media/phonics-island/words/base.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "base"
+    },
+    {
+      "id": "phonics-island-words-baseball",
+      "path": "/kids/media/phonics-island/words/baseball.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "baseball"
+    },
+    {
+      "id": "phonics-island-words-bath",
+      "path": "/kids/media/phonics-island/words/bath.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bath"
+    },
+    {
+      "id": "phonics-island-words-beach",
+      "path": "/kids/media/phonics-island/words/beach.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "beach"
+    },
+    {
+      "id": "phonics-island-words-beautiful",
+      "path": "/kids/media/phonics-island/words/beautiful.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "beautiful"
+    },
+    {
+      "id": "phonics-island-words-beef",
+      "path": "/kids/media/phonics-island/words/beef.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "beef"
+    },
+    {
+      "id": "phonics-island-words-believe",
+      "path": "/kids/media/phonics-island/words/believe.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "believe"
+    },
+    {
+      "id": "phonics-island-words-best",
+      "path": "/kids/media/phonics-island/words/best.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "best"
+    },
+    {
+      "id": "phonics-island-words-better",
+      "path": "/kids/media/phonics-island/words/better.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "better"
+    },
+    {
+      "id": "phonics-island-words-bicycle",
+      "path": "/kids/media/phonics-island/words/bicycle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bicycle"
+    },
+    {
+      "id": "phonics-island-words-bigger",
+      "path": "/kids/media/phonics-island/words/bigger.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bigger"
+    },
+    {
+      "id": "phonics-island-words-birth",
+      "path": "/kids/media/phonics-island/words/birth.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "birth"
+    },
+    {
+      "id": "phonics-island-words-birthday",
+      "path": "/kids/media/phonics-island/words/birthday.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "birthday"
+    },
+    {
+      "id": "phonics-island-words-board",
+      "path": "/kids/media/phonics-island/words/board.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "board"
+    },
+    {
+      "id": "phonics-island-words-borrow",
+      "path": "/kids/media/phonics-island/words/borrow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "borrow"
+    },
+    {
+      "id": "phonics-island-words-brave",
+      "path": "/kids/media/phonics-island/words/brave.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "brave"
+    },
+    {
+      "id": "phonics-island-words-bright",
+      "path": "/kids/media/phonics-island/words/bright.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bright"
+    },
+    {
+      "id": "phonics-island-words-bring",
+      "path": "/kids/media/phonics-island/words/bring.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bring"
+    },
+    {
+      "id": "phonics-island-words-bucket",
+      "path": "/kids/media/phonics-island/words/bucket.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bucket"
+    },
+    {
+      "id": "phonics-island-words-busy",
+      "path": "/kids/media/phonics-island/words/busy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "busy"
+    },
+    {
+      "id": "phonics-island-words-butterfly",
+      "path": "/kids/media/phonics-island/words/butterfly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "butterfly"
+    },
+    {
+      "id": "phonics-island-words-buy",
+      "path": "/kids/media/phonics-island/words/buy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "buy"
+    },
+    {
+      "id": "phonics-island-words-call",
+      "path": "/kids/media/phonics-island/words/call.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "call"
+    },
+    {
+      "id": "phonics-island-words-can_t",
+      "path": "/kids/media/phonics-island/words/can_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "can't"
+    },
+    {
+      "id": "phonics-island-words-cannot",
+      "path": "/kids/media/phonics-island/words/cannot.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cannot"
+    },
+    {
+      "id": "phonics-island-words-carefully",
+      "path": "/kids/media/phonics-island/words/carefully.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "carefully"
+    },
+    {
+      "id": "phonics-island-words-case",
+      "path": "/kids/media/phonics-island/words/case.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "case"
+    },
+    {
+      "id": "phonics-island-words-cash",
+      "path": "/kids/media/phonics-island/words/cash.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cash"
+    },
+    {
+      "id": "phonics-island-words-catch",
+      "path": "/kids/media/phonics-island/words/catch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "catch"
+    },
+    {
+      "id": "phonics-island-words-center",
+      "path": "/kids/media/phonics-island/words/center.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "center"
+    },
+    {
+      "id": "phonics-island-words-chair",
+      "path": "/kids/media/phonics-island/words/chair.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chair"
+    },
+    {
+      "id": "phonics-island-words-chance",
+      "path": "/kids/media/phonics-island/words/chance.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chance"
+    },
+    {
+      "id": "phonics-island-words-change",
+      "path": "/kids/media/phonics-island/words/change.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "change"
+    },
+    {
+      "id": "phonics-island-words-cheap",
+      "path": "/kids/media/phonics-island/words/cheap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cheap"
+    },
+    {
+      "id": "phonics-island-words-check",
+      "path": "/kids/media/phonics-island/words/check.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "check"
+    },
+    {
+      "id": "phonics-island-words-cheese",
+      "path": "/kids/media/phonics-island/words/cheese.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cheese"
+    },
+    {
+      "id": "phonics-island-words-chicken",
+      "path": "/kids/media/phonics-island/words/chicken.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chicken"
+    },
+    {
+      "id": "phonics-island-words-child",
+      "path": "/kids/media/phonics-island/words/child.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "child"
+    },
+    {
+      "id": "phonics-island-words-chocolate",
+      "path": "/kids/media/phonics-island/words/chocolate.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chocolate"
+    },
+    {
+      "id": "phonics-island-words-choose",
+      "path": "/kids/media/phonics-island/words/choose.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "choose"
+    },
+    {
+      "id": "phonics-island-words-city",
+      "path": "/kids/media/phonics-island/words/city.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "city"
+    },
+    {
+      "id": "phonics-island-words-class",
+      "path": "/kids/media/phonics-island/words/class.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "class"
+    },
+    {
+      "id": "phonics-island-words-clean",
+      "path": "/kids/media/phonics-island/words/clean.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "clean"
+    },
+    {
+      "id": "phonics-island-words-clear",
+      "path": "/kids/media/phonics-island/words/clear.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "clear"
+    },
+    {
+      "id": "phonics-island-words-clever",
+      "path": "/kids/media/phonics-island/words/clever.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "clever"
+    },
+    {
+      "id": "phonics-island-words-climb",
+      "path": "/kids/media/phonics-island/words/climb.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "climb"
+    },
+    {
+      "id": "phonics-island-words-close",
+      "path": "/kids/media/phonics-island/words/close.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "close"
+    },
+    {
+      "id": "phonics-island-words-clothes",
+      "path": "/kids/media/phonics-island/words/clothes.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "clothes"
+    },
+    {
+      "id": "phonics-island-words-cloud",
+      "path": "/kids/media/phonics-island/words/cloud.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cloud"
+    },
+    {
+      "id": "phonics-island-words-coconut",
+      "path": "/kids/media/phonics-island/words/coconut.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "coconut"
+    },
+    {
+      "id": "phonics-island-words-collect",
+      "path": "/kids/media/phonics-island/words/collect.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "collect"
+    },
+    {
+      "id": "phonics-island-words-college",
+      "path": "/kids/media/phonics-island/words/college.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "college"
+    },
+    {
+      "id": "phonics-island-words-colour",
+      "path": "/kids/media/phonics-island/words/colour.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "colour"
+    },
+    {
+      "id": "phonics-island-words-come",
+      "path": "/kids/media/phonics-island/words/come.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "come"
+    },
+    {
+      "id": "phonics-island-words-company",
+      "path": "/kids/media/phonics-island/words/company.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "company"
+    },
+    {
+      "id": "phonics-island-words-compute",
+      "path": "/kids/media/phonics-island/words/compute.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "compute"
+    },
+    {
+      "id": "phonics-island-words-congratulate",
+      "path": "/kids/media/phonics-island/words/congratulate.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "congratulate"
+    },
+    {
+      "id": "phonics-island-words-cook",
+      "path": "/kids/media/phonics-island/words/cook.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cook"
+    },
+    {
+      "id": "phonics-island-words-cool",
+      "path": "/kids/media/phonics-island/words/cool.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cool"
+    },
+    {
+      "id": "phonics-island-words-corner",
+      "path": "/kids/media/phonics-island/words/corner.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "corner"
+    },
+    {
+      "id": "phonics-island-words-couldn_t",
+      "path": "/kids/media/phonics-island/words/couldn_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "couldn't"
+    },
+    {
+      "id": "phonics-island-words-course",
+      "path": "/kids/media/phonics-island/words/course.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "course"
+    },
+    {
+      "id": "phonics-island-words-cover",
+      "path": "/kids/media/phonics-island/words/cover.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cover"
+    },
+    {
+      "id": "phonics-island-words-cream",
+      "path": "/kids/media/phonics-island/words/cream.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cream"
+    },
+    {
+      "id": "phonics-island-words-creature",
+      "path": "/kids/media/phonics-island/words/creature.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "creature"
+    },
+    {
+      "id": "phonics-island-words-crocodile",
+      "path": "/kids/media/phonics-island/words/crocodile.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crocodile"
+    },
+    {
+      "id": "phonics-island-words-cross",
+      "path": "/kids/media/phonics-island/words/cross.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cross"
+    },
+    {
+      "id": "phonics-island-words-crow",
+      "path": "/kids/media/phonics-island/words/crow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crow"
+    },
+    {
+      "id": "phonics-island-words-cry",
+      "path": "/kids/media/phonics-island/words/cry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cry"
+    },
+    {
+      "id": "phonics-island-words-customer",
+      "path": "/kids/media/phonics-island/words/customer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "customer"
+    },
+    {
+      "id": "phonics-island-words-dark",
+      "path": "/kids/media/phonics-island/words/dark.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dark"
+    },
+    {
+      "id": "phonics-island-words-date",
+      "path": "/kids/media/phonics-island/words/date.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "date"
+    },
+    {
+      "id": "phonics-island-words-day",
+      "path": "/kids/media/phonics-island/words/day.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "day"
+    },
+    {
+      "id": "phonics-island-words-dear",
+      "path": "/kids/media/phonics-island/words/dear.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dear"
+    },
+    {
+      "id": "phonics-island-words-decide",
+      "path": "/kids/media/phonics-island/words/decide.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "decide"
+    },
+    {
+      "id": "phonics-island-words-deep",
+      "path": "/kids/media/phonics-island/words/deep.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "deep"
+    },
+    {
+      "id": "phonics-island-words-didn_t",
+      "path": "/kids/media/phonics-island/words/didn_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "didn't"
+    },
+    {
+      "id": "phonics-island-words-different",
+      "path": "/kids/media/phonics-island/words/different.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "different"
+    },
+    {
+      "id": "phonics-island-words-doesn_t",
+      "path": "/kids/media/phonics-island/words/doesn_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "doesn't"
+    },
+    {
+      "id": "phonics-island-words-don_t",
+      "path": "/kids/media/phonics-island/words/don_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "don't"
+    },
+    {
+      "id": "phonics-island-words-draw",
+      "path": "/kids/media/phonics-island/words/draw.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "draw"
+    },
+    {
+      "id": "phonics-island-words-drink",
+      "path": "/kids/media/phonics-island/words/drink.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "drink"
+    },
+    {
+      "id": "phonics-island-words-drive",
+      "path": "/kids/media/phonics-island/words/drive.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "drive"
+    },
+    {
+      "id": "phonics-island-words-dry",
+      "path": "/kids/media/phonics-island/words/dry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dry"
+    },
+    {
+      "id": "phonics-island-words-eagle",
+      "path": "/kids/media/phonics-island/words/eagle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "eagle"
+    },
+    {
+      "id": "phonics-island-words-earth",
+      "path": "/kids/media/phonics-island/words/earth.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "earth"
+    },
+    {
+      "id": "phonics-island-words-enjoy",
+      "path": "/kids/media/phonics-island/words/enjoy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "enjoy"
+    },
+    {
+      "id": "phonics-island-words-evening",
+      "path": "/kids/media/phonics-island/words/evening.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "evening"
+    },
+    {
+      "id": "phonics-island-words-everyone",
+      "path": "/kids/media/phonics-island/words/everyone.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "everyone"
+    },
+    {
+      "id": "phonics-island-words-everything",
+      "path": "/kids/media/phonics-island/words/everything.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "everything"
+    },
+    {
+      "id": "phonics-island-words-everywhere",
+      "path": "/kids/media/phonics-island/words/everywhere.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "everywhere"
+    },
+    {
+      "id": "phonics-island-words-fail",
+      "path": "/kids/media/phonics-island/words/fail.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fail"
+    },
+    {
+      "id": "phonics-island-words-fall",
+      "path": "/kids/media/phonics-island/words/fall.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fall"
+    },
+    {
+      "id": "phonics-island-words-far",
+      "path": "/kids/media/phonics-island/words/far.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "far"
+    },
+    {
+      "id": "phonics-island-words-farmer",
+      "path": "/kids/media/phonics-island/words/farmer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "farmer"
+    },
+    {
+      "id": "phonics-island-words-fast",
+      "path": "/kids/media/phonics-island/words/fast.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fast"
+    },
+    {
+      "id": "phonics-island-words-faster",
+      "path": "/kids/media/phonics-island/words/faster.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "faster"
+    },
+    {
+      "id": "phonics-island-words-favourite",
+      "path": "/kids/media/phonics-island/words/favourite.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "favourite"
+    },
+    {
+      "id": "phonics-island-words-feather",
+      "path": "/kids/media/phonics-island/words/feather.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "feather"
+    },
+    {
+      "id": "phonics-island-words-feel",
+      "path": "/kids/media/phonics-island/words/feel.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "feel"
+    },
+    {
+      "id": "phonics-island-words-feeling",
+      "path": "/kids/media/phonics-island/words/feeling.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "feeling"
+    },
+    {
+      "id": "phonics-island-words-finally",
+      "path": "/kids/media/phonics-island/words/finally.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "finally"
+    },
+    {
+      "id": "phonics-island-words-find",
+      "path": "/kids/media/phonics-island/words/find.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "find"
+    },
+    {
+      "id": "phonics-island-words-fine",
+      "path": "/kids/media/phonics-island/words/fine.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fine"
+    },
+    {
+      "id": "phonics-island-words-finish",
+      "path": "/kids/media/phonics-island/words/finish.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "finish"
+    },
+    {
+      "id": "phonics-island-words-firefly",
+      "path": "/kids/media/phonics-island/words/firefly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "firefly"
+    },
+    {
+      "id": "phonics-island-words-first",
+      "path": "/kids/media/phonics-island/words/first.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "first"
+    },
+    {
+      "id": "phonics-island-words-flap",
+      "path": "/kids/media/phonics-island/words/flap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "flap"
+    },
+    {
+      "id": "phonics-island-words-floor",
+      "path": "/kids/media/phonics-island/words/floor.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "floor"
+    },
+    {
+      "id": "phonics-island-words-flower",
+      "path": "/kids/media/phonics-island/words/flower.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "flower"
+    },
+    {
+      "id": "phonics-island-words-fly",
+      "path": "/kids/media/phonics-island/words/fly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fly"
+    },
+    {
+      "id": "phonics-island-words-fool",
+      "path": "/kids/media/phonics-island/words/fool.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fool"
+    },
+    {
+      "id": "phonics-island-words-football",
+      "path": "/kids/media/phonics-island/words/football.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "football"
+    },
+    {
+      "id": "phonics-island-words-forest",
+      "path": "/kids/media/phonics-island/words/forest.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "forest"
+    },
+    {
+      "id": "phonics-island-words-form",
+      "path": "/kids/media/phonics-island/words/form.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "form"
+    },
+    {
+      "id": "phonics-island-words-free",
+      "path": "/kids/media/phonics-island/words/free.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "free"
+    },
+    {
+      "id": "phonics-island-words-fresh",
+      "path": "/kids/media/phonics-island/words/fresh.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fresh"
+    },
+    {
+      "id": "phonics-island-words-friend",
+      "path": "/kids/media/phonics-island/words/friend.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "friend"
+    },
+    {
+      "id": "phonics-island-words-fruit",
+      "path": "/kids/media/phonics-island/words/fruit.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fruit"
+    },
+    {
+      "id": "phonics-island-words-future",
+      "path": "/kids/media/phonics-island/words/future.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "future"
+    },
+    {
+      "id": "phonics-island-words-game",
+      "path": "/kids/media/phonics-island/words/game.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "game"
+    },
+    {
+      "id": "phonics-island-words-giggle",
+      "path": "/kids/media/phonics-island/words/giggle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "giggle"
+    },
+    {
+      "id": "phonics-island-words-glad",
+      "path": "/kids/media/phonics-island/words/glad.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "glad"
+    },
+    {
+      "id": "phonics-island-words-glow",
+      "path": "/kids/media/phonics-island/words/glow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "glow"
+    },
+    {
+      "id": "phonics-island-words-go",
+      "path": "/kids/media/phonics-island/words/go.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "go"
+    },
+    {
+      "id": "phonics-island-words-goal",
+      "path": "/kids/media/phonics-island/words/goal.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "goal"
+    },
+    {
+      "id": "phonics-island-words-goat",
+      "path": "/kids/media/phonics-island/words/goat.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "goat"
+    },
+    {
+      "id": "phonics-island-words-golden",
+      "path": "/kids/media/phonics-island/words/golden.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "golden"
+    },
+    {
+      "id": "phonics-island-words-good",
+      "path": "/kids/media/phonics-island/words/good.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "good"
+    },
+    {
+      "id": "phonics-island-words-grandfather",
+      "path": "/kids/media/phonics-island/words/grandfather.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grandfather"
+    },
+    {
+      "id": "phonics-island-words-grandma",
+      "path": "/kids/media/phonics-island/words/grandma.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grandma"
+    },
+    {
+      "id": "phonics-island-words-grandmother",
+      "path": "/kids/media/phonics-island/words/grandmother.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grandmother"
+    },
+    {
+      "id": "phonics-island-words-grandpa",
+      "path": "/kids/media/phonics-island/words/grandpa.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grandpa"
+    },
+    {
+      "id": "phonics-island-words-gray",
+      "path": "/kids/media/phonics-island/words/gray.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "gray"
+    },
+    {
+      "id": "phonics-island-words-grow",
+      "path": "/kids/media/phonics-island/words/grow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grow"
+    },
+    {
+      "id": "phonics-island-words-ha",
+      "path": "/kids/media/phonics-island/words/ha.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ha"
+    },
+    {
+      "id": "phonics-island-words-hang",
+      "path": "/kids/media/phonics-island/words/hang.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hang"
+    },
+    {
+      "id": "phonics-island-words-happily",
+      "path": "/kids/media/phonics-island/words/happily.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "happily"
+    },
+    {
+      "id": "phonics-island-words-hard",
+      "path": "/kids/media/phonics-island/words/hard.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hard"
+    },
+    {
+      "id": "phonics-island-words-hate",
+      "path": "/kids/media/phonics-island/words/hate.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hate"
+    },
+    {
+      "id": "phonics-island-words-hen",
+      "path": "/kids/media/phonics-island/words/hen.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hen"
+    },
+    {
+      "id": "phonics-island-words-herself",
+      "path": "/kids/media/phonics-island/words/herself.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "herself"
+    },
+    {
+      "id": "phonics-island-words-hike",
+      "path": "/kids/media/phonics-island/words/hike.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hike"
+    },
+    {
+      "id": "phonics-island-words-him",
+      "path": "/kids/media/phonics-island/words/him.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "him"
+    },
+    {
+      "id": "phonics-island-words-himself",
+      "path": "/kids/media/phonics-island/words/himself.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "himself"
+    },
+    {
+      "id": "phonics-island-words-history",
+      "path": "/kids/media/phonics-island/words/history.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "history"
+    },
+    {
+      "id": "phonics-island-words-hold",
+      "path": "/kids/media/phonics-island/words/hold.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hold"
+    },
+    {
+      "id": "phonics-island-words-holiday",
+      "path": "/kids/media/phonics-island/words/holiday.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "holiday"
+    },
+    {
+      "id": "phonics-island-words-home",
+      "path": "/kids/media/phonics-island/words/home.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "home"
+    },
+    {
+      "id": "phonics-island-words-honest",
+      "path": "/kids/media/phonics-island/words/honest.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "honest"
+    },
+    {
+      "id": "phonics-island-words-hope",
+      "path": "/kids/media/phonics-island/words/hope.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hope"
+    },
+    {
+      "id": "phonics-island-words-horn",
+      "path": "/kids/media/phonics-island/words/horn.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "horn"
+    },
+    {
+      "id": "phonics-island-words-hour",
+      "path": "/kids/media/phonics-island/words/hour.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hour"
+    },
+    {
+      "id": "phonics-island-words-hungry",
+      "path": "/kids/media/phonics-island/words/hungry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hungry"
+    },
+    {
+      "id": "phonics-island-words-hunt",
+      "path": "/kids/media/phonics-island/words/hunt.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hunt"
+    },
+    {
+      "id": "phonics-island-words-hurry",
+      "path": "/kids/media/phonics-island/words/hurry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hurry"
+    },
+    {
+      "id": "phonics-island-words-i_ll",
+      "path": "/kids/media/phonics-island/words/i_ll.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "i'll"
+    },
+    {
+      "id": "phonics-island-words-i_m",
+      "path": "/kids/media/phonics-island/words/i_m.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "i'm"
+    },
+    {
+      "id": "phonics-island-words-i_ve",
+      "path": "/kids/media/phonics-island/words/i_ve.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "i've"
+    },
+    {
+      "id": "phonics-island-words-ice",
+      "path": "/kids/media/phonics-island/words/ice.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ice"
+    },
+    {
+      "id": "phonics-island-words-introduce",
+      "path": "/kids/media/phonics-island/words/introduce.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "introduce"
+    },
+    {
+      "id": "phonics-island-words-kick",
+      "path": "/kids/media/phonics-island/words/kick.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "kick"
+    },
+    {
+      "id": "phonics-island-words-kind",
+      "path": "/kids/media/phonics-island/words/kind.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "kind"
+    },
+    {
+      "id": "phonics-island-words-kitten",
+      "path": "/kids/media/phonics-island/words/kitten.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "kitten"
+    },
+    {
+      "id": "phonics-island-words-knife",
+      "path": "/kids/media/phonics-island/words/knife.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "knife"
+    },
+    {
+      "id": "phonics-island-words-know",
+      "path": "/kids/media/phonics-island/words/know.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "know"
+    },
+    {
+      "id": "phonics-island-words-large",
+      "path": "/kids/media/phonics-island/words/large.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "large"
+    },
+    {
+      "id": "phonics-island-words-late",
+      "path": "/kids/media/phonics-island/words/late.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "late"
+    },
+    {
+      "id": "phonics-island-words-later",
+      "path": "/kids/media/phonics-island/words/later.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "later"
+    },
+    {
+      "id": "phonics-island-words-lay",
+      "path": "/kids/media/phonics-island/words/lay.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lay"
+    },
+    {
+      "id": "phonics-island-words-lazy",
+      "path": "/kids/media/phonics-island/words/lazy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lazy"
+    },
+    {
+      "id": "phonics-island-words-library",
+      "path": "/kids/media/phonics-island/words/library.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "library"
+    },
+    {
+      "id": "phonics-island-words-life",
+      "path": "/kids/media/phonics-island/words/life.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "life"
+    },
+    {
+      "id": "phonics-island-words-like",
+      "path": "/kids/media/phonics-island/words/like.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "like"
+    },
+    {
+      "id": "phonics-island-words-line",
+      "path": "/kids/media/phonics-island/words/line.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "line"
+    },
+    {
+      "id": "phonics-island-words-long",
+      "path": "/kids/media/phonics-island/words/long.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "long"
+    },
+    {
+      "id": "phonics-island-words-look",
+      "path": "/kids/media/phonics-island/words/look.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "look"
+    },
+    {
+      "id": "phonics-island-words-loudly",
+      "path": "/kids/media/phonics-island/words/loudly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "loudly"
+    },
+    {
+      "id": "phonics-island-words-low",
+      "path": "/kids/media/phonics-island/words/low.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "low"
+    },
+    {
+      "id": "phonics-island-words-lunch",
+      "path": "/kids/media/phonics-island/words/lunch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lunch"
+    },
+    {
+      "id": "phonics-island-words-ma",
+      "path": "/kids/media/phonics-island/words/ma.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ma"
+    },
+    {
+      "id": "phonics-island-words-make",
+      "path": "/kids/media/phonics-island/words/make.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "make"
+    },
+    {
+      "id": "phonics-island-words-mama",
+      "path": "/kids/media/phonics-island/words/mama.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mama"
+    },
+    {
+      "id": "phonics-island-words-mango",
+      "path": "/kids/media/phonics-island/words/mango.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mango"
+    },
+    {
+      "id": "phonics-island-words-marathon",
+      "path": "/kids/media/phonics-island/words/marathon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "marathon"
+    },
+    {
+      "id": "phonics-island-words-market",
+      "path": "/kids/media/phonics-island/words/market.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "market"
+    },
+    {
+      "id": "phonics-island-words-mathematics",
+      "path": "/kids/media/phonics-island/words/mathematics.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mathematics"
+    },
+    {
+      "id": "phonics-island-words-me",
+      "path": "/kids/media/phonics-island/words/me.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "me"
+    },
+    {
+      "id": "phonics-island-words-meet",
+      "path": "/kids/media/phonics-island/words/meet.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "meet"
+    },
+    {
+      "id": "phonics-island-words-mistake",
+      "path": "/kids/media/phonics-island/words/mistake.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mistake"
+    },
+    {
+      "id": "phonics-island-words-money",
+      "path": "/kids/media/phonics-island/words/money.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "money"
+    },
+    {
+      "id": "phonics-island-words-month",
+      "path": "/kids/media/phonics-island/words/month.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "month"
+    },
+    {
+      "id": "phonics-island-words-more",
+      "path": "/kids/media/phonics-island/words/more.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "more"
+    },
+    {
+      "id": "phonics-island-words-morning",
+      "path": "/kids/media/phonics-island/words/morning.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "morning"
+    },
+    {
+      "id": "phonics-island-words-most",
+      "path": "/kids/media/phonics-island/words/most.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "most"
+    },
+    {
+      "id": "phonics-island-words-mr",
+      "path": "/kids/media/phonics-island/words/mr.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mr"
+    },
+    {
+      "id": "phonics-island-words-name",
+      "path": "/kids/media/phonics-island/words/name.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "name"
+    },
+    {
+      "id": "phonics-island-words-need",
+      "path": "/kids/media/phonics-island/words/need.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "need"
+    },
+    {
+      "id": "phonics-island-words-new",
+      "path": "/kids/media/phonics-island/words/new.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "new"
+    },
+    {
+      "id": "phonics-island-words-nice",
+      "path": "/kids/media/phonics-island/words/nice.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nice"
+    },
+    {
+      "id": "phonics-island-words-north",
+      "path": "/kids/media/phonics-island/words/north.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "north"
+    },
+    {
+      "id": "phonics-island-words-note",
+      "path": "/kids/media/phonics-island/words/note.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "note"
+    },
+    {
+      "id": "phonics-island-words-number",
+      "path": "/kids/media/phonics-island/words/number.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "number"
+    },
+    {
+      "id": "phonics-island-words-oh",
+      "path": "/kids/media/phonics-island/words/oh.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "oh"
+    },
+    {
+      "id": "phonics-island-words-oil",
+      "path": "/kids/media/phonics-island/words/oil.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "oil"
+    },
+    {
+      "id": "phonics-island-words-okay",
+      "path": "/kids/media/phonics-island/words/okay.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "okay"
+    },
+    {
+      "id": "phonics-island-words-old",
+      "path": "/kids/media/phonics-island/words/old.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "old"
+    },
+    {
+      "id": "phonics-island-words-open",
+      "path": "/kids/media/phonics-island/words/open.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "open"
+    },
+    {
+      "id": "phonics-island-words-outside",
+      "path": "/kids/media/phonics-island/words/outside.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "outside"
+    },
+    {
+      "id": "phonics-island-words-paint",
+      "path": "/kids/media/phonics-island/words/paint.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "paint"
+    },
+    {
+      "id": "phonics-island-words-pants",
+      "path": "/kids/media/phonics-island/words/pants.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pants"
+    },
+    {
+      "id": "phonics-island-words-papa",
+      "path": "/kids/media/phonics-island/words/papa.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "papa"
+    },
+    {
+      "id": "phonics-island-words-part",
+      "path": "/kids/media/phonics-island/words/part.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "part"
+    },
+    {
+      "id": "phonics-island-words-party",
+      "path": "/kids/media/phonics-island/words/party.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "party"
+    },
+    {
+      "id": "phonics-island-words-pay",
+      "path": "/kids/media/phonics-island/words/pay.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pay"
+    },
+    {
+      "id": "phonics-island-words-phone",
+      "path": "/kids/media/phonics-island/words/phone.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "phone"
+    },
+    {
+      "id": "phonics-island-words-pick",
+      "path": "/kids/media/phonics-island/words/pick.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pick"
+    },
+    {
+      "id": "phonics-island-words-place",
+      "path": "/kids/media/phonics-island/words/place.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "place"
+    },
+    {
+      "id": "phonics-island-words-plan",
+      "path": "/kids/media/phonics-island/words/plan.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "plan"
+    },
+    {
+      "id": "phonics-island-words-play",
+      "path": "/kids/media/phonics-island/words/play.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "play"
+    },
+    {
+      "id": "phonics-island-words-point",
+      "path": "/kids/media/phonics-island/words/point.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "point"
+    },
+    {
+      "id": "phonics-island-words-poor",
+      "path": "/kids/media/phonics-island/words/poor.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "poor"
+    },
+    {
+      "id": "phonics-island-words-power",
+      "path": "/kids/media/phonics-island/words/power.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "power"
+    },
+    {
+      "id": "phonics-island-words-pretty",
+      "path": "/kids/media/phonics-island/words/pretty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pretty"
+    },
+    {
+      "id": "phonics-island-words-print",
+      "path": "/kids/media/phonics-island/words/print.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "print"
+    },
+    {
+      "id": "phonics-island-words-pumpkin",
+      "path": "/kids/media/phonics-island/words/pumpkin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pumpkin"
+    },
+    {
+      "id": "phonics-island-words-push",
+      "path": "/kids/media/phonics-island/words/push.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "push"
+    },
+    {
+      "id": "phonics-island-words-quickly",
+      "path": "/kids/media/phonics-island/words/quickly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "quickly"
+    },
+    {
+      "id": "phonics-island-words-ready",
+      "path": "/kids/media/phonics-island/words/ready.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ready"
+    },
+    {
+      "id": "phonics-island-words-really",
+      "path": "/kids/media/phonics-island/words/really.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "really"
+    },
+    {
+      "id": "phonics-island-words-remember",
+      "path": "/kids/media/phonics-island/words/remember.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "remember"
+    },
+    {
+      "id": "phonics-island-words-return",
+      "path": "/kids/media/phonics-island/words/return.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "return"
+    },
+    {
+      "id": "phonics-island-words-rich",
+      "path": "/kids/media/phonics-island/words/rich.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rich"
+    },
+    {
+      "id": "phonics-island-words-roar",
+      "path": "/kids/media/phonics-island/words/roar.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "roar"
+    },
+    {
+      "id": "phonics-island-words-safe",
+      "path": "/kids/media/phonics-island/words/safe.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "safe"
+    },
+    {
+      "id": "phonics-island-words-sale",
+      "path": "/kids/media/phonics-island/words/sale.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sale"
+    },
+    {
+      "id": "phonics-island-words-same",
+      "path": "/kids/media/phonics-island/words/same.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "same"
+    },
+    {
+      "id": "phonics-island-words-sandwich",
+      "path": "/kids/media/phonics-island/words/sandwich.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sandwich"
+    },
+    {
+      "id": "phonics-island-words-save",
+      "path": "/kids/media/phonics-island/words/save.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "save"
+    },
+    {
+      "id": "phonics-island-words-say",
+      "path": "/kids/media/phonics-island/words/say.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "say"
+    },
+    {
+      "id": "phonics-island-words-school",
+      "path": "/kids/media/phonics-island/words/school.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "school"
+    },
+    {
+      "id": "phonics-island-words-scold",
+      "path": "/kids/media/phonics-island/words/scold.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "scold"
+    },
+    {
+      "id": "phonics-island-words-score",
+      "path": "/kids/media/phonics-island/words/score.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "score"
+    },
+    {
+      "id": "phonics-island-words-see",
+      "path": "/kids/media/phonics-island/words/see.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "see"
+    },
+    {
+      "id": "phonics-island-words-send",
+      "path": "/kids/media/phonics-island/words/send.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "send"
+    },
+    {
+      "id": "phonics-island-words-ship",
+      "path": "/kids/media/phonics-island/words/ship.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ship"
+    },
+    {
+      "id": "phonics-island-words-shirt",
+      "path": "/kids/media/phonics-island/words/shirt.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shirt"
+    },
+    {
+      "id": "phonics-island-words-shop",
+      "path": "/kids/media/phonics-island/words/shop.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shop"
+    },
+    {
+      "id": "phonics-island-words-short",
+      "path": "/kids/media/phonics-island/words/short.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "short"
+    },
+    {
+      "id": "phonics-island-words-show",
+      "path": "/kids/media/phonics-island/words/show.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "show"
+    },
+    {
+      "id": "phonics-island-words-shy",
+      "path": "/kids/media/phonics-island/words/shy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shy"
+    },
+    {
+      "id": "phonics-island-words-sick",
+      "path": "/kids/media/phonics-island/words/sick.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sick"
+    },
+    {
+      "id": "phonics-island-words-side",
+      "path": "/kids/media/phonics-island/words/side.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "side"
+    },
+    {
+      "id": "phonics-island-words-sing",
+      "path": "/kids/media/phonics-island/words/sing.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sing"
+    },
+    {
+      "id": "phonics-island-words-skate",
+      "path": "/kids/media/phonics-island/words/skate.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "skate"
+    },
+    {
+      "id": "phonics-island-words-skirt",
+      "path": "/kids/media/phonics-island/words/skirt.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "skirt"
+    },
+    {
+      "id": "phonics-island-words-slow",
+      "path": "/kids/media/phonics-island/words/slow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "slow"
+    },
+    {
+      "id": "phonics-island-words-smile",
+      "path": "/kids/media/phonics-island/words/smile.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "smile"
+    },
+    {
+      "id": "phonics-island-words-snail",
+      "path": "/kids/media/phonics-island/words/snail.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "snail"
+    },
+    {
+      "id": "phonics-island-words-soft",
+      "path": "/kids/media/phonics-island/words/soft.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "soft"
+    },
+    {
+      "id": "phonics-island-words-someone",
+      "path": "/kids/media/phonics-island/words/someone.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "someone"
+    },
+    {
+      "id": "phonics-island-words-something",
+      "path": "/kids/media/phonics-island/words/something.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "something"
+    },
+    {
+      "id": "phonics-island-words-sometimes",
+      "path": "/kids/media/phonics-island/words/sometimes.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sometimes"
+    },
+    {
+      "id": "phonics-island-words-song",
+      "path": "/kids/media/phonics-island/words/song.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "song"
+    },
+    {
+      "id": "phonics-island-words-sound",
+      "path": "/kids/media/phonics-island/words/sound.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sound"
+    },
+    {
+      "id": "phonics-island-words-south",
+      "path": "/kids/media/phonics-island/words/south.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "south"
+    },
+    {
+      "id": "phonics-island-words-space",
+      "path": "/kids/media/phonics-island/words/space.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "space"
+    },
+    {
+      "id": "phonics-island-words-spaghetti",
+      "path": "/kids/media/phonics-island/words/spaghetti.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "spaghetti"
+    },
+    {
+      "id": "phonics-island-words-sparrow",
+      "path": "/kids/media/phonics-island/words/sparrow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sparrow"
+    },
+    {
+      "id": "phonics-island-words-speak",
+      "path": "/kids/media/phonics-island/words/speak.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "speak"
+    },
+    {
+      "id": "phonics-island-words-special",
+      "path": "/kids/media/phonics-island/words/special.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "special"
+    },
+    {
+      "id": "phonics-island-words-splash",
+      "path": "/kids/media/phonics-island/words/splash.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "splash"
+    },
+    {
+      "id": "phonics-island-words-sport",
+      "path": "/kids/media/phonics-island/words/sport.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sport"
+    },
+    {
+      "id": "phonics-island-words-spring",
+      "path": "/kids/media/phonics-island/words/spring.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "spring"
+    },
+    {
+      "id": "phonics-island-words-staff",
+      "path": "/kids/media/phonics-island/words/staff.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "staff"
+    },
+    {
+      "id": "phonics-island-words-stand",
+      "path": "/kids/media/phonics-island/words/stand.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stand"
+    },
+    {
+      "id": "phonics-island-words-start",
+      "path": "/kids/media/phonics-island/words/start.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "start"
+    },
+    {
+      "id": "phonics-island-words-stay",
+      "path": "/kids/media/phonics-island/words/stay.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stay"
+    },
+    {
+      "id": "phonics-island-words-stop",
+      "path": "/kids/media/phonics-island/words/stop.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stop"
+    },
+    {
+      "id": "phonics-island-words-store",
+      "path": "/kids/media/phonics-island/words/store.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "store"
+    },
+    {
+      "id": "phonics-island-words-story",
+      "path": "/kids/media/phonics-island/words/story.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "story"
+    },
+    {
+      "id": "phonics-island-words-street",
+      "path": "/kids/media/phonics-island/words/street.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "street"
+    },
+    {
+      "id": "phonics-island-words-strong",
+      "path": "/kids/media/phonics-island/words/strong.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "strong"
+    },
+    {
+      "id": "phonics-island-words-study",
+      "path": "/kids/media/phonics-island/words/study.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "study"
+    },
+    {
+      "id": "phonics-island-words-suddenly",
+      "path": "/kids/media/phonics-island/words/suddenly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "suddenly"
+    },
+    {
+      "id": "phonics-island-words-swim",
+      "path": "/kids/media/phonics-island/words/swim.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "swim"
+    },
+    {
+      "id": "phonics-island-words-take",
+      "path": "/kids/media/phonics-island/words/take.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "take"
+    },
+    {
+      "id": "phonics-island-words-talk",
+      "path": "/kids/media/phonics-island/words/talk.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "talk"
+    },
+    {
+      "id": "phonics-island-words-tall",
+      "path": "/kids/media/phonics-island/words/tall.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tall"
+    },
+    {
+      "id": "phonics-island-words-teach",
+      "path": "/kids/media/phonics-island/words/teach.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "teach"
+    },
+    {
+      "id": "phonics-island-words-teacher",
+      "path": "/kids/media/phonics-island/words/teacher.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "teacher"
+    },
+    {
+      "id": "phonics-island-words-telephone",
+      "path": "/kids/media/phonics-island/words/telephone.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "telephone"
+    },
+    {
+      "id": "phonics-island-words-textbook",
+      "path": "/kids/media/phonics-island/words/textbook.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "textbook"
+    },
+    {
+      "id": "phonics-island-words-thank",
+      "path": "/kids/media/phonics-island/words/thank.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thank"
+    },
+    {
+      "id": "phonics-island-words-them",
+      "path": "/kids/media/phonics-island/words/them.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "them"
+    },
+    {
+      "id": "phonics-island-words-these",
+      "path": "/kids/media/phonics-island/words/these.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "these"
+    },
+    {
+      "id": "phonics-island-words-thing",
+      "path": "/kids/media/phonics-island/words/thing.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thing"
+    },
+    {
+      "id": "phonics-island-words-think",
+      "path": "/kids/media/phonics-island/words/think.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "think"
+    },
+    {
+      "id": "phonics-island-words-thirst",
+      "path": "/kids/media/phonics-island/words/thirst.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thirst"
+    },
+    {
+      "id": "phonics-island-words-thirty",
+      "path": "/kids/media/phonics-island/words/thirty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thirty"
+    },
+    {
+      "id": "phonics-island-words-those",
+      "path": "/kids/media/phonics-island/words/those.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "those"
+    },
+    {
+      "id": "phonics-island-words-through",
+      "path": "/kids/media/phonics-island/words/through.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "through"
+    },
+    {
+      "id": "phonics-island-words-ticket",
+      "path": "/kids/media/phonics-island/words/ticket.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ticket"
+    },
+    {
+      "id": "phonics-island-words-time",
+      "path": "/kids/media/phonics-island/words/time.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "time"
+    },
+    {
+      "id": "phonics-island-words-tomato",
+      "path": "/kids/media/phonics-island/words/tomato.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tomato"
+    },
+    {
+      "id": "phonics-island-words-tooth",
+      "path": "/kids/media/phonics-island/words/tooth.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tooth"
+    },
+    {
+      "id": "phonics-island-words-tortoise",
+      "path": "/kids/media/phonics-island/words/tortoise.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tortoise"
+    },
+    {
+      "id": "phonics-island-words-touch",
+      "path": "/kids/media/phonics-island/words/touch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "touch"
+    },
+    {
+      "id": "phonics-island-words-town",
+      "path": "/kids/media/phonics-island/words/town.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "town"
+    },
+    {
+      "id": "phonics-island-words-track",
+      "path": "/kids/media/phonics-island/words/track.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "track"
+    },
+    {
+      "id": "phonics-island-words-travel",
+      "path": "/kids/media/phonics-island/words/travel.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "travel"
+    },
+    {
+      "id": "phonics-island-words-trunk",
+      "path": "/kids/media/phonics-island/words/trunk.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "trunk"
+    },
+    {
+      "id": "phonics-island-words-try",
+      "path": "/kids/media/phonics-island/words/try.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "try"
+    },
+    {
+      "id": "phonics-island-words-turn",
+      "path": "/kids/media/phonics-island/words/turn.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "turn"
+    },
+    {
+      "id": "phonics-island-words-turtle",
+      "path": "/kids/media/phonics-island/words/turtle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "turtle"
+    },
+    {
+      "id": "phonics-island-words-twenty",
+      "path": "/kids/media/phonics-island/words/twenty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "twenty"
+    },
+    {
+      "id": "phonics-island-words-us",
+      "path": "/kids/media/phonics-island/words/us.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "us"
+    },
+    {
+      "id": "phonics-island-words-use",
+      "path": "/kids/media/phonics-island/words/use.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "use"
+    },
+    {
+      "id": "phonics-island-words-voice",
+      "path": "/kids/media/phonics-island/words/voice.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "voice"
+    },
+    {
+      "id": "phonics-island-words-wait",
+      "path": "/kids/media/phonics-island/words/wait.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wait"
+    },
+    {
+      "id": "phonics-island-words-wake",
+      "path": "/kids/media/phonics-island/words/wake.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wake"
+    },
+    {
+      "id": "phonics-island-words-walk",
+      "path": "/kids/media/phonics-island/words/walk.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "walk"
+    },
+    {
+      "id": "phonics-island-words-want",
+      "path": "/kids/media/phonics-island/words/want.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "want"
+    },
+    {
+      "id": "phonics-island-words-warm",
+      "path": "/kids/media/phonics-island/words/warm.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "warm"
+    },
+    {
+      "id": "phonics-island-words-warthog",
+      "path": "/kids/media/phonics-island/words/warthog.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "warthog"
+    },
+    {
+      "id": "phonics-island-words-wash",
+      "path": "/kids/media/phonics-island/words/wash.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wash"
+    },
+    {
+      "id": "phonics-island-words-watch",
+      "path": "/kids/media/phonics-island/words/watch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "watch"
+    },
+    {
+      "id": "phonics-island-words-watermelon",
+      "path": "/kids/media/phonics-island/words/watermelon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "watermelon"
+    },
+    {
+      "id": "phonics-island-words-way",
+      "path": "/kids/media/phonics-island/words/way.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "way"
+    },
+    {
+      "id": "phonics-island-words-weather",
+      "path": "/kids/media/phonics-island/words/weather.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "weather"
+    },
+    {
+      "id": "phonics-island-words-wedding",
+      "path": "/kids/media/phonics-island/words/wedding.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wedding"
+    },
+    {
+      "id": "phonics-island-words-wish",
+      "path": "/kids/media/phonics-island/words/wish.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wish"
+    },
+    {
+      "id": "phonics-island-words-won_t",
+      "path": "/kids/media/phonics-island/words/won_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "won't"
+    },
+    {
+      "id": "phonics-island-words-wonderful",
+      "path": "/kids/media/phonics-island/words/wonderful.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wonderful"
+    },
+    {
+      "id": "phonics-island-words-write",
+      "path": "/kids/media/phonics-island/words/write.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "write"
+    },
+    {
+      "id": "phonics-island-words-wrong",
+      "path": "/kids/media/phonics-island/words/wrong.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wrong"
+    },
+    {
+      "id": "phonics-island-words-yard",
+      "path": "/kids/media/phonics-island/words/yard.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "yard"
+    },
+    {
+      "id": "phonics-island-words-you_re",
+      "path": "/kids/media/phonics-island/words/you_re.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "you're"
+    }
+  ],
+  "picture": [
+    "/kids/media/phonics-island/pics/afraid.webp",
+    "/kids/media/phonics-island/pics/arrive.webp",
+    "/kids/media/phonics-island/pics/baseball.webp",
+    "/kids/media/phonics-island/pics/board.webp",
+    "/kids/media/phonics-island/pics/busy.webp",
+    "/kids/media/phonics-island/pics/cheese.webp",
+    "/kids/media/phonics-island/pics/chicken.webp",
+    "/kids/media/phonics-island/pics/chocolate.webp",
+    "/kids/media/phonics-island/pics/class.webp",
+    "/kids/media/phonics-island/pics/clothes.webp",
+    "/kids/media/phonics-island/pics/cover.webp",
+    "/kids/media/phonics-island/pics/cry.webp",
+    "/kids/media/phonics-island/pics/customer.webp",
+    "/kids/media/phonics-island/pics/decide.webp",
+    "/kids/media/phonics-island/pics/drive.webp",
+    "/kids/media/phonics-island/pics/earth.webp",
+    "/kids/media/phonics-island/pics/fall.webp",
+    "/kids/media/phonics-island/pics/far.webp",
+    "/kids/media/phonics-island/pics/fast.webp",
+    "/kids/media/phonics-island/pics/feel.webp",
+    "/kids/media/phonics-island/pics/flower.webp",
+    "/kids/media/phonics-island/pics/fly.webp",
+    "/kids/media/phonics-island/pics/forest.webp",
+    "/kids/media/phonics-island/pics/future.webp",
+    "/kids/media/phonics-island/pics/go.webp",
+    "/kids/media/phonics-island/pics/good.webp",
+    "/kids/media/phonics-island/pics/grandfather.webp",
+    "/kids/media/phonics-island/pics/gray.webp",
+    "/kids/media/phonics-island/pics/hard.webp",
+    "/kids/media/phonics-island/pics/hunt.webp",
+    "/kids/media/phonics-island/pics/ice.webp",
+    "/kids/media/phonics-island/pics/introduce.webp",
+    "/kids/media/phonics-island/pics/knife.webp",
+    "/kids/media/phonics-island/pics/know.webp",
+    "/kids/media/phonics-island/pics/large.webp",
+    "/kids/media/phonics-island/pics/lazy.webp",
+    "/kids/media/phonics-island/pics/long.webp",
+    "/kids/media/phonics-island/pics/low.webp",
+    "/kids/media/phonics-island/pics/need.webp",
+    "/kids/media/phonics-island/pics/new.webp",
+    "/kids/media/phonics-island/pics/place.webp",
+    "/kids/media/phonics-island/pics/plan.webp",
+    "/kids/media/phonics-island/pics/ready.webp",
+    "/kids/media/phonics-island/pics/safe.webp",
+    "/kids/media/phonics-island/pics/say.webp",
+    "/kids/media/phonics-island/pics/school.webp",
+    "/kids/media/phonics-island/pics/shop.webp",
+    "/kids/media/phonics-island/pics/sick.webp",
+    "/kids/media/phonics-island/pics/smile.webp",
+    "/kids/media/phonics-island/pics/space.webp",
+    "/kids/media/phonics-island/pics/stand.webp",
+    "/kids/media/phonics-island/pics/street.webp",
+    "/kids/media/phonics-island/pics/swim.webp",
+    "/kids/media/phonics-island/pics/talk.webp",
+    "/kids/media/phonics-island/pics/tall.webp",
+    "/kids/media/phonics-island/pics/teach.webp",
+    "/kids/media/phonics-island/pics/think.webp",
+    "/kids/media/phonics-island/pics/ticket.webp",
+    "/kids/media/phonics-island/pics/touch.webp",
+    "/kids/media/phonics-island/pics/town.webp",
+    "/kids/media/phonics-island/pics/track.webp",
+    "/kids/media/phonics-island/pics/turn.webp",
+    "/kids/media/phonics-island/pics/wait.webp",
+    "/kids/media/phonics-island/pics/wake.webp",
+    "/kids/media/phonics-island/pics/watch.webp",
+    "/kids/media/phonics-island/pics/way.webp",
+    "/kids/media/phonics-island/pics/wish.webp",
+    "/kids/media/phonics-island/words-06.webp",
+    "/kids/media/phonics-island/words-17.webp",
+    "/kids/media/phonics-island/words-18.webp"
+  ],
+  "other": []
+}

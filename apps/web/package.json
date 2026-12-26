@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:play": "vitest run -c vitest.play.config.ts",
     "test:e2e": "playwright test",
     "test:e2e:r5": "playwright test -c playwright.r5-read-only.config.ts",
     "test:e2e:smoke": "playwright test 04-ui-smoke",

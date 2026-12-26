@@ -18,6 +18,7 @@ import { keepCriterion } from '@/lib/csat/criteria/my-criteria'
 import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
+import { rootOf } from '@/lib/csat/imprint/roots'
 import type { CriteriaSlice } from '@/lib/csat/method/ledger-core'
 import { typeLabelOf } from '@/lib/csat/teaching-contract-core'
 import { fitOutOf } from '@/lib/csat/method/fit-out'
@@ -27,7 +28,7 @@ import { CIRCLED_N, TYPE_SCENE_BEATS, lureTapHit, pathOf, stampedTraps, transfer
 
 import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
 import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
-import { AnswerScene, beatOfCue, GATE_BEATS, ContrastOverlay, LureSet, useSteppedBeat } from './Scenes'
+import { AnswerScene, beatOfCue, GATE_BEATS, ContrastOverlay, LureSet, SceneRootContext, useSteppedBeat, circledWith } from './Scenes'
 import { BundlePaper } from './BundlePaper'
 import { SentenceMap } from './SentenceMap'
 import { sceneRenderable } from './TypeScenes'
@@ -77,6 +78,7 @@ function useTransformBeat(reveal: ItemReveal, wrong: number | null = null, drive
 }
 
 function CaseLine({ reveal }: { reveal: ItemReveal }) {
+  if (!reveal.cue.trim()) return null
   return (
     <p className={`${styles.hint} break-keep`} data-testid="bundle-case">
       <b>이번 사례</b> — {reveal.cue}
@@ -92,6 +94,8 @@ export interface PaperCfg {
   evidence?: readonly number[]
   lure?: readonly number[]
   mine?: number | null
+  /** 문장 번호별 기기 문제지 원문(seq 12 A3) */
+  onLines?: (lines: (string | null)[] | null) => void
 }
 
 export type PaperStatus = 'loading' | 'missing' | 'unreadable' | 'ready'
@@ -120,7 +124,7 @@ function WithPaper({ catalog, item, cfg, paperMain = false, children }: { catalo
   if (!catalog || !open) return <>{children}</>
   // 두 칸에 고정 key — 순서만 바꿀 때 다시 마운트하지 않는다. key 가 없으면 시험지가 다시 떠
   // 'loading' 을 알리고 배치가 되돌아가 무한히 오가며, 판단 단추가 계속 갈려 초점을 잃었다(5차 실서버)
-  const paper = <BundlePaper key="paper" catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} onStatus={cfg.onStatus} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
+  const paper = <BundlePaper key="paper" catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} onStatus={cfg.onStatus} onLines={cfg.onLines} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
   return (
     <div className={styles.withPaper} data-layout={paperMain ? 'paper-main' : 'side'} data-testid="bundle-with-paper">
       {paperMain ? [paper, <Fragment key="body">{children}</Fragment>] : [<Fragment key="body">{children}</Fragment>, paper]}
@@ -164,6 +168,10 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
   const [tap, setTap] = useState<{ n: number; seq: number } | null>(null)
   // 걸음에서 짚은 문장 — 공개 뒤 「내가 짚은 곳 ↔ 근거 자리」(서버로 보내지 않는다 · 화면 대조만)
   const [stepPicks, setStepPicks] = useState<number[][]>([])
+  // 기기 문제지 원문(문장 번호별) — 있으면 걸음 짚기 · 공개 뒤 대조가 막대 대신 원문을 그린다(seq 12 A3). 서버로 보내지 않는다
+  const [paperLines, setPaperLines] = useState<(string | null)[] | null>(null)
+  const lines = paperOn ? paperLines : null
+  const sceneRoot = rootOf(typeId)
 
   const open = async (o: JudgedOutcome, confidence: JudgeConfidence | null, skipped: boolean) => {
     const r = await fetchItemReveal(bundleId, item.slug)
@@ -210,7 +218,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
   if (phase === 'judge') {
     const judge = <JudgeFirst steps sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
     return (
-      <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => (stepsActive ? setTap((t) => ({ n: k, seq: (t?.seq ?? 0) + 1 })) : setPicked((p) => (p === k ? null : k))), onStatus: setPaperStatus, mine: stepsActive ? null : picked }}>
+      <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => (stepsActive ? setTap((t) => ({ n: k, seq: (t?.seq ?? 0) + 1 })) : setPicked((p) => (p === k ? null : k))), onStatus: setPaperStatus, onLines: setPaperLines, mine: stepsActive ? null : picked }}>
       <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="judge">
         {firstOfType ? (
           <div className={styles.recommend} data-testid="bundle-recommend">
@@ -227,7 +235,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
         )}
         <div className={styles.judgeWrap} data-first={!firstOfType} data-nopaper={paperCatalog != null && !paperOn}>
           {criteria && mode !== 'none' ? (
-            <LedgerProcess criteria={criteria} sentences={item.sentences} mode={mode} pickPointer={paperOn ? undefined : NO_PAPER_POINTER} tap={tap} onActive={setStepsActive} onPicks={setStepPicks} onScaffold={onScaffold} disabled={pending}>
+            <LedgerProcess criteria={criteria} sentences={item.sentences} lines={paperStatus === 'ready' ? lines : null} mode={mode} pickPointer={paperOn ? undefined : NO_PAPER_POINTER} tap={tap} onActive={setStepsActive} onPicks={setStepPicks} onScaffold={onScaffold} disabled={pending}>
               {judge}
             </LedgerProcess>
           ) : judge}
@@ -250,17 +258,19 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
   // 유형 한 줄이 있으면 공개 장면 바로 다음이 「가져갈 한 줄」 — 없으면 바로 다음 문항
   const done = () => (reveal.ledger?.takeaway ? setPhase('take') : finish())
   return (
+    <SceneRootContext.Provider value={sceneRoot}>
     <WithPaper catalog={paperCatalog} item={item} cfg={pathPaper}>
     <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="path" data-path={path}>
       <FitOutBand fit={fitOutOf(item.id)} />
       {/* 공개 → 오답 거르는 물음 → 짚은 곳 ↔ 근거(INBOX 19:00 #5 순서 — 물음은 공개 뒤에만) */}
       {mode !== 'none' && outcome.choice != null && lureAsksOf(reveal.ledger ? { lure_questions: reveal.ledger.lureQuestions } : null).length ? <LureAsks asks={lureAsksOf({ lure_questions: reveal.ledger?.lureQuestions ?? [] })} choiceLabel={`${circled(outcome.choice)} 선지`} /> : null}
-      {mode !== 'none' ? <PickVsEvidence mine={pickedSpots(stepPicks, outcome.evidenceSentence)} evidence={solidEvidence(outcome, reveal.evidence)} /> : null}
+      {mode !== 'none' ? <PickVsEvidence mine={pickedSpots(stepPicks, outcome.evidenceSentence)} evidence={solidEvidence(outcome, reveal.evidence)} sentences={item.sentences} lines={lines} /> : null}
       {path === 'fast' ? <FastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'contrast' ? <ContrastPath typeId={typeId} firstSay={criteria?.method[0]?.say ?? null} bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'guided' ? <GuidedPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
     </div>
     </WithPaper>
+    </SceneRootContext.Provider>
   )
 }
 
@@ -325,10 +335,10 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, typeId, firstSay
     <>
       <h3 className={`${styles.panelTitle} break-keep`} data-testid="bundle-contrast-ask">
         {target === 'lure'
-          ? `내가 고른 ${circled(wrong)}는 지문의 어느 문장을 비틀었을까요? 그 문장을 짚어 보세요.`
+          ? `내가 고른 ${circledWith(wrong, '은', '는')} 지문의 어느 문장을 비틀었을까요? 그 문장을 짚어 보세요.`
           : target === 'evidence'
             ? '답은 맞았어요. 헷갈렸다면 그 답을 정한 문장을 다시 짚어 보세요.'
-            : `내가 고른 ${circled(wrong)}가 어디서 어긋났는지 봐요.`}
+            : `내가 고른 ${circledWith(wrong, '이', '가')} 어디서 어긋났는지 봐요.`}
       </h3>
       {scene !== 'others' || !opened ? (
       <SentenceMap
@@ -359,7 +369,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, typeId, firstSay
             <>
               {wrong != null && reveal.lureHow[String(wrong)] ? (
                 <span className="break-keep" data-testid="bundle-lure-how">
-                  {circled(wrong)}는 {reveal.lureHow[String(wrong)]}.
+                  {circledWith(wrong, '은', '는')} {reveal.lureHow[String(wrong)]}.
                 </span>
               ) : null}
               {wrong != null && stampedTraps(reveal, outcome.traps)[String(wrong)] ? <span className={styles.trapName} data-testid="bundle-trap-name">{stampedTraps(reveal, outcome.traps)[String(wrong)]}</span> : null}
@@ -704,7 +714,8 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
   const text = {
     held: '기준이 이 문항에서도 통했어요. 짚은 근거와 고른 답이 같은 자리에서 이어졌어요.',
     answer_only: '답은 이어졌어요. 근거로 짚은 문장은 실선 막대와 달랐어요 — 실선이 근거 문장이에요.',
-    missed: '이 문항에서는 판단이 다른 자리로 갔어요. 실선 막대가 근거 문장이고, 그 문장을 옮긴 선지가 정답이에요.',
+    no_evidence: '답은 이어졌어요. 이번에는 근거 문장을 짚지 않았어요 — 실선이 근거 문장이에요.',
+    missed: '이 문항에서는 판단이 다른 자리로 갔어요. 실선 막대가 답을 정하는 문장이에요. 아래에서 그 문장이 정답으로 이어지는 자리를 보세요.',
     skipped: '판단 없이 열었어요. 이번 문항은 혼자 한 기록으로 세지 않아요.',
   }[kind]
   return (

@@ -46,7 +46,13 @@
     ".next-dev-3000/types/**/*.ts",
     ".next-integrated-verify/types/**/*.ts",
     ".next-csat-source-verify/types/**/*.ts",
-    ".next-r5-read-only/types/**/*.ts"
+    ".next-r5-read-only/types/**/*.ts",
+    ".next-dev-port-3000/types/**/*.ts",
+    ".next-dev-segwalk/types/**/*.ts",
+    ".next-design-bench/types/**/*.ts",
+    ".next-design-bench2/types/**/*.ts",
+    ".next-claude3100/types/**/*.ts",
+    ".next-claude3101/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

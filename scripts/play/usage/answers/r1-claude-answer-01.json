@@ -1,0 +1,255 @@
+{
+  "chunk": 1,
+  "books": [
+    {
+      "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "ad41a3ae-05e5-4069-8d56-63500541b120",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 한 문장·장면 지시. 4쪽 bride price·6쪽 security 는 추상이지만 짧다"
+      }
+    },
+    {
+      "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "0~11쪽 어둠 속 목소리 대화와 8쪽 말장난(Amos Quito=mosquito)이 그림으로 받쳐지지 않아 섬 1~2에 어렵다",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": false,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "대화·말장난 중심, 그림이 뜻을 받치지 못함"
+      }
+    },
+    {
+      "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "4~15쪽 \"Coding is like a super secret language\" 등 추상 설명, 17쪽 URL — 그림이 뜻을 받치지 못한다",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "추상 개념 설명 중심"
+      }
+    },
+    {
+      "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    }
+  ]
+}

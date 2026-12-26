@@ -1,0 +1,102 @@
+{
+  "schema": "vocaflow/play-island1-candidates@1",
+  "generated": "2026-12-21",
+  "island": 1,
+  "band": "가",
+  "instruction": "docs/vocaflow-2.0/CLAUDE_CODE_PLAY_OPEN_BOOKS_INSTRUCTION.md B3",
+  "method": "Read-only SELECTs on library_books + library_seed_catalog + play_book_bundles (no DB writes). License rule = playLicenseOk (apps/web/src/lib/play-factory/play-license.ts: CC BY <ver>, no NC/ND/SA). Page text from illustrations[].alt. 18 text-bearing candidates judged independently by Claude (claude-opus-5-5) and Codex CLI (codex exec -s read-only --skip-git-repo-check --ephemeral, model reported: gpt-6.3-astra). Only books both accept are kept.",
+  "criteria": ["per_page_ok", "picture_supports", "repeated_pattern", "kid_safe", "find_count_loop"],
+  "accept_rule": "per_page_ok AND picture_supports AND kid_safe AND (repeated_pattern OR very short concrete text); find_count_loop does not decide accept",
+  "pool": {
+    "kids_ccby_no_bundle": 28,
+    "plus_age_band_null_short_ccby_no_bundle_reviewed": 21,
+    "judged_by_two_ais": 18,
+    "agreed_accept": 5,
+    "agreed_find_count": 4,
+    "target": "16 -> 30+ (need 14+ more), guide packs 10+"
+  },
+  "agreed": [
+    {"book_id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63", "title": "Egg", "source": "book_dash", "status": "published", "age_band": "kids", "license": "CC BY 4.0", "catalog_rights": "pass", "catalog_level": null, "word_count": 25, "pages": 11,
+     "claude": {"accept": true, "reason": "One-to-three-word pages, 'My egg? / Not my egg.' frame, picture shows each egg"},
+     "codex": {"accept": true, "reason": "Extremely short, predictable questions and answers with an easily identifiable egg."},
+     "find_count": {"both": true, "loop": "find: tap the right egg / whose egg; count: eggs shown"}},
+    {"book_id": "ccf10fa6-3428-4225-a34d-ab6417b19199", "title": "Colours", "source": "lets_read", "status": "ready", "age_band": "kids", "license": "CC BY 4.0", "catalog_rights": "pass (illustrations_excluded flag)", "catalog_level": 1, "word_count": 45, "pages": 19,
+     "claude": {"accept": true, "reason": "'Now, her X is <colour>.' frame, body part + colour visible each page"},
+     "codex": {"accept": true, "reason": "Repeated body-part and colour combinations provide strong visual cues and natural colour-finding activities."},
+     "find_count": {"both": true, "loop": "find: Bear's <body part> / the <colour> part; count colours"}},
+    {"book_id": "2ba43555-269f-48a7-91f3-df9c78425853", "title": "Colours of a rainbow", "source": "african_storybook", "status": "published", "age_band": "kids", "license": "CC BY 4.0", "catalog_rights": "pass", "catalog_level": 1, "word_count": 115, "pages": 16,
+     "claude": {"accept": true, "reason": "'The Nth colour is X.' + one concrete object per page; a few 2-sentence pages"},
+     "codex": {"accept": true, "reason": "Predictable rainbow sequence and concrete colour examples outweigh occasional longer questions."},
+     "find_count": {"both": true, "loop": "find: something <colour> in the picture; count: 7 colours"}},
+    {"book_id": "42f3b6eb-931a-44c9-901f-d4066b8d8098", "title": "I want to!", "source": "book_dash", "status": "ready", "age_band": null, "license": "CC BY 4.0", "catalog_rights": "pass", "catalog_level": null, "word_count": 36, "pages": 12,
+     "claude": {"accept": true, "reason": "Same 3-word frame every page; picture supplies the activity"},
+     "codex": {"accept": true, "reason": "Identical three-word prompts let pictures supply each activity, although the spoken phrase remains incomplete."},
+     "find_count": {"both": false, "claude": "weak (find the activity)", "codex": false, "loop": "better as action-word matching than find/count"}},
+    {"book_id": "4ed95c0b-9261-490f-a603-e0fe6d77622c", "title": "Butterfly and Hornbill", "source": "lets_read", "status": "ready", "age_band": null, "license": "CC BY 4.0", "catalog_rights": "pass (illustrations_excluded flag)", "catalog_level": 1, "word_count": 145, "word_count_story": 40, "pages_story": 7,
+     "claude": {"accept": true, "reason": "'A is smaller than B.' frame, 7 one-sentence pages of concrete animals"},
+     "codex": {"accept": true, "reason": "Repeated size comparisons between visible animals make the language predictable and visually understandable."},
+     "find_count": {"both": true, "loop": "find: the biggest/smallest; count: animals that fly"},
+     "note": "Last page is an Indonesian publisher note (~105 words) - drop it in the bundle"}
+  ],
+  "split": [
+    {"book_id": "01be88d1-1fb5-4524-975c-a5368d37d7a3", "title": "Happy Akai", "claude": "accept (1-2 sentences, shoes concrete)", "codex": "reject (thoughts/intentions, no frame)"},
+    {"book_id": "ec4d3849-31f9-4750-9d76-7fbb3463de58", "title": "Protect the Environment", "claude": "accept (1 sentence/page, visible clean-up)", "codex": "reject (no sustained frame)"}
+  ],
+  "both_reject": [
+    {"book_id": "3ea0de22-e341-442f-8ec5-b42f6b9ebdc2", "title": "Knight Times", "reason": "no frame; chase/attack lines"},
+    {"book_id": "257ee571-37ca-4fe7-8a66-0fa9e0901e15", "title": "Alex's Super Medicine", "reason": "2-3 sentence pages; medicine-sharing (Codex: unsafe)"},
+    {"book_id": "e462c210-23c1-44bf-a7df-8e97fd9dd278", "title": "Palesa loves plants", "reason": "long speech pages"},
+    {"book_id": "967a834a-01d8-4cff-9514-86f30837df5e", "title": "The Big Juicy Apple", "reason": "long rhyming lines, hard words"},
+    {"book_id": "ce2f8f5b-be35-4014-9d15-7c058f27b186", "title": "Vayu, the wind", "reason": "refrain good but 3-4 sentences/page, invisible causes"},
+    {"book_id": "8d1634c9-efb4-4154-9d6b-abc0ea48719d", "title": "Dancing", "reason": "long pages, abstract"},
+    {"book_id": "ed596b9b-ff98-44fa-8edc-c71ae592e0a4", "title": "Foxy Joxy Plays a Trick", "reason": "deception; fox kicked inside watermelon"},
+    {"book_id": "60f45448-03d3-46d5-bdd9-56cb14f55798", "title": "Bounmy Has Changed", "reason": "dense; suffocation nightmare"},
+    {"book_id": "a490d67e-8d62-44ea-920c-add2b80afb33", "title": "The cooking game", "reason": "friend killed and eaten"},
+    {"book_id": "4a565cd9-9418-45c9-a483-d295bba3213d", "title": "Why Hippos Have No Hair", "reason": "revenge burning; long pages"},
+    {"book_id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f", "title": "The Little Plant", "reason": "dense non-fiction text pages"}
+  ],
+  "excluded_before_judging": {
+    "duplicate_edition_already_bundled": [
+      {"book_id": "bf99600f-a344-422c-80e1-cbbcf966ecae", "title": "Come Back, Cat!", "bundled_edition": "book_dash"},
+      {"book_id": "a82f1382-7d33-4c79-a735-c68630444cc6", "title": "The Best Nest", "bundled_edition": "lets_read"},
+      {"book_id": "5a009eb2-ce38-42fc-bb87-98d8e8c00a53", "title": "Hippo Wants to Dance", "bundled_edition": "lets_read"},
+      {"book_id": "0d664487-90c8-4b56-83f9-fc0b13255547", "title": "I Will Help You", "bundled_edition": "lets_read"},
+      {"book_id": "9d091cab-b07c-4b25-bda5-25271c079df0", "title": "The Moon and the Cap", "bundled_edition": "lets_read"},
+      {"book_id": "0577ded8-8838-44d3-a652-fea86a0cd7af", "title": "A Beautiful Day", "bundled_edition": "book_dash"}
+    ],
+    "archived": [
+      {"book_id": "6b2d15d8-7080-41b4-964b-fdfa4e41236b", "title": "Counting cats", "why": "AI QA 2026-12-13: abridged duplicate of Can We Count Our Cats? (9cd66f38)"},
+      {"book_id": "0c4abf18-feb7-45f0-b960-a684754dde32", "title": "Hello, baby!", "why": "mostly non-English"}
+    ],
+    "imported_without_page_text_word_count_0": [
+      {"book_id": "7011bac6-5e8e-4c22-914b-707a8174a3b9", "title": "I like", "catalog_level": 1},
+      {"book_id": "49546e2d-2652-4008-b46f-2784e4982082", "title": "Out in the garden", "catalog_level": 1},
+      {"book_id": "05865f46-5005-4b9f-bac0-d21c9779fcc7", "title": "What do you see?", "catalog_level": 2},
+      {"book_id": "9589104e-9e44-4bf8-b0ac-cb9da038b524", "title": "Nothing must happen", "catalog_level": 2},
+      {"book_id": "ff21808b-2ecf-458a-8024-0f30b80d643e", "title": "All about drums"},
+      {"book_id": "398d3c9a-3ee8-4d0d-85af-5735b761512e", "title": "Baby who cried"},
+      {"book_id": "ff36bd2e-428d-4d7a-970d-1822f839d149", "title": "Crossing the river"}
+    ],
+    "level_0_2_rows_without_body_queued_or_failed": [
+      "298d5020-e3f5-4ebb-a037-19072d97c100 Snip (lets_read, L0, queued)",
+      "ff09f405-789a-4273-bc8c-635c78971fd8 Counting Animals (lets_read, L1, queued)",
+      "f18e95fe-4e8d-4a86-b919-17c1b1f8ceae Teeth (ASB, L1, CC BY 3.0, queued)",
+      "56e61952-168e-4cac-9345-39441ed2ca89 Mango Lick! (lets_read, L0, failed)",
+      "1dc0b57b-de90-44db-ad60-21d8595224fb Goldfish Genius (lets_read, L0, failed)",
+      "d14bb838-b9d7-4758-afb3-e756fc2495c9 Picnic on Grass (SW, L2, queued)",
+      "c26f1a09-080c-41e4-bb03-b70107a11703 What Would You Like to Drink? (SW, L2, queued)",
+      "26f6cedc-8cd2-471b-ad56-12eb510e83e7 Paint Day, Plant Day (SW, L2, queued)",
+      "03c0e34e-b61c-4ecc-b7d8-aa4d2015d5c3 With You, Ma (SW, L2, queued)",
+      "c355d92c-d30e-4692-a2ef-3be3f460a6ae Thato's Birthday Surprise (SW, L2, queued)",
+      "691ed90c-7435-4d5c-bb06-af0e515c459d The Very Wiggly Tooth (SW, L2, queued)",
+      "StoryWeaver L1 failed with rights hold/null: What is it?, Clean Cat, Busy Ants, My fish! No, my fish!, Now I've Got You!, It's Going to Rain!, Fat King Thin Dog, Posto Please Clean Your Desk!, Miss Laya's Fantastic Motorbike..."
+    ]
+  },
+  "blockers": [
+    "Imported kids CC BY pool without a bundle is exhausted: 28 books, of which only 5 pass both AIs. 14+ more need new body imports, not more judging.",
+    "7 ASB level 1-2 books are imported with empty page text (word_count 0) - re-fetch text before judging.",
+    "11+ level 0-2 rows (Let's Read, ASB, StoryWeaver) are queued/failed with no body yet.",
+    "StoryWeaver catalog level 0/1: 2,147 rows rights 'hold' + 3,167 rights null - body /read returns 401 (see a5-storyweaver-hold-20261221).",
+    "For the 5 agreed books: 'I want to!' and 'Butterfly and Hornbill' have age_band NULL (kid-judge needed before bundling); Butterfly needs the Indonesian back page dropped; Colours and Butterfly carry the lets_read illustrations_excluded flag (167 existing bundles already carry it, so not new)."
+  ]
+}

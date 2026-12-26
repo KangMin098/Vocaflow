@@ -1,0 +1,773 @@
+{
+ "items": [
+  {
+   "bookId": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+   "title": "Is It My Sock?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a sock. It is a blue sock."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Is it my sock? It is a doll!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Is it my sock? It is a rock!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Is it my sock? It is a top!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is a kid in a yellow helmet. He is happy!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Is it my sock? I see two socks!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "blue",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "in",
+    "is",
+    "it",
+    "see",
+    "top",
+    "two",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "blue",
+    "doll",
+    "happy",
+    "he",
+    "helmet",
+    "here",
+    "i",
+    "in",
+    "it",
+    "kid",
+    "rock",
+    "see",
+    "sock",
+    "socks",
+    "top",
+    "two",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "doll",
+     "page": 2
+    },
+    {
+     "word": "happy",
+     "page": 5
+    },
+    {
+     "word": "he",
+     "page": 5
+    },
+    {
+     "word": "helmet",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "kid",
+     "page": 5
+    },
+    {
+     "word": "rock",
+     "page": 3
+    },
+    {
+     "word": "sock",
+     "page": 1
+    },
+    {
+     "word": "socks",
+     "page": 6
+    },
+    {
+     "word": "top",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
+   "title": "My Aunt and Her Album",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my aunt. She is happy!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is her album. It is blue."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I ask. Can I see it?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see an apple. It is red."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see two animals. They are a cat and a dog!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see the sea and the sand."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I am happy. I can ask!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see my aunt and her album."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "This is my aunt. She is a happy aunt!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "an",
+    "and",
+    "animal",
+    "are",
+    "ask",
+    "aunt",
+    "blue",
+    "can",
+    "cat",
+    "dog",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "it",
+    "red",
+    "sea",
+    "see",
+    "she",
+    "the",
+    "they",
+    "this",
+    "two"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "album",
+    "an",
+    "and",
+    "animals",
+    "apple",
+    "ask",
+    "aunt",
+    "blue",
+    "can",
+    "cat",
+    "dog",
+    "happy",
+    "here",
+    "i",
+    "it",
+    "red",
+    "sand",
+    "sea",
+    "see",
+    "she",
+    "the",
+    "they",
+    "this",
+    "two"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "album",
+     "page": 2
+    },
+    {
+     "word": "an",
+     "page": 4
+    },
+    {
+     "word": "animals",
+     "page": 5
+    },
+    {
+     "word": "apple",
+     "page": 4
+    },
+    {
+     "word": "ask",
+     "page": 3
+    },
+    {
+     "word": "aunt",
+     "page": 1
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "sand",
+     "page": 6
+    },
+    {
+     "word": "sea",
+     "page": 6
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 5
+    },
+    {
+     "word": "this",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+   "title": "The Daughter Can Dance",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a mom and her daughter. They are happy!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is a pink dress. It is her dress."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The daughter can dance. She can dance and dance!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a drum. It is red and yellow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is a desk. It is a small orange desk."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a big doughnut. It is brown!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is dinner. It is a big dinner!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a doctor. The doctor is her dad!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see the daughter and her dad. They are happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "big",
+    "brown",
+    "can",
+    "dad",
+    "dance",
+    "daughter",
+    "desk",
+    "dinner",
+    "doctor",
+    "dress",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "it",
+    "mom",
+    "orange",
+    "pink",
+    "red",
+    "see",
+    "she",
+    "small",
+    "the",
+    "they",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "brown",
+    "can",
+    "dad",
+    "dance",
+    "daughter",
+    "desk",
+    "dinner",
+    "doctor",
+    "doughnut",
+    "dress",
+    "drum",
+    "happy",
+    "here",
+    "i",
+    "it",
+    "mom",
+    "orange",
+    "pink",
+    "red",
+    "see",
+    "she",
+    "small",
+    "the",
+    "they",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "dad",
+     "page": 8
+    },
+    {
+     "word": "dance",
+     "page": 3
+    },
+    {
+     "word": "daughter",
+     "page": 1
+    },
+    {
+     "word": "desk",
+     "page": 5
+    },
+    {
+     "word": "dinner",
+     "page": 7
+    },
+    {
+     "word": "doctor",
+     "page": 8
+    },
+    {
+     "word": "doughnut",
+     "page": 6
+    },
+    {
+     "word": "dress",
+     "page": 2
+    },
+    {
+     "word": "drum",
+     "page": 4
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "mom",
+     "page": 1
+    },
+    {
+     "word": "she",
+     "page": 3
+    },
+    {
+     "word": "they",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "e92773ab-a612-4b87-a91f-926d6a265eba",
+   "title": "A Big Zoo",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a zoo. It is a big zoo."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a tiger. It is a happy tiger."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a fox and a queen."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a woman and a violin."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is my jacket. It is blue and white."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see juice and a banana."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a robot and a radio."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a window. I see the sky."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a quick rabbit. Run, rabbit, run!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "My mother and father are happy. We are happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "big",
+    "blue",
+    "father",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "it",
+    "mother",
+    "quick",
+    "run",
+    "see",
+    "the",
+    "we",
+    "white",
+    "window",
+    "woman"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "banana",
+    "big",
+    "blue",
+    "father",
+    "fox",
+    "happy",
+    "here",
+    "i",
+    "it",
+    "jacket",
+    "juice",
+    "mother",
+    "queen",
+    "quick",
+    "rabbit",
+    "radio",
+    "robot",
+    "run",
+    "see",
+    "sky",
+    "the",
+    "tiger",
+    "violin",
+    "we",
+    "white",
+    "window",
+    "woman",
+    "zoo"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "banana",
+     "page": 6
+    },
+    {
+     "word": "father",
+     "page": 10
+    },
+    {
+     "word": "fox",
+     "page": 3
+    },
+    {
+     "word": "happy",
+     "page": 2
+    },
+    {
+     "word": "jacket",
+     "page": 5
+    },
+    {
+     "word": "juice",
+     "page": 6
+    },
+    {
+     "word": "mother",
+     "page": 10
+    },
+    {
+     "word": "queen",
+     "page": 3
+    },
+    {
+     "word": "quick",
+     "page": 9
+    },
+    {
+     "word": "radio",
+     "page": 7
+    },
+    {
+     "word": "robot",
+     "page": 7
+    },
+    {
+     "word": "run",
+     "page": 9
+    },
+    {
+     "word": "sky",
+     "page": 8
+    },
+    {
+     "word": "violin",
+     "page": 4
+    },
+    {
+     "word": "we",
+     "page": 10
+    },
+    {
+     "word": "window",
+     "page": 8
+    },
+    {
+     "word": "woman",
+     "page": 4
+    },
+    {
+     "word": "zoo",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+   "title": "A Nose Inside the Box",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is a nurse. She is happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a notebook. It is blue."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a newspaper and a notebook."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a nose. It is a big nose!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here is a box. Is it big or small?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a nose inside the box!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "It is a cat! The cat is inside the box."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see the nurse and the cat. The cat is happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "blue",
+    "cat",
+    "happy",
+    "here",
+    "i",
+    "inside",
+    "is",
+    "it",
+    "newspaper",
+    "nurse",
+    "or",
+    "see",
+    "she",
+    "small",
+    "the"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "blue",
+    "box",
+    "cat",
+    "happy",
+    "here",
+    "i",
+    "inside",
+    "it",
+    "newspaper",
+    "nose",
+    "notebook",
+    "nurse",
+    "or",
+    "see",
+    "she",
+    "small",
+    "the"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "box",
+     "page": 5
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "inside",
+     "page": 6
+    },
+    {
+     "word": "newspaper",
+     "page": 3
+    },
+    {
+     "word": "nose",
+     "page": 4
+    },
+    {
+     "word": "notebook",
+     "page": 2
+    },
+    {
+     "word": "nurse",
+     "page": 1
+    },
+    {
+     "word": "she",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

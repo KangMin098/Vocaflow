@@ -1,0 +1,17 @@
+{
+  "train-comes": { "seq": "train-comes", "ms": 1500, "skippable": true, "steps": [
+    { "at": 0, "part": "train", "move": "arrive", "sound": "swish" },
+    { "at": 1250, "part": "line", "move": "say" } ] },
+  "train-goes": { "seq": "train-goes", "ms": 1500, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "cheer", "sound": "finish" },
+    { "at": 0, "part": "train", "move": "puff" },
+    { "at": 250, "part": "train", "move": "depart" } ] },
+  "book-open": { "seq": "book-open", "ms": 2000, "skippable": true, "steps": [
+    { "at": 0, "part": "book", "move": "open", "sound": "page" },
+    { "at": 550, "part": "popup", "move": "rise", "sound": "paper-flap" },
+    { "at": 1350, "part": "popup", "move": "enter" } ] },
+  "book-close": { "seq": "book-close", "ms": 1800, "skippable": true, "steps": [
+    { "at": 0, "part": "popup", "move": "leave" },
+    { "at": 650, "part": "popup", "move": "fold", "sound": "paper-flap" },
+    { "at": 1150, "part": "book", "move": "close", "sound": "page" } ] }
+}

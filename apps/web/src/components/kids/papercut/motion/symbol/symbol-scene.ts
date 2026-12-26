@@ -1,0 +1,168 @@
+// apps/web/src/components/kids/papercut/motion/symbol/symbol-scene.ts
+// 유닛을 마친 순간 — 기중기가 새 조각 하나를 가져와 크게 보여 준 뒤 섬의 상징물에 붙인다. 레벨의 여섯째면 지어진 데까지가 한 번 살아 움직인다(풍차가 돌고, 기차가 나아가고, 건반이 차례로 울린다).
+// 조각 그림은 그래픽 세션의 원화다(art-src/game/symbol/make_symbols.py 가 모은다). 몇째 조각인지는 부모가 넘기고, 여기서는 아무것도 저장하지 않는다.
+import type { Sprite, Texture } from 'pixi.js'
+import { makeBodyKit, BODY_RIG } from '../body/parts'
+import { fitStage } from '../castle/gate-scene'
+import { SequencePlayer, type PartSpec, type Sequence, type Step } from '../castle/sequence'
+import { EASE, Tweens } from '../castle/tweens'
+import { ambientScale, seeded, type Feature } from '../core'
+import { makeMachineKit } from '../machine/parts'
+import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
+import type { SceneContext } from '../PixiStage'
+import { friendRig, type FriendInput } from '../rig/friend-rig'
+import { pipRig } from '../rig/pip-rig'
+import { SYMBOLS, viewOf, type SymbolIsland } from './plan'
+import sequences from './symbol-sequences.json'
+
+/** atlas = 그 섬의 조각 한 장(<이름>-atlas). 핍은 관절 핍(body-atlas), 갈고리와 색종이는 기계 부품(machine-atlas) */
+export type SymbolAssets = { atlas: string; pip: string; machine: string; sky: string; field: string; /** 그 섬의 친구(있는 섬만) */ friend?: FriendInput }
+export const SYMBOL_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
+export const SYMBOL_CATALOG: Record<string, PartSpec> = {
+  crane: { moves: ['bring', 'place'], uses: ['growth', 'learn', 'story'] },
+  piece: { moves: ['set'], uses: ['growth'] },
+  symbol: { moves: ['alive'], uses: ['growth'] },
+  pip: { moves: ['look', 'cheer'], uses: ['learn', 'story', 'growth'] },
+  line: { moves: ['say'], uses: ['growth'] },
+}
+export const GROUND = 640
+/** 상징물이 서는 자리와 채울 넓이 · 새 조각을 크게 보여 주는 자리 */
+export const SITE = { x: 772, w: 620, h: 500 } as const
+export const SHOW = { x: 470, y: 330, size: 210 } as const
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k, clamp = (k: number) => Math.min(1, Math.max(0, k))
+/** 한 번 솟았다 내려오는 물결: i 번째가 조금씩 늦게 */
+export const ripple = (k: number, i: number, n: number) => Math.sin(Math.PI * clamp((k * 1.5 - (i / Math.max(1, n)) * 0.9) / 0.6))
+
+export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { assets: SymbolAssets; island: SymbolIsland; /** 이번 것까지 붙은 조각 수(1~30) */ n: number; picture?: string; /** 실로폰 건반 하나가 울릴 때(0~4) */ note?: (step: number) => void }): Promise<ShellHandle> {
+  const { PIXI, root, size, reduced } = ctx
+  const A = input.assets, plan = SYMBOLS[input.island], n = Math.min(30, Math.max(1, Math.round(input.n))), urls = [A.atlas, A.pip, A.machine, A.sky, A.field, ...(input.picture ? [input.picture] : []), ...(A.friend ? [A.friend.atlas] : [])]
+  await PIXI.Assets.load(urls)
+  const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), body = makeBodyKit(PIXI, tex(A.pip)), tools = makeMachineKit(PIXI, tex(A.machine)), sheet = tex(A.atlas)
+  const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
+  const world = new PIXI.Container(), back = new PIXI.Container(), site = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
+  root.addChild(sky, field, world); world.addChild(back, site, front, fx)
+
+  // ── 상징물: 붙은 조각은 제자리에, 새 조각은 갈고리에 ──
+  const view = viewOf(plan, n, SITE), at = (i: number) => ({ x: SITE.x + (plan.pieces[i].cx - view.x) * view.zoom, y: GROUND + (plan.pieces[i].cy - view.y) * view.zoom })
+  const cut = (i: number) => { const p = plan.pieces[i], s = new PIXI.Sprite(new PIXI.Texture({ source: sheet.source, frame: new PIXI.Rectangle(p.x, p.y, p.w, p.h) })); s.anchor.set(0.5); return s }
+  const pieces = Array.from({ length: n }, (_, i) => { const s = cut(i), p = at(i); s.scale.set(view.zoom); s.position.set(p.x, p.y); site.addChild(s); return s })
+  const fresh = pieces[n - 1], home = at(n - 1), P = plan.pieces[n - 1], bigZoom = Math.min(SHOW.size / Math.max(P.w, P.h), 2.2)
+  // 새 조각이 들어갈 자리를 옅게
+  const slot = cut(n - 1); slot.scale.set(view.zoom); slot.position.set(home.x, home.y); slot.tint = 0x27506b; slot.alpha = 0.22; site.addChildAt(slot, n - 1)
+  // 그늘은 땅에 닿은 조각의 너비만큼
+  const wide = pieces.filter((s, i) => at(i).y + s.height / 2 > GROUND - 24).reduce((m, s) => ({ a: Math.min(m.a, s.x - (s.width / 2)), b: Math.max(m.b, s.x + s.width / 2) }), { a: 9999, b: -9999 })
+  back.addChild(new PIXI.Graphics().ellipse((wide.a + wide.b) / 2, GROUND + 2, (wide.b - wide.a) / 2 + 14, 13).fill({ color: 0x2c4a1c, alpha: 0.26 }))
+
+  // ── 갈고리 · 줄 · 낱말 그림표 ──
+  const hook = new PIXI.Container(), rope = new PIXI.Graphics().rect(-3, -1200, 6, 1200).fill(0x5b3516), claw = tools.sprite('hook', 0.5, 0); claw.scale.set(claw.scale.x * 0.8)
+  const sling = new PIXI.Graphics()
+  hook.addChild(sling, rope, claw); front.addChild(hook)
+  const card = new PIXI.Container(); hook.addChild(card)
+  if (input.picture) { // 방금 마친 유닛의 낱말. 조각의 이름이 아니라는 것이 보이게 따로 단 종이표
+    const t = tex(input.picture), pic = new PIXI.Sprite(t); pic.anchor.set(0.5); pic.scale.set(84 / Math.max(t.width, t.height)); pic.y = 74
+    card.addChild(new PIXI.Graphics().roundRect(-56, 28, 116, 104, 14).fill({ color: 0x4a3018, alpha: 0.2 }), new PIXI.Graphics().roundRect(-58, 22, 116, 104, 14).fill(0xfffaf0), pic)
+  }
+  let carry: { x: number; y: number; z: number } = { x: SHOW.x, y: -260, z: bigZoom }, held = true
+  const hang = (swing: number) => { const top = (P.h * carry.z) / 2; fresh.position.set(carry.x + swing * 26, carry.y); fresh.scale.set(carry.z); fresh.rotation = swing * 0.09; hook.position.set(carry.x, carry.y - top - 96); hook.rotation = -swing * 0.03; const hw = (P.w * carry.z) * 0.34; sling.clear().moveTo(swing * 26 - hw, 100).lineTo(0, 56).lineTo(swing * 26 + hw, 100).stroke({ width: 4, color: 0x8a5a2c })
+    // 그림표는 조각을 가리지 않게 그 왼쪽에
+    const cx = -(P.w * carry.z) / 2 - 78; card.position.set(cx, 66); if (input.picture) sling.moveTo(0, 6).lineTo(cx, 90).stroke({ width: 3, color: 0x8a5a2c }) }
+
+  // ── 핍 ──
+  const pip = pipRig(PIXI, BODY_RIG, body.sprite, 330), feet = { x: 196, y: GROUND }; pip.view.position.set(feet.x, feet.y)
+  const shade = new PIXI.Graphics().ellipse(feet.x, GROUND, 70, 10).fill({ color: 0x2c4a1c, alpha: 0.28 }); back.addChild(shade); front.addChildAt(pip.view, 0)
+  const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 270) : null, spot = { x: 1060, y: GROUND + 6 }
+  if (pal) { back.addChild(new PIXI.Graphics().ellipse(spot.x, spot.y, 58, 9).fill({ color: 0x2c4a1c, alpha: 0.28 })); front.addChildAt(pal.view, 0); pal.view.position.set(spot.x, spot.y) }
+  let joy = 0, clock = 0
+  const pose = () => {
+    if (pal) { pal.pose(clock, { joy, look: held ? -1 : -0.4, still: reduced }); pal.view.y = spot.y - (feet.y - pip.view.y) * 0.8 }
+    pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), up = joy
+    pip.joint('head').rotation = 0.018 * b + (held ? -0.05 + 0.07 * clamp((carry.x - SHOW.x) / 300) : 0); pip.joint('tail').rotation = 0.05 * b + 0.12 * up * Math.sin(clock * 9)
+    if (held) { pip.front('arm-upper-r', true); pip.joint('arm-upper-r').rotation = -1.35; pip.joint('arm-lower-r').rotation = -0.2 + 0.08 * b } // 저기 — 조각을 가리킨다
+    if (up > 0) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.joint(`arm-upper-${s}`).rotation = d * 1.3 * up; pip.joint(`arm-lower-${s}`).rotation = d * up * (0.3 + 0.3 * Math.sin(clock * 9)) } pip.mouth('mouthOpen') }
+  }
+
+  // ── 살아 움직임 ──
+  /** 늘 옅게 움직이는 크기(0~1)와 한 번의 큰 움직임 k(0→1) */
+  let alive = -1, since = 0
+  const played = new Set<number>()
+  const live = () => {
+    const set = held ? n - 1 : n, amb = ambientScale(io.listening(), reduced) * 0.5, k = alive < 0 ? 0 : alive, big = alive < 0 ? 0 : Math.sin(Math.PI * clamp(k)), Z = view.zoom
+    // 떨어져 선 것이 많은 섬에서는 통째로 물결치지 않는다(집이 떠 보인다)
+    const hopOf = input.island <= 2 ? 15 : input.island === 4 ? 6 : input.island === 5 && set <= 6 ? 12 : 0
+    for (let i = 0; i < set; i++) { const s = pieces[i], p = at(i); s.position.set(p.x, p.y); s.rotation = 0; s.scale.set(Z); if (alive >= 0) s.y -= hopOf * ripple(k, i, set) }
+    const has = (l: number, u: number) => (l - 1) * 6 + u - 1 < set, el = (l: number, u: number) => pieces[(l - 1) * 6 + u - 1]
+    const around = (l: number, us: readonly number[], c: { x: number; y: number }, a: number) => { for (const u of us) if (has(l, u)) { const s = el(l, u), p = at((l - 1) * 6 + u - 1), dx = p.x - c.x, dy = p.y - c.y; s.position.set(c.x + dx * Math.cos(a) - dy * Math.sin(a), c.y + dx * Math.sin(a) + dy * Math.cos(a)); s.rotation = a } }
+    // 붙기 전에는 돌지 않는다 — 돌아간 날개 사이로 새 날개가 어긋나 붙지 않게
+    const turn = (held || reduced ? 0 : (clock - since) * 0.35) + (alive < 0 ? 0 : 2 * Math.PI * EASE.inOut(clamp(k)))
+    switch (input.island) {
+      case 1: // 소라: 바람길이 너울거리고 깃발이 나부끼고 나팔이 까딱인다
+        for (let u = 1; u <= 6; u++) if (has(3, u)) { const s = el(3, u), a = Math.sin(clock * 3 + u * 0.7) * (amb + big); s.x += 5 * a; s.scale.x = Z * (1 + 0.05 * a) }
+        for (let u = 2; u <= 5; u++) if (has(5, u)) el(5, u).skew.y = 0.1 * Math.sin(clock * 5 + u) * (amb + big)
+        around(4, [1, 2, 3, 4, 5, 6], at(18), 0.07 * big * Math.sin(k * 6 * Math.PI))
+        break
+      case 2: if (has(5, 6)) el(5, 6).skew.y = 0.12 * Math.sin(clock * 4) * (amb + big); break // 탑: 물결은 위의 ripple, 꼭대기 깃발
+      case 3: { // 다리: 건반이 왼쪽부터 한 칸씩 울린다. 채가 까딱인다
+        const bars: Sprite[] = []; for (let l = 1; l <= 4; l++) for (let u = 3; u <= 6; u++) if (has(l, u)) bars.push(el(l, u))
+        if (alive >= 0) { bars.forEach((s, i) => { const j = clamp((k * 1.15 - i / bars.length) * 5); s.y -= 26 * Math.sin(Math.PI * j); if (j > 0 && !played.has(i)) { played.add(i); if (!reduced) input.note?.(i % 5) } }) }
+        for (const u of [3, 4]) if (has(5, u)) el(5, u).rotation = 0.14 * big * Math.sin(k * 10 * Math.PI + u)
+        break
+      }
+      case 4: // 풍차: 날개 넷이 축을 돌고 톱니가 맞물려 돈다
+        if (has(3, 2)) around(3, [3, 4, 5, 6], at(13), turn)
+        for (let u = 1; u <= 6; u++) if (has(4, u)) el(4, u).rotation = (u % 2 ? 1 : -1) * turn * 0.9
+        break
+      case 5: { // 기차역: 바퀴가 구르고 기차가 앞뒤로 나아간다. 신호등이 차례로 밝다
+        const go = alive < 0 ? 0 : -34 * Math.sin(2 * Math.PI * clamp(k)); for (let u = 1; u <= 6; u++) if (has(3, u)) { const s = el(3, u); s.x += go; if (u >= 4) s.rotation = go / 14 }
+        for (let u = 4; u <= 6; u++) if (has(2, u)) { const lit = Math.floor(clock * 1.4) % 3 === u - 4; el(2, u).tint = lit || reduced ? 0xffffff : 0xb8a9a9 }
+        break
+      }
+    }
+  }
+
+  const off = new Set<Feature>(), bits: { s: Sprite; vx: number; vy: number; g: number; spin: number; life: number; max: number }[] = []
+  const burst = (kind: 'puff' | 'confetti', x: number, y: number, c: number, spread: number) => {
+    if (reduced || off.has('particles')) return
+    for (let i = 0; i < c; i++) { const s = tools.sprite(kind === 'puff' ? 'puff' : (['bitA', 'bitB', 'bitC'] as const)[i % 3]); s.position.set(x + (rnd() - 0.5) * spread, y); s.scale.set(s.scale.x * (0.5 + rnd() * 0.7)); fx.addChild(s); const a = -Math.PI * (0.1 + 0.8 * rnd()), v = kind === 'puff' ? 60 + rnd() * 70 : 220 + rnd() * 260; bits.push({ s, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: kind === 'puff' ? 0 : 560, spin: (rnd() - 0.5) * 8, life: 0, max: kind === 'puff' ? 0.6 : 1.4 }) }
+  }
+  const over = (instant: boolean, dur: number, on: (k: number) => void, ease: (t: number) => number) => { if (instant) on(1); else { on(ease(0)); void tw.run(dur, on, ease) } }
+  const perform = (s: Step, instant: boolean, hooks: ShellHooks) => {
+    if (!instant && s.sound) hooks.sound(s.sound)
+    switch (`${s.part}.${s.move}`) {
+      case 'line.say': if (!instant) hooks.say(); break
+      case 'pip.look': break
+      case 'pip.cheer': over(instant, 0.22, k => { joy = k }, EASE.out); if (!instant) void tw.run(0.5, k => { pip.view.y = feet.y - 46 * Math.sin(Math.PI * k) }, EASE.linear); break
+      case 'crane.bring': over(instant, 0.62, k => { carry = { x: SHOW.x, y: lerp(-260, SHOW.y, k), z: bigZoom } }, EASE.out); break
+      case 'crane.place': { const y0 = SHOW.y; over(instant, 0.58, k => { const e = EASE.inOut(k); carry = { x: lerp(SHOW.x, home.x, e), y: lerp(y0, home.y, EASE.in(k)) - 70 * Math.sin(Math.PI * k), z: lerp(bigZoom, view.zoom, e) } }, EASE.linear); break }
+      case 'piece.set': {
+        held = false; since = clock; slot.visible = false; const y0 = hook.y; fresh.rotation = 0; over(instant, 0.45, k => { hook.y = y0 - 900 * k }, EASE.in)
+        if (!instant) { burst('puff', home.x, home.y + (P.h * view.zoom) / 2, 8, P.w * view.zoom); void tw.run(0.32, k => { const q = Math.sin(Math.PI * k); fresh.scale.set(view.zoom * (1 + 0.14 * q), view.zoom * (1 - 0.12 * q)) }, EASE.linear) }
+        break
+      }
+      case 'symbol.alive': if (reduced || instant) break; played.clear(); burst('confetti', SITE.x, GROUND - 260, 26, 420); void tw.run(1.55, k => { alive = k >= 1 ? -1 : k }, EASE.linear); break
+    }
+  }
+  const relayout = (w: number, h: number) => {
+    const fit = fitStage(w, h)
+    world.position.set(fit.x, fit.y); world.scale.set(fit.scale)
+    let z = Math.max(w / 1500, h / 900, fit.scale * 1.05), y = fit.y + 548 * fit.scale
+    if (y - 558 * z > 0) y = 558 * z
+    if (y + 342 * z < h) z = Math.max(z, (h - y) / 342)
+    for (const s of [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) }
+    io.onFit(fit)
+  }
+  const s0 = size(); relayout(s0.w, s0.h)
+  /** 짧은 판은 조각이 이미 매달린 데서 시작한다 */
+  const draw = () => { pose(); live(); if (held) hang(reduced ? 0 : Math.sin(clock * 3.1) * 0.5) }
+  draw()
+  let player: SequencePlayer | null = null
+  return {
+    urls, used: () => ['symbol', ...tools.used()], ambient: reduced ? [] : ['breath', 'symbol'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
+    shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null },
+    tick(dt) {
+      clock += dt; draw(); tw.advance(dt); player?.advance(dt); shade.alpha = Math.max(0.3, 1 - (feet.y - pip.view.y) / 160)
+      for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
+    },
+    play(name, hooks) { return new Promise<void>(res => { const q = SYMBOL_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } if (name.endsWith('short')) carry = { x: SHOW.x, y: SHOW.y, z: bigZoom }; player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    skip() { if (player) { tw.finish(); player.skip() } },
+  }
+}

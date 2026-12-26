@@ -148,13 +148,15 @@ describe('정답 공개 경로(2026-10-24 P1~P5)', () => {
     expect(theater.match(/requestReveal\(/g)?.length).toBe(7)
     const reopen = theater.slice(theater.indexOf('const reopenContrast = () => {'), theater.indexOf('const contrastPlan = useMemo'))
     expect(reopen.match(/requestReveal\('judgment_scene'\)/g)?.length).toBe(1)
-    //   선언 1 + 단추 2(전에 판단한 문항 · 전에 「바로 해설 보기」 로 건너뛴 문항 — 2026-11-15) — 둘 다 누른 단추의 처리기
-    expect(theater.match(/reopenContrast/g)?.length).toBe(3)
-    expect(theater.match(/onClick=\{reopenContrast\}/g)?.length).toBe(2)
+    //   선언 1 + 단추 4(전에 판단한 문항 · 전에 「바로 해설 보기」 로 건너뛴 문항 — 2026-11-15 · 단계 안내의 「대조 열기」 둘 — 2026-11-25) — 모두 누른 단추의 처리기
+    expect(theater.match(/onClick=\{reopenContrast\}/g)?.length).toBe(4)
+    expect(theater.match(/reopenContrast/g)?.length).toBe(5)
     const skipTo = theater.slice(theater.indexOf('const skipToContrast = () => {'), theater.indexOf('const reopenContrast = () => {'))
     expect(skipTo.match(/requestReveal\('judgment_scene'\)/g)?.length).toBe(1)
-    expect(theater.match(/skipToContrast/g)?.length).toBe(2)
+    //   선언 1 + onSkip 1 + 단계 안내의 「해설 먼저 열고 대조」 단추 1
+    expect(theater.match(/skipToContrast/g)?.length).toBe(3)
     expect(theater).toMatch(/onSkip=\{skipToContrast\}/)
+    expect(theater).toMatch(/onClick=\{skipToContrast\}/)
     expect(theater).not.toMatch(/useEffect\(\(\) => \{[^}]*requestReveal/)
     // 받은 공개 자료는 컴포넌트 상태에만 — 저장소에 쓰지 않는다(기존 REVEAL_KEY 는 공개 시각 기록 재전송 대기열이고 정답 자료가 아니다)
     expect(reveal).not.toMatch(/setItem|localStorage|sessionStorage|indexedDB/)

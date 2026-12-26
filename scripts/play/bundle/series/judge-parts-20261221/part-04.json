@@ -1,0 +1,500 @@
+{
+ "schema": "vocaflow/play-series-judge-input@1",
+ "proposals_file": "scripts/play/bundle/series/proposals-20261221.json",
+ "series_count": 10,
+ "series": [
+  {
+   "series_id": "author:venkatramana-gowda",
+   "kind": "author",
+   "name": "Venkatramana Gowda",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+     "proposed_order": 1,
+     "title": "The Day the Vegetables Came to School",
+     "source": "lets_read",
+     "authors_all": [
+      "Venkatramana Gowda"
+     ],
+     "illustrators": [
+      "Padmanabh"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "The Day the Vegetables Came to School (English), written by Venkatramana Gowda, illustrated by Padmanabh, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/678-the-day-the-vegetables-came-to-school.",
+     "description": "Raju cannot believe his eyes. On his way to school, he sees vegetables of all shapes and sizes also headed there, carrying their schoolbags and water bottles! What’s more, no one else, including his teacher, seems surprised to see them. Whatever is going on?",
+     "island_level": 4,
+     "word_count": 458,
+     "proposal_reason": "첫 글쓴이 Venkatramana Gowda"
+    },
+    {
+     "book_id": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+     "proposed_order": 2,
+     "title": "The Hare & the Tortoise (Again!)",
+     "source": "lets_read",
+     "authors_all": [
+      "Venkatramana Gowda"
+     ],
+     "illustrators": [
+      "Padmanabh"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "The Hare & the Tortoise (Again!) (English), written by Venkatramana Gowda, illustrated by Padmanabh, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/ac2bb174-d934-4220-9856-e4a818c4efa5?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/798-the-hare-the-tortoise-again.",
+     "description": "Remember how the slow and steady tortoise beat the arrogant hare in that great race long ago?     Now the two are back together again, and they have a task to complete. Each knows that he cannot do it without the other, but can these two big rivals work together?",
+     "island_level": 4,
+     "word_count": 465,
+     "proposal_reason": "첫 글쓴이 Venkatramana Gowda"
+    },
+    {
+     "book_id": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+     "proposed_order": 3,
+     "title": "The Generous Crow",
+     "source": "lets_read",
+     "authors_all": [
+      "Venkatramana Gowda"
+     ],
+     "illustrators": [
+      "Padmanabh"
+     ],
+     "publisher": "Pratham Books",
+     "categories": [],
+     "credit_line": "The Generous Crow (English), written by Venkatramana Gowda, illustrated by Padmanabh, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/0df15b56-e6b9-4f89-b4c5-ae11511d3ded?bookLang=4846240843956224, originally published at https://storyweaver.org.in/.",
+     "description": "The crow is not beautiful. He can neither sing as sweetly as a cuckoo nor dance as gracefully as a peacock. But he has one unique quality that we can all learn from. Read the book to find out what it is!",
+     "island_level": 5,
+     "word_count": 656,
+     "proposal_reason": "첫 글쓴이 Venkatramana Gowda"
+    }
+   ]
+  },
+  {
+   "series_id": "author:alisha-berger",
+   "kind": "author",
+   "name": "Alisha Berger",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "93dfbdba-83aa-4034-b100-35b09eed6494",
+     "proposed_order": 1,
+     "title": "Animal Hide-and-Seek",
+     "source": "lets_read",
+     "authors_all": [
+      "Alisha Berger"
+     ],
+     "illustrators": [
+      "Huynh Vu Tuong"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Animal Hide-and-Seek (English), written by Alisha Berger, illustrated by Huynh Vu Tuong, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/4e6a8d74-53f0-46f7-9162-4e44ec20fe7c?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/22889-hide-and-seek.",
+     "description": "Shy Rhino is invited to play hide-and-seek with Gecko and the other animals. Follow her to join the fun!",
+     "island_level": 5,
+     "word_count": 410,
+     "proposal_reason": "첫 글쓴이 Alisha Berger"
+    },
+    {
+     "book_id": "411320d6-bf84-4e7f-855a-4e3da47d6a5d",
+     "proposed_order": 2,
+     "title": "Tra's Red Bean Plant",
+     "source": "lets_read",
+     "authors_all": [
+      "Alisha Berger"
+     ],
+     "illustrators": [
+      "Phạm Hùng Vinh"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Tra's Red Bean Plant (English), written by Alisha Berger, illustrated by Phạm Hùng Vinh, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/3160d134-c501-4612-9906-fa5abc8c8db8?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/23466-tra-s-red-bean-plant.",
+     "description": "Tra is excited about her birthday gift. It's three red bean seeds and a book about gardening. She plants her seeds and waters them daily. But for some reason her plant begins to droop. What could be wrong?",
+     "island_level": 3,
+     "word_count": 412,
+     "proposal_reason": "첫 글쓴이 Alisha Berger"
+    }
+   ]
+  },
+  {
+   "series_id": "author:anuradha",
+   "kind": "author",
+   "name": "Anuradha",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+     "proposed_order": 1,
+     "title": "Muna and Milan's Game",
+     "source": "lets_read",
+     "authors_all": [
+      "Anuradha"
+     ],
+     "illustrators": [
+      "Bandana Tulachan"
+     ],
+     "publisher": "Room to Read",
+     "categories": [],
+     "credit_line": "Muna and Milan's Game (English), written by Anuradha, illustrated by Bandana Tulachan, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/6a87ea07-765f-4afd-a8ca-e7a060404c48?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/54706-muna-r-milan-ko-khel.",
+     "description": "Muna and Milan have returned home after visiting the zoo. They are enjoying pretending to be the animals that they saw there. What animals do you think they visited?",
+     "island_level": 2,
+     "word_count": 66,
+     "proposal_reason": "첫 글쓴이 Anuradha"
+    },
+    {
+     "book_id": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+     "proposed_order": 2,
+     "title": "We Are All Nepali",
+     "source": "lets_read",
+     "authors_all": [
+      "Anuradha"
+     ],
+     "illustrators": [
+      "Suman Maharjan"
+     ],
+     "publisher": "The Asia Foundation - Let's Read",
+     "categories": [],
+     "credit_line": "We Are All Nepali (English), written by Anuradha, illustrated by Suman Maharjan, published by The Asia Foundation - Let's Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/27ba0bcb-51f2-48ea-84c9-b289bf25264f?bookLang=4846240843956224",
+     "description": "Join Aliza at her brother's school fair and learn about the various ethnic groups of Nepal and the festivals they celebrate. ",
+     "island_level": 2,
+     "word_count": 256,
+     "proposal_reason": "첫 글쓴이 Anuradha"
+    }
+   ]
+  },
+  {
+   "series_id": "author:athieno-gertrude",
+   "kind": "author",
+   "name": "Athieno Gertrude",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+     "proposed_order": 1,
+     "title": "Drum",
+     "source": "african_storybook",
+     "authors_all": [
+      "Athieno Gertrude",
+      "Owino Ogot"
+     ],
+     "illustrators": [
+      "Salim Kasamba"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Drum, written by Athieno Gertrude, translated by Owino Ogot, illustrated by Salim Kasamba, language: English, © African Storybook Initiative 2017, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=22191)",
+     "description": "A story about the uses of drums in Uganda among Jopadhola people. It mentions playing technique, description of sizes, and sounds.",
+     "island_level": 4,
+     "word_count": 206,
+     "proposal_reason": "첫 글쓴이 Athieno Gertrude"
+    },
+    {
+     "book_id": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+     "proposed_order": 2,
+     "title": "Skillful musicians",
+     "source": "african_storybook",
+     "authors_all": [
+      "Athieno Gertrude",
+      "Owino Ogot"
+     ],
+     "illustrators": [
+      "Salim Kasamba"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Skillful musicians, written by Athieno Gertrude, Owino Ogot, translated by Athieno Gertrude, Owino Ogot, illustrated by Salim Kasamba, language: English, © African Storybook Initiative 2017, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=22194)",
+     "description": "A story about musical instruments of the Jopadhola people of Uganda. It indicates the roles of the different musical instruments in the Jopadhola culture.",
+     "island_level": 5,
+     "word_count": 489,
+     "proposal_reason": "첫 글쓴이 Athieno Gertrude"
+    }
+   ]
+  },
+  {
+   "series_id": "author:bridget-krone",
+   "kind": "author",
+   "name": "Bridget Krone",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "76d2bd7b-c064-4601-990c-827b716647a5",
+     "proposed_order": 1,
+     "title": "I Can Dress Myself!",
+     "source": "lets_read",
+     "authors_all": [
+      "Bridget Krone"
+     ],
+     "illustrators": [
+      "Heidel Dedekind"
+     ],
+     "publisher": "Book Dash",
+     "categories": [],
+     "credit_line": "I Can Dress Myself! (English), written by Bridget Krone, illustrated by Heidel Dedekind, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/fa918224-5361-43ba-a036-42fee687fab6?bookLang=4846240843956224, originally published at https://bookdash.org/books/i-can-dress-myself-by-nontobeko-kunene-heidel-dedekind-and-bridget-krone/",
+     "description": "Come see what I have learned to do for myself!",
+     "island_level": 1,
+     "word_count": 0,
+     "proposal_reason": "첫 글쓴이 Bridget Krone"
+    },
+    {
+     "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+     "proposed_order": 2,
+     "title": "My Little Garden",
+     "source": "lets_read",
+     "authors_all": [
+      "Bridget Krone"
+     ],
+     "illustrators": [
+      "Megan Lotter"
+     ],
+     "publisher": "Book Dash",
+     "categories": [],
+     "credit_line": "My Little Garden (English), written by Bridget Krone, illustrated by Megan Lotter, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/19fbaaa8-8263-4763-8ca1-58655dca0862?bookLang=4846240843956224, originally published at https://bookdash.org/books/my-little-garden/.",
+     "description": "A little boy and his dad find a plot full of litter. Can they turn it into something wonderful?",
+     "island_level": 1,
+     "word_count": 0,
+     "proposal_reason": "첫 글쓴이 Bridget Krone"
+    }
+   ]
+  },
+  {
+   "series_id": "author:candice-dingwall",
+   "kind": "author",
+   "name": "Candice Dingwall",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+     "proposed_order": 1,
+     "title": "Little Ant's Big Plan",
+     "source": "storyweaver",
+     "authors_all": [
+      "Candice Dingwall",
+      "Candice  Dingwall"
+     ],
+     "illustrators": [
+      "Steven McKimmie"
+     ],
+     "publisher": "Book Dash",
+     "categories": [
+      "Adventure & Mystery",
+      "Animal Stories",
+      "Family & Friends",
+      "Fiction",
+      "Funny",
+      "Growing Up",
+      "Lifeskills",
+      "Read-Aloud Stories"
+     ],
+     "credit_line": "Little Ant's Big Plan (English), written by Candice Dingwall, illustrated by Steven McKimmie, published by Book Dash, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "description": null,
+     "island_level": 3,
+     "word_count": 202,
+     "proposal_reason": "첫 글쓴이 Candice Dingwall"
+    },
+    {
+     "book_id": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+     "proposed_order": 2,
+     "title": "My Special Hair",
+     "source": "book_dash",
+     "authors_all": [
+      "Candice Dingwall"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“My Special Hair”. Written by Candice Dingwall. Illustrated by Jess Jardim-Wedepohl. Designed by Renate van Rensburg. Edited by Kelly Norwood-Young. Book Dash (https://bookdash.org/books/my-special-hair/) — CC BY 4.0",
+     "description": "A story about my special hair. How special it can be. So many types of special hair. Just look around, you’ll see.",
+     "island_level": 2,
+     "word_count": 287,
+     "proposal_reason": "첫 글쓴이 Candice Dingwall"
+    }
+   ]
+  },
+  {
+   "series_id": "author:caren-echesa",
+   "kind": "author",
+   "name": "Caren Echesa",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+     "proposed_order": 1,
+     "title": "I know colours",
+     "source": "african_storybook",
+     "authors_all": [
+      "Caren Echesa",
+      "Nina Orange"
+     ],
+     "illustrators": [
+      "Jesse Breytenbach"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "I know colours, written by Caren Echesa, adapted by Nina Orange, illustrated by Jesse Breytenbach, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=10473)",
+     "description": "A wordless story showing the colours red,  yellow,  blue,  orange,  green and purple.",
+     "island_level": 1,
+     "word_count": 0,
+     "proposal_reason": "첫 글쓴이 Caren Echesa"
+    },
+    {
+     "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+     "proposed_order": 2,
+     "title": "Seven Colours in a Rainbow",
+     "source": "african_storybook",
+     "authors_all": [
+      "Caren Echesa"
+     ],
+     "illustrators": [
+      "Jesse Breytenbach"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Seven colours in a rainbow, written by Caren Echesa, adapted by African Storybook, Jane Taylor, illustrated by Jesse Breytenbach, language: English, © African Storybook Initiative 2015, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=19760)",
+     "description": "This story introduces numbers as well as colours. (Also available at Level 2.).",
+     "island_level": 2,
+     "word_count": 73,
+     "proposal_reason": "첫 글쓴이 Caren Echesa"
+    }
+   ]
+  },
+  {
+   "series_id": "author:clare-verbeek",
+   "kind": "author",
+   "name": "Clare Verbeek",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+     "proposed_order": 1,
+     "title": "What type of teeth?",
+     "source": "african_storybook",
+     "authors_all": [
+      "Clare Verbeek",
+      "Thembani Dladla",
+      "Zanele Buthelezi"
+     ],
+     "illustrators": [
+      "Rob Owen"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "What type of teeth?, written by Clare Verbeek, Thembani Dladla, Zanele Buthelezi, translated by Clare Verbeek, Thembani Dladla, Zanele Buthelezi, illustrated by Rob Owen, language: English, © School of Education and Development (Ukzn) and African Storybook Initiative 2007, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=9653)",
+     "description": "Some animals have sharp teeth for biting. Other animals have flat teeth for grinding. Some animals don\\'t have any teeth. What about you?",
+     "island_level": 2,
+     "word_count": 51,
+     "proposal_reason": "첫 글쓴이 Clare Verbeek"
+    },
+    {
+     "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+     "proposed_order": 2,
+     "title": "Counting animals",
+     "source": "african_storybook",
+     "authors_all": [
+      "Clare Verbeek",
+      "Thembani Dladla",
+      "Zanele Buthelezi"
+     ],
+     "illustrators": [
+      "Rob Owen"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Counting animals, written by Clare Verbeek, Thembani Dladla, Zanele Buthelezi, illustrated by Rob Owen, language: English, © School of Education and Development (UKZN) and African Storybook Initiative 2007, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=9671)",
+     "description": "All the animals are thirsty. Count them as they go to drink water.",
+     "island_level": 2,
+     "word_count": 74,
+     "proposal_reason": "첫 글쓴이 Clare Verbeek"
+    }
+   ]
+  },
+  {
+   "series_id": "author:connie-makgabo",
+   "kind": "author",
+   "name": "Connie Makgabo",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "84548a25-b29a-463e-a88b-d8324fdd6cdf",
+     "proposed_order": 1,
+     "title": "Talking about the earth",
+     "source": "african_storybook",
+     "authors_all": [
+      "Connie Makgabo",
+      "African Storybook"
+     ],
+     "illustrators": [
+      "Vusi Malindi"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Talking about the earth, written by Connie Makgabo, adapted by African Storybook, illustrated by Vusi Malindi, language: English, © African Storybook Initiative 2023, licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=51879)",
+     "description": "Noah and Nathan talk about our planet, the earth, why it is important for all living things, and why we should take care of it.",
+     "island_level": 2,
+     "word_count": 197,
+     "proposal_reason": "첫 글쓴이 Connie Makgabo"
+    },
+    {
+     "book_id": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+     "proposed_order": 2,
+     "title": "Why are flamingos pink?",
+     "source": "african_storybook",
+     "authors_all": [
+      "Connie Makgabo",
+      "African Storybook"
+     ],
+     "illustrators": [
+      "Anita Mani and Vijay Kumar Sethi"
+     ],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "Why are flamingos pink?, written by Connie Makgabo, translated by African Storybook, Connie Makgabo, illustrated by Anita Mani, Vijay Kumar Sethi, language: English, © African Storybook Initiative 2021, Pratham Books (images), licensed under CC BY 4.0, African Storybook (https://www.africanstorybook.org/read/readbook.php?id=36036)",
+     "description": "This story has some interesting facts about these colourful birds that can live in very salty conditions. There is also vocabulary about birds and their habitats. This storybook was inspired by \\'The dance of the flamingo\\',  published on StoryWeaver. (The writing and publishing of this storybook wa",
+     "island_level": 5,
+     "word_count": 349,
+     "proposal_reason": "첫 글쓴이 Connie Makgabo"
+    }
+   ]
+  },
+  {
+   "series_id": "author:corinne-lamoral-rosmarin",
+   "kind": "author",
+   "name": "Corinne Lamoral Rosmarin",
+   "proposed_order_basis": "word_count_asc",
+   "members": [
+    {
+     "book_id": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+     "proposed_order": 1,
+     "title": "The Great Tidy Up",
+     "source": "book_dash",
+     "authors_all": [
+      "Corinne Lamoral Rosmarin"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“The Great Tidy Up”. Written by Corinne Lamoral Rosmarin. Illustrated by Jess Jardim-Wedepohl. Designed by Ashlyn Atkinson. Edited by Margot Bertelsmann. Book Dash (https://bookdash.org/books/the-great-tidy-up/) — CC BY 4.0",
+     "description": "When Gogo takes a nap, Khwezi and Mzamo decide to tidy up. What could possibly go wrong?",
+     "island_level": 2,
+     "word_count": 137,
+     "proposal_reason": "첫 글쓴이 Corinne Lamoral Rosmarin"
+    },
+    {
+     "book_id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+     "proposed_order": 2,
+     "title": "Thato’s Birthday Surprise",
+     "source": "book_dash",
+     "authors_all": [
+      "Corinne Lamoral Rosmarin"
+     ],
+     "illustrators": [],
+     "publisher": null,
+     "categories": [],
+     "credit_line": "“Thato’s Birthday Surprise”. Written by Corinne Lamoral Rosmarin. Illustrated by Brad Cuzen. Designed by Jodi Houareau. Book Dash (https://bookdash.org/books/thatos-birthday-surprise/) — CC BY 4.0",
+     "description": "It is one week until Thato’s Birthday. His mama tells him he will have a big surprise. What will it be?",
+     "island_level": 3,
+     "word_count": 212,
+     "proposal_reason": "첫 글쓴이 Corinne Lamoral Rosmarin"
+    }
+   ]
+  }
+ ],
+ "part": 4
+}

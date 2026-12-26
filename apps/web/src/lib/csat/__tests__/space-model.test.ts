@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest'
 
 import DETAIL from '../trap-atlas-examples.json'
 
-import { ATLAS_TYPES, TRAPS, UNIVERSAL_MIN_TYPES } from '../trap-atlas'
+import { ATLAS_TYPES, TRAPS, isUniversal } from '../trap-atlas'
 import {
   EMPTY_SPACE_FILTER,
   PATTERN_VIEWBOX,
@@ -61,7 +61,7 @@ describe('작업 공간 — 표의 수는 코퍼스에서만 온다', () => {
   it('「유형을 가로지름」은 코퍼스의 경계와 같은 판정이다', () => {
     for (const row of traps) {
       const trap = TRAPS.find((t) => t.key === row.key)!
-      expect(`${row.key}:${row.live}`).toBe(`${row.key}:${trap.types >= UNIVERSAL_MIN_TYPES}`)
+      expect(`${row.key}:${row.live}`).toBe(`${row.key}:${isUniversal(trap)}`)
     }
   })
 

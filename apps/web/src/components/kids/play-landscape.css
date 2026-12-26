@@ -12,19 +12,19 @@
   }
 
   /* Keep the large library available without putting a second home above the course. */
-  .kids-root .play-guide-home:has(+.kids-home) {
+  .kids-root .play-guide-home:has(+:is(.kids-home,.pc-root)) {
     background:var(--pb-board);
     max-width:none;
     padding:8px 3vw;
     gap:12px;
   }
-  .kids-root .play-guide-home:has(+.kids-home) .guide-more {
+  .kids-root .play-guide-home:has(+:is(.kids-home,.pc-root)) .guide-more {
     display:inline-flex;align-items:center;gap:10px;min-height:64px;
     background:#42416a;color:white;border:0;border-radius:20px;
     padding:0 22px;font:700 18px system-ui;cursor:pointer;
   }
-  .kids-root .play-guide-home:has(+.kids-home) .folio-launch {background:#187965;border-radius:20px}
-  .kids-root .play-guide-home:has(+.kids-home):has(.guide-more[aria-expanded=false]) >
+  .kids-root .play-guide-home:has(+:is(.kids-home,.pc-root)) .folio-launch {background:#187965;border-radius:20px}
+  .kids-root .play-guide-home:has(+:is(.kids-home,.pc-root)):has(.guide-more[aria-expanded=false]) >
     :is(.play-guide-shelf,.play-guide-mail,.play-guide-home-book,.stem-launch) {display:none}
   .kids-root .play-guide-home+.kids-home.play-board {height:calc(100dvh - 80px)}
   .kids-root .kids-today-book-first {background:var(--pb-board)}
@@ -176,8 +176,8 @@
   .kids-root .kids-home.play-board .kids-card-thumb>svg.lucide {background:var(--play-paper);padding:10px;border-radius:50%;width:66px;height:66px}
   .kids-root .kids-home.play-board .kids-course-card[data-state=current]:not([data-kind=book]) .kids-card-thumb>* {scale:1.32}
   .kids-root .kids-home.play-board .kids-course-card[data-state=current] .kids-card-thumb {isolation:isolate}
-  .kids-root .play-guide-home:has(.guide-more[aria-expanded=true]) + .kids-home {display:none}
-  .kids-root .play-guide-home:has(+.kids-home):has(.guide-more[aria-expanded=true]) {
+  .kids-root .play-guide-home:has(.guide-more[aria-expanded=true]) + :is(.kids-home,.pc-root) {display:none}
+  .kids-root .play-guide-home:has(+:is(.kids-home,.pc-root)):has(.guide-more[aria-expanded=true]) {
     min-height:100dvh;align-content:start;align-items:center;gap:24px;
     background:var(--play-paper);padding:30px 6vw;color:var(--pb-ink);
   }

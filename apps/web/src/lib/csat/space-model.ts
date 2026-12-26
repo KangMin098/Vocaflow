@@ -16,8 +16,8 @@
 // ⚠️ `server-only` 를 들이지 않는다 — 표와 명령 상자가 클라이언트에서 다시 거르므로
 //    이 모듈이 브라우저 그래프에 들어간다(`trap-atlas.ts` 머리말과 같은 이유).
 
-import { ATLAS_TYPES, BRANCH_DETECTOR, BUILT_AT, CORPUS, RECENT_FROM, TRAPS, UNIVERSAL_MIN_TYPES, type TrapEntry, type TrapExample } from './trap-atlas'
-import { lureName, OTHER_BRANCH } from './method/lure-names'
+import { ATLAS_TYPES, BRANCH_DETECTOR, BUILT_AT, CORPUS, RECENT_FROM, TRAPS, UNIVERSAL_MIN_TYPES, isUniversal, type TrapEntry, type TrapExample } from './trap-atlas'
+import { lureName, lureSay, OTHER_BRANCH } from './method/lure-names'
 
 /**
  * 함정 → 예시 문항. 번들의 TRAPS.examples 는 비어 있다(Reveal Gate G3 — 문항 ↔ 함정 연결이 보류 문항의 오답 계열을 드러낸다).
@@ -116,7 +116,7 @@ export function typeRows(ex?: TrapExamples): SpaceRow[] {
       recent: type.recent,
       recentRatio: type.distractors > 0 ? type.recent / type.distractors : 0,
       example,
-      search: [type.name, type.id, ...traps.map((t) => t.key), example?.label ?? '', example ? String(example.no) : '']
+      search: [type.name, type.id, ...traps.flatMap((t) => [lureSay(t.key), t.key]), example?.label ?? '', example ? String(example.no) : '']
         .join(' ')
         .toLowerCase(),
       weight: type.items,
@@ -127,7 +127,7 @@ export function typeRows(ex?: TrapExamples): SpaceRow[] {
 /** 함정 32 — 행 하나가 「평가원이 오답을 만드는 한 가지 방법」이다. */
 export function trapRows(ex?: TrapExamples): SpaceRow[] {
   return TRAPS.map((trap, i) => {
-    const universal = trap.types >= UNIVERSAL_MIN_TYPES
+    const universal = isUniversal(trap)
     const example = examplesOf(trap, ex)[0] ?? null
     const share = pct(trap.n, CORPUS.named)
     const coverage = { label: `이름 붙은 오답의 ${share}%`, pct: share }
@@ -135,7 +135,8 @@ export function trapRows(ex?: TrapExamples): SpaceRow[] {
     return {
       key: trap.key,
       kind: 'trap' as const,
-      name: trap.key,
+      // 보이는 이름은 문항 도장 · 강의와 같은 말 — 갈래 원이름은 키로만 쓴다
+      name: lureSay(trap.key),
       tone: toneAt(i),
       live: universal,
       liveLabel: universal ? '유형을 가로지름' : '유형에 매임',
@@ -146,7 +147,7 @@ export function trapRows(ex?: TrapExamples): SpaceRow[] {
       recent: trap.recent,
       recentRatio: trap.n > 0 ? trap.recent / trap.n : 0,
       example: example ? { slug: example.slug, label: example.exam_label, no: example.no } : null,
-      search: [trap.key, ...examplesOf(trap, ex).map((e) => `${e.exam_label} ${e.no}`)].join(' ').toLowerCase(),
+      search: [lureSay(trap.key), trap.key, ...examplesOf(trap, ex).map((e) => `${e.exam_label} ${e.no}`)].join(' ').toLowerCase(),
       weight: trap.n,
     }
   }).sort((a, b) => b.weight - a.weight || a.name.localeCompare(b.name))
@@ -221,7 +222,7 @@ export function stepsFor(row: SpaceRow): SpaceStep[] {
     steps.push({
       title: '무엇으로 오답을 만드나',
       body: top.length
-        ? top.map((t) => `${t.key} ${t.n}`).join(' · ')
+        ? top.map((t) => `${lureSay(t.key)} ${t.n}`).join(' · ')
         : '이 유형은 아직 이름 붙은 오답이 없다 — 세어 둔 것이 없다는 뜻이지 함정이 없다는 뜻이 아니다.',
       tone: toneAt(0),
     })

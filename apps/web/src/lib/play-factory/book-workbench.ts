@@ -8,6 +8,7 @@
 // 원문 문장을 옮기지 않는다(판 본문은 우리가 새로 쓴 글). 낱말만 원문 쪽에서 고른다.
 
 import type { PlayEditionArtifact, PlayEditionKind } from '@vocaflow/library-pipeline/story'
+import { knowledgeWords } from '../play-content/word-tokens'
 
 /** 가리킬 수 없는 기능어 — 그림에서 짚을 물건·동작이 아니다. */
 export const FUNCTION_WORDS: ReadonlySet<string> = new Set(('a an the and or but so if of to in on at by for with from up down out off over under into onto is am are was were be been being do does did have has had ' +
@@ -34,7 +35,8 @@ export function pointCandidates(pageText: string, allowed: ReadonlySet<string>, 
   const unit = new Set(unitWords.map(w => w.toLowerCase()))
   const seen = new Set<string>()
   const found: string[] = []
-  for (const raw of pageText.match(/[A-Za-z’']+/g) ?? []) {
+  // 앎 판정(knowledgeWords) — Play 범위 안 낱말 고르기: 줄임꼴은 풀어 부분마다(it's → it·is), 굽은 따옴표도 같게.
+  for (const raw of knowledgeWords(pageText)) {
     const base = wordForms(raw).find(f => allowed.has(f))
     if (!base || base.length < 3 || FUNCTION_WORDS.has(base) || seen.has(base)) continue
     seen.add(base)

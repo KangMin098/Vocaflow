@@ -1,0 +1,26 @@
+/* apps/web/src/components/kids/papercut/motion/day/day-motion.css */
+/* 보는 이야기(책 앞 영상)와 「한 번 더」 성문 다리 층. 가로 패드(1180×820) 기준. */
+.pw-story { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: #1d1a2b; }
+.pw-video { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.pw-caption {
+  position: absolute; left: 50%; bottom: 5%; translate: -50% 0; margin: 0; max-width: 80%;
+  padding: 10px 22px; border-radius: 18px; background: rgb(29 26 43 / 0.72); color: #fff8ec;
+  font: 600 clamp(24px, 3.2vw, 38px)/1.25 Lora, Georgia, serif; text-align: center;
+  opacity: 0; transition: opacity var(--dur-fast, 180ms) ease;
+}
+.pw-caption[data-on] { opacity: 1; }
+.pw-skip { position: absolute; top: 16px; left: 16px; opacity: 0.72; }
+.pw-skip:focus-within { opacity: 1; }
+
+.pg-offer {
+  position: fixed; right: 24px; bottom: 24px; z-index: 30; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 64px; padding: 0 22px; border: 0; border-radius: 32px; background: #fff8ec; color: #2a2340;
+  font: 600 22px/1 Lora, Georgia, serif; box-shadow: 0 2px 0 rgb(42 35 64 / 0.25);
+}
+.pg-offer:focus-visible, .pg-close:focus-visible { outline: 4px solid #2a2340; outline-offset: 4px; }
+.pg-sheet { position: fixed; inset: 0; z-index: 70; background: #21364a; }
+.pg-close {
+  position: absolute; top: 16px; right: 16px; z-index: 5; display: grid; place-items: center;
+  width: 64px; height: 64px; border: 0; border-radius: 50%; background: #fff8ec; color: #2a2340;
+}
+@media (prefers-reduced-motion: reduce) { .pw-caption { transition-duration: 1ms; } }

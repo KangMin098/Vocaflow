@@ -1,0 +1,10 @@
+{
+  "word": "cup",
+  "rev": 1,
+  "note": "빨간 펠트 컵: 위가 넓은 몸통 껍질 · 두꺼운 입술 · 옆 고리 손잡이 · 세로 이음선 둘(원화 cup.png)",
+  "parts": [
+    { "id": "body", "prim": "lathe", "args": { "profile": [[0.024, 0.0], [0.029, 0.03], [0.034, 0.058]], "seg": 32, "thick": 0.003, "cap_bottom": true }, "mat": "felt", "color": "red", "seams": 3 },
+    { "id": "rim", "prim": "ring", "args": { "r": 0.0335, "tube": 0.0032, "seg": 40, "tseg": 10 }, "at": [0, 0, 0.058], "rot": [90, 0, 0], "mat": "felt", "color": "red" },
+    { "id": "handle", "prim": "ring", "args": { "r": 0.015, "tube": 0.0055, "seg": 28, "tseg": 12 }, "at": [0.044, 0, 0.032], "mat": "felt", "color": "red" }
+  ]
+}

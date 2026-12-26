@@ -14,7 +14,7 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './SummaryTool.module.css'
-import { lureAsk, trapLabel } from '@/lib/csat/method/lure-names'
+import { lureAsk, trapSay } from '@/lib/csat/method/lure-names'
 import { getCriteria } from '@/lib/csat/method/ledger'
 
 const SLOTS: Slot[] = ['A', 'B']
@@ -30,12 +30,12 @@ const SUMMARY = getCriteria('R-SUMMARY')
 const summaryCond = SUMMARY?.conditions[0] ? `${SUMMARY.conditions[0].when} — ${SUMMARY.conditions[0].then}` : null
 const FLAG_TEXT: Record<Flag['kind'], { title: string; why: string | null; limit: string | null }> = {
   polarity: {
-    title: '극성 반전 확인',
+    title: '방향 뒤집기 확인',
     why: lureAsk('R-SUMMARY', '방향·극성 뒤집기'),
-    limit: '극성이 같아도 비교 방향(more … than)이 뒤집히면 틀린다 — 극성만으로 결론 내리지 않는다.',
+    limit: '낱말의 좋고 나쁨이 같아도 비교 방향(more … than)이 뒤집히면 틀린다 — 그것만으로 결론 내리지 않는다.',
   },
   scope: {
-    title: '범위 과대 확인',
+    title: '부분을 전체로 확인',
     why: summaryCond,
     limit: '핵심 결론 문장 하나가 실제로 글 전체를 묶는 글도 있다 — 개수가 아니라 그 문장이 무엇을 대표하는지 본다.',
   },
@@ -275,7 +275,7 @@ function RevealView({ data, item, st, focus, onPoint }: { data: RevealData; item
       <ul className={s.revealChoices}>
         {data.choices.map((c) => (
           <li key={c.n} data-reveal-choice={c.n}>
-            <strong>{CIRCLED[c.n - 1]} {item.choices[c.n - 1]} — {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${trapLabel(c.trap)}` : ''}`}</strong>
+            <strong>{CIRCLED[c.n - 1]} {item.choices[c.n - 1]} — {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${trapSay(c.trap)}` : ''}`}</strong>
             {c.verdict === 'correct' ? (
               <p className={s.para}><RefText text={c.why_correct} units={item.units} active={focus} onRef={one} /></p>
             ) : (

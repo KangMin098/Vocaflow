@@ -46,7 +46,7 @@ export type KidsActivity =
   | ActivityKinds<'listen-find' | 'listen-move' | 'word-find', { target: KidsWord; choices: KidsWord[] }>
   | ActivityKinds<'listen-order' | 'picture-match' | 'word-bingo', { sequence: KidsWord[]; choices: KidsWord[] }>
   | (ActivityBase & { kind: 'listen-color'; target: KidsWord; palette: { id: string; color: string; audio: string; ko: string }[]; answer: string })
-  | (ActivityBase & { kind: 'sound-compare'; pair: [KidsWord, KidsWord] })
+  | (ActivityBase & { kind: 'sound-compare'; pair: [KidsWord, KidsWord]; /** 화면 전용(R16): 같은·다른 단추 좌우 — 발행본에는 없다. */ sides?: ['same', 'different'] | ['different', 'same'] })
   | ActivityKinds<'picture-card' | 'chant', { words: KidsWord[] }>
   | (ActivityBase & { kind: 'book'; ageBand?: 'kids'; credit?: { text: string; license: string }; guardian?: { talkKo: string; answerEn: string; missionKo: string }; pages: { image: string; imageAlt: string; audio: string; wordArt?: boolean; words: KidsWord[]; hotspots: { wordIndex: number; x: number; y: number }[]; line?: ReadAlongLine }[] })
 

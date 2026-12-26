@@ -13,6 +13,7 @@
 import { normalizeReasoningNote, NOTE_KEEP, type DissectionRecord, type ReasoningNote } from './dissect'
 import { mergeMeaningNotes, sameMeaningNotes } from './meaning-note'
 import { mergeSessions, sameSessions } from './learning-session'
+import { mergeImprint, sameImprint } from './imprint/board'
 
 export const DAY = 86_400_000
 /** 이 날수 이상 비었다가 오면 「공백 복귀」다. */
@@ -223,6 +224,8 @@ export function mergeDissection(local: DissectionRecord, server: DissectionRecor
     reasoningNotes: mergeReasoningNotes(older.reasoningNotes, newer.reasoningNotes),
     // 원문 이해 노트도 id 단위 — `...newer` 로 두면 늦게 쓴 기기가 다른 기기의 노트를 지운다
     ...(older.meaningNotes || newer.meaningNotes ? { meaningNotes: mergeMeaningNotes(older.meaningNotes, newer.meaningNotes) } : {}),
+    // 각인판 — 유형 단위(횟수는 큰 쪽 · lastAt 은 늦은 쪽과 그 due). `...newer` 로 두면 다른 기기의 떠올리기가 사라진다
+    ...(older.imprint || newer.imprint ? { imprint: mergeImprint(older.imprint, newer.imprint) } : {}),
     completed: uniqBy([...older.completed, ...newer.completed], (c) => `${c.id}|${c.at}`).sort((a, b) => a.at - b.at),
     formulas: [...formulas.values()],
     queue: [...newer.queue, ...olderOnlyQueue],
@@ -258,6 +261,7 @@ export function sameRecord(a: DissectionRecord, b: DissectionRecord): boolean {
     sameSessions(a.sessions, b.sessions) &&
     (a.explanations ?? []).length === (b.explanations ?? []).length &&
     sameMeaningNotes(a.meaningNotes, b.meaningNotes) &&
+    sameImprint(a.imprint, b.imprint) &&
     (a.reasoningNotes ?? []).length === (b.reasoningNotes ?? []).length &&
     (a.reasoningNotes ?? []).every((x, i) => x.updatedAt === b.reasoningNotes?.[i]?.updatedAt) &&
     (a.explanations ?? []).every((x, i) => x.compared === b.explanations?.[i]?.compared) &&

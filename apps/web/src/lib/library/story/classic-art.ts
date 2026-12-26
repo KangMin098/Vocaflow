@@ -2,6 +2,7 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import data from './classic-art.generated.json'
+import layouts from './classic-reviewed-layouts.json'
 import altCorrections from './classic-alt.json'
 import type { ClassicSource } from './classic-source'
 
@@ -13,8 +14,9 @@ interface Placement {
 }
 
 interface InheritedAsset {
+  unit_ids?: readonly string[]
   origin: string
-  illustration?: { sha256: string; alt_ko: string; width: number; height: number } | null
+  illustration?: { stage?: string; after_paragraph?: number; sha256: string; alt_ko: string; width: number; height: number } | null
 }
 
 type Edition = typeof data.editions[number]
@@ -96,6 +98,23 @@ export function matchesClassicArt(bookId: string | null, assets: readonly Inheri
     }
   }
   if (!inherited.length) return true
+  // 독립 검수로 확정한 재배치본은 책별로 회차·문단·순서·설명까지 일치해야 한다.
+  // 원서 전체를 쓰는 기존 판본 및 신규 그림 검사는 유지한다.
+  if (bookId && assets.length === inherited.length && Object.hasOwn(layouts, bookId)) {
+    const positions = inherited.map(({ unit_ids, illustration: image }) => [
+      unit_ids, image?.stage, image?.after_paragraph, image?.sha256, image?.width, image?.height, image?.alt_ko,
+    ])
+    if (altHash(JSON.stringify(positions)) === layouts[bookId as keyof typeof layouts]) {
+      return data.editions.some(edition => {
+        if (edition.bookId !== bookId) return false
+        const pages = new Map(pagesOf(edition).map(page => [page.sha256, page]))
+        return inherited.every(({ illustration: image }) => {
+          const page = image && pages.get(image.sha256)
+          return page && image && page.width === image.width && page.height === image.height
+        })
+      })
+    }
+  }
   return data.editions.some(edition => {
     if (edition.bookId !== bookId) return false
     const pages = pagesOf(edition)

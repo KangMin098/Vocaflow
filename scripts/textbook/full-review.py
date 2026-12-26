@@ -103,6 +103,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('id',type=uuid.UUID)
     ap.add_argument('--authorized-originals',action='store_true',required=True)
+    ap.add_argument('--unit',type=int,action='append',help='Review only the blocks covering these units and cache their votes. No volume proof is issued.')
     args=ap.parse_args()
     folder=base/str(args.id)
     raw=(folder/'volume.json').read_bytes()
@@ -127,12 +128,20 @@ def main():
     for i,u in enumerate(req['units'],1):
         tasks=[(str(j+1),t) for j,t in enumerate(u['steps'])]+[('A',u['a']),('B',u['b'])]
         transfer=foundation is not None and i>foundation
-        limit=8 if PROFILE['id']==33 and i>8 else 20 if PROFILE['id']==7 else 16 if PROFILE['id'] in (6,32,42) else 4 if PROFILE['id']==15 and i>=13 else 8 if PROFILE['id'] in (13,15,16,22) or transfer else 48
+        limit=12 if PROFILE['id']==34 else 8 if PROFILE['id']==33 and i>8 else 20 if PROFILE['id']==7 else 16 if PROFILE['id'] in (6,32,42) else 4 if PROFILE['id']==15 and i>=13 else 8 if PROFILE['id'] in (13,15,16,22) or transfer else 48
         split=(PROFILE['id']==33 and i==9) or (PROFILE['id']==23 and i in (27,28,29)) or (transfer and i==foundation+1)
         if not blocks or len(blocks[-1])+len(tasks)>limit or split:blocks.append({})
         for k,t in tasks:
             blocks[-1][str(i)+'-'+k]=dict(t,goal=u['goal'],teach=u['teach'],follow=u['follow'],target=u.get('headwords',[]))
-    if PROFILE['id'] in (6,7,13,15,16,22,23,27,28,29,32,33,37,42):
+    if args.unit:
+        if any(i<1 or i>len(req['units']) for i in args.unit):
+            raise ValueError('unknown unit')
+        chosen=[b for b in blocks if any(int(k.split('-')[0]) in args.unit for k in b)]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            for result in pool.map(lambda b:review(b,cache,secret),chosen):
+                print('partial only',result['ids'][0],[k for k,v in result['votes'][-1]['result']['checks'].items() if v!='pass'],flush=True)
+        return
+    if PROFILE['id'] in (6,7,13,15,16,22,23,27,28,29,32,33,34,37,42):
         # Independent blocks may finish out of order. The proof always follows manuscript order.
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             result=list(pool.map(lambda b: review(b,cache,secret),blocks))

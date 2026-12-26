@@ -47,7 +47,7 @@ async function seenFor(db: SupabaseClient, guardianId: string, childId: string):
   try {
     const result = await db.from('play_activity_receipts').select(PRIOR_RECEIPT_COLUMNS).eq('child_id', childId).eq('guardian_id', guardianId).range(0, 19999)
     if (result.error || !Array.isArray(result.data) || result.data.length >= 20000) return null
-    const catalog = await loadPlayCatalog()
+    const catalog = await loadPlayCatalog(childId)
     return seenMaterial(result.data as PriorReceiptRow[], [...catalog.courses, MOTTO_PILOT_COURSE])
   } catch { return null }
 }

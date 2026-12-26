@@ -1,0 +1,198 @@
+{
+ "round": "열리는 책 12차 §2 — 섬 2 보류 4편 다시 쓰기",
+ "record": "ai_review",
+ "rounds": [
+  {
+   "round": 1,
+   "claude": {
+    "model": "claude-opus-5-5",
+    "review": "ai_review",
+    "reviewed_at": "2026-12-24T00:00:00+09:00",
+    "stories": [
+     {
+      "id": "unit-fit2-i2-l07-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "그림 10쪽 모두 열어 봄: 웃는 왕(happy king)·파란 외투·파란 사진기·분홍/노랑 사탕·크림색 바탕에 빨간 하트와 분홍 뒷면 카드(red and pink는 바탕이 크림이라 약간 느슨하나 보이는 색)·노란 열쇠·케이크 없는 부엌(물음)·부엌+케이크 두 칸·노란 텐트+모닥불(camp)·왕+텐트 두 칸 — 두 카드 사이 소유·위치 관계 없음. 질문 선택지 2쪽(외투)·6쪽(열쇠)·9쪽(텐트) 서로 다르고 열쇠는 6쪽만."
+     },
+     {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "웃는 코끼리·두 팔 든 아이(arms up)·큰 귀 코끼리·달리는 아이·달리는 아이+체크 깃발(I see the end, 관계 없음)·물 컵·잠든 아이 모두 맞음. 6쪽 It is my water 의 소유는 그림에 없지만 1인칭 말하기로 받아들일 만함(약점 기록만). 질문 선택지 2쪽(운동)·5쪽(달리기+깃발)·6쪽(물) 다르고 결승 깃발은 5쪽만."
+     },
+     {
+      "id": "unit-fit2-i2-l08-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "편지 봉투·초록 풀 있는 농장·노란 모자(분홍 띠) 쓴 웃는 여자 두 쪽·파란 호수·모닥불·밥과 달걀 접시·웃는 사자·사자+편지 두 칸·웃는 얼굴 하나(It is a happy face, 주어 일치). 1쪽 It is small 은 카드 하나라 크기가 직접 보이진 않음(약점 기록만). 질문 2쪽(농장)·6쪽(불)·5쪽(호수) 다르고 불은 6쪽만."
+     },
+     {
+      "id": "unit-fit2-i2-l10-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "가판대에서 노란 주스 파는 남자아이와 웃는 여자아이·파란 펜·노란 종·노랑/갈색 무늬 기린 목·귓속말하는 두 아이(파란 옷 아이가 웃음)·빗속 우산 든 웃는 아이(머리에 빗방울) 두 쪽 — 글과 맞음. 4쪽 I see a neck! 는 문법상 맞으나 다소 밋밋함(기록만). 질문 2쪽(펜)·3쪽(종)·4쪽(목) 다르고 종은 3쪽만."
+     }
+    ]
+   },
+   "codex": {
+    "model": "GPT-6",
+    "reviewed_at": "2026-12-24T10:29:25.3960318+09:00",
+    "stories": [
+     {
+      "id": "unit-fit2-i2-l07-u1",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "7쪽 주방에 케이크가 있는지 묻고, 8쪽에서는 별도 카드의 주방과 케이크를 나열한다. 9쪽에는 노란 텐트와 모닥불이 보이고, 보기 중 6쪽에만 노란 열쇠가 있다."
+     },
+     {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "6쪽 “It is my water!”에서 물이 든 컵은 보이지만 누구의 물인지 알 수 있는 단서가 없다. 보기 중 5쪽에만 달리는 아이 옆에 바둑판무늬 결승 깃발 카드가 있다."
+     },
+     {
+      "id": "unit-fit2-i2-l08-u4",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "1쪽 “It is small.”은 봉투 하나만 크게 그려져 있고 크기를 비교할 대상이 없어 작은 편지인지 알 수 없다. 7쪽에는 밥과 달걀이 보이고, 보기 중 6쪽에만 불이 있다."
+     },
+     {
+      "id": "unit-fit2-i2-l10-u5",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "2쪽 “Can he sell a pen?”과 3쪽 “Can he sell a bell?”은 파란 펜과 노란 종만 보여 소년이 팔 수 있는지 그림으로 답할 수 없다. 5쪽에는 남자아이 둘이 보이고, 보기 중 3쪽에만 종이 있다."
+     }
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "claude": {
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-24T00:00:00+09:00",
+    "review_kind": "ai_review",
+    "stories": [
+     {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": false,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "본 그림: elephant=웃는 회색 코끼리, exercise=두 팔 든 파란 옷 남자아이, run=달리는 아이, end=체크 깃발, water=파란 물 든 유리컵, sleep=이불 덮고 잠든 아이. 2쪽 'My arms are up!' — 소유 my: 그림 속 아이가 화자 I 라는 근거가 그림에 없고, 1·3쪽의 I 는 그림 밖 관찰자(I see an elephant)라 같은 I 가 엇갈림 → 그림으로 확인 안 되는 소유. 3쪽 'Its ears are big!' — 비교 대상 없는 크기(카드에 다른 대상 없음, 머리 대비라 해도 지시 기준상 불일치 소지). 질문(choices 2·5·6쪽 중 결승 깃발=5쪽)은 하나뿐인 정답으로 맞음."
+     },
+     {
+      "id": "unit-fit2-i2-l08-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "본 그림: 봉투(빨간 봉인)·초록 풀 보이는 빨간 헛간 농장·노란 모자 쓴 웃는 여자·파란 호수·모닥불·밥과 달걀 있는 접시·웃는 사자·사자+편지 두 카드(관계 말 없이 둘 다 보임만)·웃는 얼굴. 'The fire is hot!'는 불의 관습적 속성으로 수용. 질문 choices 2·6·5쪽 중 불=6쪽 하나뿐."
+     },
+     {
+      "id": "unit-fit2-i2-l10-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "본 그림: 가판대에서 주스 파는 노란 모자 남자아이와 웃는 여자아이·파란 펜·노란 종·노랑 바탕 갈색 무늬 기린 목·귓속말하는 두 남자아이(파란 옷 아이 웃음)·빗방울 속 우산 든 웃는 남자아이(머리에 물방울). 6·7쪽 같은 그림이나 문장 모두 보임. 질문 choices 2·3·4쪽 중 종=3쪽 하나뿐."
+     }
+    ]
+   },
+   "codex": {
+    "model": "GPT-6",
+    "reviewed_at": "2026-12-24T01:32:00Z",
+    "stories": [
+     {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "1·3쪽 코끼리의 웃는 입과 큰 귀, 2쪽 아이가 들어 올린 두 팔, 6쪽 컵 속 파란 물이 글과 맞습니다. 보기 중 5쪽에만 달리는 아이 옆의 별도 카드에 결승 깃발이 보입니다."
+     },
+     {
+      "id": "unit-fit2-i2-l08-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "2·3·5·6쪽은 사자가 있는지 묻고, 그림에서 각 질문에 ‘아니요’라고 답할 수 있습니다. 8쪽에 웃는 사자가 나오고 9쪽은 사자와 편지를 따로 보여 줍니다. 보기 중 불은 6쪽에만 있습니다."
+     },
+     {
+      "id": "unit-fit2-i2-l10-u5",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "2~4쪽의 파란 펜, 노란 종, 노란 바탕에 갈색 무늬가 있는 기린 목이 글과 맞습니다. 5쪽은 두 남자아이 중 파란 옷을 입은 아이가 웃고, 6~7쪽은 머리와 옷에 빗방울이 보입니다. 보기 중 종은 3쪽에만 있습니다."
+     }
+    ]
+   }
+  },
+  {
+   "round": 3,
+   "claude": {
+    "model": "claude-opus-5-5",
+    "reviewed_at": "2026-12-24T00:00:00+09:00",
+    "review_kind": "ai_review",
+    "stories": [
+     {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "본 그림 6장(elephant·exercise·run·end·water·sleep): p1 웃는 회색 코끼리=happy elephant · p2 두 팔 든 웃는 남자아이=He can exercise/He is happy · p3 코끼리 귀·눈 보임 · p4 달리는 남자아이 · p5 달리는 아이+체크 깃발 두 카드, 관계 말 없이 각각 'He can run'·'I see the end' · p6 파란 물 든 유리컵(cup 허용) · p7 웃으며 잠든 아이. 화자 I 는 그림 밖 관찰자로 일관, 소유·비교 크기·답 없는 물음 없음. 질문 선택지 p2/p5/p6 그림이 서로 다르고 깃발은 p5 에만 있어 정답 하나. 경미한 참고: 'He' 가 소개 없이 등장(코끼리는 It 이라 그림으로 구분됨), 제목의 Me 는 그림에 안 나옴, p5 'the end'(결승)와 p7 책 끝 'The end!' 가 겹쳐 들림 — 불일치까지는 아님."
+     }
+    ]
+   },
+   "codex": {
+    "model": "GPT-6 (Codex)",
+    "reviewed_at": "2026-12-24T10:34:15.3362500+09:00",
+    "stories": [
+     {
+      "id": "unit-fit2-i2-l07-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "1·3쪽 코끼리의 웃는 얼굴과 귀·눈, 2쪽 웃으며 운동하는 아이, 4·5쪽 달리는 아이, 6쪽 컵에 든 파란 물, 7쪽 잠든 아이가 짧고 자연스러운 문장과 맞는다. 보기 2·5·6쪽 중 5쪽에만 달리는 아이와 별도 카드로 체크무늬 결승 깃발이 보여 두 번째 보기가 유일한 정답이다."
+     }
+    ]
+   }
+  }
+ ]
+}

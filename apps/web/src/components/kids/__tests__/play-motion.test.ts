@@ -10,10 +10,11 @@ import { playTransition } from '../play-view-transition'
 const CSS = fs.readFileSync(path.resolve(__dirname, '../play-motion.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 const LAYOUT = fs.readFileSync(path.resolve(__dirname, '../../../app/kids/layout.tsx'), 'utf8')
 
-type VTDoc = Document & { startViewTransition?: (cb: () => void) => unknown }
+// lib.dom 의 startViewTransition 은 필수 칸이라 시험용으로 지우고 갈아 끼우려면 선택 칸으로 다시 적는다.
+type VTDoc = Omit<Document, 'startViewTransition'> & { startViewTransition?: (cb: () => void) => unknown }
 
 afterEach(() => {
-  delete (document as VTDoc).startViewTransition
+  delete (document as unknown as VTDoc).startViewTransition
   document.documentElement.removeAttribute('data-reduced-motion')
   vi.restoreAllMocks()
 })
@@ -21,7 +22,7 @@ afterEach(() => {
 describe('playTransition', () => {
   it('runs the update inside a view transition when the browser has one', () => {
     const start = vi.fn((cb: () => void) => { cb(); return {} })
-    ;(document as VTDoc).startViewTransition = start
+    ;(document as unknown as VTDoc).startViewTransition = start
     const update = vi.fn()
     playTransition(update)
     expect(start).toHaveBeenCalledTimes(1)
@@ -36,7 +37,7 @@ describe('playTransition', () => {
 
   it('skips the transition when the app motion toggle is off', () => {
     const start = vi.fn()
-    ;(document as VTDoc).startViewTransition = start
+    ;(document as unknown as VTDoc).startViewTransition = start
     document.documentElement.setAttribute('data-reduced-motion', 'on')
     const update = vi.fn()
     playTransition(update)
@@ -45,7 +46,7 @@ describe('playTransition', () => {
   })
 
   it('still updates when starting the transition throws', () => {
-    ;(document as VTDoc).startViewTransition = () => { throw new Error('busy') }
+    ;(document as unknown as VTDoc).startViewTransition = () => { throw new Error('busy') }
     const update = vi.fn()
     playTransition(update)
     expect(update).toHaveBeenCalledTimes(1)

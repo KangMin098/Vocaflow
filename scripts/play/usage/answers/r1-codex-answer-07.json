@@ -1,0 +1,145 @@
+{
+  "chunk": 7,
+  "books": [
+    {
+      "book_id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~10쪽 모두 글이 비어 있고 그림이 제공되지 않아 그림만으로 이해되지 않는다는 거절 근거를 확인할 수 없다. 그림 확인까지 구간 배정을 보류한다.",
+          "suggest": {
+            "bands": [],
+            "mode": null
+          }
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "0~10쪽에 읽어 줄 문장이 없고 그림과 글의 대응이나 반복 문형을 확인할 수 없다."
+      }
+    },
+    {
+      "book_id": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~4쪽 모두 글이 비어 있고 그림이 제공되지 않아 장보기 장면을 그림만으로 이해할 수 있는지 판정할 수 없다. 거절 확정을 보류한다.",
+          "suggest": {
+            "bands": [],
+            "mode": null
+          }
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "0~4쪽에 읽어 줄 문장이 없고 그림과 글의 대응이나 반복 문형을 확인할 수 없다."
+      }
+    },
+    {
+      "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~13쪽 모두 글이 비어 있고 그림이 제공되지 않아 장난감을 잃어버린 이야기의 흐름을 그림만으로 이해할 수 있는지 확인할 수 없다. 거절 확정을 보류한다.",
+          "suggest": {
+            "bands": [],
+            "mode": null
+          }
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "0~13쪽에 읽어 줄 문장이 없고 그림과 글의 대응이나 반복 문형을 확인할 수 없다."
+      }
+    },
+    {
+      "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~15쪽 모두 글이 비어 있고 그림이 제공되지 않아 정원 장면을 보며 이야기 나누기가 어려운지 확인할 수 없다. 거절 확정을 보류한다.",
+          "suggest": {
+            "bands": [],
+            "mode": null
+          }
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "0~15쪽에 읽어 줄 문장이 없고 그림과 글의 대응이나 반복 문형을 확인할 수 없다."
+      }
+    },
+    {
+      "book_id": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~3쪽 모두 글이 비어 있고 그림이 제공되지 않아 가족 관계나 행동을 그림만으로 이해할 수 있는지 확인할 수 없다. 거절 확정을 보류한다.",
+          "suggest": {
+            "bands": [],
+            "mode": null
+          }
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "0~3쪽에 읽어 줄 문장이 없고 그림과 글의 대응이나 반복 문형을 확인할 수 없다."
+      }
+    },
+    {
+      "book_id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~10쪽 모두 글이 비어 있고 그림이 제공되지 않아 거리 풍경을 보며 이야기 나누기가 어려운지 확인할 수 없다. 거절 확정을 보류한다.",
+          "suggest": {
+            "bands": [],
+            "mode": null
+          }
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "0~10쪽에 읽어 줄 문장이 없고 그림과 글의 대응이나 반복 문형을 확인할 수 없다."
+      }
+    },
+    {
+      "book_id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~6쪽 모두 글이 비어 있고 그림이 제공되지 않아 빨간 끈을 중심으로 장면의 흐름을 이해할 수 있는지 확인할 수 없다. 거절 확정을 보류한다.",
+          "suggest": {
+            "bands": [],
+            "mode": null
+          }
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "0~6쪽에 읽어 줄 문장이 없고 그림과 글의 대응이나 반복 문형을 확인할 수 없다."
+      }
+    }
+  ]
+}

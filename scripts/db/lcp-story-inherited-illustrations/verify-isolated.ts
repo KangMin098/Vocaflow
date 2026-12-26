@@ -29,7 +29,13 @@ async function actor(role: string, id: string | null, sql: string, params: unkno
   try {
     return await q(sql, params)
   } finally {
-    await db.exec('reset role')
+    // A denied statement inside a savepoint needs ROLLBACK TO before role cleanup.
+    try {
+      await db.exec('reset role')
+    } catch (e) {
+      if ((e as { code?: string }).code !== '25P02') throw e
+      await db.exec('rollback to packet; reset role')
+    }
     await q(
       "select set_config('request.jwt.claims','',false),set_config('request.jwt.claim.sub','',false),set_config('request.jwt.claim.role','',false)"
     )
@@ -348,6 +354,9 @@ create table public.funnel_events(event text constraint funnel_events_event_chec
     const discovery = () => anon('select public.story_discovery() as shelf')
     const beforeShelf = await discovery()
     const beforeMedia = await media()
+    const packetSQL = read('supabase/migrations/20261220220000_story_reader_unit_packet.sql')
+    const packetUndo = read('scripts/db/lcp-story-inherited-illustrations/rollback-unit-packet.sql')
+    const packet = (uid: string) => staff(uid, 'select public.story_reader_unit_packet($1,0) p', [key])
     const fast = read('supabase/migrations/20261220210000_story_reader_fingerprints.sql')
     const undoFast = read('scripts/db/lcp-story-inherited-illustrations/rollback-fingerprints.sql')
     await db.exec('begin;' + fast)
@@ -375,6 +384,32 @@ create table public.funnel_events(event text constraint funnel_events_event_chec
     await db.exec('rollback to undo_fast')
     await db.exec("update public.library_books set status='archived'")
     assert.deepEqual(await discovery(), [{ shelf: [] }])
+    await db.exec('rollback to undo_fast')
+    stage = 'reader unit packet'
+    await db.exec(packetSQL)
+    const { p } = (await packet(ids.learner))[0]
+    assert.deepEqual(p.story_discovery, beforeShelf[0].shelf)
+    assert.deepEqual(p.story_unit_media, beforeMedia[0].m)
+    for (const fn of ['story_reader_context','story_unit_context_notes','story_unit_reading_supports','story_release_extras']) {
+      const args = fn === 'story_release_extras' ? '$1' : '$1,0'
+      assert.deepEqual(p[fn], (await staff(ids.learner, 'select public.'+fn+'('+args+') v', [key]))[0].v)
+    }
+    assert.deepEqual(p.story_read_unit, await staff(ids.learner,'select * from public.story_read_unit($1,0)',[key]))
+    assert.equal((await one("select count(*)::int n from pg_proc where pronamespace='story'::regnamespace and proname like 'packet_%' and has_function_privilege('authenticated',oid,'execute')")).n,0)
+    await db.exec('savepoint packet')
+    await db.exec(`create or replace function public.story_discovery() returns jsonb language plpgsql
+      as $$begin raise exception 'story:discovery_metadata_missing'; end$$`)
+    assert.equal((await packet(ids.learner))[0].p, null)
+    await db.exec('rollback to packet')
+    await denied(() => anon('select public.story_reader_unit_packet($1,0)',[key]), /permission denied/)
+    await db.exec('rollback to packet')
+    await denied(() => packet(ids.suspended), /account_blocked/)
+    await db.exec('rollback to packet')
+    await rights('hold')
+    await denied(() => packet(ids.learner), /release_unavailable/)
+    await db.exec('rollback to packet')
+    await db.exec(packetUndo)
+    await denied(() => packet(ids.learner), /permission denied/)
     await db.exec('rollback')
     assert.equal((await media())[0].m.illustrations.length, 1)
     assert.equal((await anon('select * from public.story_catalog()')).length, 1)

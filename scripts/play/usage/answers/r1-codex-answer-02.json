@@ -1,0 +1,305 @@
+{
+  "chunk": 2,
+  "books": [
+    {
+      "book_id": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "1~3쪽에서 소의 생김새를 It has, It is로 짧게 묘사한다. 5~6쪽의 혼자 먹는 모습도 장면과 연결할 수 있다. 7쪽의 가정법 질문은 어른이 풀어 줄 수 있다."
+      }
+    },
+    {
+      "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~11쪽의 Cat on/in a … 구절과 고양이 소리가 반복된다. RHOMBUS, CYLINDER 등 낯선 도형 이름도 연과 나무 기둥 같은 사물을 가리키며 들려줄 수 있다."
+      }
+    },
+    {
+      "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "1~2쪽과 4·6·7쪽은 세 문장씩이고, 5쪽의 What colour are you eating when you eat an avocado?와 6~7쪽의 과일 분류·생장 설명은 초급 듣기에 부담이 크다.",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "과일과 색을 연결하는 질문은 반복되지만 여러 쪽에 세 문장이 들어가며, 6~7쪽에서는 색 찾기에서 식물의 분류와 생장 설명으로 넘어간다."
+      }
+    },
+    {
+      "book_id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "2~5쪽의 Slow/Fast, Tall/Short처럼 인물의 동작과 생김새를 짝지어 비교하는 구성이라 그림을 보며 차이를 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "0~9쪽이 한 쪽에 한 낱말씩이다. 반복 문장은 없지만 Tall/Short, Young/Old처럼 대조되는 낱말을 그림과 연결해 듣기 쉽다."
+      }
+    },
+    {
+      "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~9쪽이 Dog, Duck, Cow 등 구체적인 동물 이름 하나씩이어서 글을 읽지 않고 동물을 찾거나 생김새와 소리를 이야기하기에 적합하다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "0~9쪽마다 동물 이름 한 낱말만 나온다. 반복 문형은 없지만 동물을 가리키며 이름을 들려주기에 충분히 짧고 구체적이다."
+      }
+    },
+    {
+      "book_id": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1~4쪽은 불이 타고 음식을 익히고 온기와 빛을 주는 장면을 다룬다. 그림에서 불의 쓰임을 찾아 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0·5쪽의 Look, fire!와 3~4쪽의 Fire gives …가 반복된다. 각 쪽이 짧고 요리와 빛 같은 구체적인 쓰임이 중심이다."
+      }
+    },
+    {
+      "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "9쪽은 친구들의 반응과 교사의 지시가 세 문장으로 이어지고, 10쪽은 네 차례의 구호와 동작 설명이 한 쪽에 몰려 섬 1~2의 쪽당 듣기 부담이 크다.",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "1~8쪽의 동작 지시와 Gappu can’t dance!는 예측하기 쉽지만, 9~10쪽에 이야기의 전환과 긴 노랫말이 집중된다."
+      }
+    },
+    {
+      "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "1쪽의 how to cough into his elbow, 4쪽의 so we can visit Granddad, 5쪽의 just in case 등 서로 다른 표현으로 행동의 방법과 목적을 설명하며 반복 문형이 부족하다.",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "기침과 손 씻기 등은 장면으로 이해할 수 있으나 3~7쪽의 소망·목적·예방 이유와 시간 관계를 매번 다른 문장 구조로 들어야 한다."
+      }
+    },
+    {
+      "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1~7쪽에서 바구니 일곱 개부터 손 두 개와 엄마 한 명까지 거꾸로 세며 찾는 구성이라 그림 속 물건을 찾고 세는 활동에 적합하다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "1~7쪽에서 수와 사물 이름의 조합이 반복된다. shuttlecocks처럼 낯선 낱말도 물건을 가리키고 수를 세며 들려줄 수 있다."
+      }
+    },
+    {
+      "book_id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~8쪽의 Happy?, Angry?, Sad? 등은 표정과 몸짓을 보고 기분을 추측하며 이야기하기에 적합하다. 정확한 감정 이름을 읽지 않아도 참여할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~8쪽에서 감정 낱말 하나를 질문 억양으로 반복하고 9쪽에서 아이의 기분을 묻는다. 표정과 억양이 낯선 감정어의 뜻을 받쳐 준다."
+      }
+    },
+    {
+      "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~9쪽마다 How do you sleep, …?와 짧은 대답이 이어진다. 1쪽의 거꾸로 자기와 6쪽의 손잡고 자기 등 잠자는 자세를 그림과 연결하기 쉽다."
+      }
+    },
+    {
+      "book_id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "1·3·5·7쪽에서 Who can I read to?가 반복된다. 가족이 자거나 바쁜 장면을 보며 질문을 따라 하고 마지막 대답을 들을 수 있다."
+      }
+    }
+  ]
+}
