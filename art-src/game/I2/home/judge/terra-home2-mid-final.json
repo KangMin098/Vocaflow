@@ -1,0 +1,38 @@
+{
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "원화와 최종 인코딩 판정; 앱 연결과 책 판정은 범위 밖",
+  "input": "art-src/game/I2/home/_wip/home2-mid.r1.webp",
+  "input_sha256": "ea766434514469893b885daa7104bc7a6aa1364f627ae2cdebc8858336754d99",
+  "source_png": "art-src/game/I2/home/_wip/home2-mid.r1.png",
+  "source_png_sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438",
+  "checks": {
+    "composition": {
+      "verdict": "PASS",
+      "findings": "기존 mid의 크림색 길과 지형, 꽃 위치, 중앙 사용 공간이 유지되며 왼쪽 뒤에 글자 없는 작은 색연필 네 자루가 추가됐다. 재사용 전경은 양 아래쪽 장식이다."
+    },
+    "transparency_edges": {
+      "verdict": "PASS",
+      "findings": "하늘을 그리지 않은 투명 층이다. 두 파일의 alpha 범위는 0–254이며 alpha 채널은 픽셀마다 동일하다. 지형과 연필 윤곽이 읽히고 시각적으로 두드러진 경계 손상은 보이지 않는다."
+    },
+    "material_light": {
+      "verdict": "PASS",
+      "findings": "잘린 종이·펠트 잔디와 골판지 단면, 부드러운 빛이 기존 층 및 기준 원화에 어울린다."
+    },
+    "prohibited": {
+      "verdict": "PASS",
+      "findings": "사람·동물·캐릭터·얼굴이나 글자·로고·진행 표시가 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP 모두 1536×1024이고 시각적으로 경로, 색연필 및 지형이 유지된다. SHA-256을 직접 확인했다."
+    }
+  },
+  "verdict": "PASS"
+}

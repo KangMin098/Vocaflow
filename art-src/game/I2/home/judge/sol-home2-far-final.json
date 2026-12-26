@@ -1,0 +1,39 @@
+{
+  "input": "art-src/game/I2/home/_wip/home2-far.r1.webp",
+  "input_sha256": "7c4f6965f51ab9ac7dfecf99b760b33bba8151ae5a686c1378efe8c8dcc42bb0",
+  "source_png": "art-src/game/I2/home/_wip/home2-far.r1.png",
+  "source_png_sha256": "038ec01cb6a58ddbd6c490b9bfd3d3903496dd4be9b192f692be41dd0fae132d",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "섬 2 홈 배경 원화와 최종 WebP 인코딩을 검토했다. 앱 연결과 책 판정은 검토 범위에서 제외했다.",
+  "method": "PNG와 WebP를 각각 직접 열어 섬 1 홈 세 층, 기준 섬과 소품에 대조했다. 최종 두 층과 기존 앞층을 메모리에서 합성해 경계도 확인했다.",
+  "checks": {
+    "morning": {
+      "verdict": "PASS",
+      "findings": "맑은 하늘색이 왼쪽 수평선의 따뜻한 크림색으로 이어져 아침빛이 읽힌다. 청록색 바다와 옅은 먼 섬이 보인다."
+    },
+    "composition": {
+      "verdict": "PASS",
+      "findings": "수평선은 기존 먼 층과 같은 높이인 위에서 약 424px에 있다. 좌우 구름 두 쌍과 오른쪽 먼 섬의 위치가 맞고 중앙 하늘과 아래 바다가 비어 있다."
+    },
+    "materials_and_light": {
+      "verdict": "PASS",
+      "findings": "구름의 두꺼운 종이 단면과 오른쪽 아래 드리운 부드러운 그림자가 왼쪽 위 조명과 맞는다. 하늘과 바다에 무광 종이 결이 보인다."
+    },
+    "exclusions": {
+      "verdict": "PASS",
+      "findings": "인물·얼굴·동물·유사 캐릭터, 문자·숫자·로고·서명·워터마크·UI가 보이지 않는다. 해 원반이나 전경 물체도 없다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "두 파일 모두 1536×1024 불투명 RGB다. WebP에서 잔결이 조금 부드러워졌으나 구름 윤곽과 수평선이 선명하고 하늘에 띠가 보이지 않는다."
+    }
+  },
+  "verdict": "PASS"
+}

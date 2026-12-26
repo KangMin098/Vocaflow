@@ -1,0 +1,119 @@
+{
+  "round": 28,
+  "design": "PLAY_GAME_ART_DESIGN §3.3, §5 phase 2",
+  "scope": "Two missing Letter-island home layers only; reuse home1-front, all buildings, props and characters; no mass generation or replacement of old originals.",
+  "items": [
+    {
+      "asset": "home2-far",
+      "size": [
+        1536,
+        1024
+      ],
+      "transparent": false,
+      "edit_target": "art-src/game/E/home1-far.png",
+      "prompt": "Use case: lighting-weather. Edit target: home1-far.png only. The other three images are MATERIAL references only; do not copy their subjects. Produce ONE landscape 1536x1024 opaque far-background layer for the original Letter island camp in clear MORNING light. Preserve exactly the target image's sea horizon height (about 42 percent from top), tiny distant island position, cloud positions, empty space, framing and paper-grain texture. Change the peach/pink dawn sky into a clear gentle light-blue morning sky with warm cream light low on the left. Keep the turquoise paper sea and slightly hazy tiny distant island. Keep the upper-left soft warm light and thick matte cardstock clouds with subtle contact shadows. Crisp colored paper and felt, no plastic, clay, shiny surfaces or photoreal ocean. This is only the existing sky/sea layer with a different time of day: no terrain in the foreground, no buildings, no characters, no faces or humans, no animals, no objects from references, no sun disc, no text, letters, numbers, symbols, logos, signatures, watermark, UI or frame. Preserve the useful empty space because app controls and reused terrain are overlaid later.",
+      "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-6d5a0a7e-0e92-4eb0-a633-a3c79c9d29fe.png",
+      "generation_calls": 0,
+      "edit_calls": 1,
+      "candidates": [
+        {
+          "path": "art-src/game/I2/home/_wip/home2-far.r1.png",
+          "sha256": "038ec01cb6a58ddbd6c490b9bfd3d3903496dd4be9b192f692be41dd0fae132d",
+          "bytes": 2047735,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            255,
+            255
+          ]
+        },
+        {
+          "path": "art-src/game/I2/home/_wip/home2-far.r1.webp",
+          "sha256": "7c4f6965f51ab9ac7dfecf99b760b33bba8151ae5a686c1378efe8c8dcc42bb0",
+          "bytes": 93932,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "home2-mid",
+      "size": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "edit_target": "art-src/game/E/home1-mid.png",
+      "prompt": "Use case: precise-object-edit. Edit target: home1-mid.png only. Three reference images define only matte paper/cardboard materials and upper-left lighting. Produce ONE 1536x1024 landscape MIDDLE terrain layer for Letter island camp. Preserve the original terrain silhouette, layered corrugated cliffs, cream winding path geometry, path width and endpoints, right-edge turquoise sea, 35-degree three-quarter camera, flower and grass placements and central open ground for existing app overlays. Preserve the top empty area as genuine alpha transparency, not black, not a green matte, not checkerboard. The only added scenery is a small grove of oversized blunt-tipped colored PAPER PENCILS on the far left/back slope, clear of the cream path and central play area. Match the playful blank pencil forms in the material reference: solid colored paper shafts, cream folded-paper wood near blunt colored tips, no printed marks and no erasers. Three to five modest pencils tucked behind the far grass ridge at the left, not a fence or wall. Morning light, warm upper-left light with soft contact shadows and clean saturated colors. Keep all original terrain and paths unobstructed. No sky, no distant backdrop, no buildings, no sun, no characters, no faces, no humans, no animals, no text, letters, numbers, logos, signatures, watermark, UI, flags, stepping stones or interface. Do not copy objects or character from the material references. Real transparent background outside the terrain; clean alpha edges, no colored halo.",
+      "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-6e9a24da-3534-4760-9bee-5dd269ded688.png",
+      "generation_calls": 0,
+      "edit_calls": 1,
+      "candidates": [
+        {
+          "path": "art-src/game/I2/home/_wip/home2-mid.r1.png",
+          "sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438",
+          "bytes": 2351617,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            0,
+            254
+          ]
+        },
+        {
+          "path": "art-src/game/I2/home/_wip/home2-mid.r1.webp",
+          "sha256": "ea766434514469893b885daa7104bc7a6aa1364f627ae2cdebc8858336754d99",
+          "bytes": 267722,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            0,
+            254
+          ]
+        }
+      ]
+    }
+  ],
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "status": "INDEPENDENT_REVIEW_PENDING",
+  "app_connected": false,
+  "references": [
+    {
+      "path": "art-src/game/ref/ref-pip.png",
+      "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+    },
+    {
+      "path": "art-src/game/ref/ref-island1.r2.png",
+      "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+    },
+    {
+      "path": "art-src/game/ref/ref-props.png",
+      "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    {
+      "path": "art-src/game/E/home1-far.png",
+      "sha256": "de35cb3be6a51b849a7ef639e28223a7dfa0c7d704480207ec950532cacdf81e"
+    },
+    {
+      "path": "art-src/game/E/home1-mid.png",
+      "sha256": "73dea700dc1b5569911fc35cd4a8f8c256778a61efc67a883dd20c8e3e997149"
+    },
+    {
+      "path": "art-src/game/E/home1-front.png",
+      "sha256": "51fee96ec3a697166c8861ae8f7c13708fdb18609b44bd0b5d8f483cc5819428"
+    }
+  ]
+}

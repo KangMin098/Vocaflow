@@ -87,5 +87,7 @@ export const GAME_ASSETS = {
   'island2-level-map': { src: '/kids/papercut/island2-level-map.webp', w: 1536, h: 1024, bytes: 287650 },
   'pip-sheet-walk': { src: '/kids/papercut/pip-sheet-walk.webp', w: 1252, h: 1364, bytes: 177432 },
   'island3-level-map': { src: '/kids/papercut/island3-level-map.webp', w: 1536, h: 1024, bytes: 381424 },
+  'home2-far': { src: '/kids/papercut/home2-far.webp', w: 1536, h: 1024, bytes: 93932 },
+  'home2-mid': { src: '/kids/papercut/home2-mid.webp', w: 1536, h: 1024, bytes: 267722 },
 } as const
 export type GameAssetKey = keyof typeof GAME_ASSETS
