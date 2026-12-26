@@ -37,7 +37,7 @@ export default async function AdminCurriculumAgeBandPage({
   searchParams,
 }: {
   searchParams?: Record<string, string | string[] | undefined>
-} = {}) {
+}) {
   await requireAdmin('/admin/curriculum/age-band')
   const raw = Array.isArray(searchParams?.asset) ? searchParams?.asset[0] : searchParams?.asset
   if (raw === 'play') {

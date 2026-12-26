@@ -104,8 +104,8 @@ const drag = async (from: { x: number; y: number }, to: { x: number; y: number }
   for (let i = 1; i <= 18; i++) { await page.mouse.move(from.x + (to.x - from.x) * i / 18, from.y + (to.y - from.y) * i / 18); await wait(28) }
   await page.mouse.up()
 }
-const words = await page.$$eval('.wt-tray .wt-card', els => els.map(e => (e as HTMLElement).dataset.card!))
-const targets = await page.$$eval('.wt-toy', els => els.map(e => (e as HTMLElement).dataset.wordTarget!))
+const words: string[] = await page.$$eval('.wt-tray .wt-card', (els: Element[]) => els.map((e: Element) => (e as HTMLElement).dataset.card!))
+const targets: string[] = await page.$$eval('.wt-toy', (els: Element[]) => els.map((e: Element) => (e as HTMLElement).dataset.wordTarget!))
 const rows: string[] = []
 // 1) 틀린 곳에 끌기
 const w0 = words[0]!
@@ -128,7 +128,7 @@ for (const w of words) {
   await drag(c, t)
   await wait(1300)
 }
-const pinned = await page.$$eval('.wt-toy[data-pinned]', els => els.map(e => (e as HTMLElement).dataset.wordTarget))
+const pinned: (string | undefined)[] = await page.$$eval('.wt-toy[data-pinned]', (els: Element[]) => els.map((e: Element) => (e as HTMLElement).dataset.wordTarget))
 const done = await page.locator('.wt-tray[data-done]').count()
 rows.push(`| 맞는 그림에 끌기 ${words.length}장 | 핀 ${pinned.length}/${words.length} ${pinned.length === words.length ? 'PASS' : 'FAIL'} · 쟁반 「모두 붙였어요」 ${done ? 'PASS' : 'FAIL'} |`)
 await wait(800)
