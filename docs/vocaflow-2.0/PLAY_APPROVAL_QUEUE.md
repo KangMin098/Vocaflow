@@ -8,7 +8,7 @@
 | # | 무엇 | 계획 파일 | sha256(앞 16) | 종류 | 상태 |
 |---|---|---|---|---|---|
 | 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 2a978d3236013db5 | Storage 버킷 만들기 + 객체 쓰기 | 계획 · 승인 대기 |
-| 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | (SQL 아직 없음) | — | 표 · RLS · RPC 2 | 설계만 · SQL 쓰기 먼저 |
+| 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | `scripts/db/play-decode-checks/up.sql` · `down.sql` | af14bee030bda5a5 · 9cec1cf07d70cc53 | 표 · RLS · RPC 2 | 계획 · 승인 대기(29차 SQL) |
 | 3 | 출시 이력 `play_bundle_release_history` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
 | 4 | R10 첫 읽기 별 — 구매 검사 | `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` | 0fccea136c1b01ae | 함수 바꾸기 | 계획 · 승인 대기 |
 | 5 | 섬 2 개발 채널 열기 단계표 | `scripts/play/bundle/dev-channel/*` | 아래 표 | 단계 배포 | 1·2·2b 적용됨 · 3 막힘 |
@@ -51,16 +51,24 @@
 
 ## 2. 10.4 낱말 읽기 확인 표 `play_decode_checks`
 
-- **무엇**: 섬 끝 「낱말 10개 읽기 확인」 결과를 남기는 표. 열: child · guardian · attempt(UNIQUE) · correct 0..10 · passed(서버 계산 · 10개 중 8 이상 = `DECODE_PASS_MIN`) · wrong_words · guardian_read_words(≤5). 보호자 SELECT RLS. SECURITY DEFINER RPC `play_decode_check_write` · `play_decode_check_mark_read`.
-- **계획 파일**: **아직 없다.** 설계는 25차 로그(`PLAY_APP_PROGRESS.md` 25차 §10.4)에만 있다.
-- **sha**: —
-- **되돌리기**: `DROP FUNCTION` ×2 · `DROP TABLE` — **따로 명시 승인**.
-- **영향**: 새 표 하나 · 새 함수 둘. 앱은 지금 결과를 화면에만 보여 주고 저장하지 않는다(저장 없음 = 지금 동작).
+- **무엇**: 섬 3 끝 「New words!」(낱말 10개 읽기 확인) 결과를 서버에 남긴다. 확인 한 번 = 한 행(아이 · 차례 attempt · UNIQUE).
+  - 열: 날짜 · 낱말 10 · 고른 자리 10(0..2 또는 안 고름) · 맞은 수 · 틀린 낱말 · 그때까지 마친 유닛 수 · 보호자 「읽었어요」 낱말(1~5)·시각.
+  - `passed` 는 서버 계산 열(`correct >= 8` = 앱 `DECODE_PASS_MIN`). 앱이 보낸 통과를 믿지 않는다.
+  - 보호자 세션은 자기 아이 행 SELECT 만(RLS). 쓰기는 SECURITY DEFINER 함수 둘로만(service_role):
+    - `play_decode_check_write` — 모양 검사(낱말 서로 다른 소문자 10 · 틀린 낱말이 보인 낱말 안 · 틀린 수 = 10 − 맞은 수) · 아이 소유 · 차례는 앞 확인 바로 다음만 · 같은 내용 재전송은 통과, 다른 내용은 거절.
+    - `play_decode_check_mark_read` — 아이마다 한 번(부분 UNIQUE 인덱스) · 그 확인의 낱말 중 1~5개.
+- **계획 파일**
+  - `scripts/db/play-decode-checks/up.sql` — sha256 `af14bee030bda5a5393530c8f3e7c027c933a2614fdedb5481d3ca4b01c0b141`
+  - `scripts/db/play-decode-checks/down.sql` — sha256 `9cec1cf07d70cc5392e50d073da9a14bf85d7621b98216d314e9452f2f8cd19c`
+- **검증**: `apps/web/src/app/kids/_data/__tests__/decode-checks-sql.pglite.test.ts` 5 통과(격리 WASM PostgreSQL · Supabase 에 붙지 않음) — 앱 `scoreDecodeCheck` 와 서버 `passed` 같음 · service_role 만 쓰기 · 차례 · 재전송 · 모양 거절 · 남의 아이 거절 · 보호자 한 번 · RLS 읽기만 · down 이 다 지움.
+- **되돌리기**: down.sql — `DROP FUNCTION` ×2 · `DROP TABLE`(쌓인 확인 기록 삭제) — **따로 명시 승인**.
+- **영향**: 새 표 하나 · 새 함수 둘. 기존 표·함수는 건드리지 않는다. 앱에는 아직 이 표에 쓰는 길이 없다(지금처럼 기기 저장) — 표를 넣어도 화면 동작은 그대로다.
 - **먼저 필요한 것**
-  1. SQL 파일 쓰기(`scripts/db/play-decode-checks/up.sql` · `down.sql`)와 sha 기록.
-  2. `play_review_receipts.source` 열이 있어야 확인 결과와 복습 영수증을 잇는다 — 그 열의 SQL 도 함께.
-  3. 섬 3 코스에 확인이 실제로 물린 뒤(28차 4번) 쓰기 길을 연다. 지금은 섬 1·2 만 화면 확인.
-  4. 독립 검토(HIGH · 아이 기록 쓰기 · RLS).
+  1. 독립 검토(HIGH · 아이 기록 쓰기 · RLS) — 제작(Claude)과 다른 검토자.
+  2. 사용자 승인(SQL 전문 + 위 sha).
+  3. 그 뒤 앱 서버 쓰기 길(기기 기록 → RPC · 실패하면 기기 기록 유지)을 따로 만든다 — 이 SQL 의 함수 서명에 맞춘다.
+  4. 확인 결과와 복습 영수증을 잇는 `play_review_receipts.source` 열은 이 SQL 에 넣지 않았다(필요해지면 따로).
+  5. 섬 3 이 발행돼야 실제 아이에게 열린다(섬 3 꾸러미 draft).
 
 ## 3. 출시 이력 `play_bundle_release_history`
 
