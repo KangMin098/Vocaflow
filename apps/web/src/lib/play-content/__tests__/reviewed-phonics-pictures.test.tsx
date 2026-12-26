@@ -7,12 +7,13 @@ import { reviewedPhonicsWordPicture, type DisplayPicture } from '../reviewed-pho
 import { flatArt } from '../flat-art'
 import approved from '../reviewed-phonics-pictures.generated.json'
 import additions from '../reviewed-phonics-pictures-r34.generated.json'
+import contextReuse from '../reviewed-phonics-pictures-r35.generated.json'
 import { KidsFigure } from '@/components/kids/KidsFigure'
 import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const all = [...approved, ...additions]
+const all = [...approved, ...additions, ...contextReuse]
 const authored = (entry: (typeof all)[number]): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
 describe('reviewed phonics picture reuse', () => {
   it('replaces every approved blank in real learning and assessment figures without editing data', async () => {
@@ -29,9 +30,20 @@ describe('reviewed phonics picture reuse', () => {
       for (const [i, entry] of all.entries()) for (const index of [i * 2, i * 2 + 1]) {
         expect(pictures[index].style.backgroundImage).toContain(flatArt(entry.picture.src))
         expect(pictures[index].style.backgroundSize).toBe(`${entry.picture.columns * 100}% ${entry.picture.rows * 100}%`)
+        expect(pictures[index].querySelector('[data-kids-context-cue]')?.getAttribute('data-kids-context-cue')).toBe('pictureCue' in entry ? entry.pictureCue : undefined)
+        if ('comparisonPicture' in entry) {
+          const comparison = entry.comparisonPicture as DisplayPicture
+          expect(pictures[index].querySelector<HTMLElement>('.kids-context-comparison')?.style.backgroundImage).toContain(comparison.src)
+        }
       }
       expect(JSON.stringify(words)).toBe(snapshot)
-      for (const word of words) expect(reviewedPhonicsWordPicture(word)).toEqual({ ...word, picture: all.find(row => row.word === word.word)!.picture })
+      for (const word of words) {
+        const entry = all.find(row => row.word === word.word)!
+        const result = reviewedPhonicsWordPicture(word)
+        expect(result.picture).toEqual(entry.picture)
+        expect(result.pictureCue).toEqual('pictureCue' in entry ? entry.pictureCue : undefined)
+        expect(result.comparisonPicture).toEqual('comparisonPicture' in entry ? entry.comparisonPicture : undefined)
+      }
     } finally { await act(async () => root.unmount()); host.remove() }
   })
   it('refuses an alternate sense, another cell, another atlas, a case change and a pictureless word', () => {

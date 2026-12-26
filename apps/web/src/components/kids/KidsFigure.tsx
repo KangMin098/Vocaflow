@@ -3,11 +3,13 @@ import { Figure } from '@/components/play-kid/Figure'
 import type { KidsWord } from './contracts'
 import { withArt } from '@/lib/play-content/words'
 import { flatArt } from '@/lib/play-content/flat-art'
-import { reviewedPhonicsWordPicture, type DisplayPicture } from '@/lib/play-content/reviewed-phonics-pictures'
+import { reviewedPhonicsWordPicture, type DisplayPicture, type PictureCue } from '@/lib/play-content/reviewed-phonics-pictures'
+import { WordPictureCue } from './WordPictureCue'
+import './word-picture-cue.css'
 
 /** Training/assessment artwork changes presentation, never the word or answer. */
-function WordFigure({ word, size = 145, quiz = false }: { word: Omit<KidsWord, 'picture'> & { picture?: DisplayPicture }; size?: number; quiz?: boolean }) {
-  if (word.picture) return <span className="kids-word-picture" aria-hidden="true" style={{ width: size, height: size, backgroundImage: `url(${flatArt(word.picture.src)})`, backgroundSize: `${word.picture.columns * 100}% ${word.picture.rows * 100}%`, backgroundPosition: `${word.picture.columns > 1 ? word.picture.x / (word.picture.columns - 1) * 100 : 0}% ${word.picture.rows > 1 ? word.picture.y / (word.picture.rows - 1) * 100 : 0}%` }} />
+function WordFigure({ word, size = 145, quiz = false }: { word: Omit<KidsWord, 'picture'> & { picture?: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }; size?: number; quiz?: boolean }) {
+  if (word.picture) return <span className="kids-word-picture" aria-hidden="true" style={{ position: 'relative', width: size, height: size, backgroundImage: `url(${flatArt(word.picture.src)})`, backgroundSize: `${word.picture.columns * 100}% ${word.picture.rows * 100}%`, backgroundPosition: `${word.picture.columns > 1 ? word.picture.x / (word.picture.columns - 1) * 100 : 0}% ${word.picture.rows > 1 ? word.picture.y / (word.picture.rows - 1) * 100 : 0}%` }}>{word.pictureCue && <WordPictureCue cue={word.pictureCue} comparison={word.comparisonPicture} />}</span>
   if (!quiz) return <Figure word={word} size={size} />
   if (word.kind === 'color') return <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true"><path d="M25 18Q50 7 76 20L88 61Q77 90 48 88Q14 86 12 58Z" fill={String(word.value)} stroke="#183e60" strokeWidth="3" /></svg>
   if (word.kind === 'number') {
