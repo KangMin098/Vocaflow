@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-family-trip-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 둥근 빨간 차(검은 바퀴 넷·크림 전조등)가 크고 분명하며, 핍 가족 둘(비니·나침반 없음)이 옆에 서 있어 our 단서가 보인다. 글자·잘림 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r4",
+    "date": "2026-12-25"
+  }
+}

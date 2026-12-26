@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-animal-sounds-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "개 원화와 같은 갈색 종이 개의 얼굴 가까이 보기로, 짙은 갈색 늘어진 귀 두 개가 양옆에 크게 보인다. 목걸이·다른 동물·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

@@ -1627,7 +1627,7 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 
 ### 7. 어드민 요청 표 — 섬 1 · 섬 3
 
-- 섬 1 옛 그림 쪽: 16권 110쪽 · Claude 통과 24/110쪽(첫 세 권 전부 · garden-trip 4/6) · 시선 탈락 쪽은 고침 글로 다시 그림 · 남은 쪽은 탭에서 계속.
+- 섬 1 옛 그림 쪽: 16권 110쪽 · Claude 통과 99/110쪽(12-26 닫음 · 남은 11쪽 = colors-race-01 p1~p7 그리기 전 · island-review p5·p6 r1 탈락(고침 글 있음) · p7·p8 그리기 전).
 - 섬 3 낱말 그림: 요청 40 = 납품 40(`ada624976` · `3874d9b7b` · `record.json` 40) — 빠진 것 없음. 나머지 낱말은 아직 요청 전.
 
 ### Codex 대기(12-27 07:33 뒤)
@@ -1638,3 +1638,77 @@ Chromium에서 승인된 오늘의 책 두 권 19쪽을 320×640, 390×844, 820�
 
 - DB·Storage 쓰기 0 · push 0 · Codex 호출 0(이번 회차).
 - main 통합 안 함 — main-serving 에 다른 세션 미커밋 변경.
+
+## 인수인계 — 그래픽 세션(Claude) → Codex 그래픽 세션 (2026-12-26)
+
+> 인수인계서 `main-serving/docs/vocaflow-2.0/PLAY_CODEX_HANDOVER.md` §1 · §5 · §6 을 읽고 닫음. 새 일은 시작하지 않았다. DB·Storage 쓰기 0 · push 0 · Codex 호출 0.
+
+### 가지 끝 · 마지막 검사
+
+- 가지 `feat/play-papercut` · 끝 해시 = 이 절을 담은 커밋(바로 앞 `5a7352546`). 원격에 올리지 않음.
+- `node --check` 통과: `cutout/cut.mjs` · `cutout/assemble-animal.mjs` · `W2/key.mjs` · `story/_mk18.mjs` · `story/judge.mjs`.
+- 마지막 판정(12-26 Claude 하위 에이전트): island-review p4 r1 PASS · p5 r1 FAIL(손이 다섯 손가락) · p6 r1 FAIL(발이 화면을 채워 「다리」로 안 읽힘). 판정 JSON `art-src/game/judge/story-unit-fit-*.json` 은 이 커밋에 들어 있다.
+- 앱 검사(test:play · tsc · build)는 이 회차에 돌리지 않았다(앱 코드 안 고침).
+
+### 하다 만 일과 다음 한 걸음
+
+1. **섬 1 옛 그림 쪽** — Claude 통과 99/110. 남은 11쪽:
+   - colors-race-01 p1~p7: 그리기 전.
+   - island-review p5·p6: r1 탈락. 고침 글은 `story/_wip/_judgeq/story-unit-fit-island-review-p5-r1.ans.json`·`-p6-r1.ans.json` 의 `fix`에 있다.
+   - island-review p7·p8: 그리기 전.
+   - 다음 한 걸음: 프롬프트(`story/_prompts9.json`)로 r2(p5·p6)와 r1(나머지)을 그린다. 그다음 `sh story/_wip/_tools/r18.sh prep`(요청 만들기) → 그리지 않은 모델이 판정 → `r18.sh ingest` 를 돌린다.
+   - 주의: ingest 는 `JUDGE_BY=claude-subagent-independent` 로 적혀 있다. Codex 가 그린 쪽이면 판정자 이름을 실제 판정 모델로 바꾸어야 한다.
+2. **섬 2 낱말 29 큰 판** — 그리기 시작 전.
+   - 참조: `W2/_wip/<낱말>.cell.png` 29.
+   - 일감: `W2/_wip/jobs.json`(그림당 프롬프트, 바탕 #FF00FF).
+   - 키잉: `node W2/key.mjs W2/_wip/<w>.r1.png W2/<w>.png`. 결과 JSON 의 `magenta_pct` 로 가장자리를 확인한다.
+   - 정본 자리와 판정 경로는 아직 정하지 않았다.
+3. **말·소·고양이 조각** — 차단(가장자리 청록이 같은 원인으로 두 번 남음). 자홍 바탕으로 다시 그린다.
+4. **Codex 둘째 판정(12-27 07:33 뒤)** — 대기 목록은 `story/_wip/_codexwait.txt`. 쪽 99줄(`id k`)과 조각·낱말 10줄이 있다.
+   - 통과 뒤 옮길 곳:
+     - tower `cutout/_wip/tower/out3` → `cutout/tower`
+     - pip `cutout/_wip/pip/hands-out` → `cutout/pip`
+     - fish·mouse `W/_wip/{fish,mouse}` → `W/words`
+     - 동물 `cutout/animals/<동물>` → 커밋
+     - 쪽 `story/_wip/unit-fit-<책>/pN.png` → 책 폴더
+   - 옮긴 뒤 커밋하고, 요청 표에 해시와 판정 경로를 적는다.
+
+### git 밖에 있는 파일(지우거나 옮기지 말 것)
+
+- `art-src/game/story/_wip/` (git-ignore):
+  - `_codexwait.txt`(둘째 판정 대기) · `_blocked18.txt`(비어 있음)
+  - `_judgeq/`(판정 요청·답) · `unit-fit-<책>/`(시도 pN.rK.png · 통과본 pN.png)
+  - `_tools/`(r18.sh · decide.sh · pair.sh · promote-commit.sh · sweep.sh · p9.cur.json)
+- `art-src/game/cutout/_wip/`(tower/out3 · pip/hands-out · frog · animals · _judgeq).
+- 미추적:
+  - `art-src/game/cutout/animals/`(조립 결과) · `cutout/friends/frog/`
+  - `art-src/game/W/_wip/{fish,mouse}` · `art-src/game/W2/_wip/`(git-ignore)
+- `art-src/game/story/_prompts9.json` · `__state9.json`(탭 차례 상태).
+- 임시: 세션 scratchpad `…/scratchpad/r18/`(판정 지시 judge-brief.md · animal-spec.mjs · cells.json · 문서 초안). 세션이 끝나면 사라질 수 있다. 판정 지시의 본문은 각 `.req.json` 의 `prompt` 에 그대로 들어 있다.
+
+### 남기는 미커밋(까닭)
+
+- `_wip/**` 그림, `cutout/animals/`, `W/_wip`, `W2/_wip`: Claude 통과만 받았거나 그리기 전이라 커밋하지 않는다(둘째 판정 뒤 커밋 규칙).
+- 예전 회차·다른 일의 산출물: 커밋 금지 규칙에 해당한다.
+  - `story/unit-fit-*/pN.rK.png` 142 · `judge/*.small.json`
+  - `story/.beat/` · `story/.*.log` · `story/_tab*.js` · `story/_prompts9.prev.json`
+  - `output/play-papercut/**` · `.vfc-runs/` · `apps/web/tests/e2e/__pycache__/`
+- 다른 세션 것으로 보여 건드리지 않음:
+  - `judge/gemini/symbol-{station,xylo}-set1.json` · `judge/story-unit-fit3-i3-l12-u1-p2-r1.json`
+  - `W/try-r7/book.r7{a,b}.png` · `W/words/book.r7.png` · `cutout/codex-runs.jsonl`
+  - `docs/vocaflow-2.0/PLAY_KOREAN_SCREENS_TRIAGE.md`
+- 추적 파일의 수정은 0.
+
+### 돌고 있는 것
+
+- 생성 탭: 0. ChatGPT 탭 묶음은 닫혀 있음을 확인했다(탭 그룹 없음). 탭 안의 차례 루프도 함께 멈췄다.
+- 배경 대기 작업: 멈춤.
+- **로컬 수신기 `tools/recv.mjs`(127.0.0.1:8765)가 아직 열려 있다.** 이 세션이 띄운 것이지만, 끄기 전 프로세스 확인이 이 세션 권한에서 거절되어 끄지 않았다. 탭이 없어 받을 것이 없다. 다음 세션이 같은 포트를 쓰려면 먼저 그 프로세스를 끈다.
+- 브라우저 잠금 `D:/workspace/.play-browser.lock`: 없음. 예약 작업: 없음.
+
+### 승인 대기
+
+- DB·Storage 승인 대기 없음(이 세션은 쓰기 계획을 내지 않았다).
+- Codex 둘째 판정은 한도 초기화(12-27 07:33) 대기. Claude 가 그린 것이라 Codex 판정이 유효하다.
+- 판정표와 장면 설계가 부딪힌다: family-trip p2. 「our」 규칙(둘 이상이 나눔)과 「빈 차」 장면이 맞지 않아 r1·r3 이 탈락했다. r4(가족 둘이 차 옆)로 통과했다. 이 판정을 장면 설계로 받아들일지 조율에 묻는다.
+- main 통합 안 함: main-serving 에 다른 세션의 미커밋 변경이 있다.

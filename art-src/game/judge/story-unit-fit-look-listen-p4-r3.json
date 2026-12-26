@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-look-listen-p4.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Pull the camera back so Momo's whole head, both ears and the curl stay fully inside the frame (do not crop the head at the left edge); keep the one outstretched light-brown arm large and central.",
+    "note": "모모는 원화와 같고 팔이 크게 뻗어 문장은 읽힌다. 그러나 모모의 머리 왼쪽과 왼쪽 귀가 화면 왼쪽 끝에서 잘려 가장자리 실패.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r3",
+    "date": "2026-12-25"
+  }
+}

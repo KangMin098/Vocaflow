@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-family-trip-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "가족 4 · 차 1",
+    "fix": null,
+    "note": "family4 원화와 같은 엄마(연보라 원피스·흰 꽃)·아빠(콧수염·청록 셔츠)·오빠(파란 티)·여동생(노란 원피스) 넷과 car 원화와 같은 빨간 차 한 대가 나란히 있다. 핍·아기·차 안 인물·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

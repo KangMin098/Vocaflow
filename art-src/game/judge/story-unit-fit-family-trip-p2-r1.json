@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-family-trip-p2.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show that it is OUR car: the family (Mom, Dad, brother, sister, baby from the masters, no Pip) standing together beside the same red car, car still large and centered, nobody inside.",
+    "note": "원화와 같은 빨간 차가 가운데에 크게 있으나 차만 있어 「our」 단서(둘 이상이 함께 나누는 모습)가 없다. 지시의 my/our 규칙에 따라 문장 실패.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

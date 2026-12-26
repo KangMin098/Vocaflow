@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-look-listen-p4.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Frame tighter on the outstretched arm: make Momo's ONE light-brown arm the largest, central element of the picture, with the head only partly visible at the edge, so the arm (not the face) is clearly the focus.",
+    "note": "모모 정체·원화 일치는 좋지만 화면의 중심과 가장 큰 대상이 얼굴이고 팔은 오른쪽 아래로 뻗어 있어 「arm」이 가운데에서 가장 분명한 대상이 아니다. 원화 얼굴 구도와 거의 같아 새 낱말이 따로 드러나지 않는다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}
