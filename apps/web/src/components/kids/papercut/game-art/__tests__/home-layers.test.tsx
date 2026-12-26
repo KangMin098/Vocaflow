@@ -31,7 +31,21 @@ describe('published island home backgrounds', () => {
   })
   it('falls back as a pair when either registry entry is missing', () => {
     for (const missing of ['home2-far', 'home2-mid']) expect(homeLayerKeys('letter-island', key => key !== missing)).toEqual(homeLayerKeys(null))
-    for (const id of [undefined, null, 'sound-island', 'phonics-island', 'unknown']) expect(homeLayerKeys(id).far).toBe('home1-far')
+    for (const id of [undefined, null, 'sound-island', 'unknown']) expect(homeLayerKeys(id).far).toBe('home1-far')
+  })
+  it('reuses the accepted sky for Phonics but restores both defaults if either required layer is absent', () => {
+    expect(homeLayerKeys('phonics-island', () => true)).toEqual({ far: 'home2-far', mid: 'home3-mid', front: 'home1-front' })
+    for (const missing of ['home2-far', 'home3-mid']) expect(homeLayerKeys('phonics-island', key => key !== missing)).toEqual(homeLayerKeys(null))
+  })
+  it('renders the Phonics terrain with the existing sky and foreground', async () => {
+    await render('phonics-island')
+    expect(pair()).toEqual(['/kids/papercut/home2-far.webp', '/kids/papercut/home3-mid.webp'])
+    expect(host.querySelector('.ph-game-front')?.getAttribute('src')).toBe('/kids/papercut/home1-front.webp')
+  })
+  it('restores the default pair when Phonics terrain fails to load', async () => {
+    await render('phonics-island')
+    await act(async () => host.querySelector('.ph-game-mid')!.dispatchEvent(new Event('error')))
+    expect(pair()).toEqual(['/kids/papercut/home1-far.webp', '/kids/papercut/home1-mid.webp'])
   })
   it('selects Letter layers and retains the shared foreground, then restores the default', async () => {
     await render('letter-island')

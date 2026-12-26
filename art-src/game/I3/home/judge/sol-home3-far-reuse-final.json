@@ -1,0 +1,40 @@
+{
+  "input": "apps/web/public/kids/papercut/home2-far.webp",
+  "input_sha256": "7c4f6965f51ab9ac7dfecf99b760b33bba8151ae5a686c1378efe8c8dcc42bb0",
+  "source_png": "art-src/game/I2/home/home2-far.png",
+  "source_png_sha256": "038ec01cb6a58ddbd6c490b9bfd3d3903496dd4be9b192f692be41dd0fae132d",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "independent_of_producer": true,
+  "scope": "섬 3 홈 배경의 독립 원화·인코딩 및 하늘 재사용 검토. 앱 연결, 쪽과 책은 검토 범위에서 제외했다.",
+  "method": "후보 PNG와 WebP를 각각 직접 열어 대조했다. 섬 3 지도, 섬 1 지형과 앞층을 비교하고 세 층을 메모리에서 합성해 살폈다. R29 화면은 배치 위험을 추정하는 데만 썼다.",
+  "checks": {
+    "daylight": {
+      "verdict": "PASS",
+      "findings": "구름 사이의 맑은 파란 하늘과 청록색 바다가 섬 3 지도의 밝은 낮 풍경과 맞는다. 왼쪽 가장자리의 따뜻한 빛은 새 지형의 밝은 언덕과 이어진다."
+    },
+    "materials_and_light": {
+      "verdict": "PASS",
+      "findings": "종이 결이 보이는 무광 하늘, 두꺼운 구름 밑면과 오른쪽 아래 그림자가 기존 배경과 같은 왼쪽 위 광원을 보여 준다."
+    },
+    "reuse": {
+      "verdict": "PASS",
+      "findings": "수평선은 위에서 약 424px에 있고 양쪽 구름 사이가 비어 있다. 합성 시 언덕 뒤로 하늘과 바다가 자연스럽게 이어진다. 섬 2 색연필은 먼 층에 들어 있지 않아 기존 파일을 그대로 쓸 수 있다."
+    },
+    "excluded_content": {
+      "verdict": "PASS",
+      "findings": "사람·얼굴·캐릭터·타사 캐릭터 상징, 문자·숫자·서명·로고·워터마크·UI가 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 앱 WebP 모두 1536×1024 불투명 RGB다. 구름 윤곽, 섬과 수평선이 유지되며 하늘에 거슬리는 압축 띠가 없다."
+    }
+  },
+  "verdict": "PASS"
+}

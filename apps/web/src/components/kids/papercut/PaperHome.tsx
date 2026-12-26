@@ -478,8 +478,8 @@ function PaperHomeScene({ islandId, course, cursor, complete, stars, startHref, 
   }
 
   return (
-    <div className="ph-scene" onClick={sceneTap} data-home-background={layers.far} data-complete={finished || undefined} data-diving={dive ? true : undefined} style={dive ? { transformOrigin: `${dive.x}% ${100 - dive.y}%` } : undefined} {...artSceneAttrs('home', artOn)}>
-      <h1 className="pc-sr">{islandId === 'letter-island' ? "Letter island — today's path" : '소리 섬 — 오늘의 길'}</h1>
+    <div className="ph-scene" onClick={sceneTap} data-home-background={layers.far} data-home-terrain={layers.mid} data-complete={finished || undefined} data-diving={dive ? true : undefined} style={dive ? { transformOrigin: `${dive.x}% ${100 - dive.y}%` } : undefined} {...artSceneAttrs('home', artOn)}>
+      <h1 className="pc-sr">{islandId === 'phonics-island' ? "Phonics island — today's path" : islandId === 'letter-island' ? "Letter island — today's path" : '소리 섬 — 오늘의 길'}</h1>
 
       {/* ── 먼 층: 하늘·해·구름·오늘 별·바다·먼 섬·보호자 문 ── */}
       <div className="pc-layer pc-layer-far">

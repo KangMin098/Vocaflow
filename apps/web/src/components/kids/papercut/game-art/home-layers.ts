@@ -10,6 +10,7 @@ export function homeIslandId(islands: readonly { id: string; levels: readonly { 
 
 /** Switch the background pair together; the accepted foreground is shared. */
 export function homeLayerKeys(islandId: string | null | undefined, has: (key: string) => boolean = key => key in GAME_ASSETS) {
-  const letter = islandId === 'letter-island' && has('home2-far') && has('home2-mid')
-  return { far: letter ? 'home2-far' : 'home1-far', mid: letter ? 'home2-mid' : 'home1-mid', front: 'home1-front' } as const
+  const terrain = islandId === 'letter-island' ? 'home2-mid' : islandId === 'phonics-island' ? 'home3-mid' : null
+  const ready = terrain !== null && has('home2-far') && has(terrain)
+  return { far: ready ? 'home2-far' : 'home1-far', mid: ready ? terrain : 'home1-mid', front: 'home1-front' } as const
 }
