@@ -28,7 +28,7 @@ const NOW = arg('now')
 if (!NOW || Number.isNaN(Date.parse(NOW))) throw new Error('--now <ISO 시각> 이 필요하다')
 const ITEMS = String(arg('items', '')).split(',').map((s) => s.trim()).filter(Boolean)
 if (!ITEMS.length) throw new Error('--items 가 필요하다')
-const OUT = path.resolve(arg('out', 'D:/workspace/work-f-data/research/a2/new-version-r2'))
+const OUT = path.resolve(arg('out', 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2/new-version-r2'))
 const EDITS = arg('edits') ? JSON.parse(fs.readFileSync(path.resolve(arg('edits')), 'utf8')).edits ?? [] : []
 const BASE_SOURCE = arg('base-source', 'a2-fix-20261117')
 const RUN = `work-f-a2-newver2-${NOW.slice(0, 10).replace(/-/g, '')}`

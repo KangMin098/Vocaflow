@@ -7,7 +7,7 @@
 // 재실행 안전: <run> 폴더가 있으면 거절. 읽기만 한다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/papers-export.mjs --run papers-170 --sources plos,frontiers,elife
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/papers-export.mjs --run papers-170 --sources plos,frontiers,elife
 
 import fs from 'node:fs'
 import path from 'node:path'

@@ -5,7 +5,7 @@
 // 재실행 안전: (span_id, item_type) 이 이미 있으면 넣지 않는다(덮지 않음 · already_loaded). --commit 이 없으면 dry-run.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/structure-import.mjs --run genre-<무리> [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/structure-import.mjs --run genre-<무리> [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

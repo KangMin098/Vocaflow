@@ -16,7 +16,7 @@
 // 엔진 스위치 · 학평 스위치는 **개발 서버 환경 변수로만** 켠다(코드 기본값 · DB 공개 상태는 바꾸지 않는다).
 // ⚠️ 개발 DB 에 실제로 쓴다(합성 계정의 응답지 · 목표 · 계획 · 교재 꼭지 진행). 분석 이벤트는 가로챈다.
 // 단계마다 결과를 `[work-f] PASS|FAIL · …` 한 줄로 남긴다(WORKF_RESULT_LOG 에도). 화면이 아무 말도 하지 않는 곳은 실패로 남기고
-// 요청서 번호(E2E-B-n · D:/workspace/work-f-data/requests/e2e.md)를 주석에 단다.
+// 요청서 번호(E2E-B-n · D:/workspace/projects/_workspace-materials/work-f-data/requests/e2e.md)를 주석에 단다.
 
 import crypto from 'node:crypto'
 

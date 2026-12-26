@@ -3,7 +3,7 @@
 // W4 증거 확인(지시판 05:22) — 길(route)마다 주문 → 결과 → 자리표 반영까지 어디서 끊겼는지 읽기만 한다. DB 를 쓰지 않는다.
 // 주문 source_slot_order(kind = write · read · …) · 결과 source_slot_order_result(route P1~P6) 를 묶어 kind 마다 주문 상태 · 결과 유무 · 넣은 수 · 통과 수를 센다.
 //   자리표 반영을 직접 적는 칸은 없다 — 주문 행의 result(done · target · finished_by)만 있으면 「끝 표시」 로 센다(지어내지 않음).
-// 실행(cwd = D:/workspace/Vocaflow-main-serving): pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-order/w4-evidence.mjs
+// 실행(cwd = D:/workspace/Vocaflow-main-serving): pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-order/w4-evidence.mjs
 import { serviceDb } from '../textbook/_bank.mjs'
 
 const db = await serviceDb()

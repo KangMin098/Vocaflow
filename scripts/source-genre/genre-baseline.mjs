@@ -3,7 +3,7 @@
 // 기출 갈래 기준표(17:24 ①) — csat_item_genre ⋈ csat_items(유형)를 집계해 유형 × 갈래 비율을 JSON 으로 낸다.
 // 지문 본문은 읽지 않는다(집계 값만). 같은 규칙: admin 「갈래 기준」 탭(RPC admin_csat_genre_baseline + apps/web/src/lib/factory/source-slots/genre.ts)
 //   in_scope 문항만 · 아직 판정 안 됨 = mode · field · register · abstraction 가운데 하나라도 null · 비율 분모 = 그 열이 판정된 문항 · 폐지 유형(retired)은 표시만. 실행(cwd = .env.local 있는 main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/genre-baseline.mjs > out.json
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/genre-baseline.mjs > out.json
 
 import { serviceDb } from '../textbook/_bank.mjs'
 

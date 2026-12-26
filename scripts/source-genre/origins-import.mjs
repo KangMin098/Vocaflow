@@ -6,7 +6,7 @@
 // 전제: 마이그레이션 20261122220000(새 열)이 적용돼 있어야 한다 — 없으면 멈춘다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/origins-import.mjs --run origins-01 [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/origins-import.mjs --run origins-01 [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

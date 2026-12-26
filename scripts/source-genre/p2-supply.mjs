@@ -6,7 +6,7 @@
 // 읽기만 한다(DB 쓰기 · 주문 없음). 출력: work/p2-supply/p2-supply.json · 콘솔 요약.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/p2-supply.mjs [--sources frym,frontiers,...]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/p2-supply.mjs [--sources frym,frontiers,...]
 
 import fs from 'node:fs'
 import path from 'node:path'

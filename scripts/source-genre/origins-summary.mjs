@@ -6,7 +6,7 @@
 // 출력: --out <dir>(기본 scripts/source-genre/work/origins-summary) 에 origins-summary.json · origins-summary.md.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/origins-summary.mjs [--out <dir>]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/origins-summary.mjs [--out <dir>]
 
 import fs from 'node:fs'
 import path from 'node:path'

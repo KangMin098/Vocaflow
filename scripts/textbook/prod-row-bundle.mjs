@@ -16,7 +16,7 @@ import { arg, flag, serviceDb, selectIn, writeJson } from './_bank.mjs'
 
 const BASIS = arg('basis') ?? 'kice3'
 if (!['kice3', 'g1', 'g2', 'all'].includes(BASIS)) throw new Error(`--basis 는 kice3 · g1 · g2 · all: ${BASIS}`)
-const OUT = arg('out') ?? `D:/workspace/vocaflow-csat-redesign-20261114/_f/prod-bundle/${BASIS}`
+const OUT = arg('out') ?? `D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_f/prod-bundle/${BASIS}`
 const WITH_MAP = flag('with-map')
 
 const db = await serviceDb()

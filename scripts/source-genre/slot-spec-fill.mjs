@@ -10,7 +10,7 @@
 // 기본 dry-run(행 수 · 표본 출력 · work/slot-spec/rows.json). --commit 이면 넣되 이미 있는 행(키 같음)은 건드리지 않는다(사용자 확정 값 보호).
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving · '@/' 경로 때문에 tsconfig 를 준다):
-//   pnpm dlx tsx --tsconfig D:/workspace/Vocaflow-source-admin/apps/web/tsconfig.json D:/workspace/Vocaflow-source-admin/scripts/source-genre/slot-spec-fill.mjs [--commit]
+//   pnpm dlx tsx --tsconfig D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/apps/web/tsconfig.json D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/slot-spec-fill.mjs [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

@@ -5,7 +5,7 @@
 // 가까움(closeness) 큰 원천부터. 이미 카드가 있는 원천은 건너뜀(--include-carded 로 포함). 폴더가 있으면 멈춘다(덮지 않음). 읽기만 한다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/seed-card-export.mjs --run seed-card-01 [--limit 50] [--size 5] [--include-carded]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-card-export.mjs --run seed-card-01 [--limit 50] [--size 5] [--include-carded]
 
 import fs from 'node:fs'
 import path from 'node:path'

@@ -9,7 +9,7 @@
 // 기본은 미리보기 — 넣으려면 --commit(배치 한 행 article_compose_batches + 글 행들 · status ready · 발행은 사람 판단).
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-import.mjs --run seed-rewrite-01 [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-import.mjs --run seed-rewrite-01 [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -22,7 +22,7 @@ import { checkSimilarity } from '../../apps/web/src/lib/factory/source-slots/sim
 
 // 띠 측정(보고만 · 거르지 않음) — 작업 G 의 측정기(census-band-features · BANDS.json 을 만든 같은 자)를 고치지 않고 불러 쓴다.
 //   G 폴더가 없거나 불러오기에 실패하면 측정을 건너뛰고 band_measure: unavailable 로 찍는다(적재 판단에는 쓰지 않으므로 멈추지 않는다).
-const G_CENSUS = process.env.G_CENSUS_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census'
+const G_CENSUS = process.env.G_CENSUS_DIR ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_g/census'
 let measure = null
 try {
   const F = await import(pathToFileURL(path.join(G_CENSUS, 'tools/census-band-features.mjs')).href)

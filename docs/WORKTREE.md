@@ -13,7 +13,9 @@
 
 시작할 때 현재 공간의 `git status --short --branch`와 소유 잠금을 확인한다. 공간 선택이 필요한 경우에만 `git worktree list --porcelain`을 확인하며 전체 공간 정리를 선행 조건으로 삼지 않는다. 이름만으로 소유·반영 여부를 추정하지 않는다. 오래된 브랜치는 나이만으로 폐기하지 않는다.
 
-2026-12-26 폴더 정리: 신규 `pnpm wt new <suffix>` 공간은 main 작업 폴더의 상위인 workspace 아래 `projects/vocaflow/worktrees/Vocaflow-<suffix>`에 생성한다. `VOCAFLOW_WORKTREE_ROOT`로 신규 생성 위치를 지정할 수 있다. 기존 등록 브랜치 공간은 위치와 무관하게 재사용하고, `remove`도 Git 등록 경로에서 정확히 하나의 폴더 이름을 확인한다. `projects/<project>`는 프로젝트별 진입점이며, 현재 운영 중인 main·AI-Control·다른 소유자의 공간은 기존 실경로를 보존한다. 중앙 모드 어댑터는 중첩 작업 폴더의 `projects` 상위 workspace에서 실제 `Vocaflow-AI-Control/config/dev-mode.json`을 읽으며 명시적 `VFC_ROOT`가 우선한다. junction은 단방향 진입/호환 경로이므로 재귀 백업·검색에서 중복 순회하지 않는다. 기존 경로와 새 경로를 별도 worker 공간으로 중복 등록하지 않는다. Supabase migration·seed·배포 러너는 저장소 안의 기존 상대경로를 유지하며 DB 이름·스키마·이력은 폴더 정리를 이유로 변경하지 않는다.
+2026-12-26 폴더 정리: 신규 `pnpm wt new <suffix>` 공간은 main 작업 폴더의 상위인 workspace 아래 `projects/vocaflow/worktrees/Vocaflow-<suffix>`에 생성한다. `VOCAFLOW_WORKTREE_ROOT`로 신규 생성 위치를 지정할 수 있다. 기존 등록 브랜치 공간은 위치와 무관하게 재사용하고, `remove`도 Git 등록 경로에서 정확히 하나의 폴더 이름을 확인한다. 비활성 공간은 `git worktree move`로 이 위치에 실제 이전하며, 자료 사본은 `projects/vocaflow/materials`, 공용 자료는 `projects/_workspace-materials`로 구분한다. 현재 운영 중인 main·AI-Control·공용 Git 원본·다른 소유자의 공간은 기존 실경로를 보존한다. 중앙 모드 어댑터는 중첩 작업 폴더의 `projects` 상위 workspace에서 실제 `Vocaflow-AI-Control/config/dev-mode.json`을 읽으며 명시적 `VFC_ROOT`가 우선한다. 과거 브랜치의 형제 경로 모드 어댑터는 worktrees/materials 안의 중앙 제어 진입 링크로 지원한다. junction은 단방향 진입/호환 경로이므로 재귀 백업·검색에서 중복 순회하지 않는다. 기존 경로와 새 경로를 별도 worker 공간으로 중복 등록하지 않는다. Supabase migration·seed·배포 러너는 저장소 안의 기존 상대경로를 유지하며 DB 이름·스키마·이력은 폴더 정리를 이유로 변경하지 않는다.
+
+현재 정본의 교재·source-order·source-genre·work-f 스크립트와 관련 E2E 설정은 이전된 실제 입력 경로를 사용한다. 다른 소유자의 과거 브랜치가 참조하는 `textbook-corpus`, `work-f-data`, `vocaflow-csat-redesign-20261114`, `Vocaflow-source-admin`의 최상위 경로는 호환 junction으로 유지한다. 과거 승인 SQL·해시·실행 증거·다른 브랜치 소스는 일괄 치환하지 않는다. 실제 이동 전후 파일 메타데이터와 HEAD·브랜치·porcelain 상태를 대조한 뒤 설치 junction 및 pnpm 실행 래퍼를 별도로 보정하며, 경로 원장과 보존 사유는 `D:/workspace/_pc-audit/workspace-reorg-20261226/physical`에서 확인한다.
 
 ## 2. 기준 브랜치와 통합
 

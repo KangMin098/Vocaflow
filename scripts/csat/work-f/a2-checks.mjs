@@ -1,7 +1,7 @@
 // scripts/csat/work-f/a2-checks.mjs
 //
 // **작업 F · A-2 — 분석 근거의 기계 검사(자동 표시).** 판정이 아니라 「사람이 꼭 확인할 곳」 표시다.
-// 코드는 검수 기준서(D:/workspace/work-f-data/research/a2/REVIEW_GUIDE.md)의 결함 코드와 같은 이름을 쓴다.
+// 코드는 검수 기준서(D:/workspace/projects/_workspace-materials/work-f-data/research/a2/REVIEW_GUIDE.md)의 결함 코드와 같은 이름을 쓴다.
 // 자동 표시는 `auto:true` 로 사람 판정과 구분한다 — 검수 출력에 그대로 옮기지 않는다.
 //
 //   E0  정답 근거 칸(quote · reasoning)이 비었다

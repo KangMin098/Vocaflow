@@ -6,7 +6,7 @@
 // 폴더가 있으면 멈춘다(덮지 않음). DB 는 읽기만.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-export.mjs --run seed-rewrite-01 \
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-export.mjs --run seed-rewrite-01 \
 //     --band top --type blank [--demand-source learning_map] [--limit 50] [--size 5] [--rights B,C]
 
 import fs from 'node:fs'

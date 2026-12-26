@@ -13,7 +13,7 @@
 // 읽기만 한다(DB 쓰기 없음). 출력: --out <dir>(기본 scripts/source-genre/work/shortfall) 에 shortfall.json · shortfall.md.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving · '@/' 경로 때문에 tsconfig 를 준다):
-//   pnpm dlx tsx --tsconfig D:/workspace/Vocaflow-source-admin/apps/web/tsconfig.json D:/workspace/Vocaflow-source-admin/scripts/source-genre/genre-shortfall.mjs [--confusion <json>] [--out <dir>]
+//   pnpm dlx tsx --tsconfig D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/apps/web/tsconfig.json D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/genre-shortfall.mjs [--confusion <json>] [--out <dir>]
 
 import fs from 'node:fs'
 import path from 'node:path'

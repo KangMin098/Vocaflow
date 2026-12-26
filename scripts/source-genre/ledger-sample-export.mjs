@@ -9,7 +9,7 @@
 // 재실행 안전: run 폴더에 SAMPLE.json 이 있으면 거절(같은 seed 면 같은 표본).
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/ledger-sample-export.mjs --run ledger-300 [--n 300] [--seed genre-ledger-1] [--dry-run]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/ledger-sample-export.mjs --run ledger-300 [--n 300] [--seed genre-ledger-1] [--dry-run]
 
 import crypto from 'node:crypto'
 import fs from 'node:fs'

@@ -10,8 +10,8 @@
 //       --commit 이 없으면 dry-run.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/register-rejudge.mjs export --runs genre-order-012809c6,… [--run register-rejudge-01]
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/register-rejudge.mjs import [--run register-rejudge-01] [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/register-rejudge.mjs export --runs genre-order-012809c6,… [--run register-rejudge-01]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/register-rejudge.mjs import [--run register-rejudge-01] [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

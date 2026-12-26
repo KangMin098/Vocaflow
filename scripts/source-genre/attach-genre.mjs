@@ -15,7 +15,7 @@
 //   → structure-import.mjs --run <run> --commit. order-run --import 가 이 판정으로 안 맞음 까닭 structure_missing 을 주문 결과에 남긴다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/attach-genre.mjs --ids-file <_f/W_<무리>-ids.json> [--run genre-<무리>] [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/attach-genre.mjs --ids-file <_f/W_<무리>-ids.json> [--run genre-<무리>] [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

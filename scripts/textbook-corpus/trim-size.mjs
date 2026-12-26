@@ -37,7 +37,7 @@ const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '..', '..')
 
 /** 코퍼스 매니페스트가 원본 뿌리를 알고 있다 — 경로를 여기 하드코딩하면 또 낡는다. */
-const STORE = process.env.TEXTBOOK_CORPUS_STORE ?? 'd:/workspace/textbook-corpus'
+const STORE = process.env.TEXTBOOK_CORPUS_STORE ?? 'D:/workspace/projects/_workspace-materials/textbook-corpus'
 
 /**
  * **매니페스트가 대상 목록의 정본이다.** 폴더를 직접 훑으면 두 가지가 틀어진다 —

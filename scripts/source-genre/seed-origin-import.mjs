@@ -7,7 +7,7 @@
 // 서지만 다룬다(본문 없음). 기본 dry-run, --commit 이면 넣는다. 건너뛴 수를 사유별로 찍는다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/seed-origin-import.mjs [--file <json>] [--run seed-origin-01] [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-origin-import.mjs [--file <json>] [--run seed-origin-01] [--commit]
 
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'

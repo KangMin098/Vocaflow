@@ -6,7 +6,7 @@
 // 재실행 안전: 이미 판정할 열이 없는 문항 · 이미 청크로 나간 문항(같은 run 폴더의 chunk-*.json)은 다시 내지 않는다. 읽기만 한다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/genre-export.mjs --run genre-01
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/genre-export.mjs --run genre-01
 
 import fs from 'node:fs'
 import path from 'node:path'

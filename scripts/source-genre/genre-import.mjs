@@ -6,7 +6,7 @@
 // 재실행 안전: 이미 채워진 열은 need 에서 빠지므로 같은 출력을 다시 넣어도 바뀌지 않는다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/genre-import.mjs --run genre-01 [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/genre-import.mjs --run genre-01 [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

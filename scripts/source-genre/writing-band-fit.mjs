@@ -7,7 +7,7 @@
 //   · DB library_articles.composed_spec(목표 유형 · 목표 수준 — e8: target_type · target_level / P4R: slot.item_type · slot.band / 순서 주문: order)
 // 출력: scripts/source-genre/work/writing-band-fit/writing-band-fit.json(표 · 중앙 · 어긋남) — 원문 없음(수치 · id 만).
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/writing-band-fit.mjs
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/writing-band-fit.mjs
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -18,7 +18,7 @@ import { BANDS_KEY, FIT_AXES } from './_seed-rewrite.mjs'
 import { applyAxes } from './_band-fit-axes.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const G = process.env.G_CENSUS_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census'
+const G = process.env.G_CENSUS_DIR ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_g/census'
 const EB = path.join(G, 'out/exam-band')
 const nd = (f) => fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l))
 const BANDS = JSON.parse(fs.readFileSync(path.join(EB, 'BANDS.json'), 'utf8')).bands
@@ -103,7 +103,7 @@ if (NO_DB) out.splice(0, out.length, ...JSON.parse(fs.readFileSync(PRIOR_FILE, '
 // 목표 띠는 주문마다 W 기록(NOW_W · STATUS_W)에서 옮긴 writing-band-fit.orders.json — 거기 없는 주문은 세지 않는다.
 // 적중 80% 이상 · 4편 이상인 라운드(성공 라운드)의 축 중앙이 표의 지시와 반대쪽 기출 범위 밖이면(내리라는데 성공 글은 위 · 올리라는데 성공 글은 아래)
 // 그 지시를 뗀다 — 그 축을 따르면 실제로 맞은 글에서 멀어진다. 뗀 축은 칸의 w_dropped 에 근거와 함께 남긴다.
-const W_DIR = process.env.W_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_f'
+const W_DIR = process.env.W_DIR ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_f'
 const ORDERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/source-genre/writing-band-fit.orders.json'), 'utf8')).orders
 const W_TYPE = { mood: 'mood', purpose: 'purpose', insert: 'insert', order: 'order_choice', reference: 'long_reference', refer: 'long_reference', long_reference: 'long_reference' }
 const wRounds = []
@@ -239,6 +239,6 @@ md.push('`bandGuidance(band, type)` 가 칸의 올릴 · 내릴 축마다 아래
 md.push('- 갈래: 설명 · 논증 = 풍부한 낱말 · 평이한 논리 / 서사 = 한 장면 · 한 인물 · 행동과 지각으로 드러낸 마음 / 실용 = 정해진 받는 이 · 격식 어투 · 요청 하나.')
 md.push('- 표본이 없는 칸(예: 무관한 문장 · 주장 · 내용 일치)은 띠 전체 범위(`BAND_TARGETS`)와 기본 줄로 물러선다.', '')
 md.push('## 다시 만들기', '')
-md.push('```', 'cd D:/workspace/Vocaflow-main-serving', 'pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/writing-band-fit.mjs', '```', '')
+md.push('```', 'cd D:/workspace/Vocaflow-main-serving', 'pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/writing-band-fit.mjs', '```', '')
 md.push('G 의 띠 판정 무리가 늘면 다시 돌린다(읽기만 · DB 쓰기 없음). 표가 바뀌면 다음 집필 청크부터 지시가 바뀐다.')
 fs.writeFileSync(path.join(ROOT, 'docs/source-admin/WRITING_BAND_FIT.md'), md.join('\n') + '\n')

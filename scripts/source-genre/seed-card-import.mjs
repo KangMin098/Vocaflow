@@ -5,7 +5,7 @@
 // 원문은 받지 않는다. rights_bundle 은 원천 값을 따른다. 같은 원천 + 같은 topic 카드가 있으면 건너뜀(재실행 안전). 기본 dry-run, --commit 이면 넣는다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/seed-card-import.mjs --run seed-card-01 [--commit]
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-card-import.mjs --run seed-card-01 [--commit]
 //
 // 원천 없이 만든 카드(책 카드 · origin_id 없음): from_origin_id + source_url 로 source_seed_origin 을 찾고, 없으면 --batch(기본 work/seed-origin/next-batch.json)의
 // 그 행으로 원천을 먼저 넣는다(_seed.planBookOrigins — originRow · 호스트 갈래 다시 거름 · 막힘 · 확인 필요면 원천 · 카드 모두 건너뜀 · 카드 0장 원천은 넣지 않음).

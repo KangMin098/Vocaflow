@@ -14,7 +14,7 @@
 //   · --exclude 로 뺄 문항(기본 H1906G1#32 — 선지 ① 정정 결정 대기)
 //   · 같은 analyst_run 의 행이 이미 있으면 건너뛴다(재실행 안전)
 //
-// 실행(저장소 루트): node scripts/csat/work-f/a4-insert.mjs [--root D:/workspace/work-f-data/research/a4/drafts] [--exclude H1906G1#32] [--commit]
+// 실행(저장소 루트): node scripts/csat/work-f/a4-insert.mjs [--root D:/workspace/projects/_workspace-materials/work-f-data/research/a4/drafts] [--exclude H1906G1#32] [--commit]
 
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -28,7 +28,7 @@ const arg = (n, d = null) => {
   const i = argv.indexOf(`--${n}`)
   return i >= 0 && argv[i + 1] ? argv[i + 1] : d
 }
-const ROOT = path.resolve(arg('root', 'D:/workspace/work-f-data/research/a4/drafts'))
+const ROOT = path.resolve(arg('root', 'D:/workspace/projects/_workspace-materials/work-f-data/research/a4/drafts'))
 const EXCLUDE = new Set(String(arg('exclude', 'H1906G1#32')).split(',').map((s) => s.trim()).filter(Boolean))
 const COMMIT = argv.includes('--commit')
 const SOURCE = 'a4-fill-20261117'

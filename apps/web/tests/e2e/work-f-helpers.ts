@@ -3,7 +3,7 @@
 // 작업 F(e2e 줄) — 학습지도 한 바퀴(work-f-goal-loop) · 기출분석 한 바퀴(work-f-analysis-loop) 가 함께 쓰는 도우미.
 //   · 시각은 여기 한 곳에서만 읽는다(`realNow`). 테스트 시계(CSAT_GOAL_TEST_NOW)는 서버 쪽 값이고, 여기서는 그 값과 맞출 날짜만 만든다.
 //   · 두 단계 실행(서버 시계를 옮긴 1단계 → 실제 시각 2단계)이 같은 합성 계정을 이어 쓰도록, 로그인 상태를
-//     저장소 밖 자료 폴더(`WORKF_STATE_DIR`, 기본 D:/workspace/work-f-data/e2e/state)에 둔다. 비밀번호는 남기지 않는다.
+//     저장소 밖 자료 폴더(`WORKF_STATE_DIR`, 기본 D:/workspace/projects/_workspace-materials/work-f-data/e2e/state)에 둔다. 비밀번호는 남기지 않는다.
 //   · 「키보드만」 은 Tab · 화살표 · Space · Enter 로만 움직인다(`tabTo` — 요소에 직접 focus() 를 주지 않는다).
 
 import fs from 'node:fs'
@@ -13,7 +13,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, type BrowserContext, type Page } from '@playwright/test'
 
 export const BASE = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000'
-export const STATE_DIR = process.env.WORKF_STATE_DIR || 'D:/workspace/work-f-data/e2e/state'
+export const STATE_DIR = process.env.WORKF_STATE_DIR || 'D:/workspace/projects/_workspace-materials/work-f-data/e2e/state'
 const DAY = 86_400_000
 
 /** 이 실행의 실제 시각 — 테스트 안의 날짜 계산은 모두 이것에서 나온다(WORKF_REAL_NOW 로 고정할 수 있다) */
