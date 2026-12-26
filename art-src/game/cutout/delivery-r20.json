@@ -1,0 +1,308 @@
+{
+  "review_type": "ai_review",
+  "kind": "reviewed-cutout-delivery",
+  "sets": [
+    {
+      "first_review": {
+        "model": "claude-opus-5-5",
+        "sha256": "e8e4f7bcc93f1dc2a11889a840b2231c93bbfae6f10f210dae352f827efd3536",
+        "path": "judge/friend-set-set-frog.json"
+      },
+      "name": "frog",
+      "files": [
+        {
+          "destination": "cutout/friends/frog/arm-lower-l.png",
+          "sha256": "01cc0a6665822313c71b76eab710de82b56c8e613356c4bfc5e3fcc4097536e6",
+          "source": "cutout/friends/frog/arm-lower-l.png"
+        },
+        {
+          "destination": "cutout/friends/frog/arm-lower-r.png",
+          "sha256": "f7910f1225b0efb1641e60d62555593c171fdcfdc3ad31f0c52ee6d3c29569f7",
+          "source": "cutout/friends/frog/arm-lower-r.png"
+        },
+        {
+          "destination": "cutout/friends/frog/arm-upper-l.png",
+          "sha256": "1d501df489978294d3b7c87207d1e76fa881d591f7d3410a79d7440eed42864c",
+          "source": "cutout/friends/frog/arm-upper-l.png"
+        },
+        {
+          "destination": "cutout/friends/frog/arm-upper-r.png",
+          "sha256": "33311d0778a12938291ee83b342150e51eeff243a5efcaf93dd4838ed2012fb1",
+          "source": "cutout/friends/frog/arm-upper-r.png"
+        },
+        {
+          "destination": "cutout/friends/frog/body.png",
+          "sha256": "42ac31db38c87486e3def3c0830c28e32be540134cd8024edeb972f51bf73a22",
+          "source": "cutout/friends/frog/body.png"
+        },
+        {
+          "destination": "cutout/friends/frog/earmuffs.png",
+          "sha256": "ea7edc2a3b9a7c3fe763f48b1f10b27367a6f9e6448510c6574eb4a30af6f6ac",
+          "source": "cutout/friends/frog/earmuffs.png"
+        },
+        {
+          "destination": "cutout/friends/frog/eyes-closed.png",
+          "sha256": "e05571db5bc1e7834b75d3a537349367216ebb1e2880c9b0b62434e9d7599c77",
+          "source": "cutout/friends/frog/eyes-closed.png"
+        },
+        {
+          "destination": "cutout/friends/frog/eyes-open.png",
+          "sha256": "d8b054f0c163dcf6932b87025aa32dac9862b731d00bd4c430dcbf318d16bc0f",
+          "source": "cutout/friends/frog/eyes-open.png"
+        },
+        {
+          "destination": "cutout/friends/frog/head.png",
+          "sha256": "dc071c0fa79b4db4e320c5527806bfa2e9864f0312c74ad9b38344700e317aed",
+          "source": "cutout/friends/frog/head.png"
+        },
+        {
+          "destination": "cutout/friends/frog/leg-lower-l.png",
+          "sha256": "16a142a49c6550d996b71801bbde93330ea754687f5495acfa2a1d1557df7fbf",
+          "source": "cutout/friends/frog/leg-lower-l.png"
+        },
+        {
+          "destination": "cutout/friends/frog/leg-lower-r.png",
+          "sha256": "34a96493ed354fb898ea52ff04abed2c8370c699358dcf98dcee57be152d8186",
+          "source": "cutout/friends/frog/leg-lower-r.png"
+        },
+        {
+          "destination": "cutout/friends/frog/leg-upper-l.png",
+          "sha256": "9a73d1d0141bceaa7ad83f4fb011952aca09b164a1fe322d74d25a0fdb5dadb1",
+          "source": "cutout/friends/frog/leg-upper-l.png"
+        },
+        {
+          "destination": "cutout/friends/frog/leg-upper-r.png",
+          "sha256": "8dd576c68a8b1bc8fa3290cc53a1697a8f08bdab27a9a62c58de601528bbb5e1",
+          "source": "cutout/friends/frog/leg-upper-r.png"
+        },
+        {
+          "destination": "cutout/friends/frog/mouth-closed.png",
+          "sha256": "beb794a276e339c5f17ce3a4b7df9af142f6f94abae67622369dc77968cd4761",
+          "source": "cutout/friends/frog/mouth-closed.png"
+        },
+        {
+          "destination": "cutout/friends/frog/mouth-open.png",
+          "sha256": "378687dea77c27bcd1ec895ad75b906b7bc88ef82e750fc8c2dca9e87e2842cd",
+          "source": "cutout/friends/frog/mouth-open.png"
+        },
+        {
+          "destination": "cutout/friends/frog/rig.json",
+          "sha256": "98ac2edb14829e646a0dc56f5bbafc8212da638c198059d56183e890ad95b5a4",
+          "source": "cutout/friends/frog/rig.json"
+        },
+        {
+          "destination": "cutout/friends/frog/_assembled-closed-open.png",
+          "sha256": "f77edbaf3a88a2e8f606a7b441493f0067e79701b84e233854f131bf51760e9f",
+          "source": "cutout/friends/frog/_assembled-closed-open.png"
+        },
+        {
+          "destination": "cutout/friends/frog/_assembled.png",
+          "sha256": "0051bf9616d7323159dfb71b4eca9a6b5193c7814bf7d98e63551ddcdeb12025",
+          "source": "cutout/friends/frog/_assembled.png"
+        },
+        {
+          "destination": "cutout/friends/frog/_pieces.png",
+          "sha256": "8a5abafe73e4c5d8e5c28f3902c4088515304f74bda059aaeebc49e3a2d9d49f",
+          "source": "cutout/friends/frog/_pieces.png"
+        }
+      ],
+      "second_review": {
+        "model": "GPT-6.2 (exact subvariant unavailable)",
+        "sha256": "5299b8b1e0d68912cb9538172e81f6b5673ffb49e73c6d93869a08fd24ec1957",
+        "path": "judge/codex/friend-set-set-frog-r19.json"
+      }
+    },
+    {
+      "first_review": {
+        "model": "claude-opus-5-5",
+        "sha256": "033acda05f1cbbf3595d0b7186cae3206232e88f8758b2fd30a3cab0b69bdbd3",
+        "path": "judge/cutout-pip-hands.json"
+      },
+      "name": "pip-hands",
+      "files": [
+        {
+          "destination": "cutout/pip/arm-lower-l.png",
+          "sha256": "36af2909f1b99cbc0484a894771437a62e0b4a451f8777df571f7c2e24b42299",
+          "source": "cutout/_wip/pip/hands-out/arm-lower-l.png"
+        },
+        {
+          "destination": "cutout/pip/arm-lower-r.png",
+          "sha256": "86762daebc11537a3faf3bd3ee1e6c827d144e4b59f333cfa5e3e619e5a602b7",
+          "source": "cutout/_wip/pip/hands-out/arm-lower-r.png"
+        },
+        {
+          "destination": "cutout/pip/hand-l.png",
+          "sha256": "b3c852515c2a8c1d803b9103897af9eb52515041a6f0cd072dc767e80804a9d4",
+          "source": "cutout/_wip/pip/hands-out/hand-l.png"
+        },
+        {
+          "destination": "cutout/pip/hand-r.png",
+          "sha256": "32b8a06d464279b8bbf7d234900bd40fd780c13c52ff67a791279c2b4a9b60d3",
+          "source": "cutout/_wip/pip/hands-out/hand-r.png"
+        },
+        {
+          "destination": "cutout/pip/rig.json",
+          "sha256": "e937568bfe26fb7429572c26a0281ca57c3cf041f0d0f0ccf3ff9215e95c8699",
+          "source": "cutout/_wip/pip/hands-out/rig.json"
+        }
+      ],
+      "second_review": {
+        "model": "GPT-6.2 (exact subvariant unavailable)",
+        "sha256": "773e2e7086338b41b66f8913dd5a5373379d7427d2fbf39dea2fb12e5c910587",
+        "path": "judge/codex/cutout-pip-hands.json"
+      }
+    },
+    {
+      "first_review": {
+        "model": "claude-opus-5-5",
+        "sha256": "e991c3522ff0fd3f1788f6ed1ac6f3356817f37923514e09be2ea9f5f13f8767",
+        "path": "judge/cutout-animal-dog.json"
+      },
+      "name": "dog",
+      "files": [
+        {
+          "destination": "cutout/animals/dog/rig.json",
+          "sha256": "75bc4ac4093e6b1681aa02e3354df3179923e4cfd7e8e36734dec0e660a6844d",
+          "source": "cutout/animals/dog/rig.json"
+        },
+        {
+          "destination": "cutout/animals/dog/body.png",
+          "sha256": "dae8dcf62a0b6a80d18f3dacfaf98c49e4594951bb0c90b71842d3cf6b059fcf",
+          "source": "cutout/animals/dog/body.png"
+        },
+        {
+          "destination": "cutout/animals/dog/head.png",
+          "sha256": "aa9658f83aab9938a14179aa0b27b66ca98fe74fbdf640e7a1881bd97c8b85b0",
+          "source": "cutout/animals/dog/head.png"
+        },
+        {
+          "destination": "cutout/animals/dog/tail.png",
+          "sha256": "cc20cfbfb8eb6c8832b7081dcf01257b157f3a3c4245e96acba3ba0e24d22aa3",
+          "source": "cutout/animals/dog/tail.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-upper-front-near.png",
+          "sha256": "f253fae6ab4a5401f8bc4e3eb8959e335c5c9a7a59c27385ce93188975f4e579",
+          "source": "cutout/animals/dog/leg-upper-front-near.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-upper-front-far.png",
+          "sha256": "47f6921e6a84cac274aed4b808e0480754378c991ee10708f177bc49f69c5263",
+          "source": "cutout/animals/dog/leg-upper-front-far.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-upper-back-near.png",
+          "sha256": "f85ab8f6ea01e13f1feac44460a0b67cf2df8e92aadb9c0ec4fb6e5bc32a67f2",
+          "source": "cutout/animals/dog/leg-upper-back-near.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-upper-back-far.png",
+          "sha256": "51e90876ff034be7cd6efd372f76719639e5a55f569b4140b16c5353c6069e68",
+          "source": "cutout/animals/dog/leg-upper-back-far.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-lower-front-near.png",
+          "sha256": "6d59f012aa64943b1753b7181915ea56f945f3a4322279fd5cb7ee24bf0ed170",
+          "source": "cutout/animals/dog/leg-lower-front-near.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-lower-front-far.png",
+          "sha256": "8f86dea32abda20d97cf642bfc16cbb82f58d5eabf3d59ec269ad2d7f3312ebe",
+          "source": "cutout/animals/dog/leg-lower-front-far.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-lower-back-near.png",
+          "sha256": "eaad3fc4a2fcb2b20bbe61c041bc7fcdff5f785bc9e5dcd94456a2c206d84e03",
+          "source": "cutout/animals/dog/leg-lower-back-near.png"
+        },
+        {
+          "destination": "cutout/animals/dog/leg-lower-back-far.png",
+          "sha256": "1bc56c1b6c9e5822b52e59bdffc3448542974861fcc1a0e0ff67ea4e4f90d6bc",
+          "source": "cutout/animals/dog/leg-lower-back-far.png"
+        }
+      ],
+      "second_review": {
+        "model": "GPT-6.2 (exact variant not exposed)",
+        "sha256": "ed01b56f9b96ce33322fc2eb83e6af29134c4f1586ac8fab28bca1d3f44189a5",
+        "path": "judge/codex/cutout-animal-dog.json"
+      }
+    },
+    {
+      "first_review": {
+        "model": "claude-opus-5-5",
+        "sha256": "29524a5bea10e9cf73609e5109d5bad514a12747993c78c45628958cbe87ae5c",
+        "path": "judge/cutout-animal-bear.json"
+      },
+      "name": "bear",
+      "files": [
+        {
+          "destination": "cutout/animals/bear/rig.json",
+          "sha256": "6e76b2c1e81ba344981fd962048ec46242c3ec3c468020bff6bf38e15e7096cf",
+          "source": "cutout/animals/bear/rig.json"
+        },
+        {
+          "destination": "cutout/animals/bear/body.png",
+          "sha256": "73a8c62610670e091d1de0a2eee3b8904c0ea7db4066173d5ed51fcddf125aa6",
+          "source": "cutout/animals/bear/body.png"
+        },
+        {
+          "destination": "cutout/animals/bear/head.png",
+          "sha256": "9bd32d8956a2e29a74e3c4694d416d7b53509c8d8ea2db5aed6a7acfe892f519",
+          "source": "cutout/animals/bear/head.png"
+        },
+        {
+          "destination": "cutout/animals/bear/tail.png",
+          "sha256": "5c367bf13bf39f6f9632c71ad935e1c9d52293feabd9692f8f4e89ab6e63ef51",
+          "source": "cutout/animals/bear/tail.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-upper-front-near.png",
+          "sha256": "5d190a42b97750c1f700d4ae3cafed617f805ffd55b21d1c766fa69cb21d7904",
+          "source": "cutout/animals/bear/leg-upper-front-near.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-upper-front-far.png",
+          "sha256": "8a25e5eb9e67f5b72d5ebc089add2cf7373028a80fb5b8a147f310c1357bdd5a",
+          "source": "cutout/animals/bear/leg-upper-front-far.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-upper-back-near.png",
+          "sha256": "b51b26eefd81a23a4ab7c8f9558d74ed8017e9dfc29d577424ae740a38183c59",
+          "source": "cutout/animals/bear/leg-upper-back-near.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-upper-back-far.png",
+          "sha256": "bc22bc0f91128d0425015b530bf0661e6123ad5b522ca39ca463f2b5c637d739",
+          "source": "cutout/animals/bear/leg-upper-back-far.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-lower-front-near.png",
+          "sha256": "04cbed3315c036c1039f777b71fdcdc3b9ededba034981c9599817fe132f24dd",
+          "source": "cutout/animals/bear/leg-lower-front-near.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-lower-front-far.png",
+          "sha256": "5357e05d35986bec74a42f8b25944e0bb5c9935932dd2d442ab6b0437ca7df29",
+          "source": "cutout/animals/bear/leg-lower-front-far.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-lower-back-near.png",
+          "sha256": "9b894ca492aeebde35e36610a0ef8b04e02261488b1a1d3d5eeda064676f229a",
+          "source": "cutout/animals/bear/leg-lower-back-near.png"
+        },
+        {
+          "destination": "cutout/animals/bear/leg-lower-back-far.png",
+          "sha256": "22f37b44a3e2da3476796efe743bfbebfbd9945aac8bb4c745e2609002461b67",
+          "source": "cutout/animals/bear/leg-lower-back-far.png"
+        }
+      ],
+      "second_review": {
+        "model": "GPT-6.2 (exact variant not exposed)",
+        "sha256": "78208a194e66c22ba66ebd13ea490f0f7bdc45088a02c67fc883849503511899",
+        "path": "judge/codex/cutout-animal-bear.json"
+      }
+    }
+  ],
+  "schema": 1,
+  "note": "Historical review files preserved. Source-to-destination mapping verified at delivery. Dog and bear preview sheets are not delivered."
+}
