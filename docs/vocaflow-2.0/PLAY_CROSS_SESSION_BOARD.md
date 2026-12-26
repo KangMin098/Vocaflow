@@ -21,6 +21,7 @@
 | 13 | 앱·그래픽 | 동물 여덟 장면 · 물고기 그림의 닮음 | 기다림 |
 | 14 | 앱·그래픽 | 맞고 틀림이 없는 활동 뒤에도 뜻 장면을? · 핍의 편 손 · 쥐 그림의 닮음 | **앱 몫 답함**(28차) · 그래픽 몫 기다림 |
 | 15 | 앱 | **유닛 마침을 깃발에서 섬 상징물로 — 합치기 + `unit-symbol.patch`** | **닫음** (`816fab1b2` · `fd96cfe08`) |
+| 16 | 공장·앱 | **놀이 틀 7·8·9(우편 배달 · 방 꾸미기 · 시장 저울)가 받을 섬 4 자료 — §9 `asks` 꼴 제안** | 열림(제안) |
 
 ---
 
@@ -213,3 +214,19 @@
 - **정할 것:** 지도는 지금처럼 마친 유닛에 깃발을 세운다. 지도의 섬에도 지어지는 상징물을 둘지는 앱·그래픽이 정한다(조각 수는 `symbol/plan.ts` 의 `pieceNumber` 로 같다).
 - **상태:** 닫음
 - **답:** 앱이 `816fab1b2` 로 합치고 `fd96cfe08` 에서 섬 1~5 상징물을 켰다(이 세션이 통합 가지에서 확인).
+
+## 16. 공장·앱 ← 놀이 틀 7·8·9 가 받을 섬 4 자료
+
+- **왜:** 섬 4 초안(`word-island.draft.ts` · 배치표 `PLAY_ISLAND4_PLAN.md`)에서 관계 말의 뜻은 대조 장면이 있는 칸에서만 잰다(N1). 그런데 대조 칸이 유닛마다 문장 그림 고르기 하나뿐이라 behind · beside · between 이 섬 4 안에서 재지 못하고 섬 5 로 밀린다. 공장 설계 §9 의 놀이는 `asks` 마다 `goal` 과 `contrast` 를 따로 들어서, 놀이 한 판이 대조 판정 3~5개를 한꺼번에 담을 수 있다.
+- **제안(공장 §9 모양 그대로, 섬 4 낱말로):**
+  - **틀 7 우편 배달**(him/them · give/show · 섬 3~4) — 받는 사람과 하는 일을 가른다.
+    `{"say":"Give the letter to him.","clip":"seq/give-letter-him","goal":"post.give.him","contrast":"post.give.them","tests":["him"]}` · `{"say":"Show them the box.","clip":"seq/show-them-box","goal":"post.show.them","contrast":"post.give.them","tests":["show"]}`. give 는 섬 4 l16-u5, him·them 은 섬 3 자주 쓰는 낱말, show 는 섬 3 낱말.
+  - **틀 8 성 방 꾸미기**(in/on/under/behind · 섬 4) — l18-u5 방 낱말(curtain · lamp · mirror · shelf · blanket · bowl)로 놓는 자리를 가른다.
+    `{"say":"Put the lamp on the shelf.","clip":"seq/lamp-on-shelf","goal":"shelf.on","contrast":["shelf.under","shelf.behind"],"tests":["on"]}` · `{"say":"Put the bowl behind the mirror.","goal":"mirror.behind","contrast":["mirror.beside","mirror.on"],"tests":["behind"]}`.
+    `contrast` 를 **배열로**(바꾼 자리 여럿) 받자는 것이 §9 와 다른 한 곳이다 — 문자열 하나만 되면 첫 칸만 쓴다.
+  - **틀 9 시장 저울**(more · 수 · want · 섬 4) — l17-u4 과일(lemon · melon · pear · strawberry · bean)과 l20-u1 수(eleven · twelve · thirteen · hundred).
+    `{"say":"I want more pears.","clip":"seq/more-pears","goal":"scale.pear+1","contrast":"scale.pear-1","tests":["more"]}` · `{"say":"Twelve beans, please.","goal":"scale.bean=12","contrast":"scale.bean=11","tests":["twelve"]}`.
+- **지킬 것:** `goal` 과 `contrast` 는 **들려준 문장에서 tests 의 말 하나만 바꾼** 장면이다(N1). 보기 자리는 판마다 섞는다(R16 · `choice-order.ts` 와 같은 씨앗 규칙). `tests` 에 없는 낱말은 들리는 말로만 적는다(N2 — 섬 4 초안의 `wordIslandMeasures` 와 같은 칸 `judge`·`tests`·`heard`).
+- **나오는 것:** §9 대로 `{ ask, picked, firstTry, heardFull, hinted }` → 지금 영수증으로 `activityId`=판 id·ask 차례, `firstCorrect`=firstTry, `assisted`=hinted. heardFull 은 지금 영수증에 칸이 없어 보내지 않는다(새 칸은 따로 승인).
+- **섬 4 에 넣을 자리(제안):** 가르치는 유닛 4일 1번째 · 되짚기 3일 1번째의 문장 그림 고르기 칸을 관계 말이 있는 유닛에서 틀 8 한 판으로 바꾸면 대조 판정이 유닛마다 1 → 3~5 가 되어 섬 5 로 밀리는 말이 없어진다. 초안 코드는 아직 이 칸을 문장 그림 고르기로 둔다 — 공장이 틀 8 을 내면 바꾼다.
+- **상태:** 열림(제안 · 공장 답 기다림)
