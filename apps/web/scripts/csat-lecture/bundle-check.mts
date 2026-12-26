@@ -25,7 +25,7 @@ function arg(name: string, fallback: string): string {
 }
 
 const BUNDLE = arg('bundle', 'purpose-01')
-const CHUNK = arg('chunk', 'D:/workspace/Vocaflow-main-serving/scripts/csat/lecture-drain/chunk-bundle-purpose.json')
+const CHUNK = arg('chunk', 'D:/workspace/projects/vocaflow/main/scripts/csat/lecture-drain/chunk-bundle-purpose.json')
 const LECTURE = path.resolve(`src/lib/csat/bundles/${BUNDLE}.lecture.json`)
 const BUNDLE_JSON = path.resolve(`src/lib/csat/bundles/${BUNDLE}.json`)
 const ATLAS = path.resolve('src/lib/csat/trap-atlas.json')
