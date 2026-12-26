@@ -5,7 +5,7 @@
 // length_window 는 바꾸지 않는다(K1 까닭에 길이 탈락이 없음). 이미 코드가 있으면 건너뛴다(재실행 안전).
 // 전제: 마이그레이션 20261122232000(새 코드 CHECK). 기본 dry-run(바뀔 행 목록 · 수). --commit 이면 고친다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/slot-spec-k1-update.mjs [--commit]
 
 import { flag, serviceDb } from '../textbook/_bank.mjs'

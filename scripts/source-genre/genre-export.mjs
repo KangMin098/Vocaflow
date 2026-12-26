@@ -5,7 +5,7 @@
 // 기출 본문은 로컬 청크 파일에만 쓴다(외부 전송 없음 · work/ 는 gitignore).
 // 재실행 안전: 이미 판정할 열이 없는 문항 · 이미 청크로 나간 문항(같은 run 폴더의 chunk-*.json)은 다시 내지 않는다. 읽기만 한다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/genre-export.mjs --run genre-01
 
 import fs from 'node:fs'

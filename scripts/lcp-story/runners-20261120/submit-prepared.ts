@@ -12,7 +12,7 @@ const base=__dirname,repo=resolve(base,'../../..'),slugs=process.argv.slice(2).f
 const json=(p:string)=>JSON.parse(readFileSync(p,'utf8'))
 const save=(p:string,v:any)=>{if(existsSync(p))assert.equal(sha256Canonical(json(p)),sha256Canonical(v),`Existing receipt preserved: ${p}`);else writeFileSync(p,JSON.stringify(v,null,2)+'\n',{flag:'wx'})}
 const {createClient}=createRequire(resolve(repo,'apps/web/package.json'))('@supabase/supabase-js')
-const env=parseEnv(readFileSync('D:/workspace/Vocaflow-main-serving/apps/web/.env.local','utf8')),creds=parseEnv(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local','utf8'))
+const env=parseEnv(readFileSync('D:/workspace/projects/vocaflow/main/apps/web/.env.local','utf8')),creds=parseEnv(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local','utf8'))
 assert.equal(new URL(env.NEXT_PUBLIC_SUPABASE_URL!).hostname,'jajenrevcbmrpaliomxv.supabase.co');assert.equal(creds.VFC_STORY_DEV_COHORT,'lcp-story-dev-e2e-20261026-01')
 const client=createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.NEXT_PUBLIC_SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}})
 const must=(r:any,l:string)=>{if(r.error)throw Error(`${l}: ${r.error.code??'failed'}`);return r.data}

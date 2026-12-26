@@ -6,7 +6,7 @@
 // 거부: 비공식 사본 호스트 주소(_host-class 규칙 · unofficial_copy) · 닫힌 값 밖. 같은 제목 + 저자(성)가 DB · 파일 안에 있으면 건너뜀(재실행 안전 · 덮지 않음).
 // 서지만 다룬다(본문 없음). 기본 dry-run, --commit 이면 넣는다. 건너뛴 수를 사유별로 찍는다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-origin-import.mjs [--file <json>] [--run seed-origin-01] [--commit]
 
 import path from 'node:path'

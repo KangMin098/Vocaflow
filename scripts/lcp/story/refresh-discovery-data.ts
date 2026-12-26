@@ -12,7 +12,7 @@ import { sha256Canonical } from '../../../packages/library-pipeline/src/story/ca
 const repo = resolve(__dirname, '../../..')
 const requireWeb = createRequire(resolve(repo, 'apps/web/package.json'))
 const { createClient } = requireWeb('@supabase/supabase-js')
-const config = parseEnv(readFileSync('D:/workspace/Vocaflow-main-serving/apps/web/.env.local', 'utf8'))
+const config = parseEnv(readFileSync('D:/workspace/projects/vocaflow/main/apps/web/.env.local', 'utf8'))
 const credentials = parseEnv(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local', 'utf8'))
 assert(new URL(config.NEXT_PUBLIC_SUPABASE_URL!).hostname === 'jajenrevcbmrpaliomxv.supabase.co','Development project mismatch')
 assert(credentials.VFC_STORY_DEV_COHORT === 'lcp-story-dev-e2e-20261026-01','Development account cohort mismatch')

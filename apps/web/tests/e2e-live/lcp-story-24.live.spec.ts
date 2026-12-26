@@ -12,7 +12,7 @@ const shots = path.join(evidence, 'screenshots')
 type Release = {release_key: string; title: string; work_key: string; edition_key?: string; kind: string; unit_count: number; hook_text: string; series_key?: string; series_position?: number}
 const manifest = JSON.parse(fs.readFileSync(path.join(repo, 'work/lcp-story-redesign-20261116/complete-20261118/published-24.json'), 'utf8')) as {releases: Release[]; inventory: {release_key: string; hook_spoiler_free_independent_check: boolean}[]}
 const releases = manifest.releases
-const cfg = parseEnv(fs.readFileSync('D:/workspace/Vocaflow-main-serving/apps/web/.env.local', 'utf8'))
+const cfg = parseEnv(fs.readFileSync('D:/workspace/projects/vocaflow/main/apps/web/.env.local', 'utf8'))
 const anon = createClient(cfg.NEXT_PUBLIC_SUPABASE_URL!, cfg.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {auth: {persistSession: false, autoRefreshToken: false}})
 const normalize = (value: string) => value.replace(/\s+/g, ' ').trim()
 const hrefFor = (key: string, index: number) => `/library/stories/${key}?unit=${index}`

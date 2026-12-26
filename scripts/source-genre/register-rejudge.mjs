@@ -9,7 +9,7 @@
 //       같으면 run_id 만 바꿈. run_id = 이 run. 구간 해시 · 행 해시가 청크와 다르면 건너뛰고 센다. 이미 이 run 으로 바뀐 행은 건너뜀(재실행 안전).
 //       --commit 이 없으면 dry-run.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/register-rejudge.mjs export --runs genre-order-012809c6,… [--run register-rejudge-01]
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/register-rejudge.mjs import [--run register-rejudge-01] [--commit]
 

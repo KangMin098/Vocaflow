@@ -47,7 +47,7 @@ const PIN = {
   code: {
     // r3: R0 는 로컬 main 134af57f8 에 통합됐다. 서빙 소스 = main-serving 의 main@134af57f8(깨끗한 트리).
     //     R0 커밋 4개는 그 HEAD 의 조상인지로 확인한다(원 dcf55c35f exact HEAD 고정은 폐기 — 역사로만 남긴다).
-    repo_worktree: 'D:/workspace/Vocaflow-main-serving',
+    repo_worktree: 'D:/workspace/projects/vocaflow/main',
     branch: 'main',
     head: '134af57f8842a1b8d67df8ed0111236dd8f2d02b',
     superseded_head: 'dcf55c35ffb03f4ca35ec02e846708eb8f3b3c08',
@@ -108,8 +108,8 @@ const ENV_FILE = 'D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'
 const ACCOUNTS = { A: { prefix: 'VFC_STORY_DEV_LEARNER_A', width: 1280 }, B: { prefix: 'VFC_STORY_DEV_LEARNER_B', width: 1440 } }
 const KEY_SUFFIXES = ['_EMAIL', '_PASSWORD', '_USER_ID']
 const SUPABASE_HOST = 'jajenrevcbmrpaliomxv.supabase.co'
-const WEB_REQUIRE_ROOT = 'D:/workspace/Vocaflow-main-serving/apps/web/package.json'
-const DEFAULT_SERVER_ROOT = 'D:/workspace/Vocaflow-main-serving/apps/web'
+const WEB_REQUIRE_ROOT = 'D:/workspace/projects/vocaflow/main/apps/web/package.json'
+const DEFAULT_SERVER_ROOT = 'D:/workspace/projects/vocaflow/main/apps/web'
 const OUT_DIR = path.join(__dirname, 'out')
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 

@@ -6,7 +6,7 @@
 // 판정 출력은 <run>-blind/chunk-NN.out.json(genre-judge-1 꼴) · 비교는 ledger-sample-compare --run <run> --out-dir <run>-blind.
 // 재실행 안전: <run> 폴더가 있으면 거절. 읽기만 한다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/papers-export.mjs --run papers-170 --sources plos,frontiers,elife
 
 import fs from 'node:fs'

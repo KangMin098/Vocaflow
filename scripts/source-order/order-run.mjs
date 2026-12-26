@@ -17,7 +17,7 @@
 //               done = passed 누계(그 띠 안 구간 수). 아직 하나도 적재 안 된 무리는 건너뛴다.
 // 기본은 미리보기(--dry-run) — 쓰려면 --commit. 재실행 안전: 요청 파일은 같은 주문 → 같은 내용 · 이미 넣은 무리는 다시 세지 않는다.
 // DB 는 서비스 역할(기존 로더 _bank.mjs serviceDb)로 RPC 만 부른다. 이 worktree 에 .env.local 이 없으면 cwd 를 main-serving 으로:
-//   cd D:/workspace/Vocaflow-main-serving
+//   cd D:/workspace/projects/vocaflow/main
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-order/order-run.mjs --start --next [--commit]
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-order/order-run.mjs --import --id <uuid> --group <e8 무리>[,<무리>…] [--commit]
 

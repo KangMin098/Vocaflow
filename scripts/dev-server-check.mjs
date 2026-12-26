@@ -4,9 +4,13 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-const normalized = value => /^[a-z]:[\\/]/i.test(value)
-  ? path.win32.normalize(value).replace(/[\\/]+$/, '').toLowerCase()
-  : path.resolve(value)
+const normalized = value => {
+  let actual = value
+  try { actual = fs.realpathSync.native(value) } catch { /* Missing paths remain comparable in diagnostics. */ }
+  return /^[a-z]:[\\/]/i.test(actual)
+    ? path.win32.normalize(actual).replace(/[\\/]+$/, '').toLowerCase()
+    : path.resolve(actual)
+}
 
 export function checkDevServerOrigin({ mainWorktree, owner, listenerPids }) {
   const expected = /^[a-z]:[\\/]/i.test(mainWorktree)

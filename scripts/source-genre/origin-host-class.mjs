@@ -4,7 +4,7 @@
 // 규칙은 _host-class.mjs(호스트 · 증거 종류 규칙 · 맞은 규칙 이름을 rule 에 남김). 기본 dry-run: 갈래별 · 호스트별 수 + 규칙 못 맞춘(default) 호스트 목록.
 // --commit 이면 넣되 이미 있는 (passage_sha256, evidence_index) 행은 건드리지 않는다(재실행 안전 · 사람이 고친 값 보호). 전제: 마이그레이션 20261122229000.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/origin-host-class.mjs [--commit] [--run host-01]
 
 import { arg, flag, serviceDb } from '../textbook/_bank.mjs'

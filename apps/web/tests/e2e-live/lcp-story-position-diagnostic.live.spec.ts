@@ -53,7 +53,7 @@ async function move(page: Page, key: string, state: Active) {
 }
 
 test.beforeAll(() => {
-  const cfg = parseEnv(fs.readFileSync('D:/workspace/Vocaflow-main-serving/apps/web/.env.local', 'utf8'))
+  const cfg = parseEnv(fs.readFileSync('D:/workspace/projects/vocaflow/main/apps/web/.env.local', 'utf8'))
   expect(new URL(cfg.NEXT_PUBLIC_SUPABASE_URL!).hostname).toBe('jajenrevcbmrpaliomxv.supabase.co')
   const manifest = JSON.parse(fs.readFileSync(path.join(repo, 'work/lcp-story-redesign-20261116/complete-20261118/published-24.json'), 'utf8')) as {releases: {release_key: string; unit_count: number; kind: string}[]}
   for (const arm of arms) expect(manifest.releases.find(r => r.release_key === arm.key)).toMatchObject({kind: 'story_edition', unit_count: 17})

@@ -4,6 +4,8 @@
 
 ## 1. 작업 공간 선택
 
+대표 개발·통합 진입점은 `D:/workspace/projects/vocaflow/main`의 로컬 `main`이다. 기존 `D:/workspace/Vocaflow-main-serving`은 호환 경로이며, 공유 Git 원본 `D:/workspace/Vocaflow/.git`과 구분한다. 실물 이전 여부는 디렉터리 연결 상태로 확인하고, 새 worktree는 `projects/vocaflow/worktrees`에 만든다.
+
 1. 현재 목적과 같거나 관련 수정이면 현재 브랜치에서 이어 간다.
 2. 기획 → 설계 → 구현 → 테스트 → 개선이나 AI 교대는 브랜치 변경 사유가 아니다.
 3. 다른 목적도 해당 기능의 기존 공간부터 찾는다. 다른 담당자의 쓰기 소유가 있으면 읽기 전용으로 확인한다.

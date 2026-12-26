@@ -5,7 +5,7 @@
 // --commit 이 없으면 dry-run(수만 센다). 넣지 않는 줄은 사유별로 센다: 닫힌 값 밖 · 빈 값 · 한글 근거 없음 · 청크에 없던 문항.
 // 재실행 안전: 이미 채워진 열은 need 에서 빠지므로 같은 출력을 다시 넣어도 바뀌지 않는다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/genre-import.mjs --run genre-01 [--commit]
 
 import fs from 'node:fs'

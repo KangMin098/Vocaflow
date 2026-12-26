@@ -8,7 +8,7 @@
 // 넣지 않는 것은 이유별 수를 찍는다. 재실행 안전: source_id(original:seed-<카드>-<띠>-<유형>) 가 이미 있으면 건너뛴다 · 덮지 않는다.
 // 기본은 미리보기 — 넣으려면 --commit(배치 한 행 article_compose_batches + 글 행들 · status ready · 발행은 사람 판단).
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-import.mjs --run seed-rewrite-01 [--commit]
 
 import fs from 'node:fs'

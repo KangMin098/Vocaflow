@@ -6,7 +6,7 @@
 // 입력(읽기만): G 의 out/exam-band/candidates-<무리>.ndjson(측정값 · 이미 G 가 같은 측정기로 잰 값) · v21-judge-<무리>-*.ndjson(띠 판정)
 //   · DB library_articles.composed_spec(목표 유형 · 목표 수준 — e8: target_type · target_level / P4R: slot.item_type · slot.band / 순서 주문: order)
 // 출력: scripts/source-genre/work/writing-band-fit/writing-band-fit.json(표 · 중앙 · 어긋남) — 원문 없음(수치 · id 만).
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/writing-band-fit.mjs
 
 import fs from 'node:fs'
@@ -239,6 +239,6 @@ md.push('`bandGuidance(band, type)` 가 칸의 올릴 · 내릴 축마다 아래
 md.push('- 갈래: 설명 · 논증 = 풍부한 낱말 · 평이한 논리 / 서사 = 한 장면 · 한 인물 · 행동과 지각으로 드러낸 마음 / 실용 = 정해진 받는 이 · 격식 어투 · 요청 하나.')
 md.push('- 표본이 없는 칸(예: 무관한 문장 · 주장 · 내용 일치)은 띠 전체 범위(`BAND_TARGETS`)와 기본 줄로 물러선다.', '')
 md.push('## 다시 만들기', '')
-md.push('```', 'cd D:/workspace/Vocaflow-main-serving', 'pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/writing-band-fit.mjs', '```', '')
+md.push('```', 'cd D:/workspace/projects/vocaflow/main', 'pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/writing-band-fit.mjs', '```', '')
 md.push('G 의 띠 판정 무리가 늘면 다시 돌린다(읽기만 · DB 쓰기 없음). 표가 바뀌면 다음 집필 청크부터 지시가 바뀐다.')
 fs.writeFileSync(path.join(ROOT, 'docs/source-admin/WRITING_BAND_FIT.md'), md.join('\n') + '\n')

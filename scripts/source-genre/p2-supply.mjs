@@ -5,7 +5,7 @@
 // 같은 구간이 여러 유형 창에 들 수 있다(유형끼리 더하면 안 됨). 모자람(work/shortfall/shortfall.json 의 academic · essay short)과 나란히 낸다.
 // 읽기만 한다(DB 쓰기 · 주문 없음). 출력: work/p2-supply/p2-supply.json · 콘솔 요약.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/p2-supply.mjs [--sources frym,frontiers,...]
 
 import fs from 'node:fs'

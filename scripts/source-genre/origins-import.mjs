@@ -5,7 +5,7 @@
 // 청크에 낸 행 · 닫힌 값 · 한글 근거만. 건너뛴 수를 사유별로 찍는다. 재실행 안전(이미 찬 열은 already_filled 로 셈). --commit 이 없으면 dry-run.
 // 전제: 마이그레이션 20261122220000(새 열)이 적용돼 있어야 한다 — 없으면 멈춘다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
 //   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/origins-import.mjs --run origins-01 [--commit]
 
 import fs from 'node:fs'
