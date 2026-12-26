@@ -1,10 +1,11 @@
 // apps/web/src/components/kids/papercut/motion/thing/ThingMoment.tsx
-// RideWordScene(탈것) · SnackWordScene(먹을 것) · BeastWordScene(동물) · DoorWordScene(door)
+// RideWordScene(탈것) · SnackWordScene(먹을 것) · BeastWordScene(동물) · DoorWordScene(door) · TuneWordScene(소리 나는 것) · WearWordScene(입고 쓰는 것)
 'use client'
 import { useCallback } from 'react'
 import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
-import type { BeastWord, RideWord, SnackWord } from './parts'
+import type { BeastWord, RideWord, SnackWord, TuneWord, WearWord } from './parts'
+import { buildTuneScene, buildWearScene, type TuneAssets, type WearAssets } from './play-scene'
 import { buildBeastScene, buildDoorScene, buildRideScene, buildSnackScene, type BeastAssets, type DoorAssets, type RideAssets, type SnackAssets } from './thing-scene'
 
 export function RideWordScene({ assets, word, ...rest }: MomentCommon & { assets: RideAssets; word: RideWord }) {
@@ -22,4 +23,12 @@ export function BeastWordScene({ assets, word, ...rest }: MomentCommon & { asset
 export function DoorWordScene({ assets, ...rest }: MomentCommon & { assets: DoorAssets }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildDoorScene(ctx, io, { assets }), [assets])
   return <MomentShell name="door-door" build={build} first="door" {...rest} />
+}
+export function TuneWordScene({ assets, word, ...rest }: MomentCommon & { assets: TuneAssets; word: TuneWord }) {
+  const build = useCallback((ctx: SceneContext, io: ShellIO) => buildTuneScene(ctx, io, { assets, word }), [assets, word])
+  return <MomentShell name={`tune-${word}`} build={build} first="tune" {...rest} />
+}
+export function WearWordScene({ assets, word, ...rest }: MomentCommon & { assets: WearAssets; word: WearWord }) {
+  const build = useCallback((ctx: SceneContext, io: ShellIO) => buildWearScene(ctx, io, { assets, word }), [assets, word])
+  return <MomentShell name={`wear-${word}`} build={build} first="wear" {...rest} />
 }

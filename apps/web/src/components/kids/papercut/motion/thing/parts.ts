@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/papercut/motion/thing/parts.ts
-// 섬 2 낱말의 틀 셋(탈것 · 먹을 것 · 동물)과 문. 배우는 앱의 낱말 그림을 오려 종이 딱지로 만든 것이다: art-src/game/thing/make_things.py
+// 섬 2 낱말의 틀 다섯(탈것 · 먹을 것 · 동물 · 소리 나는 것 · 입고 쓰는 것)과 문. 배우는 앱의 낱말 그림을 오려 종이 딱지로 만든 것이다: art-src/game/thing/make_things.py
 // 낱말을 더하려면 그 파일의 GROUPS 와 things-src.json 에 한 칸을 넣고, 아래 표에 그 낱말의 몸짓을 적는다.
 import type { Texture } from 'pixi.js'
 import type { PartSpec, Sequence } from '../castle/sequence'
@@ -9,17 +9,23 @@ import beast from './beast-atlas.json'
 import door from './door-atlas.json'
 import ride from './ride-atlas.json'
 import snack from './snack-atlas.json'
+import tune from './tune-atlas.json'
+import wear from './wear-atlas.json'
 import sequences from './thing-sequences.json'
 
 export const THING_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
 export type RideWord = keyof typeof ride.frames
 export type SnackWord = keyof typeof snack.frames
 export type BeastWord = keyof typeof beast.frames
+export type TuneWord = Exclude<keyof typeof tune.frames, 'bow'>
+export type WearWord = Exclude<keyof typeof wear.frames, 'helmetOn'>
 export const THING_PARTS = {
   ride: { moves: ['start', 'go', 'hop'], uses: ['learn', 'story', 'event'] },
   snack: { moves: ['take', 'bite', 'wave'], uses: ['learn', 'story', 'event'] },
   beast: { moves: ['come', 'play'], uses: ['learn', 'story', 'event'] },
   door: { moves: ['open', 'pass', 'close'], uses: ['learn', 'story', 'transition'] },
+  tune: { moves: ['hit', 'end'], uses: ['learn', 'story', 'event'] },
+  wear: { moves: ['on', 'turn'], uses: ['learn', 'story', 'growth'] },
 } as const satisfies Record<string, PartSpec>
 export const THING_CATALOG: Record<string, PartSpec> = { ...THING_PARTS, line: { moves: ['say'], uses: ['learn', 'event'] } }
 
@@ -32,6 +38,17 @@ export const BEASTS: Readonly<Record<BeastWord, { gait: 'walk' | 'stomp' | 'hop'
   elephant: { gait: 'stomp', play: 'stomp', h: 440 }, lion: { gait: 'walk', play: 'pounce', h: 380 }, tiger: { gait: 'walk', play: 'pounce', h: 380 }, fox: { gait: 'walk', play: 'pounce', h: 350 }, pig: { gait: 'walk', play: 'roll', h: 320 },
   puppy: { gait: 'hop', play: 'jump', h: 320 }, rabbit: { gait: 'hop', play: 'jump', h: 320 }, monkey: { gait: 'hop', play: 'flip', h: 350 }, duck: { gait: 'walk', play: 'swim', h: 310 }, bee: { gait: 'fly', play: 'loop', flip: true, h: 260 }, bat: { gait: 'fly', play: 'loop', h: 260 },
 }
+/** 소리 나는 것: how 는 핍이 소리를 내는 법. drum 뒤에 서서 두 손으로 · push 손으로 민다 · keys 건반을 누른다 · listen 듣고 춤춘다 · hold 안고 켠다 */
+export const TUNES: Readonly<Record<TuneWord, { how: 'drum' | 'push' | 'keys' | 'listen' | 'hold' }>> = { drum: { how: 'drum' }, bell: { how: 'push' }, piano: { how: 'keys' }, radio: { how: 'listen' }, guitar: { how: 'hold' }, violin: { how: 'hold' } }
+/** 입고 쓰는 것: 핍의 어느 조각에(on), 조립 판의 어느 자리에(x · y = 그림 가운데), 얼마나 넓게(w) */
+export const WEARS: Readonly<Record<WearWord, { on: 'head' | 'body' | 'leg-lower-l'; x: number; y: number; w: number; z: number }>> = {
+  cap: { on: 'head', x: 900, y: 430, w: 860, z: 9.5 }, helmet: { on: 'head', x: 950, y: 455, w: 860, z: 9.5 }, jacket: { on: 'body', x: 963, y: 1245, w: 900, z: 6.7 }, coat: { on: 'body', x: 963, y: 1290, w: 920, z: 6.7 }, dress: { on: 'body', x: 963, y: 1315, w: 940, z: 6.7 },
+  belt: { on: 'body', x: 963, y: 1345, w: 540, z: 6.7 }, medal: { on: 'body', x: 963, y: 1200, w: 380, z: 6.7 }, sock: { on: 'leg-lower-l', x: 745, y: 1668, w: 380, z: 5 },
+}
+export const cutTune = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<TuneWord | 'bow'>(PIXI, sheet, tune)
+export const cutWear = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<WearWord | 'helmetOn'>(PIXI, sheet, wear)
+export const isTune = (w: string): w is TuneWord => w in TUNES
+export const isWear = (w: string): w is WearWord => w in WEARS
 export const cutRide = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<RideWord>(PIXI, sheet, ride)
 export const cutSnack = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<SnackWord>(PIXI, sheet, snack)
 export const cutBeast = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<BeastWord>(PIXI, sheet, beast)

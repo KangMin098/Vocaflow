@@ -28,15 +28,19 @@ async function act(p, a, st) {
 }
 for (const key of keys) {
   const [unit, day] = key.split('/'), c = C[key], last = Math.max(...c.plan.map(x => x.i)), errs = [], seen = [], p = await b.newPage({ viewport: { width: 1180, height: 820 } })
+  // SLOW=6 이면 느린 기기를 흉내 낸다(중앙 처리 장치만 여섯 배 느리게 — 실제 패드를 잰 것이 아니다)
+  if (process.env.SLOW) await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW })
+  if (process.env.NET) { const n = await p.context().newCDPSession(p); await n.send('Network.enable'); await n.send('Network.emulateNetworkConditions', { offline: false, latency: 120, downloadThroughput: +process.env.NET * 125000, uploadThroughput: 125000 }) } // NET=6 이면 초당 6메가비트
   p.on('pageerror', e => errs.push(e.message.slice(0,160)))
   let idx = 0, tries = 0, stuck = ''; const T = Date.now()
   try {
     await p.goto(`${BASE}/dev/play-day?unit=${unit}&day=${day}`, { waitUntil:'load', timeout:120000 }); await p.waitForSelector('main.kids-course', { timeout:60000 }); await p.waitForTimeout(1500)
-    while (idx <= last && Date.now() - T < 260000) {
+    while (idx <= last && Date.now() - T < 520000) {
       const kind = await p.evaluate(() => document.querySelector('main.kids-course')?.getAttribute('data-scene'))
       await p.evaluate(() => document.querySelector('button[aria-label="Skip Pip\'s demo"]')?.click())
       if (await p.evaluate(() => { const e = document.querySelector('button[aria-label="안내 듣고 활동 시작"]'); if (!e || e.disabled) return false; e.click(); return true })) { await p.waitForTimeout(900); if (++tries > 60) { stuck = '시작 단추'; break } continue }
       if (kind !== c.activities[idx].kind) { await p.waitForTimeout(300); if (++tries > 60) { stuck = `${idx} ${c.activities[idx].kind} ≠ ${kind}`; break } continue }
+      if (process.env.PACE && await p.evaluate(() => { const e = document.querySelector('main.kids-course .kids-next'); return !!e && !e.disabled })) await p.waitForTimeout(+process.env.PACE) // 아이는 도구처럼 곧바로 넘기지 않는다
       const next = await p.evaluate(() => { const e = document.querySelector('main.kids-course .kids-next'); if (!e || e.disabled) return false; e.click(); return true })
       if (!next) { await act(p, c.activities[idx], tries); await p.waitForTimeout(700); if (++tries > 25) { stuck = `${idx} ${c.activities[idx].kind} 풀지 못함`; break } continue }
       // 넘어가는 동안: 뜻 장면이 떴는가
