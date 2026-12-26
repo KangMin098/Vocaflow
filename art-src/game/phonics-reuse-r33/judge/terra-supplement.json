@@ -1,0 +1,120 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "추가 일곱 후보의 단어 의미와 그림 적합성 검토. 앱 표시·터치·DB 쓰기 판정은 아님.",
+  "items": [
+    {
+      "word": "case",
+      "meaning": "상자",
+      "picture": {
+        "src": "/kids/media/expansion/words-1.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "verdict": "HOLD",
+      "reason": "일반 택배 상자 그림은 box로 읽히며 보관용 케이스라는 case의 뜻을 구별할 단서가 부족하다."
+    },
+    {
+      "word": "child",
+      "meaning": "아이",
+      "picture": {
+        "src": "/kids/media/letter-island/words-10.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/letter-island/words-10.webp",
+      "source_sha256": "e9f0ffd0d6036b5f86a9f2c6bed388f1c8e2840d1f92e7d66c55a9899795bde2",
+      "verdict": "FAIL",
+      "reason": "아이의 얼굴이 그려져 있어 사람 얼굴을 쓰지 않는 이번 기준에 맞지 않는다."
+    },
+    {
+      "word": "glad",
+      "meaning": "기쁜",
+      "picture": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/expansion/words-2.svg",
+      "source_sha256": "03a66bd73601d977eadbf8cd134d741eaf61c51d55548cf7a870467143924d38",
+      "verdict": "PASS",
+      "reason": "웃는 표정이 기쁜 감정을 명확히 나타내며 납작한 낱말 그림의 화풍과 맞는다."
+    },
+    {
+      "word": "look",
+      "meaning": "보다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/watch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "source_sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "verdict": "PASS",
+      "reason": "동물이 화면을 향해 시선을 두는 모습이 의도적으로 바라보는 look의 기본 뜻을 나타낸다. 특정 대상을 지켜보는 watch의 맥락도 함께 포함한다."
+    },
+    {
+      "word": "see",
+      "meaning": "보다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/watch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "source_sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "verdict": "HOLD",
+      "reason": "텔레비전을 지켜보는 의도적 watch 장면으로, 수동적으로 보이거나 눈에 들어오는 see의 뜻을 구별할 단서가 부족하다."
+    },
+    {
+      "word": "sport",
+      "meaning": "운동",
+      "picture": {
+        "src": "/kids/media/letter-island/words-03.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/letter-island/words-03.webp",
+      "source_sha256": "c4261d8afa7e4d1e4d8c84d4603b2affbb46773aef1b779689c2cd50a7268db8",
+      "verdict": "FAIL",
+      "reason": "사람 얼굴이 그려져 있고 제자리 운동 동작이어서 종목이나 스포츠 활동이라는 명사 뜻도 분명하지 않다."
+    },
+    {
+      "word": "telephone",
+      "meaning": "전화기",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/phone.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/phone.webp",
+      "source_sha256": "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e",
+      "verdict": "PASS",
+      "reason": "손에 든 전화기는 phone과 telephone 모두에 적합하며 사람 얼굴은 없다."
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-reuse/r33/reuse-supplement.png",
+      "sha256": "b3c2a1d311b80736511d125e8aac0d5eb762a0f1f8a6e0152cc872326f9cd0b6"
+    }
+  ]
+}
