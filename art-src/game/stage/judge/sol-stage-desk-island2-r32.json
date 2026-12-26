@@ -1,0 +1,80 @@
+{
+  "asset": "stage-desk-island2",
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "independent_of_producer": true,
+  "input": "art-src/game/stage/_wip/r32/stage-desk-island2.webp",
+  "input_sha256": "d098ec4f2b7c19b634713a34b0dc1f4b30fc82d48e81ea86952d8f1f9a608a27",
+  "source_png": "art-src/game/stage/_wip/r32/stage-desk-island2.png",
+  "source_png_sha256": "d541268c70999360802cfbb14d8afcc8720a6b630e1760267f88d0dfee466524",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "scope": "활동 무대 배경 원화와 WebP 독립 검토. 앱 표시, 터치 동작, 코스 의미 검토는 별도다.",
+  "method": "편집 대상과 기준 그림, 원본 후보와 WebP를 각각 직접 열어 대조했다. 같은 색상 조건으로 빈 면의 세로 다섯 단면과 가로 네 단면에서 원본과 두 후보의 경계를 비교했다.",
+  "verdict": "PASS",
+  "checks": {
+    "geometry": {
+      "verdict": "PASS",
+      "findings": "원본과 두 후보에서 종이 네 모서리와 원근, 왼쪽 화분과 오른쪽 크레용 통, 접지 그림자가 유지된다. 중앙 x750에서 원본과 WebP의 종이 위·아래가 y186~929와 y185~929다. 아홉 단면에서 원본과 후보 사이의 경계 차이는 최대 2px다."
+    },
+    "space": {
+      "verdict": "PASS",
+      "findings": "쓰기에 쓸 크림색 종이가 고르게 비어 있다. 꽃과 크레용은 종이 바깥 양쪽에 있으며 뒤 언덕은 책상 뒤편에만 보인다."
+    },
+    "theme": {
+      "verdict": "PASS",
+      "findings": "윗부분의 낮은 해와 분홍빛이 사라졌다. 따뜻한 왼쪽 빛과 밝은 파란 아침 하늘 아래 양끝의 작은 색연필 무리가 섬 2를 나타낸다. 몸통에 글씨가 없고 접은 크림색 끝과 둥근 색심이 홈 기준과 맞는다."
+    },
+    "material": {
+      "verdict": "PASS",
+      "findings": "얇게 포갠 나뭇결 종이와 실밥이 있는 종이 컵, 말아 올린 잎이 무광으로 보인다. 화분과 컵의 아래 오른쪽 그림자가 받침면과 이어진다."
+    },
+    "encode": {
+      "verdict": "PASS",
+      "findings": "WebP에서 빈 종이의 잔결은 조금 부드러워졌지만 종이와 책상의 경계, 크레용과 종이 구름의 테두리가 깨끗하다."
+    },
+    "exclusions": {
+      "verdict": "PASS",
+      "findings": "사람·얼굴·동물·기존 작품과 닮은 캐릭터나 상징, 글자·숫자·음표·로고·서명·워터마크·UI가 보이지 않는다."
+    },
+    "format": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP는 각각 1536×1024 불투명 이미지다. 후보와 편집 대상 및 참조 파일의 SHA-256이 제작 기록과 일치한다."
+    }
+  },
+  "reason": "아침 색연필 숲이 뒤에 있어 쓰기에 쓸 빈 종이를 가리지 않는다. 기존 무대의 배치와 시점이 유지되고 WebP에서도 해당 특징을 식별할 수 있다.",
+  "inspected_files": [
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-desk-island2.png",
+      "sha256": "d541268c70999360802cfbb14d8afcc8720a6b630e1760267f88d0dfee466524"
+    },
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-desk-island2.webp",
+      "sha256": "d098ec4f2b7c19b634713a34b0dc1f4b30fc82d48e81ea86952d8f1f9a608a27"
+    },
+    {
+      "path": "art-src/game/F/stage-desk-island1.png",
+      "sha256": "5adb7e0abdeac00c93a8c37853173d19776d9b9f7184fd24a26a9e86759b8739"
+    },
+    {
+      "path": "art-src/game/ref/ref-pip.png",
+      "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+    },
+    {
+      "path": "art-src/game/ref/ref-island1.r2.png",
+      "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+    },
+    {
+      "path": "art-src/game/ref/ref-props.png",
+      "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    {
+      "path": "art-src/game/I2/home/home2-mid.png",
+      "sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
 const ROOT = path.resolve(__dirname, '../../..')
-const RECEIPTS = ['art-src/game/I3/delivery.json', 'art-src/game/I2/home/delivery-home2-far.json', 'art-src/game/I2/home/delivery-home2-mid.json', 'art-src/game/I3/home/delivery.json', 'art-src/game/I2/stage/delivery.json', 'art-src/game/I3/stage/delivery.json']
+const RECEIPTS = ['art-src/game/I3/delivery.json', 'art-src/game/I2/home/delivery-home2-far.json', 'art-src/game/I2/home/delivery-home2-mid.json', 'art-src/game/I3/home/delivery.json', 'art-src/game/I2/stage/delivery.json', 'art-src/game/I3/stage/delivery.json', 'art-src/game/I2/stage/delivery-desk-r32.json', 'art-src/game/I2/stage/delivery-cave-r32.json', 'art-src/game/I3/stage/delivery-desk-r32.json', 'art-src/game/I3/stage/delivery-cave-r32.json']
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 
 function reviewedAssets(root = ROOT, receipts = RECEIPTS) {

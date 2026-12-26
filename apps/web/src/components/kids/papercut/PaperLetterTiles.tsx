@@ -3,7 +3,7 @@
 // 판정·기록·도움 사다리는 LetterTilesActivity 가 그대로 갖고, 여기는 그리기만 한다:
 // 책상 무대(따라 쓰기와 같은 그림) 위 종이 한 장에 낱말 그림 조약돌 · 오린 종이 칸 · 오린 종이 글자 조각.
 'use client'
-import type { ReactNode, RefObject } from 'react'
+import { useRef, type ReactNode, type RefObject } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { KidsFigure } from '../KidsFigure'
 import type { OfKind } from '../activities/types'
@@ -12,8 +12,10 @@ import { seedOf } from './cut-shapes'
 import { wobble } from './PapercutRoot'
 import { HornBird } from './art'
 import { CUT_LETTER_PAPERS } from './PaperCutWord'
-import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { ArtScene, artSceneAttrs, useGameArtOn } from './game-art/context'
+import { useActivityStage } from './game-art/use-activity-stage'
 import { useRegisterActiveScene } from './game-art/active-scene'
+import { useHoldScene } from './game-art/hold'
 import './paper-letter-tiles.css'
 
 export type PaperLetterTilesProps = {
@@ -56,12 +58,14 @@ export function PaperLetterTiles(props: PaperLetterTilesProps) {
 function Scene({ activity, placed, hint, solved, mistakes, speaking, promptRef, sounding, status, onReplay, onPlace, onReset, next }: PaperLetterTilesProps) {
   const word = activity.target.word
   const artOn = useGameArtOn()
-  const stage = useLayer('stage-desk-island1')
+  const { stage, onStageError } = useActivityStage('write')
+  const self = useRef<HTMLDivElement>(null)
+  useHoldScene(self)
   const seed = seedOf(activity.id)
   const fills = letterTileFills(word, activity.tiles)
   return (
-    <div className="pc-tiles" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-count={activity.tiles.length} {...artSceneAttrs('write', artOn)}>
-      {stage && <img className="pc-tiles-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" />}
+    <div ref={self} className="pc-tiles" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-count={activity.tiles.length} {...artSceneAttrs('write', artOn)}>
+      {stage && <img className="pc-tiles-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onError={onStageError} />}
       <div className="pc-tiles-sheet">
         <div className="pc-tiles-prompt-row">
           <CutButton ref={promptRef} kind="pebble" seed={seed} fill="var(--pc-paper)" aspect={1.15} lift={2}

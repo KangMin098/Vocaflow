@@ -46,7 +46,7 @@ export const SCENE_ART: Record<ArtSceneName, readonly string[]> = {
   complete: ['home1-far', 'home1-mid', 'home1-front', 'prop-openbook', 'prop-stamp', 'prop-star', 'home-piphouse', 'pip-pose-cheer', 'pip-pose-wave', 'prop-flower', 'map-cloud-a', 'paper-grain'],
   // 책 읽기: 책 무대, 나팔새, 핍 읽기·가리키기, 발자국·집, 느린 듣기 달팽이
   book: ['stage-book-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', 'pip-pose-read', 'pip-pose-point', 'prop-snail', 'paper-grain'],
-  // 3차 §3: 따라 말하기 시작(동굴 무대) · 따라 쓰기 시작(책상 무대) — 활동 본문은 소유 밖(KidsApp 활동 부품), 시작 화면만 같은 방식
+  // 말하기·쓰기 시작과 본문: 무대 선택은 현재 섬을 따르고, 누락 시 이 기본 무대를 쓴다.
   speak: ['stage-cave-island1', 'prop-megaphone', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail'],
   write: ['stage-desk-island1', 'prop-crayon', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail'],
   // 영어 나무(3차 §3): 같은 나무의 계단 여섯 · 가지 표시 물건 넷 · 열매 · 숫자 꼬리표 · 나무 아래 집 넷 · 돌아가기 집 · 뒷배경

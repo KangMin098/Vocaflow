@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/activities/MottoActivity.tsx
 'use client'
+import { PaperActivityStage } from '../papercut/PaperActivityStage'
 // 「스스로」 여섯 틀(PLAY_MOTTO_DESIGN §1.1 · §5.3 · §5.4 · §7.3).
 // 모범을 먼저 주지 않는다. 다시 듣기·읽어 주기를 쓰면 independent=false 로 보낸다(연습량으로만 센다).
 // 화면의 맞다/다시는 연습 피드백일 뿐이고, 기록 판정은 서버가 첫 응답으로 한다. 자유 입력·발음 점수는 없다.
@@ -104,6 +105,7 @@ function SayPicture({ activity, play, onComplete }: Props & { activity: OfKind<'
   const spoken = useSpoken()
   const done = () => onComplete({ activityId: activity.id, kind: 'say-picture', firstCorrect: spoken.heard !== 'none' ? true : null, assisted: spoken.heard === 'later', independent: spoken.heard === 'first' })
   return <div className="kids-repeat-scene kids-activity-board kids-motto kids-say-picture" data-heard={spoken.heard}>
+    <PaperActivityStage scene="speak" />
     <span className="kids-picture" role="img" aria-label={`${activity.target.ko} 그림`}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={180} /></span></span>
     <div className="kids-tools">
       <SpeakCheck word={activity.target.word} replay={() => play(activity.target.audio)} onHeard={spoken.onHeard} />
@@ -123,6 +125,7 @@ function SayFrame({ activity, play, onComplete }: Props & { activity: OfKind<'sa
   const [before, after] = activity.frame.split('___')
   const sentence = chosen ? `${before}${chosen.word}${after}` : null
   return <div className="kids-choice-scene kids-activity-board kids-motto kids-say-frame" data-heard={spoken.heard}>
+    <PaperActivityStage scene="speak" />
     <p className="kids-build-line" lang="en" aria-label={sentence ?? activity.frame.replace('___', '빈칸')}>{before}<span data-blank={!chosen || undefined}>{chosen ? chosen.word : '___'}</span>{after}</p>
     <div className="kids-choices">{activity.choices.map(word => <button key={word.word} type="button" className="kids-answer" aria-pressed={chosen?.word === word.word} aria-label={`${word.ko} 그림 고르기`} disabled={spoken.spoke} onClick={() => setChosen(word)}><span className="kids-card-art" aria-hidden="true"><Figure word={word} size={110} /></span></button>)}</div>
     {chosen && sentence && <div className="kids-tools">
@@ -177,6 +180,7 @@ export function SayRetell({ activity, play, onComplete, frameAudio, onSkip }: Pr
     return onComplete({ activityId: activity.id, kind: 'say-frame', firstCorrect: all.every(item => item !== 'none') ? true : null, assisted: all.includes('later') || framed.current.some(Boolean), independent: all.every(item => item === 'first') })
   }
   return <div className="kids-repeat-scene kids-activity-board kids-motto kids-say-retell" data-scene={index}>
+    <PaperActivityStage scene="speak" />
     <span className="kids-picture" role="img" aria-label={`${index + 1}번째 장면: ${scene.imageAlt}`}><Scene picture={scene} /></span>
     <div className="kids-tools">
       <SpeakCheck key={index} word={scene.keywords[0]} replay={() => {}} onHeard={onHeard} />
@@ -214,6 +218,7 @@ function WriteFrame({ activity, onComplete, onFeedback }: Props & { activity: Of
   const guide = activity.allowed.map(sentence => sentence.split(' ')).find(words => placed.every((index, position) => words[position] === activity.pieces[index]))
   const hint = !solved && mistakes >= 2 && guide ? activity.shown.find(index => !placed.includes(index) && activity.pieces[index] === guide[placed.length]) ?? -1 : -1
   return <div className="kids-choice-scene kids-activity-board kids-motto kids-write-frame kids-sentence-build" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
+    <PaperActivityStage scene="write" />
     {activity.picture && <span className="kids-picture" role="img" aria-label={activity.picture.imageAlt}><Scene picture={activity.picture} /></span>}
     <p className="kids-frame-hint" lang="en" aria-label={`문장 틀: ${activity.frame.replace(/___/g, '빈칸')}`}><BookOpen size={24} aria-hidden="true" /> {activity.frame}</p>
     <p className="kids-build-line" lang="en" aria-label="만든 문장">{placed.length ? placed.map(index => <span key={index}>{activity.pieces[index]}</span>) : <span aria-hidden="true" className="kids-build-empty">…</span>}</p>

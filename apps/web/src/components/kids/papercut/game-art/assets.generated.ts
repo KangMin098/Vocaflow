@@ -92,5 +92,9 @@ export const GAME_ASSETS = {
   'home3-mid': { src: '/kids/papercut/home3-mid.webp', w: 1536, h: 1024, bytes: 264252 },
   'stage-stump-island2': { src: '/kids/papercut/stage-stump-island2.webp', w: 1536, h: 1024, bytes: 289434 },
   'stage-stump-island3': { src: '/kids/papercut/stage-stump-island3.webp', w: 1536, h: 1024, bytes: 307848 },
+  'stage-desk-island2': { src: '/kids/papercut/stage-desk-island2.webp', w: 1536, h: 1024, bytes: 187500 },
+  'stage-cave-island2': { src: '/kids/papercut/stage-cave-island2.webp', w: 1536, h: 1024, bytes: 360486 },
+  'stage-desk-island3': { src: '/kids/papercut/stage-desk-island3.webp', w: 1536, h: 1024, bytes: 173198 },
+  'stage-cave-island3': { src: '/kids/papercut/stage-cave-island3.webp', w: 1536, h: 1024, bytes: 417460 },
 } as const
 export type GameAssetKey = keyof typeof GAME_ASSETS

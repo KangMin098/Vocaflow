@@ -59,7 +59,7 @@ export function PaperSnail({ size, className, title }: ArtProps) {
   )
 }
 
-/** 시작 화면이 따르는 게임 그림 화면 — 듣고 고르기·책, 3차 §3 부터 따라 말하기(동굴)·따라 쓰기(책상) 시작 화면도 새 그림(활동 본문은 소유 밖이라 그대로). */
+/** 시작과 본문이 공유하는 무대 종류. 현재 섬과 오류 대체는 useActivityStage가 선택한다. */
 export function invitationSceneOf(kind: KidsActivity['kind']): ArtSceneName | null {
   const Art = activityArtOf(kind)
   if (Art === OpenBook) return 'book'

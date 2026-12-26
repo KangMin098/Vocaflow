@@ -7,6 +7,7 @@ import { KidsFigure as Figure } from '../KidsFigure'
 import { useVoiceRecorder } from '../useVoiceRecorder'
 import { usePlayLocalRecordings, usePlayClipCourse } from '../PlayLocalRecordings'
 import { Next } from './Next'
+import { PaperActivityStage } from '../papercut/PaperActivityStage'
 import { SpeakCheck } from './SpeakCheck'
 import type { KidsActivityProps as Props, OfKind } from './types'
 
@@ -31,6 +32,7 @@ export function RepeatActivity({ activity, play, stopAudio, onCaptureChange, onC
     finally { finishing.current = false; setCompleting(false) }
   }
   return <div className="kids-repeat-scene kids-activity-board" data-recorded={Boolean(recording) || undefined} data-recording={status === 'recording'} data-voice-state={status}>
+    <PaperActivityStage scene="speak" />
     <button className="kids-picture" data-speaking={playingAudio === activity.target.audio} disabled={capturing || completing} aria-label={`${activity.target.ko} 듣고 따라 말하기`} onClick={() => play(activity.target.audio)}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={180} /></span><Volume2 size={36} aria-hidden="true" /></button>
     <div className="kids-tools">
       <button className={`kids-button kids-record ${status === 'recording' ? 'kids-recording' : ''}`} disabled={waiting || completing} aria-busy={waiting} onClick={record} aria-label={status === 'recording' ? '녹음 끝내기' : '내 목소리 녹음'}>{waiting ? <Hourglass size={40} /> : status === 'recording' ? <Square size={40} /> : <Mic size={40} />}<span className="kids-record-label" aria-hidden="true" lang="en">{waiting ? 'Wait' : status === 'recording' ? 'Listening' : 'Tap and talk'}</span></button>
