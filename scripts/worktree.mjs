@@ -139,7 +139,7 @@ function cmdNew(suffix, base, install = true) {
     return
   }
   base ??= defaultBase()
-  if (fs.existsSync(dir)) fail(`등록되지 않은 디렉터리를 덮어쓰지 않습니다: ${dir}`)
+  if (fs.lstatSync(dir, { throwIfNoEntry: false })) fail(`등록되지 않은 디렉터리·링크를 덮어쓰지 않습니다: ${dir}`)
   let branchExists = false
   try {
     sh(`git rev-parse --verify ${branch}`)
@@ -195,8 +195,23 @@ function cmdRemove(suffix, opts) {
   try { execFileSync('git', ['merge-base', '--is-ancestor', branch, defaultBase()], { cwd: REPO_ROOT, stdio: 'pipe' }) }
   catch { fail(`통합 기준에 없는 커밋을 보존합니다: ${branch}`) }
 
+  const projected = path.join(worktreeParent(registered), `${NAME_PREFIX}${suffix}`)
+  const projectedStat = fs.lstatSync(projected, { throwIfNoEntry: false })
+  const entryLink = path.resolve(projected) !== path.resolve(dir) && projectedStat?.isSymbolicLink() && fs.existsSync(projected) && sameDirectory(projected, dir)
+    ? fs.readlinkSync(projected) : null
+
   console.log(`\x1b[1m▸ worktree 제거\x1b[0m  ${dir}`)
   shLoud(`git worktree remove "${dir}"`)
+  // Remove only the unchanged entry junction after Git successfully removed its actual worktree.
+  try {
+    if (entryLink !== null && fs.lstatSync(projected, { throwIfNoEntry: false })?.isSymbolicLink() && fs.readlinkSync(projected) === entryLink) fs.unlinkSync(projected)
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      console.error(`worktree 제거는 완료했지만 진입 링크 정리는 실패했습니다: ${projected} (${error.code ?? error.message}). 브랜치는 보존합니다.`)
+      process.exitCode = 1
+      return
+    }
+  }
 
   if (opts.delBranch) {
     console.log(`\x1b[1m▸ 브랜치 삭제\x1b[0m  ${branch}`)

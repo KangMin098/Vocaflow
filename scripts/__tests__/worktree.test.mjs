@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { test } from 'node:test'
+import { pathToFileURL } from 'node:url'
 
 function fixture(t, rootName = 'Vocaflow') {
   const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'vf-worktree-'))
@@ -159,4 +160,45 @@ test('main 자체가 프로젝트 폴더 안에 있어도 작업 폴더를 재�
   const result = f.run('new', 'grouped', '--no-install')
   assert.equal(result.status, 0, result.stderr)
   assert.ok(fs.existsSync(path.join(f.worktrees, 'Vocaflow-grouped', '.git')))
+})
+
+test('이전 작업 공간을 제거한 뒤 일치하는 진입 junction만 함께 제거한다', t => {
+  const f = fixture(t)
+  const legacy = path.join(f.parent, 'Vocaflow-linked')
+  f.git('worktree', 'add', '-b', 'review/linked', legacy)
+  fs.mkdirSync(f.worktrees, { recursive: true })
+  const entry = path.join(f.worktrees, 'Vocaflow-linked')
+  fs.symlinkSync(legacy, entry, process.platform === 'win32' ? 'junction' : 'dir')
+  const result = f.run('remove', 'linked')
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(fs.existsSync(legacy), false)
+  assert.equal(fs.lstatSync(entry, { throwIfNoEntry: false }), undefined)
+})
+
+test('끊긴 진입 링크를 신규 작업 공간으로 덮어쓰지 않는다', t => {
+  const f = fixture(t)
+  fs.mkdirSync(f.worktrees, { recursive: true })
+  const entry = path.join(f.worktrees, 'Vocaflow-stale')
+  fs.symlinkSync(path.join(f.parent, 'missing'), entry, process.platform === 'win32' ? 'junction' : 'dir')
+  const result = f.run('new', 'stale', '--no-install')
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /덮어쓰지/)
+  assert.ok(fs.lstatSync(entry).isSymbolicLink())
+})
+
+test('진입 링크 정리 실패는 실제 작업 공간 제거와 구분하고 브랜치를 보존한다', t => {
+  const f = fixture(t)
+  const legacy = path.join(f.parent, 'Vocaflow-partial')
+  f.git('worktree', 'add', '-b', 'review/partial', legacy)
+  fs.mkdirSync(f.worktrees, { recursive: true })
+  const entry = path.join(f.worktrees, 'Vocaflow-partial')
+  fs.symlinkSync(legacy, entry, process.platform === 'win32' ? 'junction' : 'dir')
+  const preload = path.join(f.parent, 'fail-unlink.mjs')
+  fs.writeFileSync(preload, "import fs from 'node:fs'; const original = fs.unlinkSync; fs.unlinkSync = (p, ...args) => { if (String(p) === process.env.WORKTREE_TEST_LINK) throw Object.assign(new Error('fixture denial'), { code: 'EACCES' }); return original(p, ...args) };\n")
+  const result = spawnSync(process.execPath, ['--import', pathToFileURL(preload).href, 'scripts/worktree.mjs', 'remove', 'partial', '--del-branch'], { cwd: f.root, encoding: 'utf8', env: { ...process.env, WORKTREE_TEST_LINK: entry } })
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /worktree 제거는 완료.*진입 링크 정리는 실패/)
+  assert.equal(fs.existsSync(legacy), false)
+  assert.ok(fs.lstatSync(entry).isSymbolicLink())
+  assert.ok(f.git('rev-parse', 'review/partial'))
 })
