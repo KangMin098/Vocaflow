@@ -179,7 +179,7 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 
 | 항목 | 지금 상태 | 누가 정하는가 | 닫는 데 드는 것 |
 | --- | --- | --- | --- |
-| 통합 가지 → 로컬 main 합치기 | main 쪽 새 커밋 0 · 통합 가지 449 앞섬(29차 끝) · 29차 전체 검사 §9 · 아직 안 합침 | 사용자(합치기 지시) | 지시 한 마디 → main-serving 잠금·깨끗함 확인 → `merge --no-ff` → 그 자리 test:play·tsc·build 한 번. main-serving 의 남의 미커밋(voice-g1 등)은 건드리지 않아야 해서 그 세션 상태 확인이 먼저 |
+| 통합 가지 → 로컬 main 합치기 | main 쪽 새 커밋 0 · 조상 관계 확인(30차 §11) · 아직 안 합침 | 사용자(합치기 지시) | ① main-serving 주인 세션이 추적 수정 13 을 커밋·정리 ② **추적 안 된 `docs/vocaflow-2.0` 9 파일을 주인이 옮김(안 옮기면 merge 가 멈춘다)** ③ 잠금 → `merge --no-ff` → test:play·tsc·build 한 번. 목록 [PLAY_MAIN_READY §2](./PLAY_MAIN_READY.md) |
 | EnKo(보이는 글 영어 · 화면 읽기 한국어) 와 영어 aria 중 하나 | 결정 대기 | 사용자 | 결정 하나. EnKo 면 코드 그대로, 영어 aria 면 aria 문구 교체 + 접근성 시험 고침(앱 한 묶음) |
 | R10 첫 읽기 별 DB(B1′) — 앱과 같은 날 | SQL·sha 준비 · 승인 대기 · 지금 자료로 72 = 72 | 사용자(승인) · 기준일 12-26 유지 여부도 | 승인 → `apply_migration` 1회 → 72 = 72 다시 셈. 기준일을 바꾸면 SQL·sha 다시 뽑기 |
 | 섬 2 개발 채널 단계 3(A4 꾸러미 넣기) | `release.sql` 없음 — 새 manifest sha 에 묶인 독립 검토 대기(Codex · 12-27 07:33 뒤) | Codex 검토 → 사용자 승인 | Codex 한도 풀림(12-27 07:33) → 검토 → `release.sql`·sha → 사용자 승인 → 적용. 앞 단계라 아래 A5·A6 를 막는다 |
@@ -188,6 +188,7 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 | 보는 이야기 mp4 버킷·올리기 + `PLAY_STORY_VIDEO_BASE` | 버킷 SQL·올리기 표 준비 · 승인 대기 | 사용자(Storage 승인) | Storage 승인 → 버킷 SQL → mp4 6편 올리기 → env 하나. 그 전에는 운영 이야기 날 0(29차 150일 걷기에서 확인) |
 | M5 이야기 날 보는 시간 약 32%(목표 25% 이하) | 안 3(영상 다시 자르기)을 기다림 · 받으면 약 24% | 움직임 공장 → 조율 | 공장이 다시 자른 영상을 냄 → 길이표 갱신 → 보는 시간 다시 셈. 앱 코드는 바꿀 것 없음 |
 | 운영 플래그(`KIDS_CURRICULUM_ENABLED` · `PLAY_BUNDLES_ENABLED` · `KIDS_REWARDS_ENABLED` · `PLAY_MOTION_ENABLED`) | 저장소에 켜는 곳 없음 · 운영 env 는 볼 수 없음 | 사용자(Vercel env) | 사용자가 Vercel env 넷을 켬(이 세션은 볼 수도 바꿀 수도 없음) → 배포 한 번 |
+| Play 경계(import 36 · 표 직접 권한 28 · 스위치로 안 닫히는 길) | 30차 검사 세움 · 고치기는 목록 본 뒤 | 사용자 | import: 공용 면 올리기·다리 안으로 옮기기(앱 몇 커밋) 뒤 lint error 로. 권한: 쓰기 4 를 RPC 로(앱) → REVOKE SQL 승인. 스위치: `/kids` 전체를 닫는 스위치를 둘지 결정 |
 | 낱말 색인 wav 775 가 git 에 없음 | main 색인은 들어왔고 파일은 main-serving 에 추적 안 된 채 — 파일 없는 환경에서 누른 낱말이 빈 소리 | 어드민(커밋 또는 Storage) | 어드민 세션이 커밋(약 800 파일 — 30 개 넘는 변경이라 확인 필요)할지 Storage 로 올릴지 정함. Storage 면 승인 |
 | 섬 3 발행 — 소리 735 · 그림 70 · V0 사전 확인 | 꾸러미 초안만(draft) · 요청 표에 적음 | 어드민 · 그래픽 → 독립 검수 → 사용자 승인 | 소리 735(음성 하루 몫 안에서 여러 날) · 그림 70(Codex) → 독립 검수 → release SQL·sha → 승인 |
 | 10.4 확인 결과 저장(`play_decode_checks`) | **29차: SQL 씀**(up af14bee0… · down 9cec1cf0…) · PGlite 시험 5 통과 · 지금은 기기 저장 | 독립 검토 → 사용자 승인 | 독립 검토(Codex) → 승인 → 적용 → 앱 저장 길을 기기 → RPC 로 바꾸는 작은 커밋. down 은 표를 지워 데이터 삭제라 따로 승인 |
@@ -198,3 +199,17 @@ B1 은 A2 와 같은 함수(`kids_rewards_write` · `play_rewards_write`)를 바
 | 밀린 다시 만나기(29차 150일 걷기) | 반쯤·거의 틀리는 아이는 하루 상한 8 에 자주 닿아 150일째 46·66 낱말 밀림 | 사용자 · Root(설계값) | 상한(`REVIEW_DAILY_MAX`)을 그대로 둘지 결정. 바꾸면 값 하나 + 걷기 다시 돌림 |
 | 섬 4 그림 없는 교육과정 낱말 121(29차 초안) | 초안은 어느 활동에도 싣지 않음(`PLAY_ISLAND4_PLAN.md`) | 사용자 · Root | ① 낱말 교체 ② 섬 5 문장 속으로 ③ 터뜨리기만 — 하나를 고름. 그 뒤 초안 한 번 고침 + 그림 173칸·대조 장면 32·소리(낱말 302 외) 만들기 |
 | 실제 학습자 효과(영어 네 기능 성장) | 실사용 학습자 0 — 코드 완료와 별개(LIVE_UNVERIFIED) | 사용자(외부 검증) | 실제 아이가 쓰는 기간. 코드로 닫을 수 없음 |
+
+## 11. main 올리기 준비와 경계 검사(30차)
+
+결정(사용자 2026-12-26): 저장소 하나 유지 · `apps/play` 분리 · Vercel 나누기 · `play` 스키마 이동은 지금 안 함(다시 여는 때: 운영 첫 반영 뒤 또는 모바일 시작, DB 분리는 실사용 증가 때). 상세 [PLAY_MAIN_READY](./PLAY_MAIN_READY.md). 합치지 않았다 · DB 쓰기 · push 없음.
+
+| 항목 | 결과 |
+| --- | --- |
+| 조상 관계 | main `0758a1d2f` 가 통합 가지의 조상 · main 에만 있는 커밋 0 → 그대로 얹힌다 |
+| main-serving 남의 미커밋 | 추적 수정 13(교재 `/study` 세션 9 · 음성 1 · Play 설계 문서 3) — 통합 가지와 겹침 0. **추적 안 된 `docs/vocaflow-2.0` 9 파일이 통합 가지에 같은 경로로 있어 `merge` 가 멈춘다**(5 같음 · 4 다름 — 주인이 옮겨야 함). 나머지 추적 안 된 37,769 는 겹침 0 |
+| 운영에서 달라지는 것(스위치 꺼짐) | `/kids` legacy 화면 부품(종이 공예·영어 글 · 마친 화면 `PlayCourseFinish`) · `/admin/play` 패널 · 이벤트 이름 더 받음 · 정적 파일 +30.6 MB · DB 바뀜 없음(마이그레이션 파일은 이미 적용분) · `/dev/play-*` 는 운영 404 |
+| 가) import 경계 lint | `.eslintrc.json` `no-restricted-imports` 두 덮어쓰기(경고) · 지금 어김 **36**(플랫폼→kids 17 · kids→플랫폼 19). 가장 무거운 것 `lib/supabase/server.ts` → `lib/play-api/context` |
+| 나) 표 권한 | `scripts/db/play-rls-audit/`(읽기 전용) · **FAIL**: RLS 32/32 · anon 0 · authenticated 직접 권한 28 표 · 그중 쓰기 4(`kids_course_progress` · `kids_play_hub_state` · `play_guide_moments` · `play_output_confirmations` — 앱이 보호자 클라이언트로 직접 씀) · `play_bundle_releases` 읽기 정책 `true` |
+| 다) 스위치 꺼짐 시험 | `play-switches-off.test.ts` 28 통과 · **스위치 넷은 새 기능만 닫고 Play 자체(`/kids` legacy · 학습 일정 쓰기 · 졸업 평가 · 열린 영상관 등)는 열려 있다** — main 에도 이미 그렇다 |
+| tsc 기존 오류 | 13 → **0**(관리 화면 6 의 `= {}` 기본값 · toys 콜백 타입) |

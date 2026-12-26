@@ -4013,3 +4013,37 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
   - 뜻 장면을 건너뛴 까닭의 기록(`kids_action` scene_*) — 리포트·보호자 화면에서 읽을 곳은 아직 없다.
   - `scripts/play-world/*.ts` 도구는 vitest 로 잠시 복사해서 돌린다.
 - §1.4 판정: 29차의 섬 4 초안 · 150일 걷기 · 10.4 SQL 은 Claude 가 만들었다. Codex 가 검토하면 독립 검토가 된다. 10.4 SQL 은 승인 전에 독립 검토를 받는 차례다(STATUS §10).
+
+## 30차 — main 올리기 준비 · 경계 검사 · tsc 기존 오류(2026-12-26)
+
+지시: 구조 검토 결정(저장소 유지 · `apps/play`·Vercel 분리·`play` 스키마는 지금 안 함). 이번엔 ① main 올리기 준비 ② 경계 검사 셋 ③ tsc 기존 오류 13 만. DB 쓰기 · main 쓰기 · push 없음. 상세는 [PLAY_MAIN_READY](./PLAY_MAIN_READY.md), 요약은 STATUS §11.
+
+### 1. main 올리기 준비(합치지 않음)
+- main `0758a1d2f` 가 통합 가지의 조상 · main 에만 있는 커밋 0.
+- main-serving 미커밋: 추적 수정 13(교재 `/study` 세션 9 · 음성 `voice-g1.json` · Play 설계 문서 3) — 통합 가지와 겹침 0. 추적 안 된 37,778 중 **`docs/vocaflow-2.0` 9 파일이 통합 가지와 같은 경로**라 `merge` 가 멈춘다(5 같음 · 4 다름). 교재 뷰어 소스 101 이 main-serving 에 미커밋으로 있다.
+- 운영 변화 표(스위치 꺼짐 기준) — PLAY_MAIN_READY §3.
+
+### 2. 경계 검사
+- 가) `apps/web/.eslintrc.json` `no-restricted-imports`(경고) · 지금 어김 36(플랫폼→kids 17 · kids→플랫폼 19). 고치지 않음 — 목록 PLAY_MAIN_READY §4.
+- 나) `scripts/db/play-rls-audit/`(query.sql · judge.mjs · run.mjs) + `scripts/db/__tests__/play-rls-audit.test.mjs` 5 통과. 지금 결과 `result-20261226.json` = FAIL — RLS 32/32 · anon 0 · authenticated 직접 권한 28 표(쓰기 4). MCP `execute_sql`(읽기)로 query.sql 을 돌렸고, 결과 JSON 은 그 출력을 같은 꼴로 옮겨 적은 것이다.
+- 다) `apps/web/src/app/kids/_data/__tests__/play-switches-off.test.ts` 28 통과(서브에이전트가 쓰고 이 세션이 다시 돌림). 스위치 넷은 Play 자체를 닫지 않는다.
+
+### 3. tsc 13 → 0
+- 관리 화면 6 의 기본 매개변수 `= {}` 를 뺌(`.next/types` PageProps 검사 원인) · `mock-data-banner.test.tsx` 는 `default({})` 로 부름.
+- `tests/e2e/play-motion.toys.ts` 콜백 인자 타입.
+
+### 검사
+| 검사 | 결과 |
+| --- | --- |
+| `tsc --noEmit -p .`(apps/web 전체) | 0 오류(이전 13) |
+| `play-switches-off.test.ts` | 28 통과 |
+| `admin/__tests__/mock-data-banner.test.tsx` | 7 통과 |
+| `node --test scripts/db/__tests__/play-rls-audit.test.mjs` | 5 통과 |
+| eslint(바뀐 파일) | 0 오류(옛 `<img>` 경고 1) |
+| `eslint src` 경계 규칙 전체 | 경고 36 · 오류 0 |
+
+### 확인하지 못한 것
+- 전체 test:play · next build 는 이번 차례에 다시 돌리지 않았다(바뀐 코드는 관리 화면 기본값 · 시험 파일 · lint 설정 — 관련 시험과 tsc 로 확인).
+- 운영 env · 운영 화면은 보지 않았다(§3 표는 코드 대조).
+- 졸업 평가 · 열린 영상관 · 그 밖 스위치 확인 없는 서버 액션은 코드 판독만(시험으로 돌리지 않음).
+- 독립 검토 없음.
