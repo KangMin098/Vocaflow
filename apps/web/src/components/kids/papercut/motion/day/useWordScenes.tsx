@@ -2,11 +2,13 @@
 // 활동을 마친 뒤, 방금 다룬 낱말의 뜻을 3~5초 보여 주는 층(계획은 word-scenes.ts).
 // 활동 화면을 치우기 전에 그 위에 띄우고, 이어지는 톱니문이 다 덮였을 때 걷는다 — 앞 장면 붙잡기(hold)와 겹치지 않는다.
 // 꺼짐 · 계획에 없음 · 그림이 늦음 · 못 그림 → 곧바로 다음으로 간다. 아이의 길을 막지 않는다.
+// 계획에 있던 장면은 나왔는지 · 왜 건너뛰었는지(늦음 · 그림 못 받음 · 틀림 · 이야기 날)를 kids_action 하나로 남긴다(29차 · 닫힌 열거형만).
 'use client'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { KidsCourse } from '@/components/kids/contracts'
 import { useKidsAudio } from '@/components/kids/useKidsAudio'
+import { track } from '@/lib/analytics/client'
 import { reducedMotion } from '../../PapercutRoot'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
 
@@ -71,40 +73,53 @@ export const SCENE_LIMIT_MS = 12_000
 const SAY_LIMIT_MS = 4000
 const REST_MS = 500
 
-type Showing = { key: number; plan: PlannedScene; reduced: boolean }
+type Showing = { key: number; plan: PlannedScene; reduced: boolean; index: number }
+/** 계획된 장면 하나의 결과. shown 말고는 건너뛴 까닭 */
+export type SceneOutcome = 'shown' | 'late' | 'art' | 'wrong' | 'story'
+export const SCENE_ACTION = { shown: 'scene_shown', late: 'scene_late', art: 'scene_art', wrong: 'scene_wrong', story: 'scene_story' } as const satisfies Record<SceneOutcome, string>
 export type WordScenesHandle = {
   /** 이 활동 뒤의 장면을 띄우고, 다 보면(또는 띄울 것이 없으면) 풀린다. 장면은 clear 까지 화면에 남아 있다 */
   show: (activityIndex: number) => Promise<void>
+  /** 첫 응답이 틀려 띄우지 않을 때 — 계획에 있었으면 「틀림」으로 남긴다 */
+  skip: (activityIndex: number) => void
   /** 다음 화면이 덮였을 때 걷는다 */
   clear: () => void
   layer: ReactNode
 }
 
-export function useWordScenes(course: KidsCourse, enabled: boolean, activityIndex: number): WordScenesHandle {
+/** enabled = 움직임이 켜짐. quiet = 이야기가 나오는 날(M5) — 계획은 세되 띄우지 않고 「이야기 날」로 남긴다 */
+export function useWordScenes(course: KidsCourse, enabled: boolean, activityIndex: number, quiet = false): WordScenesHandle {
   const [art, setArt] = useState<Art | null>(null), [now, setNow] = useState<Showing | null>(null), [ready, setReady] = useState(false)
   const { play, stop } = useKidsAudio(SAY_LIMIT_MS)
-  const done = useRef<(() => void) | null>(null), timers = useRef<ReturnType<typeof setTimeout>[]>([]), shown = useRef(false), key = useRef(0)
+  const done = useRef<(() => void) | null>(null), timers = useRef<ReturnType<typeof setTimeout>[]>([]), shown = useRef(false), key = useRef(0), failed = useRef(new Set<number>())
   useEffect(() => { if (!enabled) return; let live = true; void import('../../game-art/word-art.generated').then(m => { if (live) setArt(m.WORD_ART) }, () => undefined); return () => { live = false } }, [enabled])
   const plan = useMemo<ScenePlan>(() => (enabled && art ? planScenes(course, art) : new Map()), [art, course, enabled])
   // 그 활동에 들어서면 코드와 그림을 미리 받는다
   useEffect(() => {
     const next = plan.get(activityIndex)
-    if (!next || !art) return
+    if (!next || !art || quiet) return
     const { code, images } = sceneAssets(next, art)
     if (code === 'letters') { const desk = deskFor(course); if ('friend' in desk) images.push(desk.friend.atlas) }
-    void Promise.all([load[code](), import('pixi.js')]).catch(() => undefined)
-    for (const src of images) { const img = new Image(); img.src = src }
-  }, [activityIndex, art, course, plan])
+    const lost = () => { failed.current.add(activityIndex) }
+    void Promise.all([load[code](), import('pixi.js')]).catch(lost)
+    for (const src of images) { const img = new Image(); img.onerror = lost; img.src = src }
+  }, [activityIndex, art, course, plan, quiet])
+  const note = useCallback((index: number, outcome: SceneOutcome) => {
+    const kind = course.activities[index]?.kind
+    if (kind) track({ name: 'kids_action', props: { action: SCENE_ACTION[outcome], activity: kind } })
+  }, [course])
   const settle = useCallback(() => { timers.current.forEach(clearTimeout); timers.current = []; const f = done.current; done.current = null; f?.() }, [])
   useEffect(() => () => settle(), [settle])
   const clear = useCallback(() => { stop(); setNow(null); setReady(false); shown.current = false }, [stop])
   const show = useCallback((index: number) => new Promise<void>(res => {
     const next = plan.get(index)
     if (!next || done.current) { res(); return }
+    if (quiet) { note(index, 'story'); res(); return }
     done.current = res; shown.current = false; setReady(false)
-    setNow({ key: ++key.current, plan: next, reduced: reducedMotion() })
-    timers.current.push(setTimeout(() => { if (!shown.current) { setNow(null); settle() } }, SCENE_WAIT_MS), setTimeout(settle, SCENE_LIMIT_MS))
-  }), [plan, settle])
+    setNow({ key: ++key.current, plan: next, reduced: reducedMotion(), index })
+    timers.current.push(setTimeout(() => { if (!shown.current) { note(index, failed.current.has(index) ? 'art' : 'late'); setNow(null); settle() } }, SCENE_WAIT_MS), setTimeout(settle, SCENE_LIMIT_MS))
+  }), [note, plan, quiet, settle])
+  const skip = useCallback((index: number) => { if (plan.has(index)) note(index, quiet ? 'story' : 'wrong') }, [note, plan, quiet])
   // 앱 틀 안의 fixed 는 화면이 아니라 그 틀에 붙을 수 있다(아이가 화면을 밀면 어긋난다). 보이는 화면에 맞춰 놓는다
   const frame = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -115,7 +130,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     return () => { window.removeEventListener('resize', fit); window.removeEventListener('scroll', fit, true) }
   }, [now])
   const p = now && art ? {
-    reduced: now.reduced, onReady: () => { shown.current = true; setReady(true) }, onEnd: () => { timers.current.push(setTimeout(settle, REST_MS)) },
+    reduced: now.reduced, onReady: () => { if (!shown.current) note(now.index, 'shown'); shown.current = true; setReady(true) }, onEnd: () => { timers.current.push(setTimeout(settle, REST_MS)) },
     line: { text: now.plan.word, play: () => new Promise<void>(r => { setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }) }) },
   } : null
   const s = now?.plan, a = art ?? {}, desk = useMemo(() => deskFor(course), [course]), family = useMemo(() => ({ pip: BODY.atlas, life: LIFE, room: COLOR.bg, kin: kinArt(art ?? {}) }), [art])
@@ -150,5 +165,5 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       </div>
     </div>
   ) : null
-  return { show, clear, layer }
+  return { show, skip, clear, layer }
 }

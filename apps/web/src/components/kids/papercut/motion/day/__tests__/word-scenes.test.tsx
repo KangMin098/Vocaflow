@@ -12,7 +12,9 @@ import { UNGRADED, handledWords, meaningScene, planScenes, spellUnits } from '..
 
 const stub = vi.hoisted(() => ({ ready: true, props: null as null | { onReady: () => void; onEnd: () => void; line: { text: string } } }))
 vi.mock('@/components/kids/useKidsAudio', () => ({ useKidsAudio: () => ({ play: vi.fn((_: string, o?: { onEnd?: () => void }) => { o?.onEnd?.(); return Promise.resolve() }), stop: vi.fn() }) }))
-vi.mock('next/dynamic', () => ({ default: () => function Scene(p: { onReady: () => void; onEnd: () => void; line: { text: string } }) { stub.props = p; useEffect(() => { if (stub.ready) p.onReady() }, []); return <i data-stub="" /> } }))
+const tracked = vi.hoisted(() => ({ list: [] as { action: string; activity: string }[] }))
+vi.mock('@/lib/analytics/client', () => ({ track: (e: { props: { action: string; activity: string } }) => { tracked.list.push(e.props) } }))
+vi.mock('next/dynamic',() => ({ default: () => function Scene(p: { onReady: () => void; onEnd: () => void; line: { text: string } }) { stub.props = p; useEffect(() => { if (stub.ready) p.onReady() }, []); return <i data-stub="" /> } }))
 import { ANIMALS } from '../../animals/animals-scene'
 import { BODY_WORDS } from '../../body/body-scene'
 import { COLOR_WORDS } from '../../color/parts'
@@ -32,7 +34,14 @@ describe('낱말 → 장면 계획', () => {
   it('고슴도치는 섬 2 의 글자 책상에만 있고 그 그림이 있다', () => { expect(deskFor({ unitId: 'sky-things' })).not.toHaveProperty('friend'); const f = (deskFor({ unitId: 'i2-l10-u1' }) as { friend: { name: keyof typeof FRIENDS; atlas: string } }).friend; expect(FRIENDS[f.name]).toBeTruthy(); expect(existsSync(join(process.cwd(), 'public', f.atlas))).toBe(true) })
   it('뜻 장면이 있는 섬 1 의 낱말은 모두 한 번은 나온다(뜻이 옅은 물건 기계는 뺀다)', () => { const can = new Set<string>(), got = new Set<string>(); for (const c of one.courses) { for (const a of c.activities.slice(0, -1)) if (!UNGRADED.has(a.kind)) for (const w of handledWords(a)) if ((meaningScene(w.word, WORD_ART)?.scene ?? 'item') !== 'item') can.add(w.word.toLowerCase()); for (const s of planScenes(c, WORD_ART).values()) got.add(s.word) } expect([...can].filter(w => !got.has(w))).toEqual([]) })
   it('첫날 첫 활동 뒤에 해가 뜬다', () => { const c = one.courses.find(x => x.unitId === 'sky-things' && x.dayInUnit === 1)!; expect(planScenes(c, WORD_ART).get(0)).toMatchObject({ scene: 'weather', word: 'sun' }) })
-  it('같은 코스면 늘 같은 계획', () => { for (const c of all.slice(0, 30)) expect([...planScenes(c, WORD_ART)]).toEqual([...planScenes(c, WORD_ART)]) })
+  it('같은 유닛의 이웃한 날에 어제와 똑같은 두 낱말 짝이 거의 없다(29차 150일 걷기: 23일 → 8일)', () => {
+    const order = one.islands[0].levels.flatMap(l => l.unitIds).flatMap(u => one.units.find(x => x.id === u)!.courseIds.map(id => one.courses.find(c => c.id === id)!))
+    const pair = (c: KidsCourse) => [...planScenes(c, WORD_ART).values()].map(s => s.word).sort().join()
+    let same = 0
+    for (let i = 1; i < order.length; i++) if (order[i].unitId === order[i - 1].unitId && pair(order[i]).includes(',') && pair(order[i]) === pair(order[i - 1])) same++
+    expect(same).toBeLessThanOrEqual(8)
+  })
+  it('같은 코스면 늘 같은 계획',() => { for (const c of all.slice(0, 30)) expect([...planScenes(c, WORD_ART)]).toEqual([...planScenes(c, WORD_ART)]) })
   it('살아 있는 것·색은 기계에서 나오지 않는다. 그림이 없으면 장면도 없다', () => { for (const w of ['white', 'hair', 'queen']) expect(meaningScene(w, WORD_ART)).toBeNull(); for (const w of ['happy', 'sad']) expect(meaningScene(w, {})).toEqual({ scene: 'feel', word: w }); for (const w of ['big', 'small']) expect(meaningScene(w, {})).toEqual({ scene: 'size', word: w }); for (const w of ['egg', 'milk', 'water', 'rice']) expect(meaningScene(w, {})).toEqual({ scene: 'food', word: w }); for (const w of ['six', 'seven', 'eight', 'nine', 'ten']) expect(meaningScene(w, {})).toEqual({ scene: 'number', word: w }); for (const [w, scene] of [['bus', 'ride'], ['banana', 'snack'], ['elephant', 'beast'], ['door', 'door']]) expect(meaningScene(w, {})).toEqual({ scene, word: w }); for (const w of ['bed', 'tree', 'sleep']) expect(meaningScene(w, {})).toEqual({ scene: 'home', word: w }); for (const w of ['run', 'sit', 'eat']) expect(meaningScene(w, {})).toEqual({ scene: 'do', word: w }); for (const w of ['mom', 'dad', 'baby', 'brother', 'sister', 'family']) { expect(meaningScene(w, WORD_ART)).toEqual({ scene: 'family', word: w }); expect(meaningScene(w, {})).toBeNull() } for (const w of COLOR_WORDS) expect(meaningScene(w, WORD_ART)).toEqual({ scene: 'color', word: w }); for (const w of BODY_WORDS) expect(meaningScene(w, WORD_ART)).toEqual({ scene: 'body', word: w }); expect(meaningScene('ear', {})).toBeNull(); for (const w of ANIMALS) { expect(meaningScene(w, WORD_ART)).toEqual({ scene: 'animal', word: w }); expect(meaningScene(w, {})).toBeNull() } expect(meaningScene('sun', {})).toBeNull(); expect(meaningScene('rain', {})).not.toBeNull() })
   it('한 조각이 한 소리인 낱말만 나눈다', () => {
     expect([['cat', 'c a t'], ['ship', 'sh i p'], ['duck', 'd u ck'], ['bell', 'b e ll'], ['stop', 's t o p'], ['bed', 'b e d']].map(([w]) => spellUnits(w)?.join(' '))).toEqual(['c a t', 'sh i p', 'd u ck', 'b e ll', 's t o p', 'b e d'])
@@ -44,8 +53,8 @@ describe('낱말 → 장면 계획', () => {
 describe('띄우고 걷기 — 길을 막지 않는다', () => {
   const course = one.courses.find(x => x.unitId === 'sky-things' && x.dayInUnit === 1)! as KidsCourse
   let root: Root, host: HTMLElement, h: ReturnType<typeof useWordScenes>
-  const Probe = ({ on }: { on: boolean }) => { h = useWordScenes(course, on, 0); return <>{h.layer}</> }
-  beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; stub.ready = true; stub.props = null; host = document.body.appendChild(document.createElement('div')); root = createRoot(host) })
+  const Probe = ({ on, quiet = false }: { on: boolean; quiet?: boolean }) => { h = useWordScenes(course, on, 0, quiet); return <>{h.layer}</> }
+  beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; stub.ready = true; stub.props = null; tracked.list = []; host = document.body.appendChild(document.createElement('div')); root = createRoot(host) })
   afterEach(async () => { vi.useRealTimers(); await act(async () => root.unmount()); host.remove() })
   const mount = async (on: boolean) => { await act(async () => root.render(<Probe on={on} />)); for (let i = 0; i < 10; i++) await act(async () => { await new Promise(r => setTimeout(r, 10)) }) }
   it('다 보면 풀리고, 걷을 때까지 화면에 남는다', async () => {
@@ -56,5 +65,15 @@ describe('띄우고 걷기 — 길을 막지 않는다', () => {
   })
   it('꺼짐 · 계획에 없는 활동은 바로 풀린다', async () => { await mount(false); await h.show(0); expect(host.innerHTML).toBe(''); await mount(true); await h.show(1); expect(host.innerHTML).toBe('') })
   it('그림이 늦으면 보여 주지 않고 넘어간다', async () => { stub.ready = false; await mount(true); let over = false; await act(async () => { void h.show(0).then(() => { over = true }) }); await act(async () => { await new Promise(r => setTimeout(r, SCENE_WAIT_MS + 60)) }); expect(over).toBe(true); expect(host.innerHTML).toBe('') })
-  it('보는 중에 나가도 풀린다', async () => { await mount(true); let over = false; await act(async () => { void h.show(0).then(() => { over = true }) }); await act(async () => root.unmount()); await act(async () => undefined); expect(over).toBe(true); root = createRoot(host) })
+  describe('나왔는지 · 건너뛴 까닭을 남긴다(29차)', () => {
+    const kind = course.activities[0].kind
+    const mountQuiet = async () => { await act(async () => root.render(<Probe on quiet />)); for (let i = 0; i < 10; i++) await act(async () => { await new Promise(r => setTimeout(r, 10)) }) }
+    it('나오면 scene_shown 한 번', async () => { await mount(true); await act(async () => { void h.show(0) }); await act(async () => { stub.props!.onEnd(); await new Promise(r => setTimeout(r, 560)) }); expect(tracked.list).toEqual([{ action: 'scene_shown', activity: kind }]) })
+    it('늦으면 scene_late', async () => { stub.ready = false; await mount(true); await act(async () => { void h.show(0) }); await act(async () => { await new Promise(r => setTimeout(r, SCENE_WAIT_MS + 60)) }); expect(tracked.list).toEqual([{ action: 'scene_late', activity: kind }]) })
+    it('틀려서 건너뛰면 scene_wrong · 계획에 없는 자리는 남기지 않는다', async () => { await mount(true); h.skip(0); h.skip(1); expect(tracked.list).toEqual([{ action: 'scene_wrong', activity: kind }]) })
+    it('이야기 날에는 띄우지 않고 scene_story', async () => { await mountQuiet(); await h.show(0); expect(host.innerHTML).toBe(''); h.skip(0); expect(tracked.list).toEqual([{ action: 'scene_story', activity: kind }, { action: 'scene_story', activity: kind }]) })
+    it('꺼져 있으면 아무것도 남기지 않는다', async () => { await mount(false); await h.show(0); h.skip(0); expect(tracked.list).toEqual([]) })
+    it('남기는 값은 이벤트 검사를 통과한다', async () => { const { kidsPropsValid } = await import('@/lib/analytics/events'); for (const action of ['scene_shown', 'scene_late', 'scene_art', 'scene_wrong', 'scene_story']) expect(kidsPropsValid('kids_action', { action, activity: kind })).toBe(true) })
+  })
+  it('보는 중에 나가도 풀린다',async () => { await mount(true); let over = false; await act(async () => { void h.show(0).then(() => { over = true }) }); await act(async () => root.unmount()); await act(async () => undefined); expect(over).toBe(true); root = createRoot(host) })
 })

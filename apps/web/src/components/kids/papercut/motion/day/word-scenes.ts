@@ -137,8 +137,11 @@ export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>,
   const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({ index, plan, rank: course.dayInUnit === 1 && LATE.has(plan.word) ? 0 : plan.scene === 'item' ? 2 : 1 })))
   const out = new Map<number, PlannedScene>()
   for (const rank of [0, 1, 2]) {
-    const words = [...new Set(options.filter(o => o.rank === rank).map(o => o.plan.word))]
-    // 같은 유닛의 다섯 날에 같은 낱말만 되풀이되지 않게 날마다 두 칸씩 밀어 고른다
+    const seen = [...new Set(options.filter(o => o.rank === rank).map(o => o.plan.word))]
+    // 같은 유닛의 다섯 날에 같은 낱말만 되풀이되지 않게 날마다 두 칸씩 밀어 고른다.
+    // 둘째 날부터는 낱말을 가나다(알파벳) 차례로 세워 민다 — 날마다 활동 차례가 달라 나온 차례로 밀면 어제와 똑같은 짝이 다시 나왔다(29차 150일 걷기: 23일).
+    // 첫날은 나온 차례 그대로(첫 활동 뒤에 해가 뜬다).
+    const words = (course.dayInUnit ?? 1) > 1 ? [...seen].sort() : seen
     const shift = words.length ? (((course.dayInUnit ?? 1) - 1) * SCENES_PER_COURSE) % words.length : 0
     for (const word of [...words.slice(shift), ...words.slice(0, shift)]) {
       if (out.size >= limit) return out

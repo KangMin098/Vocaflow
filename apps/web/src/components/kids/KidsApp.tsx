@@ -294,7 +294,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const stageRef = useRef<HTMLElement>(null)
   const activityCover = useMotionCover('activity', !!motion, stageRef)
   // 방금 다룬 낱말의 뜻 장면(하루 둘까지) — 톱니문 앞에. 꺼져 있거나 계획에 없으면 곧바로 풀린다.
-  const wordScenes = useWordScenes(course, !!motion && !quietScenes, session.index)
+  const wordScenes = useWordScenes(course, !!motion, session.index, quietScenes)
   useEffect(() => () => { generation.current += 1 }, [])
   useEffect(() => {
     const identity = `${courseId}:${revision}`
@@ -338,7 +338,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
       if (token !== generation.current) return
       if (motion && next.index < activityCount) {
         // 낱말 뜻 장면은 틀린 뒤에만 건너뛴다(28차 조율 00:10 · 게시판 14) — 맞혔거나 맞고 틀림이 없는 활동(firstCorrect null) 뒤에는 띄운다
-        if (attempt.firstCorrect !== false) await wordScenes.show(session.index)
+        if (attempt.firstCorrect !== false) await wordScenes.show(session.index); else wordScenes.skip(session.index)
         if (token !== generation.current) return
         await activityCover.cover(() => { wordScenes.clear(); if (token === generation.current) { retryAttempt.current = null; setSession(next); setBegun(false) } })
       }
