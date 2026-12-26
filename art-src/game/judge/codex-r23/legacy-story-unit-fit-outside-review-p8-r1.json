@@ -1,0 +1,50 @@
+{
+  "story-unit-fit-outside-review-p8": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "n/a",
+    "count": null,
+    "note": "두 팔을 들어 활짝 웃는 핍만 중앙에 있다. 아가미 3/3, 초록 두 줄 비니, 조개, 나침반, 의상과 둥근 손발이 앞쪽과 일관된다.",
+    "fix": null,
+    "seen": [
+      "p8.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:39:57.572049+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-outside-review/p8.r1.png",
+    "image_sha256": "999d4aaa5af456ed8f2a72f8e972129b9d288f1ef7dde9102a5b4769d62d5e17",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-outside-review/p8.r1.png": "999d4aaa5af456ed8f2a72f8e972129b9d288f1ef7dde9102a5b4769d62d5e17",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

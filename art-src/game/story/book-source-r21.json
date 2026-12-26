@@ -1,0 +1,770 @@
+{
+  "source": "D:/workspace/Vocaflow-play-method-admin/scripts/play/own-stories/unit-fit-passed-20261223.json",
+  "sha256": "777c8a00a90928a9d349e8dfe897f67589ee3bcb6ead700bae3a13a8253f29fd",
+  "stories": [
+    {
+      "id": "unit-fit-first-picnic",
+      "title": "Pip and the Yellow Bag",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see the sun."
+        },
+        {
+          "n": 2,
+          "text": "Here is Pip with a yellow bag."
+        },
+        {
+          "n": 3,
+          "text": "I see three cups."
+        },
+        {
+          "n": 4,
+          "text": "Pip can see the rain."
+        },
+        {
+          "n": 5,
+          "text": "Pip is at the door."
+        },
+        {
+          "n": 6,
+          "text": "One, two, three, four, and one yellow bag!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것인가요?",
+        "choices": [
+          2,
+          3,
+          4
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 4,
+          "basis": "picture",
+          "quote": "Pip is at the door."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "title": "The Sun and the Moon",
+      "pages": [
+        {
+          "n": 1,
+          "text": "Here is the sun!"
+        },
+        {
+          "n": 2,
+          "text": "I run and run!"
+        },
+        {
+          "n": 3,
+          "text": "I see a big tree."
+        },
+        {
+          "n": 4,
+          "text": "I see a big horse."
+        },
+        {
+          "n": 5,
+          "text": "I see a red car."
+        },
+        {
+          "n": 6,
+          "text": "I see a small mouse."
+        },
+        {
+          "n": 7,
+          "text": "I eat my bread."
+        },
+        {
+          "n": 8,
+          "text": "Here is the moon, and I sleep."
+        }
+      ],
+      "question": {
+        "prompt_ko": "말은 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see a big horse."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "title": "I See a Mouse and My Shoe",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see a bird and a tree."
+        },
+        {
+          "n": 2,
+          "text": "I see a fish and water."
+        },
+        {
+          "n": 3,
+          "text": "I see a dog and a box."
+        },
+        {
+          "n": 4,
+          "text": "I see a cat and a bed."
+        },
+        {
+          "n": 5,
+          "text": "Here are my two yellow shoes."
+        },
+        {
+          "n": 6,
+          "text": "I see a mouse and my shoe!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "물고기는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          1,
+          2
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "I see a fish and water."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "title": "My Yellow Shoe",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see a tree, and I am happy."
+        },
+        {
+          "n": 2,
+          "text": "I see a tree and a bird."
+        },
+        {
+          "n": 3,
+          "text": "The bird is yellow."
+        },
+        {
+          "n": 4,
+          "text": "The sun is yellow."
+        },
+        {
+          "n": 5,
+          "text": "My shoe is yellow!"
+        },
+        {
+          "n": 6,
+          "text": "Here is my shoe, and I am happy!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "신발은 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          3,
+          4
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "My shoe is yellow!"
+        }
+      }
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "title": "Sun, Rain, and Me",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see the sun and a hot cup."
+        },
+        {
+          "n": 2,
+          "text": "Here is my green hat."
+        },
+        {
+          "n": 3,
+          "text": "Here is my yellow shoe."
+        },
+        {
+          "n": 4,
+          "text": "I see rain."
+        },
+        {
+          "n": 5,
+          "text": "Here is the rain, and I am sad."
+        },
+        {
+          "n": 6,
+          "text": "I am cold."
+        },
+        {
+          "n": 7,
+          "text": "I can run!"
+        },
+        {
+          "n": 8,
+          "text": "I am happy!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "Here is my green hat."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "title": "Is This My Leg?",
+      "pages": [
+        {
+          "n": 1,
+          "text": "This is my eye."
+        },
+        {
+          "n": 2,
+          "text": "This is my ear."
+        },
+        {
+          "n": 3,
+          "text": "This is my leg."
+        },
+        {
+          "n": 4,
+          "text": "This is my arm."
+        },
+        {
+          "n": 5,
+          "text": "Is this my leg?"
+        },
+        {
+          "n": 6,
+          "text": "It is my foot!"
+        },
+        {
+          "n": 7,
+          "text": "Here are my leg and my foot!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "귀는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          1,
+          2
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "This is my ear."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-night-day",
+      "title": "The Sun and the Moon",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see the sun and the moon."
+        },
+        {
+          "n": 2,
+          "text": "Here is the sun, and I can run."
+        },
+        {
+          "n": 3,
+          "text": "I see the sun and my leg."
+        },
+        {
+          "n": 4,
+          "text": "I see the moon and a star."
+        },
+        {
+          "n": 5,
+          "text": "Here is my bed."
+        },
+        {
+          "n": 6,
+          "text": "Here is the moon, and I sleep."
+        }
+      ],
+      "question": {
+        "prompt_ko": "별은 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          3,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see the moon and a star."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "title": "Bread and Milk",
+      "pages": [
+        {
+          "n": 1,
+          "text": "Here is the bread."
+        },
+        {
+          "n": 2,
+          "text": "Milk is in the cup."
+        },
+        {
+          "n": 3,
+          "text": "They eat bread with their hands."
+        },
+        {
+          "n": 4,
+          "text": "They are happy!"
+        },
+        {
+          "n": 5,
+          "text": "I eat bread!"
+        },
+        {
+          "n": 6,
+          "text": "I see milk, and I am happy!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+        "choices": [
+          0,
+          1,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "picture",
+          "quote": "Milk is in the cup."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-together-review",
+      "title": "My Happy Family",
+      "pages": [
+        {
+          "n": 1,
+          "text": "Here are Mom and Dad."
+        },
+        {
+          "n": 2,
+          "text": "Here are my brother and my sister."
+        },
+        {
+          "n": 3,
+          "text": "Here is the baby."
+        },
+        {
+          "n": 4,
+          "text": "I can run!"
+        },
+        {
+          "n": 5,
+          "text": "Here is my leg."
+        },
+        {
+          "n": 6,
+          "text": "I can sit."
+        },
+        {
+          "n": 7,
+          "text": "We are a happy family!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "아기는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          2,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "Here is the baby."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-color-room",
+      "title": "My Yellow Shoe",
+      "pages": [
+        {
+          "n": 1,
+          "text": "This is my brown door."
+        },
+        {
+          "n": 2,
+          "text": "Here is my bed."
+        },
+        {
+          "n": 3,
+          "text": "Here is my green bag."
+        },
+        {
+          "n": 4,
+          "text": "Here is my green hat."
+        },
+        {
+          "n": 5,
+          "text": "Here is my yellow shoe."
+        },
+        {
+          "n": 6,
+          "text": "Here is my red cup."
+        },
+        {
+          "n": 7,
+          "text": "I see my leg and a blue shoe!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          4,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "Here is my yellow shoe."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "title": "One, Two, Three",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see one white egg."
+        },
+        {
+          "n": 2,
+          "text": "I see two cakes."
+        },
+        {
+          "n": 3,
+          "text": "I see three cups."
+        },
+        {
+          "n": 4,
+          "text": "I see two fish."
+        },
+        {
+          "n": 5,
+          "text": "I see two arms."
+        },
+        {
+          "n": 6,
+          "text": "I see two legs."
+        },
+        {
+          "n": 7,
+          "text": "I eat my bread!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "컵 세 개가 있던 그림은 어느 것인가요?",
+        "choices": [
+          1,
+          2,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "picture",
+          "quote": "I see three cups."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "title": "My Family and Our Car",
+      "pages": [
+        {
+          "n": 1,
+          "text": "This is my family."
+        },
+        {
+          "n": 2,
+          "text": "Here is our red car."
+        },
+        {
+          "n": 3,
+          "text": "I see Dad and the red car."
+        },
+        {
+          "n": 4,
+          "text": "I see Mom and the baby."
+        },
+        {
+          "n": 5,
+          "text": "I see my brother and my sister."
+        },
+        {
+          "n": 6,
+          "text": "Here is my leg."
+        },
+        {
+          "n": 7,
+          "text": "I can run!"
+        },
+        {
+          "n": 8,
+          "text": "I see my family and our car!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "아빠는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "I see Dad and the red car."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "title": "My Ear",
+      "pages": [
+        {
+          "n": 1,
+          "text": "This is my ear."
+        },
+        {
+          "n": 2,
+          "text": "I see a dog with brown ears."
+        },
+        {
+          "n": 3,
+          "text": "I see an orange cat."
+        },
+        {
+          "n": 4,
+          "text": "I see a mouse with big ears."
+        },
+        {
+          "n": 5,
+          "text": "I see a brown horse."
+        },
+        {
+          "n": 6,
+          "text": "I see a yellow bird."
+        },
+        {
+          "n": 7,
+          "text": "Here are my ear and my leg!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "쥐는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see a mouse with big ears."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "title": "Big and Small",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see a big box."
+        },
+        {
+          "n": 2,
+          "text": "I see a small box."
+        },
+        {
+          "n": 3,
+          "text": "I am cold."
+        },
+        {
+          "n": 4,
+          "text": "My red cup is hot."
+        },
+        {
+          "n": 5,
+          "text": "I am sad."
+        },
+        {
+          "n": 6,
+          "text": "I see my arm and my leg."
+        },
+        {
+          "n": 7,
+          "text": "I am happy!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "뜨거운 컵은 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "My red cup is hot."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-island-review",
+      "title": "The Sun and the Moon",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I see the yellow sun."
+        },
+        {
+          "n": 2,
+          "text": "I see a tree and a cow."
+        },
+        {
+          "n": 3,
+          "text": "Here is a brown horse."
+        },
+        {
+          "n": 4,
+          "text": "I see blue rain."
+        },
+        {
+          "n": 5,
+          "text": "I see my arm and my hand."
+        },
+        {
+          "n": 6,
+          "text": "I see my leg."
+        },
+        {
+          "n": 7,
+          "text": "I see the moon and a star."
+        },
+        {
+          "n": 8,
+          "text": "I sleep in my bed."
+        }
+      ],
+      "question": {
+        "prompt_ko": "비는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          3,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see blue rain."
+        }
+      }
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "title": "I Can Run",
+      "pages": [
+        {
+          "n": 1,
+          "text": "I can run!"
+        },
+        {
+          "n": 2,
+          "text": "I see a red car."
+        },
+        {
+          "n": 3,
+          "text": "I see a brown horse."
+        },
+        {
+          "n": 4,
+          "text": "I see a yellow bird."
+        },
+        {
+          "n": 5,
+          "text": "I see my leg and a blue shoe."
+        },
+        {
+          "n": 6,
+          "text": "I see two yellow shoes."
+        },
+        {
+          "n": 7,
+          "text": "I can run, and I see a star!"
+        }
+      ],
+      "question": {
+        "prompt_ko": "노란 신발 두 짝은 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          4,
+          5
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 5,
+          "basis": "picture",
+          "quote": "I see two yellow shoes."
+        }
+      }
+    }
+  ]
+}

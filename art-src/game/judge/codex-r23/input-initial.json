@@ -1,0 +1,2949 @@
+{
+  "schema": 1,
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW",
+  "refs": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-pip.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-island1.r2.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-props.png"
+  ],
+  "books": [
+    {
+      "id": "unit-fit-first-picnic",
+      "question": {
+        "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것인가요?",
+        "choices": [
+          2,
+          3,
+          4
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 4,
+          "basis": "picture",
+          "quote": "Pip is at the door."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-first-picnic/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-first-picnic\\p1.r1.png",
+          "image_sha256": "832d58417a3662cd11278b7eb023fd4b65794d3798ea2041b6cd0c0b9e046f75",
+          "text": "I see the sun.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-first-picnic/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-first-picnic\\p2.r1.png",
+          "image_sha256": "a17ab3b03d41c7055c338d52eb6fa4d13a40d3e67dbd680b794f03073b1ebc3c",
+          "text": "Here is Pip with a yellow bag.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-first-picnic/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-first-picnic\\p3.r1.png",
+          "image_sha256": "25331e31587435025f109b31a5fafdc64d2328288d26016b89cccc97e0837f34",
+          "text": "I see three cups.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-first-picnic/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-first-picnic\\p4.r1.png",
+          "image_sha256": "812b2d4271eb38a83b5c22890413b182acde317544fead291a52403a8e0b1db8",
+          "text": "Pip can see the rain.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-first-picnic/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-first-picnic\\p5.r1.png",
+          "image_sha256": "4d592fd3a900a45fdba91c9eac4a91fd7a800774f248887678731a40a8cb1f2e",
+          "text": "Pip is at the door.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-first-picnic/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-first-picnic\\p6.r1.png",
+          "image_sha256": "f873b0c5723119a1b4e1d20262988d6926e7472a6b6794b0d9da9f2f411bb0cc",
+          "text": "One, two, three, four, and one yellow bag!",
+          "page": 6,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-first-picnic.png"
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "question": {
+        "prompt_ko": "말은 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see a big horse."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-everyday-review/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p1.r1.png",
+          "image_sha256": "a773d65d7558d6ee6ceff4dcec210bb7ba83361e447144e0444dc6bbf76fecba",
+          "text": "Here is the sun!",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-everyday-review/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p2.r2.png",
+          "image_sha256": "7621bbbe8ad9501ccd0936fe251b7da9b2efd2903d3e45d28d3a8d892eb17ab6",
+          "text": "I run and run!",
+          "page": 2,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-everyday-review/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p3.r1.png",
+          "image_sha256": "6c69a05c5490bb9e368802c024eb1d91a1b7fe62c74768628356d7e9b14551fc",
+          "text": "I see a big tree.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-everyday-review/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p4.r1.png",
+          "image_sha256": "7d023f7841cb3793127a47626f97c3e042818bd2a947f8d14368a78cc88521d3",
+          "text": "I see a big horse.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-everyday-review/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p5.r1.png",
+          "image_sha256": "52d17b8137f43b0ad0b964e3de8cd1e127c466d1a79c34f976e8079008011d5c",
+          "text": "I see a red car.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-everyday-review/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p6.r1.png",
+          "image_sha256": "38e90b1cc4c516a262911041af64e8af23d7ab392c7bcfba7c75a505a80db32a",
+          "text": "I see a small mouse.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-everyday-review/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p7.r1.png",
+          "image_sha256": "fd592eb523b0e4ff03a78dbd2ca698e7605887563b370d15b3aef4aa15b2147a",
+          "text": "I eat my bread.",
+          "page": 7,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-everyday-review/p8",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-everyday-review\\p8.r1.png",
+          "image_sha256": "dcf1b93e1b4b0b83330c41e85257b11ed689867045c7798bea9d1de24a68fdc0",
+          "text": "Here is the moon, and I sleep.",
+          "page": 8,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-everyday-review.png"
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "question": {
+        "prompt_ko": "물고기는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          1,
+          2
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "I see a fish and water."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-animal-homes/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-homes\\p1.r1.png",
+          "image_sha256": "b068b0cd3127ecc508146bebcd8337178a249e966df74f78045637a56361f956",
+          "text": "I see a bird and a tree.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-homes/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-homes\\p2.r1.png",
+          "image_sha256": "03b3b295bc8c61df0b732383342930c7ee007d703fa01da731db6004634dfe76",
+          "text": "I see a fish and water.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-homes/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-homes\\p3.r1.png",
+          "image_sha256": "9d696c17aa708e64dad70d6901d3d46b1d77dd3ded7e8b9f1711864e9ae5274d",
+          "text": "I see a dog and a box.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-homes/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-homes\\p4.r1.png",
+          "image_sha256": "e6e7027c79e7543ad3770fccd384b1d921b9433e149dd755727ed151b7e7e7c3",
+          "text": "I see a cat and a bed.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-homes/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-homes\\p5.r2.png",
+          "image_sha256": "631b67037b87ed095b3af7fbecf2fc747780c1a97f2ae30e5c696334ea8ee46d",
+          "text": "Here are my two yellow shoes.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-homes/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-homes\\p6.r1.png",
+          "image_sha256": "954cf668c12a8b52f134cbf94ed599b0cdd4978b2b19c5af76dcbb4d047ea193",
+          "text": "I see a mouse and my shoe!",
+          "page": 6,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-animal-homes.png"
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "question": {
+        "prompt_ko": "신발은 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          3,
+          4
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "My shoe is yellow!"
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-garden-trip/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-garden-trip\\p1.r2.png",
+          "image_sha256": "a7115b3d80b20fb1fbefd0630c70dea4086d371152f82696e98f1c8f6a3c009d",
+          "text": "I see a tree, and I am happy.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-garden-trip/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-garden-trip\\p2.r1.png",
+          "image_sha256": "ab254bfdbc8df6536d0031bba5bbd36c479abb21894840cd1ccca748d53417c2",
+          "text": "I see a tree and a bird.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-garden-trip/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-garden-trip\\p3.r1.png",
+          "image_sha256": "d0391a343691eeb613dd50302f4a10d6b9809829a2c48e7a9d106890100b50d6",
+          "text": "The bird is yellow.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-garden-trip/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-garden-trip\\p4.r1.png",
+          "image_sha256": "54f320c2be7698b503329d287b59169e1f0bbaa6702bd2ecbd25c0807d9bdd36",
+          "text": "The sun is yellow.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-garden-trip/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-garden-trip\\p5.r1.png",
+          "image_sha256": "0f14613ead29a7bfd1dc5e39b867b887cf280167fc1415360ff6b8052bfa448f",
+          "text": "My shoe is yellow!",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-garden-trip/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-garden-trip\\p6.r2.png",
+          "image_sha256": "ca7fa6f223e7344cfabaf0bfc4978a034fed63705b60b888de5e35ac6045509c",
+          "text": "Here is my shoe, and I am happy!",
+          "page": 6,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-garden-trip.png"
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "question": {
+        "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "Here is my green hat."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-outside-review/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p1.r1.png",
+          "image_sha256": "756c3fb01d229ebcc0cd361ba6a6da3d0523c59b8e72d8c130f51b5ebf716a25",
+          "text": "I see the sun and a hot cup.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-outside-review/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p2.r1.png",
+          "image_sha256": "84511840b35cc8edeaa7ea8f87945dbe96c47ad5e8fa368a87f13bc233bafd77",
+          "text": "Here is my green hat.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-outside-review/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p3.r1.png",
+          "image_sha256": "8c51a225b4bee8fdb7c6cf7d9568b18d96d64bb5d3daefb5aad9336c573a2ca0",
+          "text": "Here is my yellow shoe.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-outside-review/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p4.r1.png",
+          "image_sha256": "df9a0d07629c30d196a7a6984fe0580040c25a004b5f8764a75a8e88294a42eb",
+          "text": "I see rain.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-outside-review/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p5.r1.png",
+          "image_sha256": "64e4404e359d1224dd13ad54a5a223547cf21bdb21e5393e89f5d239aadacc9c",
+          "text": "Here is the rain, and I am sad.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-outside-review/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p6.r1.png",
+          "image_sha256": "ea4ff8ea17bbc0ce6faeeaefb450174885a56ac33c6ea3b3395c422804a434f5",
+          "text": "I am cold.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-outside-review/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p7.r1.png",
+          "image_sha256": "20a43ef54926b7d8a1e4d258f74c758bf8310865bd2ea66597fed3f9caab2294",
+          "text": "I can run!",
+          "page": 7,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-outside-review/p8",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-outside-review\\p8.r1.png",
+          "image_sha256": "999d4aaa5af456ed8f2a72f8e972129b9d288f1ef7dde9102a5b4769d62d5e17",
+          "text": "I am happy!",
+          "page": 8,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-outside-review.png"
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "question": {
+        "prompt_ko": "귀는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          1,
+          2
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "This is my ear."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-look-listen/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p1.r1.png",
+          "image_sha256": "b859bc2096d4002a1dfe3dab89b039d7f0cb865cbba26ae7c4777dc1dc56594a",
+          "text": "This is my eye.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p2.r1.png",
+          "image_sha256": "f564dc5dec97186786db2301ba0b9d0d502c3a8f15bff76675a9763d8d63e000",
+          "text": "This is my ear.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p3.r1.png",
+          "image_sha256": "e13a2c534a542d93ad4ec0df474ca0e69906573c1fbbc632c6eaa81021838a73",
+          "text": "This is my leg.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p4.r4.png",
+          "image_sha256": "b62cd07bed1c40e6cfe8bc8b0cb62d80e7b684e0d325645ede7dc4a72c9218b6",
+          "text": "This is my arm.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p5.r1.png",
+          "image_sha256": "2fd26cc8962426c9286d6d663e87dafab4cb5de7841357d38d77139917c08b77",
+          "text": "Is this my leg?",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p6.r1.png",
+          "image_sha256": "6a44bbc3faf9733057ba3d8dda3ab1a17642c0d164606ba53bfb6ad8c3b7dcb7",
+          "text": "It is my foot!",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p7.r1.png",
+          "image_sha256": "19a0e3cbf13ab839ae1cedf1367ca6dc6fb757404e1f69df3d2a37d04e9a1b94",
+          "text": "Here are my leg and my foot!",
+          "page": 7,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-look-listen.png"
+    },
+    {
+      "id": "unit-fit-night-day",
+      "question": {
+        "prompt_ko": "별은 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          3,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see the moon and a star."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-night-day/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-night-day\\p1.r1.png",
+          "image_sha256": "ae85fa60669e8307293aaa2051dfcdee884c3034542e62fb53d133f3abc5a324",
+          "text": "I see the sun and the moon.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-night-day/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-night-day\\p2.r1.png",
+          "image_sha256": "e37e956cc2679c735d7e5f2cb00bcdb72878ed0868d68e8768e31c128eecf74b",
+          "text": "Here is the sun, and I can run.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-night-day/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-night-day\\p3.r2.png",
+          "image_sha256": "2328490e621e1f2e002a930885ca91f684db8ddead522f65cf23baf5b8018f40",
+          "text": "I see the sun and my leg.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-night-day/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-night-day\\p4.r1.png",
+          "image_sha256": "014af7789ea18e28efccd8188b044d6d40a7489d45e63c52f4c55998085f20e2",
+          "text": "I see the moon and a star.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-night-day/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-night-day\\p5.r1.png",
+          "image_sha256": "09d126978af983b6dc869c1f4c40cad53428717975dfe29b0bf60131527b7e0b",
+          "text": "Here is my bed.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-night-day/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-night-day\\p6.r1.png",
+          "image_sha256": "3b919b4afc1005db4ed2b67b35ccd58a5d17c0be92a51105b7a895453ea7da88",
+          "text": "Here is the moon, and I sleep.",
+          "page": 6,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-night-day.png"
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "question": {
+        "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+        "choices": [
+          0,
+          1,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "picture",
+          "quote": "Milk is in the cup."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-snack-party/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\unit-fit-snack-party\\p1.png",
+          "image_sha256": "f39cb32284ec4283e9b6c3640948ffe6dbee74ba03b654aef480c01905d62483",
+          "text": "Here is the bread.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p2.r2.png",
+          "image_sha256": "69ffa3c8df6cbfe1e66720f8afac0b40ca22d077c159e5a8843bd2d6dad9b0ee",
+          "text": "Milk is in the cup.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p3.r2.png",
+          "image_sha256": "9c8a845d1831b7473f4508206b1fd6b8d90fabe8d91c5877b59ac6fe6d8b5b14",
+          "text": "They eat bread with their hands.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p4.r1.png",
+          "image_sha256": "8d1668524cf8454fdc648d32bf03669fb5b70a21ff42788b05b942f6f0bebd7a",
+          "text": "They are happy!",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p5.r1.png",
+          "image_sha256": "3cf8580b3f8bbc290f653f52b16cdf8c9c15f05ca27320abd8389fe534456fb6",
+          "text": "I eat bread!",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p6.r1.png",
+          "image_sha256": "66967e8f9ec942b10af54952d9562feaf951877e7d8396c9780ce075ab9924c9",
+          "text": "I see milk, and I am happy!",
+          "page": 6,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-snack-party.png"
+    },
+    {
+      "id": "unit-fit-together-review",
+      "question": {
+        "prompt_ko": "아기는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          2,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "Here is the baby."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-together-review/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-together-review\\p1.r1.png",
+          "image_sha256": "f177d94db0ea57e5c15df2d7a0601efd80ec11543306ad679847ce788c21ebd2",
+          "text": "Here are Mom and Dad.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-together-review/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-together-review\\p2.r1.png",
+          "image_sha256": "d8b9b6614b08d49dcb3e97f434ab91af83c77e8dce58a989ab03c0bf8db42ed5",
+          "text": "Here are my brother and my sister.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-together-review/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-together-review\\p3.r1.png",
+          "image_sha256": "9a8759df320a9c63454329341609d2d66065f3741b7513cf12303b5db1b289d3",
+          "text": "Here is the baby.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-together-review/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-together-review\\p4.r1.png",
+          "image_sha256": "3b0462f5b658fadda6baf81e8f76a61ecddfea93ef9a01a731bc6af3a272b05b",
+          "text": "I can run!",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-together-review/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-together-review\\p5.r2.png",
+          "image_sha256": "52583a383053db7456ee3730f80cc3ba072e73d2a18ca5950411ef411816519e",
+          "text": "Here is my leg.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-together-review/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-together-review\\p6.r2.png",
+          "image_sha256": "b4ec47414785683f45ebf3e123a4694de393de1d1fb54728dc52efc3fa1b0797",
+          "text": "I can sit.",
+          "page": 6,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-together-review/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-together-review\\p7.r2.png",
+          "image_sha256": "528eb1f228ced1913b92f693e2be06b630df36d07165b267b268007ceb1ed0de",
+          "text": "We are a happy family!",
+          "page": 7,
+          "full_page_review": true
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-together-review.png"
+    },
+    {
+      "id": "unit-fit-color-room",
+      "question": {
+        "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+        "choices": [
+          3,
+          4,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "Here is my yellow shoe."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-color-room/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-color-room\\p1.r1.png",
+          "image_sha256": "a3db5d131fe04c763e741fbddaeb1ea27cc2bbaf05dfa7593272e9cbd8f37414",
+          "text": "This is my brown door.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-color-room/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-color-room\\p2.r1.png",
+          "image_sha256": "2aa92df6960367cd0aa2309b609122fb0b288f0a8b7cbdf7001ac8ef3f2b563e",
+          "text": "Here is my bed.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-color-room/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-color-room\\p3.r1.png",
+          "image_sha256": "9c295c06ee5d86892d805ae467fd7f5e81a9cbed21a8f87e5224b25e34a892b3",
+          "text": "Here is my green bag.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-color-room/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-color-room\\p4.r1.png",
+          "image_sha256": "609d23ad254b172f017e60de132c2008bee618f0dce7326f29abc9fcc265bdaf",
+          "text": "Here is my green hat.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-color-room/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-color-room\\p5.r1.png",
+          "image_sha256": "0b6f7b530e5e9b737c8a506dce753026e6256df773b6a44b575a637b65dbd8c6",
+          "text": "Here is my yellow shoe.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-color-room/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-color-room\\p6.r1.png",
+          "image_sha256": "cb4471ea9326deea3747555d755d7fe5a1ad8818b251fc02bf8e2a66796845ff",
+          "text": "Here is my red cup.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-color-room/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-color-room\\p7.r2.png",
+          "image_sha256": "bfdc3f8d337a6d27bba75579272fa16c1b4cf030d77d03f8d15f59641296237a",
+          "text": "I see my leg and a blue shoe!",
+          "page": 7,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-color-room.png"
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "question": {
+        "prompt_ko": "컵 세 개가 있던 그림은 어느 것인가요?",
+        "choices": [
+          1,
+          2,
+          5
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "picture",
+          "quote": "I see three cups."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-count-picnic/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-count-picnic\\p1.r1.png",
+          "image_sha256": "685ec4bc0377cdd7f4122ef7b9888a86fbc77f3b56babf1fa5ca4e89973c9f85",
+          "text": "I see one white egg.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-count-picnic/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-count-picnic\\p2.r1.png",
+          "image_sha256": "bf326b97e6877cf6151b4e28f208302b4338df63b0df42b35d0b373b6fade392",
+          "text": "I see two cakes.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-count-picnic/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-count-picnic\\p3.r1.png",
+          "image_sha256": "c0e1605b03e80fa6dcbe44e67a9f4d55df7aaed0539da0d06f48cabbbfe3218c",
+          "text": "I see three cups.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-count-picnic/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-count-picnic\\p4.r1.png",
+          "image_sha256": "5dfdf3a49dfa1a5e586d401c8cda432e172d15f418ed477f1220bc83fd3f3ba2",
+          "text": "I see two fish.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-count-picnic/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-count-picnic\\p5.r1.png",
+          "image_sha256": "6c1eb19999876721d650eaced316f8be0d2e4719c6721a0787ab8432b5fe80e9",
+          "text": "I see two arms.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-count-picnic/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-count-picnic\\p6.r1.png",
+          "image_sha256": "89159994fb28be10a6b3f4b8fba8bea73d0b59e9533af300e880297ffa178bdb",
+          "text": "I see two legs.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-count-picnic/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-count-picnic\\p7.r3.png",
+          "image_sha256": "f6a67d184860423e2f76f6967dc3de87757e039f8bd9a40151f2ed960791ac0c",
+          "text": "I eat my bread!",
+          "page": 7,
+          "full_page_review": true
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-count-picnic.png"
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "question": {
+        "prompt_ko": "아빠는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "I see Dad and the red car."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-family-trip/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p1.r1.png",
+          "image_sha256": "5a06b994727c440b1b0f1646c7477ab334a2ab7c4fb46929165daef9e278c5ac",
+          "text": "This is my family.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p2.r4.png",
+          "image_sha256": "c5f9e3d39198e9d69c3df4d4b292d73d591f010de4cb168d378e5f63f1c1d887",
+          "text": "Here is our red car.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p3.r1.png",
+          "image_sha256": "14db929a5c39f9bbe24a166856931276ef49e18493247977a9f1f495e1fde7c1",
+          "text": "I see Dad and the red car.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p4.r1.png",
+          "image_sha256": "e54925131ae0c1a924ad9fc4fa06ecc98c9c299ab0535999b0e277c4877abdf5",
+          "text": "I see Mom and the baby.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p5.r2.png",
+          "image_sha256": "269e5711155120666325380f026b93f80019276d196c3d42f0d8db3995202188",
+          "text": "I see my brother and my sister.",
+          "page": 5,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-family-trip/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p6.r1.png",
+          "image_sha256": "3a7463ca47de0098c90d7470e13bdddb3508e7e6a2634bcda4a0578c549f6a7b",
+          "text": "Here is my leg.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p7.r2.png",
+          "image_sha256": "f565a423bdd57fedb8346b6bfe3933b227d0b5264ac22c44d79c727c515e82ab",
+          "text": "I can run!",
+          "page": 7,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p8",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p8.r1.png",
+          "image_sha256": "d88e4e1eea64825945f9298052f0ce0f500e9f3540c9508df437583d73398c46",
+          "text": "I see my family and our car!",
+          "page": 8,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-family-trip.png"
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "question": {
+        "prompt_ko": "쥐는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see a mouse with big ears."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-animal-sounds/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-sounds\\p1.r1.png",
+          "image_sha256": "28b7db01b30ff28f7cbf3fb59074fb54a5847f153c0f5f5f26fb9fb4f1fbfe23",
+          "text": "This is my ear.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-sounds/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-sounds\\p2.r1.png",
+          "image_sha256": "b1bb8c8b596ee7f474ea9fceba81519e18d1b3f6840f8588486aa1243bfefd6f",
+          "text": "I see a dog with brown ears.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-sounds/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-sounds\\p3.r1.png",
+          "image_sha256": "cf19edb63bff60803a566dcb900e9c4022bb57e8e855d34d5e98ae6d57a696cc",
+          "text": "I see an orange cat.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-sounds/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-sounds\\p4.r1.png",
+          "image_sha256": "0a601c6d4c9224fefaadccd0af1d0f2e74456b9b4bf45d200b42d34df5f932dd",
+          "text": "I see a mouse with big ears.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-sounds/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-sounds\\p5.r1.png",
+          "image_sha256": "46a04cef003f36e0c9df571c3c39b6eb9932209be594bee2014e3b64b197f2f2",
+          "text": "I see a brown horse.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-sounds/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-sounds\\p6.r1.png",
+          "image_sha256": "30de01d6ac65b56b1df7d53c88ec161c72c537c6d7e8572c68954ecab4cb06da",
+          "text": "I see a yellow bird.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-animal-sounds/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-animal-sounds\\p7.r1.png",
+          "image_sha256": "497e67ec5ba91dd0ce1befc2edde8ac76254dda28f6edc7d130b40ae71ce15a0",
+          "text": "Here are my ear and my leg!",
+          "page": 7,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-animal-sounds.png"
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "question": {
+        "prompt_ko": "뜨거운 컵은 어느 그림에 있었나요?",
+        "choices": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "My red cup is hot."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-opposite-play/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-opposite-play\\p1.r1.png",
+          "image_sha256": "966fff0fa8e7d5a7542862459f90603cc16ac34979432cfacc3e09b4218c7d58",
+          "text": "I see a big box.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-opposite-play/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-opposite-play\\p2.r1.png",
+          "image_sha256": "0c72a8891d5992b041c3f8b28ad3c11cf174bd3abd96dee79616826770fd92ba",
+          "text": "I see a small box.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-opposite-play/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-opposite-play\\p3.r1.png",
+          "image_sha256": "d2d1274e4ef8d3b81b4ab17201b34b64725e5ab492fd041fba6c3b7017cd6de1",
+          "text": "I am cold.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-opposite-play/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-opposite-play\\p4.r1.png",
+          "image_sha256": "730814f0c7253729c79938e2651ff2fe5a526f5d11eda31be677bebb53268c01",
+          "text": "My red cup is hot.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-opposite-play/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-opposite-play\\p5.r1.png",
+          "image_sha256": "255cbcb5d1f936a94e80f713038674729cf06dc36d8d1339705da1854749079a",
+          "text": "I am sad.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-opposite-play/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-opposite-play\\p6.r1.png",
+          "image_sha256": "25678c276bb9183dae3eb804fc50de531f79658d30a58d0406e3d91e6a26c7a2",
+          "text": "I see my arm and my leg.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-opposite-play/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-opposite-play\\p7.r2.png",
+          "image_sha256": "618bffe35020568498b907c3ebae4591478cffe9b75878220a50e90f2159fdfd",
+          "text": "I am happy!",
+          "page": 7,
+          "full_page_review": true
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-opposite-play.png"
+    },
+    {
+      "id": "unit-fit-island-review",
+      "question": {
+        "prompt_ko": "비는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          3,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see blue rain."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-island-review/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p1.r1.png",
+          "image_sha256": "ac0ddb81aba497e54a649c13f68f3566df1703a76986f4db5675a0fb5f888695",
+          "text": "I see the yellow sun.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p2.r1.png",
+          "image_sha256": "adadd7e317dd04c77f807fb8013ba2b0b951bbf9458aadfaa5471c2d16235795",
+          "text": "I see a tree and a cow.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p3.r1.png",
+          "image_sha256": "1c2d3a7b669bf5176cf0f32c79b5868050d6232d1c13fe2b4f7bc4884def9e51",
+          "text": "Here is a brown horse.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p4.r1.png",
+          "image_sha256": "bc313b2b63daddd70e407049a5b97a5197475dca2a1c379337dc902e63b06d81",
+          "text": "I see blue rain.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p5.r2.png",
+          "image_sha256": "c761457dce72a84971617c2b6e46d60b4d08c3af967be47ddd6e384c9928dc6b",
+          "text": "I see my arm and my hand.",
+          "page": 5,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-island-review/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p6.r2.png",
+          "image_sha256": "2f2983d92715b176e9fab3c76ac5e112f29c2218353191e709901abe860e38bf",
+          "text": "I see my leg.",
+          "page": 6,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-island-review/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p7.r1.png",
+          "image_sha256": "1502f4c00d5c9531ba28cd08340dfd504b82e1af37d42ece304244ac93742def",
+          "text": "I see the moon and a star.",
+          "page": 7,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-island-review/p8",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p8.r1.png",
+          "image_sha256": "ed4dc1bf22ce0d63fde7e4928fc0f2ce3165e74d3b593e63d5331c36326d5f38",
+          "text": "I sleep in my bed.",
+          "page": 8,
+          "full_page_review": true
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-island-review.png"
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "question": {
+        "prompt_ko": "노란 신발 두 짝은 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          4,
+          5
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 5,
+          "basis": "picture",
+          "quote": "I see two yellow shoes."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-colors-race-01/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p1.r1.png",
+          "image_sha256": "55ad60c9f4b1e0d9f6a8fdb3ffd573b9fb94b9ad06107b6c2364d6684cad3ee2",
+          "text": "I can run!",
+          "page": 1,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-colors-race-01/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p2.r1.png",
+          "image_sha256": "fb7980aa3de0120a514eb6e8dde58e77a2072e2df0c7f9ab4d107708fa9d22ce",
+          "text": "I see a red car.",
+          "page": 2,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-colors-race-01/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p3.r1.png",
+          "image_sha256": "09ca0604e0e0b28a3353438d47ea5fbbedeb6156967a0ffb61b751476c643ee1",
+          "text": "I see a brown horse.",
+          "page": 3,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-colors-race-01/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p4.r1.png",
+          "image_sha256": "d5f067ad8a624deb9248882a7d687d14555585fc3113f99c76bd78421ef05273",
+          "text": "I see a yellow bird.",
+          "page": 4,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-colors-race-01/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p5.r1.png",
+          "image_sha256": "4427cd30168dc5ed550f73112e74a357ef0a367eb9a5cf2a7b3d643d94e9e530",
+          "text": "I see my leg and a blue shoe.",
+          "page": 5,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-colors-race-01/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p6.r1.png",
+          "image_sha256": "5ee515f6dc13fd5e6879e8770ac85d808dbb12af9e64f7a00b99b6f7f57ce901",
+          "text": "I see two yellow shoes.",
+          "page": 6,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-colors-race-01/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p7.r1.png",
+          "image_sha256": "e69bbddc1e5146e052d5aa3a5234ee67b4e69e30a8d2065d28aae1f7aa8c329a",
+          "text": "I can run, and I see a star!",
+          "page": 7,
+          "full_page_review": true
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\book-unit-fit-colors-race-01.png"
+    }
+  ],
+  "cards": [
+    {
+      "id": "words-06:grow",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "grow",
+      "meaning": "자라다",
+      "crop": [
+        0,
+        0,
+        200,
+        200
+      ]
+    },
+    {
+      "id": "words-06:try",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "try",
+      "meaning": "해 보다",
+      "crop": [
+        200,
+        0,
+        400,
+        200
+      ]
+    },
+    {
+      "id": "words-06:cross",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "cross",
+      "meaning": "건너다",
+      "crop": [
+        400,
+        0,
+        600,
+        200
+      ]
+    },
+    {
+      "id": "words-06:travel",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "travel",
+      "meaning": "여행하다",
+      "crop": [
+        600,
+        0,
+        800,
+        200
+      ]
+    },
+    {
+      "id": "words-06:pretty",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "pretty",
+      "meaning": "예쁜",
+      "crop": [
+        0,
+        200,
+        200,
+        400
+      ]
+    },
+    {
+      "id": "words-06:dry",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "dry",
+      "meaning": "마른",
+      "crop": [
+        200,
+        200,
+        400,
+        400
+      ]
+    },
+    {
+      "id": "words-06:bright",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "bright",
+      "meaning": "밝은",
+      "crop": [
+        400,
+        200,
+        600,
+        400
+      ]
+    },
+    {
+      "id": "words-06:brave",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "brave",
+      "meaning": "용감한",
+      "crop": [
+        600,
+        200,
+        800,
+        400
+      ]
+    },
+    {
+      "id": "words-06:spaghetti",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "spaghetti",
+      "meaning": "스파게티",
+      "crop": [
+        0,
+        400,
+        200,
+        600
+      ]
+    },
+    {
+      "id": "words-06:swim",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "swim",
+      "meaning": "헤엄치다",
+      "crop": [
+        200,
+        400,
+        400,
+        600
+      ]
+    },
+    {
+      "id": "words-06:stand",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "stand",
+      "meaning": "서다",
+      "crop": [
+        400,
+        400,
+        600,
+        600
+      ]
+    },
+    {
+      "id": "words-06:smile",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "smile",
+      "meaning": "웃다",
+      "crop": [
+        600,
+        400,
+        800,
+        600
+      ]
+    },
+    {
+      "id": "words-06:speak",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "speak",
+      "meaning": "말하다",
+      "crop": [
+        0,
+        600,
+        200,
+        800
+      ]
+    },
+    {
+      "id": "words-06:study",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "study",
+      "meaning": "공부하다",
+      "crop": [
+        200,
+        600,
+        400,
+        800
+      ]
+    },
+    {
+      "id": "words-06:start",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "start",
+      "meaning": "시작하다",
+      "crop": [
+        400,
+        600,
+        600,
+        800
+      ]
+    },
+    {
+      "id": "words-06:stop",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-06.webp",
+      "image_sha256": "67ec491b0661efe0c9f7cafd9d329d39c918aae8ff2351721688a121bb2ed74b",
+      "word": "stop",
+      "meaning": "멈추다",
+      "crop": [
+        600,
+        600,
+        800,
+        800
+      ]
+    },
+    {
+      "id": "words-17:teacher",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "teacher",
+      "meaning": "선생님",
+      "crop": [
+        0,
+        0,
+        200,
+        200
+      ]
+    },
+    {
+      "id": "words-17:colour",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "colour",
+      "meaning": "색깔",
+      "crop": [
+        200,
+        0,
+        400,
+        200
+      ]
+    },
+    {
+      "id": "words-17:birthday",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "birthday",
+      "meaning": "생일",
+      "crop": [
+        400,
+        0,
+        600,
+        200
+      ]
+    },
+    {
+      "id": "words-17:beautiful",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "beautiful",
+      "meaning": "아름다운",
+      "crop": [
+        600,
+        0,
+        800,
+        200
+      ]
+    },
+    {
+      "id": "words-17:crocodile",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "crocodile",
+      "meaning": "악어",
+      "crop": [
+        0,
+        200,
+        200,
+        400
+      ]
+    },
+    {
+      "id": "words-17:goat",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "goat",
+      "meaning": "염소",
+      "crop": [
+        200,
+        200,
+        400,
+        400
+      ]
+    },
+    {
+      "id": "words-17:turtle",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "turtle",
+      "meaning": "거북",
+      "crop": [
+        400,
+        200,
+        600,
+        400
+      ]
+    },
+    {
+      "id": "words-17:hen",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "hen",
+      "meaning": "암탉",
+      "crop": [
+        600,
+        200,
+        800,
+        400
+      ]
+    },
+    {
+      "id": "words-17:tortoise",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "tortoise",
+      "meaning": "땅거북",
+      "crop": [
+        0,
+        400,
+        200,
+        600
+      ]
+    },
+    {
+      "id": "words-17:mango",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "mango",
+      "meaning": "망고",
+      "crop": [
+        200,
+        400,
+        400,
+        600
+      ]
+    },
+    {
+      "id": "words-17:angry",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "angry",
+      "meaning": "화난",
+      "crop": [
+        400,
+        400,
+        600,
+        600
+      ]
+    },
+    {
+      "id": "words-17:butterfly",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "butterfly",
+      "meaning": "나비",
+      "crop": [
+        600,
+        400,
+        800,
+        600
+      ]
+    },
+    {
+      "id": "words-17:snail",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "snail",
+      "meaning": "달팽이",
+      "crop": [
+        0,
+        600,
+        200,
+        800
+      ]
+    },
+    {
+      "id": "words-17:horn",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "horn",
+      "meaning": "뿔",
+      "crop": [
+        200,
+        600,
+        400,
+        800
+      ]
+    },
+    {
+      "id": "words-17:crow",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "crow",
+      "meaning": "까마귀",
+      "crop": [
+        400,
+        600,
+        600,
+        800
+      ]
+    },
+    {
+      "id": "words-17:feather",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-17.webp",
+      "image_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "word": "feather",
+      "meaning": "깃털",
+      "crop": [
+        600,
+        600,
+        800,
+        800
+      ]
+    },
+    {
+      "id": "words-18:pumpkin",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "pumpkin",
+      "meaning": "호박",
+      "crop": [
+        0,
+        0,
+        200,
+        200
+      ]
+    },
+    {
+      "id": "words-18:firefly",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "firefly",
+      "meaning": "반딧불이",
+      "crop": [
+        200,
+        0,
+        400,
+        200
+      ]
+    },
+    {
+      "id": "words-18:creature",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "creature",
+      "meaning": "생물",
+      "crop": [
+        400,
+        0,
+        600,
+        200
+      ]
+    },
+    {
+      "id": "words-18:coconut",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "coconut",
+      "meaning": "코코넛",
+      "crop": [
+        600,
+        0,
+        800,
+        200
+      ]
+    },
+    {
+      "id": "words-18:sparrow",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "sparrow",
+      "meaning": "참새",
+      "crop": [
+        0,
+        200,
+        200,
+        400
+      ]
+    },
+    {
+      "id": "words-18:golden",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "golden",
+      "meaning": "금빛의",
+      "crop": [
+        200,
+        200,
+        400,
+        400
+      ]
+    },
+    {
+      "id": "words-18:trunk",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "trunk",
+      "meaning": "코끼리 코",
+      "crop": [
+        400,
+        200,
+        600,
+        400
+      ]
+    },
+    {
+      "id": "words-18:eagle",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "eagle",
+      "meaning": "독수리",
+      "crop": [
+        600,
+        200,
+        800,
+        400
+      ]
+    },
+    {
+      "id": "words-18:bicycle",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "bicycle",
+      "meaning": "자전거",
+      "crop": [
+        0,
+        400,
+        200,
+        600
+      ]
+    },
+    {
+      "id": "words-18:kitten",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "kitten",
+      "meaning": "새끼 고양이",
+      "crop": [
+        200,
+        400,
+        400,
+        600
+      ]
+    },
+    {
+      "id": "words-18:bucket",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "bucket",
+      "meaning": "양동이",
+      "crop": [
+        400,
+        400,
+        600,
+        600
+      ]
+    },
+    {
+      "id": "words-18:warthog",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "warthog",
+      "meaning": "혹멧돼지",
+      "crop": [
+        600,
+        400,
+        800,
+        600
+      ]
+    },
+    {
+      "id": "words-18:yard",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "yard",
+      "meaning": "마당",
+      "crop": [
+        0,
+        600,
+        200,
+        800
+      ]
+    },
+    {
+      "id": "words-18:hungry",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "hungry",
+      "meaning": "배고픈",
+      "crop": [
+        200,
+        600,
+        400,
+        800
+      ]
+    },
+    {
+      "id": "words-18:farmer",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\words-18.webp",
+      "image_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "word": "farmer",
+      "meaning": "농부",
+      "crop": [
+        400,
+        600,
+        600,
+        800
+      ]
+    },
+    {
+      "id": "pic:afraid",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\afraid.webp",
+      "image_sha256": "faa7db575c604e05b1b4635027da85762fb4a2f594424661e45259cf6b01a8c1",
+      "word": "afraid",
+      "meaning": "무서워하는"
+    },
+    {
+      "id": "pic:arrive",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\arrive.webp",
+      "image_sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55",
+      "word": "arrive",
+      "meaning": "도착하다"
+    },
+    {
+      "id": "pic:baseball",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\baseball.webp",
+      "image_sha256": "5ac9bafeda87c7df55fcc5a9c0a7f8239f13aed9185c08cb8a1b9ec129b22999",
+      "word": "baseball",
+      "meaning": "야구공"
+    },
+    {
+      "id": "pic:board",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\board.webp",
+      "image_sha256": "126c4d359517ee6c3c43d08dd87684deee657c70aa41eda110d29b1b443bc6eb",
+      "word": "board",
+      "meaning": "판자"
+    },
+    {
+      "id": "pic:busy",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\busy.webp",
+      "image_sha256": "9ff0a1bcf6687969bb7f5179ceab5b91f2b00495d2a13c6e0c49019d93afb95e",
+      "word": "busy",
+      "meaning": "바쁜"
+    },
+    {
+      "id": "pic:cheese",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\cheese.webp",
+      "image_sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e",
+      "word": "cheese",
+      "meaning": "치즈"
+    },
+    {
+      "id": "pic:chicken",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\chicken.webp",
+      "image_sha256": "7c944009d1c1187c5a94b7da93fa7e61658bd0a02a06ebe1ab196ea2d5b49295",
+      "word": "chicken",
+      "meaning": "닭"
+    },
+    {
+      "id": "pic:chocolate",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\chocolate.webp",
+      "image_sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896",
+      "word": "chocolate",
+      "meaning": "초콜릿"
+    },
+    {
+      "id": "pic:class",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\class.webp",
+      "image_sha256": "d9574e2db093e66ab4fd8bcdecaab5eec1a2dd638f4013b7ab0025ff51f03493",
+      "word": "class",
+      "meaning": "수업"
+    },
+    {
+      "id": "pic:clothes",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\clothes.webp",
+      "image_sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+      "word": "clothes",
+      "meaning": "옷"
+    },
+    {
+      "id": "pic:cover",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\cover.webp",
+      "image_sha256": "d5ec30af386eff0c6e09c690d6413550351c8c7de1bed1f828b7802412e7905b",
+      "word": "cover",
+      "meaning": "덮개"
+    },
+    {
+      "id": "pic:cry",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\cry.webp",
+      "image_sha256": "1a88fcc94c3a59ed9d0d3b4c3e016dce452a24ed1e3f1ad5f9a3435a340b9722",
+      "word": "cry",
+      "meaning": "울다"
+    },
+    {
+      "id": "pic:customer",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\customer.webp",
+      "image_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "word": "customer",
+      "meaning": "손님"
+    },
+    {
+      "id": "pic:decide",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\decide.webp",
+      "image_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "word": "decide",
+      "meaning": "정하다"
+    },
+    {
+      "id": "pic:drive",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\drive.webp",
+      "image_sha256": "f7ad8fd345e069563fe1f4eecc0def31e3c38a0920540a4f885292dd704534df",
+      "word": "drive",
+      "meaning": "운전하다"
+    },
+    {
+      "id": "pic:earth",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\earth.webp",
+      "image_sha256": "d4888fdcccd105ab7e487e0702866d03e2e1324f256173dd878e568037058798",
+      "word": "earth",
+      "meaning": "지구"
+    },
+    {
+      "id": "pic:fall",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\fall.webp",
+      "image_sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e",
+      "word": "fall",
+      "meaning": "떨어지다"
+    },
+    {
+      "id": "pic:far",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\far.webp",
+      "image_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "word": "far",
+      "meaning": "멀리"
+    },
+    {
+      "id": "pic:fast",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\fast.webp",
+      "image_sha256": "563f9278376927a24fb21f8e28a103a53d9ac9f4a10ecbd40934891ceb5a1cc1",
+      "word": "fast",
+      "meaning": "빠른"
+    },
+    {
+      "id": "pic:feel",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\feel.webp",
+      "image_sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5",
+      "word": "feel",
+      "meaning": "느끼다"
+    },
+    {
+      "id": "pic:flower",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\flower.webp",
+      "image_sha256": "8865594fdeb51128040bb3a0ad41e51bd21a5f24d017a0693b6d02e6adac30b3",
+      "word": "flower",
+      "meaning": "꽃"
+    },
+    {
+      "id": "pic:fly",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\fly.webp",
+      "image_sha256": "f5e41b50a3e4a29085be96173056a57bd1411f955ac842332ccd274fb4aaafeb",
+      "word": "fly",
+      "meaning": "날다"
+    },
+    {
+      "id": "pic:forest",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\forest.webp",
+      "image_sha256": "066577ed7d664700af941e713dcd182a244532d009e52f6f9a31cc8254e2509e",
+      "word": "forest",
+      "meaning": "숲"
+    },
+    {
+      "id": "pic:future",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\future.webp",
+      "image_sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405",
+      "word": "future",
+      "meaning": "미래"
+    },
+    {
+      "id": "pic:go",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\go.webp",
+      "image_sha256": "b31c61e72f7e478e8cbbe282512372bc5f6cbe276837d16b97187a25610c97d5",
+      "word": "go",
+      "meaning": "가다"
+    },
+    {
+      "id": "pic:good",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\good.webp",
+      "image_sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+      "word": "good",
+      "meaning": "좋은"
+    },
+    {
+      "id": "pic:grandfather",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\grandfather.webp",
+      "image_sha256": "c2c8f9741dfb8d2e7371e9c85ee4d501b39414e4294738671cf395dd237be414",
+      "word": "grandfather",
+      "meaning": "할아버지"
+    },
+    {
+      "id": "pic:gray",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\gray.webp",
+      "image_sha256": "17e27ed47e66a758963b7affef7973cd71bb4dcd3302ebf9c5f64fd67dff2412",
+      "word": "gray",
+      "meaning": "회색"
+    },
+    {
+      "id": "pic:hard",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\hard.webp",
+      "image_sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978",
+      "word": "hard",
+      "meaning": "단단한"
+    },
+    {
+      "id": "pic:hunt",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\hunt.webp",
+      "image_sha256": "da0cbed87e82cfbc24ce14a77fbca67d532132a2a244e6f434d44bf417a7ec8a",
+      "word": "hunt",
+      "meaning": "사냥하다"
+    },
+    {
+      "id": "pic:ice",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\ice.webp",
+      "image_sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450",
+      "word": "ice",
+      "meaning": "얼음"
+    },
+    {
+      "id": "pic:introduce",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\introduce.webp",
+      "image_sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db",
+      "word": "introduce",
+      "meaning": "소개하다"
+    },
+    {
+      "id": "pic:knife",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\knife.webp",
+      "image_sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9",
+      "word": "knife",
+      "meaning": "칼"
+    },
+    {
+      "id": "pic:know",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\know.webp",
+      "image_sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85",
+      "word": "know",
+      "meaning": "알다"
+    },
+    {
+      "id": "pic:large",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\large.webp",
+      "image_sha256": "da0a56d8f20818c07b378b922250cfecc0270730bac106a7ee0d40bcefa2b8d4",
+      "word": "large",
+      "meaning": "큰"
+    },
+    {
+      "id": "pic:lazy",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\lazy.webp",
+      "image_sha256": "3e859cdaeec1007c920765e83235c63e546f4e71c3bc8c3a26a3b75e65449b56",
+      "word": "lazy",
+      "meaning": "게으른"
+    },
+    {
+      "id": "pic:long",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\long.webp",
+      "image_sha256": "f5b0d3d556204491183d00744b9ddc2ef7249877c71e9e9463055db8bdf11571",
+      "word": "long",
+      "meaning": "긴"
+    },
+    {
+      "id": "pic:low",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\low.webp",
+      "image_sha256": "162e513381f61ed36693b8f81e474dfd54370d2a20d066f3e73a8dcf4456193c",
+      "word": "low",
+      "meaning": "낮은"
+    },
+    {
+      "id": "pic:need",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\need.webp",
+      "image_sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1",
+      "word": "need",
+      "meaning": "필요하다"
+    },
+    {
+      "id": "pic:new",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\new.webp",
+      "image_sha256": "74d0f54b52f3e57ed993cb7a44a47ac9caea4e24c738d1117423973076348e55",
+      "word": "new",
+      "meaning": "새것인"
+    },
+    {
+      "id": "pic:place",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\place.webp",
+      "image_sha256": "1de2989717a1ee9749bd60c6020ab76388f2ca558a1b5596f1826e6274021002",
+      "word": "place",
+      "meaning": "장소"
+    },
+    {
+      "id": "pic:plan",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\plan.webp",
+      "image_sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55",
+      "word": "plan",
+      "meaning": "계획"
+    },
+    {
+      "id": "pic:ready",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\ready.webp",
+      "image_sha256": "dfdb3b297f71f3e3363c0d3ed4cd8d9251ef9faf28f00ed9026ef91403d05661",
+      "word": "ready",
+      "meaning": "준비된"
+    },
+    {
+      "id": "pic:safe",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\safe.webp",
+      "image_sha256": "8497edb10aa7fc650278f20521fde85c56d8e0c15f6081ce2339e247ed3240ec",
+      "word": "safe",
+      "meaning": "안전한"
+    },
+    {
+      "id": "pic:say",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\say.webp",
+      "image_sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200",
+      "word": "say",
+      "meaning": "말하다"
+    },
+    {
+      "id": "pic:school",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\school.webp",
+      "image_sha256": "83f78a81b303f08cbebb73ee7c934c4b64581b3375adb934df5623ee1375c172",
+      "word": "school",
+      "meaning": "학교"
+    },
+    {
+      "id": "pic:shop",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\shop.webp",
+      "image_sha256": "0a2cc061d5d33d1cc457559a0dc341f3d7101dc67641c46c47603799f305c267",
+      "word": "shop",
+      "meaning": "가게"
+    },
+    {
+      "id": "pic:sick",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\sick.webp",
+      "image_sha256": "44207a62980fc3560f796c68e24efd1193712ff688bf5af12b79fafcd68cc32b",
+      "word": "sick",
+      "meaning": "아픈"
+    },
+    {
+      "id": "pic:smile",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\smile.webp",
+      "image_sha256": "6eb4e8a42bdd0daf76fb244c002249387a00e6e33055be8e6d810c4ae39c56c7",
+      "word": "smile",
+      "meaning": "웃다"
+    },
+    {
+      "id": "pic:space",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\space.webp",
+      "image_sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391",
+      "word": "space",
+      "meaning": "우주"
+    },
+    {
+      "id": "pic:stand",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\stand.webp",
+      "image_sha256": "d9ac50027a7b3f75452f5f0622292885f51df9340736990cd5b73ab31b0f711c",
+      "word": "stand",
+      "meaning": "서다"
+    },
+    {
+      "id": "pic:street",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\street.webp",
+      "image_sha256": "582b182255ee67c93aaf48520bfab82b2400dcd8b90ebb2c0935a00789620be6",
+      "word": "street",
+      "meaning": "거리"
+    },
+    {
+      "id": "pic:swim",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\swim.webp",
+      "image_sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0",
+      "word": "swim",
+      "meaning": "헤엄치다"
+    },
+    {
+      "id": "pic:talk",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\talk.webp",
+      "image_sha256": "d01f76326b6b26623b6ae8bb5b5a8fea15cb50dc01ca59e54941a794ea593781",
+      "word": "talk",
+      "meaning": "이야기하다"
+    },
+    {
+      "id": "pic:tall",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\tall.webp",
+      "image_sha256": "854864e6b9af9053606ec5764bcf08608140448cfcb87d171437045152f1805b",
+      "word": "tall",
+      "meaning": "키가 큰"
+    },
+    {
+      "id": "pic:teach",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\teach.webp",
+      "image_sha256": "b86c8d2a24111c877f6aea1b2443d593da56feef9aa63124095aebfd4668b5f3",
+      "word": "teach",
+      "meaning": "가르치다"
+    },
+    {
+      "id": "pic:think",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\think.webp",
+      "image_sha256": "74fb329a8ebe66064b1ba3bf177a03ebc819c64261a0f54b8127a2a29e163d06",
+      "word": "think",
+      "meaning": "생각하다"
+    },
+    {
+      "id": "pic:ticket",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\ticket.webp",
+      "image_sha256": "cb59d5af87a4e8d21d0393b348db54df58bc591c6d558eb871fd35d70faed870",
+      "word": "ticket",
+      "meaning": "표"
+    },
+    {
+      "id": "pic:touch",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\touch.webp",
+      "image_sha256": "e56383133bc03261209699ce8ad15df516617eb7775c381ee48ad9648b5c4624",
+      "word": "touch",
+      "meaning": "만지다"
+    },
+    {
+      "id": "pic:town",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\town.webp",
+      "image_sha256": "e8f8c482d8aba7d72a7b97801ab4f97ee3c11b428f198fd6c17740f1165aeb03",
+      "word": "town",
+      "meaning": "마을"
+    },
+    {
+      "id": "pic:track",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\track.webp",
+      "image_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "word": "track",
+      "meaning": "경주로"
+    },
+    {
+      "id": "pic:turn",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\turn.webp",
+      "image_sha256": "0d2a713d8571def8ae062bdd4ad1f98ce699fa5884b0c8141c38648f7573658a",
+      "word": "turn",
+      "meaning": "돌다"
+    },
+    {
+      "id": "pic:wait",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\wait.webp",
+      "image_sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d",
+      "word": "wait",
+      "meaning": "기다리다"
+    },
+    {
+      "id": "pic:wake",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\wake.webp",
+      "image_sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73",
+      "word": "wake",
+      "meaning": "깨다"
+    },
+    {
+      "id": "pic:watch",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\watch.webp",
+      "image_sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "word": "watch",
+      "meaning": "보다"
+    },
+    {
+      "id": "pic:way",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\way.webp",
+      "image_sha256": "5d6cd5a5b90ac8ed249c12e95db0e8010155c245a9a0bfb0de89b9df4eeed621",
+      "word": "way",
+      "meaning": "길"
+    },
+    {
+      "id": "pic:wish",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r22\\out\\pics\\wish.webp",
+      "image_sha256": "cf4f9e9f0eee88fc0a613ac8759d63936af4ca2b1ee69301db0c3533639e5afe",
+      "word": "wish",
+      "meaning": "소원을 빌다"
+    }
+  ],
+  "card_contacts": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-1.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-2.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-3.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-4.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-5.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-6.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-7.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\cards-8.png"
+  ],
+  "large": [
+    {
+      "id": "large:bus",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\bus.png",
+      "image_sha256": "58f15d1db1aa75b9048eb5375b0797a58a08e5b86be1863cdb49be0ff8b42435",
+      "word": "bus",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\bus.cell.png"
+    },
+    {
+      "id": "large:taxi",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\taxi.png",
+      "image_sha256": "ac1f14c590e33cc377857ec0f3ed2e4e26c4e5e027fa5422df9ef33f2bdb457e",
+      "word": "taxi",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\taxi.cell.png"
+    },
+    {
+      "id": "large:van",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\van.png",
+      "image_sha256": "18bb8bce316de042b3879d983c49a613c86867fc2add68f1b2c17c2d53e68391",
+      "word": "van",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\van.cell.png"
+    },
+    {
+      "id": "large:truck",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\truck.png",
+      "image_sha256": "b44a5c42e8a7f8c28c4848dc6f8e9389774421c9487d33132cd18890c0a1f283",
+      "word": "truck",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\truck.cell.png"
+    },
+    {
+      "id": "large:train",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\train.png",
+      "image_sha256": "50ee4474672ee845116cd3a1f53ccbda474201b6928ec4e6a465550d4708d5f1",
+      "word": "train",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\train.cell.png"
+    },
+    {
+      "id": "large:bike",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\bike.png",
+      "image_sha256": "a52f178d929c7512184c24b7c23ad3df79c5785d54b1e39470300018e79b9f5d",
+      "word": "bike",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\bike.cell.png"
+    },
+    {
+      "id": "large:boat",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\boat.png",
+      "image_sha256": "46aee244dc3ddf31222a075e8f0d8de3c8e0d4f05908982c972845572d7f129a",
+      "word": "boat",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\boat.cell.png"
+    },
+    {
+      "id": "large:banana",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\banana.png",
+      "image_sha256": "cad9a6504b4d5220dc3d4eaac1004296098ada96c2a1f24052ec19b62d068854",
+      "word": "banana",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\banana.cell.png"
+    },
+    {
+      "id": "large:carrot",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\carrot.png",
+      "image_sha256": "01b897cc2530b69c943dd8e5406dec984c2b59672b002d07733182f7cd5d296e",
+      "word": "carrot",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\carrot.cell.png"
+    },
+    {
+      "id": "large:apple",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\apple.png",
+      "image_sha256": "7f851d0cb89a06501d981a14e86f25156f7be6cd8772f1efb4c8154ac874995a",
+      "word": "apple",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\apple.cell.png"
+    },
+    {
+      "id": "large:pizza",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\pizza.png",
+      "image_sha256": "0adf6d6320b1ede89ec7cb96ad37d965a019814d96c13944b3bef32dd318a36e",
+      "word": "pizza",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\pizza.cell.png"
+    },
+    {
+      "id": "large:cookie",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\cookie.png",
+      "image_sha256": "a14930f8a3eba80d241c9f0bc824c803af9fd996310cf07055a0fc534f73c3af",
+      "word": "cookie",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\cookie.cell.png"
+    },
+    {
+      "id": "large:candy",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\candy.png",
+      "image_sha256": "b358fbe34f269c825ca98fb2816d3dfd473ec1501879a2f18091e4db5c6cd2c8",
+      "word": "candy",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\candy.cell.png"
+    },
+    {
+      "id": "large:meat",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\meat.png",
+      "image_sha256": "78cc8314c57c933adea81231d55001161cdd6daaad4e6f70ec01e8bdb698726b",
+      "word": "meat",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\meat.cell.png"
+    },
+    {
+      "id": "large:hamburger",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\hamburger.png",
+      "image_sha256": "8b1215eeaf108336f71fc5adbda6d2034a34350441605a934b9ed1e1801a7e9a",
+      "word": "hamburger",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\hamburger.cell.png"
+    },
+    {
+      "id": "large:grape",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\grape.png",
+      "image_sha256": "98b686f390f514684d8dc1f2615e3286b7e766ddb6e77a1cc52afd4ac4768774",
+      "word": "grape",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\grape.cell.png"
+    },
+    {
+      "id": "large:potato",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\potato.png",
+      "image_sha256": "03b037e145f6402ea43a22e57bf7b28a01f0e86a4af5be0b2405da0a44fe013e",
+      "word": "potato",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\potato.cell.png"
+    },
+    {
+      "id": "large:doughnut",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\doughnut.png",
+      "image_sha256": "ae89548215a2c74101e5046369ab87a0fe4aedaa28f842a9f145529767c5c0c8",
+      "word": "doughnut",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\doughnut.cell.png"
+    },
+    {
+      "id": "large:elephant",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\elephant.png",
+      "image_sha256": "38e77c536f12e34f9c0da95d7ae6f51cebbc27da812cc09fc13f282c35ed9dee",
+      "word": "elephant",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\elephant.cell.png"
+    },
+    {
+      "id": "large:bee",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\bee.png",
+      "image_sha256": "f761b9429939609861a810996c074d3c3d7dbbc8c4904efe2cba8b8e62b840e1",
+      "word": "bee",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\bee.cell.png"
+    },
+    {
+      "id": "large:duck",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\duck.png",
+      "image_sha256": "662c39ef9ced6804f0ae59b14e438ff7c48f954a5116ba2555c005a2c13bfb94",
+      "word": "duck",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\duck.cell.png"
+    },
+    {
+      "id": "large:lion",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\lion.png",
+      "image_sha256": "87319480852b2c7685f016d62deeb9d9dbd637afd3c1412457e2de7f2c8fb911",
+      "word": "lion",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\lion.cell.png"
+    },
+    {
+      "id": "large:fox",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\fox.png",
+      "image_sha256": "9ff17feafebe1aba5a6ff0e5ad97ea66268b08d14ff3bc1642f490c57debef2b",
+      "word": "fox",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\fox.cell.png"
+    },
+    {
+      "id": "large:pig",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\pig.png",
+      "image_sha256": "647368962599de344e6e4a0979277d0aec3db9409095d2b08ffce7b41d696821",
+      "word": "pig",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\pig.cell.png"
+    },
+    {
+      "id": "large:puppy",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\puppy.png",
+      "image_sha256": "96e373df1aee953898eb67c6e073dc0ba03a7ab3338ecb4ca242e4e38c637fc2",
+      "word": "puppy",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\puppy.cell.png"
+    },
+    {
+      "id": "large:tiger",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\tiger.png",
+      "image_sha256": "e1672608b9db11ecb05367c0fc12a4fb5c1f3f2c048e18ad26f59cf6789d86e6",
+      "word": "tiger",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\tiger.cell.png"
+    },
+    {
+      "id": "large:rabbit",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\rabbit.png",
+      "image_sha256": "d893cca0a48eb79ca18453456e95c8be4bb9a8aea07137a8e881cbdc23c4e696",
+      "word": "rabbit",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\rabbit.cell.png"
+    },
+    {
+      "id": "large:monkey",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\monkey.png",
+      "image_sha256": "9134f2cc0306428c88e133112f18155434aac542a6e0f4aaba8a5eb246e2f11c",
+      "word": "monkey",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\monkey.cell.png"
+    },
+    {
+      "id": "large:bat",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\bat.png",
+      "image_sha256": "01972c9cbfedb7a61e5010eb58e6f0918dedd5b7eeabc570d63f7e4b1c93fbe6",
+      "word": "bat",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\bat.cell.png"
+    }
+  ],
+  "large_contacts": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\large-1.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\large-2.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\large-3.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\large-4.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\large-5.png"
+  ],
+  "cutouts": [
+    {
+      "id": "horse",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\_assembled.png",
+      "image_sha256": "1ab435538ebd03dc6f933340e289a596ae1c9c68bb98bbada5e644341b9f60a5",
+      "rig": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\rig.json",
+      "rig_sha256": "0dd77cda45387dfced5d236e732cdc6c21e9b741fe77c319932e1c4a304f8a91",
+      "parts": [
+        {
+          "id": "horse:body",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\body.png",
+          "image_sha256": "9170d186fa78726d5a8b06b9e64ab8e275118260558211305cffa383ba597f88"
+        },
+        {
+          "id": "horse:head",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\head.png",
+          "image_sha256": "3b8d805e1afceed66dd721eb60759f858e4822e50a9df274e61a936f7ce51a25"
+        },
+        {
+          "id": "horse:tail",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\tail.png",
+          "image_sha256": "bd2421826e0e6355adddd5eb7c0519ed8eaa7e75afe29557f2650ab093214c8e"
+        },
+        {
+          "id": "horse:leg-upper-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-upper-front-near.png",
+          "image_sha256": "56c6b851bb923c96dcf570d2838a0dc2a8882d6182578a618ea438dd6b5c0ad4"
+        },
+        {
+          "id": "horse:leg-upper-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-upper-front-far.png",
+          "image_sha256": "01480e4edec7ceaba4d5d2de10ecb2abe26fc8fb8dda048f596db476cf2d6a56"
+        },
+        {
+          "id": "horse:leg-upper-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-upper-back-near.png",
+          "image_sha256": "09d8b3bb4e10da878f4f7fda49f932af851b28704ae13373a4345e9b4f809528"
+        },
+        {
+          "id": "horse:leg-upper-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-upper-back-far.png",
+          "image_sha256": "629e516454b175a6e6a23901f6db6346d7de6f198bbff6defa55babb37eea36e"
+        },
+        {
+          "id": "horse:leg-lower-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-lower-front-near.png",
+          "image_sha256": "97cdef5ecccbba1ef348d20737514e8ed036cd61dc7b303fd04b0dbfd7fe37e1"
+        },
+        {
+          "id": "horse:leg-lower-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-lower-front-far.png",
+          "image_sha256": "7e040aa1fcf9a113cbe333ebdbd74526e8a2d15ef62e8e83175078d2dfd9d3b8"
+        },
+        {
+          "id": "horse:leg-lower-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-lower-back-near.png",
+          "image_sha256": "580a0d4a5f35e26214022bf923013b15caa01e33350665f8e9e0f53580ef7de7"
+        },
+        {
+          "id": "horse:leg-lower-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\horse\\leg-lower-back-far.png",
+          "image_sha256": "6e89382a70e0e1c3058a99f7dba8ab6dfdf5e42981735f254c08aecaa2738106"
+        }
+      ],
+      "parts_contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\parts-horse.png",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\horse.png"
+    },
+    {
+      "id": "cow",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\_assembled.png",
+      "image_sha256": "d021c20f92f4530b4000b4dffc4649fd359695d2d8c718f511fc800a6d076612",
+      "rig": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\rig.json",
+      "rig_sha256": "aa0f74e4694ab1ecab913d1d2eb6e61b4f617feb872186dc035148ab640266b6",
+      "parts": [
+        {
+          "id": "cow:body",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\body.png",
+          "image_sha256": "3cd08263ffe657ce696587b9a9705e6d9cce86d438a5ef3655b1a791ab4dbae5"
+        },
+        {
+          "id": "cow:head",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\head.png",
+          "image_sha256": "e7b5dee226a8b1aa7f6793953c9e9671c08691bd34b50156216dcc6f621d854e"
+        },
+        {
+          "id": "cow:tail",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\tail.png",
+          "image_sha256": "c9501a61b635d477873891eb19e33ab122e8a5111b4646d81b5b036b885b4539"
+        },
+        {
+          "id": "cow:leg-upper-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-upper-front-near.png",
+          "image_sha256": "41828300a37737f239b942cc6f3ad9a574995033dbb0f678e3e6a1492277d1c0"
+        },
+        {
+          "id": "cow:leg-upper-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-upper-front-far.png",
+          "image_sha256": "657fffe73bc1306ec280ec414723b9c6f2ce1ee7bc5b0c903229982a74ceadb1"
+        },
+        {
+          "id": "cow:leg-upper-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-upper-back-near.png",
+          "image_sha256": "f7060f639e5b6ab0adccbce1e79dd3d9c716ce1492c82b99b247f990a442e8c0"
+        },
+        {
+          "id": "cow:leg-upper-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-upper-back-far.png",
+          "image_sha256": "3a4e78410df20accd49ee4576f03e631615543de5c7ac8a9ff65fbf8580332db"
+        },
+        {
+          "id": "cow:leg-lower-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-lower-front-near.png",
+          "image_sha256": "ccb65c7e1b7520e0629cf61a99d384dc45bc63856503e1f0bc521fb626dd3173"
+        },
+        {
+          "id": "cow:leg-lower-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-lower-front-far.png",
+          "image_sha256": "f28be9b3aade606072eb68121b20a0138e5af9c6195407aac39864d621bea0de"
+        },
+        {
+          "id": "cow:leg-lower-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-lower-back-near.png",
+          "image_sha256": "040f16cd065ea2f86d4ba1a03c7437de724d2ef6342eb236ebd164051d1fb4e0"
+        },
+        {
+          "id": "cow:leg-lower-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cow\\leg-lower-back-far.png",
+          "image_sha256": "d728a6a00d99607289e977da5d47ec999deaf90d9899e1240ae4b2fd544e6b46"
+        }
+      ],
+      "parts_contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\parts-cow.png",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\cow.png"
+    },
+    {
+      "id": "cat",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\_assembled.png",
+      "image_sha256": "98c27a4fcef5d3af7992e778ed487a360a4686a29645b8a8dad58150a2eed8a6",
+      "rig": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\rig.json",
+      "rig_sha256": "22e4c055f5677dde4a876547a78f3f1dee1aaa373738ce696afc00ae375eeca3",
+      "parts": [
+        {
+          "id": "cat:body",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\body.png",
+          "image_sha256": "5c884aed5c7f8186c68dd23f6037e160b533247ef91244e8abe8de2c42b1914f"
+        },
+        {
+          "id": "cat:head",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\head.png",
+          "image_sha256": "d3aed90bba97ed1fb779ec4e986e5118ba4fa697d374f41ba1dd87708be64a74"
+        },
+        {
+          "id": "cat:tail",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\tail.png",
+          "image_sha256": "3302e43ffc9c84bd44f0faf77cf0aac16ec3f0cb5182aab28e481c7fe964c082"
+        },
+        {
+          "id": "cat:leg-upper-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-upper-front-near.png",
+          "image_sha256": "fac66623b7a0a968cfa5482b78e2a4d5592055884a0083329f30f6d74fb13b46"
+        },
+        {
+          "id": "cat:leg-upper-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-upper-front-far.png",
+          "image_sha256": "d5bdc2f43fdd7ab65824d3dddd5d47ac28bc51af63f1c1961d5ccae3e2dc737f"
+        },
+        {
+          "id": "cat:leg-upper-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-upper-back-near.png",
+          "image_sha256": "f657e09da64451e27514f2dc4e0cd36cefff93d60fbcbce705f2a65182fe4d1d"
+        },
+        {
+          "id": "cat:leg-upper-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-upper-back-far.png",
+          "image_sha256": "5471d14eaf4acd1d583a62c4f60ec7b5d1790183edc18475fd36cd1dc3f0f714"
+        },
+        {
+          "id": "cat:leg-lower-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-lower-front-near.png",
+          "image_sha256": "c944800adbc1cf2c844733fb2d34023ddc7c4a7ba34e6745ed7c1cd2d374b44e"
+        },
+        {
+          "id": "cat:leg-lower-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-lower-front-far.png",
+          "image_sha256": "a4fc4dfb8a3ce89099455ffda9115e2989059d4a904e2f7c208ecc6fb2ba794a"
+        },
+        {
+          "id": "cat:leg-lower-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-lower-back-near.png",
+          "image_sha256": "1ebe4b43c3bcec0faff184153b36b36502c5f19642827538f7cfa3e48c19c95b"
+        },
+        {
+          "id": "cat:leg-lower-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r21\\cat\\leg-lower-back-far.png",
+          "image_sha256": "f741695de72c6aa06752eee8f7f155efdb6b2ca2b3a5c36a011036d489b9addb"
+        }
+      ],
+      "parts_contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\parts-cat.png",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\cat.png"
+    },
+    {
+      "id": "tower",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\_assembled.png",
+      "image_sha256": "4dcbad52eb4e5b9788794359187dec5abe7cb9fe476d8764cc8f2927adff8f98",
+      "rig": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\rig.json",
+      "rig_sha256": "571ae27edd5daa1ddb221f500c7cc2c062bf5eb95966aa260d4ac9c23275a2a7",
+      "parts": [
+        {
+          "id": "tower:u1-1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u1-1.png",
+          "image_sha256": "93deb47af06e7dbf6c22fa68459811961638c48d8cb2d275699aa954d5e07e67"
+        },
+        {
+          "id": "tower:u1-2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u1-2.png",
+          "image_sha256": "a42bd57aa7ee89628f1e9c971151d774985799a27ac4a45ee15ed1896fd42e04"
+        },
+        {
+          "id": "tower:u1-3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u1-3.png",
+          "image_sha256": "b3a45536af8815e075467c9832b6fc63c984d614cd5807528de44c83128fef92"
+        },
+        {
+          "id": "tower:u1-4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u1-4.png",
+          "image_sha256": "3f56a0e0c25ff2de163f641bc0ecff2a8bbca98cecaff149c7fde597e7d6786a"
+        },
+        {
+          "id": "tower:u1-5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u1-5.png",
+          "image_sha256": "5d0b11789812fd42a416e4f619f6e2526eb4a2fcb750cfbae714c76caa4e9ba5"
+        },
+        {
+          "id": "tower:u1-6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u1-6.png",
+          "image_sha256": "4c62a544b587b539c7d80876e1ee8186cc1c4d842e7e8bdce0938566dce1281f"
+        },
+        {
+          "id": "tower:u2-1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u2-1.png",
+          "image_sha256": "c7d85d4dd255d40f3cae6959730b2479ce370a73a25455a5afa041fa8ae9b243"
+        },
+        {
+          "id": "tower:u2-2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u2-2.png",
+          "image_sha256": "f6bbdad9f9ad0e6c3131379169a4b440eebaab16ac4c0038a9dfe59ef15f3912"
+        },
+        {
+          "id": "tower:u2-3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u2-3.png",
+          "image_sha256": "872e81fd60347ff1e716a2e9edac16019f6e9f3ffccf94f9e892b88572a255b9"
+        },
+        {
+          "id": "tower:u2-4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u2-4.png",
+          "image_sha256": "a841089d3308f670cac6b8bee82ca20ffa6fb71f17d8740161e9b1f8d2d0b93d"
+        },
+        {
+          "id": "tower:u2-5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u2-5.png",
+          "image_sha256": "ee929fa20acbeb572084f14abec9591d64d062ea110c73310306098b90647bff"
+        },
+        {
+          "id": "tower:u2-6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u2-6.png",
+          "image_sha256": "a01efde7e22bbea8a8da1c6e7d235ce16db1d95bbf7b59cfca3fd6503f4cd9c4"
+        },
+        {
+          "id": "tower:u3-1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u3-1.png",
+          "image_sha256": "195e89256a90d4f8ddd3b19f4e499b14f1762b9ec50219040053816220646188"
+        },
+        {
+          "id": "tower:u3-2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u3-2.png",
+          "image_sha256": "f9d744ef7aa27e5cae44b24b4397382d477d5d35c32611b9e1a128834ba183ac"
+        },
+        {
+          "id": "tower:u3-3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u3-3.png",
+          "image_sha256": "c8fdd6b0733d61fd8cbb02a0dd7e0e793489df6ce00f3de22d1cdfdb5acb29be"
+        },
+        {
+          "id": "tower:u3-4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u3-4.png",
+          "image_sha256": "96a05b31e832748ab869ac69e26020dc219e2c1d596185bfa8d79129608f027a"
+        },
+        {
+          "id": "tower:u3-5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u3-5.png",
+          "image_sha256": "f1345b55dc0e5c56da21988a4e02f78ed085ee5235d240b1551aae976bb57cf0"
+        },
+        {
+          "id": "tower:u3-6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u3-6.png",
+          "image_sha256": "82b3abd27bdb64059fadb363c027ac5684bb3e9dc05e8da08eb952c0467e1d1f"
+        },
+        {
+          "id": "tower:u4-1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u4-1.png",
+          "image_sha256": "709ad5211dcecb0fbeeb7f29d75149ce4b115c78aa679928b859587502fcade1"
+        },
+        {
+          "id": "tower:u4-2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u4-2.png",
+          "image_sha256": "7ae9e7930a14d34e5d004abccd73959cc51a4847d17f203479aefe08340d3908"
+        },
+        {
+          "id": "tower:u4-3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u4-3.png",
+          "image_sha256": "39b017ebeaf917930a5c39e88695ed660c71996ed133ea356cb7242069acf94b"
+        },
+        {
+          "id": "tower:u4-4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u4-4.png",
+          "image_sha256": "644d64deebb34e3ee5996c89a50b5fc445e8d46ed14ec4879ed890e473398e2f"
+        },
+        {
+          "id": "tower:u4-5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u4-5.png",
+          "image_sha256": "7f1e28c791ba4c7626eff58fc35de69f583b8f38af8190f2e539a9199dd67db9"
+        },
+        {
+          "id": "tower:u4-6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u4-6.png",
+          "image_sha256": "2ed363a06e7410caa19f82a54b7c459727eab1d95f4baf9d3c634e59ad2e8b5c"
+        },
+        {
+          "id": "tower:u5-1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u5-1.png",
+          "image_sha256": "5a835fa1d6f8d05208c1aac38824d029b556da54ad38fb07ea6b0ed8f86ddcfa"
+        },
+        {
+          "id": "tower:u5-2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u5-2.png",
+          "image_sha256": "bbac0be94c4c885baa55a70afcda7f680aa493dbfc98b47eece801e764a0c679"
+        },
+        {
+          "id": "tower:u5-3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u5-3.png",
+          "image_sha256": "7d8fea684d0dbc52d1e93bf378830b1a2a98771112ba233d244fc2e12dfde7fb"
+        },
+        {
+          "id": "tower:u5-4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u5-4.png",
+          "image_sha256": "0158ed117564637a9124ab2ed2d9ce5e65e48a2162a189ce6537725f93182c2e"
+        },
+        {
+          "id": "tower:u5-5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u5-5.png",
+          "image_sha256": "c91916ff8c46d3265b00c55afb0a03e6ec17d509354b116ed9a1d64531daac50"
+        },
+        {
+          "id": "tower:u5-6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\tower\\u5-6.png",
+          "image_sha256": "d416b763559ea3176d5b69489fddc5236ddd68def34e9c2778f2872edc4003bd"
+        }
+      ],
+      "parts_contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\parts-tower.png",
+      "reference": null
+    },
+    {
+      "id": "bird",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\_assembled.png",
+      "image_sha256": "65bc45cf8e8bdbaf5d71c469e81d1a1ed9030679de3befdcba8abe23147c5d3e",
+      "rig": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\rig.json",
+      "rig_sha256": "00e1bba0d65bd0a2127241f08092ca38447498eb4b1383769da1e18abf6bab28",
+      "parts": [
+        {
+          "id": "bird:body",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\body.png",
+          "image_sha256": "2df2ec81a3e27daf43503c7efc23cf2066a80e02caef7a47dc742027d6bac1e1"
+        },
+        {
+          "id": "bird:wing-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\wing-near.png",
+          "image_sha256": "e163f7a85b529395fde9054aaffa651de1798e946470367252fc5ecd75400062"
+        },
+        {
+          "id": "bird:wing-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\wing-far.png",
+          "image_sha256": "49fb6b1d9bc962d24155ac65321bd561658d7691a10b1b0c9af287e733031dd9"
+        },
+        {
+          "id": "bird:tail",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\tail.png",
+          "image_sha256": "9c6ef2e373437aa94fd0f9f56aad6a418b36c84037aaf074e49914bd19c16de2"
+        },
+        {
+          "id": "bird:leg-l",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\leg-l.png",
+          "image_sha256": "462fe0df7790368e2ffe24e16c5c3cb87b4de9b0a58444327872ef652b8134ac"
+        },
+        {
+          "id": "bird:leg-r",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\bird\\leg-r.png",
+          "image_sha256": "efe2ed4f058b06a02c35c1ed28a669d46564a545f7909ae7d630aa21e4189b6a"
+        }
+      ],
+      "parts_contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\parts-bird.png",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\bird.png"
+    }
+  ],
+  "props": [
+    {
+      "id": "prop:book",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\props\\book.png",
+      "image_sha256": "4c2a1d552a7aef10756fd16b88c576ce19d75b11384eaf0823590799689c67cb"
+    },
+    {
+      "id": "prop:pencil",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r22\\props\\pencil.png",
+      "image_sha256": "6510279216c995eec923b921f7ddc7bdf7eb0355bb0f78671a714c1226b6a33b"
+    }
+  ],
+  "prop_contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r22\\props.png",
+  "policy": {
+    "claude": "SKIP by user",
+    "gemini": "EXCLUDED by user",
+    "review_models": [
+      "gpt-6.1-terra",
+      "gpt-6.2-sol"
+    ],
+    "do_not_read_other_verdicts": true,
+    "contacts": "Display-only composites of exact final files; captions are NOT part of learner artwork. Open original files for uncertain details.",
+    "book_scope": "Check whole-book consistency and actual question. For pages marked full_page_review, additionally judge seven+admin. Other pages already have SHA-bound page reviews; do not redo that work."
+  }
+}

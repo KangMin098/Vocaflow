@@ -79,7 +79,7 @@ async function topDisc(f) {
 //   (1) 알파 < 250 인 화소의 색을 반경 2 안 불투명 화소 평균으로 바꾸고 (2) 남은 청록 기운을 깎는다(assemble-symbol 과 같은 규칙).
 // cyanish: 몸 색이 하늘색·파랑인 동물(bird) — (2) 청록 눌러 줄이기와 (3) 청록 가장자리 바꾸기가 제 몸 색을 회색으로 만든다 → 건너뛰고 (4) 띠 다시 칠하기만 쓴다
 const CYANISH = new Set(['bird'])
-function decontaminate(px, W, H, cyanish = false) {
+export function decontaminate(px, W, H, cyanish = false, ring = 3) {
   const src = Buffer.from(px)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = (y * W + x) * 4, a = src[i + 3]
@@ -117,7 +117,7 @@ function decontaminate(px, W, H, cyanish = false) {
   }
   // (4) 2차 판정(18회차): 알파 255 인데도 가장자리 2~3px 안쪽에 청록 점선(예 91,141,105)이 남았다 →
   //     투명에서 RING 화소 안의 띠는 색을 모두 버리고, 반경 RING+3 안 「띠 밖」 불투명 화소 평균으로 다시 칠한다(알파는 그대로).
-  const RING = 3
+  const RING = ring
   const dist = new Uint8Array(W * H).fill(255)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] < 40) dist[y * W + x] = 0
   for (let k = 1; k <= RING; k++) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {

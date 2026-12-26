@@ -300,6 +300,21 @@ elements.wordless?
 
 납품 명세는 `art-src/game/cutout/delivery-r20.json`. 두 AI 판정과 최종 48파일 SHA를 결속한다. 원본 작업 파일과 Git 줄바꿈 정규화 뒤의 판정 JSON 해시를 구분한다. 모두 ai_review이며 사람 검수로 세지 않는다. DB·Storage 반영·다른 가지 통합은 하지 않았다.
 
+## 그래픽 납품 — 23회차 최신 상태 (2026-12-26)
+
+앞선 미납품 기록의 후속 결과다. 아래 통과본은 `art-src/game/delivery-r23.json`의 최종 SHA와 `art-src/game/judge/codex-r23/`의 서로 다른 Codex 모델(gpt-6.1-terra·gpt-6.2-sol) 독립 판정에 결속한다. Claude SKIP은 PASS가 아니며 이번 수용은 두 Codex 판정으로 한다. 이전 Gemini 결과는 이 납품의 수용 근거에서 제외했다.
+
+| 전달 대상 | 최종 위치 | 실제 납품 |
+| --- | --- | --- |
+| 섬 1 쪽 그림 16권 | `art-src/game/story/unit-fit-*/pN.png` | 111쪽. 기존 110 교체 대상 + 이미 있던 snack-party 첫 쪽. 기존 11쪽 재사용, 탈락 쪽만 수정. 실제 문항·권 연속성 통과 |
+| 섬 3 요청 그림 | `apps/web/public/kids/papercut/phonics-island/` | 시트 words-06·17·18 + pics 67 = 70파일. 앱의 media 경로 이동·연결은 앱 담당 |
+| 섬 2 큰 그림 | `art-src/game/W2/<낱말>.png` | 요청 29장, 1254² 투명. 이 중 van만 재검수 보완 |
+| 말·소·고양이·새·물고기·쥐 조각, 새 글자 블록 탑 | `art-src/game/cutout/animals/<동물>/`, `cutout/tower/` | 7묶음 99파일(조각·rig·조립 확인 그림). 기존 개·곰·개구리·핍 손 납품은 유지 |
+| 연필·책 소품 | `art-src/game/cutout/props/` | 투명 소품 2개. 기존 원화 재사용, 책의 붙은 그림자만 보완 |
+| fish·mouse 낱말 | `art-src/game/W/words/` | 기존 낱말 2개 재사용·두 Codex 판정 통과 |
+
+합계 313파일, 미통과 묶음 0. 커밋은 이 절을 포함하는 그래픽 가지의 납품 커밋이며 원격·다른 가지에는 반영하지 않는다. DB/Storage 쓰기·발행·앱 실행 검증은 하지 않았다. 제작 출처·프롬프트·수정 기록과 이전 판정은 납품 명세가 가리키는 기록을 보존한다.
+
 ## 판 기록
 
 | 판 | 날짜 | 더한 것 |
