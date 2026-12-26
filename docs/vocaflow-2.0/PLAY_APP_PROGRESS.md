@@ -3907,3 +3907,109 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
 - M5 이야기 날 약 32% — 안 3 은 움직임 공장 몫.
 - 섬 3 소리·그림 · 낱말 색인 wav 커밋 — 어드민 · 그래픽 몫.
 - 섬 2 단계 3 — Codex 독립 검토(12-27 07:33 뒤) 대기.
+
+## 2026-12-26 · 29차 — U·V·W 합치기 · 150일 걷기 · 10.4 SQL · 섬 4 초안 · 닫는 데 드는 것
+
+통합 가지(`feat/play-integration`)에서 작업했다. 28차까지는 `feat/play-method` 에 기록하고 합쳤으나, 29차부터는 이 기록을 통합 가지에 바로 쓴다. main 에는 쓰지 않았고 push · DB · Storage 쓰기는 하지 않았다.
+
+### 1. 묶음 U·V·W 합치기(`96caac0a3`)
+- feat/play-world `d1b45605e` 를 끝까지 합쳤다(동작 · 가족 · 큰 수 · sleep · door · 섬 2 틀 셋). 충돌 1(게시판 5번 줄)은 「29차 통합 가지 병합으로 받음 · 닫음」으로 풀었다.
+- 합친 뒤 `pnpm test:play` 469파일 5,228 통과.
+
+### 2. 10.4 확인 기록 SQL(`033688ad5`)
+- `scripts/db/play-decode-checks/up.sql`(sha `af14bee0…c0b141`): 표 `play_decode_checks` · RPC `play_decode_check_write` · `play_decode_check_mark_read`. RPC 는 service_role 만, 보호자 RLS 는 읽기만.
+- `down.sql`(sha `9cec1cf0…c19c`): 함수 둘과 표를 지운다. 표를 지우면 데이터가 지워지므로 따로 승인이 필요하다.
+- PGlite 시험 5 통과. 승인 묶음 2번을 고쳐 적었다. **적용하지 않았다.**
+
+### 3. 섬 1 150일 걷기(기계)(`03988782e`)
+- `scripts/play-world/walk-150.ts`: 앱의 판단 함수를 그대로 부른다(planScenes · pickTodayBook · isStoryDay · onceMoreWords · reviewWords · pieceNumber · independentStair). DB 와 네트워크는 쓰지 않는다. 결과 표는 `docs/vocaflow-2.0/PLAY_WALK_150.md`.
+- 가상 아이 셋은 첫 응답을 100% · 50% · 15% 맞힌다. 이야기 6편은 영상 주소가 있다고 가정했다(운영에서는 지금 이야기 날이 0이다).
+- 앱 기록: 계획된 뜻 장면마다 `kids_action` 하나를 남긴다. action 은 `scene_shown` · `scene_late` · `scene_art` · `scene_wrong` · `scene_story` 가운데 하나, activity 는 그 활동 종류다. DB 의 CHECK 는 이벤트 이름만 보므로 DB 를 바꿀 필요가 없다.
+- 고침: 어제와 같은 뜻 장면 짝이 나온 날 23일 → 8일(둘째 날부터 낱말을 알파벳 차례로 민다). 이를 지키는 시험을 더했다.
+- 잰 것(다 맞힘 · 반쯤 · 거의 틀림):
+
+| 잰 것 | 다 맞힘 | 반쯤 | 거의 틀림 |
+| --- | --- | --- | --- |
+| 뜻 장면 계획 | 298 | 298 | 298 |
+| 나온 장면 | 286 | 226 | 204 |
+| 건너뜀(이야기 날) | 12 | 12 | 12 |
+| 건너뜀(틀림) | 0 | 60 | 82 |
+| 건너뜀(그림 못 받음) | 0 | 0 | 0 |
+| 보는 시간 평균 | 7.4% | 6.0% | 5.5% |
+| 「한 번 더」 | 0 | 105 | 151 |
+| 150일째 밀린 다시 만나기 | 0 | 46 | 66 |
+
+  - 셋 모두: 오늘의 책 없는 날은 1일뿐(그림 산책으로 채움, 설계대로). 상징물 조각은 1→30 차례대로 맞다.
+  - 계단: 다 맞히는 아이만 9일째 듣기 1→2. 나머지 둘은 1에 머문다.
+- 어림: 보는 시간 비율은 활동 하나를 20초로 **가정**해서 셌다(잰 값이 없다). 「준비 늦음」은 기계로 잴 수 없어 세지 않았다.
+
+### 4. 섬 4 코스 생성 초안(`62af30bb5`)
+- `apps/web/src/lib/play-content/word-island.draft.ts`: 30유닛 · 150코스 · 30확인이 공장 조립을 지난다. 발행하지 않았고, DB 와 자산 파일은 없다.
+- 시험 `__tests__/word-island-draft.test.ts` 10개 통과. 유닛 목록과 배치표는 `docs/vocaflow-2.0/PLAY_ISLAND4_PLAN.md`(생성 코드가 낸 결과).
+- 자주 쓰는 낱말 섬 4 몫 100 모두 활동에 실렸다.
+- N1: 관계 말 25 가운데 18 을 대조 장면 문장 그림 고르기에서 잰다. behind · beside · between 은 대조 자리가 모자라 섬 5 로 미뤘다. at · by · ahead · onto 는 대조 짝이 없어 모양만 판정한다.
+- N2: `wordIslandMeasures` 가 칸마다 meaning · form · heard 를 낸다. 사이트 워드 100 가운데 93 을 터뜨리기로 잰다.
+- 보기 차례: 정답 자리는 31.1% · 36.6% · 32.3%.
+- **결정 거리:** 그림으로 뜻이 서지 않는 교육과정 낱말 121 은 어느 활동에도 싣지 않았다. 셋 가운데 하나를 정해야 한다: ① 낱말 교체 ② 섬 5 문장 속으로 ③ 터뜨리기만.
+- 게시판 16(공장·앱): 틀 7·8·9 가 받을 `asks` 꼴을 제안했다(contrast 배열 하나가 §9 와 다르다). 상태는 열림.
+
+### 5. STATUS §10 「닫는 데 드는 것」 · §9-1(이 커밋)
+- 19항목마다 닫는 마지막 걸음을 적었다. 29차에서 더한 항목은 밀린 다시 만나기와 섬 4 의 낱말 121 이다.
+
+### 검사
+| 검사 | 결과 |
+| --- | --- |
+| test:play(U·V·W 뒤) | 469파일 5,228 통과 |
+| word-scenes 관련 3파일 | 68 통과 |
+| decode-checks PGlite | 5 통과 |
+| word-island-draft | 10 통과 |
+| eslint(바꾼 파일) | 오류 0(경고는 기존 exhaustive-deps 하나) · ai-slop 0 |
+| **전체(`62af30bb5`)** | `pnpm test:play` 471파일 5,250 통과 · tsc 기존 13건만 · CI 모드 `next build` 통과(정적 386쪽 · 처음 실행은 다른 build 와 겹쳐 `.next` ENOENT 로 실패 — 혼자 다시 돌려 통과) |
+
+### 확인하지 못한 것
+- 브라우저는 쓰지 않았다. 뜻 장면 기록 이벤트를 실제 화면에서 보지 않았다(시험만 돌렸다).
+- 섬 4 초안과 150일 걷기 코드는 독립 검토를 받지 않았다(만든 모델: Claude).
+- 보는 시간 비율의 활동 20초는 가정이다.
+
+## 인수인계(Claude 앱 세션 → Codex 앱 세션 · 2026-12-26)
+
+**가지 끝:** `feat/play-integration` 의 끝은 이 기록을 담은 커밋이다(`git log -1`). 그 바로 앞의 코드 끝은 `62af30bb5` 이다. main 쪽에만 있는 커밋은 0이다(main 이 조상). 통합 가지가 450 커밋 앞서 있다. push 하지 않았다.
+
+**마지막 검사(`62af30bb5`):** `pnpm test:play` 471파일 5,250 통과 · 전체 tsc 는 예전부터 있던 13건만(admin `.next/types` 6 · `tests/e2e/play-motion.toys.ts` 7) · CI 모드 `next build` 통과(정적 386쪽 · 처음 실행은 다른 build 와 겹쳐 `.next` ENOENT 로 실패 — 혼자 다시 돌려 통과). 문서 커밋은 다시 돌리지 않았다.
+
+**하다 만 일과 다음 한 걸음**
+1. 섬 2 꾸러미 독립 검수(인수인계서 §3.3 의 5번) — 하지 않았다. Codex 한도가 12-27 07:33 에 초기화된 뒤 가장 먼저 한다. 요청은 `scripts/play/bundle/dev-channel/REVIEW_REQUEST.md`, manifest sha `c4808bc0…`. Claude 가 만든 것이라 Codex 판정이 유효하다. 통과하면 단계 3 `release.sql` 과 sha 를 승인 묶음 5번에 넣는다.
+2. 섬 4 초안: 사용자·Root 결정(낱말 121) → 초안 고침. 게시판 16 에 공장이 답하면, 관계 말이 있는 유닛의 대조 칸을 틀 8 로 바꾼다. 그림 173칸 · 대조 장면 32 · 소리는 아직 요청 표에 올리지 않았다.
+3. 150일 걷기의 다시 만나기 상한(`REVIEW_DAILY_MAX`)을 그대로 둘지 결정 대기(STATUS §10).
+4. 하다 만 코드는 없다. 이 세션의 미커밋은 0이다.
+
+**남겨 둔 미커밋(이 세션 것이 아님 — 건드리지 않음)**
+- 통합 작업 공간: `output/claude-team/` png·sha 넷 · `scripts/audit/learner-linkgraph.result.json` · `scripts/audit/shell-reach.result.json`. 다른 세션이 고치는 중이다.
+- `Vocaflow-play-method`: `scripts/audit/learner-linkgraph.result.json`. 이 가지는 끝났다(통합 가지가 품고 있음).
+- main-serving: 다른 세션의 미커밋(voice-g1 wav 797 등).
+
+**git 밖의 파일**
+- 통합 작업 공간 `output/play-walk/`(추적 안 됨): 앞 차례의 브라우저 걷기 탐침 스크립트·화면·로그(probe-*.mjs · r16~r19 폴더). 커밋 대상이 아니고, 지워도 기록에는 영향이 없다.
+- `output/codex/` · `output/play-papercut/quick/`: 다른 세션 것이다.
+- 150일 걷기 원자료: `C:/Users/kille/AppData/Local/Temp/claude/409945cbfe235030/905db383-bcd5-4c1b-9a78-c0e21e59d2f1/scratchpad/walk150.json`(고치기 전) · `walk150b.json`(고친 뒤). 표는 `PLAY_WALK_150.md` 에 커밋했다. 다시 뽑으려면 `walk-150.ts` 머리의 방법으로 한다(vitest 로 잠시 복사 → `OUT=` → 복사본 지우기).
+- 앱 쪽 대기열·장부는 없다(낭독 대기열·판정 장부는 어드민 몫).
+
+**돌고 있는 것:** 이 세션이 만든 예약 0 · 개발 서버 0 · Playwright 탭 0(29차에는 브라우저를 쓰지 않았다) · 잠금 `D:/workspace/.play-browser.lock` 없음. 마지막 build 는 끝났다.
+
+**승인 대기(`PLAY_APPROVAL_QUEUE.md`)**
+1. mp4 버킷 + 올리기 6편(sha `b42e69f0…` · `2a978d32…`).
+2. 10.4 `play_decode_checks`: up `af14bee0…` · down `9cec1cf0…`. down 은 데이터 삭제라 따로 승인한다.
+4. R10 첫 읽기 별 구매 검사(`0fccea13…`).
+5. 섬 2 단계 3 — 독립 검수가 먼저다(위 1).
+
+3번(출시 이력)은 25차에 적용했다.
+
+**인수인계서 고칠 곳(`PLAY_CODEX_HANDOVER.md` · 이 세션은 고치지 않음)**
+- §1.6 마지막 줄과 §3.2 의 검사 수치(465파일 5,211 · `1e1636c03`)는 옛 값이다. 지금은 471파일 5,250(`62af30bb5`).
+- §1.6 「바. 섬 4~6」의 「섬 4 코스 초안이 다음 일」 → 초안이 생겼다(`62af30bb5`). 발행 전에 낱말 121 의 결정과 그림·소리가 남았다.
+- §2.4: 「앱에 29차 지시가 전달되지 않았다」와 「U·V·W 가 합쳐지지 않았다」는 둘 다 끝났다(`96caac0a3`). 29차 1~4·6·7 을 했고 5만 남았다.
+- §3.3 의 4번 `frequent-300-final.json`: 원본은 `scripts/play/open-books/reviews/r16/frequent-300-final.json` 이다. 앱 코드는 그 바이트 사본 `apps/web/src/lib/play-content/frequent-words.json`(sha `1f5238b4…`)을 읽는다. 섬 4 몫의 뜻과 문장은 `frequent-words.ts` 를 건드리지 않고 `word-island.draft.ts` 에 따로 두었다.
+- §3.2 에 빠진 것:
+  - 뜻 장면을 건너뛴 까닭의 기록(`kids_action` scene_*) — 리포트·보호자 화면에서 읽을 곳은 아직 없다.
+  - `scripts/play-world/*.ts` 도구는 vitest 로 잠시 복사해서 돌린다.
+- §1.4 판정: 29차의 섬 4 초안 · 150일 걷기 · 10.4 SQL 은 Claude 가 만들었다. Codex 가 검토하면 독립 검토가 된다. 10.4 SQL 은 승인 전에 독립 검토를 받는 차례다(STATUS §10).
