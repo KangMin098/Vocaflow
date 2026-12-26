@@ -4,7 +4,7 @@
 
 대표 개발 경로는 `D:/workspace/projects/vocaflow/main`의 로컬 `main`입니다.
 `D:/workspace/Vocaflow-main-serving`은 기존 실행 도구를 위한 호환 경로로 유지합니다.
-공유 Git 이력은 `D:/workspace/Vocaflow/.git`에 있으며, 다른 worktree와 함께 사용하므로 삭제하지 않습니다.
+공유 Git 이력은 `D:/workspace/projects/vocaflow/repository/.git` 진입점으로 접근합니다. 다른 worktree와 함께 사용하며 기존 경로도 유지하므로 삭제하지 않습니다.
 
 > 영어 스크립트 기반 9 모듈 종합 학습 플랫폼. 한국 고등학생~성인 대상.
 > Web (Next.js 14) + iOS/Android (React Native Expo, Phase 2).
