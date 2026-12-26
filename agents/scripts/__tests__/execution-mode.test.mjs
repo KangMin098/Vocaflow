@@ -6,7 +6,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
-import { executionMode, executionNotice } from '../execution-mode.mjs'
+import { centralControlDirectory, executionMode, executionNotice } from '../execution-mode.mjs'
 
 test('중앙 설정을 읽고 명시적 환경 모드가 우선한다', () => {
   let requested
@@ -15,6 +15,18 @@ test('중앙 설정을 읽고 명시적 환경 모드가 우선한다', () => {
   assert.equal(requested, path.join('/control', 'config', 'dev-mode.json'))
   assert.equal(executionMode({ env: { VFC_DEV_MODE: 'GITHUB' }, read: () => { throw Error('must not read') } }), 'GITHUB')
   assert.equal(executionMode({ env: {}, read: () => '{"mode":"GITHUB"}' }), 'GITHUB')
+})
+
+test('중첩 이전한 작업 공간도 실제 중앙 설정을 읽는다', () => {
+  const workspace = path.resolve(os.tmpdir(), 'vf-moved-workspace')
+  const expected = path.join(workspace, 'Vocaflow-AI-Control')
+  for (const repoRoot of [path.join(workspace, 'Vocaflow-feature'), path.join(workspace, 'projects', 'vocaflow', 'worktrees', 'Vocaflow-feature')]) {
+    assert.equal(centralControlDirectory(repoRoot), expected)
+    let requested
+    assert.equal(executionMode({ repoRoot, env: {}, read: file => { requested=file;return '{"mode":"GITHUB"}' } }), 'GITHUB')
+    assert.equal(requested, path.join(expected, 'config', 'dev-mode.json'))
+    assert.equal(executionMode({ repoRoot, env: { VFC_ROOT: path.join(workspace, 'explicit') }, read: file => { assert.equal(file,path.join(workspace,'explicit','config','dev-mode.json'));return '{"mode":"LOCAL_FAST"}' } }), 'LOCAL_FAST')
+  }
 })
 
 test('설정 부재는 LOCAL_FAST이고 깨진 설정·알 수 없는 모드는 원격으로 전환하지 않는다', () => {

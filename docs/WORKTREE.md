@@ -13,7 +13,7 @@
 
 시작할 때 현재 공간의 `git status --short --branch`와 소유 잠금을 확인한다. 공간 선택이 필요한 경우에만 `git worktree list --porcelain`을 확인하며 전체 공간 정리를 선행 조건으로 삼지 않는다. 이름만으로 소유·반영 여부를 추정하지 않는다. 오래된 브랜치는 나이만으로 폐기하지 않는다.
 
-2026-12-26 폴더 정리: 신규 `pnpm wt new <suffix>` 공간은 main 작업 폴더의 상위인 workspace 아래 `projects/vocaflow/worktrees/Vocaflow-<suffix>`에 생성한다. `VOCAFLOW_WORKTREE_ROOT`로 신규 생성 위치를 지정할 수 있다. 기존 등록 브랜치 공간은 위치와 무관하게 재사용하고, `remove`도 Git 등록 경로에서 정확히 하나의 폴더 이름을 확인한다. `projects/<project>`는 프로젝트별 진입점이며, 현재 운영 중인 main·AI-Control·다른 소유자의 공간은 기존 실경로를 보존한다. junction은 단방향 진입/호환 경로이므로 재귀 백업·검색에서 중복 순회하지 않는다. 기존 경로와 새 경로를 별도 worker 공간으로 중복 등록하지 않는다. Supabase migration·seed·배포 러너는 저장소 안의 기존 상대경로를 유지하며 DB 이름·스키마·이력은 폴더 정리를 이유로 변경하지 않는다.
+2026-12-26 폴더 정리: 신규 `pnpm wt new <suffix>` 공간은 main 작업 폴더의 상위인 workspace 아래 `projects/vocaflow/worktrees/Vocaflow-<suffix>`에 생성한다. `VOCAFLOW_WORKTREE_ROOT`로 신규 생성 위치를 지정할 수 있다. 기존 등록 브랜치 공간은 위치와 무관하게 재사용하고, `remove`도 Git 등록 경로에서 정확히 하나의 폴더 이름을 확인한다. `projects/<project>`는 프로젝트별 진입점이며, 현재 운영 중인 main·AI-Control·다른 소유자의 공간은 기존 실경로를 보존한다. 중앙 모드 어댑터는 중첩 작업 폴더의 `projects` 상위 workspace에서 실제 `Vocaflow-AI-Control/config/dev-mode.json`을 읽으며 명시적 `VFC_ROOT`가 우선한다. junction은 단방향 진입/호환 경로이므로 재귀 백업·검색에서 중복 순회하지 않는다. 기존 경로와 새 경로를 별도 worker 공간으로 중복 등록하지 않는다. Supabase migration·seed·배포 러너는 저장소 안의 기존 상대경로를 유지하며 DB 이름·스키마·이력은 폴더 정리를 이유로 변경하지 않는다.
 
 ## 2. 기준 브랜치와 통합
 

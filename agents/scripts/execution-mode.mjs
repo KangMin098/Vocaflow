@@ -4,8 +4,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT } from './lib.mjs'
 
-export function executionMode({ env = process.env, read = (file) => fs.readFileSync(file, 'utf8') } = {}) {
-  const file = path.join(env.VFC_ROOT || path.resolve(ROOT, '..', 'Vocaflow-AI-Control'), 'config', 'dev-mode.json')
+export function centralControlDirectory(repoRoot = ROOT) {
+  for (let current = path.resolve(repoRoot); path.dirname(current) !== current; current = path.dirname(current)) {
+    if (path.basename(current).toLowerCase() === 'projects') return path.join(path.dirname(current), 'Vocaflow-AI-Control')
+  }
+  return path.resolve(repoRoot, '..', 'Vocaflow-AI-Control')
+}
+
+export function executionMode({ env = process.env, read = (file) => fs.readFileSync(file, 'utf8'), repoRoot = ROOT } = {}) {
+  const file = path.join(env.VFC_ROOT || centralControlDirectory(repoRoot), 'config', 'dev-mode.json')
   let mode = env.VFC_DEV_MODE || undefined
   if (!mode) {
     try { mode = JSON.parse(read(file)).mode }
