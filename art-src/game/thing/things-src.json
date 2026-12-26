@@ -1,0 +1,205 @@
+{
+"bus": {
+"src": "/kids/media/letter-island/words-11.webp",
+"x": 2,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"taxi": {
+"src": "/kids/media/letter-island/words-01.webp",
+"x": 2,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"van": {
+"src": "/kids/media/letter-island/words-10.webp",
+"x": 3,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"truck": {
+"src": "/kids/media/letter-island/words-06.webp",
+"x": 1,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"train": {
+"src": "/kids/media/letter-island/words-02.webp",
+"x": 3,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"bike": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 0,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"boat": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 3,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"banana": {
+"src": "/kids/media/letter-island/words-08.webp",
+"x": 2,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"carrot": {
+"src": "/kids/media/letter-island/words-08.webp",
+"x": 3,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"apple": {
+"src": "/kids/media/letter-island/words-01.webp",
+"x": 0,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"pizza": {
+"src": "/kids/media/letter-island/words-02.webp",
+"x": 2,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"cookie": {
+"src": "/kids/media/letter-island/words-09.webp",
+"x": 0,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"candy": {
+"src": "/kids/media/letter-island/words-03.webp",
+"x": 0,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"meat": {
+"src": "/kids/media/letter-island/words-04.webp",
+"x": 2,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"hamburger": {
+"src": "/kids/media/letter-island/words-04.webp",
+"x": 1,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"grape": {
+"src": "/kids/media/letter-island/words-05.webp",
+"x": 1,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"potato": {
+"src": "/kids/media/letter-island/words-02.webp",
+"x": 0,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"doughnut": {
+"src": "/kids/media/letter-island/words-05.webp",
+"x": 1,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"elephant": {
+"src": "/kids/media/letter-island/words-03.webp",
+"x": 2,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"bee": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 0,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"duck": {
+"src": "/kids/media/letter-island/words-11.webp",
+"x": 3,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"lion": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 1,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"fox": {
+"src": "/kids/media/letter-island/words-08.webp",
+"x": 1,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"pig": {
+"src": "/kids/media/letter-island/words-10.webp",
+"x": 2,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"puppy": {
+"src": "/kids/media/letter-island/words-06.webp",
+"x": 0,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"tiger": {
+"src": "/kids/media/letter-island/words-09.webp",
+"x": 1,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"rabbit": {
+"src": "/kids/media/letter-island/words-04.webp",
+"x": 0,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"monkey": {
+"src": "/kids/media/letter-island/words-04.webp",
+"x": 0,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"bat": {
+"src": "/kids/media/letter-island/words-10.webp",
+"x": 1,
+"y": 0,
+"columns": 4,
+"rows": 4
+}
+}

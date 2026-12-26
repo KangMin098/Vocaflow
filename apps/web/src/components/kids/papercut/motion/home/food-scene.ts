@@ -4,7 +4,7 @@ import { EASE } from '../castle/tweens'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { stageAct, type Act, type Desk } from './act'
-import { cutFood, type Cut, type FoodArt, type FoodWord } from './parts'
+import { cutFood, HOME_SEQUENCES, type Cut, type FoodArt, type FoodWord } from './parts'
 
 export type FoodAssets = { pip: string; food: string; kitchen: string }
 const TOP = 624, PIP = { x: 300, h: 350 }, CUP = { x: 640, k: 1.12 }, HUE = { milk: 0xffffff, water: 0x7fd0f2 } as const
@@ -14,7 +14,7 @@ const MOUTH = [966, 838] as const
 
 export function buildFoodScene(ctx: SceneContext, io: ShellIO, input: { assets: FoodAssets; word: FoodWord }): Promise<ShellHandle> {
   const A = input.assets, w = input.word, PIXI = ctx.PIXI
-  return stageAct(ctx, io, { back: { kind: 'kitchen', url: A.kitchen }, pip: A.pip, sheet: A.food, height: PIP.h }, (d, sheet) => {
+  return stageAct(ctx, io, { back: { kind: 'kitchen', url: A.kitchen }, pip: A.pip, sheet: A.food, height: PIP.h, plays: HOME_SEQUENCES }, (d, sheet) => {
     const cut = cutFood(PIXI, sheet); d.world.addChild(shade(ctx, PIP.x, 74), d.pip.view); d.pip.view.position.set(PIP.x, TOP)
     return w === 'egg' ? eggAct(ctx, d, cut) : w === 'rice' ? riceAct(ctx, d, cut) : drinkAct(ctx, d, cut, w)
   })

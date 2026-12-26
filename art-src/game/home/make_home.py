@@ -42,6 +42,13 @@ def grains(a,seed,n,w,h): # 낟알을 겹쳐 붙인다
 def mound(): a=Art(270,120); a.paper(lambda c:(c.move_to(0,122),c.curve_to(14,50,70,2,135,2),c.curve_to(200,2,256,50,270,122),c.close_path()),0xF4EEE2,shade=.1); return grains(a,7,130,270,122)
 def grain_(): a=Art(26,13,5); a.paper(ell(13,6.5,12.5,6),0xFFFFFF,shade=.08); return a
 def ball(): a=Art(76,58,6); a.paper(ell(38,29,37,28),0xFBF7EE,shade=.12); return grains(a,3,26,76,58)
+def tray(): # 달걀판: 다섯 칸 두 줄
+    a=Art(760,250); a.paper(rr(0,0,760,250,26),0xB9C3CC,shade=.12); a.paper(rr(12,12,736,226,20),0xA6B2BD,sh=.12,shade=.06)
+    for r in range(2):
+        for k in range(5): a.paper(ell(100+k*140,78+r*112,54,30),0x76838F,sh=0,shade=.16,rim=-12)
+    return a
+def lip(): # 칸 앞턱: 달걀 아래를 가린다
+    a=Art(700,46); d=lambda c:(c.move_to(0,46),c.line_to(0,4),*[(c.curve_to(k*140+16,4,k*140+22,34,k*140+70,34),c.curve_to(k*140+118,34,k*140+124,4,k*140+140,4)) for k in range(5)],c.line_to(700,46),c.close_path()); a.paper(d,0xC9D2DA,shade=.12); return a
 def steam():
     a=Art(40,120); a.paper(lambda c:(c.move_to(14,120),c.curve_to(-14,84,34,66,12,34),c.curve_to(4,20,10,8,20,0),c.curve_to(18,14,22,20,28,32),c.curve_to(46,68,6,84,26,120),c.close_path()),0xFFFFFF,shade=0,sh=0,rim=0); a.a*=.7; return a
 # 침대: 옆에서 본 모양. 머리판 왼쪽, 발판 오른쪽
@@ -73,7 +80,7 @@ def pine():
     for y,w,h,k in ((190,260,170,0x2F7D4B),(100,212,160,0x3A9159),(8,160,150,0x4BA76A)): a.paper((lambda y,w,h:lambda c:(c.move_to(130,y),c.curve_to(150,y+h*.5,130+w*.36,y+h*.8,130+w/2,y+h),c.curve_to(150,y+h*.9,110,y+h*.9,130-w/2,y+h),c.curve_to(130-w*.36,y+h*.8,110,y+h*.5,130,y),c.close_path()))(y,w,h),k,shade=.16,sh=.24)
     return a
 def leaf(): a=Art(42,26,5); a.paper(leafat(21,13,0,21),0x86C957); return a
-FOOD=dict(egg=egg,shellTop=shelltop,shellBot=shellbot,yolk=yolk,pan=pan,fried=fried,bottle=bottle,jug=jug,sack=sack,glassBack=glassb,glassFront=glassf,fill=fill,bowl=bowl,mound=mound,grain=grain_,ball=ball,steam=steam)
+FOOD=dict(egg=egg,shellTop=shelltop,shellBot=shellbot,yolk=yolk,pan=pan,fried=fried,bottle=bottle,jug=jug,sack=sack,glassBack=glassb,glassFront=glassf,fill=fill,bowl=bowl,mound=mound,grain=grain_,ball=ball,steam=steam,tray=tray,lip=lip)
 HOME=dict(bedHead=bedhead,bedFoot=bedfoot,rail=rail,mattress=mattress,pillow=pillow,blanket=blanket,trunk=trunk,crownA=crown(LEAF),crownB=crown((0xF5A3BD,0xF9BCD0,0xEE8FAE),(0xFFFFFF,0xFFE3EC)),pine=pine,leaf=leaf)
 src=open(_c,encoding='utf8').read(); exec(src[src.index('def bleed(im)'):src.index('\nitems=[]')])
 def sheet(name,parts,AW):
