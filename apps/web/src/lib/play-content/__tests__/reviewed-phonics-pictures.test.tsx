@@ -6,16 +6,19 @@ import { describe, expect, it } from 'vitest'
 import { reviewedPhonicsWordPicture, type DisplayPicture } from '../reviewed-phonics-pictures'
 import { flatArt } from '../flat-art'
 import approved from '../reviewed-phonics-pictures.generated.json'
+import additions from '../reviewed-phonics-pictures-r34.generated.json'
 import { KidsFigure } from '@/components/kids/KidsFigure'
 import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const authored = (entry: (typeof approved)[number]): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
+const all = [...approved, ...additions]
+const authored = (entry: (typeof all)[number]): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
 describe('reviewed phonics picture reuse', () => {
   it('replaces every approved blank in real learning and assessment figures without editing data', async () => {
-    expect(approved.length).toBeGreaterThan(0)
-    const words = approved.map(entry => Object.freeze(authored(entry)))
+    expect(all.length).toBeGreaterThan(approved.length)
+    expect(new Set(all.map(r => r.word)).size).toBe(all.length)
+    const words = all.map(entry => Object.freeze(authored(entry)))
     const snapshot = JSON.stringify(words)
     const host = document.createElement('div'), root = createRoot(host)
     document.body.append(host)
@@ -23,12 +26,12 @@ describe('reviewed phonics picture reuse', () => {
       await act(async () => root.render(<>{words.flatMap(word => [false, true].map(quiz => <KidsFigure key={`${word.word}-${quiz}`} word={word} quiz={quiz} />))}</>))
       const pictures = [...host.querySelectorAll<HTMLElement>('.kids-word-picture')]
       expect(pictures).toHaveLength(words.length * 2)
-      for (const [i, entry] of approved.entries()) for (const index of [i * 2, i * 2 + 1]) {
+      for (const [i, entry] of all.entries()) for (const index of [i * 2, i * 2 + 1]) {
         expect(pictures[index].style.backgroundImage).toContain(flatArt(entry.picture.src))
         expect(pictures[index].style.backgroundSize).toBe(`${entry.picture.columns * 100}% ${entry.picture.rows * 100}%`)
       }
       expect(JSON.stringify(words)).toBe(snapshot)
-      for (const word of words) expect(reviewedPhonicsWordPicture(word)).toEqual({ ...word, picture: approved.find(row => row.word === word.word)!.picture })
+      for (const word of words) expect(reviewedPhonicsWordPicture(word)).toEqual({ ...word, picture: all.find(row => row.word === word.word)!.picture })
     } finally { await act(async () => root.unmount()); host.remove() }
   })
   it('refuses an alternate sense, another cell, another atlas, a case change and a pictureless word', () => {

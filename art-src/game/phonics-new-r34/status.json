@@ -1,0 +1,82 @@
+{
+  "round": 34,
+  "scope": "24 concrete new word pictures in current local 30-unit factory; exact display bindings only",
+  "stock_rechecked": 24,
+  "reusable_subject_cards": 0,
+  "corrected_existing_images": 0,
+  "preserved_prior_reuse_bindings": 57,
+  "new_art_completed": 24,
+  "new_art_blocked": 0,
+  "new_art_required_from_24_remaining": 0,
+  "image_generation_calls": 24,
+  "image_regeneration_calls": 0,
+  "canonical_png_files": 24,
+  "runtime_webp_files": 24,
+  "independent_art_review_pending": 0,
+  "independent_app_review_pending": 0,
+  "delivered": 24,
+  "cumulative_resolved_display_bindings": 81,
+  "physical_empty_original_bindings": 195,
+  "physical_empty_sources_unchanged": true,
+  "unresolved_display_bindings": 114,
+  "remaining_context_design_first": 114,
+  "affected_local_reference_occurrences": 430,
+  "learning_reference_occurrences": 386,
+  "assessment_reference_occurrences": 44,
+  "affected_local_courses": 86,
+  "affected_local_activities": 237,
+  "affected_local_quizzes": 16,
+  "recheck": "art-src/game/phonics-new-r34/recheck.json",
+  "prompts_and_production": "art-src/game/phonics-new-r34/production.json",
+  "delivery": "art-src/game/phonics-new-r34/delivery.json",
+  "app_reviews": [
+    {
+      "path": "art-src/game/phonics-new-r34/judge/sol-app.json",
+      "sha256": "38d65fb74c73ae3788aff894425a5e44c8f25ca375ccd545e76966daa7a812a2",
+      "git_sha256": "38d65fb74c73ae3788aff894425a5e44c8f25ca375ccd545e76966daa7a812a2",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-new-r34/judge/terra-app.json",
+      "sha256": "65235a97af5caad8cc1adc2b7b995c1c44f73fe175c25de5fbcb3214ee79fe78",
+      "git_sha256": "b0cc9d7896bb901a7a809d76ceb4b24f807fbac867eae39cd699d8819374b52b",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "app_scope": "24 new pictures through KidsFigure; 8 selected authored activity views; book limited to one resumed page, not whole-book acceptance",
+  "production_data_and_answers_unchanged": true,
+  "verification": {
+    "browser_configurations": 54,
+    "failures": 0,
+    "page_errors": 0,
+    "unexpected_missing": 0,
+    "network_writes": 0,
+    "unit_component_tests": 29,
+    "review_gate_tests": 2,
+    "web_typecheck": "PASS",
+    "eslint_errors": 0,
+    "ai_style_findings": 0,
+    "evidence": "output/phonics-new/r34/browser/results.json",
+    "fixture_only": true,
+    "authenticated_or_live_save_verified": false,
+    "microphone_recording_verified": false
+  },
+  "nonblocking_existing_findings": [
+    "word-change source spelling remains vertical in the existing layout; readable and operable; not changed for artwork publication"
+  ],
+  "preserved_followups": "R33 status.json existing nonempty pick/kick human-face findings and remaining.json context/design work; not accepted by this round",
+  "weekly_usage": {
+    "used_percent": 27,
+    "window_minutes": 10080,
+    "stop_threshold_percent": 80
+  },
+  "not_performed": [
+    "DB writes",
+    "Storage writes",
+    "main integration",
+    "push",
+    "other worktree modifications"
+  ]
+}

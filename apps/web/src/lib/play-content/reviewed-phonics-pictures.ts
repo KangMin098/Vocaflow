@@ -1,11 +1,12 @@
 // apps/web/src/lib/play-content/reviewed-phonics-pictures.ts
 // Display-only reuse of independently accepted pictures for exact empty bindings.
 import approved from './reviewed-phonics-pictures.generated.json'
+import additions from './reviewed-phonics-pictures-r34.generated.json'
 
 export type DisplayPicture = { src: string; x: number; y: number; columns: number; rows: number }
 type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture }
-const bindings = approved as readonly Binding[]
+const bindings = [...approved, ...additions] as readonly Binding[]
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
 
 /** Never guess by word alone, change authored answers, or override another sense. */

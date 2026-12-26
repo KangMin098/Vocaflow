@@ -1,0 +1,430 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "scope": "R34 신규 24개 그림의 실제 앱 갤러리 두 장과 활동 8개를 가로 패드 두 규격에서 직접 검토했다. 책은 이어 읽은 한 쪽에 한정한다. 터치, 정오 판정, 로그인, 음성 입출력과 녹음은 독립 화면 검토에서 제외한다.",
+  "verdict": "PASS",
+  "dimensions": [
+    "1180x820-reduced",
+    "1024x768-reduced"
+  ],
+  "display_bindings": 24,
+  "capture_count": 20,
+  "checks": {
+    "gallery": {
+      "verdict": "PASS",
+      "findings": "두 장의 갤러리에서 앞 15개와 뒤 9개 낱말의 표기와 그림을 차례로 대조했다. 전부 대상이 식별되고, 그림 안에 사람 얼굴, 글자, 숫자, 로고가 없다. 교과서의 도형과 지구본도 축소 화면에서 보인다."
+    },
+    "listen": {
+      "verdict": "PASS",
+      "findings": "첫 보기의 수도와 거품 속 두 앞발이 가게 및 배와 구분된다. 1024 화면에는 첫 카드 뒤로 등장인물이 일부 비치며 씻는 동작 전체가 보인다."
+    },
+    "read-pick": {
+      "verdict": "PASS",
+      "findings": "chair 아래 첫 카드에 파란 의자 전체가 보인다. 나머지 두 보기와 분명히 구별된다."
+    },
+    "spell-pick": {
+      "verdict": "PASS",
+      "findings": "공을 두 손으로 잡은 곰과 공의 궤적이 드러나며 아래 세 철자 보기가 모두 읽힌다."
+    },
+    "word-change": {
+      "verdict": "PASS",
+      "findings": "걷는 곰은 바꿀 목표 walk에 맞는다. 변경 전 wall의 강조된 마지막 l과 k·p 선택지를 구별할 수 있다. 두 규격에서 wall이 세로로 줄바꿈되고 강조 밑줄이 카드 하단 경계에 걸치지만 글자와 선택지를 가리지 않는다."
+    },
+    "letter-tiles": {
+      "verdict": "PASS",
+      "findings": "의자 그림과 철자를 넣는 다섯 자리, 아래 다섯 글자 조각이 각각 구분된다."
+    },
+    "repeat": {
+      "verdict": "PASS",
+      "findings": "마라톤의 주자와 길, 급수대가 카드에 들어오며 듣기 아이콘과 마이크 표시가 그림에 겹치지 않는다."
+    },
+    "read-match": {
+      "verdict": "PASS",
+      "findings": "wash, catch, think에 해당하는 그림이 각각 보인다. 가운데 씻는 동작과 오른쪽 공을 잡는 동작이 선명하다."
+    },
+    "book-resume": {
+      "verdict": "PASS",
+      "findings": "이어 읽은 한 쪽에서 왼쪽 초콜릿과 오른쪽 공을 잡는 곰을 확인했다. 두 그림 모두 책 테두리 안에 온전히 들어온다."
+    }
+  },
+  "blocking_display_findings": [],
+  "hash_method": "sha256은 작업 파일 바이트, lf_sha256은 UTF-8의 CRLF를 LF로 정규화한 값이다.",
+  "delivery": "art-src/game/phonics-new-r34/delivery.json",
+  "delivery_sha256": "2b8da40dcf4585c0f60680c07ddde3269eed074e8dd25795b46fc3b260138a95",
+  "delivery_lf_sha256": "2b8da40dcf4585c0f60680c07ddde3269eed074e8dd25795b46fc3b260138a95",
+  "generated": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+  "generated_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+  "renderers": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "725d074f6fdbbeba302de2d73bba33533a581c94b2501a4d0ab61e7612012901",
+      "lf_sha256": "725d074f6fdbbeba302de2d73bba33533a581c94b2501a4d0ab61e7612012901"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+      "lf_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "5835025888e8e04aee2108055170a1438d6d32e008d38a3d741757349925f1c5",
+      "lf_sha256": "5835025888e8e04aee2108055170a1438d6d32e008d38a3d741757349925f1c5"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperComplete.tsx",
+      "sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc",
+      "lf_sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e",
+      "lf_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe",
+      "lf_sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/expansion.css",
+      "sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147",
+      "lf_sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-screens.css",
+      "sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda",
+      "lf_sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda"
+    }
+  ],
+  "sources": [
+    {
+      "word": "airplane",
+      "meanings": [
+        "비행기"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/airplane.png",
+      "source_png_sha256": "2a4108878e398fdfd4c9231784dfbca50267423f44300fb4f9f7984368d4747f",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/airplane.webp",
+      "runtime_sha256": "1c45f2d4be990a1b7711e1a789e7f5d5a709923001665e6a9a0a2b3ee1ace47b"
+    },
+    {
+      "word": "apartment",
+      "meanings": [
+        "아파트"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/apartment.png",
+      "source_png_sha256": "579d969e1be74d3291b419cdd1a51851718f2db4e12943fd095a3198089703f8",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/apartment.webp",
+      "runtime_sha256": "3d46f27e41075197f3d4e5d4192149f34da75d6aaf46229f00f19460fea68dae"
+    },
+    {
+      "word": "bath",
+      "meanings": [
+        "목욕"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/bath.png",
+      "source_png_sha256": "fb19eab178f5f82b37d23cc8c9f56b55ef5fbea46f1817425fd6ce78f0d0d465",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/bath.webp",
+      "runtime_sha256": "6eb2714a083cbcb99f8af12ce32cd3f52758e657541a8c2206c976953a9e4595"
+    },
+    {
+      "word": "beef",
+      "meanings": [
+        "소고기"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/beef.png",
+      "source_png_sha256": "264f16f31ec99e2e7128087304d9b185256dd4e367679939599313816dfbcc14",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/beef.webp",
+      "runtime_sha256": "1dda1dfb64241c3602caba97d9197c36d74bd8cde50fb96387d337aa1acdd655"
+    },
+    {
+      "word": "cash",
+      "meanings": [
+        "현금"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/cash.png",
+      "source_png_sha256": "87c554dcf9032da9593075452a61df05e9d05214c301294d7625e0559c08697c",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/cash.webp",
+      "runtime_sha256": "1f694b407faa280cf366aab431b419645acfd875b7ddcc994bd55c7950c72917"
+    },
+    {
+      "word": "catch",
+      "meanings": [
+        "잡다"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/catch.png",
+      "source_png_sha256": "10d42af86262a45c73aa31ae8110e6eb3af9647be93154d4d200b6089eafc86a",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/catch.webp",
+      "runtime_sha256": "4907b6b3577c8825b02b180db8e8e8aa666403584ea8f6e647c628d0158250a0"
+    },
+    {
+      "word": "chair",
+      "meanings": [
+        "의자"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/chair.png",
+      "source_png_sha256": "87ec5a1649f51d9f9c20a7b29cc6585b751d32ce086b9051dacc80025e41f367",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/chair.webp",
+      "runtime_sha256": "ba9c3d215ca017b0114503718a54f0a05e9c8b4cb5524fa2d9fbe83741761db3"
+    },
+    {
+      "word": "child",
+      "meanings": [
+        "아이"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/child.png",
+      "source_png_sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/child.webp",
+      "runtime_sha256": "313c49eb537df2c0c9081c966e06950dc92b8ab5aa7806196290e3aa50d9ba1a"
+    },
+    {
+      "word": "cloud",
+      "meanings": [
+        "구름"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/cloud.png",
+      "source_png_sha256": "2827d73742a27d4cd01dcaeb38d4676ceb76b7ec875b2bb94d292dbfeab52e13",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/cloud.webp",
+      "runtime_sha256": "bcd8843614c7c97555053459631c8ffe223d45b6e56d431ec1a8ed25fc904b33"
+    },
+    {
+      "word": "cook",
+      "meanings": [
+        "요리하다"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/cook.png",
+      "source_png_sha256": "913b3746b5cad2b7f1b4126d4aa1df207776e050fa2b66ebb689642096b249c6",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/cook.webp",
+      "runtime_sha256": "7fc4cdfbabb6e4d537deae814283df25fb1cb3a4cc397d7a0d429d2e561e1e45"
+    },
+    {
+      "word": "cream",
+      "meanings": [
+        "크림"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/cream.png",
+      "source_png_sha256": "b0b6b99da10a486544d37e812f028fb389dc38ccac1ddd67982ed55b0b04b7af",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/cream.webp",
+      "runtime_sha256": "e04769f22c35debe58762d11f40286204cbc9d729a5cafcd992d3db4606957fa"
+    },
+    {
+      "word": "football",
+      "meanings": [
+        "축구공"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/football.png",
+      "source_png_sha256": "debfa5858ead8b0c1c5ba29c2d05472c48efba676949eac35c5b447bbb0f6534",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/football.webp",
+      "runtime_sha256": "541873806ccc6c0e59047dcfcfa6e2bc83440037a553da927d7ada3a0509a4d9"
+    },
+    {
+      "word": "library",
+      "meanings": [
+        "도서관"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/library.png",
+      "source_png_sha256": "5f144a1217c22cb8fa15d434f11b7f0acada92fe4440720907f3a0711593e8a8",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/library.webp",
+      "runtime_sha256": "8b8cfa9e1e7c9ab85dea06e68c0b324a55931cdae02fe7013045eaa67bc07a33"
+    },
+    {
+      "word": "marathon",
+      "meanings": [
+        "마라톤"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/marathon.png",
+      "source_png_sha256": "ee31e657a738b41553e9563c8b76aa41fc527ba10009f6931d7111dc4d4af85b",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/marathon.webp",
+      "runtime_sha256": "73d95fedee7fd9ffacbe7037422b7a5e2f4916bd7e21ab0979a7400124d7629f"
+    },
+    {
+      "word": "money",
+      "meanings": [
+        "돈"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/money.png",
+      "source_png_sha256": "871367f6143752d03306c072dc526be875d3ad7181f86ba21c14319f1d704765",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/money.webp",
+      "runtime_sha256": "78abc9eb82b06e6c728743fe2ac73a071b060d1ee6c755dc255e97310b126c0f"
+    },
+    {
+      "word": "pants",
+      "meanings": [
+        "바지"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/pants.png",
+      "source_png_sha256": "de26e6fc2725560667fe99df87f066235cf0b747927ac682050795d8ddb2d4f5",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/pants.webp",
+      "runtime_sha256": "60badd4e0f87bb698a8fed94deff63d697628e5b14ca8e466bbdddc6dae45c4f"
+    },
+    {
+      "word": "point",
+      "meanings": [
+        "가리키다"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/point.png",
+      "source_png_sha256": "da3b4620fadda5dc685e82623f465925ce141706949fa8235325883a0b947fbc",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/point.webp",
+      "runtime_sha256": "f12e4426118c254c8aa722e894a59fedaac158b20f29418c55fabd82adc13ad9"
+    },
+    {
+      "word": "sandwich",
+      "meanings": [
+        "샌드위치"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/sandwich.png",
+      "source_png_sha256": "dd0ded53f2f44f02bac1717b3ce2ef2e4f1aff57d99ba608b4fe60eda9007cab",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/sandwich.webp",
+      "runtime_sha256": "ca517284a4aee224aeb11b2dd7a7867ec8187b5467601a70759e39cb42aaa0ab"
+    },
+    {
+      "word": "skirt",
+      "meanings": [
+        "치마"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/skirt.png",
+      "source_png_sha256": "61a7dc0948c32bbb3715d61b88de11c2f55c246cee66c7706ba544300b73177f",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/skirt.webp",
+      "runtime_sha256": "88ba81a8c13bf14362a4f26ada7fb6b5d37e6da8b418f72e70bb859216c04a52"
+    },
+    {
+      "word": "textbook",
+      "meanings": [
+        "교과서"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/textbook.png",
+      "source_png_sha256": "15e04bbb158b88fe7d12a0c4f7aa83bab37cad1ff044ef6ca1c88c32b28aa0d0",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/textbook.webp",
+      "runtime_sha256": "c4df03be325e243e9f881bb47890c08f4088287330a7d45e85b78826500dde84"
+    },
+    {
+      "word": "tooth",
+      "meanings": [
+        "이"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/tooth.png",
+      "source_png_sha256": "2a2d178e45152af08037a3e2536d7fea98ad01b77cc14da2ec99b798240691bc",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/tooth.webp",
+      "runtime_sha256": "c1508fab965fa445fe885fbf426810dcabebf94bbea8caa3d821c31695abb6bd"
+    },
+    {
+      "word": "walk",
+      "meanings": [
+        "걷다"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/walk.png",
+      "source_png_sha256": "6ac8f4cc90ef7feb860bfbe4a466c62f749c86a58f2f1d4ee557b3efd42d79da",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/walk.webp",
+      "runtime_sha256": "25e98ae329e9aec18c414030294ce0da08b91a478e69b4eb4b8d8ab98ada6894"
+    },
+    {
+      "word": "wash",
+      "meanings": [
+        "씻다"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/wash.png",
+      "source_png_sha256": "063e456838275ea818e41ff27523743b77415583acb5b2765e0ed0fff862f5ed",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/wash.webp",
+      "runtime_sha256": "9a795ced5677879cbc445f1e72a4802a105acc4a6b4bf2cc0d35f25d02c8770d"
+    },
+    {
+      "word": "watermelon",
+      "meanings": [
+        "수박"
+      ],
+      "source_png": "art-src/game/phonics-new-r34/assets/watermelon.png",
+      "source_png_sha256": "df1dae45104d00f9df8fb4c3cb64d20ff91aa36e485fbf18c5794c9bcc712a1a",
+      "runtime_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r34/watermelon.webp",
+      "runtime_sha256": "59c52cf9cf34c75472f8fb43a17d818da4d7d1f524d828308ed67026c6176b03"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-book-resume.png",
+      "sha256": "a199078196c95ded74d068cff90b811ff51b5d707b2be5c8d96f3c6ed0768849"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "4f62f03bf36ba0cf9c5dc86bfc29bf2430c96c2f91dd64840d66714a1d4dd4a3"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-gallery-1.png",
+      "sha256": "118532c8c1196d5c2ab6221a3e1ca01e5776e50201c8016b1e63a02635debe2c"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "0b0f372742ad261ea33f043283f17c09c3bc7bb794fe6d4bf8de2e1825dea2a0"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-listen.png",
+      "sha256": "3ba59762278f21e6f15b731e511442d9242f31e11851355aced9bccb6f866c8b"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-read-match.png",
+      "sha256": "c9f8a3aa0d7f78e7fa093e924ec4f14a85a84bc024de6a4324ed6d704430ccb4"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-read-pick.png",
+      "sha256": "5f2fb2c4e3cfef4d43718d606b9808be37cc39c6fce26c87674721b9495ff87f"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-repeat.png",
+      "sha256": "4ba075be6afe74ae317abdad0ca76fff0b465aeb5ebf7c335a9a5f7cdd7ca637"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-spell-pick.png",
+      "sha256": "349bd42b4c18c1eda013ecae31291ac834ee1393de0264314b8e6ff775604ec6"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1024x768-reduced-word-change.png",
+      "sha256": "774dbb0e7128d9955204a60846fb686cc032eed99922728f0ea04189066b2c9b"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-book-resume.png",
+      "sha256": "5c74295b79908096f9ae67c9e91ee78c7428432d377369d9fe7fb395f0e63418"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "3e0f5920a176729d582d7dc6e24303977940016c26f64b024af454d3f3a9c03b"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-gallery-1.png",
+      "sha256": "ff75932e3fcad0a3d5e7ae0dc759ec4a7c89dd4312160e93f27eee39f2b3fbf8"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "72ccb1989e73bb20fae90d717474d8ce4a093ff9ffcc46da9c410d7850f0a149"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-listen.png",
+      "sha256": "2cd21690a8f7f6d10a8b65c25353452ae43f10fe957614ea8eb13fddc5ed3e9a"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-read-match.png",
+      "sha256": "fbab6791408e7a936453a590c48c417a81b074cdc125ee28040d7a1c657edf93"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-read-pick.png",
+      "sha256": "8ff41c2a342229dcd1f30fee67d38c9954ae8b124099b9ee7ed2968dc8c7a4bb"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-repeat.png",
+      "sha256": "25416030a130eefec030ae5bfb191b73ee434e915ecf359ada1e728da859cac3"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-spell-pick.png",
+      "sha256": "90edcea5bc9bc37ba1d273a14aabe886191c676b4c595a4064372c435526e7f8"
+    },
+    {
+      "path": "output/phonics-new/r34/browser/1180x820-reduced-word-change.png",
+      "sha256": "f2de172d74f9f82ecef1c41ac9e66902e04acb2af032ca50d9cff7c9760943b6"
+    }
+  ]
+}
