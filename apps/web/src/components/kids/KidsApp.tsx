@@ -49,6 +49,7 @@ import { useWordScenes } from './papercut/motion/day/useWordScenes'
 import type { PlayMotionView } from '@/lib/play-content/motion-places'
 import { usePlayArt } from '@/lib/play-device/art-mode'
 import { PaperHome } from './papercut/PaperHome'
+import { homeIslandId } from './papercut/game-art/home-layers'
 import { PaperMap } from './papercut/PaperMap'
 import { PaperTrail } from './papercut/PaperTrail'
 import { bookPageCovers, PaperComplete, parseCell } from './papercut/PaperComplete'
@@ -223,7 +224,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     const blocked = () => { if (timeBlocked) sayGoodbye(); else if (complete) openBook(); else openAdult() }
     return <>
       <PapercutRoot screen="home" inert={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || undefined}>
-        <PaperHome course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
+        <PaperHome islandId={homeIslandId(expansion?.islands ?? [], expansion?.currentUnitId)} course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
           todayBookCover={book ? bookPageCovers(book.pages, flatArt).find(src => !parseCell(src)) ?? null : null}
           onTodayBook={() => { const today = document.querySelector<HTMLButtonElement>('[data-destination="today-book"]'); if (today) today.click(); else openBook() }}
           onBooks={openBook}

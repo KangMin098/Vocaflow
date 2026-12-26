@@ -5,7 +5,7 @@ import type { AnchorHTMLAttributes, ImgHTMLAttributes } from 'react'
 export default function NextElement(props: AnchorHTMLAttributes<HTMLAnchorElement> & ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean; fill?: boolean }) {
   const { priority: _priority, fill: _fill, ...native } = props
   void _priority; void _fill
-  if (native.href) return <a {...native} onClick={event => event.preventDefault()} />
+  if (native.href) return <a {...native} onClick={event => { native.onClick?.(event); event.preventDefault() }} />
   // eslint-disable-next-line @next/next/no-img-element
   return <img {...native} alt={native.alt ?? ''} />
 }

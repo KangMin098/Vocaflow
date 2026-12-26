@@ -19,8 +19,22 @@
   "accepted_artworks": 2,
   "delivered_files": 4,
   "runtime_registered": true,
-  "app_connected": false,
+  "app_connected": true,
+  "app_connected_round": 29,
+  "app_verification": {
+    "fixture_only": true,
+    "landscape_sizes": [[1024, 768], [1180, 820], [1194, 834]],
+    "normal_and_reduced_motion": true,
+    "browser_configurations": 31,
+    "browser_failures": 0,
+    "network_writes": 0,
+    "runtime_errors": 0,
+    "unexpected_missing_files": 0,
+    "checks": ["published current-unit membership", "Sound default", "paired fallback for a missing registry entry or failed Letter image", "existing SVG fallback", "64px primary targets and touch callbacks"],
+    "artwork_bytes_unchanged": true,
+    "evidence": "output/play-home-island/r29/results.json"
+  },
   "reuse_at_app_connection": ["home1-front", "existing buildings", "existing props", "existing characters"],
-  "remaining": ["Select Letter-island home layers from the current published island", "Verify the actual home composition and touch behavior at landscape pad sizes"],
+  "remaining": [],
   "not_performed": ["DB or Storage writes", "main integration", "push", "authenticated production checks"]
 }
