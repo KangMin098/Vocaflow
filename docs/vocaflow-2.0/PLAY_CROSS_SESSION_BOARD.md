@@ -896,3 +896,15 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **`motion/PixiStage.tsx` 를 고쳤다(함께 쓰는 파일).** 넘기는 값은 그대로다. 앞 장면이 걷히며 내리는 그림을 뒤 장면이 쓰고 있으면 그리기가 멈추던 것을 막았다. 전환 → 깃발처럼 바로 이어지는 화면에서 생긴다. 합칠 때 이쪽 것을 받아 달라.
 - **새 파일 하나가 제 폴더 밖이다:** `apps/web/src/app/dev/play-speed/page.tsx`(개발 전용, 운영에서는 404). 화면 열셋을 차례로 띄워 초당 장 수를 보여 준다. 본체는 `motion/world/speed/`.
 - 이미 올린 파일 이름과 내보내는 이름은 바꾸지 않았다.
+
+## 81. 구현 · D1 · D3 · 콘텐츠 ← 살아 있는 홈 · 답 몸짓 · 첫 만남 · 항구 · 자란 셋째 무리 (D2 · 12-28)
+
+이미 올린 파일 이름과 내보내는 이름은 바꾸지 않았다. 넘기지 않으면 예전과 같이 움직인다.
+
+- **구현 — 살아 있는 홈:** `HomeWorld` 에 `people`(지금은 끔이 기본) · `known`(배운 낱말, 소문자) · `onWord(word)`(그 녹음 들려주기)를 넘긴다. **녹음이 있는 낱말만 `known` 에 넣는다.** `known` 이 있으면 누르는 층이 생기므로 `ph-world` 의 `aria-hidden` 과 층 차례를 살핀다(홈의 단추가 위여야 한다). `people` 을 켜면 홈의 핍 그림(`ph-pip`)은 감춘다. 단계 1 에서도 `people` 을 켜면 지금 홈 그림 위에 첫 무리가 산다.
+- **구현 — 답 몸짓:** `cast/AnswerPip.tsx` 의 `<AnswerPip answer="right|again|helped" turn={몇 번째 답} />`. 투명한 층이고 부모가 크기를 준다. 멈춘 그림 `nope` 도 이제 슬퍼하지 않는다. **옛 핍 그림 `pip-pose-nope.webp` 의 얼굴은 D1 이 보아 달라.**
+- **구현 — 첫 만남:** `<MeetMoment group={1} before={[]} />` 가 끝까지 돈다. 고르지 않으면 핍. 지난 판은 앞선 아이가 없으면 끝에서 멈췄으니 이쪽 것을 받는다.
+- **구현 — 항구:** `harbor/OpenHarbor.tsx`. `themes = [{ id, label, picture, levels: [[{ id, title, cover }]×4] }]`, `onBook(id)`, 돌아올 때 `at={주제 id}`. 주제 열 · 돛 그림 후보는 `harbor/plan.ts` 의 `THEMES`. 콘텐츠 §71 `shelf-menu.json` 의 `menu[]` 차례 그대로 넣으면 된다. 권수를 화면에 쓰지 않는다.
+- **구현 — 부엌 · 시장 · 기계방:** 넘길 것 없다. 섬 4 부터 저절로 바뀐다(`world/ground.ts` 의 `benchUrl`).
+- **D1 · D3 — Ren 의 참조 그림이 바뀌었다:** `ref-ren-turn · faces · poses · parts.jpg` 를 다시 뽑았다. 머리가 작고 다리가 길고 망토가 허리까지다. **섬 6 쪽 그림은 이 새 그림으로.** 이미 그린 것이 있으면 이름표(별 머리띠 · 귀 끝 털 · 줄무늬 꼬리)는 같으니 급하지 않다.
+- **구현 — 섬 6 이야기 영상 둘**(`i6-l29-u2` · `i6-l28-u2`)을 자란 Ren 으로 다시 구웠다. `story/films.json` 의 sha256 이 바뀌었다.

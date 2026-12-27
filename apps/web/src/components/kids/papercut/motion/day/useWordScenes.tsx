@@ -15,7 +15,7 @@ import { moveArt } from '../life/move-art'
 import type { SlotScene } from '../thing/ThingMoment'
 import type { BeastSpec, PuppetSpec, RideSpec, WearSpec } from '../thing/parts'
 import { useArrival } from './passage'
-import { groundUrl } from '../world/ground'
+import { benchUrl, groundUrl } from '../world/ground'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
 
 const P = '/kids/papercut'
@@ -78,7 +78,7 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
   // 뒤는 지금 걷는 섬의 것으로 바뀐다(world/ground). 데울 때도 같은 것을 데운다
   if (s.scene === 'weather' && s.word === 'snow') return { code, images }
   const room = s.scene !== 'color' && s.scene !== 'size'
-  return { code, images: images.map(u => groundUrl(groundUrl(room ? groundUrl(u, 'room') : u, 'sky'), 'field')) }
+  return { code, images: images.map(u => benchUrl(groundUrl(groundUrl(room ? groundUrl(u, 'room') : u, 'sky'), 'field'))) }
 }
 function plainAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
   const pip = Object.values(PIP), pic = (...w: string[]) => w.flatMap(x => (art[x] ? [art[x]] : []))

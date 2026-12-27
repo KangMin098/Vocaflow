@@ -7,6 +7,7 @@ import { stageAct, type Back } from '../home/act'
 import { cutHome } from '../home/parts'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
+import { worldTier } from '../world/air'
 import { pictureCut, type PictureRef } from '../picture'
 import { BEASTS, RIDES, THING_SEQUENCES, cutBeast, cutDoor, cutRide, cutSnack, type BeastSpec, type BeastWord, type RideSpec, type RideWord, type SnackWord } from './parts'
 
@@ -25,7 +26,10 @@ export function buildRideScene(ctx: SceneContext, io: ShellIO, input: { assets: 
     const tree = cutHome(PIXI, tex(A.home)), bits = makeBodyKit(PIXI, tex(A.pip)).sprite, far = new PIXI.Container(), way = new PIXI.Graphics(), marks = new PIXI.Graphics(), wave = new PIXI.Graphics(), car = (input.picture ? pictureCut(PIXI, sheet, input.picture) : cutRide(PIXI, sheet))(w as RideWord, 0.5, 1), k = fitH(car, spec.h), own = shade(ctx, car.texture.width * k * 0.42, 0x20242c)
     const trees = (['crownA', 'pine', 'crownB', 'crownA'] as const).map((c, i) => { const box = new PIXI.Container(), stem = tree('trunk', 0.5, 1), top = tree(c, 0.5, 1), t = c === 'pine' ? 0.5 : 0.9; stem.scale.y *= t; top.y = c === 'pine' ? -84 : -300 * t + 116; box.addChild(stem, top); box.scale.set(0.7); box.y = 584; far.addChild(box); return { box, at: 60 + i * 600 } })
     const water = spec.way === 'water', low = 1700
-    if (water) way.rect(-1600, 590, 4500, low).fill(0x6fc3e6).rect(-1600, 590, 4500, 12).fill(0xffffff)
+    if (water && worldTier() > 1) { // 단계 2 · 3: 종이를 오린 물결 네 겹. 단계 3 은 바느질까지
+      const t3 = worldTier() === 3, tones = t3 ? [0x7f9ad6, 0x5f86c4, 0x4672b0, 0x355e9c] : [0x84cfe8, 0x62bfe0, 0x45abd2, 0x3396c2]
+      tones.forEach((c, i) => { const y = 584 + i * 50, half = 74 + i * 10, line = () => { way.moveTo(-1600, y + 10); for (let x = -1600; x < 2900; x += half * 2) way.quadraticCurveTo(x + half, y - 20 - i * 2, x + half * 2, y + 10) }; line(); way.lineTo(2900, low).lineTo(-1600, low).closePath().fill({ color: 0x1c3f66, alpha: 0.22 }); way.moveTo(-1600, y + 16); for (let x = -1600; x < 2900; x += half * 2) way.quadraticCurveTo(x + half, y - 14 - i * 2, x + half * 2, y + 16); way.lineTo(2900, low).lineTo(-1600, low).closePath().fill(c); if (t3 && i) for (let x = -1590; x < 2890; x += 30) { const u = ((((x + 1600) % (half * 2)) + half * 2) % (half * 2)) / (half * 2), yy = y + 30 - 4 * u * (1 - u) * 15; way.roundRect(x, yy, 15, 4, 2).fill({ color: 0xf6ead0, alpha: 0.8 }) } })
+    } else if (water) way.rect(-1600, 590, 4500, low).fill(0x6fc3e6).rect(-1600, 590, 4500, 12).fill(0xffffff)
     else if (spec.way === 'rail') way.rect(-1600, 612, 4500, 64).fill(0xc9a877).rect(-1600, 612, 4500, 7).fill(0xe7cfa4)
     else way.rect(-1600, 590, 4500, 118).fill(0x6c7280).rect(-1600, 590, 4500, 9).fill(0xe9e4d8).rect(-1600, 699, 4500, 9).fill(0xe9e4d8)
     d.world.addChild(far, way, marks); if (!water) d.world.addChild(own); const PIPX = 1130, pipShade = shade(ctx, 58, 0x20242c)

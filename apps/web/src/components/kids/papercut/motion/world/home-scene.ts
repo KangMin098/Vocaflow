@@ -6,19 +6,23 @@ import { ambientScale, seeded, type Feature } from '../core'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { pipRig } from '../rig/pip-rig'
-import { rest } from '../grow/stances'
+import { clamp, ease, hump, moveArm } from '../grow/stances'
+import { liveAct, lifeNow } from './home-life'
+import { firstKnown, landTargets, MARK_WORDS, partAt, PART_WORDS, pick, TOUCH_S, type Knows, type Part, type Target } from './home-touch'
 import { castSheet } from '../grow/cast'
 import { companions, leadNow } from '../grow/growth'
 import { dimmed, HOME, LAMPS, LIGHTS, MARKS, scaleAt, WEATHER_LIGHT, type HomeTime, type HomeWeather } from './home-plan'
 
-export type HomeSceneInput = { tier: 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다(홈의 핍 자리를 DOM 이 그리면 끈다) */ people?: boolean; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
+/** touch: 화면의 한 점을 눌렀을 때. 아는 낱말로 답할 수 있으면 그것이 움직이고 낱말과 글이 뜰 자리(화면 좌표)를 돌려준다 */
+export type HomeHandle = SceneHandle & { touch: (sx: number, sy: number, knows: Knows) => { word: string | null; x: number; y: number } | null }
+export type HomeSceneInput = { /** 1 은 지금 홈의 그림 세 장 위에 주인공만 산다 */ tier: 1 | 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다(홈의 핍 자리를 DOM 이 그리면 끈다) */ people?: boolean; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
 const TAU = Math.PI * 2, wrap = (v: number, a: number, b: number) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a))
 
-export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): Promise<SceneHandle> {
+export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): Promise<HomeHandle> {
   const { PIXI, root, size, reduced } = ctx, { tier } = input, B = input.base ?? '/kids/papercut', w = (n: string) => `${B}/world/${n}.webp`, p = (n: string) => `${B}/${n}.webp`
-  const time = tier === 3 ? input.time ?? 'day' : 'evening', weather = tier === 3 ? input.weather ?? 'clear' : 'clear', L = LIGHTS[time], WL = WEATHER_LIGHT[weather], marks = Math.min(MARKS.length, Math.max(0, input.marks))
+  const base = tier === 1, time = tier === 3 ? input.time ?? 'day' : 'evening', weather = tier === 3 ? input.weather ?? 'clear' : 'clear', L = LIGHTS[time], WL = WEATHER_LIGHT[weather], marks = Math.min(MARKS.length, Math.max(0, base ? 0 : input.marks)), bare = base || !!input.clear
   const people = input.people ? [leadNow(), ...companions()] : []
-  const U = { sky: w(tier === 3 ? 'home3-paper' : 'home2-sky'), back: w(tier === 3 ? 'home3-back' : 'home2-back'), mid: w(tier === 3 ? 'home3-mid' : 'home2-mid'), front: w('home2-front'), light: w('light'), boat: w('prop-boat'), pin: w('prop-pinwheel'), sails: w('mark-sails'), ca: p('map-cloud-a'), cb: p('map-cloud-b'), cc: p('map-cloud-c'), gull: p('prop-gull'), fly: p('prop-butterfly') }
+  const U = { sky: base ? p('home1-far') : w(tier === 3 ? 'home3-paper' : 'home2-sky'), back: w(tier === 3 ? 'home3-back' : 'home2-back'), mid: base ? p('home1-mid') : w(tier === 3 ? 'home3-mid' : 'home2-mid'), front: base ? p('home1-front') : w('home2-front'), light: w('light'), boat: w('prop-boat'), pin: w('prop-pinwheel'), sails: w('mark-sails'), ca: p('map-cloud-a'), cb: p('map-cloud-b'), cc: p('map-cloud-c'), gull: p('prop-gull'), fly: p('prop-butterfly') }
   const extra = [1, 2, 3, 4].map(i => w(`prop-flag-${i}`)), mark = Array.from({ length: marks }, (_, i) => w(`mark-${i + 1}`)), lit = tier === 3 ? [w('home3-key'), w('home3-cool'), w('prop-lamp')] : [], bodies = people.length ? [p('body/body-atlas'), ...people.flatMap(x => (x === 'pip' ? [] : [castSheet(x)]))] : []
   const urls = [...Object.values(U), ...extra, ...mark, ...lit, ...bodies]; await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), rnd = seeded(17)
@@ -51,7 +55,7 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
     for (let i = 0; i < 9; i++) { const g = glow(sky, L.orb.x + (i % 2 ? 18 : -14), HOME.horizon + 12 + i * i * 2.6, 70 + i * 16, L.orb.kind === 'sun' ? 0xffe0a4 : 0xc8dcff, 0.5 * L.orb.glow * (1 - WL.veil), 5 + i * 0.8); g.label = 'shine' }
   }
   const shine = sky.children.filter(c => c.label === 'shine')
-  const clouds = [[U.ca, 250, 118, 0.62, 5], [U.cb, 760, 116, 0.44, 8], [U.cc, 1230, 186, 0.52, 6.5], ...(tier === 3 ? [[U.ca, 1480, 250, 0.34, 4], [U.cb, 520, 232, 0.32, 3.4]] : [])].map(([u, x, y, k, v]) => {
+  const clouds = (base ? [] : [[U.ca, 250, 118, 0.62, 5], [U.cb, 760, 116, 0.44, 8], [U.cc, 1230, 186, 0.52, 6.5], ...(tier === 3 ? [[U.ca, 1480, 250, 0.34, 4], [U.cb, 520, 232, 0.32, 3.4]] : [])]).map(([u, x, y, k, v]) => {
     const c = new PIXI.Container(), t = tex(u as string), k_ = (k as number) * (420 / t.width), sh = sp(u as string), s = sp(u as string); sh.position.set(9 / k_ * (k as number), 14 / k_ * (k as number)); sh.tint = 0x4a3a66; sh.alpha = 0.24; s.tint = tier === 3 ? dimmed(time === 'night' ? 0x8fa0d6 : time === 'evening' ? 0xffd2c0 : 0xffffff, WL.dim) : 0xffffff; c.addChild(sh, s); c.scale.set(k_); c.position.set(x as number, y as number); sky.addChild(c); return { c, x: x as number, v: v as number }
   })
   const veil = new PIXI.Graphics().rect(0, 0, HOME.w, HOME.h).fill(weather === 'snow' ? 0xdfe8f4 : 0x7f8fae); veil.alpha = WL.veil; if (WL.veil) sky.addChild(veil)
@@ -59,16 +63,17 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
   // ── 먼 언덕과 마친 섬의 상징물 ──
   const tint = (c: number) => (tier === 3 ? dimmed(c, WL.dim) : 0xffffff), back = slice(full(U.back), tier === 3 ? 206 : 338, 620); back.tint = tint(L.back); world.addChild(back)
   const far = new PIXI.Container(); world.addChild(far); let sails: Sprite | null = null
+  const markC: Container[] = []
   mark.forEach((u, i) => {
     const m = MARKS[i], s = sp(u, 0.5, 1), k = m.h / s.texture.height, c = new PIXI.Container(); c.position.set(m.x, m.y); c.scale.set(k)
     // 또렷한 그림자 한 겹: 같은 꼴을 오른쪽 아래로 밀어 눕힌다
     const sh = sp(u, 0.5, 1); sh.tint = 0x1d3a3c; sh.alpha = tier === 3 ? 0.22 : 0.3; sh.position.set(13, 7); c.addChild(sh, s); s.tint = tint(tier === 3 ? L.back : 0xffffff)
     if (i === 3) { sails = sp(U.sails); sails.tint = s.tint; sails.position.set((0.6169 - 0.5) * s.texture.width, -s.texture.height * (1 - 0.1763)); sails.scale.set(1.5); if (L.lamp && tier === 3) c.addChild(sails); else { sails.position.set(m.x + sails.x * k, m.y + sails.y * k); sails.scale.set(1.5 * k) } }
     if (tier === 3 && L.lamp) glow(c, 0, -s.texture.height * 0.3, 150, 0xffb648, 0.32 * L.lamp)
-    far.addChild(c)
+    far.addChild(c); markC.push(c)
   })
   // 등불이 없는 때는 먼 언덕과 상징물도 한 장이다(도는 날개만 따로)
-  if (!(tier === 3 && L.lamp)) { const flat = slice(bake(back, far), tier === 3 ? 206 : 60, 620); world.addChild(flat); if (sails) world.addChild(sails) }
+  if (base) { back.visible = false } else if (!(tier === 3 && L.lamp)) { const flat = slice(bake(back, far), tier === 3 ? 206 : 60, 620); world.addChild(flat); if (sails) world.addChild(sails) }
   const mist = Array.from({ length: tier === 3 ? 4 : 0 }, (_, i) => { const s = sp(U.light); s.position.set(200 + i * 420, 430 + (i % 2) * 34); s.width = 900; s.height = 130; s.tint = time === 'night' ? 0x9db4e6 : 0xfff4e4; s.alpha = L.mist * 0.7; world.addChild(s); return { s, x: 200 + i * 420, v: i % 2 ? 7 : -5 } })
 
   // ── 땅 ──
@@ -80,29 +85,29 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
   const shades = clouds.slice(0, 3).map((c, i) => { const s = sp(U.light); s.width = 620; s.height = 150; s.position.set(c.x, 610 + i * 120); s.tint = tier === 3 ? 0x12305a : 0x1f5a2a; s.alpha = (tier === 3 ? 0.22 : 0.3) * (time === 'night' && tier === 3 ? 0.4 : 1); world.addChild(s); return { s, x: c.x - 160 + i * 90, v: c.v * 2.2 } })
   const things = new PIXI.Container(); world.addChild(things)
   const cast = (x: number, y: number, rx: number, a = 0.3) => things.addChild(new PIXI.Graphics().ellipse(x + rx * 0.5, y + 2, rx, rx * 0.2).fill({ color: 0x143222, alpha: a }))
-  const boat = sp(U.boat, 0.5, 0.8); boat.scale.set(0.3); boat.tint = tint(L.ground); boat.position.set(1494, 664); things.addChild(boat); if (tier === 3 && L.lamp) glow(boat, 0, -40, 150, 0xffbf5a, 0.5 * L.lamp)
+  const boat = sp(U.boat, 0.5, 0.8); boat.scale.set(0.3); boat.tint = tint(L.ground); boat.position.set(1494, 664); things.addChild(boat); boat.visible = !base; if (tier === 3 && L.lamp) glow(boat, 0, -40, 150, 0xffbf5a, 0.5 * L.lamp)
 
   // ── 깃발 줄 둘 · 바람개비 ──
   type Line = { a: [number, number]; b: [number, number]; sag: number; rope: Graphics; flags: Sprite[]; k: number }
-  const lines: Line[] = ((input.clear ? [] : [[[1010, 700], [1190, 560], 26, 5], [[60, 612], [330, 640], 44, 7]]) as [[number, number], [number, number], number, number][]).map(([a, b, sag, n]) => {
+  const lines: Line[] = ((bare ? [] : [[[1010, 700], [1190, 560], 26, 5], [[60, 612], [330, 640], 44, 7]]) as [[number, number], [number, number], number, number][]).map(([a, b, sag, n]) => {
     const k = scaleAt((a[1] + b[1]) / 2 + 80), pole = new PIXI.Graphics(); for (const [x, y] of [a, b]) { cast(x, y + 150 * k, 22 * k); pole.rect(x - 4 * k, y - 6, 9 * k, 156 * k).fill(tier === 3 ? dimmed(L.ground, 0.62) : 0xa9713c).rect(x - 4 * k, y - 6, 4 * k, 156 * k).fill({ color: 0xffe2b0, alpha: 0.35 }).circle(x + 0.5, y - 8, 7 * k).fill(0xffc64a) }
     const rope = new PIXI.Graphics(), flags = Array.from({ length: n }, (_, i) => { const s = sp(extra[i % 4], 0.5, 0.06); s.tint = tint(L.ground); return s }); things.addChild(pole, rope, ...flags); return { a, b, sag, rope, flags, k }
   })
-  const pins = (input.clear ? [] : [{ x: 716, y: 902, k: 0.7 }, { x: 800, y: 884, k: 0.52 }]).map(o => { cast(o.x, o.y, 18, 0.24); const stick = new PIXI.Graphics().rect(o.x - 3, o.y - 128 * o.k * 1.4, 6, 128 * o.k * 1.4).fill(tier === 3 ? dimmed(L.ground, 0.8) : 0xf2dcb4), s = sp(U.pin); s.scale.set(o.k * 0.72); s.position.set(o.x, o.y - 128 * o.k * 1.4); s.tint = tint(L.ground); things.addChild(stick, s); return s })
+  const pins = (bare ? [] : [{ x: 716, y: 902, k: 0.7 }, { x: 800, y: 884, k: 0.52 }]).map(o => { cast(o.x, o.y, 18, 0.24); const stick = new PIXI.Graphics().rect(o.x - 3, o.y - 128 * o.k * 1.4, 6, 128 * o.k * 1.4).fill(tier === 3 ? dimmed(L.ground, 0.8) : 0xf2dcb4), s = sp(U.pin); s.scale.set(o.k * 0.72); s.position.set(o.x, o.y - 128 * o.k * 1.4); s.tint = tint(L.ground); things.addChild(stick, s); return s })
 
   // ── 단계 3: 등불 ──
-  const pools: { s: Sprite; a: number; p: number }[] = []
+  const lampS: Sprite[] = [], pools: { s: Sprite; a: number; p: number }[] = []
   if (tier === 3) for (const [i, o] of LAMPS.entries()) {
-    const k = scaleAt(o.y), s = sp(w('prop-lamp'), 0.5, 0.97); cast(o.x, o.y, 26 * k); s.scale.set(k * 0.72); s.position.set(o.x, o.y); s.tint = tint(L.lamp ? dimmed(L.ground, 1.25) : L.ground); things.addChild(s)
+    const k = scaleAt(o.y), s = sp(w('prop-lamp'), 0.5, 0.97); cast(o.x, o.y, 26 * k); s.scale.set(k * 0.72); s.position.set(o.x, o.y); s.tint = tint(L.lamp ? dimmed(L.ground, 1.25) : L.ground); things.addChild(s); lampS.push(s)
     if (L.lamp) { const y = o.y - 270 * k * 0.72; for (const [x, yy, r, a, ry] of [[o.x, o.y + 6 * k, 250 * k, 0.5, 74 * k], [o.x, y, 120 * k, 0.75, 120 * k], [o.x, y, 34 * k, 1, 34 * k]]) pools.push({ s: glow(things, x, yy, r, 0xffb347, a * L.lamp, ry), a: a * L.lamp, p: i * 1.7 }) }
   }
 
   // ── 주인공과 곁 친구 ──
   const kit = people.length ? makeBodyKit(PIXI, tex(bodies[0])) : null
-  const walkers = people.map((who, i) => { const h = i ? 176 - i * 8 : 250, x = i ? 560 + (i - 1) * 104 : 330, y = i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { glow(things, x, y - h * 0.5, h * 0.62, 0xffdca0, 0.42, h * 0.66); r.view.tint = tint(dimmed(L.ground, 1.45)) } things.addChild(r.view); return { r, i, x, y } })
+  const walkers = people.map((who, i) => { const h = i ? 176 - i * 8 : 250, x = i ? 560 + (i - 1) * 104 : 330, y = i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { glow(things, x, y - h * 0.5, h * 0.62, 0xffdca0, 0.42, h * 0.66); r.view.tint = tint(dimmed(L.ground, 1.45)) } things.addChild(r.view); return { r, i, x, y, h, k: h / BODY_RIG.height } })
 
-  const front = slice(full(U.front), 718, HOME.h); front.tint = tint(L.near); front.width = HOME.w * 1.03; const front0 = -HOME.w * 0.015; world.addChild(front)
-  const fly = sp(U.fly); fly.scale.set(46 / fly.texture.width); fly.tint = tint(L.ground); const gulls = [0, 1].map(i => { const s = sp(U.gull); s.scale.set((i ? 42 : 60) / s.texture.width); s.tint = tint(L.back); sky.addChild(s); return s }); if (!input.clear && (!L.lamp || tier === 2) && (weather === 'clear' || weather === 'breeze')) world.addChild(fly)
+  const front = slice(full(U.front), base ? 600 : 718, HOME.h); front.tint = tint(L.near); front.width = HOME.w * 1.03; const front0 = -HOME.w * 0.015; world.addChild(front)
+  const fly = sp(U.fly); fly.scale.set(46 / fly.texture.width); fly.tint = tint(L.ground); const gulls = [0, 1].map(i => { const s = sp(U.gull); s.scale.set((i ? 42 : 60) / s.texture.width); s.tint = tint(L.back); s.visible = !base; sky.addChild(s); return s }); if (!bare && (!L.lamp || tier === 2) && (weather === 'clear' || weather === 'breeze')) world.addChild(fly)
   const flies = Array.from({ length: tier === 3 && L.lamp >= 1 && weather !== 'rain' && weather !== 'snow' ? 16 : 0 }, () => ({ s: glow(world, 0, 0, 15, 0xe8ff8a, 0.9), x: 160 + rnd() * 1200, y: 560 + rnd() * 380, p: rnd() * TAU, f: 0.3 + rnd() * 0.5 }))
 
   // ── 날씨 ──
@@ -116,7 +121,51 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
   const fit = (W: number, Hh: number) => { const k = Math.max(W / HOME.w, Hh / HOME.h); world.scale.set(k); world.position.set((W - HOME.w * k) / 2, Hh - HOME.h * k) }
   const now0 = size(); fit(now0.w, now0.h)
   let slow = true // 입자를 끄면 false
-  const tick = (_dt: number, now: number) => {
+
+  // ── 스스로 사는 주인공과 곁 친구, 누르면 한 낱말 ──
+  const burst = new PIXI.Graphics(); world.addChild(burst); let hit: { x: number; y: number; at: number; person: number; part: Part | null; id?: string; big: boolean } | null = null, clock = 0
+  const ends = (o: typeof hit) => !o || clock - o.at > TOUCH_S
+  const live = (t: number) => {
+    const touched = ends(hit) ? null : hit, u = touched ? (clock - touched.at) / TOUCH_S : 1
+    walkers.forEach(o => {
+      const l = lifeNow(t, o.i, time, weather, walkers.length > 1), P = o.r, J = P.joint, toward = o.i === 0 ? 1 : -1; P.reset(); const q = touched && l.act === 'sit' ? { ...liveAct(P, 'rest', 0, t), sx: 1, sy: 1 } : { sx: 1, sy: 1, ...liveAct(P, touched ? 'rest' : l.act, l.k, t, toward) }
+      if (touched && !reduced) {
+        const on = ease(u / 0.14) * (1 - ease((u - 0.72) / 0.28)), g = P.stage()
+        if (touched.person === o.i) { // 눌린 곳으로 답한다: 머리는 까딱까딱 · 손은 흔들흔들 · 발은 한 발 들기
+          if (touched.part === 'head') { J('head').rotation += 0.17 * Math.sin(u * 4 * Math.PI) * on; J('head').y -= 10 * hump(u / 0.3); P.face('happy') }
+          else if (touched.part === 'foot') { J('leg-upper-r').rotation -= 0.55 * on; J('leg-lower-r').rotation += (0.35 + 0.35 * Math.sin(u * 6 * Math.PI)) * on; J('body').rotation -= 0.06 * on; if (on > 0.3) P.eyes(true, 6, 13) }
+          else { P.front('arm-upper-l', true); moveArm(P, 'l', (g === 1 ? 1.6 : 1.9) + 0.22 * Math.sin(u * 8 * Math.PI) * on, 0.25, on); P.openHand('l', on > 0.3); P.face('happy') }
+          q.y -= (g === 1 ? 46 : 26) * hump((u - 0.04) / 0.24)
+        } else { // 다른 아이들은 그쪽을 본다. 주인공은 가리킨다
+          const d = touched.x < o.x ? -1 : 1; P.turn(0.9 * d * on); J('head').rotation += 0.07 * d * on + (touched.y < 420 ? -0.05 * d * on : 0); if (o.i === 0 && touched.person < 0 && touched.big) { const s = d > 0 ? 'r' : 'l'; P.front(`arm-upper-${s}`, true); moveArm(P, s, -d * (touched.y < 420 ? 2 : 1.35), -d * 0.12, on); P.hand(s, on > 0.4 ? 'point' : null) }
+        }
+      }
+      P.view.position.set(o.x + q.x * o.k, o.y + q.y * o.k); P.view.scale.set(o.k * (q.sx ?? 1), o.k * (q.sy ?? 1))
+    })
+    burst.clear(); if (touched && touched.person < 0 && !reduced && slow) { const e = clamp(u / 0.55), a = 1 - ease((u - 0.3) / 0.3); if (a > 0) { burst.ellipse(touched.x, touched.y, 20 + 74 * e, 20 + 74 * e).stroke({ width: 7 * (1 - e) + 1.5, color: 0xffffff, alpha: 0.85 * a }); for (let i = 0; i < 8; i++) { const q = (i / 8) * TAU + 0.3, d = 34 + 92 * ease(e); burst.ellipse(touched.x + Math.cos(q) * d, touched.y + Math.sin(q) * d + 40 * e * e, 11, 6).fill({ color: [0xffc64a, 0xff8f7a, 0x7fd0c4, 0xfff3d2][i % 4], alpha: a }) } } }
+  }
+  /** 눌린 소품이 한 번 폴짝한다. 걸음마다 제 크기를 새로 놓지 않는 것도 있어 준 만큼 도로 뺀다 */
+  const props: Record<string, () => Container[]> = { orb: () => [orb], boat: () => [boat], fly: () => [fly], pin: () => pins, flag: () => lines.flatMap(l => l.flags), lamp: () => lampS, mill: () => (sails ? [sails] : []), ...Object.fromEntries(gulls.map((g, i) => [`gull${i}`, () => [g]])), ...Object.fromEntries(clouds.map((c, i) => [`cloud${i}`, () => [c.c]])), ...Object.fromEntries(markC.map((c, i) => [`mark${i}`, () => [c]])) }
+  let gave: { list: Container[]; sx: number; sy: number } | null = null
+  const giveBack = () => { if (gave) for (const c of gave.list) if (!c.destroyed) { c.scale.x /= gave.sx; c.scale.y /= gave.sy } gave = null }
+  const hop = () => { if (reduced || !hit?.id || ends(hit)) return; const u = (clock - hit.at) / TOUCH_S, list = (props[hit.id]?.() ?? []).filter(c => { if (hit!.id !== 'lamp' && hit!.id !== 'pin' && hit!.id !== 'flag') return true; const g = c.parent!.toLocal({ x: hit!.x, y: hit!.y }, world); return Math.abs(c.x - g.x) < 120 }), a = Math.sin(u * 5 * Math.PI) * (1 - u) ** 1.5 * 0.26; gave = { list, sx: 1 + a, sy: 1 - a * 0.6 + 0.12 * hump(u / 0.4) }; for (const c of list) { c.scale.x *= gave.sx; c.scale.y *= gave.sy } }
+  const here = (c: Container, dx = 0, dy = 0) => () => ({ x: c.x + dx, y: c.y + dy })
+  const targets: Target[] = [
+    ...(tier === 3 && !WL.veil ? [{ words: L.orb.kind === 'sun' ? ['sun', 'yellow'] : ['moon', 'night'], at: here(orb), rx: 92, ry: 92, id: 'orb' }] : []),
+    ...(base ? [] : [...gulls.map((g, i) => ({ words: ['bird'], at: here(g), rx: 60, ry: 46, id: `gull${i}` })), ...clouds.map((c, i) => ({ words: weather === 'rain' ? ['rain', 'cloud'] : ['cloud', 'white'], at: here(c.c), rx: 150, ry: 74, id: `cloud${i}` })), { words: ['boat', 'ship'], at: here(boat, 0, -30), rx: 66, ry: 70, id: 'boat' }]),
+    ...(bare ? [] : [{ words: ['butterfly', 'blue'], at: here(fly), rx: 54, ry: 48, id: 'fly' }, ...pins.map(p => ({ words: ['wind', 'toy'], at: here(p), rx: 62, ry: 70, id: 'pin' })), ...lines.map(l => ({ words: ['flag'], at: () => ({ x: (l.a[0] + l.b[0]) / 2, y: (l.a[1] + l.b[1]) / 2 + l.sag + 20 }), rx: Math.abs(l.b[0] - l.a[0]) / 2, ry: 74, id: 'flag' }))]),
+    ...markC.map((c, i) => ({ words: MARK_WORDS[i], at: () => ({ x: MARKS[i].x, y: MARKS[i].y - MARKS[i].h * 0.5 }), rx: Math.max(56, MARKS[i].h * 0.42), ry: MARKS[i].h * 0.62, id: i === 3 ? 'mill' : `mark${i}` })),
+    ...landTargets(tier, time, weather),
+  ]
+  const touch: HomeHandle['touch'] = (sx, sy, knows) => {
+    if (!ends(hit)) return null // 앞의 낱말이 끝난 뒤에
+    const x = (sx - world.x) / world.scale.x, y = (sy - world.y) / world.scale.y, out = (word: string | null, X: number, Y: number) => ({ word, x: world.x + X * world.scale.x, y: world.y + Y * world.scale.y })
+    for (const o of walkers) { const tall = o.h * (o.r.stage() === 3 ? 1.17 : 1.05), rel = (o.y - y) / tall; if (rel < -0.06 || rel > 1.06 || Math.abs(x - o.x) > o.h * 0.34) continue; const part = partAt(rel, o.r.stage()), word = firstKnown(PART_WORDS[part], knows); hit = { x: o.x, y, at: clock, person: o.i, part: word ? part : 'hand', big: false }; return out(word, o.x, o.y - tall - 18) }
+    const got = pick(targets, x, y, knows); if (!got) return null
+    const at = got.target.at(), wide = got.target.rx > 300; hit = { x: wide ? x : at.x, y: wide ? y : at.y, at: clock, person: -1, part: null, id: got.target.id, big: true }; const top = hit.y - (wide ? 40 : Math.min(120, got.target.ry)) - 24, tall = 62 / world.scale.y; return out(got.word, hit.x, world.y / world.scale.y + top < tall ? hit.y + Math.min(120, got.target.ry) + 8 + tall : top) // 화면 위에 걸리면 아래에
+  }
+  const tick = (dt: number, now: number) => {
+    clock += dt; giveBack()
     const A = reduced ? 0 : ambientScale(input.listening?.() ?? false, reduced), t = reduced ? 0 : now, wind = WL.wind
     clouds.forEach(o => { o.c.x = wrap(o.x + t * o.v * wind, -260, HOME.w + 260) }); shades.forEach(o => { o.s.x = wrap(o.x + t * o.v * wind, -420, HOME.w + 420) }); mist.forEach(o => { o.s.x = wrap(o.x + t * o.v, -460, HOME.w + 460) })
     stars.forEach(o => { o.g.alpha = L.star * (1 - WL.veil) * (0.55 + 0.45 * Math.sin(t * o.f + o.p)) }); shine.forEach((c, i) => { c.x = L.orb.x + Math.sin(t * 0.9 + i * 1.9) * (8 + i * 3) }); orb.rotation = L.orb.kind === 'sun' ? t * 0.04 : 0
@@ -129,12 +178,12 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
     // 앞 풀은 바람에 아주 조금 기운다
     front.skew.x = Math.sin(t * 0.8) * 0.006 * A * wind; front.x = front0 + Math.tan(front.skew.x) * (HOME.h - 640)
     { const u = t * 0.32; fly.position.set(960 + Math.sin(u * 2.1) * 120 + Math.sin(u * 5) * 18, 780 + Math.sin(u * 3.3) * 46); fly.scale.x = (46 / fly.texture.width) * (0.35 + 0.65 * Math.abs(Math.sin(t * 7))) * (Math.cos(u * 2.1) > 0 ? 1 : -1) }
-    gulls.forEach((s, i) => { s.visible = !(tier === 3 && time === 'night') && !WL.veil; const u = wrap(t * (22 + i * 6) + i * 700 + 300, -120, HOME.w + 500); s.position.set(u, 250 - i * 70 + Math.sin(t * 0.8 + i) * 16); s.rotation = Math.sin(t * 0.8 + i + 1.4) * 0.09 })
+    gulls.forEach((s, i) => { s.visible = !base && !(tier === 3 && time === 'night') && !WL.veil; const u = wrap(t * (22 + i * 6) + i * 700 + 300, -120, HOME.w + 500); s.position.set(u, 250 - i * 70 + Math.sin(t * 0.8 + i) * 16); s.rotation = Math.sin(t * 0.8 + i + 1.4) * 0.09 })
     flies.forEach(o => { o.s.visible = slow; o.s.position.set(o.x + Math.sin(t * o.f + o.p) * 60, o.y + Math.sin(t * o.f * 1.6 + o.p) * 30); o.s.alpha = 0.9 * Math.max(0, Math.sin(t * 1.4 * o.f + o.p * 3)) })
     drops.forEach((o, i) => { o.s.visible = slow || i % 3 === 0; if (weather === 'rain') { const v = 980 * o.z; o.s.position.set(wrap(o.x - t * v * 0.16, -20, HOME.w + 20), wrap(o.y + t * v, -40, HOME.h)); o.s.rotation = 0.16 } else if (weather === 'snow') o.s.position.set(wrap(o.x + Math.sin(t * 0.6 + o.p) * 34 + t * 8, -10, HOME.w + 10), wrap(o.y + t * 58 * o.z, -10, HOME.h)); else { o.s.position.set(wrap(o.x + t * 150 * o.z, -20, HOME.w + 20), wrap(o.y + Math.sin(t * 1.4 + o.p) * 60 + t * 26, 300, HOME.h)); o.s.rotation = t * 2 + o.p } })
     rings.forEach((o, i) => { const u = (t * 0.9 + o.p + i * 0.13) % 1; o.g.scale.set(0.2 + u); o.g.alpha = 0.7 * (1 - u) })
-    walkers.forEach(o => { o.r.reset(); rest(o.r, t + o.i * 0.9) })
+    live(t); hop()
   }
   tick(0, 0)
-  return { urls, tick, resize: fit, shed: (f: Feature) => { if (f === 'particles') { slow = false; fall = 0 } }, ambient: ['cloud', 'shade', 'flag', 'pinwheel', 'boat', 'mill', ...(tier === 3 ? ['mist', 'lamp', 'weather'] : [])], probe: () => ({ ambientScale: reduced ? 0 : ambientScale(input.listening?.() ?? false, reduced), particles: slow ? drops.length + flies.length : 0 }), destroy: () => { dt_?.destroy(true); baked.forEach(t => t.destroy(true)); walkers.forEach(o => o.r.view.destroy({ children: true })) } }
+  return { urls, tick, touch, resize: fit, shed: (f: Feature) => { if (f === 'particles') { slow = false; fall = 0 } }, ambient: ['cloud', 'shade', 'flag', 'pinwheel', 'boat', 'mill', ...(tier === 3 ? ['mist', 'lamp', 'weather'] : [])], probe: () => ({ ambientScale: reduced ? 0 : ambientScale(input.listening?.() ?? false, reduced), particles: slow ? drops.length + flies.length : 0 }), destroy: () => { dt_?.destroy(true); baked.forEach(t => t.destroy(true)); walkers.forEach(o => o.r.view.destroy({ children: true })) } }
 }

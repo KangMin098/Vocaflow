@@ -11,7 +11,7 @@ import type { SceneContext } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import { groupOf } from '../grow/cast'
 import { leadNow } from '../grow/growth'
-import { grounded, groundPair, groundUrl, oneSheet } from '../world/ground'
+import { benchUrl, grounded, groundPair, groundUrl, oneSheet } from '../world/ground'
 
 export type Ease = (t: number) => number
 export type Act = { draw: () => void; perform: (move: string, n: number, instant: boolean) => void }
@@ -30,7 +30,7 @@ export type Back = { kind: 'kitchen'; url: string } | { kind: 'room'; url: strin
 const LINE = { kitchen: 566, room: 600, field: 548 } as const
 
 export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Back; pip: string; sheet: string; height: number; plays: Readonly<Record<string, Sequence>>; /** 더 받을 그림 */ more?: string[] }, set: (d: Desk, sheet: Texture, tex: (url: string) => Texture) => Act): Promise<ShellHandle> {
-  const { PIXI, root, size, reduced } = ctx, B = input.back, W = B.kind === 'field' ? grounded(B) : B, backs = B.kind === 'field' ? [(W as Extract<Back, { kind: 'field' }>).sky, (W as Extract<Back, { kind: 'field' }>).field] : [B.kind === 'room' ? groundUrl(B.url, 'room') : B.url], urls = [input.sheet, input.pip, ...backs, ...(input.more ?? [])]
+  const { PIXI, root, size, reduced } = ctx, B = input.back, W = B.kind === 'field' ? grounded(B) : B, backs = B.kind === 'field' ? [(W as Extract<Back, { kind: 'field' }>).sky, (W as Extract<Back, { kind: 'field' }>).field] : [B.kind === 'room' ? groundUrl(B.url, 'room') : benchUrl(B.url)], urls = [input.sheet, input.pip, ...backs, ...(input.more ?? [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(input.pip))
   const bg = B.kind === 'field' ? (p => [p.sky, p.field])(groundPair(PIXI, tex(backs[0]), tex(backs[1]))).map(s => root.addChild(s)) : backs.map(u => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(0.5, 0.62); root.addChild(s); return s }), flat = oneSheet(ctx, bg)

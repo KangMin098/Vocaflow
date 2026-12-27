@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/papercut/motion/grow/stages.ts
-// 몸의 단계 = 무리의 뼈대(PLAY_CHARACTER_GROWTH_DESIGN §13) — 1 머리:몸 1:1 · 2 1:1.52 · 3 1:1.8. 한 무리의 넷은 뼈대가 같다. 마친 섬 수에서 셈하고 저장하지 않는다.
+// 몸의 단계 = 무리의 뼈대(PLAY_CHARACTER_GROWTH_DESIGN §13) — 1 머리:몸 1:1 · 2 1:1.52 · 3 1:2.4. 한 무리의 넷은 뼈대가 같다. 마친 섬 수에서 셈하고 저장하지 않는다.
 // 장면은 모두 단계 1 의 조립 판(2006×2006) 좌표로 말한다. 여기서 그 좌표를 그 단계의 몸으로 옮기므로 장면은 고치지 않는다.
 // 뼈대 값(stages.json)은 scripts/play-world/grow/make_skeleton.py 가 만든다. 조각은 주인공마다 cast.json 에 있다.
 import base from '../body/body-atlas.json'

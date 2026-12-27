@@ -74,3 +74,5 @@ export const FILMS46: Record<string, Shot[]> = {
     { bg: 'isle6', ...me('happy', 'laugh'), items: [{ art: 'rainbow', kind: 'sky', x: 960, y: 400, h: 560, word: 6, from: 'below', glow: true, act: 'float', actAt: 9 }] },
   ],
 }
+// 셋째 무리는 키가 크다: 머리가 화면 위에 걸리지 않게 조금 물러선다
+for (const id of ['i6-l29-u2', 'i6-l28-u2']) FILMS46[id] = FILMS46[id].map(s => (s.pipH ? { ...s, pipH: Math.round(s.pipH * 0.87) } : s))

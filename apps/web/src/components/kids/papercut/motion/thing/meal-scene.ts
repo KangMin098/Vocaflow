@@ -83,7 +83,9 @@ export function buildMealScene(ctx: SceneContext, io: ShellIO, input: { assets: 
       d.world.addChild(spoon)
       animate = () => {
         const scoop = step(time, .1, .53) - step(time, .66, .98)
-        spoon.position.set(799 - 392 * scoop, 501 - 106 * scoop - 94 * arc(scoop))
+        // 자란 무리는 입의 자리가 다르다: 그 입까지 간다
+        const lip = pip.stage() === 1 ? { x: 407, y: 395 } : ((q: { x: number; y: number }) => ({ x: q.x + 26, y: q.y + 12 }))(pip.at(d.world, 'head', 966, 838))
+        spoon.position.set(799 + (lip.x - 799) * scoop, 501 + (lip.y - 501) * scoop - 94 * arc(scoop))
         spoon.alpha = step(time, 0, .1)
         if (scoop > .87) pip.mouth('mouthOpen')
         front.clear()

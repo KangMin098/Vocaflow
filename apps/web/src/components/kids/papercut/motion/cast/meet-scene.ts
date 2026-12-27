@@ -20,6 +20,7 @@ export const MEET_MS = 2400
 const GROUND = 668, FRONT = 730
 /** 장면에 서는 자리: 거쳐 온 아이들은 왼쪽, 다음 무리는 오른쪽에 고르게 */
 export function meetSpots(before: number, next: number): { before: number[]; next: number[] } {
+  if (!before) return { before: [], next: Array.from({ length: next }, (_, i) => 640 + (i - (next - 1) / 2) * 268) } // 처음 만날 때는 넷뿐이다
   const left = before > 1 ? 330 : 230, gap = Math.min(250, (1210 - left - 130) / Math.max(1, next)), mid = (left + 130 + 1210) / 2
   return { before: before > 1 ? [92, 268] : [160], next: Array.from({ length: next }, (_, i) => mid + (i - (next - 1) / 2) * gap) }
 }
@@ -27,8 +28,8 @@ export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; ente
 
 export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
   const { PIXI, root, size, reduced } = ctx, next = castOf(input.group), sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
-  // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금의 들판. 홈을 세우지 못하면 들판에서 만난다
-  const hill = new PIXI.Container(), place = input.group > 1 ? await buildHomeScene({ ...ctx, root: hill }, { tier: input.group as 2 | 3, marks: 0, time: 'day', clear: true }).catch(() => null) : null
+  // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금 홈의 그림 세 장. 홈을 세우지 못하면 들판에서 만난다
+  const hill = new PIXI.Container(), place = await buildHomeScene({ ...ctx, root: hill }, { tier: input.group, marks: 0, time: 'day', clear: true }).catch(() => null)
   await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, ...sheets]); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), spots = meetSpots(input.before.length, next.length)
   const { sky, field } = groundPair(PIXI, tex(SKY), tex(FIELD)), world = new PIXI.Container(); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
   // 고르는 것은 앞의 넷이다: 뒤는 옅은 종이 한 장 너머로 물린다
@@ -71,7 +72,7 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
     },
     choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.26, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },
     async done(sound) {
-      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1]; entered = true; sound('finish'); await walk(a, lead.at + 214, reduced ? 0 : 0.3 + Math.abs(a.at - lead.at) / 1500); a.walk = 1
+      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1], to = lead ? lead.at + 214 : 640; entered = true; sound('finish'); if (Math.abs(a.at - to) > 6) await walk(a, to, reduced ? 0 : 0.3 + Math.abs(a.at - to) / 1500); a.walk = 1 // 처음 만날 때는 앞선 아이가 없다: 가운데로 나와 아이에게 손을 흔든다
       for (const f of four) if (f !== a) void greet(f, 0.9); await tw.run(0.9, k => { ended = Math.max(0.001, k) }, EASE.linear)
     },
     skip() { tw.finish() },

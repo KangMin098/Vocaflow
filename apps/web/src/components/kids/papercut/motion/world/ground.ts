@@ -8,13 +8,15 @@ import { growthNow } from '../grow/growth'
 
 /** 지금 걷는 섬(1~6). 다 마쳤으면 6 */
 export const islandNow = (islandsDone = growthNow().islandsDone): number => Math.min(6, Math.max(0, islandsDone) + 1)
-const SWAP = { sky: '/weather/sky-bg.webp', field: '/weather/field.webp', room: '/color/color-bg.webp' } as const
+const SWAP = { sky: '/weather/sky-bg.webp', field: '/weather/field.webp', room: '/color/color-bg.webp', kitchen: '/market/kitchen-bg.webp', market: '/market/market-bg.webp', machine: '/machine/machine-bg.webp' } as const
 type Kind = keyof typeof SWAP
 /** 주소 하나를 그 섬의 것으로. 바꿀 것이 아니면 그대로 */
 export function groundUrl(url: string, kind: Kind, island = islandNow()): string {
   if (island < 4 || !url.endsWith(SWAP[kind])) return url
-  return url.slice(0, -SWAP[kind].length) + (kind === 'room' ? `/world/room${island < 6 ? 2 : 3}.webp` : `/world/ground${island}-${kind}.webp`)
+  return url.slice(0, -SWAP[kind].length) + (kind !== 'sky' && kind !== 'field' ? `/world/${kind}${island < 6 ? 2 : 3}.webp` : `/world/ground${island}-${kind}.webp`)
 }
+/** 부엌 · 시장 · 기계방: 어느 것이든 제 것으로 */
+export const benchUrl = (url: string, island = islandNow()): string => (['kitchen', 'market', 'machine'] as const).reduce((u, k) => groundUrl(u, k, island), url)
 /** 장면이 받은 그림 묶음에서 뒤만 바꾼다 */
 export function grounded<T extends object>(assets: T, island = islandNow()): T {
   const out = { ...assets } as Record<string, unknown>

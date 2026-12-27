@@ -62,10 +62,10 @@ describe('세 무리', () => {
     const count = (g: 1 | 2 | 3) => castOf(g).filter(w => w !== 'pip').map(w => Object.keys(CAST[w as CastName].frames).length); expect(Math.max(...count(1))).toBeLessThan(Math.min(...count(2))); expect(Math.max(...count(2))).toBeLessThan(Math.min(...count(3)))
     for (const w of WHOS) { const f = new Set(FACES.map(v => faceFor(w, v))); expect(f.size).toBe(groupOf(w) * 4); if (groupOf(w) > 1) for (const n of ['eyes-happy', 'eyes-half', 'brow-l', 'brow-r']) expect(CAST[w as CastName].frames[n], `${w} ${n}`).toBeTruthy() }
   })
-  it('비례: 머리:몸이 1:1.52 와 1:1.8 이다', () => { for (const [s, r] of [[2, 1.52], [3, 1.8]] as const) expect((1800 - STAGES[s].chin) / (755 * STAGES[s].head)).toBeCloseTo(r, 2) })
+  it('비례: 머리:몸이 1:1.52 와 1:2.4 이다', () => { for (const [s, r] of [[2, 1.52], [3, 2.4]] as const) expect((1800 - STAGES[s].chin) / (755 * STAGES[s].head)).toBeCloseTo(r, 2) })
   it('단계 1 의 좌표는 그대로이고, 자란 몸에서도 손 · 입 · 발이 제자리에 온다', () => {
     expect(boardTo(1, 700, 900)).toEqual([700, 900]); expect(onPart(1, 'arm-lower-l', 714, 1346)).toEqual([714 - 736, 1346 - 1208])
-    for (const s of [2, 3] as const) { const S = STAGES[s], [x, y] = onPart(s, 'arm-lower-r', 1214, 1344), j = S.joint['arm-lower-r']; expect(x + j[0]).toBeCloseTo(S.hand.r[0], 0); expect(y + j[1]).toBeCloseTo(S.hand.r[1], 0); expect(boardTo(s, 963, 1800)[1]).toBeCloseTo(1800, 5); expect(boardTo(s, 963, 990)[1]).toBeLessThan(S.chin + 6) }
+    for (const s of [2, 3] as const) { const S = STAGES[s], [x, y] = onPart(s, 'arm-lower-r', 1214, 1344), j = S.joint['arm-lower-r']; expect(x + j[0]).toBeCloseTo(S.hand.r[0], 0); expect(y + j[1]).toBeCloseTo(S.hand.r[1], 0); expect(boardTo(s, 963, 1800)[1]).toBeCloseTo(1800, 5); expect(boardTo(s, 963, 990)[1]).toBeLessThan(S.chin + 12) }
   })
   it('만나는 장면까지 더해도 섬을 떠나는 장면보다 길지 않다', () => { expect(PASSAGE_SEQUENCES['leave-meet'].ms + MEET_MS).toBeLessThanOrEqual(PASSAGE_SEQUENCES.leave.ms) })
   it('만나는 자리: 겹치지 않고 화면 안이다', () => { for (const b of [1, 2]) for (const n of [1, 2, 3, 4]) { const s = meetSpots(b, n), all = [...s.before, ...s.next]; expect(Math.min(...all)).toBeGreaterThan(60); expect(Math.max(...all)).toBeLessThan(1220); for (let i = 1; i < all.length; i++) expect(all[i] - all[i - 1]).toBeGreaterThan(150) } })
