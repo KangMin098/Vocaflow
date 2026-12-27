@@ -10,6 +10,7 @@ const esbuild = req(req.resolve('esbuild', { paths: [path.join(root, 'node_modul
 const read = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 const factory = read('output/course-r43/current-factory.json').manifest
 const inventory = read('art-src/game/phonics-reuse-r33/inventory.json')
+const quizOnly = process.argv.includes('--quiz-only')
 const unitId = process.argv[2], courses = factory.courses.filter((course: any) => course.unitId === unitId)
 const authoredQuiz = factory.quizzes.find((quiz: any) => quiz.unitId === unitId)
 if (courses.length !== 5 || !authoredQuiz || authoredQuiz.questions.length !== 5) throw Error('Exact authored five-day unit/quiz required')
@@ -54,7 +55,7 @@ const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'
 const js = bundle.outputFiles.find((file: any) => file.path.endsWith('.js')).text
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}};</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
 const bookSmoke = process.argv.includes('--book-smoke')
-const out = path.join(root, 'output/course-r43/units/'+unitId), origin = 'http://unit-art.localhost', lock = 'D:/workspace/.play-browser.lock'
+const out = path.join(root, (quizOnly?'output/course-r43/quiz/':'output/course-r43/units/')+unitId), origin = 'http://unit-art.localhost', lock = 'D:/workspace/.play-browser.lock'
 mkdirSync(out, { recursive: true })
 for(let attempt=0;;attempt++){
   try {
@@ -137,7 +138,7 @@ try {
       results.push({ name, file, pictures, ...extra })
     }
     const allSelections = Object.values(selections) as any[]
-    const activitySelections = bookSmoke ? [allSelections.find(selection => selection.activity.kind === 'book')] : allSelections
+    const activitySelections = quizOnly ? [] : bookSmoke ? [allSelections.find(selection => selection.activity.kind === 'book')] : allSelections
     for (const selection of activitySelections) {
       const activity = selection.activity, name = tag + '-' + activity.id
       await page.goto(`${origin}/__unit?case=${encodeURIComponent(activity.id)}&play_gameart=on`)
@@ -166,9 +167,9 @@ try {
       }
     }
     if (bookSmoke) { await context.close(); continue }
-    await page.goto(`${origin}/__unit?case=quiz&play_gameart=on`)
+    await page.goto(`${origin}/__unit?case=quiz&play_art=papercut&play_gameart=on`)
     const begin = page.getByRole('button', { name: '소리 찾기 시작', exact: true })
-    await begin.waitFor(); await hit(begin, tag + '-quiz'); await begin.tap()
+    await begin.waitFor(); if(quizOnly) await page.locator('.kids-unit-quiz[data-phonics-material]').waitFor(); await hit(begin, tag + '-quiz'); await begin.tap()
     const expected: { questionId: string; choiceWord: string }[] = []
     for (const [index, question] of authoredQuiz.questions.entries()) {
       const choices = page.locator('.kids-choices .kids-answer')
@@ -182,6 +183,7 @@ try {
     }
     await page.waitForFunction(() => window.__unitArtTest.quizAnswers !== null)
     if (JSON.stringify(await page.evaluate(() => window.__unitArtTest.quizAnswers)) !== JSON.stringify(expected)) failures.push(tag + ': quiz first responses changed')
+    if(quizOnly){await context.close();continue}
     await page.goto(`${origin}/__unit?case=gallery&play_gameart=on`)
     await capture(tag + '-gallery', { kind: 'gallery', words: words.map((word: any) => word.word) })
     for (const word of words) { const control = page.getByRole('button', { name: word.word, exact: true }); await hit(control, tag + '-gallery'); await control.tap() }
@@ -194,7 +196,7 @@ finally {
   await browser?.close()
   const owner = JSON.parse(readFileSync(lock, 'utf8'))
   if (owner.pid === process.pid) unlinkSync(lock)
-  writeFileSync(path.join(out, 'results.json'), JSON.stringify({ fixture_only: true, book_smoke_only: bookSmoke, unit_id: unitId, courses: courses.map((course: any) => course.id), activity_count: Object.keys(selections).length, rendered_activity_count: new Set(results.map(row => row.activity_id).filter(Boolean)).size, book_count: courses.reduce((count: number, course: any) => count + course.activities.filter((activity: any) => activity.kind === 'book').length, 0), quiz_questions: authoredQuiz.questions.length, word_bindings: fresh, actual_visual_refs: visualRefs, displayed_cells: [...cells.values()], book_scope: bookSmoke ? 'One authored word-art book only' : 'All pages and ordered forward callbacks of the five authored word-art books; narration alignment and whole-book content acceptance are not claimed', results, failures, errors, missing, unexpected_missing: missing.filter(src => !absentQuizAudio.has(src)), missing_quiz_audio: [...new Set(missing.filter(src => absentQuizAudio.has(src)))], known_absent_quiz_audio: [...absentQuizAudio], writes, secondary_findings: secondaryFindings, live_auth_and_microphone: false, physical_pad_touch: false }, null, 2))
+  writeFileSync(path.join(out, 'results.json'), JSON.stringify({ fixture_only: true, quiz_only: quizOnly, book_smoke_only: bookSmoke, unit_id: unitId, courses: courses.map((course: any) => course.id), activity_count: Object.keys(selections).length, rendered_activity_count: new Set(results.map(row => row.activity_id).filter(Boolean)).size, book_count: courses.reduce((count: number, course: any) => count + course.activities.filter((activity: any) => activity.kind === 'book').length, 0), quiz_questions: authoredQuiz.questions.length, word_bindings: fresh, actual_visual_refs: visualRefs, displayed_cells: [...cells.values()], book_scope: quizOnly ? "No books" : bookSmoke ? 'One authored word-art book only' : 'All pages and ordered forward callbacks of the five authored word-art books; narration alignment and whole-book content acceptance are not claimed', results, failures, errors, missing, unexpected_missing: missing.filter(src => !absentQuizAudio.has(src)), missing_quiz_audio: [...new Set(missing.filter(src => absentQuizAudio.has(src)))], known_absent_quiz_audio: [...absentQuizAudio], writes, secondary_findings: secondaryFindings, live_auth_and_microphone: false, physical_pad_touch: false }, null, 2))
 }
 console.log(JSON.stringify({ configurations: results.length, activities: Object.keys(selections).length, displayed_cells: cells.size, visual_refs: visualRefs.length, failures, errors: errors.length, unexpected_missing: missing.filter(src => !absentQuizAudio.has(src)).length, missing_quiz_audio: [...absentQuizAudio], writes: writes.length, secondary_findings: secondaryFindings.length }))
 if (failures.length) process.exitCode = 1

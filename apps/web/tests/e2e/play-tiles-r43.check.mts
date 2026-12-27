@@ -18,7 +18,7 @@ if (Object.keys(bundle.metafile.inputs).some(file => file.replaceAll('\\', '/').
 const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + ["kids.css","kids-tablet.css","kids-guardian.css","kids-delight.css","kids-world.css","play-board.css","kids-course-trail.css","kids-home-dock.css","play-library.css","play-screens.css","play-landscape.css","play-motion.css","play-rotate.css"].map(file => readFileSync(path.join(web, 'src/components/kids', file), 'utf8')).join('\n') + bundle.outputFiles.filter((file: any) => file.path.endsWith('.css')).map((file: any) => file.text).join('\n')
 const js = bundle.outputFiles.find((file: any) => file.path.endsWith('.js')).text
 const html = () => `<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}};</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
-const out = path.join(root, process.argv[2]==='revision'?'output/course-r43/tiles-r45':'output/course-r43/tiles-final'), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
+const out = path.join(root, process.argv[2]==='revision'?'output/course-r43/tiles-r45':process.argv[2]?'output/course-r43/tiles-smoke':'output/course-r43/tiles-final'), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
 mkdirSync(out, { recursive: true })
 for(let attempt=0;;attempt++){
   try {

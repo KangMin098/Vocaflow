@@ -1,0 +1,82 @@
+/* apps/web/src/components/kids/papercut/paper-phonics-stage.css */
+/* Scene-specific art (book, listen, repeat, letter tiles and sentence controls) owns its own loading boundary. */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
+  .pc-root[data-phonics-material] .kids-world.kids-course.pc-course:is(
+    [data-scene="picture-card"],
+    [data-scene="initial"],
+    [data-scene="final"],
+    [data-scene="chant"],
+    [data-scene="sound-compare"],
+    [data-scene="rhyme-match"],
+    [data-scene="odd-one-out"],
+    [data-scene="missing-letter"],
+    [data-scene="read-pick"],
+    [data-scene="word-bingo"],
+    [data-scene="read-match"],
+    [data-scene="spell-pick"],
+    [data-scene="listen-order"],
+    [data-scene="word-sort"],
+    [data-scene="picture-match"]
+  ),
+  .kids-root .kids-world.kids-course.kids-unit-quiz[data-phonics-material] {
+    background: url('/kids/papercut/quality-r41/stage.webp') center / cover no-repeat !important;
+    --phonics-rim: #155b54;
+    --phonics-sheet: #fff3da url('/kids/papercut/paper-grain.webp') center / 320px;
+    --phonics-edge: inset 0 0 0 3px #efb947, inset 0 5px 4px #fffdf3, 0 5px 0 #103c38, 1px 10px 12px #51341040;
+    & .pc-trail-strip {
+      inset: 0;
+      background: url('/kids/papercut/quality-r41/rail.webp') center / 100% 200% no-repeat;
+      filter: drop-shadow(2px 4px 2px #5e351e38);
+    }
+    & .pc-trail-strip > .pc-cut-bg { visibility: hidden; }
+    & .pc-foot[data-side] { translate: 0 0; rotate: 0deg; }
+    & :is(.kids-answer, .kids-prompt):not(.kids-hint, [data-choice-state="solved"], [data-selected="true"], [aria-pressed="true"]) {
+      border-color: var(--phonics-rim);
+      background: var(--phonics-sheet);
+      background-blend-mode: soft-light;
+      box-shadow: var(--phonics-edge);
+    }
+    & .kids-answer .kids-card-art {
+      background: transparent;
+      box-shadow: none;
+    }
+    & .kids-choice-scene .kids-answer:not([data-choice-state=out]):not(:disabled)::after {
+      right: -2px;
+      bottom: -2px;
+      width: 38px;
+      height: 38px;
+      background-size: 24px;
+    }
+    & :is(.kids-answer, .kids-prompt):enabled:active { box-shadow: inset 0 0 0 4px #efb947, 0 2px 0 #103c38; }
+    & .kids-response-dock .kids-next {
+      background: url('/kids/papercut/quality-r41/tile.webp') center / 138% auto no-repeat;
+      border-radius: 50%;
+      border: 0;
+      box-shadow: none;
+      filter: drop-shadow(2px 4px 2px #71462b38);
+    }
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
+  .pc-root[data-phonics-material] .kids-world.kids-course.pc-course {
+    & :is(.kids-odd-one-out, .play-picture-match) .kids-choices:has(> :nth-child(4)) {
+      gap: 1.25vw;
+      & > .kids-answer {
+        flex: 0 0 min(17.5vw, 204px);
+        width: min(17.5vw, 204px);
+        min-width: 0;
+        height: min(17.5vw, 204px);
+      }
+    }
+    & .play-word-bingo .play-bingo-grid {
+      grid-template-columns: repeat(2, min(17vw, 21vh));
+      grid-auto-rows: min(17vw, 21vh);
+      & > .kids-answer { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+    }
+    & .pc-choice .pc-choice-pip-slot { translate: -17% 23%; }
+    & .kids-repeat-scene .kids-record { border-radius: 36%; }
+    & .kids-word-change.pc-change-ready .kids-choices { margin-top: 22px; }
+    & .kids-sentence-picture.pc-change-ready .kids-choices .kids-scene-art { box-shadow: none; }
+  }
+}
