@@ -1,0 +1,15 @@
+{
+  "prompt": "Correct only the LOW learning cutout in this sheet. Return a single NEW isolated cutout filling a square on transparent background, no other icons. Same blue happy needle-felt bear at left, sitting or bending low. The bear's extended right paw angled DOWN is resting directly ON the yellow lid of the very LOW, squat, short orange box immediately beside it in the center foreground. The low box is only paw high. At the far RIGHT, beyond the short box, stand one identical-width but much TALLER orange box, about 3 times the height of the low box. Same baseline. The bear is touching ONLY the lower box, never the tall one. The lower lid is brightly golden and three small gold emphasis rays point to the low lid. Clear education of concept 'low'. Warm upper left sunlight, rich dimensional felt fibers, occlusion and soft miniature shadows. No humans, no other props, no floor, no type, text or numbers. Clean separate transparent silhouette.",
+  "original": {
+    "path": "art-src/game/quality-r56/low.png",
+    "sha256": "056af0b4bf07b188766729a0798dbef15cbfc982a2144cfe8acdbf6546ad667e"
+  },
+  "display": {
+    "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/low-r2.webp",
+    "sha256": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  }
+}

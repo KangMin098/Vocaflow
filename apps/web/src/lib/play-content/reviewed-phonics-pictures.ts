@@ -15,6 +15,7 @@ import activityScenes from './reviewed-phonics-pictures-r45.generated.json'
 import motionScenes from './reviewed-phonics-pictures-r46.generated.json'
 import contextRepairs from './reviewed-phonics-pictures-r48.generated.json'
 import finalScenes from './reviewed-phonics-pictures-r50.generated.json'
+import companionArt from './reviewed-phonics-pictures-r56.generated.json'
 import bookScenes from './reviewed-phonics-pictures-r54.generated.json'
 import restrictionReuse from './reviewed-phonics-restriction-reuse.generated.json'
 
@@ -22,7 +23,7 @@ export type DisplayPicture = { src: string; x: number; y: number; columns: numbe
 export type PictureCue = 'payment' | 'route' | 'distance' | 'voice'
 type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }
-const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes] as readonly Binding[]
+const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt] as readonly Binding[]
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
 
 /** Never guess by word alone, change authored answers, or override another sense. */
@@ -38,6 +39,7 @@ export function reviewedPhonicsWordPicture<T extends PictureWord>(word: T): Omit
 export function sentenceChoiceDisplay(activityId: string, src: string, alt: string) {
   const source = sentenceSources.find(item => item.src === src && item.alt === alt && item.refs.includes(activityId))
   if (!source) return src
+  if (source.sceneOnly) return source.display
   const binding = byWord.get(source.word)
   if (!binding || binding.picture.src !== source.display || binding.picture.columns !== 1 || binding.picture.rows !== 1) return src
   return binding.picture.src

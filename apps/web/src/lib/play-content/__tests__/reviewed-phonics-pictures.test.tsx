@@ -19,6 +19,7 @@ import activityScenes from '../reviewed-phonics-pictures-r45.generated.json'
 import motionScenes from '../reviewed-phonics-pictures-r46.generated.json'
 import contextRepairs from '../reviewed-phonics-pictures-r48.generated.json'
 import finalScenes from '../reviewed-phonics-pictures-r50.generated.json'
+import companionArt from '../reviewed-phonics-pictures-r56.generated.json'
 import bookScenes from '../reviewed-phonics-pictures-r54.generated.json'
 import restrictionReuse from '../reviewed-phonics-restriction-reuse.generated.json'
 import { PaperBook } from '@/components/kids/papercut/PaperBook'
@@ -28,7 +29,7 @@ import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes]
+const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt]
 const authored = (entry: Pick<(typeof all)[number], 'original' | 'word' | 'meanings'>): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
 describe('reviewed phonics picture reuse', () => {
   it('shares the phone only in a matching listening pair and keeps each audio', () => {
@@ -45,6 +46,12 @@ describe('reviewed phonics picture reuse', () => {
   it('keeps tomato answer URLs separate from the displayed scene', () => {
     const id = 'i3-l14-u3-day-4-activity-3', src = '/kids/media/phonics-island/pics/tomato.webp'
     expect(sentenceChoiceDisplay(id, src, '토마토 그림')).toBe(bookScenes.find(row => row.word === 'tomato')!.picture.src)
+    for (const [word, alt, file] of [['low', '낮은 그림', 'low-r2'], ['goal', '골대 그림', 'goal']]) {
+      const original = src.replace('tomato', word)
+      expect(sentenceChoiceDisplay(id, original, alt)).toBe('/kids/media/phonics-island/reviewed-r56/' + file + '.webp')
+      expect(sentenceChoiceDisplay('other', original, alt)).toBe(original)
+      expect(sentenceChoiceDisplay(id, original, '다른 그림')).toBe(original)
+    }
     expect(sentenceChoiceDisplay(id, src, '다른 그림')).toBe(src)
     expect(sentenceChoiceDisplay('other', src, '토마토 그림')).toBe(src)
   })

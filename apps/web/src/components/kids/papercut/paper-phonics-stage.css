@@ -86,7 +86,7 @@
 }
 
 /* A square cutout needs breathing room inside the wide scene and retry badge. */
-.kids-sentence-picture .kids-choices .kids-scene-art img[src$="/reviewed-r54/tomato.webp"] {
+.kids-sentence-picture .kids-choices .kids-scene-art img:is([src$="/reviewed-r54/tomato.webp"], [src*="/reviewed-r56/"]) {
   object-fit: contain;
   box-sizing: border-box;
   padding: 8% 10% 13%;

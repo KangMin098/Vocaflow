@@ -91,5 +91,25 @@
       "i3-l14-u3-day-4-activity-3"
     ],
     "display": "/kids/media/phonics-island/reviewed-r54/tomato.webp"
+  },
+  {
+    "word": "low",
+    "src": "/kids/media/phonics-island/pics/low.webp",
+    "alt": "낮은 그림",
+    "refs": [
+      "i3-l14-u3-day-4-activity-3"
+    ],
+    "display": "/kids/media/phonics-island/reviewed-r56/low-r2.webp",
+    "sceneOnly": true
+  },
+  {
+    "word": "goal",
+    "src": "/kids/media/phonics-island/pics/goal.webp",
+    "alt": "골대 그림",
+    "refs": [
+      "i3-l14-u3-day-4-activity-3"
+    ],
+    "display": "/kids/media/phonics-island/reviewed-r56/goal.webp",
+    "sceneOnly": true
   }
 ]

@@ -1,0 +1,188 @@
+{
+  "input_sha256": "870f2493ab2914dc235c8fbe881e15b9e335024c556747d4dfd36318287dd04c",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "verdict": "PASS",
+  "display_verdict": "PASS",
+  "asset_display_verdict": "PASS",
+  "mixed_material_verdict": "PASS",
+  "material_verdict": "PASS",
+  "layout_verdict": "PASS",
+  "reaction_verdict": "PASS",
+  "feedback_verdict": "PASS",
+  "screen_verdict": "PASS",
+  "r41_verdict": "PASS",
+  "scope": "1024×768 및 1180×820의 섬3 듣기 카드 2장과 문장 그림 초회·오답·정답 6장",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "activities": [
+    {
+      "id": "i3-l13-u3-day-1-activity-5",
+      "kind": "chant",
+      "display_verdict": "PASS",
+      "mixed_material_verdict": "PASS",
+      "screen_verdict": "PASS",
+      "feedback_verdict": "UNVERIFIED",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/duet-r56/1024-phone-0-1.jpg",
+          "sha256": "0ba4a47bec4f7b6604e835f249ced38968bc7604ea613149ba04914a8abb8323"
+        },
+        {
+          "path": "output/course-r43/r2/duet-r56/1180-phone-0-1.jpg",
+          "sha256": "3dadee6d66fb706dfeea36f8039a8496d41da81a09f2a3c51cf987b73dc38fe9"
+        }
+      ],
+      "observations": [
+        "쪽지의 초록 압정과 말린 귀퉁이, 노란 종이 위 파란 물결과 하트가 작은 카드에서 분리된다. 두 전화기는 같은 두께와 손 그림자로 보인다. 질감과 왼쪽 위의 밝은 면이 세 보기에 이어진다.",
+        "두 폭에서 카드별 스피커와 중앙 아래의 음표 단추가 보인다. 같은 의미의 전화기 두 그림은 개별 듣기용으로 나뉘어 있다.",
+        "이 활동은 초기 화면만 제출되어 카드별 누름·재생·완료 반응은 미확인이다."
+      ]
+    },
+    {
+      "id": "i3-l14-u3-day-4-activity-3",
+      "kind": "sentence-picture",
+      "display_verdict": "PASS",
+      "mixed_material_verdict": "PASS",
+      "layout_verdict": "PASS",
+      "retry_verdict": "PASS",
+      "success_verdict": "PASS",
+      "reaction_verdict": "PASS",
+      "screen_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "19ecc3cf1395d151b9503ee2a64beab023fe8a031e38d78d01fc7444929c3ce5"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "b0607e625e754458fa91e4b104a746be5d50a63637204ff14a9963036bc46218"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "ffd4bf8f7ee23c8e686aae48f96288d4fda97fd486be936d412c2beb08d3261e"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "5bbbae995e7f764c82505810a6e8edb134b0f096398e0d1b57a4193a085a4c51"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "65cc21c366321e09819615e216be09cb347be42a6bd482e552cbf45989957a5e"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "a59e05d7faa20ef166ae7bb550a19a2819d6889df5b9e23655a7cc906595c194"
+        }
+      ],
+      "observations": [
+        "두 폭 모두 파란 동물의 앞발이 낮은 상자에 닿고 세 노란 선이 그 위로 모인다. 높은 상자 하단 모서리 가까이 손 표시가 오지만 두 뚜껑의 높이와 같은 바닥선은 구별된다.",
+        "골대의 흰 앞기둥과 뒤 그물이 분리된다. 토마토의 빨간 윤곽과 초록 꼭지가 온전히 보인다. 세 그림의 펠트 섬유와 윤곽의 빛이 한 줄에서 같은 재료로 읽힌다.",
+        "두 폭에서 처음 오답 뒤 왼쪽만 흐려지고 점선이 나타난다. Listen again!은 문장 오른쪽에 따로 놓이고 남은 보기 둘은 또렷하다. 정답에서는 오른쪽 토마토에 체크가 붙고 다른 두 카드가 흐려지며 아래 발자국이 나타난다.",
+        "1024 완료의 작은 색종이와 1180 완료의 노란 점선이 글과 과육을 가리지 않는다. 작은 화면에서 손 표시가 골대 오른쪽 바닥 끝과 맞닿아도 골대 기둥과 그물, 줄기 등 판단 부위는 남는다."
+      ]
+    }
+  ],
+  "items": [
+    {
+      "word": "note",
+      "webp_sha256": "5a863c2a7f10de9f529043a61a2ea03de38ece0614e23058128b286ed6ce0bb2",
+      "verdict": "PASS",
+      "role": "듣기 왼쪽 쪽지"
+    },
+    {
+      "word": "low",
+      "webp_sha256": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40",
+      "verdict": "PASS",
+      "role": "문장 왼쪽 낮은 상자"
+    },
+    {
+      "word": "goal",
+      "webp_sha256": "fde3e1b04c371b268ea20762c73ff8ef730686eee4564afa6d8bb00de49220cd",
+      "verdict": "PASS",
+      "role": "문장 중앙 골대"
+    }
+  ],
+  "whole_reason": "가장자리의 잎과 크레용, 입체 목재 틀과 종이판이 중앙 영역을 둘러싸고 손과 낱말 그림은 같은 두께의 카드 안에서 분리된다. 두 활동 모두 새 그림의 재질과 기존 전화기·토마토의 빛이 이어지고 대조·정답 단서가 작게 표시돼도 읽힌다.",
+  "sources": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "3288ceadbd6149776322ec6d2d36e4d117ca422710d88018d8eae4520147a1b0"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/sentence-picture-sources.json",
+      "sha256": "26065f03ed398a4832227a4044ecd3c2d6755ab768b665a65ac3f2db6203739f"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r56.generated.json",
+      "sha256": "39f90cebc43cf2e34bc231c10fdc8fbffbc09d869a15f5658b2c96f6cf058c83"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "02791a04580e24b485045b708330fda5dbae5c7e5c707c5c6bf2693b5bacbd51"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "99cfc4036221f83a31488cee3674f40d79e595782c659f4d2d72a6e4a38c84bf"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/low-r2.webp",
+      "sha256": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/goal.webp",
+      "sha256": "fde3e1b04c371b268ea20762c73ff8ef730686eee4564afa6d8bb00de49220cd"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/note.webp",
+      "sha256": "5a863c2a7f10de9f529043a61a2ea03de38ece0614e23058128b286ed6ce0bb2"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r56/results.json",
+      "sha256": "664fbf14ed7b53393bd740547b09f69d38aac077eb39b6cc150aec81f783b35d"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/results.json",
+      "sha256": "3dc91503799f2e46181f5c035623243a7c4056f2c739574a8db6114eec023d35"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/r2/duet-r56/1024-phone-0-1.jpg",
+      "sha256": "0ba4a47bec4f7b6604e835f249ced38968bc7604ea613149ba04914a8abb8323"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r56/1180-phone-0-1.jpg",
+      "sha256": "3dadee6d66fb706dfeea36f8039a8496d41da81a09f2a3c51cf987b73dc38fe9"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "19ecc3cf1395d151b9503ee2a64beab023fe8a031e38d78d01fc7444929c3ce5"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "b0607e625e754458fa91e4b104a746be5d50a63637204ff14a9963036bc46218"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "ffd4bf8f7ee23c8e686aae48f96288d4fda97fd486be936d412c2beb08d3261e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "5bbbae995e7f764c82505810a6e8edb134b0f096398e0d1b57a4193a085a4c51"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "65cc21c366321e09819615e216be09cb347be42a6bd482e552cbf45989957a5e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "a59e05d7faa20ef166ae7bb550a19a2819d6889df5b9e23655a7cc906595c194"
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "제출한 정지 화면과 로컬 검사 기록 범위. 반응 판정은 토마토 문장의 두 폭 오답 및 정답에 한정한다. 실제 음성, 물리 기기와 진도 저장 및 다른 단원은 미검증."
+  ]
+}

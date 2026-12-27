@@ -50,7 +50,7 @@ if (Object.keys(bundle.metafile.inputs).some(file => file.replaceAll('\\', '/').
 const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + ["kids.css","kids-tablet.css","kids-guardian.css","kids-delight.css","kids-world.css","play-board.css","kids-course-trail.css","kids-home-dock.css","play-library.css","play-screens.css","play-landscape.css","play-motion.css","play-rotate.css"].map(file => readFileSync(path.join(web, 'src/components/kids', file), 'utf8')).join('\n') + bundle.outputFiles.filter((file: any) => file.path.endsWith('.css')).map((file: any) => file.text).join('\n')
 const js = bundle.outputFiles.find((file: any) => file.path.endsWith('.js')).text
 const html = (key:string) => `<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.selected=${JSON.stringify({[key]:selections[key]})};window.process={env:{NODE_ENV:'development'}};</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
-const out = path.join(root, 'output/course-r43/r2', mode==='tomato'?'tomato-fit':mode), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
+const out = path.join(root, 'output/course-r43/r2', ['duet','tomato'].includes(mode)?mode+'-r56':mode), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
 mkdirSync(out, { recursive: true })
 for(let attempt=0;;attempt++){
   try {
@@ -171,6 +171,7 @@ try {
             results.push({key,width,i,file,...info})
             if(mode==='duet') {
               if(info.backgrounds.filter((url:string)=>url.endsWith('/reviewed-r54/phone.webp')).length!==2)failures.push('chant pair')
+              if(!info.backgrounds.some((url:string)=>url.endsWith('/reviewed-r56/note.webp')))failures.push('chant note')
               for (const [index,word] of s.activity.words.entries()) {
                 await page.locator('.play-exposure-cards button').nth(index).tap()
                 const audio=await page.evaluate(()=>window.__reuseTest.audio)
