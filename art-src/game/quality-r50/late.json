@@ -1,0 +1,172 @@
+{
+  "word": "late",
+  "required": "친구들이 떠난 모임 장소에 뒤늦게 도착하는 동물",
+  "reason": "보정본의 평면 윤곽과 깊이 보류",
+  "uses": [
+    {
+      "course_id": "i3-l13-u1-day-1",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-1-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[3].words[1]",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-2",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-2-activity-2",
+      "kind": "rhyme-match",
+      "role": "learning",
+      "field": "$.choices[2]",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-2",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-2-activity-4",
+      "kind": "missing-letter",
+      "role": "learning",
+      "field": "$.target",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-2",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-2-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[2].words[1]",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-3",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-3-activity-4",
+      "kind": "word-bingo",
+      "role": "learning",
+      "field": "$.choices[1]",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-3",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-3-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[1].words[1]",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-4",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-4-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[0].words[1]",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-5",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-5-activity-1",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[5].words[1]",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "course_id": "i3-l13-u1-day-5",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-5-activity-4",
+      "kind": "rhyme-match",
+      "role": "learning",
+      "field": "$.target",
+      "visual": true,
+      "word": "late"
+    },
+    {
+      "quiz_id": "i3-l13-u1-quiz",
+      "kind": "unit-quiz",
+      "role": "assessment",
+      "field": "$.questions[3].choices[2]",
+      "visual": true,
+      "word": "late"
+    }
+  ],
+  "meanings": [
+    "늦은"
+  ],
+  "original": {
+    "src": "/kids/media/phonics-island/words-08.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "png": {
+    "path": "art-src/game/quality-r50/late.png",
+    "sha256": "4c22e4762a7a92ba24bfa43d148daeb2749cda872b2b928c7acd114e6d6622f4"
+  },
+  "webp": {
+    "path": "art-src/game/quality-r50/late.webp",
+    "sha256": "7e75b1998696ff8ce541f6a53af8a4e09e89f0596352a2fd5121d34ff65a0afe"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "method": "image_gen",
+  "model": null,
+  "prompt": "Edit the LAST image, an original square vocabulary picture for LATE. Rebuild it as a photograph of a deeply sculpted dimensional handmade layered paper and wool felt miniature like first reference; use the second for woodland lighting. NO dark outlines anywhere. Keep the last reference's story only. Upper half: at a sunny clearing a small round picnic table with cake crumbs and a red balloon on the left, three small animal friends walking away to the right carrying backpacks. Lower half exactly same picnic table and balloon, now sunset. Small round blue otter with yellow satchel from first reference just runs in from right TOWARD the empty party table on left, surprised and sweaty, paw reaching. In the far distance, tiny backs of those three departing friends walking away. One small layered golden down arrow between halves. Woodgrain table, scalloped thick felt icing, deep contact shadows on grass, rim-lit animal ears, strong dimensional rounded shapes. Clear silhouettes at 100 pixels. No lettering, numbers, clock, humans, trademarks, border or labels. Rounded square single composition with outside transparent only, no cutoffs.",
+  "references": [
+    {
+      "path": "art-src/game/quality-r48/save-r2.png",
+      "sha256": "adeae203652bbd356eb11ebf79a77bf0346f3137748d6098762d53d9f6bd2d47"
+    },
+    {
+      "path": "art-src/game/quality-r48/spring-r2.png",
+      "sha256": "d53dff5f5bf4eb2ac80db2a55386ad906426fbea540c9ea3d5071986580ea7e9"
+    },
+    {
+      "path": "art-src/game/quality-r48/late-r2.png",
+      "sha256": "117e0db715ae38cf5073e0b67e05252054ba1ba7ce5376a487a9cf8a8b387105"
+    }
+  ],
+  "choices": [
+    [
+      "age",
+      "score",
+      "late"
+    ],
+    [
+      "a",
+      "e",
+      "o"
+    ],
+    [
+      "safe",
+      "late",
+      "same",
+      "case"
+    ],
+    [
+      "make",
+      "save",
+      "hate"
+    ],
+    null
+  ]
+}

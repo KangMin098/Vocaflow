@@ -1,0 +1,36 @@
+{
+  "word": "ring",
+  "ko": "반지",
+  "original": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/letter-island/words-04.webp",
+  "sheetSha256": "2d53f0bc403ac24357a5706d47688d75ba138d2f5f1540320e90ece86534f515",
+  "frame": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "cellSha256": "33820818acbceb3628af9cba824b254ebf4420e1a6caecd971d0afa221f84384",
+  "judge": "terra",
+  "verdict": "HOLD",
+  "standard": "R41",
+  "input_sha256": "401af1132bb7d3dce09e502f7ed7e431476ad4b36ac302ef0a902ab2ec5c9d51",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "reason": "다이아몬드가 달린 반지라는 뜻은 48·110·200px에서 읽히고 칸 안에 사람·글자는 없다. 그러나 반지 안쪽 구멍이 투명하지 않고 불투명한 흰 원으로 채워져 어두운 바탕에서 크게 드러난다. R41 납품 알파·마감 기준을 통과시키기 어렵다.",
+  "checks": {
+    "sheet_sha256": "PASS",
+    "raw_rgba_sha256": "33820818acbceb3628af9cba824b254ebf4420e1a6caecd971d0afa221f84384",
+    "lessons": "두 실제 수업의 from과 시트 칸 일치",
+    "meaning": "PASS",
+    "alpha_finish": "HOLD"
+  },
+  "scope": "원화 칸과 두 수업의 원본 데이터 판정. 앱 표시·동작은 별도."
+}

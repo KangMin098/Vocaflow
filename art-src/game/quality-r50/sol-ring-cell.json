@@ -1,0 +1,78 @@
+{
+  "word": "ring",
+  "ko": "반지",
+  "original": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/phonics-island/reviewed-r50/ring.webp",
+  "sheetSha256": "052cbda3a96e45837ba5fc3640a402b79494982ddcee857d5c99d73013bfc6a1",
+  "frame": {
+    "src": "/kids/media/phonics-island/reviewed-r50/ring.webp",
+    "x": 0,
+    "y": 0,
+    "columns": 1,
+    "rows": 1
+  },
+  "cellSha256": "d333fd39c9abf7f6e2fff6e626ef65948c14f099d3c4483cb74766da6a257583",
+  "judge": "sol",
+  "verdict": "PASS",
+  "standard": "R41",
+  "input_sha256": "43eb1270192676012b8c627d598fff52c5c4427d90e8b0f39fd75626a6725cd0",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "reason": "푸른 보석의 삼각 면이 금색 받침에서 모이고, 바깥 금색의 밝은 면과 안쪽의 어두운 곡선이 띠 두께를 만든다. 두 바탕의 48·110·200px에서 안쪽 구멍을 통해 바탕색이 드러난다. 보석과 고리의 연결, 좌우 빛살, 작은 표시의 형태가 유지된다.",
+  "checks": {
+    "meaning": "두 활동 from에 반지 ring이 있고 word-change 목표는 sing이다. 반지의 구멍과 보석이 구별되어 전화나 종소리와 혼동하기 어렵다.",
+    "material": "띠 안과 밖의 금색 면, 푸른 보석의 모서리와 받침이 한 축에 놓이고 색·면 분리가 또렷하다. 작은 평면 그림으로서 윤곽, 여백, 깊이 단서가 유지된다.",
+    "alpha": "원본 중앙의 불투명 흰색이 사라졌다. 후보의 (100,121) 알파는 0이며 200px 확대, 110 및 48px 표시에서 내부 흰 테가 보이지 않는다. 밝고 어두운 배경의 원본 대조에서 고리의 폭·장식·바깥 실루엣이 유지됐다.",
+    "pixel_audit": "원본 셀과 후보에서 알파가 감소한 7,639픽셀 모두 중앙 x49~150, y68~171에 있다. 이외 RGB가 다른 11,502픽셀은 양쪽 모두 알파가 0이다. pixels 메타데이터는 처리량과 바이트 차이가 구별되므로 실제 픽셀 대조 기준을 별도로 적었다.",
+    "restrictions": "목표 한 칸에서 글자·숫자·인물 얼굴·브랜드·이웃 칸이 보이지 않는다."
+  },
+  "source": {
+    "path": "art-src/game/quality-r50/ring.json",
+    "sha256": "401af1132bb7d3dce09e502f7ed7e431476ad4b36ac302ef0a902ab2ec5c9d51"
+  },
+  "source_sheet_sha256": "2d53f0bc403ac24357a5706d47688d75ba138d2f5f1540320e90ece86534f515",
+  "source_rgba_sha256": "33820818acbceb3628af9cba824b254ebf4420e1a6caecd971d0afa221f84384",
+  "inspected_candidate": {
+    "path": "art-src/game/quality-r50/ring.webp",
+    "sha256": "052cbda3a96e45837ba5fc3640a402b79494982ddcee857d5c99d73013bfc6a1"
+  },
+  "original_crop": {
+    "left": 600,
+    "top": 200,
+    "width": 200,
+    "height": 200
+  },
+  "checked_sizes": [
+    48,
+    110,
+    200
+  ],
+  "backgrounds": [
+    "#fffbdf",
+    "#123b37"
+  ],
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "factory": {
+    "path": "output/course-r43/current-factory.json",
+    "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+  },
+  "lesson_ids": [
+    "i3-l11-u4-day-3-activity-1",
+    "i3-l11-u6-day-4-activity-2"
+  ],
+  "scope": "최종 경로로 복사할 동일 바이트의 독립 단일 셀 원화 판정이다. 배포·화면·터치·음원 및 낱말책 전체 수용은 별도다."
+}

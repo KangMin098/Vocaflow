@@ -7,6 +7,8 @@
 import { Fragment, useRef, useState, type ReactNode } from 'react'
 import { Ear } from 'lucide-react'
 import { useHoldScene } from './game-art/hold'
+import unavailable from '@/lib/play-content/word-book-audio-only.json'
+import { reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
 import { KidsFigure } from '../KidsFigure'
 import type { KidsWord } from '../contracts'
 import { wobble } from './PapercutRoot'
@@ -15,6 +17,18 @@ import { useRegisterActiveScene } from './game-art/active-scene'
 import { Footprint, HornBird, PipFigure } from './art'
 import './paper-book.css'
 import './paper-book-word-art.css'
+
+// Only the known empty sheet cells get an audio control. Never use this in a quiz.
+function WordBookIllustration({ word }: { word: KidsWord }) {
+  const picture = reviewedPhonicsWordPicture(word).picture
+  const audioOnly = picture && unavailable.some(({ word: key, meanings, original }) =>
+    key === word.word && meanings.includes(word.ko) && picture.src === original.src &&
+    picture.x === original.x && picture.y === original.y &&
+    picture.rows === original.rows && picture.columns === original.columns)
+  return audioOnly
+    ? <span className="pb-audio-only" aria-hidden="true"><Ear size={54} /><strong lang="en">{word.word}</strong></span>
+    : <KidsFigure word={word} size={104} />
+}
 
 export interface PaperBookSpot { x: number; y: number; word: KidsWord; active: boolean; onPress: () => void }
 
@@ -76,7 +90,7 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
             <button key={index} type="button" className="pc-touch pb-spot" data-active={spot.active || undefined} data-art={showWordArt || undefined}
               style={{ left: `${spot.x}%`, top: `${spot.y}%` }} aria-label={`${spot.word.word} 듣기`}
               onClick={event => { wobble(event.currentTarget, 'paper-tick'); spot.onPress() }}>
-              {showWordArt ? <KidsFigure word={spot.word} size={104} /> : <span className="pb-spot-dot" aria-hidden="true" />}
+              {showWordArt ? <WordBookIllustration word={spot.word} /> : <span className="pb-spot-dot" aria-hidden="true" />}
             </button>
           ))}
         </div>

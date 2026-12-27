@@ -32,12 +32,12 @@ const extra = mode==='context'?read('apps/web/src/lib/play-content/reviewed-phon
 const sceneSources = read('apps/web/src/lib/play-content/sentence-picture-sources.json')
 const direct = mode === 'pictures'
 const sentences = mode === 'sentences' || mode === 'sentences-final'
-const targets: Record<string,string> = mode === 'context'?read('art-src/game/quality-r48/targets.json'):mode === 'extra' ? read('art-src/game/quality-r46/targets.json') :
+const targets: Record<string,string> = mode === 'late'?read('art-src/game/quality-r50/targets.json'):mode === 'context'?read('art-src/game/quality-r48/targets.json'):mode === 'extra' ? read('art-src/game/quality-r46/targets.json') :
   direct ? Object.fromEntries(factory.courses.flatMap((c:any)=>c.activities.filter((a:any)=>a.kind==='sentence-picture').map((a:any)=>[a.id,a.id]))) :
   mode === 'new-art' ? {"draw":"i3-l12-u3-day-1-activity-1","write":"i3-l13-u2-day-1-activity-1","paint":"i3-l14-u1-day-5-activity-2","use":"i3-l13-u4-day-3-activity-2","skate":"i3-l13-u5-day-2-activity-2","open":"i3-l14-u6-day-1-activity-1","warm":"i3-l15-u2-day-5-activity-2","thank":"i3-l12-u1-day-3-activity-2","story":"i3-l12-u4-day-3-activity-2","time":"i3-l13-u2-day-3-activity-2","soft":"i3-l12-u5-day-3-activity-2"} :
   sentences ? Object.fromEntries(factory.courses.flatMap((c:any)=>c.activities.filter((a:any)=>a.kind==='sentence-blank').map((a:any)=>[a.id,a.id]))) :
   {"sing":"i3-l11-u4-day-3-activity-1","hike":"i3-l13-u4-day-3-activity-1","borrow":"i3-l14-u3-day-1-activity-1","compute":"i3-l13-u4-day-1-activity-5","fail":"i3-l14-u1-day-3-activity-1","hope":"i3-l13-u3-day-1-activity-1","like":"i3-l13-u2-day-1-activity-1","print":"i3-l12-u3-day-2-activity-3","sale":"i3-l13-u5-day-1-activity-5","history":"i3-l15-u5-day-2-activity-2","old":"i3-l14-u3-day-1-activity-5","hold":"i3-l14-u3-day-3-activity-1","see":"i3-l14-u6-day-4-activity-2","free":"i3-l14-u2-day-3-activity-1","look":"i3-l14-u4-day-1-activity-1","hard":"i3-l15-u1-day-1-activity-1","hurry":"i3-l15-u3-day-1-activity-1","power":"i3-l14-u5-day-1-activity-1","sing2":"i3-l11-u6-day-4-activity-2"}
-if(direct||sentences||mode==='context'||mode==='extra'||['priority','changes','new-art','sentences'].includes(process.argv[2]||'')){
+if(mode==='late'||direct||sentences||mode==='context'||mode==='extra'||['priority','changes','new-art','sentences'].includes(process.argv[2]||'')){
  for(const [key,id] of Object.entries(targets)){
   const course=factory.courses.find((c:any)=>c.activities.some((a:any)=>a.id===id))
   const index=course.activities.findIndex((a:any)=>a.id===id)
@@ -67,14 +67,16 @@ let browser: any
 const results: any[] = [], failures: string[] = [], errors: string[] = [], missing: string[] = [], writes: string[] = []
 try {
   browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'] })
+  const remainingBooks = new Set<string>(read('art-src/game/quality-r51/books.json'))
   const previousBooks = new Set<string>(mode === 'more-books'
     ? read('art-src/game/quality-r47/wordbooks.json').ids : [])
   const items = Object.entries(selections).filter(([key, s]) => {
     if (mode === 'changes') return ['sing','sing2','hike'].includes(key)
-    if (direct || sentences || ['context','extra','priority','new-art'].includes(mode)) return !!targets[key]
+    if (direct || sentences || ['late','context','extra','priority','new-art'].includes(mode)) return !!targets[key]
     if (['words','entries','more-books'].includes(mode)) {
       return key.startsWith('word-i3-') && books.has(s.courseId) && !previousBooks.has(s.courseId)
     }
+    if (mode === 'remaining') return key.startsWith('word-i3-') && remainingBooks.has(s.courseId)
     if (mode === 'edges') return ['repeat','word-change'].includes(key)
     if (mode === 'refit') return ['listen','repeat','odd-one-out','word-bingo','word-change','sentence-picture','picture-match'].includes(key)
     if (['screens','stage'].includes(mode)) return !targets[key] && s.activity.kind !== 'book'
@@ -108,7 +110,7 @@ try {
           if(await page.evaluate(()=>document.characterSet)!=='UTF-8') throw Error('Encoding mismatch')
           await page.getByRole('button',{name:'안내 듣고 활동 시작',exact:true}).tap()
           await page.waitForFunction(()=>!document.querySelector('[data-pc-held="true"],.pc-invite'))
-          if(mode==='edges'||mode==='context'||mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
+          if(mode==='late'||mode==='edges'||mode==='context'||mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
           if(['sentence-blank','sentence-picture','word-change'].includes(s.activity.kind))await page.locator('.pc-change-ready').waitFor()
           if(sentences){
             const words = await page.locator('.kids-answer').allTextContents()
@@ -142,16 +144,17 @@ try {
                 return b.width>0&&(b.left<0||b.top<0||b.right>innerWidth+1||b.bottom>innerHeight+1||b.width<63||b.height<63||!el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))
               }).map(el=>el.className)
               const scenes = [...document.querySelectorAll<HTMLImageElement>('.kids-choices .kids-scene-art img')].map(img=>img.getAttribute('src'))
-              return {scenes,backgrounds,src:image?.getAttribute('src'),line:document.querySelector('.pb-line')?.textContent?.trim(),bad,trail:document.querySelectorAll('.pc-foot').length}
+              return {audioOnly:[...document.querySelectorAll('.pb-audio-only strong')].map(el=>el.textContent),scenes,backgrounds,src:image?.getAttribute('src'),line:document.querySelector('.pb-line')?.textContent?.trim(),bad,trail:document.querySelectorAll('.pc-foot').length}
             })
             if(direct){
               const expected = s.activity.choices.map((x:any)=>sceneSources.find((r:any)=>r.refs.includes(key)&&r.src===x.image&&r.alt===x.imageAlt)?.display||x.image)
               if(JSON.stringify(info.scenes)!==JSON.stringify(expected))failures.push(key+' scene mismatch')
             }
+            if(mode==='late'&&!info.backgrounds.some((s:string)=>s.endsWith('/reviewed-r50/late.webp')))failures.push(key+' missing late')
             if(mode==='context'&&info.backgrounds.includes(extra.find((r:any)=>r.word===key.replace('-listen','')).picture.src))seenTarget=true
             if(mode==='extra'&&!info.backgrounds.includes(extra.find((r:any)=>r.word===key).picture.src))failures.push(key+' missing new source')
             if(mode==='new-art'&&!info.backgrounds.some((url:string)=>url.endsWith('/reviewed-r45/'+key+'.webp')))failures.push(key+' artwork not visible')
-            if(p?.wordArt && !info.backgrounds.length) failures.push(key+' no word pictures')
+            if(p?.wordArt && !info.backgrounds.length && !info.audioOnly.length) failures.push(key+' no word pictures')
             if(s.expected&&(info.src!==s.expected[i].src||info.line!==s.expected[i].text))failures.push(key+' page mismatch '+i)
             if(info.bad.length)failures.push(key+' '+width+' '+i+' '+info.bad)
             const file=width+'-'+key+'-'+(i+1)+'.jpg'
@@ -181,6 +184,16 @@ try {
               await page.locator('.kids-next').tap()
               const attempt=await page.evaluate(()=>window.__reuseTest.attempts[0])
               if(attempt.firstCorrect!==false||attempt.firstResponse?.[0]!==wrong)failures.push(key+' first answer')
+            }
+            if(mode==='remaining'){
+              const spots=page.locator('.pb-spot')
+              if(await spots.count()!==p.hotspots.length || info.audioOnly.length+info.backgrounds.length!==p.hotspots.length)failures.push(key+' incomplete page '+i)
+              for(const [at,spot] of p.hotspots.entries()){
+                const before=await page.evaluate(()=>window.__reuseTest.audio.length)
+                await spots.nth(at).tap()
+                const actual=await page.evaluate(()=>window.__reuseTest.audio)
+                if(actual.length!==before+1 || actual[before]!==p.words[spot.wordIndex].audio)failures.push(key+' audio '+i+' '+at)
+              }
             }
             if(mode==='entries'){
               const before=await page.evaluate(()=>window.__reuseTest.audio.length)

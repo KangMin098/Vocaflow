@@ -10,11 +10,13 @@ const esbuild = req(req.resolve('esbuild', { paths: [path.join(root, 'node_modul
 const read = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 const factory = read('output/course-r43/current-factory.json').manifest
 const inventory = read('art-src/game/phonics-reuse-r33/inventory.json')
-const quizOnly = process.argv.includes('--quiz-only')
+const permute = process.argv.includes('--permute')
+const quizOnly = permute || process.argv.includes('--quiz-only')
 const unitId = process.argv[2], courses = factory.courses.filter((course: any) => course.unitId === unitId)
 const authoredQuiz = factory.quizzes.find((quiz: any) => quiz.unitId === unitId)
 if (courses.length !== 5 || !authoredQuiz || authoredQuiz.questions.length !== 5) throw Error('Exact authored five-day unit/quiz required')
-const quiz = { ...authoredQuiz, questions: authoredQuiz.questions.map(({ answer: _answer, ...question }: any) => { void _answer; return question }) }
+const displayQuestions = authoredQuiz.questions.map((q: any) => permute ? { ...q, choices: [...q.choices.slice(1), q.choices[0]] } : q)
+const quiz = { ...authoredQuiz, questions: displayQuestions.map(({ answer: _answer, ...question }: any) => { void _answer; return question }) }
 const absentQuizAudio = new Set<string>(authoredQuiz.questions.map((question: any) => question.promptAudio).filter((src: string) => src.startsWith('/kids/') && !existsSync(path.join(web, 'public', '.' + src))))
 const selections = Object.fromEntries(courses.flatMap((course: any) => course.activities.map((activity: any) => [activity.id, { activity, courseId: course.id, unitId }])))
 const fresh = [...read('apps/web/src/lib/play-content/reviewed-phonics-pictures-r43.generated.json'), ...read('apps/web/src/lib/play-content/reviewed-phonics-pictures-r44.generated.json')]
@@ -55,7 +57,7 @@ const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'
 const js = bundle.outputFiles.find((file: any) => file.path.endsWith('.js')).text
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}};</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
 const bookSmoke = process.argv.includes('--book-smoke')
-const out = path.join(root, (quizOnly?'output/course-r43/quiz/':'output/course-r43/units/')+unitId), origin = 'http://unit-art.localhost', lock = 'D:/workspace/.play-browser.lock'
+const out = path.join(root, (permute?'output/course-r43/shuffled/':quizOnly?'output/course-r43/quiz/':'output/course-r43/units/')+unitId), origin = 'http://unit-art.localhost', lock = 'D:/workspace/.play-browser.lock'
 mkdirSync(out, { recursive: true })
 for(let attempt=0;;attempt++){
   try {
@@ -171,11 +173,22 @@ try {
     const begin = page.getByRole('button', { name: '소리 찾기 시작', exact: true })
     await begin.waitFor(); if(quizOnly) await page.locator('.kids-unit-quiz[data-phonics-material]').waitFor(); await hit(begin, tag + '-quiz'); await begin.tap()
     const expected: { questionId: string; choiceWord: string }[] = []
-    for (const [index, question] of authoredQuiz.questions.entries()) {
+    for (const [index, question] of displayQuestions.entries()) {
       const choices = page.locator('.kids-choices .kids-answer')
       await choices.first().waitFor()
       for (let at = 0; at < await choices.count(); at++) await hit(choices.nth(at), tag + '-quiz-' + index)
       await capture(tag + '-quiz-' + index, { kind: 'unit-quiz', question_id: question.id, words: question.choices.map((word: any) => word.word) })
+      if (permute) {
+        const rendered = await choices.evaluateAll((buttons: HTMLElement[]) => buttons.map(button => {
+          const style = button.querySelector<HTMLElement>('.kids-word-picture')?.style
+          return [button.getAttribute('aria-label'), style?.backgroundImage.split('"')[1], style?.backgroundSize, style?.backgroundPosition]
+        }))
+        const bindings = question.choices.map((word: any) => {
+          const p = resolveWord(word).picture
+          return [word.ko, flatArt(p.src), p.columns*100+'% '+p.rows*100+'%', [p.x,p.y].map(n => Number((p.columns===1?0:n*100/(p.columns-1)).toPrecision(6))+'%').join(' ')]
+        })
+        if (JSON.stringify(rendered)!==JSON.stringify(bindings)) failures.push(tag+' quiz cell '+index+' '+JSON.stringify({rendered, bindings}))
+      }
       await choices.first().tap()
       if (!await choices.nth(1).isDisabled()) failures.push(tag + ': quiz did not lock first response')
       expected.push({ questionId: question.id, choiceWord: question.choices[0].word })

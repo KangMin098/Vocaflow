@@ -18,14 +18,17 @@ import lessonScenes from '../reviewed-phonics-pictures-r44.generated.json'
 import activityScenes from '../reviewed-phonics-pictures-r45.generated.json'
 import motionScenes from '../reviewed-phonics-pictures-r46.generated.json'
 import contextRepairs from '../reviewed-phonics-pictures-r48.generated.json'
+import finalScenes from '../reviewed-phonics-pictures-r50.generated.json'
 import restrictionReuse from '../reviewed-phonics-restriction-reuse.generated.json'
+import { PaperBook } from '@/components/kids/papercut/PaperBook'
+import unavailable from '../word-book-audio-only.json'
 import { KidsFigure } from '@/components/kids/KidsFigure'
 import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs]
-const authored = (entry: (typeof all)[number]): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
+const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes]
+const authored = (entry: Pick<(typeof all)[number], 'original' | 'word' | 'meanings'>): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
 describe('reviewed phonics picture reuse', () => {
   it('replaces every approved blank in real learning and assessment figures without editing data', async () => {
     expect(all.length).toBeGreaterThan(approved.length)
@@ -74,6 +77,27 @@ describe('reviewed phonics picture reuse', () => {
     const snapshot = JSON.stringify(pages)
     expect(bookPageCovers(pages, src => src, {})).toEqual([approved[0].picture.src])
     expect(JSON.stringify(pages)).toBe(snapshot)
+  })
+  it('keeps empty book cells playable without masking a later accepted picture', async () => {
+    const host = document.createElement('div'), root = createRoot(host)
+    document.body.append(host)
+    const heard: string[] = []
+    const spots = ['name', 'late'].map((key, index) => {
+      const entry = unavailable.find(row => row.word === key)!
+      const word = authored(entry)
+      return { x: 25 + index * 50, y: 50, active: false, word, onPress: () => heard.push(word.audio) }
+    })
+    try {
+      await act(async () => root.render(<PaperBook image="" imageAlt="" page={0} pageCount={1}
+        spots={spots} showWordArt tokens={[]} narrating={false} credit={null} canBack={false}
+        onBack={() => {}} onReadAloud={() => {}} next={null} status={null} />))
+      const buttons = host.querySelectorAll<HTMLButtonElement>('.pb-spot')
+      expect(buttons).toHaveLength(2)
+      expect(buttons[0].querySelector('.pb-audio-only')?.textContent).toBe('name')
+      expect(buttons[1].querySelector<HTMLElement>('.kids-word-picture')?.style.backgroundImage).toContain('late.webp')
+      await act(async () => buttons.forEach(button => button.click()))
+      expect(heard).toEqual(['/authored/name.wav', '/authored/late.wav'])
+    } finally { await act(async () => root.unmount()); host.remove() }
   })
   it('retains all existing image behavior when the binding is not accepted', () => {
     const word: KidsWord = { word: 'not-approved', ko: '미판정', kind: 'shape', value: 'box', audio: '', picture: { src: '/kids/original.webp', x: 2, y: 3, columns: 4, rows: 4 } }
