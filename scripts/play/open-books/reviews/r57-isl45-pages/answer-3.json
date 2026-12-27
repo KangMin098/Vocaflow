@@ -1,0 +1,1222 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-pages57-review-3",
+ "reviewed_at": "2026-12-27T23:43:26.259Z",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l16-u3",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Same tree scene; each key object clear; rooster in thought bubble; elephant only in p4.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "5d2d55e448f7b7d21ed2a12a14878e5b21f4a3da5efcc7522a4cbcfff39b77cf",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red apple on tree branch"
+    },
+    {
+     "page": 2,
+     "sha256": "51d3ebd0094ccc62c410dc613e46d8924410241cb1e33b090e23d7b2dc4fdcc0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cat sits by Bix; rooster in thought bubble"
+    },
+    {
+     "page": 3,
+     "sha256": "b62ff8a9fb279cfc940dac85fea1974c75ba97b7aee465b0aa753cdda5ecd0a4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Big egg with a ladybug on top"
+    },
+    {
+     "page": 4,
+     "sha256": "d01c61a28aed33966864bf79f58b3013e21dab8a5bae10dec1ab75fd767a8b7c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Grey elephant; Bix holds red umbrella"
+    },
+    {
+     "page": 5,
+     "sha256": "32120024f423ebf0c052e061d7982c7d46a18b1a89f921e48ce9b94b91bae91b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Puppy sits by Bix"
+    },
+    {
+     "page": 6,
+     "sha256": "8065754d631ef7277a0f4296bb09ee8249d9ff06ee22018e35c92a7048eb9f78",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Basketball on grass"
+    },
+    {
+     "page": 7,
+     "sha256": "ca6ccf4f3bb955be1ef0405ccea55d07a90b662c59b2bbb7f9fc0a31d6b7a47d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pink book with crown (princess book)"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit4-i4-l17-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Plain room set; one clear animal/object per page; red apple only in p5 among choices.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "7b8d0d1ec2fb8556462b1578f39b4c6926cdf24670d72863086942d4d85fd524",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cat with red ribbon bow"
+    },
+    {
+     "page": 2,
+     "sha256": "c62875e23178d3c5492a28e5c548147aefec7ae31182fac701ce53190c0c3cb3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Straw hat on floor"
+    },
+    {
+     "page": 3,
+     "sha256": "51a2c11b51641175465bb0d0644b853f8648dfef8b42c0cfe180724dd7d29533",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pink pig"
+    },
+    {
+     "page": 4,
+     "sha256": "91d0421e0f555c868148e9fa59fb90fc63b0e7468de56edef62cb62d4c866f14",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Brown bear sitting; mummy not shown (hope)"
+    },
+    {
+     "page": 5,
+     "sha256": "d048af4cf022247c741ddfc569fc44cda504396bbd4a515de6afcb674eaab332",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Single red apple"
+    },
+    {
+     "page": 6,
+     "sha256": "f6c49f9a8d293c2fa3225f9725143f0646266d69c2899cd3fe9c0171ed0f9d1c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Blue bird"
+    },
+    {
+     "page": 7,
+     "sha256": "4f64795da432798bd8869e81ea1d7d6818a70541808a270f49c0d681e29e7b5d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Dog wearing red ribbon"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit4-i4-l17-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "House scene repeated; cow only in p6 among choices; objects clear.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "13a46e5f29b8021e47b4e04a880fe76e483e661da4b8cd9c6e9eeaa95795857e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "House with Bix holding picnic basket"
+    },
+    {
+     "page": 2,
+     "sha256": "723714c982ef3d1d73b40e0a9c6074469daa6defcadff6a346d633d048d6775a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bear holding honey pot"
+    },
+    {
+     "page": 3,
+     "sha256": "a56fbaa85fa8e0620e83d76c8297957e881e102217bf8de7fd281aff93785786",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bee carrying honey drop"
+    },
+    {
+     "page": 4,
+     "sha256": "b07baa77e1a4363600c22e4a6fad22c149648c1a50673e7e430005226554ae26",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cat with tea cup and toast"
+    },
+    {
+     "page": 5,
+     "sha256": "706135017b058f5b4761dd62086417481860b7be8624ef8f5188f721e67ca102",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Apple, pie and toast snack"
+    },
+    {
+     "page": 6,
+     "sha256": "baa90c54334734024232fc1f6d2aec208cb27174d5cee11c0e68de4b0c327356",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Black-and-white cow"
+    },
+    {
+     "page": 7,
+     "sha256": "5ed43a0802d4d2341680460f4bc821dd154a6d3aa2775e8529ba5a476132b420",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Big strawberry cake"
+    },
+    {
+     "page": 8,
+     "sha256": "03937a25bbdc987611d77b655c9dfacde5fdb4fe166ea926d3003d37dce4b770",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red sock, blue glove, needle"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit4-i4-l18-u3",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "One clear object per page; moon only in p3 among choices; day/night skies fit.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "25e9097281ced1842271948a497d41ed0b7456c88daddf9d19d5aaa68f72bf42",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Big sun in day sky"
+    },
+    {
+     "page": 2,
+     "sha256": "26214142ec262c20b4f706c9e0de4f9fe3eacee743a58cd55262ceb0e5c3733b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Window with glowing night light"
+    },
+    {
+     "page": 3,
+     "sha256": "a1e27396c83e9ea3e9b7270ef946fe364719b086a909c4dbe8d231d8f964dfb2",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Crescent moon in night sky"
+    },
+    {
+     "page": 4,
+     "sha256": "ef19db06e08cdd8a5106762df11a4069be184b5ac6c3be3e166240dc7ebb9671",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Glowing star near Bix at night"
+    },
+    {
+     "page": 5,
+     "sha256": "52df9a637c7819b0118da1798c7063c3578658016d1deb0e0df18b3853829f08",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Door with uniform shirt and cap on it"
+    },
+    {
+     "page": 6,
+     "sha256": "b7f5a72407b70030d9bfb756e92b3de5a7e57b8abc06b25e897821172391ac66",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "House with shower and towel visible in window"
+    },
+    {
+     "page": 7,
+     "sha256": "72ff0c181b0e2a7f79d08449ac880cdd6a86b012abcb1fba3f038ce57f78aad4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bed; Bix looks sleepy"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit4-i4-l19-u1",
+   "question_ok": false,
+   "consistent": false,
+   "usage_ok": true,
+   "why": "Question fails: choice p5 also shows falling snow and snowy ground, so snow is in p1 and p5. Bix drawn off-model (round bear-like face, almost no tapir snout).",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "e4bf36ba111d4f86cf1e22e9e594e64a55af97f34c3f797e2738a039725a39dc",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Snowy winter scene with snowflakes"
+    },
+    {
+     "page": 2,
+     "sha256": "6f22e109ee3c91574b51ebbf97c85bba40a34449522adfafe7c409d6001d33c2",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix holds red coat in snow"
+    },
+    {
+     "page": 3,
+     "sha256": "9dd9b42d9a01651bc946fc61638f66cda366daba9ea14b3ad7b76be4aa7e9365",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Soup in dish and red pot, steaming"
+    },
+    {
+     "page": 4,
+     "sha256": "4f3f32bc534cc664a8c2acf319d7a6d01f89ddd9ea91b829cbd9ff9aa1702008",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Summer hills with big sun"
+    },
+    {
+     "page": 5,
+     "sha256": "6d509947461839b6bb799a0a5f66fd5f00c670c6bb396980eceb8bcdb16c918b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bread loaf and plate"
+    },
+    {
+     "page": 6,
+     "sha256": "aef0679ff01350af429edc7c9acf37ad0235d35f90c836b95b11cdbf0ad5c2d4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cake, plate and a small ape"
+    },
+    {
+     "page": 7,
+     "sha256": "e54cf8d1b3102671eb9c859a9c153231a2dc6a3669f8aff6553bc27f85877938",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Whisk over bowl with egg"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit4-i4-l19-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Desk scene repeated; camera only in p3 among choices; Mum shown only as tapir photo.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "45c3414307242dba16acdf52501890e254be7c8d60513ca7e076192b982e5860",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Notebook and diary on desk"
+    },
+    {
+     "page": 2,
+     "sha256": "e98340789eea66454c1d5714fb7829ed9b8730c80c8150290e932ad6a44f9f85",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Letter and envelope"
+    },
+    {
+     "page": 3,
+     "sha256": "243e0e38aee7e1582d7e26ff8516965e8b122fe6a2cf651c5f94c4728f6cf202",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Camera and photo of tapir Mum"
+    },
+    {
+     "page": 4,
+     "sha256": "f08c9e22d507bae1dd01d7d0cc6249aae8afd2f0a9c60d259801fce2ced1cceb",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Book and thick dictionary"
+    },
+    {
+     "page": 5,
+     "sha256": "d39c4672ccdf8ce7456ef583e4cf409262799d3104c6a049289278ba5732a374",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Newspaper (no readable text); magazine is Mum's wish"
+    },
+    {
+     "page": 6,
+     "sha256": "3214021980106a66987183a8cbae27d98374cb789f02bb238e0316553e66b999",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Strawberry cake"
+    },
+    {
+     "page": 7,
+     "sha256": "6f6fb4349bdcb783a8dd349337fe322705574cc643bb726d5bbb9fea26357ab8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Carrot, puzzle and mask"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit4-i4-l20-u3",
+   "question_ok": true,
+   "consistent": false,
+   "usage_ok": true,
+   "why": "Objects clear; egg only in p1 among choices. Bix inconsistent: round short-snout face on most pages but longer tapir snout on p6; overall off-model.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "a0f0b7729d3cce54730df4fe26cc0c35655c81731306daaf7a6e948cfdd4a90b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Fried egg on plate"
+    },
+    {
+     "page": 2,
+     "sha256": "ea852b10ec4cf178fef40a786f28a5bcfa618b39d6d609e0f61a22f966a697c3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Glass of milk"
+    },
+    {
+     "page": 3,
+     "sha256": "e24b32fb8adbc0c2ea95e8218114232d357a57986e920036f01d855d40995bde",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cup of coffee"
+    },
+    {
+     "page": 4,
+     "sha256": "2580abdefd4068e069f994674d48bebcab0a7495ccfa2de8fa85fb6b58eb0486",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Chocolate-chip cookie"
+    },
+    {
+     "page": 5,
+     "sha256": "6be619eb0925620dd04ae05bc600dcb48eeb8b1706709395ac0b0b5b37789acc",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Salt shaker"
+    },
+    {
+     "page": 6,
+     "sha256": "e681f04bd55699352188028c872e05307ff04e8879470001dc5e84bc1b3caf40",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Steak on plate"
+    },
+    {
+     "page": 7,
+     "sha256": "442ec8f5076f232bd6be9e7d8ec0589b2e5e95823be250317ff93b122cfc72e0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Little bee flying by"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l21-u1",
+   "question_ok": true,
+   "consistent": false,
+   "usage_ok": true,
+   "why": "Objects clear; pizza only in p4 among choices. Bix drawn off-model throughout (round bear-like head, very short snout).",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "58200324f92c1f48af7b22bc508e42e9e6017c4ba82d5634bac0da69cb4bf12e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix pets fluffy cat"
+    },
+    {
+     "page": 2,
+     "sha256": "b3ed202998dedc5c0ce4c1f5039e70bf732c4272229e015f63de0e84f79cd2a5",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow bird with spread wings"
+    },
+    {
+     "page": 3,
+     "sha256": "6452e7de4f924f8dbe2cd7891aa9c321cf94dcf2cda1245bff553ff98dcce02f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Sheep and little lamb"
+    },
+    {
+     "page": 4,
+     "sha256": "968b23d772a8fc299d5ca5adce5e77f0cfbd3417fed49d616baeb15481fd5784",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pizza triangle with peppers"
+    },
+    {
+     "page": 5,
+     "sha256": "cef4f341e22159c302742c68502dfb5fbbdb369df963b9f31d99402cd922f833",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix holds raw carrot"
+    },
+    {
+     "page": 6,
+     "sha256": "c5004966ba17c12ebdf51961d98d6b51e060c3a66c084b0ab659c577b84e7ef0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow bus with museum and cinema"
+    },
+    {
+     "page": 7,
+     "sha256": "72721ef376a40468c73f703b35d688b7aecaf9a9553ca45adfcdba94c5d1475d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Taxi with airport and hotel"
+    },
+    {
+     "page": 8,
+     "sha256": "b257893d85683e2553dd001e6309e3f5a7e7fc48aa290f7b9745565e03bacbb2",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bear doctor in white coat (not human)"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l21-u5",
+   "question_ok": true,
+   "consistent": false,
+   "usage_ok": true,
+   "why": "Objects clear; train only in p3 among choices. Bix changes: tapir snout on p1-3,6,8,9 but round short-snout face on p4 and p7.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "95968541a45f916a83d57bc67a32e854db9c743fe4c589880cb29169ac7808d9",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Tapir mother with Bix"
+    },
+    {
+     "page": 2,
+     "sha256": "306b64d772f7e55bf1a30812ba8439f5bd0b1e811adbd5f699d54c958fa0dceb",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Wall clock, no numbers"
+    },
+    {
+     "page": 3,
+     "sha256": "5f78856fb5ce5e84ff3fb7ebb0fa59b5708b078cb1216ca1db852f54b1453629",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red train outside door"
+    },
+    {
+     "page": 4,
+     "sha256": "cacf1927f328efac83b28503aaf8764908b04db871f5729270c46d0159076b1f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Sea with shell on sand"
+    },
+    {
+     "page": 5,
+     "sha256": "cd27aef4fc6c843d77dd1c9e5b69db320a02cbd3feae30ae10ec67d9e0a47e1d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Smiling robot"
+    },
+    {
+     "page": 6,
+     "sha256": "5d0c7d57894446733eaea760732073fbce55d957c495a55335c64b8e5c69f2c3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bike; Bix fixes with wrench"
+    },
+    {
+     "page": 7,
+     "sha256": "d69ca105e523c02d02387a497d8bdba6608816c9a8928cef6d56e120852e69ef",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix climbs tree with rope"
+    },
+    {
+     "page": 8,
+     "sha256": "982fab8267160ae068bc708eac9a250ee83fa69acae56737b15f7da7a1743600",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Mother skating; Bix on skates too"
+    },
+    {
+     "page": 9,
+     "sha256": "7216a1ae3abfba73e5ad05a03598a12f2765c32e6cfe0c6aa3378180ba045f67",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Laughing monkey with Bix"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l22-u3",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Rainbow backdrop each page; snake only in p2 among choices; objects clear.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "d4d1c9da59bc6669adc1694c2f6856f87f80d92dae6c7f011b8da80c1a24e7fa",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Big colourful rainbow"
+    },
+    {
+     "page": 2,
+     "sha256": "f7813556c6367cea7be429e251c19c313a0f260470c8737aac49894664f94ba0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Thin long snake on grass"
+    },
+    {
+     "page": 3,
+     "sha256": "bb2a3a0f5775caf85af60b6dd70d89784bfcb5e3998be41ddba51745eed67d41",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Big building and small factory"
+    },
+    {
+     "page": 4,
+     "sha256": "d06055f2adcc0b9beb22cb1c74c2b61cfd17cd0798b7c2e93f75d8416d17c9ef",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Blue sock"
+    },
+    {
+     "page": 5,
+     "sha256": "ded41c54cdc209d4b08757459ea09059bda8670fa6e025329a3d6d155f28be6d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red apple"
+    },
+    {
+     "page": 6,
+     "sha256": "3d364046f0f3c1f233e7968a585109174de7000ad13c6fd89f33e44e809cf781",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Milk bottle"
+    },
+    {
+     "page": 7,
+     "sha256": "c35a3e6b3d28ffe81e598804ff55aa5cec50f67c549110902a89c51469ca7033",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bowl of rice"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l23-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "House window shows each item; counts correct; coins only in p5 among choices.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "2a9dcf1275462950c90ecd896df767426da34c2725e3b4e9a969236c0c5a4e24",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "House; guavas in window"
+    },
+    {
+     "page": 2,
+     "sha256": "a82e6f3cb88da9b5cc8731722f24010909b23b65f241d9095c90d1eea934d831",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "One red apple"
+    },
+    {
+     "page": 3,
+     "sha256": "ee69d90a3703a9e8c8f55c9640726ee583f7c7892d1c3cb65321dde8a26368cd",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Two biscuits"
+    },
+    {
+     "page": 4,
+     "sha256": "277829c69978f291e5f278582573bd73a934abcf86f84295442d8692309cf35e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Three seeds"
+    },
+    {
+     "page": 5,
+     "sha256": "aa93ec9b9d0d442030f9577aaac45798f8e81ad0c1bf690ce9ccbcdddbbda793",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Four gold coins"
+    },
+    {
+     "page": 6,
+     "sha256": "8837374cd44f7072d955e5c77b8b50ce864e3dad4ee3a3557a885e137b5bc5e3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "One needle with red thread"
+    },
+    {
+     "page": 7,
+     "sha256": "efc7fe1552d9c362e2a216747071cdd895744c7752bd6407799ff2cb69ba1a96",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Candy"
+    },
+    {
+     "page": 8,
+     "sha256": "df48a10f133f26d6a11380b4c6010d0aaef83fd0d417044a19913f926a5bbb44",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cake with candle"
+    },
+    {
+     "page": 9,
+     "sha256": "fdb7634d4901992d359903b630705fb3f09bd689e5f4332382f8d449c107cd53",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow banana"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l23-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Bedroom routine; bed clear in p2 only among choices; Bix consistent.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "e8f3b156c52fcdbf76501d3e56e9dcab0209b22a9ebf12ed31b6eb076804fd9a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ringing alarm clock"
+    },
+    {
+     "page": 2,
+     "sha256": "2f474b8eca434a9a8c78f599bc997f278b446404ed82229dcff82cefecb169d0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix sleeping in bed"
+    },
+    {
+     "page": 3,
+     "sha256": "639bcbc66ebb04531eead89c9cdf207f12655915ec917ba1ce224cf2cd161ba4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ringing alarm clock again"
+    },
+    {
+     "page": 4,
+     "sha256": "2bb07e0594f2f03518fb798b31b4b490488af7aba8a3bcf2f6cfb8dc00d45fda",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Shower and soap"
+    },
+    {
+     "page": 5,
+     "sha256": "6ff8d92392b76d8b8a26f2737204241c960512115f9a47ece0dd41988230154d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Breakfast egg on toast with milk"
+    },
+    {
+     "page": 6,
+     "sha256": "aacefc646ed6c44b7e932a6378d5df5a22f2facc3f158275712a6021b762e300",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Egg, toast and milk"
+    },
+    {
+     "page": 7,
+     "sha256": "d72f5d345bea1bc5cba1d1994ecdf1938db6f6a8ea5334f0288a70f642856630",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow backpack"
+    },
+    {
+     "page": 8,
+     "sha256": "6a6301a48b3be3c51918b88bbe85ca62930851e7fc6e1a4a6b93cfc2b2418883",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "School bus outside window and clock"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l24-u3",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "One fruit per page; lemon only in p3 among choices; Bix consistent.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "e3664375bb37d91a3788cbae9ec59558cd1e7acb69886bb03b584dc381f56e50",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Plate of mixed fruit and bowl"
+    },
+    {
+     "page": 2,
+     "sha256": "727257c9b1f081da407f079531765d9265a1d4127f80149ab2ac6652b2135d55",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red strawberry"
+    },
+    {
+     "page": 3,
+     "sha256": "c736c27796758600cb606d61fa5c3c9183dc017d9af44d61311888d63229088b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Yellow lemon"
+    },
+    {
+     "page": 4,
+     "sha256": "85b34fce7ef057c7e38817ad0e2eb46e86ac1a55ad8540c75261eff910b1b095",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Green-and-orange melon"
+    },
+    {
+     "page": 5,
+     "sha256": "087173c2f071f04f55ab9452854572bfaead36900605993dba1494ba8d9cbb47",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red tomato"
+    },
+    {
+     "page": 6,
+     "sha256": "0e8df3b0640393078a0afda9672450b748f7b7c2aa215cf38a8b20d38596fa9c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix stirs orange juice"
+    },
+    {
+     "page": 7,
+     "sha256": "c4b369cdb5598ea0c8dbf0c92bd62376c2a4128f874fbc67982cbef3d52134cc",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Jug of orange juice"
+    },
+    {
+     "page": 8,
+     "sha256": "786fac1a4175aa1d014d9ce420a1444df2170d48aba68670eed3d58647d0cbf5",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Mom gives red-green gift"
+    },
+    {
+     "page": 9,
+     "sha256": "8ab4fbfe123c9552eba51416dadddfab7beb0dc5326d2ffb7294c9d5de26a392",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red gift with green bow"
+    },
+    {
+     "page": 10,
+     "sha256": "3a1dc5d7aa60fce462ce0b9f2c9ee8344329ab326a8c763e13bce1bf0db803e0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix sleepy at table"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l25-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Family of tapirs clear; carrot alone in p5 among choices; Bix consistent.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "1eb9c0ac9f874719859e5ba488940a31449273b95b9960070900fecd154ff759",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Happy aunt tapir"
+    },
+    {
+     "page": 2,
+     "sha256": "ab0339179241f78dee1d1b08908234242c6a88e49157817e2359b7ce80774ec4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Aunt hugs cabbage"
+    },
+    {
+     "page": 3,
+     "sha256": "77825110e91d33d851bbf8c654cfbe1ee12a010cb2afba76898b9f0b0a43e4cc",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Uncle waves"
+    },
+    {
+     "page": 4,
+     "sha256": "f2017068e0d32ba9309ffefd0eb0c91de0d06270a4226b44f2ac148dbf6d7e3f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cabbage, carrot, eggplant"
+    },
+    {
+     "page": 5,
+     "sha256": "6277b81ef8b9af8e5291ff41aceb9c6126133ecfd8d9c5a09fb5f6f86ccbf7dc",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Big carrot"
+    },
+    {
+     "page": 6,
+     "sha256": "77752af4592585f5f4701928c2450344c02e79f7b47373ed02106903a133428b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Sister in yellow shirt"
+    },
+    {
+     "page": 7,
+     "sha256": "47f494460d399843fbffbca62ff8d9e4d90df9313e27708c0f1668f609d4b6b7",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Brother in blue shirt"
+    },
+    {
+     "page": 8,
+     "sha256": "72dc6db90141a4e1b2fb3443a98803f10aed2a5984200787a869cae150cc9d10",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Small yellow bird flying"
+    },
+    {
+     "page": 9,
+     "sha256": "4e3c00b27bf5d6c634eb71a42fc41ff179d8d003345af07b130ba28cc721b618",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Sun with beams in window"
+    },
+    {
+     "page": 10,
+     "sha256": "f3ba520af475b2d7c2a2291cbae0dd7c5c46919d46f67fb2d4f06a324f4c9f5b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Happy baby tapir"
+    }
+   ]
+  },
+  {
+   "id": "unit-fit5-i5-l25-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Party room; cake in p6 but not in p4/p8; friends bear and rabbit consistent.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "b9fd3bd45177671f287daf9696c4c5c1a57855a118370b6fcb8ae658d6219732",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Party table, balloons, invitations"
+    },
+    {
+     "page": 2,
+     "sha256": "5ecc1f7105d4fc38bc16d03006d241b6c0b669bee1bc772942c3585a7961f8a3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Two friends (bear, rabbit) arrive"
+    },
+    {
+     "page": 3,
+     "sha256": "ca7efee5e0d10a40a67c3ea99afec779d9be2bb15ba9f5dcc4e51224f4ca0b75",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix washes hand; tiny cartoon germs"
+    },
+    {
+     "page": 4,
+     "sha256": "51a25eff5ba8b07750dc5dc84341e322ff717b753e043296c11b5152c068006c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Bix pours milk into glasses"
+    },
+    {
+     "page": 5,
+     "sha256": "a256e0c05aa95c550e05cfe2268ba00c4fd68ebc9a51166cf213a5bf4a82ac22",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Market stall, rabbit seller with apples"
+    },
+    {
+     "page": 6,
+     "sha256": "bd9a21a5cf4494eae0c4fb880134fe83d696b7b767c1af07696c818d29678344",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cake with friends at table"
+    },
+    {
+     "page": 7,
+     "sha256": "5c7c56e7664ba7dbd7b3f117f209f5f39d1d5aa0a270349c289f31275256ae6d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Rooster and chicks"
+    },
+    {
+     "page": 8,
+     "sha256": "a0745d2ec11b2cf352ab5e0172388455330ab4de1061ff95c3350991f9a4116f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Chicks, worm and ladybug"
+    },
+    {
+     "page": 9,
+     "sha256": "383f047d1ebc4903a021970efe18b55c30234d7d8d4635b9a7e8a0228c00a7c8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Green bug running"
+    }
+   ]
+  }
+ ]
+}
