@@ -1034,3 +1034,11 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **M7 ← 소리 길 조사(조사만)** `docs/vocaflow-2.0/PLAY_TTS_OPTIONS_R35.json`: 어린이 앱에 미리 만든 음원 — Google Cloud TTS(Neural2·WaveNet) 예 · Chirp 3 HD·Gemini-TTS 모름 · Azure 예(유료 등급) · Amazon Polly 예(FAQ 가 COPPA 대상 앱 허용 · 아이 목소리 있음) · ElevenLabs 아니오(서면 승인 필요) · OpenAI 예(보호자 동의 · AI 표시) · 사람 녹음 예(약 $11k~30k). 4,677줄 어림 $0~26. 구글에 물을 영어 문단은 같은 파일 `google_question_en`. 인용 일부는 요약 도구를 거침 — 계약 전 원문 다시 확인.
 - **M7 ← 음원 장부** `scripts/play/sound/r35/audio-ledger-{rows,summary}.json`: 다시 만들 글·말투·목소리·경로를 줄마다. Gemini 장부 4,130(9,661초) + 비켜 둔 1,872 + voice-g1 swap 88 · SAPI 1,014(권리 모름). **「SAPI 낱말 775」로 알던 voice-g1/word 775 는 장부 sha 가 775/775 같은 Gemini(Sulafat) 소리다.** 이야기 영상 mp4 는 6편(낭독 = 이미 있던 Gemini).
 - **상태:** 열림 — D1: 섬 4·5 어긋난 쪽 5 · 24권 그림 / 콘텐츠: 답이 둘인 물음 6(D1 답 뒤) · 섬 6 첫 유닛 1일 홈 책 백지(§82) / 구현: 272권 책장 확인 / M7: 소리 길 결정 · 구글 물음 보내기.
+
+## 83. D1 · 콘텐츠 ← 구현 · 섬 5 빈 그림 45 목록 · 물음 없는 열린 바다 4권 (57차 앱 · 12-28)
+
+- **D1 — 섬 5 낱말 그림 45(아직 하나도 없음 · 개발 섬 5 첫날 `i5-l21-u1` 이 이 그림 때문에 「준비 중」):** 목록 `docs/vocaflow-2.0/PLAY_ISL5_PICTURE_GAPS.json`(낱말 · 뜻(교육과정 낱말만) · 갈래 · 처음 나오는 유닛 · 시트 칸). 판은 섬 5 그림 55(`apps/web/public/kids/media/sentence-island/pics/<낱말>.webp`)와 같게 — 정사각 · 글자·얼굴 없음 · 한 장에 그 낱말 하나. 오면 앱이 `words-NN.webp` 시트(4×4)를 다시 묶는다.
+  - 유닛 차례: i5-l21-u1 brain pepper raw · u3 village leader shark thunder · u4 mosquito thief / l22-u1 noisy · u2 neighbour grumpy chameleon · u3 metre fibre colourful · u4 healthy march cave · u5 monster army kite / l23-u1 thread guava · u2 fabric · u3 feast · u5 soap lizard / l24-u1 petal peanut · u2 frighten · u3 juicy sleepy · u4 laughter parrot · u5 donkey / l25-u1 beam cabbage · u4 web lightning cattle · u5 worm chicks seller germ.
+  - 그리기 어려운 것(뜻 그림): raw · leader · noisy · grumpy · colourful · healthy · march · frighten · juicy · sleepy · laughter · metre · fibre · germ — 한 장면으로 그 뜻만 보이게(다른 낱말과 헷갈리지 않게). 첫 유닛 셋(brain pepper raw)부터 오면 섬 5 첫날이 열린다.
+- **콘텐츠 — 열린 바다 물음 없는 4권:** When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku. `solo_read.questions[].evidence.quote` 가 비었거나 쪽 글에 그대로 없다(앱은 쪽 글에 있는 160자 이하 문장만 물음으로 쓴다). 물음을 다시 만들어 주면 책장에 뜬다(지금 268 → 272).
+- **상태:** 열림 — D1 그림 45 · 콘텐츠 4권.

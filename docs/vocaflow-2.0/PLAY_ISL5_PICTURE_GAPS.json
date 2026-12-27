@@ -1,0 +1,322 @@
+{
+ "made": "2026-12-28 57차 앱",
+ "why": "섬 5 낱말 시트(words-NN.webp 4×4)와 낱말 그림 pics/<낱말>.webp 에 아직 없는 45 — 개발에서 섬 5 첫날(i5-l21-u1)이 이 그림 때문에 「준비 중」",
+ "file": "apps/web/public/kids/media/sentence-island/pics/<낱말>.webp (섬 5 그림 55 와 같은 판 · 정사각 · 글자·얼굴 없음)",
+ "items": [
+  {
+   "word": "brain",
+   "ko": "뇌",
+   "kind": "교육과정 낱말(n)",
+   "unit": "i5-l21-u1",
+   "sheet": "words-01 칸 1"
+  },
+  {
+   "word": "pepper",
+   "ko": "고추",
+   "kind": "교육과정 낱말(n)",
+   "unit": "i5-l21-u1",
+   "sheet": "words-01 칸 7"
+  },
+  {
+   "word": "village",
+   "ko": "마을",
+   "kind": "교육과정 낱말(n)",
+   "unit": "i5-l21-u3",
+   "sheet": "words-02 칸 2"
+  },
+  {
+   "word": "raw",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l21-u1",
+   "sheet": "words-04 칸 11"
+  },
+  {
+   "word": "leader",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l21-u3",
+   "sheet": "words-04 칸 12"
+  },
+  {
+   "word": "shark",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l21-u3",
+   "sheet": "words-04 칸 13"
+  },
+  {
+   "word": "thunder",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l21-u3",
+   "sheet": "words-04 칸 14"
+  },
+  {
+   "word": "mosquito",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l21-u4",
+   "sheet": "words-04 칸 15"
+  },
+  {
+   "word": "thief",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l21-u4",
+   "sheet": "words-04 칸 16"
+  },
+  {
+   "word": "noisy",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u1",
+   "sheet": "words-05 칸 1"
+  },
+  {
+   "word": "neighbour",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u2",
+   "sheet": "words-05 칸 2"
+  },
+  {
+   "word": "grumpy",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u2",
+   "sheet": "words-05 칸 3"
+  },
+  {
+   "word": "chameleon",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u2",
+   "sheet": "words-05 칸 4"
+  },
+  {
+   "word": "metre",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u3",
+   "sheet": "words-05 칸 5"
+  },
+  {
+   "word": "fibre",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u3",
+   "sheet": "words-05 칸 6"
+  },
+  {
+   "word": "colourful",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u3",
+   "sheet": "words-05 칸 7"
+  },
+  {
+   "word": "healthy",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u4",
+   "sheet": "words-05 칸 8"
+  },
+  {
+   "word": "march",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u4",
+   "sheet": "words-05 칸 9"
+  },
+  {
+   "word": "cave",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u4",
+   "sheet": "words-05 칸 10"
+  },
+  {
+   "word": "monster",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u5",
+   "sheet": "words-05 칸 11"
+  },
+  {
+   "word": "army",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u5",
+   "sheet": "words-05 칸 12"
+  },
+  {
+   "word": "kite",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l22-u5",
+   "sheet": "words-05 칸 13"
+  },
+  {
+   "word": "thread",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l23-u1",
+   "sheet": "words-05 칸 14"
+  },
+  {
+   "word": "guava",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l23-u1",
+   "sheet": "words-05 칸 15"
+  },
+  {
+   "word": "fabric",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l23-u2",
+   "sheet": "words-05 칸 16"
+  },
+  {
+   "word": "feast",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l23-u3",
+   "sheet": "words-06 칸 1"
+  },
+  {
+   "word": "soap",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l23-u5",
+   "sheet": "words-06 칸 2"
+  },
+  {
+   "word": "lizard",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l23-u5",
+   "sheet": "words-06 칸 3"
+  },
+  {
+   "word": "petal",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u1",
+   "sheet": "words-06 칸 4"
+  },
+  {
+   "word": "peanut",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u1",
+   "sheet": "words-06 칸 5"
+  },
+  {
+   "word": "frighten",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u2",
+   "sheet": "words-06 칸 6"
+  },
+  {
+   "word": "juicy",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u3",
+   "sheet": "words-06 칸 7"
+  },
+  {
+   "word": "sleepy",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u3",
+   "sheet": "words-06 칸 8"
+  },
+  {
+   "word": "laughter",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u4",
+   "sheet": "words-06 칸 9"
+  },
+  {
+   "word": "parrot",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u4",
+   "sheet": "words-06 칸 10"
+  },
+  {
+   "word": "donkey",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l24-u5",
+   "sheet": "words-06 칸 11"
+  },
+  {
+   "word": "beam",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u1",
+   "sheet": "words-06 칸 12"
+  },
+  {
+   "word": "cabbage",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u1",
+   "sheet": "words-06 칸 13"
+  },
+  {
+   "word": "web",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u4",
+   "sheet": "words-06 칸 14"
+  },
+  {
+   "word": "lightning",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u4",
+   "sheet": "words-06 칸 15"
+  },
+  {
+   "word": "cattle",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u4",
+   "sheet": "words-06 칸 16"
+  },
+  {
+   "word": "worm",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u5",
+   "sheet": "words-07 칸 1"
+  },
+  {
+   "word": "chicks",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u5",
+   "sheet": "words-07 칸 2"
+  },
+  {
+   "word": "seller",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u5",
+   "sheet": "words-07 칸 3"
+  },
+  {
+   "word": "germ",
+   "ko": null,
+   "kind": "자주 쓰는 낱말(P)",
+   "unit": "i5-l25-u5",
+   "sheet": "words-07 칸 4"
+  }
+ ]
+}
