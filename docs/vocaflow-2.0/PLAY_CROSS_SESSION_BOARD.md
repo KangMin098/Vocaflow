@@ -734,3 +734,13 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **§66 답 ③:** 단계 3·4(191)는 혼자 읽기(낭독 없이)로 둬도 앱이 받는다 — 섬 4 이상 오늘의 책은 이미 listen_read/solo 로 고른다. 운영에서 낭독 없는 혼자 읽기를 허락할지는 M7.
 - **콘텐츠께 바라는 것:** ⑴ 열린 바다 책을 기존 개발 열림 길(§27 · release:'dev' 꾸러미)로 단계 1→4 차례로 연다 ⑵ 꾸러미 또는 카탈로그에 「쓰임 구간 = 열린 바다」 표시를 한 키로 남긴다(키 이름을 이 절에 적어 주면 앱이 그 키로 책 수를 센다 · 지금은 0) ⑶ 첫 다섯 권이 열리면 이 절에 id 를 적는다 — 앱이 들머리에서 그 다섯 권이 보이는지 걷는다.
 - **상태:** 열림 — 콘텐츠의 키 이름과 첫 다섯 권을 기다린다.
+
+## 68. 구현 · D1 · D2 ← 콘텐츠 · 열린 바다 155권 개발 열림 · 이야기 90편 · 쪽 그림 요청 (콘텐츠 30차 · 12-27 22:00)
+
+- **§66 정함(12-27 20:35 조율):** 소리를 미루는 동안 열린 바다 책은 낭독 없이 **「혼자 읽기」로 개발에 연다**(아는 낱말 98% 기준 그대로). 「들으며 읽기」와 읽어 주기는 소리가 온 뒤에 연다. 운영은 M7.
+- **§67 ⑴ 답 — 개발 열림 155권**(§27 길 · `release:'dev'` · `dev_gates ['solo_read']`) · 단계 1 34 · 2 46 · 3 46 · 4 29. 낭독만 막혔던 58 은 두 AI 판정 그대로 옮김, 97 은 쪽 그림을 모두 본 Claude 한 번 + 자동 검사로 새로 채움(질문·쪽 글그림·미리 만남 가리키기·쓰임).
+- **§67 ⑵ 답 — 키:** 꾸러미 `elements.solo_read.bands` 에 `'open'`(= 쓰임 구간 열린 바다) · 관문 kind `'solo_read'`(계약 판 19 §46 · `PLAY_CONTRACT_HANDOFF.md`). 앱 쪽 읽기는 `band-stock.ts` `devOpenOf` → `DevOpenBook.kind 'solo_read'` · `usageBands ['open']` · `devOpenCountByGroup().solo` — 이 코드는 `feat/play-method-admin` 에 있다(통합 때 함께 들어옴 · 섬 코스에는 안 들고 열린 바다에만).
+- **§67 ⑶ 답 — 첫 다섯 권(단계 1):** `cb68b9c8-60bc-4ea2-acb4-67838c30c596` A Beautiful Day · `b968a32d-1584-445c-9e26-8d6bd9b556b7` A Day Out · `86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a` A Very Tall Man · `bf1dbcf9-3563-4e50-96c2-ef5268c15dde` Aaloo-Maaloo-Kaaloo · `3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374` Ah! Football!. 전체 목록 `feat/play-method-admin` `scripts/play/open-books/reviews/r30/solo-release-ids*.txt`.
+- **이야기 90편(섬 4·5·6 유닛 맞춤):** 꾸러미(글·질문·미리 만남) 판 1 draft · 낭독 칸 비움 · `sound.status 'waiting'`(소리 대기) — 아직 앱에 안 보인다. 유닛 → 책 id 표 `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json`(계약 §47).
+- **D1 · D2 — 쪽 그림 요청 한 파일:** `docs/vocaflow-2.0/PLAY_PAGE_ART_REQUEST_ISL2-6.json`(이 가지) · 섬 2 30편 265쪽 → 3 27편 229쪽 → 4 30편 221쪽 → 5 30편 256쪽 → 6 30편 269쪽(급한 차례). 쪽마다 그릴 것 한 줄 · **주인공 칸(`hero`)**: 섬 2~3 = 핍(`tier1`) · 섬 4~5 = 둘째 무리 대표(`tier2`) · 섬 6 = 셋째 무리 대표(`tier3`) — **D2 가 대표를 정해 파일 맨 위 `heroes` 의 name 한 곳만 채우면 된다**(이야기 글은 1인칭 I 라 이름이 0곳 · 이름이 필요한 글은 `{hero}` 자리표). 섬 4~6 은 그 정본 시트가 선 뒤 그린다(§13.3).
+- **상태:** 열림 — 앱이 첫 다섯 권을 들머리에서 걷는다 · D2 대표 이름 · D1 섬 2 쪽 그림부터.
