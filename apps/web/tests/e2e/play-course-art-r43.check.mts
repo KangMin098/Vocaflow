@@ -75,6 +75,7 @@ try {
     if (['words','entries','more-books'].includes(mode)) {
       return key.startsWith('word-i3-') && books.has(s.courseId) && !previousBooks.has(s.courseId)
     }
+    if (mode === 'edges') return ['repeat','word-change'].includes(key)
     if (mode === 'refit') return ['listen','repeat','odd-one-out','word-bingo','word-change','sentence-picture','picture-match'].includes(key)
     if (['screens','stage'].includes(mode)) return !targets[key] && s.activity.kind !== 'book'
     if (mode === 'story-final') return ['unit-fit-family-trip','unit-fit-together-review','unit-fit-sky-things'].includes(key)
@@ -107,7 +108,7 @@ try {
           if(await page.evaluate(()=>document.characterSet)!=='UTF-8') throw Error('Encoding mismatch')
           await page.getByRole('button',{name:'안내 듣고 활동 시작',exact:true}).tap()
           await page.waitForFunction(()=>!document.querySelector('[data-pc-held="true"],.pc-invite'))
-          if(mode==='context'||mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
+          if(mode==='edges'||mode==='context'||mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
           if(['sentence-blank','sentence-picture','word-change'].includes(s.activity.kind))await page.locator('.pc-change-ready').waitFor()
           if(sentences){
             const words = await page.locator('.kids-answer').allTextContents()

@@ -1,0 +1,118 @@
+{
+  "input_sha256": "f397901183acb67608b0b95af589986c7a31448074cdfcdcef95c0c1ca070e8f",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "layout_verdict": "PASS",
+  "content_verdict": "PASS",
+  "feedback_verdict": "PASS",
+  "screen_verdict": "HOLD",
+  "issues": [
+    "원화·주변 조작부를 합친 전체 R41 마감에서는 마이크의 단색 분홍 면, 평면 흰 발자국 조작부와 가게 그림이 입체적인 배경의 층과 접촉광에 비해 단순하다."
+  ],
+  "checks": [
+    {
+      "activity": "repeat",
+      "verdict": "PASS",
+      "reason": "두 폭에서 마이크와 Tap and talk 문구가 둥근 사각형 안에 들어온다. 양끝 글자 바깥으로 분홍 여백이 보이고 오른쪽 발자국·상단 상점 카드와도 떨어져 있다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/edges/1024-repeat-1.jpg",
+          "sha256": "b02d78c386d400131caa6898c392eb8f2a16d66e3ff1c5894a58e3568ae35eaa"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-repeat-1.jpg",
+          "sha256": "4752bd4d4ab2ca24aa1d612abc73322dec2c2230eb5fd346d13442d083fd0297"
+        }
+      ]
+    },
+    {
+      "activity": "word-change",
+      "state": "initial",
+      "verdict": "PASS",
+      "reason": "시작 낱말 ship과 목표 상점 단서, 듣기, o와 u가 서로 가리지 않는다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/edges/1024-word-change-1.jpg",
+          "sha256": "917217737b460c54e30dcf8f6dd36ab0cf3817304434dba11d8e833128434b2b"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-word-change-1.jpg",
+          "sha256": "3c338bb19edb0127dd79592e3c6c5f100bd5705c824ce76ed5b12bc35b501b5b"
+        }
+      ]
+    },
+    {
+      "activity": "word-change",
+      "state": "retry",
+      "verdict": "PASS",
+      "reason": "두 폭 모두 손 모양 배지와 문제틀 사이로 바탕이 보인다. 배지는 o 점선 위에 놓이고 글자를 가리지 않는다. 문제 오른쪽의 Listen again!도 읽힌다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/edges/1024-word-change-retry.jpg",
+          "sha256": "8a2c6f0f51cae75bc63ca15f9774b0c068e8e75dc7da7d5ce0bb35bfde913f01"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-word-change-retry.jpg",
+          "sha256": "3bfecf7347f2b5ba1803aabf9b926a5b8ab882dff4e25d521727608fec929eef"
+        }
+      ]
+    },
+    {
+      "activity": "word-change",
+      "state": "solved",
+      "verdict": "PASS",
+      "reason": "완성한 shop과 선택 o, 체크, 흐린 u, 하단 발자국이 분리되고 축하 표현이 답을 덮지 않는다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/edges/1024-word-change-solved.jpg",
+          "sha256": "8a6ad8ec605b7fb2a64907ed42fc3a8c5c96ac6f4a077e56801b9b80a1dd7160"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-word-change-solved.jpg",
+          "sha256": "23859ec46c4bea06b668fccd191110e2d2a0c34cab694e86449a761ea9e10678"
+        }
+      ]
+    }
+  ],
+  "individual_screens": [
+    {
+      "path": "output/course-r43/r2/edges/1024-repeat-1.jpg",
+      "sha256": "b02d78c386d400131caa6898c392eb8f2a16d66e3ff1c5894a58e3568ae35eaa"
+    },
+    {
+      "path": "output/course-r43/r2/edges/1024-word-change-1.jpg",
+      "sha256": "917217737b460c54e30dcf8f6dd36ab0cf3817304434dba11d8e833128434b2b"
+    },
+    {
+      "path": "output/course-r43/r2/edges/1024-word-change-retry.jpg",
+      "sha256": "8a2c6f0f51cae75bc63ca15f9774b0c068e8e75dc7da7d5ce0bb35bfde913f01"
+    },
+    {
+      "path": "output/course-r43/r2/edges/1024-word-change-solved.jpg",
+      "sha256": "8a6ad8ec605b7fb2a64907ed42fc3a8c5c96ac6f4a077e56801b9b80a1dd7160"
+    },
+    {
+      "path": "output/course-r43/r2/edges/1180-repeat-1.jpg",
+      "sha256": "4752bd4d4ab2ca24aa1d612abc73322dec2c2230eb5fd346d13442d083fd0297"
+    },
+    {
+      "path": "output/course-r43/r2/edges/1180-word-change-1.jpg",
+      "sha256": "3c338bb19edb0127dd79592e3c6c5f100bd5705c824ce76ed5b12bc35b501b5b"
+    },
+    {
+      "path": "output/course-r43/r2/edges/1180-word-change-retry.jpg",
+      "sha256": "3bfecf7347f2b5ba1803aabf9b926a5b8ab882dff4e25d521727608fec929eef"
+    },
+    {
+      "path": "output/course-r43/r2/edges/1180-word-change-solved.jpg",
+      "sha256": "23859ec46c4bea06b668fccd191110e2d2a0c34cab694e86449a761ea9e10678"
+    }
+  ],
+  "capture_hashes_verified": 8,
+  "scope": "R49 입력의 두 폭 8장만 원본으로 확인했다. 전체 화면의 R41 보류는 공통 재질 문제이며 이번 배치 수정 2종은 모두 통과했다.",
+  "limitations": [
+    "입력과 캡처 8장의 해시만 대조했다. 복귀 중 소스 두 파일은 별도 범위다.",
+    "실물 터치·음성·계정·채점 미검증."
+  ]
+}

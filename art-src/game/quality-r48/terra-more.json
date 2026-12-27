@@ -1,0 +1,3793 @@
+{
+  "input_sha256": "e1b94667ae13b83739c5723fdd95bc8f29b6eee0834d79690647f791341e2df3",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "scope": "추가 40권 225쪽, 가로 1024·1180 캡처 450장에 대한 19개 모음 검토",
+  "layout_verdict": "PASS",
+  "whole_visual_verdict": "HOLD",
+  "findings": [
+    "19개 모음에서 눈에 띄는 빈 그림·주요 잘림·겹침을 발견하지 못했다.",
+    "기존 평면 그림과 입체 종이 책틀의 재료·깊이가 달라 전체 R41 시각 수용은 보류한다.",
+    "쪽별 의미 및 R41 원화 세부 판정은 모음만으로 개별 통과시키지 않았다."
+  ],
+  "books": [
+    {
+      "id": "i3-l11-u3-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-1-1.jpg",
+              "sha256": "97f50893c653e1052e5912c160a2ef92a849d8becf7895ea4e4132627aea3201"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-1-1.jpg",
+              "sha256": "48fe321e9a2317c9d2f2be435c88ff809fb683a6e52781f76f97ffb1feb12a6e"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-1-2.jpg",
+              "sha256": "bc7c72342ed241ede7c1f79bdf22fb4a8e146d22fcd107eaca90ef4c649f798b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-1-2.jpg",
+              "sha256": "ddb2108ec9197595bd307523059e09b6d83c70dcd3a3799a5bc2e216fc43e66b"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-1-3.jpg",
+              "sha256": "7e7174589c1f79301a56d173d7ace1f0fa8c7aaefe6885b7b0596de178e4e3b2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-1-3.jpg",
+              "sha256": "e2f17823f1717737fcb6100503d3b1a87429825e6c2e65f286b630bdbcf8cd64"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-1-4.jpg",
+              "sha256": "9830a55d15e2bbc7171ef0b5284016e72e35396050e26727752f898c3245120d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-1-4.jpg",
+              "sha256": "d0737046242a7f8a0ca89c20187f08fe273b8aa3e3f7e7d07e37730a4319fd20"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-1-5.jpg",
+              "sha256": "dc70ca8c398f8f16a4706a85f22cb78323a982971ec08db59a8e8528e63d0450"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-1-5.jpg",
+              "sha256": "c303f5031f8d3a5c0f58f5707501c6967051f31fddbc623bd7e9f060f65f793a"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-1-6.jpg",
+              "sha256": "71c962ba95b8036e2e442ea8146a7d7ddc75312f9f69c20ce73d2f9aabf456db"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-1-6.jpg",
+              "sha256": "0c206acddd179a0e1db9ac1b3e125a603771440d830b88eae0eccb47b54c19a1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u3-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-2-1.jpg",
+              "sha256": "aec65db5a64e6ec822025f3ed0b68030f595cc60c9a0e66ff6bcc73fc9c81450"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-2-1.jpg",
+              "sha256": "189479bb87cbdbbe475111dca1025d690a88a0951123f1c416d37566a6a7ad13"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-2-2.jpg",
+              "sha256": "215c56066198419159607469f167f721ab2f787c7a483dc56f79ef780e21d86a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-2-2.jpg",
+              "sha256": "97ec7ad559aae402a52b08288b640b53af041b7526fe2fba6c7a011cd286e433"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-2-3.jpg",
+              "sha256": "87fbe60084e97bd562e58d2ad9d3f209d2839eae74b82bcb54d4027433a54f9d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-2-3.jpg",
+              "sha256": "37967034b7f8209d14c85acc16ff3fd2f2f9e30bbba84601b063858067a1088f"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-2-4.jpg",
+              "sha256": "2c2ebd1bcae0437890bc135d6a41c815661836aaf150b8422895f1837a480ab3"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-2-4.jpg",
+              "sha256": "7b045f8b768cd5923ea047517ca9ab7f152a8ce71b3922f9fd9b61ae8e4a95fe"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-2-5.jpg",
+              "sha256": "fa65a903befe10bb5f5235ae10207b3d80154c8df60c7dae7d96be0c774c1efe"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-2-5.jpg",
+              "sha256": "b4bbb30b69cab29d205d8802bef11abd7ee7a5109b4153f4fd4949f7a21888f9"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-2-6.jpg",
+              "sha256": "ce317a73361b393ff5da9b67ea5852552810678ffa33f05038a3dea3c9fc200b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-2-6.jpg",
+              "sha256": "f93be8d9ecb7ad810a94a02fd3a64cc320cdb703b8c8238e46d16887bbb0c12c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u3-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-3-1.jpg",
+              "sha256": "c6a0a8810f0218a04e6497c64ff4253f4bbf59649ba5c7388e673481ef32e0ee"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-3-1.jpg",
+              "sha256": "355f950fa670a46d865a5d1d8b7fc6ec01b3dd7386c6b3f9e1e00c5a93f81060"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-3-2.jpg",
+              "sha256": "5bcf1ce432c66b5d2a3b8a803542d9935976906f6abb8cc2414cf388aad9e45a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-3-2.jpg",
+              "sha256": "249075602bec9b877ff39fb4ac1e7b1f3d074f9da94f313be55a4181f12ec421"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-3-3.jpg",
+              "sha256": "7b6a131cb6313589b5b5982497173f3c3745164d456115896edc991f6b8d286d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-3-3.jpg",
+              "sha256": "678a9961fd1e42012c3956c15208b0a0219181cd2a129b63619f2c900564e8c3"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-3-4.jpg",
+              "sha256": "bce9c68b884d2f06eeca7a9d1c67f3bf18a53ab236304c0cb7558c657dbd236b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-3-4.jpg",
+              "sha256": "26efcedf66cc48f3665479dc0ed26a002c9c94a6fdceae341b2f17bfb2b5bd43"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-3-5.jpg",
+              "sha256": "ed29a01414dde2e3757f2836fb12f9b46475cad2a195002c2de5f85c9679fb51"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-3-5.jpg",
+              "sha256": "bfd4801e5a631141a56c69eed05bedd0d5407af3ec42dd2f2ebf8c600276c21b"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-3-6.jpg",
+              "sha256": "99af9e209350597b4cec59138caa95fe3abb8c193d29b52d68a0b8865706c5af"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-3-6.jpg",
+              "sha256": "7d65e9c157550ea4a7c55ce32c9b9b00c2245fc77d147acf5233c916acf062e3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u3-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-4-1.jpg",
+              "sha256": "5a6e41d5d0b75cea242f0e502234eab02c62a07e24bd4eab10240bfcd6a4e110"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-4-1.jpg",
+              "sha256": "d7e659bdfce102fe2826d08ed615271e224b083deb25449e65396a9999c2711c"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-4-2.jpg",
+              "sha256": "19c14c9d3832b7c628f815f0537e548b621f1f78683157d8b6401003ca042838"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-4-2.jpg",
+              "sha256": "23dbdbe5fcdd4eb5cca85f608903296813bbf93cd806bbce465c12aeff7dbd69"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-4-3.jpg",
+              "sha256": "ed641c400a815c572cdca308f1d7482c2a17ae4f8885666fe0a198194e426289"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-4-3.jpg",
+              "sha256": "df1d1b46cc5d642cb018afc7ba234a3de97c21c49c37c640fd92294cc9300272"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-4-4.jpg",
+              "sha256": "deeaef3f5f5f0aa18d34a25ad8829e2d524755462f4f998fa860f000accbd8f8"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-4-4.jpg",
+              "sha256": "910a92885ee9635e05663235ddd1ee6f9e9e08627545910c88ec22d3f7728d1e"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-4-5.jpg",
+              "sha256": "6c8e103081d9e8947d0a189e793ad91ed5f1128ff234af5e351b314113a5cce4"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-4-5.jpg",
+              "sha256": "28873b4893ca19473a138e18c4afb3bb86ef78b82ed17cff0dad445edc9415c4"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-4-6.jpg",
+              "sha256": "47219f141de84b3ad4cc24f765750a7a6a2a22e2015026f0ff971530e43362b3"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-4-6.jpg",
+              "sha256": "5ce68e2f8a170927f1573468daffdf7a54e2d2ccb9ea3ddea5a1041b19185718"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u3-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-5-1.jpg",
+              "sha256": "aeb55aca991a8184e5b7f92028172691d36941a7761c48131bd485d8d46b3bcd"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-5-1.jpg",
+              "sha256": "8c8bf3552f393c772087b75951ec2cc39253ef710632d39c85411b75bcdd5892"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-5-2.jpg",
+              "sha256": "e81f627060b847da036c69a40b7c00334157d657dc198c795a5c1381f22c64b8"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-5-2.jpg",
+              "sha256": "d0ded2630525bbc3b758db28425ef92023e075591da6b2803430059d0d62877c"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-5-3.jpg",
+              "sha256": "4481f6e582f348b5f95f7e28d9b8bf141b51162cec7890031145f584fbdfb37c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-5-3.jpg",
+              "sha256": "9cb29bc1289f0ffa493cf10d0604bb443382032a5de3b7a1f718d5dded7e37d2"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-5-4.jpg",
+              "sha256": "dacf6481738e4f77fea2395da92e49e0a9a7f40ccd99915402d3c37402b70f51"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-5-4.jpg",
+              "sha256": "ab6de694c20794702da231f15a45e9ea02d123b776250de2ff5ec17c19ccb3fb"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-5-5.jpg",
+              "sha256": "c3005dcb6aed636c13342bbd562b8dec162ac5e4c8c76a3e41440f13d74b7308"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-5-5.jpg",
+              "sha256": "feeb941476847e3d133628a0c5ad4f3f89488aff4127373303ccae520aa65ed2"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l11-u3-day-5-6.jpg",
+              "sha256": "156cd9fd4420b96826f507f986d2e8ad13379efa565cf06992b1dc3fed5eb2c3"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l11-u3-day-5-6.jpg",
+              "sha256": "fd6372940b61864f3033b092fd0ff14256e00e2696709c366aaf3db0c65d2c2c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u1-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-1-1.jpg",
+              "sha256": "377c6fee9d86f0ea3e43595a15a4732f630b7f0f1b8d1efaea91e7f8ac4dd177"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-1-1.jpg",
+              "sha256": "92491d9b3d3c9bb24de2b3d97cacd6e9fd3fa9e5a57355532cd01a87cfb0e619"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-1-2.jpg",
+              "sha256": "36ecf0dc2b461bf7012219862bbe8a5ba9033b15fe2451d4d50caf69d707a46f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-1-2.jpg",
+              "sha256": "e000b6d7917e9aabd947e30ff390fc992096c5daa3566098a4d3511e9a364a1a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-1-3.jpg",
+              "sha256": "5c4d79ed4c6ccc614844b836fe3151e09e1df70d412248fc2721941c67a735ba"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-1-3.jpg",
+              "sha256": "6bc9dd39906ae867ec04a4d9972020adbcebb90c408ba1c32a6d5220109f3cac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u1-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-2-1.jpg",
+              "sha256": "ae28b466b607090d96c7e3570c3e77b22734058461aff67d2b3310b07ee45025"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-2-1.jpg",
+              "sha256": "d31d8fb87810c7f229c5ea8f98f758b609a77764c040dc2b0cb4b2fec6daaad4"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-2-2.jpg",
+              "sha256": "9087591cb3b92857f560f42319a14f15bb6df610129838f65290c1e4b18e21bf"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-2-2.jpg",
+              "sha256": "98a7bb12e2b14a64d79d3f7908d5e6a02c5fcfb944fcbc6a9874621fb88859ec"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-2-3.jpg",
+              "sha256": "09d7723326ede6291b2dfb8aff3d6074c71d52b80e71f0316b16bdabcb20e128"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-2-3.jpg",
+              "sha256": "d703bd9094a5dc6320a56a46fd61e86c0c61f7dc2596f4dd4d4078244ac3ca80"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u1-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-3-1.jpg",
+              "sha256": "0b16104bb59f8650ef76f1dfdbc6e7d254499c7f8b1e13504ba577d8028067cf"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-3-1.jpg",
+              "sha256": "cc2523777d1b38fddcf2d08ab8f4ac19efe501147b72ca091926ebd984f47c3a"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-3-2.jpg",
+              "sha256": "a47423f9ce06f6da8c6392de8134304d66571a8a184a4b65c4c5ee90544d890c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-3-2.jpg",
+              "sha256": "59faaf540d38f576519d828ee2f61faaec57569f60a347399fe9b0cb2bee552a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-3-3.jpg",
+              "sha256": "2fb3560f73880007483ae8dd12cda7c6e2b6edfbdb917d9ec9bd2dd6c2b5284d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-3-3.jpg",
+              "sha256": "2d1802e882f3eda76a5ec383732537c13845c929e7826748476a52fd90ae94b0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u1-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-4-1.jpg",
+              "sha256": "377c6fee9d86f0ea3e43595a15a4732f630b7f0f1b8d1efaea91e7f8ac4dd177"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-4-1.jpg",
+              "sha256": "faec059097b45ab682950b5d2602226d520db6ac597d5e6c26b2f435f55ffba4"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-4-2.jpg",
+              "sha256": "36ecf0dc2b461bf7012219862bbe8a5ba9033b15fe2451d4d50caf69d707a46f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-4-2.jpg",
+              "sha256": "0b6756823973d6580b33837c76f86805230233d17edd60c48e58517036ea00c7"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-4-3.jpg",
+              "sha256": "5c4d79ed4c6ccc614844b836fe3151e09e1df70d412248fc2721941c67a735ba"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-4-3.jpg",
+              "sha256": "0c267ddde7129a46e851a253175c65b17ac243fd56e73338ddb9a5ce1e705d6c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u1-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-5-1.jpg",
+              "sha256": "61c5f49f8882b4f20ca911c784f66a939b057b81121d83e0d4616b291f0a25ff"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-5-1.jpg",
+              "sha256": "ea97b9b70a9416fd9862455e3672ff544c1ced3da47556cb5fd8ba5515f1038b"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-5-2.jpg",
+              "sha256": "5e201d896bb658eb9f35a8024d9d154f0d351cc19a7d301536439c0d138b9468"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-5-2.jpg",
+              "sha256": "cdf70083a2d3b08abde78804f0bccc0095c2d5854c8cdf1d789f19c55fc5085e"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u1-day-5-3.jpg",
+              "sha256": "c33b4ec9a3fead5992a69e63a4d40601607153cd16da2077ce89a48333a13ae7"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u1-day-5-3.jpg",
+              "sha256": "b52261563dd4a0c7d02d0dddecbf3f97c5ffd973db9c4d5a0bc503fb38ffb024"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u2-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-1-1.jpg",
+              "sha256": "3ae962d5847293c945d87e77c36912aa198965271c57ca88d82dcb3c981b53c7"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-1-1.jpg",
+              "sha256": "cc9d758c31f46b7de710fe129def158f58d21166d1ff116608e1ee0745b0d5b7"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-1-2.jpg",
+              "sha256": "55cad335990202c689f4582399a5af40f788d784d821585bc97317c1c81232a6"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-1-2.jpg",
+              "sha256": "81d39ba3adc0c26b03a89967a7d5703d10cb19fe81a0e55bbd8e8f17be53e417"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-1-3.jpg",
+              "sha256": "ea9cb125b381967088124c1845637aecb6ef99a5e9cd48beca48d53897f46b75"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-1-3.jpg",
+              "sha256": "c1e0060a055f3d564a814a9b7cbcf512cf6ee92b9e89ee07e740bd76c189be4f"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-1-4.jpg",
+              "sha256": "c96fd333e8ef24b9048c408af436a8f7dcdc7526c3b5a2557784a2e0bdf9818f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-1-4.jpg",
+              "sha256": "f9d5c80a71449a4ed0fcab671c8cc666bfbb7235dcc06720a64bb1019d35d46f"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-1-5.jpg",
+              "sha256": "fa81839aecda20fbc071d50fd3666a839107ab41e72c2b63d68d97b58ae0ec58"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-1-5.jpg",
+              "sha256": "bdd6d034bf838b9576a88a58b2ebc10db58b8e5c5c84b41dfe3ae94efa2cad77"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-1-6.jpg",
+              "sha256": "b0ccb57398e755d9b3255ba8c2ac10855ac65eec4cff169c3b4130e0e64cb5de"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-1-6.jpg",
+              "sha256": "9f4c5753c1d1f5e76c54aef1a7c550f2b55e211a9ef5f50942dbe8cd086e9722"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u2-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-2-1.jpg",
+              "sha256": "4499370cbd664e1f8a441b7457940be078957e8ec3627e8e5b7f1382d4d71b53"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-2-1.jpg",
+              "sha256": "ec3daa8f541ee9326acf76b5caeefa217e27bb3e27cee9d16085d461e63a5795"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-2-2.jpg",
+              "sha256": "c52a95f435bfcc9e01a91381296581280a1ab6c3ab52c3ba9a46ccf9e85a4a27"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-2-2.jpg",
+              "sha256": "fbe74a4ea4a8514a6714577f9a45fcef4a6fc5ffd86181e9038474b4637d6d3b"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-2-3.jpg",
+              "sha256": "09a0d74c8e3e7aeade34ffbd98098c7796e3b6ea4d49f356234da5ef98c3f2f3"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-2-3.jpg",
+              "sha256": "bc8486e8064c541ffc1f5f06668c8bf96e17418d611228a6d58e5bb3b61f505a"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-2-4.jpg",
+              "sha256": "fe2d053ba58e9aca8ca70ab8e8eccfa8a7ef78d75fac6ee42e1b0ecbb47393ab"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-2-4.jpg",
+              "sha256": "ffadce9859283834865a24e8d8f8dd02e5aff34e36121a02bbf8c9aaee2402f6"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-2-5.jpg",
+              "sha256": "3859ff1c00d56b7a45e8756ed1fcea46b30101a9480a644118a839982065890d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-2-5.jpg",
+              "sha256": "ee00f68e83dadfc150cda8c3707e4aa9d7255b005b5205d978a52c3a5711ee73"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-2-6.jpg",
+              "sha256": "e750590c0bfb374cc237542cd63458f546bfedbbf88cb1026813cb4c9b6ba201"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-2-6.jpg",
+              "sha256": "020450773c65be9720755127210d4b6c8f5183b268824a23a7ca17163b2625ee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u2-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-3-1.jpg",
+              "sha256": "f082a70cad6b1b4433d770b90f352224946008fbfbbb144112b6ddb2a808c928"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-3-1.jpg",
+              "sha256": "a162ff3c9af627516721c673e129c09430f5982f0d6339e973af7d9443f415ce"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-3-2.jpg",
+              "sha256": "e1bbcf1de5f53d10348e8449cd15ca099c3a23172d503214d7e91d95c47fcb77"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-3-2.jpg",
+              "sha256": "a8ba1ff8e2c00054f0df7c164846ee98423e654c04b8f1704fc4d388aaa364de"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-3-3.jpg",
+              "sha256": "6572517d438c1ce5f495b63c00eab3279f7161271050030bc32fdd4d0177bfd0"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-3-3.jpg",
+              "sha256": "da80371aaaacfc8548da78fad7f36af06da7bc3ba970e7e015746bb7bd6d0935"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-3-4.jpg",
+              "sha256": "0a05f2d9343f4160858e129071f97b0963c2f7f3df880194189d4378a164b534"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-3-4.jpg",
+              "sha256": "3f008f38c57a98ea498c62daddecf21666e57c6e2dd362952d2ec0e7c1773566"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-3-5.jpg",
+              "sha256": "e0c239861a837594b489ba44dd59d9ac23ed9bf6511b896aa7a7a55427c1837e"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-3-5.jpg",
+              "sha256": "260a3c32c4117c887e7bfa8e67e3c5995192a7f6c85e16e2f97d712e53a676d5"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-3-6.jpg",
+              "sha256": "491c2fbd77815756f9b9c84fd39707a421bcf460c5f77a71a7f855a961913d54"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-3-6.jpg",
+              "sha256": "810e81ac821ef13c03d0f208996fa26b7e2136da216449b8c7b4e641dc5f65bc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u2-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-4-1.jpg",
+              "sha256": "1738ff7741283d79435160bf0844dd88e8848e1bc482d635c56626533934de37"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-4-1.jpg",
+              "sha256": "984c871675f5ed1e3bca8216e48929419b3fa784300038cbfb4a74d3cf351759"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-4-2.jpg",
+              "sha256": "726f59b729eb800b03916ce43b0a96a58e6f92060001b580738715d81f154237"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-4-2.jpg",
+              "sha256": "bdb85ced727e2c4b336acb13550bc3218e33ef6a4ea339800c33e9145271ae0a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-4-3.jpg",
+              "sha256": "8550f19ba7848935d89876ca37cb9359dd3c1213df0a27f63bc50e5a39a9d9b6"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-4-3.jpg",
+              "sha256": "e6f329a2fafaa24f1193c1b4e407c0e536b60311335ad0ae5ab69a7a2601d8fc"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-4-4.jpg",
+              "sha256": "fe2fd36b72b530ff27d9344d8b1889016e2e68ea5f530b54f763b78764466981"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-4-4.jpg",
+              "sha256": "17edf51bd2f6b6ff5cec3b9b024cf277645e7f2bbcada1f76e2c073652ed114b"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-4-5.jpg",
+              "sha256": "5e096b3b86102a6d26ad48137cd1b98c0d96206585a81a7983c58fd068b04665"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-4-5.jpg",
+              "sha256": "59f8cc6c9e86c0d012f42282f5da07cdeb4648b1c267d9d68575460417ea10c4"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-4-6.jpg",
+              "sha256": "2a94ff2d95b03ac372201c2cf8e55292a753e572d1efc2c8ec89f01d03e1385d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-4-6.jpg",
+              "sha256": "3a5461242e0a9171d782cee0285b4ab0fbd45ce911669b93a6d2c1dee425d474"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u2-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-5-1.jpg",
+              "sha256": "742811152aefe8d432240c2d2a9c77abc0b68ad8974d28b6444d6b324da8f503"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-5-1.jpg",
+              "sha256": "32900355e997599636c7255202f3d402996f61919e3bb05b8a51fcdfe41fb0c6"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-5-2.jpg",
+              "sha256": "f9137f40c84cfe06d2afae3488434c5ab27ced2e25be9c2653bad35c6ac97410"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-5-2.jpg",
+              "sha256": "89f0d50a5913a861ca8e6afc7f2ccfb323a91d0654207c93ba9d2e199873e60a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-5-3.jpg",
+              "sha256": "cda887a378fd5a86337f7dbb38efa8454592cb646de676edf2f5146861dfc602"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-5-3.jpg",
+              "sha256": "6b1fce07be1951e2da2b517abec3bd6e517b3ac934597512a715212d0d4ef225"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-5-4.jpg",
+              "sha256": "0d2dec8bb6c8e1d5c775a12ab332f4d04a315b588644738cc8199c989ef56b66"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-5-4.jpg",
+              "sha256": "0d298b8d818ec54d6589b9d6ef521b8f2eef8f4127f5d4464e1c7d8ba9432493"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-5-5.jpg",
+              "sha256": "ab6d1318a3ec4b357b33c8b21dc4e805f815086393c1a77d5d2b51ee11e8ade8"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-5-5.jpg",
+              "sha256": "24c71beacfbf76b6be23141e684aa2907bb3416ebab890fc871bc9ee4a1aea39"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u2-day-5-6.jpg",
+              "sha256": "21f05856b0b7d6e6dce9b046c05ef73d85fe42b74ad61bd2ef641a7cfbcfb968"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u2-day-5-6.jpg",
+              "sha256": "e3269dc49bca4260616219c8f4c2737cbd641cac21dd8fe17fa65985a0d1d9d9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u4-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-1-1.jpg",
+              "sha256": "b9a685e663c02e60547ea73638fe9432645236f252f8b33754699d5fdc3680db"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-1-1.jpg",
+              "sha256": "39b407106d04495c7e0b1fb1ae8e1c8a570b2a9a804466dfe20932f68f27fdf8"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-1-2.jpg",
+              "sha256": "0d2674c4a6e06116bfbc39f8bdffdcae8ff8f4951d08ffb447b4aa7576e6648a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-1-2.jpg",
+              "sha256": "6da3fa7bd70dcc7caef48e75ff7d22210a87c467ba36fc63c7f7d25279938911"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-1-3.jpg",
+              "sha256": "810a66143b825d9162122767c812eceb422d44f36d269039b80f0255e2a7cb3d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-1-3.jpg",
+              "sha256": "3b0d1d9fc37f1fc931bfbe72878b896d40cc4698b3cb07de0250cd2299c1a5bc"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-1-4.jpg",
+              "sha256": "db0f59e18f9a70af118154b857d958080ccd22cea4128f6bf266fc654778d38f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-1-4.jpg",
+              "sha256": "c54489fc59bb247bc49a24173f9b0fbcf2637441904d015e6d838dc522e13df2"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-1-5.jpg",
+              "sha256": "23996a2eea5440f1ad5c64887caf99a7920dcc9d63fa16eb8de4672c1108ddd2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-1-5.jpg",
+              "sha256": "18daf25374055fdfcebaf7f03998fbc89ada6ddb30725131ce664b01352f7361"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-1-6.jpg",
+              "sha256": "bf0ff24916a1d83949cb3154909d133f72f14db70df24e46609a308eafe90f61"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-1-6.jpg",
+              "sha256": "abced82be18e826bfb98ff3d0bce15d15f7fc74dc980ace50a7066753c60208d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u4-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-2-1.jpg",
+              "sha256": "24891a0e98d0353ba430a53eea26bc344cfaf6ac522a1706d7273722ad3e88eb"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-2-1.jpg",
+              "sha256": "0915b80c877128eab7bd8999daf7ba608a0e211bcf83a9d4bf041993ee982f50"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-2-2.jpg",
+              "sha256": "a957575e8f07496090cefbc74c129bd20e0795d9aa88290cddf9ec52728f50f2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-2-2.jpg",
+              "sha256": "f9ed3c4195091698357c1d13a8bfc48127dc1bac116d48886964c508d4b6f7cf"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-2-3.jpg",
+              "sha256": "8f8e7dbcbe18769d3db73ad37f176508c8da0d7fdc45ce24d0ea5943e648a696"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-2-3.jpg",
+              "sha256": "db5cf36f74aaac655e9bfbf6f8ed9713cdf5fd8f8eca50b5b065090b5318453f"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-2-4.jpg",
+              "sha256": "60ba77b6ca7d5c9528135ac41a63cd4f24efa436552f6d55451235987af5bf88"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-2-4.jpg",
+              "sha256": "9575ca29543fcd40fe8907e25a584ad58da42d7c534da29b99767942e83dd333"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-2-5.jpg",
+              "sha256": "631086660f1e95cadc5de31a846ba8a808a184f419c4bf5a787930934ceff388"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-2-5.jpg",
+              "sha256": "813ca7d33b216d1c4bd1d6cfc9efe0d988539b5097579feed5a0fcdcf42f404a"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-2-6.jpg",
+              "sha256": "a198c89fb2d9c7c34d1fb640bc3b3a4a11198dfbbaf18335c1628df146ad0231"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-2-6.jpg",
+              "sha256": "f78cbf27c663b2477f47b11e37df15b08b800640385335b3c19d915249218125"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u4-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-3-1.jpg",
+              "sha256": "6faea66c29a917b5223cee60d247918944557023f3dee2f2d6a549e282de30e6"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-3-1.jpg",
+              "sha256": "270d8ad80c0b3da8122ae190fa4482aa4af5f857a9155d65d86d3a02f2ec447d"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-3-2.jpg",
+              "sha256": "62bff71d7ba0ba565bdbd31cbe7db6b1f6d8afd7a1bbf13f57c8fd17099ce25e"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-3-2.jpg",
+              "sha256": "dc095211c685a8ae50e442a8398356e8afa133fe640c1386d70d5ddc56ad4f86"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-3-3.jpg",
+              "sha256": "b68b146630b31efd8d1269ae2b119b82a93855cd6321431d6e8f99d4d280395a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-3-3.jpg",
+              "sha256": "5c78447605d37097397e175d43b0e91834d527ec9d9e717c74de903b3254427c"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-3-4.jpg",
+              "sha256": "222073a92cbd331133db5253612f7566d933a6e9834cd20f86300a7ffc3179cb"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-3-4.jpg",
+              "sha256": "5140d2e3d4d0fb0e539836a6eea916cb14e8619739a56ecbc9d8520c03505924"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-3-5.jpg",
+              "sha256": "94b0106fc577896f1f41fb2eb200317249dc71dd0457e9b35ac0f2109a91b82d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-3-5.jpg",
+              "sha256": "c2ea65da1580c6d75425119b8a495dd24b33f4a750865de316452867251085fe"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-3-6.jpg",
+              "sha256": "5e258123bf62699908b3e6624c618933c22a0fc716ceb8d85ca47b0d30e0e162"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-3-6.jpg",
+              "sha256": "09c276600dcab9ba9662b219a65e853e766d24a806f44d930f0abdace026f66b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u4-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-4-1.jpg",
+              "sha256": "b5855bc80ee5f91dcc9624da1ae76e48fac78d6458a0fdbc2e17910bfd0c4280"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-4-1.jpg",
+              "sha256": "dbd6ddf4f064ee75b9f1673f094e03e2937fda22db2d49813d6f17784edb8ddd"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-4-2.jpg",
+              "sha256": "89f2a13db11a35ce5247ccf792a7fb69dad1b342fcddd445d17c29365a2ce2c5"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-4-2.jpg",
+              "sha256": "a6b2c76df60a10ca993925454426e2973e08dbaae7406485e88baf419e2014cd"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-4-3.jpg",
+              "sha256": "d7cf41f9b78b83a7462f116995aae1be86eacf56e399c3409410ce5d731363bf"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-4-3.jpg",
+              "sha256": "546fd9abd71eee473e629452f7ffd2587868378ed92d6f9358bd26870ed9d091"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-4-4.jpg",
+              "sha256": "6ca7f5ea165db37d64dbc480eec54f53bbaf2b7c43b2d1918e4c698352a0b94f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-4-4.jpg",
+              "sha256": "be6a4011ce46a48e639d8961d211aa2ea34409839c67f379d3b4d355b7ae99a8"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-4-5.jpg",
+              "sha256": "221789b8ad84b769847320398612f40418b77ece231bc126b0e3176b5520c7ce"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-4-5.jpg",
+              "sha256": "aaeae8524b80036282d9b86b8c75d85c80fbf7389a1828038e322cc9144658e2"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-4-6.jpg",
+              "sha256": "2de40714dea275f07965ec20c110048cdf7f65dc4f277dd3f00c0055923a99a2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-4-6.jpg",
+              "sha256": "9b9630bf033d6607aa06fdadca4b260193ae2717a7628b9fdbf9188b841efa50"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u4-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-5-1.jpg",
+              "sha256": "3b6daaf6e6b861b9422b2b5c13c9395a1f8bf67f73bfc096192b865dfa01aa5b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-5-1.jpg",
+              "sha256": "d2b65a28968e47d027b74973f9170b1e6f3ff461e7df7e1572ab787f1c85333b"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-5-2.jpg",
+              "sha256": "6dc88dff6b72d55776546f3f660d4fdaab62f601530bad5bf9e84b8a8ff81990"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-5-2.jpg",
+              "sha256": "bfc395b338e420252e016a75fb2a320fafbb6e4c3c814feb0c5cf0349b078d84"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-5-3.jpg",
+              "sha256": "578a51605bf7e70a6c6b7cfe9f33b89272f9ad0506e984837785c28ad9da7431"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-5-3.jpg",
+              "sha256": "c9709743360d9caa36aa9b56424c1f062fac3d02c24e92a3c0d9dfb8b35d946e"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-5-4.jpg",
+              "sha256": "1f3904669d561947bf0390736385e7b3d7c6368b4c267f6352e74537c4e9eb16"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-5-4.jpg",
+              "sha256": "961356fbb4e8eea0751d1a7733ce20a94f520c72ad5dc31d65dcf1f0e9862e7d"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-5-5.jpg",
+              "sha256": "9bb9ed4905d3fbfcaddbb1666bf1281d63b0648fad0ba57f90a49dfa81b7529d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-5-5.jpg",
+              "sha256": "e5bcf7f029bd86f7287c91894b58f62851d2fec97eaf2bdb252e6a49dffdc759"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u4-day-5-6.jpg",
+              "sha256": "2c09ca6a8011bcfbd788a9c450c53ce39ead328e35a54a9e193ff9dca0b6daad"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u4-day-5-6.jpg",
+              "sha256": "cbbd061bc24328f10b31bfc5bc7fe0a7f6599be3bc5df62fadd82eb0c603fcb6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u5-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-1-1.jpg",
+              "sha256": "b4a393241f23674aeb9aefcf01661502036d9409b5e412cc366ee8733695b12a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-1-1.jpg",
+              "sha256": "8da363a943a13b9a2fcf11ced81f7eaf1f1d263cc8fee499dc3ca23ff802b125"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-1-2.jpg",
+              "sha256": "f4ec9ed29b19fc305d424e96a5deb7723c0afe2a5217112a409272dd3ca04e21"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-1-2.jpg",
+              "sha256": "071970c6a94dba5598858d7a7c17d6e8419005fcf6940e65f0e2bd9c18db5ca1"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-1-3.jpg",
+              "sha256": "02bdeb2bee19f658d92fecb36e840be8b036b9326b4138b4ce5c99c7c018b1fe"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-1-3.jpg",
+              "sha256": "7336527f3b25c29d2f02a34b1df08c5c2289c238cdea53dab7a00c5874913611"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-1-4.jpg",
+              "sha256": "7f89755bc4b904694a115f9260e4d8eabaf05eaa14ccab630e8d156644e9a547"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-1-4.jpg",
+              "sha256": "4c392ee8a24fcc9b6f2f1ee234d251fd4637c7df743d37c0fdf70a441e716729"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-1-5.jpg",
+              "sha256": "50d1d03fbec9b6935b2ee0fb6995a1fff5e7352d102313f2667dce7c581b680a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-1-5.jpg",
+              "sha256": "5c6fbc190d2098721b11e419e53bbaac29d08ec08f37940c28805b3c8bafa466"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-1-6.jpg",
+              "sha256": "e05a5335c251393499423fec442e4c01613c3598ca560cb75d5f29d636f94f64"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-1-6.jpg",
+              "sha256": "f8c998e546d28ae0f395f0ec1a627d37caf7e89a3a9a46c867b7a3cbcfe6ec82"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u5-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-2-1.jpg",
+              "sha256": "8bbc1bac6db9bb699aabcac85d6696430eb921a6687712e61dfabaea1305a647"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-2-1.jpg",
+              "sha256": "1cb5c0c6e3537e6663fbc6e123b4646fc44717e07bc4013662a89d72b14c9d03"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-2-2.jpg",
+              "sha256": "c676e3df6757cd6880375010eb19dc9a66ddccf7d9641a8c4ecd24c3a9cde343"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-2-2.jpg",
+              "sha256": "e0ebfb91b90c4d1e3a152963759bba22bb2579fca2bffd02ef32305744a815f4"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-2-3.jpg",
+              "sha256": "97de24615e1429c3c352e9872a437ecf739a0a67c4899c92fbff8755744d8e19"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-2-3.jpg",
+              "sha256": "9a6b1d92a8a28a7b78c8cb1bf8088265186fcf0da74deef4c3afcdec9c570281"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-2-4.jpg",
+              "sha256": "8a3ffee853a5b1ad14a3ef03828f0df6fafdd9c75aa0b980e137ad178dbe2d25"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-2-4.jpg",
+              "sha256": "412a8f54312a6e56148f04e9b72c5d6e89d305fca62c4cfbc8aba9a223eb0df1"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-2-5.jpg",
+              "sha256": "c8ede58b28f904ee759a81d93146a8ec6d859ef3c429aefd587fba04faecaaa7"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-2-5.jpg",
+              "sha256": "02670c49baca25e4af6ed0d409ece82705e2d90c64d36c4ccaf946ecb98dbc98"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-2-6.jpg",
+              "sha256": "c0b45ce9029bd55601e68de68f76473513eb060bc28cf86a2be6791dbf7959f3"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-2-6.jpg",
+              "sha256": "de8cb8864750ce389a9c7645628e9d466f6f95121f23f5839b9873fdcd02144c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u5-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-3-1.jpg",
+              "sha256": "a155a17f83e6461ce1b2f012e7fa24505f9abebb92ca5d530cffe83d84ea3b08"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-3-1.jpg",
+              "sha256": "619298a66321841e817d112e2cb9d6400e80206c9c47395d1f458dbf7bad8afd"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-3-2.jpg",
+              "sha256": "73b10779d06fe59156ee511f76e4ce924e6d5452527130420d2029ff62d94a03"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-3-2.jpg",
+              "sha256": "2932cc6d65e051be661787d497e8b77eda49f33eeb09c691d8d135334a989a45"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-3-3.jpg",
+              "sha256": "1cca0c8a2224bc6116c7959a2ec6ca106162b3608ea01e189148adb9aaa77502"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-3-3.jpg",
+              "sha256": "6b0f4e0dd8d024195b7103768aac3a7fc312156f94b6383f4caf057d3fb4db29"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-3-4.jpg",
+              "sha256": "7fde30ad2ef54b610ffe47c78d759bccf06d3ddaeb911df6495057b1d4053edb"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-3-4.jpg",
+              "sha256": "d5c694c2149653a2bb937a7e677941614b5dd089a2b64d4cbcb126613802066e"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-3-5.jpg",
+              "sha256": "349445da3a91323b1ba5f4395ca0624e3e4c0f5c234561c33ddacaad4ab4e549"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-3-5.jpg",
+              "sha256": "6afaf9595852ab36fecdf06bf27504796d354f47b2a5ce9cdcdd3595b6f98386"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-3-6.jpg",
+              "sha256": "9b2e29d8736f4d3e26eb2409f08984eb380048ddc14526f9cd8b8c5e199a8544"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-3-6.jpg",
+              "sha256": "50c4be26663e53b1d89ab16877a6de12fe69615ed44b4f4bd994bedd6a6389d1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u5-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-4-1.jpg",
+              "sha256": "9568d12e0b5fb8732fd0ea502b80131fce4e90351ef10b542d29c3d61a11db2e"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-4-1.jpg",
+              "sha256": "57aa7c23c9c40825ae36a732a5c015e696b4a991a10d74b7cc42f06b0616a57e"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-4-2.jpg",
+              "sha256": "82c2af7180dde70a137aa10b125f43932230e46d322bcd4956732bcbac9a2029"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-4-2.jpg",
+              "sha256": "57d0f1c7b6296318b230fdbddcf582d381c1ec62b6bf6be6170fed39110e969a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-4-3.jpg",
+              "sha256": "623427951a7d898584b40c68dec327f5bd9b37329d6330337ea3d909d79e50d9"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-4-3.jpg",
+              "sha256": "d2d8e12ed91b432ba61f8f5d1faf5f15602a3cc6174783d79a6629b5fad8d360"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-4-4.jpg",
+              "sha256": "5853cd3910fafc27f924e96351af07f7be40a3724418ad96f367ae3b4500dce0"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-4-4.jpg",
+              "sha256": "dbeb34b983d4a6577c620afd8edf29f116e3762bcb713ac28d70de178180ea1b"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-4-5.jpg",
+              "sha256": "9e222d28824b480d315cd02f5387160d9aaf78fcd488b206362373412f09e633"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-4-5.jpg",
+              "sha256": "38deb0a31ca3a9c9b63e257558a67254e9472c312269960445fd4fe37431ff51"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-4-6.jpg",
+              "sha256": "70c07254516862e9394d286b76fb3d28ce25568abbab62ff86c1b8130b916232"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-4-6.jpg",
+              "sha256": "1d1a4be942712e0f2b981e52dda19efa36646b3998cc47317ef167c0c7eebbdd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l12-u5-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-5-1.jpg",
+              "sha256": "b3fc470349d970e2476ac41450806a83db45d17bb8f74d7a62981b2cab6b4f69"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-5-1.jpg",
+              "sha256": "1c5b6b4cfa9b2c82735d3f729fe75e50ee29282a1fd9025cf1e3bb7cfb5dcd92"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-5-2.jpg",
+              "sha256": "ec0a4cfd130b05c1b87ac09634ae7d095ebc29a483bc5fb31fc0f695496793b1"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-5-2.jpg",
+              "sha256": "33e50dcbafa691edf795b0c7a17c731ade7ea577743b64b574b84177769280cb"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-5-3.jpg",
+              "sha256": "ae4e62ce4a8e0a5a70e07af578741bcc446ae7236341b60c972d39485509cc90"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-5-3.jpg",
+              "sha256": "0499bd77a053319acbaed96d27057bbd80032b305a4b15a133139c1d249b2e90"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-5-4.jpg",
+              "sha256": "c012d28a84e97679d0b877164bec2def7d595cab5938f1e23e1934eeb64ee889"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-5-4.jpg",
+              "sha256": "40cd706ffca69e3c2b483709c0ed6ebaefd7fed8b7e52ab2c2b83d227b1846be"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-5-5.jpg",
+              "sha256": "f10d4750c488b860f4531cbf01a48c395fd19b62241ec5aea2208707b5f60f2a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-5-5.jpg",
+              "sha256": "123e734f92a983cd4a0f7d4ec0594c592da215353918faff8f0617476d603b5a"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l12-u5-day-5-6.jpg",
+              "sha256": "6c0482b1577a0feae6482418e37db7a9cf940e28163418da12a5c65aaff44f6c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l12-u5-day-5-6.jpg",
+              "sha256": "7c62ca5d0ac68f8975d9650d2484980fe31f70e978abaae06794c4e025c95560"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l13-u2-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-1-1.jpg",
+              "sha256": "075038452f7da8220a71ee29e4964b0a71c8c227a38d580252dc7e52b5e016ca"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-1-1.jpg",
+              "sha256": "125579ef62eb148040530318b303d41c3d827625c4ba72561326f7512a907afe"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-1-2.jpg",
+              "sha256": "cc2147d9c652df112253f21df066b9d9960cbeff6261e6c108c5c5bdf11c127f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-1-2.jpg",
+              "sha256": "5aa10abbd5988cee093326436c23c7d2fc8901c467a9f44240a4e12b8f606912"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-1-3.jpg",
+              "sha256": "c76ef114ffe42d347f916e6b63e4e8e1acafbf20b983dcf22bd36283382fb390"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-1-3.jpg",
+              "sha256": "e541c216053484a734c32c09cb62ed009c67a1d1be90406a31f6c037f7613d0e"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-1-4.jpg",
+              "sha256": "8aa8e00398e11a97f8ce64b3446a3badd24443d3fc9d102d331a32900489bdc5"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-1-4.jpg",
+              "sha256": "8189d376451e6c5ef3c5c6d7c324f3eee35f4834d3c96544f23efc525cda08c7"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-1-5.jpg",
+              "sha256": "c17b26196061c81a65742b8c2a5be15456474954044551b834301500d4a9f912"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-1-5.jpg",
+              "sha256": "7c624141aebd4780705bb0327db0b9ac8dcba31f22a1a7abcc14ca7650e09e2d"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-1-6.jpg",
+              "sha256": "a257945aed803d5dd420a5c0ff7321b8a157c04218dd4c4ed7c66ff08031c1d7"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-1-6.jpg",
+              "sha256": "fcbeaf2a58155b82738472fee3037cd9667a6182de6f630bc1aed9d43bb7eebe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l13-u2-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-2-1.jpg",
+              "sha256": "f2b7c93ebfd9d2f086554f98ccc569c140ba3e330ddecbbd5367fb28808b9725"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-2-1.jpg",
+              "sha256": "f750986cacb6fbb0fb898478268a7ea449646696f92bd1cd54b676cf45cf3e3a"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-2-2.jpg",
+              "sha256": "f1f6714c442cb8a48f7446103ba1202df899206b9109aefac54d48833fa51978"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-2-2.jpg",
+              "sha256": "66447074fc10e515508c314ab71294bb3851d4d73d37101abcf57d43e0f2063b"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-2-3.jpg",
+              "sha256": "9542cf7bf4244bd9a21ad6ce53679e8d507bd4ab15a0c47fa7af242d5bdc5080"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-2-3.jpg",
+              "sha256": "071782e87e1a273b1d20e5cad51b1a9cee2264fac50d84245bd4a6eb2ef2b507"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-2-4.jpg",
+              "sha256": "5951cc580ab4e063b7e2b74a4ef3e739244f1493e5da67856b76ad98b6fe744b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-2-4.jpg",
+              "sha256": "26c266dcd80ddf6ed9c212d6ad107f0b58d140e96668928bf0e5f8430801859d"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-2-5.jpg",
+              "sha256": "9a9f1de410ca9b19468a361f5cf20a1a9f8849727889acbb8e9acffc4c3fe3dc"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-2-5.jpg",
+              "sha256": "30f6b2db617a32ab7786361240d490d71b93b9bbc9e08e949aa170063198942f"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-2-6.jpg",
+              "sha256": "0e0d8d18e188f90ea1fc3d50630c561cb32bb86da8be432784b15639ddd6fc90"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-2-6.jpg",
+              "sha256": "d9b1f42b6b0462891072a80de101e2be3ebee008b4ea8613c56c784397b77e18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l13-u2-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-3-1.jpg",
+              "sha256": "b96c62b272c953366738366533ce565508e5b834ae4bcb9aded7b17d50b1ab6d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-3-1.jpg",
+              "sha256": "8f162b5215689ebb92509de595fa5d3cafb0e845eb3efe56de022185c0f0681e"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-3-2.jpg",
+              "sha256": "2286d4c7cdf47075e35d95a80c01a81bf07168fcd2a3743607bd0648e9c29d69"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-3-2.jpg",
+              "sha256": "3d60a89e12b5678d6bf8e2c6d281fcc2ac25c00242842c05c20a953e3bb84def"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-3-3.jpg",
+              "sha256": "09380e7d37edc95c1aec6de20a5201288c84bd8ce3f8a46f1ba5a293a0f14c38"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-3-3.jpg",
+              "sha256": "ae205688db3470e56e1b7a61d78ecf33c3ca53208ac421dee42ac48f54b37890"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-3-4.jpg",
+              "sha256": "ea3c1d7791c700828fec4509570a0f0e801ba6adac3d602b0ba69a84470aa3d8"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-3-4.jpg",
+              "sha256": "6d8844dfc962089e83de865df4203512b2cfd329b29b64521dd31d0af7ec160b"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-3-5.jpg",
+              "sha256": "01ae393ac17ed57d4e9359fcc4aec3a18461de0bf43ffceef7e1bf49f8e82f73"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-3-5.jpg",
+              "sha256": "7e88cf231ce227e233a7b96253b6fd43f48eee8b06a9d1a89400222f5948dfc0"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-3-6.jpg",
+              "sha256": "1a7a1f61b154857dec321164b6ff2c4765af094b275d05eaff78e0e9d501853c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-3-6.jpg",
+              "sha256": "3125265c1b66f99cefe7f1efee26df12ab603e51aae5771d738965af798d9b41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l13-u2-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-4-1.jpg",
+              "sha256": "c979dca4ba8e46637802b29f26585fd1e2906a28e117726e1fcc50f85c86c9c2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-4-1.jpg",
+              "sha256": "e7f72ff5da0dc75bf4d0283d15f870b25ef098f93373716eba09636d66cb3f67"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-4-2.jpg",
+              "sha256": "739797c953755037b3a7c85696fef6c64262494f042925d0edceba6fc3aff2c1"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-4-2.jpg",
+              "sha256": "283ad827218706deff696c2ade531ce1c73270cb2f48154538a27ce2f97d7048"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-4-3.jpg",
+              "sha256": "2fa1c8b26c3ffe42b8a9304aa550cd8c9541674190221ea0b307352e9074e143"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-4-3.jpg",
+              "sha256": "ba380697eaa61ce53b1e9f647a9885d393a848d40712aabcd86be0f7cb8d7eee"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-4-4.jpg",
+              "sha256": "4f75fe8d6c5ce1a90db60ef40a9f02d46a938a3c32babc28eea55a4637984dfc"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-4-4.jpg",
+              "sha256": "441a36cdebd633d83c31ea9731bc3a34b8fee94109bb1c15f8569b4f7f946eb1"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-4-5.jpg",
+              "sha256": "473d34e0a4499dd923776e7ea31d9a14a814b3230cd58eef1173dee6cbe38832"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-4-5.jpg",
+              "sha256": "389c02a0c26de89654a946507bb74e8d2f3c02d44275298dffb1dc1712a54e0e"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-4-6.jpg",
+              "sha256": "a0f20ed74483cf3ef066ba6cb217ebdabdf41080e944cd383668cb965426883e"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-4-6.jpg",
+              "sha256": "044907556334631c30b51ef46e6dc0f0ffab70388660e408ecc74094ae06f0ee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l13-u2-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-5-1.jpg",
+              "sha256": "1f4194c126f328b30732bdd1f2d7e51db1fba749b7b85c98f8a005a932b8ac8a"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-5-1.jpg",
+              "sha256": "986bb441922d17f4c86cfc3cbaccd64343d0822df888ea4e26cc57db5f84de1c"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-5-2.jpg",
+              "sha256": "384199846a91214ccdbf732fa458515036d85c025d84570cf31bef54d890b825"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-5-2.jpg",
+              "sha256": "d58ff56fa32f9589d912855a4b094a6163ce2d08aa5179601c6ae62d70ad29e4"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-5-3.jpg",
+              "sha256": "5d767ab73fbf34857e475b59f0becb8b12a47fe814f53deb364f0e17395bf30c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-5-3.jpg",
+              "sha256": "de84cb927802eb42613cdf1ac741293e76128a39ea0cf108144b1e31dec3b60a"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-5-4.jpg",
+              "sha256": "17895a44d58813931ba99fecf114eef1d5e179799981e37637b7af58166b63c5"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-5-4.jpg",
+              "sha256": "eb789f3bbf6b68b363968e374bcb1237ce43cfbc323d7a6b2556a81d8cc92fef"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-5-5.jpg",
+              "sha256": "e4aecb5548d39f7c63c963051c6726fccccae9d5acc90eb42faac079213ce2c8"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-5-5.jpg",
+              "sha256": "d1a64b3659e945c73ca9ddc0cf6c94669c000a0eec78f906df6d8a08a934d008"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l13-u2-day-5-6.jpg",
+              "sha256": "c7f995376a80e2f91459359c6d0a84fd78fe3f0a339962cebd0deb28a2ae7198"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l13-u2-day-5-6.jpg",
+              "sha256": "8eaea4f3fecd15322662faf6f2778a490e6a5d06431e4b711509432385095502"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u2-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-1-1.jpg",
+              "sha256": "d279231a7f86f0c845596f37911c4a08775097a976764d7c9af65db877d66eac"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-1-1.jpg",
+              "sha256": "1756a5be7392cfe521e24cf0d09075c1274a8481ea542b9018092b0891dfdf11"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-1-2.jpg",
+              "sha256": "c17df7292dcaf875c8f0cafc07fd92434b517d818c7e4fc5f0e6e4024dfec4fd"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-1-2.jpg",
+              "sha256": "3f3d4858b4b04081f91639accaa3c87a83c3185bf4a4b6e3c8e8a0d975b1ed0f"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-1-3.jpg",
+              "sha256": "afd579c9d6b4bc08f37fe64c774748ba4d26a1f3e46033a10265831af5d1aea2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-1-3.jpg",
+              "sha256": "eec5e6f00e3aaa05a14b712940d07caedda5542d5b4aebc90d3501b8755491ce"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-1-4.jpg",
+              "sha256": "20910c9fc12383b9674921c09f8ddc0d34743843b8c7697b6ce2d4a2576b2338"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-1-4.jpg",
+              "sha256": "f0b85f3d1357953efe3ec14a3d1d34f5d3ca507b57b62a6567429fd4dfc97406"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-1-5.jpg",
+              "sha256": "c27f3d0f8c41dd026af545b752a164c5ccf93c1a193647a32a54ed7b7e2a8e3c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-1-5.jpg",
+              "sha256": "fe8cd2cde998e02a7181c77a9f3e94f97385ed0170cfdfcc3862a1bcc348571e"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-1-6.jpg",
+              "sha256": "8d9a3960011ee9142037ec4aa301a83a0c401522f88c1ae5ca5d36f7b20d4d68"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-1-6.jpg",
+              "sha256": "8ab250964814e821c4d70bb60f91df03757993387c693976e8bc73d24c8e7e52"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u2-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-2-1.jpg",
+              "sha256": "de88f91159cfa68f1540fefa53a3c1cbeb362616a837b166be94c6d70ee1ea17"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-2-1.jpg",
+              "sha256": "565e5792e2ee260ea14d4a8c482777af542b72bdef32e0a5765d2ff28bab99c2"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-2-2.jpg",
+              "sha256": "1278552a8c523d08123ccf52e37c58b62ccf65430c7ab09b15cc7714fc25fb51"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-2-2.jpg",
+              "sha256": "fda79049fc545d8b4606d94dec81b855f9fc1d2796d097ba20709d677608fbbd"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-2-3.jpg",
+              "sha256": "ab59fdd4a40ca52604fba283984ac1454605511337bddf43d87ac743417e39fe"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-2-3.jpg",
+              "sha256": "a94d9ec28e380d6b5cc210b57db0b516fbaa73fc772c3cb34cd94c41ca7a7d38"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-2-4.jpg",
+              "sha256": "bf9eb80488c8ab7b037fd71e2ad215b8bc18a2c3516f41edcef04e99221a201b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-2-4.jpg",
+              "sha256": "d95e9042db07022721eeabd2518ed1090bd2be004e090d6d3e3538dd643f7c5d"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-2-5.jpg",
+              "sha256": "a72b94f9de19d43eb46da0999df9f6e62e6fd275755b1ea9dd8cb8088c7da132"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-2-5.jpg",
+              "sha256": "6e76e9b4526d679978cb843250113517b954c6d655f6ce49b5c900b77658eb70"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-2-6.jpg",
+              "sha256": "ded02e751ea0d7eca94023d3de3dd9653cfca3a12e3cccd4f9fee91bc0894c01"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-2-6.jpg",
+              "sha256": "4d440f70002b4934cc5946a1f126f7a158280c453ad4718efb42f3b0a6e666da"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u2-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-3-1.jpg",
+              "sha256": "30c19b68f4ead859833f22622dfa17107cbb41e2d2acbb4381b3c221ec83d3cd"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-3-1.jpg",
+              "sha256": "0880631c7f5887fe9a3e7b22986566ff6d0028307a2ecdd4e7dc66f1355e1e5a"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-3-2.jpg",
+              "sha256": "44c10516762505b93be8ca5257f449e1da671e171510beb06c5f13ad5daa8361"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-3-2.jpg",
+              "sha256": "0cab6d758c5f8c9c1b8b51340a01d79ff1da030b37787ae5672bf8e6b9b240e4"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-3-3.jpg",
+              "sha256": "0d9c7ff8ed2f1c98721e7bdf24e5477c8560dd451f1f50af0c23811cd5df2e19"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-3-3.jpg",
+              "sha256": "c34883b0b2abd122542883afdb2c7e96d912dd2ae9a688284db8e6bddab16cb3"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-3-4.jpg",
+              "sha256": "2b14e9e42be8c96e8bc4de1e1e8bc1d006761420cbfaf239158a1ce5d7a06b9b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-3-4.jpg",
+              "sha256": "eaa5f2554699c26dae538240afad1c92a45a5b33d08eaa7acb0adc13b594727a"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-3-5.jpg",
+              "sha256": "7c972dfc868a50ab40d1dbb04bf9c45b420346bd0076f0cc9d1043f714b2b30b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-3-5.jpg",
+              "sha256": "395789a039c92f84bd1bf7ebf40446047dd22dcd319c6f55d1a7b85dac6a3457"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-3-6.jpg",
+              "sha256": "f05723118a0610273782a4e148ee5b27176fbdbccafcd1dfecf60e07b57ffd96"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-3-6.jpg",
+              "sha256": "1721c15d8d146c065fda67a578ac5d0f0fb6838fe38444061498f7e7cb822a77"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u2-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-4-1.jpg",
+              "sha256": "f9efd750a343d1c8c4098b42868713ace826368c97e8240182b4558fe04cea4b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-4-1.jpg",
+              "sha256": "121702476009f708762a31eb24eb1361c1d267ef21437c6dace100da6d7e245b"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-4-2.jpg",
+              "sha256": "8316e40ef0784b949a2bca3928259c89d6c954efce3b2ab2ce4a44f3b93b7722"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-4-2.jpg",
+              "sha256": "2a97ce75a4d040408ec3ee4e5d29b22bc37217ef67931b53b7f2203e0e4c2594"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-4-3.jpg",
+              "sha256": "64e1b745a12b725e86bb38416966a99d6668705c13659fdb27f98068030711da"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-4-3.jpg",
+              "sha256": "4041ba1dc3163004faf07560f24c1eaeb73c2925de69072a5184ae2bbeb8e765"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-4-4.jpg",
+              "sha256": "b4be8cf51ffaab76e319c0df5d6ea83bc34a4e76c09cd49ff7319786277823a2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-4-4.jpg",
+              "sha256": "19cf236070159af9068adb64d2a519a1caf43d62c35df2837e1ce86471eac3f1"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-4-5.jpg",
+              "sha256": "968ba7748f215cb9f5e420a46650b8eaf0c4c0952afec543f40d683fd5a72b8c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-4-5.jpg",
+              "sha256": "ba7a15e09e95f6c53e0b78a04904f1c533e883dbfba0fda0e8b5a0995c9883b5"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-4-6.jpg",
+              "sha256": "662c577cca1a02526bd59ed82a4ba74f557e84bf0ab24b77d9651be3953a6216"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-4-6.jpg",
+              "sha256": "71472f25e916f0a71ff0853c1dc7d989668420350f60f72e57d251a90e9d5bd5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u2-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-5-1.jpg",
+              "sha256": "12235a275c7132fa258f02d5ba51f361e4d1ed6f34ca62ef06ea7d75055b5876"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-5-1.jpg",
+              "sha256": "71891249cbe4d729dc9c5a26626238173ed6333356e4943a30802735c10a63d2"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-5-2.jpg",
+              "sha256": "7f588e075b552e69628cc1999a36653c65e2ba33817861f13f545edac3e8dfce"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-5-2.jpg",
+              "sha256": "f5c1aa245e6f18c8d7860d5688cf6b6d0f23792a414ee7d16fbb3098730e2d02"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-5-3.jpg",
+              "sha256": "f0bdfcb562e799d2ef1c6a8d59bc7e4ac07cc0efec47a44a55504fcd8a374395"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-5-3.jpg",
+              "sha256": "f6d497fcca48bd007d32ce5a1da280d69a9cf475b9bf553aa0c668e2840bad79"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-5-4.jpg",
+              "sha256": "22a09842f2e48a8c737e5dd578ad2ffd958a1c84dc41e9718fcb9cc6d616a07c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-5-4.jpg",
+              "sha256": "56bfa51cf1038f5d5d87b2adc342bb603c94db8723dff4281856bde1c95b5ca0"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-5-5.jpg",
+              "sha256": "c520b8d025b7f179f7dbed35035bae5d23399755e8046d226ac2d002ce240cf8"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-5-5.jpg",
+              "sha256": "43faec719d2f476e72c1ea4a1a8b5dbd07a7fb65e2855f5aa7ea972a8e4999db"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l14-u2-day-5-6.jpg",
+              "sha256": "9ed99b072c85562ecf44e96bda22806466176a0a28c377129b721e47e0dba971"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l14-u2-day-5-6.jpg",
+              "sha256": "888f0d8778af140d573e76cfc39dd9805bb712d255c418c03b253e796d439748"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u3-day-1",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-1-1.jpg",
+              "sha256": "ae4ce8c997b6f89e16acfb1b549f40eb346ec10d83cc44dbeaee3f3c9d7b78df"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-1-1.jpg",
+              "sha256": "417a91ecb961580b3c98bd29da55ae3b1501fa5d49cf0c8f4cf7723dddf9b0e1"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-1-2.jpg",
+              "sha256": "ffc1c31cef888adb70f4ab9f8f862619b9282b4d5463f5624e2365d10bcf1725"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-1-2.jpg",
+              "sha256": "a0196d26c3efbf2261e4b790aaad97799ff8bf4b126233e957f3d83cd548c91b"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-1-3.jpg",
+              "sha256": "6e22acdd11d1dce8bbabe0d1c9cdefecd657ea51ec743833b8db9ffaba8dc8c0"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-1-3.jpg",
+              "sha256": "daf2eb454375ae2663843abb88b9be3469638b6fcd3fc93b67be585ae7801c5e"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-1-4.jpg",
+              "sha256": "70d3157ff8cbdfda47b7e80f89ff6cacc438b0e4532588e85b90bb28e8fbe0bd"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-1-4.jpg",
+              "sha256": "85ec2458f3e780425bf0e5dcfc99b66839757bb01f14e5b2540b25a3de539901"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-1-5.jpg",
+              "sha256": "f18298b65095c6be782b45ff24ce5372d82b90ba68c8b78bc6203bd57d58020f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-1-5.jpg",
+              "sha256": "b1cf4a405ce16feda039696f0c6abfe5856782e468c1ebc6bd29d76d899e185c"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-1-6.jpg",
+              "sha256": "0328b739fec502d0adf27357610018cc8a0c5f0051e49b70d5c258c5d69497c6"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-1-6.jpg",
+              "sha256": "7eaf86213def1e3f3cc1ea15282a00196c4c26c7ce867093cde4c7a5a99b291c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u3-day-2",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-2-1.jpg",
+              "sha256": "85706702f6a76dc0e76147f63a2801a60cde70db3c00d889a6ded395caa4abb8"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-2-1.jpg",
+              "sha256": "8475412830be869c0886a6c34e7dc0df405aae8d03d6bb5b3b04a436aba4d470"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-2-2.jpg",
+              "sha256": "134703cc39f7e2840d23b54c262f774e9cbbdbaf0a9fbe7f109946b264e51946"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-2-2.jpg",
+              "sha256": "8e5d36e3f9b3cb947db10da80416b0b0f48ddb233cd56e5a2243f47cabda544c"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-2-3.jpg",
+              "sha256": "ae73476390f973ac9c97759397bcd467b169a8b7ba7d9085f9eb459179386af4"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-2-3.jpg",
+              "sha256": "4225915dd7301dfc246a53b4c245441406b2cf795af3a653bcf0e724a6fdba3b"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-2-4.jpg",
+              "sha256": "7fcfa6e1e2e76696ca87ac288b3341b2571f6735019815c0e1964796a0e653bf"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-2-4.jpg",
+              "sha256": "b1d5b45f0faa00a16140932c899ed73491baaf9d1943bbd7838d0c0840d5fed5"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-2-5.jpg",
+              "sha256": "c7e7fa17164aa737d32172416b5022cb1ad70e7623f5149b9015d4aeb90dc03b"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-2-5.jpg",
+              "sha256": "e169d6cab43df91cf7f092ed53970da06d62bb3b9b2485127488709f9849e7fa"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-2-6.jpg",
+              "sha256": "a812cfa0f54b414f89da32a40c0906a9e4c90d748a48dc4ad3a60add2298b93c"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-2-6.jpg",
+              "sha256": "de5582881cdea38e974c308b81c984256fa85bf0d0f8218046dc05d15835ce7f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u3-day-3",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-3-1.jpg",
+              "sha256": "4d6646fa423812853f27e570bba4e1d87d38c2a79adfb8d34587fa46a85de6af"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-3-1.jpg",
+              "sha256": "8f4dd85ecc68113d048242733f03e6180240551d815b1ecd94de4aa46a31dad4"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-3-2.jpg",
+              "sha256": "42beb504e693ff9ff90fa7410e041d8e79f1f2c334185341cc9d942d97d8a920"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-3-2.jpg",
+              "sha256": "9f6b7027e04b34e3df2c7cca62129a3b62af5a3e7567ff6895d5525fc14b033d"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-3-3.jpg",
+              "sha256": "fea629afa5bfcf49b433048517bdf87e522b8cd43dc02dfcadde832eedf55ad2"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-3-3.jpg",
+              "sha256": "86b91c649f7010fe0867fff01ec835ae1dd9c3c835ac0aa2583e4a6621ea15ed"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-3-4.jpg",
+              "sha256": "cfe20947e2eef631eae520970e9811400468fba639fd1297f87e46cbcccfa4cb"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-3-4.jpg",
+              "sha256": "52ef779c2feb0ec7deae0417c08e954a238b5aed3e2e143da29360d1c8b95af5"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-3-5.jpg",
+              "sha256": "cdbd08740fa574071cd2c7199f93a1fdef0e3f604ade30b4d9ed8a9331e6ef0d"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-3-5.jpg",
+              "sha256": "ed44bbd327e067ccb383b4082f18d8eabf03c5dc13f04905c73ce3c0133a01e3"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-3-6.jpg",
+              "sha256": "58000c05c0c0d142bd1c8145b56e8488f3d92a66749d73c203c0581285c1faa1"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-3-6.jpg",
+              "sha256": "6cf559f350326ce78ecfe4d67e361cf38a9cb3eb8155817ef9f73508bf5b1957"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u3-day-4",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-4-1.jpg",
+              "sha256": "2bba5396663f3b893cb892dcc8a4bba8f667d0c9a7ced4516e75b40be869deb1"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-4-1.jpg",
+              "sha256": "538735456f33f17ed92b3ddea9da57c60ce3513cc9afc597c8ae1e77a245fb2d"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-4-2.jpg",
+              "sha256": "f0cb5a51aada6f47900df87a913bf4b7871063486a5d7c7e1a6468508a084ca9"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-4-2.jpg",
+              "sha256": "358585ef7e59b36d45cb27fb3a3f18317437fcf2c7a31e7204b890e5a15db12a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-4-3.jpg",
+              "sha256": "5874a28596f21f986e0b3d53a35d9d852db1984978cca34ca70c657a5c105077"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-4-3.jpg",
+              "sha256": "686744a03b4d6bc0f74344a174d9a4faeea8b7c2b02aab2948fb6f7053dec94b"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-4-4.jpg",
+              "sha256": "a38dadd6a0acdea68bf8c4d68a74cfe5d0962e9b917a47e19c0c6366ef3d7e5e"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-4-4.jpg",
+              "sha256": "a089e56914219f0c933c50ff92889f651afa236fc1e4661467d15a2835dabdbe"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-4-5.jpg",
+              "sha256": "1a3bf2a3743733c103e2e2b731896f8829ac14cf2c58bf0993707ccf1b19e8d3"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-4-5.jpg",
+              "sha256": "fec1609287ca9fdf8b58fe9ae4ea32f0000ddb66e97105ba01ca01025c11505d"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-4-6.jpg",
+              "sha256": "f91d3ac11a16cedbb73b117f5b87c5d476300650b692e70ec1ddf39a2c5adb56"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-4-6.jpg",
+              "sha256": "c3b82164676362945f09377813f497330e973654f9d5e0325eb5a692e62e00fe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u3-day-5",
+      "layout_verdict": "PASS",
+      "whole_visual_verdict": "HOLD",
+      "reason": "공용 책틀 안에 그림은 표시된다. 기존 평면 그림이 입체 책틀과 함께 나타나 R41 전체 재료·깊이 완성도는 보류한다.",
+      "pages": [
+        {
+          "page": 1,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-5-1.jpg",
+              "sha256": "b1dc785f23b33334145dbeac6d10cd311e14ccbb8b72a229f5291643dd57b856"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-5-1.jpg",
+              "sha256": "2d7c1ec4a42daa57fdc2a08ca2d1aab1e1ffca801898e6745b7098958c5d7d2e"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-5-2.jpg",
+              "sha256": "e6d4a440825ffd26ef47c0aff78cc31e762bb9f14beccf6a66fd1add0157c93f"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-5-2.jpg",
+              "sha256": "f324e4b0b1d72b8f8d3ecccdc0ad2788f2d5927e0c16f7a64ef80efc769ac700"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-5-3.jpg",
+              "sha256": "148fbe300e872ccd93e2830e60017887c025ac72d481d59015e8e348234b11ab"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-5-3.jpg",
+              "sha256": "e48a8fb94a5bdea47752f25165e4e868d42434762711bc788594d5bbf1932b6c"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-5-4.jpg",
+              "sha256": "8dfb7596f23745157170b512d8e772f179c8656cd18989bc24dd13c94beb6550"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-5-4.jpg",
+              "sha256": "049ec4c4ea08072b79c7282df736d558d7146ddb1005c0f919ac14c9110d123d"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-5-5.jpg",
+              "sha256": "5a05810cd38245d22c1c9d9bc4679b77b3916284b683f8f52d6feb9a23fb0cb6"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-5-5.jpg",
+              "sha256": "296b523e1bb1058776ab10d10f97fa8bcf7e59a99ba0d48a7be5b84a137c78e6"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "presence_layout_verdict": "PASS",
+          "r41_page_verdict": "NOT_INDIVIDUALLY_ASSESSED",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/more-books/1024-word-i3-l15-u3-day-5-6.jpg",
+              "sha256": "6251dff50ac7906f2e008d2e5092f4afae5685c7abf81e577e193ef1756bafec"
+            },
+            {
+              "path": "output/course-r43/r2/more-books/1180-word-i3-l15-u3-day-5-6.jpg",
+              "sha256": "b8c1951c6e24d48fad7cead3e1ffe99527dc6336d13497d2abd866a7dbe31c39"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inspected_captures": [
+    {
+      "path": "output/course-r43/r2/more-preview0.jpg",
+      "sha256": "5cbed7dec0a7c237231db9a8a20a5459aa693fe95738ad052a90ea9ff0e991c5"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview24.jpg",
+      "sha256": "0de19c5a3548d31084a30bc4e4ea80ec476b06ed2327d8a65b646e98a21cf31a"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview48.jpg",
+      "sha256": "e22b9473aab5e5bc314073df329ed5b224a9507aaf942467f24e4cfb31a5e3c4"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview72.jpg",
+      "sha256": "519ef46fb72b2a56ec7866508363c33cfb067e96a709a12316367afb3bda0871"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview96.jpg",
+      "sha256": "d8c0725396e25447532c8df779f660f61c15b6007603a0ecd08334e1f49529cd"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview120.jpg",
+      "sha256": "f65acbc743a6d064e8c0a2e91ae0ac61f560f26c48e522e0f6f08743b70d4fcd"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview144.jpg",
+      "sha256": "cf548a32f32a1909e412f9f450c9eee2c0fa55a686225ecaaa254b556ecfb751"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview168.jpg",
+      "sha256": "90df746b7088a8b10884e602f01545852a2e7811f91996c8330c4df06c779b6d"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview192.jpg",
+      "sha256": "89960186773708914511319e3254f65db4fd9973b2eb0a14a6f592aaa2f1cdd7"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview216.jpg",
+      "sha256": "20f650de7031d1bea69e81a732b80066586140973434cabe4d393ab1bd7f7410"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview240.jpg",
+      "sha256": "1ef88ff9678750e538d7d51c9675bc15469fc717c5034d7e4b379f1b59e3d5a3"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview264.jpg",
+      "sha256": "16de7f0ca36be03e034c2a55c6d92f472fcc1726e238be1f01cc4dbfeff57691"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview288.jpg",
+      "sha256": "a56bd58ad7f6714edc54effc9558983f164ef82b0e2dbac8c2724c3586c6ec9f"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview312.jpg",
+      "sha256": "80bdc43a3ce5eca43e996164248181bc3f235f46bf83fa7ee4d8c81671f424d7"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview336.jpg",
+      "sha256": "1a4f8c59dce6344ee6fad7b7683fd2c14be5abb1d4c621fa84815ffd110e2d0b"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview360.jpg",
+      "sha256": "ae156c60631d695b2a26c7cd4f08b41ac5a998a1db92a1acf2dc424b622714c6"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview384.jpg",
+      "sha256": "e3dea9d5676a61a954ed43d72ea89e5ff75746aac1508e5670e8c87072d27e0a"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview408.jpg",
+      "sha256": "d5ba6b1c43a10df152eb26c6baef52d7bb1671dadc23481c4fadd4ce0c011318"
+    },
+    {
+      "path": "output/course-r43/r2/more-preview432.jpg",
+      "sha256": "b9361a5fecf361fad2f87d35e3e03ee90fe4c84f4a10b41bce9b882e0ddca126"
+    }
+  ],
+  "hash_verification": "기준 이미지 1장, 모음 19장 및 캡처 450장의 470개 SHA 일치.",
+  "limitations": [
+    "요청 범위대로 모음 19장만 직접 보았다. 개별 450장을 각각 열지는 않았다.",
+    "쪽별 PASS는 존재·배치 범위만이며 의미·R41 원화·음성·터치·채점·실기기 수용을 뜻하지 않는다."
+  ]
+}
