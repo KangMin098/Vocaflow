@@ -27,6 +27,8 @@ type Binding = { word: string; meanings: readonly string[]; original: DisplayPic
 const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt] as readonly Binding[]
 const materialByWord = new Map(materials.map(row => [row.word, row]))
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
+/** The binding the runtime uses for a word (later deliveries win) — for tests that check the shipped picture. */
+export function reviewedPhonicsBinding(word: string): Binding | undefined { return byWord.get(word) }
 
 /** Never guess by word alone, change authored answers, or override another sense. */
 export function reviewedPhonicsWordPicture<T extends PictureWord>(word: T): Omit<T, 'picture'> & { picture?: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture } {

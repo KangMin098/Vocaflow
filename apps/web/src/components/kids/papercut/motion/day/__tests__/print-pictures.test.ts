@@ -8,7 +8,7 @@ import { buildLetterIsland } from '@/lib/play-content/letter-island'
 import original from '@/lib/play-content/reviewed-phonics-pictures.generated.json'
 import additions from '@/lib/play-content/reviewed-phonics-pictures-r34.generated.json'
 import diagrams from '@/lib/play-content/reviewed-phonics-pictures-r36.generated.json'
-import { reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
+import { reviewedPhonicsBinding, reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
 import { courseGame } from '../course-game'
 import { pictureFrame } from '../course-pictures'
 import { printedEdge } from '../../stamp/press'
@@ -41,16 +41,17 @@ it('음원과 코스 원본은 유지하고 승인된 한 장 그림은 자르�
       expect(piece.audio).toBe(item.audio)
       if (!piece.single) continue
       seen.push(piece.word)
-      const binding = [...original, ...additions, ...diagrams].find(b => b.word === piece.word)!
+      const binding = reviewedPhonicsBinding(piece.word)!
       expect(item.picture).toEqual(binding.original)
       expect(binding.meanings).toContain(item.ko)
       expect(piece.sheet).toBe(binding.picture.src)
       const data = readFileSync(join(process.cwd(), 'public', piece.sheet!))
-      expect(createHash('sha256').update(data).digest('hex')).toBe(binding.source_sha256)
+      // r43 뒤 대응표는 원본 해시를 적지 않는다 — 적힌 곳만 대조한다(파일은 위에서 읽혀야 한다).
+      if ('source_sha256' in binding) expect(createHash('sha256').update(data).digest('hex')).toBe(binding.source_sha256)
       expect(pictureFrame(piece, 512, 512)).toEqual([0, 0, 512, 512])
     }
   }
-  expect(seen.sort()).toEqual(['cook', 'shop', 'sick'])
+  expect(seen.sort()).toEqual(['cook', 'dark', 'fail', 'pick', 'ring', 'ring', 'shop', 'sick', 'sing', 'sing'])
   expect(pictureFrame({ cell: 21 }, 1024, 1024)).toEqual([256, 256, 256, 256])
 })
 

@@ -4445,7 +4445,7 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
 
 - 승인 대기열 §6: 섬 2 개발 채널 묶음 A(레벨 경계 고침) → B(release.sql) → C(개발 아이) → D(다 배치). sha · 되돌리기 · 영향(실아이 0, 삭제 없음) 적음. 상시 승인 없음 → 한 번에 묻는다.
 - `PLAY_LATER.md` 새로: 지침 §7 의 알려진 것 + 41~46차 넘긴 것 + 권고 결정 2(EnKo 그대로 · 섬 2 review pending).
-- 판 §17: 콘텐츠 세션에 섬 2 낭독 세 문장(i2-l06-u2 p03s1 · i2-l09-u3 p09s2 · i2-l10-u1 p07s1) 요청. 앱은 빈 자리로 세운다.
+- 판 §55(옛 §17): 콘텐츠 세션에 섬 2 낭독 세 문장(i2-l06-u2 p03s1 · i2-l09-u3 p09s2 · i2-l10-u1 p07s1) 요청. 앱은 빈 자리로 세운다.
 - 다음: 승인 받으면 A~D 적용 → SELECT 확인 → 마디 닫기(tsc · build · 브라우저 걷기 1회).
 
 ## 48차 — M2 개발 DB 적용 (2026-12-27 · 상시 승인)
@@ -4845,3 +4845,11 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
 - f2c26a01c의 챈트 단추 눌림과 최종 낱말책·챈트 표본 16장은 sol-final.json·terra-final.json 양쪽 PASS. 관련 테스트 118개 및 마지막 변경 뒤 해당 34개, 성문 18개 통과(중복 포함). 범위 타입·lint 통과.
 - 앱의 실제 보기 섞기를 합친 별도 검증은 output/course-r43/r57/preview-results.json 참조. 9단원 중 4개 성공, 4개는 name·know·believe 투명 셀, i3-l14-u6는 첫 문항 look·see의 한국어 레이블이 모두 ‘보다’여서 검사 중단. 낱말별 그림 경로와 셀을 함께 대조하도록 로컬 검사기를 수정한 뒤 이 단원부터 재확인한다. 캡처된 교체 그림 44회 경로 일치. 임시 검사기는 output/course-r43/r57/에 보관했고 원래 실행 위치는 apps/web/tests/e2e다.
 - 최신 앱 반영용 로컬 파일은 output/course-r43/r57/handoff/R57.patch (SHA256 677e781c4a34daf81cd4ff19437d0de3d94f68818da8f651dc2740c511bb8344)이다. R56 포함 전체 패치이므로 두 패치를 연속 적용하지 않는다. 앱 922441f61 작업본에서 git apply --check 통과. 앱 담당에게는 R56만 전달했다. 최신 앱 상태를 확인해 앱 담당이 수용한다. art-src/game/quality-r55/dependencies.json의 718개는 그래픽 Git 및 작업본 전부 일치, 통합본은 38개만 일치. 두 병합 파일은 앱 수정 보존 여부를 별도로 확인한다.
+
+## 50차 — 디자인 세 줄 합침 · 섬 3 개발 출시 (2026-12-27)
+
+- 합침: papercut `d2b487865` · world `29bbdd665` · world-b `d2fa728ae` · world-c `9f268b74d` → 통합 가지. 합친 뒤 깨진 시험 셋 고침:
+  보는 이야기 사본을 정본(v2·v3 파일명)과 다시 맞춤 · R24 계약의 이야기 그림 고정 해시를 「책 목록 유지 + 모든 쪽 파일 있음」으로(R42 가 두 쪽 교체) · 한 장 그림 시험이 앱과 같은 대응표(`reviewedPhonicsBinding`)를 읽음(한 장 낱말 3 → 10).
+- 섬 3 개발 출시: release-island3.sql 3.7 MB 가 관리 API 413 → `split-release.mjs` 로 넷으로 나눠 올리고 마지막 DO 블록이 원문 sha 를 대조(승인 묶음 §8). dev = phonics-island-release@1 · 코스 455 · media_missing 735.
+- 검증: test:play 521 파일 · 5,645 통과 · 전체 tsc 0 · 섬 3 걷기 시험(PGlite) 4/4.
+- 남음: 섬 3 화면은 소리 735(판 §56)가 와야 보인다 — 브라우저 걷기는 그때. 다음은 섬 4 생성기(M4).

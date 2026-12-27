@@ -27,3 +27,5 @@
 - 남은 아홉 편(sky-things · colors · numbers · animals · my-room · body-friends · breakfast · hands-help · feet-go): 쪽 그림 전부 통과, 낭독도 꾸러미 narration_v2 에 문장 전부 있음 — 대응표 `art-src/game/story-anim/narration-plan.json`(책 id · 문장 url · sha256 · 초). 굽는 일은 편마다 오려낼 상자와 장면 코드(`cuts4.py`·`four.py` 식)가 새로 드는 일이라 한 스크립트로 못 굽는다. 틀(장면 종류)을 정한 뒤 밤에 돌린다.
 - 섬 2: 쪽 그림이 전부 통과한 이야기가 아직 없다(snack-party 1/6, 나머지 0). 그림 줄(D1) 뒤로 넘긴다.
 - 올리기 목록: mp4 는 git 밖. 새 판 파일명·sha256 은 `stories.json` 에 있다.
+- (50차) 개발 DB `play_bundle_upload_parts` 조각 행 4(3.7 MB)가 남는다 — 지우기는 삭제라 M7 결정지에. 섬 4 이후 큰 꾸러미도 같은 나눠 올리기를 쓴다.
+- (50차) papercut R24 계약(`art-src/game/runtime-r24.json`)의 이야기 그림 해시가 R42 교체 뒤 낡았다 — 앱 시험은 파일 존재로 대신 본다. 계약 파일 갱신은 D1 몫.

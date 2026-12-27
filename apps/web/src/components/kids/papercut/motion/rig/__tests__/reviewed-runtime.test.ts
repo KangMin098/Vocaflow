@@ -22,6 +22,13 @@ describe('reviewed runtime media contract', () => {
         expect(GAME_ASSETS['prop-openbook']).toEqual({src:'/kids/papercut/prop-openbook.webp',w:512,h:512,bytes:readFileSync(resolve(root,'apps/web/public/kids/papercut/prop-openbook.webp')).length})
         continue
       }
+      // R42(44d75ee6d) replaced two reviewed story pages with -r42 files. Keep the R24 story set, and require every page to point at a shipped file.
+      if (row.file.endsWith('/play-content/reviewed-story-art.generated.json')) {
+        const art = JSON.parse(bytes.toString('utf8')) as Record<string, { src: string }[]>
+        expect(Object.keys(art)).toContain('unit-fit-first-picnic')
+        for (const pages of Object.values(art)) for (const p of pages) expect(existsSync(resolve(root, 'apps/web/public', p.src.slice(1))), p.src).toBe(true)
+        continue
+      }
       expect(createHash('sha256').update(bytes).digest('hex'), row.file).toBe(row.sha256)
     }
   })

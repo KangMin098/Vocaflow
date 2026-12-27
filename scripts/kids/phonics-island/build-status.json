@@ -37,20 +37,15 @@
   },
   "assets": {
     "island3": 835,
-    "missing": 805,
+    "missing": 735,
     "byKind": {
-      "audio": 735,
-      "picture": 70
+      "audio": 735
     },
     "audioClips": {
       "total": 735,
       "missing": 735
     },
-    "sheetsMissing": [
-      "/kids/media/phonics-island/words-06.webp",
-      "/kids/media/phonics-island/words-17.webp",
-      "/kids/media/phonics-island/words-18.webp"
-    ]
+    "sheetsMissing": []
   },
   "notChecked": [
     "V0 사전 승인(dictionary_kid_core · kid_safe) — DB 를 읽어야 한다(발행 SQL 이 낱말마다 막는다)"
