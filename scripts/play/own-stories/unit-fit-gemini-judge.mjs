@@ -30,7 +30,11 @@ verdict = "pass" only if all four are true, else "fail" with why (page numbers, 
 Return JSON only: {"picture_match":bool,"language_ok":bool,"kid_ok":bool,"question_ok":bool,"verdict":"pass"|"fail","pages":[{"page":n,"match":bool,"why":"..."}],"why":"one or two lines"}`
 
 async function judge(s) {
-  const parts = [{ text: RULES }, { text: `Story JSON (pages are 1-based in "n"; question choices are 0-based page indexes):\n${JSON.stringify({ title: s.title, pages: s.pages, question: s.question })}` }]
+  // 29차: answer 는 choices 안의 자리(0부터)다 — 쪽 번호로 오해해 맞는 물음을 떨어뜨린 일이 둘(U6·U23). 정답 쪽을 풀어서 준다.
+  const q = s.question
+  const answerIdx = q?.choices?.[q.answer]
+  const answerNote = q ? `\nQuestion key, already resolved for you: "answer" is a position INSIDE "choices" (0-based), not a page index. The answer page is choices[${q.answer}] = page index ${answerIdx} = page n ${answerIdx + 1}. The other choices are page n ${q.choices.filter((_, i) => i !== q.answer).map((c) => c + 1).join(', ')}.` : ''
+  const parts = [{ text: RULES }, { text: `Story JSON (pages are 1-based in "n"; question choices are 0-based page indexes):\n${JSON.stringify({ title: s.title, pages: s.pages, question: s.question })}${answerNote}` }]
   for (const p of s.pages) {
     parts.push({ text: `Page ${p.n} picture cards: ${(p.picture.words ?? []).join(' + ')}` })
     for (const w of p.picture.words ?? []) {

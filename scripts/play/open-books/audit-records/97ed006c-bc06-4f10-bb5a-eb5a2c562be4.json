@@ -2,33 +2,22 @@
  "schema": "narration-audit/1",
  "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
  "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
- "model": "gemini-3.5-flash",
+ "model": "gemini-pro-latest",
  "served_models": [
-  "gemini-3.6-flash"
+  "gemini-3.1-pro-preview"
  ],
  "runner_model": "gemini-3.8-flash-tts",
- "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
- "clips_sha": "6304b8a70b29b5bb1091e46fce1115c90f4b6ccdbd87743e2953e6b9b13ac7b7",
+ "elements_sha256": "bbf9b2f9b4f86564b7fca2e253bae04497845c25071932cf26cecd29dac7448a",
+ "clips_sha": "9bd4db1a0f106042354b723fcba731ea85b197dbd3831f6cfef92d2e93023951",
  "sets": [
   "clear",
   "story"
  ],
  "clips": 11,
  "heard": 11,
- "meaning_changes": [
-  {
-   "id": "p03s4",
-   "set": "story",
-   "text": "said Ammachi.",
-   "heard": "Setamachi",
-   "kinds": [
-    "name",
-    "wrong_sentence"
-   ]
-  }
- ],
+ "meaning_changes": [],
  "name_only": [],
  "minor": [],
- "at": "2026-12-25T05:27:02.109Z",
+ "at": "2026-12-27T09:01:54.375Z",
  "tool": "scripts/play/open-books/narration-audit.mts"
 }
