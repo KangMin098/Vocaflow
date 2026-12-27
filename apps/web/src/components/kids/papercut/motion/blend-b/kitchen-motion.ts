@@ -52,7 +52,7 @@ export function ball(t: number) {
   const bounce = Math.max(0, (t - 0.83) / 0.17)
   const hit = Math.max(0, t - 0.57)
   return {
-    x: 70 + 141 * fly - 76 * drop - 31 * bounce,
+    x: 70 + 141 * fly - 53 * drop - 13 * bounce,
     y:
       283 -
       43 * launch -
