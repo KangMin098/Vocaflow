@@ -1,0 +1,77 @@
+{
+  "story-unit-fit3-i3-l13-u5-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "접힌 흰 카드 한 장에 빨간 하트 하나만 있다. 글자·날짜·펜 없음, 카드가 분명해 정답 쪽 역할 충족.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "folded white card x1 with one red heart",
+      "green grass",
+      "apricot sky"
+    ],
+    "gaze": "No characters."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u5/p5.r1.png",
+    "image_sha256": "2b51c268dd1156a303d12baf2bf3105b70f9dde507cb73fe25bdbd96ab971eaa",
+    "list": {
+      "must": [
+        "card, exactly 1, white, folded, one red heart on the front, blank otherwise"
+      ],
+      "not": [
+        "writing, dates or numbers on the card",
+        "a pen",
+        "a second card",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "ball = one plain solid red ball (l13u5-ball)",
+        "boy = the brother master (blue t-shirt); girl = the sister master (yellow dress); Mom = the mom master (light-purple dress, white flower)",
+        "shoe = the shoe master shape coloured all yellow, exactly one",
+        "pen = one blue pen; paper = one blank white sheet; card = one folded card with one red heart on the front",
+        "place = the same green paper grass field on every page; nobody is playing, running or drawing",
+        "sky = the same plain evenly lit soft apricot paper sky (about #FABD9D) on every page; moon and star only on page 8; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "카드는 어느 그림에 있었나요?",
+      "target": "card",
+      "choicePages": [
+        1,
+        5,
+        3
+      ],
+      "answerPage": 5
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l13-u6-p7.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": "1",
+    "fix": "Remove the yellow shoes: the girl must have bare smooth rounded pink bean-shaped feet exactly like the sister master; no shoes, no other objects.",
+    "note": "노란 드레스 누나 아홀로틀이 정면에 서 있으나 원화에 없는 노란 신발 두 짝을 신었다 — 목록 밖 물건이며, 같은 책 shoe 쪽의 노란 신발과 헷갈리고 원화(맨발 둥근 발)와 다르다.",
+    "gills": "3/3",
+    "shoes": "pair",
+    "foot": null,
+    "hand": "stubby",
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "girl axolotl 1",
+      "yellow shoes 2",
+      "background pine trees"
+    ],
+    "gaze": "여자아이가 정면을 본다 — 대상 하나뿐인 쪽이라 문제 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p7.r1.png",
+    "image_sha256": "252835dea4e514eebf101d611b35b7107cff41df3ab7966c1fc8a39d46db1b5d",
+    "list": {
+      "must": [
+        "girl axolotl (sister master, yellow dress), 1, full body, smiling, standing still",
+        "three gill stalks each side"
+      ],
+      "not": [
+        "ice skates or skating",
+        "the lake",
+        "Pip",
+        "a coat on her",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "lake = one oval calm blue paper lake (about #4FA3D9) ringed by a few dark-green paper pine trees (l13u6-lake)",
+        "snow = one small snowman with a carrot nose and coal dot eyes + a few falling white paper snowflakes",
+        "coat = one fluffy BLUE coat; shoe = the shoe master shape coloured all yellow (a plain sneaker, no blade)",
+        "juice = one clear glass of orange juice with one straw; clock = one round red-rimmed clock, tick marks only",
+        "girl = the sister master (yellow dress)",
+        "place = the same snowy white paper ground with pine trees far behind on every page; nobody is skating, no ice skates anywhere",
+        "sky = the same plain evenly lit pale winter-blue paper sky (about #BFE3F5) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        3,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

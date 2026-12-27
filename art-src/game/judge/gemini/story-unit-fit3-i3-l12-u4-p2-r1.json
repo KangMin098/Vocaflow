@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화(cat)의 형태와 색감을 완벽히 유지하면서 문장(Stay and smile)에 맞게 밝은 미소를 짓고 있으며, 1쪽과 일관된 스튜디오 배경이 잘 구현되었습니다.",
+    "seen": [
+      "orange cat 1"
+    ],
+    "gaze": "고양이가 카메라 방향(정면)을 바라보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:37:24.839Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p2.r1.png",
+    "image_sha256": "8bdad2ee142696f9e3253b4cf86e9a044afa182e90b92c35f89410985485dc89",
+    "seconds": 9,
+    "tokens": 11106
+  }
+}

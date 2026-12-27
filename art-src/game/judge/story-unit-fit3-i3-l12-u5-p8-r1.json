@@ -1,0 +1,75 @@
+{
+  "story-unit-fit3-i3-l12-u5-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "분홍 아홀로틀 소녀 한 명이 노란 원피스·작은 빨간 리본을 입고 다정하게 웃으며 서 있다. 아가미 양쪽 세 가닥, 핍 비니·조끼·나침반 없음, 둥근 발·뭉툭한 손, 바탕은 1쪽과 같다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "axolotl girl 1"
+    ],
+    "gaze": "소녀 하나만 있는 쪽 — 정면을 보며 서 있음(동작 대상 없음)"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u5/p8.r1.png",
+    "image_sha256": "ccdef0b9e2159e770f79f952e1895e9bf6f96df3137707d40db1078c7f75c8c7",
+    "list": {
+      "must": [
+        "axolotl girl, exactly 1, yellow dress, red bow, kind smile, 3 gill stalks each side"
+      ],
+      "not": [
+        "the boy",
+        "animals",
+        "Pip",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain blue t-shirt",
+        "girl = one pink paper axolotl girl in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain yellow dress with a small red bow",
+        "horse = the horse master · lion = the lion master · duck = the duck master · bird = the bird master colored all yellow",
+        "rabbit = one white paper rabbit with long ears · letter = one white paper envelope with a small red heart seal, no writing",
+        "place = the same green paper meadow on every page",
+        "sky = the same plain evenly lit soft pale-yellow paper sky (about #F6EDB8) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "편지는 어느 그림에 있었나요?",
+      "target": "letter",
+      "choicePages": [
+        3,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

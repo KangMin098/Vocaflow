@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l12-u4-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 일치하는 물고기가 어항 속에서 웃으며 헤엄치고 있고, 앞 쪽 그림의 스튜디오 배경 및 종이 공예 질감이 완벽히 유지되었습니다.",
+    "seen": [
+      "fish 1",
+      "fishbowl 1"
+    ],
+    "gaze": "물고기가 오른쪽을 보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:37:45.602Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p4.r1.png",
+    "image_sha256": "04556a264f707cdcf3b93fd0802f666983034fa450ae8484f023c6dda0a63e5b",
+    "seconds": 9,
+    "tokens": 11168
+  }
+}

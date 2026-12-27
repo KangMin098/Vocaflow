@@ -124,3 +124,11 @@ export async function storedBooks(deps: BookStoreDeps = {}): Promise<{ books: nu
     return { books: index.books.length, bytes: index.books.reduce((sum, b) => sum + b.bytes, 0) }
   } catch { return { books: 0, bytes: 0 } }
 }
+
+/** 보관 중인 책 id(색인 그대로 — 오늘의 책·다시 읽기 책은 'today:' 앞붙임). 듣기만은 이 책들만 튼다. 못 읽으면 빈 목록. */
+export async function storedBookIds(deps: BookStoreDeps = {}): Promise<Set<string>> {
+  try {
+    const index = await readIndex(await (deps.caches ?? caches).open(GUIDE_BOOK_CACHE))
+    return new Set(index.books.filter(b => b.srcs.length > 0).map(b => b.bookId))
+  } catch { return new Set() }
+}

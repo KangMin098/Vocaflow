@@ -18,6 +18,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { checkBundleAgainstBook, savePlayBundle } from '../../../../../apps/web/src/lib/play-factory/book-shelf-server'
+import { surfaceWords } from '../../../../../apps/web/src/lib/play-content/word-tokens'
 import { bookWordSet, type PlayBookBundleElements } from '../../../../../apps/web/src/lib/play-factory/book-bundle'
 import { stems } from '../../../../../apps/web/src/lib/play-factory/guide-words'
 
@@ -103,7 +104,8 @@ for (const r of rows as { book_id: string; revision: number; status: string; ele
 const pagesOf = (b: Book) => (Array.isArray(b.illustrations) ? b.illustrations : []).map((i) => (i.alt ?? '').trim())
 const pageHas = (text: string, w: string) => { const s = bookWordSet([text]); return stems(w.toLowerCase()).some((x) => s.has(x)) }
 const singular = (w: string) => (/ies$/.test(w) ? w.slice(0, -3) + 'y' : /(s|x|ch|sh|o)es$/.test(w) ? w.slice(0, -2) : /[^s]s$/.test(w) ? w.slice(0, -1) : w)
-const tokens = (t: string) => new Set((t.toLowerCase().match(/[a-z']+/g) ?? []))
+// 두 쪽 글의 겹침(자카드) 비교용 겉 낱말 — 앎 판정이 아니라 줄임꼴은 풀지 않고 굽은 따옴표만 정리한다(don’t = don't).
+const tokens = (t: string) => new Set(surfaceWords(t))
 const jaccard = (a: string, b: string) => { const x = tokens(a), y = tokens(b); if (x.size < 3 || y.size < 3) return a.trim() === b.trim() && a.trim() ? 1 : 0; let n = 0; for (const t of x) if (y.has(t)) n++; return n / (x.size + y.size - n) }
 
 const log: { bookId: string; title: string; rule: string; detail: string }[] = []

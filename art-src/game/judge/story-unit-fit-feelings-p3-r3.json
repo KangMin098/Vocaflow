@@ -1,0 +1,27 @@
+{
+  "story-unit-fit-feelings-p3.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Add one clearly visible soft grey paper rain cloud above Pip, wholly inside the frame with clear sky margins, and have the blue paper raindrops fall from it.",
+    "note": "핍의 슬픈 표정과 눈물, 원화와 같은 파란 종이 빗방울은 적절하다. 그러나 필수 비구름이 보이지 않아 문장 기준에 실패한다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r3",
+    "date": "2026-12-24"
+  }
+}

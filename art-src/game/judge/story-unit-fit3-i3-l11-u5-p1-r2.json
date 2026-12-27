@@ -1,0 +1,28 @@
+{
+  "story-unit-fit3-i3-l11-u5-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "흑백 축구공 하나가 화면 중앙에 크게 보이며 종이의 결과 조각 가장자리, 따뜻한 조명이 기준과 잘 맞는다. 단순한 하늘과 풀밭 외에 다른 대상이나 글자가 없으며, 골대는 문장에서 요구하지 않으므로 없어도 적합하다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r2",
+    "date": "2026-12-24"
+  }
+}

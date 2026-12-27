@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u1-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "초록 풀밭 위로 구불구불 뻗은 회색 종이 도로 하나만 깔끔하게 표현되었으며, 앞 쪽(p1)의 배경 스타일과 완벽히 일치합니다.",
+    "seen": [
+      "gray road 1"
+    ],
+    "gaze": "해당 없음(인물 또는 동물 없음)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:18:10.313Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u1/p2.r1.png",
+    "image_sha256": "9dc38ec1b8435ce1d5311c60ee9573b92903988cb2870252e6652e48698b6cf6",
+    "seconds": 12,
+    "tokens": 9956
+  }
+}

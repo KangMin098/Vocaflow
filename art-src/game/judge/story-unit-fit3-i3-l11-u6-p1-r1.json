@@ -1,0 +1,76 @@
+{
+  "story-unit-fit3-i3-l11-u6-p1.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Camera slightly from above so the EMPTY top surface of the table is clearly visible in front of Dad; make the tabletop thick cut light-wood-coloured cardstock with soft paper fibre texture and paper edge shadow, NOT photographic wood-grain veneer; keep the plain warm-cream paper wall (#F3E6C8) and Dad exactly as the dad master, head tilted down, eyes on the tabletop.",
+    "note": "아빠는 원화와 같다(갈색 콧수염·청록 셔츠·아가미 한쪽 셋씩, 허리 위, 탁자 뒤, 웃음)이고 벽은 무늬 없는 따뜻한 크림색으로 맞다. 그러나 이 책의 색 기준 쪽인데 탁자가 사진 같은 나뭇결 판(종이·펠트 결 없음)이라 인물의 종이 질감과 화풍이 섞이고, 카메라가 눈높이라 탁자 윗면이 거의 안 보여 「빈 탁자를 내려다봄」이 읽히지 않는다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "아빠 아홀로틀 1(허리 위, 꼬리 일부)",
+      "빈 나무 탁자 앞면 1",
+      "크림색 벽"
+    ],
+    "gaze": "아빠가 머리를 약간 숙여(정수리 솔기 보임) 아래 탁자 쪽을 본다 — 점 눈이라 방향이 약하지만 정면 응시는 아님."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p1.r1.png",
+    "image_sha256": "89fe6bfdb59a34d4ca4eb6dccf50f220650a2ed1971f2bfd1a872b3e8867940f",
+    "list": {
+      "must": [
+        "Dad (dad master), 1, waist up, behind the table, smiling, looking down at the empty tabletop (not at the viewer)",
+        "the tabletop is empty"
+      ],
+      "not": [
+        "any food, toy or gold",
+        "Pip",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "cookie = the cookie master; candy = one round red-and-white swirl candy in a clear twisted wrapper",
+        "doll = one small rag doll, round face, yellow yarn hair, pink dress (a toy, not an axolotl); ball = one plain solid red ball",
+        "gold = one chunky rounded gold nugget with a few flat gold coins",
+        "place = the same plain light wooden paper tabletop (floor on the dog-and-cat page) in front of the same plain warm-cream paper wall (about #F3E6C8) on every page"
+      ]
+    },
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

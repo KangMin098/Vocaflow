@@ -20,7 +20,11 @@ describe('lemmatize', () => {
 
 describe('tokenizeText', () => {
   it('소문자·소유격 제거·곡선 따옴표', () => {
-    expect(tokenizeText("The Cat's hat! Don’t RUN.")).toEqual(['the', 'cat', 'hat', "don't", 'run'])
+    expect(tokenizeText("The Cat's hat! Don’t RUN.")).toEqual(['the', 'cat', 'hat', 'do', 'not', 'run'])
+  })
+  it('굽은 따옴표(’ ‘ ʼ)는 곧은 따옴표와 같다 · 줄임꼴은 풀어서', () => {
+    expect(tokenizeText('I can‘t. Itʼs Pip’s.')).toEqual(tokenizeText("I can't. It's Pip's."))
+    expect(tokenizeText("I can't. It's Pip's.")).toEqual(['i', 'can', 'not', 'it', 'is', 'pip'])
   })
 })
 

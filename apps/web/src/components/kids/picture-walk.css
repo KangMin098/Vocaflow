@@ -1,0 +1,14 @@
+/* apps/web/src/components/kids/picture-walk.css */
+/* 그림 산책 — 가로 패드(1180×820 기준). 모습은 오늘의 책 흐름(.play-guide-flow)을 그대로 쓰고 이 화면에만 필요한 자리만 둔다. */
+.picture-walk { display: grid; grid-template-rows: 1fr auto; gap: 12px; }
+.picture-walk-page { position: relative; margin: 0; display: grid; place-items: center; min-height: 0; }
+.picture-walk-art { width: auto; max-width: 100%; max-height: min(62vh, 560px); height: auto; object-fit: contain; border-radius: 16px; }
+.picture-walk-point { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; }
+.picture-walk-hand { display: inline-flex; color: var(--play-ink, #1f2a37); animation: picture-walk-point var(--dur-loop, 1.6s) var(--ease, ease-in-out) infinite; }
+.picture-walk-word { min-height: 56px; min-width: 56px; padding: 8px 20px; display: inline-flex; align-items: center; gap: 8px; font-size: 32px; font-weight: 700; }
+.picture-walk-turn { display: flex; justify-content: space-between; align-items: center; }
+.picture-walk-turn .kids-button { min-width: 64px; min-height: 64px; display: inline-grid; place-items: center; }
+@keyframes picture-walk-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+/* 오늘 이미 그림 산책을 했으면 컴포넌트가 비어 있다 — 홈 첫 순서 감싸개의 빈 칸을 남기지 않는다(독립 검토 3차 2). */
+.kids-today-book-first:empty { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .picture-walk-hand { animation: none; } }

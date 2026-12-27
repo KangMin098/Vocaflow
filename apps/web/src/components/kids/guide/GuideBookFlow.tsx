@@ -6,7 +6,6 @@ import { useBookAudio } from './useBookAudio'
 import type { GuideBook } from './guide-types'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
-import { koreanChildText } from '@/lib/play-content/scope'
 import { guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho, type GuideLead, type GuideLeadDefault, type GuideStep } from '@/lib/play-content/guide-flow'
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { AdultBand } from './AdultBand'
@@ -121,8 +120,8 @@ export function GuideBookFlow({ book, childId, actions, shelfMode, shortOnTime =
         catch { keep({ kind: 'check', bookId: book.id, readAt: at, response, assisted }); checkedRef.current = ''; return { correct: true, checked: '' } }
       }} onDone={() => { if (checkedRef.current) setChecked(checkedRef.current); else go('check') /* 연결 없음: 판정은 나중에 — 나란히 보기를 건너뛴다 */ }} />}
     {step === 'check' && checked && <GuideCompare estimate={estimate} checked={checked.trim()} kind={guide.kind} island={guide.island} play={play} onSay={result => save({ sayOne: result })} onDone={() => go('check')} />}
-    {step === 'end' && !dictating && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" aria-label="다음" onClick={() => { save({ ended: true }); if (dictationAt >= 0 && actions.dictation) setDictating(true); else go('end') }}>{koreanChildText(guide.island) ? '다음' : <ArrowRight size={36} aria-hidden />}</button></div>}
-    {step === 'end' && dictating && <GuideDictation korean={koreanChildText(guide.island)} pages={dictationPages} page={dictationAt} seed={book.id} play={play}
+    {step === 'end' && !dictating && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" aria-label="다음" onClick={() => { save({ ended: true }); if (dictationAt >= 0 && actions.dictation) setDictating(true); else go('end') }}><ArrowRight size={36} aria-hidden /></button></div>}
+    {step === 'end' && dictating && <GuideDictation pages={dictationPages} page={dictationAt} seed={book.id} play={play}
       onAnswer={(kind, response, replays) => { const at = readAt.current; return inLine(() => actions.dictation!(book.id, at, kind, response, replays)).catch(() => { keep({ kind: 'dictation', bookId: book.id, readAt: at, dictation: kind, response, replays }); return null }) }} onDone={() => go('end')} />}
     {step === 'link' && <GuideLinkCard guide={guide} lead={lead} play={play} onClose={() => go('link')} />}
     {lead === 'adult' && moment && <AdultBand moment={moment} play={play} onHandToPip={handToPip} korean={korean} />}

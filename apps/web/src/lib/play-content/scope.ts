@@ -18,11 +18,11 @@ export const ZONES: readonly ZoneScope[] = [
   { zone: 4, nameKo: '섬 4 낱말', level: 'V1', ageKo: '초1', aheadKo: '6~7세', courseWords: 847 },
   { zone: 5, nameKo: '섬 5 문장', level: 'V2', ageKo: '초2', aheadKo: '7세', courseWords: 1222 },
   { zone: 6, nameKo: '섬 6 이야기', level: 'V2', ageKo: '초2~3', aheadKo: '7세~초1', courseWords: 1597 },
-  { zone: 'open-sea', nameKo: '열린 바다', level: 'V3 · 듣기 V4', ageKo: '초3', aheadKo: '초1~3', courseWords: null },
+  { zone: 'open-sea', nameKo: '열린 바다', level: 'V3 · 듣기 V4', ageKo: '초3~4', aheadKo: '초1~3', courseWords: null },
 ]
 
-/** Play 전체 나이(§3.1) */
-export const PLAY_AGE_KO = '5세~초3'
+/** Play 전체 나이(PLAY_METHOD_ALIGNMENT_DESIGN §3.1 — 5세~초4) */
+export const PLAY_AGE_KO = '5세~초4'
 
 export function zoneScope(zone: ScopeZone): ZoneScope {
   return ZONES.find(item => item.zone === zone) ?? ZONES[0]

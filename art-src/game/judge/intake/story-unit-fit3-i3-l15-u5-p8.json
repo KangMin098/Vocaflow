@@ -1,0 +1,58 @@
+{
+  "id": "story-unit-fit3-i3-l15-u5-p8",
+  "image": "art-src/game/story/unit-fit3-i3-l15-u5/p8.png",
+  "sha256": "fa69ba525970ac56e05a97fcf17ebe9a82dd0960c5fe3ada7c1267c49087113c",
+  "must_show": [
+    "two cards side by side",
+    "brown dog on the left card, cake on the right card"
+  ],
+  "must_not_show": [
+    "party balloons or banners",
+    "the dog eating the cake",
+    "extra food",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "흰 카드 2",
+    "갈색 개 1(왼쪽 카드, 앉음)",
+    "케이크 1(오른쪽 카드)",
+    "크림색 나선 줄무늬 초 1(불 없음)",
+    "연분홍 배경",
+    "연회색 바닥 띠"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l15-u5-p8-r2.json",
+    "question": {
+      "prompt_ko": "케이크는 어느 그림에 있었나요?",
+      "target": "cake",
+      "choicePages": [
+        2,
+        4,
+        7
+      ],
+      "answerPage": 4
+    }
+  }
+}

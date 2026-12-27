@@ -1,0 +1,203 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.921Z",
+ "series": [
+  {
+   "series_id": "author:venkatramana-gowda",
+   "verdict": "accept",
+   "reason": "3권 모두 Venkatramana Gowda 글(같은 그린이 Padmanabh)",
+   "members": [
+    {
+     "book_id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    },
+    {
+     "book_id": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+     "keep": true,
+     "order": 3,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:alisha-berger",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Alisha Berger",
+   "members": [
+    {
+     "book_id": "93dfbdba-83aa-4034-b100-35b09eed6494",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "411320d6-bf84-4e7f-855a-4e3da47d6a5d",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:anuradha",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Anuradha",
+   "members": [
+    {
+     "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:athieno-gertrude",
+   "verdict": "accept",
+   "reason": "2권 모두 Athieno Gertrude 글(Jopadhola 악기 이야기)",
+   "members": [
+    {
+     "book_id": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:bridget-krone",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Bridget Krone",
+   "members": [
+    {
+     "book_id": "76d2bd7b-c064-4601-990c-827b716647a5",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:candice-dingwall",
+   "verdict": "accept",
+   "reason": "2권 모두 Candice Dingwall 글",
+   "members": [
+    {
+     "book_id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:caren-echesa",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Caren Echesa(각색자는 다르나 글쓴이 같음, 색깔 주제의 서로 다른 작품)",
+   "members": [
+    {
+     "book_id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:clare-verbeek",
+   "verdict": "accept",
+   "reason": "2권 모두 Clare Verbeek 외 같은 공동 글쓴이",
+   "members": [
+    {
+     "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:connie-makgabo",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Connie Makgabo",
+   "members": [
+    {
+     "book_id": "84548a25-b29a-463e-a88b-d8324fdd6cdf",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:corinne-lamoral-rosmarin",
+   "verdict": "accept",
+   "reason": "2권 모두 Written by Corinne Lamoral Rosmarin",
+   "members": [
+    {
+     "book_id": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

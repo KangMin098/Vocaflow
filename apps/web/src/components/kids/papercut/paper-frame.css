@@ -1,0 +1,86 @@
+/* apps/web/src/components/kids/papercut/paper-frame.css
+ * 활동 틀의 작은 물건들(PaperFrame.tsx) — 나가기 집 · 시작 조약돌 · 느린 달팽이 · 다음 발자국 · 하루 마침 대체.
+ * 모든 규칙은 .pc-root 아래에서만 걸린다. 그릇에는 배경색·둥근 네모를 주지 않는다(색은 오린 종이 SVG).
+ */
+
+/* 단추 껍데기 공통 — 그림만 보이고 네모 판은 없다 */
+.pc-root .pc-frame-exit,
+.pc-root .pc-frame-slow,
+.pc-root .pc-frame-next,
+.pc-root .pc-frame-home {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── 나가기: 핍의 집을 길게 누른다 — 누르는 동안 집이 천천히 가라앉는다(800ms = 나가기 확인) ── */
+.pc-root .pc-frame-exit { position: relative; width: 76px; height: 76px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.pc-root .pc-frame-exit .pc-art { transition: translate 160ms ease, scale 160ms ease, filter 160ms ease; }
+.pc-root .pc-frame-exit[data-holding='true'] .pc-art { transition-duration: 800ms; transition-timing-function: linear; scale: 0.86; }
+.pc-root .pc-frame-exit[data-holding='true'] .pc-art { translate: 0 6px; filter: saturate(1.4) brightness(0.92); }
+
+/* ── 시작: 핍이 가리키는 조약돌 위 활동 물건 ── */
+.pc-root .pc-invite { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(16px, 4vw, 56px); min-height: min(520px, calc(100dvh - 220px)); padding-bottom: 24px; }
+.pc-root .pc-invite-pip { display: block; cursor: pointer; }
+/* 새 그림 화면: 활동 화면과 같은 무대 한 장을 뒤에 깐다(화면 가득) — 핍·시작 조약돌은 그 위에 선다 */
+.pc-root .pc-invite-stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; object-position: 50% 70%; z-index: 0; user-select: none; pointer-events: auto; }
+.pc-root .pc-invite:has(.pc-invite-stage) > :not(.pc-invite-stage) { position: relative; z-index: 1; }
+.pc-root .pc-invite-start { width: 220px; height: 176px; }
+.pc-root .pc-invite-start .pc-cut-body { display: grid; place-items: center; }
+.pc-root .pc-invite-start[disabled] { cursor: progress; opacity: 0.8; }
+.pc-root .pc-invite-letter { font-size: 104px; line-height: 1; color: var(--pc-ink); }
+
+/* ── 천천히 듣기: 꺼지면 흐릿, 켜지면 또렷하게 느릿느릿 ── */
+.pc-root .pc-frame-slow { width: 72px; height: 72px; }
+.pc-root .pc-frame-slow .pc-art { opacity: 0.55; filter: saturate(0.5); transition: opacity 300ms ease, filter 300ms ease; }
+.pc-root .pc-frame-slow[data-on='true'] .pc-art { opacity: 1; filter: none; animation: pc-snail-crawl 2600ms ease-in-out infinite; }
+@keyframes pc-snail-crawl { 0%, 100% { translate: -3px 0; } 50% { translate: 3px 0; } }
+
+/* ── 다음: 발자국 — 보내는 중에는 제자리에서 숨쉰다 ── */
+.pc-root .pc-frame-next { width: 92px; height: 92px; }
+.pc-root .pc-frame-next[aria-busy='true'] .pc-art { opacity: 0.55; animation: pc-dim 900ms ease-in-out infinite; }
+
+/* ── 하루 마침 대체 화면 ── */
+.pc-root .pc-frame-home { min-width: 120px; min-height: 120px; }
+
+/* 보이는 포커스 */
+.pc-root .pc-frame-exit:focus-visible,
+.pc-root .pc-frame-slow:focus-visible,
+.pc-root .pc-frame-next:focus-visible,
+.pc-root .pc-frame-home:focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .pc-frame-slow[data-on='true'] .pc-art,
+  .pc-root .pc-frame-next[aria-busy='true'] .pc-art { animation: none; }
+  .pc-root .pc-frame-exit .pc-art { transition: filter 800ms linear; }
+  .pc-root .pc-frame-exit[data-holding='true'] .pc-art { translate: none; scale: none; }
+}
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-frame-slow[data-on='true'] .pc-art,
+html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-frame-next[aria-busy='true'] .pc-art { animation: none; }
+/* 게임 그림 켬: 꺼진 달팽이를 반투명 유령 대신 불투명한 바랜 종이로(독립 채점 r2 기준 9) — 켜짐은 색 + 기어감, 꺼짐은 바랜 색 + 멈춤 */
+.pc-root[data-game-art='on'] .pc-frame-slow:not([data-on='true']) .pc-art { opacity: 1; filter: grayscale(0.7) brightness(1.06); }
+
+/* r4 §3 — 시작 안내(초대) 그림 켬: 핍은 한 명만(초대 핍이 안내 핍을 대신한다) · 흰 원판 없이 나팔새를 종이 그림자로 세운다 · 핍은 무대 높이의 30% 이상 */
+.pc-root[data-game-art='on'] .pc-course:has(.pc-invite) .pc-guide-pip { display: none; }
+.pc-root[data-game-art='on'] .pc-invite-pip > svg { width: auto; height: max(250px, 36dvh); }
+.pc-root[data-game-art='on'] .pc-invite-start { width: auto; height: auto; background: none; }
+.pc-root[data-game-art='on'] .pc-invite-start > .pc-cut-bg { display: none; }
+.pc-root[data-game-art='on'] .pc-invite-start .pc-cut-body > svg { width: max(230px, 30dvh) !important; height: auto !important; filter: drop-shadow(0 3px 0 rgba(58, 42, 26, .28)) drop-shadow(0 12px 14px rgba(58, 42, 26, .22)); }
+/* 둘은 그루터기 무대 위에 선다(아래 풀밭이 아니라) — 발이 무대 앞 가장자리에 닿게 */
+.pc-root[data-game-art='on'] .pc-invite:has(.pc-invite-stage) { padding-bottom: 31dvh; gap: 6vw; }
+
+/* 16차 표 11 — 시작 단추 상자는 멈춰 있다. 서기·반짝임은 바깥 자리(.pc-invite-start-slot), 숨쉬기는 안 그림(.pc-breathe)에만.
+   움직임 줄이기: 서기는 페이드, 반짝임·숨쉬기는 멈춤(낮추기 — 반짝임 테는 그대로 보인다). 앱이 다는 html[data-reduced-motion] 도 같게. */
+.pc-root .pc-invite-start-slot { display: block; transform-origin: 50% 100%; }
+.pc-root .pc-invite-start { animation: none; }
+html:is([data-reduced-motion='on'], [data-reduced-motion='true']) .pc-root .pc-invite-start-slot { animation: pc-fade 280ms ease-out both; animation-delay: 0ms; transform: none; }
+html:is([data-reduced-motion='on'], [data-reduced-motion='true']) .pc-root .pc-invite .pc-breathe { animation: none; }
+html:is([data-reduced-motion='on'], [data-reduced-motion='true']) .pc-root .pc-invite .pc-glint::after { animation: none; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .pc-invite .pc-breathe { animation: none; }
+}

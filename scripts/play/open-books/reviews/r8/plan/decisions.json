@@ -1,0 +1,1496 @@
+{
+ "made_at": "2026-12-23T12:00:00.000Z",
+ "round": "열리는 책 8차",
+ "read_aloud": [
+  {
+   "group": "own",
+   "bookId": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "title": "The Sun, the Moon, and My Egg",
+   "pagesSha": "0ef409359247376e7a48ad38c6e6e02d1de4a29b60bb1bd8f273b819f6290449",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "빨간 컵은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Here is my red cup."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "title": "Pip Is Pink",
+   "pagesSha": "5f62d31636ffd3bf674d2fd28ac22cad676095a4c22b7b14bf5e993e04e17c48",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "My hat is green."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "title": "One, Two, Three",
+   "pagesSha": "716d7bf631dd5ed3f4331c1734731e6d579f302168979c242fb9e552c5459a24",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "컵 세 개는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 2,
+     "basis": "picture",
+     "quote": "I see three cups."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+   "title": "Is It a Bird?",
+   "pagesSha": "f0022114e7714e26dead23efbf2bdb02ebf4242bbe5c2a680864b96716190003",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "노란 새는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a yellow bird."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "title": "Here Is My Box",
+   "pagesSha": "7518952c69748929c3a3f238c41fc231f407ed6469a722ff3128c747f9d27bc5",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "고양이는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see my box and a cat!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+   "title": "Pip and the Yellow Bag",
+   "pagesSha": "f20fdffa588751885c2aeb51ad787974ad2acec1bbdf1ecc5b3904caa6402580",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "picture",
+     "quote": "Pip is at the door."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+   "title": "This Is My Head",
+   "pagesSha": "f8213589cd916d1ac72eea45eff5cdd724ebb6801fe20094d62d3ed82b5ebf0a",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "발은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "This is my foot."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+   "title": "We Are a Family",
+   "pagesSha": "33f11fbd73a969389f35dda1de580bf70a812c9ebcddf3fe6baeb00c3df21c7f",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "노란 옷을 입은 사람은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     3
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "My sister is in yellow."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "title": "Here Is My Bread",
+   "pagesSha": "ab604b2e9d2450505a283f9447c9a616689aa782f3d283f388b6d950517fda6f",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "빵은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 0,
+     "basis": "text",
+     "quote": "Here is my bread."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z",
+     "note": "열리는 책 8차 1회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r1",
+     "at": "2026-12-23T03:58:58.588Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r1",
+     "at": "2026-12-23T03:59:01.000Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "title": "I Run and I Sit",
+   "pagesSha": "ce859fd866b7df434e791a872c4676c779fc52827f96c2786413f47f40d86c70",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "아이가 빵을 먹는 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I eat my bread."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+   "title": "A Horse and a Mouse",
+   "pagesSha": "b6739962a81193800c892839eeaebe070c6e74332d4bdb3f61dc9cfe9d699c1c",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "쥐는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a small mouse."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "47c13874-25ba-431a-8309-dd16425f4881",
+   "title": "The Sun and the Moon",
+   "pagesSha": "581949d53c4ffa183f76ddc4ab19409488bc810d0861cf3513ae61634477aec0",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "말은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a big horse."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "title": "My Hat and My Shoe",
+   "pagesSha": "e342c873f6d5056af1135df63571c150949b38a45388947d5565122eb7b09209",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "This is my yellow shoe."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "9d6fd43a-4c8a-4a61-ac77-5fd9af58de45",
+   "title": "I See a Mouse and My Shoe",
+   "pagesSha": "165dc6de9bd34c1dd36122c92f34a157c7c07529fc74fff84342e4dea2ff5111",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I see a fish and water."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "title": "A Hot Cup",
+   "pagesSha": "e3386fe50f7f4fd82a376d2a0e40bf01220833a97a02a6e3661e346a05b9cf3a",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "파란 모자를 쓴 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I am cold in my blue hat."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "title": "Rain or Sun, I Am Happy",
+   "pagesSha": "71ea60c9939ed6c1b17d98c6052bc0fb616efd528ee57748f75f6a44caf3c42b",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "비구름이 있는 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see rain, and I am sad."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+   "title": "My Yellow Shoe",
+   "pagesSha": "7a5378d02f4d9717a497b04c21c2db77bc24e0db2c9a52d2550f709c68720d74",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "신발은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "My shoe is yellow!"
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+   "title": "Sun, Rain, and Me",
+   "pagesSha": "2d28ebd0729f235cbd39f122634c77a54fb5635ac5d258389b98d88d82898bfc",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "초록 모자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Here is my green hat."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "title": "This Is My Arm",
+   "pagesSha": "c04959f344430f6441191ebe54180cdd49f844dac3c15a47eae169d4898fe6ac",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see my arm and a cake."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+   "title": "My Leg and Me",
+   "pagesSha": "4a5af0f755b720e4c2c88b06a2fade6263fb0b45862c2fe58cb92e22cbbd6fc5",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "말은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     4
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Here is a horse with four legs."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "16ff4a10-01c5-4130-92b1-3de7bf91489d",
+   "title": "Is This My Leg?",
+   "pagesSha": "ddb52efa157757182c29c3b0c61dee8f0f7a1221d7feccae25bef5f95fab8362",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "귀는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "This is my ear."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "1008b391-6cb1-412f-b054-974939c418f7",
+   "title": "The Sun and the Moon",
+   "pagesSha": "591708f46ce782962d7f2672d2cb1d06be0991bb0bd0689df59ec2d92e837eaf",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "별은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see the moon and a star."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "6de8fc8b-615f-4365-85ce-5b49615ee3a6",
+   "title": "Bread and Milk",
+   "pagesSha": "a1d272bc0d331a653b2040e6ecb1964bceb9a63cc7d1f1d1fffcf9e3f7526c25",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+    "choices": [
+     0,
+     1,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "picture",
+     "quote": "Milk is in the cup."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "6b4a9585-8d1d-455c-8b3c-1317dac9b938",
+   "title": "My Happy Family",
+   "pagesSha": "b4f9f4671a2813ecf872da8dcc6f5b6b622d9f7aed2715f7dda9da7a3aaa6e84",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "아기는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Here is the baby."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "81014e84-5d18-4303-9261-3d179c7b71aa",
+   "title": "My Yellow Shoe",
+   "pagesSha": "08243506290c2553cfad73e1bb45b15fdcffddaa2b06bd3171994040681db90f",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "노란 신발은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Here is my yellow shoe."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z",
+     "note": "열리는 책 8차 3회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r3",
+     "at": "2026-12-23T04:11:48.327Z"
+    },
+    {
+     "model": "GPT-6 (Codex)",
+     "actor": "codex-r8-unitfit-r3",
+     "at": "2026-12-23T04:10:00.685Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+   "title": "One, Two, Three",
+   "pagesSha": "5040e66bb0e2eb14dcf7f09797713d75e80c040b2356b48d5b78018ba2d3aa5c",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "컵 세 개가 있던 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     2,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "picture",
+     "quote": "I see three cups."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "350419bc-c3f1-4ebd-95d9-b83973d5bc91",
+   "title": "My Family and Our Car",
+   "pagesSha": "b0a336d9da264aee715d8e0f908e7b51ceec8032bfe87fef15f92b6c1fc79a06",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "아빠는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see Dad and the red car."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "e12bf339-936a-45e5-8c8a-a910649e7423",
+   "title": "My Ear",
+   "pagesSha": "369ea9f39ec305d5381b287de41c02d3bab09581d6b8ee8cf72f030f3f42ac30",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "쥐는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a mouse with big ears."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008",
+   "title": "Big and Small",
+   "pagesSha": "a0b4831b86f751adbbe1e166c80d6d42c32b369c4dc4649f587a2f75f665290b",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "뜨거운 컵은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "My red cup is hot."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+   "title": "The Sun and the Moon",
+   "pagesSha": "14516416d3213960ae628311014d8d43b12e0c2dce1effce7ed19f47a2d69f3a",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "비는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see blue rain."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  },
+  {
+   "group": "own",
+   "bookId": "20d4f869-2729-45d6-8137-ca3a167b3242",
+   "title": "I Can Run",
+   "pagesSha": "89574e6104f308055aa05eae1dc3f64f62a7a6771dbe20c4ad329fe39da5bd7b",
+   "usageDevOk": false,
+   "question": {
+    "prompt_ko": "노란 신발 두 짝은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "picture",
+     "quote": "I see two yellow shoes."
+    }
+   },
+   "question_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z",
+     "note": "열리는 책 8차 2회차 질문 판정(question_ok)"
+    }
+   ],
+   "text_picture_judges": [
+    {
+     "model": "claude-sonnet-5-5",
+     "actor": "claude-r8-unitfit-r2",
+     "at": "2026-12-23T04:06:56.320Z"
+    },
+    {
+     "model": "GPT-6",
+     "actor": "codex-r8-unitfit-r2",
+     "at": "2026-12-23T04:07:24.177Z"
+    }
+   ],
+   "title_pages": []
+  }
+ ],
+ "walk": [],
+ "failed": []
+}

@@ -1,0 +1,56 @@
+{
+  "id": "story-unit-fit3-i3-l11-u6-p3",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u6/p3.png",
+  "sha256": "b9a4dd36138f40c77a77eff8fe95edc0eb884b22b6ac37da68fe13deef1d3845",
+  "must_show": [
+    "doll, exactly 1, small rag doll (round face, yellow yarn hair, pink dress), sitting, left",
+    "ball, exactly 1, plain solid red, right"
+  ],
+  "must_not_show": [
+    "a soccer ball or patterned ball",
+    "food",
+    "the doll as an axolotl or a person",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "헝겊 인형 1(왼쪽, 앉음)",
+    "빨간 공 1(오른쪽)",
+    "나무색 탁자",
+    "크림 벽"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u6-p3-r1.json",
+    "question": {
+      "prompt_ko": "인형은 어느 그림에 있었나요?",
+      "target": "doll",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 3
+    }
+  }
+}

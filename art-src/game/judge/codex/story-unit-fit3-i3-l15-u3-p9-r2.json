@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u3-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "무늬 없는 빨간 반팔 셔츠 한 벌이 화면 앞쪽 중앙에 크게 놓여 있고, 뒤에는 원화와 같은 닫힌 나무문이 보인다. 종이 질감과 배경이 기준 그림과 일치하며 불필요한 대상이나 글자가 없다.",
+    "seen": [
+      "빨간 반팔 셔츠 1벌",
+      "닫힌 나무문 1개",
+      "연한 크림색 집 앞벽 일부",
+      "연두색 잔디밭",
+      "하늘색 배경"
+    ],
+    "gaze": "인물이나 동물이 없어 시선 판정 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:52:22.524Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p9.r2.png",
+    "image_sha256": "cd537c60c56695ae467242b2e4238ecac25205f0910bd7d5a1ac528c0b151426",
+    "seconds": 12
+  }
+}

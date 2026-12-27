@@ -7,11 +7,12 @@ import { KidsFigure as Figure } from '../KidsFigure'
 import { PaperWord } from '../PaperWord'
 import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
+import { replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
 
 type Option = { value: string; label: string; content: ReactNode }
 
 /** 고르기 공통: 1번 틀리면 고른 것을 접고 소리를 다시, 2번 틀리거나 정답만 남으면 정답을 비춘다. 첫 응답·도움 기록은 고르기 틀과 같다. */
-function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction, play, onComplete, onFeedback, playingAudio, className, listenIsHelp, onSolved, extra }: Pick<Props, 'play' | 'onComplete' | 'onFeedback' | 'playingAudio'> & { id: string; kind: KidsActivity['kind']; answer: string; promptAudio: string; prompt: ReactNode; options: Option[]; instruction: string; className: string; listenIsHelp?: boolean; onSolved?: () => void; extra?: ReactNode }) {
+function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction, play, onComplete, onFeedback, playingAudio, className, listenIsHelp, onSolved, extra, answerAudio }: Pick<Props, 'play' | 'onComplete' | 'onFeedback' | 'playingAudio'> & { id: string; kind: KidsActivity['kind']; answer: string; promptAudio: string; prompt: ReactNode; options: Option[]; instruction: string; className: string; listenIsHelp?: boolean; onSolved?: () => void; extra?: ReactNode; answerAudio?: string | null }) {
   const [out, setOut] = useState<string[]>([]), [solved, setSolved] = useState(false)
   const outRef = useRef<string[]>([]), solvedRef = useRef(false), first = useRef<boolean | null>(null), firstResponse = useRef<string[] | null>(null)
   const promptButton = useRef<HTMLButtonElement>(null), heard = useRef(false)
@@ -19,8 +20,8 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
     if (solvedRef.current || outRef.current.includes(value)) return
     const correct = value === answer
     if (first.current === null) { first.current = correct; firstResponse.current = [value] }
-    if (correct) { solvedRef.current = true; setSolved(true); onSolved?.(); play(promptAudio); onFeedback?.('correct'); return }
-    outRef.current = [...outRef.current, value]; setOut(outRef.current); play(promptAudio)
+    if (correct) { solvedRef.current = true; setSolved(true); onSolved?.(); const after = answerAudio === undefined ? promptAudio : answerAudio; if (after) play(after); onFeedback?.('correct'); return }
+    outRef.current = [...outRef.current, value]; setOut(outRef.current); { const after = answerAudio === undefined ? promptAudio : answerAudio; if (after) play(after) }
     onFeedback?.(outRef.current.length >= 2 ? 'help' : 'retry')
     promptButton.current?.focus({ preventScroll: true })
   }
@@ -68,7 +69,8 @@ export function ReadPickActivity({ activity, ...props }: Props & { activity: OfK
 export function SentenceBlankActivity({ activity, ...props }: Props & { activity: OfKind<'sentence-blank'> }) {
   const [solved, setSolved] = useState(false)
   const raw = activity.text.split(/\s+/).filter(Boolean)
-  const sentence = <span className="kids-sentence-text" lang="en">{raw.map((token, index) => <span key={index} data-blank={index === activity.blank || undefined}>{index === activity.blank && !solved ? token.replace(/[a-zA-Z']+/, '____') : token}{' '}</span>)}</span>
+  // 겉 낱말 — 빈칸은 보이는 낱말 하나(don’t 통째). 굽은 따옴표도 낱말 안 글자로 본다(word-tokens 규칙).
+  const sentence = <span className="kids-sentence-text" lang="en">{raw.map((token, index) => <span key={index} data-blank={index === activity.blank || undefined}>{index === activity.blank && !solved ? token.replace(/[a-zA-Z'‘’ʼ]+/, '____') : token}{' '}</span>)}</span>
   return <PickScene {...props} onSolved={() => setSolved(true)} id={activity.id} kind="sentence-blank" className="kids-sentence-blank" answer={activity.target.word} promptAudio={activity.audio} instruction={activity.instruction}
       prompt={<span className="kids-card-art kids-sentence-prompt" aria-hidden="true"><Ear size={48} />{sentence}</span>}
       options={activity.choices.map(word => ({ ...pictureOption(word), content: <span className="kids-card-art" aria-hidden="true"><Figure word={word} size={110} /><span className="kids-spelling-small" lang="en">{word.word}</span></span> }))} />
@@ -111,7 +113,7 @@ export function OddOneOutActivity({ activity, play, ...props }: Props & { activi
   const group = activity.choices.filter(word => word.word !== activity.answer)
   const [index, setIndex] = useState(0)
   function hearNext() { const word = activity.choices[index % activity.choices.length]; setIndex(index + 1); play(word.audio) }
-  return <PickScene {...props} play={play} onSolved={() => group.forEach((word, order) => setTimeout(() => play(word.audio), order * 900))} id={activity.id} kind="odd-one-out" className="kids-odd-one-out" answer={activity.answer} promptAudio={activity.instructionAudio} instruction={activity.instruction}
+  return <PickScene {...props} play={play} onSolved={() => group.forEach((word, order) => setTimeout(() => play(word.audio), order * 900))} id={activity.id} kind="odd-one-out" className="kids-odd-one-out" answer={activity.answer} promptAudio={replayCueSrc(activity)} answerAudio={startCueSrc(activity)} instruction={activity.instruction}
     prompt={<span className="kids-card-art" aria-hidden="true"><Ear size={56} /></span>}
     options={activity.choices.map(word => ({ value: word.word, label: `${word.ko} 그림`, content: <span className="kids-card-art" aria-hidden="true"><Figure word={word} size={110} /></span> }))}
     extra={<button className="kids-button kids-odd-hear" aria-label="그림 이름 하나씩 듣기" onClick={hearNext}><Volume2 size={30} /></button>} />

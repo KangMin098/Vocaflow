@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u5-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장대로 잔디밭 중앙에 빨간 종이 공 1개가 종이 질감과 빛, 구도 모두 기준에 부합하게 깔끔하게 표현되었습니다.",
+    "seen": [
+      "red ball 1",
+      "grass field",
+      "apricot sky"
+    ],
+    "gaze": "인물 없음(정물)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:31:13.632Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u5/p1.r1.png",
+    "image_sha256": "bf74ef8984920a4b5ecfac4928be3f28867011d0a10aa739ee5025554ff5dc62",
+    "seconds": 10,
+    "tokens": 8864
+  }
+}

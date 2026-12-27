@@ -27,7 +27,9 @@ describe('draftPlayUsage — §3.2 table', () => {
   })
   it('wordless book: picture walk only when pictures carry meaning', () => {
     expect(d(0).walk?.bands).toEqual(['1-2', '3-4', '5-6', 'open'])
-    expect(d(0, null, null, false).walk?.status).toBe('rejected')
+    // 보완(2026-12-21 저녁) — 글 없는 책은 그림 산책 초안(섬 1~2). 그림 표시가 없으면 넓히지 않고 1-2 만
+    expect(d(0, null, null, false).walk?.bands).toEqual(['1-2'])
+    expect(d(0, null, null, false).walk?.status).not.toBe('rejected')
   })
   it('length rule splits over band limit; >1000 offers abridged only for CC BY', () => {
     const u = d(1, 200)

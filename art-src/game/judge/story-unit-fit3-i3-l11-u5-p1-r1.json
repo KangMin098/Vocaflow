@@ -1,0 +1,28 @@
+{
+  "story-unit-fit3-i3-l11-u5-p1.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Remove the distant soccer goal. Keep only the large centered black-and-white paper soccer ball on simple green grass beneath a soft blue sky.",
+    "note": "종이 축구공의 질감과 구도는 적절하지만, 오른쪽 배경에 문장에 없는 축구 골대가 보인다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r1",
+    "date": "2026-12-24"
+  }
+}

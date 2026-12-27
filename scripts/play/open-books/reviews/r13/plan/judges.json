@@ -1,0 +1,341 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "judges": {
+  "unit-fit3-i3-l11-u1": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l11-u2": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l11-u5": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l11-u6": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l12-u1": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l12-u3": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r1",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 (Codex)",
+    "actor": "codex-r12-unitfit3-r1",
+    "at": "2026-12-24T01:34:58.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l12-u4": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l12-u5": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r1",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 (Codex)",
+    "actor": "codex-r12-unitfit3-r1",
+    "at": "2026-12-24T01:34:58.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l12-u6": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r1",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 (Codex)",
+    "actor": "codex-r12-unitfit3-r1",
+    "at": "2026-12-24T01:34:58.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l13-u2": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r1",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 (Codex)",
+    "actor": "codex-r12-unitfit3-r1",
+    "at": "2026-12-24T01:34:58.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l13-u4": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r1",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 (Codex)",
+    "actor": "codex-r12-unitfit3-r1",
+    "at": "2026-12-24T01:34:58.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l13-u5": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l14-u2": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l14-u6": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l15-u1": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r2",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit3-r2",
+    "at": "2026-12-24T01:40:57.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l15-u2": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r2",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit3-r2",
+    "at": "2026-12-24T01:40:57.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l15-u3": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r2",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit3-r2",
+    "at": "2026-12-24T01:40:57.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l15-u4": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 Codex",
+    "actor": "codex-r12-unitfit3-r3",
+    "at": "2026-12-24T01:47:18.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l15-u5": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r2",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit3-r2",
+    "at": "2026-12-24T01:40:57.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit3-i3-l15-u6": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit3-r2",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit3-r2",
+    "at": "2026-12-24T01:40:57.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit2-i2-l07-u1": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit2-rewrite-r1",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit2-rewrite-r1",
+    "at": "2026-12-24T01:29:25.396Z",
+    "note": "열리는 책 12차 1회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit2-i2-l07-u2": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit2-rewrite-r3",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6 (Codex)",
+    "actor": "codex-r12-unitfit2-rewrite-r3",
+    "at": "2026-12-24T01:34:15.336Z",
+    "note": "열리는 책 12차 3회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit2-i2-l08-u4": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit2-rewrite-r2",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit2-rewrite-r2",
+    "at": "2026-12-24T01:32:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   }
+  ],
+  "unit-fit2-i2-l10-u5": [
+   {
+    "model": "claude-opus-5-5",
+    "actor": "claude-r12-unitfit2-rewrite-r2",
+    "at": "2026-12-23T15:00:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   },
+   {
+    "model": "GPT-6",
+    "actor": "codex-r12-unitfit2-rewrite-r2",
+    "at": "2026-12-24T01:32:00.000Z",
+    "note": "열리는 책 12차 2회차 질문 판정(question_ok)"
+   }
+  ]
+ }
+}

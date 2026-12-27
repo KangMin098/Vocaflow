@@ -1,0 +1,31 @@
+{
+ "round": "열리는 책 10차",
+ "book_order_sha": "7731c4ccb67a8434a02bf9a308a5077527f246a5ece0461f90e838ea19e5dacf",
+ "requeue_ids": [
+  "098f166ed0983505-t2",
+  "1799ac3bd36eaf2d-t2",
+  "377dc08e5ec8cb69-t2",
+  "44cf560d376a97bd",
+  "578b93e593785858-t2",
+  "5d888f69ae70df21",
+  "6110ad8e07ad8301",
+  "78293a8f9d75e248-t2",
+  "7e007f96ee569902",
+  "9cc4cf3da212f56f",
+  "c1037ba3787de81d-t2",
+  "c672d99345816e37",
+  "d1dcfd6011093cfa-t2",
+  "d7af32d30f7a7340",
+  "e8f015a4ba5d6db1-t2",
+  "e9eafc962dac84c1-t2",
+  "ecf86bfd5e4dd17a-t2",
+  "efc56668ae8a8dbb",
+  "f54aafe53719b7d5-t2",
+  "f718657b127b2d80-t2",
+  "f741d9c8ba2abd8e-t2",
+  "fcb70d1df335e69a-t2"
+ ],
+ "queue_before_sha256": "5b5d6f54173f7f84a0da20ece5d3c9a594f93b16a5c79e316f69943564c19cdd",
+ "queued_before": 204,
+ "plan_sha": "4684d2532f60a1c0614d6e28ef51048c8a44717ffcaeed66e5cb6ae2b500c0c6"
+}

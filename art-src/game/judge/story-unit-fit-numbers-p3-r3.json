@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-numbers-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "3",
+    "fix": null,
+    "note": "두꺼운 종이결과 가장자리 그림자가 보이고, 원화와 같은 빨간 고리 손잡이 컵 세 개가 나란히 있습니다. 문장에 없는 대상이나 글자는 보이지 않습니다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r3",
+    "date": "2026-12-23"
+  }
+}

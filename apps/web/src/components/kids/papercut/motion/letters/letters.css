@@ -1,0 +1,5 @@
+/* 글자 친구의 글자 — 앱의 오린 글자(paper-activity.css 의 pc-cutletter)와 같은 종이와 먹색. 색은 LetterMoment 가 앱의 표(CUT_LETTER_PAPERS)에서 가져온다 */
+.lt-stage { position: absolute; inset: 0; width: 1280px; height: 800px; overflow: visible; pointer-events: none; }
+.lt-stage .lt-glyph { font-family: var(--pc-font-read, 'Andika', 'Baloo 2', ui-rounded, system-ui, sans-serif); font-weight: 700; text-anchor: middle; fill: var(--pc-ink, #2A2340); }
+.lt-stage .lt-thick { fill: rgb(74 48 24 / 0.42); }
+.lt-stage .lt-lit { fill: rgb(255 255 255 / 0.42); }

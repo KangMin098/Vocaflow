@@ -3,6 +3,8 @@
 // 주제·낱말·레벨에 맞는 후보를 고르고, 은행에 들어온 책은 아는 낱말 비율로 판(원문 / Play 판 / 그림 산책)을 추천한다.
 // StoryWeaver 설계 §4.2. 모두 조회 때 계산한다 — 점수·비율·추천을 DB 에 저장하지 않는다.
 
+import { knowledgeWords } from '../play-content/word-tokens'
+
 /** 유닛 → 맞는 StoryWeaver 분류. 낱말 겹침이 없을 때 주제로 고르는 근거다. */
 export const PLAY_SHELF_TOPICS: Readonly<Record<string, readonly string[]>> = {
   'sky-things': ['Science & Nature', 'Read-Aloud Stories'],
@@ -45,7 +47,8 @@ export interface ShelfCandidate {
 /** 제목 낱말 — 소문자, 끝 s 하나를 떼어 단·복수를 맞춘다(cats → cat). */
 export function titleWords(title: string): Set<string> {
   const out = new Set<string>()
-  for (const raw of title.toLowerCase().match(/[a-z]+/g) ?? []) {
+  // 앎 판정(knowledgeWords) — 유닛 낱말과 겹침: 줄임꼴은 풀어 부분마다(Pip's → pip), 굽은 따옴표도 같게.
+  for (const raw of knowledgeWords(title)) {
     out.add(raw)
     if (raw.length > 3 && raw.endsWith('s')) out.add(raw.slice(0, -1))
   }

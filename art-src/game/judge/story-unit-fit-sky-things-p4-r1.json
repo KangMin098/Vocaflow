@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-sky-things-p4.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Remove the large cloud. Show only blue paper raindrops falling against a simple pale sky and green ground.",
+    "note": "파란 빗방울은 분명하지만 문장에 없는 커다란 구름이 화면 상단의 주요 대상으로 등장한다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

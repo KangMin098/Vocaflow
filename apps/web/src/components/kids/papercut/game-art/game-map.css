@@ -1,0 +1,281 @@
+/* apps/web/src/components/kids/papercut/game-art/game-map.css */
+/* 게임 그림 무대 — 그림 비율을 지키며 화면을 덮는다(가운데 맞춤). 안쪽 물건은 그림 기준 % 좌표. */
+.gm-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.gm-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * var(--gm-arn, 1.5)));
+  aspect-ratio: var(--gm-ar, 3 / 2);
+  transform: translate(-50%, -50%);
+}
+/* 바탕 그림이 읽히기 전에는 판을 숨긴다 — 크림 바탕에 깃발만 뜨는 프레임 대신 아래 화면이 비친다(GameStage) */
+.gm-stage[data-bg-wait] { visibility: hidden; }
+.gm-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+/* 무대 안 한 점에 서는 것 — 기준점이 그 점 */
+.gm-stage .gm-island-spot,
+.gm-stage .gm-node-spot,
+.gm-stage .gm-boat,
+.gm-stage .gm-home,
+.gm-stage .gm-back,
+.gm-stage .gm-summit,
+.gm-stage .gm-pip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  list-style: none;
+}
+/* 섬 장면 카메라를 따라가는 DOM 층 — 장면 층(Pixi)과 같은 배율·옮김(island-scene.ts onCamera). 카메라가 쉬면 변환 없음 */
+.gm-cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transform: translate(calc(var(--gm-cam-x, 0) * 100%), calc(var(--gm-cam-y, 0) * 100%)) scale(var(--gm-cam-s, 1));
+  pointer-events: none;
+}
+.gm-cam > * { pointer-events: auto; }
+.gm-islands,
+.gm-path,
+.gm-nodes,
+.gm-zone {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 누를 영역: 보이지 않는 둥근 단추(64px 이상). 포커스는 둥근 고리로 보인다. */
+.gm-stage button,
+.gm-stage a {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  min-width: 64px;
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+.gm-stage button:focus-visible,
+.gm-stage a:focus-visible {
+  outline: 4px solid #fff7d6;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px rgba(34, 28, 64, 0.55);
+}
+
+/* ── 바다 ── */
+/* 섬 자리 너비는 잰 빈 물자리 지름에 맞춰 인라인으로(sea7-slots) */
+.gm-sea .gm-open-sea { width: 15%; }
+/* 섬 목록(.pm-islands)은 겹친 빈 자리가 누름을 먹지 않게 pointer-events:none — 섬 단추와 열린 바다는 다시 켠다(옛 .pm-island-spot 이 하던 일) */
+.gm-islands .gm-island, .gm-islands .gm-open-sea { pointer-events: auto; }
+.gm-island { position: relative; width: 100%; aspect-ratio: 1; }
+.gm-island-art { display: grid; place-items: center; width: 100%; height: 100%; }
+.gm-island-art svg { width: 100%; height: auto; }
+.gm-island[data-ready='false'] .gm-island-art { filter: saturate(0.85); }
+.gm-clouds { position: absolute; inset: 0; pointer-events: none; }
+.gm-cloud {
+  position: absolute;
+  width: calc(60% * var(--gm-cz, 0.8));
+  transform: scaleX(var(--gm-cm, 1));
+  animation: gm-cloud-drift 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--gm-ck, 0) * -2.3s);
+}
+.gm-cloud svg { width: 100%; height: auto; }
+.gm-island[data-peek] .gm-cloud { animation: gm-cloud-part 1.7s ease-in-out both; }
+.gm-island[data-peek] .gm-cloud:nth-child(odd) { --gm-dx: -40%; }
+.gm-island[data-peek] .gm-cloud:nth-child(even) { --gm-dx: 40%; }
+@keyframes gm-cloud-drift { from { translate: -2% 0; } to { translate: 3% -2%; } }
+@keyframes gm-cloud-part {
+  0% { translate: 0 0; opacity: 1; }
+  35%, 65% { translate: var(--gm-dx, 30%) -6%; opacity: 0.55; }
+  100% { translate: 0 0; opacity: 1; }
+}
+.gm-island[data-here='true'] .gm-island-art { filter: drop-shadow(0 0 1.2vmin rgba(255, 236, 160, 0.95)); }
+.gm-boat { width: 10%; aspect-ratio: 1; }
+.gm-boat-ride { position: relative; display: block; width: 100%; height: 100%; animation: gm-rock 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+/* 배를 누르면 흔들림이 잠깐 늘 흔들림(gm-rock)을 대신한다 */
+.gm-boat-ride.pc-wobble { animation: pc-wobble 520ms var(--play-spring-bouncy, ease-out); }
+.gm-boat-ride > svg:last-child { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+/* 옛 .pm-boat-pip 의 margin-bottom:-70px 이 남아 핍이 배 아래로 내려갔다 — 여백을 풀어 배 안(아래 34%)에 앉힌다 */
+.gm-boat-pip { position: absolute; left: 22%; top: auto; bottom: 34%; margin: 0; width: 56% !important; height: auto; }
+@keyframes gm-rock { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+.gm-home { width: 9%; }
+.gm-home svg, .gm-back svg { width: 100%; height: auto; }
+.gm-open-sea[data-open-sea='false'] .gm-island-art { opacity: 0.85; }
+
+/* ── 섬 1 안 ── */
+.gm-node-spot { width: 5.4%; }
+.gm-node { position: relative; width: 100%; aspect-ratio: 1; }
+.gm-node-art { position: absolute; left: 50%; top: 50%; width: var(--gm-node-art, 150%); transform: translate(-50%, -38%); pointer-events: none; }
+.gm-node-art svg { width: 100%; height: auto; }
+.gm-node-flag { position: absolute; left: 14%; bottom: 40%; width: 135%; pointer-events: auto; cursor: pointer; animation: gm-flag-sway 3.6s ease-in-out infinite; transform-origin: 20% 100%; }
+.gm-node-flag svg { width: 100%; height: auto; }
+/* 깃발 그림(천·낱말 딱지)이 다 풀리기 전에는 세우지 않는다 — 흰 딱지만 떠 보이지 않게(r6 §1) */
+.gm-path:not([data-flags-ready]) .gm-node-flag { opacity: 0; }
+.gm-path[data-flags-ready] .gm-node-flag { transition: opacity 160ms ease; }
+/* 누르면 깃발이 장대를 축으로 한 번 펄럭인다(늘 흔들림 위에 겹친다) */
+.gm-node-flag.gm-flag-poke svg { animation: gm-flag-poke 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 1; transform-origin: 20% 100%; }
+@keyframes gm-flag-poke { 0% { transform: rotate(0); } 30% { transform: rotate(-9deg) scale(1.06); } 65% { transform: rotate(5deg); } 100% { transform: rotate(0); } }
+.gm-node[data-node='locked'] .gm-node-art { opacity: 0.92; }
+/* 새로 마친 자리: 깃발이 아래에서 꽂히며 솟는다(장면 층의 꽃잎과 같은 때) */
+.gm-node-spot[data-fresh] .gm-node-flag { animation: gm-flag-plant 620ms cubic-bezier(0.3, 1.5, 0.5, 1) 700ms both, gm-flag-sway 3.6s ease-in-out 1320ms infinite; }
+@keyframes gm-flag-plant { from { transform: translateY(30%) scaleY(0.05); opacity: 0; } 40% { opacity: 1; } }
+.gm-node[data-node='now'] .gm-node-art { animation: gm-glow 2.2s ease-in-out infinite; }
+@keyframes gm-flag-sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@keyframes gm-glow { 0%, 100% { filter: drop-shadow(0 0 0.4vmin rgba(255, 220, 120, 0.7)); } 50% { filter: drop-shadow(0 0 1.4vmin rgba(255, 220, 120, 1)); } }
+.gm-pip { width: 9%; transform: translate(-50%, -88%); transition: left 0.5s linear, top 0.5s linear; pointer-events: none; z-index: 3; }
+.gm-pip svg { width: 100%; height: auto; }
+.gm-pip:not([data-walking]) .pc-art-raster { animation: gm-pip-pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both; transform-origin: 50% 100%; }
+@keyframes gm-pip-pop { 0% { scale: 1.08 0.9; } 60% { scale: 0.96 1.06; } 100% { scale: 1 1; } }
+.gm-summit { width: 14%; aspect-ratio: 1.2; }
+.gm-back { width: 9%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-cloud, .gm-boat-ride, .gm-node-flag, .gm-node[data-node='now'] .gm-node-art, .gm-pip .pc-art-raster { animation: none !important; }
+  .gm-pip { transition: none; }
+  .gm-island[data-peek] .gm-cloud { animation: gm-fade 1.7s ease-in-out both !important; }
+  @keyframes gm-fade { 0%, 100% { opacity: 1; } 40%, 60% { opacity: 0.4; } }
+}
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-cloud,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-boat-ride,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-node-flag,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-node[data-node='now'] .gm-node-art,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-pip .pc-art-raster { animation: none !important; }
+
+/* 장면 층(Pixi 캔버스)이 그릴 때 — DOM 그림은 숨기고 누름 단추만 남긴다(깃발 천의 낱말 그림은 DOM 그대로) */
+.gm-stage[data-canvas='on'] .gm-bg,
+.gm-stage[data-canvas='on'] .gm-node-art { visibility: hidden; }
+.gm-stage[data-canvas='on'] .gm-node-art,
+.gm-stage[data-canvas='on'] .gm-node-art * { animation: none !important; filter: none !important; }
+/* r10: 처음 돌기 시작한 캔버스는 한 프레임에 바꾸지 않는다 — 두 프레임 그릴 때까지 감췄다가 DOM 그림 위로 0.28초 겹쳐 나타난 뒤에 DOM 그림을 숨긴다
+   (차가운 길에서 캔버스가 켜지는 프레임의 「툭」 · r9 모션 채점). 투명도만 — 합성기에서 돈다. 움직임 줄이기는 겹침 없이 바로('on'). */
+.gm-stage[data-canvas='wait'] [data-pixi-host] { opacity: 0; }
+.gm-stage[data-canvas='fade'] [data-pixi-host] { animation: gm-canvas-in 280ms ease-out both; }
+@keyframes gm-canvas-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── 바다: 카메라 층 · 배 타고 들어가기 · 섬 열림(그림 보완 지시 §3 · 모션 정본 §3.3) ── */
+.gm-sea-camera { position: absolute; inset: 0; transition: transform 480ms cubic-bezier(0.3, 0.7, 0.3, 1); will-change: transform; }
+.gm-sea-camera[data-sail] { transform: scale(2.6); } /* = DIVE_SCALE — 섬 화면이 이 배율에서 이어 받는다 */
+/* r5 §5 — 배는 합성되는 translate 로 옮긴다(left/top 전환은 항해 내내 매 프레임 레이아웃 · 측정 ×4) */
+.gm-sea .gm-boat { transition: translate 460ms cubic-bezier(0.4, 0, 0.3, 1); }
+/* 섬 열림 5초: 0–1.6 구름 걷힘 · 1.4–2.6 햇빛 · 2.4–4.0 섬이 솟으며 인사 · 4.6 끝(timelines.ts ISLAND_OPEN 과 같은 수치) */
+.gm-sea-camera[data-opening] { animation: gm-open-cam 4.6s cubic-bezier(0.4, 0, 0.3, 1) both; }
+@keyframes gm-open-cam { 0% { transform: scale(1); } 30%, 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.gm-island[data-opening] .gm-cloud { animation: gm-open-part 1.6s cubic-bezier(0.5, 0, 0.7, 1) both; }
+.gm-island[data-opening] .gm-cloud:nth-child(1) { --gm-dx: -90%; }
+.gm-island[data-opening] .gm-cloud:nth-child(2) { --gm-dx: 90%; }
+.gm-island[data-opening] .gm-cloud:nth-child(3) { --gm-dx: 0%; --gm-dy: 80%; }
+@keyframes gm-open-part { to { translate: var(--gm-dx, 0) var(--gm-dy, -40%); opacity: 0; } }
+.gm-island[data-opening]::after {
+  content: ''; position: absolute; inset: -20%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 244, 200, 0.85), rgba(255, 236, 160, 0) 65%);
+  animation: gm-open-sun 1.2s ease-out 1.4s both;
+}
+@keyframes gm-open-sun { 0% { opacity: 0; scale: 0.6; } 40% { opacity: 1; } 100% { opacity: 0; scale: 1.25; } }
+.gm-island[data-opening] .gm-island-art { animation: gm-open-rise 1.6s cubic-bezier(0.3, 1.4, 0.5, 1) 2.4s both; }
+@keyframes gm-open-rise { 0% { translate: 0 0; rotate: 0deg; } 25% { translate: 0 -8%; rotate: -3deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } 100% { translate: 0 0; rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .gm-sea-camera, .gm-sea .gm-boat { transition: none; }
+  .gm-sea-camera[data-sail], .gm-sea-camera[data-opening] { transform: none; animation: none; }
+}
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-sea-camera { transition: none; transform: none !important; animation: none !important; }
+/* 자리 단추의 가운데 = 길 위 자리 가운데(옛 .pm-flag-spot 의 translate -50% -94% 가 겹쳐 단추가 자리보다 약 64px 위에 있었다 · 독립 채점 r1) */
+.gm-stage .gm-node-spot { translate: none; }
+/* 게임 그림 바다(독립 채점 r1 그림 기준 2·9): 섬 뒤 평면 후광 원판을 없앤다(줌 중 섬만 미끄러져 빈 원판이 남았다) · 뱃길 점은 크림 펠트 땀(그림자) */
+.pm-game .pm-halos { display: none; }
+.pm-game.pm-sea { --pm-wake: #F3DDB0; }
+.pm-game.pm-sea .pm-wake, .pm-game.pm-sea polyline[stroke='var(--pm-wake)'] { filter: drop-shadow(0 2px 0 rgba(110, 70, 30, 0.35)); }
+/* 바다 → 섬: 덮개로 갈아 끼우지 않는다 — 바다 카메라가 섬 자리로 당겨진 뒤, 섬 안 지도가 그 자리(섬의 빈 자리 가운데)에서 커지며 이어진다(3차 지시 §4) */
+.gm-zoom-in { animation: gm-zoom-in 640ms cubic-bezier(0.3, 0.7, 0.3, 1) both; will-change: transform; }
+/* 변형·투명도만 — 모서리 둥글기를 움직이면 화면 전체를 매 프레임 다시 칠해 당기기 프레임이 떨어진다(측정 r3) */
+@keyframes gm-zoom-in { from { transform: scale(0.385); opacity: 0.35; } 35% { opacity: 1; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gm-zoom-in { animation: pc-fade 280ms ease-out both; } }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-zoom-in { animation: pc-fade 280ms ease-out both; }
+
+/* 3차 §4 — 바다 늘 움직임: 갈매기(가로지르기 + 날갯짓) · 게(집게 흔들기) · 배 뒤 물보라(종이 구름 조각) */
+.gm-sea-life { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+/* 갈매기는 닿으면 반응한다(바다 면의 다른 곳은 그대로 지나간다) */
+.gm-gull img { pointer-events: auto; cursor: pointer; }
+/* 잠긴 섬 구름: 누르면 그 섬 단추로 간다(구름이 잠깐 갈라진다 — data-peek). 구름이 섬 아래로 삐져나온 곳도 같은 섬 */
+.gm-island:not([data-ready='true']) .gm-cloud { pointer-events: auto; }
+.gm-gull { position: absolute; left: -8%; top: calc(14% + var(--gm-g) * 6%); width: 5.5%; animation: gm-gull-cross calc(26s + var(--gm-g) * 9s) linear infinite; animation-delay: calc(var(--gm-g) * -13s); }
+.gm-gull img { display: block; width: 100%; height: auto; transform-origin: 50% 60%; animation: gm-gull-flap 0.9s ease-in-out infinite; filter: drop-shadow(0 8px 6px rgba(20, 60, 80, 0.22)); }
+.gm-crab { position: absolute; width: 3.6%; translate: -50% -50%; }
+.gm-crab img { display: block; width: 100%; height: auto; transform-origin: 50% 95%; animation: gm-crab-wave 1.6s ease-in-out infinite; filter: drop-shadow(0 3px 3px rgba(90, 50, 30, 0.3)); }
+.gm-spray { position: absolute; left: -6%; bottom: 4%; width: 40%; height: 30%; pointer-events: none; }
+.gm-spray img { position: absolute; bottom: 0; left: calc(var(--gm-s) * 26%); width: 38%; height: auto; opacity: 0; animation: gm-spray-puff 1.8s ease-out infinite; animation-delay: calc(var(--gm-s) * 0.6s); }
+@keyframes gm-gull-cross { 0% { translate: 0 0; } 25% { translate: 30vw -1.5vh; } 50% { translate: 60vw 0.5vh; } 75% { translate: 90vw -1vh; } 100% { translate: 118vw 0; } }
+@keyframes gm-gull-flap { 0%, 100% { scale: 1 1; } 50% { scale: 1 0.55; } }
+@keyframes gm-crab-wave { 0%, 100% { rotate: -8deg; } 25% { rotate: 6deg; } 50% { rotate: -6deg; } 75% { rotate: 8deg; } }
+@keyframes gm-spray-puff { 0% { opacity: 0; scale: 0.4; translate: 0 0; } 25% { opacity: 0.9; } 100% { opacity: 0; scale: 1.1; translate: -40% -20%; } }
+@media (prefers-reduced-motion: reduce) { .gm-gull, .gm-gull img, .gm-crab img, .gm-spray img { animation: none; } .gm-gull { display: none; } .gm-spray { display: none; } }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) :is(.gm-gull, .gm-spray) { display: none; }
+/* 바다·섬 바탕(그림·장면 층)은 누를 섬·자리보다 덜 진하게 — 정본 §2 「만질 수 있는 것은 더 진하게」(검사 누름 채도 > 배경) */
+.gm-stage > .gm-bg { filter: saturate(0.68); } /* 장면 층(캔버스)은 물 셰이더 안에서 같은 값으로 낮춘다 */
+/* 누를 섬 그림은 바다보다 진하게(잠긴 섬 0.85 규칙보다 앞서지 않게 열린 섬만) */
+.gm-island:not([data-ready='false']):not([data-here='true']) .gm-island-art .pc-art-raster { filter: saturate(1.3); }
+/* 바다 → 섬 이어 붙이기(3차 §4 「갈아 끼우지 않는다」): 섬 화면 뒤에 바다가 2.6배에서 이어 당겨지며 옅어진다 — 섬 화면은 1/2.6 에서 커진다(.gm-zoom-in) */
+/* r4 §5: 새 바다 층(다시 읽는 바탕 그림 · 카메라 밖 바탕)을 만들지 않고 방금까지 보던 바다를 그대로 둔다 — 카메라가 2.6배에서 이어 당겨지며 옅어진다(크림 빈 프레임·넓은 바다로 되돌아감 없음) */
+.gm-diving { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.pm-root.gm-diving ~ .pm-inside { z-index: 1; }
+.gm-diving .gm-sea-camera { animation: gm-dive-cam 640ms cubic-bezier(0.3, 0.7, 0.3, 1) both; will-change: transform, opacity; }
+.gm-diving :is(.gm-sea-ui, .gm-back, .gm-home) { visibility: hidden; }
+/* r5 §3 — 배와 배 위 핍은 한 프레임에 사라지지 않고 섬 판이 커지는 동안 옅어진다(섬 판의 핍이 그 사이 들어선다) */
+.gm-diving :is(.gm-boat, .gm-pip) { animation: gm-dive-boat-out 260ms ease-in both; }
+@keyframes gm-dive-boat-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes gm-dive-cam { from { transform: scale(2.6); opacity: 1; } 70% { opacity: 1; } to { transform: scale(6.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gm-diving { display: none; } }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .gm-diving { display: none; }
+/* r13 — 느린 기기 단계(motion/device-tier · 첫 장면 프레임으로 고름): 카메라가 당겨 들어가는 대신 짧게 겹쳐 나타난다(0.26초 · diveMs).
+   당기는 0.64초 동안 커지는 판·옅어지는 바다를 매 프레임 합성하며 섬 판을 세우던 일이 겹쳐 CPU×4 에서 끊겼다. 움직이지 않고 투명도만. */
+:root[data-motion-tier='low'] .gm-zoom-in { animation: pc-fade 260ms ease-out both; will-change: opacity; }
+:root[data-motion-tier='low'] .gm-diving .gm-sea-camera { animation: gm-dive-fade 260ms ease-out both; transform: scale(2.6); }
+:root[data-motion-tier='low'] .gm-diving :is(.gm-boat, .gm-pip) { animation-duration: 160ms; }
+@keyframes gm-dive-fade { from { opacity: 1; } to { opacity: 0; } }
+/* 게임 그림: 남색 그림자 고리 대신 실밥 점선(종이 공예 재료) — 초점 표시는 남긴다 */
+.pc-root[data-game-art='on'] .gm-stage :is(button, a):focus-visible { box-shadow: none; outline: 3px dashed #fff7d6; outline-offset: 5px; }
+/* r4 §5 — 섬 판은 바다 속 섬 자리에서 둥글게 번져 커진다(네모 가장자리가 바다 위에 서지 않게): 가장자리 가림을 넓히며 곧 사라진다.
+   r5 §5 — 커짐(transform·opacity)과 가장자리 가림(mask-size)을 두 요소로 나눈다: 한 움직임에 합성 안 되는 속성(mask-size)이 섞이면
+   커짐까지 메인 스레드에서 매 프레임 스타일·그리기를 다시 했다(측정 ×4 당기기 프레임 33ms). 커짐은 합성기가, 가림만 안쪽 판(.gm-host)이 맡는다.
+   당긴 바다(.gm-diving)에서 오는 길에만 — 데운 섬은 그 형제로 서 있다(.pm-root.gm-diving ~). */
+/* r6 §1 — 가림은 안쪽 판에만 걸리므로 바깥 섬 화면(.pm-inside)의 바탕 그라데이션이 가림 없이 네모 판으로 그려졌다(r5 채점 「네모 섬 판」).
+   당기는 동안은 바탕을 비워 둥글게 번지는 섬 그림만 바다 위에 선다 — 끝나면 가림이 판 전체를 덮어 바탕과 같다. */
+.pm-root.gm-diving ~ .gm-zoom-in { animation-name: gm-zoom-in-soft; background: none; }
+.pm-root.gm-diving ~ .gm-zoom-in > .gm-host {
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  -webkit-mask-position: 50% 50%; mask-position: 50% 50%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: gm-zoom-mask 640ms linear both;
+}
+@keyframes gm-zoom-in-soft {
+  from { transform: scale(0.385); opacity: 0; }
+  45% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+/* r6 채점 후속 — 가림을 커짐과 같은 곡선으로 넓히면 판이 화면의 56% 일 때 이미 변 가운데가 드러나 곧은 네모 판이 0.28초 보였다(flow 15.80s).
+   가림은 판 상자 안 둥근 모양(100%)으로 머물다가, 판이 화면을 거의 다 채운 뒤(시간 82% · 커짐 99%)에만 넓어진다 — 그때 판 변은 화면 끝이다. */
+@keyframes gm-zoom-mask {
+  0%, 82% { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  to { -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
+}
+@media (prefers-reduced-motion: reduce) { .pm-root.gm-diving ~ .gm-zoom-in { animation-name: pc-fade; } .pm-root.gm-diving ~ .gm-zoom-in > .gm-host { -webkit-mask-image: none; mask-image: none; animation: none; } }
+/* r13 느린 기기 단계: 당긴 바다에서 오는 길도 커짐·가림(mask-size — 메인 스레드) 없이 투명도만 짧게(위 같은 무게 규칙보다 뒤에 둔다) */
+:root[data-motion-tier='low'] .pm-root.gm-diving ~ .gm-zoom-in { animation: pc-fade 260ms ease-out both; }
+:root[data-motion-tier='low'] .pm-root.gm-diving ~ .gm-zoom-in > .gm-host { -webkit-mask-image: none; mask-image: none; animation: none; }
+/* r5 §5 — 바다 옆(화면 밖)에 미리 세운 섬 화면: 스타일·레이아웃·장면 층 첫 그림은 끝내 두고 누름·읽기에서 빠진다(inert · aria-hidden).
+   숨김 방식(측정 ×4): opacity 0 은 항해 중 매 프레임 화면 전체 층을 합성해 느렸고, visibility 는 상속이라 풀 때 섬 안 241개 스타일을 다시 계산했다(43ms).
+   상속되지 않는 translate 로 화면 밖에 두면 당길 때 이 한 요소만 다시 계산한다.
+   r5 후속: 화면 밖 장면 층(WebGL)은 그린 그림이 화면에 나올 때 비어(당기는 동안·들어온 뒤 0.3초 크림 바탕에 깃발만), 화면 안 바다 뒤(z-index -1)에 둔다.
+   바다가 위를 다 덮고, 섬 판 그림·장면 층 첫 그림이 실제 화면에 그려져 남는다. 풀 때도 줄 하나(z-index)만 바뀐다. */
+.pm-root.gm-warm { z-index: -1; pointer-events: none; }

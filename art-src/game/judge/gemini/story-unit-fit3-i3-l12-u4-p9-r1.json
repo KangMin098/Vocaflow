@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화 kid 캐릭터의 활짝 웃는 행복한 얼굴(happy face) 클로즈업이 스튜디오 배경과 함께 깔끔하게 표현되었으며 모든 기준을 만족합니다.",
+    "seen": [
+      "kid 얼굴 클로즈업 1개"
+    ],
+    "gaze": "kid가 정면(화면 밖)을 보며 활짝 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:38:35.492Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p9.r1.png",
+    "image_sha256": "bbad1c3241e804eba61bee2befdb60cdce2ff56843e43430d1515ea355b3620c",
+    "seconds": 9,
+    "tokens": 11155
+  }
+}

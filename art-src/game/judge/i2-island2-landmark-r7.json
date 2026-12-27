@@ -1,0 +1,24 @@
+{
+  "island2-landmark": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "fit": true,
+    "counts": "블록 5층, 색연필 10개, 인물 0명, 문자·기호 0개",
+    "fix": "",
+    "note": "아래부터 파랑·노랑·빨강·민트·보라 순으로 기준 그림과 일치하며 종이 질감과 채광도 자연스럽다. 투명 배경의 독립 소품으로, 제공된 이미지에서 문자나 눈에 띄는 가장자리 결함은 보이지 않는다. 별도 4배 확대 검사는 수행하지 않았다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "attempt": "I2/_wip/island2-landmark.r7.png",
+    "date": "2026-12-24"
+  }
+}

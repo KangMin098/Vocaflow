@@ -1,0 +1,56 @@
+{
+  "id": "story-unit-fit3-i3-l14-u2-p6",
+  "image": "art-src/game/story/unit-fit3-i3-l14-u2/p6.png",
+  "sha256": "281c4a7499319ecee6d34075d2aeb239421120b763117484a403a7a1cd36bc64",
+  "must_show": [
+    "cake, exactly 1 (cake master), white cream on top"
+  ],
+  "must_not_show": [
+    "meat or a steak",
+    "the bee",
+    "plate or candles",
+    "other food",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "cake 1 with white cream on top",
+    "sand",
+    "sea",
+    "sky"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l14-u2-p6-r1.json",
+    "question": {
+      "prompt_ko": "고기는 어느 그림에 있었나요?",
+      "target": "meat",
+      "choicePages": [
+        4,
+        5,
+        6
+      ],
+      "answerPage": 5
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "story-unit-fit3-i3-l15-u6-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 형태의 청록색 가방 한 개가 화면 중앙에 크게 보인다. 종이 질감과 배경이 앞 쪽과 일관되며 불필요한 대상이나 글자가 없다.",
+    "seen": [
+      "청록색 가방 1개"
+    ],
+    "gaze": "가방 하나만 있어 시선이나 몸 방향을 확인할 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:39:04.835Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u6/p2.r1.png",
+    "image_sha256": "64031dca6f12a7a758bda6e0d862af87c74d889200f4afa9399abb6ae0c79b23",
+    "seconds": 12
+  }
+}

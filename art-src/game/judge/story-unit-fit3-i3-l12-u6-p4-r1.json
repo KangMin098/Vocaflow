@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l12-u6-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "boat 1",
+    "fix": null,
+    "note": "원화와 같은 주황 나무배+흰 삼각 돛 한 척이 파란 종이 물줄기 위에 떠 있음. 사람·다른 배·해 없음, 같은 초록 바닥·하늘.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "sailboat 1 (same as master, empty)",
+      "blue paper water strip",
+      "green ground",
+      "light-blue sky"
+    ],
+    "gaze": "인물 없음 — 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p4.r1.png",
+    "image_sha256": "21ad73e156416e99ea22fc3d3c685103ae997c845b405a54e844b1da46d7d04d",
+    "list": {
+      "must": [
+        "boat (boat master), exactly 1, small sailboat floating on blue water",
+        "empty"
+      ],
+      "not": [
+        "anyone in the boat",
+        "a big ship",
+        "a second boat",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "family = the family4 master (four axolotls)",
+        "train = the train master · boat = the boat master (one small sailboat) on one small strip of blue paper water",
+        "bus = one yellow paper bus · bike = one red paper bicycle · taxi = one yellow paper taxi with a plain black-and-white checked stripe and a plain roof light (no letters)",
+        "shoe = the shoe master shape colored all yellow, exactly one",
+        "place = the same green paper ground on every page",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "택시는 어느 그림에 있었나요?",
+      "target": "taxi",
+      "choicePages": [
+        2,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

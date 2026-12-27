@@ -36,6 +36,28 @@ describe('buildReceiptResponse', () => {
     expect(buildReceiptResponse(listen, attempt(listen), { seen: listenedToday, now: DAY2 }).unseen).toBe(false)
     expect(activityMaterial(listen, 5)).toContain(`word:5:${word.toLowerCase()}`)
   })
+  it('picture speaking needs both a new task and a word not met earlier that day', () => {
+    const target = activityWords(listen)[0]
+    const intro: KidsActivity = { id: 'picture-intro', kind: 'repeat', instruction: 'x', instructionAudio: 'x', target }
+    const say: KidsActivity = { id: 'picture-say', kind: 'say-picture', instruction: 'x', instructionAudio: 'x', target }
+    const introCourse = { ...course, id: 'picture-course', revision: 'r1', activities: [intro, say] }
+    const seen = seenMaterial([{ course_id: introCourse.id, revision: introCourse.revision, activity_id: intro.id, created_at: '2026-12-14T00:30:00Z' }], [introCourse])
+    expect(buildReceiptResponse(say, attempt(say), { seen, now: DAY1 }).unseen).toBe(false)
+    expect(buildReceiptResponse(say, attempt(say), { seen, now: DAY2 }).unseen).toBe(true)
+    expect(buildReceiptResponse(say, attempt(say), { seen }).unseen).toBe(false)
+    const seenTask = seenMaterial([{ course_id: introCourse.id, revision: introCourse.revision, activity_id: say.id, created_at: '2026-12-14T00:30:00Z' }], [introCourse])
+    expect(buildReceiptResponse(say, attempt(say), { seen: seenTask, now: DAY2 }).unseen).toBe(false)
+  })
+  it('picture writing also requires both its task and the dated word', () => {
+    const target = activityWords(listen)[0]
+    const write: KidsActivity = { id: 'picture-write', kind: 'write-picture', instruction: 'x', instructionAudio: 'x', target, tiles: [...target.word].map(letter => ({ letter })) }
+    const firstResponse = [...target.word]
+    const day = Math.floor((DAY1.getTime() + 9 * 60 * 60 * 1000) / 86400000)
+    const metToday = new Set([`word:${day}:${target.word.toLowerCase()}`])
+    expect(buildReceiptResponse(write, attempt(write, { firstResponse }), { seen: metToday, now: DAY1 }).unseen).toBe(false)
+    expect(buildReceiptResponse(write, attempt(write, { firstResponse }), { seen: metToday, now: DAY2 }).unseen).toBe(true)
+    expect(buildReceiptResponse(write, attempt(write, { firstResponse }), { seen: new Set() }).unseen).toBe(false)
+  })
   it('a row without created_at adds only its activity id, not dated words', () => {
     const seen = seenMaterial([{ course_id: course.id, revision: course.revision, activity_id: listen.id }], KIDS_COURSES)
     expect([...seen]).toEqual([`activity:${listen.id}`])

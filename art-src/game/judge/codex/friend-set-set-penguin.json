@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:45:07.478Z",
+    "questions": [
+      "same_as_canon",
+      "pieces_complete",
+      "joints_overlap",
+      "no_shadow_bg",
+      "face_overlays",
+      "original",
+      "no_text_human",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/friends/penguin/body.png": "d16b0377428694dea93cd33605fe3404d0cbc10771070dfebeef1684895657cc",
+      "cutout/friends/penguin/cap.png": "7e47e07c3c5fd2f0a351ba49ee5a4484a3aeac80c5c0a184e9ffa16ba8746d09",
+      "cutout/friends/penguin/eyes-closed.png": "02bee25071ec11d8ff13c4633a9dca2f91b7de861afbee2ce554aebddea03c8f",
+      "cutout/friends/penguin/eyes-open.png": "2627d07618c0bc4d7452df062ec83dd6335ddc6f75888f15bc72df60063ac70a",
+      "cutout/friends/penguin/head.png": "ac9f374c5a1efc2380ced221983eb871a6349fc160ab0fb81188f52de3b910d9",
+      "cutout/friends/penguin/leg-l.png": "f5def86b833ebdce62b96e3be58654812414d0493c71cd9e11106822f3669a83",
+      "cutout/friends/penguin/leg-r.png": "e05cc900fd488e3896428389599ee3782c9f6a760fc0887a011317d7b704be91",
+      "cutout/friends/penguin/mouth-closed.png": "bd98692945a604c8f5c2837c7099074ad2e5de06bb2b69838a17ab50afaeea6d",
+      "cutout/friends/penguin/mouth-open.png": "1d926e1207cf27c1a1e7446b22b09c2eadaf4816c61cef9d0ab39cd6ec32180a",
+      "cutout/friends/penguin/rig.json": "cfa5f33ccb70e029fe1b8ec990b46487f73208928b23525decfc6d3b8659529c",
+      "cutout/friends/penguin/wing-l.png": "5a8f009ae970f53fad28c1fc41bd6ef41075315c423eebe9fe7a1238fc510fe3",
+      "cutout/friends/penguin/wing-r.png": "24fb21463c42fd2f7b435001d826c715543bcd90d513bff4e21737b24905c106",
+      "cutout/friends/penguin/_assembled-closed-open.png": "9213e5034e6b7870b50c6e24390c12ddec42ae5c3db8ac28aaf04583cfe6d1d9",
+      "cutout/friends/penguin/_assembled.png": "b655e86ffdadb77f23ca9aa7adc84936ea82bc9c3550e708ea100b5b269db197",
+      "cutout/friends/penguin/_pieces.png": "3af873274d2dffaab7e78f3773ea95a2bcaf5b8640992ef3e74bdfb6b46ba58c"
+    },
+    "seconds": 21
+  },
+  "verdict": "pass",
+  "checks": {
+    "same_as_canon": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "face_overlays": true,
+    "original": true,
+    "no_text_human": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "정본의 색상과 종이 질감, 빨간 모자와 노란 호루라기가 유지된다. 관절에 틈이 없고 두 표정 모두 자연스럽게 맞는다.",
+  "seen": [
+    "남색 몸과 크림색 얼굴·배, 주황색 부리와 발",
+    "금색 띠가 있는 빨간 모자와 목에 건 노란 호루라기",
+    "눈이 없는 머리 조각과 별도의 뜬 눈·감은 눈·입 겹",
+    "몸통 하나, 모자 하나, 양쪽 날개와 다리 각 한 쌍",
+    "목·어깨·엉덩이의 둥근 겹침",
+    "두 조립 그림에서 일치하는 눈과 부리 위치",
+    "외부 그림자·받침·글자·사람·상표가 보이지 않음"
+  ]
+}

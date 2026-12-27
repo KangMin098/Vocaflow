@@ -1,0 +1,40 @@
+{
+  "story-unit-fit3-i3-l11-u5-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "horse 1, soccer ball 1",
+    "fix": null,
+    "note": "원화와 일치하는 갈색 말 1마리와 축구공 1개가 잔디밭 위에 정확히 배치되어 있으며, 군더더기 없는 완벽한 종이 공예 질감을 보여줍니다.",
+    "seen": [
+      "horse 1",
+      "soccer ball 1"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T01:35:42.570Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p6.r3.png",
+    "image_sha256": "711902cf19db98ae89cfe89d9e68555465d5926177548f134a15db0e4ce1c673",
+    "seconds": 6,
+    "tokens": 10833
+  }
+}

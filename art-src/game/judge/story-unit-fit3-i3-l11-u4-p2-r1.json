@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u4-p2.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Remove the unlisted sun and clouds; keep only one smiling axolotl king on the meadow under a plain soft paper sky.",
+    "note": "종이 질감과 빛이 기준 그림과 잘 맞고 왕의 왕관·망토도 보입니다. 하지만 문장에 없는 해와 구름이 있어 sentence가 false입니다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "seen": [
+      "핑크 아홀로틀 왕 1",
+      "금색 세 뾰족 왕관 1",
+      "긴 빨간 망토 1",
+      "초록 풀밭",
+      "해 1",
+      "구름 없음"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p2.r1.png",
+    "image_sha256": "73f50b9e63e4728228a9f0af5a1abf44851a2a62964c4238e6fc16ed1eed3ff5",
+    "list": {
+      "must": [
+        "axolotl king, 1, gold three-point crown, long red cape, smiling, on the meadow"
+      ],
+      "not": [
+        "the queen",
+        "throne",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

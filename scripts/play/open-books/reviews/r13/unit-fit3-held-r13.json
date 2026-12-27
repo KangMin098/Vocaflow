@@ -1,0 +1,23 @@
+{
+  "rule": "13차 다시 쓰기가 마지막 — 한쪽이라도 fail 이면 계속 보류",
+  "held": [
+    {
+      "id": "unit-fit3-i3-l11-u3",
+      "unitNo": 3,
+      "codex": "pass",
+      "claude": "6쪽(coat 그림 = 털 깃 파란 외투) 'I think it is a snow coat.' — 'snow coat' 는 자연스러운 영어 낱말이 아니고(winter coat 가 맞음) 그림에 눈도 없다. 나머지 쪽은 그림과 맞음(sun·초록 hat·바람·파란 jacket·눈사람과 눈송이). 질문: 답 3쪽(index 3) jacket 하나뿐, 인용 글자 그대로 일치."
+    },
+    {
+      "id": "unit-fit3-i3-l14-u3",
+      "unitNo": 21,
+      "codex": "3쪽 “I need the sock to go.”와 4쪽 “I need the coat to go.”는 외출 준비를 말하기에 어색하다. 양말과 코트가 가야 한다는 뜻으로도 읽힌다. 파란 코트는 4쪽에만 있고 9쪽 득점은 질문이다.",
+      "claude": "pass"
+    },
+    {
+      "id": "unit-fit3-i3-l14-u5",
+      "unitNo": 23,
+      "codex": "pass",
+      "claude": "그림(집·하늘+구름+해·빨간 차·노란 버스·웃는 소·회색 쥐·빨간 장미·노란 라디오)과 색·사물은 맞음. 그러나 'Look, a ___!'만 이어지는 사물 나열이라 이야기 흐름이 없고, 마을 구경이라는 목적에 4쪽 소·7쪽 라디오가 맥락 없이 끼어 마지막 'A radio and a flower! I like the town!'이 앞과 이어지지 않음 → kid_ok false. (4쪽 'It is happy'는 웃는 얼굴로 허용 범위.) 질문 5쪽 쥐 유일, quote 일치."
+    }
+  ]
+}

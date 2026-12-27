@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-dress-up-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "종이 결과 두께, 따뜻한 조명과 시점이 기준 재료 및 신발 원화와 잘 맞습니다. 노란 신발 두 짝이 왼쪽·오른쪽 거울상 한 켤레로 보이며 다른 대상이나 글자는 없습니다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

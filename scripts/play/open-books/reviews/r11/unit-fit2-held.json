@@ -1,0 +1,34 @@
+[
+ {
+  "id": "unit-fit2-i2-l07-u1",
+  "unitNo": 7,
+  "round": 3,
+  "why": [
+   "claude-opus-5-5: 2~7쪽 his coat/his camera/his candy/his key/his kitchen, 특히 5쪽 'It is his card.' 는 왕 카드와 떨어진 물건 카드 사이의 소유 관계를 말하지만 그림에 보이지 않음(왕은 빨간 망토, 외투 카드는 따로 놓인 파란 외투). 색(파란 외투·사진기, 분홍·노랑 사탕, 노란 열쇠·텐트)과 질문(6쪽 열쇠 단일 정답, quote 'Here is his key.' 는 6쪽 글 앞부분과 일치)은 맞음."
+  ]
+ },
+ {
+  "id": "unit-fit2-i2-l07-u2",
+  "unitNo": 8,
+  "round": 3,
+  "why": [
+   "claude-opus-5-5: 5쪽 elephant·end 두 카드(웃는 코끼리 / 체크 결승 깃발)에 'Here is the end. The elephant is here!' — 제목·의도대로 '코끼리가 끝(결승점)에 있다'는 떨어진 두 카드 사이 위치 관계라 그림에 없음. 깃발 하나를 'the end' 로 가리키는 문장도 어색함. 나머지(팔 든 아이·달리는 아이·물 컵·잠든 아이)는 맞고, 질문 5쪽(index 4) 단일 정답·quote 일치."
+  ]
+ },
+ {
+  "id": "unit-fit2-i2-l08-u4",
+  "unitNo": 16,
+  "round": 3,
+  "why": [
+   "GPT-6: 9쪽 “We are happy!”는 여러 사람이 행복하다고 말하지만 그림에는 웃는 아이 얼굴 하나만 보인다. 첫 문장 “I see a happy face.”는 맞고, 보기 중 불은 5쪽에만 있다."
+  ]
+ },
+ {
+  "id": "unit-fit2-i2-l10-u5",
+  "unitNo": 29,
+  "round": 3,
+  "why": [
+   "GPT-6: 3쪽 “I see a big neck!”은 기린의 길게 뻗은 목을 묘사하기에 어색하다. “I see a long neck!”이 자연스럽다. 목의 노란색과 갈색 무늬는 맞고 보기 중 2쪽에만 노란 종이 있다."
+  ]
+ }
+]

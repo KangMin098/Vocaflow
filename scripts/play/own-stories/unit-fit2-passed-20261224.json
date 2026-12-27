@@ -1,0 +1,3153 @@
+{
+ "made_at": "2026-12-24",
+ "round": "play-open-books-r11",
+ "rule": "unit-fit-check-isl2.mts(앱 readAloudChoice) OK · 두 AI(claude-opus-5-5 서브에이전트 · Codex CLI GPT-6) 모두 pass · 보정 최대 2회 · ai_review(사람 확인 아님) · 보류 4편(U7·U8·U16·U29)",
+ "stories": [
+  {
+   "id": "unit-fit2-i2-l06-u1",
+   "unitNo": 1,
+   "unit": "i2-l06-u1",
+   "title": "The Sea and the Snow",
+   "title_ko": "바다와 눈",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "son"
+      ]
+     },
+     "text": "This is my son. He is happy!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sky"
+      ]
+     },
+     "text": "I see the sky. The sky is blue."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "sea"
+      ]
+     },
+     "text": "I see the sea. It is big and blue."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "sand"
+      ]
+     },
+     "text": "Here is the sand. It is yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "salad",
+       "spoon"
+      ]
+     },
+     "text": "I see a salad and a spoon."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "salad"
+      ]
+     },
+     "text": "The salad is green and red. It is a big salad!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "snow"
+      ]
+     },
+     "text": "Here is the snow. It is cold!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "ski"
+      ]
+     },
+     "text": "Here are two skis. They are red and yellow."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "son",
+       "snow"
+      ]
+     },
+     "text": "I see my son and the snow. He is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "눈은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     6,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is the snow. It is cold!"
+    }
+   },
+   "why_pictures": "1 son 칸=웃는 남자아이 · 2 sky 칸=파란 하늘(해·구름) · 3 sea 칸=파란 물결 · 4 sand 칸=노란 모래 더미 · 5 salad·spoon 두 칸(둘 다 보인다만) · 6 salad 칸=초록 잎과 빨간 토마토 · 7 snow 칸=눈사람과 눈송이 · 8 ski 칸=빨강에 노란 줄 스키 두 짝 · 9 son·snow 두 칸(둘 다 보인다만), 웃는 아이(happy)",
+   "review_round": 3,
+   "fix_note": "9쪽 보기가 안 보이는 질문 Sea or snow? 를 빼고 아이·눈 두 칸 「둘 다 보인다」로 바꿈, 제목도 맞춤",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 156,
+   "first_unit": "섬2-1",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l06-u2",
+   "unitNo": 2,
+   "unit": "i2-l06-u2",
+   "title": "My Aunt and Her Album",
+   "title_ko": "이모와 사진첩",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "aunt"
+      ]
+     },
+     "text": "This is my aunt. She is happy!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "album"
+      ]
+     },
+     "text": "Here is her album. It is blue."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "ask"
+      ]
+     },
+     "text": "I ask. Can I see it?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see an apple. It is red."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "animal"
+      ]
+     },
+     "text": "I see two animals. They are a cat and a dog!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sea",
+       "sand"
+      ]
+     },
+     "text": "I see the sea and the sand."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "ask"
+      ]
+     },
+     "text": "I am happy. I can ask!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "aunt",
+       "album"
+      ]
+     },
+     "text": "I see my aunt and her album."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "aunt"
+      ]
+     },
+     "text": "This is my aunt. She is a happy aunt!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "사과는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see an apple. It is red."
+    }
+   },
+   "why_pictures": "1·9쪽 aunt 카드=웃는 여자 어른 · 2쪽 album 카드=파란 사진첩 · 3·7쪽 ask 카드=말풍선과 손을 든 웃는 아이(나)만, 이모는 말하지 않음 · 4쪽 apple 카드=빨간 사과 · 5쪽 animal 카드=고양이와 개 두 마리(They are) · 6쪽 sea·sand 두 카드 나란히 · 8쪽 aunt·album 두 카드 나란히",
+   "review_round": 2,
+   "fix_note": "3·7쪽 그림에 없는 이모를 빼고 아이만 주어로, 5쪽 It is→They are, 9쪽 안 보이는 'I am happy'를 이모 문장으로 바꿈",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 161,
+   "first_unit": "섬2-2",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l06-u3",
+   "unitNo": 3,
+   "unit": "i2-l06-u3",
+   "title": "Is It a Toy?",
+   "title_ko": "장난감일까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "toy"
+      ]
+     },
+     "text": "I can see a toy. Is it my toy?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "taxi"
+      ]
+     },
+     "text": "Is it a toy? It is a yellow taxi!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "train"
+      ]
+     },
+     "text": "Is it a toy? It is a red and blue train!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "tire"
+      ]
+     },
+     "text": "Is it a toy? It is a black tire!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tent"
+      ]
+     },
+     "text": "Is it a toy? It is a yellow tent!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "table",
+       "tape"
+      ]
+     },
+     "text": "I see a table and the tape."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "tail"
+      ]
+     },
+     "text": "Is it a toy? It is an orange tail!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "toy"
+      ]
+     },
+     "text": "Here is my toy. It is a brown bear!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "택시는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Is it a toy? It is a yellow taxi!"
+    }
+   },
+   "why_pictures": "1·8쪽 toy 카드=갈색 곰 인형과 블록 · 2쪽 taxi 카드=노란 택시 · 3쪽 train 카드=빨강·파랑 기차 · 4쪽 tire 카드=검은 타이어 · 5쪽 tent 카드=노란 텐트 · 6쪽 table·tape 두 카드 나란히 · 7쪽 tail 카드=주황 꼬리",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 166,
+   "first_unit": "섬2-3",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l06-u4",
+   "unitNo": 4,
+   "unit": "i2-l06-u4",
+   "title": "My Pencil and My Page",
+   "title_ko": "내 연필과 내 쪽",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "pencil",
+       "paper"
+      ]
+     },
+     "text": "I see a pencil and paper."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "pencil"
+      ]
+     },
+     "text": "Here is my pencil. It is yellow and pink."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "park"
+      ]
+     },
+     "text": "I see the park. Here is a big tree."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "pizza"
+      ]
+     },
+     "text": "Here is pizza. It is red and yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "potato"
+      ]
+     },
+     "text": "Here is a potato. It is brown."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "piano"
+      ]
+     },
+     "text": "I see a piano. It is blue."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "pilot"
+      ]
+     },
+     "text": "Here is a pilot. He is happy!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "page"
+      ]
+     },
+     "text": "Here is a page. It is my page!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "page",
+       "pencil"
+      ]
+     },
+     "text": "I see a page and a pencil."
+    }
+   ],
+   "question": {
+    "prompt_ko": "피아노는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a piano. It is blue."
+    }
+   },
+   "why_pictures": "1쪽 pencil·paper 두 카드 나란히 · 2쪽 pencil 카드=노란 몸통·분홍 지우개 · 3쪽 park 카드=큰 초록 나무와 의자 · 4쪽 pizza 카드=빨간 페퍼로니·노란 치즈 · 5쪽 potato 카드=갈색 감자 · 6쪽 piano 카드=파란 피아노 · 7쪽 pilot 카드=웃는 남자 조종사 · 8쪽 page 카드=펼친 책의 쪽 · 9쪽 page·pencil 두 카드 나란히(둘 다 보인다만)",
+   "review_round": 2,
+   "fix_note": "9쪽 그림에 없는 공원·피자·감자·피아노·조종사 나열을 지우고 두 카드만 말함",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 171,
+   "first_unit": "섬2-4",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l06-u5",
+   "unitNo": 5,
+   "unit": "i2-l06-u5",
+   "title": "A Nose Inside the Box",
+   "title_ko": "상자 안의 코",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "nurse"
+      ]
+     },
+     "text": "Here is a nurse. She is happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "notebook"
+      ]
+     },
+     "text": "I see a notebook. It is blue."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "newspaper",
+       "notebook"
+      ]
+     },
+     "text": "I see a newspaper and a notebook."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "nose"
+      ]
+     },
+     "text": "I see a nose. It is a big nose!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Here is a box. Is it big or small?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "inside"
+      ]
+     },
+     "text": "I see a nose inside the box!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "inside"
+      ]
+     },
+     "text": "It is a cat! The cat is inside the box."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "nurse",
+       "inside"
+      ]
+     },
+     "text": "I see the nurse and the cat. The cat is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "신문은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a newspaper and a notebook."
+    }
+   },
+   "why_pictures": "1쪽 nurse 카드=웃는 간호사(여자) · 2쪽 notebook 카드=파란 공책 · 3쪽 newspaper·notebook 두 카드 나란히 · 4쪽 nose 카드=큰 코 하나 · 5쪽 box 카드=열린 갈색 상자 · 6·7쪽 inside 카드=상자 안에서 웃는 고양이 · 8쪽 nurse·inside 두 카드 나란히(웃는 고양이)",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 176,
+   "first_unit": "섬2-5",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l06-u6",
+   "unitNo": 6,
+   "unit": "i2-l06-u6",
+   "title": "Is a Toy Inside?",
+   "title_ko": "장난감이 안에 있을까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sky"
+      ]
+     },
+     "text": "The sky is blue. The sun is up!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "taxi"
+      ]
+     },
+     "text": "I see a yellow taxi. It is our taxi!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "sea",
+       "sand"
+      ]
+     },
+     "text": "I see the sea and the sand."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "tent"
+      ]
+     },
+     "text": "Here is a yellow tent. It is our tent!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "salad",
+       "spoon"
+      ]
+     },
+     "text": "I see a salad and a spoon."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "pizza",
+       "apple"
+      ]
+     },
+     "text": "I see pizza and a red apple."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "aunt"
+      ]
+     },
+     "text": "Here is my aunt. She is happy!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "toy"
+      ]
+     },
+     "text": "Here is my toy. It is a toy bear."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "I see a box. Is a toy inside?"
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "inside"
+      ]
+     },
+     "text": "It is my cat! My cat is inside the box."
+    }
+   ],
+   "question": {
+    "prompt_ko": "텐트는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "Here is a yellow tent."
+    }
+   },
+   "why_pictures": "1 sky 칸=파란 하늘에 해(The sun is up) · 2 taxi 칸=노란 택시 · 3 sea·sand 두 칸 나란히(둘 다 보인다만) · 4 tent 칸=노란 텐트 · 5 salad·spoon 두 칸 · 6 pizza·apple 두 칸, 사과는 빨강 · 7 aunt 칸=웃는 여자(happy) · 8 toy 칸=곰 인형과 블록(toy bear) · 9 box 칸=빈 열린 상자 · 10 inside 칸=상자 안 주황 고양이",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 176,
+   "first_unit": "섬2-5",
+   "unit_match": false
+  },
+  {
+   "id": "unit-fit2-i2-l07-u3",
+   "unitNo": 9,
+   "unit": "i2-l07-u3",
+   "title": "Is a Hero Here?",
+   "title_ko": "영웅은 어디 있을까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. Is a hero inside?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "helmet"
+      ]
+     },
+     "text": "Here is a blue helmet. Is the hero here?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hill"
+      ]
+     },
+     "text": "Here is a green hill. Is the hero on the hill?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "hospital"
+      ]
+     },
+     "text": "Here is a hospital. Is the hero here?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hamburger"
+      ]
+     },
+     "text": "I see a hamburger. Is it his hamburger?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "hero"
+      ]
+     },
+     "text": "I see the hero! He is happy."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "hero"
+      ]
+     },
+     "text": "His arm is up. Here he is!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "hero",
+       "heart"
+      ]
+     },
+     "text": "I see the hero and a red heart."
+    }
+   ],
+   "question": {
+    "prompt_ko": "헬멧은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Here is a blue helmet. Is the hero here?"
+    }
+   },
+   "why_pictures": "1 house 칸=집 · 2 helmet 칸=파란 헬멧 · 3 hill 칸=초록 언덕 · 4 hospital 칸=병원 · 5 hamburger 칸=햄버거 · 6 hero 칸=망토 두른 웃는 영웅 · 7 hero 칸=한 팔을 든 영웅 · 8 hero·heart 두 칸(둘 다 보인다만), 빨간 하트",
+   "review_round": 3,
+   "fix_note": "그림으로 못 보이는 husband·my dad 관계 문장을 빼고, 영웅을 찾는 흐름으로 바꿔 영웅 카드의 보이는 모습(웃음·든 팔)만 말함",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 196,
+   "first_unit": "섬2-9",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l07-u4",
+   "unitNo": 10,
+   "unit": "i2-l07-u4",
+   "title": "Mail Is Here!",
+   "title_ko": "우편이 왔어요!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "road"
+      ]
+     },
+     "text": "Here is a big road. Is my mail here?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "rabbit"
+      ]
+     },
+     "text": "I see a white rabbit. Is my mail here?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "ring"
+      ]
+     },
+     "text": "I see a yellow ring. Is my mail here?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "monkey"
+      ]
+     },
+     "text": "I see a brown monkey. It is happy!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "meat"
+      ]
+     },
+     "text": "I see red meat. Is my mail here?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "medal"
+      ]
+     },
+     "text": "I see a yellow medal. Is my mail here?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "room"
+      ]
+     },
+     "text": "Here is my room. I see my bed."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "mail"
+      ]
+     },
+     "text": "I see a red box. My mail is inside!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "반지는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a yellow ring."
+    }
+   },
+   "why_pictures": "1 road 칸=굽은 큰 길 · 2 rabbit 칸=흰 토끼 · 3 ring 칸=노란 반지 · 4 monkey 칸=웃는 갈색 원숭이 · 5 meat 칸=붉은 고기 · 6 medal 칸=노란 메달 · 7 room 칸=침대 있는 방 · 8 mail 칸=빨간 우편함 안의 편지",
+   "review_round": 2,
+   "fix_note": "집·우편물 소유를 단정하던 문장을 없애고 「Is my mail here?」 찾기 되풀이로 바꿈 — 각 쪽은 그 카드에 보이는 것만, 끝쪽에 빨간 우편함 속 편지로 마무리(her/his·happy 단정 제거)",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 201,
+   "first_unit": "섬2-10",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l07-u5",
+   "unitNo": 11,
+   "unit": "i2-l07-u5",
+   "title": "The Daughter Can Dance",
+   "title_ko": "춤추는 딸",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "daughter"
+      ]
+     },
+     "text": "I see a mom and her daughter. They are happy!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dress"
+      ]
+     },
+     "text": "Here is a pink dress. It is her dress."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "dance"
+      ]
+     },
+     "text": "The daughter can dance. She can dance and dance!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "drum"
+      ]
+     },
+     "text": "I see a drum. It is red and yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "desk"
+      ]
+     },
+     "text": "Here is a desk. It is a small orange desk."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "doughnut"
+      ]
+     },
+     "text": "I see a big doughnut. It is brown!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "dinner"
+      ]
+     },
+     "text": "Here is dinner. It is a big dinner!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "doctor"
+      ]
+     },
+     "text": "I see a doctor. The doctor is her dad!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "daughter",
+       "doctor"
+      ]
+     },
+     "text": "I see the daughter and her dad. They are happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "북은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a drum."
+    }
+   },
+   "why_pictures": "1 엄마와 웃는 딸 카드 · 2 분홍 원피스 · 3 춤추는 여자아이 · 4 빨강·노랑 북 · 5 작은 주황 책상 · 6 갈색 초코 도넛 · 7 접시 저녁밥 · 8 의사 · 9 딸 카드와 의사 카드 둘 다 보임(둘 다 웃는 얼굴)",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 206,
+   "first_unit": "섬2-11",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l07-u6",
+   "unitNo": 12,
+   "unit": "i2-l07-u6",
+   "title": "Is the Ring Here?",
+   "title_ko": "반지는 여기 있을까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "king"
+      ]
+     },
+     "text": "Here is a king. Is his ring here?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "room",
+       "monkey"
+      ]
+     },
+     "text": "I see a room and a monkey. Is the ring here?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "kitchen",
+       "rabbit"
+      ]
+     },
+     "text": "I see a kitchen and a rabbit. Is the ring here?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "desk",
+       "elephant"
+      ]
+     },
+     "text": "I see a desk and an elephant. Is the ring here?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "house",
+       "doctor"
+      ]
+     },
+     "text": "I see a house and a doctor. Is the ring here?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "monkey",
+       "ring"
+      ]
+     },
+     "text": "I see the monkey and a ring!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "ring"
+      ]
+     },
+     "text": "It is the ring of the king!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "monkey"
+      ]
+     },
+     "text": "The monkey is a hero!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "monkey",
+       "medal"
+      ]
+     },
+     "text": "I see the hero and a medal. It is his medal!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "코끼리는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a desk and an elephant."
+    }
+   },
+   "why_pictures": "1 왕관 쓴 왕 · 2 방 카드와 원숭이 카드 · 3 부엌 카드와 토끼 카드 · 4 책상 카드와 코끼리 카드 · 5 집 카드와 의사 카드 · 6 원숭이 카드와 반지 카드(관계 말하지 않음) · 7 반지 · 8 원숭이 · 9 원숭이 카드와 메달 카드",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 206,
+   "first_unit": "섬2-11",
+   "unit_match": false
+  },
+  {
+   "id": "unit-fit2-i2-l08-u1",
+   "unitNo": 13,
+   "unit": "i2-l08-u1",
+   "title": "The Girl and the Gold",
+   "title_ko": "여자아이와 금",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "girl"
+      ]
+     },
+     "text": "Here is a girl. Is there gold here?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "garden"
+      ]
+     },
+     "text": "I see a garden. Is the gold in the garden?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "grass"
+      ]
+     },
+     "text": "I see green grass. Is the gold in the grass?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "ground"
+      ]
+     },
+     "text": "I see the ground. Is the gold in the ground?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "grape"
+      ]
+     },
+     "text": "I see grapes. They are small grapes."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "glass"
+      ]
+     },
+     "text": "I see a glass. It is a glass of water."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "guitar"
+      ]
+     },
+     "text": "I see a guitar. It is a yellow guitar."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "gold"
+      ]
+     },
+     "text": "Here is the gold! It is yellow."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "girl",
+       "gold"
+      ]
+     },
+     "text": "I see the girl and the gold. It is her gold!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "기타는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     6,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "I see a guitar."
+    }
+   },
+   "why_pictures": "1 여자아이 · 2 꽃 정원 · 3 초록 풀 · 4 새싹 난 흙 땅 · 5 포도송이 · 6 물이 든 유리컵 · 7 노란 기타 · 8 노란 금덩이 · 9 여자아이 카드와 금 카드",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 216,
+   "first_unit": "섬2-13",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l08-u2",
+   "unitNo": 14,
+   "unit": "i2-l08-u2",
+   "title": "Is It My Hobby?",
+   "title_ko": "내 취미는 뭘까?",
+   "premeet": [
+    "ball"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "body"
+      ]
+     },
+     "text": "This is my body. Is my hobby soccer?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "soccer"
+      ]
+     },
+     "text": "Is it soccer? I see a soccer ball."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "comic"
+      ]
+     },
+     "text": "Is it a comic? I see a hero!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "model"
+      ]
+     },
+     "text": "Is it a model? It is red and blue."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bottle"
+      ]
+     },
+     "text": "Is it a bottle? It is a water bottle!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "Is it a clock? It is a red clock."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bottom"
+      ]
+     },
+     "text": "Is it at the bottom of a box?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "hobby"
+      ]
+     },
+     "text": "Here is my hobby! I see the sun and a hill."
+    }
+   ],
+   "question": {
+    "prompt_ko": "시계는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "It is a red clock."
+    }
+   },
+   "why_pictures": "1 팔 벌린 아이 몸 · 2 남색·흰색 축구공(ball 미리 만남) · 3 영웅이 그려진 만화책 · 4 빨강·파랑 비행기 모형 · 5 물병 · 6 빨간 테 시계 · 7 상자와 아래 화살표 · 8 그림 그리는 아이, 그림 속 해와 초록 언덕",
+   "review_round": 2,
+   "fix_note": "2쪽 soccer 에 색을 붙이던 문장을 「I see a soccer ball.」로 고침(ball 을 premeet 에 추가)",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 221,
+   "first_unit": "섬2-14",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l08-u3",
+   "unitNo": 15,
+   "unit": "i2-l08-u3",
+   "title": "My Uncle and a Puppy",
+   "title_ko": "삼촌과 강아지",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "uncle"
+      ]
+     },
+     "text": "Here is my uncle. He is happy!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "truck"
+      ]
+     },
+     "text": "I see a big truck. It is red and white."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bread",
+       "butter"
+      ]
+     },
+     "text": "I see bread and butter. The butter is yellow."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "button"
+      ]
+     },
+     "text": "I see a pink button. It is a big button."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "brush"
+      ]
+     },
+     "text": "Here is a brush. It is a small brush."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "puppy"
+      ]
+     },
+     "text": "I see a puppy! It is a small puppy."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "uncle",
+       "puppy"
+      ]
+     },
+     "text": "I see my uncle and a puppy. Is it my puppy?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "puppy"
+      ]
+     },
+     "text": "It is my puppy, my small puppy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "단추는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a pink button."
+    }
+   },
+   "why_pictures": "1 uncle 칸=손 흔들며 웃는 콧수염 남자 · 2 truck 칸=빨간 앞칸과 흰 짐칸 트럭 · 3 bread·butter 두 칸, 노란 버터 · 4 분홍 단추 · 5 작은 빗(솔) · 6 작은 강아지 · 7 uncle·puppy 두 칸(둘 다 보인다만) · 8 강아지",
+   "review_round": 3,
+   "fix_note": "1쪽 안 보이는 남매 관계 문장을 웃는 얼굴로, 2쪽 his truck 을 보이는 색 red and white 로 바꿈",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 226,
+   "first_unit": "섬2-15",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l08-u5",
+   "unitNo": 17,
+   "unit": "i2-l08-u5",
+   "title": "I Am a Bee",
+   "title_ko": "나는 꿀벌",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "I am a bee. I am small."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "boy"
+      ]
+     },
+     "text": "I see a boy. He is happy."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I see a ball. It is red."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bike"
+      ]
+     },
+     "text": "I see a bike. It is a red bike."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "belt"
+      ]
+     },
+     "text": "I see a belt. It is brown."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "boat"
+      ]
+     },
+     "text": "I see a boat. It is on the sea."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bank"
+      ]
+     },
+     "text": "I see a bank. It is big!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "bone"
+      ]
+     },
+     "text": "I see a bone. Is it a big bone?"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "dog",
+       "bone"
+      ]
+     },
+     "text": "I see a dog and a bone. Is it his bone?"
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "bee",
+       "boy"
+      ]
+     },
+     "text": "I see a boy and a bee. The bee is me!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "배는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a boat. It is on the sea."
+    }
+   },
+   "why_pictures": "1 작은 꿀벌 카드 · 2 웃는 소년 카드 · 3 빨간 공 카드 · 4 빨간 자전거 카드 · 5 갈색 허리띠 카드 · 6 물결 위 돛배 카드 · 7 은행 건물 카드 · 8 뼈다귀 카드 · 9 개와 뼈다귀 두 카드(둘 다 보임) · 10 꿀벌과 소년 두 카드",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 236,
+   "first_unit": "섬2-17",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l08-u6",
+   "unitNo": 18,
+   "unit": "i2-l08-u6",
+   "title": "Uncle and the Puppy",
+   "title_ko": "삼촌과 강아지",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "uncle"
+      ]
+     },
+     "text": "Here is my uncle. He is happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "puppy"
+      ]
+     },
+     "text": "Here is a puppy. It is small."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "truck"
+      ]
+     },
+     "text": "Here is a truck. It is red and white."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "garden"
+      ]
+     },
+     "text": "Here is a garden. I see green grass."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "girl",
+       "guitar"
+      ]
+     },
+     "text": "I see a girl and a guitar."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "grape",
+       "butter"
+      ]
+     },
+     "text": "I see grapes and butter. They are food!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "ball",
+       "bee"
+      ]
+     },
+     "text": "I see a ball and a bee."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "lion"
+      ]
+     },
+     "text": "I see a lion. Is it a big lion?"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "I see a clock. It is red."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "puppy",
+       "bone"
+      ]
+     },
+     "text": "I see the puppy and a bone. The puppy is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "기타는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see a girl and a guitar."
+    }
+   },
+   "why_pictures": "1 웃는 콧수염 삼촌 카드 · 2 작은 강아지 카드 · 3 빨간 앞칸·흰 짐칸 트럭 카드 · 4 초록 풀이 있는 정원 카드 · 5 소녀와 기타 두 카드 · 6 포도와 버터 두 카드(둘 다 음식 → They are) · 7 공과 꿀벌 두 카드 · 8 사자 카드 · 9 빨간 테 시계 카드 · 10 강아지와 뼈다귀 두 카드",
+   "review_round": 2,
+   "fix_note": "6쪽 두 음식을 They are로, 2·3쪽 그림에 없는 소유(his puppy/his truck)를 a로 바꿈.",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 236,
+   "first_unit": "섬2-17",
+   "unit_match": false
+  },
+  {
+   "id": "unit-fit2-i2-l09-u1",
+   "unitNo": 19,
+   "unit": "i2-l09-u1",
+   "title": "Jump at the Zoo",
+   "title_ko": "동물원에서 폴짝",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "zoo"
+      ]
+     },
+     "text": "I see a zoo. I see an animal!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "jacket"
+      ]
+     },
+     "text": "Here is a jacket. It is blue and white."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "lion"
+      ]
+     },
+     "text": "I see a lion. He is happy."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "elephant"
+      ]
+     },
+     "text": "I see an elephant. It is big!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "jump"
+      ]
+     },
+     "text": "I see a boy. He can jump!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "join"
+      ]
+     },
+     "text": "I see two boys and a girl. They join hands."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "juice"
+      ]
+     },
+     "text": "Here is juice. It is orange juice."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "jam",
+       "bread"
+      ]
+     },
+     "text": "I see jam and bread."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "monkey"
+      ]
+     },
+     "text": "I see a monkey. It is happy."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "monkey",
+       "jam"
+      ]
+     },
+     "text": "I see the monkey and the jam."
+    }
+   ],
+   "question": {
+    "prompt_ko": "주스는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     6,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is juice. It is orange juice."
+    }
+   },
+   "why_pictures": "1 기린(동물)이 보이는 동물원 문 카드 · 2 파랑·흰 소매 재킷 카드 · 3 웃는 사자 카드 · 4 코끼리 카드 · 5 뛰어오르는 소년 카드(주어 He = 그 소년) · 6 손잡은 소년 둘·소녀 하나 카드 · 7 오렌지 주스 카드 · 8 잼과 빵 두 카드 · 9 웃는 원숭이 카드 · 10 원숭이와 잼 두 카드(둘 다 보임만)",
+   "review_round": 2,
+   "fix_note": "그림에 없는 장소(at the zoo)·나/가족 주어를 빼고 카드 인물 주어로(boy can jump, two boys and a girl join hands), 1쪽 문 위 기린=animal, 10쪽 소유 물음 삭제, 제목 We 삭제.",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 246,
+   "first_unit": "섬2-19",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l09-u2",
+   "unitNo": 20,
+   "unit": "i2-l09-u2",
+   "title": "The Woman at the Window",
+   "title_ko": "창가의 여자",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "window"
+      ]
+     },
+     "text": "Here is a window. I see the sky."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "wind"
+      ]
+     },
+     "text": "I see the wind! It is blue."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "wall"
+      ]
+     },
+     "text": "I see a wall. It is a big wall."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "wood"
+      ]
+     },
+     "text": "I see wood. It is brown."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "vegetable"
+      ]
+     },
+     "text": "Here are vegetables. I see red and green."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "woman"
+      ]
+     },
+     "text": "I see a woman. She is happy."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "violin"
+      ]
+     },
+     "text": "Here is a violin. It is brown."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "woman",
+       "window"
+      ]
+     },
+     "text": "I see the woman and the window."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "wife"
+      ]
+     },
+     "text": "I see a woman and a house. The door is brown."
+    }
+   ],
+   "question": {
+    "prompt_ko": "바이올린은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     6,
+     1
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is a violin. It is brown."
+    }
+   },
+   "why_pictures": "1 하늘이 보이는 열린 창문 카드 · 2 파란 바람 줄기 카드 · 3 벽돌 벽 카드 · 4 갈색 통나무 카드 · 5 빨간 토마토·초록 잎채소 채소 바구니 카드 · 6 웃는 여자 카드 · 7 바이올린 카드 · 8 여자와 창문 두 카드(둘 다 보임) · 9 wife 카드=집 앞 여자, 갈색 문",
+   "review_round": 3,
+   "fix_note": "8쪽 가족 물음(Is she my mom?)과 9쪽 남편 주장 삭제→보이는 여자·집·갈색 문만, evidence.quote를 7쪽 본문과 일치시킴.",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 251,
+   "first_unit": "섬2-20",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l09-u3",
+   "unitNo": 21,
+   "unit": "i2-l09-u3",
+   "title": "The Queen and the Fox",
+   "title_ko": "여왕과 여우",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "queen"
+      ]
+     },
+     "text": "I see a queen. She is happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "fox"
+      ]
+     },
+     "text": "I see a fox. It is her fox!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "quick"
+      ]
+     },
+     "text": "I see a rabbit. It is quick!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "fox",
+       "quick"
+      ]
+     },
+     "text": "I see a fox and a rabbit. They are happy."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "quiet"
+      ]
+     },
+     "text": "I see a boy. He is quiet."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "I see a box. It is a brown box."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "fix"
+      ]
+     },
+     "text": "Fix it, fix it! Quick, quick!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "box",
+       "fox"
+      ]
+     },
+     "text": "I see a box and a fox."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "queen",
+       "fox"
+      ]
+     },
+     "text": "I see the queen and her fox. Quiet, quiet!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "토끼는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a rabbit."
+    }
+   },
+   "why_pictures": "1 왕관 쓴 웃는 여왕 / 2 웃는 여우 한 마리 / 3 달리는 토끼(빠름 선) / 4 여우·토끼 카드 둘 다 웃는 얼굴 / 5 쉿 하는 남자아이 / 6 갈색 종이 상자 하나 / 7 스패너로 볼트 고치기 카드(명령문만) / 8 상자·여우 카드 둘 / 9 여왕·여우 카드 둘",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 256,
+   "first_unit": "섬2-21",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l09-u4",
+   "unitNo": 22,
+   "unit": "i2-l09-u4",
+   "title": "Up the Mountain",
+   "title_ko": "산에 올라가요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "mountain"
+      ]
+     },
+     "text": "I see a mountain. It is big and green."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "mother"
+      ]
+     },
+     "text": "Here is my mother. She is happy."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "father"
+      ]
+     },
+     "text": "Here is my father. Up, up, up!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "banana"
+      ]
+     },
+     "text": "I see a banana. It is yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "carrot"
+      ]
+     },
+     "text": "I see a carrot. It is orange."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cookie"
+      ]
+     },
+     "text": "I see a cookie. It is a big cookie!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "fork"
+      ]
+     },
+     "text": "Here is a fork. It is my fork."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "finger",
+       "cookie"
+      ]
+     },
+     "text": "I see a finger and a cookie. One cookie!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "mother",
+       "father"
+      ]
+     },
+     "text": "My mother and father are happy. We are a family!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "바나나는 어느 그림에 있었나요?",
+    "choices": [
+     4,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a banana."
+    }
+   },
+   "why_pictures": "1 초록 산 하나 / 2 아이를 안고 웃는 엄마 / 3 아이를 목마 태운 아빠(아이 팔 위로) / 4 노란 바나나 / 5 주황 당근 / 6 큰 초코칩 쿠키 하나 / 7 포크 하나 / 8 손가락 하나 든 손·쿠키 카드 둘 / 9 엄마·아빠 카드 둘 다 웃는 얼굴",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 261,
+   "first_unit": "섬2-22",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l09-u5",
+   "unitNo": 23,
+   "unit": "i2-l09-u5",
+   "title": "The Robot and the Soup",
+   "title_ko": "로봇과 수프",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "robot"
+      ]
+     },
+     "text": "I see a robot. It is a happy robot."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "river"
+      ]
+     },
+     "text": "Here is a river. The water is blue."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "stone"
+      ]
+     },
+     "text": "I see a stone. It is a big stone."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "rose"
+      ]
+     },
+     "text": "I see a rose. It is red."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tiger"
+      ]
+     },
+     "text": "I see a tiger. The tiger is happy."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "radio"
+      ]
+     },
+     "text": "I see a radio. It is a small radio."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "soup"
+      ]
+     },
+     "text": "I see soup. It is hot!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "salt"
+      ]
+     },
+     "text": "Here is salt. It is white."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "soup",
+       "salt"
+      ]
+     },
+     "text": "I see soup and salt."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "robot",
+       "tiger"
+      ]
+     },
+     "text": "I see a robot and a tiger. They are happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "장미는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a rose."
+    }
+   },
+   "why_pictures": "1 웃는 로봇 / 2 파란 강물 / 3 큰 회색 돌 하나 / 4 빨간 장미 / 5 웃는 호랑이 / 6 작은 라디오 하나 / 7 김 나는 수프 그릇 / 8 흰 소금 통 / 9 수프·소금 카드 둘 / 10 로봇·호랑이 카드 둘(둘 다 웃는 얼굴, 수프 언급 삭제)",
+   "review_round": 2,
+   "fix_note": "10쪽 그림에 없는 수프(Soup!)를 빼고 로봇·호랑이 두 카드가 보이는 것과 둘 다 웃는 얼굴만 They are happy로 말함",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 266,
+   "first_unit": "섬2-23",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l09-u6",
+   "unitNo": 24,
+   "unit": "i2-l09-u6",
+   "title": "A Big Zoo",
+   "title_ko": "커다란 동물원",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "zoo"
+      ]
+     },
+     "text": "I see a zoo. It is a big zoo."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "tiger"
+      ]
+     },
+     "text": "I see a tiger. It is a happy tiger."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "fox",
+       "queen"
+      ]
+     },
+     "text": "I see a fox and a queen."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "woman",
+       "violin"
+      ]
+     },
+     "text": "I see a woman and a violin."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "jacket"
+      ]
+     },
+     "text": "Here is my jacket. It is blue and white."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "juice",
+       "banana"
+      ]
+     },
+     "text": "I see juice and a banana."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "robot",
+       "radio"
+      ]
+     },
+     "text": "I see a robot and a radio."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "window"
+      ]
+     },
+     "text": "I see a window. I see the sky."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "quick"
+      ]
+     },
+     "text": "I see a quick rabbit. Run, rabbit, run!"
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "mother",
+       "father"
+      ]
+     },
+     "text": "My mother and father are happy. We are happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "바이올린은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a woman and a violin."
+    }
+   },
+   "why_pictures": "1 기린이 보이는 동물원 문 / 2 웃는 호랑이 / 3 여우·여왕 카드 둘 / 4 여자·바이올린 카드 둘 / 5 파랑·흰 소매 재킷 / 6 주스·바나나 카드 둘 / 7 로봇·라디오 카드 둘 / 8 하늘·구름이 보이는 열린 창문 / 9 달리는 토끼(빠름 카드) / 10 엄마·아빠 카드 둘 다 웃는 얼굴",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 266,
+   "first_unit": "섬2-23",
+   "unit_match": false
+  },
+  {
+   "id": "unit-fit2-i2-l10-u1",
+   "unitNo": 25,
+   "unit": "i2-l10-u1",
+   "title": "The Man and the Map",
+   "title_ko": "아저씨와 지도",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "man"
+      ]
+     },
+     "text": "I see a man. He is happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "map"
+      ]
+     },
+     "text": "Here is a map. I see a river on the map."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cap"
+      ]
+     },
+     "text": "Here is a cap. It is red, white and blue."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "van"
+      ]
+     },
+     "text": "I see a van. It is a blue van."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "man",
+       "van"
+      ]
+     },
+     "text": "I see a man and a van."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "mad"
+      ]
+     },
+     "text": "I see a boy. He is mad!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bad"
+      ]
+     },
+     "text": "Bad, bad! The boy is sad."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "fan"
+      ]
+     },
+     "text": "Here is a fan. It is a blue fan."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "bat"
+      ]
+     },
+     "text": "I see a bat. The bat is happy."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "man",
+       "cap"
+      ]
+     },
+     "text": "I see a man and a cap. The man is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "밴(승합차)은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a van."
+    }
+   },
+   "why_pictures": "1 웃는 아저씨 / 2 강·산·X 표시 지도(지도 안 파란 강) / 3 빨강·흰·파랑 모자 / 4 파란 승합차 / 5 아저씨·승합차 카드 둘 / 6 찡그리고 소리치는 화난 남자아이 / 7 엄지 내리고 찡그린 남자아이 / 8 파란 선풍기 / 9 웃는 박쥐 / 10 아저씨·모자 카드 둘, 아저씨 웃는 얼굴",
+   "review_round": 2,
+   "fix_note": "8쪽 보이지 않는 추위(Cold)를 파란 선풍기로, 2쪽 소유(his map)를 지도 속 강으로, 6쪽 hot 삭제, 3쪽 모자 색에 흰색 추가",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 276,
+   "first_unit": "섬2-25",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l10-u2",
+   "unitNo": 26,
+   "unit": "i2-l10-u2",
+   "title": "The Kid Can Win",
+   "title_ko": "아이가 이겨요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "kid"
+      ]
+     },
+     "text": "I see a kid. The kid is happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hit"
+      ]
+     },
+     "text": "I see a ball. Hit it, kid!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "win"
+      ]
+     },
+     "text": "The kid can win! It is a gold cup."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "fill"
+      ]
+     },
+     "text": "Fill the glass with water."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "pig"
+      ]
+     },
+     "text": "I see a pig. It is a pink pig."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "lip"
+      ]
+     },
+     "text": "I see red lips. Kiss, kiss!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "kiss"
+      ]
+     },
+     "text": "Mom can kiss the girl. They are happy."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "pig"
+      ]
+     },
+     "text": "Can a pig win? It is a happy pig!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "분홍 돼지는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see a pig. It is a pink pig."
+    }
+   },
+   "why_pictures": "1 kid 카드=웃는 남자아이 · 2 hit 카드=야구공(방망이로 치는 모습) · 3 win 카드=금빛 트로피 든 아이 · 4 fill 카드=물을 유리잔에 붓기 · 5 pig 카드=분홍 돼지 · 6 lip 카드=빨간 입술 · 7 kiss 카드=엄마가 여자아이에게 뽀뽀, 둘 다 웃음 · 8 pig 카드=웃는 돼지",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 281,
+   "first_unit": "섬2-26",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l10-u3",
+   "unitNo": 27,
+   "unit": "i2-l10-u3",
+   "title": "Is It My Sock?",
+   "title_ko": "내 양말일까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sock"
+      ]
+     },
+     "text": "I see a sock. It is a blue sock."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "doll"
+      ]
+     },
+     "text": "Is it my sock? It is a doll!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "rock"
+      ]
+     },
+     "text": "Is it my sock? It is a rock!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "top"
+      ]
+     },
+     "text": "Is it my sock? It is a top!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "job"
+      ]
+     },
+     "text": "Here is a kid in a yellow helmet. He is happy!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sock",
+       "sock"
+      ]
+     },
+     "text": "Is it my sock? I see two socks!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "돌은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Is it my sock? It is a rock!"
+    }
+   },
+   "why_pictures": "1 sock 카드=파란 양말 한 짝 · 2 doll 카드=인형 · 3 rock 카드=회색 돌 · 4 top 카드=팽이 · 5 job 카드=노란 안전모 쓴 웃는 아이 · 6 sock 카드 두 장=양말 둘",
+   "review_round": 3,
+   "fix_note": "5쪽 가리킬 것 없는 It is his job 삭제→노란 안전모 쓴 웃는 아이만 말함(job 낱말은 글에서 뺌, 다른 새 낱말 넷 유지).",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 286,
+   "first_unit": "섬2-27",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l10-u4",
+   "unitNo": 28,
+   "unit": "i2-l10-u4",
+   "title": "The Yellow Bus",
+   "title_ko": "노란 버스",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bus"
+      ]
+     },
+     "text": "Here is the bus. It is a yellow bus!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "duck"
+      ]
+     },
+     "text": "I see a duck. It is a yellow duck!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cut"
+      ]
+     },
+     "text": "Cut the paper. Cut, cut, cut!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "gum"
+      ]
+     },
+     "text": "The boy is happy. It is pink gum!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "fun"
+      ]
+     },
+     "text": "The boy and the girl are happy. It is fun!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bus",
+       "duck"
+      ]
+     },
+     "text": "I see a bus and a duck. They are yellow!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "duck"
+      ]
+     },
+     "text": "Can the duck run? It is a toy duck!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "duck"
+      ]
+     },
+     "text": "A toy duck is fun!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 버스는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     3
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 0,
+     "basis": "text",
+     "quote": "It is a yellow bus!"
+    }
+   },
+   "why_pictures": "1 bus 카드=노란 버스 · 2 duck 카드=노란 오리 · 3 cut 카드=가위로 종이 자르기 · 4 gum 카드=분홍 풍선껌 부는 웃는 남자아이 · 5 fun 카드=시소 타며 웃는 남자아이와 여자아이 · 6 bus·duck 카드=둘 다 노랑 · 7~8 duck 카드=장난감 같은 노란 오리",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 291,
+   "first_unit": "섬2-28",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l10-u6",
+   "unitNo": 30,
+   "unit": "i2-l10-u6",
+   "title": "I Am Mad",
+   "title_ko": "나 화났어",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "mad"
+      ]
+     },
+     "text": "I am mad. It is bad!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cap"
+      ]
+     },
+     "text": "I see my cap. It is a red cap."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "map"
+      ]
+     },
+     "text": "Here is my map. It is a big map!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "van"
+      ]
+     },
+     "text": "I see a van. It is a blue van."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "duck"
+      ]
+     },
+     "text": "I see a duck. It is a yellow duck."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "pig",
+       "top"
+      ]
+     },
+     "text": "I see a pig and a top."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "pen",
+       "bell"
+      ]
+     },
+     "text": "I see a pen and a bell."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "doll",
+       "sock"
+      ]
+     },
+     "text": "I see a doll and a sock."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "gum"
+      ]
+     },
+     "text": "Here is pink gum! I am happy."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "fun"
+      ]
+     },
+     "text": "We are happy. It is fun!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 오리는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "It is a yellow duck."
+    }
+   },
+   "why_pictures": "1 mad 카드=화난 남자아이 · 2 cap 카드=빨강·흰색·파랑 모자 · 3 map 카드=지도 · 4 van 카드=파란 승합차 · 5 duck 카드=노란 오리 · 6 pig·top 카드 · 7 pen·bell 카드 · 8 doll·sock 카드 · 9 gum 카드=분홍 풍선껌 부는 웃는 남자아이 · 10 fun 카드=시소 타며 웃는 두 아이",
+   "review_round": 1,
+   "fix_note": null,
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5 (Claude Opus 5.5)",
+     "Codex (GPT-6)"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 296,
+   "first_unit": "섬2-29",
+   "unit_match": false
+  }
+ ]
+}

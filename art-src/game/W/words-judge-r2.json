@@ -1,0 +1,94 @@
+{
+  "white": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "White paint splash + white brush in the same splash-and-brush layout as the other 8 color words, so it reads as a color, not milk. 4x zoom on teal: clean cut edges with only a thin paper-thickness shade at the bottom edge; no grey halo (semi-alpha edge pixels average luminance 227). The 4 alpha components are the splash, the brush and 2 splash dots."
+  },
+  "box": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Open felt box with a hinged blue lid, plainly a box. The orange body is not a splash, so it does not compete with orange.png. Single clean component, no holes."
+  },
+  "hand": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Open palm with wrist stub, palm lines and five fingers, in the same felt skin tone as foot.png. No forearm, so it cannot read as arm, and five.png is a dot die, so no clash. Clean edges."
+  },
+  "water": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "A blue pitcher pours a light-blue stream into a basin with ripples, so the liquid is the subject. There is no cloud or drops (not rain) and no mug shape (cup.png is a teal mug). The enclosed transparent areas are the handle loop and the gap by the stream, which is natural negative space."
+  },
+  "mom": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Purple axolotl with a yellow daisy apron and a basket, the same mom as in family.png. It is distinct from dad (green, glasses, vest), brother (red cap), baby (diaper, rattle) and sister (bow, dress). The enclosed hole is the basket handle."
+  },
+  "sister": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Peach axolotl girl with a yellow hair bow, a mint dress and a red flower. Her peach tone pairs with brother's, and the bow and dress set her apart from mom's apron and basket and from baby's diaper. Clean edges, and the small hole is the arm and body gap."
+  },
+  "sit": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Blue axolotl seated on a wooden stool with knees bent, a clear sitting pose. It is not Pip (Pip is pink with a green beanie), so pip=true. The side view sits within the run/sleep action set. The holes are between the stool legs."
+  },
+  "eat": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Blue axolotl with an open mouth biting a red apple, with a visible bite mark. The apple is small and held at the mouth, so the scene reads as eating, not as red. The open mouth is tied to the bite, and happy.png is a yellow smiley, so it does not read as happy or sit."
+  },
+  "hair": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Large mass of curled brown paper ribbons over a faceless skin-tone head ball, so the hair dominates. It does not look like the brown splash or the axolotl-face head.png. Clean quilled edges."
+  },
+  "arm": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Bent limb from shoulder ball to elbow crease to forearm, with no hand and no foot. It cannot read as hand, and leg.png has a foot with toes. The missing hand makes it slightly abstract, but the elbow bend reads as arm in the hand/arm/leg/foot set."
+  },
+  "leg": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Thigh, knee and shin take up most of the figure and end in a small side-view foot. That foot is minor next to foot.png's full sole with toes, so the picture reads as leg, not foot or arm. Clean edges with a soft ground shadow."
+  },
+  "big": {
+    "verdict": "pass",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "no",
+    "fix": "",
+    "note": "Large felt elephant towers over a tiny ladybug, so the big subject fills the frame and the size gap is obvious. No island-1 word is an elephant, and it cannot read as small. The ladybug is a separate clean component, and the holes are between the legs and trunk."
+  },
+  "small": {
+    "verdict": "fail",
+    "six": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "confusable": "big, tree, green",
+    "fix": "Make the small thing the clear hero: a tiny ant (or tiny ladybug) centered and in focus, e.g. sitting on a fingertip-sized pebble, with any large reference object kept low, cropped and non-green; no upright standalone leaf; must not mirror the big composition.",
+    "note": "The upright green leaf on its stem fills about 75% of the frame and looks like a small tree or sapling or a big green thing, while the ant is a minor corner detail. The layout mirrors big.png (large object plus tiny bug), so a child hearing big could pick it, and small does not stand out. Paper, edges and style are fine."
+  },
+  "_meta": { "judge": "claude-subagent-independent", "round": "words-r2", "date": "2026-12-22" }
+}

@@ -1,0 +1,10 @@
+{
+ "model": "claude-sonnet-5-5",
+ "reviewed_at": "2026-12-23T00:00:00Z",
+ "stories": [
+  {"id":"unit-fit-big-small","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":"본 그림: 갈색 말, 초록 나무, 회색 쥐, 빨간 차, 큰 상자(옆에 작은 상자), 점선 안 작은 상자, 말·쥐 두 카드 나란히. 글 모두 일치. 질문 choices 0,1,2=말·나무·쥐, answer 2=쥐 하나뿐."},
+  {"id":"unit-fit-everyday-review","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":"본 그림: 노란 해, 달리는 아이, 초록 나무, 갈색 말, 빨간 차, 회색 쥐, 식빵 먹는 아이, 남색 바탕 달 카드+자는 아이 카드 나란히. 질문 choices 2,3,4=나무·말·차, answer 1=말 하나뿐."},
+  {"id":"unit-fit-look-listen","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":"본 그림: 눈, 귀, 다리(파란 바지·신발 포함), 팔, 발(맨발) 각각 하나. p5 발 그림에 'Is this my leg?' 는 질문 문장이라 그림과 충돌 없음. p7 다리·발 두 카드 나란히. 질문 choices 0,1,2=눈·귀·다리, answer 1=귀 하나뿐. 참고: 다리 그림에 신발이 있어 발과 약간 겹치나 판별 가능."},
+  {"id":"unit-fit-color-room","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":"본 그림: 갈색 문, 침대(색 말 안 함), 초록(청록) 가방, 올리브 초록 모자, 노란 신발, 빨간(산호빛) 컵, 파란 신발 신은 다리. 글 일치(가방 청록·컵 산호색은 경계지만 초록/빨강 범위). 질문 choices 3,4,6=모자·신발·파란 신발 다리, answer 1=노란 신발 하나뿐(p7 신발은 파랑)."}
+ ]
+}

@@ -1,0 +1,76 @@
+{
+  "story-unit-fit3-i3-l12-u4-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "둥근 검은 렌즈의 파란 종이 카메라 하나가 다리 세 개 받침대 위에 가운데 크게 서 있고, 렌즈는 오른쪽 앞을 향한다. 옅은 민트 벽과 밝은 나무색 종이 바닥만 있으며 인물·사진·플래시·글자·창이 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "파란 카메라 1",
+      "세 다리 받침대 1"
+    ],
+    "gaze": "인물 없음 — 카메라 렌즈가 오른쪽을 향함"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p1.r1.png",
+    "image_sha256": "7c3267be25213cf2e4c9ba4dc026b295147941eb4e5c5f180098ac812e5fdcc9",
+    "list": {
+      "must": [
+        "camera, exactly 1, blue with round black lens, on a three-legged stand",
+        "mint wall and wood floor visible"
+      ],
+      "not": [
+        "any character",
+        "photos or a flash burst",
+        "a second camera",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "camera = one blue paper camera with one round black lens, on a small three-legged paper stand",
+        "cat = the cat master · dog = the dog master · fish = the fish master (in one round clear paper fishbowl)",
+        "monkey = one small brown paper monkey with a beige face · rabbit = one white paper rabbit with long ears",
+        "family = the family4 master · baby = the baby master · happy face = the kid master, face close-up",
+        "place = the same light-wood paper floor and the same plain soft-mint photo-studio wall (about #CFEBDD) on every page; no sun, no window"
+      ]
+    },
+    "question": {
+      "prompt_ko": "물고기는 어느 그림에 있었나요?",
+      "target": "fish",
+      "choicePages": [
+        3,
+        4,
+        5
+      ],
+      "answerPage": 4
+    }
+  }
+}

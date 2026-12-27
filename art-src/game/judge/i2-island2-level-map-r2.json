@@ -1,0 +1,24 @@
+{
+  "island2-level-map.r2": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "fit": false,
+    "counts": "원형 자리 약 35곳. 한 줄로 이어지는 경로는 보이지만, 위쪽 블록 탑과 크레용은 오른쪽 위에 있고 중간 구역에 블록이 놓여 있어 블록 들이 분리되어 보이지 않습니다. 크레용 숲도 경로 양쪽으로 뚜렷하게 구분되지 않으며, 아치 일부가 길 가까이에 놓여 자리를 가립니다.",
+    "fix": "Create five clearly separated island zones: a sandy dock, a distinct crayon forest, a block field, a paper stream with bridge, and paper hills. Keep the block tower and crayons at the upper-right summit; connect one unbranched cream path from the lower-left dock, with about 30 empty round spaces. Place every gate arch beside the path, clear of all spaces.",
+    "note": "두꺼운 종이 공예 질감과 기준 그림의 따뜻한 조명·선명한 색감에 맞고, 인물·읽을 수 있는 글자·잘린 물체는 보이지 않습니다. 다만 구역 구분과 일부 아치의 자리 간섭이 기준을 충족하지 못합니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "attempt": "I2/_wip/island2-level-map.r2.png",
+    "date": "2026-12-24"
+  }
+}

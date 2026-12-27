@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u2-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장 및 지시 목록에 부합하게 완만하고 낮은 초록색 종이 언덕 하나가 풀밭과 하늘 배경 위에 군더더기 없이 정확하게 표현되었습니다.",
+    "seen": [
+      "초록색 종이 언덕 1개",
+      "풀밭",
+      "하늘"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:09:52.418Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p8.r1.png",
+    "image_sha256": "aabdcf1b8cca9ab243af4796e346e9004d453cc05e65788628ccb32a2d22b76f",
+    "seconds": 14,
+    "tokens": 10338
+  }
+}

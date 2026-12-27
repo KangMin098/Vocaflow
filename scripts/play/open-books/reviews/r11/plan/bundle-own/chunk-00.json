@@ -1,0 +1,1115 @@
+{
+ "items": [
+  {
+   "bookId": "11043d47-c851-4943-8a6f-129660a103ec",
+   "title": "The Man and the Map",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a man. He is happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is a map. I see a river on the map."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is a cap. It is red, white and blue."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a van. It is a blue van."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a man and a van."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a boy. He is mad!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Bad, bad! The boy is sad."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here is a fan. It is a blue fan."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a bat. The bat is happy."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "I see a man and a cap. The man is happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "bad",
+    "blue",
+    "boy",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "is",
+    "it",
+    "man",
+    "map",
+    "on",
+    "red",
+    "river",
+    "sad",
+    "see",
+    "the",
+    "white"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bad",
+    "bat",
+    "blue",
+    "boy",
+    "cap",
+    "fan",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "it",
+    "mad",
+    "man",
+    "map",
+    "on",
+    "red",
+    "river",
+    "sad",
+    "see",
+    "the",
+    "van",
+    "white"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bad",
+     "page": 7
+    },
+    {
+     "word": "bat",
+     "page": 9
+    },
+    {
+     "word": "boy",
+     "page": 6
+    },
+    {
+     "word": "cap",
+     "page": 3
+    },
+    {
+     "word": "fan",
+     "page": 8
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "mad",
+     "page": 6
+    },
+    {
+     "word": "man",
+     "page": 1
+    },
+    {
+     "word": "map",
+     "page": 2
+    },
+    {
+     "word": "on",
+     "page": 2
+    },
+    {
+     "word": "river",
+     "page": 2
+    },
+    {
+     "word": "sad",
+     "page": 7
+    },
+    {
+     "word": "van",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "181d4732-56b7-4ce3-853c-653ae8e84027",
+   "title": "The Girl and the Gold",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is a girl. Is there gold here?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a garden. Is the gold in the garden?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see green grass. Is the gold in the grass?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see the ground. Is the gold in the ground?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see grapes. They are small grapes."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a glass. It is a glass of water."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a guitar. It is a yellow guitar."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here is the gold! It is yellow."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see the girl and the gold. It is her gold!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "garden",
+    "girl",
+    "glass",
+    "green",
+    "here",
+    "i",
+    "in",
+    "is",
+    "it",
+    "of",
+    "see",
+    "small",
+    "the",
+    "there",
+    "they",
+    "water",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "garden",
+    "girl",
+    "glass",
+    "gold",
+    "grapes",
+    "grass",
+    "green",
+    "ground",
+    "guitar",
+    "here",
+    "i",
+    "in",
+    "it",
+    "of",
+    "see",
+    "small",
+    "the",
+    "there",
+    "they",
+    "water",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "garden",
+     "page": 2
+    },
+    {
+     "word": "girl",
+     "page": 1
+    },
+    {
+     "word": "glass",
+     "page": 6
+    },
+    {
+     "word": "gold",
+     "page": 1
+    },
+    {
+     "word": "grapes",
+     "page": 5
+    },
+    {
+     "word": "grass",
+     "page": 3
+    },
+    {
+     "word": "ground",
+     "page": 4
+    },
+    {
+     "word": "guitar",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "of",
+     "page": 6
+    },
+    {
+     "word": "there",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 5
+    },
+    {
+     "word": "water",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "22a38682-0fd3-43bf-a6c7-a2df9290e2ae",
+   "title": "Is It My Hobby?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my body. Is my hobby soccer?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Is it soccer? I see a soccer ball."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Is it a comic? I see a hero!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Is it a model? It is red and blue."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Is it a bottle? It is a water bottle!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Is it a clock? It is a red clock."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Is it at the bottom of a box?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here is my hobby! I see the sun and a hill."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "at",
+    "blue",
+    "body",
+    "here",
+    "i",
+    "is",
+    "it",
+    "of",
+    "red",
+    "see",
+    "sun",
+    "the",
+    "this",
+    "water"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "at",
+    "ball",
+    "blue",
+    "body",
+    "bottle",
+    "bottom",
+    "box",
+    "clock",
+    "comic",
+    "here",
+    "hero",
+    "hill",
+    "hobby",
+    "i",
+    "it",
+    "model",
+    "of",
+    "red",
+    "see",
+    "soccer",
+    "sun",
+    "the",
+    "this",
+    "water"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "at",
+     "page": 7
+    },
+    {
+     "word": "ball",
+     "page": 2
+    },
+    {
+     "word": "body",
+     "page": 1
+    },
+    {
+     "word": "bottle",
+     "page": 5
+    },
+    {
+     "word": "bottom",
+     "page": 7
+    },
+    {
+     "word": "box",
+     "page": 7
+    },
+    {
+     "word": "clock",
+     "page": 6
+    },
+    {
+     "word": "comic",
+     "page": 3
+    },
+    {
+     "word": "hero",
+     "page": 3
+    },
+    {
+     "word": "hill",
+     "page": 8
+    },
+    {
+     "word": "hobby",
+     "page": 1
+    },
+    {
+     "word": "model",
+     "page": 4
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "soccer",
+     "page": 1
+    },
+    {
+     "word": "sun",
+     "page": 8
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "water",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+   "title": "Is a Toy Inside?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "The sky is blue. The sun is up!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a yellow taxi. It is our taxi!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see the sea and the sand."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is a yellow tent. It is our tent!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a salad and a spoon."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see pizza and a red apple."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is my aunt. She is happy!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here is my toy. It is a toy bear."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a box. Is a toy inside?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "It is my cat! My cat is inside the box."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "aunt",
+    "bear",
+    "blue",
+    "cat",
+    "happy",
+    "here",
+    "i",
+    "inside",
+    "is",
+    "it",
+    "red",
+    "sea",
+    "see",
+    "she",
+    "sun",
+    "the",
+    "up",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "apple",
+    "aunt",
+    "bear",
+    "blue",
+    "box",
+    "cat",
+    "happy",
+    "here",
+    "i",
+    "inside",
+    "it",
+    "pizza",
+    "red",
+    "salad",
+    "sand",
+    "sea",
+    "see",
+    "she",
+    "sky",
+    "spoon",
+    "sun",
+    "taxi",
+    "tent",
+    "the",
+    "toy",
+    "up",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "apple",
+     "page": 6
+    },
+    {
+     "word": "aunt",
+     "page": 7
+    },
+    {
+     "word": "box",
+     "page": 9
+    },
+    {
+     "word": "happy",
+     "page": 7
+    },
+    {
+     "word": "inside",
+     "page": 9
+    },
+    {
+     "word": "pizza",
+     "page": 6
+    },
+    {
+     "word": "salad",
+     "page": 5
+    },
+    {
+     "word": "sand",
+     "page": 3
+    },
+    {
+     "word": "sea",
+     "page": 3
+    },
+    {
+     "word": "she",
+     "page": 7
+    },
+    {
+     "word": "sky",
+     "page": 1
+    },
+    {
+     "word": "spoon",
+     "page": 5
+    },
+    {
+     "word": "sun",
+     "page": 1
+    },
+    {
+     "word": "taxi",
+     "page": 2
+    },
+    {
+     "word": "tent",
+     "page": 4
+    },
+    {
+     "word": "toy",
+     "page": 8
+    },
+    {
+     "word": "up",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "48f6e551-59bf-42f5-b39b-22c895a327f6",
+   "title": "The Queen and the Fox",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a queen. She is happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a fox. It is her fox!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a rabbit. It is quick!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a fox and a rabbit. They are happy."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a boy. He is quiet."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a box. It is a brown box."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Fix it, fix it! Quick, quick!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a box and a fox."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see the queen and her fox. Quiet, quiet!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "boy",
+    "brown",
+    "happy",
+    "he",
+    "i",
+    "is",
+    "it",
+    "quick",
+    "quiet",
+    "see",
+    "she",
+    "the",
+    "they"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "box",
+    "boy",
+    "brown",
+    "fix",
+    "fox",
+    "happy",
+    "he",
+    "i",
+    "it",
+    "queen",
+    "quick",
+    "quiet",
+    "rabbit",
+    "see",
+    "she",
+    "the",
+    "they"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "box",
+     "page": 6
+    },
+    {
+     "word": "boy",
+     "page": 5
+    },
+    {
+     "word": "fix",
+     "page": 7
+    },
+    {
+     "word": "fox",
+     "page": 2
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 5
+    },
+    {
+     "word": "queen",
+     "page": 1
+    },
+    {
+     "word": "quick",
+     "page": 3
+    },
+    {
+     "word": "quiet",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+   "title": "Mail Is Here!",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is a big road. Is my mail here?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a white rabbit. Is my mail here?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a yellow ring. Is my mail here?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a brown monkey. It is happy!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see red meat. Is my mail here?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a yellow medal. Is my mail here?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is my room. I see my bed."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a red box. My mail is inside!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "bed",
+    "big",
+    "brown",
+    "happy",
+    "here",
+    "i",
+    "inside",
+    "is",
+    "it",
+    "red",
+    "ring",
+    "room",
+    "see",
+    "white",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "bed",
+    "big",
+    "box",
+    "brown",
+    "happy",
+    "here",
+    "i",
+    "inside",
+    "it",
+    "mail",
+    "meat",
+    "medal",
+    "monkey",
+    "rabbit",
+    "red",
+    "ring",
+    "road",
+    "room",
+    "see",
+    "white",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bed",
+     "page": 7
+    },
+    {
+     "word": "box",
+     "page": 8
+    },
+    {
+     "word": "happy",
+     "page": 4
+    },
+    {
+     "word": "inside",
+     "page": 8
+    },
+    {
+     "word": "mail",
+     "page": 1
+    },
+    {
+     "word": "meat",
+     "page": 5
+    },
+    {
+     "word": "medal",
+     "page": 6
+    },
+    {
+     "word": "ring",
+     "page": 3
+    },
+    {
+     "word": "road",
+     "page": 1
+    },
+    {
+     "word": "room",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+   "title": "Is a Hero Here?",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a house. Is a hero inside?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is a blue helmet. Is the hero here?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Here is a green hill. Is the hero on the hill?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is a hospital. Is the hero here?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a hamburger. Is it his hamburger?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see the hero! He is happy."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "His arm is up. Here he is!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see the hero and a red heart."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "arm",
+    "blue",
+    "green",
+    "happy",
+    "he",
+    "heart",
+    "here",
+    "hi",
+    "hospital",
+    "house",
+    "i",
+    "inside",
+    "is",
+    "it",
+    "on",
+    "red",
+    "see",
+    "the",
+    "up"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "arm",
+    "blue",
+    "green",
+    "hamburger",
+    "happy",
+    "he",
+    "heart",
+    "helmet",
+    "here",
+    "hero",
+    "hill",
+    "hospital",
+    "house",
+    "i",
+    "inside",
+    "it",
+    "on",
+    "red",
+    "see",
+    "the",
+    "up"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "arm",
+     "page": 7
+    },
+    {
+     "word": "hamburger",
+     "page": 5
+    },
+    {
+     "word": "happy",
+     "page": 6
+    },
+    {
+     "word": "he",
+     "page": 6
+    },
+    {
+     "word": "heart",
+     "page": 8
+    },
+    {
+     "word": "helmet",
+     "page": 2
+    },
+    {
+     "word": "hero",
+     "page": 1
+    },
+    {
+     "word": "hill",
+     "page": 3
+    },
+    {
+     "word": "hospital",
+     "page": 4
+    },
+    {
+     "word": "house",
+     "page": 1
+    },
+    {
+     "word": "inside",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "up",
+     "page": 7
+    }
+   ]
+  }
+ ]
+}

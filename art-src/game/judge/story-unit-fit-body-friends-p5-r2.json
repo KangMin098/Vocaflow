@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-body-friends-p5.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Place Momo’s open hand in the center as the main focus, approximately the size of its face. Make the hand seamlessly connected to the arm with matching brown paper color and texture.",
+    "note": "모모의 외형과 종이 질감은 원화와 일치한다. 손이 화면 왼쪽에 치우치고 얼굴보다 훨씬 작으며, 팔과 색이 달라 장갑처럼 보인다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

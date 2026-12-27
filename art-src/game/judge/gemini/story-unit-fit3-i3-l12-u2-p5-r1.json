@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l12-u2-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "단순한 노란 종이 벽체와 활짝 열린 덧창이 달린 창문 하나가 잔디밭 위에 종이 공예 질감으로 단정하게 표현되어 문장 및 규격에 잘 맞습니다.",
+    "seen": [
+      "open window 1",
+      "yellow wall 1",
+      "green grass",
+      "blue sky"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:28:52.284Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u2/p5.r1.png",
+    "image_sha256": "fe21f887faaf37ed3f910890c6f2f1c12e6276df412cbc31af4b91a461d2a2fe",
+    "seconds": 7,
+    "tokens": 10041
+  }
+}

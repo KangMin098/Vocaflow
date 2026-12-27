@@ -1,0 +1,346 @@
+[
+ {
+  "mode": "headless",
+  "seg": "dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\dive"
+ },
+ {
+  "mode": "headless",
+  "seg": "pip-talk",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\pip-talk",
+  "box": [
+   18.835372924804688,
+   230.0057373046875,
+   273.36048889160156,
+   368.76416015625
+  ]
+ },
+ {
+  "mode": "headless",
+  "seg": "pip-react",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\pip-react",
+  "box": [
+   17.90625,
+   234.859375,
+   275.21875,
+   365.625
+  ],
+  "note": "idle→look→listen→idle→cheer→show · 누른 보기 out, solved"
+ },
+ {
+  "mode": "headless",
+  "seg": "start",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\start-player",
+  "box": [
+   277,
+   14,
+   640,
+   72
+  ],
+  "pip": [
+   19.455322265625,
+   183.609375,
+   529.607177734375,
+   414.9952392578125
+  ],
+  "note": "player · 붙잡기 2회·마지막 129ms · 새 옮김 1회 · 새 거리 205px · 최대 한 걸음 31px(0.15) · 되돌아감 0 · 높이 166→150 범위 밖 없음 → 새 PASS"
+ },
+ {
+  "mode": "headless",
+  "seg": "start",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\start-player2",
+  "box": [
+   277,
+   14,
+   640,
+   72
+  ],
+  "pip": [
+   19.429702758789062,
+   183.609375,
+   529.6327972412109,
+   415.0020751953125
+  ],
+  "note": "player2 · 붙잡기 2회·마지막 153ms · 새 옮김 1회 · 새 거리 205px · 최대 한 걸음 31px(0.15) · 되돌아감 0 · 높이 166→150 범위 밖 없음 → 새 PASS"
+ },
+ {
+  "mode": "headless",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\complete-enter",
+  "shownAt": 1798146147.8743,
+  "pip": [
+   19.179794311523438,
+   232.2099609375,
+   407.07469177246094,
+   497.729736328125
+  ],
+  "changed": true,
+  "note": "핍 높이 366→234px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 472ms)"
+ },
+ {
+  "mode": "headless",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\complete-enter-slow",
+  "shownAt": 1798146156.0917997,
+  "pip": [
+   19.179702758789062,
+   232.20950317382812,
+   407.0669708251953,
+   497.7281188964844
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→234px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 1890ms)"
+ },
+ {
+  "mode": "headless",
+  "seg": "cold-dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headless\\cold-dive",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 486ms · 누름→섬 안 화면 1219ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\dive"
+ },
+ {
+  "mode": "headed",
+  "seg": "pip-talk",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\pip-talk",
+  "box": [
+   18.868505477905273,
+   230.29344177246094,
+   273.4379825592041,
+   368.7599639892578
+  ]
+ },
+ {
+  "mode": "headed",
+  "seg": "pip-react",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\pip-react",
+  "box": [
+   17.912500381469727,
+   234.97500610351562,
+   275.3500118255615,
+   365.8000183105469
+  ],
+  "note": "idle→look→listen→idle→cheer→show · 누른 보기 out, solved"
+ },
+ {
+  "mode": "headed",
+  "seg": "start",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\start-player",
+  "box": [
+   277.20001220703125,
+   14,
+   640,
+   72
+  ],
+  "pip": [
+   19.46406364440918,
+   183.6750030517578,
+   529.7734546661377,
+   415.21958923339844
+  ],
+  "note": "player · 붙잡기 2회·마지막 123ms · 새 옮김 1회 · 새 거리 205px · 최대 한 걸음 31px(0.15) · 되돌아감 0 · 높이 166→150 범위 밖 없음 → 새 PASS"
+ },
+ {
+  "mode": "headed",
+  "seg": "start",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\start-player2",
+  "box": [
+   277.20001220703125,
+   14,
+   640,
+   72
+  ],
+  "pip": [
+   19.46150016784668,
+   183.6750030517578,
+   529.7760181427002,
+   415.22027587890625
+  ],
+  "note": "player2 · 붙잡기 2회·마지막 125ms · 새 옮김 1회 · 새 거리 205px · 최대 한 걸음 31px(0.15) · 되돌아감 0 · 높이 166→150 범위 밖 없음 → 새 PASS"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter",
+  "shownAt": 1798146209.189,
+  "pip": [
+   19.15693473815918,
+   232.13931274414062,
+   407.23990058898926,
+   498.1581726074219
+  ],
+  "changed": true,
+  "note": "핍 높이 367→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 534ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-2",
+  "shownAt": 1798146217.0807,
+  "pip": [
+   19.272008895874023,
+   232.8758087158203,
+   407.1247806549072,
+   497.42164611816406
+  ],
+  "changed": true,
+  "note": "핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 419ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-3",
+  "shownAt": 1798146225.0073001,
+  "pip": [
+   19.300647735595703,
+   233.0591583251953,
+   407.10561752319336,
+   497.2408447265625
+  ],
+  "changed": true,
+  "note": "핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 399ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-4",
+  "shownAt": 1798146231.938,
+  "pip": [
+   19.245288848876953,
+   232.70481872558594,
+   407.16071701049805,
+   497.59507751464844
+  ],
+  "changed": true,
+  "note": "핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 514ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": false,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-5",
+  "shownAt": 1798146240.1467,
+  "pip": [
+   19.27210807800293,
+   232.87646484375,
+   407.1244373321533,
+   497.4209442138672
+  ],
+  "changed": true,
+  "note": "핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 468ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-slow",
+  "shownAt": 1798146249.4775,
+  "pip": [
+   19.272083282470703,
+   232.8763885498047,
+   407.11571884155273,
+   497.4187316894531
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 1883ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-slow-2",
+  "shownAt": 1798146256.3954,
+  "pip": [
+   18.953479766845703,
+   230.8372802734375,
+   407.4431571960449,
+   499.46018981933594
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 368→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 2059ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-slow-3",
+  "shownAt": 1798146264.3783,
+  "pip": [
+   19.215478897094727,
+   232.51402282714844,
+   407.1813106536865,
+   497.78343200683594
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 2049ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-slow-4",
+  "shownAt": 1798146272.3042,
+  "pip": [
+   19.215087890625,
+   232.51162719726562,
+   407.1817932128906,
+   497.785888671875
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 1940ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "complete-enter",
+  "slow": true,
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\complete-enter-slow-5",
+  "shownAt": 1798146279.3987,
+  "pip": [
+   19.21528434753418,
+   232.5128631591797,
+   407.21104621887207,
+   497.7925109863281
+  ],
+  "changed": true,
+  "note": "느린 그림(바탕 3초 늦게) · 핍 높이 366→235px · 옮김 4회 · 상한 떨어짐 0회 · 늦은 그림 0장(되감기 0) · 막 도착한 그림 기다림(fresh) 4회 · 마침 화면 섬(붙잡기 걷힘 2085ms)"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\cold-dive",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 497ms · 누름→섬 안 화면 1239ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\cold-dive-2",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 495ms · 누름→섬 안 화면 1238ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\cold-dive-3",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 497ms · 누름→섬 안 화면 1225ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\cold-dive-4",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 489ms · 누름→섬 안 화면 1224ms"
+ },
+ {
+  "mode": "headed",
+  "seg": "cold-dive",
+  "dir": "D:\\workspace\\Vocaflow-play-papercut\\output\\play-papercut\\motion-r14\\frames\\headed\\cold-dive-5",
+  "note": "누를 때 섬 화면 데워짐 false · 누름→당기기 시작 498ms · 누름→섬 안 화면 1242ms"
+ }
+]

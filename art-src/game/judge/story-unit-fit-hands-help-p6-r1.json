@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-hands-help-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍이 한쪽 팔을 옆으로 길게 뻗고 활짝 웃어 팔과 행복한 감정이 분명하게 드러난다. 기준 원화의 캐릭터 특징과 종이 질감이 일치하며 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

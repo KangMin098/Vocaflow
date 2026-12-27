@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u4-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "빨간 테두리와 눈금만 있는 종이 시계 하나가 화면 중앙에 단정하게 표현되었으며, 앞 쪽과 동일한 배경 화풍을 충실히 유지하고 있습니다.",
+    "seen": [
+      "clock 1"
+    ],
+    "gaze": "사물만 있는 장면으로 시선 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:33:50.760Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u4/p3.r1.png",
+    "image_sha256": "f39b564a380824ba6d6d0ea7fe6863fa987d84024484e361c419d2111cd733a9",
+    "seconds": 8,
+    "tokens": 10072
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "story-unit-fit3-i3-l15-u5-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "왼쪽에 분홍 사탕 하나, 오른쪽에 노란 사탕 하나가 있으며 원화의 소용돌이 무늬와 포장 모양이 일치한다. 종이 질감과 배경이 앞쪽 그림과 일관되고 불필요한 대상이나 글자가 없다.",
+    "seen": [
+      "분홍색 소용돌이 포장 사탕 1개",
+      "노란색 소용돌이 포장 사탕 1개"
+    ],
+    "gaze": "인물이나 동물이 없어 시선 판정 대상이 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:37:34.665Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p5.r1.png",
+    "image_sha256": "0a01f6766d440a024777ec26848fdfba4365e877781e826d6826913ace5934d1",
+    "seconds": 12
+  }
+}

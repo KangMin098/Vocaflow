@@ -1,0 +1,1647 @@
+{
+ "model": "gpt-6.3-astra",
+ "reasoning_effort": "medium",
+ "cli": "codex-cli 0.169.0 exec --sandbox read-only",
+ "at": "2026-12-21T03:50:00Z",
+ "kind": "ai_review",
+ "prompt": "scripts/play/precheck/_REVIEW_PROMPT.md",
+ "chunks": 6,
+ "units": [
+  {
+   "unit_id": "i2-l06-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "7: ‘tell’은 그림만으로 ‘말하다·이야기하다·설명하다’를 명확히 구별하기 어렵다. ‘sell’도 사는 행동과 혼동될 수 있다."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "7: 정답 ‘tell’은 그림만으로 talk, say, explain 등의 행동과 명확히 구별하기 어렵다."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l07-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "⑤ 경미한 문제. shop과 hop은 같은 /ɑ/이고 sharp도 /ɑ/ 뒤에 /ɹ/가 붙어 있어, 짧은 o를 몰라도 첫소리와 /ɹ/ 유무로 정답을 고를 수 있음."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "⑦ tell은 그림만으로 say·talk·speak와 명확히 구별하기 어려움. sell도 같은 거래 장면에서 buy로 해석될 수 있어 그림 선택지로 모호함."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "6. yes is an affirmative interjection, which the criteria exclude."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "1, 5. Tests initial /b/ without testing the letter name B or uppercase–lowercase recognition."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "1, 5. Tests initial /b/ without testing the letter name B or uppercase–lowercase recognition."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "1, 5. Tests the /kl/ blend rather than the letter name C or uppercase–lowercase recognition."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "1, 5. Tests initial /d/ without testing the letter name D or uppercase–lowercase recognition."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "1, 5. Tests short /ɛ/ without testing the letter name E or uppercase–lowercase recognition."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "1, 5. Tests initial /n/ without testing the letter name N or uppercase–lowercase recognition."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "1, 5. Tests initial /n/ without testing the letter name N or uppercase–lowercase recognition."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "1, 5. Tests initial /p/ without testing the letter name P or uppercase–lowercase recognition."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "1, 5. Tests initial /ɹ/ without testing the letter name R or uppercase–lowercase recognition."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "1, 5. Tests initial /s/ without testing the letter name S or uppercase–lowercase recognition."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft). Initial /b/ alone decides the answer. The reviewed letter name B and its uppercase–lowercase relationship are untested."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft). Initial /p/ alone decides the answer. The reviewed letter name P and its uppercase–lowercase relationship are untested."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft). has, had and hat all contain /æ/. Only the final consonant decides the answer."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft). past, pass and pan all contain /æ/. The ending alone decides the answer."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft). gasp, gap and gas all contain /æ/. The ending alone decides the answer."
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft). brush, rush and run all contain /ʌ/. Consonant differences alone decide the answer."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft). touch, much and such all rhyme with /ʌtʃ/. Only the initial consonant decides the answer."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft). web, wear and wet share /wɛ/ in the supplied IPA. The final sound alone decides the answer."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft). guess, less and mess all rhyme with /ɛs/. Only the initial consonant decides the answer."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft). bang, had and hang all contain /æ/. The short-a distinction is untested."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft). path, bath and pan all contain /æ/. The short-a distinction is untested."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft). Repeats i2-l10-u3 item 3 with identical words and option order, allowing recall of the previous answer."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft). Reuses the target and both distractors from i2-l10-u4 item 3, allowing recognition of the previous answer."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft). Reuses the target and both distractors from i2-l10-u5 item 3, allowing recognition of the previous answer."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): long, song, and sing all end in ng /ŋ/. The initial consonant and vowel alone decide the answer."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): cheek, neck, and check all end in /k/. The assigned ck sound does not distinguish the answer, although initial ch is relevant to the mixed unit."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "6: The distractor fool is a common insult meaning a stupid person."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): spring, strong, and string all end in ng /ŋ/. Only the initial blend and vowel distinguish the answer."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): plane, plan, and place all begin with pl /pl/. The vowel and final consonant decide the answer without testing the blend."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): All three words end in /st/. Only the vowel distinguishes lost."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): All three words end in /aʊnd/. The initial consonant alone identifies sound."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): Tree, true and truth all begin with /tr/. The target blend plays no role in choosing."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): Round, pound and sound share /aʊnd/. Only the initial consonant differs."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): Say, safe and sale all contain /eɪ/. Final /l/ alone identifies sale."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): All options share a_e /eɪ/. Only the final consonant differs."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): May, mate and gate all contain /eɪ/. The consonants determine the answer."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): All options share a_e /eɪ/. Final /z/ alone identifies graze."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): Lie, line and fine all contain /aɪ/. The consonants determine the answer."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): All options share i_e /aɪ/ and end in /d/. Initial /s/ alone identifies side."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): Pile, mile and mine all share i_e /aɪ/. Only consonant differences determine the answer."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): Hold, home and hole all contain /oʊ/. The ending consonants determine the answer."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): All options share o_e /oʊ/ and end in /n/. Only the initial consonant differs."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): Robe, road and roll all contain /oʊ/. Final /b/ alone identifies robe."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): Rule, cool and fool share /ul/, so initial /r/ alone identifies rule. 6: Fool is also a common insult."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u5",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): Shade, shake and shape share a_e /eɪ/. Only the final consonant differs."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): Side, size and site share i_e /aɪ/. Only the final consonant differs."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): Cave, game and gave all share a_e /eɪ/. The consonants determine the answer."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): Ride, hide and rice all share i_e /aɪ/. The consonants determine the answer."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): Rise, wise and wife all share i_e /aɪ/. The consonants determine the answer."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): Ride, side and hide share i_e /aɪ/ and final /d/. Only the initial consonant differs."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): Mine, mind and fine all contain /aɪ/. The consonants determine the answer without testing magic e."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): Make, may and mate all contain /eɪ/. The absence of a final consonant identifies may."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): Train, tail and trail all share ai /eɪ/. Only the consonants distinguish trail."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): Key, keep and deep all contain /i/. The consonants determine the answer without testing ee."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): told, cold, and fold all share /oʊld/. Only the initial consonant determines the answer."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): cool, pool, and fool all share oo /u/. Only the initial consonant determines the answer."
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): room, zoom, and boom all share oo /u/ in the supplied pronunciations. Only the initial consonant determines the answer."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): seek, seed, and week all contain ee /i/. Consonants alone determine the answer."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): feed, feel, and need all contain ee /i/. Consonants alone determine the answer."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u1",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): arm, art, and heart all contain /ɑɹ/. The initial and final consonants determine the answer."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): bark, dark, and mark all share ar /ɑɹ/. Only the initial consonant determines the answer."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): jar, car, and far all share ar /ɑɹ/. Only the initial consonant determines the answer."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): party is the only option beginning with /p/. The child can select it without recognizing ar /ɑɹ/."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u2",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): corn, born, and horn all share or /ɔɹ/. Only the initial consonant determines the answer."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "5 (soft): store, story, and storm all share /stɔɹ/. The ending alone determines the answer."
+    },
+    {
+     "n": 4,
+     "ok": false,
+     "why": "5 (soft): snore, score, and store all share /ɔɹ/. Only the initial blend determines the answer."
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u3",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "5 (soft): better, butter, and letter all end in er /ɚ/. The first syllable determines the answer."
+    },
+    {
+     "n": 3,
+     "ok": false,
+     "why": "1, 5: work spells /ɝ/ with or after w, outside the specified er·ir·ur patterns. All three options share /wɝ/ and differ only in their final consonant."
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": false,
+     "why": "5 (soft): matter, master, and mutter all end in er /ɚ/. The preceding vowel or consonant distinguishes them."
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "5 (soft): born, corn, and horn all share or /ɔɹ/. Only the initial consonant determines the answer."
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "1: world spells /ɝ/ with or after w. This falls outside the referenced er·ir·ur rule and the level's regular or /ɔɹ/ pattern."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

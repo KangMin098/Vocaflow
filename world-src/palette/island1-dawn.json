@@ -1,0 +1,43 @@
+{
+  "id": "island1-dawn",
+  "note": "섬 1 새벽 팔레트. 값은 sRGB 16진. 2D 원화(Vocaflow-play-papercut story/masters · ref-pip · ref-props)에서 눈으로 뽑았다. 색 낱말(red·blue)은 여기 이름으로 쓴다.",
+  "colors": {
+    "red": "#E2352C",
+    "red-dark": "#B8241E",
+    "blue": "#2F6FD0",
+    "blue-light": "#5FA8E8",
+    "sky": "#8CCBF0",
+    "green": "#5DB82E",
+    "green-dark": "#2E8B3E",
+    "green-deep": "#1F6B30",
+    "leaf": "#7CCB34",
+    "yellow": "#F7C531",
+    "yellow-light": "#FADB6A",
+    "orange": "#F08A2A",
+    "orange-light": "#F6A84C",
+    "orange-dark": "#C8601A",
+    "pink": "#F28CA2",
+    "pink-deep": "#E35A7C",
+    "rose": "#F2777F",
+    "cream": "#F5ECD8",
+    "white": "#FBF6EC",
+    "brown": "#9A5A30",
+    "brown-light": "#C98A52",
+    "card": "#C99A62",
+    "wood": "#D9A66B",
+    "wood-dark": "#A8693A",
+    "navy": "#2A3768",
+    "purple": "#7A43A6",
+    "ink": "#3B2A22",
+    "grey": "#B9B2A6",
+    "peach": "#F6D9C2",
+    "wall": "#F3DCC4",
+    "floor": "#D9B27E"
+  },
+  "light": {
+    "world": "#F4E6D6",
+    "world_strength": 0.55,
+    "window": { "color": "#FFF4E6", "energy": 60, "size": 1.6 },
+    "lamp": { "color": "#FFE2B8", "energy": 18 }
+  }
+}

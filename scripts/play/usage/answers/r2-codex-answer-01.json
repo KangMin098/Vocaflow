@@ -1,0 +1,152 @@
+{
+ "chunk": 1,
+ "books": [
+  {
+   "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "1~5쪽에서 애벌레가 해가 나거나 비가 올 때 채소와 콩, 옥수수를 먹는다. 그림을 보며 날씨와 먹이를 짚어 이야기하기 좋다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ],
+      "mode": null
+     }
+    },
+    "aloud": {
+     "verdict": "agree"
+    },
+    "read": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "0쪽은 짧은 두 문장이고 1~5쪽은 한 문장씩이다. 'She eats'가 반복되며 날씨와 먹이를 그림으로 연결하기 쉽다."
+   }
+  },
+  {
+   "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "0~5쪽에서 물가로 모이는 동물의 종류와 수를 그림으로 짚고, 6~7쪽에서 사자와 함께 물을 마시는 동물을 찾아볼 수 있다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ],
+      "mode": null
+     }
+    },
+    "aloud": {
+     "verdict": "agree"
+    },
+    "read": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": false,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "6쪽만 짧은 세 문장이고 나머지는 한 문장씩이다. 0~2쪽의 'going to drink water'와 3~5쪽의 수와 동물 이름을 결합한 문형이 반복되어 그림을 보며 수를 세고 듣기 좋다."
+   }
+  },
+  {
+   "book_id": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "4~9쪽에서 망고를 챙기고 계단을 내려가 학교에서 친구들과 망고를 세고 나누어 먹는 장면을 그림으로 따라갈 수 있다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ],
+      "mode": null
+     }
+    },
+    "aloud": {
+     "verdict": "disagree",
+     "why": "1쪽 'Before leaving for school'과 5~7쪽의 등교 과정에서 문장 구조가 계속 바뀐다. 숫자 9는 반복되지만 듣고 다음 말을 예상할 수 있는 문형이 부족하다.",
+     "suggest": {
+      "bands": [
+       "3-4"
+      ],
+      "mode": null
+     }
+    },
+    "read": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": false,
+    "ok": false,
+    "why": "쪽당 한두 문장이고 망고와 계단을 직접 세어 볼 수 있다. 다만 1~7쪽에서 요청, 대답, 이동을 서로 다른 문형으로 서술해 섬 1~2 아이가 반복에 기대어 듣기 어렵다."
+   }
+  },
+  {
+   "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "3~5쪽에서 곤충 세 마리가 찾아가는 꽃이 바뀌고 7~9쪽에서 꽃의 색이 달라진다. 그림을 보며 곤충을 찾고 꽃의 색과 모양을 비교하기 좋다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ],
+      "mode": null
+     }
+    },
+    "aloud": {
+     "verdict": "agree"
+    },
+    "read": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": false,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "1쪽과 3~5쪽, 11쪽은 곤충 이름을 나열해 한 문장이 길다. 다만 3~5쪽의 'fly towards'와 7~9쪽의 'I like'가 반복되고 꽃과 색을 그림으로 짚을 수 있어 읽어 주기에 적합하다."
+   }
+  },
+  {
+   "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "0~10쪽에서 머리, 다리, 손, 코 등 신체 부위를 하나씩 가리킨다. 글을 읽지 않고 그림과 자기 몸에서 같은 부위를 찾으며 이야기할 수 있다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ],
+      "mode": null
+     }
+    },
+    "aloud": {
+     "verdict": "agree"
+    },
+    "read": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "모든 쪽이 3~4낱말의 한 문장이다. 0~10쪽에서 'This is my' 뒤의 신체 부위만 바뀌어 그림을 짚으며 듣고 따라 하기 쉽다."
+   }
+  }
+ ]
+}

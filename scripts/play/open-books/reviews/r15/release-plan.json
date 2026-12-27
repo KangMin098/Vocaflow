@@ -1,0 +1,302 @@
+{
+ "plan_sha": "c36ad802a742801c310a1b658b943fc24d6a7e0447e862488834289e79420351",
+ "pass": [
+  {
+   "id": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+   "bookId": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+   "title": "Is It a Bird?",
+   "sha": "08d16afe9cbb120c7d30bf1b2ab5e2a8678a2318566e6b79b2dc6d86563b7dd7",
+   "first_course": 16,
+   "first_unit": 4
+  },
+  {
+   "id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+   "bookId": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "title": "The Sun, the Moon, and My Egg",
+   "sha": "e52626347f02c748dc508f200d609f13069b68b66f6fa53e06bd672483c82adf",
+   "first_course": 2,
+   "first_unit": 1
+  },
+  {
+   "id": "954f1ec1-1db4-45ff-bd97-483093181559",
+   "bookId": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "title": "Here Is My Box",
+   "sha": "0b202d770faaf84bc3946a4a3b5d693bf698b48ea4feab93b66083bd860a8b22",
+   "first_course": 21,
+   "first_unit": 5
+  },
+  {
+   "id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+   "bookId": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "title": "One, Two, Three",
+   "sha": "1746806a7cc3cf33ee2286db0abf3c8c76839863c53719674ef11158fc082a87",
+   "first_course": 11,
+   "first_unit": 3
+  },
+  {
+   "id": "e62cd349-880e-436f-9483-640fa0ab0930",
+   "bookId": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "title": "Pip Is Pink",
+   "sha": "7e958cec77987acc6a63232320435c02b80d31db806aed22e86fa9fc8db7d36b",
+   "first_course": 6,
+   "first_unit": 2
+  },
+  {
+   "id": "e40f918c-2afc-479d-9f0f-9b08cde14226",
+   "bookId": "1008b391-6cb1-412f-b054-974939c418f7",
+   "title": "The Sun and the Moon",
+   "sha": "51d9a197b1f1b7dfabd940c06bd5c90c4f2874841ee87af5a6ec3c39088aaba9",
+   "first_course": 96,
+   "first_unit": 20
+  },
+  {
+   "id": "2bb7acb0-64d2-4f1c-bf0a-ec164215c734",
+   "bookId": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+   "title": "One, Two, Three",
+   "sha": "78838ecac57e132db2f298869b8fad0014b2cc2646fb7f9b24f0b95af73565bd",
+   "first_course": 96,
+   "first_unit": 20
+  },
+  {
+   "id": "d76c4954-4c09-4d98-961f-b6893b2fc103",
+   "bookId": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+   "title": "The Sun and the Moon",
+   "sha": "94b0f58331f4295fe372c92dea8b4afa4814ef3aa3b1c099af1bfc471b78990b",
+   "first_course": 96,
+   "first_unit": 20
+  },
+  {
+   "id": "c1d3cc46-febb-4c6c-99a3-87d83032a624",
+   "bookId": "20d4f869-2729-45d6-8137-ca3a167b3242",
+   "title": "I Can Run",
+   "sha": "71945d03002396e5eca76533ed94ad96222c578a0e0e3d734153323a91eb595f",
+   "first_course": 96,
+   "first_unit": 20
+  },
+  {
+   "id": "b7d6e632-e82b-40bb-a6a6-648284e9c494",
+   "bookId": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "title": "The Sea and the Snow",
+   "sha": "ebeddd4911e5c9d72f1a077a107548840495823705034ad297bc014e29829210",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "d1e30ec4-58b8-4eb8-98a9-bb08f6444d89",
+   "bookId": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+   "title": "My Pencil and My Page",
+   "sha": "71a3b06c09cd568823b1ce5719ec89326ce89b9f4456838c731458b390ee75cc",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "f5e160d8-e84a-4cfe-8ee6-3838df65818c",
+   "bookId": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+   "title": "Is It a Toy?",
+   "sha": "4476d6129c2a3a8a90e2fae162b4243cc779d0122a7517b464b1a6c65f2da8c8",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "714e1cdf-ca88-434f-9858-e2389429eb63",
+   "bookId": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+   "title": "Is a Toy Inside?",
+   "sha": "117ea71e58e8abfed7fa2351dcfba737bbd44b9682dfa18e4ebe02db15f5542d",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "cc1ebcc9-b119-44cf-96d1-418253c5bdb2",
+   "bookId": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+   "title": "A Nose Inside the Box",
+   "sha": "136d7efb4d902ce140e2d2cad6a1464d9e5c3cabca6c8726b5eb6f5e8f8b46f0",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "b3e456ce-f8e4-460e-9780-8a926abe8852",
+   "bookId": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+   "title": "The Daughter Can Dance",
+   "sha": "35e54eebd680dc4e8540a40a0f9c6fe9866d7a68ccae1615e758d35ee87b32de",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "3abb9dd9-8eb3-4c3a-a992-cec79204b799",
+   "bookId": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+   "title": "Mail Is Here!",
+   "sha": "4a6c50b227660f6aa0196ba74c583fa370946d627388fd833f82ad9b644713c0",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "ee85cec3-5257-4bb7-ac60-eb0fad717163",
+   "bookId": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+   "title": "Is a Hero Here?",
+   "sha": "acf65737a0b2e8be0aa5f42d451458220e6591a4a707f562706d2a55d99b7e6d",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "a1a4645d-ce8a-427a-bb6c-bbb34d46297b",
+   "bookId": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+   "title": "Is the Ring Here?",
+   "sha": "89059bedc7392a5c40ceefe3a9d5e72ff753798eb3a5473dcc87bfd967fd68d0",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "cf08d96a-4f79-4e50-ad0a-c1f828461d51",
+   "bookId": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "title": "The King and the Camp",
+   "sha": "95c93bf1851c21fb88b824bc04fb6a300d30c9bfe9de56575e60f035d03e59ed",
+   "first_course": null,
+   "first_unit": null
+  },
+  {
+   "id": "4ae43a42-b4b8-4210-abe5-302b4e7c0147",
+   "bookId": "d9abf26c-a08d-4d9a-8351-a46d0e2d0bc5",
+   "title": "Body Friends",
+   "sha": "0ea5630b502e1608e8751a42746de42046672b8698d8be30d7f0ea0588a8ccd3",
+   "first_course": 31,
+   "first_unit": 7
+  },
+  {
+   "id": "dee511f5-8579-4069-bce6-abac2bcbb54e",
+   "bookId": "7ba74557-3f55-4fb1-b5b7-44be0508a459",
+   "title": "Feelings",
+   "sha": "4d99592b4397b8d3e7027bcf108df146879655d9210fe5b31160f9f97a52a102",
+   "first_course": 76,
+   "first_unit": 16
+  },
+  {
+   "id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+   "bookId": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "title": "Here Is My Bread",
+   "sha": "3a5ce37622b99a149ecd2efd4d4c3dc10c469da272c6f63776c5c965010df9e5",
+   "first_course": 41,
+   "first_unit": 9
+  },
+  {
+   "id": "4ccae302-e4a0-4027-9928-6b1468d3f7fe",
+   "bookId": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+   "title": "My Yellow Shoe",
+   "sha": "82e2d021277a60bcd8f02f35264e362fecc4ee3018a872fbc7d7911a89321aec",
+   "first_course": 76,
+   "first_unit": 16
+  },
+  {
+   "id": "0e8507d4-2c18-4250-9afa-51edc30c9641",
+   "bookId": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+   "title": "Sun, Rain, and Me",
+   "sha": "91e0e6408a55130d1b549addfb400cce4ebc145317b41ae43a5b55a18ab4e1f3",
+   "first_course": 76,
+   "first_unit": 16
+  },
+  {
+   "id": "3903538b-8c00-439c-b571-cd758578bf88",
+   "bookId": "e12bf339-936a-45e5-8c8a-a910649e7423",
+   "title": "My Ear",
+   "sha": "853869599af5e0d1cc8a6e25f2b695059c340817507f59a8cdb534175c196631",
+   "first_course": 96,
+   "first_unit": 20
+  },
+  {
+   "id": "4494b876-ecda-41ff-94cd-ad892bd248e9",
+   "bookId": "53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008",
+   "title": "Big and Small",
+   "sha": "1286df9fc48310cbe118fa0682d389ad109fc1e3cb680c81f44c35d29c416432",
+   "first_course": 96,
+   "first_unit": 20
+  },
+  {
+   "id": "47028155-1ebd-4191-889b-c97cf4088b9a",
+   "bookId": "81014e84-5d18-4303-9261-3d179c7b71aa",
+   "title": "My Yellow Shoe",
+   "sha": "c57a84b7a45587dec8891ec637ef2691db8af8f4e45fd617053fb4a7745e405a",
+   "first_course": 96,
+   "first_unit": 20
+  }
+ ],
+ "lines": [
+  "✓ 02ddcb49 Is It a Bird? r2 · 처음 코스 16(유닛 4·1일)",
+  "· 6190d0d2 We Are a Family: narration.clear_all",
+  "✓ 09153631 The Sun, the Moon, and My Egg r2 · 처음 코스 2(유닛 1·2일)",
+  "✓ a674b938 Here Is My Box r2 · 처음 코스 21(유닛 5·1일)",
+  "✓ 11797e99 One, Two, Three r2 · 처음 코스 11(유닛 3·1일)",
+  "✓ accd0950 Pip Is Pink r2 · 처음 코스 6(유닛 2·1일)",
+  "✓ 1008b391 The Sun and the Moon r1 · 처음 코스 96(유닛 20·1일)",
+  "✓ b642c367 One, Two, Three r1 · 처음 코스 96(유닛 20·1일)",
+  "✓ 087d8a73 The Sun and the Moon r1 · 처음 코스 96(유닛 20·1일)",
+  "✓ 20d4f869 I Can Run r1 · 처음 코스 96(유닛 20·1일)",
+  "✓ 746b9ae3 The Sea and the Snow r1 · 처음 코스 잼 없음",
+  "· e04c1db0 My Aunt and Her Album: narration.clear_all",
+  "✓ b327f77d My Pencil and My Page r1 · 처음 코스 잼 없음",
+  "✓ b522b5cf Is It a Toy? r1 · 처음 코스 잼 없음",
+  "✓ 392fa6ef Is a Toy Inside? r1 · 처음 코스 잼 없음",
+  "✓ ff36cd49 A Nose Inside the Box r1 · 처음 코스 잼 없음",
+  "✓ e4124708 The Daughter Can Dance r1 · 처음 코스 잼 없음",
+  "✓ 5764ad02 Mail Is Here! r1 · 처음 코스 잼 없음",
+  "✓ 5d79c1fa Is a Hero Here? r1 · 처음 코스 잼 없음",
+  "· 181d4732 The Girl and the Gold: narration.clear_all",
+  "· 22a38682 Is It My Hobby?: narration.clear_all",
+  "✓ a6b3439d Is the Ring Here? r1 · 처음 코스 잼 없음",
+  "· a1e1cd9e My Uncle and a Puppy: narration.clear_all",
+  "· 73e487d1 I Am a Bee: narration.clear_all",
+  "· d996e1d2 Uncle and the Puppy: narration.clear_all",
+  "· 94ad4fbb Jump at the Zoo: narration.clear_all",
+  "· a0173a12 The Woman at the Window: narration.clear_all",
+  "· 48f6e551 The Queen and the Fox: narration.clear_all",
+  "· d5de8a7e Up the Mountain: narration.clear_all",
+  "· 8525f386 The Robot and the Soup: narration.clear_all",
+  "· e92773ab A Big Zoo: narration.clear_all",
+  "· 11043d47 The Man and the Map: narration.clear_all",
+  "· 8667fb2b The Kid Can Win: narration.clear_all",
+  "· dc60408b Is It My Sock?: narration.clear_all",
+  "· 71dccc33 The Yellow Bus: narration.clear_all",
+  "· a4a4a546 I Am Mad: narration.clear_all",
+  "✓ d47d4c8a The King and the Camp r1 · 처음 코스 잼 없음",
+  "· 2138f47b The Elephant and Me: narration.clear_all",
+  "· 9792dd5d The Lion and the Letter: narration.clear_all",
+  "· 52a30c16 Sell, Sell, Sell!: narration.clear_all",
+  "· d7f4115d Show Me a Ship!: narration.clear_all",
+  "· 3b47a069 Can I Choose My Lunch?: narration.clear_all",
+  "· 185a4d4b Come and Kick!: narration.clear_all",
+  "· 3292396e Can I Pick the Gold?: narration.clear_all",
+  "· 8f60818b The Evening Song: narration.clear_all",
+  "· 34d1d4e3 Can I Draw It?: narration.clear_all",
+  "· d5ee62f1 Stop and Smile!: narration.clear_all",
+  "· 01e6b2ee I Want a Kind Friend: narration.clear_all",
+  "· b25d8240 We Plan to Travel: narration.clear_all",
+  "· 939e2e21 It Is Time to Hike: narration.clear_all",
+  "· df15f4d7 I Introduce My Robot: narration.clear_all",
+  "· d5e46d90 I Want to Play a Game: narration.clear_all",
+  "· 8fb13e5f Lunch at the Beach: narration.clear_all",
+  "· 32607d96 My Good Day: narration.clear_all",
+  "· 31eb1c00 Is the Market Far?: narration.clear_all",
+  "· eca71449 My Sport at the Store: narration.clear_all",
+  "· de6747d9 Hurry, Hurry!: narration.clear_all",
+  "· 69981517 I Want to Draw Autumn: narration.clear_all",
+  "· eb9244ad Party Day: narration.clear_all",
+  "· 3c5453c7 An Autumn Party: narration.clear_all",
+  "· e0662d8c Morning! Can You Sing?: narration.clear_all",
+  "· 0a9fbe85 Is the Puppy Home Alone?: narration.clear_all",
+  "· 9636a967 I Want Good Soup: narration.clear_all",
+  "· ed1a000e A Clean Place to Play: narration.clear_all",
+  "· 40787b43 A Nice Place to Skate: narration.clear_all",
+  "· bfbbd246 We Make a Cake: narration.clear_all",
+  "· 01f5718c A Gray Day: narration.clear_all",
+  "✓ d9abf26c Body Friends r1 · 처음 코스 31(유닛 7·1일)",
+  "· 89213c1d Count Picnic: narration.clear_all",
+  "✓ 7ba74557 Feelings r1 · 처음 코스 76(유닛 16·1일)",
+  "· d3e8c2cd Hands Help: narration.clear_all",
+  "· 529a89a3 Move Together: narration.clear_all",
+  "· baf4745b Warm Cold: narration.clear_all",
+  "✓ 4f753288 Here Is My Bread r1 · 처음 코스 41(유닛 9·1일)",
+  "✓ 81433e16 My Yellow Shoe r1 · 처음 코스 76(유닛 16·1일)",
+  "✓ 5e4215a7 Sun, Rain, and Me r1 · 처음 코스 76(유닛 16·1일)",
+  "✓ e12bf339 My Ear r1 · 처음 코스 96(유닛 20·1일)",
+  "✓ 53f314d0 Big and Small r1 · 처음 코스 96(유닛 20·1일)",
+  "✓ 81014e84 My Yellow Shoe r1 · 처음 코스 96(유닛 20·1일)"
+ ]
+}

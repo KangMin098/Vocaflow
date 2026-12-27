@@ -1,0 +1,52 @@
+{
+  "id": "story-unit-fit3-i3-l11-u4-p4",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u4/p4.png",
+  "sha256": "2cda77674dddee40b2ae04c2bd4db8c5aa053e5e1d57fce6004b2d37d1dad57a",
+  "must_show": [
+    "lion, 1, big round layered orange mane, sitting, smiling, on the meadow"
+  ],
+  "must_not_show": [
+    "music notes",
+    "other animals",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "사자 1마리",
+    "초록 풀밭 배경",
+    "연한 복숭아색 하늘 배경"
+  ],
+  "_meta": {
+    "model": "default",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u4-p4-r2.json",
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

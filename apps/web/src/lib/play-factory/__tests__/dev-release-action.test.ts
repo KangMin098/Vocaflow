@@ -12,6 +12,11 @@ describe('planDevRelease', () => {
     const p = planDevRelease(row(), SHA, 'release', pass)
     expect(p).toEqual({ ok: true, release: 'dev', elements: { level: 1, guide: {}, release: 'dev' } })
   })
+  it('계약 판 11 — 통과한 관문을 dev_gates 로 남기고 해제 때 함께 뺀다', () => {
+    const p = planDevRelease(row(), SHA, 'release', { ...pass, gates: ['read_aloud'] })
+    expect(p).toEqual({ ok: true, release: 'dev', elements: { level: 1, guide: {}, release: 'dev', dev_gates: ['read_aloud'] } })
+    expect(planDevRelease(row({ elements: { level: 1, release: 'dev', dev_gates: ['read_aloud'] } }), SHA, 'unrelease', null)).toEqual({ ok: true, release: 'prod', elements: { level: 1 } })
+  })
   it('blocks release when the gate fails or is missing', () => {
     expect(planDevRelease(row(), SHA, 'release', { ok: false, reasons: ['dev.audio.x'] })).toMatchObject({ ok: false, code: 'gate' })
     expect(planDevRelease(row(), SHA, 'release', null)).toMatchObject({ ok: false, code: 'gate' })

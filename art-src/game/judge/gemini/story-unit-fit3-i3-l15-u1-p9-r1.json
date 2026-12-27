@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l15-u1-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "사과 1개, 바나나 1개",
+    "fix": null,
+    "note": "원화와 일치하는 종이 카드 형태의 사과와 바나나가 나란히 깔끔하게 표현되었으며 문장에 불필요한 요소 없이 완벽히 부합합니다.",
+    "seen": [
+      "white card with red apple 1",
+      "white card with yellow banana 1"
+    ],
+    "gaze": "없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:32:56.159Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u1/p9.r1.png",
+    "image_sha256": "255f69c11013538473fb68f977f793ad7bb20b28e6b01867d7a05c0551fd9b4d",
+    "seconds": 8,
+    "tokens": 12175
+  }
+}

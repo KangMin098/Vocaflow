@@ -7,6 +7,7 @@ import { kidsRewardsContext, kidsRewardsEnabled, loadKidsRewards, REWARDS_ERROR 
 import { loadKidsCourse } from './load-course'
 import { ROOM_ITEMS, kidsBookIdentity, type DailyLimit, type KidsRewardsState, type KidsTimeBudget, type RoomSlot } from './rewards'
 import { playBundlesEnabled } from './bundle-server'
+import { markDailyLimitChosen } from './day-plan-server'
 
 /** Every service invocation is preceded by cookie authentication + owned child validation. */
 async function write(guardianId: string, childId: string, args: Record<string, unknown>) {
@@ -28,7 +29,7 @@ export async function reloadKidsRewards(childId: string): Promise<KidsRewardsSta
 
 export async function beginKidsCourse(childId: string, courseId: string, revision: string): Promise<void> {
   const context = await kidsRewardsContext(childId)
-  const { course } = await loadKidsCourse(courseId, revision)
+  const { course } = await loadKidsCourse(courseId, revision, childId)
   if (!course || course.revision !== revision || context.curriculumState.status !== 'course' || context.curriculumState.courseId !== courseId) throw new Error(REWARDS_ERROR)
   if (context.starts.some(row => row.course_id === courseId && row.revision === revision)) return
   if (!context.state.timeBudget.mayContinueCourse) throw new Error(REWARDS_ERROR)
@@ -62,6 +63,8 @@ export async function setKidsDailyLimit(childId: string, minutes: DailyLimit): P
   const context = await kidsRewardsContext(childId)
   if (![15, 30, 45].includes(minutes)) throw new Error(REWARDS_ERROR)
   await write(context.guardianId, childId, { p_operation: 'limit', p_index: minutes })
+  // 보호자가 직접 고른 값이 구간 기본(§3.2)보다 앞선다 — 표시 RPC 가 없는 옛 DB 에서는 조용히 넘긴다.
+  await markDailyLimitChosen((await guardianClient()).db, childId)
   const actual = await confirmed(childId, context.guardianId)
   if (actual.state.timeBudget.limitMinutes !== minutes) throw new Error(REWARDS_ERROR)
   return actual.state
@@ -70,7 +73,7 @@ export async function setKidsDailyLimit(childId: string, minutes: DailyLimit): P
 async function bookContext(childId: string, courseId: string, revision: string, readId: string) {
   if (!UUID.test(readId)) throw new Error(REWARDS_ERROR)
   const context = await kidsRewardsContext(childId)
-  const { course } = await loadKidsCourse(courseId, revision)
+  const { course } = await loadKidsCourse(courseId, revision, childId)
   const progress = context.progress.find(row => row.course_id === courseId && row.revision === revision)
   if (!course || course.revision !== revision || (!playBundlesEnabled() && context.curriculumState.courseId !== courseId && (!progress || progress.activity_index < course.activities.findIndex(activity => activity.kind === 'book')))) throw new Error(REWARDS_ERROR)
   const identity = kidsBookIdentity(course)

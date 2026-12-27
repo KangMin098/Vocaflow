@@ -1,0 +1,632 @@
+{
+ "source": "play-open-books-r13 unit-fit (fixed ids)",
+ "directions": [
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "title": "The King and the Camp",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see a king.",
+     "say_text": "I see a king.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "He is a happy king.",
+     "say_text": "He is a happy king.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a coat.",
+     "say_text": "Here is a coat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It is a blue coat.",
+     "say_text": "It is a blue coat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a camera.",
+     "say_text": "Here is a camera.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "It is blue.",
+     "say_text": "It is blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see candy.",
+     "say_text": "I see candy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is pink and yellow.",
+     "say_text": "It is pink and yellow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a card.",
+     "say_text": "Here is a card.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "It is red and pink.",
+     "say_text": "It is red and pink.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a key.",
+     "say_text": "Here is a key.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "It is a yellow key.",
+     "say_text": "It is a yellow key.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I see a kitchen.",
+     "say_text": "I see a kitchen.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Is a cake here?",
+     "say_text": "Is a cake here?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I see the kitchen and a cake.",
+     "say_text": "I see the kitchen and a cake.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Here is the camp.",
+     "say_text": "Here is the camp.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I see a yellow tent.",
+     "say_text": "I see a yellow tent.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "I see the king and a tent.",
+     "say_text": "I see the king and a tent.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "He is happy!",
+     "say_text": "He is happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 2,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "title": "The Elephant and Me",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I see an elephant.",
+     "say_text": "I see an elephant.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "It is a happy elephant.",
+     "say_text": "It is a happy elephant.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "He can exercise.",
+     "say_text": "He can exercise.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "He is happy!",
+     "say_text": "He is happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see the elephant.",
+     "say_text": "I see the elephant.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I see its ears and eyes.",
+     "say_text": "I see its ears and eyes.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "He can run.",
+     "say_text": "He can run.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "He runs and runs!",
+     "say_text": "He runs and runs!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "He can run.",
+     "say_text": "He can run.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p04s1"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I see the end!",
+     "say_text": "I see the end!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a cup of water.",
+     "say_text": "I see a cup of water.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "The water is blue.",
+     "say_text": "The water is blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "He can sleep.",
+     "say_text": "He can sleep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "The end!",
+     "say_text": "The end!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [
+    "p04s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 2,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+   "title": "The Lion and the Letter",
+   "flavor": "call_response",
+   "line": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    },
+    {
+     "id": "c3",
+     "name": "인물 3",
+     "voice": "Zephyr"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a letter!",
+     "say_text": "Here is a letter!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Is the lion at the farm?",
+     "say_text": "Is the lion at the farm?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I see green grass.",
+     "say_text": "I see green grass.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Is the lion here?",
+     "say_text": "Is the lion here?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I see a lady.",
+     "say_text": "I see a lady.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "The lady is happy.",
+     "say_text": "The lady is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I see a yellow hat.",
+     "say_text": "I see a yellow hat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Is the lion at the lake?",
+     "say_text": "Is the lion at the lake?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I see a blue lake.",
+     "say_text": "I see a blue lake.",
+     "kind": "statement",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Is the lion at the fire?",
+     "say_text": "Is the lion at the fire?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "The fire is hot!",
+     "say_text": "The fire is hot!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I see food.",
+     "say_text": "I see food.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I see rice and an egg.",
+     "say_text": "I see rice and an egg.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is the lion!",
+     "say_text": "Here is the lion!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "The lion is happy.",
+     "say_text": "The lion is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "I see the lion and the letter.",
+     "say_text": "I see the lion and the letter.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "I see a face.",
+     "say_text": "I see a face.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "It is a happy face!",
+     "say_text": "It is a happy face!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 2,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "title": "Sell, Sell, Sell!",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "The boy can sell juice.",
+     "say_text": "The boy can sell juice.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "The girl is happy.",
+     "say_text": "The girl is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I see a pen.",
+     "say_text": "I see a pen.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It is a blue pen.",
+     "say_text": "It is a blue pen.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a bell.",
+     "say_text": "I see a bell.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "It is a yellow bell.",
+     "say_text": "It is a yellow bell.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I see a neck!",
+     "say_text": "I see a neck!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is yellow and brown.",
+     "say_text": "It is yellow and brown.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I see two boys.",
+     "say_text": "I see two boys.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "The boy in blue is happy!",
+     "say_text": "The boy in blue is happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see rain and a boy.",
+     "say_text": "I see rain and a boy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "He is wet.",
+     "say_text": "He is wet.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "He is wet, but he is happy!",
+     "say_text": "He is wet, but he is happy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 2,
+   "own_story": true
+  }
+ ]
+}

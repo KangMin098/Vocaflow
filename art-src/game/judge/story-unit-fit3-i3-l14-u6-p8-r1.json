@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l14-u6-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 나무색 침대(둥근 기둥 장식) 하나에 파란 이불·흰 베개, 비어 있고 가지런하다. 바닥 띠·버터 노랑 배경 동일, 누운 이·달·별·등·협탁·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "침대 1(파란 이불, 흰 베개, 빈 침대)",
+      "바닥",
+      "버터 노랑 배경"
+    ],
+    "gaze": "인물 없음 — 대상 하나만 있는 쪽."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p8.r1.png",
+    "image_sha256": "627a820803c70f0782aa4c73f0a5937eccae84e8e142631721b473e840932521",
+    "list": {
+      "must": [
+        "one bed with a blue blanket",
+        "the bed is empty"
+      ],
+      "not": [
+        "anyone sleeping in the bed",
+        "a moon or stars",
+        "a lamp or nightstand",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+        "road = one gray paper road curving across the ground strip",
+        "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+        "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+        "juice = one clear paper glass of orange juice",
+        "bed = one small wooden bed with a blue blanket and a white pillow",
+        "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

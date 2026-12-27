@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l14-u1-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화(sun master)와 동일한 형태와 색상의 노란 해가 하늘 중앙에 정확히 표현되어 있으며, 책의 앞 쪽 배경과도 완벽히 이어집니다.",
+    "seen": [
+      "yellow sun 1",
+      "green paper meadow",
+      "blue paper sky"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:11:48.594Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p5.r1.png",
+    "image_sha256": "ad9bde2ae0d255ccc94263042997c0f5ebb823854ec83d1650be93d786ad1938",
+    "seconds": 10,
+    "tokens": 11012
+  }
+}

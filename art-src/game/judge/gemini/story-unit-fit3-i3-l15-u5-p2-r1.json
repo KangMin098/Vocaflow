@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u5-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 엄마 아홀로틀이 설계대로 왼쪽 아래를 바라보며 미소 짓고 있고, 불필요한 대상 없이 배경 및 종이 질감이 앞선 쪽들과 완벽히 일치합니다.",
+    "seen": [
+      "엄마 아홀로틀 상반신 1"
+    ],
+    "gaze": "엄마 아홀로틀이 왼쪽 아래를 다정하게 내려다보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:34:28.244Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p2.r1.png",
+    "image_sha256": "50a43043aa866210bf68a1314b72aada60b25144567b47b79ab2d81e418797d5",
+    "seconds": 11,
+    "tokens": 11377
+  }
+}

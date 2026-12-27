@@ -1,0 +1,20 @@
+{
+ "books": 20,
+ "pages": 171,
+ "bytes": 1274412,
+ "insert_sha256": "5a0352ba873dcc42fad00a5bb026eecd848af1f38dbac718451ce5f436cbb79b",
+ "rollback_sha256": "e248145a18d357f4c1ceea2a6d74bd161795abe23eae41eedb9c1e5b66a1b83a",
+ "uploads_sha256": "3fa24ac969b33e6b700a1962d465c62693f357b5cff9f85809961d5117bdc4cb",
+ "narration": {
+  "requests": 81,
+  "segments": 294,
+  "seconds": 1273,
+  "minutes": 21.2,
+  "audioTokens": 31815,
+  "dollars": 0.29,
+  "max_sentences_per_request": 4,
+  "reused_from_ledger": 19,
+  "rejected": [],
+  "scope_sha": "69c124986b67ed49f0a0ffa910bc28b08ddf1a7bf48b989c0f846688f053ac84"
+ }
+}

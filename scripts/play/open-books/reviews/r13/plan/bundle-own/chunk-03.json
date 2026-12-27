@@ -1,0 +1,1065 @@
+{
+ "items": [
+  {
+   "bookId": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+   "title": "Stop and Smile!",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is a camera. Stand and smile!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Stop, cat! Stay and smile."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Stop, dog! The dog is happy."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Swim, fish! Swim and smile!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Stop, monkey! Stay and smile."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Stop, rabbit! Stand and smile."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Stop, family! Stand, stay, and smile!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Speak, baby! The baby is happy."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Stop and smile! This is a happy face."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "baby",
+    "cat",
+    "dog",
+    "family",
+    "fish",
+    "happy",
+    "i",
+    "is",
+    "speak",
+    "stand",
+    "stay",
+    "stop",
+    "swim",
+    "the",
+    "this"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "baby",
+    "camera",
+    "cat",
+    "dog",
+    "face",
+    "family",
+    "fish",
+    "happy",
+    "monkey",
+    "rabbit",
+    "smile",
+    "speak",
+    "stand",
+    "stay",
+    "stop",
+    "swim",
+    "the",
+    "this"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "baby",
+     "page": 8
+    },
+    {
+     "word": "camera",
+     "page": 1
+    },
+    {
+     "word": "face",
+     "page": 9
+    },
+    {
+     "word": "family",
+     "page": 7
+    },
+    {
+     "word": "happy",
+     "page": 3
+    },
+    {
+     "word": "smile",
+     "page": 1
+    },
+    {
+     "word": "speak",
+     "page": 8
+    },
+    {
+     "word": "stand",
+     "page": 1
+    },
+    {
+     "word": "stay",
+     "page": 2
+    },
+    {
+     "word": "stop",
+     "page": 2
+    },
+    {
+     "word": "swim",
+     "page": 4
+    },
+    {
+     "word": "this",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+   "title": "Show Me a Ship!",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Dad, can you show me a ship? Can we watch a ship?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Is it a ship? It is a fish."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Is it a ship? It is a yellow duck."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Is it a ship? It is a train."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Is it a ship? It is a truck."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Is it a ship? It is a yellow shoe."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Is it a ship? It is a chocolate cookie."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Is it a ship? It is a boat!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Dad, is a boat a ship? Can we watch it?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "boat",
+    "can",
+    "dad",
+    "fish",
+    "i",
+    "is",
+    "it",
+    "shoe",
+    "show",
+    "train",
+    "watch",
+    "we",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "boat",
+    "can",
+    "cookie",
+    "dad",
+    "duck",
+    "fish",
+    "it",
+    "shoe",
+    "show",
+    "train",
+    "truck",
+    "watch",
+    "we",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "boat",
+     "page": 8
+    },
+    {
+     "word": "cookie",
+     "page": 7
+    },
+    {
+     "word": "dad",
+     "page": 1
+    },
+    {
+     "word": "shoe",
+     "page": 6
+    },
+    {
+     "word": "show",
+     "page": 1
+    },
+    {
+     "word": "train",
+     "page": 4
+    },
+    {
+     "word": "truck",
+     "page": 5
+    },
+    {
+     "word": "watch",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "de6747d9-c597-44c6-be11-04d415c116db",
+   "title": "Hurry, Hurry!",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Look at the clock! I need to hurry."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "First, I need my blue sock. Hurry, hurry!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I need my yellow shoe. Hurry, hurry!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I need my blue jacket. Hurry, hurry!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I need my green hat. Hurry, hurry!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I need my green bag. I remember the book!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I need to return the book. Look at the green cover!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a yellow bus. Hurry, hurry!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Wait! I need my shirt first!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "at",
+    "bag",
+    "blue",
+    "book",
+    "bus",
+    "first",
+    "green",
+    "hat",
+    "i",
+    "look",
+    "need",
+    "remember",
+    "see",
+    "shoe",
+    "the",
+    "to",
+    "wait",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "at",
+    "bag",
+    "blue",
+    "book",
+    "bus",
+    "clock",
+    "cover",
+    "first",
+    "green",
+    "hat",
+    "hurry",
+    "i",
+    "jacket",
+    "look",
+    "need",
+    "remember",
+    "return",
+    "see",
+    "shirt",
+    "shoe",
+    "sock",
+    "the",
+    "to",
+    "wait",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "at",
+     "page": 1
+    },
+    {
+     "word": "bag",
+     "page": 6
+    },
+    {
+     "word": "book",
+     "page": 6
+    },
+    {
+     "word": "bus",
+     "page": 8
+    },
+    {
+     "word": "clock",
+     "page": 1
+    },
+    {
+     "word": "cover",
+     "page": 7
+    },
+    {
+     "word": "hat",
+     "page": 5
+    },
+    {
+     "word": "hurry",
+     "page": 1
+    },
+    {
+     "word": "jacket",
+     "page": 4
+    },
+    {
+     "word": "look",
+     "page": 1
+    },
+    {
+     "word": "need",
+     "page": 1
+    },
+    {
+     "word": "remember",
+     "page": 6
+    },
+    {
+     "word": "return",
+     "page": 7
+    },
+    {
+     "word": "shirt",
+     "page": 9
+    },
+    {
+     "word": "shoe",
+     "page": 3
+    },
+    {
+     "word": "sock",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "wait",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "bookId": "df15f4d7-3724-43c5-be1a-e53c97565347",
+   "title": "I Introduce My Robot",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my robot. I want to introduce my robot!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "My robot is happy. I believe it can compute!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This is a clock. I believe the robot can tell the time."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "This is a map. I think the robot can use the map."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "This is a camera. Can the robot use a camera?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "This is a cake. Can the robot make a cake?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "The moon and a star! I believe in the future."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A boy and a robot! They are happy."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I like my robot. It is my friend!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "boy",
+    "can",
+    "friend",
+    "future",
+    "happy",
+    "i",
+    "in",
+    "is",
+    "it",
+    "like",
+    "make",
+    "map",
+    "moon",
+    "star",
+    "tell",
+    "the",
+    "they",
+    "think",
+    "this",
+    "time",
+    "to",
+    "use",
+    "want"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "believe",
+    "boy",
+    "cake",
+    "camera",
+    "can",
+    "clock",
+    "friend",
+    "future",
+    "happy",
+    "i",
+    "in",
+    "it",
+    "like",
+    "make",
+    "map",
+    "moon",
+    "robot",
+    "star",
+    "tell",
+    "the",
+    "they",
+    "think",
+    "this",
+    "time",
+    "to",
+    "use",
+    "want"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "believe",
+     "page": 2
+    },
+    {
+     "word": "boy",
+     "page": 8
+    },
+    {
+     "word": "cake",
+     "page": 6
+    },
+    {
+     "word": "camera",
+     "page": 5
+    },
+    {
+     "word": "clock",
+     "page": 3
+    },
+    {
+     "word": "friend",
+     "page": 9
+    },
+    {
+     "word": "future",
+     "page": 7
+    },
+    {
+     "word": "happy",
+     "page": 2
+    },
+    {
+     "word": "in",
+     "page": 7
+    },
+    {
+     "word": "like",
+     "page": 9
+    },
+    {
+     "word": "make",
+     "page": 6
+    },
+    {
+     "word": "map",
+     "page": 4
+    },
+    {
+     "word": "moon",
+     "page": 7
+    },
+    {
+     "word": "robot",
+     "page": 1
+    },
+    {
+     "word": "star",
+     "page": 7
+    },
+    {
+     "word": "tell",
+     "page": 3
+    },
+    {
+     "word": "they",
+     "page": 8
+    },
+    {
+     "word": "think",
+     "page": 4
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "time",
+     "page": 3
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "use",
+     "page": 4
+    },
+    {
+     "word": "want",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+   "title": "Party Day",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I want a party! Are we ready?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Mom, are you busy? I want a party!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a bank. We need money!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a cake. Can we buy the cake?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see pink and yellow candy. Can we buy it?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see orange juice. Can we buy it?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a brown dog. Is the dog lazy?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A dog and a cake! I think we are ready."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "brown",
+    "busy",
+    "buy",
+    "can",
+    "dog",
+    "i",
+    "is",
+    "it",
+    "mom",
+    "money",
+    "need",
+    "orange",
+    "pink",
+    "ready",
+    "see",
+    "the",
+    "think",
+    "want",
+    "we",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bank",
+    "brown",
+    "busy",
+    "buy",
+    "cake",
+    "can",
+    "candy",
+    "dog",
+    "i",
+    "it",
+    "juice",
+    "lazy",
+    "mom",
+    "money",
+    "need",
+    "orange",
+    "party",
+    "pink",
+    "ready",
+    "see",
+    "the",
+    "think",
+    "want",
+    "we",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bank",
+     "page": 3
+    },
+    {
+     "word": "busy",
+     "page": 2
+    },
+    {
+     "word": "buy",
+     "page": 4
+    },
+    {
+     "word": "cake",
+     "page": 4
+    },
+    {
+     "word": "candy",
+     "page": 5
+    },
+    {
+     "word": "juice",
+     "page": 6
+    },
+    {
+     "word": "lazy",
+     "page": 7
+    },
+    {
+     "word": "mom",
+     "page": 2
+    },
+    {
+     "word": "money",
+     "page": 3
+    },
+    {
+     "word": "need",
+     "page": 3
+    },
+    {
+     "word": "party",
+     "page": 1
+    },
+    {
+     "word": "ready",
+     "page": 1
+    },
+    {
+     "word": "think",
+     "page": 8
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "eca71449-b364-4dfc-8b77-f05774bca81a",
+   "title": "My Sport at the Store",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Can we go to the sports store? I want to play!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a soccer ball. Is soccer my sport?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a red ball. Can I kick it far?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see red skis. Can I ski?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a blue coat. I need a warm coat to ski."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a box. Is a board inside?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a yellow shoe. Can I skate?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a blue helmet. I need it, of course!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "A box and a helmet! I want to skate on a board!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "blue",
+    "can",
+    "course",
+    "far",
+    "go",
+    "i",
+    "inside",
+    "is",
+    "it",
+    "need",
+    "of",
+    "on",
+    "play",
+    "red",
+    "see",
+    "shoe",
+    "sport",
+    "store",
+    "the",
+    "to",
+    "want",
+    "we",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "ball",
+    "blue",
+    "board",
+    "box",
+    "can",
+    "coat",
+    "course",
+    "far",
+    "go",
+    "helmet",
+    "i",
+    "inside",
+    "it",
+    "kick",
+    "need",
+    "of",
+    "on",
+    "play",
+    "red",
+    "see",
+    "shoe",
+    "ski",
+    "skis",
+    "soccer",
+    "sport",
+    "sports",
+    "store",
+    "the",
+    "to",
+    "want",
+    "warm",
+    "we",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ball",
+     "page": 2
+    },
+    {
+     "word": "board",
+     "page": 6
+    },
+    {
+     "word": "box",
+     "page": 6
+    },
+    {
+     "word": "coat",
+     "page": 5
+    },
+    {
+     "word": "course",
+     "page": 8
+    },
+    {
+     "word": "far",
+     "page": 3
+    },
+    {
+     "word": "go",
+     "page": 1
+    },
+    {
+     "word": "helmet",
+     "page": 8
+    },
+    {
+     "word": "inside",
+     "page": 6
+    },
+    {
+     "word": "kick",
+     "page": 3
+    },
+    {
+     "word": "need",
+     "page": 5
+    },
+    {
+     "word": "of",
+     "page": 8
+    },
+    {
+     "word": "on",
+     "page": 9
+    },
+    {
+     "word": "play",
+     "page": 1
+    },
+    {
+     "word": "shoe",
+     "page": 7
+    },
+    {
+     "word": "ski",
+     "page": 4
+    },
+    {
+     "word": "skis",
+     "page": 4
+    },
+    {
+     "word": "soccer",
+     "page": 2
+    },
+    {
+     "word": "sport",
+     "page": 1
+    },
+    {
+     "word": "sports",
+     "page": 1
+    },
+    {
+     "word": "store",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "warm",
+     "page": 5
+    },
+    {
+     "word": "we",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

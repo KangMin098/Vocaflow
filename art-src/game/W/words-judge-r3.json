@@ -1,0 +1,21 @@
+{
+  "small": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "big",
+    "fix": "Make the small thing the only hero: one tiny paper ant alone at the center on a tiny grey pebble, with wide empty space around it and no large object in frame (or three same-colour paper pebbles in a row, big-medium-small, with only the smallest one in front and lit). Never put a huge object beside it.",
+    "note": "Paper, light, original style, no text and edges (4x on dark and teal, no border pixels, no holes) are all clean, but the huge tan boulder fills about 80% of the frame and the ant only about 6%. Next to big.png this is the same 'huge thing + tiny bug' layout, so a child hearing 'big' could fairly pick it. The tan/brown faceted lump is a weaker echo of brown/bread."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent",
+    "round": "words-r3",
+    "date": "2026-12-22"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "chunk": 1,
+  "books": [
+    {
+      "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~8쪽의 짧은 수 세기 문답과 고양이 행동 묘사가 반복된다. 9~10쪽의 구조 장면과 대화도 짧고 구체적이다."
+      }
+    },
+    {
+      "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "1~12쪽에서 동물이 늘어나는 장면과 How many 문답, 덧셈식이 번갈아 나온다. 짧은 운율과 그림 속 개체 수가 이해를 돕는다."
+      }
+    },
+    {
+      "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~7쪽 모두 동물의 다리 수를 한 문장으로 나타낸다. has … legs와 too가 반복되어 그림을 보며 따라 세기 쉽다."
+      }
+    },
+    {
+      "book_id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1~6쪽에서 두 개가 정원에서 놀고, 공원을 달리고, 개울을 뛰어넘고, 집에서 잠드는 행동을 그림 중심으로 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽마다 한두 문장이고 1~5쪽에서 두 개의 놀이와 이동을 구체적으로 묘사한다. They can과 like to가 반복된다."
+      }
+    },
+    {
+      "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      }
+    },
+    {
+      "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "disagree",
+          "why": "580낱말로 섬 3~4의 350낱말 상한을 넘는다. 12쪽의 긴 대화와 15쪽의 열 가지 활동까지 포함하므로 10쪽 뒤에서 나누어 읽는 것이 적절하다.",
+          "suggest": {
+            "bands": [
+              "3-4",
+              "5-6",
+              "open"
+            ],
+            "mode": "split"
+          }
+        }
+      }
+    },
+    {
+      "book_id": "ad41a3ae-05e5-4069-8d56-63500541b120",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "4쪽의 bride price in Uganda와 6쪽의 a source of security는 그림만으로 뜻을 짚기 어려워 문화와 개념 설명이 필요하다.",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": false,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "3·5쪽의 동물 울음소리 문형은 반복되지만 4쪽의 혼인 풍습과 6쪽의 집을 지키는 역할은 추상적인 표현으로 제시된다."
+      }
+    },
+    {
+      "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "4~8쪽의 o-n-l-y m-e와 Amos Quito는 철자와 발음에 의존하는 말장난이다. 5~6쪽의 긴 설명도 섬 1~2에서 듣고 이해하기 어렵다.",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "1~7쪽에서 정체를 묻는 문답이 반복되지만 5~6쪽과 9쪽에는 긴 문장이나 여러 발화가 나온다. 8쪽의 이름과 mosquito의 발음 관계가 핵심이다."
+      }
+    },
+    {
+      "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "1~3쪽에서 이야기 소재를 소개하는 문형이 반복되고 4~6쪽은 호랑이가 구덩이에 빠졌다가 구출되는 장면이다. 마지막 쪽을 제외하면 한두 문장으로 짧다."
+      }
+    },
+    {
+      "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "0~6쪽에서 can … but it cannot … 문형이 한 문장씩 반복된다. 앞쪽에서 못 한다고 한 동작을 다음 동물이 보여 주는 구조라 듣고 예측하기 쉽다."
+      }
+    },
+    {
+      "book_id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "4~5쪽의 비밀 언어 비유와 10~12쪽의 코딩 활용 설명은 그림 속 사물과 코딩의 관계를 별도로 이해해야 한다. 12쪽은 수식어와 열거가 길다.",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": false,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "대부분 한 문장이고 6~7쪽의 can code가 반복되지만, 코딩이라는 추상 개념과 여러 기술의 관계가 중심이어서 장면만으로 뜻을 따라가기 어렵다."
+      }
+    },
+    {
+      "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~7쪽의 하늘, 잎, 바나나, 우산은 색을 찾아 비교하기 좋은 소재다. 특히 5쪽의 익은 바나나와 덜 익은 바나나는 글 없이도 색 차이를 이야기할 수 있다.",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽마다 한두 문장이고 Why is 또는 Why are로 시작하는 색깔 질문이 반복된다. 9쪽의 철분 설명은 도움이 필요하지만 대부분 눈에 보이는 사물과 색을 연결한다."
+      }
+    }
+  ]
+}

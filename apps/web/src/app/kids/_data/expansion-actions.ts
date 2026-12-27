@@ -41,7 +41,7 @@ async function write(childId: string, args: Record<string,unknown>): Promise<Pla
 }
 export async function setPlayBookFavorite(childId: string, bookId: string, favorite: boolean): Promise<PlayExpansionState> {
   await context(childId)
-  const catalog = await loadPlayCatalog()
+  const catalog = await loadPlayCatalog(childId)
   if (typeof favorite !== 'boolean' || !catalog.courses.some(course => { try { return kidsBookIdentity(course).bookId===bookId } catch {return false} })) throw new Error(errorMessage)
   const actual=await write(childId,{p_operation:'favorite',p_key:bookId,p_value:favorite})
   if (actual.favorites.includes(bookId)!==favorite) throw new Error(errorMessage)
@@ -62,7 +62,7 @@ export async function openPlayPraise(childId: string,praiseId:string):Promise<Pl
 export async function setPlayLevel(childId:string,levelId:string,requestId:string):Promise<PlayExpansionState> {
   if (!UUID.test(requestId)) throw new Error(errorMessage)
   await context(childId)
-  if (!(await loadPlayCatalog()).islands.flatMap(island=>island.levels).some(level=>level.id===levelId)) throw new Error(errorMessage)
+  if (!(await loadPlayCatalog(childId)).islands.flatMap(island=>island.levels).some(level=>level.id===levelId)) throw new Error(errorMessage)
   const actual=await write(childId,{p_operation:'level',p_key:levelId,p_request:requestId})
   if (!actual.adjustments.some(row=>row.id===requestId&&row.levelId===levelId)) throw new Error(errorMessage)
   return actual
@@ -70,7 +70,7 @@ export async function setPlayLevel(childId:string,levelId:string,requestId:strin
 export async function loadPlayAssessment(childId:string,kind:'placement'|'promotion',levelId?:string):Promise<PlayAssessment|null> {
   const context=await kidsCurriculumContext(childId)
   if (!playBundlesEnabled() || !['placement','promotion'].includes(kind)) throw new Error(errorMessage)
-  const catalog=await loadPlayCatalog(), levels=catalog.islands.flatMap(island=>island.levels)
+  const catalog=await loadPlayCatalog(childId), levels=catalog.islands.flatMap(island=>island.levels)
   const level=levels.find(level=>level.id===levelId)??(levelId?undefined:levels[0])
   if (!level) return null
   const unitId=level.unitIds.at(-1)!
@@ -79,7 +79,7 @@ export async function loadPlayAssessment(childId:string,kind:'placement'|'promot
     const perfect=context.quizzes.filter(row=>level.unitIds.includes(row.unit_id)&&row.attempt_no===1&&!row.assisted&&row.score===5)
     if (!full&&new Set(perfect.map(row=>row.unit_id)).size<3) return null
   }
-  const quiz=await loadKidsUnitQuiz(unitId)
+  const quiz=await loadKidsUnitQuiz(unitId,undefined,childId)
   if (!quiz.quiz) return null
   const state=await loadPlayExpansion(childId)
   if (!state.available) throw new Error(errorMessage)
@@ -93,7 +93,7 @@ export async function submitPlayAssessment(childId:string,assessmentId:string,an
   const assessment=await loadPlayAssessment(childId,kind as 'placement'|'promotion',levelId)
   const prior=(await loadPlayExpansion(childId)).assessments.find(row=>row.id===assessmentId)
   if (!assessment||(!prior&&assessment.id!==assessmentId)||assessment.quiz.revision!==revision) throw new Error(errorMessage)
-  const quiz=catalogQuiz(await loadPlayCatalog(),assessment.quiz.unitId,revision)
+  const quiz=catalogQuiz(await loadPlayCatalog(childId),assessment.quiz.unitId,revision)
   if (!quiz) throw new Error(errorMessage)
   const grade=gradeKidsQuiz(quiz.questions,answers)
   const actual=await write(childId,{p_operation:'assessment',p_key:assessmentId,p_answers:grade.answers})

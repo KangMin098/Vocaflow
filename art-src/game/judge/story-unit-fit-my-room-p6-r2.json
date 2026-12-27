@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-my-room-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "原画と同じ形・比率・色のオレンジ色の縞猫が、中央に大きく座っている。紙の質感と暖かな光も基準に合い、余分な対象や文字は見当たらない。",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

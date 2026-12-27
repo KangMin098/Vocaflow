@@ -6,10 +6,14 @@ import type { KidsActivity } from './contracts'
 import { Moru } from './Moru'
 
 import { ACTIVITY_REGISTRY } from './activities/registry'
+import { usePaperScreen } from './papercut/screen-context'
+import { PaperInvitation } from './papercut/PaperFrame'
 
 /** Preview the action, never the answer of an independent listening question. */
 export function ActivityInvitation({ activity, onStart, busy }: { activity: KidsActivity; onStart: () => void; busy: boolean }) {
+  const paper = usePaperScreen() !== null
   const Icon = ACTIVITY_REGISTRY[activity.kind].Icon
+  if (paper) return <PaperInvitation activity={activity} onStart={onStart} busy={busy} />
   return <div className="kids-invitation" data-kind={activity.kind} data-testid="kids-activity-invitation">
     <div className="kids-invitation-art" aria-hidden="true">
       <span className="kids-invitation-ring" />

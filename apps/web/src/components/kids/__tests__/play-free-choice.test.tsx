@@ -20,8 +20,33 @@ function render(props: Partial<ComponentProps<typeof PlayFreeChoice>> = {}) { ac
 function button(label: string) { const value = Array.from(host.querySelectorAll<HTMLButtonElement>('button')).find(node => node.getAttribute('aria-label') === label); if (!value) throw new Error(`Missing ${label}`); return value }
 function click(label: string) { act(() => button(label).click()) }
 describe('published free choice and bounded practice', () => {
+  it('offers picture speaking only for completed course revisions and revokes it when eligibility disappears', () => {
+    const illustrated = { ...sun, picture: { src: '/kids/media/test/words.webp', x: 0, y: 0, columns: 4 as const, rows: 4 as const } }
+    const completed: KidsCourse = { ...courses[0], activities: [{ id: 'pic', kind: 'picture-card', words: [illustrated], instruction: 'see', instructionAudio: audio }] }
+    const eligible = [{ id: completed.id, revision: completed.revision }]
+    render({ courses: [completed], speechPracticeCourses: eligible })
+    click('그림 보고 말하기 연습')
+    click('그림 보고 말하기 연습 1')
+    expect(activityProps?.activity.kind).toBe('say-picture')
+    expect(play).not.toHaveBeenCalledWith(illustrated.audio)
+    expect(activityProps?.onBookBegin).toBeUndefined()
+    expect(activityProps?.onBookPage).toBeUndefined()
+    render({ courses: [completed], speechPracticeCourses: [...eligible] })
+    expect(host.querySelector('[aria-label="테스트 활동 마치기"]')).not.toBeNull()
+    render({ courses: [completed], speechPracticeCourses: [] })
+    expect(host.querySelector('[aria-label="테스트 활동 마치기"]')).toBeNull()
+    expect(host.querySelector('[aria-label="그림 보고 말하기 연습"]')).toBeNull()
+  })
+  it('does not add synthetic speaking to the challenge or to an uncompleted revision', () => {
+    const illustrated = { ...sun, picture: { src: '/kids/media/test/words.webp', x: 0, y: 0, columns: 4 as const, rows: 4 as const } }
+    const completed: KidsCourse = { ...courses[0], activities: [{ id: 'pic', kind: 'picture-card', words: [illustrated], instruction: 'see', instructionAudio: audio }] }
+    render({ courses: [completed], speechPracticeCourses: [{ id: completed.id, revision: 'old' }] })
+    expect(host.querySelector('[aria-label="그림 보고 말하기 연습"]')).toBeNull()
+    render({ courses: [completed], speechPracticeCourses: [{ id: completed.id, revision: completed.revision }], mode: 'challenge' })
+    expect(host.querySelector('[aria-label="그림 보고 말하기 연습"]')).toBeNull()
+  })
   it('starts current unit first, filters without creating progress, and limits pages to six', () => { render({ currentUnitId: 'unit2' }); const select = host.querySelector('select')!; expect(select.value).toBe('unit2'); click('듣고 고르기'); expect(host.querySelectorAll('.play-choice-grid>button')).toHaveLength(4); act(() => { select.value = 'all'; select.dispatchEvent(new Event('change', { bubbles: true })) }); click('듣고 고르기'); expect(host.querySelectorAll('.play-choice-grid>button')).toHaveLength(6); click('다음 활동 목록'); expect(host.querySelectorAll('.play-choice-grid>button')).toHaveLength(2) })
-  it('starts actual instruction audio and returns focus to shelf on completion without save callbacks', () => { render(); click('듣고 고르기'); click('듣고 고르기 1'); expect(play).toHaveBeenLastCalledWith('/kids/media/test/guide0.wav'); expect(activityProps?.onBookBegin).toBeUndefined(); expect(activityProps?.onBookPage).toBeUndefined(); click('테스트 활동 마치기'); expect(document.activeElement).toBe(button('듣고 고르기 1')) })
+  it('starts with the English target sound (not the Korean guide) and returns focus to shelf on completion without save callbacks', () => { render(); click('듣고 고르기'); click('듣고 고르기 1'); expect(play).toHaveBeenLastCalledWith(sun.audio); expect(play).not.toHaveBeenCalledWith('/kids/media/test/guide0.wav'); expect(activityProps?.onBookBegin).toBeUndefined(); expect(activityProps?.onBookPage).toBeUndefined(); click('테스트 활동 마치기'); expect(document.activeElement).toBe(button('듣고 고르기 1')) })
   it('offers response kinds only for a three distinct activity challenge and supports replay', () => { render({ mode: 'challenge' }); expect(host.querySelector('[aria-label="글자 그리기"]')).toBeNull(); click('듣고 고르기'); const ids: string[] = []; for (let index = 0; index < 3; index++) { ids.push(activityProps!.activity.id); click('테스트 활동 마치기') } expect(new Set(ids).size).toBe(3); expect(host.textContent).toContain('세 가지 연습을 해냈어요'); click('다시 도전'); expect(activityProps!.activity.id).toBe(ids[0]); expect(host.querySelector('[aria-label="테스트 활동 마치기"]')).not.toBeNull() })
   it('ignores duplicate completion of the same mounted activity', () => { render({ mode: 'challenge' }); click('듣고 고르기'); const first = activityProps!; act(() => { const attempt = { activityId: first.activity.id, kind: first.activity.kind, firstCorrect: true, assisted: false }; first.onComplete(attempt); first.onComplete(attempt) }); expect(activityProps!.activity.id).toBe('listen1'); expect(host.querySelectorAll('[data-done=true]')).toHaveLength(1) })
   it('returns challenge back to kinds and always launches three rather than a one-item challenge', () => { render({ mode: 'challenge' }); click('듣고 고르기'); click('고르기로 돌아가기'); expect(host.querySelector('[aria-label="듣고 고르기 1"]')).toBeNull(); click('듣고 고르기'); for (let index = 0; index < 3; index++) click('테스트 활동 마치기'); click('다른 활동 고르기'); expect(host.querySelector('[aria-label="듣고 고르기"]')).not.toBeNull(); click('듣고 고르기'); expect(host.querySelectorAll('.play-choice-active nav>span')).toHaveLength(3) })

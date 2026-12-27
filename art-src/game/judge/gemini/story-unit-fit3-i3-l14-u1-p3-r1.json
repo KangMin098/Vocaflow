@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l14-u1-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "3",
+    "fix": null,
+    "note": "앞 쪽(p1)과 동일한 잔디 언덕 및 하늘 배경 위에 아무것도 그려지지 않은 흰 종이 3장이 부채꼴로 깔끔하게 배치되어 문장 대상(Paper)을 명확히 전달합니다.",
+    "seen": [
+      "blank white paper sheets 3",
+      "paper grass meadow",
+      "paper sky"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:45:15.601Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p3.r1.png",
+    "image_sha256": "020133bc19a5f9037c3c9841b722fb4be1ec677c7e129f5b9033eb75f06aa323",
+    "seconds": 8,
+    "tokens": 10122
+  }
+}

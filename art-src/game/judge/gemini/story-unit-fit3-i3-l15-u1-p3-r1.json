@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u1-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장과 설계에 맞게 둥근 녹색 종이 언덕 하나만 중앙에 깔끔하게 자리잡고 있으며, 앞 쪽(p1)과 동일한 배경 지평선 및 종이 공예 질감을 완벽히 유지하고 있습니다.",
+    "seen": [
+      "one green hill"
+    ],
+    "gaze": "none",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:18:35.249Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u1/p3.r1.png",
+    "image_sha256": "38e071fa33fc912cb5d060ab0e466384ebbf1ce63a023a273ec1e83f9e1c5f69",
+    "seconds": 16,
+    "tokens": 9847
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l12-u1-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 주황 줄무늬 고양이(분홍 귀 안쪽·크림색 턱받이·크림 앞발)가 작은 종이 나무 밑 풀밭에 앉아 턱을 들고 위쪽 나뭇가지를 올려다본다(오르지 않음). 나무에 달린 빨간 열매 두 개는 ref-island1 나무와 같은 나무의 일부로 보아 따로 있는 대상으로 세지 않았다. 바탕은 p1 과 같고 음표·달·반지·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "주황 고양이 1",
+      "작은 종이 나무 1(빨간 열매 2 달림)",
+      "연보라 하늘",
+      "짙은 초록 풀밭"
+    ],
+    "gaze": "고양이가 머리를 들어 오른쪽 위 나뭇가지(열매 달린 가지)를 올려다본다 — 화면 밖 정면을 보지 않음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p7.r1.png",
+    "image_sha256": "7f55ac0ff74d38742322b025d0bbd808a84e34eb1a3acfb1743f3e62e398f159",
+    "list": {
+      "must": [
+        "cat (cat master), 1, sitting on the grass at the bottom of one small tree, looking up at the branches (not at the viewer)"
+      ],
+      "not": [
+        "the cat climbing",
+        "music notes",
+        "a ring",
+        "the moon",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "moon = the moon master; bird = the bird master shape colored all yellow; king = the king master (gold three-point crown, long red cape)",
+        "ring = one gold ring with one round blue jewel, on a small round red cushion; cup = the cup master shape colored all red",
+        "cat = the cat master; baby = one tiny axolotl baby in a white onesie",
+        "place = the same simple dark-green paper meadow on every page",
+        "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; no stars; the moon only where the sentence names it"
+      ]
+    },
+    "question": {
+      "prompt_ko": "반지는 어느 그림에 있었나요?",
+      "target": "ring",
+      "choicePages": [
+        2,
+        4,
+        6
+      ],
+      "answerPage": 4
+    }
+  }
+}

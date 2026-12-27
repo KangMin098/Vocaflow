@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u1-p7.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": "Keep the one big round golden-brown chocolate-chip cookie, but redraw the setting to match the other pages of this book exactly: the same light wooden paper pier with planks running front-to-back (vertical planks reaching the bottom edge of the picture, not a thin horizontal strip), and the same calm layered deep-blue paper sea with no white foam crests or teal tint. Keep the plain evenly lit light-blue sky with no sun or glow.",
+    "note": "쿠키 하나·초콜릿 칩·하늘(고른 옅은 파랑, 해 없음)·글자 없음은 맞다. 그러나 책 머리의 「모든 쪽 같은 부두·층진 파란 바다」와 달리 부두가 가로 판자의 얇은 띠이고 바다가 흰 물마루가 있는 청록색이라 같은 책 p6 장소와 달라 보인다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true
+    },
+    "seen": [
+      "chocolate chip cookie x1",
+      "wooden paper pier strip (horizontal planks)",
+      "teal sea with white crests",
+      "plain light-blue sky"
+    ]
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p7.r2.png",
+    "image_sha256": "95badb58fda14de227bd870614fe4ebb6beb2335a9f72a42014f2e0b65e24e4c",
+    "list": {
+      "must": [
+        "cookie, 1, round golden-brown with dark chocolate chips, on the pier"
+      ],
+      "not": [
+        "any ship or boat",
+        "plate",
+        "a second cookie",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "fish = the fish master",
+        "duck = one small round bright yellow paper duck with an orange beak",
+        "train = red engine with a round chimney + two small blue cars, black round wheels",
+        "truck = one orange truck, rounded cab, open empty cargo bed",
+        "shoe = the shoe master shape, colored all yellow",
+        "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+        "boat = one small wooden sailboat with one white triangle sail",
+        "place = the same light wooden paper pier and calm layered blue paper sea on every page; never a big ship",
+        "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+      ]
+    },
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

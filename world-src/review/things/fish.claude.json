@@ -1,0 +1,42 @@
+{
+ "id": "thing.fish",
+ "word": "fish",
+ "renders": {
+  "front": "3c3b369aca718d66fbbed17eb41178800fe9724a78dbf08ec0360b6afdbb50e4",
+  "side": "9e4494477e02f2a92f38def4a3201001a3efc736eff79b215ca8116bc3270d3b",
+  "top": "30f3efe4fea68a3f19fdb4a21297ffb47316f3f6cdddcd586b5d852ac78bb98b",
+  "back": "6d0fa44ed60565b8eb3143e19609bb50a589d33e518d88a5b3dde4005d69f6b2"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "fish",
+   "papercraft_ok": true,
+   "papercraft_note": "Felt body with layered felt-circle scales and fins on a stand; clear felt craft.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "물고기로 분명하고 공예감이 좋지만 정면에서 비늘 조각들이 몸 밖으로 들떠 흐트러져 보인다.",
+   "fix": "비늘 조각을 몸 곡면에 밀착시킨다.",
+   "blind_key": "x12"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 겹겹이 이어진 비늘 층인데 3D는 둥근 원판 비늘을 옆에 붙인 형태에 받침대가 달려 있고 꼬리·지느러미가 얇아 형태 언어가 다르다."
+  }
+ },
+ "at": "2026-12-25T03:46:05.075Z",
+ "pass": false
+}

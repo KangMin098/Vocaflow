@@ -1,0 +1,41 @@
+{
+ "id": "thing.rain",
+ "word": "rain",
+ "renders": {
+  "front": "7a1beecc4f0d0fbe71daa12f4edb33d48d51f111894077115fc4b583300b0fb8",
+  "side": "fa7f6975547cb51fc41a906cde192957f440fd8dad7fe5af9e67d97df11fe227",
+  "top": "5c88c6c0c95c72a8f61ecce6aaf8889adde8eeb70671387b69d43b4c61fe923d",
+  "back": "c2e386b99ab4211f66b494496112e747fb2fa60d8f7eafdf472120e4828ba768"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "rain",
+   "papercraft_ok": true,
+   "papercraft_note": "종이를 접어 만든 빗방울 질감과 접힌 선이 페이퍼크래프트 스타일을 잘 나타냅니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "구름 없이 빗방울만 공중에 흩어져 있어 단일 오브젝트로서의 완성도가 떨어집니다.",
+   "fix": "빗방울 위에 먹구름이나 일반 구름 요소를 추가해 비가 오는 장면을 완성도 높게 구성해 주세요."
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "반으로 접힌 종이 물방울의 형태와 색감은 일치하지만, 2D 원화는 하늘 배경과 언덕 위에 빗방울이 빼곡히 채워진 반면 3D 모델은 소수의 빗방울만 공중에 떠 있는 구성입니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:36:48.560Z",
+ "pass": true
+}

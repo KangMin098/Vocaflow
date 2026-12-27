@@ -122,3 +122,10 @@
 .kids-guardian-scope-export:focus-visible{outline:3px solid #183e60;outline-offset:2px}
 .kids-guardian-scope-grade{min-height:48px;padding:0 12px;border-radius:12px;font:inherit}
 .kids-guardian-scope-grade:focus-visible{outline:3px solid #183e60;outline-offset:2px}
+.play-guardian-decode{display:grid;gap:10px;margin-top:16px}
+.play-guardian-decode fieldset{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border:0;margin:0;padding:0}
+.play-guardian-decode legend{margin-bottom:6px}
+.play-guardian-decode-word{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 8px;cursor:pointer}
+.play-guardian-decode-word input{width:22px;height:22px}
+.play-guardian-decode-word input:focus-visible{outline:3px solid #183e60;outline-offset:2px}
+.play-guardian-decode-note{font-size:14px}

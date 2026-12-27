@@ -1,0 +1,73 @@
+{
+  "story-unit-fit3-i3-l11-u5-p2.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": false,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Redraw the dog and soccer ball as thick layered paper cutouts with visible paper grain, cut edges, and soft cast shadows; match the dog and ball masters in shape, proportions, and color, and keep the dog standing without kicking.",
+    "note": "개와 공은 각각 한 개로 보이고, 개는 공을 보고 서 있어 문장과 장면 목록에 맞습니다. 하지만 그림은 매끈한 입체 재질에 가까워 종이의 두께와 잘린 가장자리 표현이 부족하고, 원화의 개는 앉아 있는 모습인 반면 이 그림은 네 발로 서 있어 개의 자세와 비율이 원화와 다릅니다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": false,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true
+    },
+    "seen": [
+      "갈색 개 1",
+      "흑백 축구공 1",
+      "초록 풀밭",
+      "파란 하늘"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r1",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p2.r1.png",
+    "image_sha256": "1843a3a261790fa1eb40a50a541b118d5225be5a3636d03ced524a7119d8ca26",
+    "list": {
+      "must": [
+        "dog, 1 (dog master), looking at the ball",
+        "soccer ball, exactly 1 (soccer master), on the grass in front"
+      ],
+      "not": [
+        "kicking",
+        "a second ball",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above"
+      ],
+      "look": [
+        "ball = the soccer master: one round black-and-white soccer ball",
+        "dog = the dog master (brown) · cat = the cat master (orange) · duck = the duck master (yellow) · pig = the pig master (pink) · horse = the horse master (brown)",
+        "medal = one round gold medal with a red ribbon",
+        "place = the same green paper grass field under a soft paper sky on every page; no animal is kicking"
+      ]
+    },
+    "question": {
+      "prompt_ko": "고양이는 어느 그림에 있었나요?",
+      "target": "cat",
+      "choicePages": [
+        2,
+        3,
+        6
+      ],
+      "answerPage": 3
+    }
+  }
+}

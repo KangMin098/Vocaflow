@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-body-friends-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "모모의 얼굴과 종이 질감이 원화와 일치하며, 활짝 편 손과 앞으로 뻗은 발이 크고 분명하게 보인다. 발가락은 원화와 같은 세 개이고 손과 발 모두 몸에 자연스럽게 이어져 있다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-big-small-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 갈색 골판지 상자가 화면 중앙에 작게 놓여 있으며, 네 개의 열린 덮개와 종이의 결이 선명하다. 상자 안은 비어 있고 주변에 다른 대상이나 글자가 없어 문장과 일치한다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

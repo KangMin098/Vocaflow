@@ -71,7 +71,7 @@ test('published activities replay independently and a three-part challenge stays
   await page.evaluate(() => window.playFreeChoiceFixture.mount('library'))
   await page.getByRole('button', { name: '그림책 소리 내어 읽기', exact: true }).click()
   await page.locator('.kids-library-book').click()
-  const read = page.getByRole('dialog', { name: '그림책 소리 내어 읽기', exact: true })
+  const read = page.getByRole('dialog', { name: 'Read the book out loud', exact: true })
   await expect(read).toBeVisible()
   await read.getByRole('button', { name: '이 책장 소리 듣기', exact: true }).click()
   await expect.poll(() => page.evaluate(() => window.playFreeChoiceFixture.played.includes('/kids/media/sun-moon/story.wav'))).toBe(true)

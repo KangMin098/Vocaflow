@@ -12,7 +12,7 @@ import { PLAY_PICNIC_STORY, PLAY_SNACK_STORY } from '@/lib/play-content/stories'
 const mocks = vi.hoisted(() => ({ activity: vi.fn(), book: vi.fn(), story: vi.fn() }))
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
 vi.mock('../Activities', () => ({ KidsActivityView: (props: { onComplete: () => void }) => { mocks.activity(props); return <button aria-label="챈트 마침" onClick={props.onComplete} /> } }))
-vi.mock('../KidsJourney', () => ({ KidsBookReplay: (props: { onClose: () => void }) => { mocks.book(props); return <button aria-label="그림책 닫기" onClick={props.onClose} /> } }))
+vi.mock('../KidsJourney', () => ({ KidsBookReplay: (props: { onClose: () => void }) => { mocks.book(props); return <button aria-label="Close the book" onClick={props.onClose} /> } }))
 vi.mock('../PlayStoryTheater', () => ({ PlayStoryTheater: (props: { onExit: () => void }) => { mocks.story(props); return <button aria-label="이야기 마침" onClick={props.onExit} /> } }))
 const begin = vi.fn(), page = vi.fn(), play = vi.fn(), stop = vi.fn(), close = vi.fn(), guardian = vi.fn()
 const books = KIDS_COURSES.flatMap(course => course.activities.flatMap(activity => activity.kind === 'book' ? [{ courseId: course.id, revision: course.revision, activity, onBegin: begin, onPage: page }] : []))
@@ -81,7 +81,7 @@ describe('magazine picture spread', () => {
     render(); click('이번 주 1번째 그림책 읽기')
     const props = mocks.book.mock.lastCall?.[0]; expect(props.onBookBegin).toBe(begin)
     await props.onBookPage('read-id', 1); expect(page).toHaveBeenCalledWith('read-id', 1)
-    expect(props).not.toHaveProperty('onComplete'); click('그림책 닫기')
+    expect(props).not.toHaveProperty('onComplete'); click('Close the book')
     expect(host.querySelectorAll('.play-magazine-book')).toHaveLength(2)
   })
   it('hands printing to the existing guardian flow and cleans audio on close', () => {

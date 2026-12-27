@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u5-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "신발 원화와 동일한 형태의 노란 신발 한 짝이 1쪽과 동일한 잔디밭 배경 위에 정확하게 1개 배치되어 있으며, 문장에 없는 군더더기 요소 없이 완벽히 부합합니다.",
+    "seen": [
+      "노란 신발 1개",
+      "잔디밭",
+      "살구색 하늘"
+    ],
+    "gaze": "사물 단독",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:43:03.172Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u5/p3.r1.png",
+    "image_sha256": "7f6ee5c6354800453ae8bbc393f6355d93a2c4e8f3b4449f097f254d67c5e846",
+    "seconds": 8,
+    "tokens": 11201
+  }
+}

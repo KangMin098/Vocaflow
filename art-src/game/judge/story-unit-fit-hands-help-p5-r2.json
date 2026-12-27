@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p5.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Frame Pip from the waist up, with the lower body naturally cropped by the bottom edge. Do not show the shorts ending directly on the floor without legs.",
+    "note": "핍의 아가미는 양쪽 세 가닥씩이며, 뻗은 팔과 원화에 맞는 케이크가 분명하다. 다만 반바지가 바닥에 직접 닿아 다리가 사라진 듯한 부자연스러운 신체 절단이 보인다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

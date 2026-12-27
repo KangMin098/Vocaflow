@@ -1,0 +1,42 @@
+{
+ "id": "thing.door",
+ "word": "door",
+ "renders": {
+  "front": "a7927253073b92a592689c6852679a9f6b1ac36b72b4401cad867015ab147e83",
+  "side": "63d27cefbcdb39dd9576837a7d53b7751759689fe0fc712764e39ed0d675090b",
+  "top": "16f1a3e75bc24c00481ea5028cb89a887214b0b684beaad147c8e050084feb1d",
+  "back": "88e0dfae97f0403f4997522ea000aba72aa61e8f80a02e6deddcbb3a72422813"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "door",
+   "papercraft_ok": true,
+   "papercraft_note": "Layered card/felt planks with stitched grain lines; reads as cut paper/felt craft.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "앞면은 문으로 분명하지만 뒷면이 무늬 없는 둥근 판이라 받침과 함께 묘비처럼 보일 수 있다.",
+   "fix": "뒷면에도 판자 결이나 손잡이를 넣어 묘비 실루엣을 피한다.",
+   "blind_key": "x02"
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "아치형 판자 문과 노란 손잡이는 같지만 3D에는 원화에 없는 밝은 테두리와 받침대가 있고 나뭇결이 가는 선으로만 표현된다."
+  }
+ },
+ "at": "2026-12-25T03:46:04.882Z",
+ "pass": true
+}

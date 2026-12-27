@@ -1,0 +1,87 @@
+/* apps/web/src/components/kids/papercut/paper-meet.css — 오린 종이 미리 만나기(PaperStoryMeet) · 한 권 더 종이 판(PlayMoreBooks paper). 가로 패드 1180×820 기준 · 누름 대상 64px 이상 */
+.pm-meet{--pm-ink:var(--pc-ink,#2A2340);display:grid;justify-items:center;gap:18px;max-width:1120px;margin:0 auto;padding:20px 24px 28px;color:var(--pm-ink);text-align:center}
+
+/* 진행 잎 — 지금 잎은 크게 서고, 지난 잎은 체크, 남은 잎은 옅은 윤곽만(모양으로도 구분) */
+.pm-leaves{display:grid;justify-items:center}
+.pm-leaf-row{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.pm-leaf{position:relative;display:grid;place-items:center;width:40px;height:28px;transition:transform var(--dur-base,.3s) var(--ease-out,ease-out)}
+.pm-leaf svg{width:100%;height:100%;overflow:visible}
+.pm-leaf path{fill:var(--pc-a-green,#22B573);stroke:var(--pc-a-green-deep,#13875A);stroke-width:2}
+.pm-leaf .pm-leaf-vein{fill:none;stroke:var(--pc-a-green-deep,#13875A);stroke-width:1.5;opacity:.6}
+.pm-leaf[data-leaf=later] path{fill:transparent;stroke-dasharray:4 3}
+.pm-leaf[data-leaf=now]{transform:scale(1.35) rotate(-8deg)}
+.pm-leaf[data-leaf=now] path{fill:var(--pc-a-yellow,#FFC93C);stroke:var(--pc-a-yellow-deep,#DE9C12)}
+.pm-leaf-check{position:absolute;color:#fff;filter:drop-shadow(0 1px 0 var(--pc-a-green-deep,#13875A))}
+
+/* 장면 — 핍 · 낱말 카드 · 나팔새가 한 줄로 선다 */
+.pm-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:24px;width:100%}
+.pm-pip{align-self:end}
+.pm-card-col{display:grid;justify-items:center;gap:14px}
+.pm-card{width:min(520px,100%)}
+.pm-card .pc-cut-body{display:grid;justify-items:center;gap:14px;padding:26px 28px 30px}
+.pm-word{font-size:clamp(40px,5vw,64px)}
+.pm-picture{display:block;width:min(300px,60%);aspect-ratio:1;object-fit:contain;animation:pm-pop var(--dur-slow,.45s) var(--ease-out,ease-out) both;animation-delay:.25s}
+.pm-ask{display:flex;align-items:center;gap:10px;margin:0;font:800 clamp(22px,2.4vw,28px)/1.3 Hahmlet,serif;word-break:keep-all}
+
+.pm-hear{display:grid;place-items:center;min-width:120px;min-height:120px;padding:10px;cursor:pointer}
+.pm-hear .pc-cut-body{display:grid;place-items:center;position:relative}
+.pm-hear:disabled{cursor:default;opacity:.45;filter:grayscale(.7)}
+.pm-hear-off{position:absolute;right:-6px;bottom:-6px;padding:3px;border-radius:999px;background:#fff;color:var(--pm-ink)}
+
+/* 장면 고르기 — 종이 사진이 받침 위에 선다 */
+.pm-scenes{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.pm-scene{position:relative;width:min(300px,30vw);min-height:64px;padding:10px 10px 16px;border:0;border-radius:6px 10px 8px 12px;background:var(--pc-paper,#FFF8EC);box-shadow:0 3px 0 var(--pc-stone-deep,#BFB3A1),0 10px 16px #2a234026;cursor:pointer;transform:rotate(calc((var(--pm-i,0) - 1) * 2deg))}
+.pm-scene img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.pm-scene:disabled{cursor:default}
+.pm-scene[aria-pressed=true]{outline:5px dashed var(--pc-a-blue,#2F80ED);outline-offset:4px}
+.pm-scene[data-scene]{box-shadow:0 0 0 6px var(--pc-a-green,#22B573),0 3px 0 var(--pc-stone-deep,#BFB3A1),0 10px 16px #2a234026}
+.pm-scene-mark{position:absolute;top:-14px;right:-14px;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--pc-a-green,#22B573);color:#fff;box-shadow:0 3px 0 var(--pc-a-green-deep,#13875A)}
+.pm-after{display:flex;align-items:center;gap:8px;margin:0;font:700 22px/1.4 Hahmlet,serif;word-break:keep-all}
+
+/* 이름 꼬리표 */
+.pm-names-wrap{display:grid;justify-items:center;gap:16px}
+.pm-names{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0;padding:0;list-style:none}
+.pm-name-tag .pc-cut-body{display:grid;place-items:center;min-height:72px;padding:0 30px}
+.pm-name{font:800 clamp(28px,3vw,36px)/1 Lora,serif;color:var(--pm-ink)}
+
+/* 다음 걸음 — 발자국 + 화살표 종이 단추. 옛 guide.css 의 .guide-next 바탕을 지운다 */
+.pm-meet .guide-next.pm-next{display:inline-grid;min-width:132px;min-height:80px;padding:0;border:0;border-radius:0;background:none;color:#fff}
+.pm-next .pc-cut-body{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 26px}
+.pm-next:disabled{opacity:.45;cursor:default;filter:grayscale(.6)}
+.pm-meet button:focus-visible{outline:4px solid var(--pm-ink);outline-offset:5px}
+
+/* 한 권 더 — 선 종이 책 */
+.pm-more{display:grid;justify-items:center;gap:14px;color:var(--pc-ink,#2A2340)}
+.pm-more-title{margin:0;font:800 28px/1.2 Lora,serif}
+.pm-more-row{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+.pm-book{display:grid;width:212px;min-height:64px;padding:0;border:0;background:none;color:var(--pc-ink,#2A2340);cursor:pointer}
+.pm-book .pc-cut-body{position:relative;display:grid;justify-items:center;gap:10px;padding:14px 14px 46px 22px}
+.pm-book-spine{position:absolute;left:8px;top:10px;bottom:40px;width:8px;border-radius:3px;background:#2a234033}
+.pm-book-cover{display:block;width:170px;height:120px;object-fit:cover;border-radius:4px;box-shadow:0 2px 0 #2a234026}
+.pm-book-title{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:var(--pc-paper,#FFF8EC);font:700 18px/1.2 Lora,serif;word-break:keep-all}
+.pm-book-step{position:absolute;left:50%;bottom:6px;translate:-50% 0;transition:translate var(--dur-base,.3s) var(--ease-out,ease-out)}
+.pm-book:hover .pm-book-step,.pm-book:focus-visible .pm-book-step{translate:-50% -6px}
+.pm-book:focus-visible{outline:4px solid var(--pc-ink,#2A2340);outline-offset:5px}
+
+/* 혼자 읽을 수 있는 책 리본(섬 4+ solo · 20차) — 오늘의 책 입구·한 권 더 표지. 기호 + 글 한 줄, 숫자 없음. 붙는 순간 한 번만 움직인다 */
+.kids-solo-ribbon{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--pc-paper,#FFF8EC);color:var(--pc-ink,#2A2340);box-shadow:inset 0 0 0 2px var(--pc-a-green-deep,#13875A);font:700 16px/1.2 Lora,serif;white-space:nowrap;animation:pm-ribbon var(--dur-base,.3s) var(--ease-out,ease-out) both}
+.kids-solo-ribbon svg{flex:none;color:var(--pc-a-green-deep,#13875A)}
+.kids-solo-ribbon-paper{box-shadow:inset 0 0 0 2px var(--pc-a-green-deep,#13875A),0 3px 0 rgba(42,35,64,.2);rotate:-2deg}
+.pm-book .kids-solo-ribbon{justify-self:center}
+@keyframes pm-ribbon{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 세워지기 — 바닥을 축으로 차례로 일어선다 */
+.pm-stand-in{transform-origin:50% 100%;animation:pm-stand .52s var(--play-spring,cubic-bezier(.34,1.4,.64,1)) both;animation-delay:calc(var(--pm-i,0) * 80ms)}
+@keyframes pm-stand{from{opacity:0;transform:perspective(600px) rotateX(70deg)}to{opacity:1;transform:none}}
+@keyframes pm-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes pm-fade{from{opacity:0}to{opacity:1}}
+
+/* 움직임 줄이기 — 이동·회전·크기 없이 흐려졌다 나타나기만 */
+@media (prefers-reduced-motion:reduce){
+  .pm-stand-in,.pm-picture,.kids-solo-ribbon{animation-name:pm-fade}
+  .kids-solo-ribbon-paper{rotate:none}
+  .pm-leaf,.pm-book-step{transition:none}
+  .pm-leaf[data-leaf=now]{transform:none}
+  .pm-book:hover .pm-book-step,.pm-book:focus-visible .pm-book-step{translate:-50% 0}
+  .pm-scene{transform:none}
+}

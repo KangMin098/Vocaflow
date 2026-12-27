@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u4-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "3",
+    "fix": null,
+    "note": "문장 및 지시 목록에 부합하게 연한 하늘색 빈 종이 세 장이 가지런히 겹쳐 놓여 있으며, 종이 질감과 가장자리 처리가 규격에 맞게 깔끔합니다.",
+    "seen": [
+      "하늘색 빈 종이 3장",
+      "연두색 풀밭 언덕",
+      "하늘색 배경"
+    ],
+    "gaze": "인물 없음(종이 3장 단독 정물)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:32:31.135Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p1.r1.png",
+    "image_sha256": "f3fd5704e9d9d293ae06fec2b985e5aeaa7bf0c72c67d96789f3cbcf61f97c37",
+    "seconds": 6,
+    "tokens": 8662
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "island2-level-map.r1": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "fit": false,
+    "counts": "가운데 길 위의 빈 둥근 자리 약 30곳(약 29~31). 하지만 세 개의 분리된 길 띠가 보여 부두에서 이어지는 한 줄 경로가 아니고, 구역도 세 층으로 나뉘어 종이 개울·다리와 종이 언덕 구성이 기준과 맞지 않는다. 아치 일부가 길 위 자리를 가린다.",
+    "fix": "Create one continuous winding cream path from the lower-left dock across five distinct zones, with 25–35 empty round spaces. Keep every arch beside the path without covering a space; show the paper stream and bridges between the crayon forest and block hills.",
+    "note": "종이 공예 질감과 기준 이미지의 조명·색감은 잘 맞고, 인물이나 읽을 수 있는 글자는 보이지 않는다. 블록 탑과 크레용 숲은 오른쪽 위에 있지만, 지도 경로와 다섯 구역 배치가 요구한 섬 2 구성과 맞지 않아 fail이다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "attempt": "I2/_wip/island2-level-map.r1.png",
+    "date": "2026-12-24"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "model": "GPT-6 (Codex)",
+  "reviewed_at": "2026-12-23T04:10:00.6858570Z",
+  "stories": [
+    {
+      "id": "unit-fit-big-small",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "4쪽의 빨간 차와 5~6쪽의 큰 상자와 작은 상자가 글과 맞고, 7쪽 두 카드에 말과 쥐가 각각 보인다. 보기 중 쥐는 3쪽에만 있다."
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "2쪽 아이가 달리고 7쪽 아이가 빵을 입에 가져간다. 8쪽 두 카드에는 초승달과 잠든 아이가 보이며, 나무·말·자동차 보기 중 말은 4쪽에만 있다."
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "5쪽은 맨발을 보고 다리인지 묻고 6쪽에서 같은 그림을 발이라고 답한다. 7쪽에는 다리와 발이 따로 보이며, 눈·귀·다리 보기 중 귀는 2쪽에만 있다."
+    },
+    {
+      "id": "unit-fit-color-room",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "갈색 문, 청록빛 녹색 가방, 초록 모자와 빨간 컵이 글과 맞는다. 7쪽 다리에 신은 운동화는 파란색이라 보기 중 노란 신발은 5쪽에만 있다."
+    }
+  ]
+}

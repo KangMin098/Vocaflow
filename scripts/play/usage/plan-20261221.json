@@ -1,0 +1,3107 @@
+{
+ "made_at": "2026-12-21T03:55:31.915Z",
+ "judges": [
+  "claude-opus-5-5",
+  "gpt-6.3-astra"
+ ],
+ "rows": [
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "catalog_id": "1d7eef4b-29f4-4a44-8833-e5b0e998271d",
+   "title": "Can We Count Our Cats?",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "catalog_id": "868c4c4b-61e0-428b-a1d1-c837bae120ec",
+   "title": "How Many?",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "catalog_id": "dec51f83-29fb-4b4c-8a2c-a0433e00368c",
+   "title": "Let's Count Legs",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+   "catalog_id": "f12fbc4c-5507-4f07-9f43-d7a2bf583dd6",
+   "title": "Abby and Layla",
+   "drafted_at": "2026-12-16T15:35:07.746Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~6쪽에서 두 개가 정원에서 놀고, 공원을 달리고, 개울을 뛰어넘고, 집에서 잠드는 행동을 그림 중심으로 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:35:07.746Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "catalog_id": "22adf69b-2c9f-4ce0-b3fd-57617bf6313c",
+   "title": "Ammachi's Amazing Machines",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "catalog_id": "0eed6805-3b2d-458b-af8b-ccb0b06933f3",
+   "title": "Angry Akku",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "3-4"
+      ],
+      "mode": "split"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "read",
+      "why": "J2: 580낱말로 섬 3~4의 350낱말 상한을 넘는다. 12쪽의 긴 대화와 15쪽의 열 가지 활동까지 포함하므로 10쪽 뒤에서 나누어 읽는 것이 적절하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "ad41a3ae-05e5-4069-8d56-63500541b120",
+   "catalog_id": "7e7413db-aa51-436b-ac35-ee3edfc0cf3c",
+   "title": "Animals, Animals",
+   "drafted_at": "2026-12-16T15:35:07.746Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J2: 4쪽의 bride price in Uganda와 6쪽의 a source of security는 그림만으로 뜻을 짚기 어려워 문화와 개념 설명이 필요하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:35:07.746Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "catalog_id": "6f0bb8e1-b043-46f6-adb8-aa41713b31a1",
+   "title": "Annoying mosquito",
+   "drafted_at": "2026-12-16T15:35:07.746Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J1: 0~11쪽 어둠 속 목소리 대화와 8쪽 말장난(Amos Quito=mosquito)이 그림으로 받쳐지지 않아 섬 1~2에 어렵다 / J2: 4~8쪽의 o-n-l-y m-e와 Amos Quito는 철자와 발음에 의존하는 말장난이다. 5~6쪽의 긴 설명도 섬 1~2에서 듣고 이해하기 어렵다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:35:07.746Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "catalog_id": "2d22cc7b-c227-446a-9c55-fa3fbd454af5",
+   "title": "Bed-Time Stories",
+   "drafted_at": "2026-12-16T12:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T12:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+   "catalog_id": "a63ec62d-09e1-4e31-b40f-8096f381cc2b",
+   "title": "Can Duck Jump?",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "catalog_id": "c5931c4f-07ac-4d37-9a33-b94ced5c163c",
+   "title": "Coding Is Everywhere",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J1: 4~15쪽 \"Coding is like a super secret language\" 등 추상 설명, 17쪽 URL — 그림이 뜻을 받치지 못한다 / J2: 4~5쪽의 비밀 언어 비유와 10~12쪽의 코딩 활용 설명은 그림 속 사물과 코딩의 관계를 별도로 이해해야 한다. 12쪽은 수식어와 열거가 길다."
+     }
+    ],
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+   "catalog_id": "fbe72b06-df79-4e35-87ae-9b7bc3bd096a",
+   "title": "Colours",
+   "drafted_at": "2026-12-16T15:35:07.746Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~7쪽의 하늘, 잎, 바나나, 우산은 색을 찾아 비교하기 좋은 소재다. 특히 5쪽의 익은 바나나와 덜 익은 바나나는 글 없이도 색 차이를 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:35:07.746Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+   "catalog_id": "aad6b191-f5c9-4448-aa78-386d69bea1a7",
+   "title": "Cow with one horn",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "catalog_id": "5390df39-6d88-4d37-af4c-bed1a9ffb48a",
+   "title": "Cube Cat, Cone Cat",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "catalog_id": "ffd0d33f-e75a-49c0-b8d5-ded5aeb5b121",
+   "title": "Eat Fruit of All Colours!",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J1: 1·6·7쪽 쪽당 3문장, 6~7쪽 \"Every kind of pepper is a fruit. Fruits are different to vegetables\" 추상 설명 / J2: 1~2쪽과 4·6·7쪽은 세 문장씩이고, 5쪽의 What colour are you eating when you eat an avocado?와 6~7쪽의 과일 분류·생장 설명은 초급 듣기에 부담이 크다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "catalog_id": "22341d52-8cb0-4bfe-abcb-237239d26dea",
+   "title": "Everyone is Different",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 쪽마다 낱말 하나·짧은 이름표뿐이라 그림이 뜻을 다 싣는다 — 그림 산책에 맞다 / J2: 2~5쪽의 Slow/Fast, Tall/Short처럼 인물의 동작과 생김새를 짝지어 비교하는 구성이라 그림을 보며 차이를 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+   "catalog_id": "50b4d501-bc46-4be5-8fce-7655bd570316",
+   "title": "Farm animals",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 쪽마다 낱말 하나·짧은 이름표뿐이라 그림이 뜻을 다 싣는다 — 그림 산책에 맞다 / J2: 0~9쪽이 Dog, Duck, Cow 등 구체적인 동물 이름 하나씩이어서 글을 읽지 않고 동물을 찾거나 생김새와 소리를 이야기하기에 적합하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "catalog_id": "e0fd8097-d5c2-4085-b91d-4dc062e77ff7",
+   "title": "Fire",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~4쪽은 불이 타고 음식을 익히고 온기와 빛을 주는 장면을 다룬다. 그림에서 불의 쓰임을 찾아 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "catalog_id": "fd1c95f6-e4b1-41e5-9d27-1792bf6b7fb2",
+   "title": "Gappu Can't Dance",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J2: 9쪽은 친구들의 반응과 교사의 지시가 세 문장으로 이어지고, 10쪽은 네 차례의 구호와 동작 설명이 한 쪽에 몰려 섬 1~2의 쪽당 듣기 부담이 크다."
+     }
+    ],
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+   "catalog_id": "ccebe97a-ca82-4a7c-a498-906e0e9435d2",
+   "title": "Granddad is Sick",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J2: 1쪽의 how to cough into his elbow, 4쪽의 so we can visit Granddad, 5쪽의 just in case 등 서로 다른 표현으로 행동의 방법과 목적을 설명하며 반복 문형이 부족하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+   "catalog_id": "c9ae3bd2-6eec-4955-b804-c602f2c5e8ed",
+   "title": "Hide-and-Seek",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 1~7쪽 seven baskets…one mom 세기 — 그림 속 물건을 세며 이야기할 수 있다 / J2: 1~7쪽에서 바구니 일곱 개부터 손 두 개와 엄마 한 명까지 거꾸로 세며 찾는 구성이라 그림 속 물건을 찾고 세는 활동에 적합하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+   "catalog_id": "45358f5c-2a90-43ab-98b1-3e40792d0813",
+   "title": "How Do You Feel?",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 0~9쪽 감정 낱말 하나씩 — 얼굴 그림으로 감정을 이야기 나누기에 알맞다 / J2: 0~8쪽의 Happy?, Angry?, Sad? 등은 표정과 몸짓을 보고 기분을 추측하며 이야기하기에 적합하다. 정확한 감정 이름을 읽지 않아도 참여할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "catalog_id": "60781626-a3cc-418d-b5e1-7ce71d1d6bc8",
+   "title": "How Do You Sleep?",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+   "catalog_id": "649e6fa4-22b5-47ca-af28-f12ff273b2f8",
+   "title": "I Like to Read",
+   "drafted_at": "2026-12-16T15:48:02.827Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T15:48:02.827Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+   "catalog_id": "dec40a0f-d6a3-40e4-b48f-31ac4d897a1d",
+   "title": "I love forests",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 2~5쪽의 나무, 원숭이, 새, 코끼리를 그림에서 찾고 생김새를 비교할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "catalog_id": "3745f313-2b13-4a2e-8d8e-14819947d346",
+   "title": "Is it salt or sugar",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "catalog_id": "235ebdcc-697b-408a-b321-5731df6b6cc0",
+   "title": "Keeping Clean",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J1: 2쪽 diseases·COVID-19, 4쪽 serving spoon 긴 두 문장 등 훈계형 설명 — 섬 1~2 읽어 주기에 길고 추상적 / J2: 2쪽의 질병 설명과 4쪽의 긴 배식 규칙은 나눠 들어도 초급자가 이해하기 어렵다. 실제 109낱말로 섬 3~4에서는 나눌 필요가 없다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+   "catalog_id": "78b651d2-54fd-45b5-9fec-e4f77ef0e971",
+   "title": "Listen to my body",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ],
+      "mode": "split"
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+   "catalog_id": "b6d17dbb-1e06-4cea-b971-66c2066ba828",
+   "title": "Maggy and Doris the Cat",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 2~5쪽에서 고양이와 놀기, 어미 곁에서 쉬기, 안아 주기, 선물 가져오기 등 눈에 보이는 행동을 이야기할 수 있다."
+     },
+     {
+      "kind": "aloud",
+      "why": "J2: 3쪽의 'enjoys watching Doris resting'과 4쪽의 'do not like to be hugged'가 복잡하고 5쪽은 세 문장에 여러 인물과 사건이 나온다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "catalog_id": "e9ac4be8-78b2-4b88-8339-c01199246d93",
+   "title": "Muna and Milan's Game",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~4쪽의 동물 흉내와 5쪽의 눈을 크게 뜬 모습을 보며 어떤 동물인지 맞히고 따라 할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "catalog_id": "6728ca67-6eac-4c3e-95f4-ca53d08538d1",
+   "title": "My Aunt Sells Fish",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 0~9쪽 물고기 1~10 세기 — 그림만으로 셀 수 있다 / J2: 0~9쪽에서 물고기가 한 마리씩 늘어나므로 그림을 보며 수를 세고 앞쪽과 비교할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+   "catalog_id": "761b7f83-8072-49ab-8894-b46af33e1708",
+   "title": "My school clothes",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~3쪽의 너무 큰 옷과 작은 허리띠, 5~7쪽의 양말과 신발을 보며 크기와 색깔을 비교할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+   "catalog_id": "df6d0f59-28f8-4536-a5b2-fc2d83527b42",
+   "title": "Namu's bicycle",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 3~7쪽에서 원숭이가 자전거를 타고 달아나고 아이들이 뒤쫓아 자전거를 되찾는 사건을 그림으로 따라갈 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "catalog_id": "f9ad9e5b-2c53-4484-ae0b-1ed1b41f51ff",
+   "title": "Now I've Got You!",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~6쪽에서 동물들이 차례로 서로를 붙잡고 8~13쪽에서 놓아주는 장면을 보며 다음 동물과 사건을 예상할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "catalog_id": "8a8213ad-e0ef-4a9d-9d0d-2b4d94f9b784",
+   "title": "One fruit, two fruits",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 0~15쪽 과일 이름·수 이름표 — 그림으로 세기 산책에 알맞다 / J2: 0~14쪽의 과일 종류와 개수를 그림에서 찾고 15쪽의 질문처럼 보이는 과일을 세어 볼 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+   "catalog_id": "ddbc7207-d402-42be-a8b9-d2f61803a6ba",
+   "title": "Our home",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 쪽마다 낱말 하나·짧은 이름표뿐이라 그림이 뜻을 다 싣는다 — 그림 산책에 맞다 / J2: 0~4쪽의 방과 5~9쪽의 창문, 문, 가구, 정원을 그림에서 찾고 자신의 집과 비교할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+   "catalog_id": "55e5c351-7390-446c-8220-639e29328579",
+   "title": "Rain",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~7쪽의 물놀이, 비 오는 모습, 젖은 머리를 아빠가 손질하는 장면은 글 없이도 이야기 나누기 좋다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "catalog_id": "bb9c02c4-2d17-4753-92a6-9c4d3df88bb7",
+   "title": "Run Rabbit run!",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+   "catalog_id": "d6a95fe9-bcbd-4aad-b289-8def66d8d720",
+   "title": "Safety",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J1: 0·5·7쪽 \"Before crossing the street at the crosswalk, he told his friends to look to the left and right.\" 같은 긴 복문, 되풀이 없음 / J2: 5쪽의 'Before crossing the street at the crosswalk'로 시작하는 긴 문장과 7쪽의 시간절·동작 표현이 초급 듣기에 어렵다. 반복 문형도 부족하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "catalog_id": "404e52bf-c4a1-4189-92a9-911d6ce259db",
+   "title": "Selemeng's cats",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~6쪽에서 고양이의 수와 특징을 찾고 7~9쪽에서 개를 쫓아내고 다시 데려오는 장면을 보며 이야기할 수 있다."
+     },
+     {
+      "kind": "aloud",
+      "why": "J2: 4·7~9·11쪽에 세 문장 이상이 나오며 7쪽은 네 문장이다. 후반부에는 고양이 소개의 반복도 끊겨 섬 1~2에서 나누어 듣기에도 부담이 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "catalog_id": "8eb66f1a-0eba-42cb-a60b-fcf2f8e184fe",
+   "title": "Senses",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J2: 1~11쪽은 반복이 좋지만 12~13쪽의 'five gates of consciousness'와 'understand my surroundings'는 그림으로 뜻을 짚기 어려운 추상적인 설명이다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "catalog_id": "20c0114e-4cef-4b01-bcc0-c1b2a87f2d0c",
+   "title": "Seven Colours in a Rainbow",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 2·4·6·8·10·12쪽에서 그림 속 특정 색을 찾도록 직접 유도하므로 글을 읽지 않고도 색과 사물을 가리키며 이야기하기 좋다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "e4886200-0a88-4863-9324-b004f98238be",
+   "catalog_id": "24e482d6-7956-45e3-aafd-d83f057d2736",
+   "title": "The Mango Tree",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "catalog_id": "e81baf98-b566-44d5-b362-476f1e394d37",
+   "title": "The Rainbow",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 3~9쪽에서 빨간 지붕, 파란 창문, 보라색 벽, 초록 정원 등 집의 부분과 색을 짝지어 찾으며 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+   "catalog_id": "1476fc2d-b4df-4dc6-827f-de03e31754c5",
+   "title": "Tools for Rice Farming",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J1: 4·5쪽 \"Big sister uses the trowel to dig up the soil to make the banks of the rice field.\" 긴 문장과 yoke·plow·hoe·trowel·sickle 도구 낱말 밀집 / J2: 3~5쪽은 한 문장에 도구, 작업, 목적이 길게 이어지며 'hoe', 'trowel', 'banks of the rice field' 등 낯선 표현이 집중된다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "catalog_id": "8380cddb-e5ab-41db-a2e1-d5e771a60c34",
+   "title": "Transport",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~9쪽에서 이동 수단의 생김새와 타는 모습, 걷는 모습을 비교하고 10~12쪽에서 누가 타고 있는지 찾아볼 수 있다."
+     },
+     {
+      "kind": "aloud",
+      "why": "J2: 제공된 쪽 글은 총 93낱말이며 0~5쪽의 'This is a'와 10~12쪽의 문답이 반복된다. 두 구간 모두 한 번에 들을 수 있어 split이 불필요하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "catalog_id": "2c81fe37-5342-48ae-b0f1-6f4fd7dbbcfd",
+   "title": "Trees",
+   "drafted_at": "2026-12-16T16:12:19.911Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "aloud",
+      "why": "J2: 제공된 쪽 글은 총 82낱말이고 1~9쪽은 짧은 반복 문장으로 이루어져 두 구간 모두 나누어 들을 필요가 없다."
+     }
+    ],
+    "drafted_at": "2026-12-16T16:12:19.911Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+   "catalog_id": "34f8b011-4001-479c-93f1-a4fa14c4203a",
+   "title": "Turtle Dove",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "catalog_id": "bba921e0-f545-4e32-945b-63d84f243e3e",
+   "title": "Water",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~2쪽 물 마시기, 5~7쪽 수영과 손 씻기, 빨래는 그림을 보며 이야기하기 좋은 구체적인 행동이다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+   "catalog_id": "e50c0340-0b8a-4d36-821f-05d38bbf4535",
+   "title": "What Are They Doing?",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 0~9쪽 동작 낱말 하나씩(Driving, Rolling…) — 그림으로 동작을 이야기하기 좋다 / J2: 1쪽 던지고 받기, 3쪽 달리고 쫓기, 6쪽 발로 차기 등 그림에서 동작을 찾아 흉내 내며 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+   "catalog_id": "1b84efd1-1d5b-47de-91f2-4f0dcc8a2da3",
+   "title": "What type of teeth?",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~5쪽 동물들의 이빨 모양과 유무를 비교하고 6~7쪽 아이의 앞니 변화를 찾아보는 그림 산책이 가능하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "catalog_id": "269d39f9-7a06-4c60-8efe-11351e9b9f84",
+   "title": "Where Is...?",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "1-2",
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 0~9쪽 \"Where is the ant?\" 그림 속 찾기 — 그림 산책에 맞다 / J2: 0~9쪽은 개미부터 염소까지 동물을 찾는 구성으로, 글을 읽지 않고도 그림에서 동물을 찾아 위치를 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+   "catalog_id": "0b03ece3-b969-4978-b876-d374e5a45b30",
+   "title": "Who is big?",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~5쪽 개미부터 코끼리까지 점점 커지는 동물과 6쪽 별이 가득한 하늘을 보며 크기를 비교할 수 있다."
+     },
+     {
+      "kind": "aloud",
+      "why": "J2: 1~5쪽은 대사가 반복되지만 6쪽에 여섯 문장이 몰리고 It stretched forever in every direction처럼 추상적인 공간 표현과 관점 전환이 나온다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+   "catalog_id": "038ef8ef-3c15-4689-9763-93a0d6475118",
+   "title": "Animals we saw",
+   "drafted_at": "2026-12-16T15:35:07.746Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~7쪽 가족의 버스 나들이와 기린, 영양, 사자, 코끼리를 차례로 보는 장면은 그림만으로도 이야기하기 좋다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:35:07.746Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "catalog_id": "9e28947b-fb1f-4761-a7d3-b149d96854e9",
+   "title": "Busy Ants",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     },
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "catalog_id": "f22e5f52-ac01-45d9-a61b-23a900469573",
+   "title": "Clean Cat",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1~6쪽 무릎에 앉기, 친구 기다리기, 몸단장, 숨기, 나무 오르기 등 고양이의 일상을 그림으로 따라가며 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "catalog_id": "40dee1c6-15aa-4750-9475-16388be40361",
+   "title": "Different Occupations",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~6쪽 농사, 수업, 자동차 점검, 요리, 진찰, 바느질 등 직업별 행동과 도구를 그림에서 찾아 이야기할 수 있다."
+     },
+     {
+      "kind": "read",
+      "why": "J2: 3쪽 coordinating the traffic, 5쪽 pediatrician, 7쪽 competition, 10쪽 preparing to board the spaceship 등 낯선 전문 어휘가 연속되고 새 낱말이 21개여서 섬 3~4의 같이 읽기에도 부담이 크다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "catalog_id": "7ea3a4ec-c7d0-45cd-88ba-1e84c64a93fa",
+   "title": "Esuuk Builds a Bridge",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0쪽 강 건너기 문제에서 4~6쪽 다리 그리기, 만들기, 시험하기, 건너기로 이어지는 행동의 흐름을 그림으로 따라갈 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "catalog_id": "425c14ab-37dd-4700-a5d3-6b335b8f15dc",
+   "title": "How Do You Eat?",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+   "catalog_id": "34811c3c-23b2-40a2-b99a-092eda78c5b2",
+   "title": "How to Catch the Wind",
+   "drafted_at": "2026-12-16T12:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 0~7쪽 energy·turbines·electrical energy 개념 설명 — 그림만으로 섬 1~2 이야기가 되지 않는다 / J2: 2~4쪽 에너지의 축적과 방출, 5~7쪽 전기 에너지로의 변환과 나중의 이용은 그림만으로 핵심 인과관계를 파악하기 어렵다."
+     },
+     {
+      "kind": "aloud",
+      "why": "J1: 2~6쪽 resists·releasing·transform·electrical energy 추상 과학 어휘 밀집 — 섬 3~4 듣기에 어렵다 / J2: 2~3쪽 resists the wind’s movement와 releasing in a violent burst, 5쪽 transform wind energy into electrical energy 등 추상적인 과학 설명이 반복 문형 없이 이어진다."
+     },
+     {
+      "kind": "read",
+      "why": "J1: 같은 까닭으로 섬 3~4 같이 읽기는 어렵다 / J2: 2~3쪽에 걸친 조건절과 4~7쪽 에너지 전환 과정을 이해하려면 과학 개념과 복합 문장을 함께 해석해야 하므로 섬 3~4에서 읽기에는 어렵다."
+     }
+    ],
+    "drafted_at": "2026-12-16T12:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "catalog_id": "5ae44fae-3996-447a-a9fb-63a8a5bde03c",
+   "title": "Hugs in the City",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+   "catalog_id": "c03891ca-11af-415d-8ad2-e84fd1f036b8",
+   "title": "I Can Smell...",
+   "drafted_at": "2026-12-16T12:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T12:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+   "catalog_id": "06c36d8b-b029-4089-9ddf-469c2ff279f6",
+   "title": "Put it Here",
+   "drafted_at": "2026-12-16T15:39:09.009Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 1·3·5·6쪽에서 물건을 바닥에 던지거나 쏟는 행동이 반복되고 7쪽에서 버릴 곳을 가리켜 그림을 보며 행동과 장소를 이야기하기 좋다."
+     }
+    ],
+    "drafted_at": "2026-12-16T15:39:09.009Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "catalog_id": "6a1a9afd-10a3-4291-9c1b-741866ec4600",
+   "title": "Sleepy Mr Sloth",
+   "drafted_at": "2026-12-16T00:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 3·5·7·9쪽의 기린, 벌집, 뱀, 새를 찾아보며 나무늘보가 어디에서 잘 수 있을지 그림 중심으로 이야기할 수 있다."
+     }
+    ],
+    "drafted_at": "2026-12-16T00:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "catalog_id": "23116d56-5144-4248-80cf-c0d1d5e9919f",
+   "title": "Small and Big",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~7쪽 모두 같은 종류의 작은 동물과 큰 동물을 짝지어 보여 주는 구성이어서 크기와 생김새를 비교하며 이야기하기 좋다."
+     },
+     {
+      "kind": "aloud",
+      "why": "J2: 0~7쪽 모두 한 문장씩 ‘A small … is like a big …’이 반복되고 동물 이름만 바뀌므로 섬 1~2에서도 듣기 적합하다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "catalog_id": "5d746c43-3460-4bc2-a3f1-010e463d7f06",
+   "title": "Tell Me, What is a Drone?",
+   "drafted_at": "2026-12-16T12:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     }
+    },
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J1: 0~4쪽 \"A drone is not a ___\" 대조와 7~9쪽 미래 설명은 글이 있어야 뜻이 선다 — 그림 산책으로 이야기가 되지 않음"
+     },
+     {
+      "kind": "read",
+      "why": "J1: 새 낱말 68, 7~9쪽 criss-cross·detect·parcels 긴 설명 — 섬 3~4 같이 읽기에 무겁다 / J2: 7~9쪽은 비행 규칙과 미래의 활용을 여러 문장으로 설명하며 ‘criss-cross the skies’, ‘protect them’ 등 새 어휘와 표현이 많아 섬 3~4에서 직접 읽기에는 부담이 크다."
+     }
+    ],
+    "drafted_at": "2026-12-16T12:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "catalog_id": "f7559ab9-0f9b-4124-8097-0e4309e51e9b",
+   "title": "When We Are Home",
+   "drafted_at": "2026-12-16T12:00:00.000Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": [
+       "1-2"
+      ]
+     },
+     "aloud": {
+      "bands": [
+       "3-4"
+      ]
+     },
+     "read": {
+      "bands": [
+       "3-4",
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    },
+    "drafted_at": "2026-12-16T12:00:00.000Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+   "catalog_id": "9beb93c1-af0c-4953-9700-aa48eb9d5a3e",
+   "title": "ABCD - A Nature Alphabet Book",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     }
+    },
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+   "catalog_id": "e80adcfe-c897-4d7b-b1c5-63deca7fa944",
+   "title": "Day with my doll",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     }
+    },
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+   "catalog_id": "3fe23437-7f3e-46c9-9457-862ac292367b",
+   "title": "I Am a Girl",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     }
+    },
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "76d2bd7b-c064-4601-990c-827b716647a5",
+   "catalog_id": "8cec2824-fada-4162-9053-fc1201d20b2d",
+   "title": "I Can Dress Myself!",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     }
+    },
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+   "catalog_id": "39c62dba-de74-48ad-8525-32362b3f4ee4",
+   "title": "I know colours",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {
+     "walk": {
+      "bands": []
+     }
+    },
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+   "catalog_id": "2b8a36eb-404b-4514-9e04-f0adfaca5384",
+   "title": "I Like",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~10쪽 모두 글이 비어 있고 그림이 제공되지 않아 그림만으로 이해되지 않는다는 거절 근거를 확인할 수 없다. 그림 확인까지 구간 배정을 보류한다."
+     }
+    ],
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+   "catalog_id": "7c663ee1-8754-41a1-8a19-8d8465e0ae88",
+   "title": "Josias goes shopping",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~4쪽 모두 글이 비어 있고 그림이 제공되지 않아 장보기 장면을 그림만으로 이해할 수 있는지 판정할 수 없다. 거절 확정을 보류한다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+   "catalog_id": "0fc631f2-6301-417f-b170-480e6a23c0a5",
+   "title": "Lost Toy",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~13쪽 모두 글이 비어 있고 그림이 제공되지 않아 장난감을 잃어버린 이야기의 흐름을 그림만으로 이해할 수 있는지 확인할 수 없다. 거절 확정을 보류한다."
+     }
+    ],
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+   "catalog_id": "a6c371a9-58d8-4114-bf85-f3ab499983c3",
+   "title": "My Little Garden",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~15쪽 모두 글이 비어 있고 그림이 제공되지 않아 정원 장면을 보며 이야기 나누기가 어려운지 확인할 수 없다. 거절 확정을 보류한다."
+     }
+    ],
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+   "catalog_id": "316925aa-d42d-4de5-81b6-1a08740a6093",
+   "title": "My parents",
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~3쪽 모두 글이 비어 있고 그림이 제공되지 않아 가족 관계나 행동을 그림만으로 이해할 수 있는지 확인할 수 없다. 거절 확정을 보류한다."
+     }
+    ],
+    "drafted_at": "2026-12-16T22:18:20.126Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+   "catalog_id": "a95e670e-8a2d-41a6-8bae-9a1df562890b",
+   "title": "My Street",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~10쪽 모두 글이 비어 있고 그림이 제공되지 않아 거리 풍경을 보며 이야기 나누기가 어려운지 확인할 수 없다. 거절 확정을 보류한다."
+     }
+    ],
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  },
+  {
+   "book_id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+   "catalog_id": "81b6b036-daf2-4f92-a12c-7a3c2e93baea",
+   "title": "The Little Red String",
+   "drafted_at": "2026-12-16T21:17:05.232Z",
+   "agreement": {
+    "kind": "ai_review",
+    "judges": [
+     {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-21T03:55:31.915Z"
+     },
+     {
+      "model": "gpt-6.3-astra",
+      "at": "2026-12-21T03:55:31.915Z"
+     }
+    ],
+    "entries": {},
+    "disagreed": [
+     {
+      "kind": "walk",
+      "why": "J2: 0~6쪽 모두 글이 비어 있고 그림이 제공되지 않아 빨간 끈을 중심으로 장면의 흐름을 이해할 수 있는지 확인할 수 없다. 거절 확정을 보류한다."
+     }
+    ],
+    "drafted_at": "2026-12-16T21:17:05.232Z",
+    "at": "2026-12-21T03:55:31.915Z"
+   }
+  }
+ ]
+}

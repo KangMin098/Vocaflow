@@ -4,8 +4,8 @@ import trial from '@/lib/play-factory/__fixtures__/handoff/exploration-unit.json
 import reading from '@/lib/play-factory/__fixtures__/handoff/find-count.json'
 import { finishStemTrial, loadGuideBooksFor } from '../guide-actions'
 
-const { save, context, owner, admin } = vi.hoisted(() => ({
-  save: vi.fn(), context: vi.fn(), owner: vi.fn(), admin: vi.fn(),
+const { save, context, owner, admin, learned } = vi.hoisted(() => ({
+  save: vi.fn(), context: vi.fn(), owner: vi.fn(), admin: vi.fn(), learned: vi.fn(),
 }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: admin }))
@@ -14,6 +14,8 @@ vi.mock('../profiles', () => ({
 }))
 vi.mock('../guide-moments-store', () => ({ guideMomentsStore: () => ({ save }) }))
 vi.mock('../curriculum-server', () => ({ kidsCurriculumContext: context }))
+// 6차 이끎 책장 거르기: 섬 1~2 읽어 주기는 배운 낱말 바닥(80%)을 지난 책만 — 시험 책의 쪽 글은 「Water.」.
+vi.mock('../today-book-server', () => ({ learnedWordsOf: learned }))
 
 const child = '00000000-0000-4000-8000-000000000099'
 const unit = trial.curation_metadata.play_stem_unit
@@ -25,6 +27,7 @@ beforeEach(() => {
   vi.stubEnv('NODE_ENV', 'development')
   vi.stubEnv('PLAY_DEV_GUIDE_CHILD_IDS', child)
   context.mockResolvedValue(at('u6'))
+  learned.mockResolvedValue(['water'])
   const row = { book_id: trial.bookId, status: 'draft', revision: 2,
     elements: { level: 1, release: 'dev', guide: reading.elements.guide } }
   const book = { id: trial.bookId, title: 'Pilot', stem: unit,
@@ -62,9 +65,17 @@ describe('탐험은 책의 일반 읽기 단계와 별개로 현재 학습자 �
       expect(book.exploration).toBeUndefined()
       await expect(finishStemTrial(child, trial.bookId, response)).rejects.toThrow()
     }
+    // 7차: 교육과정을 못 읽으면 섬 1·배운 낱말 없음으로 보고 거른다 — 맞는지 모르는 새 책은 내지 않는다.
     context.mockRejectedValue(new Error('offline'))
-    expect((await loadGuideBooksFor(child))[0].exploration).toBeUndefined()
+    expect(await loadGuideBooksFor(child)).toEqual([])
     expect(save).not.toHaveBeenCalled()
+  })
+  it('섬 1 아이에게는 배운 낱말 80% 미만인 새 이끎 책을 내지 않는다(6차)', async () => {
+    context.mockResolvedValue(at('u1'))
+    learned.mockResolvedValue([])
+    expect(await loadGuideBooksFor(child)).toEqual([])
+    learned.mockResolvedValue(['water'])
+    expect((await loadGuideBooksFor(child)).map(book => book.id)).toEqual([trial.bookId])
   })
   it('requires ownership and the existing development branch before any trial lookup', async () => {
     owner.mockRejectedValueOnce(new Error('denied'))

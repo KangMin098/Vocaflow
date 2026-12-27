@@ -1,0 +1,109 @@
+{
+ "items": [
+  {
+   "bookId": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+   "opening": { "illustration": 2, "word": "paper" },
+   "words": ["paper", "pencil", "sun", "bird", "cat", "rain"],
+   "questions": [
+    { "prompt_ko": "노란 새는 어느 그림에 있나요?", "choices": [5, 2, 6], "answer": 0 },
+    { "prompt_ko": "비는 어느 그림에 있나요?", "choices": [1, 0, 3], "answer": 1 },
+    { "prompt_ko": "고양이는 어느 그림에 있나요?", "choices": [4, 7, 6], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "I want to paint ... 를 함께 말하며 그리고 싶은 것을 그림에서 짚어요." },
+   "home_mission_ko": "종이에 해를 그리며 I want to paint the sun. 하고 말해 보기",
+   "talk_card": { "question_ko": "해는 무슨 색이에요?", "answer_en": "It is yellow." },
+   "taught": ["rain", "road", "paper", "pencil", "paint", "sun", "sky"],
+   "names": []
+  },
+  {
+   "bookId": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+   "opening": { "illustration": 5, "word": "house" },
+   "words": ["home", "house", "mom", "phone", "happy", "take"],
+   "questions": [
+    { "prompt_ko": "뼈다귀는 어느 그림에 있나요?", "choices": [2, 4, 1], "answer": 0 },
+    { "prompt_ko": "엄마는 어느 그림에 있나요?", "choices": [3, 1, 5], "answer": 1 },
+    { "prompt_ko": "집과 강아지가 함께 있는 그림은 어느 것인가요?", "choices": [0, 5, 6], "answer": 2 }
+   ],
+   "try": { "kind": "order", "note_ko": "뼈다귀, 공, 장난감 순서로 카드를 놓으며 I want to take the ... home. 하고 말해요." },
+   "home_mission_ko": "집에 가져가고 싶은 물건을 가리키며 I want to take it home. 하고 말해 보기",
+   "talk_card": { "question_ko": "마지막에 강아지는 기분이 어때요?", "answer_en": "It is happy." },
+   "taught": ["puppy", "alone", "bone", "ball", "toys", "house", "phone", "mom", "home"],
+   "names": []
+  },
+  {
+   "bookId": "40787b43-462d-4471-be2c-217463351e79",
+   "opening": { "illustration": 3, "word": "shoe" },
+   "words": ["shoe", "girl", "ice", "time", "blue", "hope"],
+   "questions": [
+    { "prompt_ko": "파란 외투는 어느 그림에 있나요?", "choices": [2, 0, 4], "answer": 0 },
+    { "prompt_ko": "시계는 어느 그림에 있나요?", "choices": [3, 5, 1], "answer": 1 },
+    { "prompt_ko": "눈은 어느 그림에 있나요?", "choices": [6, 4, 1], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "I hope we can skate. 를 함께 말하며 스케이트 타는 흉내를 내요." },
+   "home_mission_ko": "집에 있는 신발을 가리키며 This is a shoe. 하고 말해 보기",
+   "talk_card": { "question_ko": "마지막 그림에 누가 있어요?", "answer_en": "This is a girl." },
+   "taught": ["lake", "snow", "coat", "shoe", "ice", "juice", "clock", "girl", "time"],
+   "names": []
+  },
+  {
+   "bookId": "9636a967-908c-4cb5-8382-95941c6ecf41",
+   "opening": { "illustration": 6, "word": "moon" },
+   "words": ["kitchen", "cook", "moon", "good", "eat", "time"],
+   "questions": [
+    { "prompt_ko": "숟가락은 어느 그림에 있나요?", "choices": [3, 1, 5], "answer": 0 },
+    { "prompt_ko": "감자는 어느 그림에 있나요?", "choices": [2, 1, 4], "answer": 1 },
+    { "prompt_ko": "시계는 어느 그림에 있나요?", "choices": [5, 6, 4], "answer": 2 }
+   ],
+   "try": { "kind": "order", "note_ko": "감자, 당근, 숟가락 순서로 카드를 놓으며 I need ... 하고 말해요." },
+   "home_mission_ko": "부엌에서 숟가락을 찾아 I need a spoon. 하고 말해 보기",
+   "talk_card": { "question_ko": "하늘에 무엇이 떴어요?", "answer_en": "Look, the moon!" },
+   "taught": ["kitchen", "potato", "carrot", "spoon", "clock", "soup", "moon", "cook", "hot"],
+   "names": []
+  },
+  {
+   "bookId": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+   "opening": { "illustration": 2, "word": "egg" },
+   "words": ["egg", "kitchen", "dad", "make", "take", "save"],
+   "questions": [
+    { "prompt_ko": "우유는 어느 그림에 있나요?", "choices": [3, 1, 6], "answer": 0 },
+    { "prompt_ko": "뼈다귀는 어느 그림에 있나요?", "choices": [7, 9, 2], "answer": 1 },
+    { "prompt_ko": "버터는 어느 그림에 있나요?", "choices": [4, 5, 1], "answer": 2 }
+   ],
+   "try": { "kind": "order", "note_ko": "버터, 달걀, 우유, 바나나 순서로 카드를 놓으며 Can I take the ...? 하고 물어요." },
+   "home_mission_ko": "부엌에서 달걀이나 우유를 찾아 영어로 말해 보기",
+   "talk_card": { "question_ko": "케이크를 누구에게 가져가요?", "answer_en": "To Dad." },
+   "taught": ["kitchen", "bake", "cake", "butter", "egg", "milk", "banana", "puppy", "bone", "save"],
+   "names": []
+  },
+  {
+   "bookId": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+   "opening": { "illustration": 1, "word": "sing" },
+   "words": ["morning", "sing", "child", "bring"],
+   "questions": [
+    { "prompt_ko": "왕은 어느 그림에 있나요?", "choices": [1, 3, 5], "answer": 0 },
+    { "prompt_ko": "라디오는 어느 그림에 있나요?", "choices": [6, 7, 0], "answer": 1 },
+    { "prompt_ko": "돼지는 어느 그림에 있나요?", "choices": [2, 5, 4], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "Morning, ...! Can you sing? 를 그림마다 바꿔 부르며 따라 말해요." },
+   "home_mission_ko": "아침에 가족에게 Morning! 하고 인사해 보기",
+   "talk_card": { "question_ko": "아이는 모두에게 무엇을 물어요?", "answer_en": "Can you sing?" },
+   "taught": ["king", "queen", "guitar", "radio", "morning", "sing", "child", "bring"],
+   "names": []
+  },
+  {
+   "bookId": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+   "opening": { "illustration": 4, "word": "window" },
+   "words": ["window", "room", "rain", "clean", "place", "red"],
+   "questions": [
+    { "prompt_ko": "잔디는 어느 그림에 있나요?", "choices": [2, 4, 6], "answer": 0 },
+    { "prompt_ko": "강아지와 공은 어느 그림에 있나요?", "choices": [5, 7, 3], "answer": 1 },
+    { "prompt_ko": "비는 어느 그림에 있나요?", "choices": [0, 6, 3], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "Is the ... a clean place? 를 함께 묻고 그림을 보며 답해요." },
+   "home_mission_ko": "방을 정리한 뒤 The room is clean. 하고 말해 보기",
+   "talk_card": { "question_ko": "비가 오면 무엇을 닫아요?", "answer_en": "Close the window!" },
+   "taught": ["ball", "park", "grass", "rain", "window", "room", "toys", "puppy", "clean", "plan"],
+   "names": []
+  }
+ ]
+}

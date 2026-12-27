@@ -5,6 +5,7 @@
 import { guardianClient, ownedChild, UUID } from './profiles'
 import { guideMomentsStore } from './guide-moments-store'
 import { finishedBookIds, finishedRead } from '@/lib/play-content/guide-moments'
+import type { PlayStage, EndPointReading } from '@/lib/play-content/stages'
 import { carryOver, nextAppVerdict, openSeaState, readingStages, schoolWordCoverage, SCHOOL_WORDS, type CarryOver, type NextAppVerdict, type OpenSeaState, type ReadingStage } from '@/lib/play-content/scope'
 
 export interface GuardianScopeReport {
@@ -18,6 +19,10 @@ export interface GuardianScopeReport {
   schoolGrade: number | null
   /** 내 책장에서 다시 읽은 횟수(끝까지 읽은 것만) — 스스로 근거와 따로 센다 */
   rereads: number
+  /** 지금 구간(PLAY_METHOD_ALIGNMENT_DESIGN §3.1) — 지금 유닛의 섬에서. 모르면 null */
+  stage?: PlayStage | null
+  /** 끝 지점 읽기(§3.1) — 책마다 질문 3개의 첫 응답 기록 원천이 오기 전까지 null(「아직 재지 않음」) */
+  endPoint?: EndPointReading | null
 }
 
 async function owned(childId: string) {
@@ -42,8 +47,14 @@ export async function loadGuardianScope(childId: string, now = new Date()): Prom
   const { loadPlayGrowth } = await import('./word-memory-server')
   const growth = await loadPlayGrowth(childId, now).catch(() => null)
   const school = growth ? schoolWordCoverage(SCHOOL_WORDS, growth.knownWords ?? []) : null
+  // 지금 구간 — 커리큘럼을 읽지 못하면 null(보호자 화면은 그대로 연다)
+  const { kidsCurriculumContext } = await import('./curriculum-server')
+  const { currentStage } = await import('./day-plan-server')
+  const stage = await kidsCurriculumContext(childId, now).then(context => currentStage(context.state.unitId, context.catalog.islands)).catch(() => null)
   return {
     reading: stages,
+    stage,
+    endPoint: null,
     schoolGrade: grade,
     rereads: done.filter(row => row.moments.reread).length,
     school,

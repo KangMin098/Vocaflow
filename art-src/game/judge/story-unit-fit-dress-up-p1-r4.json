@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-dress-up-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "모모 원화와 얼굴의 형태, 비율, 색감이 일치하며 갈색 종이 머리카락이 머리 위 중앙에 크고 선명하게 보인다. 양쪽 귀와 얼굴 전체가 온전히 보이고 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "default",
+    "round": "story-r4",
+    "date": "2026-12-23"
+  }
+}

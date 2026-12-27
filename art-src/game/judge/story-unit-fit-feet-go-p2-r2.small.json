@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-feet-go-p2.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": false,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Render Pip as thick layered paper with visible cut edges, fibrous paper grain, and soft paper shadows; match the reference's warm upper-left lighting and slightly elevated frontal camera. Keep one clearly emphasized pink leg ending in a foot with exactly four separate rounded toes.",
+    "note": "핍의 분홍색 몸과 의상, 나침반, 꼬리는 앞 쪽과 같은 캐릭터로 보이며 아가미도 양쪽 세 가닥씩이다. 다만 종이의 두께·재단 가장자리보다 점토나 플라스틱처럼 매끈하고, 빛과 카메라도 기준 재료의 따뜻하고 살짝 위에서 본 느낌과 다르다; 큰 앞발에는 둥근 발가락 네 개가 보인다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

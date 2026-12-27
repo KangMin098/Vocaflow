@@ -8,7 +8,9 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { countsAsIndependent, GRADUATION } from '@/lib/play-content/motto'
 import { bookReadMottoEvents, type BookReadRecord, type BookReadsPort, type QuestionFirstResponse } from '@/lib/play-content/book-reads'
 import { MOTTO_SKILL_OF } from '@/lib/play-content/growth'
+import { READ_SOURCES, READ_WAYS, READING_LIMITS } from '@/lib/play-content/reading-amount'
 import type { MottoEvent } from './rewards'
+import { isPreShuffle } from '@/lib/play-content/pre-shuffle'
 import { confirmationKey, receiptConfirmKeys, validCoursePair, type OutputConfirmation, type OutputConfirmations } from '@/lib/play-content/output-confirmations'
 
 const ID = /^[a-zA-Z0-9:_-]{1,120}$/
@@ -16,7 +18,34 @@ const WORD = /^[a-zA-Z' -]{1,40}$/
 /** 한 아이 기록 읽기 상한(쪽 하나) — 책·확인 모두 이 안에서 끝난다(넘으면 가장 최근 것만). */
 const LIST_LIMIT = 1000
 
-type BookReadRow = { child_id: string; guardian_id: string; book_id: string; mode: string; question_first_responses: unknown; coverage: number | string | null; read_at: string }
+type BookReadRow = { child_id: string; guardian_id: string; book_id: string; mode: string; question_first_responses: unknown; coverage: number | string | null; read_at: string
+  way?: string | null; source?: string | null; word_count?: number | null; listened_seconds?: number | null; page_count?: number | null; quick_pages?: number | null }
+const LEGACY_COLUMNS = 'child_id,guardian_id,book_id,mode,question_first_responses,coverage,read_at'
+const AMOUNT_COLUMNS = `${LEGACY_COLUMNS},way,source,word_count,listened_seconds,page_count,quick_pages`
+/** 읽은 양 칸이 아직 없는 DB(42703 undefined_column · PostgREST 스키마 캐시 PGRST204) — 옛 칸으로 다시 한다. */
+export function missingAmountColumns(error: unknown): boolean {
+  const code = (error as { code?: string } | null)?.code
+  return code === '42703' || code === 'PGRST204'
+}
+const intIn = (value: unknown, max: number): number | undefined => typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max ? value : undefined
+
+/** 읽은 양 칸(§3.4) → 기록 필드. 범위 밖·모르는 값은 버린다(옛 기록처럼 다룬다). */
+export function amountFields(row: Pick<BookReadRow, 'way' | 'source' | 'word_count' | 'listened_seconds' | 'page_count' | 'quick_pages'>): Pick<BookReadRecord, 'way' | 'source' | 'wordCount' | 'listenedSeconds' | 'pageCount' | 'quickPages'> {
+  const way = READ_WAYS.find(item => item === row.way)
+  const source = READ_SOURCES.find(item => item === row.source)
+  const wordCount = intIn(row.word_count, READING_LIMITS.wordCount)
+  const listenedSeconds = intIn(row.listened_seconds, READING_LIMITS.listenedSeconds)
+  const pageCount = intIn(row.page_count, READING_LIMITS.pageCount)
+  const quickPages = pageCount !== undefined ? intIn(row.quick_pages, pageCount) : undefined
+  return { ...(way ? { way } : {}), ...(source ? { source } : {}), ...(wordCount !== undefined ? { wordCount } : {}), ...(listenedSeconds !== undefined ? { listenedSeconds } : {}),
+    ...(pageCount !== undefined && quickPages !== undefined ? { pageCount, quickPages } : {}) }
+}
+
+/** 기록 → 새 칸 값(없는 값은 null). */
+export function amountColumns(entry: BookReadRecord): Record<'way' | 'source' | 'word_count' | 'listened_seconds' | 'page_count' | 'quick_pages', string | number | null> {
+  const fields = amountFields({ way: entry.way, source: entry.source, word_count: entry.wordCount, listened_seconds: entry.listenedSeconds, page_count: entry.pageCount, quick_pages: entry.quickPages })
+  return { way: fields.way ?? null, source: fields.source ?? null, word_count: fields.wordCount ?? null, listened_seconds: fields.listenedSeconds ?? null, page_count: fields.pageCount ?? null, quick_pages: fields.quickPages ?? null }
+}
 type ConfirmationRow = { child_id: string; guardian_id: string; clip_id: string; activity_id: string; course_id?: string | null; revision?: string | null; word: string | null; confirmed_at: string }
 
 function validResponses(value: unknown): QuestionFirstResponse[] | null {
@@ -35,7 +64,7 @@ function bookRow(row: BookReadRow): BookReadRecord | null {
   const responses = validResponses(row.question_first_responses)
   const coverage = row.coverage === null ? undefined : Number(row.coverage)
   if (!responses || (row.mode !== 'alone' && row.mode !== 'aloud') || !Number.isFinite(Date.parse(row.read_at)) || (coverage !== undefined && !(coverage >= 0 && coverage <= 1))) return null
-  return { childId: row.child_id, bookId: row.book_id, mode: row.mode, questionFirstResponses: responses, at: new Date(row.read_at).toISOString(), ...(coverage !== undefined ? { coverage } : {}) }
+  return { childId: row.child_id, bookId: row.book_id, mode: row.mode, questionFirstResponses: responses, at: new Date(row.read_at).toISOString(), ...(coverage !== undefined ? { coverage } : {}), ...amountFields(row) }
 }
 
 export function createSupabaseBookReads(db: SupabaseClient, guardianId: string): BookReadsPort {
@@ -45,15 +74,20 @@ export function createSupabaseBookReads(db: SupabaseClient, guardianId: string):
       const responses = validResponses(entry.questionFirstResponses)
       if (!responses) throw new Error('Invalid question responses')
       const coverage = entry.coverage === undefined ? null : Math.round(Math.min(1, Math.max(0, entry.coverage)) * 10000) / 10000
-      const { error } = await db.from('play_book_reads').insert({ child_id: entry.childId, guardian_id: guardianId, book_id: entry.bookId, mode: entry.mode, question_first_responses: responses, coverage, read_at: new Date(entry.at).toISOString() })
+      const legacy = { child_id: entry.childId, guardian_id: guardianId, book_id: entry.bookId, mode: entry.mode, question_first_responses: responses, coverage, read_at: new Date(entry.at).toISOString() }
+      let { error } = await db.from('play_book_reads').insert({ ...legacy, ...amountColumns(entry) })
+      // 읽은 양 칸이 없는 DB — 옛 칸만으로 다시 쓴다(완독·질문 기록은 지금처럼 남는다).
+      if (error && missingAmountColumns(error)) ({ error } = await db.from('play_book_reads').insert(legacy))
       if (error) throw new Error('Book read not saved')
       return { ...entry, questionFirstResponses: responses }
     },
     async list(childId) {
-      const { data, error } = await db.from('play_book_reads').select('child_id,guardian_id,book_id,mode,question_first_responses,coverage,read_at')
+      const query = (columns: string) => db.from('play_book_reads').select(columns)
         .eq('child_id', childId).eq('guardian_id', guardianId).order('read_at', { ascending: false }).limit(LIST_LIMIT)
+      let { data, error } = await query(AMOUNT_COLUMNS)
+      if (error && missingAmountColumns(error)) ({ data, error } = await query(LEGACY_COLUMNS))
       if (error || !Array.isArray(data)) throw new Error('Book reads unavailable')
-      return (data as BookReadRow[]).filter(row => row.child_id === childId && row.guardian_id === guardianId).flatMap(row => { const record = bookRow(row); return record ? [record] : [] }).reverse()
+      return (data as unknown as BookReadRow[]).filter(row => row.child_id === childId && row.guardian_id === guardianId).flatMap(row => { const record = bookRow(row); return record ? [record] : [] }).reverse()
     },
   }
 }
@@ -93,9 +127,11 @@ export function createSupabaseOutputConfirmations(db: SupabaseClient, guardianId
 
 /** 보호자 네 칸(§7.4) 근거 한 건씩 — 듣기·읽기·쓰기는 「스스로」(independent && unseen) 첫 응답이 맞은 기록, 읽기는 혼자 읽은 책(책마다 한 번), 말하기는 기기 인식기 확인(heard) 또는 보호자 「들었어요」. */
 export interface MottoReceipt { activityId?: string; courseId?: string; revision?: string; kind: string; correct: boolean | null; independent?: boolean; unseen?: boolean; heard?: boolean; at: string }
-export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: readonly BookReadRecord[], confirmations: readonly OutputConfirmation[]): MottoEvent[] {
+export function mottoEventsFrom(receipts: readonly MottoReceipt[], bookReads: readonly BookReadRecord[], confirmations: readonly OutputConfirmation[], shuffleSince: Date | null = null): MottoEvent[] {
   const events: MottoEvent[] = []
   for (const receipt of receipts) {
+    // 「섞기 전」(pre-shuffle.ts) 섞는 종류 첫 응답은 정답 자리만 외워도 맞았다 — 네 칸 근거가 아니다
+    if (isPreShuffle(receipt.kind, new Date(receipt.at), shuffleSince)) continue
     const skill = MOTTO_SKILL_OF[receipt.kind] ?? (receipt.kind.startsWith('write-') ? 'write' : undefined)
     if ((skill === 'listen' || skill === 'read' || skill === 'write') && receipt.correct === true && countsAsIndependent(receipt) && Number.isFinite(Date.parse(receipt.at))) events.push({ skill, at: new Date(receipt.at).toISOString() })
   }

@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l14-u6-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "앞 쪽(p1)과 동일한 버터 옐로우 배경 및 나무 바닥 위에 문장이 말하는 오렌지 주스 한 잔이 종이 공예 질감으로 단독 배치되어 군더더기 없이 완벽하게 표현되었습니다.",
+    "seen": [
+      "glass of orange juice 1"
+    ],
+    "gaze": "대상 단독으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:16:43.566Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p6.r1.png",
+    "image_sha256": "36e4fdc8a021f4b97f2f72b20a944baca7b1fe744e3a1901bb0bcd0cd5b79b16",
+    "seconds": 48,
+    "tokens": 9919
+  }
+}

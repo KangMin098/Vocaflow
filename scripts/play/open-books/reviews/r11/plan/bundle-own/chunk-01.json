@@ -1,0 +1,1128 @@
+{
+ "items": [
+  {
+   "bookId": "71dccc33-f259-4221-9476-5aaeb37b0829",
+   "title": "The Yellow Bus",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is the bus. It is a yellow bus!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a duck. It is a yellow duck!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Cut the paper. Cut, cut, cut!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The boy is happy. It is pink gum!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The boy and the girl are happy. It is fun!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a bus and a duck. They are yellow!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Can the duck run? It is a toy duck!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A toy duck is fun!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "boy",
+    "bus",
+    "can",
+    "cut",
+    "fun",
+    "girl",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "it",
+    "paper",
+    "pink",
+    "run",
+    "see",
+    "the",
+    "they",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "boy",
+    "bus",
+    "can",
+    "cut",
+    "duck",
+    "fun",
+    "girl",
+    "gum",
+    "happy",
+    "here",
+    "i",
+    "it",
+    "paper",
+    "pink",
+    "run",
+    "see",
+    "the",
+    "they",
+    "toy",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "boy",
+     "page": 4
+    },
+    {
+     "word": "bus",
+     "page": 1
+    },
+    {
+     "word": "cut",
+     "page": 3
+    },
+    {
+     "word": "fun",
+     "page": 5
+    },
+    {
+     "word": "girl",
+     "page": 5
+    },
+    {
+     "word": "gum",
+     "page": 4
+    },
+    {
+     "word": "happy",
+     "page": 4
+    },
+    {
+     "word": "paper",
+     "page": 3
+    },
+    {
+     "word": "run",
+     "page": 7
+    },
+    {
+     "word": "they",
+     "page": 6
+    },
+    {
+     "word": "toy",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+   "title": "I Am a Bee",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I am a bee. I am small."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a boy. He is happy."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a ball. It is red."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a bike. It is a red bike."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a belt. It is brown."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a boat. It is on the sea."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see a bank. It is big!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see a bone. Is it a big bone?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a dog and a bone. Is it his bone?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "I see a boy and a bee. The bee is me!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "big",
+    "bike",
+    "boat",
+    "boy",
+    "brown",
+    "dog",
+    "happy",
+    "he",
+    "hi",
+    "i",
+    "is",
+    "it",
+    "on",
+    "red",
+    "sea",
+    "see",
+    "small",
+    "the"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "ball",
+    "bank",
+    "bee",
+    "belt",
+    "big",
+    "bike",
+    "boat",
+    "bone",
+    "boy",
+    "brown",
+    "dog",
+    "happy",
+    "he",
+    "i",
+    "it",
+    "on",
+    "red",
+    "sea",
+    "see",
+    "small",
+    "the"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ball",
+     "page": 3
+    },
+    {
+     "word": "bank",
+     "page": 7
+    },
+    {
+     "word": "belt",
+     "page": 5
+    },
+    {
+     "word": "bike",
+     "page": 4
+    },
+    {
+     "word": "boat",
+     "page": 6
+    },
+    {
+     "word": "bone",
+     "page": 8
+    },
+    {
+     "word": "boy",
+     "page": 2
+    },
+    {
+     "word": "happy",
+     "page": 2
+    },
+    {
+     "word": "he",
+     "page": 2
+    },
+    {
+     "word": "on",
+     "page": 6
+    },
+    {
+     "word": "sea",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "title": "The Sea and the Snow",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is my son. He is happy!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see the sky. The sky is blue."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see the sea. It is big and blue."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Here is the sand. It is yellow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a salad and a spoon."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The salad is green and red. It is a big salad!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is the snow. It is cold!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here are two skis. They are red and yellow."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see my son and the snow. He is happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "big",
+    "blue",
+    "green",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "is",
+    "it",
+    "red",
+    "sea",
+    "see",
+    "son",
+    "the",
+    "they",
+    "this",
+    "two",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "blue",
+    "cold",
+    "green",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "it",
+    "red",
+    "salad",
+    "sand",
+    "sea",
+    "see",
+    "skis",
+    "sky",
+    "snow",
+    "son",
+    "spoon",
+    "the",
+    "they",
+    "this",
+    "two",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "cold",
+     "page": 7
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "salad",
+     "page": 5
+    },
+    {
+     "word": "sand",
+     "page": 4
+    },
+    {
+     "word": "sea",
+     "page": 3
+    },
+    {
+     "word": "skis",
+     "page": 8
+    },
+    {
+     "word": "sky",
+     "page": 2
+    },
+    {
+     "word": "snow",
+     "page": 7
+    },
+    {
+     "word": "son",
+     "page": 1
+    },
+    {
+     "word": "spoon",
+     "page": 5
+    },
+    {
+     "word": "they",
+     "page": 8
+    },
+    {
+     "word": "this",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "8525f386-85ae-41a6-8ccd-531f882ee21e",
+   "title": "The Robot and the Soup",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a robot. It is a happy robot."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is a river. The water is blue."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a stone. It is a big stone."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a rose. It is red."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a tiger. The tiger is happy."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a radio. It is a small radio."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I see soup. It is hot!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here is salt. It is white."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see soup and salt."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "I see a robot and a tiger. They are happy!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "big",
+    "blue",
+    "happy",
+    "here",
+    "i",
+    "is",
+    "it",
+    "red",
+    "river",
+    "see",
+    "small",
+    "the",
+    "they",
+    "water",
+    "white"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "blue",
+    "happy",
+    "here",
+    "hot",
+    "i",
+    "it",
+    "radio",
+    "red",
+    "river",
+    "robot",
+    "rose",
+    "salt",
+    "see",
+    "small",
+    "soup",
+    "stone",
+    "the",
+    "they",
+    "tiger",
+    "water",
+    "white"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "hot",
+     "page": 7
+    },
+    {
+     "word": "radio",
+     "page": 6
+    },
+    {
+     "word": "river",
+     "page": 2
+    },
+    {
+     "word": "robot",
+     "page": 1
+    },
+    {
+     "word": "rose",
+     "page": 4
+    },
+    {
+     "word": "salt",
+     "page": 8
+    },
+    {
+     "word": "soup",
+     "page": 7
+    },
+    {
+     "word": "stone",
+     "page": 3
+    },
+    {
+     "word": "they",
+     "page": 10
+    },
+    {
+     "word": "water",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "8667fb2b-c736-4dab-af9c-b30e0f86026b",
+   "title": "The Kid Can Win",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a kid. The kid is happy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see a ball. Hit it, kid!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The kid can win! It is a gold cup."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Fill the glass with water."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a pig. It is a pink pig."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see red lips. Kiss, kiss!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Mom can kiss the girl. They are happy."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Can a pig win? It is a happy pig!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "are",
+    "can",
+    "cup",
+    "fill",
+    "girl",
+    "glass",
+    "happy",
+    "hit",
+    "i",
+    "is",
+    "it",
+    "mom",
+    "pink",
+    "red",
+    "see",
+    "the",
+    "they",
+    "water",
+    "win",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "ball",
+    "can",
+    "cup",
+    "fill",
+    "girl",
+    "glass",
+    "gold",
+    "happy",
+    "hit",
+    "i",
+    "it",
+    "kid",
+    "kiss",
+    "lips",
+    "mom",
+    "pig",
+    "pink",
+    "red",
+    "see",
+    "the",
+    "they",
+    "water",
+    "win",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ball",
+     "page": 2
+    },
+    {
+     "word": "cup",
+     "page": 3
+    },
+    {
+     "word": "fill",
+     "page": 4
+    },
+    {
+     "word": "girl",
+     "page": 7
+    },
+    {
+     "word": "glass",
+     "page": 4
+    },
+    {
+     "word": "gold",
+     "page": 3
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "hit",
+     "page": 2
+    },
+    {
+     "word": "kid",
+     "page": 1
+    },
+    {
+     "word": "kiss",
+     "page": 6
+    },
+    {
+     "word": "lips",
+     "page": 6
+    },
+    {
+     "word": "mom",
+     "page": 7
+    },
+    {
+     "word": "they",
+     "page": 7
+    },
+    {
+     "word": "water",
+     "page": 4
+    },
+    {
+     "word": "win",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "94ad4fbb-039b-4a46-b794-a71817916c81",
+   "title": "Jump at the Zoo",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I see a zoo. I see an animal!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Here is a jacket. It is blue and white."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a lion. He is happy."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see an elephant. It is big!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I see a boy. He can jump!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see two boys and a girl. They join hands."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is juice. It is orange juice."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see jam and bread."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a monkey. It is happy."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "I see the monkey and the jam."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "animal",
+    "big",
+    "blue",
+    "boy",
+    "can",
+    "girl",
+    "hand",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "is",
+    "it",
+    "join",
+    "orange",
+    "see",
+    "the",
+    "they",
+    "two",
+    "white"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "animal",
+    "big",
+    "blue",
+    "boy",
+    "boys",
+    "bread",
+    "can",
+    "elephant",
+    "girl",
+    "hands",
+    "happy",
+    "he",
+    "here",
+    "i",
+    "it",
+    "jacket",
+    "jam",
+    "join",
+    "juice",
+    "jump",
+    "lion",
+    "monkey",
+    "orange",
+    "see",
+    "the",
+    "they",
+    "two",
+    "white",
+    "zoo"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 1
+    },
+    {
+     "word": "boy",
+     "page": 5
+    },
+    {
+     "word": "boys",
+     "page": 6
+    },
+    {
+     "word": "bread",
+     "page": 8
+    },
+    {
+     "word": "girl",
+     "page": 6
+    },
+    {
+     "word": "hands",
+     "page": 6
+    },
+    {
+     "word": "happy",
+     "page": 3
+    },
+    {
+     "word": "he",
+     "page": 3
+    },
+    {
+     "word": "jacket",
+     "page": 2
+    },
+    {
+     "word": "jam",
+     "page": 8
+    },
+    {
+     "word": "join",
+     "page": 6
+    },
+    {
+     "word": "juice",
+     "page": 7
+    },
+    {
+     "word": "jump",
+     "page": 5
+    },
+    {
+     "word": "they",
+     "page": 6
+    },
+    {
+     "word": "zoo",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+   "title": "The Woman at the Window",
+   "slate": {
+    "stage": 0,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Here is a window. I see the sky."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I see the wind! It is blue."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I see a wall. It is a big wall."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see wood. It is brown."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Here are vegetables. I see red and green."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I see a woman. She is happy."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here is a violin. It is brown."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I see the woman and the window."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I see a woman and a house. The door is brown."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "big",
+    "blue",
+    "brown",
+    "door",
+    "green",
+    "happy",
+    "here",
+    "house",
+    "i",
+    "is",
+    "it",
+    "red",
+    "see",
+    "she",
+    "the",
+    "wall",
+    "window",
+    "woman"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "blue",
+    "brown",
+    "door",
+    "green",
+    "happy",
+    "here",
+    "house",
+    "i",
+    "it",
+    "red",
+    "see",
+    "she",
+    "sky",
+    "the",
+    "vegetables",
+    "violin",
+    "wall",
+    "wind",
+    "window",
+    "woman",
+    "wood"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "door",
+     "page": 9
+    },
+    {
+     "word": "happy",
+     "page": 6
+    },
+    {
+     "word": "house",
+     "page": 9
+    },
+    {
+     "word": "she",
+     "page": 6
+    },
+    {
+     "word": "sky",
+     "page": 1
+    },
+    {
+     "word": "vegetables",
+     "page": 5
+    },
+    {
+     "word": "violin",
+     "page": 7
+    },
+    {
+     "word": "wall",
+     "page": 3
+    },
+    {
+     "word": "wind",
+     "page": 2
+    },
+    {
+     "word": "window",
+     "page": 1
+    },
+    {
+     "word": "woman",
+     "page": 6
+    },
+    {
+     "word": "wood",
+     "page": 4
+    }
+   ]
+  }
+ ]
+}

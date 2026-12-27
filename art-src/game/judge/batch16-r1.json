@@ -1,0 +1,9 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 16, "date": "2026-12-22" },
+  "prop-ring.r3": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Recolor the baked drop-shadow under the leaves to a dark neutral (near-black RGB, alpha carrying the strength) or remove it, so it darkens any background instead of lightening dark ones; the bands under the left-side leaves (x~140-200, y~490-512) and under the bottom-right leaves (e.g. ~900-960, y~870-880) are the worst.",
+    "note": "Fixed: 0 non-transparent pixels below y=950, 1 connected component (bbox 23,303-1228,942), center empty, no boundary pixel with alpha>=128 (6210/6716 boundary pixels have alpha<64). Still failing: the shadow at (155,490-512) is a ~20px band of alpha ~141-148 olive (~100,108,62). On #123 it composites to luminance ~71 against a 31 background, so it shows as a pale olive halo with stepped lower edges at 4x."
+  }
+}

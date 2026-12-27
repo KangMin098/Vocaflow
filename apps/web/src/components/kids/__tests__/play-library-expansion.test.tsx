@@ -69,7 +69,7 @@ describe('expanded independent library', () => {
     await render(); await search('red')
     await act(async () => host.querySelector<HTMLButtonElement>('.kids-library-book')!.click())
     expect(host.querySelector('[aria-label="선택한 그림책"]')?.getAttribute('data-activity')).toBe(books[1].activity.id)
-    expect(stop).toHaveBeenCalled(); expect(play).toHaveBeenLastCalledWith(books[1].activity.instructionAudio)
+    expect(stop).toHaveBeenCalled(); expect(play).not.toHaveBeenCalledWith(books[1].activity.instructionAudio)
     await click('그림책 다시 책장으로'); expect(host.querySelectorAll('.kids-library-book')).toHaveLength(1)
     expect(host.querySelector('input')?.value).toBe('red')
   })

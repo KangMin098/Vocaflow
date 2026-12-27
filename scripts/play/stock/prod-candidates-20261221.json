@@ -1,0 +1,187 @@
+{
+ "made_at": "2026-12-21T04:09:14.625Z",
+ "rule": "개발 열림(네 조건) 책 중 가 → 나 → 다 → 라 차례 · 20권 이하 · 운영 관문은 그대로(사용자 「검수 한 장」 확정 필요)",
+ "band_ga": 0,
+ "books": [
+  {
+   "book_id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 10,
+   "clear": 10,
+   "story": 0
+  },
+  {
+   "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+   "title": "Caterpillar Lives in Our Garden",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 7,
+   "clear": 7,
+   "story": 0
+  },
+  {
+   "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 20,
+   "clear": 20,
+   "story": 0
+  },
+  {
+   "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+   "title": "Flower Garden",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 10,
+   "clear": 10,
+   "story": 0
+  },
+  {
+   "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+   "title": "Granddad is Sick",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 11,
+   "clear": 11,
+   "story": 0
+  },
+  {
+   "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+   "title": "Hide-and-Seek",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 8,
+   "clear": 8,
+   "story": 0
+  },
+  {
+   "book_id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+   "title": "I Like to Read",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 9,
+   "clear": 9,
+   "story": 0
+  },
+  {
+   "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+   "title": "My Body",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 12,
+   "clear": 12,
+   "story": 0
+  },
+  {
+   "book_id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+   "title": "Namu's bicycle",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 12,
+   "clear": 12,
+   "story": 0
+  },
+  {
+   "book_id": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 12,
+   "clear": 12,
+   "story": 5
+  },
+  {
+   "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "title": "The Rainbow",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 10,
+   "clear": 10,
+   "story": 0
+  },
+  {
+   "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "title": "Where Is...?",
+   "island": 2,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 10,
+   "clear": 10,
+   "story": 0
+  },
+  {
+   "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "title": "Different Occupations",
+   "island": 3,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 24,
+   "clear": 24,
+   "story": 20
+  },
+  {
+   "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "title": "Small and Big",
+   "island": 3,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 8,
+   "clear": 8,
+   "story": 0
+  },
+  {
+   "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "island": 3,
+   "bands": [
+    "na",
+    "ra_sea"
+   ],
+   "sentences": 30,
+   "clear": 30,
+   "story": 0
+  }
+ ]
+}

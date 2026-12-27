@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-numbers-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "3",
+    "fix": null,
+    "note": "빨강·노랑·파랑 컵이 정확히 세 개이며, 단순한 탁자와 배경 외에 다른 대상이 없다. 종이의 결, 두께, 이음새와 따뜻한 조명이 기준 재료와 잘 어울리며 글자나 잘린 부분도 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

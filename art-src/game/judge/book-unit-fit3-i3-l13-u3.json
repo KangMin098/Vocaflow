@@ -1,0 +1,343 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:01:34.120Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l13-u3",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "강아지·집·엄마가 쪽마다 같은 색·모양이고 하늘색 하늘·초록 풀밭이 일정하다. 공은 4쪽에만 있어 물음도 맞다.",
+      "question": {
+        "prompt_ko": "공은 어느 그림에 있었나요?",
+        "target": "ball",
+        "choicePages": [
+          3,
+          4,
+          5
+        ],
+        "answerPage": 4
+      },
+      "look": [
+        "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+        "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+        "place = the same soft-green paper meadow on every page",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "크림색 강아지 1마리, 갈색 늘어진 귀·한쪽 눈 얼룩, 앉아서 웃는다.",
+          "image": "story/unit-fit3-i3-l13-u3/p1.png",
+          "image_sha256": "441acf5513f8e72517ffad28a508a2e7e93933ce4b28d614795fa15c45feef93",
+          "list": {
+            "must": [
+              "puppy, exactly 1, cream-white with floppy light-brown ears, sitting, smiling",
+              "light-blue sky and green meadow"
+            ],
+            "not": [
+              "a house or doghouse",
+              "a second puppy or other animals",
+              "a phone",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+              "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+              "place = the same soft-green paper meadow on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "엄마 1명 전신, 웃는 얼굴, 빈손, 전화기 없음.",
+          "image": "story/unit-fit3-i3-l13-u3/p2.png",
+          "image_sha256": "c20621c2da5cb15f8086d48847407b6d3a7867b35b4dc32a959a73bbd08864fc",
+          "list": {
+            "must": [
+              "Mom (mom master), 1, full body, smiling, empty hands"
+            ],
+            "not": [
+              "a phone in her hand or anywhere",
+              "a house",
+              "the puppy",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+              "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+              "place = the same soft-green paper meadow on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흰 만화풍 뼈다귀 1개가 풀밭 위에 있다.",
+          "image": "story/unit-fit3-i3-l13-u3/p3.png",
+          "image_sha256": "6d8eb0ffcf4f78a70782d88b24b65ccbbec119260394950f988a273b9fc1795b",
+          "list": {
+            "must": [
+              "bone, exactly 1, white cartoon dog bone, on the grass"
+            ],
+            "not": [
+              "any ball",
+              "the puppy",
+              "a house",
+              "a bag or basket",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+              "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+              "place = the same soft-green paper meadow on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "단색 빨간 공 1개가 풀밭 위에 있다.",
+          "image": "story/unit-fit3-i3-l13-u3/p4.png",
+          "image_sha256": "c824bfde26ab57ddf855a5db9d05386ecb2d94c2b45281c6cc6ca895781975d1",
+          "list": {
+            "must": [
+              "ball, exactly 1, solid red, on the grass"
+            ],
+            "not": [
+              "the bone",
+              "toys or teddy bear",
+              "the puppy",
+              "a house",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+              "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+              "place = the same soft-green paper meadow on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "갈색 곰 인형 1개와 글자 없는 색 블록 3개 쌓기.",
+          "image": "story/unit-fit3-i3-l13-u3/p5.png",
+          "image_sha256": "4bc614e5e09dbcfc03b62ed1975fd7edf60a6c29005efb8940748e946e1a38ac",
+          "list": {
+            "must": [
+              "one brown teddy bear",
+              "a stack of three plain coloured blocks with no letters",
+              "on the grass"
+            ],
+            "not": [
+              "any ball",
+              "the bone",
+              "letters or numbers on the blocks",
+              "the puppy",
+              "a house",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+              "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+              "place = the same soft-green paper meadow on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "크림 벽·빨간 지붕·문 1·창 1의 집 1채, 창·문에 인물 없음.",
+          "image": "story/unit-fit3-i3-l13-u3/p6.png",
+          "image_sha256": "66fb920c872eabf27e0f6901a3921656546d5e3c6b3b9846160d5a1e25d871c2",
+          "list": {
+            "must": [
+              "house, exactly 1, cream walls, red roof, one door, one window"
+            ],
+            "not": [
+              "the puppy",
+              "any character in the window or door",
+              "a second house",
+              "a doghouse",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+              "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+              "place = the same soft-green paper meadow on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 집, 오른쪽 입 벌려 웃는 강아지, 다른 물건 없음.",
+          "image": "story/unit-fit3-i3-l13-u3/p7.png",
+          "image_sha256": "46e0b662a5ed58c2e362d04550d59d39f16bbba00b7b1be89f0d309685133a94",
+          "list": {
+            "must": [
+              "house (l13u3-house master), left",
+              "puppy (l13u3-puppy master), right, open-mouth happy smile"
+            ],
+            "not": [
+              "the ball, bone or toys",
+              "a second puppy",
+              "Mom or any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "puppy = one small cream-white puppy, floppy light-brown ears, light-brown patch around one eye, short tail (l13u3-puppy)",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "bone = one plain white cartoon dog bone; ball = one plain solid red ball; toys = one small brown teddy bear + a short stack of plain coloured blocks (no letters)",
+              "house = one small house with cream walls, a red roof, one door and one window (l13u3-house)",
+              "place = the same soft-green paper meadow on every page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "thing.book",
+ "word": "book",
+ "renders": {
+  "front": "0ce17fe43502169baa06f9e5e896e2d9e009cf580ba4daff3908c4f04095d58b",
+  "side": "b33398e4aaa33ab7291e1d93b3bb426d090da5e614c24c626b8c4847d9d9218a",
+  "top": "7d49d5664939defa630a6900aca9b80d3ae061cdd1ebf7824d712db179c2c69e",
+  "back": "e93f89e015cc371de20522aab6f4c84e0039f1a3a4c55936fe1be98da73b963c"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": false,
+  "distinct_ok": false,
+  "safe_ok": true,
+  "same_world_ok": false
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "book",
+   "papercraft_ok": false,
+   "papercraft_note": "Pages are thick smooth slabs, more like wooden/plastic toy than paper; ironic for a book.",
+   "confusable_with": "box",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "펼친 책으로 읽히지만 종이 장이 두꺼운 나무판 같고 앞·뒤에서 납작해 알아보기 어렵다.",
+   "fix": "얇은 종이 장을 여러 겹으로 하고 책장 가장자리를 살짝 휘게 만든다.",
+   "blind_key": "x11"
+  },
+  "world": {
+   "same_world_ok": false,
+   "note": "원화는 부드럽게 휘어 펼쳐진 종이 페이지인데 3D는 페이지가 두꺼운 평평한 판자 덩어리로 낮게 열려 있어 종이책이 아닌 나무 블록 장난감처럼 보인다."
+  }
+ },
+ "at": "2026-12-25T03:46:05.020Z",
+ "pass": false
+}

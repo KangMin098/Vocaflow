@@ -1,0 +1,53 @@
+{
+  "id": "story-unit-fit3-i3-l11-u2-p1",
+  "image": "art-src/game/story/unit-fit3-i3-l11-u2/p1.png",
+  "sha256": "4a24de9e1b16eae42d0be5814433356a69fbd0a2e758e8e17751ba259621819e",
+  "must_show": [
+    "Mom (mom master), waist up, behind the table, smiling",
+    "the table is empty"
+  ],
+  "must_not_show": [
+    "any food",
+    "Pip",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "엄마 아홀로틀 1명",
+    "빈 밝은 나무 식탁 1개",
+    "크림색 벽"
+  ],
+  "_meta": {
+    "model": "default",
+    "at": "2026-12-24",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r13-unified(seven+admin)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l11-u2-p1-r4.json",
+    "question": {
+      "prompt_ko": "피자는 어느 그림에 있었나요?",
+      "target": "pizza",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 2
+    }
+  }
+}

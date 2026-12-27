@@ -1,0 +1,39 @@
+{
+ "id": "thing.ball",
+ "word": "ball",
+ "renders": {
+  "front": "e3577b6b3f60e5d8c691475a57a5936a70040774965c3831c8a1b923a91b2562",
+  "side": "48caf56334ae5e68cfd35f21fc63e7e1ec2d48cc6a37ce64316743fb06663166",
+  "top": "30b3ac5b0fd6e7d36b08032550f756d0fd9de9275df49f8da5665d52094999aa",
+  "back": "dd06293c9d707828fd14e79df79f0a22fa022b0d44f3e950030e58e84c9b16cc"
+ },
+ "reviewer": {
+  "model": "claude-opus-5-5 (새 하위 에이전트 — Codex 주간 80% 정지의 대체)",
+  "kind": "ai_review",
+  "made_asset": false,
+  "note": "만든 세션과 같은 모델 계열이다 — 다른 회사 모델 둘의 판정이 아니다. 낱말 맞히기는 이름을 지운 그림(x01~x20)으로 따로 받았다."
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": null
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "ball",
+   "papercraft_ok": true,
+   "papercraft_note": "Sewn felt panels with piping and top button; reads as felt ball.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "공으로 분명하고 펠트 이음이 깔끔하지만 측면 이음선 일부가 어긋나 보인다.",
+   "fix": "패널 이음선(흰 테두리)을 모든 면에 일정하게 맞춘다.",
+   "blind_key": "x20"
+  },
+  "world": null
+ },
+ "at": "2026-12-25T03:46:05.189Z",
+ "pass": true
+}

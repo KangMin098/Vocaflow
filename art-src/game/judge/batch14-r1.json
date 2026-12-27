@@ -1,0 +1,9 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 14, "date": "2026-12-22" },
+  "prop-ring": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Re-cut the alpha with a soft matte (2-3px feathered antialiasing instead of the hard threshold-180 cut) and remove the baked olive/tan ground-shadow pockets under the leaves and flowers (or turn them into a true semi-transparent dark shadow), so no pale patches remain on a dark background.",
+    "note": "The ring itself is good: one connected component (236,434 px), the middle is fully transparent (0/126,002 px opaque in the central box), bbox 26-1225 x 306-938, with no stray fragments and no white fringe (6 low-saturation edge px). At 4x zoom, though, the leaf outlines are visibly stair-stepped: only 6,903 semi-alpha px, about a 1px band against 229,531 opaque px. About 2,200 opaque olive-tan shadow-remnant px (e.g. RGB 155,162,93 at 155,506) show as pale greyish halos under the leaves on dark backgrounds."
+  }
+}

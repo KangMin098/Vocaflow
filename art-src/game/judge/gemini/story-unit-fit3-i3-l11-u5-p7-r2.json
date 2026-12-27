@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l11-u5-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 말과 축구공이 정확히 등장하며, 말이 축구공을 내려다보고 발을 차지 않은 채 모두 땅에 딛고 서 있어 문장과 장면 설계에 완벽히 부합합니다.",
+    "seen": [
+      "brown horse 1",
+      "soccer ball 1",
+      "grass ground",
+      "blue sky"
+    ],
+    "gaze": "The horse is looking down at the soccer ball on the grass in front of its hooves.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T06:32:05.912Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u5/p7.r2.png",
+    "image_sha256": "4b5d79519bb7001092f196a8f045b1cedc11e194cd2b74ef4e8fe48410f159d4",
+    "seconds": 8,
+    "tokens": 10905
+  }
+}

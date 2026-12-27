@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화 강아지와 동일한 생김새의 강아지가 혀를 내밀고 행복하게 서 있는 모습을 정확히 표현했으며, 1쪽과 동일한 스튜디오 배경 및 종이 질감이 완벽히 유지되었습니다.",
+    "seen": [
+      "dog 1"
+    ],
+    "gaze": "강아지가 정면을 바라보며 활짝 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:37:35.848Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p3.r1.png",
+    "image_sha256": "4aed772b170dc3273dee3fac77e58dcd13b9499756807c23bd73bd4a0d12744d",
+    "seconds": 9,
+    "tokens": 11215
+  }
+}

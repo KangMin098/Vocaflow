@@ -1,0 +1,736 @@
+{
+ "made_at": "2026-12-23T03:51:36.477Z",
+ "population": 103,
+ "by_kind": {
+  "word": 31,
+  "narration_clear": 68,
+  "narration_story": 2,
+  "guide_line": 2
+ },
+ "run_model": "gemini-3.8-flash",
+ "other_model": "gemini-3.5-transcribe",
+ "rows": [
+  {
+   "n": 1,
+   "id": "word/child",
+   "kind": "word",
+   "text": "child",
+   "reasons": [
+    "drift_pitch:-6.4st"
+   ],
+   "heard_run": "child",
+   "heard_other": "child",
+   "same_other": true,
+   "pitch_st": -4.7,
+   "low_st": -3.3,
+   "pace_ratio": 0.9,
+   "weight_ratio": 1.03,
+   "db": -1,
+   "seconds": 0.743,
+   "base_n": 17,
+   "curve": {
+    "voiced": 12,
+    "bins": [
+     3.9,
+     3.5,
+     null,
+     null,
+     null,
+     null,
+     -4.2,
+     -4.9,
+     -5.4,
+     -5.9
+    ],
+    "range": 10.8
+   },
+   "base_curve_range": 15.1
+  },
+  {
+   "n": 2,
+   "id": "word/whole",
+   "kind": "word",
+   "text": "whole",
+   "reasons": [
+    "drift_pitch:5.6st"
+   ],
+   "heard_run": "whole",
+   "heard_other": "hole",
+   "same_other": false,
+   "pitch_st": 6.6,
+   "low_st": 5.1,
+   "pace_ratio": 0.88,
+   "weight_ratio": 1.01,
+   "db": -2.9,
+   "seconds": 0.728,
+   "base_n": 17,
+   "curve": {
+    "voiced": 16,
+    "bins": [
+     8.1,
+     5.8,
+     2.6,
+     null,
+     -3.4,
+     null,
+     null,
+     null,
+     null,
+     11.4
+    ],
+    "range": 14.8
+   },
+   "base_curve_range": 15.1
+  },
+  {
+   "n": 3,
+   "id": "word/great",
+   "kind": "word",
+   "text": "great",
+   "reasons": [
+    "drift_loudness:-3.4dB"
+   ],
+   "heard_run": "great",
+   "heard_other": "Great.",
+   "same_other": true,
+   "pitch_st": -0.5,
+   "low_st": 1.7,
+   "pace_ratio": 0.99,
+   "weight_ratio": 0.98,
+   "db": -3.4,
+   "seconds": 0.656,
+   "base_n": 15,
+   "curve": {
+    "voiced": 24,
+    "bins": [
+     0.4,
+     -0.3,
+     -0.5,
+     -0.8,
+     -0.9,
+     -0.8,
+     -0.4,
+     -0.1,
+     -0.5,
+     -2.1
+    ],
+    "range": 3.6
+   },
+   "base_curve_range": 7.8
+  },
+  {
+   "n": 4,
+   "id": "word/race",
+   "kind": "word",
+   "text": "race",
+   "reasons": [
+    "drift_pitch:-14.8st"
+   ],
+   "heard_run": "race",
+   "heard_other": "race",
+   "same_other": true,
+   "pitch_st": -12.9,
+   "low_st": -11.5,
+   "pace_ratio": 0.84,
+   "weight_ratio": 1.25,
+   "db": -2.2,
+   "seconds": 0.776,
+   "base_n": 14,
+   "curve": {
+    "voiced": 15,
+    "bins": [
+     5.2,
+     -13.2,
+     -13.3,
+     null,
+     -0.3,
+     null,
+     null,
+     null,
+     -11.6,
+     -15.5
+    ],
+    "range": 20.9
+   },
+   "base_curve_range": 12.5
+  },
+  {
+   "n": 5,
+   "id": "word/straight",
+   "kind": "word",
+   "text": "straight",
+   "reasons": [
+    "drift_loudness:-3.5dB"
+   ],
+   "heard_run": "straight",
+   "heard_other": "straight",
+   "same_other": true,
+   "pitch_st": -0.5,
+   "low_st": 1,
+   "pace_ratio": 0.94,
+   "weight_ratio": 0.7,
+   "db": -3.8,
+   "seconds": 0.866,
+   "base_n": 14,
+   "curve": {
+    "voiced": 9,
+    "bins": [
+     -0.1,
+     -0.5,
+     -0.5,
+     -0.3,
+     -0.4,
+     -0.7,
+     null,
+     null,
+     null,
+     -3.4
+    ],
+    "range": 4.3
+   },
+   "base_curve_range": 12.5
+  },
+  {
+   "n": 6,
+   "id": "word/happily",
+   "kind": "word",
+   "text": "happily",
+   "reasons": [
+    "drift_loudness:3.6dB"
+   ],
+   "heard_run": "Happily",
+   "heard_other": "happily",
+   "same_other": true,
+   "pitch_st": -1.4,
+   "low_st": -0.1,
+   "pace_ratio": 0.9,
+   "weight_ratio": 0.76,
+   "db": 3.6,
+   "seconds": 0.677,
+   "base_n": 16,
+   "curve": {
+    "voiced": 43,
+    "bins": [
+     8.2,
+     10.4,
+     11.7,
+     2,
+     0.3,
+     -1.8,
+     -2.3,
+     -3.2,
+     -3.9,
+     -14.4
+    ],
+    "range": 26.4
+   },
+   "base_curve_range": 15.6
+  },
+  {
+   "n": 7,
+   "id": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p15s15-clear",
+   "kind": "narration_clear",
+   "text": "7.",
+   "reasons": [
+    "drift_pitch:7.8st"
+   ],
+   "heard_run": "7",
+   "heard_other": "six",
+   "same_other": false,
+   "pitch_st": 8.6,
+   "low_st": 11.2,
+   "pace_ratio": 1,
+   "weight_ratio": 1.15,
+   "db": -0.1,
+   "seconds": 0.551,
+   "base_n": 1,
+   "curve": {
+    "voiced": 7,
+    "bins": [
+     8.6,
+     8.6,
+     8.6,
+     8.6,
+     8.6,
+     null,
+     null,
+     null,
+     null,
+     8.6
+    ],
+    "range": 0.3
+   },
+   "base_curve_range": 28.9
+  },
+  {
+   "n": 8,
+   "id": "narr/0793464b-8211-455e-963f-045fc98ce301/p04s1-clear",
+   "kind": "narration_clear",
+   "text": "Oh no, Mr Sloth!",
+   "reasons": [
+    "drift_loudness:3.3dB",
+    "drift_pitch:4.7st"
+   ],
+   "heard_run": "Oh, no, Mr. Sloth!",
+   "heard_other": "Oh no, Mr. Sloth.",
+   "same_other": true,
+   "pitch_st": 4.7,
+   "low_st": 6,
+   "pace_ratio": 1.26,
+   "weight_ratio": 1.08,
+   "db": 3.3,
+   "seconds": 2.098,
+   "base_n": 7,
+   "curve": {
+    "voiced": 142,
+    "bins": [
+     6.3,
+     4.3,
+     6.3,
+     7,
+     0.6,
+     1.1,
+     3.5,
+     4.5,
+     7,
+     -1.5
+    ],
+    "range": 11.6
+   },
+   "base_curve_range": 20.5
+  },
+  {
+   "n": 9,
+   "id": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p01s2-clear",
+   "kind": "narration_clear",
+   "text": "All, except Akku.",
+   "reasons": [
+    "drift_pitch:4.3st"
+   ],
+   "heard_run": "All, except Aku.",
+   "heard_other": "HTTP 429",
+   "same_other": false,
+   "pitch_st": 3.2,
+   "low_st": 3,
+   "pace_ratio": 1.31,
+   "weight_ratio": 1.04,
+   "db": 0,
+   "seconds": 2.201,
+   "base_n": 1,
+   "curve": {
+    "voiced": 94,
+    "bins": [
+     5.5,
+     -3.1,
+     2.9,
+     null,
+     2.7,
+     4,
+     3.4,
+     4.9,
+     11.9,
+     -0.7
+    ],
+    "range": 18.3
+   },
+   "base_curve_range": 24.9
+  },
+  {
+   "n": 10,
+   "id": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p03s4-clear",
+   "kind": "narration_clear",
+   "text": "Look at all the monkeys!\"",
+   "reasons": [
+    "drift_pitch:7.0st"
+   ],
+   "heard_run": "look at all the monkeys,",
+   "heard_other": "Look at all the monkeys.",
+   "same_other": true,
+   "pitch_st": 6.2,
+   "low_st": 3.9,
+   "pace_ratio": 0.65,
+   "weight_ratio": 0.85,
+   "db": 2.7,
+   "seconds": 1.809,
+   "base_n": 1,
+   "curve": {
+    "voiced": 117,
+    "bins": [
+     7.2,
+     13.4,
+     2.7,
+     -0.6,
+     -0.7,
+     7,
+     9.1,
+     4.7,
+     -3.4,
+     15.1
+    ],
+    "range": 20.2
+   },
+   "base_curve_range": 24.9
+  },
+  {
+   "n": 11,
+   "id": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p04s12-clear",
+   "kind": "narration_clear",
+   "text": "And another.",
+   "reasons": [
+    "drift_pitch:-3.4st"
+   ],
+   "heard_run": "and another.",
+   "heard_other": "And another.",
+   "same_other": true,
+   "pitch_st": -1.4,
+   "low_st": -2.2,
+   "pace_ratio": 1.02,
+   "weight_ratio": 1.01,
+   "db": -0.7,
+   "seconds": 0.868,
+   "base_n": 3,
+   "curve": {
+    "voiced": 55,
+    "bins": [
+     -5.8,
+     -6.1,
+     -4.6,
+     5.2,
+     6.9,
+     3.9,
+     -6.3,
+     -16.2,
+     -16.5,
+     1.2
+    ],
+    "range": 23.7
+   },
+   "base_curve_range": 24.1
+  },
+  {
+   "n": 12,
+   "id": "narr/f002e755-5ab0-4b01-9c58-96f370e257c4/p06s1-clear",
+   "kind": "narration_clear",
+   "text": "A cow and a horse!",
+   "reasons": [
+    "drift_pitch:3.6st"
+   ],
+   "heard_run": "A cow and a horse",
+   "heard_other": "A cow and a horse.",
+   "same_other": true,
+   "pitch_st": 3.6,
+   "low_st": 3.4,
+   "pace_ratio": 0.8,
+   "weight_ratio": 0.68,
+   "db": 1.4,
+   "seconds": 1.985,
+   "base_n": 7,
+   "curve": {
+    "voiced": 81,
+    "bins": [
+     1.5,
+     5.5,
+     6.9,
+     -5.8,
+     0.5,
+     null,
+     3.4,
+     5.3,
+     8.9,
+     9.2
+    ],
+    "range": 15.5
+   },
+   "base_curve_range": 20
+  },
+  {
+   "n": 13,
+   "id": "narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p07s2-clear",
+   "kind": "narration_clear",
+   "text": "Eat, eat!",
+   "reasons": [
+    "drift_pitch:3.5st",
+    "drift_pace:1.44"
+   ],
+   "heard_run": "Eat. Eat.",
+   "heard_other": "Eat. Eat.",
+   "same_other": true,
+   "pitch_st": 3.1,
+   "low_st": 2.4,
+   "pace_ratio": 1.48,
+   "weight_ratio": 0.67,
+   "db": 0.3,
+   "seconds": 1.517,
+   "base_n": 5,
+   "curve": {
+    "voiced": 54,
+    "bins": [
+     3.1,
+     -0.9,
+     -9.3,
+     null,
+     null,
+     null,
+     null,
+     5.2,
+     8.6,
+     -0.5
+    ],
+    "range": 18.8
+   },
+   "base_curve_range": 19.8
+  },
+  {
+   "n": 14,
+   "id": "narr/89213c1d-9ef3-4c19-a902-49a047063608/p06s2-clear",
+   "kind": "narration_clear",
+   "text": "My family!",
+   "reasons": [
+    "drift_loudness:3.1dB"
+   ],
+   "heard_run": "My family.",
+   "heard_other": "My family.",
+   "same_other": true,
+   "pitch_st": 3.5,
+   "low_st": 2.4,
+   "pace_ratio": 1.27,
+   "weight_ratio": 1.05,
+   "db": 3.3,
+   "seconds": 1.27,
+   "base_n": 4,
+   "curve": {
+    "voiced": 92,
+    "bins": [
+     1.3,
+     -2,
+     3.2,
+     5.2,
+     7,
+     8.4,
+     12,
+     3.7,
+     -3.5,
+     -0.6
+    ],
+    "range": 18.2
+   },
+   "base_curve_range": 18.3
+  },
+  {
+   "n": 15,
+   "id": "narr/d9abf26c-a08d-4d9a-8351-a46d0e2d0bc5/p07s1-clear",
+   "kind": "narration_clear",
+   "text": "Head, eyes, ears, and mouth!",
+   "reasons": [
+    "drift_pace:1.54"
+   ],
+   "heard_run": "head, eyes, ears, and mouth",
+   "heard_other": "Head, eyes, ears, and mouth.",
+   "same_other": true,
+   "pitch_st": null,
+   "low_st": null,
+   "pace_ratio": null,
+   "weight_ratio": null,
+   "db": null,
+   "seconds": 4.226,
+   "base_n": 0,
+   "curve": {
+    "voiced": 160,
+    "bins": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "range": null
+   },
+   "base_curve_range": null
+  },
+  {
+   "n": 16,
+   "id": "narr/7ba74557-3f55-4fb1-b5b7-44be0508a459/p07s1-clear",
+   "kind": "narration_clear",
+   "text": "My family is happy!",
+   "reasons": [
+    "drift_pitch:4.3st"
+   ],
+   "heard_run": "My family is happy.",
+   "heard_other": "My family is happy.",
+   "same_other": true,
+   "pitch_st": null,
+   "low_st": null,
+   "pace_ratio": null,
+   "weight_ratio": null,
+   "db": null,
+   "seconds": 1.857,
+   "base_n": 0,
+   "curve": {
+    "voiced": 126,
+    "bins": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "range": null
+   },
+   "base_curve_range": null
+  },
+  {
+   "n": 17,
+   "id": "narr/fd2d88a0-8df9-41e9-bbef-c523b15b3963/p03s2-clear",
+   "kind": "narration_clear",
+   "text": "But it is not too bad!",
+   "reasons": [
+    "drift_pitch:3.4st"
+   ],
+   "heard_run": "but it is not too bad.",
+   "heard_other": "But it is not too bad.",
+   "same_other": true,
+   "pitch_st": 3.4,
+   "low_st": 3.8,
+   "pace_ratio": 0.81,
+   "weight_ratio": 1.13,
+   "db": 1.6,
+   "seconds": 1.953,
+   "base_n": 7,
+   "curve": {
+    "voiced": 84,
+    "bins": [
+     6.6,
+     9,
+     11.3,
+     3.7,
+     0.5,
+     null,
+     1.9,
+     4.3,
+     -2,
+     0.9
+    ],
+    "range": 21
+   },
+   "base_curve_range": 24
+  },
+  {
+   "n": 18,
+   "id": "narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/p01s2-story",
+   "kind": "narration_story",
+   "text": "Sometimes it has many wings.",
+   "reasons": [
+    "drift_pace:1.97"
+   ],
+   "heard_run": "Sometimes it has many wings.",
+   "heard_other": "Sometimes it has many wings.",
+   "same_other": true,
+   "pitch_st": 0.7,
+   "low_st": 0,
+   "pace_ratio": 1.96,
+   "weight_ratio": 1.43,
+   "db": -1.1,
+   "seconds": 3.692,
+   "base_n": 9,
+   "curve": {
+    "voiced": 189,
+    "bins": [
+     3,
+     3.4,
+     5.3,
+     1.2,
+     -2.5,
+     -1.8,
+     1,
+     1.2,
+     -2.2,
+     -7.6
+    ],
+    "range": 29.5
+   },
+   "base_curve_range": 20.7
+  },
+  {
+   "n": 19,
+   "id": "guide/f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182-point",
+   "kind": "guide_line",
+   "text": "Which birds are different?",
+   "reasons": [
+    "drift_pitch:-7.3st"
+   ],
+   "heard_run": "Which birds are different?",
+   "heard_other": "Are the birds the same?",
+   "same_other": false,
+   "pitch_st": -9,
+   "low_st": -8,
+   "pace_ratio": 1.05,
+   "weight_ratio": 0.58,
+   "db": -1.4,
+   "seconds": 1.694,
+   "base_n": 1,
+   "curve": {
+    "voiced": 108,
+    "bins": [
+     -8.7,
+     -9.9,
+     -11.4,
+     -10.1,
+     -4.6,
+     -8.1,
+     -8.8,
+     -13.8,
+     -13.4,
+     1.3
+    ],
+    "range": 17.8
+   },
+   "base_curve_range": 13
+  },
+  {
+   "n": 20,
+   "id": "guide/168bd317-f05d-4f35-945d-5dea82f77ae6-link",
+   "kind": "guide_line",
+   "text": "Where is a black bird?",
+   "reasons": [
+    "drift_pace:1.43"
+   ],
+   "heard_run": "Where is a blackbird?",
+   "heard_other": "HTTP 429",
+   "same_other": false,
+   "pitch_st": -0.6,
+   "low_st": -2,
+   "pace_ratio": 1.5,
+   "weight_ratio": 1.63,
+   "db": -1.4,
+   "seconds": 2.425,
+   "base_n": 11,
+   "curve": {
+    "voiced": 178,
+    "bins": [
+     6.7,
+     11.4,
+     3.4,
+     -3.7,
+     -5.3,
+     -1.9,
+     3.6,
+     -2.3,
+     -6,
+     -8.4
+    ],
+    "range": 31.1
+   },
+   "base_curve_range": 25
+  }
+ ]
+}

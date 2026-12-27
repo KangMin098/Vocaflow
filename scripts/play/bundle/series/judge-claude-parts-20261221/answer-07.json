@@ -1,0 +1,197 @@
+{
+ "schema": "vocaflow/play-series-judgement@1",
+ "judge_model": "claude-opus-5-5",
+ "judged_at": "2026-12-21T02:53:48.930Z",
+ "series": [
+  {
+   "series_id": "author:peter-k-amoabil",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Peter K. Amoabil",
+   "members": [
+    {
+     "book_id": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:priyadarshini-gogoi",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Priyadarshini Gogoi",
+   "members": [
+    {
+     "book_id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:rajiv-eipe",
+   "verdict": "accept",
+   "reason": "2권 모두 Rajiv Eipe 글·그림",
+   "members": [
+    {
+     "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "49114885-94d2-467a-806e-a28d846d81ce",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:rukmini-banerji",
+   "verdict": "accept",
+   "reason": "2권 모두 Rukmini Banerji 글",
+   "members": [
+    {
+     "book_id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:sam-beckbessinger",
+   "verdict": "accept",
+   "reason": "2권 모두 Sam Beckbessinger 글",
+   "members": [
+    {
+     "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:sanjiv-jaiswal-sanjay",
+   "verdict": "accept",
+   "reason": "2권 모두 Sanjiv Jaiswal 'Sanjay' 글",
+   "members": [
+    {
+     "book_id": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:sharon-uja-ikpoko",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Sharon-Uja Ikpoko",
+   "members": [
+    {
+     "book_id": "d7fbca52-f443-4171-8950-f715744cf912",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:simon-ipoo",
+   "verdict": "accept",
+   "reason": "2권 모두 written by Simon Ipoo",
+   "members": [
+    {
+     "book_id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:sudeshna-shome-ghosh",
+   "verdict": "accept",
+   "reason": "2권 모두 Sudeshna Shome Ghosh 글",
+   "members": [
+    {
+     "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  },
+  {
+   "series_id": "author:tania-kliphuis",
+   "verdict": "accept",
+   "reason": "2권 모두 Written by Tania Kliphuis",
+   "members": [
+    {
+     "book_id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+     "keep": true,
+     "order": 1,
+     "reason": ""
+    },
+    {
+     "book_id": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+     "keep": true,
+     "order": 2,
+     "reason": ""
+    }
+   ]
+  }
+ ]
+}

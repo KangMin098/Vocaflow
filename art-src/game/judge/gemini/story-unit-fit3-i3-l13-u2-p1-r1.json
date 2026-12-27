@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l13-u2-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 일치하는 종이 공예 태양이 하늘 가운데에 깔끔하게 자리잡고 있으며, 문장 외 불필요한 요소 없이 완벽히 부합합니다.",
+    "seen": [
+      "sun 1",
+      "sky",
+      "meadow"
+    ],
+    "gaze": "대상이 없으므로 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:22:25.214Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p1.r1.png",
+    "image_sha256": "4c2a3af886469dcc4d9bb53b9fc4bf3db0bd52a5347bf8ce79211de315fb46fc",
+    "seconds": 8,
+    "tokens": 10029
+  }
+}

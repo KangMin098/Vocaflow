@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l11-u2-p4.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "주황빛 빨간 수프가 담긴 파란 그릇 하나와 흰 김 세 가닥이 보입니다. 그림 자체는 목록과 맞지만, 이 쪽은 피자를 찾는 질문의 오답 보기라서 수프 장면을 보여 주면 안 됩니다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": false
+    },
+    "seen": [
+      "파란 그릇 1개",
+      "주황빛 빨간 수프",
+      "흰 김 리본 3개",
+      "나무 탁자",
+      "크림색 벽"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u2/p4.r2.png",
+    "image_sha256": "bad20b0748beb8815d45ca4b00dc2fa81f633a85099bde28ab50e702d17fcf09",
+    "list": {
+      "must": [
+        "soup, 1 round blue bowl of orange-red soup",
+        "white steam ribbons showing it is hot"
+      ],
+      "not": [
+        "spoon",
+        "other food",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above"
+      ],
+      "look": [
+        "Mom = the mom master (light-purple dress, white flower)",
+        "table = the same plain light wooden paper tabletop in front of a plain cream paper wall on every page",
+        "pizza = one triangle slice, golden crust, red sauce, yellow cheese, round red pepperoni",
+        "salad = one round white bowl: green lettuce, red tomato, orange carrot strips",
+        "soup = one round blue bowl of orange-red soup with white steam ribbons",
+        "hamburger = one sesame bun, brown patty, green lettuce, yellow cheese, red tomato",
+        "cookie = the cookie master",
+        "cake = the cake master, one single cake"
+      ]
+    },
+    "question": {
+      "prompt_ko": "피자는 어느 그림에 있었나요?",
+      "target": "pizza",
+      "choicePages": [
+        2,
+        3,
+        4
+      ],
+      "answerPage": 2
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "release": {
+    "id": "phonics-island-release",
+    "revision": "1",
+    "manifest_sha256": "2803b9ad7813c9c3044d3ce6e2bd78b600883e360ae3eb7c911a5b4087602c55",
+    "state": "draft — 없는 파일이 있어 발행 후보가 아니다"
+  },
+  "base": {
+    "file": "scripts/play/bundle/dev-channel/letter-island-release.manifest.json",
+    "id": "letter-island-release",
+    "revision": "1",
+    "manifest_sha256": "c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c"
+  },
+  "added": {
+    "units": 30,
+    "courses": 150,
+    "quizzes": 30
+  },
+  "totals": {
+    "units": 91,
+    "courses": 455,
+    "quizzes": 91,
+    "words": 597,
+    "island3Words": 389
+  },
+  "frequent": {
+    "words": 99,
+    "missingFromActivities": []
+  },
+  "decode": {
+    "island3Units": 30,
+    "sameAsAppended": true,
+    "offerBeforeLastUnit": false,
+    "offerAfterAllUnits": true,
+    "poolTaughtSomewhere": [],
+    "poolPicturesMissing": []
+  },
+  "assets": {
+    "island3": 835,
+    "missing": 805,
+    "byKind": {
+      "audio": 735,
+      "picture": 70
+    },
+    "audioClips": {
+      "total": 735,
+      "missing": 735
+    },
+    "sheetsMissing": [
+      "/kids/media/phonics-island/words-06.webp",
+      "/kids/media/phonics-island/words-17.webp",
+      "/kids/media/phonics-island/words-18.webp"
+    ]
+  },
+  "notChecked": [
+    "V0 사전 승인(dictionary_kid_core · kid_safe) — DB 를 읽어야 한다(발행 SQL 이 낱말마다 막는다)"
+  ]
+}

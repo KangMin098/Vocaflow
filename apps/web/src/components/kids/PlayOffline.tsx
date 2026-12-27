@@ -8,15 +8,20 @@ import type { KidsAttempt } from './contracts'
 import { KidsActivityView } from './Activities'
 import { KidsActivityTrail } from './KidsActivityTrail'
 import { AudioRecovery } from './AudioRecovery'
+import { PipDemoLayer } from './PipDemoLayer'
 import { PlayAccessibilityProvider } from './PlayAccessibility'
 import { track } from '@/lib/analytics/client'
 import { appendOfflineAttempt, clearOfflineSession, assertOfflineFresh, createOfflineSession, guardedOfflineStore, hasOfflineSession, pendingOfflineAttempts, replaceOfflineSession, syncOfflineSession, unlockOfflineSession, archiveOfflineConflict, offlineArchives, OfflineSyncConflict, type OfflineSession } from './offline/storage'
 import { prepareOfflineCache, registerOfflineWorker } from './offline/cache'
 import { offlineAudioSupported, prepareOfflineAudio, type OfflineAudioBank } from './offline/audio'
 import './play-offline.css'
+import { startCueSrc } from '@/lib/play-content/guide-cue'
 
 const now = () => new Date()
 const guide = (name: string) => `/kids/media/expansion/offline-${name}-v1.wav`
+// 저장 오류는 소리를 자동으로 틀지 않는다(방법 정렬 2차 §1.3) — 조용히, 그림(구름·다시 화살표)과 짧은 영어 글로 알린다.
+// 아이 화면(코스)의 글·화면 읽기 이름은 영어(R9). 보호자가 쓰는 준비·암호 열기·자료 관리 칸은 한국어로 남고 보호자 함수에 모은다.
+const SAVE_FAILED = 'We could not save that. Tap the same button again.'
 const visit = (action: 'offline_prepare' | 'offline_unlock' | 'offline_sync' | 'start' | 'advance' | 'exit') => track({ name: 'kids_action', props: { action, activity: 'none' } })
 
 /** Parent-only preparation. Private data never goes to Cache Storage. */
@@ -69,7 +74,7 @@ function OfflineDevice() {
   const [password, setPassword] = useState(''), [message, setMessage] = useState(''), [busy, setBusy] = useState(false)
   const [started, setStarted] = useState(false), [capturing, setCapturing] = useState(false)
   const [clearPassword, setClearPassword] = useState(''), [clearConsent, setClearConsent] = useState(false)
-  const [conflict, setConflict] = useState(false)
+  const [conflict, setConflict] = useState(false), [guardianNote, setGuardianNote] = useState('')
   const audioBank = useRef<OfflineAudioBank | null>(null), [audioReady, setAudioReady] = useState(false)
   const [failed, setFailed] = useState(false), [activeSrc, setActiveSrc] = useState<string | null>(null), failedSource = useRef<string | null>(null), playback = useRef(0)
   const pending = useRef(false), alive = useRef(true), generation = useRef(0)
@@ -93,13 +98,13 @@ function OfflineDevice() {
       const next = await unlockOfflineSession(password, now())
       let bank: OfflineAudioBank | null = null
       try { bank = await prepareOfflineAudio(next.preparation) } catch { /* Saved responses remain syncable without media. */ }
-      if (alive.current && request === generation.current) { releaseAudio(); audioBank.current = bank; setAudioReady(Boolean(bank)); update(next); setPassword(''); setStarted(false); if (!bank) setMessage('받아 둔 소리를 찾지 못했어요. 보관한 응답은 보낼 수 있어요.'); visit('offline_unlock') }
+      if (alive.current && request === generation.current) { releaseAudio(); audioBank.current = bank; setAudioReady(Boolean(bank)); update(next); setPassword(''); setStarted(false); if (!bank) setMessage('The sounds are missing. You can still send your saved answers.'); visit('offline_unlock') }
       else bank?.close()
     }
     catch { if (alive.current && request === generation.current) setMessage('자료를 열지 못했어요.') }
     finally { pending.current = false; if (alive.current && request === generation.current) setBusy(false) }
   }
-  function close() { if (pending.current) return; stop(); releaseAudio(); setAudioReady(false); generation.current += 1; visit('exit'); current.current = null; setSession(null); setStarted(false); setMessage(''); setPassword(''); setConflict(false); setClearPassword(''); setClearConsent(false) }
+  function close() { if (pending.current) return; stop(); releaseAudio(); setAudioReady(false); generation.current += 1; visit('exit'); current.current = null; setSession(null); setStarted(false); setMessage(''); setGuardianNote(''); setPassword(''); setConflict(false); setClearPassword(''); setClearConsent(false) }
   async function complete(attempt: KidsAttempt) {
     const stored = current.current, course = stored?.preparation.current?.course
     if (!stored || !course || pending.current) throw new Error('busy')
@@ -110,7 +115,7 @@ function OfflineDevice() {
     try {
       const next = await appendOfflineAttempt(stored, index + 1, attempt, now())
       if (alive.current && request === generation.current) { stop(); update(next); setStarted(false); setCapturing(false); visit('advance') }
-    } catch (error) { if (alive.current && request === generation.current) { setMessage('기기에 저장하지 못했어요. 다른 창을 닫고 같은 단추로 다시 시도해 주세요.'); void play(guide('error')) } throw error }
+    } catch (error) { if (alive.current && request === generation.current) { setMessage(SAVE_FAILED) } throw error }
     finally { pending.current = false; if (alive.current && request === generation.current) setBusy(false) }
   }
   async function clearConfirmed() {
@@ -122,7 +127,7 @@ function OfflineDevice() {
       if (unlocked.revision !== stored.revision) throw new Error('stale')
       await clearOfflineSession(stored)
       pending.current = false; close(); setClearPassword(''); setClearConsent(false)
-    } catch { if (alive.current) setMessage('기기 자료를 지우지 못했어요. 암호와 보내지 않은 응답을 확인해 주세요.') }
+    } catch { if (alive.current) setGuardianNote('기기 자료를 지우지 못했어요. 암호와 보내지 않은 응답을 확인해 주세요.') }
     finally { pending.current = false; if (alive.current) setBusy(false) }
   }
   async function sync() {
@@ -130,8 +135,8 @@ function OfflineDevice() {
     if (!stored || pending.current || !pendingOfflineAttempts(stored).length) return
     stop(); pending.current = true; setBusy(true); setMessage('')
     const request = generation.current
-    try { const next = await syncOfflineSession(stored, now()); if (alive.current && request === generation.current) { update(next); setConflict(false); setMessage('서버에서 기록을 확인했어요. 다음 코스는 온라인 홈에서 만나요.'); visit('offline_sync') } }
-    catch (error) { if (alive.current && request === generation.current) { setConflict(error instanceof OfflineSyncConflict); setMessage('기록을 보내지 못했어요. 연결·로그인과 다른 기기의 진행을 확인해 주세요. 이 기기의 응답은 그대로 보관해요.') } }
+    try { const next = await syncOfflineSession(stored, now()); if (alive.current && request === generation.current) { update(next); setConflict(false); setMessage('Sent! Your next course is waiting at home.'); visit('offline_sync') } }
+    catch (error) { if (alive.current && request === generation.current) { setConflict(error instanceof OfflineSyncConflict); setMessage('We could not send your answers. They are still saved here.') } }
     finally { pending.current = false; if (alive.current && request === generation.current) setBusy(false) }
   }
   async function archive() {
@@ -143,7 +148,7 @@ function OfflineDevice() {
       if (unlocked.revision !== stored.revision) throw new Error('stale')
       await archiveOfflineConflict(stored)
       pending.current = false; close(); setConflict(false); setClearPassword(''); setClearConsent(false)
-    } catch { if (alive.current) setMessage('충돌 응답을 보관하지 못했어요. 기기 암호를 확인해 주세요.') }
+    } catch { if (alive.current) setGuardianNote('충돌 응답을 보관하지 못했어요. 기기 암호를 확인해 주세요.') }
     finally { pending.current = false; if (alive.current) setBusy(false) }
   }
   async function downloadArchives() {
@@ -160,16 +165,34 @@ function OfflineDevice() {
   const finished = Boolean(course && index >= course.activities.length)
   let fresh = false
   if (session) { try { assertOfflineFresh(session.preparation, now()); fresh = audioReady } catch { /* Sending saved responses remains available. */ } }
-  if (!session) return <main className="play-offline-unlock"><WifiOff size={64} aria-hidden /><h1>everyEn Play</h1><h2>연결 없이 이어하기</h2><p>보호자가 이 기기에서 정한 암호로 자료를 열어 주세요.</p><form onSubmit={event => { event.preventDefault(); void unlock() }}><label>이 기기 암호<input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} disabled={busy} /></label><button type="submit" disabled={busy || password.length < 8} aria-busy={busy}>자료 열기</button></form>{message && <p role="alert">{message}</p>}<a href="/everyen/play">온라인 홈으로</a><details><summary>보호자: 충돌 응답 보관함</summary><p>서버 기록과 달라 분리한 응답은 암호화 상태로 남아요. 원래 기기 암호와 함께 보관해 주세요. 서버 기록으로 합치거나 학습 근거로 세지 않아요.</p><button onClick={() => void downloadArchives()}>암호화 보관본 내려받기</button></details></main>
+  if (!session) return <OfflineUnlock password={password} setPassword={setPassword} busy={busy} message={message} onUnlock={() => void unlock()} onDownload={() => void downloadArchives()} />
   return <main className="kids-world kids-course play-offline-course" data-offline-index={index}>
-    <header className="kids-course-header"><button className="kids-button" aria-label="자료 닫기" disabled={busy || capturing} onClick={close}><Home size={36} /></button>{course && activity ? <KidsActivityTrail activities={course.activities} index={index} /> : <span aria-hidden><WifiOff size={40} /></span>}<button className="kids-button" aria-label="연결 없이 이어하기 안내" disabled={capturing} onClick={() => void play(guide(activity && fresh ? 'start' : waiting ? 'pending' : 'connect'))}><Ear size={36} /></button></header>
+    <header className="kids-course-header"><button className="kids-button" lang="en" aria-label="Close" disabled={busy || capturing} onClick={close}><Home size={36} /></button>{course && activity ? <KidsActivityTrail activities={course.activities} index={index} /> : <span aria-hidden><WifiOff size={40} /></span>}<button className="kids-button" lang="en" aria-label="Hear how to play offline" disabled={capturing} onClick={() => void play(guide(activity && fresh ? 'start' : waiting ? 'pending' : 'connect'))}><Ear size={36} /></button></header>
     <section className="kids-activity-stage">
-      {activity && fresh ? started ? <KidsActivityView key={activity.id} activity={activity} play={src => void play(src)} stopAudio={stop} playingAudio={activeSrc} onCaptureChange={setCapturing} onComplete={complete} /> : <button className="kids-button kids-start" aria-label="준비한 활동 시작" onClick={() => { setStarted(true); void play(activity.instructionAudio); visit('start') }}><Play size={68} /></button> : <div className="play-offline-finish" role="status" aria-label={waiting ? '응답을 이 기기에 보관했어요. 연결되면 보내요.' : finished ? '온라인 홈에서 다음 코스를 확인해요.' : '연결해서 자료를 다시 준비해요.'}>{waiting ? <CloudUpload size={112} aria-hidden /> : finished ? <CloudCheck size={112} aria-hidden /> : <WifiOff size={112} aria-hidden />}<button className="kids-button" aria-label="연결 안내 듣기" onClick={() => void play(guide(waiting ? 'pending' : 'connect'))}><Ear size={44} /></button></div>}
+      {activity && fresh ? started ? <KidsActivityView key={activity.id} activity={activity} play={src => void play(src)} stopAudio={stop} playingAudio={activeSrc} onCaptureChange={setCapturing} onComplete={complete} /> : <button className="kids-button kids-start" lang="en" aria-label="Start" onClick={() => { setStarted(true); const cue = startCueSrc(activity); if (cue) void play(cue); visit('start') }}><Play size={68} /></button> : <div className="play-offline-finish" role="status" lang="en" aria-label={waiting ? 'Your answers are saved here. They go when you are online.' : finished ? 'All done! Your next course is at home online.' : 'Get online to get ready again.'}>{waiting ? <CloudUpload size={112} aria-hidden /> : finished ? <CloudCheck size={112} aria-hidden /> : <WifiOff size={112} aria-hidden />}<button className="kids-button" aria-label="Hear about going online" onClick={() => void play(guide(waiting ? 'pending' : 'connect'))}><Ear size={44} /></button></div>}
+      {activity && fresh && started && <PipDemoLayer key={activity.id} kind={activity.kind} />}
     </section>
     {failed && <AudioRecovery onRetry={retry} />}
-    {!started && <footer className="play-offline-controls">{waiting > 0 && <button className="kids-button" aria-label="보관한 응답 보내기" disabled={busy} aria-busy={busy} onClick={() => void sync()}><CloudUpload size={38} /><RotateCcw size={24} /></button>}<a className="kids-button" href="/everyen/play" aria-label="온라인 홈으로"><Home size={38} /></a></footer>}
-    {!started && !waiting && <details className="play-offline-device-settings"><summary>보호자 기기 자료 관리</summary><p>서버에서 확인한 응답만 이 기기에서 지울 수 있어요. 온라인 학습 기록은 그대로예요.</p><label>자료 관리 암호<input type="password" value={clearPassword} onChange={event => setClearPassword(event.target.value)} disabled={busy} /></label><label><input type="checkbox" checked={clearConsent} disabled={busy} onChange={event => setClearConsent(event.target.checked)} />이 기기의 확인된 자료를 지우고 다른 자료를 준비할게요.</label><button disabled={busy || !clearConsent || clearPassword.length < 8} onClick={() => void clearConfirmed()}>확인된 기기 자료 지우기</button></details>}
-    {!started && conflict && <details className="play-offline-device-settings"><summary>보호자: 다른 기기와 응답 충돌</summary><p>서버의 처음 응답은 바꾸지 않아요. 이 기기의 다른 응답은 암호화 보관함으로 옮기고 온라인 홈에서 새 자료를 준비할 수 있어요.</p><label>자료 관리 암호<input type="password" value={clearPassword} onChange={event => setClearPassword(event.target.value)} disabled={busy}/></label><label><input type="checkbox" checked={clearConsent} onChange={event => setClearConsent(event.target.checked)} disabled={busy}/>서버 기록은 유지하고 충돌 응답을 기기에 따로 보관할게요.</label><button disabled={busy || !clearConsent || clearPassword.length < 8} onClick={() => void archive()}>충돌 응답 보관하고 다시 준비</button></details>}
-    {message && <p role="status" className="play-offline-message">{message}</p>}
+    {!started && <footer className="play-offline-controls">{waiting > 0 && <button className="kids-button" lang="en" aria-label="Send saved answers" disabled={busy} aria-busy={busy} onClick={() => void sync()}><CloudUpload size={38} /><RotateCcw size={24} /></button>}<a className="kids-button" href="/everyen/play" lang="en" aria-label="Go home"><Home size={38} /></a></footer>}
+    {!started && !waiting && <OfflineGuardianTools kind="clear" password={clearPassword} setPassword={setClearPassword} consent={clearConsent} setConsent={setClearConsent} busy={busy} note={guardianNote} onConfirm={() => void clearConfirmed()} />}
+    {!started && conflict && <OfflineGuardianTools kind="conflict" password={clearPassword} setPassword={setClearPassword} consent={clearConsent} setConsent={setClearConsent} busy={busy} note={guardianNote} onConfirm={() => void archive()} />}
+    {message && <p role="status" className="play-offline-message" lang="en">{message === SAVE_FAILED && <span className="play-offline-save-failed" aria-hidden="true"><CloudDownload size={44} /><RotateCcw size={28} /></span>}{message}</p>}
   </main>
+}
+
+/** 보호자: 이 기기 암호로 받아 둔 자료 열기 · 충돌 응답 보관본 내려받기(한국어 — 보호자가 쓰는 칸). */
+function OfflineUnlock({ password, setPassword, busy, message, onUnlock, onDownload }: { password: string; setPassword: (value: string) => void; busy: boolean; message: string; onUnlock: () => void; onDownload: () => void }) {
+  return <main className="play-offline-unlock"><WifiOff size={64} aria-hidden /><h1>everyEn Play</h1><h2>연결 없이 이어하기</h2><p>보호자가 이 기기에서 정한 암호로 자료를 열어 주세요.</p><form onSubmit={event => { event.preventDefault(); onUnlock() }}><label>이 기기 암호<input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} disabled={busy} /></label><button type="submit" disabled={busy || password.length < 8} aria-busy={busy}>자료 열기</button></form>{message && <p role="alert">{message}</p>}<a href="/everyen/play">온라인 홈으로</a><details><summary>보호자: 충돌 응답 보관함</summary><p>서버 기록과 달라 분리한 응답은 암호화 상태로 남아요. 원래 기기 암호와 함께 보관해 주세요. 서버 기록으로 합치거나 학습 근거로 세지 않아요.</p><button onClick={onDownload}>암호화 보관본 내려받기</button></details></main>
+}
+
+/** 보호자: 확인된 기기 자료 지우기 · 다른 기기와 충돌한 응답 따로 보관(한국어 — 접힌 보호자 칸, 결과 글도 이 칸 안에). */
+function OfflineGuardianTools({ kind, password, setPassword, consent, setConsent, busy, note, onConfirm }: { kind: 'clear' | 'conflict'; password: string; setPassword: (value: string) => void; consent: boolean; setConsent: (value: boolean) => void; busy: boolean; note: string; onConfirm: () => void }) {
+  const clear = kind === 'clear'
+  return <details className="play-offline-device-settings"><summary>{clear ? '보호자 기기 자료 관리' : '보호자: 다른 기기와 응답 충돌'}</summary>
+    <p>{clear ? '서버에서 확인한 응답만 이 기기에서 지울 수 있어요. 온라인 학습 기록은 그대로예요.' : '서버의 처음 응답은 바꾸지 않아요. 이 기기의 다른 응답은 암호화 보관함으로 옮기고 온라인 홈에서 새 자료를 준비할 수 있어요.'}</p>
+    <label>자료 관리 암호<input type="password" value={password} onChange={event => setPassword(event.target.value)} disabled={busy} /></label>
+    <label><input type="checkbox" checked={consent} disabled={busy} onChange={event => setConsent(event.target.checked)} />{clear ? '이 기기의 확인된 자료를 지우고 다른 자료를 준비할게요.' : '서버 기록은 유지하고 충돌 응답을 기기에 따로 보관할게요.'}</label>
+    <button disabled={busy || !consent || password.length < 8} onClick={onConfirm}>{clear ? '확인된 기기 자료 지우기' : '충돌 응답 보관하고 다시 준비'}</button>
+    {note && <p role="status">{note}</p>}
+  </details>
 }

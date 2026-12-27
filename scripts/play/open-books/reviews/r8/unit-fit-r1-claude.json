@@ -1,0 +1,285 @@
+{
+ "model": "claude-sonnet-5-5",
+ "reviewed_at": "2026-12-23T03:58:58.588Z",
+ "stories": [
+  {
+   "id": "unit-fit-sky-things",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-colors",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-numbers",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-animals",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-my-room",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-first-picnic",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-body-friends",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-my-family",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-breakfast",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-move-together",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-big-small",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-everyday-review",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-dress-up",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p6 'I run in my yellow shoes!' but the runner picture wears blue/navy shoes (yellow shoe card beside) - colour conflict"
+  },
+  {
+   "id": "unit-fit-animal-homes",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-warm-cold",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-feelings",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-garden-trip",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-outside-review",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p5 'cold in the rain' shows a snowflake boy, p6 sad and p8 happy cards have no rain at all - rain not shown"
+  },
+  {
+   "id": "unit-fit-hands-help",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p7 'our arms are up' shows one arm card with one arrow - plural/count not shown; p4/p6 'her/his arm is up' only an arrow by mom/dad"
+  },
+  {
+   "id": "unit-fit-feet-go",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p6 horse card is standing (run card is a boy); p7 'I sit down, and my legs sleep' - sitting boy, unnatural idiom, legs sleeping not shown"
+  },
+  {
+   "id": "unit-fit-look-listen",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-night-day",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p3 'My legs are hot in the sun' shows ONE leg card; p6 'My legs ... sleep' shows only a sleeping boy"
+  },
+  {
+   "id": "unit-fit-snack-party",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-together-review",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-color-room",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-count-picnic",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-family-trip",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p6 'run on her legs' shows sister + one leg card, no running; p5 'My brother can run' shows the generic runner, not the brother card"
+  },
+  {
+   "id": "unit-fit-animal-sounds",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  },
+  {
+   "id": "unit-fit-opposite-play",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p8 'Up and down' but picture has only an up arrow (no down)"
+  },
+  {
+   "id": "unit-fit-island-review",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "p3 'A horse runs on its legs' pairs a standing horse with a HUMAN leg in blue shoe; no running shown"
+  },
+  {
+   "id": "unit-fit-colors-race-01",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "Opened all page pictures; text colours/counts/objects match; question answer unique among choices. (Two-card pages treated as showing both named items.)"
+  }
+ ]
+}

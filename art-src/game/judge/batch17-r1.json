@@ -1,0 +1,9 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 17, "date": "2026-12-22" },
+  "prop-ring.r4": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Re-matte the leaf contours with a smooth anti-aliased alpha (feather 1-2 px) instead of the dithered/speckled cutoff: at 4x the leaf and shadow outlines show broken dotted pixel chains (dark specks on #eee, light/dark checker speckle on grass, e.g. around x 40-160 y 560-680 and x 880-1000 y 830-900). Also tone the opaque khaki under-band (e.g. RGB 68,65,24 / 75,76,32 at (930,855-858), (600,896-902)) toward a darker leaf-green underside so it does not read as a dirty olive rim on grass.",
+    "note": "Shadow mass is fixed: one connected component, bbox 23-1228 x 303-942, shadow pixels are (12,14,10) at alpha 9-153 so they only darken, centre transparent, no pale semi-transparent pixels (0 with lum>120 and alpha<255). Edges still fail at 4x: leaf/shadow contours break into stair-stepped dotted speckle chains on all three backgrounds, and the 8-12 px opaque khaki under-band (~40k olive pixels brighter than #123) reads as an olive fringe on grass."
+  }
+}

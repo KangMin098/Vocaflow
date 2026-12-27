@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u2-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 동일한 골판지 재질의 상자 하나가 내부가 보이지 않게 잘 놓여 있으며, 배경 테이블과 민트색 벽도 앞 쪽(p2)과 완벽히 일치합니다.",
+    "seen": [
+      "골판지 상자 1개",
+      "나무 받침대",
+      "민트색 벽"
+    ],
+    "gaze": "사물 단독 배치로 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:20:52.459Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p6.r1.png",
+    "image_sha256": "22c523305312225e2290fb396fb756e4a278556b4ea8c98f173c29892356173c",
+    "seconds": 8,
+    "tokens": 11137
+  }
+}

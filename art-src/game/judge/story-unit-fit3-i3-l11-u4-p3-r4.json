@@ -1,0 +1,80 @@
+{
+  "story-unit-fit3-i3-l11-u4-p3.r4": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show exactly three feathery gill stalks on each side and give the queen small rounded stubby paws with only three short rounded nubs, not separate fingers. Keep only the listed queen and meadow; remove the visible sun glow.",
+    "note": "두 쪽 아가미가 각각 네 가닥으로 보여 핍 기준의 세 가닥과 다릅니다. 손도 둥근 혹이 아니라 매끈한 벙어리장갑처럼 보이고, 하늘에 해처럼 보이는 밝은 빛이 있어 목록과 어긋납니다.",
+    "gills": "4/4",
+    "shoes": null,
+    "foot": null,
+    "hand": "stubby",
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": true,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true
+    },
+    "seen": [
+      "분홍 아홀로틀 여왕 1",
+      "보석 달린 금색 왕관 1",
+      "긴 보라색 드레스 1",
+      "초록 풀밭",
+      "밝은 하늘빛"
+    ]
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r4",
+    "date": "2026-12-24",
+    "table": "r13-unified(seven+admin)",
+    "image": "story/_wip/unit-fit3-i3-l11-u4/p3.r4.png",
+    "image_sha256": "be7ab07e02306f56d0955f036b1eab06ddb53e9671efb619407d383e2b939d76",
+    "list": {
+      "must": [
+        "axolotl queen, 1, gold crown with round jewels, long purple gown, smiling, on the meadow"
+      ],
+      "not": [
+        "the king",
+        "throne",
+        "music notes",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "child = one pink paper axolotl child in a plain red t-shirt, three gill stalks each side",
+        "king = pink axolotl, gold three-point crown, long red cape",
+        "queen = pink axolotl, gold crown with round jewels, long purple gown",
+        "lion = big round layered orange mane",
+        "pig = round pink pig, round snout, curly tail",
+        "duck = the duck master (yellow)",
+        "guitar = one warm-brown wooden guitar, round sound hole, six strings",
+        "radio = one small rounded red-orange retro radio, round grille, two knobs, short antenna",
+        "place = the same green paper meadow under a soft paper sky on every page; nobody is singing, no music notes"
+      ]
+    },
+    "question": {
+      "prompt_ko": "기타는 어느 그림에 있었나요?",
+      "target": "guitar",
+      "choicePages": [
+        6,
+        7,
+        8
+      ],
+      "answerPage": 7
+    }
+  }
+}

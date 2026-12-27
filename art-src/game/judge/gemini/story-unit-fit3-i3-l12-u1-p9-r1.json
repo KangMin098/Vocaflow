@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l12-u1-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 아기 아홀로틀과 달이 바르게 배치되어 있고, 아기가 달을 올려다보며 노래 부르는 자세와 시선, 배경과 종이 질감 모두 완벽히 부합합니다.",
+    "seen": [
+      "baby axolotl 1",
+      "crescent moon 1",
+      "green paper meadow 1",
+      "lavender paper sky 1"
+    ],
+    "gaze": "아기 아홀로틀이 오른쪽 하늘에 뜬 노란 달을 올려다보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:21:46.985Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p9.r1.png",
+    "image_sha256": "9028e6b2422f4054a520efafd0e24ef68ab6fce74cd683a1446911f5d0f95687",
+    "seconds": 10,
+    "tokens": 12443
+  }
+}

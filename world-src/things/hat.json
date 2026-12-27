@@ -1,0 +1,10 @@
+{
+ "word": "hat",
+ "rev": 5,
+ "note": "초록 펠트 벙거지 모자(원화 hat.png): 넓게 비스듬히 내려가는 챙 껍질 + 위가 좁아지는 몸통 껍질을 따로 두어 둘이 만나는 자리에 단 턱(이음 띠)이 서게 했다. 몸통은 세로 이음선 여섯(정면에서 가운데 판 양옆 두 줄이 보인다), 위에 둥근 덮개 판. 바닥은 열려 있다.",
+ "parts": [
+  {"id": "brim", "prim": "lathe", "args": {"profile": [[0.056, 0.0], [0.0526, 0.004], [0.0487, 0.0085], [0.0452, 0.0126], [0.0430, 0.0152]], "seg": 40, "thick": 0.0024, "cap_bottom": false, "cap_top": false}, "mat": "felt", "color": "#62BE2C"},
+  {"id": "crown", "prim": "lathe", "args": {"profile": [[0.0446, 0.0138], [0.0418, 0.025], [0.0380, 0.0375], [0.0342, 0.0488], [0.0336, 0.0500]], "seg": 40, "thick": 0.0024, "cap_bottom": false, "cap_top": false}, "mat": "felt", "color": "#62BE2C", "seams": 6},
+  {"id": "top", "prim": "plate", "args": {"shape": "circle", "n": 40, "size": [0.0344, 0.0344], "thick": 0.0028, "bevel": 0.001}, "at": [0, 0, 0.0484], "mat": "felt", "color": "#62BE2C"}
+ ]
+}

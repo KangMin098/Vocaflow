@@ -1,0 +1,269 @@
+{
+  "chunk": 4,
+  "books": [
+    {
+      "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "0·5·7쪽 \"Before crossing the street at the crosswalk, he told his friends to look to the left and right.\" 같은 긴 복문, 되풀이 없음",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": false,
+        "why": "긴 복문 서사"
+      }
+    },
+    {
+      "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "631d996a-2584-4b27-ab8a-3d721da35368",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "I use my…/I can… 되풀이. 0·12·13쪽 sensory information·gates of consciousness 만 추상"
+      }
+    },
+    {
+      "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "e4886200-0a88-4863-9324-b004f98238be",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "4·5쪽 \"Big sister uses the trowel to dig up the soil to make the banks of the rice field.\" 긴 문장과 yoke·plow·hoe·trowel·sickle 도구 낱말 밀집",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "X uses the Y 되풀이는 있으나 문장이 길고 새 낱말이 많다"
+      }
+    },
+    {
+      "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "thing.cake",
+ "word": "cake",
+ "renders": {
+  "front": "fe6291890ddf7845a0034a929a5f7ff6d57533145627500d15eac44ea05bc295",
+  "side": "7f3ec2bdff4017260af2fc6271b52086a07bd2852be0a910d007f8ec3a8578df",
+  "top": "dd07bc3a5ef8ebc13dd297410a7743d955c16300d711e225e60840b848c979ac",
+  "back": "19c213229a9370dea7f7b25c60f65b7269e8cffaddf61b83f7087c8d6e98b4d1"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "cake",
+   "papercraft_ok": true,
+   "papercraft_note": "펠트 및 종이 질감의 텍스처와 접합선이 잘 표현되어 있어 핸드메이드 공예 느낌을 줍니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "아이들이 한눈에 알아보기 쉽고 형태와 색감이 깔끔하게 구성되어 있습니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "원작 케이크 위의 붉은 열매 장식은 섬세하게 접힌 종이 공 형태인 반면, 3D 모델에서는 디테일이 생략된 둥근 덩어리로 표현되었습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:41:10.409Z",
+ "pass": true
+}

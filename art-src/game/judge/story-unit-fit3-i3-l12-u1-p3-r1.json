@@ -1,0 +1,78 @@
+{
+  "story-unit-fit3-i3-l12-u1-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "왕 원화와 같은 분홍 아홀로틀 왕(세 뾰족 금관·긴 빨간 망토·웃는 얼굴)이 온몸으로 화면 가운데에 크게 서 있고 아가미는 양쪽 세 가닥씩이다. 바탕만 p1과 같은 연보라 저녁 하늘·짙은 초록 풀밭으로 바뀌었고 핍 정체 요소·왕좌·음표·달·반지는 없다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "아홀로틀 왕 1(금관 1·빨간 망토 1)",
+      "연보라 하늘 바탕",
+      "짙은 초록 풀밭 바탕"
+    ],
+    "gaze": "왕이 정면을 향해 웃고 서 있음(동작 대상이 없는 한 대상 쪽)"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l12-u1/p3.r1.png",
+    "image_sha256": "34a8451b1904a147f5a2f175b8b6cc307ed796df4a422b67cf27989f169ee31e",
+    "list": {
+      "must": [
+        "king (king master), 1, full body, gold three-point crown, long red cape, smiling"
+      ],
+      "not": [
+        "queen",
+        "throne",
+        "music notes",
+        "the moon",
+        "a ring",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "moon = the moon master; bird = the bird master shape colored all yellow; king = the king master (gold three-point crown, long red cape)",
+        "ring = one gold ring with one round blue jewel, on a small round red cushion; cup = the cup master shape colored all red",
+        "cat = the cat master; baby = one tiny axolotl baby in a white onesie",
+        "place = the same simple dark-green paper meadow on every page",
+        "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; no stars; the moon only where the sentence names it"
+      ]
+    },
+    "question": {
+      "prompt_ko": "반지는 어느 그림에 있었나요?",
+      "target": "ring",
+      "choicePages": [
+        2,
+        4,
+        6
+      ],
+      "answerPage": 4
+    }
+  }
+}

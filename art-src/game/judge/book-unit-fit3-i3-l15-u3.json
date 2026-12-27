@@ -1,0 +1,473 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T10:10:10.915Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l15-u3",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "아홉 쪽 모두 같은 연두색 종이 풀밭과 해 없는 고른 하늘색 종이 하늘 위에 물건 하나씩만 놓였고, 인물은 없으며 물건마다 책 머리의 색(빨간 시계·파란 양말·노란 신발·파란 지퍼 재킷·초록 모자·청록 가방·초록 책·노란 버스·크림색 집 앞 나무 문)을 지킨다. 물음 보기 쪽 4·5·8 가운데 모자는 5쪽에만 보이고 4쪽(재킷)·8쪽(새 버스 r2)에는 모자가 없어 정답이 하나다.",
+      "question": {
+        "prompt_ko": "모자는 어느 그림에 있었나요?",
+        "target": "hat",
+        "choicePages": [
+          4,
+          5,
+          8
+        ],
+        "answerPage": 5
+      },
+      "look": [
+        "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+        "sock = one blue sock",
+        "shoe = the shoe master shape, colored all yellow",
+        "jacket = one blue zip-up jacket",
+        "hat = the hat master shape, colored all green",
+        "bag = the bag master shape, colored all green (teal-green)",
+        "book = the book master, open, green cover",
+        "bus = one yellow paper bus, no number, no letters",
+        "door = the door master (closed wooden front door) in a small pale-cream house front",
+        "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빨간 테 자명종 하나, 숫자 없이 바늘 둘과 눈금만 있고 하늘·풀밭이 보인다.",
+          "image": "story/unit-fit3-i3-l15-u3/p1.png",
+          "image_sha256": "d4187aa69a0d7fc04a7d628a1531a856e99b19c9e30c4c88fe2158ad9277cd0c",
+          "list": {
+            "must": [
+              "exactly one red-rimmed alarm clock",
+              "clock face has hands and tick marks only",
+              "light-blue sky and green lawn visible"
+            ],
+            "not": [
+              "numbers on the clock face",
+              "a wall clock or a watch",
+              "a second clock",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 양말 한 짝만 풀밭 위에 놓였고 발·다른 옷이 없다.",
+          "image": "story/unit-fit3-i3-l15-u3/p2.png",
+          "image_sha256": "a55a0337f8420c9568a1df6664b0318aa35be705f3bc37894daa40dd07e7bffa",
+          "list": {
+            "must": [
+              "exactly one blue sock"
+            ],
+            "not": [
+              "a pair of socks",
+              "a foot wearing the sock",
+              "other clothes",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "끈까지 모두 노란 신발 한 짝이 크게 가운데 있고 양말·발이 없다.",
+          "image": "story/unit-fit3-i3-l15-u3/p3.png",
+          "image_sha256": "6554a84834a52c5e2759bd3391d7ea7582806c2e2b9a41cdf65c3006ecc75236",
+          "list": {
+            "must": [
+              "exactly one yellow shoe"
+            ],
+            "not": [
+              "a pair of shoes",
+              "the blue sock",
+              "a foot",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 지퍼 재킷 하나가 펼쳐져 놓였고 모자·입은 인물이 없다.",
+          "image": "story/unit-fit3-i3-l15-u3/p4.png",
+          "image_sha256": "0dcfe5e020bfc336950e77fe1bfad93937346124748b38744d2c0ad295bb4dc2",
+          "list": {
+            "must": [
+              "exactly one blue jacket, laid flat"
+            ],
+            "not": [
+              "a hat or cap",
+              "someone wearing the jacket",
+              "other clothes",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "풀밭보다 짙고 채도 높은 초록 모자 하나가 가운데 있고 재킷·둘째 모자가 없다.",
+          "image": "story/unit-fit3-i3-l15-u3/p5.png",
+          "image_sha256": "fefeb7f5349742594ce5430e7f568698132862390511ba32d6c1e5ae7ac646af",
+          "list": {
+            "must": [
+              "exactly one green hat, clearly darker than the lawn"
+            ],
+            "not": [
+              "the blue jacket",
+              "someone wearing the hat",
+              "a second hat",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "덮개가 닫힌 청록 가방 하나만 있고 책·말풍선·쏟아진 물건이 없다.",
+          "image": "story/unit-fit3-i3-l15-u3/p6.png",
+          "image_sha256": "a153d08970319d4a457221eea6c2e39c6ffd189b39ffb060517c66a9ef5b54b7",
+          "list": {
+            "must": [
+              "exactly one green bag, closed"
+            ],
+            "not": [
+              "a book (it is only remembered)",
+              "things spilling from the bag",
+              "a thought bubble",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "글자 없는 초록 표지가 크게 보이는 책 한 권만 있어 「green cover」가 분명하다(책 머리의 '펼친 책'과 달리 덮인 모습이나 표지를 보여야 하는 문장에 맞고 책은 이 쪽에만 나온다).",
+          "image": "story/unit-fit3-i3-l15-u3/p7.png",
+          "image_sha256": "a7c9830a6dbb81b1b78c873bfa66070ead4400726fdd42e8049a69df4a108876",
+          "list": {
+            "must": [
+              "exactly one book with a green cover clearly visible"
+            ],
+            "not": [
+              "letters or a title on the cover",
+              "a stack of books",
+              "a library building",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "새 그림 p8.r2: 번호·글자·승객 없는 노란 버스 한 대가 도로 띠 없이 풀밭 위에 바로 서 있고 모자·다른 차가 없다.",
+          "image": "story/unit-fit3-i3-l15-u3/p8.png",
+          "image_sha256": "5496b38bdde54d114308c2119d1129c6525bda08ded94f6c82040f2c26bb6dc7",
+          "list": {
+            "must": [
+              "exactly one yellow bus"
+            ],
+            "not": [
+              "a hat",
+              "a number or letters on the bus",
+              "passengers in the windows",
+              "other vehicles",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "무늬 없는 셔츠 하나가 앞에 크게, 뒤 크림색 벽 앞에 닫힌 나무 문이 작게 있고 지붕·창·버스·모자가 없다.",
+          "image": "story/unit-fit3-i3-l15-u3/p9.png",
+          "image_sha256": "cd537c60c56695ae467242b2e4238ecac25205f0910bd7d5a1ac528c0b151426",
+          "list": {
+            "must": [
+              "one plain shirt, large, in front (the sentence's object)",
+              "one closed front door in a pale-cream house front, small at the back"
+            ],
+            "not": [
+              "letters or pictures on the shirt",
+              "a second shirt",
+              "a hat",
+              "an open door",
+              "a whole house with windows and roof",
+              "the bus",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "clock = one round alarm clock with a red rim, two hands and small tick marks only (no numbers)",
+              "sock = one blue sock",
+              "shoe = the shoe master shape, colored all yellow",
+              "jacket = one blue zip-up jacket",
+              "hat = the hat master shape, colored all green",
+              "bag = the bag master shape, colored all green (teal-green)",
+              "book = the book master, open, green cover",
+              "bus = one yellow paper bus, no number, no letters",
+              "door = the door master (closed wooden front door) in a small pale-cream house front",
+              "place = the same light-green paper lawn on every page; each thing lies alone on the lawn; no character on any page",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

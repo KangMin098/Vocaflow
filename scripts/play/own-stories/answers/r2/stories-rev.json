@@ -1,0 +1,1179 @@
+{
+ "writer": "claude-opus-5-5",
+ "stories": [
+  {
+   "id": "pip-picnic",
+   "unit": "feelings",
+   "sight_words": [
+    "the",
+    "is",
+    "my"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-1.png"
+     },
+     "text": "The sun is hot. My bag is yellow."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-2.png"
+     },
+     "text": "The rain is cold. The tree is big."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-3.png"
+     },
+     "text": "My mom is happy. My dad is happy."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "scene": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\own-stories\\scenes\\pip-picnic-4.png"
+     },
+     "text": "The baby is happy. My family is happy!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "장면 넷 차례 — 1 해·노란 주머니, 2 비·큰 나무, 3 웃는 엄마·아빠, 4 웃는 아기와 온 가족 포옹",
+   "group": "A",
+   "revised_pages": [
+    4
+   ]
+  },
+  {
+   "id": "island-one-my-room",
+   "unit": "my-room",
+   "sight_words": [
+    "here",
+    "is",
+    "my"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Here is my door."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "Here is my blue bed."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "Here is my green bag."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "Here is my green book."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "Here is my red cup."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Here is my box."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cup",
+       "box"
+      ]
+     },
+     "text": "My red cup. My brown box!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "쪽마다 그 낱말 칸 — 7쪽은 빨간 컵 칸과 갈색 상자 칸을 나란히(안에 넣는 관계는 말하지 않음)",
+   "group": "B",
+   "revised_pages": [
+    7
+   ]
+  },
+  {
+   "id": "island-one-first-picnic",
+   "unit": "first-picnic",
+   "sight_words": [
+    "i",
+    "have",
+    "a",
+    "my"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "I have a green bag."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "I have a red cup."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "I have one egg."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "I have a book."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I have a dog. My dog!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bag",
+       "dog"
+      ]
+     },
+     "text": "I have one bag. I have one dog!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "가방·빨간 컵·달걀 하나·책·개 칸, 6쪽은 가방+개 두 칸이라 그 둘만 센다",
+   "group": "B",
+   "revised_pages": [
+    6
+   ]
+  },
+  {
+   "id": "island-one-move-together",
+   "unit": "move-together",
+   "sight_words": [
+    "i",
+    "can",
+    "go"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "run"
+      ]
+     },
+     "text": "I can run."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sit"
+      ]
+     },
+     "text": "I can sit."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "eat"
+      ]
+     },
+     "text": "I can eat bread."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "up"
+      ]
+     },
+     "text": "I can go up."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "down"
+      ]
+     },
+     "text": "I can go down."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "I can sleep. Sleep, sleep!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "달리기·앉기·빵 먹기 아이, 위·아래 화살표, 6쪽 파란 이불 덮고 자는 아이",
+   "group": "B",
+   "revised_pages": [
+    6
+   ]
+  },
+  {
+   "id": "island-one-everyday-review",
+   "unit": "everyday-review",
+   "sight_words": [
+    "here",
+    "is",
+    "my",
+    "i"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Here is my mom."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hand"
+      ]
+     },
+     "text": "Here is my hand."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bread"
+      ]
+     },
+     "text": "Here is my bread."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "eat"
+      ]
+     },
+     "text": "I eat bread."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "run"
+      ]
+     },
+     "text": "I run, run, run!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "big"
+      ]
+     },
+     "text": "My box is big."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "small"
+      ]
+     },
+     "text": "My box is small!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "엄마 상반신·손·빵 칸, 4쪽 빵 먹는 아이, 5쪽 달리는 아이(엄마라 하지 않음), 6쪽 큰 상자 칸, 7쪽 점선 옆 작은 상자 칸",
+   "group": "B",
+   "revised_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "island-one-dress-up",
+   "unit": "dress-up",
+   "sight_words": [
+    "my",
+    "is",
+    "this",
+    "and"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "hair"
+      ]
+     },
+     "text": "My hair is brown."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "My hat is green."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "head"
+      ]
+     },
+     "text": "This is my head."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "My shoe is yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "foot"
+      ]
+     },
+     "text": "This is my foot."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "My bag is green."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "hat",
+       "bag"
+      ]
+     },
+     "text": "My green hat and green bag!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "갈색 머리카락·초록 모자·머리·노란 신발·맨발·초록 가방 칸 — 쓰고/신은 관계는 말하지 않음, 7쪽 모자+가방 두 칸",
+   "group": "B",
+   "revised_pages": [
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "island-one-animal-homes",
+   "unit": "animal-homes",
+   "sight_words": [
+    "i",
+    "see",
+    "a",
+    "and"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "cat",
+       "box"
+      ]
+     },
+     "text": "I see a cat. I see a box."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bird",
+       "tree"
+      ]
+     },
+     "text": "I see a bird. I see a tree."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "fish",
+       "water"
+      ]
+     },
+     "text": "I see a fish. I see water."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "dog",
+       "bed"
+      ]
+     },
+     "text": "I see a dog. I see a bed."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "mouse",
+       "shoe"
+      ]
+     },
+     "text": "I see a mouse. I see a shoe."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cow",
+       "horse"
+      ]
+     },
+     "text": "A cow and a horse!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "쪽마다 동물 칸+사물 칸 두 장을 하나씩 \"I see\" 로만 짚음(안/위 관계 없음)",
+   "group": "C",
+   "revised_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "island-one-garden-trip",
+   "unit": "garden-trip",
+   "sight_words": [
+    "look",
+    "a",
+    "the",
+    "is"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "Look! A red car."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dad",
+       "car"
+      ]
+     },
+     "text": "Dad is happy."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "Look! A green tree."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "Look! A yellow bird."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "Look! The sun is yellow."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "rain",
+       "run"
+      ]
+     },
+     "text": "Rain! Run, run, run!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "빨간 차·웃는 아빠·초록 나무·노란 새·노란 해 칸, 6쪽 비구름+달리는 아이(두 문장)",
+   "group": "C",
+   "revised_pages": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "island-one-hands-help",
+   "unit": "hands-help",
+   "sight_words": [
+    "here",
+    "is",
+    "my",
+    "a"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "hand"
+      ]
+     },
+     "text": "Here is my hand."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "arm"
+      ]
+     },
+     "text": "Here is my arm."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "Here is a red cup."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "Here is a book."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Here is a box."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Here is a door."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "Here is a cake! Eat, eat!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "손·팔·빨간 컵·책·상자·문·케이크 칸 한 장씩 — 손에 든 관계는 말하지 않음",
+   "group": "C",
+   "revised_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "island-one-look-listen",
+   "unit": "look-listen",
+   "sight_words": [
+    "this",
+    "is",
+    "my"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "eye"
+      ]
+     },
+     "text": "This is my eye."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "ear"
+      ]
+     },
+     "text": "This is my ear."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "mouth"
+      ]
+     },
+     "text": "This is my mouth."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "hair"
+      ]
+     },
+     "text": "This is my hair."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hand"
+      ]
+     },
+     "text": "This is my hand."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "head"
+      ]
+     },
+     "text": "My eyes, my ears, my mouth!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "눈·귀·입·머리카락·손 칸, 6쪽 머리 칸에 두 눈·두 귀·입이 보임",
+   "group": "C",
+   "revised_pages": [
+    6
+   ]
+  },
+  {
+   "id": "island-one-night-day",
+   "unit": "night-day",
+   "sight_words": [
+    "the",
+    "is",
+    "a"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun",
+       "up"
+      ]
+     },
+     "text": "The sun is up."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sun",
+       "down"
+      ]
+     },
+     "text": "The sun is down."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "moon",
+       "up"
+      ]
+     },
+     "text": "The moon is up."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "A star is up."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "The bed is blue."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "baby"
+      ]
+     },
+     "text": "The baby is happy."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "baby",
+       "moon"
+      ]
+     },
+     "text": "Sleep, baby, sleep."
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "해+위/아래 화살표, 달+위 화살표, 별, 파란 이불 침대, 6쪽 웃는 포대기 아기, 7쪽 눈 감은 아기+달",
+   "group": "C",
+   "revised_pages": [
+    6
+   ]
+  },
+  {
+   "id": "island-one-snack-party",
+   "unit": "snack-party",
+   "sight_words": [
+    "i",
+    "like"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bread"
+      ]
+     },
+     "text": "I like bread."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "milk"
+      ]
+     },
+     "text": "I like milk."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "water"
+      ]
+     },
+     "text": "I like water."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "I like eggs."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I like cake!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "eat",
+       "happy"
+      ]
+     },
+     "text": "I eat bread. Happy, happy!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "빵·우유·물·달걀·케이크 칸, 6쪽 빵을 먹으며 웃는 아이+웃는 얼굴",
+   "group": "D",
+   "revised_pages": [
+    6
+   ]
+  },
+  {
+   "id": "island-one-together-review",
+   "unit": "together-review",
+   "sight_words": [
+    "my",
+    "is",
+    "the",
+    "here"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "arm"
+      ]
+     },
+     "text": "Here is my arm."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "leg"
+      ]
+     },
+     "text": "Here is my leg."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "eye"
+      ]
+     },
+     "text": "Here is my eye."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "Here is the moon."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "Here is my cake."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake",
+       "happy"
+      ]
+     },
+     "text": "My cake! Happy, happy!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "팔·다리·눈·초승달·케이크 칸, 6쪽 케이크+웃는 얼굴 — 위로 든 자세·크기는 말하지 않음",
+   "group": "D",
+   "revised_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "island-one-color-room",
+   "unit": "color-room",
+   "sight_words": [
+    "my",
+    "is",
+    "a"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "My bed is blue."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "My cup is red."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "My hat is green."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "shoe"
+      ]
+     },
+     "text": "My shoe is yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "My box is brown."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "My star is yellow!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "box",
+       "star"
+      ]
+     },
+     "text": "A brown box, a yellow star!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "파란 이불·빨간 컵·초록 모자·노란 신발·갈색 상자·노란 별 칸, 7쪽 상자+별 두 칸 나란히(안에 넣지 않음)",
+   "group": "D",
+   "revised_pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "island-one-family-trip",
+   "unit": "family-trip",
+   "sight_words": [
+    "the",
+    "is",
+    "go"
+   ],
+   "story_words": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "The car is red."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom is happy."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "Dad is happy."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "baby"
+      ]
+     },
+     "text": "The baby is happy."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "family"
+      ]
+     },
+     "text": "The family is happy."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "The tree is green."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "family",
+       "car"
+      ]
+     },
+     "text": "Go, car, go!"
+    }
+   ],
+   "ratio": 1,
+   "why_pictures": "빨간 차·웃는 엄마·웃는 아빠·웃는 아기·웃는 가족 넷·초록 나무 칸, 7쪽 가족+차 — 차에 탄 관계는 말하지 않음",
+   "group": "D",
+   "revised_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ]
+}

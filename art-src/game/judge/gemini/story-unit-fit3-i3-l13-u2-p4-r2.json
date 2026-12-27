@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l13-u2-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화 및 앞쪽 배경과 일치하며 요구된 물 컵 하나가 중앙에 단독으로 정확히 표현되었습니다.",
+    "seen": [
+      "cup of water 1"
+    ],
+    "gaze": "사물 단독으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:24:18.935Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u2/p4.r2.png",
+    "image_sha256": "b2dc375e962daa69a0be5b5df7be7cb614afa01aa1304ae469c9854bca771c72",
+    "seconds": 12,
+    "tokens": 11046
+  }
+}

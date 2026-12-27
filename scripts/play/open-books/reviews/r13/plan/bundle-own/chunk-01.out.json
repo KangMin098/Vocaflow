@@ -1,0 +1,94 @@
+{
+ "items": [
+  {
+   "bookId": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+   "opening": { "illustration": 0, "word": "pencil" },
+   "words": ["pencil", "paper", "sun", "tree", "car", "baby"],
+   "questions": [
+    { "prompt_ko": "빨간 자동차는 어느 그림에 있나요?", "choices": [2, 3, 6], "answer": 1 },
+    { "prompt_ko": "예쁜 빨간 장미는 어느 그림에 있나요?", "choices": [4, 7, 5], "answer": 2 },
+    { "prompt_ko": "쑥쑥 자라는 큰 나무는 어느 그림에 있나요?", "choices": [2, 0, 6], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "해·나무·자동차·길 카드를 그린 순서대로 놓아 보아요." },
+   "home_mission_ko": "종이에 해를 그리며 sun 하고 말해 보기",
+   "talk_card": { "question_ko": "아기는 무엇을 할 수 있어요?", "answer_en": "The baby can draw." },
+   "taught": ["paper", "pencil", "draw", "bright", "car", "drive", "baby", "pretty"],
+   "names": []
+  },
+  {
+   "bookId": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+   "opening": { "illustration": 0, "word": "lunch" },
+   "words": ["lunch", "mom", "can"],
+   "questions": [
+    { "prompt_ko": "피자는 어느 그림에 있나요?", "choices": [2, 1, 4], "answer": 1 },
+    { "prompt_ko": "햄버거는 어느 그림에 있나요?", "choices": [6, 0, 4], "answer": 2 },
+    { "prompt_ko": "샐러드는 어느 그림에 있나요?", "choices": [2, 5, 3], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "Can I choose ...? 에 음식 이름을 바꿔 넣어 함께 따라 말해요." },
+   "home_mission_ko": "점심을 먹으며 lunch 하고 말해 보기",
+   "talk_card": { "question_ko": "엄마에게 뭐라고 물어요?", "answer_en": "Mom, can I?" },
+   "taught": ["choose", "lunch", "mom", "pizza", "salad", "soup", "hamburger", "cake"],
+   "names": []
+  },
+  {
+   "bookId": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+   "opening": { "illustration": 0, "word": "sun" },
+   "words": ["autumn", "sun", "bag", "house", "rain", "orange"],
+   "questions": [
+    { "prompt_ko": "파티에서 칠 기타는 어느 그림에 있나요?", "choices": [5, 4, 1], "answer": 1 },
+    { "prompt_ko": "비가 오는 모습은 어느 그림에 있나요?", "choices": [7, 3, 6], "answer": 2 },
+    { "prompt_ko": "하얀 토끼는 어느 그림에 있나요?", "choices": [5, 0, 2], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "가방·주스·피자·기타 카드를 파티 준비 순서대로 놓아요." },
+   "home_mission_ko": "집에서 가방을 찾아 bag 하고 말해 보기",
+   "talk_card": { "question_ko": "해는 무슨 색이에요?", "answer_en": "I see a yellow sun." },
+   "taught": ["market", "bag", "go", "need", "guitar", "house", "inside", "juice"],
+   "names": []
+  },
+  {
+   "bookId": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "opening": { "illustration": 0, "word": "boy" },
+   "words": ["boy", "girl", "sell", "blue", "yellow", "happy"],
+   "questions": [
+    { "prompt_ko": "노란 종은 어느 그림에 있나요?", "choices": [1, 2, 4], "answer": 1 },
+    { "prompt_ko": "파란 펜은 어느 그림에 있나요?", "choices": [3, 5, 1], "answer": 2 },
+    { "prompt_ko": "비 맞는 남자아이는 어느 그림에 있나요?", "choices": [5, 6, 0], "answer": 0 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "카드에서 노란 것(종·목)을 찾아 짚으며 yellow 하고 말해요." },
+   "home_mission_ko": "집에서 파란 물건을 찾아 blue 하고 말해 보기",
+   "talk_card": { "question_ko": "비에 젖은 남자아이는 기분이 어때요?", "answer_en": "He is happy." },
+   "taught": ["boy", "girl", "happy", "juice", "pen", "bell", "rain", "but"],
+   "names": []
+  },
+  {
+   "bookId": "69981517-a85e-4cb5-aff6-4765ca95e707",
+   "opening": { "illustration": 0, "word": "paper" },
+   "words": ["paper", "pencil", "tree", "bird", "sun", "autumn"],
+   "questions": [
+    { "prompt_ko": "노란 새는 어느 그림에 있나요?", "choices": [4, 3, 2], "answer": 1 },
+    { "prompt_ko": "축구공은 어느 그림에 있나요?", "choices": [7, 0, 5], "answer": 2 },
+    { "prompt_ko": "초록 나무는 어느 그림에 있나요?", "choices": [2, 1, 6], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "연필·나무·새·해 카드를 그린 순서대로 놓아 보아요." },
+   "home_mission_ko": "종이에 가을 나무를 그리며 tree 하고 말해 보기",
+   "talk_card": { "question_ko": "연필은 무슨 색이에요?", "answer_en": "I see a yellow pencil." },
+   "taught": ["draw", "paper", "pencil", "point", "look", "ball", "game", "fall"],
+   "names": []
+  },
+  {
+   "bookId": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+   "opening": { "illustration": 0, "word": "moon" },
+   "words": ["moon", "bird", "ring", "cup", "cat", "baby"],
+   "questions": [
+    { "prompt_ko": "결혼 반지는 어느 그림에 있나요?", "choices": [1, 3, 6], "answer": 1 },
+    { "prompt_ko": "노래하는 고양이는 어느 그림에 있나요?", "choices": [5, 7, 6], "answer": 2 },
+    { "prompt_ko": "빨간 컵은 어느 그림에 있나요?", "choices": [5, 2, 0], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "Can the ... sing? 을 함께 따라 말하며 카드를 하나씩 짚어요." },
+   "home_mission_ko": "밤하늘의 달을 보며 moon 하고 말해 보기",
+   "talk_card": { "question_ko": "새는 무슨 색이에요?", "answer_en": "This is a yellow bird." },
+   "taught": ["evening", "moon", "fly", "king", "ring", "cup", "drink", "baby"],
+   "names": []
+  }
+ ]
+}

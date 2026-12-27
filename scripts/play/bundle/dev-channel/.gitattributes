@@ -1,0 +1,2 @@
+# dev-channel SQL 은 CRLF 그대로 — 함수 본문 md5 가 DB prosrc(CRLF)와 같아야 하고 승인 sha 가 바이트에 묶인다
+*.sql -text

@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p2.r4": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Show one complete pink paper arm ending in a clearly open hand, with all five fingers visible. Keep Pip only partly visible at the left edge without cropping the arm or hand.",
+    "note": "종이 결·두께와 핍의 디자인은 앞 쪽 및 기준 그림과 잘 맞고 글자도 보이지 않습니다. 하지만 팔과 손이 화면 오른쪽에 잘려 손 전체가 온전히 보이지 않으며, 문장에서 말한 열린 손도 분명하게 읽히지 않습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r4",
+    "date": "2026-12-23"
+  }
+}

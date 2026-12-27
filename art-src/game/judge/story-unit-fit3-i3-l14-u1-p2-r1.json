@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l14-u1-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "road 1",
+    "fix": null,
+    "note": "회색 종이 길 1개가 앞쪽에서 초원을 굽이쳐 멀리 이어진다. 해·자동차·인물·차선 글자 없음(I want the sun — 해가 없는 것이 맞다). 하늘은 같은 연파랑.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "gray road 1",
+      "meadow",
+      "sky"
+    ],
+    "gaze": "인물 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p2.r1.png",
+    "image_sha256": "96b02ad67522e4419d8552699c018bca56927b6a42687874039ae0238543679f",
+    "list": {
+      "must": [
+        "road, 1, gray, curving across the meadow"
+      ],
+      "not": [
+        "the sun",
+        "cars",
+        "road markings with letters or numbers",
+        "any character",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "sun rays, glow or a bright corner around the sun"
+      ],
+      "look": [
+        "rain = one blue paper cloud with exactly three falling raindrops",
+        "road = one gray paper road curving across the meadow",
+        "paper = a few blank white paper sheets lying flat (l14u1-paper); pencil = one yellow pencil with a pink eraser",
+        "sun = the sun master, ONLY on pages 5, 8 and 9 where the sentence names the sun (exempt these pages from the common no-sun rule)",
+        "bird = the bird master shape coloured all yellow; cat = the cat master (orange)",
+        "place = the same soft-green paper meadow on every page; nobody is painting",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun and no glow except the sun master on pages 5, 8, 9"
+      ]
+    },
+    "question": {
+      "prompt_ko": "연필은 어느 그림에 있었나요?",
+      "target": "pencil",
+      "choicePages": [
+        3,
+        4,
+        6
+      ],
+      "answerPage": 4
+    }
+  }
+}

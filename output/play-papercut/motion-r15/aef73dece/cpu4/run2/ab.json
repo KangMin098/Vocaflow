@@ -1,0 +1,66 @@
+{
+ "ref": "aef73dece",
+ "sha": "aef73dece",
+ "cpu": 4,
+ "runs": 1,
+ "rows": [
+  {
+   "path": "warm",
+   "run": 1,
+   "dive": {
+    "frames": 28,
+    "avgFps": 39.1,
+    "p5Fps": 20,
+    "worstMs": 116.7
+   },
+   "after": {
+    "frames": 88,
+    "avgFps": 38.3,
+    "p5Fps": 20,
+    "worstMs": 499.9
+   },
+   "whole": {
+    "frames": 116,
+    "avgFps": 38.5,
+    "p5Fps": 20,
+    "worstMs": 499.9
+   },
+   "zoomMs": 513,
+   "insideMs": 1246,
+   "warmAtTap": true,
+   "canvases": 1,
+   "scenes": "sea,island1",
+   "engine": null,
+   "errs": []
+  },
+  {
+   "path": "cold",
+   "run": 1,
+   "dive": {
+    "frames": 16,
+    "avgFps": 21.3,
+    "p5Fps": 6,
+    "worstMs": 166.7
+   },
+   "after": {
+    "frames": 68,
+    "avgFps": 29.6,
+    "p5Fps": 12,
+    "worstMs": 166.7
+   },
+   "whole": {
+    "frames": 84,
+    "avgFps": 27.5,
+    "p5Fps": 12,
+    "worstMs": 166.7
+   },
+   "zoomMs": 539,
+   "insideMs": 1306,
+   "warmAtTap": false,
+   "canvases": 1,
+   "scenes": "sea,island1",
+   "engine": null,
+   "errs": []
+  }
+ ]
+}

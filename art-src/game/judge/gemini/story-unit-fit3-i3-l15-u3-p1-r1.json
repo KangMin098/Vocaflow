@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u3-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "빨간 테두리의 종이 알람 시계 하나가 중앙에 선명하게 놓여 있으며, 시계판에 숫자 없이 눈금과 바늘만 깔끔하게 표현되어 문장 및 책 머리 규격에 완벽히 부합합니다.",
+    "seen": [
+      "red alarm clock 1"
+    ],
+    "gaze": "인물 없음(시계 단독)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:32:23.622Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p1.r1.png",
+    "image_sha256": "d4187aa69a0d7fc04a7d628a1531a856e99b19c9e30c4c88fe2158ad9277cd0c",
+    "seconds": 8,
+    "tokens": 8917
+  }
+}

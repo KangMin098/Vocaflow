@@ -1,0 +1,33 @@
+{
+  "run": { "seq": "run", "ms": 4200, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "pip", "move": "run", "sound": "swish" },
+    { "at": 1700, "part": "pip", "move": "stride", "sound": "lift" },
+    { "at": 2500, "part": "pip", "move": "stride", "sound": "lift" },
+    { "at": 3300, "part": "pip", "move": "stride", "sound": "lift" } ] },
+  "sit": { "seq": "sit", "ms": 4300, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "pip", "move": "sit", "n": 1, "sound": "lift" },
+    { "at": 1900, "part": "pip", "move": "stand" },
+    { "at": 2500, "part": "pip", "move": "sit", "n": 2, "sound": "lift" },
+    { "at": 3300, "part": "pip", "move": "swing" } ] },
+  "eat": { "seq": "eat", "ms": 4600, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "pip", "move": "bite", "n": 1, "sound": "paper-tick" },
+    { "at": 1880, "part": "pip", "move": "bite", "n": 2, "sound": "paper-tick" },
+    { "at": 2880, "part": "pip", "move": "bite", "n": 3, "sound": "paper-tick" },
+    { "at": 3900, "part": "pip", "move": "cheer", "sound": "lift" } ] },
+  "member": { "seq": "member", "ms": 3600, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "kin", "move": "step", "sound": "swish" },
+    { "at": 1650, "part": "kin", "move": "hop", "sound": "lift" },
+    { "at": 2350, "part": "kin", "move": "hop", "sound": "lift" } ] },
+  "family": { "seq": "family", "ms": 4400, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "kin", "move": "gather", "n": 1, "sound": "lift" },
+    { "at": 1240, "part": "kin", "move": "gather", "n": 2, "sound": "lift" },
+    { "at": 1600, "part": "kin", "move": "gather", "n": 3, "sound": "lift" },
+    { "at": 1960, "part": "kin", "move": "gather", "n": 4, "sound": "lift" },
+    { "at": 2650, "part": "frame", "move": "close", "sound": "drop" },
+    { "at": 3250, "part": "kin", "move": "hop", "sound": "gift" } ] }
+}

@@ -1,0 +1,45 @@
+{
+  "story-unit-fit3-i3-l12-u2-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 나무, 벤치, 오솔길로 이루어진 깨끗한 공원 풍경이 종이 공예 질감으로 완벽하게 표현되었습니다.",
+    "seen": [
+      "tree 1",
+      "bench 1",
+      "winding path 1",
+      "grass",
+      "sky"
+    ],
+    "gaze": "인물이나 동물이 없어 시선 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:28:21.350Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u2/p2.r1.png",
+    "image_sha256": "c5b995d3376d85221ef5a9a26279d380c8ff642f06ef9499b8c6334f76f417ca",
+    "seconds": 7,
+    "tokens": 11033
+  }
+}

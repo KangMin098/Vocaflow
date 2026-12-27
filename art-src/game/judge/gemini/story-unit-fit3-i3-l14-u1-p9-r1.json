@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l14-u1-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 동일한 형태의 해와 고양이만 깔끔한 종이 공예 질감으로 표현되었으며, 고양이의 시선이 해를 향하고 있어 문장과 장면에 완벽히 부합합니다.",
+    "seen": [
+      "해 1개",
+      "주황색 고양이 1마리"
+    ],
+    "gaze": "고양이가 고개를 들어 왼쪽 위의 해를 바라보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:13:05.555Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u1/p9.r1.png",
+    "image_sha256": "11b95b5fbbbbfbba475f80ac6c3d07c0e717f3b24fa9d8a184be17db908decc7",
+    "seconds": 10,
+    "tokens": 12307
+  }
+}

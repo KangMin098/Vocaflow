@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l13-u1-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화와 일치하는 강아지와 케이크가 정확히 배치되었으며, 강아지의 시선도 케이크를 향해 있어 문장 설계에 완벽히 부합합니다.",
+    "seen": [
+      "puppy 1",
+      "cake 1"
+    ],
+    "gaze": "강아지가 오른쪽의 케이크를 바라보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:32:56.048Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u1/p9.r1.png",
+    "image_sha256": "5f818cffe1c00baf3f6817e18e6045d5f6811136547d7578fff4b5ba95ab2712",
+    "seconds": 12,
+    "tokens": 12249
+  }
+}

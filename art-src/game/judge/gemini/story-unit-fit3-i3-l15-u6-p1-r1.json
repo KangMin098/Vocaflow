@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l15-u6-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 단일 종이 태양이 하늘과 풀밭 배경 위에 군더더기 없이 정확히 표현되었습니다.",
+    "seen": [
+      "yellow cut-paper sun 1개",
+      "paper meadow"
+    ],
+    "gaze": "태양 단독 정물 장면",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:32:49.601Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u6/p1.r1.png",
+    "image_sha256": "47b7eb71dc84189225d31422c90c5f2a4979b74117ec6b57e89276aba4e320c8",
+    "seconds": 9,
+    "tokens": 10141
+  }
+}

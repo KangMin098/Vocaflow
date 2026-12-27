@@ -7,6 +7,7 @@
  */
 import type { GateResult, GuideVoice, PlayGuidePack } from './guide-pack'
 import { bundleRelease, type PlayRelease } from './release-marker'
+import type { DevGate } from './open-book-gate'
 
 export const EN_VOICE_KEYS = ['open', 'point', 'link'] as const satisfies readonly (keyof GuideVoice)[]
 export const KO_VOICE_KEYS = ['pipOpen', 'pipPoint', 'pipLink'] as const satisfies readonly (keyof GuideVoice)[]
@@ -37,7 +38,7 @@ export type DevReleasePlan =
  * 개발 발행(release:'dev' 더하기)·해제(키 빼기) 계획. 저장된 해시가 화면이 본 해시와 다르면 거부(조건부 갱신의 앞 검사).
  * 초안·검수 대기만 — 승인(운영) 꾸러미는 건드리지 않는다. 발행은 devReleaseGate 통과가 조건, 해제는 조건 없음.
  */
-export function planDevRelease(row: DevReleaseRow, expectedSha: string, action: DevReleaseAction, gate: GateResult | null): DevReleasePlan {
+export function planDevRelease(row: DevReleaseRow, expectedSha: string, action: DevReleaseAction, gate: (GateResult & { gates?: DevGate[] }) | null): DevReleasePlan {
   if (row.elements_sha256 !== expectedSha) return { ok: false, code: 'conflict', error: '꾸러미가 그 사이 바뀌었습니다 — 다시 불러오세요' }
   if (row.edition_id) return { ok: false, code: 'edition', error: '판에 붙은 꾸러미는 개발 발행하지 않습니다' }
   if (row.status !== 'draft' && row.status !== 'in_review') return { ok: false, code: 'status', error: '초안·검수 대기 꾸러미만 개발 발행·해제합니다(운영 발행은 바꾸지 않음)' }
@@ -45,11 +46,13 @@ export function planDevRelease(row: DevReleaseRow, expectedSha: string, action: 
   if (action === 'release') {
     if (now === 'dev') return { ok: false, code: 'noop', error: '이미 개발 발행된 꾸러미입니다' }
     if (!gate?.ok) return { ok: false, code: 'gate', error: `개발 발행 관문을 통과하지 못했습니다: ${(gate?.reasons ?? ['gate']).join(', ')}` }
-    return { ok: true, elements: { ...row.elements, release: 'dev' }, release: 'dev' }
+    // 계약 판 11 — 통과한 관문을 dev_gates 로 남긴다(앱은 'guide' 가 있을 때만 이끎을 읽는다). gates 가 없으면 옛 모양(칸 없음 = 이끎 관문).
+    return { ok: true, elements: { ...row.elements, release: 'dev', ...(gate.gates ? { dev_gates: gate.gates } : {}) }, release: 'dev' }
   }
   if (now !== 'dev') return { ok: false, code: 'noop', error: '개발 발행된 꾸러미가 아닙니다' }
-  const { release: _old, ...rest } = row.elements
+  const { release: _old, dev_gates: _gates, ...rest } = row.elements
   void _old
+  void _gates
   return { ok: true, elements: rest, release: 'prod' }
 }
 

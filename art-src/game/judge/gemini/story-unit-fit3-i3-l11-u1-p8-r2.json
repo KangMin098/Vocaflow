@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l11-u1-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장대로 큰 배가 아닌 작은 흰 돛단배 한 척이 잔잔한 종이 바다와 부둣가 옆에 깔끔하게 표현되어 있습니다. 종이 질감과 조명도 기준 재료와 잘 어울립니다.",
+    "seen": [
+      "small wooden sailboat with white sail 1",
+      "wooden pier 1",
+      "paper wave sea",
+      "plain light blue sky"
+    ],
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-24T23:46:34.923Z",
+    "table": "r13-unified(seven+admin) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p8.r2.png",
+    "image_sha256": "7a93b51ce0f3d13a151c2d60939c42e0c4fe4b0d9072f7da0dae87a9baa136e1",
+    "seconds": 7,
+    "tokens": 8588
+  }
+}

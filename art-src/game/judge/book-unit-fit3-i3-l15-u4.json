@@ -1,0 +1,407 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:57:56.855Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l15-u4",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "하늘색 종이 세 장·노랑 연필(분홍 지우개)이 1·2·8쪽에서 같고, 하늘·연두 초원도 모든 쪽에서 같다. 새는 정답 4쪽에만 있고 보기 2·7쪽에는 없다.",
+      "question": {
+        "prompt_ko": "새는 어느 그림에 있었나요?",
+        "target": "bird",
+        "choicePages": [
+          2,
+          4,
+          7
+        ],
+        "answerPage": 4
+      },
+      "look": [
+        "paper = a small neat stack of three light-blue paper sheets, blank",
+        "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+        "tree = the tree master (green)",
+        "bird = the bird master shape, colored all yellow",
+        "sun = the sun master (flat paper object, only on page 5)",
+        "soccer ball = the soccer master",
+        "Mom = the mom master (light-purple dress, white flower)",
+        "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빈 하늘색 종이 세 장 묶음과 하늘·초원만 있고 연필·낙엽·그림이 없다.",
+          "image": "story/unit-fit3-i3-l15-u4/p1.png",
+          "image_sha256": "f3fd5704e9d9d293ae06fec2b985e5aeaa7bf0c72c67d96789f3cbcf61f97c37",
+          "list": {
+            "must": [
+              "one small stack of three blank light-blue sheets",
+              "light-blue sky and green meadow visible"
+            ],
+            "not": [
+              "drawings on the paper",
+              "a pencil or crayons",
+              "autumn leaves",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "분홍 지우개 달린 노란 연필 한 자루와 뾰족한 검은 심이 또렷하고 손·새·선이 없다.",
+          "image": "story/unit-fit3-i3-l15-u4/p2.png",
+          "image_sha256": "72dcde4bdd9040e193a0be13836fd4b9fd548b31682c561d7e6e160d183a208a",
+          "list": {
+            "must": [
+              "exactly one yellow pencil",
+              "the sharp point clearly visible"
+            ],
+            "not": [
+              "a bird",
+              "a hand holding the pencil",
+              "lines being drawn",
+              "a second pencil",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초록 나무 한 그루만 있고 새·단풍·나무 그림이 없다.",
+          "image": "story/unit-fit3-i3-l15-u4/p3.png",
+          "image_sha256": "c7fc8b290d40f1cbccd4939654ae0255a871c05f02f232a94b61fd34bfa1d8c0",
+          "list": {
+            "must": [
+              "exactly one green tree"
+            ],
+            "not": [
+              "a bird in the tree",
+              "a drawing of a tree",
+              "autumn-coloured leaves",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "새 기본형 모양(볏·날개)의 온통 노란 새 한 마리가 크게 있고 연필·종이·두 번째 새가 없다.",
+          "image": "story/unit-fit3-i3-l15-u4/p4.png",
+          "image_sha256": "9502f6180e9c3f4e113510d36ec06b903310db0a132f35db934f746bd9fba0ac",
+          "list": {
+            "must": [
+              "exactly one yellow bird, large and centered"
+            ],
+            "not": [
+              "a second bird",
+              "a drawing of the bird",
+              "the pencil or paper",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "얼굴 없는 납작한 종이 해 하나(둘레 주황 조각은 해 기본형의 종이 부품이며 빛줄기·번짐이 아니다), 하늘은 고르게 밝은 하늘색이다.",
+          "image": "story/unit-fit3-i3-l15-u4/p5.png",
+          "image_sha256": "3a60708afe79acc7151dce27a7abb7ab7a3093b79bf3fafb19b2337492ab907f",
+          "list": {
+            "must": [
+              "exactly one yellow paper sun",
+              "the sky stays evenly lit light blue"
+            ],
+            "not": [
+              "glow, light beams or a bright halo",
+              "a face on the sun",
+              "a drawing of the sun",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "sun rays, glow or a bright corner around the sun"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "축구공 하나만 있고 선수·골대·두 번째 공이 없다.",
+          "image": "story/unit-fit3-i3-l15-u4/p6.png",
+          "image_sha256": "bba86416f2840b9c88fe1e63dc5d4a5adb419de7fcd5432f1c5e4185cc237daa",
+          "list": {
+            "must": [
+              "exactly one soccer ball"
+            ],
+            "not": [
+              "a football game, players or goal (it is only wished)",
+              "a second ball",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "연보라 드레스·흰 꽃의 엄마 아홀로틀이 허리 위로 보이고 고개를 앞 왼쪽 아래로 기울여 보는 사람을 정면으로 보지 않으며 새·낙엽이 없다.",
+          "image": "story/unit-fit3-i3-l15-u4/p7.png",
+          "image_sha256": "9386b71a4a02e39b5e28e643c9f0756de7d5aa5482706d18bc5f209215d35a7a",
+          "list": {
+            "must": [
+              "the mom master from the waist up",
+              "Mom looks down toward the front-left, not at the viewer"
+            ],
+            "not": [
+              "a bird",
+              "falling leaves",
+              "a human woman",
+              "a second character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "카드 두 장, 왼쪽 하늘색 종이 세 장·오른쪽 노란 연필이 1·2쪽과 같고 완성 그림·낙엽이 없다.",
+          "image": "story/unit-fit3-i3-l15-u4/p8.png",
+          "image_sha256": "2628d601222dd286bde7cc8f6b9433e150fcad0cf786138294b09b97d09fdc76",
+          "list": {
+            "must": [
+              "two cards side by side",
+              "light-blue paper on the left card, yellow pencil on the right card"
+            ],
+            "not": [
+              "a finished drawing",
+              "someone drawing",
+              "autumn leaves",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "paper = a small neat stack of three light-blue paper sheets, blank",
+              "pencil = one yellow pencil with a sharp dark point and a pink eraser",
+              "tree = the tree master (green)",
+              "bird = the bird master shape, colored all yellow",
+              "sun = the sun master (flat paper object, only on page 5)",
+              "soccer ball = the soccer master",
+              "Mom = the mom master (light-purple dress, white flower)",
+              "place = the same light-green paper meadow on every page; nothing is being drawn, no drawings shown",
+              "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 5, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

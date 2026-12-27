@@ -38,7 +38,7 @@ describe('published bundle curriculum integration',()=>{
   tables.kids_course_starts=[{child_id:child,guardian_id:guardian,course_id:original.id,revision:'1'}]
   expect((await kidsCurriculumContext(child,now)).state.courseRevision).toBe('1')
   expect((await kidsCurriculumContext(child,now)).state.courseRevisions).toEqual({[original.id]:'1'})
-  expect(mocks.course).toHaveBeenCalledWith(original.id,'1')
+  expect(mocks.course).toHaveBeenCalledWith(original.id,'1',child)
  })
  it('fails closed rather than remapping a missing started revision to the latest content',async()=>{
   tables.kids_course_starts=[{child_id:child,guardian_id:guardian,course_id:catalog.courses[0].id,revision:'missing'}]

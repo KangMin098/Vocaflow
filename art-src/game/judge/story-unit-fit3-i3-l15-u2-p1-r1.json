@@ -1,0 +1,83 @@
+{
+  "story-unit-fit3-i3-l15-u2-p1.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Keep the same closed door and pale-mint wall, but draw the low light-wood display table fully inside the frame (not cut by the right or bottom edge), as the same wide low rounded-rectangle table from page 2, not a round box.",
+    "note": "문은 원화(door)와 같은 아치형 판자 문·노란 손잡이로 닫혀 있고, 벽은 앞 쪽과 같은 옅은 민트색이며 공·간판·글자·인물 없음. 다만 오른쪽 아래 빈 탁자가 화면 오른쪽·아래 가장자리에서 크게 잘려 있고, 둥근 상자처럼 보여 앞 쪽(p2)의 넓고 낮은 진열 탁자와 모양이 다르다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": false,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "닫힌 나무 문 1",
+      "민트 벽",
+      "나무 바닥",
+      "빈 둥근 탁자(잘림) 1"
+    ],
+    "gaze": "인물·동물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u2/p1.r1.png",
+    "image_sha256": "c1e1e19ddd06583a223ebf655953e87974382b98ba9bdd00d3e6f5b83f3d0457",
+    "list": {
+      "must": [
+        "one closed door in the pale-mint wall",
+        "the table is empty"
+      ],
+      "not": [
+        "open door",
+        "balls or sports equipment",
+        "a shop sign with letters",
+        "a soccer ball",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "door = the door master (closed wooden door) set in the pale-mint wall",
+        "soccer ball = the soccer master (black-and-white soccer ball)",
+        "red ball = one plain solid red paper ball, no pattern",
+        "skis = one pair of red skis with one yellow stripe each",
+        "coat = one blue coat with a white fluffy trim, hanging on one wooden wall peg",
+        "box = the box master, lid slightly open, inside not visible",
+        "shoe = the shoe master shape, colored all yellow",
+        "helmet = one rounded blue paper helmet",
+        "place = the same low light-wood paper display table seen from slightly above, in front of the same pale-mint paper wall (about #CFEBDD) on every page; indoors, no window, no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "축구공은 어느 그림에 있었나요?",
+      "target": "soccer ball",
+      "choicePages": [
+        2,
+        4,
+        6
+      ],
+      "answerPage": 2
+    }
+  }
+}

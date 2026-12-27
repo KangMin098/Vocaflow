@@ -1,0 +1,917 @@
+{
+ "writer": "claude-opus-5-5 (fix2)",
+ "stories": [
+  {
+   "id": "unit-fit2-i2-l06-u1",
+   "unitNo": 1,
+   "unit": "i2-l06-u1",
+   "title": "The Sea and the Snow",
+   "title_ko": "바다와 눈",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "son"
+      ]
+     },
+     "text": "This is my son. He is happy!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sky"
+      ]
+     },
+     "text": "I see the sky. The sky is blue."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "sea"
+      ]
+     },
+     "text": "I see the sea. It is big and blue."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "sand"
+      ]
+     },
+     "text": "Here is the sand. It is yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "salad",
+       "spoon"
+      ]
+     },
+     "text": "I see a salad and a spoon."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "salad"
+      ]
+     },
+     "text": "The salad is green and red. It is a big salad!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "snow"
+      ]
+     },
+     "text": "Here is the snow. It is cold!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "ski"
+      ]
+     },
+     "text": "Here are two skis. They are red and yellow."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "son",
+       "snow"
+      ]
+     },
+     "text": "I see my son and the snow. He is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "눈은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     6,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is the snow. It is cold!"
+    }
+   },
+   "why_pictures": "1 son 칸=웃는 남자아이 · 2 sky 칸=파란 하늘(해·구름) · 3 sea 칸=파란 물결 · 4 sand 칸=노란 모래 더미 · 5 salad·spoon 두 칸(둘 다 보인다만) · 6 salad 칸=초록 잎과 빨간 토마토 · 7 snow 칸=눈사람과 눈송이 · 8 ski 칸=빨강에 노란 줄 스키 두 짝 · 9 son·snow 두 칸(둘 다 보인다만), 웃는 아이(happy)",
+   "fix_note": "9쪽 보기가 안 보이는 질문 Sea or snow? 를 빼고 아이·눈 두 칸 「둘 다 보인다」로 바꿈, 제목도 맞춤"
+  },
+  {
+   "id": "unit-fit2-i2-l07-u1",
+   "unitNo": 7,
+   "unit": "i2-l07-u1",
+   "title": "The King and the Camp",
+   "title_ko": "임금님과 캠프",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "king"
+      ]
+     },
+     "text": "I see a king. He is a happy king."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "coat"
+      ]
+     },
+     "text": "Here is his coat. It is a blue coat."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "camera"
+      ]
+     },
+     "text": "Here is his camera. It is blue."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "candy"
+      ]
+     },
+     "text": "Here is his candy. It is pink and yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "card"
+      ]
+     },
+     "text": "I see a card. It is his card."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "key"
+      ]
+     },
+     "text": "Here is his key. It is a yellow key."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "kitchen"
+      ]
+     },
+     "text": "Here is his kitchen. Is his cake here?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "kitchen",
+       "cake"
+      ]
+     },
+     "text": "I see the kitchen and a cake."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "tent",
+       "camp"
+      ]
+     },
+     "text": "Here is the camp. I see a yellow tent."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "king",
+       "tent"
+      ]
+     },
+     "text": "I see the king and a tent. He is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "열쇠는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Here is his key."
+    }
+   },
+   "why_pictures": "1 king 칸=웃는 왕 · 2 coat 칸=파란 외투 · 3 camera 칸=파란 사진기 · 4 candy 칸=분홍·노랑 사탕 · 5 card 칸=하트 카드 · 6 key 칸=노란 열쇠 · 7 kitchen 칸=부엌 · 8 kitchen·cake 두 칸(둘 다 보인다만) · 9 tent·camp 두 칸=노란 텐트와 모닥불(둘이 함께 캠프 자리를 보여 줌) · 10 king·tent 두 칸, 웃는 왕(He is happy)",
+   "fix_note": "9쪽 모닥불을 a camp 라 부른 글을 텐트+모닥불 두 칸의 Here is the camp. I see a yellow tent. 로 바꿈"
+  },
+  {
+   "id": "unit-fit2-i2-l07-u2",
+   "unitNo": 8,
+   "unit": "i2-l07-u2",
+   "title": "The Elephant at the End",
+   "title_ko": "끝에 있는 코끼리",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "elephant"
+      ]
+     },
+     "text": "I see an elephant. It is a happy elephant."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "exercise"
+      ]
+     },
+     "text": "I can exercise. My arms are up!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "elephant"
+      ]
+     },
+     "text": "I see the elephant. Its ears are big!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "run"
+      ]
+     },
+     "text": "I can run. I run and run!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "elephant",
+       "end"
+      ]
+     },
+     "text": "Here is the end. The elephant is here!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "water"
+      ]
+     },
+     "text": "I see a cup of water. It is my water!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "I can sleep. The end!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "끝을 알리는 깃발은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "picture",
+     "quote": "Here is the end. The elephant is here!"
+    }
+   },
+   "why_pictures": "1 elephant 칸=웃는 코끼리(happy) · 2 exercise 칸=두 팔을 든 아이(arms up) · 3 elephant 칸=큰 귀 코끼리 · 4 run 칸=달리는 아이 · 5 elephant·end 두 칸=코끼리와 결승 체크 깃발(끝에 코끼리가 있다) · 6 water 칸=물 컵 · 7 sleep 칸=잠든 아이",
+   "fix_note": "어색한 the end 문장(5쪽 깃발만·6쪽 코끼리 옆 the end)을 코끼리+깃발 쪽 Here is the end. The elephant is here! 하나로 합치고 물 쪽을 cup of water 로 고침"
+  },
+  {
+   "id": "unit-fit2-i2-l07-u3",
+   "unitNo": 9,
+   "unit": "i2-l07-u3",
+   "title": "Is a Hero Here?",
+   "title_ko": "영웅은 어디 있을까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. Is a hero inside?"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "helmet"
+      ]
+     },
+     "text": "Here is a blue helmet. Is the hero here?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hill"
+      ]
+     },
+     "text": "Here is a green hill. Is the hero on the hill?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "hospital"
+      ]
+     },
+     "text": "Here is a hospital. Is the hero here?"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "hamburger"
+      ]
+     },
+     "text": "I see a hamburger. Is it his hamburger?"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "hero"
+      ]
+     },
+     "text": "I see the hero! He is happy."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "hero"
+      ]
+     },
+     "text": "His arm is up. Here he is!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "hero",
+       "heart"
+      ]
+     },
+     "text": "I see the hero and a red heart."
+    }
+   ],
+   "question": {
+    "prompt_ko": "헬멧은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Here is a blue helmet. Is the hero here?"
+    }
+   },
+   "why_pictures": "1 house 칸=집 · 2 helmet 칸=파란 헬멧 · 3 hill 칸=초록 언덕 · 4 hospital 칸=병원 · 5 hamburger 칸=햄버거 · 6 hero 칸=망토 두른 웃는 영웅 · 7 hero 칸=한 팔을 든 영웅 · 8 hero·heart 두 칸(둘 다 보인다만), 빨간 하트",
+   "fix_note": "그림으로 못 보이는 husband·my dad 관계 문장을 빼고, 영웅을 찾는 흐름으로 바꿔 영웅 카드의 보이는 모습(웃음·든 팔)만 말함"
+  },
+  {
+   "id": "unit-fit2-i2-l08-u3",
+   "unitNo": 15,
+   "unit": "i2-l08-u3",
+   "title": "My Uncle and a Puppy",
+   "title_ko": "삼촌과 강아지",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "uncle"
+      ]
+     },
+     "text": "Here is my uncle. He is happy!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "truck"
+      ]
+     },
+     "text": "I see a big truck. It is red and white."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bread",
+       "butter"
+      ]
+     },
+     "text": "I see bread and butter. The butter is yellow."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "button"
+      ]
+     },
+     "text": "I see a pink button. It is a big button."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "brush"
+      ]
+     },
+     "text": "Here is a brush. It is a small brush."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "puppy"
+      ]
+     },
+     "text": "I see a puppy! It is a small puppy."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "uncle",
+       "puppy"
+      ]
+     },
+     "text": "I see my uncle and a puppy. Is it my puppy?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "puppy"
+      ]
+     },
+     "text": "It is my puppy, my small puppy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "단추는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a pink button."
+    }
+   },
+   "why_pictures": "1 uncle 칸=손 흔들며 웃는 콧수염 남자 · 2 truck 칸=빨간 앞칸과 흰 짐칸 트럭 · 3 bread·butter 두 칸, 노란 버터 · 4 분홍 단추 · 5 작은 빗(솔) · 6 작은 강아지 · 7 uncle·puppy 두 칸(둘 다 보인다만) · 8 강아지",
+   "fix_note": "1쪽 안 보이는 남매 관계 문장을 웃는 얼굴로, 2쪽 his truck 을 보이는 색 red and white 로 바꿈"
+  },
+  {
+   "id": "unit-fit2-i2-l08-u4",
+   "unitNo": 16,
+   "unit": "i2-l08-u4",
+   "title": "The Lion and the Letter",
+   "title_ko": "사자와 편지",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "letter"
+      ]
+     },
+     "text": "Here is a letter. It is small."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "farm"
+      ]
+     },
+     "text": "Is the lion at the farm? I see green grass."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "lady"
+      ]
+     },
+     "text": "Is the lion here? I see a lady."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "lady"
+      ]
+     },
+     "text": "The lady is happy. I see a yellow hat."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "lake"
+      ]
+     },
+     "text": "Is the lion at the lake? I see a blue lake."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "fire"
+      ]
+     },
+     "text": "Is the lion at the fire? The fire is hot!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "food"
+      ]
+     },
+     "text": "I see food. I see rice and an egg."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "lion"
+      ]
+     },
+     "text": "Here is the lion! The lion is happy."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "lion",
+       "letter"
+      ]
+     },
+     "text": "I see the lion and the letter."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "face"
+      ]
+     },
+     "text": "I see a happy face. We are happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "불은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Is the lion at the fire? The fire is hot!"
+    }
+   },
+   "why_pictures": "1 작은 편지 봉투 카드 · 2 빨간 헛간 아래 초록 풀이 보이는 농장 카드 · 3,4 노란 모자 쓴 웃는 여자 카드 · 5 파란 호수 카드 · 6 모닥불 카드(뜨거움은 불 카드 쪽) · 7 밥·달걀이 있는 음식 접시 카드 · 8 웃는 사자 카드 · 9 사자와 편지 두 카드(둘 다 보임만) · 10 웃는 아이 얼굴 카드",
+   "fix_note": "2쪽 red farm을 보이는 green grass로, 3쪽 이상한 물음(Is she the lion?) 삭제, 4쪽 노란 모자, 8쪽 He 대신 The lion, 10쪽 소유(my face) 삭제."
+  },
+  {
+   "id": "unit-fit2-i2-l09-u2",
+   "unitNo": 20,
+   "unit": "i2-l09-u2",
+   "title": "The Woman at the Window",
+   "title_ko": "창가의 여자",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "window"
+      ]
+     },
+     "text": "Here is a window. I see the sky."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "wind"
+      ]
+     },
+     "text": "I see the wind! It is blue."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "wall"
+      ]
+     },
+     "text": "I see a wall. It is a big wall."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "wood"
+      ]
+     },
+     "text": "I see wood. It is brown."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "vegetable"
+      ]
+     },
+     "text": "Here are vegetables. I see red and green."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "woman"
+      ]
+     },
+     "text": "I see a woman. She is happy."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "violin"
+      ]
+     },
+     "text": "Here is a violin. It is brown."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "woman",
+       "window"
+      ]
+     },
+     "text": "I see the woman and the window."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "wife"
+      ]
+     },
+     "text": "I see a woman and a house. The door is brown."
+    }
+   ],
+   "question": {
+    "prompt_ko": "바이올린은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     6,
+     1
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is a violin. It is brown."
+    }
+   },
+   "why_pictures": "1 하늘이 보이는 열린 창문 카드 · 2 파란 바람 줄기 카드 · 3 벽돌 벽 카드 · 4 갈색 통나무 카드 · 5 빨간 토마토·초록 잎채소 채소 바구니 카드 · 6 웃는 여자 카드 · 7 바이올린 카드 · 8 여자와 창문 두 카드(둘 다 보임) · 9 wife 카드=집 앞 여자, 갈색 문",
+   "fix_note": "8쪽 가족 물음(Is she my mom?)과 9쪽 남편 주장 삭제→보이는 여자·집·갈색 문만, evidence.quote를 7쪽 본문과 일치시킴."
+  },
+  {
+   "id": "unit-fit2-i2-l10-u3",
+   "unitNo": 27,
+   "unit": "i2-l10-u3",
+   "title": "Is It My Sock?",
+   "title_ko": "내 양말일까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sock"
+      ]
+     },
+     "text": "I see a sock. It is a blue sock."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "doll"
+      ]
+     },
+     "text": "Is it my sock? It is a doll!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "rock"
+      ]
+     },
+     "text": "Is it my sock? It is a rock!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "top"
+      ]
+     },
+     "text": "Is it my sock? It is a top!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "job"
+      ]
+     },
+     "text": "Here is a kid in a yellow helmet. He is happy!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sock",
+       "sock"
+      ]
+     },
+     "text": "Is it my sock? I see two socks!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "돌은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Is it my sock? It is a rock!"
+    }
+   },
+   "why_pictures": "1 sock 카드=파란 양말 한 짝 · 2 doll 카드=인형 · 3 rock 카드=회색 돌 · 4 top 카드=팽이 · 5 job 카드=노란 안전모 쓴 웃는 아이 · 6 sock 카드 두 장=양말 둘",
+   "fix_note": "5쪽 가리킬 것 없는 It is his job 삭제→노란 안전모 쓴 웃는 아이만 말함(job 낱말은 글에서 뺌, 다른 새 낱말 넷 유지)."
+  },
+  {
+   "id": "unit-fit2-i2-l10-u5",
+   "unitNo": 29,
+   "unit": "i2-l10-u5",
+   "title": "Sell, Sell, Sell!",
+   "title_ko": "팔아요, 팔아요!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sell"
+      ]
+     },
+     "text": "The boy can sell juice. The girl is happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "pen"
+      ]
+     },
+     "text": "Can he sell a pen? It is a blue pen."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bell"
+      ]
+     },
+     "text": "Can he sell a bell? It is a yellow bell."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "neck"
+      ]
+     },
+     "text": "I see a big neck! It is yellow and brown."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tell"
+      ]
+     },
+     "text": "I see two boys. The boy in blue is happy!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "wet"
+      ]
+     },
+     "text": "I see rain and a boy. He is wet."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "wet"
+      ]
+     },
+     "text": "He is wet, but he is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "종은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Can he sell a bell? It is a yellow bell."
+    }
+   },
+   "why_pictures": "1 sell 카드=가판대에서 주스를 파는 남자아이와 웃는 여자아이 · 2 pen 카드=파란 펜 · 3 bell 카드=노란 종 · 4 neck 카드=노랑·갈색 기린의 긴 목 · 5 tell 카드=귓속말하는 남자아이 둘(파란 옷 아이가 웃음) · 6~7 wet 카드=빗방울 속 우산 든 웃는 남자아이",
+   "fix_note": "1쪽 his job 삭제→웃는 여자아이, 5쪽 목적어 없는 tell 삭제→두 아이와 웃는 파란 옷 아이, 6쪽 다른 아이를 a boy로."
+  }
+ ]
+}

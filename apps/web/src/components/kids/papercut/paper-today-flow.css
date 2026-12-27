@@ -1,0 +1,167 @@
+/* apps/web/src/components/kids/papercut/paper-today-flow.css
+ * 17차: 새 그래픽(papercut)의 오늘의 책 — 화면 전체를 덮는 종이 무대와 완료 화면의 책 입구.
+ * 단계 화면(읽기·질문·끝·만나기)의 모습은 각 화면 CSS(paper-book · paper-today · paper-meet)가 갖는다. 여기는 틀만.
+ */
+
+/* 덮는 무대 — 옛 .play-guide-flow 대신. 아래 화면이 비치지 않게 종이 무대가 전부를 채운다. */
+.pt-flow {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.pt-flow > .pt-root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* 닫기 — 오른쪽 위 종이 동그라미(손가락 크기) */
+.pt-flow .pt-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pc-paper, #fffaf0);
+  color: var(--pc-ink, #26324a);
+  box-shadow: 0 5px 0 rgba(38, 50, 74, 0.22);
+  cursor: pointer;
+}
+.pt-flow .pt-close:focus-visible { outline: 4px solid #2370ce; outline-offset: 3px; }
+
+/* 같이·혼자 읽기 — 옛 읽기 도구를 종이 무대 안의 종이 판 위에 */
+.pt-flow .pt-classic-reader {
+  position: relative;
+  z-index: 2;
+  width: min(1100px, calc(100% - 32px));
+  max-height: calc(100% - 100px);
+  margin-top: 84px;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 28px;
+  background: var(--pc-paper, #fffaf0);
+  box-shadow: 0 8px 0 rgba(38, 50, 74, 0.18);
+}
+
+/* 완료 화면의 책 입구 — 서 있는 종이 책 위에 오늘의 책 표지. 낱말 카드를 덮지 않게 자리 안에서만 커진다. */
+.pt-entry {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  width: 132px;
+  min-height: 132px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pt-entry:focus-visible { outline: 4px solid #2370ce; outline-offset: 4px; border-radius: 18px; }
+.pt-entry-book { display: block; width: 116px; }
+.pt-entry-book svg { width: 100%; height: auto; display: block; }
+.pt-entry-cover {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 1;
+  width: 76px;
+  height: 76px;
+  transform: translateX(-50%) rotate(-3deg);
+  overflow: hidden;
+  border: 4px solid #fffaf0;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 rgba(38, 50, 74, 0.25);
+  background: #fffaf0;
+}
+.pt-entry-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pt-entry-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pc-paper, #fffaf0);
+  color: var(--pc-ink, #26324a);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(38, 50, 74, 0.2);
+}
+/* 20차: 혼자 읽을 수 있는 책 리본(모양은 paper-meet.css .kids-solo-ribbon) — 입구 너비 안에 한 줄로 */
+.pt-entry .kids-solo-ribbon { font-size: 14px; padding: 3px 10px; margin-top: 2px; }
+.kids-complete-choice .kids-solo-ribbon { margin-top: 4px; }
+
+/* 20차: 옛 읽기 도구(같은 오늘의 책 무대)의 들으며 읽기 — 문장은 글, 모르는 낱말만 점선 밑줄 + 귀 단추(64px), 문장 끝 귀 = 다시 듣기 */
+.kids-today-book .guide-reader .reader-prose-press { cursor: text; }
+.kids-today-book .guide-reader-press,
+.kids-today-book .guide-reader-sentence-ear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 64px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.kids-today-book .guide-reader-press { text-decoration: underline dotted currentColor; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+.kids-today-book .guide-reader-press-ear { flex: none; align-self: flex-start; margin-top: 8px; opacity: 0.75; }
+.kids-today-book .guide-reader-press[data-word-lit] { background: var(--reader-hover, #fff1b8); box-shadow: inset 0 -3px var(--reader-edge, #c99a2e); }
+.kids-today-book .guide-reader-sentence-ear { border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+.kids-today-book .guide-reader-sentence-ear:disabled { opacity: 0.45; cursor: default; }
+.kids-today-book .guide-reader-press:focus-visible,
+.kids-today-book .guide-reader-sentence-ear:focus-visible { outline: 4px solid #2370ce; outline-offset: 2px; border-radius: 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pt-entry { transition: transform var(--dur-fast, 160ms) var(--ease-out, ease-out); }
+  .pt-entry:active { transform: translateY(3px); }
+}
+
+/* 그림 산책 — 옛 산책 화면을 종이 무대 위에 투명하게 얹는다(하늘색 그라데이션 대신 종이 무대가 보이게). */
+.pt-walk .picture-walk { position: relative; inset: auto; z-index: 2; width: 100%; height: 100%; background: none; }
+.pt-walk .play-guide-close { z-index: 5; }
+/* 18차: 마치기·닫기 뒤 장면 붙잡기(game-art/hold.ts)가 떠난 산책 무대를 다음 장면이 없어 ~2.8초 그대로 남겼다(누를 수 없는 멈춘 화면).
+ * 산책 아래 화면은 이미 그려져 있어 붙잡을 까닭이 없다 — 붙잡힌 산책 무대만 숨긴다. */
+.pt-walk[data-pc-held] > [data-pc-held] { display: none; }
+
+/* 17차: 새 그래픽 홈 — 위쪽 책 입구 칸과 접힌 책장 띠를 종이 색 띠로(옛 먹색 판 대신). */
+@media (orientation: landscape) and (min-width: 960px) {
+  .kids-root .kids-today-book-first:has(.pt-entry) { background: var(--pc-paper, #fffaf0); padding: 8px 16px !important; }
+  .kids-root .play-guide-home:has(+ .pc-root) { background: var(--pc-paper, #fffaf0); color: var(--pc-ink, #26324a); }
+  .kids-root .play-guide-home:has(+ .pc-root) .guide-more { background: #26324a; }
+}
+
+/* 17차 #2 — 종이 홈 위 책장 띠의 「불러오지 못한 책장 다시 시도」.
+ * 실패는 숨기지 않는다: 접힌 띠에서도 종이 쪽지 모양으로 보이고(누름 64px · 초점 표시), 불러오는 중이면 잠잠히 기다린다.
+ * 지도(.pc-overlay)·놀이/핍의 집(.pc-sheet)이 홈 위에 열려 있는 동안에는 띠를 통째로 감춘다 —
+ * 바다 뒤에서 보이지 않는 채 탭 순서·보조 기술에 남던 단추(걷기 02·03·15)를 없앤다. 닫으면 그대로 돌아온다. */
+.play-guide-home:has(+ .pc-root) .shelf-retry {
+  min-width: 64px;
+  min-height: 64px;
+  padding: 8px 18px;
+  color: var(--pc-ink, #26324a);
+  background: var(--pc-paper, #fffaf0);
+  border: 0;
+  border-radius: 6px 14px 8px 12px;
+  box-shadow: 0 2px 0 rgba(90, 60, 30, 0.22), 0 6px 10px rgba(90, 60, 30, 0.16);
+  rotate: -1.5deg;
+}
+.play-guide-home:has(+ .pc-root) .shelf-retry svg:last-child { color: #b5523a; }
+.play-guide-home:has(+ .pc-root) .shelf-retry[aria-disabled='true'] svg:last-child { color: #7a6a58; }
+.play-guide-home:has(+ .pc-root) .shelf-retry:focus-visible { outline: 4px solid #2370ce; outline-offset: 4px; }
+.play-guide-home:has(+ .pc-root ~ :is(.pc-overlay, .pc-sheet)) { visibility: hidden; }

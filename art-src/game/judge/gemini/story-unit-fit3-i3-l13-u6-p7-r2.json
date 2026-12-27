@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l13-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "원화(sister)와 일치하는 노란 드레스의 여자아이 아홀로틀이 화면 중앙에 바르게 그려졌으며, 스케이트나 호수 없이 눈밭 위에 서 있어 질문 문장에 정확히 부합합니다.",
+    "seen": [
+      "girl axolotl 1",
+      "pine tree 4",
+      "snow ground",
+      "sky"
+    ],
+    "gaze": "소녀 아홀로틀이 정면(화면 밖)을 보며 미소 짓고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:35:24.645Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u6/p7.r2.png",
+    "image_sha256": "1d8d34f1efae09a4dae38c0c0458661b7fdbe4ab53cb05be18bf35fba6fb11bd",
+    "seconds": 9,
+    "tokens": 11129
+  }
+}

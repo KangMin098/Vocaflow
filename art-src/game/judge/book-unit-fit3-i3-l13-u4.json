@@ -1,0 +1,437 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:01:35.129Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l13-u4",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "로봇이 모든 쪽에서 같은 은회색 몸·빨간 안테나 끝·파란 단추이고 연보라 저녁 하늘·짙은 초록 풀밭이 일정하다. 카메라는 5쪽에만 있고 달·별은 7쪽에만 있다.",
+      "question": {
+        "prompt_ko": "카메라는 어느 그림에 있었나요?",
+        "target": "camera",
+        "choicePages": [
+          3,
+          5,
+          6
+        ],
+        "answerPage": 5
+      },
+      "look": [
+        "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+        "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+        "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+        "camera = one blue camera with a big round lens",
+        "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+        "place = the same dark-green paper meadow on every page",
+        "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "은회색 로봇 1대, 점 눈·웃음·빨간 끝 안테나·파란 단추, 풀밭에 서 있다.",
+          "image": "story/unit-fit3-i3-l13-u4/p1.png",
+          "image_sha256": "aa9b931afbc1d22b86d0ecea35dc812b430603c107e0a59fddb1160889aec06a",
+          "list": {
+            "must": [
+              "robot, exactly 1, silver-grey, dot eyes, smile, red-tipped antenna, blue button",
+              "smiling, standing on the meadow",
+              "lavender evening sky"
+            ],
+            "not": [
+              "Pip",
+              "a second robot",
+              "a screen or numbers on the robot",
+              "moon or stars",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "같은 로봇이 크게 웃으며 팔을 조금 든다, 화면·숫자 없음.",
+          "image": "story/unit-fit3-i3-l13-u4/p2.png",
+          "image_sha256": "0b463c258ec25162099846c425a4f26a0dd8e5cc134265e4bc454f39bc87ebac",
+          "list": {
+            "must": [
+              "robot (l13u4-robot master), 1, big happy smile, arms a little up"
+            ],
+            "not": [
+              "a calculator, screen or computer",
+              "any numbers or symbols",
+              "the camera",
+              "moon or stars",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "빨간 테 둥근 시계 1개, 바늘 2개와 눈금만 있고 숫자 없음.",
+          "image": "story/unit-fit3-i3-l13-u4/p3.png",
+          "image_sha256": "f39b564a380824ba6d6d0ea7fe6863fa987d84024484e361c419d2111cd733a9",
+          "list": {
+            "must": [
+              "clock, exactly 1, round, red rim, two hands, tick marks only"
+            ],
+            "not": [
+              "the camera",
+              "the robot",
+              "numbers on the clock face",
+              "a second clock",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "펼친 지도 1장, 초록 땅·파란 강·점 길, 글자 없음.",
+          "image": "story/unit-fit3-i3-l13-u4/p4.png",
+          "image_sha256": "5cd50caec2cf578f4fd63e7c5b07ba30fdd098ed15f33fed56e8081d0f7be44a",
+          "list": {
+            "must": [
+              "map, exactly 1, unfolded, green land, blue river, dotted path, no writing"
+            ],
+            "not": [
+              "the robot",
+              "the camera",
+              "letters, compass rose with letters, or numbers on the map",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "큰 둥근 렌즈의 파란 카메라 1대, 플래시·사진 없음.",
+          "image": "story/unit-fit3-i3-l13-u4/p5.png",
+          "image_sha256": "aaf9fd914d446c42b5d0fd59c54b794aae11ddddee96ba8a99dafe571f668bac",
+          "list": {
+            "must": [
+              "camera, exactly 1, blue, big round lens, on the grass"
+            ],
+            "not": [
+              "the robot",
+              "a flash burst or photo",
+              "a second camera",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "케이크 1개가 풀밭 위에 있고 접시·초·도구 없음.",
+          "image": "story/unit-fit3-i3-l13-u4/p6.png",
+          "image_sha256": "672dc8841492ec9737d75d734091573e22ddf2c8eb12ae7c825f62937403e448",
+          "list": {
+            "must": [
+              "cake, exactly 1 (cake master), on the grass"
+            ],
+            "not": [
+              "the camera",
+              "the robot",
+              "plate or candles",
+              "baking tools or oven",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 초승달, 오른쪽 별 1개, 아래 빈 풀밭.",
+          "image": "story/unit-fit3-i3-l13-u4/p7.png",
+          "image_sha256": "95240405bf7276cfb5eee0007e56058add5237319d6a6d3caecc56cbc677e0ec",
+          "list": {
+            "must": [
+              "moon, 1, crescent, in the sky, left",
+              "star, exactly 1 (star master), in the sky, right",
+              "empty meadow below"
+            ],
+            "not": [
+              "a second star or many stars",
+              "the robot",
+              "a rocket or spaceship",
+              "any character",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 파란 티셔츠 소년(아가미 3개씩), 오른쪽 웃는 로봇.",
+          "image": "story/unit-fit3-i3-l13-u4/p8.png",
+          "image_sha256": "9a7ce50aa9bed3ad1e2d2efa0e59f8d03a052acb8884c904c2f682669280b63f",
+          "list": {
+            "must": [
+              "boy axolotl (brother master, blue t-shirt), left, smiling, three gill stalks each side",
+              "robot (l13u4-robot master), right, smiling"
+            ],
+            "not": [
+              "Pip",
+              "a second robot",
+              "the camera",
+              "moon or stars",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "같은 로봇 1대가 다정하게 웃으며 손을 든다, 하트·소년 없음.",
+          "image": "story/unit-fit3-i3-l13-u4/p9.png",
+          "image_sha256": "51cdabd2eaf6c17f0467220979a77a6cc962adfe50ac58ae979bbc4fbb830b2d",
+          "list": {
+            "must": [
+              "robot (l13u4-robot master), 1, friendly smile"
+            ],
+            "not": [
+              "the boy or Pip",
+              "a heart symbol",
+              "moon or stars",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "robot = one small silver-grey robot, rounded square head, dot eyes, smile, antenna with red tip, one round blue button (l13u4-robot)",
+              "clock = one round red-rimmed clock with two hands and tick marks only (no numbers)",
+              "map = one unfolded paper map with green land shapes, a blue river and a dotted path (no letters)",
+              "camera = one blue camera with a big round lens",
+              "cake = the cake master; star = the star master; boy = the brother master (blue t-shirt)",
+              "place = the same dark-green paper meadow on every page",
+              "sky = the same plain evenly lit soft dusk-lavender paper evening sky (about #9C93CF) on every page; moon and star only on page 7; no sun, no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

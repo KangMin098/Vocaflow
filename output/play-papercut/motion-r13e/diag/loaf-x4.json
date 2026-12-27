@@ -1,0 +1,286 @@
+[
+ {
+  "run": 0,
+  "zoomMs": 782,
+  "insideMs": 1184,
+  "tier": {
+   "tier": "low",
+   "fps": 27.7,
+   "long": 4,
+   "frames": 42,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "ready",
+    "ms": 141
+   }
+  },
+  "frames": [
+   {
+    "at": -76,
+    "dur": 133,
+    "block": 23,
+    "script": 45,
+    "styleLayoutPaint": 3,
+    "forced": 1,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      34
+     ],
+     [
+      "event-listener:DIV#root.onclick→dispatchDiscreteEvent @ ?",
+      6
+     ],
+     [
+      "event-listener:DIV#root.onpointerover→dispatchContinuousEvent @ ?",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 79,
+    "dur": 79,
+    "block": 0,
+    "script": 67,
+    "styleLayoutPaint": 0,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      48
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ nm:pixi.js/lib/filters/defaults/blur/BlurFilter.mjs",
+      13
+     ],
+     [
+      "user-callback:TimerHandler:setTimeout @ src/components/kids/MuseumSpecimen.tsx",
+      6
+     ]
+    ]
+   },
+   {
+    "at": 750,
+    "dur": 55,
+    "block": 0,
+    "script": 13,
+    "styleLayoutPaint": 23,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      13
+     ]
+    ]
+   },
+   {
+    "at": 893,
+    "dur": 52,
+    "block": 0,
+    "script": 38,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      38
+     ]
+    ]
+   },
+   {
+    "at": 1140,
+    "dur": 65,
+    "block": 15,
+    "script": 43,
+    "styleLayoutPaint": 3,
+    "forced": 11,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      43
+     ]
+    ]
+   },
+   {
+    "at": 2108,
+    "dur": 156,
+    "block": 102,
+    "script": 147,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "user-callback:TimerHandler:setTimeout @ src/components/kids/PlayCompanions.tsx",
+      147
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "run": 1,
+  "zoomMs": 978,
+  "insideMs": 1762,
+  "tier": {
+   "tier": "normal",
+   "fps": 56,
+   "long": 1,
+   "frames": 85,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "ready",
+    "ms": 86
+   }
+  },
+  "frames": [
+   {
+    "at": -54,
+    "dur": 93,
+    "block": 17,
+    "script": 22,
+    "styleLayoutPaint": 3,
+    "forced": 1,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      17
+     ],
+     [
+      "event-listener:DIV#root.onclick→dispatchDiscreteEvent @ ?",
+      5
+     ]
+    ]
+   },
+   {
+    "at": 277,
+    "dur": 66,
+    "block": 12,
+    "script": 57,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      57
+     ]
+    ]
+   },
+   {
+    "at": 807,
+    "dur": 59,
+    "block": 0,
+    "script": 42,
+    "styleLayoutPaint": 1,
+    "forced": 25,
+    "top": [
+     [
+      "user-callback:FrameRequestCallback @ src/components/kids/PlayMuseum.tsx",
+      26
+     ],
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      16
+     ]
+    ]
+   },
+   {
+    "at": 903,
+    "dur": 65,
+    "block": 0,
+    "script": 18,
+    "styleLayoutPaint": 0,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      18
+     ]
+    ]
+   },
+   {
+    "at": 1702,
+    "dur": 83,
+    "block": 30,
+    "script": 57,
+    "styleLayoutPaint": 1,
+    "forced": 18,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      57
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "run": 2,
+  "zoomMs": 564,
+  "insideMs": 1337,
+  "tier": {
+   "tier": "normal",
+   "fps": 52.7,
+   "long": 2,
+   "frames": 80,
+   "forced": false
+  },
+  "pool": {
+   "island1": {
+    "state": "ready",
+    "ms": 99
+   }
+  },
+  "frames": [
+   {
+    "at": -37,
+    "dur": 71,
+    "block": 0,
+    "script": 21,
+    "styleLayoutPaint": 3,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      21
+     ]
+    ]
+   },
+   {
+    "at": 545,
+    "dur": 63,
+    "block": 0,
+    "script": 19,
+    "styleLayoutPaint": 1,
+    "forced": 0,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      13
+     ],
+     [
+      "event-listener:IMG[src=\"/kids/papercut/island1-path-map.webp\"].onload→dispatchEvent @ ?",
+      6
+     ]
+    ]
+   },
+   {
+    "at": 1292,
+    "dur": 66,
+    "block": 14,
+    "script": 42,
+    "styleLayoutPaint": 1,
+    "forced": 11,
+    "top": [
+     [
+      "event-listener:MessagePort.onmessage→performWorkUntilDeadline @ ?",
+      42
+     ]
+    ]
+   }
+  ]
+ }
+]

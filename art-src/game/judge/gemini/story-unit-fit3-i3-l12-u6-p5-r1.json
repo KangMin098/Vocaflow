@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l12-u6-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "문장대로 탑승자 없는 빨간색 자전거 한 대가 화면 중앙에 단독으로 놓여 있으며, 앞 쪽과 동일한 종이 질감의 풀밭과 하늘 배경이 일관되게 표현되었습니다.",
+    "seen": [
+      "red bicycle 1",
+      "green ground",
+      "blue sky"
+    ],
+    "gaze": "인물 없음(해당 없음)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:39:23.413Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u6/p5.r1.png",
+    "image_sha256": "174fb0a3436374d5eb4af7d8648d36f05c7a7c9c2f79116b1648fe3282f0d7a1",
+    "seconds": 9,
+    "tokens": 10080
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-numbers-p5.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": false,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": "Build the egg from overlapping curved white cardstock panels with visible cut edges, paper fibers, and subtle seam shadows.",
+    "note": "화면 중앙에 흰 달걀 한 개만 있어 문장과 일치한다. 표면에 결은 있지만 종이의 두께와 겹친 가장자리가 드러나지 않아 실제 달걀 사진처럼 보인다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

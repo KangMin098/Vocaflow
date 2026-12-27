@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-warm-cold-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 노란 해와 빨간 컵이 하나씩 보이며, 흰 종이 김 세 줄이 컵의 뜨거운 상태를 분명히 나타낸다. 종이의 결과 두께, 빛과 그림자가 기준 재료와 일치하며 불필요한 대상이나 글자가 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r1",
+    "date": "2026-12-23"
+  }
+}

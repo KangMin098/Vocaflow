@@ -22,11 +22,11 @@
 // 살아 있는 정원: 핀 꽃 수 · 별 3 꽃 · 오늘 영어 놀이 · 날씨(gardenVisitors)가 부른 나비·벌·무당벌레가 핀 꽃 밭에 찾아와
 // 날갯짓한다. 누르면 영어 이름(butterfly 등)을 들려준다 — 기록·성장·금화에는 넣지 않는다.
 // 손님 단추는 밭 아래 띠(.play-garden-band)의 손님 줄에만 앉는다 — 밭 그림(거두기 단추) 위에 겹쳐 꽃 누르기를 가로채지 않는다.
-import { eul, josa } from '@/lib/play-content/josa'
+// 아이 화면이라 보이는 글·화면 읽기 이름은 영어만 쓴다(R9) — 꽃·날씨·손님은 영어 이름과 그림으로, 팻말 낱말의 한국어 뜻은 내지 않는다.
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { BookOpen, Check, ChevronDown, Droplets, Ear, Mic, PenLine, Plus, Star, Volume2, X } from 'lucide-react'
 import {
-  BASE_COLOR, bloomCounts, bookCounts, boostedToday, CHEAPEST_SEED, breedPairs, daysToNext, emptyPlotHint, flowerOf, GARDEN_SKILL_NAME, GARDEN_STAGES, GARDEN_VISITOR, gardenBag, gardenBeds, gardenColumns, gardenDecor, gardenVisitors, gardenWeather, harvest, harvestChoices, harvestCoins,
+  BASE_COLOR, bloomCounts, bookCounts, boostedToday, CHEAPEST_SEED, breedPairs, daysToNext, flowerOf, GARDEN_STAGES, GARDEN_VISITOR, gardenBag, gardenBeds, gardenColumns, gardenDecor, gardenVisitors, gardenWeather, harvest, harvestChoices, harvestCoins,
   HYBRIDS, hybridChoices, MAX_STARS, nextExpansion, openPlots, pickGardenDecor, placeGardenDecor, plant, plotOrder, plotProgress, plotSkill, plotStage, plotStars, PLOT_COUNT, RIPE_STAGE,
   SEEDS, seedOf, settleGarden, SIGN_DAYS_FOR_TOP, signChoices, signSuggestions, signWordForPlanting, signDayCount, signDayKey, signTriedToday, solveWeather, usesSignRule, vaseBestStars, vaseCounts, wateredCount, wateredToday, waterWithSign, WEATHER, weatherChoices, weatherSolved,
   type FlowerKey, type GardenState, type GardenVisitorKind, type Plot, type SeedId, type Weather,
@@ -159,9 +159,20 @@ function PlantArt({ seed, stage, hue }: { seed: SeedId; stage: number; hue?: str
   </svg>
 }
 
-const decorName = (id: DecorationId) => DECORATIONS.find(item => item.id === id)?.name ?? ''
-/** 낱말 + 과/와 */
-const wa = (word: string) => word + josa(word, '과', '와')
+/** 정원 아이템 영어 이름(아이템 id 에서 — 'mic-flag' → 'mic flag') */
+const decorName = (id: DecorationId) => DECORATIONS.some(item => item.id === id) ? id.replace(/-/g, ' ') : ''
+/** 기능 이름(영어 · 성장 나무와 같은 말) */
+const SKILL_WORD: Record<Skill, string> = { listen: 'Listen', speak: 'Speak', read: 'Read', write: 'Write' }
+/** 자라는 단계 이름(영어 · GARDEN_STAGES 와 같은 차례) */
+const STAGE_WORD: readonly string[] = ['Seed', 'Sprout', 'Bud', 'Flower']
+/** 씨앗 이름(영어) */
+const seedWord = (id: SeedId) => `${seedOf(id).english} seeds`
+/** 빈 밭 안내(영어) — 남은 금화 수는 말하지 않는다(재촉 없음) */
+function emptyHintText(balance: number, picked: SeedId | null): { ready: boolean; text: string } {
+  if (picked && balance >= seedOf(picked).price) return { ready: true, text: 'Tap to plant' }
+  if (balance >= CHEAPEST_SEED) return { ready: false, text: 'Pick seeds to plant' }
+  return { ready: false, text: 'Play to earn coins' }
+}
 /** 새 색 꽃의 꽃잎 색(씨앗 꽃이면 없음) */
 const hueOf = (key: FlowerKey): string | undefined => (SEEDS.some(seed => seed.id === key) ? undefined : flowerOf(key).color)
 
@@ -175,7 +186,7 @@ function FlowerMark({ flower, size = 28 }: { flower: FlowerKey; size?: number })
 /** 영어 이름 + 듣기 버튼(꽃과 영어 낱말을 잇는다) */
 function FlowerWord({ flower }: { flower: FlowerKey }) {
   const info = flowerOf(flower)
-  return <button type="button" className="play-garden-say" lang="en" onClick={() => { speakEnglish(info.english); sfx('tap') }} aria-label={`${info.flower} 영어로 ${info.english} 듣기`}>
+  return <button type="button" className="play-garden-say" lang="en" onClick={() => { speakEnglish(info.english); sfx('tap') }} aria-label={`Hear ${info.english}`}>
     <Volume2 size={16} aria-hidden="true" /><span>{info.english}</span>
   </button>
 }
@@ -296,13 +307,13 @@ const SIGN_CATALOG: readonly string[] = Object.keys(PLAY_WORDS)
 /** 거둔 뒤 한 줄 — 별에 따라 이득을 알려 준다. 새 색 꽃은 도감으로 */
 function harvestLine(flower: FlowerKey, stars: number): string {
   const info = flowerOf(flower)
-  if (hueOf(flower)) return `${info.flower}(${info.english})${eul(info.flower).slice(info.flower.length)} 거둬 꽃 도감에 넣었어요. 도감에서 영어 이름을 들어 봐요`
+  if (hueOf(flower)) return `You picked a ${info.english}! It is in your flower book now.`
   const seed = seedOf(flower as SeedId)
   const coins = harvestCoins(seed.id, stars)
-  const head = `${eul(seed.flower)} 별 ${stars}개로 거뒀어요. 금화 ${coins}개를 받았어요`
-  if (stars >= MAX_STARS) return `${head} — 씨앗값보다 ${coins - seed.price}개 더! 시장에서 팔면 더 벌어요`
-  if (stars === 2) return `${head} — 시장에서 팔면 씨앗값보다 조금 더 받아요`
-  return `${head} — 시장에서 팔면 본전이에요. 팻말 낱말을 맞히며 물을 주면 별이 자라요`
+  const head = `You picked a ${stars}-star ${seed.english}. +${coins} coins!`
+  if (stars >= MAX_STARS) return `${head} That is more than the seeds cost.`
+  if (stars === 2) return `${head} Sell it at the market for a bit more.`
+  return `${head} Water it with sign words to grow more stars.`
 }
 
 /** day: 일 번호(테스트·미리보기에서 주입 · 없으면 이 기기의 오늘) */
@@ -336,7 +347,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
   /** 팻말 듣고 고르기: 어느 밭 · 정답(내 낱말 또는 꽃 열쇠) · 들려줄 영어 · 내 낱말인가 · 처음 고른 그림(고르면 더 받지 않는다) */
   const [signQuiz, setSignQuiz] = useState<{ plot: number; answer: string; speak: string; mine: boolean; picked: string | null } | null>(null)
   /** 방금 답한 팻말(스며들기 모션·안내 한 줄) · 서버 증거로 기록된 낱말 */
-  const [signed, setSigned] = useState<{ plot: number; n: number; speak: string; ko: string; correct: boolean } | null>(null)
+  const [signed, setSigned] = useState<{ plot: number; n: number; speak: string; correct: boolean } | null>(null)
   const [recorded, setRecorded] = useState<string | null>(null)
   /** 물뿌리개 끌기: 끄는 중(손끝 이동 · 지금 아래 밭 · 지나간 목마른 밭 차례) · 놓은 밭(기울며 물) · 남은 듣기 차례 */
   const [drag, setDrag] = useState<{ dx: number; dy: number; over: number | null; path: number[] } | null>(null)
@@ -437,7 +448,6 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
   const signChoiceList: string[] = !signQuiz || !signTarget ? []
     : signQuiz.mine ? signChoices(signQuiz.answer, signPool, SIGN_CATALOG, signQuiz.plot + day)
       : signTarget.hue ? hybridChoices(signTarget.hue, signQuiz.plot + day) : harvestChoices(signTarget.seed, signQuiz.plot + day)
-  const signKo = (mine: boolean, answer: string) => (mine ? PLAY_WORDS[answer]?.ko ?? '' : flowerOf(answer as FlowerKey).flower)
   const weather = gardenWeather(day)
   const weatherInfo = WEATHER[weather]
   const weatherDone = weatherSolved(garden, day)
@@ -481,7 +491,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
       const word = signQuiz.answer
       void recall(word, choice, signChoiceList).then(result => { if (result !== null) setRecorded(word) })
     }
-    setSigned(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, speak: signQuiz.speak, ko: signKo(signQuiz.mine, signQuiz.answer), correct }))
+    setSigned(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, speak: signQuiz.speak, correct }))
     if (!wateredToday(plot, day)) setWatering(prev => ({ plot: index, n: (prev?.n ?? 0) + 1, scored: correct && playedToday }))
     // 맞히면 닫고, 물뿌리개로 지나간 밭이 남았으면 다음 밭 팻말 듣기로 이어 간다(앞 밭 스며들기 연출은 남긴다)
     if (correct) { setSignQuiz(null); sfx('water'); if (!continueQueue(next)) focusPlot(index); return }
@@ -536,7 +546,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
     if (!showDecor) return null
     const id = decorRow[slot]
     return <button type="button" className="play-garden-decor-slot" data-side={slot < 2 ? 'left' : 'right'} data-slot={slot} onClick={() => tapDecor(slot)} data-dropped={(dropped?.slot === slot) || undefined} key={`d${slot}-${dropped?.slot === slot ? dropped.n : 0}`}
-      data-filled={id ? true : undefined} aria-label={id ? `정원 꾸미기 ${slot + 1}번 칸 ${decorName(id)} — 눌러서 들기` : holding ? `정원 꾸미기 ${slot + 1}번 칸에 ${decorName(holding)} 놓기` : `정원 꾸미기 ${slot + 1}번 빈칸 — 풀밭이에요`}>
+      data-filled={id ? true : undefined} aria-label={id ? `Garden spot ${slot + 1}: ${decorName(id)}. Tap to pick it up` : holding ? `Put the ${decorName(holding)} in garden spot ${slot + 1}` : `Garden spot ${slot + 1}: grass`}>
       {id && <DecorArt id={id} />}
     </button>
   }
@@ -551,31 +561,31 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
   const boostLine = () => {
     const first = garden.plots[boosted[0]]
     if (boosted.length === 1 && first) {
-      const flower = first.hue ? flowerOf(first.hue).flower : seedOf(first.seed).flower
-      return `오늘 ${GARDEN_SKILL_NAME[plotSkill(first)]} 놀이를 해서 ${flower}${josa(flower, '이', '가')} 한 칸 더 자랐어요`
+      const flower = first.hue ? flowerOf(first.hue).english : seedOf(first.seed).english
+      return `You played ${SKILL_WORD[plotSkill(first)]} today, so your ${flower} grew a step!`
     }
-    return `오늘 한 영어 놀이로 꽃 ${boosted.length}송이가 한 칸 더 자랐어요`
+    return 'You played in English today, so your flowers grew a step!'
   }
   const signLine = (moment: NonNullable<typeof signed>) => {
     const plot = garden.plots[moment.plot]
-    if (!moment.correct) return `물은 줬어요. 팻말 낱말 ${moment.speak}${moment.ko ? ` — 「${moment.ko}」 그림이에요` : ''}. 다른 날 또 맞혀 봐요`
-    const head = `${moment.speak}, 맞혔어요! 물이 흙에 쏙 스며들었어요.`
+    if (!moment.correct) return `Watered! The sign word was ${moment.speak}. Try it again another day.`
+    const head = `${moment.speak} — yes! The water soaked in.`
     if (!plot || plot.hue || !usesSignRule(plot)) return head
-    if (plotStars(plot) >= MAX_STARS) return `${head} 서로 다른 두 날 맞혀서 별 3 꽃이 됐어요`
-    if (signDayCount(plot) >= SIGN_DAYS_FOR_TOP) return `${head} 별 3 자리가 열렸어요. 영어로 논 날 물을 더 주면 별 3 꽃이 돼요`
-    return `${head} 다른 날 한 번 더 맞히면 별 3 자리가 열려요`
+    if (plotStars(plot) >= MAX_STARS) return `${head} Right on two days: a 3-star flower!`
+    if (signDayCount(plot) >= SIGN_DAYS_FOR_TOP) return `${head} The 3rd star is open. Keep watering on English days.`
+    return `${head} Get it right on another day to open the 3rd star.`
   }
   const hint = signed ? signLine(signed)
     : watering
-    ? (watering.scored ? '물을 줬어요. 오늘 영어로 놀아서 꽃 별 점수가 올랐어요' : '물을 줬어요. 영어로 논 날 주면 꽃 별 점수가 올라요')
-    : rained > 0 && weatherDone ? `${weatherInfo.english}, 맞혔어요! 오늘 자라는 밭에 물이 저절로 뿌려졌어요`
+    ? (watering.scored ? 'Watered! You played in English today, so the flower got a star.' : 'Watered! Water on an English day to grow stars.')
+    : rained > 0 && weatherDone ? `${weatherInfo.english} — yes! The rain watered your growing flowers.`
       : popped ? harvestLine(popped.flower, popped.stars)
-        : born.length ? `새 색 꽃 새싹이 돋았어요: ${born.flatMap(index => { const hue = garden.plots[index]?.hue; return hue ? [flowerOf(hue).english] : [] }).join(', ')}. 다 피면 거둬서 꽃 도감에 모아요`
+        : born.length ? `New color sprouts: ${born.flatMap(index => { const hue = garden.plots[index]?.hue; return hue ? [flowerOf(hue).english] : [] }).join(', ')}. Pick them for your flower book.`
           : boosted.length ? boostLine()
-            : grew ? `영어로 논 날이 쌓여 밭이 ${grew.to}칸으로 늘었어요`
-              : picked ? `${eul(seedOf(picked).name)} 심을 빈 밭을 눌러요. ${GARDEN_SKILL_NAME[seedOf(picked).skill]} 놀이를 한 날은 한 칸 더 자라요`
-                : waiting.length ? '별 3 꽃 짝 옆에 빈 밭이 있어야 새 색 꽃 새싹이 돋아요'
-                  : '씨앗을 골라 심으면 영어로 논 날마다 자라요. 꽃에 붙은 기능 놀이를 한 날은 한 칸 더! 시들지 않아요'
+            : grew ? `Your English days made the garden bigger: ${grew.to} plots!`
+              : picked ? `Tap an empty plot to plant ${seedWord(picked)}. ${SKILL_WORD[seedOf(picked).skill]} play makes it grow faster.`
+                : waiting.length ? 'A new color sprouts next to a 3-star pair. Keep an empty plot there.'
+                  : 'Plant seeds. They grow on every English day and never wilt.'
   const visible = garden.plots.slice(0, open)
   // 화면 자리 순서(위 줄부터) · 열 수는 이웃 판정과 같은 함수에서 — 보이는 이웃 = 교배 이웃
   const order = plotOrder(open)
@@ -590,7 +600,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
   // 씨앗 가게 = 밭 바로 위 가로 한 줄 서랍. 빈 밭이 있으면 열려 있고, 밭이 다 찼으면 접혀 밭이 더 위로 올라온다(눌러서 열고 닫기)
   const hasEmpty = visible.some(plot => !plot)
   const shopShown = shopOpen ?? false // G8: 밭이 주인공 — 씨앗 가게는 빈 밭을 누르거나 가게 단추를 누를 때만 펼친다
-  const emptyHint = emptyPlotHint(balance, picked)
+  const emptyHint = emptyHintText(balance, picked)
   // 물뿌리개: 끌어서 밭 위에 놓으면 기울며 물 → 그 밭 팻말 듣기. 끌면서 지나간 목마른 밭은 지나간 차례대로 이어서 듣는다.
   // 누르기(키보드 Enter·Space 포함)는 목마른 밭을 화면 차례대로. 밭마다 「물 주기」 단추도 그대로 남는다(대안 흐름)
   const growingCount = visible.filter(plot => !!plot && plotStage(plot, playDays) < RIPE_STAGE).length
@@ -643,22 +653,22 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
   const can: ReactNode = growingCount > 0 && <button type="button" className="play-garden-can-tool break-keep" data-dragging={drag ? true : undefined} data-over={(drag && drag.over !== null && thirsty.includes(drag.over)) || undefined}
     disabled={!thirsty.length} style={drag ? { transform: `translate(${drag.dx}px, ${drag.dy}px)` } : undefined}
     onPointerDown={canDown} onPointerMove={canMove} onPointerUp={canUp} onPointerCancel={canCancel} onClick={canClick}
-    aria-label={thirsty.length ? `물뿌리개 — 물 줄 밭 ${thirsty.length}곳. 밭 위로 끌어 놓으면 물을 줘요(지나간 밭마다 차례로 팻말 듣기). 누르면 물 줄 밭을 차례로 돌아요` : '물뿌리개 — 오늘 물 줄 밭을 다 돌았어요'}>
-    <CanArt /><span className="play-garden-can-label">물뿌리개</span>{thirsty.length > 0 && <b className="play-garden-can-count" aria-hidden="true">{thirsty.length}</b>}
+    aria-label={thirsty.length ? `Watering can — ${thirsty.length} thirsty plots. Drag it over a plot, or tap to visit them in order` : 'Watering can — all watered today'}>
+    <CanArt /><span className="play-garden-can-label" lang="en">Water</span>{thirsty.length > 0 && <b className="play-garden-can-count" aria-hidden="true">{thirsty.length}</b>}
   </button>
   // 살아 있는 정원: 핀 꽃 수 · 별 3 꽃 · 오늘 놀이 · 날씨가 부른 손님이 핀 꽃 밭에 찾아온다(누르면 영어 이름 · 기록·금화 없음)
   const blooms = bloomCounts(garden, playDays)
   const visitors = gardenVisitors(blooms.bloomed, weather, { topStars: blooms.topStars, playedToday })
   const ripeOrder = order.filter(index => { const plot = visible[index]; return !!plot && plotStage(plot, playDays) >= RIPE_STAGE })
-  const visitorReason = (kind: GardenVisitorKind) => kind === 'bee' ? '오늘 영어 놀이를 해서 꿀을 따러 왔어요'
-    : kind === 'butterfly' ? (blooms.topStars > 0 ? '별 3 꽃을 보러 왔어요' : '핀 꽃을 보러 왔어요')
-      : weather === 'rainy' ? '비를 피해 잎 위에 왔어요' : '꽃이 많아 놀러 왔어요'
+  const visitorReason = (kind: GardenVisitorKind) => kind === 'bee' ? 'came for honey because you played in English today'
+    : kind === 'butterfly' ? (blooms.topStars > 0 ? 'came to see your 3-star flowers' : 'came to see your flowers')
+      : weather === 'rainy' ? 'is hiding from the rain' : 'came to play in your flowers'
   const hearVisitor = (kind: GardenVisitorKind, i: number) => { speakEnglish(GARDEN_VISITOR[kind].english); sfx('chirp'); setHeard(prev => ({ i, n: (prev?.n ?? 0) + 1 })) }
   const visitorsAt = (index: number): ReactNode => {
     const here = ripeOrder.length ? visitors.flatMap((kind, i) => (ripeOrder[i % ripeOrder.length] === index ? [{ kind, i, slot: Math.floor(i / ripeOrder.length) }] : [])) : []
     if (!here.length) return null
     return <span className="play-garden-visitors">{here.map(({ kind, i, slot }) => <button key={i} type="button" className="play-garden-visitor" data-kind={kind} data-slot={slot} data-weather={weather} onClick={() => hearVisitor(kind, i)}
-      aria-label={`${GARDEN_VISITOR[kind].name}(${GARDEN_VISITOR[kind].english}) — ${visitorReason(kind)}. 눌러서 영어 이름 듣기`}>
+      aria-label={`A ${GARDEN_VISITOR[kind].english} ${visitorReason(kind)}. Tap to hear its name`}>
       <VisitorArt kind={kind} />
       {heard?.i === i && <b className="play-garden-visitor-word" key={heard.n} lang="en" aria-hidden="true">{GARDEN_VISITOR[kind].english}</b>}
     </button>)}</span>
@@ -666,46 +676,46 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
   const shop: ReactNode = <div className="play-garden-shop" data-open={shopShown || undefined}>
     <div className="play-garden-shop-head">
       <button type="button" className="play-garden-shop-toggle break-keep" aria-expanded={shopShown} aria-controls="play-garden-seeds" onClick={() => { setShopOpen(!shopShown); sfx('tap') }}>
-        <b>씨앗 가게</b><ChevronDown size={16} aria-hidden="true" />
+        <b lang="en">Seed shop</b><ChevronDown size={16} aria-hidden="true" />
       </button>
-      {hasEmpty && <p className="play-garden-field-hint break-keep" data-ready={emptyHint.ready || undefined}>{emptyHint.text}</p>}
+      {hasEmpty && <p className="play-garden-field-hint break-keep" lang="en" data-ready={emptyHint.ready || undefined}>{emptyHint.text}</p>}
       {can}
     </div>
     <ul id="play-garden-seeds" className="play-garden-seeds" hidden={!shopShown}>{SEEDS.map(seed => {
       const canBuy = balance >= seed.price
       const days = seed.daysPerStage * RIPE_STAGE
-      const skillName = GARDEN_SKILL_NAME[seed.skill]
+      const skillName = SKILL_WORD[seed.skill]
       return <li key={seed.id} className="play-garden-seed-card" data-picked={picked === seed.id || undefined} data-poor={!canBuy || undefined} data-skill={seed.skill}>
         <button type="button" className="play-garden-seed-pick" aria-pressed={picked === seed.id} disabled={!canBuy && picked !== seed.id} onClick={() => { setPicked(picked === seed.id ? null : seed.id); setPopped(null); sfx('tap') }}
-          aria-label={canBuy ? `${seed.name} 금화 ${seed.price}개 — ${skillName} 놀이가 키우는 꽃. ${days}일 놀면 꽃이 펴요. 별 3 꽃이면 금화 ${seed.gain}개 이득` : `${seed.name} — ${skillName} 놀이가 키우는 꽃. 금화 ${seed.price - balance}개 더 모으면 살 수 있어요`}>
+          aria-label={canBuy ? `${seedWord(seed.id)}, ${seed.price} coins. ${skillName} play grows it. Blooms in ${days} days. A 3-star flower gives ${seed.gain} coins` : `${seedWord(seed.id)}, ${seed.price} coins. ${skillName} play grows it. Play to earn coins`}>
           <FlowerMark flower={seed.id} size={56} />
           <span className="play-garden-seed-text">
-            <small className="break-keep">{seed.name}</small>
+            <small className="break-keep" lang="en">{seedWord(seed.id)}</small>
             <span className="play-garden-price"><CoinMark size={14} />{seed.price}</span>
-            <span className="play-garden-seed-meta break-keep" aria-hidden="true"><b>{days}일</b><span><Star size={11} />3 +{seed.gain}</span></span>
-            <span className="play-garden-seed-skill break-keep" data-skill={seed.skill} aria-hidden="true"><SkillIcon skill={seed.skill} size={13} />{skillName}</span>
+            <span className="play-garden-seed-meta break-keep" aria-hidden="true" lang="en"><b>{days} {days === 1 ? 'day' : 'days'}</b><span><Star size={11} />3 +{seed.gain}</span></span>
+            <span className="play-garden-seed-skill break-keep" data-skill={seed.skill} aria-hidden="true" lang="en"><SkillIcon skill={seed.skill} size={13} />{skillName}</span>
           </span>
         </button>
         <FlowerWord flower={seed.id} />
       </li>
     })}</ul>
   </div>
-  return <section className="play-garden" aria-labelledby="play-garden-title">
+  return <section className="play-garden" aria-labelledby="play-garden-title" lang="en">
     <PlayAmbience kind="meadow" />
-    <h3 id="play-garden-title" className="break-keep">나의 정원{!hubWallet && <> <span className="play-garden-coins" data-wallet-chip=""><CoinMark size={16} />{balance}</span></>}</h3>
+    <h3 id="play-garden-title" className="break-keep">My garden{!hubWallet && <> <span className="play-garden-coins" data-wallet-chip=""><CoinMark size={16} />{balance}</span></>}</h3>
     <div className="play-garden-status">
       <p className="play-garden-rhythm break-keep" data-done={(tally.planted > 0 && tally.watered === tally.planted) || undefined}>
-        <Droplets size={16} aria-hidden="true" /> 오늘 물 준 밭 {tally.watered}/{tally.planted}
-        <small>{tally.planted === 0 ? '심으면 줄 수 있어요' : tally.watered === tally.planted ? '내일 또 만나요' : playedToday ? '오늘 주면 꽃 별이 늘어요' : '언제 줘도 괜찮아요'}</small>
+        <Droplets size={16} aria-hidden="true" /> Watered today {tally.watered}/{tally.planted}
+        <small>{tally.planted === 0 ? 'Plant something first' : tally.watered === tally.planted ? 'See you tomorrow!' : playedToday ? 'Water now for a star' : 'Water any time'}</small>
       </p>
       <p className="play-garden-grow break-keep">
-        <b>밭 {open}칸</b>
+        <b>{open} plots</b>
         {expansion
-          ? <span>영어로 논 날 {expansion.left}일 더 놀면 밭이 {expansion.plots}칸으로 늘어요 <span className="play-garden-grow-bar" aria-hidden="true"><i style={{ width: `${Math.round((Math.min(playDays, expansion.days) / expansion.days) * 100)}%` }} /></span></span>
-          : <span>밭이 모두 열렸어요</span>}
+          ? <span>More English days make {expansion.plots} plots <span className="play-garden-grow-bar" aria-hidden="true"><i style={{ width: `${Math.round((Math.min(playDays, expansion.days) / expansion.days) * 100)}%` }} /></span></span>
+          : <span>Every plot is open</span>}
       </p>
     </div>
-    <p className="play-garden-hint break-keep" role="status">{hint}{signed && recorded && recorded === signed.speak && <small className="play-garden-recorded"><Check size={12} aria-hidden="true" />기록됨</small>}</p>
+    <p className="play-garden-hint break-keep" role="status">{hint}{signed && recorded && recorded === signed.speak && <small className="play-garden-recorded"><Check size={12} aria-hidden="true" />Saved</small>}</p>
     {shop}
     <div className="play-garden-scene" data-holding={holding || undefined} data-weather={weather}>
       {/* 날씨 분위기(장식): 비 줄기·눈송이·바람 줄·햇살 — 움직임 줄이기에서는 제자리 페이드 */}
@@ -713,7 +723,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
         {Array.from({ length: 12 }, (_, i) => <i key={i} />)}
       </span>
       {decorSlot(0)}{decorSlot(1)}
-      <ol className="play-garden-plots" aria-label={`밭 ${open}칸`} data-count={open} data-cols={columns} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+      <ol className="play-garden-plots" aria-label={`${open} plots`} data-count={open} data-cols={columns} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
         {order.map(index => {
           const plot = visible[index]
           const stage = plot ? plotStage(plot, playDays) : -1
@@ -722,29 +732,29 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
           const done = wateredToday(plot, day)
           const ready = !plot && !!picked && balance >= seedOf(picked).price
           const hybrid = plot?.hue ? flowerOf(plot.hue) : null
-          const name = plot ? (hybrid ? `새 색 꽃 ${hybrid.flower}` : seedOf(plot.seed).flower) : ''
+          const name = plot ? (hybrid ? hybrid.english : seedOf(plot.seed).english) : ''
           const pair = plot ? pairs.find(item => item.a === index || item.b === index) : undefined
           const room = !plot ? pairs.find(item => item.target === index) : undefined
           const fresh = grew && index >= grew.from
           const quiet = !plot && !room && index !== leadEmpty
           const skill = plot ? plotSkill(plot) : null
-          const skillName = skill ? GARDEN_SKILL_NAME[skill] : ''
+          const skillName = skill ? SKILL_WORD[skill] : ''
           const boostToday = boostedToday(plot, day)
           const sign = plot && !ripe ? signWordOf(index) : null
           const signRule = !!plot && !plot.hue && usesSignRule(plot)
           const signDays = plot ? Math.min(SIGN_DAYS_FOR_TOP, signDayCount(plot)) : 0
           const tried = signTriedToday(plot, day)
           const signedToday = !!plot?.signDays?.includes(signDayKey(day))
-          const signNote = sign ? ` — 팻말 낱말 ${sign}${signRule ? `, 맞힌 날 ${signDays}/${SIGN_DAYS_FOR_TOP}` : ''}` : ''
+          const signNote = sign ? ` — sign word ${sign}${signRule ? `, right on ${signDays} of ${SIGN_DAYS_FOR_TOP} days` : ''}` : ''
           const soak = signed?.plot === index && signed.correct
           const label = plot
             ? ripe
-              ? `${index + 1}번 밭 ${name}${hybrid ? '' : ` 별 ${stars}개로`} 다 자랐어요${pair ? ` — 옆 ${wa(seedOf(garden.plots[pair.a === index ? pair.b : pair.a]!.seed).flower)} 짝이라 다음 논 날 새 색 꽃이 돋아요` : ''} — 눌러서 영어 이름 듣고 거두기`
-              : `${index + 1}번 밭 ${name} ${GARDEN_STAGES[stage]}${hybrid ? '' : ` 별 ${stars}개`} — ${skillName} 놀이가 이 꽃을 키워요${boostToday ? '(오늘 한 칸 더 자랐어요)' : ''} — 논 날 ${daysToNext(plot, playDays)}일 안에 자라요${signNote}`
-            : room ? `${index + 1}번 빈 밭 — 새 색 꽃 새싹이 돋을 자리예요${ready && picked ? `. ${seedOf(picked).name} 심기` : ''}`
-              : ready && picked ? `${index + 1}번 빈 밭에 ${seedOf(picked).name} 심기` : `${index + 1}번 빈 밭 — ${emptyPlotHint(balance, picked).text}`
+              ? `Plot ${index + 1}: ${name}${hybrid ? '' : `, ${stars} stars`}, all grown${pair ? ` — it pairs with the ${seedOf(garden.plots[pair.a === index ? pair.b : pair.a]!.seed).english} next to it, so a new color sprouts on the next English day` : ''}. Tap to hear its name and pick it`
+              : `Plot ${index + 1}: ${name}, ${STAGE_WORD[stage].toLowerCase()}${hybrid ? '' : `, ${stars} stars`}. ${skillName} play grows it${boostToday ? ' (it grew today)' : ''}. Next step within ${daysToNext(plot, playDays)} English ${daysToNext(plot, playDays) === 1 ? 'day' : 'days'}${signNote}`
+            : room ? `Empty plot ${index + 1}: a new color can sprout here${ready && picked ? `. Plant ${seedWord(picked)}` : ''}`
+              : ready && picked ? `Plant ${seedWord(picked)} in empty plot ${index + 1}` : `Empty plot ${index + 1}: ${emptyHintText(balance, picked).text}`
           // 빈 밭 표지판 글: 무엇을 뜻하는지 짧게(그림만으로 두지 않는다)
-          const signText = room ? '새 색 꽃 자리' : ready ? '여기 심어요' : affordable.length ? '살 수 있는 씨앗' : '금화를 모아요'
+          const signText = room ? 'New color' : ready ? 'Plant here' : affordable.length ? 'Seeds to buy' : 'Earn coins'
           const canStep = drag ? drag.path.indexOf(index) + 1 : 0
           return <li key={index} ref={node => { plotBoxRefs.current[index] = node }} className="play-garden-plot" data-plot={index} data-can-over={(drag?.over === index && thirsty.includes(index)) || undefined} data-can-step={canStep || undefined} data-watered={(plot && !ripe && done) || undefined} data-ripe={ripe || undefined} data-empty={!plot || undefined} data-ready={ready || undefined}
             data-quiet={quiet || undefined} data-hybrid={plot?.hue || undefined} data-pair={pair ? true : undefined} data-new={fresh || undefined}
@@ -765,20 +775,20 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
                           ? affordable.slice(-3).map(seed => <FlowerMark key={seed.id} flower={seed.id} size={24} />)
                           : <><CoinMark size={16} /><b>{Math.max(0, CHEAPEST_SEED - balance)}</b></>}
                   </span>
-                  <small className="play-garden-sign-text break-keep">{signText}</small>
+                  <small className="play-garden-sign-text break-keep" lang="en">{signText}</small>
                 </span>
               </span>}
               {plot && <PlantArt seed={plot.seed} stage={stage} hue={hybrid?.color} />}
-              {plot && !ripe && <small className="play-garden-stage break-keep" aria-hidden="true">{GARDEN_STAGES[stage]}
+              {plot && !ripe && <small className="play-garden-stage break-keep" aria-hidden="true" lang="en">{STAGE_WORD[stage]}
                 <span className="play-garden-pips">{GARDEN_STAGES.map((_, step) => <i key={step} data-on={step <= stage || undefined} />)}</span>
               </small>}
               {plot && !ripe && skill && <span className="play-garden-skill break-keep" data-skill={skill} data-boosted={boostToday || undefined} aria-hidden="true">
-                <SkillIcon skill={skill} size={14} /><span className="play-garden-skill-name">{skillName}</span><span className="play-garden-skill-more">{boostToday ? ' +1' : '로 자라요'}</span>
+                <SkillIcon skill={skill} size={14} /><span className="play-garden-skill-name" lang="en">{skillName}</span><span className="play-garden-skill-more">{boostToday ? ' +1' : ''}</span>
               </span>}
               {plot && !ripe && <span className="play-garden-progress" aria-hidden="true"><i style={{ width: `${Math.round(plotProgress(plot, playDays) * 100)}%` }} /></span>}
               {plot && !hybrid && <span className="play-garden-plot-stars" aria-hidden="true"><Stars n={stars} /></span>}
-              {hybrid && <span className="play-garden-hue break-keep" aria-hidden="true"><i style={{ background: hybrid.color }} />새 색</span>}
-              {pair && <span className="play-garden-pair break-keep" aria-hidden="true"><PairMark />짝</span>}
+              {hybrid && <span className="play-garden-hue break-keep" aria-hidden="true"><i style={{ background: hybrid.color }} />New</span>}
+              {pair && <span className="play-garden-pair break-keep" aria-hidden="true"><PairMark />Pair</span>}
               {plot && !ripe && done && <span className="play-garden-sparkle" aria-hidden="true"><i /><i /><i /><i /></span>}
               {sign && <span className="play-garden-word-sign" data-today={signedToday || undefined} data-fresh={soak || undefined} key={soak ? `t${signed?.n}` : 't'} aria-hidden="true">
                 <span className="play-garden-word-sign-board" lang="en">{sign}</span>
@@ -788,7 +798,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
               {watering?.plot === index && <span className="play-garden-watering" key={`w${watering.n}`} aria-hidden="true"><CanArt /><i /><i /><i /></span>}
               {soak && <span className="play-garden-soak" key={`k${signed?.n}`} aria-hidden="true"><i /><i /><i /><b /></span>}
               {popped?.plot === index && <span className="play-garden-pop" key={popped.n} aria-hidden="true"><FlowerMark flower={popped.flower} size={36} />
-                <b>{hueOf(popped.flower) ? '도감 +1' : <><CoinMark size={14} />+{harvestCoins(popped.flower as SeedId, popped.stars)}</>}</b></span>}
+                <b>{hueOf(popped.flower) ? 'Book +1' : <><CoinMark size={14} />+{harvestCoins(popped.flower as SeedId, popped.stars)}</>}</b></span>}
             </button>
             {canStep > 0 && <span className="play-garden-can-step" aria-hidden="true"><Droplets size={14} />{canStep}</span>}
             {/* 아래 띠: 식물 그림 밖. 자라는 중이면 물 주기(아이콘 + 짧은 말 한 줄), 다 피면 거두기 안내, 빈 밭이면 심기 안내.
@@ -796,12 +806,12 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
             <div className="play-garden-band">
               {plot && !ripe
                 ? <button type="button" className="play-garden-water break-keep" onClick={() => openSign(index)} disabled={tried} data-sign-only={(done && !tried) || undefined}
-                  aria-label={tried ? `${index + 1}번 밭 오늘 물 줬어요` : done ? `${index + 1}번 밭 ${name} 팻말 낱말 듣고 고르기(물은 이미 줬어요)` : `${index + 1}번 밭 ${name}에 물 주기 — 팻말 낱말을 듣고 그림을 골라요`}>
-                  {tried ? <Check size={16} aria-hidden="true" /> : done ? <Ear size={16} aria-hidden="true" /> : <Droplets size={16} aria-hidden="true" />}<span className="play-garden-water-label">{tried ? '촉촉해요' : done ? '팻말 듣기' : '물 주기'}</span>
+                  aria-label={tried ? `Plot ${index + 1} is watered today` : done ? `Plot ${index + 1}, ${name}: hear the sign word and pick (already watered)` : `Water plot ${index + 1}, ${name}: hear the sign word and pick the picture`}>
+                  {tried ? <Check size={16} aria-hidden="true" /> : done ? <Ear size={16} aria-hidden="true" /> : <Droplets size={16} aria-hidden="true" />}<span className="play-garden-water-label" lang="en">{tried ? 'Wet' : done ? 'Sign' : 'Water'}</span>
                 </button>
                 : quiet
-                  ? canPlant && <span className="play-garden-plant-cue" aria-hidden="true"><Plus size={14} />심기</span>
-                  : <span className="play-garden-band-note break-keep" aria-hidden="true">{plot ? (pair ? '다음 논 날 새 색 꽃' : '눌러서 거두기') : room ? '새 색 꽃 자리' : ready ? '눌러서 심기' : '빈 밭'}</span>}
+                  ? canPlant && <span className="play-garden-plant-cue" aria-hidden="true" lang="en"><Plus size={14} />Plant</span>
+                  : <span className="play-garden-band-note break-keep" aria-hidden="true" lang="en">{plot ? (pair ? 'New color soon' : 'Tap to pick') : room ? 'New color' : ready ? 'Tap to plant' : 'Empty'}</span>}
               {ripe && visitorsAt(index)}
             </div>
           </li>
@@ -809,27 +819,27 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
       </ol>
       {decorSlot(2)}{decorSlot(3)}
       {checking && <div className="play-garden-check" role="group" aria-labelledby="play-garden-check-title">
-        <p id="play-garden-check-title" className="break-keep"><b>거두기 전에 들어 봐요</b> 이 꽃의 영어 이름을 듣고 맞는 그림을 골라요 <small>(연습이에요 — 틀려도 잃는 것 없어요)</small></p>
-        <button ref={listenRef} type="button" className="play-garden-say play-garden-check-listen" lang="en" onClick={() => { speakEnglish(flowerOf(checking.answer).english); sfx('tap') }} aria-label={`영어 꽃 이름 ${flowerOf(checking.answer).english} 다시 듣기`}>
+        <p id="play-garden-check-title" className="break-keep"><b>Listen before you pick</b> Hear the flower name and pick its picture. <small>(Just practice — you lose nothing)</small></p>
+        <button ref={listenRef} type="button" className="play-garden-say play-garden-check-listen" lang="en" onClick={() => { speakEnglish(flowerOf(checking.answer).english); sfx('tap') }} aria-label={`Hear ${flowerOf(checking.answer).english} again`}>
           <Volume2 size={20} aria-hidden="true" /><span>{flowerOf(checking.answer).english}</span>
         </button>
         <ul className="play-garden-check-choices">
           {checkChoices.map(id => {
             const wrong = checking.wrong.includes(id)
             return <li key={id}>
-              <button type="button" onClick={() => choose(id)} aria-disabled={wrong || undefined} data-wrong={wrong || undefined} aria-label={wrong ? `${flowerOf(id).flower} 그림 — 다른 꽃이에요` : `${flowerOf(id).flower} 그림 고르기`}>
+              <button type="button" onClick={() => choose(id)} aria-disabled={wrong || undefined} data-wrong={wrong || undefined} data-choice={id} aria-label={wrong ? `${flowerOf(id).english} — not this one` : `Pick flower picture ${checkChoices.indexOf(id) + 1}`}>
                 <FlowerMark flower={id} size={64} />
                 {wrong && <small className="break-keep" lang="en">{flowerOf(id).english}</small>}
               </button>
             </li>
           })}
         </ul>
-        <p className="play-garden-check-note break-keep" role="status">{lastWrong ? `그건 ${flowerOf(lastWrong).flower}(${flowerOf(lastWrong).english})예요. 한 번 더 들어 봐요` : checkingPair ? '이 꽃은 옆 꽃과 짝이에요. 다음 논 날까지 두면 새 색 꽃이 돋아요' : ''}</p>
-        <button type="button" className="play-garden-cancel" onClick={closeCheck}><X size={14} aria-hidden="true" /> 나중에 거두기</button>
+        <p className="play-garden-check-note break-keep" role="status">{lastWrong ? `That is a ${flowerOf(lastWrong).english}. Listen once more.` : checkingPair ? 'This flower has a pair. Leave it for a new color on the next English day.' : ''}</p>
+        <button type="button" className="play-garden-cancel" onClick={closeCheck}><X size={14} aria-hidden="true" /> Later</button>
       </div>}
       {signQuiz && signTarget && <div className="play-garden-check play-garden-signquiz" role="group" aria-labelledby="play-garden-sign-title" data-mine={signQuiz.mine || undefined}>
-        <p id="play-garden-sign-title" className="break-keep"><b>팻말 낱말을 듣고 물 주기</b> {signQuiz.mine ? '팻말 낱말을 듣고 맞는 그림을 골라요' : '이 꽃의 영어 이름을 듣고 맞는 그림을 골라요'} <small>(처음 고른 답으로 물을 줘요 — 틀려도 물은 줘요)</small></p>
-        <button ref={signRef} type="button" className="play-garden-say play-garden-check-listen" lang="en" onClick={() => { speakEnglish(signQuiz.speak); sfx('tap') }} aria-label={`팻말 낱말 ${signQuiz.speak} 다시 듣기`}>
+        <p id="play-garden-sign-title" className="break-keep"><b>Listen and water</b> {signQuiz.mine ? 'Hear the sign word and pick its picture.' : 'Hear the flower name and pick its picture.'} <small>(Your first pick waters the plot — even if it is not right)</small></p>
+        <button ref={signRef} type="button" className="play-garden-say play-garden-check-listen" lang="en" onClick={() => { speakEnglish(signQuiz.speak); sfx('tap') }} aria-label={`Hear ${signQuiz.speak} again`}>
           <Volume2 size={20} aria-hidden="true" /><span>{signQuiz.speak}</span>
         </button>
         <ul className="play-garden-check-choices">
@@ -837,40 +847,39 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
             const reveal = signQuiz.picked !== null
             const answer = id === signQuiz.answer
             const wrong = reveal && signQuiz.picked === id && !answer
-            const ko = signKo(signQuiz.mine, id)
             const english = signQuiz.mine ? id : flowerOf(id as FlowerKey).english
             return <li key={id}>
-              <button type="button" onClick={() => chooseSign(id)} aria-disabled={reveal || undefined} data-wrong={wrong || undefined} data-answer={(reveal && answer) || undefined}
-                aria-label={reveal ? `${ko} 그림 — ${answer ? '팻말 낱말이에요' : wrong ? '고른 그림이에요' : '다른 그림이에요'}` : `${ko} 그림 고르기`}>
+              <button type="button" onClick={() => chooseSign(id)} aria-disabled={reveal || undefined} data-wrong={wrong || undefined} data-answer={(reveal && answer) || undefined} data-choice={id}
+                aria-label={reveal ? `${answer || wrong ? english : `Picture ${signChoiceList.indexOf(id) + 1}`} — ${answer ? 'the sign word' : wrong ? 'your pick' : 'another picture'}` : `Pick picture ${signChoiceList.indexOf(id) + 1}`}>
                 {signQuiz.mine ? <KidsFigure word={PLAY_WORDS[id]} size={64} /> : <FlowerMark flower={id as FlowerKey} size={64} />}
                 {reveal && (answer || wrong) && <small className="break-keep" lang="en">{english}</small>}
               </button>
             </li>
           })}
         </ul>
-        <p className="play-garden-check-note break-keep" role="status">{signQuiz.picked !== null ? `물은 줬어요. ${signQuiz.speak}${signKo(signQuiz.mine, signQuiz.answer) ? ` — 「${signKo(signQuiz.mine, signQuiz.answer)}」 그림이에요` : ''}. 다른 날 또 맞혀 봐요` : ''}</p>
+        <p className="play-garden-check-note break-keep" role="status">{signQuiz.picked !== null ? `Watered! The sign word was ${signQuiz.speak}. Try it again another day.` : ''}</p>
         <button type="button" className="play-garden-cancel" onClick={closeSign}>
-          {signQuiz.picked !== null ? <><Check size={14} aria-hidden="true" /> 알겠어요</> : <><X size={14} aria-hidden="true" /> 나중에 주기</>}
+          {signQuiz.picked !== null ? <><Check size={14} aria-hidden="true" /> OK</> : <><X size={14} aria-hidden="true" /> Later</>}
         </button>
       </div>}
     </div>
     {/* 오늘 날씨(밭 아래 — 패드 가로 첫 화면에 밭이 먼저 보이게): 영어 낱말을 듣고 그림 4개 중 고른다. 맞히면 그날 자라는 밭에 물이 저절로(기기 저장 · 뽑기 아님) */}
     <div className="play-garden-weather" data-weather={weather} data-solved={weatherDone || undefined} role="group" aria-labelledby="play-garden-weather-title">
       <p id="play-garden-weather-title" className="play-garden-weather-title break-keep">
-        <b>오늘 날씨</b>
-        <span>{weatherDone ? `${weatherInfo.name} — 오늘 자라는 밭은 물이 저절로 뿌려져요` : '영어를 듣고 맞는 날씨 그림을 고르면 오늘 물 주기가 저절로 돼요'}</span>
+        <b>Today&apos;s weather</b>
+        <span>{weatherDone ? `${weatherInfo.english} — the weather waters your growing flowers today` : 'Hear the weather word and pick its picture. Then the weather waters for you.'}</span>
       </p>
       <div className="play-garden-weather-row">
-        <button type="button" className="play-garden-say play-garden-weather-listen" lang="en" onClick={() => { speakEnglish(weatherInfo.english); sfx('tap') }} aria-label={`오늘 날씨 영어로 ${weatherInfo.english} 듣기`}>
+        <button type="button" className="play-garden-say play-garden-weather-listen" lang="en" onClick={() => { speakEnglish(weatherInfo.english); sfx('tap') }} aria-label={`Hear today's weather: ${weatherInfo.english}`}>
           <Volume2 size={18} aria-hidden="true" /><span>{weatherInfo.english}</span>
         </button>
         {weatherDone
-          ? <span className="play-garden-weather-done" key={`r${rained}`} data-fresh={rained > 0 || undefined}><WeatherArt kind={weather} size={40} /><Check size={16} aria-hidden="true" /><span className="break-keep">물 자동</span></span>
-          : <ul className="play-garden-weather-choices" aria-label="날씨 그림">
+          ? <span className="play-garden-weather-done" key={`r${rained}`} data-fresh={rained > 0 || undefined}><WeatherArt kind={weather} size={40} /><Check size={16} aria-hidden="true" /><span className="break-keep">Auto water</span></span>
+          : <ul className="play-garden-weather-choices" aria-label="Weather pictures">
             {weatherOptions.map(kind => {
               const wrong = weatherWrong.includes(kind)
               return <li key={kind}>
-                <button type="button" onClick={() => pickWeather(kind)} aria-disabled={wrong || undefined} data-wrong={wrong || undefined} aria-label={wrong ? `${WEATHER[kind].name} 그림 — 다른 날씨예요` : `${WEATHER[kind].name} 그림 고르기`}>
+                <button type="button" onClick={() => pickWeather(kind)} aria-disabled={wrong || undefined} data-wrong={wrong || undefined} data-choice={kind} aria-label={wrong ? `${WEATHER[kind].english} — not this one` : `Pick weather picture ${weatherOptions.indexOf(kind) + 1}`}>
                   <WeatherArt kind={kind} />
                   {wrong && <small lang="en">{WEATHER[kind].english}</small>}
                 </button>
@@ -878,62 +887,62 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
             })}
           </ul>}
       </div>
-      <p className="play-garden-weather-note break-keep" role="status">{lastWeatherWrong && !weatherDone ? `그건 ${WEATHER[lastWeatherWrong].name}(${WEATHER[lastWeatherWrong].english})예요. 한 번 더 들어 봐요` : ''}</p>
+      <p className="play-garden-weather-note break-keep" role="status">{lastWeatherWrong && !weatherDone ? `That is ${WEATHER[lastWeatherWrong].english}. Listen once more.` : ''}</p>
     </div>
     {/* 네 화단: 이번 주 네 기능 놀이 수(실제 기록)가 화단 꽃 높이 — 고르게 놀면 정원이 고르게 자란 모양이 된다 */}
     <div className="play-garden-beds">
-      <b className="break-keep">네 화단 <em>이번 주 영어 놀이</em></b>
-      <ul aria-label="기능별 화단">
+      <b className="break-keep">Four beds <em>English play this week</em></b>
+      <ul aria-label="Skill beds">
         {beds.map(bed => {
-          const label = GARDEN_SKILL_NAME[bed.skill]
+          const label = SKILL_WORD[bed.skill]
           const weak = weakBed === bed.skill
           return <li key={bed.skill} className="play-garden-bed" data-skill={bed.skill} data-level={bed.level} data-weak={weak || undefined} data-today={bed.today > 0 || undefined}
-            aria-label={`${label} 화단: 이번 주 ${bed.week}번${bed.today > 0 ? `, 오늘 ${bed.today}번` : ''} · 자라는 ${label} 꽃 ${bed.planted}송이${weak ? ' · 이번 주 더 키울 화단' : ''}`}>
+            aria-label={`${label} bed: ${bed.week} this week${bed.today > 0 ? `, ${bed.today} today` : ''}. ${bed.planted} ${label} flowers growing${weak ? '. Grow this one this week' : ''}`}>
             <span className="play-garden-bed-art" aria-hidden="true">
               {bed.level > 0 ? <PlantArt seed={bedSeed(bed.skill)} stage={bed.level} /> : <span className="play-garden-bed-empty" />}
             </span>
             <span className="play-garden-bed-name break-keep" aria-hidden="true"><SkillIcon skill={bed.skill} size={15} />{label}</span>
-            <span className="play-garden-bed-count break-keep" aria-hidden="true">{bed.week}번{bed.today > 0 && <em> 오늘 +{bed.today}</em>}</span>
-            <small className="play-garden-bed-note break-keep" aria-hidden="true">{weak ? '더 키울 화단' : `꽃 ${bed.planted}송이`}</small>
+            <span className="play-garden-bed-count break-keep" aria-hidden="true">{bed.week}{bed.today > 0 && <em> Today +{bed.today}</em>}</span>
+            <small className="play-garden-bed-note break-keep" aria-hidden="true">{weak ? 'Grow me!' : `${bed.planted} ${bed.planted === 1 ? 'flower' : 'flowers'}`}</small>
           </li>
         })}
       </ul>
     </div>
     {showDecor && (holding || decorBag.length > 0 || decorRow.some(Boolean)) && <div className="play-garden-decor">
       <p className="play-garden-hint break-keep" role="status">
-        {holding ? <>{eul(decorName(holding))} 놓을 밭 둘레 칸을 눌러요 <button type="button" className="play-garden-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> 그만 들기</button></> : decorBag.length > 0 ? '정원 꾸미기: 아이템을 골라 밭 둘레 풀밭에 놓아요' : '밭 둘레에 놓은 아이템을 누르면 다시 들어요'}
+        {holding ? <>Tap a garden spot for the {decorName(holding)}. <button type="button" className="play-garden-cancel" onClick={() => setHolding(null)}><X size={14} aria-hidden="true" /> Put back</button></> : decorBag.length > 0 ? 'Decorate: pick an item and put it on the grass.' : 'Tap an item on the grass to pick it up again.'}
       </p>
-      {decorBag.length > 0 && <ul className="play-garden-decor-bag" aria-label="정원 꾸미기 아이템">{decorBag.map(id => <li key={id}>
-        <button type="button" aria-pressed={holding === id} onClick={() => { setHolding(holding === id ? null : id); sfx('tap') }} aria-label={`${decorName(id)} 들기`}><DecorArt id={id} /></button>
+      {decorBag.length > 0 && <ul className="play-garden-decor-bag" aria-label="Garden items">{decorBag.map(id => <li key={id}>
+        <button type="button" aria-pressed={holding === id} onClick={() => { setHolding(holding === id ? null : id); sfx('tap') }} aria-label={`Pick up the ${decorName(id)}`}><DecorArt id={id} /></button>
       </li>)}</ul>}
     </div>}
     <div className="play-garden-book">
-      <b className="break-keep">꽃 도감 <em>{found}/{HYBRIDS.length}</em></b>
-      <p className="play-garden-book-note break-keep">별 3 꽃 두 송이를 이웃 밭에 나란히 피우면, 다음 논 날 옆 빈 밭에 새 색 꽃 새싹이 돋아요. 짝마다 색이 정해져 있어요.</p>
-      <ul className="play-garden-book-grid" aria-label="꽃 도감">
+      <b className="break-keep">Flower book <em>{found}/{HYBRIDS.length}</em></b>
+      <p className="play-garden-book-note break-keep">Grow two 3-star flowers side by side. On the next English day, a new color sprouts next to them.</p>
+      <ul className="play-garden-book-grid" aria-label="Flower book">
         {HYBRIDS.map(item => {
           const n = book[item.id]
           const [a, b] = item.parents
           if (n > 0) return <li key={item.id}>
-            <button type="button" className="play-garden-book-cell" data-found="true" lang="en" onClick={() => { speakEnglish(item.english); sfx('tap') }} aria-label={`${item.flower} 영어로 ${item.english} 듣기 — ${n}송이 모았어요`}>
+            <button type="button" className="play-garden-book-cell" data-found="true" lang="en" onClick={() => { speakEnglish(item.english); sfx('tap') }} aria-label={`Hear ${item.english} — you have ${n}`}>
               <FlowerMark flower={item.id} size={56} />
               <span className="play-garden-book-en">{item.english}</span>
-              <small className="break-keep" lang="ko">{item.flower} {n}송이</small>
+              <small className="break-keep">× {n}</small>
               <Volume2 size={16} aria-hidden="true" />
             </button>
           </li>
           return <li key={item.id}>
-            <div className="play-garden-book-cell" role="img" aria-label={`아직 못 만난 새 색 꽃 — ${wa(seedOf(a).flower)} ${seedOf(b).flower} 별 3 꽃을 이웃 밭에 피워요`}>
+            <div className="play-garden-book-cell" role="img" aria-label={`A new color to find: grow a 3-star ${seedOf(a).english} next to a 3-star ${seedOf(b).english}`}>
               <span className="play-garden-book-parents" aria-hidden="true"><FlowerMark flower={a} size={30} /><b>+</b><FlowerMark flower={b} size={30} /></span>
               <span className="play-garden-book-mix" lang="en" aria-hidden="true">{BASE_COLOR[a]} + {BASE_COLOR[b]} = ?</span>
-              <small className="break-keep" aria-hidden="true">{seedOf(a).flower} + {seedOf(b).flower}</small>
+              <small className="break-keep" aria-hidden="true">{seedOf(a).english} + {seedOf(b).english}</small>
             </div>
           </li>
         })}
       </ul>
     </div>
     <div className="play-garden-vase">
-      <b className="break-keep">꽃병 <em>{garden.vase.length}송이</em></b>
+      <b className="break-keep">Vase <em>{garden.vase.length}</em></b>
       <div className="play-garden-vase-row">
         <div className="play-garden-jar" data-empty={garden.vase.length === 0 || undefined} aria-hidden="true">
           <span className="play-garden-bouquet">
@@ -943,8 +952,8 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
           <span className="play-garden-jar-body" />
         </div>
         {garden.vase.length === 0
-          ? <p className="break-keep">아직 빈 꽃병이에요. 꽃이 다 피면 밭을 눌러 거두면 여기에 꽂혀요</p>
-          : <ul>{SEEDS.filter(seed => counts[seed.id] > 0).map(seed => <li key={seed.id} className="break-keep"><FlowerMark flower={seed.id} /> {seed.flower} {counts[seed.id]} <Stars n={best[seed.id]} /><span className="sr-only">가장 좋은 꽃 별 {best[seed.id]}개</span><FlowerWord flower={seed.id} /></li>)}</ul>}
+          ? <p className="break-keep">The vase is empty. Pick a grown flower and it goes here.</p>
+          : <ul>{SEEDS.filter(seed => counts[seed.id] > 0).map(seed => <li key={seed.id} className="break-keep"><FlowerMark flower={seed.id} /> × {counts[seed.id]} <Stars n={best[seed.id]} /><span className="sr-only">best: {best[seed.id]} stars</span><FlowerWord flower={seed.id} /></li>)}</ul>}
       </div>
     </div>
   </section>

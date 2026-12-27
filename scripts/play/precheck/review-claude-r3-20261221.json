@@ -1,0 +1,719 @@
+{
+ "model": "claude-opus-5-5",
+ "kind": "ai_review",
+ "at": "2026-12-21T10:30:29.973Z",
+ "prompt": "scripts/play/precheck/_REVIEW_PROMPT.md",
+ "scope": "apps/web/src/lib/play-factory/precheck/island23-precheck.json revision 3 — the 27 units not in dev_unit_ids (31 dev units byte-identical to r2, excluded)",
+ "checked": "input rebuilt read-only with the r2 scratch script (curriculum-plan + letter-island bundle words): 0 targets taught at or before their unit; options[answer] === word for all 135 items; IPA read by hand; each item checked for a distractor that differs in the focus sound",
+ "systemic": [
+  "Revision 3 resolved the r2 criterion-5 pattern: every item in the 27 units now has at least one distractor that differs from the target in the focus sound (a_e/o_e/u_e, blends, final blends and r-vowels all contrasted).",
+  "Remaining irregular-spelling targets pass by rule but are hard to decode beyond it — tongue (o=/ʌ/, silent ue; distractors touch/tough also irregular) and straight (silent gh). Not flagged; prefer decodable words if replacements exist.",
+  "Reuse remains: plane x3 (l13-u1, u5, u6), rule x3 with roll, went x3, trap x3, jar x3 (levels 9 and 15), joy x2."
+ ],
+ "units": [
+  {
+   "unit_id": "i2-l06-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l06-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l08-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l09-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i2-l10-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l11-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u4",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": false,
+     "why": "3/4: spent is the past form of spend (same word in another form) and spend /spɛnd/ vs spent /spɛnt/ differ only in final voicing — near-identical for Korean listeners, who neutralize final stops. The s-blend is only tested by send."
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l12-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u3",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u4",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u5",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l13-u6",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l14-u6",
+   "verdict": "changes",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": false,
+     "why": "4/5: by the ee·ea rule \"great\" decodes as /ɡɹit/, the same as the target \"greet\", so a child who applies the rule cannot rule it out; green is separated only by its final consonant. No option contrasts ee/ea with a different vowel."
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u1",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "unit_id": "i3-l15-u2",
+   "verdict": "approved",
+   "items": [
+    {
+     "n": 1,
+     "ok": true
+    },
+    {
+     "n": 2,
+     "ok": true
+    },
+    {
+     "n": 3,
+     "ok": true
+    },
+    {
+     "n": 4,
+     "ok": true
+    },
+    {
+     "n": 5,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T09:49:57.193Z",
+    "table": "r17-symbol(8)",
+    "files": {
+      "u1-1.png": "d6aca6fb664b21b3e264d7111b768710b913822d28ea052eb1ab6397724602ba",
+      "u1-2.png": "fc649801d938c1753a21de8bb479cd1c5870a1107013a38f3bfde0943809327e",
+      "u1-3.png": "9010b6a25ee28504605d35ef9c40c8fbb3529683bbddda4dcf3d79f66220eac7",
+      "u1-4.png": "292f7e56ab9fceba984904331c5a267762a0f9c780ff4b6f896f2bdb6f55eb19",
+      "u1-5.png": "dbddadb2d6d6ff6f191d0bd2b3cd08acb2a8514b7cb9ada66df00fe86af8124c",
+      "u1-6.png": "c1a06c6d5bc2159c8450b4d7a33dbf001ff49d2c775df59183781866565a0db3",
+      "u2-1.png": "bcb665a25443011056a24cfb30a15b52d05cff3dd8798dbc717e56aede7e129b",
+      "u2-2.png": "c2a9422e1f48cdc1bdf5c901baf694326fa0122e111ec9d0f5e825a0728daff8",
+      "u2-3.png": "4f75d5f034a5cbc2c9c1d3e523667f2fcf031949fe8014f1d81838bb194c18fc",
+      "u2-4.png": "152907170e5cd71f03af5f4fd0a098139dd5f80e69cc56a7c4c66d272ec7aae5",
+      "u2-5.png": "e4eae4fdc948346727d553a54e12215835a128b691eb35e10125d35dced224c5",
+      "u2-6.png": "e82e41c92dc844d7d3ff5a2721df71696e845421c0dc94fff252e0c65840adc4",
+      "u3-1.png": "83c6ad61448ddae5cfaa2feb2a28f2c3db84f9cea6a0e0fc272dec82c1fe0430",
+      "u3-2.png": "0029668c6e8295655c10e3d1958c876cf5f52a47e6c43f3141e58aeb272f7eb2",
+      "u3-3.png": "608c64363991474c24ed53f936c8a646178164a923f3cd6170150c321abf4618",
+      "u3-4.png": "98af3ab9e0ff359b76965b4f406569adbd749a618f98616111de28ef854c1e7b",
+      "u3-5.png": "fdc4887cf89f68c894a9641d6fdaefd10338d0da79a85769ddaf6a19de311f91",
+      "u3-6.png": "7adfae196f8ce0f3c77c9bc840a04919da4e8ebf61fddb891512a6f0ae632484",
+      "u4-1.png": "73cbf111174e7bd725bc848cab662b16ff95604d1bb15995eaf3f332b46a74af",
+      "u4-2.png": "7b045288d4242345f413934f38e927151130b4a9368a0913e49add9f0d6ad000",
+      "u4-3.png": "52dc12ca39615182f95d2413e5c10aec419d2d599735e221e4a8fa67120cdc73",
+      "u4-4.png": "3314003873bb4b512fc35c70f2a03e79d335fac8b8c1fc3d98b5aa72911a2bbe",
+      "u4-5.png": "0f2eab8cf8c0ec0a57baf12d8c0986d42405253ef332fa66bb1cf48b0878eb2b",
+      "u4-6.png": "89a09a5c70006fca5b5f9d1da247ebb1d39120b5f7acbecb99c02ef8ed033d41",
+      "u5-1.png": "0fd9cff9453657c59cc11598b227df32fea8b06fcb00655191e74ef355402cfc",
+      "u5-2.png": "8274b489967d2fbea95fa0fd69b3c6dba788e439ef738a09a8ae24fe82f97651",
+      "u5-3.png": "b5270d12855f374f6e2f673f13a33829932050f722f9c5b79078f8f93495601d",
+      "u5-4.png": "f506ca6da0282b4cca90418438efbae7df991f165dee5f95efb14ea23f5f1548",
+      "u5-5.png": "72c275840f3772ebc38081e0f4fc1e5a46bf9a658bce6bfc44d84baedd3b2b71",
+      "u5-6.png": "78aaac53cbbad22f2bf868658ca28cd769fc4f197aee7b4a52b94f4514b8f28d"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "reads_as_symbol": true,
+    "progress_ok": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "paper_style": true,
+    "no_text_human_logo": true,
+    "original": true
+  },
+  "fix": "",
+  "note": "다섯 칸(기둥·상판·건반 넷, 마지막 칸 기둥·상판·채 둘·소리 띠 둘)이 상판끼리 겹치며 오른쪽으로 한 계단씩 높아져 하나의 실로폰 다리로 읽힌다. 진행 띠 6·12·18·24·30 은 칸이 하나씩 붙는 모양이라 떠 있는 조각이 없다. 1~2단 기둥·상판은 나뭇결 무늬지만 종이 섬유 질감이 보여 같은 세계 결로 판단했다. 소리 띠는 채 머리에 겹쳐 붙어 있다.",
+  "seen": [
+    "a1: 회색 바탕 위 다섯 칸 계단식 실로폰 다리, 칸마다 무지개 건반 넷(왼쪽부터 크기 줄어듦), 마지막 칸 노란 상판 위 빨강·보라 채 둘과 주황·분홍 소리 띠",
+    "a2: 6·12·18·24·30 조각 단계마다 칸 하나씩 오른쪽에 추가, 바닥선 일정",
+    "a3: u1-1~u5-6 30 조각 모두 체크무늬 위 깨끗한 가장자리, 같은 레벨 건반은 점점 작아짐",
+    "a4: 기준 그림 — 바늘땀 있는 펠트/종이 공예 소품들",
+    "글자·숫자·사람·종·상표 없음"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "story-unit-fit3-i3-l12-u1-p1",
+  "image": "art-src/game/story/unit-fit3-i3-l12-u1/p1.png",
+  "sha256": "403ddc2b9a30d2ecc412a72e05e43cfe4d1a224a3b3b2d601edf5c5f3aa1c12d",
+  "must_show": [
+    "moon (moon master), 1, high in the dusk-lavender evening sky",
+    "the dark-green meadow below"
+  ],
+  "must_not_show": [
+    "any character or animal",
+    "stars",
+    "music notes",
+    "any text, letters or numbers",
+    "humans or human hands",
+    "any other character, animal or object not listed above",
+    "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+  ],
+  "items": {
+    "paper": true,
+    "match": true,
+    "pip": true,
+    "no-text": true,
+    "original": true,
+    "edges": true,
+    "sentence": true,
+    "extra": false,
+    "kid_ok": true,
+    "consistent": true,
+    "question_ok": true,
+    "gaze_ok": true
+  },
+  "verdict": "pass",
+  "seen": [
+    "노란 초승달 1",
+    "연보라 저녁 하늘(별 없음)",
+    "진초록 풀밭 1"
+  ],
+  "_meta": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25",
+    "judge": "codex-cli-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "source": "art-src/game/judge/story-unit-fit3-i3-l12-u1-p1-r1.json",
+    "question": {
+      "prompt_ko": "반지는 어느 그림에 있었나요?",
+      "target": "ring",
+      "choicePages": [
+        2,
+        4,
+        6
+      ],
+      "answerPage": 4
+    }
+  }
+}

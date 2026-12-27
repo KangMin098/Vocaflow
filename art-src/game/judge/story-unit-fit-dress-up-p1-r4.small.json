@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-dress-up-p1.r4": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": false,
+      "edges": false,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Show the same original monkey character as the momo master, with the whole head and face visible and a large, clearly focused brown paper hair tuft. Keep the full scene within the frame and avoid resemblance to existing characters.",
+    "note": "종이 결·두께와 따뜻한 조명은 기준에 맞고 갈색 머리도 중심에 분명하다. 하지만 원화 모모와 사실상 같은 그림이며 머리 아래 몸이 화면 밖으로 잘려 가장자리 조건을 충족하지 않는다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r4",
+    "date": "2026-12-23"
+  }
+}

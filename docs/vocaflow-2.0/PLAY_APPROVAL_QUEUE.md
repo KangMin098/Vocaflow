@@ -1,0 +1,130 @@
+# Play 승인 묶음(APPROVAL_QUEUE)
+
+> 이 파일은 **승인 기록이 아니다.** Play 앱 쪽 DB·Storage 쓰기 계획을 한곳에 모아 둔 목록이다(28차 · 2026-12-26).
+> 적용은 사용자가 대화에서 SQL 전문·sha256 을 보고 승인한 뒤에만 한다. 삭제·DROP·TRUNCATE·객체 지우기는 따로 명시 승인을 받는다.
+> sha 는 이 파일을 쓴 시점(integration 46cc85ac1 위)에 다시 쟀다. 파일이 바뀌면 sha 가 달라지므로 승인 전에 `sha256sum` 으로 다시 대 본다.
+> 꼴은 어드민의 `scripts/play/open-books/reviews/APPROVAL_QUEUE.md` 와 같고, 항목마다 「먼저 필요한 것」을 더했다.
+
+| # | 무엇 | 계획 파일 | sha256(앞 16) | 종류 | 상태 |
+|---|---|---|---|---|---|
+| 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 2a978d3236013db5 | Storage 버킷 만들기 + 객체 쓰기 | 계획 · 승인 대기 |
+| 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | `scripts/db/play-decode-checks/up.sql` · `down.sql` | dc95c9a91f034d4f · a72481c9b9c1952c | 표 2 · RLS · RPC 3 | 독립 검토 대기(33차 변경, 미적용) |
+| 3 | 출시 이력 `play_bundle_release_log` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
+| 4 | R10 첫 읽기 별 — 구매 검사 | `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` | 0fccea136c1b01ae | 함수 바꾸기 | 계획 · 승인 대기 |
+| 5 | 섬 2 개발 채널 열기 단계표 | `scripts/play/bundle/dev-channel/*` | 아래 표 | 단계 배포 | 1·2·2b 적용됨 · 3 막힘 |
+
+---
+
+## 1. 보는 이야기 mp4 버킷 + 올리기
+
+- **무엇**: 공개 읽기 버킷 `play-story-anim` 하나(10 MB 상한 · `video/mp4` 만). 그 안 `v1/` 에 오늘의 책 앞 「보는 이야기」 6편을 올린다. mp4 는 `apps/web/public` 에 넣지 않는다.
+- **계획 파일**
+  - 버킷 SQL `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` — sha256 `b42e69f026676dace12b69e2168254f57b5cb3ca90b24bb8aef734ef621e021c`
+  - 올리기 목록 `docs/vocaflow-2.0/play-approval/r28/play-story-anim-upload.json` — sha256 `2a978d3236013db525c2919d62f386f2e933812c32702153e5a3d2a8e583285f`
+- **SQL 전문**(한 문장)
+
+  ```sql
+  insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('play-story-anim', 'play-story-anim', true, 10485760, array['video/mp4'])
+  on conflict (id) do nothing;
+  ```
+
+- **올릴 파일**(원본 `art-src/game/story-anim/` · 객체 `v1/<파일>` · 헤더 `Content-Type: video/mp4` · `Cache-Control: public, max-age=31536000, immutable` · 덮어쓰기 없음)
+
+  | 이야기 | 파일 | sha256 | 바이트 | 초 |
+  |---|---|---|---|---|
+  | unit-fit-move-together | i-run-and-i-sit-2d-v2.mp4 | e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2 | 7,035,816 | 32.0 |
+  | unit-fit-big-small | a-horse-and-a-mouse-2d-v1.mp4 | 42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d | 6,431,571 | 34.1 |
+  | unit-fit-my-family | we-are-a-family-2d-v1.mp4 | a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda | 6,429,867 | 29.8 |
+  | unit-fit-dress-up | my-hat-and-my-shoe-2d-v1.mp4 | 137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f | 5,016,820 | 29.6 |
+  | unit-fit-warm-cold | a-hot-cup-2d-v1.mp4 | 52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea | 4,257,629 | 30.0 |
+  | unit-fit-feelings | rain-or-sun-2d-v1.mp4 | 679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217 | 5,895,266 | 31.4 |
+  | **합** | 6편 | — | **35,066,969** | — |
+
+- **되돌리기**: (가) 앱 env `PLAY_STORY_VIDEO_BASE` 를 지운다 — 즉시 · 손실 없음 · 앱은 영상 없이 책으로 바로 간다. (나) 객체 지우기 · (다) 버킷 지우기는 Storage API 로(SQL 아님) — **삭제라 따로 명시 승인**.
+- **영향**: 새 버킷 하나 · 새 객체 6개. 기존 버킷·표는 건드리지 않는다. 공개 읽기라 주소를 아는 누구나 영상을 본다(아이 개인정보 없음 · 직접 만든 그림).
+- **먼저 필요한 것**
+  1. 사용자의 버킷 SQL 승인 + 올리기 승인(Storage 쓰기).
+  2. 6편 권리 확인 — 모두 Play 가 직접 만든 2D 영상(외부 소스 아님)임을 승인 때 한 번 확인.
+  3. 움직임 공장의 「제안 3」(영상 다시 자르기)을 받을지 결정 — 받으면 파일과 sha 가 바뀌므로 그 뒤에 이 목록을 다시 만든다(M5 이야기 날 32% → 약 24%).
+  4. 올린 뒤 공개 주소로 다시 받아 sha 대조 → 개발 서버 env 설정 → 오늘의 책 앞 재생을 브라우저로 확인.
+
+## 2. 10.4 낱말 읽기 확인 표 `play_decode_checks`
+
+- **상태**: 미적용 · 33차 SQL 변경 · 독립 검토 대기. 29차 승인용 해시는 더 이상 유효하지 않다.
+- **목적**: 기록과 별도의 `play_decode_check_issues`에 신뢰할 수 있는 서버가 발급한 낱말과 보기 전체를 고정하고, 정답 위치는 보기에서 계산한다. 제출 함수는 보관된 정답과 답안을 비교해 오답과 정답 수를 계산하고, 제출된 점수·오답과 다르면 거절한다. 보호자는 결과만 읽으며 정답표 접근은 금지한다.
+- **중요 전제**: 발급 함수는 service_role 전용이다. **클라이언트가 보낸 낱말·보기나 정답 위치를 그대로 발급해서는 안 된다.** 인증된 서버가 소유권·기존 기록을 읽고 `pickDecodeItems`로 문항을 직접 복원해야 한다. 서버 전용 문항 복원 함수 `apps/web/src/app/kids/_data/decode-check-issuer.ts`는 구현됐으나, 인증·DB 조회·발급·제출 RPC 연결은 아직 없다. 현재 앱은 기기 저장만 한다.
+- **계획 파일**:
+  - `scripts/db/play-decode-checks/up.sql` — sha256 `dc95c9a91f034d4fb634cf718f40d2a00301dc69de28cb810de82b8692cd017f`
+  - `scripts/db/play-decode-checks/down.sql` — sha256 `a72481c9b9c1952c6eacb6572d3cf3250e1dc82c3ddc3e5cf40c59f615b71e36`
+- **되돌리기**: down은 함수 3개와 결과·발급 표를 지워 저장된 기록을 삭제한다. 별도 명시 승인 필요.
+- **먼저 필요한 것**: 변경된 SQL의 독립 검토, 정확한 SQL 전문과 SHA에 대한 사용자 승인. 서버 경로를 만들 때는 인증·소유권·이전 오답·재전송·동시성 검증이 필요하다. 실제 DB 적용이나 서버 연결은 아직 하지 않았다.
+
+## 3. 출시 이력 `play_bundle_release_log`
+
+- **무엇**: 개발 채널 꾸러미 출시·되돌림을 남기는 표와 트리거.
+- **계획 파일**: `scripts/play/bundle/dev-channel/release-history.sql` — sha256 `2466f904cd212e0ddc18f3307c2fdbabfcb6d8a32e586ca813961930297263e5`
+- **되돌리기**: `release-history.rollback.sql` — sha256 `f29703eb1653bfb5845d8f5aefe6ab05cba996fc2eb3eb367e1efa06405902a8`(DROP — 따로 명시 승인).
+- **상태**: **25차에 적용됨**(PLAN.md 단계 2b). 다시 적용하지 않는다.
+- **먼저 필요한 것**: 없음. 5번 단계 3 이 첫 출시 행을 쓸 때 이 표가 함께 쓰인다.
+
+## 4. R10 첫 읽기 별 — 구매 검사
+
+- **무엇**: 앱은 기준일(KST 2026-12-26)부터 「처음 끝까지 읽은 한 번만」 책 별을 준다(`rewards.ts` `FIRST_READ_STARS_FROM`). DB 의 두 쓰기 함수(`kids_rewards_write` · `play_rewards_write`)는 구매 분기에서 아직 옛 규칙(책×날짜)으로 센다 — 이대로면 다시 읽기 별로 산 물건 때문에 앱이 `spent > earned` 로 깨질 수 있다. 새 helper `play_book_stars` 를 두고 두 함수의 구매 확인이 그것을 부르게 한다. 근거·파일 고르기 표: `scripts/db/r10-first-read-stars/README.md`. 27차 대조에서 옛·새 규칙 합 72 = 72(기준일 전 기록만 있는 지금은 별 수가 같다).
+- **계획 파일**(단계 2 가 적용됐으므로 `-after-dev-channel` 판만 쓴다)
+  - `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` — sha256 `0fccea136c1b01ae0868479ca94bb384254b4dac13671478b7144e3aa58f41a2`
+  - `down-after-dev-channel.sql` — sha256 `4e4651c21d5a3f45756e6e5a60c69c1ec69a7d0ebf4778246932287ee7b17178`
+  - (쓰지 않음) `up.sql` ebc1c3c62352f7b0e9f4ca6c0d67648c618e137c4ebac459a0b75d0874e74307 · `down.sql` 78993f97d4f8fbcb6de32ac82316b9eb2e6bd2f79610aa1d25e7f2fe778b49e5 — 개발 채널 함수가 들어가기 전 판
+- **되돌리기**: down 판 — 안의 `DROP FUNCTION` 은 **따로 명시 승인**. `play_record_book_read` 는 바꾸지 않는다.
+- **영향**: 함수 정의만 바뀐다. 표·행은 그대로.
+- **먼저 필요한 것**
+  1. 사용자 승인(SQL 전문 + 위 sha).
+  2. 적용 직전 `md5(prosrc)` 로 `play_rewards_write` = `a9eb675ba7c60da7b90ef03e9dff5066`(개발 채널 판)인지 확인 — 아니면 README 표대로 다른 파일.
+  3. 적용 앞뒤로 같은 아이 표본의 별 합을 재서 실DB 에서 같은지 다시 확인.
+  4. 실제 출시일로 기준일을 옮긴다면 앱 상수와 helper 리터럴을 같은 커밋에서(앞당기지 않는다).
+
+## 5. 섬 2 개발 채널 열기 단계표
+
+> 39차: 아래 기존 manifest는 38차 그림·뜻 불일치로 불합격이다. 수정 후보와 독립 재검수 상태는 이 절의 39차 항목을 본다. 기존 후보로 발행 SQL을 만들지 않는다.
+
+계획 정본: `scripts/play/bundle/dev-channel/PLAN.md` §4. 기본 채널 행과 `colors-race-01-release@1` 은 건드리지 않는다.
+
+| 단계 | 파일 | sha256 | 상태 |
+|---|---|---|---|
+| 1 | ddl.sql | fd4857d5c8bf119166f4f70a0baff3ee3a73c6ebe53db7c3936f3cedd9c20ae6 | 적용됨 |
+| 1 되돌리기 | rollback.sql | 3a6e21922ac5910fbd5298cf9a03638df1db608b606225f4c599cad735f1b235 | — |
+| 2 | functions.sql | 3352e7580210c1401f49a476d4b89b0b97c9314f8918f53e0d0670509f9c7811 | 적용됨 |
+| 2 되돌리기 | functions.rollback.sql | 75365484fb1cb2a961638f204aaf636a9dc1a5adf168b2d90e3b83db91ab07ea | — |
+| 2b | release-history.sql | 2466f904cd212e0ddc18f3307c2fdbabfcb6d8a32e586ca813961930297263e5 | 적용됨 |
+| 3 | release.sql | **아직 없음** — 틀 `release.sql.template` d3d4a387a4d01e76f2c3662d904c855e1d2c29d9313ef147bb53e20fc2b0fc5c | 막힘 |
+| 4 | dev-children.sql | 129d045e4b2f3a0766a7b646718f3f7e78432decf809cf3f1d16a849dc87f302 | 대기 |
+| 4 되돌리기 | dev-children.rollback.sql | 2fb9239b91323fe799b0a90dfba1ca950ffa0449885f973a35e72687039b6a32 | — |
+| 5 | assign-da.sql | 6b28df6b1570a91b259ed0c5bbcd2e82acb3a718f469b6f12cf56338724921b0 | 대기 |
+| 5 되돌리기 | assign-da.rollback.sql | 30ec039f81cb5987bc5254974776a889bcf92c25631b1c0179095e1eaae32a3d | — |
+| 꾸러미 | manifest 파일 | 5d39eacb9503dd96d4e13325a93234eca52e0fffa89e70a823ad9e28f561e815 | manifest 안 sha c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c |
+
+- **되돌리기**: 단계마다 위 rollback 파일. DROP·행 지우기가 든 것은 **따로 명시 승인**.
+- **영향**: 단계 3 은 영구 꾸러미 행 하나를 쓴다. 단계 4·5 는 개발 아이 계정만 개발 채널에 붙인다(실아이 0).
+- **먼저 필요한 것**
+  1. 단계 3: 아래 34차 근거에 명시한 미완료 검수를 현재 manifest SHA에 묶어 마친 뒤에만 틀에서 `release.sql`과 SHA를 만든다.
+  2. `bundle-server.ts`에 비운영 `PLAY_DEV_BUNDLE_CHANNEL` 및 `play_active_manifest(child)` 연결이 이미 있다. 개발 환경 설정·아이 배정과 실제 경로 검증은 별도다.
+  3. 단계 3 → 4 → 5 순서. 각 단계 승인은 따로.
+
+### 34차 발행 전 확인 (2026-12-26)
+
+- 대상 manifest 파일 SHA256 `5d39eacb9503dd96d4e13325a93234eca52e0fffa89e70a823ad9e28f561e815`, 내부 정규화 SHA256 `c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c`. 이전 검수는 다른 SHA에 대한 AI 검수이므로 이 파일의 통과로 이전하지 않는다.
+- 다섯 독립 검수 항목은 모두 **통과 미확정**: `word_picture`(좌표·시트 부분 확인, 전체 대응 미완), `audio`(파일·대본·일부 해시 확인, 실제 청취 미완), `unique_answers`(150개 퀴즈 선택지 확인, 활동 전체와 화면 무작위화 미완), `child_safety`(전체 내용 미검토), `character_style`(최종 그림 전수 및 R17 미검토). 확인하지 않은 것을 통과로 쓰지 않는다.
+- 읽기 전용 DB 확인: 기본 활성 꾸러미는 섬 1, 개발 채널 행과 개발 아이 배정은 각각 0. 섬 2 이야기 최신판의 개발 공개 표시는 27/30. 3편에 각 한 문장씩 또렷한 낭독 메타데이터가 없다. 이 확인은 재생·음질·실아이 학습을 보증하지 않는다.
+- `play_bundle_release_log`가 실제 이력 표다. `release.sql`은 아직 없으며 SHA도 없다. 독립 검수 후 SQL 전문·정확한 SHA·영향·복구를 제출하고 승인받는다. 개발 아이 배정은 별도 SQL·별도 승인이다. DB·Storage 쓰기는 하지 않았다.
+- 35차 추가 근거: 동일 파일 SHA의 30유닛·150코스 참조와 900활동·150퀴즈 문항의 기계적 정답·보기·순서 검사를 회귀 시험으로 남겼다(4개 통과). 앱 준비 계약도 후보 낱말로 만든 시험용 허용 목록을 사용해 통과했으며 실환경 허용 목록이나 안전성의 증거는 아니다. 시각 의미·음성 청취·안전·화면 보기 순서는 이 시험 범위가 아니므로 다섯 검수 통과나 발행 승인이 아니다. 35차 당시 퀴즈의 공개 투영과 화면은 저장된 보기 순서를 유지했다(40차에 화면 순서 보완).
+### 38차 독립 검수: 발행 차단 결함
+
+- 현재 manifest 파일 SHA256 `5d39eacb9503dd96d4e13325a93234eca52e0fffa89e70a823ad9e28f561e815`, 정규화 SHA256 `c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c`의 **`word_picture` 불합격**. `bat`은 뜻 방망이이나 표시 그림은 박쥐(`words-10.webp`, 1행 2열, 파일 SHA256 `e9f0ffd0d6036b5f86a9f2c6bed388f1c8e2840d1f92e7d66c55a9899795bde2`); `top`은 뜻 꼭대기이나 그림은 팽이(`words-11.webp`, 1행 1열, SHA256 `d52cdad06ecf2c1e03063707eb834f1104e66e90a785da6089d8d3d80e79985a`). 실제 표시 경로는 이 두 그림판을 대체하지 않는다.
+- `audio`, `unique_answers`, `child_safety`, `character_style`는 전체 통과 미확정. 기계적 보기 검사 통과를 그림 의미나 선택지의 시각적 구별 통과로 전용하지 않는다.
+- 기존 뜻을 유지하면 두 그림 칸을 교체하고 표시 파일 SHA를 다시 묶는다. 그림을 유지하고 뜻을 바꾸는 대안은 교육과정과 활동·퀴즈·그림책 설명·이야기의 의미를 함께 재검토해야 한다. 어느 방안이든 콘텐츠 제작과 다른 검수자가 최종 후보와 표시 파일 SHA를 검수하고 다섯 항목을 모두 마쳐야 `release.sql`을 생성한다. 현재 승인 요청이나 DB·Storage 쓰기는 없다.
+### 39차: 동음이의어 수정 후보 — 검수 전
+
+- 새 로컬 후보 `scripts/play/bundle/dev-channel/letter-island-release.sense-fix.manifest.json`: 파일 SHA256 `8a3beaac92283c129a940000539b26c1b6270c3fe29c76cb57c9967050dbeb23`, 키 정렬 JSON SHA256 `3c473d16634def4b68e4e87a87507244b1c25b1be9b955187e8464fb084d73d9`.
+- `bat`의 뜻을 박쥐, `top`의 뜻을 팽이로 바꿔 기존 그림과 맞추었다. 원본 대비 섬 2 낱말 뜻 30곳과 그림책 대체 설명 10곳만 바뀌었고, 코스 생성기도 같은 뜻으로 고쳤다. 원본 manifest와 그림판은 보존했다. 관련 이야기 문맥과 두 이미지의 의미는 39차 진행 기록 참조.
+- 이 세션이 수정 후보를 제작했다. 기존 SHA의 불합격 및 이전 AI 검수는 새 SHA의 판정이 아니며, 제작과 다른 검수자가 실제 그림 파일 SHA와 새 manifest SHA에 묶어 5축을 새로 확인해야 한다. 실제 이야기 그림·음성·아이 화면은 미확인. 지금은 `release.sql`·그 SHA·사용자 발행 승인 모두 없으며, 개발 아이 배정은 별도 범위다.
+- 40차 추가 확인: 수정 후보의 섬 2 낱말 228개 전부에 개발 DB상 V0·kid_safe=true 표시가 있다(읽기 전용). 동음이의어의 뜻별 안전이나 5축 독립 검수의 통과는 아니다. 퀴즈 보기의 고정된 세 순환 패턴을 화면 시작 시 문항별 섞기로 보완했다. 이 세션은 후보와 화면 수정 제작자이므로 해당 결과의 독립 검수를 대체하지 않는다.

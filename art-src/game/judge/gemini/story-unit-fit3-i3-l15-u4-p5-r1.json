@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u4-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화(sun)와 일치하는 노란 종이 해가 하늘과 풀밭 배경 위에 단독으로 깔끔하게 표현되어 문장 및 지침 조건을 완벽히 충족합니다.",
+    "seen": [
+      "yellow paper sun 1"
+    ],
+    "gaze": "인물이나 동물이 없어 시선 해당 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:33:32.094Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p5.r1.png",
+    "image_sha256": "3a60708afe79acc7151dce27a7abb7ab7a3093b79bf3fafb19b2337492ab907f",
+    "seconds": 7,
+    "tokens": 10989
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "story-unit-fit3-i3-l15-u6-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "연두 풀밭·하늘색 하늘 가운데 크림색 벽·빨간 세모 지붕·닫힌 나무 문·둥근 창(안이 비어 보임) 집 하나가 크게 서 있다. 창으로 보이는 파티·풍선·두 번째 집·인물·글자 없음(「our party」는 안에서 시작할 일이라 목록대로 집만 그림).",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "집 1(빨간 지붕, 닫힌 문 1, 창 1)"
+    ],
+    "gaze": "인물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u6/p8.r1.png",
+    "image_sha256": "0972ffff1796a6fed7821b2f4cdf9c4f4338fc671460034d35e14eea7a4b901f",
+    "list": {
+      "must": [
+        "exactly one small house with a red roof and a closed door"
+      ],
+      "not": [
+        "party scene visible through the window",
+        "balloons or banners",
+        "a second house",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "sun = the sun master (flat paper object, only on page 1)",
+        "bag = the bag master shape, colored all teal",
+        "juice = one clear paper glass of orange juice (no watermelon)",
+        "pizza = the pizza master, one slice",
+        "guitar = the guitar master",
+        "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+        "rain = the rain master (gray cloud with raindrops)",
+        "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+        "place = the same light-green paper meadow on every page; no party decorations, no market",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "토끼는 어느 그림에 있었나요?",
+      "target": "rabbit",
+      "choicePages": [
+        4,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

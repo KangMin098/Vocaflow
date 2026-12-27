@@ -1,0 +1,43 @@
+{
+  "story-unit-fit3-i3-l15-u4-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 완벽히 동일한 모양의 노란 새 한 마리가 화면 중앙에 깔끔하고 선명한 종이 공예 질감으로 잘 표현되었습니다.",
+    "seen": [
+      "노란 새 1마리",
+      "연두색 잔디 바닥",
+      "하늘색 배경"
+    ],
+    "gaze": "노란 새가 오른쪽 앞을 부드럽게 바라보고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:33:23.540Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u4/p4.r1.png",
+    "image_sha256": "9502f6180e9c3f4e113510d36ec06b903310db0a132f35db934f746bd9fba0ac",
+    "seconds": 8,
+    "tokens": 10974
+  }
+}

@@ -6,7 +6,7 @@ import { projectGuardianPreview } from '@/lib/play-content/guardian-preview'
 import { loadKidsCourse, loadKidsCourses } from './load-course'
 import { loadKidsAccount } from './profiles'
 import { loadKidsProgress } from '../actions'
-import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
+import { kidsCurriculumContext, kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled, loadKidsRewards } from './rewards-server'
 import { loadKidsLibrary } from './library'
 import { playBundlesEnabled, loadPlayCatalog } from './bundle-server'
@@ -17,7 +17,8 @@ import { projectPlayMagazine } from './magazine'
 import { loadPublishedPlayStories } from './published-stories'
 import { loadPlayOriginalBooks } from './original-books'
 import { loadPlayGrowthHub, loadPlayReview } from './word-memory-server'
-import { loadTodayBookFor } from './today-book-server'
+import { loadDayBookFor } from './today-book-server'
+import { island2CompletedCourses } from '@/lib/play-content/island2-speech-practice'
 
 export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const account = await loadKidsAccount()
@@ -28,19 +29,22 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
     return { mode: 'legacy', ...base, availability, initialProgress }
   }
   const curriculum = account.selectedId ? await loadKidsCurriculum(account.selectedId) : undefined
-  const availability = curriculum?.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(curriculum?.courseId ?? undefined, curriculum?.courseRevision)
+  const availability = curriculum?.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(curriculum?.courseId ?? undefined, curriculum?.courseRevision, account.selectedId ?? undefined)
   const child = account.selectedId
-  const books = curriculum && child ? await loadKidsLibrary(curriculum) : []
+  const books = curriculum && child ? await loadKidsLibrary(curriculum, child) : []
   const expansionState = playBundlesEnabled() && child ? await loadPlayExpansion(child) : null
-  const publicCatalog = expansionState?.available ? await loadPlayCatalog() : null
-  const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id)) : []
+  const publicCatalog = expansionState?.available && child ? await loadPlayCatalog(child) : null
+  const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id), undefined, child ?? undefined) : []
+  // 기록을 못 읽으면 연습 과제도 만들지 않는다. 서버가 확인한 완료 코스와 같은 개정만 쓴다.
+  const speechPracticeCourses = child && publicCatalog ? await kidsCurriculumContext(child, now)
+    .then(context => island2CompletedCourses(context.catalog?.islands ?? [], previewCourses, context.progress)).catch(() => []) : []
   const magazineWords = Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values())
   const worksheets = child && expansionState?.available ? await loadPlayWorksheets(child) : undefined
   const stories = child && expansionState?.available ? await loadPublishedPlayStories(child) : []
   const review = child && expansionState?.available ? await loadPlayReview(child, now) : undefined
   const expansion = child && expansionState?.available && publicCatalog ? {
     childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
-    words: magazineWords, stories, practiceCourses: previewCourses, reviewWeek: review?.week ?? [],
+    words: magazineWords, stories, practiceCourses: previewCourses, speechPracticeCourses, reviewWeek: review?.week ?? [],
     magazine: projectPlayMagazine(books, magazineWords, worksheets, now, stories),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,
@@ -51,11 +55,13 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const rewardsEnabled = kidsRewardsEnabled() && !!child
   // 나무와 다시 떠올리기 정답 누계는 같은 소유 확인 한 번으로 함께 읽는다(왕복을 늘리지 않는다).
   const hub = child ? await loadPlayGrowthHub(child, now) : { growth: null, recallCorrect: null }
+  // 오늘의 책 홈 첫 순서(§3.2 하루 순서)와 구간 가의 그림 산책 후보(계약 판 10). 실패해도 홈은 연다.
+  const day = child && curriculum && curriculum.status !== 'unavailable' ? await loadDayBookFor('home', child, now).catch(() => null) : null
   return {
     mode: 'curriculum', ...base, availability, curriculum, books, originals, expansion, review, rewardsEnabled,
     growth: hub.growth, recallCorrect: hub.recallCorrect,
     rewards: rewardsEnabled && child ? await loadKidsRewards(child) : undefined,
-    // 예산 15분: 어제 코스 뒤 못 읽은 오늘의 책을 오늘 첫 순서로(§5.2). 실패해도 홈은 연다.
-    todayBook: child && curriculum && curriculum.status !== 'unavailable' ? await loadTodayBookFor('home', child, now).catch(() => null) : null,
+    todayBook: day?.todayBook ?? null,
+    pictureWalks: day?.pictureWalks ?? [],
   }
 }

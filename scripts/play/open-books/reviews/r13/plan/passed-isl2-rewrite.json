@@ -1,0 +1,495 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "round": "play-open-books-r13",
+ "source_file": "scripts/play/open-books/reviews/r12/unit-fit2-held-rewrite-stories.json",
+ "source_file_sha256": "b849a1461f63710a4481e7635a3e6021fe651e8b47f7ee57c04fb41f55b5d1e8",
+ "reviews_file": "scripts/play/open-books/reviews/r12/unit-fit2-held-rewrite-reviews.json",
+ "reviews_file_sha256": "12bd8110c7a0d6cd862649f3c052dc49e355d9142c882bd4a6ca6d95e9875b84",
+ "island": 2,
+ "review_kind": "ai_review",
+ "reviewers": [
+  "claude-opus-5-5",
+  "GPT-6 Codex"
+ ],
+ "stories": [
+  {
+   "id": "unit-fit2-i2-l07-u1",
+   "unitNo": 7,
+   "unit": "i2-l07-u1",
+   "title": "The King and the Camp",
+   "title_ko": "임금님과 캠프",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "king"
+      ]
+     },
+     "text": "I see a king. He is a happy king."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "coat"
+      ]
+     },
+     "text": "Here is a coat. It is a blue coat."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "camera"
+      ]
+     },
+     "text": "Here is a camera. It is blue."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "candy"
+      ]
+     },
+     "text": "I see candy. It is pink and yellow."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "card"
+      ]
+     },
+     "text": "Here is a card. It is red and pink."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "key"
+      ]
+     },
+     "text": "Here is a key. It is a yellow key."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "kitchen"
+      ]
+     },
+     "text": "I see a kitchen. Is a cake here?"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "kitchen",
+       "cake"
+      ]
+     },
+     "text": "I see the kitchen and a cake."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "tent",
+       "camp"
+      ]
+     },
+     "text": "Here is the camp. I see a yellow tent."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "king",
+       "tent"
+      ]
+     },
+     "text": "I see the king and a tent. He is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "열쇠는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Here is a key."
+    }
+   },
+   "why_pictures": "1 king 칸=웃는 왕 · 2 coat 칸=파란 외투 · 3 camera 칸=파란 사진기 · 4 candy 칸=분홍·노랑 사탕 · 5 card 칸=빨간 하트·분홍 뒷면 카드 · 6 key 칸=노란 열쇠 · 7 kitchen 칸=부엌(케이크 없음 → 물음) · 8 kitchen·cake 두 칸(둘 다 보인다만) · 9 tent·camp 두 칸=노란 텐트와 모닥불 · 10 king·tent 두 칸(둘 다 보인다만), 웃는 왕(He is happy)",
+   "changes": "2~7쪽 his(왕 소유) 모두 삭제 → Here is a coat/a camera/a key, I see candy, a card(빨강·분홍), a kitchen — 떨어진 왕 카드와 물건 카드 사이 소유를 말하지 않음; 5쪽 It is his card → 카드 실제 색",
+   "review": {
+    "kind": "ai_review",
+    "round": 1,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 186,
+   "first_unit": "섬2-7",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l07-u2",
+   "unitNo": 8,
+   "unit": "i2-l07-u2",
+   "title": "The Elephant and Me",
+   "title_ko": "코끼리와 나",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "elephant"
+      ]
+     },
+     "text": "I see an elephant. It is a happy elephant."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "exercise"
+      ]
+     },
+     "text": "He can exercise. He is happy!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "elephant"
+      ]
+     },
+     "text": "I see the elephant. I see its ears and eyes."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "run"
+      ]
+     },
+     "text": "He can run. He runs and runs!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "run",
+       "end"
+      ]
+     },
+     "text": "He can run. I see the end!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "water"
+      ]
+     },
+     "text": "I see a cup of water. The water is blue."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "He can sleep. The end!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "결승 깃발은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "picture",
+     "quote": "I see the end!"
+    }
+   },
+   "why_pictures": "화자 I = 그림 밖 관찰자 하나 · 1 elephant 칸=웃는 코끼리(happy) · 2 exercise 칸=두 팔을 든 웃는 남자아이(He) · 3 elephant 칸=코끼리의 귀와 눈이 보임(크기 말 없음) · 4 run 칸=달리는 남자아이(He) · 5 run·end 두 칸=달리는 아이와 체크 결승 깃발(둘 다 보인다만) · 6 water 칸=파란 물이 든 컵 · 7 sleep 칸=잠든 남자아이, 책 끝맺음 The end!",
+   "changes": "5쪽 코끼리·깃발 두 카드의 「코끼리가 끝에 있다」 위치 관계 삭제 → run·end 두 카드에 I can run. I see the end!(결승점이 보인다만); 깃발 하나를 Here is the end 로 가리키던 어색한 문장 삭제; 제목 The Elephant at the End(위치 관계)를 The Elephant and Me 로 | 2차: 6쪽 It is my water!(그림 단서 없는 소유) → The water is blue. | 3차: 화자를 그림 밖 관찰자로 통일 — 2·4·5·7쪽 I can … → He can …(그림 속 남자아이), 2쪽 My arms are up!(소유) → He is happy!, 3쪽 Its ears are big!(비교 대상 없는 크기) → I see its ears and eyes.",
+   "review": {
+    "kind": "ai_review",
+    "round": 3,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6 (Codex)"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 191,
+   "first_unit": "섬2-8",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l08-u4",
+   "unitNo": 16,
+   "unit": "i2-l08-u4",
+   "title": "The Lion and the Letter",
+   "title_ko": "사자와 편지",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "letter"
+      ]
+     },
+     "text": "Here is a letter!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "farm"
+      ]
+     },
+     "text": "Is the lion at the farm? I see green grass."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "lady"
+      ]
+     },
+     "text": "Is the lion here? I see a lady."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "lady"
+      ]
+     },
+     "text": "The lady is happy. I see a yellow hat."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "lake"
+      ]
+     },
+     "text": "Is the lion at the lake? I see a blue lake."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "fire"
+      ]
+     },
+     "text": "Is the lion at the fire? The fire is hot!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "food"
+      ]
+     },
+     "text": "I see food. I see rice and an egg."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "lion"
+      ]
+     },
+     "text": "Here is the lion! The lion is happy."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "lion",
+       "letter"
+      ]
+     },
+     "text": "I see the lion and the letter."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "face"
+      ]
+     },
+     "text": "I see a face. It is a happy face!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "불은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Is the lion at the fire? The fire is hot!"
+    }
+   },
+   "why_pictures": "1 편지 봉투 카드(크기 말 없음) · 2 빨간 헛간 아래 초록 풀이 보이는 농장 카드 · 3,4 노란 모자 쓴 웃는 여자 카드 · 5 파란 호수 카드 · 6 모닥불 카드(뜨거움은 불 카드 쪽) · 7 밥·달걀이 있는 음식 접시 카드 · 8 웃는 사자 카드 · 9 사자와 편지 두 카드(둘 다 보임만) · 10 웃는 아이 얼굴 카드 하나(주어 It = 그 얼굴)",
+   "changes": "10쪽 We are happy!(여러 사람) 삭제 → I see a face. It is a happy face! — 얼굴 하나에 주어를 맞춤 | 2차: 1쪽 It is small.(비교 대상 없는 크기) 삭제 → Here is a letter!",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 231,
+   "first_unit": "섬2-16",
+   "unit_match": true
+  },
+  {
+   "id": "unit-fit2-i2-l10-u5",
+   "unitNo": 29,
+   "unit": "i2-l10-u5",
+   "title": "Sell, Sell, Sell!",
+   "title_ko": "팔아요, 팔아요!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sell"
+      ]
+     },
+     "text": "The boy can sell juice. The girl is happy."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "pen"
+      ]
+     },
+     "text": "I see a pen. It is a blue pen."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bell"
+      ]
+     },
+     "text": "I see a bell. It is a yellow bell."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "neck"
+      ]
+     },
+     "text": "I see a neck! It is yellow and brown."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tell"
+      ]
+     },
+     "text": "I see two boys. The boy in blue is happy!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "wet"
+      ]
+     },
+     "text": "I see rain and a boy. He is wet."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "wet"
+      ]
+     },
+     "text": "He is wet, but he is happy!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "종은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a bell. It is a yellow bell."
+    }
+   },
+   "why_pictures": "1 sell 카드=가판대에서 주스를 파는 남자아이와 웃는 여자아이 · 2 pen 카드=파란 펜 · 3 bell 카드=노란 종 · 4 neck 카드=노랑·갈색 무늬 기린 목(크기 형용사 없이 색만) · 5 tell 카드=귓속말하는 남자아이 둘(파란 옷 아이가 웃음) · 6~7 wet 카드=빗방울 속 우산 든 웃는 남자아이",
+   "changes": "4쪽 big neck(어색한 형용사) 삭제 — long 이 learned_through 에 없어 I see a neck! It is yellow and brown. 으로 바꿈 | 2차: 2·3쪽 Can he sell a pen/bell?(그 쪽에 없는 he·그림으로 답 못 하는 물음) → I see a pen. It is a blue pen. / I see a bell. It is a yellow bell.",
+   "review": {
+    "kind": "ai_review",
+    "round": 2,
+    "models": [
+     "claude-opus-5-5",
+     "GPT-6"
+    ],
+    "reviewers": [
+     "claude-opus-5-5",
+     "GPT-6 Codex"
+    ],
+    "writer": "claude-opus-5-5"
+   },
+   "first_course": 296,
+   "first_unit": "섬2-29",
+   "unit_match": true
+  }
+ ]
+}

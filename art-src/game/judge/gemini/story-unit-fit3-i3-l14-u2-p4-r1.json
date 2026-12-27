@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l14-u2-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "bread 1",
+    "fix": null,
+    "note": "원화와 완벽히 일치하는 식빵 한 조각이 모래사장에 정갈하게 배치되어 있으며, 앞 쪽의 바다·하늘 배경 및 종이 공예 질감과도 완벽히 부합합니다.",
+    "seen": [
+      "bread 1",
+      "sand beach 1",
+      "layered paper sea 1",
+      "sky 1"
+    ],
+    "gaze": "인물 없음(정물 중심)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:13:57.267Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p4.r1.png",
+    "image_sha256": "bf9cd692dd704466520e992ee7b1d1cd1be65b5d2624d925575cc3d43d209171",
+    "seconds": 16,
+    "tokens": 10830
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "story-unit-fit3-i3-l13-u5-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "원화와 일치하는 아홀로틀 소년(파란 상·하의)과 소녀(노란 원피스)가 양옆에 나란히 서 있으며, 양쪽 모두 아가미가 정확히 3쌍씩이고 공이나 기타 불필요한 요소 없이 문장과 잘 맞습니다.",
+    "seen": [
+      "boy axolotl 1",
+      "girl axolotl 1",
+      "grass field",
+      "apricot sky"
+    ],
+    "gaze": "소년과 소녀 아홀로틀이 정면을 보며 웃고 있음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:42:52.990Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l13-u5/p2.r1.png",
+    "image_sha256": "3217ca16a5e4c8e578db8df7f7385a4e0000a48c7118e656e4b7f1a783b8dcb0",
+    "seconds": 8,
+    "tokens": 12229
+  }
+}

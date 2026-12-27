@@ -27,7 +27,7 @@ describe('growth coaching UI', () => {
   it('suggests the smallest branch and shows the weekly goal', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={g(8, 0, 3)} />))
     expect(host.querySelector('.play-growth-suggest')!.getAttribute('data-skill')).toBe('speak')
-    expect(host.textContent).toContain('이번 주 목표 달성!')
+    expect(host.textContent).toContain('Goal done!')
   })
   it('shows a four-week trend with numbers, not color alone', async () => {
     const weeks = [0, 1, 2, 3].map(i => ({ start: i * 7, skills: { listen: i, speak: 0, read: 2, write: 1 }, listening: i === 3 ? 80 : null }))

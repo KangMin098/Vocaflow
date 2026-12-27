@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l15-u3-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화(shoe master)와 동일한 형태의 노란 신발 한 짝이 앞선 통과 쪽(p1)과 동일한 연두색 잔디 및 하늘 배경 가운데에 단독으로 정확하게 표현되었습니다.",
+    "seen": [
+      "yellow shoe 1"
+    ],
+    "gaze": "사물 단독 그림으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:21:28.152Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u3/p3.r1.png",
+    "image_sha256": "6554a84834a52c5e2759bd3391d7ea7582806c2e2b9a41cdf65c3006ecc75236",
+    "seconds": 9,
+    "tokens": 11108
+  }
+}

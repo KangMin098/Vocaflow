@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-hands-help-p5.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Keep Pip’s exact reference proportions, with a rounded upper body and a thick curled tail clearly visible behind it. Show one arm and one hand reaching toward the cake, with the other arm hidden; match the cake master’s shape, proportions, and colors exactly, and keep the scene to Pip, the cake, and its small wooden table.",
+    "note": "종이 결·두께와 빛은 기준 재료에 가깝고 글자나 잘림은 없습니다. 아가미는 양쪽 세 가닥씩 보이지만, 핍의 몸 비율과 꼬리 표현이 기준 핍과 다르고 문장에 없는 꼬리·모자·옷·나침반이 보여 sentence도 false입니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

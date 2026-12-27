@@ -10,15 +10,14 @@ export interface PlayGuideMailCardProps { title: string; en: string; pipKo: stri
 export function PlayGuideMailCard({ title, en, pipKo, done, reply, onDidIt }: PlayGuideMailCardProps) {
   const [sent, setSent] = useState(false)
   const isDone = done || sent
-  // 핍 한국어 줄은 서버가 섬 4부터만 채운다(koreanChildText) — 그 전 섬에서는 버튼·완료 표시도 아이콘으로
-  const korean = pipKo.length > 0
+  // 핍 한국어 줄(서버가 섬 4부터만 채운다)·보호자 한마디는 화면 읽기로만 — 보이는 것은 영어 한 줄과 아이콘(방법 정렬 3차 §5).
   return <article className="guide-mail-card" data-done={isDone || undefined} aria-label={`${title} 집에서 해 볼 일${isDone ? ', 한 일' : ''}`}>
     <Mail size={36} aria-hidden className="guide-mail-icon" />
-    {pipKo && <p className="guide-mail-pip break-keep">{pipKo}</p>}
+    {pipKo && <p className="guide-mail-pip kids-sr">{pipKo}</p>}
     <p className="guide-mail-en" lang="en">{en}</p>
-    {reply && <p className="guide-mail-reply break-keep" aria-label="보호자의 한마디"><Heart size={20} aria-hidden /> {reply}</p>}
+    {reply && <p className="guide-mail-reply"><Heart size={20} aria-hidden /><span className="kids-sr">보호자의 한마디 {reply}</span></p>}
     {isDone
-      ? <span className="guide-mail-done break-keep" aria-label="한 일"><Check size={22} aria-hidden />{korean && ' 한 일'}</span>
-      : <button type="button" className="kids-button guide-mail-didit break-keep" aria-label="해 봤어요" onClick={() => { setSent(true); onDidIt() }}>{korean ? '해 봤어요' : <Hand size={30} aria-hidden />}</button>}
+      ? <span className="guide-mail-done break-keep" aria-label="한 일"><Check size={22} aria-hidden /></span>
+      : <button type="button" className="kids-button guide-mail-didit break-keep" aria-label="해 봤어요" onClick={() => { setSent(true); onDidIt() }}><Hand size={30} aria-hidden /></button>}
   </article>
 }

@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "date": "2026-12-25",
+    "table": "r16 gaze_ok 다시 보기(통과 쪽 · 동작 대상 있는 문장)"
+  },
+  "pages": [
+    {
+      "page": "u1-p1",
+      "image": "story/unit-fit3-i3-l11-u1/p1.png",
+      "image_sha256": "a44f608199a23d03e6e591bc9d4202332dfe73762f75b5559680f6b5e7599bd9",
+      "gaze_ok": true,
+      "gaze": "Dad 가 부두 끝에서 몸과 머리를 3/4 오른쪽 바다 쪽으로 돌려 수평선을 내다봄. 얼굴이 꽤 정면에 가까운 3/4 이지만 눈·입이 오른쪽으로 쏠려 있어 보는 사람을 정면으로 보지는 않음",
+      "fix": null
+    },
+    {
+      "page": "u1-p9",
+      "image": "story/unit-fit3-i3-l11-u1/p9.png",
+      "image_sha256": "9aea7e2833a1310a511cbb9252e120861b08b1c113ac50f75fa3268f9013c6a4",
+      "gaze_ok": true,
+      "gaze": "Dad(왼쪽)가 머리·몸을 오른쪽으로 돌려 오른쪽 배(돛 높이) 쪽을 봄. 머리가 아래로 기울진 않았으나 시선 높이가 돛과 맞아 대상 쪽",
+      "fix": null
+    },
+    {
+      "page": "u2-p8",
+      "image": "story/unit-fit3-i3-l11-u2/p8.png",
+      "image_sha256": "b72b9032edd3a6a66a16126bf6fbd430c9541d3df1fe6151b06d95f5c908356f",
+      "gaze_ok": true,
+      "gaze": "Mom 이 손을 턱에 대고 머리를 오른쪽 아래로 돌려 앞의 케이크 쪽을 봄. 눈동자는 수평에 가깝지만 머리 방향이 케이크 쪽이고 정면 응시 아님",
+      "fix": null
+    },
+    {
+      "page": "u5-p2",
+      "image": "story/unit-fit3-i3-l11-u5/p2.png",
+      "image_sha256": "e7b72801de1ca5487a73c5a80e1729ff247afa4224fa1058febc17a57838b55b",
+      "gaze_ok": true,
+      "gaze": "개가 몸과 머리를 오른쪽으로 돌리고 머리를 약간 숙여 오른쪽 아래 공 쪽을 봄",
+      "fix": null
+    },
+    {
+      "page": "u5-p4",
+      "image": "story/unit-fit3-i3-l11-u5/p4.png",
+      "image_sha256": "85f49c0b40ce99eebe1136e7c3d8f2d0a3a26d1c58a2412c0d4c3bf4abe57bde",
+      "gaze_ok": true,
+      "gaze": "오리가 머리·부리를 왼쪽 공 쪽으로 돌림. 부리는 수평이라 공(아래 왼쪽)보다 살짝 위를 향하지만 정면 응시 아님 — 머리를 조금 더 숙이면 더 좋음",
+      "fix": null
+    },
+    {
+      "page": "u5-p5",
+      "image": "story/unit-fit3-i3-l11-u5/p5.png",
+      "image_sha256": "af8908040389aae231cb06e8494d942887f2ef74e36130f13271df7fa31525b0",
+      "gaze_ok": true,
+      "gaze": "돼지가 왼쪽 옆모습으로 서서 주둥이·눈이 왼쪽 공을 향함",
+      "fix": null
+    },
+    {
+      "page": "u5-p6",
+      "image": "story/unit-fit3-i3-l11-u5/p6.png",
+      "image_sha256": "711902cf19db98ae89cfe89d9e68555465d5926177548f134a15db0e4ce1c673",
+      "gaze_ok": false,
+      "gaze": "말이 몸은 오른쪽, 머리는 3/4 로 보는 사람 쪽에 가깝게 돌려 눈높이 그대로 오른쪽 허공을 봄. 공은 오른쪽 아래 멀리 땅에 있어 시선선이 공 훨씬 위로 지나감 — 공을 보고 있다고 읽히지 않음",
+      "fix": "The horse turns its head toward the soccer ball on the lower right, neck lowered and muzzle pointing down at the ball, eyes clearly looking at the ball, not at the viewer."
+    },
+    {
+      "page": "u5-p7",
+      "image": "story/unit-fit3-i3-l11-u5/p7.png",
+      "image_sha256": "79d07894401aedc61df0f0a736e928996461f420e2ce99a642c8bc779f700d0e",
+      "gaze_ok": true,
+      "gaze": "말이 고개를 숙여 바로 앞 왼쪽 아래 공을 내려다봄",
+      "fix": null
+    },
+    {
+      "page": "u5-p8",
+      "image": "story/unit-fit3-i3-l11-u5/p8.png",
+      "image_sha256": "a78efe7df7bb9fe36179a0b4bb63c1f00a45d4c145693a7a7cac58dc36e26eda",
+      "gaze_ok": true,
+      "gaze": "말(왼쪽)이 머리를 오른쪽으로 돌려 비슷한 높이의 오른쪽 메달 쪽을 봄",
+      "fix": null
+    }
+  ]
+}

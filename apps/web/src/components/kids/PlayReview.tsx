@@ -2,7 +2,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { usePlayNav } from '@/lib/play-port/nav'
-import { Volume2, X } from 'lucide-react'
+import { RotateCcw, Volume2, X } from 'lucide-react'
 import { KidsActivityView } from './Activities'
 import { KidsFigure } from './KidsFigure'
 import type { KidsActivity, KidsAttempt, KidsWord } from './contracts'
@@ -54,18 +54,18 @@ export function PlayReview({ due, pool, choices, scenes = [], play, stop, onSubm
     try { await onSubmit(target.word, choice); close(); router.refresh() } catch { setError(true) }
   }
   return <div className="play-review" role="group" aria-label="다시 만나기 낱말">
-    <span className="play-review-title">다시 만나기</span>
+    <span className="play-review-title" lang="en">Review</span>
     {pictures && due.map(word => <button key={word.word} type="button" className="play-review-word" aria-label={`${word.ko} 다시 만나기`} onClick={() => { setTarget(word); track({ name: 'kids_action', props: { action: 'review_listen', activity: 'none' } }) }}><KidsFigure word={word} size={56} /><span lang="en" aria-hidden="true">{word.word}</span></button>)}
     {scenes.map(item => <button key={`scene-${item.word}`} type="button" className="play-review-word play-review-scene" aria-label={`${item.word} — 장면으로 다시 만나기`} onClick={() => { setScene(item); if (item.sound) play(item.sound); track({ name: 'kids_action', props: { action: 'review_listen', activity: 'none' } }) }}><Volume2 size={40} aria-hidden /><span lang="en" aria-hidden="true">{item.word}</span></button>)}
     <dialog ref={dialog} className="play-space play-review-dialog" aria-label="다시 만나기" onCancel={close}>
-      <header className="play-space-header"><span className="play-review-title">다시 만나기</span><button className="kids-button" aria-label="닫기" onClick={close}><X size={36} /></button></header>
+      <header className="play-space-header"><span className="play-review-title" lang="en">Review</span><button className="kids-button" aria-label="닫기" onClick={close}><X size={36} /></button></header>
       {target && <div className="kids-world kids-course" data-scene="listen"><KidsActivityView key={target.word} activity={reviewActivityAt(target, pool, choices?.[target.word] ?? 3, due.findIndex(word => word.word === target.word))} play={play} stopAudio={stop} onComplete={complete} /></div>}
       {scene && <div className="play-review-scenes" role="group" aria-label={`${scene.word} 이 나온 장면 고르기`}>
         {scene.sound && <button type="button" className="kids-button play-review-scene-listen" aria-label={`${scene.word} 다시 듣기`} onClick={() => play(scene.sound!)}><Volume2 size={36} aria-hidden /></button>}
         <span lang="en" className="play-review-scene-word">{scene.word}</span>
         {scene.images.map((src, index) => <button key={src + index} type="button" className="play-review-scene-choice" aria-label={`장면 ${index + 1}`} onClick={() => void pickScene(index as 0 | 1)}><img src={src} alt="" /></button>)}
       </div>}
-      {error && <p className="kids-audio-error" role="alert">저장하지 못했어요. 다음에 다시 만나요.</p>}
+      {error && <p className="kids-audio-error" role="alert"><RotateCcw size={32} aria-hidden /><span className="kids-sr">저장하지 못했어요. 다음에 다시 만나요.</span></p>}
     </dialog>
   </div>
 }

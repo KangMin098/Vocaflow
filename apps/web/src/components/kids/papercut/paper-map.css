@@ -1,0 +1,209 @@
+/* apps/web/src/components/kids/papercut/paper-map.css
+ * 「펼치는 책 세상」 지도(§5.2) — 펼친 바다와 섬 안 산길. 토큰은 play-papercut.css(--pc-i1..6-*, --pc-sea-*)를 쓴다.
+ * 섬 색은 .pm-tone-N 이 그 자리에서 하늘·땅·강조를 바꾸고, 그림자처럼 거기서 뽑는 값도 다시 계산한다.
+ */
+
+/* ── 섬 색(새벽→별밤) ─────────────────────────────────────────────── */
+.pm-tone-1 { --pm-sky: var(--pc-i1-sky); --pm-ground: var(--pc-i1-ground); --pm-accent: var(--pc-i1-accent); --pm-sky-low: #FFF3DC; }
+.pm-tone-2 { --pm-sky: var(--pc-i2-sky); --pm-ground: var(--pc-i2-ground); --pm-accent: var(--pc-i2-accent); --pm-sky-low: #EAF8FF; }
+.pm-tone-3 { --pm-sky: var(--pc-i3-sky); --pm-ground: var(--pc-i3-ground); --pm-accent: var(--pc-i3-accent); --pm-sky-low: #C9EEFF; }
+.pm-tone-4 { --pm-sky: var(--pc-i4-sky); --pm-ground: var(--pc-i4-ground); --pm-accent: var(--pc-i4-accent); --pm-sky-low: #FFF4C9; }
+.pm-tone-5 { --pm-sky: var(--pc-i5-sky); --pm-ground: var(--pc-i5-ground); --pm-accent: var(--pc-i5-accent); --pm-sky-low: #FFD3A8; }
+.pm-tone-6 { --pm-sky: var(--pc-i6-sky); --pm-ground: var(--pc-i6-ground); --pm-accent: var(--pc-i6-accent); --pm-sky-low: #56408F; }
+[class*='pm-tone-'] {
+  --pc-sky-top: var(--pm-sky);
+  --pc-sky-bottom: var(--pm-sky-low);
+  --pc-ground: var(--pm-ground);
+  --pc-accent: var(--pm-accent);
+  --pc-shade: color-mix(in srgb, var(--pm-ground) 45%, var(--pc-ink));
+  --pc-shadow-near: color-mix(in srgb, var(--pc-shade) 55%, transparent);
+  --pc-shadow-far: color-mix(in srgb, var(--pc-shade) 22%, transparent);
+  --pc-accent-deep: color-mix(in srgb, var(--pm-accent) 72%, var(--pc-ink));
+  --pm-island-ground: var(--pm-ground);
+}
+
+/* ── 공통 ─────────────────────────────────────────────────────────── */
+.pm-root { position: absolute; inset: 0; overflow: hidden; }
+.pm-poke { position: absolute; display: grid; place-items: center; border: 0; padding: 0; background: none; }
+.pm-poke:focus { outline: none; }
+
+/* ── 1. 펼친 바다 — 책 한 펼침 위의 오린 바다 띠 ────────────────────── */
+.pm-sea {
+  --pm-band-0: var(--pc-paper);
+  --pm-band-1: color-mix(in srgb, var(--pc-sea-accent) 60%, var(--pc-sea-ground));
+  --pm-band-2: var(--pc-sea-ground);
+  --pm-band-3: var(--pc-sea-bottom);
+  --pc-shade: color-mix(in srgb, var(--pc-sea-bottom) 60%, var(--pc-ink));
+  --pc-shadow-near: color-mix(in srgb, var(--pc-shade) 55%, transparent);
+  --pc-shadow-far: color-mix(in srgb, var(--pc-shade) 24%, transparent);
+  --pm-wake: var(--pc-paper);
+  color: var(--pc-ink);
+  /* 책 표지(펼친 책의 바깥) — 섬 6 밤빛 종이 */
+  background: var(--pc-sea-bottom);
+}
+.pm-spread {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--pm-band-0);
+}
+.pm-bands { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pm-band { filter: drop-shadow(0 -3px 0 color-mix(in srgb, var(--pc-sea-bottom) 25%, transparent)); }
+/* 책 가운데 접힌 곳 */
+.pm-gutter { pointer-events: none; }
+
+.pm-sea .pm-cloud-a { top: 6%; left: 31%; }
+.pm-sea .pm-cloud-b { top: 3%; left: 54%; }
+/* 새벽 섬 위 작은 해 · 별밤 섬 위 달 */
+.pm-sea-sun { top: 2%; left: 9%; }
+.pm-sea-moon { top: 2.5%; left: 85%; }
+.pm-halos, .pm-sky-scraps, .pm-aurora { pointer-events: none; }
+
+.pm-wake { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.pm-islands { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.pm-island-spot { position: absolute; translate: -50% -50%; display: grid; justify-items: center; pointer-events: auto; }
+.pm-island {
+  --pm-iw: clamp(150px, 17vw, 236px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--pm-iw);
+  aspect-ratio: 1 / 0.9;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.pm-island-shape { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+.pm-island-land { position: absolute; left: 0; right: 0; bottom: 4%; height: 44%; }
+/* 섬이 바다 위에 서 있는 그림자 — 바닷빛을 어둡게 한 색(섬 둘레 한때 빛은 바다 종이의 고리 IslandHalos) */
+.pm-island-shadow {
+  position: absolute;
+  left: 8%; bottom: -2%;
+  width: 92%; height: 22%;
+  fill: color-mix(in srgb, var(--pc-sea-top) 38%, transparent);
+  filter: blur(3px);
+}
+.pm-island-landmark { position: relative; z-index: 1; margin-bottom: 24%; }
+.pm-island-landmark .pc-art { height: clamp(84px, 9.6vw, 132px); width: auto; }
+/* 잠긴 섬 — 구름에 덮여 윤곽만(글자·자물쇠·빛 없음) */
+.pm-island[data-ready='false'] { --pm-island-ground: color-mix(in srgb, var(--pm-sky) 30%, var(--pc-sea-bottom)); }
+/* 잠긴 섬의 큰 것 — 그 섬 하늘빛을 60% 어둡게 한 종이 윤곽(검정 아님 · 글자·빛 없음) */
+.pm-island[data-ready='false'] .pm-island-landmark { opacity: 0.8; }
+.pm-tone-1 .pm-island[data-ready='false'] .pm-island-landmark { filter: url(#pm-sil-1); }
+.pm-tone-2 .pm-island[data-ready='false'] .pm-island-landmark { filter: url(#pm-sil-2); }
+.pm-tone-3 .pm-island[data-ready='false'] .pm-island-landmark { filter: url(#pm-sil-3); }
+.pm-tone-4 .pm-island[data-ready='false'] .pm-island-landmark { filter: url(#pm-sil-4); }
+.pm-tone-5 .pm-island[data-ready='false'] .pm-island-landmark { filter: url(#pm-sil-5); }
+.pm-tone-6 .pm-island[data-ready='false'] .pm-island-landmark { filter: url(#pm-sil-6); }
+.pm-island[data-ready='false'] .pm-island-land { opacity: 0.7; }
+.pm-clouds { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pm-cloud-l, .pm-cloud-m, .pm-cloud-r { position: absolute; transition: translate 420ms var(--play-spring, ease-out), opacity 300ms ease; }
+.pm-clouds .pc-art { width: auto; height: calc(clamp(76px, 8.8vw, 120px) * var(--pm-cz, 1)); rotate: var(--pm-ct, 0deg); scale: var(--pm-cm, 1) 1; }
+.pm-cloud-l { left: -10%; top: 34%; }
+.pm-cloud-m { left: 22%; top: 46%; z-index: 1; }
+.pm-cloud-r { right: -12%; top: 30%; }
+/* 구름 걷힘 — 섬 너비의 40~60% 만큼 벌어져 윤곽을 1.2초쯤 보이고 다시 닫힌다 */
+.pm-island[data-peek='true'] .pm-cloud-l { animation: pm-part-l 1700ms var(--play-spring, ease-in-out); }
+.pm-island[data-peek='true'] .pm-cloud-m { animation: pm-part-m 1700ms var(--play-spring, ease-in-out); }
+.pm-island[data-peek='true'] .pm-cloud-r { animation: pm-part-r 1700ms var(--play-spring, ease-in-out); }
+@keyframes pm-part-l { 0%, 100% { translate: 0 0; } 16%, 84% { translate: calc(var(--pm-iw) * -0.52) -8%; } }
+@keyframes pm-part-m { 0%, 100% { translate: 0 0; } 16%, 84% { translate: calc(var(--pm-iw) * 0.06) calc(var(--pm-iw) * 0.34); } }
+@keyframes pm-part-r { 0%, 100% { translate: 0 0; } 16%, 84% { translate: calc(var(--pm-iw) * 0.52) -6%; } }
+.pm-island[data-peek='true'] .pm-island-landmark { animation: pm-peek 1700ms ease-in-out; }
+@keyframes pm-peek { 0%, 100% { opacity: 0.8; } 16%, 84% { opacity: 1; } }
+
+/* 핍의 배 — 지금 섬 앞바다에 떠 있다 */
+.pm-boat { position: absolute; translate: -50% -50%; z-index: 3; display: grid; place-items: center; border: 0; padding: 0; background: none; }
+.pm-boat-ride { display: grid; justify-items: center; animation: pm-bob 3400ms ease-in-out infinite; }
+.pm-boat-pip { margin-bottom: -70px; position: relative; z-index: 1; }
+@keyframes pm-bob { 0%, 100% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -5px; rotate: 2deg; } }
+
+/* 열린 바다 — 오른쪽 아래 수평선의 옅은 오로라 띠(바다 그림 안, 누르지 않는다). 열린 책이 있으면 조금 더 밝다 */
+.pm-aurora { opacity: 0.75; }
+.pm-spread[data-open-sea='true'] .pm-aurora { opacity: 1; }
+
+/* 집으로 — 왼쪽 아래, 핍의 집이 오린 물가 조각 위에 선다 */
+.pm-home { position: absolute; left: 24px; bottom: 22px; z-index: 3; display: grid; place-items: end center; width: 168px; height: 128px; border: 0; padding: 0; background: none; }
+.pm-home-shore { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; }
+.pm-home-house { position: relative; margin-bottom: 22px; }
+.pm-home-house .pc-art { height: 96px; width: auto; }
+
+/* ── 2. 섬 안 — 산을 오르는 굽은 길 ───────────────────────────────── */
+.pm-inside {
+  --pm-path: var(--pc-paper);
+  --pm-path-edge: color-mix(in srgb, var(--pc-ground) 55%, var(--pc-ink));
+  --pm-hill-back: color-mix(in srgb, var(--pc-ground) 72%, var(--pc-sky-top));
+  --pm-path-light: color-mix(in srgb, var(--pc-ground) 40%, var(--pc-paper));
+  background: linear-gradient(180deg, var(--pc-sky-top), var(--pc-sky-bottom) 70%);
+}
+.pm-tone-6.pm-inside { color: var(--pc-ink-on-dark); }
+.pm-tone-6.pm-inside .pc-touch:focus-visible { outline-color: var(--pc-ink-on-dark); }
+.pm-inside .pm-sky-thing { top: 4%; right: 7%; }
+.pm-inside .pm-cloud-a { top: 7%; left: 10%; }
+.pm-inside .pm-cloud-c { top: 15%; left: 72%; }
+.pm-inside .pm-cloud-a { top: 7%; left: 10%; }
+
+.pm-hill { position: absolute; left: 0; right: 0; bottom: 0; height: 88%; }
+.pm-hill-shape { position: absolute; inset: 0; display: block; }
+.pm-hill-shape .pm-hill-art { display: block; width: 100%; height: 100%; filter: drop-shadow(0 -2px 0 var(--pc-shadow-near)) drop-shadow(0 -8px 14px var(--pc-shadow-far)); }
+/* 언덕은 기울지 않고 눌리면 살짝 출렁인다 */
+.pm-hill-shape > .pc-wobble { animation: pm-squish 460ms var(--play-spring-bouncy, ease-out); transform-origin: 50% 100%; }
+@keyframes pm-squish { 0%, 100% { scale: 1 1; } 35% { scale: 1.01 0.975; } 70% { scale: 0.996 1.008; } }
+.pm-summit { left: 50%; top: 2%; translate: -50% 0; z-index: 1; }
+.pm-path { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.pm-bend { position: absolute; inset: 0; pointer-events: none; }
+.pm-flags { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.pm-flag-spot { position: absolute; translate: -50% -94%; pointer-events: auto; z-index: 2; }
+/* 굽이마다 그 레벨의 물건이 길가에 선다 */
+.pm-bend-thing { translate: -50% -92%; z-index: 1; pointer-events: auto; }
+.pm-scenery { translate: -50% -92%; }
+.pm-flag {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  min-width: 72px;
+  min-height: 80px;
+  border: 0;
+  padding: 0 4px;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+}
+.pm-flag-art { transition: translate 320ms var(--play-spring, ease-out); }
+/* 마친 깃발은 높이 올라가 강조색 + 꽃 한 송이, 남은 깃발은 낮게 종이 회색(그림 muted) */
+.pm-flag[data-done='true'] { --pc-accent: var(--pm-accent); }
+.pm-flag[data-done='true'] .pm-flag-art { translate: 0 -8px; }
+.pm-flag[data-flag='ahead'] .pm-flag-art { scale: 0.84; transform-origin: 50% 100%; }
+.pm-flag-flower { position: absolute; left: -6px; bottom: -4px; pointer-events: none; }
+.pm-flag[data-flag='current'] { --pc-accent: var(--pm-accent); }
+.pm-flag[data-flag='current'] .pm-flag-art { scale: 1; }
+.pm-flag-pip { position: absolute; left: 58%; bottom: -2px; pointer-events: none; }
+
+/* 바다로 — 왼쪽 아래 물가의 작은 배 */
+.pm-back { position: absolute; left: 20px; bottom: 16px; z-index: 3; display: grid; place-items: end center; width: 132px; height: 112px; border: 0; padding: 0; background: none; }
+.pm-back-water {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 44%;
+  border-radius: 46% 54% 40% 48% / 70% 76% 30% 34%;
+  background: var(--pc-sea-ground);
+  box-shadow: inset 0 2px 0 var(--pc-edge-light);
+}
+.pm-back-boat { position: relative; margin-bottom: 10px; animation: pm-bob 3400ms ease-in-out infinite; }
+
+/* ── 움직임 줄이기 — 구름 걷힘·출렁임은 페이드로 ──────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pc-root .pm-hill-shape > .pc-wobble { animation: pc-dim 360ms ease-out; }
+  .pc-root .pm-boat-ride, .pc-root .pm-back-boat { animation: none; }
+  .pc-root .pm-island[data-peek='true'] .pm-cloud-l,
+  .pc-root .pm-island[data-peek='true'] .pm-cloud-m,
+  .pc-root .pm-island[data-peek='true'] .pm-cloud-r { animation: pm-thin 1700ms ease-in-out; }
+  .pc-root .pm-flag-art, .pc-root .pm-cloud-l, .pc-root .pm-cloud-m, .pc-root .pm-cloud-r { transition: none; }
+}
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-boat-ride,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-back-boat { animation: none; }
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-island[data-peek='true'] .pm-cloud-l,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-island[data-peek='true'] .pm-cloud-m,
+:root:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pm-island[data-peek='true'] .pm-cloud-r { animation: pm-thin 1700ms ease-in-out; }
+@keyframes pm-thin { 0%, 100% { opacity: 1; } 16%, 84% { opacity: 0.3; } }

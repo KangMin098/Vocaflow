@@ -1,0 +1,45 @@
+{
+  "story-unit-fit3-i3-l14-u4-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "부엌의 전체 구성(조리대, 싱크대, 찬장, 창문, 스토브 위 빨간 냄비)이 종이 공예 질감으로 완벽하게 구현되었으며, 문장에 없는 불필요한 요소나 텍스트 없이 지침에 정확히 부합합니다.",
+    "seen": [
+      "부엌 조리대 및 싱크대 1개",
+      "벽 찬장 2개",
+      "사각 창문 1개",
+      "스토브 1개",
+      "빨간 냄비 1개"
+    ],
+    "gaze": "인물 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:31:49.690Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u4/p1.r1.png",
+    "image_sha256": "6d15dc6fe1ffb370edbb958332d2d036ca737034a52d581f3ac7bfb678452e1c",
+    "seconds": 8,
+    "tokens": 9035
+  }
+}

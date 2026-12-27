@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l12-u4-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화 baby와 정확히 일치하는 아기 아홀로틀이 1쪽과 일관된 스튜디오 배경(민트색 벽과 밝은 나무색 바닥)에서 활짝 웃으며 앉아 있어 문장 및 모든 기준을 완벽하게 만족합니다.",
+    "seen": [
+      "baby axolotl 1"
+    ],
+    "gaze": "The baby axolotl is facing front looking happily towards the viewer",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T07:38:23.544Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l12-u4/p8.r1.png",
+    "image_sha256": "085c882427a5a9af095a53a2f8fc65341094f48e9cab7151bb3a309f5a17b201",
+    "seconds": 9,
+    "tokens": 11194
+  }
+}

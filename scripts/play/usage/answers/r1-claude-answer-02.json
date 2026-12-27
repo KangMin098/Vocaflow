@@ -1,0 +1,287 @@
+{
+  "chunk": 2,
+  "books": [
+    {
+      "book_id": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "disagree",
+          "why": "1·6·7쪽 쪽당 3문장, 6~7쪽 \"Every kind of pepper is a fruit. Fruits are different to vegetables\" 추상 설명",
+          "suggest": {
+            "bands": [
+              "3-4"
+            ]
+          }
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": false,
+        "picture_supports": false,
+        "repeated_pattern": true,
+        "ok": false,
+        "why": "쪽당 문장이 많고 뒤쪽이 추상 설명"
+      }
+    },
+    {
+      "book_id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "쪽마다 낱말 하나·짧은 이름표뿐이라 그림이 뜻을 다 싣는다 — 그림 산책에 맞다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "낱말 하나 이름표·반대말 짝"
+      }
+    },
+    {
+      "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "쪽마다 낱말 하나·짧은 이름표뿐이라 그림이 뜻을 다 싣는다 — 그림 산책에 맞다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "동물 이름표 한 낱말"
+      }
+    },
+    {
+      "book_id": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": false,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면을 가리키는 글. 되풀이 문형은 약하다"
+      }
+    },
+    {
+      "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "1~7쪽 seven baskets…one mom 세기 — 그림 속 물건을 세며 이야기할 수 있다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+      "kinds": {
+        "walk": {
+          "verdict": "disagree",
+          "why": "0~9쪽 감정 낱말 하나씩 — 얼굴 그림으로 감정을 이야기 나누기에 알맞다",
+          "suggest": {
+            "bands": [
+              "1-2"
+            ]
+          }
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    },
+    {
+      "book_id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+      "kinds": {
+        "walk": {
+          "verdict": "agree"
+        },
+        "aloud": {
+          "verdict": "agree"
+        },
+        "read": {
+          "verdict": "agree"
+        }
+      },
+      "aloud_fit": {
+        "per_page_ok": true,
+        "picture_supports": true,
+        "repeated_pattern": true,
+        "ok": true,
+        "why": "쪽당 짧은 문장·장면 지시·되풀이 문형"
+      }
+    }
+  ]
+}

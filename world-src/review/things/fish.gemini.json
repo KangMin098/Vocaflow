@@ -1,0 +1,41 @@
+{
+ "id": "thing.fish",
+ "word": "fish",
+ "renders": {
+  "front": "3c3b369aca718d66fbbed17eb41178800fe9724a78dbf08ec0360b6afdbb50e4",
+  "side": "9e4494477e02f2a92f38def4a3201001a3efc736eff79b215ca8116bc3270d3b",
+  "top": "30f3efe4fea68a3f19fdb4a21297ffb47316f3f6cdddcd586b5d852ac78bb98b",
+  "back": "6d0fa44ed60565b8eb3143e19609bb50a589d33e518d88a5b3dde4005d69f6b2"
+ },
+ "reviewer": {
+  "model": "gemini-3.8-flash",
+  "kind": "ai_review",
+  "made_asset": false
+ },
+ "items": {
+  "word_ok": true,
+  "papercraft_ok": true,
+  "distinct_ok": true,
+  "safe_ok": true,
+  "same_world_ok": true
+ },
+ "raw": {
+  "blind": {
+   "word_guess": "fish",
+   "papercraft_ok": true,
+   "papercraft_note": "종이와 펠트 조각을 덧댄 질감과 바느질 디테일이 종이공예 느낌을 잘 살리고 있습니다.",
+   "confusable_with": "",
+   "safe_ok": true,
+   "safety_note": "",
+   "quality_note": "물고기의 형태와 귀여운 표정, 공예적 디테일의 완성도가 전반적으로 매우 뛰어납니다.",
+   "fix": ""
+  },
+  "world": {
+   "same_world_ok": true,
+   "note": "3D 모델은 스탠드가 받치고 있는 입체 조형물로 제작되어 2D 원작 특유의 매끄럽고 정교하게 겹쳐진 종이 레이어 질감과 곡선 디테일이 다소 단순화되었습니다."
+  }
+ },
+ "weekly_used_percent": null,
+ "at": "2026-12-25T03:40:45.682Z",
+ "pass": true
+}

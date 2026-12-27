@@ -1,0 +1,7 @@
+-- 승인 바 2단계(데이터): 검수를 마친 꾸러미를 넣고 'dev' 채널만 가리킨다. 'default' 는 건드리지 않는다.
+-- :manifest = 독립 검수(reviewer ≠ claude)가 manifest_sha256 으로 묶은 letter-island-release 꾸러미 JSON 전문(그 sha 와 같아야 적용)
+insert into public.play_content_bundles (id, revision, status, manifest, manifest_sha256, review)
+values ('letter-island-release', '1', 'published', :manifest::jsonb, :manifest_sha256, :review::jsonb)
+on conflict (id, revision) do nothing;
+insert into public.play_bundle_releases (channel, bundle_id, bundle_revision) values ('dev', 'letter-island-release', '1')
+on conflict (channel) do update set bundle_id = excluded.bundle_id, bundle_revision = excluded.bundle_revision;

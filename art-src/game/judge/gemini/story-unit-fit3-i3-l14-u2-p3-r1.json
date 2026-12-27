@@ -1,0 +1,41 @@
+{
+  "story-unit-fit3-i3-l14-u2-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화 가방과 완벽히 일치하는 초록색 가방 하나가 1쪽의 해변·바다 배경 위에 단독으로 깔끔하게 구현되었습니다.",
+    "seen": [
+      "green bag 1"
+    ],
+    "gaze": "대상만 있는 정물 장면으로 시선 없음",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T08:13:34.435Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u2/p3.r1.png",
+    "image_sha256": "704eb172a1c0c8d0964517f6d0155501af6498619d9e245a898159451e56dba4",
+    "seconds": 9,
+    "tokens": 11141
+  }
+}

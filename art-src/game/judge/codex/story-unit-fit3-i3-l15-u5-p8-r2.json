@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l15-u5-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "왼쪽 카드의 갈색 강아지와 오른쪽 카드의 초가 하나 꽂힌 케이크가 원화 및 장면 설계와 일치한다. 종이 질감과 배경이 일관되며 불필요한 대상이나 글자가 없다.",
+    "seen": [
+      "흰 종이 카드 2장",
+      "갈색 강아지 1마리",
+      "케이크 1개",
+      "불이 붙지 않은 초 1개"
+    ],
+    "gaze": "강아지는 정면을 보고 앉아 있으며, 문장에 특정 대상을 바라보는 동작은 없다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:59:26.231Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l15-u5/p8.r2.png",
+    "image_sha256": "fa69ba525970ac56e05a97fcf17ebe9a82dd0960c5fe3ada7c1267c49087113c",
+    "seconds": 12
+  }
+}

@@ -5,6 +5,7 @@
 // 탐욕 순서: 매번 지금까지 아는 낱말(시작 낱말 + 앞 책 낱말)에 대해 새 낱말이 가장 적은 책을 고른다.
 // 새 낱말이 maxNewWords(출발값 8)를 넘는 책은 「앞에 다리 책이 필요」로 표시하고,
 // 묶음 안에서 한 권에만 나오는 낱말(복습 대상 아님)을 따로 돌려준다.
+import { knowledgeWords } from '../play-content/word-tokens'
 
 export const BOOK_LADDER_DEFAULTS = {
   /** 한 책의 미리 만나기 상한(출발값) */
@@ -53,17 +54,12 @@ export interface BookLadderOptions {
   reviewMinBooks?: number
 }
 
-const WORD_RE = /[a-z]+(?:'[a-z]+)*/g
-
-/** 본문을 낱말로 나눈다(소문자, 소유격 's 제거). */
+/**
+ * 본문을 낱말로 나눈다 — 새 낱말(앎) 판정용이라 word-tokens.knowledgeWords 를 쓴다:
+ * 소문자 · 굽은 따옴표(’ ‘ ʼ)는 곧은 따옴표와 같게 · 줄임꼴은 풀어서(don't → do + not) · 소유격 's 제거(Pip's → pip).
+ */
 export function tokenizeText(text: string): string[] {
-  const out: string[] = []
-  const normalized = text.toLowerCase().replace(/[‘’]/g, "'")
-  for (const m of normalized.matchAll(WORD_RE)) {
-    const w = m[0].replace(/'s$/, '')
-    if (w) out.push(w)
-  }
-  return out
+  return knowledgeWords(text)
 }
 
 /** 불규칙 굴절 → 원형(그림책에 자주 나오는 것만). 뜻이 갈리는 꼴(left·saw 명사 등)은 동사 쪽으로 본다. */

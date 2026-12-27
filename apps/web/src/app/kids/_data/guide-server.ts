@@ -11,9 +11,10 @@ import { readPremeet } from '@/lib/play-factory/story-words'
 import { planStoryMeet, sceneChoices, STORY_MEET, type StoryMeetWord } from '@/lib/play-content/story-meet'
 import { bookCoverage } from '@/lib/play-content/book-reads'
 import { wordClipSrc } from '@/lib/play-content/voice'
-import { readNarrationV2 } from '@/lib/play-content/narration'
+import { listenVoiceSet, readNarrationV2 } from '@/lib/play-content/narration'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { bundleRelease, currentReleaseEnv, isReadableRelease } from '@/lib/play-factory/dev-release'
+import { readDevGates } from '@/lib/play-factory/open-book-gate'
 
 /** 두 벌 낭독의 한 클립(계약 판 2 §10) — 주소·해시·길이만 아이 쪽으로 */
 export interface GuideVoiceClip { url: string; sha256: string; seconds: number }
@@ -64,7 +65,11 @@ export function guideReadable(row: { status: string; revision: number; elements:
   if (!isReadableRelease(release, currentReleaseEnv(env.NODE_ENV))) return { ok: false, devOnly: false }
   if (row.status === 'approved' && release === 'prod') return { ok: true, devOnly: false }
   if (!devGuideBranchOpen(childId, env)) return { ok: false, devOnly: true }
-  return { ok: release === 'dev' || (row.status === 'draft' && isDevReviewedDraft(row.elements.guide, row.revision)), devOnly: true }
+  // 계약 판 11 — 개발 발행이 이끎 관문을 통과한 것일 때만(dev_gates 에 'guide', 칸 없는 옛 발행 = 이끎 관문). 읽어 줄 책·그림 산책만 통과한 발행은 이끎이 아니다.
+  // 이끎 관문을 통과하지 않은 개발 발행(dev_gates 에 'guide' 없음)은 검수된 draft 길로도 열지 않는다.
+  const guideGate = readDevGates(row.elements).includes('guide')
+  if (release === 'dev') return { ok: guideGate, devOnly: true }
+  return { ok: row.status === 'draft' && isDevReviewedDraft(row.elements.guide, row.revision), devOnly: true }
 }
 
 interface BundleRow { book_id: string; status: string; revision: number; elements: { release?: unknown; level?: unknown; guide?: PlayGuidePack; narration?: { page: number; audio: string }[]; page_words?: { page: number; text: string }[] } }
@@ -83,8 +88,10 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
   // 쪽 글: 꾸러미의 쪽 글이 있으면 그것, 없으면 원작 쪽 글(StoryWeaver 삽화 alt = 그 쪽 본문).
   // 두 벌 낭독: 쪽마다 문장 목록. 해시·길이가 없는 클립은 readNarrationV2 가 버린다.
   const clip = (c: { url: string; sha256: string; seconds: number } | undefined): GuideVoiceClip | null => c && /^https?:\/\//.test(c.url) ? { url: c.url, sha256: c.sha256.toLowerCase(), seconds: c.seconds } : null
+  // 계약 판 9 §25: 이야기 벌이 모든 문장에 없으면 듣기도 또렷한 벌(한 책 안에서 두 목소리를 섞지 않는다).
+  const storyOk = listenVoiceSet(row.elements) !== 'clear'
   const voiceOf = (page: number): GuideVoiceSentence[] | undefined => {
-    const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: clip(s.story), clear: clip(s.clear) }))
+    const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: storyOk ? clip(s.story) : null, clear: clip(s.clear) }))
     return list && list.length ? list : undefined
   }
   const pages = ills.map((ill, i) => {

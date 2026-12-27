@@ -1,0 +1,84 @@
+{
+  "story-unit-fit3-i3-l15-u1-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "풀밭 위에 선 짙은 남색 종이 원판 하나 안에 옅은 노란 초승달 하나가 있고, 바깥 하늘은 앞 쪽과 같은 밝은 하늘색 그대로다. 별·보름달·시장·해 없음. 정답 쪽으로 달이 분명히 보인다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "남색 원판 1",
+      "노란 초승달 1",
+      "풀밭",
+      "하늘색 하늘"
+    ],
+    "gaze": "인물·동물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u1/p5.r1.png",
+    "image_sha256": "2015fac79891777591aae0c7e8178266b8bb2352c0ca0997715641fdde2dee0c",
+    "list": {
+      "must": [
+        "one crescent moon inside one dark navy circle",
+        "the surrounding sky stays the same light blue"
+      ],
+      "not": [
+        "the whole sky turned dark",
+        "stars",
+        "a full round moon outside the circle",
+        "a market",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "car = the car master shape, colored all red",
+        "road = one gray paper road",
+        "hill = one rounded green paper hill",
+        "tree = the tree master (green)",
+        "moon = one pale-yellow paper crescent moon inside one dark navy-blue paper circle card (about #1F2A5A)",
+        "bag = the bag master",
+        "apple = one shiny red paper apple with a green leaf",
+        "banana = one curved yellow paper banana",
+        "place = the same light-green paper grass on every page; no market, no shop, no stalls anywhere",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page, never dark; no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "달은 어느 그림에 있었나요?",
+      "target": "moon",
+      "choicePages": [
+        2,
+        5,
+        7
+      ],
+      "answerPage": 5
+    }
+  }
+}

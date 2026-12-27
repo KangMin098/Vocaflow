@@ -1,0 +1,84 @@
+{
+  "story-unit-fit3-i3-l11-u1-p9": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "왼쪽 밝은 나무 부두 위 Dad(갈색 콧수염·청록 셔츠·한쪽 세 가닥 아가미, 원화·p1 과 같은 모습)가 몸과 얼굴을 오른쪽으로 틀어 바다 위 작은 돛배(주황 나무 몸통·흰 삼각 돛 하나, 원화·p8 과 같은 배)를 바라본다. 하늘은 고르게 연한 하늘색 종이, 바다는 청록 층층 종이 물결로 해·번짐·밝은 모서리·글자·큰 배·두 번째 배·핍이 없다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "Dad 1 (왼쪽 부두)",
+      "작은 돛배 1 (오른쪽 바다)",
+      "나무 부두 1",
+      "바다·하늘 바탕"
+    ],
+    "gaze": "Dad 가 왼쪽 부두에서 머리·눈·몸을 오른쪽으로 돌려 오른쪽 바다의 돛배를 바라본다(정면 응시 아님)."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l11-u1/p9.r2.png",
+    "image_sha256": "021e0f0e6d88d3d8553d950a2b085328365af69fa21d83d78b563831c9626a2d",
+    "list": {
+      "must": [
+        "Dad (dad master) on the pier, left",
+        "the boat (boat master) on the sea, right",
+        "Dad looking at the boat"
+      ],
+      "not": [
+        "a big ship",
+        "Pip",
+        "a second boat",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "Dad = the dad master (brown moustache, teal shirt)",
+        "fish = the fish master",
+        "duck = one small round bright yellow paper duck with an orange beak",
+        "train = red engine with a round chimney + two small blue cars, black round wheels",
+        "truck = one orange truck, rounded cab, open empty cargo bed",
+        "shoe = the shoe master shape, colored all yellow",
+        "cookie = one round golden-brown cookie with dark-brown chocolate chips",
+        "boat = one small wooden sailboat with one white triangle sail",
+        "place = the same light wooden paper pier and the same calm layered turquoise-teal paper sea (about #2FB0CC, thin light-aqua wave lines) on every page, as on the other passed pages; never a big ship",
+        "sky = the same plain evenly lit light-blue paper sky on every page; no sun, no glow, no bright corner"
+      ]
+    },
+    "question": {
+      "prompt_ko": "오리는 어느 그림에 있었나요?",
+      "target": "duck",
+      "choicePages": [
+        2,
+        3,
+        5
+      ],
+      "answerPage": 3
+    }
+  }
+}

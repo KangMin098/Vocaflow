@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l11-u6-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "null",
+    "fix": null,
+    "note": "아빠(Dad) 원화와 모양·색이 일치하며, 지시대로 빈 탁자를 다정하게 내려다보는 모습으로 문장 및 장면에 군더더기 없이 정확하게 부합합니다.",
+    "seen": [
+      "Dad 1",
+      "empty wooden tabletop 1"
+    ],
+    "gaze": "Dad is looking down kindly at the empty tabletop in front of him",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T06:42:41.757Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l11-u6/p1.r1.png",
+    "image_sha256": "89fe6bfdb59a34d4ca4eb6dccf50f220650a2ed1971f2bfd1a872b3e8867940f",
+    "seconds": 8,
+    "tokens": 10004
+  }
+}

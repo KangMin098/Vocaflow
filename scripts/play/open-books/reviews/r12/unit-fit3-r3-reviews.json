@@ -1,0 +1,393 @@
+{
+  "codex": {
+    "model": "GPT-6 Codex",
+    "reviewed_at": "2026-12-24T10:47:18+09:00",
+    "stories": [
+      {
+        "id": "unit-fit3-i3-l11-u1",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "3쪽 노란 오리, 6쪽 노란 신발, 7쪽 초콜릿 조각이 박힌 쿠키를 거쳐 8쪽 돛단배를 찾는다. 보기 중 오리는 3쪽뿐이다."
+      },
+      {
+        "id": "unit-fit3-i3-l11-u2",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "2쪽 피자 한 조각부터 4쪽 김 나는 수프, 7쪽 초 꽂힌 케이크까지 점심을 고르는 질문이 이어진다. 피자는 첫 번째 보기에만 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l11-u3",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "2쪽 챙이 넓은 초록 모자와 6쪽 파란 코트가 보인다. 7~8쪽은 남북의 날씨를 물을 뿐이며 모자는 2쪽에만 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l11-u4",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": false,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "7쪽 “Bring bread and jam! Can we sing and eat?”에서 빵과 잼은 보이지만, 누가 노래할 수 있는지 묻다가 갑자기 식사를 준비한다. 8쪽은 바로 개와 새에게 돌아가 식사 대목이 따로 논다."
+      },
+      {
+        "id": "unit-fit3-i3-l11-u5",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "1쪽 축구공에서 시작해 동물들을 부르고 8쪽 말과 메달로 끝난다. 말이 이겼다고 단정하지 않으며 고양이는 보기 중 3쪽뿐이다."
+      },
+      {
+        "id": "unit-fit3-i3-l11-u6",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "3쪽 인형과 빨간 공, 4쪽 피자와 김 나는 수프, 6쪽 금괴와 금화가 보인다. 둘씩 살펴보다 금과 쿠키로 선택을 좁히며 인형은 3쪽에만 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l12-u1",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "4쪽 보석 반지에서 5쪽 왕과 반지로 이어져 결혼 노래를 묻는다. 마지막에 웃는 아기와 달로 첫 노래를 되짚으며 보기 중 반지는 4쪽뿐이다."
+      },
+      {
+        "id": "unit-fit3-i3-l12-u2",
+        "picture_match": false,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "9쪽 “We can play in the room!”은 화자 일행이 방에서 놀 수 있다고 단정한다. 침대와 책이 정돈된 방만 보여 놀이가 가능한지는 확인할 수 없다."
+      },
+      {
+        "id": "unit-fit3-i3-l12-u4",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "카메라 앞에서 웃어 달라는 요청이 이어진다. 3쪽 개와 8쪽 아기는 웃는 표정이고 4쪽 청록색 물고기는 다른 두 보기와 뚜렷이 구별된다."
+      },
+      {
+        "id": "unit-fit3-i3-l13-u1",
+        "picture_match": false,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "3쪽 “We can bake in the kitchen!”은 화자와 엄마가 그곳에서 구울 수 있다고 단정한다. 주방에 오븐은 보이지만 두 사람이 사용할 수 있는지는 알 수 없다."
+      },
+      {
+        "id": "unit-fit3-i3-l13-u3",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": false,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "3쪽 “Is the dog alone?” 뒤 4~5쪽 “I want to take the rose home.”과 “I want to take the stone home!”으로 바뀐다. 7~8쪽 엄마에게 쓸 쪽지까지 개의 안부와 연결되지 않는다."
+      },
+      {
+        "id": "unit-fit3-i3-l13-u5",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "빨간 공으로 시작해 참가자와 경기 준비를 묻고 8쪽 달과 별을 보며 우주로 상상을 넓힌다. 5쪽 하트가 그려진 카드만 정답이다."
+      },
+      {
+        "id": "unit-fit3-i3-l13-u6",
+        "picture_match": true,
+        "language_ok": false,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "4쪽 “This is a shoe.”는 노란 운동화와 맞지만 “I want a skate shoe!”의 skate shoe는 보통 스케이트보드화다. 호수에서 스케이트를 타려는 문맥에는 “I want ice skates!”가 자연스럽다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u1",
+        "picture_match": false,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "1쪽 “It rains and rains.”는 비가 계속 내린다는 뜻이다. 구름 아래 빗방울 세 개로 비가 오는 모습은 확인되지만 얼마나 오래 이어지는지는 알 수 없다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u2",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "5쪽 뼈가 붙은 고기를 보고 소고기인지 추측하고 6쪽 케이크의 흰 크림을 짚는다. 벌에게 먹으라고 권할 뿐 먹는 장면을 단정하지 않는다. 고기는 5쪽뿐이다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u3",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": false,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "4쪽 “I want to score a goal!” 뒤 5~7쪽 코트, 배, “Is it a tomato? It is a potato!”가 상자에서 나온 물건이라는 연결 없이 끼어들고 9쪽에 축구로 돌아간다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u4",
+        "picture_match": false,
+        "language_ok": true,
+        "kid_ok": false,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "3쪽 수프에는 김이 보이지만 4쪽 “It is good fruit.”는 빨간 사과의 품질까지 단정한다. 4~6쪽 사과·바나나·포도 나열이 수프를 만들거나 기다리는 과정과 연결되지 않는다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u5",
+        "picture_match": false,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "fail",
+        "why": "8쪽 “Look, a radio! I like the sound.”에서 좋아한다는 마음은 허용되지만 특정 소리가 들린다는 전제가 있다. 안테나와 스피커만 보이고 소리가 나는 표시는 없다."
+      },
+      {
+        "id": "unit-fit3-i3-l14-u6",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "문과 회색 길에서 공원으로 이어지고 침대에서 하루를 마친다. 4쪽 벤치 왼쪽에 분홍 꽃과 노란 꽃이 보이며 6쪽에만 오렌지 조각과 주스가 있다."
+      },
+      {
+        "id": "unit-fit3-i3-l15-u4",
+        "picture_match": true,
+        "language_ok": true,
+        "kid_ok": true,
+        "question_ok": true,
+        "verdict": "pass",
+        "why": "2쪽 노란 연필 끝, 3쪽 초록 나무, 4쪽 노란 새가 보인다. 키 큰 나무와 축구 경기는 그리고 싶은 소재로 제시하며, 보기 중 새는 4쪽뿐이다."
+      }
+    ]
+  },
+  "claude": [
+    {
+      "model": "claude-opus-5-5",
+      "review_kind": "ai_review",
+      "reviewed_at": "2026-12-24T00:00:00+09:00",
+      "stories": [
+        {
+          "id": "unit-fit3-i3-l11-u1",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "그림 9장 확인: 물고기·노란 오리·기차·트럭·노란 신발·초코칩 쿠키·돛단배 모두 글과 일치, 아빠 쪽은 물음뿐. 질문: 1·2·4쪽(물고기·오리·트럭) 서로 다름, 정답 2쪽 하나뿐, 인용 'It is a yellow duck.' 글자 그대로."
+        },
+        {
+          "id": "unit-fit3-i3-l11-u2",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "피자·샐러드·김 나는 수프(Hot 보임)·햄버거·초코칩 쿠키·케이크 모두 일치, 나머지는 물음. 6쪽 'Can I change lunch to cake?' 는 다소 어색하나 문법상 허용. 질문 1·2·3쪽 서로 다름, 정답 1쪽, 인용 'Can I choose pizza?' 글자 그대로."
+        },
+        {
+          "id": "unit-fit3-i3-l11-u3",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": false,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "그림 단정(sun·green hat·rain·yellow duck·blue coat·map·sand)은 맞고 I think 뒤는 카드 정체라 허용. 그러나 6쪽 지도 'Is the north cold?' · 7쪽 모래(삽) 'Is the south hot?' 가 카드와 무관한 북/남 방위로 갑자기 넘어가고, 3쪽 오리도 날씨 흐름 밖에 끼어 흐름이 끊김 → kid_ok false. 질문(1·2·5쪽, 정답 1쪽, 인용 일치)은 통과."
+        },
+        {
+          "id": "unit-fit3-i3-l11-u4",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "새·웃는 아이(남자아이로 보여 he 가능)·엄마·아빠·고양이·개·빵과 딸기잼 카드 확인. 'Morning, X!' 는 부르는 말, 나머지는 물음·권유라 단정 없음. 질문 0·6·5쪽 서로 다름, 정답 6쪽 하나뿐, 인용 'Bring bread and jam!' 글자 그대로."
+        },
+        {
+          "id": "unit-fit3-i3-l11-u5",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "축구공('It is a ball')·개·고양이·오리·돼지·말·말+메달 확인, 나머지는 부르는 말·물음. 공 차기 상대를 부르다 말을 고르고 메달로 끝나는 흐름. 질문 1·2·5쪽 서로 다름, 정답 2쪽, 인용 'Come, cat!' 글자 그대로."
+        },
+        {
+          "id": "unit-fit3-i3-l11-u6",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "초코칩 쿠키/사탕·인형/빨간 공·피자/김 나는 수프·개/고양이·금괴 확인, 모든 문장이 선택 물음이라 두 카드 관계 단정 없음. 질문 1·2·3쪽 서로 다름, 정답 2쪽(인형) 하나뿐, 인용 'A doll or a red ball?' 글자 그대로."
+        },
+        {
+          "id": "unit-fit3-i3-l12-u1",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "달·노란 새·왕·보석 반지·빨간 컵·고양이·웃는 아기 확인, 'This is...' 단정 모두 일치, 저녁·결혼·노래는 물음·권유로만 나옴. 질문 1·3·5쪽 서로 다름, 정답 3쪽, 인용 'This is a ring. Is it a wedding ring?' 글자 그대로."
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "review_kind": "ai_review",
+      "reviewed_at": "2026-12-24T00:00:00+09:00",
+      "scope": "stories[7..13]",
+      "stories": [
+        {
+          "id": "unit-fit3-i3-l12-u2",
+          "picture_match": false,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "6쪽 'Rain is wet.' — 비 카드(구름+물방울)로는 젖음(촉감 성질)을 가릴 수 없음. 0쪽 'The sky is clear.' — 창문 카드 하늘에 구름이 있어 맑음 단정 불가. 8쪽 'We can play in the room!' 은 말하는 이들의 능력·가능 단정. 질문(3쪽 공, 인용 일치)은 맞음."
+        },
+        {
+          "id": "unit-fit3-i3-l12-u4",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "카메라·고양이·개·물고기·원숭이·토끼·가족·아기·웃는 얼굴 카드 모두 확인. 대부분 부르는 말·명령이고 'The dog/baby is happy'·'happy face' 는 웃는 그림과 일치. 사진 찍기 흐름 일관. 질문 3쪽 물고기 유일, 인용 'Swim, fish!' 글자 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l13-u1",
+          "picture_match": false,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "2쪽 'We can bake in the kitchen!' — 말하는 이들의 능력·가능 단정으로 부엌 카드만으로 참·거짓을 가릴 수 없음(엄격 기준). 나머지 쪽(시계·엄마·달걀·우유·케이크·웃는 아빠·개·뼈)은 그림과 일치, 질문 9쪽 뼈 유일·인용 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l13-u3",
+          "picture_match": true,
+          "language_ok": false,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "8쪽 'The home and the dog!' — 그림 속 집 카드를 가리키며 'the home' 은 부자연스러움('The house and the dog!'). 0쪽 'I like this home!' 도 집 그림엔 'house' 가 자연스러움. 그림(집·웃는 개·장미 빨강·돌·뼈·펜·종이·편지) 일치, 질문 4쪽 돌 유일·인용 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l13-u5",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "빨간 공·소년/소녀·노란 신발·펜/종이·하트 카드·엄마·공/웃는 소년·달/별 확인. 단정은 색·happy(웃는 얼굴)만이고 나머지는 물음·바람. 놀이 준비 흐름 유지(마지막 우주 놀이 물음도 게임 목적과 연결). 질문 4쪽 카드 유일·인용 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l13-u6",
+          "picture_match": true,
+          "language_ok": false,
+          "kid_ok": false,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "3쪽 'I want a skate shoe!' — 얼음 위 스케이트 맥락에서 'skates' 가 맞고 'skate shoe' 는 잘못된 쓰임(그림도 운동화). 6쪽 공 'Can we play a game on the lake?' 는 스케이트 목적과 상관없이 끼어 흐름이 끊김. 그림(호수·눈사람/눈송이·소녀·물/주스·시계·공) 자체는 일치, 질문 4쪽 주스 유일·인용 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u1",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "비 카드 'It rains', 회색 길, 종이, 종이+노란 연필, 노란 해, 노란 새, 고양이, 해+구름 하늘 카드('A blue sky and a yellow sun! It is a fine day.' 는 맑은 하늘 그림으로 확인 가능) 모두 일치. 비→그림 그리기→맑은 날 흐름 자연스러움. 질문 3쪽 연필 유일, 인용 'Paper and a pencil!' 일치."
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "review_kind": "ai_review",
+      "reviewed_at": "2026-12-24T00:00:00+09:00",
+      "range": "stories[14..19]",
+      "stories": [
+        {
+          "id": "unit-fit3-i3-l14-u2",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "그림 모두 확인: 파란 물결·삽 꽂힌 모래·초록(청록) 가방·빵·뼈 붙은 고기·흰 크림 케이크·벌. 'Is it deep?'·'Can we meet?'·'Do you want cream, bee?' 는 물음, 'I like the beach' 는 마음 말, 'I think it is beef' 는 카드 정체, 8쪽 'Eat, bee, eat!' 는 부르는 말. 질문 choices 3·4·5 빵·고기·케이크 서로 다름, 정답 4쪽 하나, quote 'I see meat.' 글과 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u3",
+          "picture_match": false,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "fail",
+          "why": "8쪽 [dog, soccer] 'A dog and a ball! Go, go, goal!' — 'goal!' 은 떨어진 두 카드(개 얼굴·축구공) 사이에 개가 공을 차 골을 넣는 사건을 단정(그림에 없는 동작·사건). 나머지 쪽(열린 상자·빨간 공·축구공·파란 코트·배·감자·개)은 그림과 맞고 질문(2·4·6, 정답 4쪽 코트, quote 일치)도 맞음."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u4",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "그림: 부엌(냄비 얹은 가스레인지)·하늘색 숟가락(blue 허용)·김 나는 수프(hot 근거 보임)·빨간 사과·노란 바나나·보라 포도·초승달. 'I want to cook this afternoon'·'I like the evening' 은 바람·마음 말로 시각 단정 아님. 질문 3·4·5 사과·바나나·포도, 정답 4쪽, quote 'A banana!' 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u5",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "그림: 집·흰 구름과 해·빨간 차·노란 버스·웃는 소(happy 근거)·회색 쥐·빨간 장미·라디오. 'I like the town'·'I like the sound' 는 마음 말(소리 사건 단정 아님 — 경계 사례로 기록). 질문 4·5·6 소·쥐·장미, 정답 5쪽 하나, quote 'Look, a gray mouse!' 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l14-u6",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "그림: 문·회색 길·공원(분홍빛 꽃·노란 꽃 보임 → 3쪽 'pink and yellow' 맞음)·웃는 소년·주황 주스·초록 나무·침대. 'Can I open it?'·'Can we go?' 물음, 'I need sleep' 바람. 하루 흐름이 침대로 끝남. 질문 4·5·6 소년·주스·나무, 정답 5쪽, quote 일치."
+        },
+        {
+          "id": "unit-fit3-i3-l15-u4",
+          "picture_match": true,
+          "language_ok": true,
+          "kid_ok": true,
+          "question_ok": true,
+          "verdict": "pass",
+          "why": "그림: 종이 묶음·노란 연필(뾰족한 심 보임)·초록 나무·노란 새·노란 해·축구공·엄마. 'I want to draw…' 는 모두 바람, 6쪽은 엄마를 부르는 물음. 질문 1·3·6 연필·새·엄마, 정답 3쪽, quote 'I see a yellow bird.' 일치. (참고: 5쪽 soccer ball→football game 표기 혼용은 틀린 영어는 아님.)"
+        }
+      ]
+    }
+  ]
+}

@@ -147,7 +147,8 @@ describe('Kids room receipt-backed decorating', () => {
     await act(async () => pending.resolve(received))
     expect(changed).toHaveBeenCalledWith(received)
     expect(props.onClose).toHaveBeenCalledOnce()
-    expect(props.play).toHaveBeenLastCalledWith('/kids/media/curriculum/time-goodbye.wav')
+    // 시간이 다 돼 저절로 닫힐 때는 한국어 인사를 저절로 틀지 않는다(§3.7 — 영어 한마디 녹음이 생기면 그것을 튼다).
+    expect(props.play).not.toHaveBeenCalledWith('/kids/media/curriculum/time-goodbye.wav')
   })
   it('opens a native dialog with actual balance and only actual owned, equipped furniture', async () => {
     const interaction = vi.fn()
@@ -193,7 +194,8 @@ describe('Kids room receipt-backed decorating', () => {
     expect(balance()).toBe('쓸 수 있는 별 5개'); expect(button('조개 의자 놓기')).toBeDefined()
     expect(host.querySelectorAll('.kids-room-installed')).toHaveLength(0)
     expect(changed).toHaveBeenCalledWith(received); expect(interaction).toHaveBeenCalledWith('room_buy')
-    expect(props.play).toHaveBeenCalledWith(audio.buy)
+    // 한국어 room-buy 녹음을 자동으로 틀지 않는다 — 영어 한마디 well-done 녹음이 없으면 조용히(설치 그림은 그대로)
+    expect(props.play).not.toHaveBeenCalledWith(audio.buy)
   })
 
   it('prevents spending when actual stars are insufficient and offers spoken guidance', async () => {
@@ -228,7 +230,8 @@ describe('Kids room receipt-backed decorating', () => {
     await click('나뭇잎 등, 별 5개'); await click('별 5개로 나뭇잎 등 구입')
     expect(balance()).toBe('쓸 수 있는 별 8개')
     expect(host.querySelector('[role="alert"]')?.textContent).toContain('저장 결과를 확인하지 못했어요')
-    expect(props.play).toHaveBeenCalledWith(audio.error)
+    // 한국어 room-error 녹음을 자동으로 틀지 않는다 — try-again 녹음이 없으면 조용히, 알림 그림은 그대로
+    expect(props.play).not.toHaveBeenCalledWith(audio.error)
     await click('별 5개로 나뭇잎 등 구입')
     expect(purchase.mock.calls).toEqual([['leaf-lamp'], ['leaf-lamp']])
     expect(balance()).toBe('쓸 수 있는 별 3개')

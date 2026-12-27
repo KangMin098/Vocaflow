@@ -1,0 +1,24 @@
+{
+  "story-unit-fit-warm-cold-p4.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Match the moon master’s crescent shape and proportions. Keep exactly three feathery gill stalks on EACH side of Pip’s head, and show Pip looking up at the moon while cold.",
+    "note": "종이 공예 질감과 화면은 깨끗하지만, 달이 원화보다 작고 가늘며 비율이 다릅니다. 핍의 아가미가 양쪽 각각 세 가닥으로 보이지 않고, 핍이 달을 올려다보지 않아 문장의 장면도 충분히 읽히지 않습니다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

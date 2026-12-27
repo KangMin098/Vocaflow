@@ -1,0 +1,21 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 8, "date": "2026-12-22" },
+  "map-island-6.r3": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "The colour grade fixes r2's only failure. On the navy sea (#101c40) the island now reads clearly as a deep blue night. The castle books are indigo, violet and plum, the roofs are deep blue, and the grass and cliffs are dimmed and shifted cool (mean opaque luminance 104 vs 118 in r2; mean B-R -6 vs -93 in r2 and about -124 on islands 1 and 5). The warm light comes from the 11 round globe lamps on short wooden posts, the yellow-lit castle windows and door, and the lamp-lit cream path. The small grass patches near the lamps take a warm rim, which is plausible lamp spill. Gold paper stars float above the castle. There are no bells. Both curled-paper trees carry small round red fruit, as in ref-island1. The spines and windows have no text, and there are no characters. In a row with islands 1-5 it keeps the same layered paper material, curled trees, dock, layered cliffs and foam ring, and it sits as the night end of the sequence. Alpha is identical in shape to r2 (only RGB was graded): 1254x1254, 42.0% fully transparent, border max alpha 1, no RGB in alpha-0 pixels. Margins with alpha>127 are L3.0 T4.1 R2.9 B2.3%. Zoomed at 2x on navy, the foam and cliff edges show no light halo or fringe. The opaque pixels are mostly alpha 192-254 rather than 255, the same as the passed idle and island files, so this is not a new defect. Minor and not failing: the grass is still olive-green rather than strongly blue, but in context it reads as night."
+  },
+  "pip-mouth-o.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Registration is fixed. Against B/pip-pose-idle.png the alpha mask IoU is 1.0000 and the bbox at alpha>127 is identical (x119-1079 y29-1194). Only 4,148 pixels differ by more than 8 in any channel, all inside x587-704 y481-542, so the body, gills, tail, beanie and eyes are pixel-identical to idle and there will be no jitter during lip-sync. The idle smile is fully erased. At 4x zoom the pink felt-paper fibre texture runs continuously across the patch area with no visible rectangle, seam, colour shift or smudge. The new mouth is a small dark-brown round 'oo' hole with a soft cut-paper rim and a slight inner shading. It sits centred between the eyes where the smile was, at a natural size for 'O'. It is still the same matte paper and has no halo, because the patch is interior to the face and the silhouette is unchanged."
+  },
+  "pip-mouth-a.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Registration is fixed. The alpha mask IoU against idle is 1.0000, the bbox is identical, and all 14,898 differing pixels lie inside x565-726 y450-574 (the mouth region only). The body, the tail (which r1 drew narrower) and the gills now match idle exactly. The old smile is fully erased, and at 4x zoom the felt texture is continuous around the patch with no seam or smudge. The new mouth is a wide open 'ah'. It is a rounded inverted-D cut-out with a dark-brown inside and a coral-pink tongue disc at the bottom, with no teeth, in the same cut-paper language as the cheeks. It is centred between the eyes and follows the face's slight tilt. It is large, but its top edge stays below the right eye and clear of both eyes and cheeks, which suits a peak 'ah' frame. There is no halo, and the silhouette is unchanged."
+  }
+}

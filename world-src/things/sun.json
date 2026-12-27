@@ -1,0 +1,10 @@
+{
+  "word": "sun",
+  "rev": 1,
+  "note": "노란 펠트 해: 둥근 볼록 원판 + 뒤에 둥근 햇살 판 + 위에 매다는 실 고리(원화 sun.png). 얼굴 없음.",
+  "parts": [
+    { "id": "rays", "prim": "plate", "args": { "shape": "sunburst", "rays": 12, "inner": 0.66, "n": 144, "size": [0.075, 0.075], "thick": 0.005, "bevel": 0.0015 }, "at": [0, 0.006, 0.082], "rot": [90, 0, 0], "mat": "felt", "color": "orange-light" },
+    { "id": "disc", "prim": "blob", "args": { "size": [0.047, 0.016, 0.047], "seg": 28, "rings": 14 }, "at": [0, -0.004, 0.035], "mat": "felt", "color": "yellow", "seams": 0 },
+    { "id": "loop", "prim": "ring", "args": { "r": 0.008, "tube": 0.0012, "seg": 16, "tseg": 6 }, "at": [0, 0.006, 0.164], "mat": "thread", "color": "cream" }
+  ]
+}

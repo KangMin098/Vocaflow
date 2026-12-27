@@ -1,0 +1,69 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 2, "date": "2026-12-21" },
+  "pip-pose-nope": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Gentle palms-up shrug with smile reads as 'try again'. Three gill pairs, striped green beanie with yellow shell, compass, yellow top, navy shorts all match ref-pip. Alpha clean on teal/white; soft contact shadow under feet. The red/green glow seen in a raw view is RGB hidden under alpha 0, not a visible fringe. Top margin is tight (shell starts at row 23 of 1254, under the 8% guide); alpha<=16 dust on row 0 is invisible."
+  },
+  "map-cloud-a": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Cotton wool over layered cream/blue cut-paper scroll clouds, as the prompt asked. Warm light from upper left. Large enough to cover an island. Clean alpha; grey semi-transparent edge pixels are only the soft underside shadow."
+  },
+  "map-island-6": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Book castle at starry night, with a lantern path, dock and foam ring. Same 35-degree diorama camera and layered cardboard cliffs as ref-island1. The book spines are blank. Clean cut-out on teal and white."
+  },
+  "map-island-open-sea": {
+    "verdict": "fail",
+    "checks": { "paper": false, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "Make the lighthouse beam a cut-paper cone of translucent pale-yellow tissue paper with crisp hand-cut edges and visible paper layers, not a soft airbrushed glow that fades into nothing.",
+    "note": "Lighthouse, floating book islets, aurora ribbons, dock and camera all fit the style. The large light beam is a smooth digital gradient that fades out. It reads as a CG glow rather than paper and is the most prominent non-paper element in the batch. Alpha has no fringe."
+  },
+  "flag-a": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Coral cloth is blank, large and gently waving, which suits a word-picture overlay. Rolled-paper pole and paper grass tuft. Clean alpha with a small contact shadow."
+  },
+  "flag-c": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Yellow twin of flag-a, with the same blank large cloth and clean alpha. The file is 1254px against flag-a's 1024px; this only matters for downscaling consistency."
+  },
+  "node-locked.r2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This attempt reads clearly as locked, not as a gift box. A grey felt-paper padlock with layered edges sits on a grey folded-shut disc with a corrugated cardboard rim. The palette is intentionally muted but the light still comes from the upper left. Clean alpha."
+  },
+  "home1-far": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Peach-to-coral dawn sky with cut-paper clouds and a tiny hazy island on the horizon. Below the horizon (lower ~58%) is a plain teal gradient with paper grain, which is usable as the plain lower area. Opaque, with no frame or border."
+  },
+  "home1-mid": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "Green felt-paper hills with cardboard edges fill the lower ~63%, with a cream path curving up to the right hilltop and a teal sea strip on the right. The top ~37% is fully transparent (first solid row 383/1024). The yellow-green glow in a raw view is RGB hidden under alpha 0; composited on teal the edge is clean. Use premultiplied resizing so the hidden RGB cannot bleed."
+  },
+  "stage-stump-island1": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A wide stump with a flat, empty corrugated-cardboard top fills the centre. Curl-paper trees frame both sides, with the sun at upper left and a meadow and flowers in front. Opaque, no border."
+  },
+  "stage-desk-island1": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "The big cream sheet is acceptable as a sheet of paper (a paper object, like the book exception, and explicitly requested). It is quite flat and vector-clean, with no visible thickness or hand-cut irregularity. A retry could add a slight deckled edge, but this is not a fail. Felt crayons in a stitched cup, a potted plant and wood-grain paper desk. Dawn hills on the horizon, light from upper left. Opaque, no border."
+  }
+}

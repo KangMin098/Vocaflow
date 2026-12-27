@@ -1,0 +1,83 @@
+{
+  "story-unit-fit3-i3-l14-u6-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "분홍 꽃 하나(왼쪽)와 노란 꽃 하나(오른쪽)가 앞에 크게 서 있고, 뒤에 원화와 같은 소용돌이 잎 나무(작게, 왼쪽)와 나무 벤치(오른쪽)가 있다. 버터 노랑 배경·나무색 바닥 띠 동일, 다른 색 꽃·꽃병·인물·글자 없음. 나무 잎이 왼쪽 끝에 가깝지만 잘리지 않음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "분홍 꽃 1",
+      "노란 꽃 1",
+      "나무 1(작게, 뒤)",
+      "벤치 1(작게, 뒤)",
+      "바닥 띠",
+      "버터 노랑 배경"
+    ],
+    "gaze": "인물 없음 — 시선 대상 없음."
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l14-u6/p4.r1.png",
+    "image_sha256": "3984d2a1e1c145e6056b380068af8cd60929f7538e27573a62b7e88d1a393791",
+    "list": {
+      "must": [
+        "exactly one pink flower and one yellow flower, large in front",
+        "same park bench and tree behind"
+      ],
+      "not": [
+        "flowers in other colours",
+        "a bouquet or vase",
+        "more than two flowers",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "door = one closed warm-brown wooden paper door with a round gold knob, in a small cream paper door frame",
+        "road = one gray paper road curving across the ground strip",
+        "park = one round green tree (the tree master), one small wooden bench, one pink flower and one yellow flower",
+        "boy = one axolotl boy in the same papercraft style as PIP (NOT wearing Pip's beanie, top or compass), plain green t-shirt, three gill stalks each side",
+        "juice = one clear paper glass of orange juice",
+        "bed = one small wooden bed with a blue blanket and a white pillow",
+        "place = papercraft diorama pieces standing on the same light-wood paper ground strip on every page",
+        "backdrop = the same plain evenly lit pale butter-yellow paper backdrop (about #F6EBC4) on every page; no sky, no sun, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "주스는 어느 그림에 있었나요?",
+      "target": "juice",
+      "choicePages": [
+        5,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

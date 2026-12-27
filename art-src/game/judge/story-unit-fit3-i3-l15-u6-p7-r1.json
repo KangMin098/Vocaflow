@@ -1,0 +1,82 @@
+{
+  "story-unit-fit3-i3-l15-u6-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "하늘색 하늘 위쪽 가운데 회색 종이 비구름 하나에서 원화와 같은 접은 파란 종이 빗방울들이 떨어져 연두 풀밭에 닿는다. 하늘은 밝은 하늘색 그대로, 번개·우산·토끼·인물·해·글자 없음, 구름도 잘리지 않음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "seen": [
+      "회색 비구름 1",
+      "파란 빗방울 여러 개"
+    ],
+    "gaze": "인물 없음 — 시선 해당 없음"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25",
+    "table": "r16-unified(seven+admin+gaze)",
+    "image": "story/_wip/unit-fit3-i3-l15-u6/p7.r1.png",
+    "image_sha256": "c6e58001caa38bab6fc972896c3c1eb9da15d2266cbc1339641cac52c58392d7",
+    "list": {
+      "must": [
+        "one gray rain cloud with falling raindrops",
+        "the sky around the cloud stays light blue"
+      ],
+      "not": [
+        "a white rabbit",
+        "lightning",
+        "an umbrella",
+        "the whole sky turned dark gray",
+        "any text, letters or numbers",
+        "humans or human hands",
+        "any other character, animal or object not listed above",
+        "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+      ],
+      "look": [
+        "sun = the sun master (flat paper object, only on page 1)",
+        "bag = the bag master shape, colored all teal",
+        "juice = one clear paper glass of orange juice (no watermelon)",
+        "pizza = the pizza master, one slice",
+        "guitar = the guitar master",
+        "rabbit = one white paper rabbit with long ears and pink inner ears, sitting",
+        "rain = the rain master (gray cloud with raindrops)",
+        "house = one small papercraft house: cream walls, red triangle roof, one closed wooden door, one window",
+        "place = the same light-green paper meadow on every page; no party decorations, no market",
+        "sky = the same plain evenly lit light-blue paper sky (about #9CD3F0) on every page; no sun except page 1, no glow"
+      ]
+    },
+    "question": {
+      "prompt_ko": "토끼는 어느 그림에 있었나요?",
+      "target": "rabbit",
+      "choicePages": [
+        4,
+        6,
+        7
+      ],
+      "answerPage": 6
+    }
+  }
+}

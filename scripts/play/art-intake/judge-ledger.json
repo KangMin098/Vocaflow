@@ -1,0 +1,605 @@
+{
+ "version": 1,
+ "shas": {
+  "da188f8f5da5abf3fa0cc0aac5516e7aa741ddadf9f721eeed537286a36259ce": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "8d35fd9b0a9c16bd7ba9ac567525a51447c4b10aac5a033d3254433f6e268aa1": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "7df5cc83db61d3faa2fe33f229adb532c089e58691f91b94970b9d7439983ee7": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "36555fdcf9ec2f6c42ccb4eccd54a20aad887f9b90b99300de7b728ed51b63ec": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "627cf9379eddccefe7e21f2adc6574e07922af4d97acd6c651f371238c336410": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "636201a6c949ee6ea6967aee08c9153454c5e4ff0e471850b18f59d96b5ea8de": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "35f00eace389c7e1b598f434b9d2d0565a0b21b01309e97e5b8be92ac33efd18": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "cb6358ae5d4a8dcb2e3b0c514d38b44e378e9efb590c16b063d5041d981b2b32": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "21c824dcd81f0e5ff64b1660acfadb7ae61899e3996e71fa3bcfb97e433f8b9a": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "876f6dd488091f3ceb9a57376271c8fbd65f189d2987e7d2c1819f23f7153d0b": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "6ef924a1aa427dbbf742af6c012f42d0f06343e1d0f59d4a1096b84d519a0897": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "54d995b5731352232525e4daa1c4cd7e9905c3f6cef07b16979064e40612a091": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "7f0f08a231b63d2ac92a9693e54697a605c499cf41f58fa813682e1b2f22d25f": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "920bfdb03c537990a831a3b7cec1a01d397f5ae61aa646c118cd013c86c11b5d": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-1-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "418a2cf312842d67572f77a19cfabf8d96488175ec7eeed54d707c0af8a4e00a": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "03dce0ed6663080f6280e7b355c911b5073321894d41f0434c8904fa75f2e9ca": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "fail",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "5a9ff3f31f0cda5c7ee857284ccdfc7099acea8cbcc3c53f8542ad571d553684": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "fail",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "099a3e440bb06d1066340ecd0a91a067d95603449dad769dd4a3d1d3424ab45e": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "cdeb96494ef3ce9d045097e504d5cad857d8d4142e0d24e16da954092587968d": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "fail",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "c120fbd036478ecd086798d648104670bbf3430b88d38300d26bf5eb06680e0f": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "fail",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "e084341c13ee950affd27ddb5410f41c7201bbebcdb711cd33c07f88975bfad6": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-4-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "1084c6a84f6d0bbfc2826eec26108d29a5725d68ea0247d0d01bb1b1c4627b79": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "fail",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "9d06597e89749878b156642b600368442a3690e4a71cdccac0bf0ccd255477f1": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "b7d5b7e23c304305e65b125d44467d38471ceba1fbfdff941bbd62566a9a661c": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "72cc509b7de1d395dcd38aba12d24079b815b7158e9fb50473074200f7d2d7ae": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "d51c350644fde89408a11da95b0171f589b723ec92c61a7a48443aa92e5f1e93": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "410c39c9ab6e7bc2916baa6d96aaef68055e2da78441eb26e615df88389ec3af": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-2-r1.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "72a6fd9ee436474a99ef44a266fcaac1d93d9629b39e593246c226abcaaaa737": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "4d44270ef153c87410560015fae72e3c041af58cf880cb26ba79c1ac15bacad8": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "3b3acdde14a97790ebcbf7b6b3610515aa81acf4f22468ff7bc75e7958544308": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "7c34b75b9f5fe7a14b1e6ede4b2d7f45992976ee1a84962ebaf862fd4b0610c0": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "71d5d01dce27c866baf0cfbe7b0840f5b774c2b2cb1ec4af419a8fcf158c3783": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "04d3d188ff63c0f5dab2ee52863b3c5b2e875354bc277bc0c0620ade2324a7fc": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  },
+  "76018896fec75a7ded898fc05dd97fd08b53f95e02eece005b0ac5592ed77ece": {
+   "codex": {
+    "commit": "ada6249760aa4a14916851dc4c23652f8e475f12",
+    "judge": "art-src/game/judge/words-isl3-gen-3-r2.json",
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "repo": "Vocaflow-play-papercut"
+   },
+   "claude": {
+    "verdict": "pass",
+    "date": "2026-12-24",
+    "model": "claude-opus-5-5",
+    "packet": "isl3-words-40"
+   }
+  }
+ }
+}

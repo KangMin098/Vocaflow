@@ -1,0 +1,472 @@
+{
+  "model": "claude-opus-5-5 · ai_review",
+  "reviewed_at": "2026-12-25T09:47:33.194Z",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l13-u2",
+      "verdict": "pass",
+      "question_ok": true,
+      "consistent": true,
+      "why": "같은 연하늘 하늘·초록 들판이 모든 쪽에 이어지고, 소년(주황 티·양쪽 아가미 세 줄)·초록 가방·노란 신발·파란 펜·흰 봉투가 명세대로다. 물컵은 4쪽에만 있고 2·5쪽에는 없다.",
+      "question": {
+        "prompt_ko": "물은 어느 그림에 있었나요?",
+        "target": "water",
+        "choicePages": [
+          4,
+          5,
+          2
+        ],
+        "answerPage": 4
+      },
+      "look": [
+        "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+        "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+        "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+        "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+        "mom = the mom master",
+        "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+        "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+      ],
+      "pages": [
+        {
+          "page": 1,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "평평한 종이 해 하나(둥근 종이 조각 가장자리, 빛 번짐·광선 없음)와 연하늘 하늘·초록 들판, 구름·인물 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p1.png",
+          "image_sha256": "4c2a3af886469dcc4d9bb53b9fc4bf3db0bd52a5347bf8ce79211de315fb46fc",
+          "list": {
+            "must": [
+              "sun (sun master), exactly 1, flat yellow cut-paper object",
+              "same flat light-blue sky and green meadow, no glow"
+            ],
+            "not": [
+              "a glowing halo or light beams",
+              "any character",
+              "clouds",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "sun rays, glow or a bright corner around the sun"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 2,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "분홍 아홀로틀 소년 하나가 주황 티를 입고 빈손으로 손을 흔들며 웃고, 핍의 비니·나침반 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p2.png",
+          "image_sha256": "af91a41731952560440be4896d204843482bc095fed321e0ecb3571ba83888db",
+          "list": {
+            "must": [
+              "axolotl boy, exactly 1, orange t-shirt, waving, smiling, empty hands"
+            ],
+            "not": [
+              "water or a cup",
+              "a bag",
+              "Pip",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 3,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "들판 위 초록 가방 하나만 있다.",
+          "image": "story/unit-fit3-i3-l13-u2/p3.png",
+          "image_sha256": "bebb18371c1f6fec472b47da85c16c745d1c2de3ec01d78da358bd31d5bcee5b",
+          "list": {
+            "must": [
+              "bag (bag master shape), exactly 1, green, on the meadow"
+            ],
+            "not": [
+              "a water bottle or cup",
+              "hands",
+              "a second bag",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 4,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "파란 물이 담긴 컵 하나, 얼음·받침·손 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p4.png",
+          "image_sha256": "b2dc375e962daa69a0be5b5df7be7cb614afa01aa1304ae469c9854bca771c72",
+          "list": {
+            "must": [
+              "water (water master), exactly 1 cup of blue water"
+            ],
+            "not": [
+              "ice cubes",
+              "a second cup",
+              "hands",
+              "a rock, stone or base under the cup",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 5,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "온통 노란 신발 한 짝, 발·컵 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p5.png",
+          "image_sha256": "4260087a27c24146be1ddfe0d34151f82c7b968a60a7327e870179e646cb4602",
+          "list": {
+            "must": [
+              "shoe (shoe master shape), exactly 1, all yellow"
+            ],
+            "not": [
+              "water or a cup",
+              "a second shoe",
+              "a foot inside",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 6,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "초록·파랑 조각과 점선 길이 있는 펼친 지도 하나, 글자·나침반 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p6.png",
+          "image_sha256": "5cc30dc3933ec22abe26237d5e6ce865a68eca3e65f38886a1b4b92a9dbbdf29",
+          "list": {
+            "must": [
+              "map, exactly 1, opened flat, green and blue patches, a dashed path, no letters"
+            ],
+            "not": [
+              "letters or numbers on the map",
+              "hands",
+              "a compass",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 7,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "흰 눈 꼭대기의 층진 초록 큰 산 하나, 사람·시계 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p7.png",
+          "image_sha256": "e9edd30b25e9a1375cb1a4b93b862a2fc2d25aef165b40af21d90aa0765d30b4",
+          "list": {
+            "must": [
+              "mountain, exactly 1, big, layered green with white cap"
+            ],
+            "not": [
+              "hikers or any character",
+              "a second mountain",
+              "a clock",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 8,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "낮고 둥근 초록 언덕 하나, 눈 덮인 산·인물 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p8.png",
+          "image_sha256": "8c8911b274cac5e3da6fd45fa708d7544476f1a2af2c77bc6ed800f56ee1ee6c",
+          "list": {
+            "must": [
+              "hill, exactly 1, small, low, rounded, green"
+            ],
+            "not": [
+              "a big snowy mountain",
+              "any character climbing",
+              "a second hill",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 9,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "왼쪽 파란 펜, 오른쪽 글씨 없는 닫힌 흰 봉투.",
+          "image": "story/unit-fit3-i3-l13-u2/p9.png",
+          "image_sha256": "d898a155613eaf90500b896c5df03c742191b2366de9c2065aecdfeadd7525cf",
+          "list": {
+            "must": [
+              "pen, exactly 1, blue, left",
+              "letter, exactly 1, closed white envelope, no writing, right"
+            ],
+            "not": [
+              "writing on the envelope",
+              "hands",
+              "Mom",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        },
+        {
+          "page": 10,
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "gaze_ok": true,
+          "seven": {
+            "paper": true,
+            "style": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "verdict": "pass",
+          "why": "엄마 하나가 서서 따뜻하게 웃고, 소년·편지·핍 없음.",
+          "image": "story/unit-fit3-i3-l13-u2/p10.png",
+          "image_sha256": "45a2114ea68084241aa6d81cd22ed0ce01d0ab287b1d2b3e52c3be33390d1f21",
+          "list": {
+            "must": [
+              "Mom (mom master), exactly 1, standing, warm smile"
+            ],
+            "not": [
+              "Pip",
+              "the boy",
+              "a letter",
+              "any text, letters or numbers",
+              "humans or human hands",
+              "any other character, animal or object not listed above",
+              "a visible sun or sun glow in the sky (the sunlight comes from outside the picture)"
+            ],
+            "look": [
+              "sun = the sun master as a flat cut-paper object (no glow, no light beams)",
+              "boy = one pink paper axolotl boy in the same papercraft style as PIP (same pink paper axolotl body shape and feathery side gills, simple dot eyes, NOT wearing Pip's beanie, top or compass), with exactly three feathery gill stalks on EACH side of the head, in a plain orange t-shirt",
+              "bag = the bag master colored green · water = the water master (one cup of blue-tinted water, no ice) · shoe = the shoe master colored all yellow",
+              "map = one folded paper map with green and blue patches and one dashed path, no letters · pen = one blue paper pen · letter = one white envelope",
+              "mom = the mom master",
+              "place = the same green paper meadow on every page; mountain and hill pages show the big mountain / the hill on the meadow",
+              "sky = the same plain evenly lit light-blue paper sky (about #A6D8F2) on every page; no glow"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "table": "r16-unified(seven+admin+gaze)",
+    "note": "쪽 판정(작은 모델)은 judge/story-<sid>-p<n>-r<k>.json"
+  }
+}

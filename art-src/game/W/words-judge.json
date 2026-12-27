@@ -1,0 +1,1127 @@
+{
+  "bear": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "두꺼운 갈색 펠트 곰 인형, 테두리 깨끗(발 아래 얇은 접지 그림자만). 기존 캐릭터와 닮지 않은 일반 테디형.",
+    "round": "words-r1"
+  },
+  "book": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "두꺼운 빨간 종이 표지와 오려 붙인 꽃무늬, 오른쪽 크림색 쪽 단면, 리본 책갈피 하나가 선명하다. 기준 재료의 종이 질감과 시점에 부합하며 다른 낱말과 혼동할 가능성이 낮다.",
+    "round": "words-r7",
+    "previous": "W/try-r7/book.prev-r1.png (words-r1 통과였으나 r6 그림 채점: 무늬 없는 빨간 판이라 choose-2 보기에서 낱말이 약함)"
+  },
+  "cup": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "청록 펠트 머그, 손잡이 구멍은 의도된 빈 공간. milk/water 로 읽힐 내용물 없음.",
+    "round": "words-r1"
+  },
+  "egg": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 알이 종이띠 둥지에 놓임. 둥지 틈의 투명은 짜임 사이 공간이며 알이 주인공이라 bird 로 읽히지 않음.",
+    "round": "words-r1"
+  },
+  "hat": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨간 챙 모자에 노란 띠, 바느질 패널 결이 보임. 모자 형태가 지배적이라 red 로 읽히지 않음.",
+    "round": "words-r1"
+  },
+  "moon": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "노란 펠트 초승달에 잠든 얼굴(사람 얼굴 아님), 층이 진 종이 두께가 보임. sun/star 와 형태가 분명히 다름.",
+    "round": "words-r1"
+  },
+  "rain": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "층진 파란 펠트 구름에 실로 매단 물방울 셋. 구름+떨어지는 방울이라 water 보다 rain 으로 읽힘.",
+    "round": "words-r1"
+  },
+  "star": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "접힌 노란 카드 오각별, 능선 그림자로 두께 표현. 테두리 깨끗.",
+    "round": "words-r1"
+  },
+  "sun": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "노란 원판에 주황 삼각 광선, 웃는 얼굴. 다른 섬 1 낱말(hot/happy)보다 sun 이 확실함.",
+    "round": "words-r1"
+  },
+  "red": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨강 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "blue": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "파랑 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "pink": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "분홍 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "yellow": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "노랑 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "green": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "초록 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "orange": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "주황 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "brown": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "갈색 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "black": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "검정 펠트 물감 얼룩+붓, 색 묶음 9장과 같은 구도. 나란히 비교해 이웃 색(빨강/분홍, 노랑/주황, 주황/갈색)과 구별됨.",
+    "round": "words-r1"
+  },
+  "white": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "White paint splash + white brush in the same splash-and-brush layout as the other 8 color words, so it reads as a color, not milk. 4x zoom on teal: clean cut edges with only a thin paper-thickness shade at the bottom edge; no grey halo (semi-alpha edge pixels average luminance 227). The 4 alpha components are the splash, the brush and 2 splash dots.",
+    "round": "words-r2"
+  },
+  "one": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 1개(가운데) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "two": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 2개(1줄) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "three": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 3개(1줄) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "four": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 4개(2×2) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "five": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 5개(주사위형) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "six": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 6개(3+3) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "seven": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 7개(4+3) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "eight": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 8개(4+4) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "nine": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 9개(3×3) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "ten": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "크림색 카드 타일에 빨간 펠트 점 10개(5+5) — 직접 세어 정확함. 숫자 문자 없음, 이웃 수 타일과 배열이 달라 구별됨.",
+    "round": "words-r1"
+  },
+  "bird": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Round blue felt bird on a branch with layered wing pieces; clearly a bird, distinct from the orange hornbird mascot and not a logo silhouette. Blue body does not read as the colour word 'blue' over 'bird'.",
+    "round": "words-r1"
+  },
+  "cat": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Pointed ears, whiskers, striped curled tail make it unmistakably a cat; no overlap with dog (floppy ears), mouse or bear. Generic tabby, not a known character.",
+    "round": "words-r1"
+  },
+  "cow": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Black-and-cream patches, horns, pink muzzle and tufted tail read as cow, not horse. Zoomed edges clean (4 faint light pixels only, not a visible fringe).",
+    "round": "words-r1"
+  },
+  "dog": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Long floppy dark ears, black nose and tongue separate it from bear (round ears) and cat. Tan body does not outweigh the animal read for 'brown'.",
+    "round": "words-r1"
+  },
+  "fish": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Orange/yellow striped felt fish; stripes are orange-yellow not orange-white-black, so it does not resemble a known clownfish character. Clear fish silhouette.",
+    "round": "words-r1"
+  },
+  "bag": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Red felt backpack with straps, handle and pocket button; clearly a bag, not box or book. Single object, so it does not compete with the colour word 'red'.",
+    "round": "words-r1"
+  },
+  "bed": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Wooden-frame bed with pillow and patchwork blanket, slight top-down view consistent with the reference. Reads as bed, not 'sleep' (no sleeper shown).",
+    "round": "words-r1"
+  },
+  "box": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Open felt box with a hinged blue lid, plainly a box. The orange body is not a splash, so it does not compete with orange.png. Single clean component, no holes.",
+    "round": "words-r2"
+  },
+  "door": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Arched green plank door with frame and yellow knob; clearly a door. The green does not displace the object read for 'green'.",
+    "round": "words-r1"
+  },
+  "hand": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Open palm with wrist stub, palm lines and five fingers, in the same felt skin tone as foot.png. No forearm, so it cannot read as arm, and five.png is a dot die, so no clash. Clean edges.",
+    "round": "words-r2"
+  },
+  "foot": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Bare sole with five layered toes (counted 5); no ankle or shin so it does not read as leg, and no sole/lace so not shoe. Not a counting gesture.",
+    "round": "words-r1"
+  },
+  "ear": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Isolated ear with layered inner cutout; no face, scalp or hair so it does not read as head or hair. Edges clean at 4x zoom.",
+    "round": "words-r1"
+  },
+  "eye": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "펠트 눈 하나(흰자·홍채·속눈썹)로 바로 eye 로 읽힌다. 가장자리 깨끗.",
+    "round": "words-r1"
+  },
+  "head": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "모자 없는 분홍 아홀로틀 머리만 떼어 그려 head 로 읽힌다. 핍과 같은 색이지만 모자·옷이 없어 핍 자체로 보이지는 않는다; 웃는 표정이 약해 happy 와 겹치지 않는다.",
+    "round": "words-r1"
+  },
+  "mouth": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨간 입술 테·혀가 있는 벌린 입 하나로 mouth 가 분명하다. 얼굴 전체가 없어 happy 와 구별된다.",
+    "round": "words-r1"
+  },
+  "mom": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Purple axolotl with a yellow daisy apron and a basket, the same mom as in family.png. It is distinct from dad (green, glasses, vest), brother (red cap), baby (diaper, rattle) and sister (bow, dress). The enclosed hole is the basket handle.",
+    "round": "words-r2"
+  },
+  "dad": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "연두 몸·안경·나비넥타이·조끼로 어른 남성 인형이 분명하고 다른 가족과 색이 겹치지 않는다.",
+    "round": "words-r1"
+  },
+  "brother": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨간 뒤로 쓴 모자·줄무늬 티·공으로 남자아이로 읽힌다. 살구색이 핍보다 주황 쪽이고 핍의 초록 모자·노란 조끼가 없어 핍으로 보이지 않는다.",
+    "round": "words-r1"
+  },
+  "sister": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Peach axolotl girl with a yellow hair bow, a mint dress and a red flower. Her peach tone pairs with brother's, and the bow and dress set her apart from mom's apron and basket and from baby's diaper. Clean edges, and the small hole is the arm and body gap.",
+    "round": "words-r2"
+  },
+  "baby": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "기저귀·딸랑이·앉은 자세로 baby 가 분명하다. 핍과 같은 분홍이지만 모자·조끼가 없어 핍으로 보이지 않는다.",
+    "round": "words-r1"
+  },
+  "family": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "dad·brother·baby·mom 네 인형이 손을 잡은 무리라 family 로 읽힌다. sister 가 빠져 있어 sister 재채색과 충돌하지 않는다.",
+    "round": "words-r1"
+  },
+  "bread": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "칼집 난 둥근 빵 덩어리, 펠트 질감·그림자 좋다.",
+    "round": "words-r1"
+  },
+  "rice": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "파란 그릇의 흰 밥알과 젓가락으로 rice 가 분명하다.",
+    "round": "words-r1"
+  },
+  "milk": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "젖소 무늬 병과 흰 튐으로 milk 로 읽힌다. 글자 없음.",
+    "round": "words-r1"
+  },
+  "water": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "A blue pitcher pours a light-blue stream into a basin with ripples, so the liquid is the subject. There is no cloud or drops (not rain) and no mug shape (cup.png is a teal mug). The enclosed transparent areas are the handle loop and the gap by the stream, which is natural negative space.",
+    "round": "words-r2"
+  },
+  "cake": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "두 단 케이크·장미 크림·초 하나로 cake 가 분명하다.",
+    "round": "words-r1"
+  },
+  "run": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "brother 옷차림이지만 크게 벌린 보폭·먼지 구름으로 동작이 지배적이라 run 으로 읽힌다.",
+    "round": "words-r1"
+  },
+  "sit": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Blue axolotl seated on a wooden stool with knees bent, a clear sitting pose. It is not Pip (Pip is pink with a green beanie), so pip=true. The side view sits within the run/sleep action set. The holes are between the stool legs.",
+    "round": "words-r2"
+  },
+  "eat": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Blue axolotl with an open mouth biting a red apple, with a visible bite mark. The apple is small and held at the mouth, so the scene reads as eating, not as red. The open mouth is tied to the bite, and happy.png is a yellow smiley, so it does not read as happy or sit.",
+    "round": "words-r2"
+  },
+  "sleep": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "감은 눈·베개·이불로 sleep 이 분명하다. 침대 틀이 없어 bed 와 구별된다.",
+    "round": "words-r1"
+  },
+  "up": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "위로 향한 초록 화살표와 떠오르는 풍선으로 up 이 분명하다. 화살표 모양이 색보다 강해 green 과 겹치지 않는다.",
+    "round": "words-r1"
+  },
+  "down": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "아래로 향한 화살표와 아래쪽 공으로 down 이 분명하다. up 과 방향·색이 모두 다르다.",
+    "round": "words-r1"
+  },
+  "big": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Large felt elephant towers over a tiny ladybug, so the big subject fills the frame and the size gap is obvious. No island-1 word is an elephant, and it cannot read as small. The ladybug is a separate clean component, and the holes are between the legs and trunk.",
+    "round": "words-r2"
+  },
+  "small": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "three, big",
+    "fix": "Show ONE tiny object as the clear focus: a single small felt pebble (or tiny mouse-sized item) beside ONE large one, the small one centered and highlighted, large one partly cropped/soft; no row of three; bright warm dawn light and saturated pastel colors like the reference props, not dim grey photographic lighting.",
+    "note": "세 개의 회색 펠트 돌이 큰→작은 순으로 나란히 놓여 아이가 개수(three)로 읽기 쉽고, 화면에서 가장 크고 먼저 보이는 것이 큰 돌이라 big 으로도 읽힐 수 있다(개미는 작아 초점이 약함). 가장자리는 초록 바탕 합성·확대에서 흰 테·구멍 없이 깨끗하나, 어둡고 채도 낮은 사진풍 측광이 기준 재료의 밝은 파스텔 종이 공예와 맞지 않는다.",
+    "round": "words-r4"
+  },
+  "tree": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "초록 잎 덩어리·꼬인 줄기의 나무, 마젠타 합성으로 가장자리 깨끗함 확인.",
+    "round": "words-r1"
+  },
+  "mouse": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "둥근 귀·수염·긴 꼬리의 회색 쥐로 분명하다.",
+    "round": "words-r1"
+  },
+  "horse": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "갈기·꼬리·발굽의 갈색 말로 분명하다. 대상 모양이 강해 brown 과 겹치지 않는다.",
+    "round": "words-r1"
+  },
+  "car": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨간 작은 자동차, 종이 층과 바퀴 그림자 좋다.",
+    "round": "words-r1"
+  },
+  "shoe": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "빨간 운동화 하나로 shoe 가 분명하고 foot 과 구별된다. 질감이 다소 매끈하지만 펠트로 읽힌다.",
+    "round": "words-r1"
+  },
+  "hair": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Large mass of curled brown paper ribbons over a faceless skin-tone head ball, so the hair dominates. It does not look like the brown splash or the axolotl-face head.png. Clean quilled edges.",
+    "round": "words-r2"
+  },
+  "hot": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "불 위 김 나는 빨간 냄비로 hot 이 분명하다. cold 와 대비 좋다.",
+    "round": "words-r1"
+  },
+  "cold": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "눈 덮인 얼음 상자와 눈송이로 cold 가 분명하다.",
+    "round": "words-r1"
+  },
+  "happy": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "눈 감고 크게 웃는 동그란 얼굴로 happy 가 분명하다. 얼굴이 뚜렷해 sun·yellow 로 읽힐 가능성은 낮다.",
+    "round": "words-r1"
+  },
+  "sad": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "처진 눈썹·눈물·찡그린 입으로 sad 가 분명하다. happy 와 색·표정 모두 대비된다.",
+    "round": "words-r1"
+  },
+  "arm": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Bent limb from shoulder ball to elbow crease to forearm, with no hand and no foot. It cannot read as hand, and leg.png has a foot with toes. The missing hand makes it slightly abstract, but the elbow bend reads as arm in the hand/arm/leg/foot set.",
+    "round": "words-r2"
+  },
+  "leg": {
+    "verdict": "pass",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "no",
+    "fix": "",
+    "note": "Thigh, knee and shin take up most of the figure and end in a small side-view foot. That foot is minor next to foot.png's full sole with toes, so the picture reads as leg, not foot or arm. Clean edges with a soft ground shadow.",
+    "round": "words-r2"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent",
+    "merged": [
+      "words-judge-part1.json",
+      "words-judge-part2.json",
+      "words-judge-part3.json",
+      "words-judge-r2.json",
+      "words-judge-r3.json",
+      "words-judge-r4.json"
+    ],
+    "date": "2026-12-22",
+    "pass": 73,
+    "total": 74
+  }
+}

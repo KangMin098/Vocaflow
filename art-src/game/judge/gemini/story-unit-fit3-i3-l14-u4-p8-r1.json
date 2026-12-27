@@ -1,0 +1,42 @@
+{
+  "story-unit-fit3-i3-l14-u4-p8": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "count": "1 bowl, 1 moon",
+    "fix": null,
+    "note": "초승달 원화 및 수프 원화와 형태와 색감이 정확히 일치하며, 불필요한 군더더기 없이 문장 속 대상을 깔끔하고 일관성 있게 표현함.",
+    "seen": [
+      "창문 속 초승달 1개",
+      "김이 나는 수프 1그릇"
+    ],
+    "gaze": "인물 없음(정물)",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "gemini (ai_review · 만들지 않은 판정 · 첫 판정 안 봄)",
+    "model": "gemini-3.8-flash",
+    "modelVersion": "gemini-3.8-flash",
+    "at": "2026-12-25T09:15:17.994Z",
+    "table": "r16-unified(seven+admin+gaze) · 쪽 판정과 같은 물음",
+    "image": "story/_wip/unit-fit3-i3-l14-u4/p8.r1.png",
+    "image_sha256": "b17af4d10b78f7b7be1494ac3df93b1c7d412a92c79ad72cde932ea4fa80e422",
+    "seconds": 27,
+    "tokens": 12576
+  }
+}

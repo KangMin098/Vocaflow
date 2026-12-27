@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-sky-things-p4.r3": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Remove the large rain cloud. Show only clearly blue paper raindrops falling against a soft blue-grey sky above low green hills.",
+    "note": "파란 빗방울과 종이 공예 질감은 적합하다. 다만 문장에 없는 커다란 구름이 화면 상단의 주요 대상으로 등장해 문장 기준에 어긋난다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r3",
+    "date": "2026-12-23"
+  }
+}

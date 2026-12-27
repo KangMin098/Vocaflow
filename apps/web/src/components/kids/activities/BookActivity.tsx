@@ -7,9 +7,17 @@ import { KidsFigure as Figure } from '../KidsFigure'
 import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
 import { activeToken, lineTokens } from './readAlong'
+import { usePaperScreen } from '../papercut/screen-context'
+import { useGameArtSwitch } from '../papercut/game-art/context'
+import { sceneReady } from '../papercut/game-art/scenes'
+import { PaperBook } from '../papercut/PaperBook'
 
 export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegin, onBookPage, playingAudio, audioPosition }: Props & { activity: OfKind<'book'> }) {
   const [page, setPage] = useState(0)
+  // 종이 장면 + 게임 그림 스위치 + 책 화면 그림이 다 모였을 때만 종이 책 모습(PaperBook). 판정·저장 흐름은 아래 그대로 하나다.
+  const paperScreen = usePaperScreen()
+  const gameArt = useGameArtSwitch()
+  const paperBook = paperScreen !== null && gameArt && sceneReady('book')
   const currentPage = useRef(0)
   const [activeWord, setActiveWord] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)
@@ -73,6 +81,16 @@ export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegi
       else { stopAudio?.(); await onComplete({ activityId: activity.id, kind: 'book', firstCorrect: null, assisted: false }) }
     } catch { if (epoch === generation.current) setSaveError(true) }
     finally { savingRef.current = false; if (epoch === generation.current) setSaving(false) }
+  }
+  if (paperBook) {
+    return <PaperBook image={flatArt(current.image)} imageAlt={current.imageAlt} page={page} pageCount={pageCount}
+      spots={current.hotspots.map((spot, index) => ({ x: spot.x, y: spot.y, word: current.words[spot.wordIndex], active: activeWord === index || (litKey !== null && current.words[spot.wordIndex].word.toLowerCase() === litKey), onPress: () => { setActiveWord(index); play(current.words[spot.wordIndex].audio) } }))}
+      showWordArt={Boolean(current.wordArt)} tokens={tokens.map((token, index) => ({ text: token.text, lit: narrating && cueToken === index }))} narrating={narrating}
+      credit={activity.credit && page === pageCount - 1 ? <p className="pb-credit" lang="en" role="note" aria-label="책 출처">{activity.credit.text} <span>({activity.credit.license})</span></p> : null}
+      canBack={page > 0 && !saving && ready} onBack={() => { if (!savingRef.current && ready) turnPage(currentPage.current - 1) }}
+      onReadAloud={() => { setActiveWord(null); play(current.audio) }}
+      next={<Next onClick={forward} label={saveError ? '다시 시도' : '다음 장면'} />}
+      status={saveError ? <p className="pc-sr" role="alert">책 위치를 저장하지 못했어요. 다음 발자국으로 다시 시도해요.</p> : null} />
   }
   return <div className="kids-book-scene kids-activity-board" data-book-ready={ready}>
     <div className="kids-book-frame"><div className="kids-book-picture" data-page={page}>

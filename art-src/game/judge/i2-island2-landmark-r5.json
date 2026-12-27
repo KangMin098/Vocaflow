@@ -1,0 +1,24 @@
+{
+  "island2-landmark.r5": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false
+    },
+    "fit": false,
+    "counts": "지도 꼭대기에는 블록 5층과 둘러선 크레용 10개가 보임. 판정 그림은 블록 5층, 크레용 7개.",
+    "fix": "Match the map’s warmer paper-craft lighting and saturation. Add three crayons to match the map, remove the grass island base and flowers, and clean all silhouettes with no stray edge fragments.",
+    "note": "두꺼운 종이 질감과 무문자 구성은 맞지만, 판정 그림은 기준 지도보다 차갑고 채도가 강하며 가장자리에 작은 잔여 조각이 보인다. 잔디 받침과 꽃이 포함되어 투명 바탕 단독 소품 조건에도 맞지 않고, 크레용 수와 배치도 지도와 다르다.",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "model": "gpt-6-luna",
+    "attempt": "I2/_wip/island2-landmark.r5.png",
+    "date": "2026-12-24"
+  }
+}

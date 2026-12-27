@@ -1,0 +1,23 @@
+{
+  "story-unit-fit-hands-help-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "핍의 뻗은 팔과 원화에 부합하는 빨간 종이컵 한 개가 선명하게 보이며, 손은 컵에 닿지 않는다. 핍의 외형과 종이 질감, 조명도 기준에 부합한다.",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "story-r2",
+    "date": "2026-12-23"
+  }
+}

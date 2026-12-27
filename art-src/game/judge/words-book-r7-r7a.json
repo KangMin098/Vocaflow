@@ -1,0 +1,23 @@
+{
+  "book": {
+    "verdict": "fail",
+    "six": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true
+    },
+    "confusable": "star",
+    "fix": "Replace the large yellow star with a small, simple cut-paper floral pattern. Keep the closed red book, cream page edges and single ribbon bookmark.",
+    "note": "두꺼운 빨간 표지와 크림색 쪽 단면, 리본 책갈피가 분명하고 종이 질감도 기준과 잘 맞는다. 다만 표지 중앙의 커다란 노란 별이 시선을 강하게 끌어 star 보기로 오인할 가능성이 있다.",
+    "attempt_file": "W/try-r7/book.r7a.512.png",
+    "source_file": "W/try-r7/book.r7a.png"
+  },
+  "_meta": {
+    "judge": "codex-cli-independent (ai_review)",
+    "round": "words-r7-r7a",
+    "date": "2026-12-23"
+  }
+}
