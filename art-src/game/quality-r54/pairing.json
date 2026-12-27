@@ -1,0 +1,87 @@
+{
+  "scope": "phone/telephone listening set and tomato sentence choices, retry, solved. Preserve distinct audio and answer IDs.",
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r54.generated.json",
+      "sha256": "bce8a440cdbed1d7ce293f0de0a6c7ce440ad2a5c2d65f13dbc5b980cf7a2cdb"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "4beda03bb4d62b8d3f19142e342d6f7062b8e41591d7abeaf5d2b0407d0c96a2"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "bd2129530b9100525897fbed203269215d0ebc9ce235fe19575aa1ee3ea653c0"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ExpandedActivity.tsx",
+      "sha256": "2ec953d887820a2c94f509a3c84fe528366f61fd8d633f46b4e5db162c0d054d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/sentence-picture-sources.json",
+      "sha256": "fc10635b868aeb08fd79794fe50116c90f3733acc9d5ef3caebe1edf2ee13cdb"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/phone.webp",
+      "sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/tomato.webp",
+      "sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a"
+    },
+    {
+      "path": "output/course-r43/r2/duet/results.json",
+      "sha256": "dc4718785e902838a3bdc7d738ccb0a08d69420371a514f2ab39732a1aae5c20"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/results.json",
+      "sha256": "fef9b62a21419db19124a8f3bd4e338f2dbe744b0d8d6fcf39765320febf6307"
+    }
+  ],
+  "screens": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/final-pairing-0.jpg",
+        "sha256": "d6943710a35abdb5c137f86272d8a8e3c945c9f6df8677a767ee75fe0d5270a4"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/duet/1024-phone-0-1.jpg",
+          "sha256": "e6b2f8e057f585e8dc031461c8fd553b98bc0d213c81524d637a87b609e33127"
+        },
+        {
+          "path": "output/course-r43/r2/duet/1180-phone-0-1.jpg",
+          "sha256": "3e802bf0d56be7529913e477bb87e8f652052df17ce5bc12a2e5d00fd0f5a306"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "1b3cfb5a0713deb216010451a3a943a29010970a280abfd2526530463c163ca5"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "84f76da27ff0e5218730f704c8832e5572cf416277118d54348c94620b42b7ca"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "08fca573c2225b1a9fe3f2127a0b74d494c6c7b09ef36d973dffda834536716e"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "6757c6aeacd9fc5be3168099e0b795d4074d8f35b1c135ce5165708b9ee354ce"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "0e24ed0311dda8f925f377e48276b60079d52ee1f4e892615eff5a22ad0f1969"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "7191a0f57d3e5ace4e5a4a147a4024426b12e7fbfa2e3dbd5e05e520fc71d456"
+        }
+      ]
+    }
+  ]
+}

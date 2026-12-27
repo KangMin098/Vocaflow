@@ -3,7 +3,7 @@
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { describe, expect, it } from 'vitest'
-import { reviewedPhonicsWordPicture, type DisplayPicture } from '../reviewed-phonics-pictures'
+import { chantPicture, sentenceChoiceDisplay, reviewedPhonicsWordPicture, type DisplayPicture } from '../reviewed-phonics-pictures'
 import { flatArt } from '../flat-art'
 import approved from '../reviewed-phonics-pictures.generated.json'
 import additions from '../reviewed-phonics-pictures-r34.generated.json'
@@ -19,6 +19,7 @@ import activityScenes from '../reviewed-phonics-pictures-r45.generated.json'
 import motionScenes from '../reviewed-phonics-pictures-r46.generated.json'
 import contextRepairs from '../reviewed-phonics-pictures-r48.generated.json'
 import finalScenes from '../reviewed-phonics-pictures-r50.generated.json'
+import bookScenes from '../reviewed-phonics-pictures-r54.generated.json'
 import restrictionReuse from '../reviewed-phonics-restriction-reuse.generated.json'
 import { PaperBook } from '@/components/kids/papercut/PaperBook'
 import unavailable from '../word-book-audio-only.json'
@@ -27,9 +28,27 @@ import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes]
+const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes]
 const authored = (entry: Pick<(typeof all)[number], 'original' | 'word' | 'meanings'>): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
 describe('reviewed phonics picture reuse', () => {
+  it('shares the phone only in a matching listening pair and keeps each audio', () => {
+    const phone = authored(bookScenes.find(row => row.word === 'phone')!)
+    const telephone = authored(approved.find(row => row.word === 'telephone')!)
+    const pair = [telephone, phone]
+    const displayed = chantPicture(telephone, pair)
+    expect(displayed).toEqual({ ...telephone, picture: reviewedPhonicsWordPicture(phone).picture })
+    expect(chantPicture(telephone, [telephone])).toBe(telephone)
+    expect(chantPicture(telephone, [telephone, { ...phone, ko: '전화하다' }])).toBe(telephone)
+    expect(reviewedPhonicsWordPicture(telephone).picture).not.toEqual(displayed.picture)
+  })
+
+  it('keeps tomato answer URLs separate from the displayed scene', () => {
+    const id = 'i3-l14-u3-day-4-activity-3', src = '/kids/media/phonics-island/pics/tomato.webp'
+    expect(sentenceChoiceDisplay(id, src, '토마토 그림')).toBe(bookScenes.find(row => row.word === 'tomato')!.picture.src)
+    expect(sentenceChoiceDisplay(id, src, '다른 그림')).toBe(src)
+    expect(sentenceChoiceDisplay('other', src, '토마토 그림')).toBe(src)
+  })
+
   it('replaces every approved blank in real learning and assessment figures without editing data', async () => {
     expect(all.length).toBeGreaterThan(approved.length)
     expect(new Set(all.map(r => r.word)).size).toBe(all.length)

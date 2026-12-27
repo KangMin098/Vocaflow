@@ -15,13 +15,14 @@ import activityScenes from './reviewed-phonics-pictures-r45.generated.json'
 import motionScenes from './reviewed-phonics-pictures-r46.generated.json'
 import contextRepairs from './reviewed-phonics-pictures-r48.generated.json'
 import finalScenes from './reviewed-phonics-pictures-r50.generated.json'
+import bookScenes from './reviewed-phonics-pictures-r54.generated.json'
 import restrictionReuse from './reviewed-phonics-restriction-reuse.generated.json'
 
 export type DisplayPicture = { src: string; x: number; y: number; columns: number; rows: number }
 export type PictureCue = 'payment' | 'route' | 'distance' | 'voice'
 type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }
-const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes] as readonly Binding[]
+const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes] as readonly Binding[]
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
 
 /** Never guess by word alone, change authored answers, or override another sense. */
@@ -40,4 +41,13 @@ export function sentenceChoiceDisplay(activityId: string, src: string, alt: stri
   const binding = byWord.get(source.word)
   if (!binding || binding.picture.src !== source.display || binding.picture.columns !== 1 || binding.picture.rows !== 1) return src
   return binding.picture.src
+}
+
+/** The listening set teaches two names for one object. Never alias graded choices. */
+export function chantPicture<T extends PictureWord>(word: T, words: readonly T[]): T {
+  if (word.word !== 'telephone' || reviewedPhonicsWordPicture(word) === word) return word
+  const peer = words.find(other => other.word === 'phone' && other.ko === word.ko)
+  if (!peer) return word
+  const displayed = reviewedPhonicsWordPicture(peer)
+  return displayed === peer ? word : { ...word, picture: displayed.picture }
 }

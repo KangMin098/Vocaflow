@@ -30,14 +30,14 @@ for(const [id,pages] of Object.entries({...Object.fromEntries(data.STORY_BOOKS.m
 const mode = process.argv[2] || 'screens'
 const extra = mode==='context'?read('apps/web/src/lib/play-content/reviewed-phonics-pictures-r48.generated.json'):read('apps/web/src/lib/play-content/reviewed-phonics-pictures-r46.generated.json')
 const sceneSources = read('apps/web/src/lib/play-content/sentence-picture-sources.json')
-const direct = mode === 'pictures'
+const direct = mode === 'pictures' || mode === 'tomato'
 const sentences = mode === 'sentences' || mode === 'sentences-final'
-const targets: Record<string,string> = mode === 'late'?read('art-src/game/quality-r50/targets.json'):mode === 'context'?read('art-src/game/quality-r48/targets.json'):mode === 'extra' ? read('art-src/game/quality-r46/targets.json') :
+const targets: Record<string,string> = mode === 'tomato'?{'i3-l14-u3-day-4-activity-3':'i3-l14-u3-day-4-activity-3'}:mode === 'duet'?{'phone-0':'i3-l13-u3-day-1-activity-5'}:mode === 'pair'?read('art-src/game/quality-r54/targets.json'):mode === 'late'?read('art-src/game/quality-r50/targets.json'):mode === 'context'?read('art-src/game/quality-r48/targets.json'):mode === 'extra' ? read('art-src/game/quality-r46/targets.json') :
   direct ? Object.fromEntries(factory.courses.flatMap((c:any)=>c.activities.filter((a:any)=>a.kind==='sentence-picture').map((a:any)=>[a.id,a.id]))) :
   mode === 'new-art' ? {"draw":"i3-l12-u3-day-1-activity-1","write":"i3-l13-u2-day-1-activity-1","paint":"i3-l14-u1-day-5-activity-2","use":"i3-l13-u4-day-3-activity-2","skate":"i3-l13-u5-day-2-activity-2","open":"i3-l14-u6-day-1-activity-1","warm":"i3-l15-u2-day-5-activity-2","thank":"i3-l12-u1-day-3-activity-2","story":"i3-l12-u4-day-3-activity-2","time":"i3-l13-u2-day-3-activity-2","soft":"i3-l12-u5-day-3-activity-2"} :
   sentences ? Object.fromEntries(factory.courses.flatMap((c:any)=>c.activities.filter((a:any)=>a.kind==='sentence-blank').map((a:any)=>[a.id,a.id]))) :
   {"sing":"i3-l11-u4-day-3-activity-1","hike":"i3-l13-u4-day-3-activity-1","borrow":"i3-l14-u3-day-1-activity-1","compute":"i3-l13-u4-day-1-activity-5","fail":"i3-l14-u1-day-3-activity-1","hope":"i3-l13-u3-day-1-activity-1","like":"i3-l13-u2-day-1-activity-1","print":"i3-l12-u3-day-2-activity-3","sale":"i3-l13-u5-day-1-activity-5","history":"i3-l15-u5-day-2-activity-2","old":"i3-l14-u3-day-1-activity-5","hold":"i3-l14-u3-day-3-activity-1","see":"i3-l14-u6-day-4-activity-2","free":"i3-l14-u2-day-3-activity-1","look":"i3-l14-u4-day-1-activity-1","hard":"i3-l15-u1-day-1-activity-1","hurry":"i3-l15-u3-day-1-activity-1","power":"i3-l14-u5-day-1-activity-1","sing2":"i3-l11-u6-day-4-activity-2"}
-if(mode==='late'||direct||sentences||mode==='context'||mode==='extra'||['priority','changes','new-art','sentences'].includes(process.argv[2]||'')){
+if(mode==='duet'||mode==='pair'||mode==='late'||direct||sentences||mode==='context'||mode==='extra'||['priority','changes','new-art','sentences'].includes(process.argv[2]||'')){
  for(const [key,id] of Object.entries(targets)){
   const course=factory.courses.find((c:any)=>c.activities.some((a:any)=>a.id===id))
   const index=course.activities.findIndex((a:any)=>a.id===id)
@@ -50,7 +50,7 @@ if (Object.keys(bundle.metafile.inputs).some(file => file.replaceAll('\\', '/').
 const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + ["kids.css","kids-tablet.css","kids-guardian.css","kids-delight.css","kids-world.css","play-board.css","kids-course-trail.css","kids-home-dock.css","play-library.css","play-screens.css","play-landscape.css","play-motion.css","play-rotate.css"].map(file => readFileSync(path.join(web, 'src/components/kids', file), 'utf8')).join('\n') + bundle.outputFiles.filter((file: any) => file.path.endsWith('.css')).map((file: any) => file.text).join('\n')
 const js = bundle.outputFiles.find((file: any) => file.path.endsWith('.js')).text
 const html = (key:string) => `<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.selected=${JSON.stringify({[key]:selections[key]})};window.process={env:{NODE_ENV:'development'}};</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
-const out = path.join(root, 'output/course-r43/r2', process.argv[2]||'screens'), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
+const out = path.join(root, 'output/course-r43/r2', mode==='tomato'?'tomato-fit':mode), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
 mkdirSync(out, { recursive: true })
 for(let attempt=0;;attempt++){
   try {
@@ -72,7 +72,7 @@ try {
     ? read('art-src/game/quality-r47/wordbooks.json').ids : [])
   const items = Object.entries(selections).filter(([key, s]) => {
     if (mode === 'changes') return ['sing','sing2','hike'].includes(key)
-    if (direct || sentences || ['late','context','extra','priority','new-art'].includes(mode)) return !!targets[key]
+    if (mode==='duet' || direct || sentences || ['pair','late','context','extra','priority','new-art'].includes(mode)) return !!targets[key]
     if (['words','entries','more-books'].includes(mode)) {
       return key.startsWith('word-i3-') && books.has(s.courseId) && !previousBooks.has(s.courseId)
     }
@@ -97,7 +97,7 @@ try {
       return route.fulfill({body:readFileSync(file),contentType:({'.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.wav':'audio/wav'} as Record<string,string>)[path.extname(file)]||'application/octet-stream'})
     })
     const queue=[...items]
-    await Promise.all(Array.from({length:4},async()=>{
+    await Promise.all(Array.from({length:Math.min(4,items.length)},async()=>{
       const page=await context.newPage()
       page.setDefaultTimeout(5000)
       page.on('pageerror',(error:any)=>errors.push(String(error)))
@@ -108,9 +108,16 @@ try {
           await page.goto(origin+'/__quality?case='+key+'&play_gameart=on')
           await page.locator('.pc-root[data-course-material]').waitFor()
           if(await page.evaluate(()=>document.characterSet)!=='UTF-8') throw Error('Encoding mismatch')
-          await page.getByRole('button',{name:'안내 듣고 활동 시작',exact:true}).tap()
+          const start=page.getByRole('button',{name:'안내 듣고 활동 시작',exact:true})
+          await start.waitFor()
+          const centre=await start.evaluate((el:HTMLElement)=>{
+            const b=el.getBoundingClientRect(), x=b.x+b.width/2, y=b.y+b.height/2
+            if (!el.contains(document.elementFromPoint(x,y))) throw Error('Covered invitation')
+            return {x,y}
+          })
+          await page.touchscreen.tap(centre.x,centre.y)
           await page.waitForFunction(()=>!document.querySelector('[data-pc-held="true"],.pc-invite'))
-          if(mode==='late'||mode==='edges'||mode==='context'||mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
+          if(mode==='pair'||mode==='late'||mode==='edges'||mode==='context'||mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
           if(['sentence-blank','sentence-picture','word-change'].includes(s.activity.kind))await page.locator('.pc-change-ready').waitFor()
           if(sentences){
             const words = await page.locator('.kids-answer').allTextContents()
@@ -150,6 +157,7 @@ try {
               const expected = s.activity.choices.map((x:any)=>sceneSources.find((r:any)=>r.refs.includes(key)&&r.src===x.image&&r.alt===x.imageAlt)?.display||x.image)
               if(JSON.stringify(info.scenes)!==JSON.stringify(expected))failures.push(key+' scene mismatch')
             }
+            if(mode==='pair' && info.backgrounds.some((s:string)=>s.endsWith('/reviewed-r54/'+key.split('-')[0]+'.webp')))seenTarget=true
             if(mode==='late'&&!info.backgrounds.some((s:string)=>s.endsWith('/reviewed-r50/late.webp')))failures.push(key+' missing late')
             if(mode==='context'&&info.backgrounds.includes(extra.find((r:any)=>r.word===key.replace('-listen','')).picture.src))seenTarget=true
             if(mode==='extra'&&!info.backgrounds.includes(extra.find((r:any)=>r.word===key).picture.src))failures.push(key+' missing new source')
@@ -161,7 +169,15 @@ try {
             await page.screenshot({path:path.join(out,file),quality:92,type:'jpeg'})
             files.push(file)
             results.push({key,width,i,file,...info})
-            if(s.activity.kind==='word-change'||(sentences&&key.includes('i3-l11-u4-day-5'))||(direct&&key==='i3-l11-u6-day-4-activity-1')){
+            if(mode==='duet') {
+              if(info.backgrounds.filter((url:string)=>url.endsWith('/reviewed-r54/phone.webp')).length!==2)failures.push('chant pair')
+              for (const [index,word] of s.activity.words.entries()) {
+                await page.locator('.play-exposure-cards button').nth(index).tap()
+                const audio=await page.evaluate(()=>window.__reuseTest.audio)
+                if(audio.at(-1)!==word.audio)failures.push('chant audio '+index)
+              }
+            }
+            if(mode==='tomato'||s.activity.kind==='word-change'||(sentences&&key.includes('i3-l11-u4-day-5'))||(direct&&key==='i3-l11-u6-day-4-activity-1')){
               const sentence = sentences
               const answer = sentence?s.activity.target.word:s.activity.answer
               const options = s.activity.choices.map((x:any)=>sentence?x.word:direct?x.image:x.letter)
@@ -204,7 +220,7 @@ try {
               await page.waitForFunction((n:number)=>window.__reuseTest.pages.includes(n),i)
             }
           }
-          if(mode==='context'&&!seenTarget)failures.push(key+' missing lesson image')
+          if((mode==='context'||mode==='pair')&&!seenTarget)failures.push(key+' missing lesson image')
           if(mode!=='entries'&&s.activity.kind==='book')await page.waitForFunction(()=>window.__reuseTest.attempts.length===1)
         }catch(err){failures.push(width+' '+key+' '+String(err).slice(0,210))}
         if(files.length>1){

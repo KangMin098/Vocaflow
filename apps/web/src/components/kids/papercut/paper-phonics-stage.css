@@ -84,3 +84,10 @@
     & .kids-sentence-picture.pc-change-ready .kids-choices .kids-scene-art { box-shadow: none; }
   }
 }
+
+/* A square cutout needs breathing room inside the wide scene and retry badge. */
+.kids-sentence-picture .kids-choices .kids-scene-art img[src$="/reviewed-r54/tomato.webp"] {
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 8% 10% 13%;
+}
