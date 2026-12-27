@@ -1,26 +1,19 @@
 // apps/web/src/components/kids/papercut/motion/grow/stages.ts
-// 몸의 단계(PLAY_CHARACTER_GROWTH_DESIGN §2 · §5) — 1 듣는 핍 · 2 읽는 핍 · 3 이야기하는 핍. 마친 섬 수에서 셈하고 저장하지 않는다.
+// 몸의 단계 = 무리의 뼈대(PLAY_CHARACTER_GROWTH_DESIGN §13) — 1 머리:몸 1:1 · 2 1:1.4 · 3 1:1.8. 한 무리의 넷은 뼈대가 같다. 마친 섬 수에서 셈하고 저장하지 않는다.
 // 장면은 모두 단계 1 의 조립 판(2006×2006) 좌표로 말한다. 여기서 그 좌표를 그 단계의 몸으로 옮기므로 장면은 고치지 않는다.
-// 조각과 자리표는 scripts/play-world/grow/make_stages.py 가 만든다. 조각 이름과 관절 이름은 단계마다 같다.
+// 뼈대 값(stages.json)은 scripts/play-world/grow/make_skeleton.py 가 만든다. 조각은 주인공마다 cast.json 에 있다.
 import base from '../body/body-atlas.json'
 import gear from './gear-atlas.json'
-import { growthNow } from './growth'
+import { groupOf, type Group } from './cast'
+import { leadNow } from './growth'
 import data from './stages.json'
 
-export type Stage = 1 | 2 | 3
+export type Stage = Group
 export type GrownStage = 2 | 3
-export const stageOf = (islandsDone: number): Stage => (islandsDone >= 5 ? 3 : islandsDone >= 3 ? 2 : 1)
-export const stageNow = (): Stage => stageOf(growthNow().islandsDone)
+export const stageNow = (): Stage => groupOf(leadNow())
 type P = readonly number[]
-type Frame = { x: number; y: number; w: number; h: number; cx: number; cy: number }
-export type StageData = { head: number; tall: number; top: number; neck: number; hip: number; shoulder: number; compass: number; chin: number; joint: Record<string, P>; hand: Record<'l' | 'r', P>; frames: Record<string, Frame>; poses: Record<string, { size: number[]; head: number[]; body: number[]; side?: number }>; cell: { k: number; ground: number }; still: { k: number; ground: number; sit: number } }
+export type StageData = { head: number; tall: number; top: number; neck: number; hip: number; shoulder: number; compass: number; chin: number; joint: Record<string, P>; hand: Record<'l' | 'r', P> }
 export const STAGES = data as unknown as Record<GrownStage, StageData>
-const DIR = '/kids/papercut/grow'
-export const stageAtlas = (s: GrownStage): string => `${DIR}/pip-${s}-atlas.webp`
-export const stageSheets = (s: GrownStage) => ({ sheet: `${DIR}/pip-${s}-walk.webp`, sit: `${DIR}/pip-${s}-sit.webp`, cheer: `${DIR}/pip-${s}-cheer.webp` })
-/** 앱이 쓰는 멈춘 그림(pip-pose-*)의 그 단계 그림. 단계 1 은 지금 그림 그대로 */
-export const stillPip = (pose: string, stage: Stage = stageNow()): string => { const n = pose.replace(/^pip-pose-/, ''); return stage === 1 || !STAGES[stage].poses[`pip-pose-${n}`] ? `/kids/papercut/pip-pose-${n}.webp` : `${DIR}/pip-${stage}-${n}.webp` }
-
 // ── 단계 1 의 몸 ──
 const J1 = base.rig.parts as unknown as Record<string, { joint: number[]; parent: string | null }>
 const NECK = 1024, HIP = 1408, GROUND = 1800, COMPASS = 1238, HAND = { l: [714, 1346], r: [1214, 1344] } as const

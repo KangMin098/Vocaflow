@@ -6,12 +6,13 @@ import { motionsOf } from '../../registry'
 import { SYMBOL_SEQUENCES } from '../../symbol/symbol-scene'
 import { GEAR, GEAR_ATLAS } from '../gear'
 import gear from '../gear-atlas.json'
-import { KEEPSAKES, ownedKeepsakes, restingKeepsakes, wornKeepsakes } from '../growth'
+import { MEET_MS, meetSpots } from '../../cast/meet-scene'
+import { CAST, castOf, castSheet, FACES, faceFor, firstOf, groupOf, INTRO_NAME, TEMPER, WHOS, type CastName } from '../cast'
+import { companions, groupAt, journey, KEEPSAKES, leadOf, ownedKeepsakes, restingKeepsakes, setGrowth, wornKeepsakes } from '../growth'
 import { growthOf, placeItems, trickAtEnd } from '../progress'
 import { BODY_RIG } from '../../body/parts'
 import { PASSAGE_SEQUENCES } from '../../world/passage-scene'
-import { boardTo, onPart, PARTS_DRAWN, STAGES, stageAtlas, stageOf, stageSheets, stillPip } from '../stages'
-import { POSES } from '../still-gear'
+import { boardTo, onPart, PARTS_DRAWN, STAGES } from '../stages'
 import { TRICK_ATLAS } from '../trick-actor'
 import { learnedTricks, LEVEL_TRICKS, TRICKS } from '../tricks'
 
@@ -39,20 +40,33 @@ describe('마친 유닛에서 다시 셈하기', () => {
     expect(items).toHaveLength(12); expect(items.map(i => i.floor)).toEqual([...Array(6).fill(0), ...Array(6).fill(1)]); for (const i of items) { expect(i.words.length, i.unitId).toBeGreaterThan(0); for (const w of i.words) expect(words.has(w.word), w.word).toBe(true) }
   })
 })
-describe('몸의 단계', () => {
-  it('마친 섬 수에서 셈한다: 0~2 → 1 · 3~4 → 2 · 5~ → 3', () => { expect([0, 1, 2, 3, 4, 5, 6].map(stageOf)).toEqual([1, 1, 1, 2, 2, 3, 3]) })
-  it('조각 이름과 관절 이름이 단계 1 과 같고, 그림이 있다', () => {
-    for (const s of [2, 3] as const) {
-      expect(Object.keys(STAGES[s].frames).sort()).toEqual([...PARTS_DRAWN].sort()); for (const n of Object.keys(STAGES[s].joint)) expect(BODY_RIG.parts[n], n).toBeTruthy()
-      for (const u of [stageAtlas(s), ...Object.values(stageSheets(s)), ...['idle', 'cheer', 'wave', 'read', 'point', 'listen', 'nope', 'sleepy', 'think', 'walk-a', 'walk-b'].map(p => stillPip(p, s))]) { expect(u).toContain(`pip-${s}-`); expect(existsSync(join(process.cwd(), 'public', u)), u).toBe(true) }
-      for (const n of Object.keys(POSES)) expect(STAGES[s].poses[n], n).toBeTruthy()
+describe('세 무리', () => {
+  it('마친 섬 수에서 셈한다: 0~2 → 1 · 3~4 → 2 · 5~ → 3', () => { expect([0, 1, 2, 3, 4, 5, 6].map(groupAt)).toEqual([1, 1, 1, 2, 2, 3, 3]) })
+  it('고르지 않으면 첫째, 고르면 그 아이. 앞선 주인공은 떠나지 않는다', () => {
+    const g = { islandsDone: 5, levelsDone: 25 }; expect(journey(g)).toEqual([firstOf(1), firstOf(2), firstOf(3)]); expect(leadOf(g)).toBe(firstOf(3))
+    const h = { ...g, picks: { 1: 'zig' as const } }; expect(journey(h)[0]).toBe('zig'); expect(leadOf({ ...h, me: 'zig' })).toBe('zig')
+    expect(leadOf({ islandsDone: 1, levelsDone: 5, picks: { 1: 'fen' }, me: 'ren' })).toBe('fen') // 아직 만나지 않은 아이는 될 수 없다
+    expect(leadOf({ islandsDone: 0, levelsDone: 0, picks: { 1: 'bix' } })).toBe('pip') // 다른 무리의 이름은 쓰지 않는다
+    setGrowth(h); expect(companions()).toEqual(['zig', firstOf(2)]); setGrowth({ islandsDone: 0, levelsDone: 0 }); expect(companions()).toEqual([])
+  })
+  it('조각 이름과 관절 이름이 모두 핍과 같고, 그림이 있다', () => {
+    for (const w of WHOS) {
+      expect(TEMPER[w]).toBeTruthy(); expect(INTRO_NAME[w]).toMatch(/^[A-Z][aeiou][bcdfgklmnprstvxz]+$/); if (w === 'pip') continue
+      const C = CAST[w]; for (const n of [...Object.keys(BODY_RIG.parts), 'palm']) expect(C.frames[n], `${w} ${n}`).toBeTruthy()
+      for (const [n, f] of Object.entries(C.frames)) if (f.extra) expect(BODY_RIG.parts[f.extra.parent] ?? C.frames[f.extra.parent]?.extra, `${w} ${n}`).toBeTruthy()
+      expect(existsSync(join(process.cwd(), 'public', castSheet(w))), w).toBe(true)
     }
-    expect(stillPip('idle', 1)).toBe('/kids/papercut/pip-pose-idle.webp')
+    for (const g of [2, 3] as const) { for (const n of [...PARTS_DRAWN, 'head', 'tail']) expect(STAGES[g].joint[n], n).toBeTruthy(); for (const n of Object.keys(STAGES[g].joint)) expect(BODY_RIG.parts[n], n).toBeTruthy() }
+  })
+  it('수준이 오른다: 조각과 표정이 무리마다 는다', () => {
+    const count = (g: 1 | 2 | 3) => castOf(g).filter(w => w !== 'pip').map(w => Object.keys(CAST[w as CastName].frames).length); expect(Math.max(...count(1))).toBeLessThan(Math.min(...count(2))); expect(Math.max(...count(2))).toBeLessThan(Math.min(...count(3)))
+    for (const w of WHOS) { const f = new Set(FACES.map(v => faceFor(w, v))); expect(f.size).toBe(groupOf(w) * 4); if (groupOf(w) > 1) for (const n of ['eyes-happy', 'eyes-half', 'brow-l', 'brow-r']) expect(CAST[w as CastName].frames[n], `${w} ${n}`).toBeTruthy() }
   })
   it('비례: 머리:몸이 1:1.4 와 1:1.8 이다', () => { for (const [s, r] of [[2, 1.4], [3, 1.8]] as const) expect((1800 - STAGES[s].chin) / (755 * STAGES[s].head)).toBeCloseTo(r, 2) })
   it('단계 1 의 좌표는 그대로이고, 자란 몸에서도 손 · 입 · 발이 제자리에 온다', () => {
     expect(boardTo(1, 700, 900)).toEqual([700, 900]); expect(onPart(1, 'arm-lower-l', 714, 1346)).toEqual([714 - 736, 1346 - 1208])
     for (const s of [2, 3] as const) { const S = STAGES[s], [x, y] = onPart(s, 'arm-lower-r', 1214, 1344), j = S.joint['arm-lower-r']; expect(x + j[0]).toBeCloseTo(S.hand.r[0], 0); expect(y + j[1]).toBeCloseTo(S.hand.r[1], 0); expect(boardTo(s, 963, 1800)[1]).toBeCloseTo(1800, 5); expect(boardTo(s, 963, 990)[1]).toBeLessThan(S.chin + 6) }
   })
-  it('자람의 순간은 섬을 떠나는 장면보다 길지 않다', () => { expect(PASSAGE_SEQUENCES['leave-grow'].ms).toBe(PASSAGE_SEQUENCES.leave.ms); expect(PASSAGE_SEQUENCES['leave-grow-short'].ms).toBe(PASSAGE_SEQUENCES['leave-short'].ms) })
+  it('만나는 장면까지 더해도 섬을 떠나는 장면보다 길지 않다', () => { expect(PASSAGE_SEQUENCES['leave-meet'].ms + MEET_MS).toBeLessThanOrEqual(PASSAGE_SEQUENCES.leave.ms) })
+  it('만나는 자리: 겹치지 않고 화면 안이다', () => { for (const b of [1, 2]) for (const n of [1, 2, 3, 4]) { const s = meetSpots(b, n), all = [...s.before, ...s.next]; expect(Math.min(...all)).toBeGreaterThan(60); expect(Math.max(...all)).toBeLessThan(1220); for (let i = 1; i < all.length; i++) expect(all[i] - all[i - 1]).toBeGreaterThan(150) } })
 })

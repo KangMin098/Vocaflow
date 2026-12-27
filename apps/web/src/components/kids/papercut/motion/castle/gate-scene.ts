@@ -273,7 +273,7 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
         await tw.run(0.32, k => { p.scale.set(base * (0.3 + 0.9 * k)); p.y = o.from.y - 74 * k }, EASE.back)
         await hooks.reveal()
         const n = laid++, x0 = p.x, y0 = p.y, x1 = PLANK_X(n), y1 = GROUND + 19
-        if (pip.body.texture === tex(A.pipSit)) pip.set('stand')
+        if (pip.sitting()) pip.set('stand')
         await tw.run(0.6, k => { p.position.set(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k - 150 * 4 * k * (1 - k) * 0.6); p.rotation = Math.PI * 2 * k; p.scale.set(base * (1.2 - 0.31 * k), base * (1.2 - 0.2 * k)) }, EASE.inOut)
         p.destroy(); restPlank(n); hooks.sound('drop'); burst('puff', x1, GROUND + 30, 8)
         const q = planks[n]

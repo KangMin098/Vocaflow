@@ -13,9 +13,10 @@ import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, Spring, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
-import { GEAR_ATLAS, gearTexture, KEEPSAKE_SIZE, looseKeepsake } from '../grow/gear'
-import { KEEPSAKES, wornKeepsakes, type Keepsake } from '../grow/growth'
-import { seatOf, stageAtlas, stageOf, type GrownStage } from '../grow/stages'
+import { GEAR_ATLAS, KEEPSAKE_SIZE, looseKeepsake } from '../grow/gear'
+import { castSheet } from '../grow/cast'
+import { groupAt, growthNow, KEEPSAKES, leadOf, wornKeepsakes, type Keepsake } from '../grow/growth'
+import { seatOf } from '../grow/stages'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { PIP_AT, pipRig } from '../rig/pip-rig'
 import { CLOUDS } from './island-scene'
@@ -27,7 +28,7 @@ export type PassageAssets = { bg: string; waves: readonly [string, string]; clou
 export type Gift = { island: number; giver: FriendInput | { still: string } }
 export const PASSAGE_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
 export const PASSAGE_CATALOG: Record<string, PartSpec> = {
-  pip: { moves: ['wave', 'point', 'cheer', 'grow'], uses: ['learn', 'story', 'growth'] },
+  pip: { moves: ['wave', 'point', 'cheer'], uses: ['learn', 'story', 'growth'] },
   boat: { moves: ['cast', 'near'], uses: ['transition', 'story', 'growth'] },
   clouds: { moves: ['breathe', 'gather', 'part'], uses: ['transition', 'story', 'growth'] },
   isle: { moves: ['rise', 'land'], uses: ['growth'] },
@@ -59,16 +60,16 @@ function lightArt(PIXI: SceneContext['PIXI']) {
 
 export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: { assets: PassageAssets; kind: PassageKind; from?: string; to: string; /** 떠난 장면에 바로 이어질 때: 배가 이미 그 자리에 있다 */ berthed?: boolean; gift?: Gift }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx, A = input.assets, kind = input.kind, urls = [A.bg, ...A.waves, ...A.clouds, A.boat, A.pip, A.flag, input.to, ...(kind === 'leave' && input.from ? [input.from] : []), ...(kind === 'sea' ? [A.mound] : []), ...(input.gift ? ['still' in input.gift.giver ? input.gift.giver.still : input.gift.giver.atlas] : [])]
-  // 몸의 단계: 이 섬을 마치기 전의 몸으로 서서, 셋째 · 다섯째 섬이면 이 장면 안에서 자란다. 지닌 것과 몸의 그림은 다른 화면도 쓰므로 떠날 때 내리지 않는다
-  const before = input.gift ? stageOf(input.gift.island - 1) : null, after = input.gift ? stageOf(input.gift.island) : null, grows = before !== null && after !== before
-  await PIXI.Assets.load([...urls, ...(input.gift ? [GEAR_ATLAS, ...[before, after].filter((v): v is GrownStage => !!v && v > 1).map(stageAtlas)] : [])])
+  // 이 섬을 떠나는 것은 이 섬을 함께 걸은 주인공이다(진도는 이미 다음으로 넘어가 있다). 셋째 · 다섯째 섬이면 짧게 떠나고, 다음 무리를 만나는 장면(cast/meet-scene)이 잇는다
+  const who = leadOf({ ...growthNow(), ...(input.gift ? { islandsDone: input.gift.island - 1 } : {}) }), meets = !!input.gift && groupAt(input.gift.island) !== groupAt(input.gift.island - 1)
+  await PIXI.Assets.load([...urls, ...(input.gift ? [GEAR_ATLAS] : []), ...(who === 'pip' ? [] : [castSheet(who)])])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(23), art = lightArt(PIXI)
   // ── 층: 하늘바다 · 먼 물 · 섬 · 구름 · 물결 · 배 · 앞 물결. 카메라는 층마다 다르게 민다(깊이) ──
   const bg = new PIXI.Sprite(tex(A.bg)); bg.anchor.set(0.5, 400 / 900)
   const world = new PIXI.Container(), layer = () => { const c = new PIXI.Container(); world.addChild(c); return c }
-  const shine = layer(), back = layer(), isles = layer(), sky = layer(), mid = layer(), veilLane = layer(), shipLane = layer(), front = layer(), tint = layer(), light = layer(), fx = layer()
+  const shine = layer(), back = layer(), isles = layer(), sky = layer(), mid = layer(), shipLane = layer(), front = layer(), tint = layer(), light = layer(), fx = layer()
   root.addChild(bg, world)
-  const DEPTH: [Container, number][] = [[shine, 0.9], [back, 0.94], [isles, 1], [sky, 1.06], [mid, 1.02], [veilLane, 1.1], [shipLane, 1.1], [front, 1.22], [light, 1], [fx, 1.1]]
+  const DEPTH: [Container, number][] = [[shine, 0.9], [back, 0.94], [isles, 1], [sky, 1.06], [mid, 1.02], [shipLane, 1.1], [front, 1.22], [light, 1], [fx, 1.1]]
 
   // ── 섬 ──
   const stand = (url: string, at: { x: number; y: number; w: number }) => { const s = new PIXI.Sprite(tex(url)); s.anchor.set(0.5, 0.965); const u = at.w / s.texture.width; s.scale.set(u); s.position.set(at.x, at.y); const shade = new PIXI.Graphics().ellipse(at.x, at.y - 26, at.w * 0.47, 34).fill({ color: 0x0f5f5f, alpha: 0.32 }); isles.addChild(shade, s); return { s, u, shade } }
@@ -92,7 +93,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
 
   // ── 배와 핍 ──
   const boat = new PIXI.Container(), tilt = new PIXI.Container(), hull = new PIXI.Sprite(tex(A.boat)); hull.anchor.set(0.5, 0.86); const bu = 330 / hull.texture.width; hull.scale.set(bu)
-  const kit = makeBodyKit(PIXI, tex(A.pip)), pip = pipRig(PIXI, BODY_RIG, kit.sprite, 236), seat = { x: -74, y: -40 }; if (before) await pip.grow(before); pip.view.position.set(seat.x, seat.y)
+  const kit = makeBodyKit(PIXI, tex(A.pip)), pip = pipRig(PIXI, BODY_RIG, kit.sprite, 236, who), seat = { x: -74, y: -40 }; pip.view.position.set(seat.x, seat.y)
   /** 다리가 길어진 만큼 배 안으로 깊이 선다 */
   const sink = () => (seatOf(pip.stage()) - seatOf(1)) * (236 / BODY_RIG.height) * 0.6
   // 손에 든 깃발. 팔의 끝을 따라가고, 팔보다 한 박자 늦게 휜다
@@ -111,17 +112,6 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const under = new PIXI.Graphics().ellipse(0, 6, 138, 15).fill({ color: 0x0c4f52, alpha: 0.35 }); shipLane.addChild(under, boat)
   let at: number = kind === 'leave' ? PLACE.dock : input.berthed ? PLACE.rest : PLACE.rest - 700, was: number = at
   const lean = new Spring(0, { stiffness: 60, damping: 7 })
-
-  // ── 자람의 순간(섬 3 · 5 를 마칠 때, 이 앱에서 가장 큰 연출) ──
-  //   받은 것을 안고 웅크린다 → 둘레가 가라앉고 조개 조각이 돌며 떠오른다 → 빛 속에서 몸이 자란다 → 두 팔을 활짝 → 배에 내려앉아 제 손을 본다
-  const GROW = 2.35, SWAP = 1.05, LAND = 1.58; let g = -1, dipAt = -1, landed2 = false, swapped = false
-  const veil = new PIXI.Graphics().rect(-3000, -2000, 8000, 5000).fill(0x4458a0); veil.alpha = 0; veil.blendMode = 'multiply'; const burstRays = new PIXI.Sprite(art.rays); burstRays.anchor.set(0.5); burstRays.blendMode = 'add'; burstRays.tint = 0xffd489; burstRays.alpha = 0; const ringBack = new PIXI.Container(), ringFront = new PIXI.Container(); veilLane.addChild(veil, burstRays, ringBack); fx.addChild(ringFront)
-  const flare = new PIXI.Sprite(art.glow); flare.anchor.set(0.5); flare.blendMode = 'add'; flare.alpha = 0; light.addChild(flare)
-  const shell = () => { const q = new PIXI.Sprite(gearTexture(PIXI, tex(GEAR_ATLAS), 'pom')); q.anchor.set(0.5, 0.8); return q }
-  const shells = grows && !reduced ? Array.from({ length: 16 }, (_, i) => { const q = shell(); q.visible = false; ringBack.addChild(q); return { q, i } }) : []
-  const seg = (t: number, a: number, b: number) => EASE.inOut(clamp((t - a) / (b - a)))
-  /** 지금 자라는 몸짓의 크기들 */
-  const G = () => { const t = g < 0 ? 0 : g * GROW; return g < 0 || g >= 1 ? null : { t, near: seg(t, 0, 0.5) * (1 - seg(t, 1.72, GROW)), lift: seg(t, 0.36, 0.98) * (1 - clamp((t - 1.36) / (LAND - 1.36)) ** 2), curl: seg(t, 0.06, 0.4) * (1 - seg(t, 0.96, 1.1)), shine: seg(t, 0.5, SWAP) * (1 - seg(t, SWAP + 0.04, 1.6)), open: EASE.back(clamp((t - SWAP) / 0.36)) * (1 - seg(t, 1.62, 1.86)), look: seg(t, 1.66, 1.84) * (1 - seg(t, 2.1, GROW)), tall: t < SWAP ? 1 - 0.1 * hump(clamp(t / 0.36)) + 0.2 * seg(t, 0.8, SWAP) : 1 + 0.2 * Math.exp(-(t - SWAP) * 5.5) * Math.cos((t - SWAP) * 17) } }
 
   // ── 책 섬 · 등대 불빛 ──
   const mounds = kind === 'sea' ? MOUNDS.map((m, i) => { const s = new PIXI.Sprite(tex(A.mound)); s.anchor.set(0.5, 0.94); const u = m.w / s.texture.width; s.scale.set(u); s.position.set(m.x, m.y); s.visible = false; (m.far ? back : shipLane).addChild(s); const warm = new PIXI.Sprite(art.glow); warm.anchor.set(0.5); warm.blendMode = 'add'; warm.alpha = 0; light.addChild(warm); return { s, m, u, i, k: -1, lit: 0, warm } }) : []
@@ -154,32 +144,16 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
     // 날아오는 것을 눈으로 좇고 두 팔을 벌려 받는다
     const reach = toss >= 0 && toss < 1 ? EASE.inOut(clamp(toss * 2.2)) : on && squashPip > 0 ? squashPip : 0
     if (reach > 0 && !reduced) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, true); J(`arm-upper-${s}`).rotation = d * 1.05 * reach; J(`arm-lower-${s}`).rotation = d * 0.7 * reach } const u = clamp(toss); pip.eyes(true, -12 * (1 - u) * reach, (-14 * hump(u) - 4) * reach, 1.08); J('head').rotation -= 0.12 * (1 - u) * reach; pip.mouth('mouthOpen') }
-    const q = G()
-    if (q) {
-      const { curl, open, look } = q, sway = Math.sin(clock * 7)
-      for (const [s, d] of [['l', 1], ['r', -1]] as const) {
-        if (curl > 0 || look > 0) { const x = 963 - d * lerp(250, look > 0 ? 150 : 66, Math.max(curl, look)), y = lerp(1345, look > 0 ? 1150 : 1190, Math.max(curl, look)); pip.front(`arm-upper-${s}`, true); pip.reach(s, x, y, look > 0 ? (s === 'l' ? 1 : -1) : undefined) }
-        if (open > 0.02) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, open > 0.5); J(`arm-upper-${s}`).rotation = d * (1.5 * open + 0.05 * sway); J(`arm-lower-${s}`).rotation = d * 0.34 * open }
-        J(`leg-upper-${s}`).rotation = d * (0.42 * curl + 0.34 * open * q.lift); J(`leg-lower-${s}`).rotation = -d * 0.5 * curl
-      }
-      if (curl > 0.35) pip.eyes(false); else if (look > 0.2) pip.eyes(true, 0, 11 * look, 1.08)
-      pip.mouth(open > 0.2 ? 'mouthOpen' : 'mouthSmile')
-      J('head').rotation = 0.1 * curl - 0.03 * open; J('head').position.y += 16 * curl + 10 * look; J('tail').rotation = -0.3 * curl + 0.42 * open; for (const n of ['1', '2', '3']) { J(`gill-l${n}`).rotation = -0.3 * curl + 0.22 * open; J(`gill-r${n}`).rotation = 0.3 * curl - 0.22 * open }
-    }
-    const tall = q?.tall ?? 1
-    pip.view.position.set(seat.x, seat.y + sink() - leapBy * hump(jump) - 104 * (q?.lift ?? 0)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)) * (1 - (tall - 1) * 0.6), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)) * (1 - 0.09 * hump(squashPip)) * tall)
+    pip.view.position.set(seat.x, seat.y + sink() - leapBy * hump(jump)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)) * (1 - 0.09 * hump(squashPip)))
   }
 
   // ── 카메라 ──
   let view: number = kind === 'leave' ? CAMERA.home : CAMERA.away, push = 0, fit = fitStage(size().w, size().h), W = size().w, H = size().h
   const shoot = () => {
-    // 자라는 동안에는 핍에게 다가간다. 화면 비율이 좁아도 온몸이 들어온다
-    const near = G()?.near ?? 0, far = 1 + 0.07 * push, z = far * (1 + 0.95 * near), sway = 5 * Math.sin(clock * 0.45) * calm * (1 - near), deep = off.has('parallax') ? 0 : 1
-    // 멀리서는 (720, 560) 이 붙박이, 가까이서는 핍의 가슴이 화면 가운데로 온다
-    const px = at + seat.x + 64, py = PLACE.y - 178, X = lerp(720 * (1 - far), 640 - px * z, near), Y = lerp(560 * (1 - far), 430 - py * z, near)
+    const far = 1 + 0.07 * push, z = far, sway = 5 * Math.sin(clock * 0.45) * calm, deep = off.has('parallax') ? 0 : 1, X = 720 * (1 - far), Y = 560 * (1 - far)
     world.scale.set(fit.scale * z); world.position.set(fit.x + X * fit.scale, fit.y + Y * fit.scale)
     for (const [c, d] of DEPTH) { const slack = (d - 1) * deep; c.x = -(view + sway) * (1 + slack) + slack * CAMERA.away }
-    const hy = fit.y + (Y + 400 * z) * fit.scale, s = Math.max(W / 1360, hy / 400, (H - hy) / 500, fit.scale) * far * (1 + 0.3 * near); bg.scale.set(s); bg.position.set(W / 2 - clamp((view - CAMERA.home) / 900) * 34 * fit.scale, hy)
+    const hy = fit.y + (Y + 400 * z) * fit.scale, s = Math.max(W / 1360, hy / 400, (H - hy) / 500, fit.scale) * far; bg.scale.set(s); bg.position.set(W / 2 - clamp((view - CAMERA.home) / 900) * 34 * fit.scale, hy)
   }
 
   const draw = (dt: number) => {
@@ -194,18 +168,9 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
       const k = EASE.inOut(clamp(toss)), a = { x: giverAt.x + 40, y: giverAt.y - 130 }, z = { x: at + seat.x, y: PLACE.y + seat.y - (item === 'cap' || item === 'pencil' ? 200 : 88) }, fit0 = 156 / KEEPSAKE_SIZE[item], fit1 = 236 / BODY_RIG.height
       thrown.visible = toss < 1; thrown.position.set(lerp(a.x, z.x, k), lerp(a.y, z.y, k) - 190 * hump(clamp(toss))); thrown.scale.set(lerp(fit0, Math.max(fit1, fit0 * 0.7), k) * (0.4 + 0.6 * clamp(toss * 6)) * (1 + 0.12 * hump(clamp(toss)))); thrown.rotation = reduced ? 0 : 2 * Math.PI * k
     }
-    const dip = dipAt < 0 ? 0 : 30 * Math.exp(-(clock - dipAt) * 3.2) * Math.sin((clock - dipAt) * 9); boat.position.set(at, PLACE.y + swell(at) + dip); under.position.set(at, PLACE.y + 2 + swell(at) * 0.4); tilt.rotation = (swell(at + 70) - swell(at - 70)) * 0.0052 - lean.value * 0.55
+    boat.position.set(at, PLACE.y + swell(at)); under.position.set(at, PLACE.y + 2 + swell(at) * 0.4); tilt.rotation = (swell(at + 70) - swell(at - 70)) * 0.0052 - lean.value * 0.55
     if (v > 60 && rnd() < dt * v * 0.045) wake(at - 128 + 20 * rnd(), PLACE.y + 8 + 14 * rnd(), v)
     act()
-    // 자람: 둘레를 가라앉히고, 조개 조각이 돌며 모이고, 빛이 터지는 순간 몸이 바뀐다
-    const q = G()
-    if (q) {
-      const cx = at + seat.x, cy = PLACE.y + seat.y - 118 - 104 * q.lift; veil.alpha = 0.6 * q.near; burstRays.position.set(cx, cy); burstRays.scale.set(1.1 + 1.5 * seg(q.t, 0.5, 1.4)); burstRays.rotation = clock * 0.5; burstRays.alpha = 0.72 * seg(q.t, 0.5, SWAP) * (1 - seg(q.t, 1.5, 2.1))
-      flare.position.set(cx + fx.x - light.x, cy); flare.scale.set(0.9 + 1.7 * q.shine, 1.2 + 1.9 * q.shine); flare.alpha = Math.min(1, 1.15 * q.shine)
-      for (const { q: o, i } of shells) { const k = clamp((q.t - 0.18 - (i % 4) * 0.05) / 0.86), a = (i / shells.length) * 2 * Math.PI + 7.5 * k * k + q.t * 1.6, rad = lerp(190, 34, EASE.in(k)) , y = lerp(150, -60, k) + 34 * Math.sin(a); o.visible = k > 0 && !swapped; (Math.sin(a) > 0 ? ringFront : ringBack).addChild(o); o.position.set(cx + rad * Math.cos(a), cy + y * (1 - 0.35 * k)); o.scale.set(0.2 * EASE.out(clamp(k * 5)) * (0.86 + 0.22 * Math.sin(a))); o.rotation = a * 0.7 }
-      if (!swapped && q.t >= SWAP) { swapped = true; if (after) void pip.grow(after); sounds?.sound('grow'); if (!off.has('particles')) for (let i = 0; i < 22; i++) { const o = shell(), a = (i / 22) * 2 * Math.PI + rnd() * 0.3, v = 260 + 240 * rnd(); o.scale.set(0.12 + 0.12 * rnd()); o.position.set(cx, cy); fx.addChild(o); bits.push({ s: o, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 130, g: 420, life: 0, max: 1 + 0.6 * rnd(), grow: 0, a: 1, spin: (rnd() - 0.5) * 9 }) } glad = 1 }
-      if (!landed2 && q.t >= LAND) { landed2 = true; squashPip = 1; dipAt = clock; spray(at - 20, PLACE.y - 6, 18, 330, 330); ring(at, PLACE.y - 4, 190); sounds?.sound('drop') }
-    }
     // 다음 섬
     if (!reduced) squash.step(dt)
     const press = reduced ? 0 : squash.value; next.s.position.set(PLACE.to.x, PLACE.to.y + 74 * (1 - up) + swell(PLACE.to.x) * 0.25); next.s.scale.set(next.u * (0.92 + 0.08 * up) * (1 + 0.5 * press), next.u * (0.92 + 0.08 * up) * (1 - press)); next.shade.alpha = 0.35 + 0.65 * up
@@ -243,17 +208,11 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
         if (!item) break
         const landed = () => { on = 1; if (thrown) thrown.visible = false; if (!instant && !reduced) { squashPip = 1; spray(at + seat.x, PLACE.y + seat.y - 100, 7, 130, 190); hooks.sound('drop') } }
         if (instant || reduced) { toss = 1; landed(); pip.worn.grow(item, 1); glad = 0; break }
-        void tw.run(0.26 * quick, k => { wind = k }, EASE.out).then(() => tw.run(0.78 * Math.max(quick, 0.6), k => { toss = k }, EASE.linear)).then(() => { landed(); void tw.run(0.34, k => { pip.worn.grow(item, k) }, EASE.back); if (quick === 1 && !grows) { leapBy = 104; void tw.run(0.62, k => { jump = k }, EASE.linear).then(() => { leapBy = 46 }) } void tw.run(0.3, k => { glad = k }, EASE.out); return tw.run(0.6, k => { glad = 1 - k }, EASE.inOut, 1.1) })
+        void tw.run(0.26 * quick, k => { wind = k }, EASE.out).then(() => tw.run(0.78 * Math.max(quick, 0.6), k => { toss = k }, EASE.linear)).then(() => { landed(); void tw.run(0.34, k => { pip.worn.grow(item, k) }, EASE.back); if (quick === 1 && !meets) { leapBy = 104; void tw.run(0.62, k => { jump = k }, EASE.linear).then(() => { leapBy = 46 }) } void tw.run(0.3, k => { glad = k }, EASE.out); return tw.run(0.6, k => { glad = 1 - k }, EASE.inOut, 1.1) })
         break
       }
       case 'pip.wave': over(instant, 0.4, k => { waving = k }, EASE.back); if (instant) waving = 0; else void tw.run(0.35, k => { waving = 1 - k }, EASE.inOut, 1.75); break
-      case 'pip.grow': {
-        const settle = () => { g = -1; swapped = true; if (after) void pip.grow(after); veil.alpha = burstRays.alpha = flare.alpha = 0; for (const { q } of shells) q.visible = false }
-        if (!grows || instant || reduced) { settle(); break }
-        if (quick < 1) { void tw.run(0.5, k => { flare.position.set(at + seat.x, PLACE.y + seat.y - 118); flare.scale.set(2, 2.4); flare.alpha = hump(k); if (k > 0.45 && !swapped) { swapped = true; if (after) void pip.grow(after); squashPip = 1 } }, EASE.linear).then(settle); break }
-        void tw.run(GROW, k => { g = k }, EASE.linear).then(settle); break
-      }
-      case 'boat.cast': { const a = PLACE.dock, z = PLACE.rest; over(instant, grows ? 2.05 : 2.6, t => { at = lerp(a, z, castOff(t)) }, EASE.linear); over(instant, grows ? 2.3 : 2.9, k => { view = lerp(CAMERA.home, CAMERA.away, k) }, t => EASE.inOut(clamp((t - 0.1) / 0.9))); if (instant) { was = at; lean.value = 0 } break }
+      case 'boat.cast': { const a = PLACE.dock, z = PLACE.rest; over(instant, meets ? 1.9 : 2.6, t => { at = lerp(a, z, castOff(t)) }, EASE.linear); over(instant, meets ? 2 : 2.9, k => { view = lerp(CAMERA.home, CAMERA.away, k) }, t => EASE.inOut(clamp((t - 0.1) / 0.9))); if (instant) { was = at; lean.value = 0 } break }
       case 'boat.near': if (input.berthed) break; { const a = PLACE.rest - 700; over(instant, 1.7, k => { at = lerp(a, PLACE.rest, k) }, EASE.out); if (instant) { was = at; lean.value = 0 } break }
       case 'clouds.breathe': if (instant) breathe = 0; else void tw.run(2.1, k => { breathe = EASE.inOut(clamp(k / 0.34)) * (1 - EASE.inOut(clamp((k - 0.62) / 0.38))) }, EASE.linear); break
       case 'pip.point': over(instant, 0.38, k => { pointing = k }, EASE.back); break
@@ -271,10 +230,10 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const s0 = size(); relayout(s0.w, s0.h); draw(0)
   let player: SequencePlayer | null = null
   return {
-    urls, used: () => ['island', 'clouds', 'boat', 'pip', ...(gift ? ['friend'] : []), ...(grows ? ['grow'] : []), ...(kind === 'sea' ? ['light'] : [])], ambient: reduced ? [] : ['waves', 'clouds', 'boat'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
+    urls, used: () => ['island', 'clouds', 'boat', 'pip', ...(gift ? ['friend'] : []), ...(kind === 'sea' ? ['light'] : [])], ambient: reduced ? [] : ['waves', 'clouds', 'boat'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
     shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null; art.destroy() },
     tick(dt) { clock += dt; calm = ambientScale(io.listening(), reduced); tw.advance(dt); player?.advance(dt); draw(dt) },
-    play(asked, hooks) { const name = grows && asked.startsWith('leave') ? asked.replace('leave', 'leave-grow') : asked; sounds = hooks; quick = name.endsWith('-short') ? 0.42 : 1; if (quick < 1 && kind !== 'leave') { at = was = PLACE.rest } return new Promise<void>(res => { const q = PASSAGE_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(asked, hooks) { const name = meets && asked.startsWith('leave') ? asked.replace('leave', 'leave-meet') : asked; sounds = hooks; quick = name.endsWith('-short') ? 0.42 : 1; if (quick < 1 && kind !== 'leave') { at = was = PLACE.rest } return new Promise<void>(res => { const q = PASSAGE_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

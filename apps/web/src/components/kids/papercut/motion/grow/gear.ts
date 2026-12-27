@@ -5,6 +5,7 @@ import type { Container, Sprite, Texture } from 'pixi.js'
 import { Spring } from '../core'
 import type { SceneContext } from '../PixiStage'
 import atlas from './gear-atlas.json'
+import type { Who } from './cast'
 import { growthNow, wornKeepsakes, type Keepsake } from './growth'
 import { fitGear, onPart, pinGear, STAGES, type Stage } from './stages'
 
@@ -31,7 +32,7 @@ export function looseKeepsake(PIXI: SceneContext['PIXI'], sheet: Texture, k: Kee
 /** 한가운데서 가장 긴 쪽(조립 판) */
 export const KEEPSAKE_SIZE: Readonly<Record<Keepsake, number>> = { conch: 300, pencil: 600, bell: 182, bag: 262, cap: 850, cape: 1030 }
 
-type Rig = { view: Container; joint: (n: string) => Container; /** 지금 입고 있는 몸의 단계 */ stage: () => Stage; data: { parts: Record<string, { joint: number[] }> } }
+type Rig = { view: Container; joint: (n: string) => Container; /** 지금 입고 있는 몸의 단계 */ stage: () => Stage; who: () => Who; /** 모자를 쓰면 제 모자나 볏을 감춘다 */ hat: (on: boolean) => void; data: { parts: Record<string, { joint: number[] }> } }
 export type Worn = {
   /** 프레임마다 한 번: 몸이 움직인 만큼 매달린 것이 늦게 따라온다 */ sway: () => void
   /** 지니는 것을 바꾼다 */ wear: (list: readonly Keepsake[]) => void
@@ -46,10 +47,10 @@ export function wearGear(PIXI: SceneContext['PIXI'], rig: Rig, first: readonly K
   const spot = (joint: string, x: number, y: number) => { const st = rig.stage(); if (st > 1 && joint === 'body') { const j = STAGES[st as 2 | 3].joint.body; return { x: x - j[0], y: y - j[1] } } const [px, py] = onPart(st, joint, x, y); return { x: px, y: py } }
   const build = (sheet: Texture) => {
     for (const o of on) for (const c of [o.box, ...o.hang.map(h => h.c)]) if (!c.destroyed) c.destroy({ children: true })
-    on = []; rig.joint('beanie').children[0].visible = !list.some(k => GEAR[k].hides === 'beanie')
+    on = []; rig.hat(list.some(k => GEAR[k].hides === 'beanie'))
     for (const k of list) {
       const g = GEAR[k], made = { k, box: new PIXI.Container(), hang: [] as { c: Container; spring: Spring; by: number }[] }
-      for (const n of [...g.pieces, ...(g.keep ?? [])]) {
+      for (const n of [...g.pieces, ...(rig.who() === 'pip' ? g.keep ?? [] : [])]) {
         const p = PIECES[n], s: Sprite = new PIXI.Sprite(gearTexture(PIXI, sheet, n)), f = fitGear(rig.stage(), n), at = spot(p.joint, f.x, f.y); s.anchor.set(0.5); s.scale.set(f.sx / atlas.scale, f.sy / atlas.scale)
         const holder = new PIXI.Container(); holder.zIndex = p.z
         if (g.swing?.of.includes(n)) { const q = pinGear(rig.stage(), n, g.swing.at), pin = spot(p.joint, q[0], q[1]); holder.position.set(pin.x, pin.y); s.position.set(at.x - pin.x, at.y - pin.y); made.hang.push({ c: holder, spring: new Spring(0, { stiffness: g.swing.soft, damping: g.swing.soft ** 0.5 * 0.55 }), by: g.swing.by }) } else { holder.position.set(at.x, at.y) }

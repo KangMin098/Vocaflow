@@ -2,6 +2,8 @@
 // 재주를 부리는 핍 한 명: 관절 핍 · 물건 · 발밑 그늘 · 먼지. 홈의 재주 부품과 레벨을 마친 순간(symbol)이 같이 쓴다.
 import type { Container, Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
+import type { Who } from './cast'
+import { flavour, rest } from './stances'
 import { seeded } from '../core'
 import type { SceneContext } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
@@ -22,8 +24,8 @@ export type TrickActor = {
 const STILL_AT: Partial<Record<TrickWord, number>> = { jump: 0.7, kick: 0.5, throw: 0.36, leap: 0.46, turn: 0.2, knock: 0.31, sing: 0.7, push: 0.5 }
 
 /** h = 키(장면 단위). view 의 원점은 두 발 사이 땅 */
-export function trickActor(PIXI: SceneContext['PIXI'], art: { pip: Texture; props: Texture }, h: number, opt: { reduced: boolean; hit?: () => void } ): TrickActor {
-  const U = h / BODY_RIG.height, kit = makeBodyKit(PIXI, art.pip), pip = pipRig(PIXI, BODY_RIG, kit.sprite, h), view = new PIXI.Container(), back = new PIXI.Container(), front = new PIXI.Container(), dust = new PIXI.Container(), rnd = seeded(7)
+export function trickActor(PIXI: SceneContext['PIXI'], art: { pip: Texture; props: Texture }, h: number, opt: { reduced: boolean; hit?: () => void; who?: Who }): TrickActor {
+  const U = h / BODY_RIG.height, kit = makeBodyKit(PIXI, art.pip), pip = pipRig(PIXI, BODY_RIG, kit.sprite, h, opt.who), view = new PIXI.Container(), back = new PIXI.Container(), front = new PIXI.Container(), dust = new PIXI.Container(), rnd = seeded(7)
   const own = new PIXI.Graphics().ellipse(0, 0, 330 * U, 34 * U).fill({ color: 0x2c4a1c, alpha: 0.26 }), body = new PIXI.Container(); view.addChild(own, back, body, front, dust); body.addChild(pip.view)
   const made = new Map<TrickProp, Sprite>(), bits: { s: Sprite; vx: number; vy: number; life: number }[] = []
   const get = (n: TrickProp): Sprite => { let s = made.get(n); if (!s) { if (n === 'cookie' || n === 'cookieBit') s = kit.sprite(n); else { const f = atlas.frames[n]; s = new PIXI.Sprite(new PIXI.Texture({ source: art.props.source, frame: new PIXI.Rectangle(f.x, f.y, f.w, f.h) })) } s.anchor.set(0.5); front.addChild(s); made.set(n, s) } return s }
@@ -37,7 +39,7 @@ export function trickActor(PIXI: SceneContext['PIXI'], art: { pip: Texture; prop
     pip.joint('head').rotation = 0.02 * b; pip.joint('tail').rotation = 0.08 * Math.sin(t * 1.8); for (const [i, n] of ['1', '2', '3'].entries()) { pip.joint(`gill-l${n}`).rotation = 0.05 * Math.sin(t * 2.6 + i); pip.joint(`gill-r${n}`).rotation = -0.05 * Math.sin(t * 2.6 + i + 0.4) }
     if (t % 3.7 > 3.56) pip.eyes(false)
     let q = { x: 0, y: 0, r: 0, sx: 1, sy: 1, ...(w ? poseTrick(pip, w, now ? k : STILL_AT[w] ?? 0.5, t, (n, a) => { const s = get(n); (a.behind ? back : front).addChild(s); s.visible = true; { const m = n === 'door' || n === 'water' ? 0 : Math.max(0, Math.min(1, (-a.y - 250) / 250)), at = pip.board(963 + a.x, 1800 + a.y); s.position.set((a.x + (at.x - a.x) * m) * U, (a.y + (at.y - a.y) * m) * U) } s.scale.set((a.w * U) / s.texture.width); s.rotation = a.r ?? 0; s.alpha = a.alpha ?? 1 }) : {}) }
-    if (!w) q = { ...q, sy: 1 + 0.008 * b }
+    if (w) q = flavour(pip, now ? k : 0.5, q); else { if (!opt.reduced && clock > 0) { const o = rest(pip, t); q.x = o.x; q.y = o.y } q.sy = 1 + 0.008 * b }
     const base = h / BODY_RIG.height; pip.view.scale.set(base * q.sx, base * q.sy); pip.view.rotation = q.r; pip.view.position.set(q.x * U, q.y * U)
     const up = Math.max(0, Math.min(1, -q.y / 620)); own.position.set(q.x * U, 0); own.scale.set((1 - 0.4 * up) * Math.max(0.5, Math.abs(q.sx))); own.alpha = 1 - 0.55 * up
   }

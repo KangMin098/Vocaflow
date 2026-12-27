@@ -20,3 +20,7 @@
 .gb-start:active { transform: translateY(5px); box-shadow: inset 0 0 0 10px #fff1c2, 0 3px 0 #d99b2b; }
 .gb-start svg { width: 100%; height: 100%; fill: #fff; stroke: #fff; stroke-width: 8; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .gb-bird[data-speaking] i { animation: none; opacity: .7; } .gb-word { transition: none; } }
+.gb-yes { left: auto; right: 20px; top: auto; bottom: 14px; width: 112px; height: 112px; margin: 0; animation: gb-in .4s cubic-bezier(.2, 1.7, .4, 1) both; }
+.gb-yes svg { fill: none; stroke-width: 13; stroke-linecap: round; }
+@keyframes gb-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .gb-yes { animation: none; } }
