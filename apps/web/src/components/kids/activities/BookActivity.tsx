@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/activities/BookActivity.tsx
 'use client'
 import { flatArt } from '@/lib/play-content/flat-art'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Ear, RotateCcw, Volume2 } from 'lucide-react'
 import { KidsFigure as Figure } from '../KidsFigure'
@@ -83,7 +84,7 @@ export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegi
     finally { savingRef.current = false; if (epoch === generation.current) setSaving(false) }
   }
   if (paperBook) {
-    return <PaperBook image={flatArt(current.image)} imageAlt={current.imageAlt} page={page} pageCount={pageCount}
+    return <PaperBook image={flatArt(reviewedStoryImage(current.image, page, current.line?.text ?? ''))} imageAlt={current.imageAlt} page={page} pageCount={pageCount}
       spots={current.hotspots.map((spot, index) => ({ x: spot.x, y: spot.y, word: current.words[spot.wordIndex], active: activeWord === index || (litKey !== null && current.words[spot.wordIndex].word.toLowerCase() === litKey), onPress: () => { setActiveWord(index); play(current.words[spot.wordIndex].audio) } }))}
       showWordArt={Boolean(current.wordArt)} tokens={tokens.map((token, index) => ({ text: token.text, lit: narrating && cueToken === index }))} narrating={narrating}
       credit={activity.credit && page === pageCount - 1 ? <p className="pb-credit" lang="en" role="note" aria-label="책 출처">{activity.credit.text} <span>({activity.credit.license})</span></p> : null}
@@ -96,7 +97,7 @@ export function BookActivity({ activity, play, stopAudio, onComplete, onBookBegi
     <div className="kids-book-frame"><div className="kids-book-picture" data-page={page}>
       {/* Authored local illustrations keep their intrinsic ratio. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={flatArt(current.image)} alt={current.imageAlt} />
+      <img src={flatArt(reviewedStoryImage(current.image, page, current.line?.text ?? ''))} alt={current.imageAlt} />
       {current.hotspots.map((spot, index) => <button key={index} className={`kids-book-hotspot ${current.wordArt ? 'kids-book-word-card' : ''}`} data-active={activeWord === index || (litKey !== null && current.words[spot.wordIndex].word.toLowerCase() === litKey)} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { setActiveWord(index); play(current.words[spot.wordIndex].audio) }} aria-label={`${current.words[spot.wordIndex].word} 듣기`}>{current.wordArt && <Figure word={current.words[spot.wordIndex]} size={128} />}<Volume2 size={34} aria-hidden="true" /></button>)}
     </div></div>
     {current.line && <p className="kids-book-line" lang="en" data-reading={narrating}>{tokens.map((token, index) => <span key={index} data-lit={narrating && cueToken === index}>{token.text} </span>)}</p>}

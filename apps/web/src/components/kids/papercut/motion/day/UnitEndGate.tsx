@@ -27,6 +27,7 @@ const SEA = {
   pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit.webp`, pipCheer: `${P}/pip-pose-cheer.webp`,
 }
 const FLAGS = [`${P}/flag-a.webp`, `${P}/flag-b.webp`, `${P}/flag-c.webp`] as const
+const flagFriend = (island: number) => { const name = friendOf(island); return name ? { name, atlas: friendArt(name) } : undefined }
 const islandArt = (n: number) => `${P}/map-island-${n}.webp`
 /** 이보다 오래 준비가 안 되면 기다리지 않고 마침 화면으로 */
 export const FLAG_WAIT_MS = 1800
@@ -48,6 +49,8 @@ export function prefetchUnitEnd(course: KidsCourse): void {
   void Promise.all([plan(course), import('pixi.js')]).then(([p]) => {
     if (!p) return
     void (p.symbol ? loadSymbol() : loadFlag()).catch(() => undefined)
+    const friend = flagFriend(p.place.islandNo)
+    if (!p.symbol && friend) { const image = new Image(); image.src = friend.atlas }
     for (const src of p.symbol ? [...Object.values(symbolAssets(p.symbol.island)).map(a => (typeof a === 'string' ? a : a.atlas)), ...(p.said ? [p.said.picture] : [])] : [SEA.bg, ...SEA.waves, ...SEA.clouds, SEA.boat, SEA.pipSheet, SEA.pipSit, SEA.pipCheer, ...FLAGS, islandArt(p.place.islandNo), ...(p.said ? [p.said.picture] : [])]) { const img = new Image(); img.src = src }
   }).catch(() => undefined)
 }
@@ -68,7 +71,7 @@ export function UnitEndGate({ course, enabled, short = false, children }: { cour
       if (!p) { finish(); return }
       let storage: Storage | null = null
       try { storage = window.localStorage } catch { storage = null }
-      setState({ symbol: p.symbol, flag: { ...p.place, flags: FLAGS, picture: p.said?.picture }, line: p.said ? { text: p.said.word.word, audio: p.said.word.audio } : undefined, length: short ? 'short' : unitFlagLength(storage, new Date()), reduced: reducedMotion() })
+      setState({ symbol: p.symbol, flag: { ...p.place, flags: FLAGS, picture: p.said?.picture, friend: flagFriend(p.place.islandNo) }, line: p.said ? { text: p.said.word.word, audio: p.said.word.audio } : undefined, length: short ? 'short' : unitFlagLength(storage, new Date()), reduced: reducedMotion() })
     }, () => { if (live) finish() })
     return () => { live = false }
   }, [course, finish, short, state])

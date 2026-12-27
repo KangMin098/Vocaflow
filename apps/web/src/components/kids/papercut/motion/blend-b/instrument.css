@@ -1,0 +1,345 @@
+/* apps/web/src/components/kids/papercut/motion/blend-b/instrument.css */
+.blendB .instrument,
+.blendB .instrument span {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.blendB .instrument {
+  inset: 0;
+  container-type: size;
+}
+.blendB .plinth {
+  inset: 76% 9% 3%;
+  background: linear-gradient(90deg, #603029, #b3612d 10%, #f2ac4f 35%, #ac542c 70%, #602c21);
+  border-radius: 50%;
+  box-shadow:
+    0 5px #421f19,
+    0 13px 12px #542a238f,
+    inset 0 -5px #843c23;
+}
+.blendB .plinth:before,
+.blendB .cushion {
+  content: '';
+  position: absolute;
+  inset: -23% 0 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #9a4d26, #ffd281 64%, #ffec94 66%, #b36031 72%);
+  box-shadow:
+    0 5px #6a3223,
+    0 8px #ffbc55;
+}
+.blendB .plinth i {
+  position: absolute;
+  bottom: 5%;
+  width: 4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 25%, #fffadc, #efae38 42%, #9f471e 70%);
+  box-shadow: 0 2px 3px #421711;
+}
+.blendB .plinth i:nth-child(1) {
+  left: 15%;
+  bottom: 13%;
+}
+.blendB .plinth i:nth-child(2) {
+  left: 48%;
+}
+.blendB .plinth i:nth-child(3) {
+  right: 15%;
+  bottom: 13%;
+}
+.blendB .cushion {
+  inset: 72% 17% 16%;
+  background: radial-gradient(ellipse, #441722, #c65044 49%, #ff9982 73%);
+  box-shadow:
+    0 5px #822a29,
+    0 8px #fac45c,
+    0 12px 8px #631f1b;
+}
+.blendB .jewel {
+  position: absolute;
+  inset: 8% 14% 17%;
+  width: 72%;
+  height: 75%;
+  filter: drop-shadow(4px 10px 4px #59211370);
+}
+.blendB .actor {
+  z-index: 1;
+  inset: 0 0 15%;
+  filter: drop-shadow(4px 8px 3px #401b2066);
+}
+.blendB .stand {
+  z-index: 3;
+  left: 35%;
+  bottom: 18%;
+  width: 3%;
+  height: 37%;
+  background: linear-gradient(90deg, #63342b, #ffdc83, #85411d);
+  box-shadow: 2px 3px 3px #4c221883;
+  transform-origin: bottom;
+}
+.blendB .stand:after,
+.blendB .standFoot,
+.blendB .stand i {
+  content: '';
+  position: absolute;
+  background: linear-gradient(100deg, #613021, #ffbd47, #ffefad, #be6728, #6e3620);
+  border-radius: 50%;
+  box-shadow:
+    0 4px #4d271b,
+    0 6px 5px #431d1b80;
+}
+.blendB .standFoot {
+  z-index: 2;
+  width: 23.4%;
+  height: 4.55%;
+  left: 24.8%;
+  bottom: 18%;
+}
+.blendB .stand:after {
+  width: 450%;
+  height: 34%;
+  left: -175%;
+  top: -24%;
+}
+.blendB .stand i {
+  width: 560%;
+  height: 49%;
+  top: -48%;
+  left: -220%;
+  z-index: 1;
+  border: 4px solid #efaf48;
+  background:
+    repeating-linear-gradient(15deg, transparent 0 4px, #301b1d 4px 7px),
+    linear-gradient(120deg, #694638, #ffdfa3, #573333 76%);
+  transform: rotate(25deg);
+}
+.blendB .melody {
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+}
+.blendB .melody i {
+  position: absolute;
+  left: 16%;
+  top: 24%;
+  height: 11%;
+  width: 2%;
+  background: #713729;
+  filter: drop-shadow(1px 2px 1px #ffd47c);
+}
+.blendB .melody i:after,
+.blendB .melody i:before {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: 0;
+  width: 300%;
+  height: 44%;
+  background: #713729;
+  border-radius: 50%;
+}
+.blendB .melody i:before {
+  bottom: 74%;
+  right: auto;
+  left: 0;
+  transform: rotate(25deg);
+}
+.blendB .melody i:nth-child(2) {
+  top: 4%;
+  left: 72%;
+  transform: rotate(14deg);
+}
+.blendB .melody i:nth-child(3) {
+  left: 82%;
+  top: 21%;
+  transform: rotate(-12deg);
+}
+.blendB .glint {
+  opacity: 0;
+  top: 13%;
+  left: 33%;
+  width: 15%;
+  aspect-ratio: 1;
+  background: #fffce2;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+.blendB .engaged .glint,
+.blendB .engaged .melody {
+  opacity: 1;
+  transition: opacity 0.18s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blendB .engaged .stand {
+    animation: blendB-lean 0.67s ease-in-out 2;
+  }
+  @keyframes blendB-lean {
+    50% {
+      transform: rotate(5deg);
+    }
+  }
+}
+
+.blendB .ringShade,
+.blendB .footShade {
+  inset: 76% 26% 15%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #311512a8, transparent 69%);
+}
+.blendB .footShade {
+  inset: 78% 30% 15%;
+}
+.blendB .stand i::after {
+  content: '';
+  position: absolute;
+  inset: 5% 4% 7% 7%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(110deg, transparent 0 4px, #301b1d6b 4px 6px);
+  box-shadow:
+    inset 3px 2px 5px #fff8ac7a,
+    inset -5px -4px 8px #290f0e91;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blendB .engaged .liftCarriage {
+    animation: blendB-carriage 1.32s both;
+  }
+  .blendB .engaged .jewel {
+    transform-origin: 50% 91%;
+    animation: blendB-rock 1.32s both;
+  }
+  .blendB .engaged .glint {
+    animation: blendB-flash 1.32s both;
+  }
+  @keyframes blendB-carriage {
+    0%,
+    100% {
+      transform: none;
+    }
+    10% {
+      transform: translateY(0.8%);
+    }
+    35% {
+      transform: translateY(-8.4%);
+    }
+    47% {
+      transform: translateY(-7.8%);
+      animation-timing-function: ease-in;
+    }
+    73% {
+      transform: translateY(1%);
+    }
+    84% {
+      transform: translateY(-0.9%);
+    }
+    93% {
+      transform: translateY(0.3%);
+    }
+  }
+  @keyframes blendB-rock {
+    0%,
+    100% {
+      transform: none;
+    }
+    18% {
+      transform: rotate(-3deg);
+    }
+    42% {
+      transform: rotate(6deg);
+    }
+    69% {
+      transform: rotate(-3deg);
+    }
+    79% {
+      transform: rotate(2.5deg);
+    }
+    91% {
+      transform: rotate(-1deg);
+    }
+  }
+  @keyframes blendB-flash {
+    0%,
+    23%,
+    70%,
+    100% {
+      opacity: 0;
+    }
+    42% {
+      opacity: 1;
+      transform: translate(65%, -12%) rotate(36deg);
+    }
+    57% {
+      opacity: 0.25;
+      transform: translate(170%, 3%) rotate(62deg);
+    }
+  }
+}
+.blendB .liftSocket {
+  inset: 80% 32% 11%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #32161a 42%, #723a21 55%, #ffdf8c 60%, #ac5c24 69%);
+  box-shadow: 1px 3px 3px #51211799;
+}
+.blendB .liftWell {
+  inset: 0;
+  clip-path: inset(-16% 0 14% round 0 0 46% 46% / 0 0 7% 7%);
+}
+.blendB .liftCarriage {
+  inset: 0;
+}
+.blendB .liftRod {
+  inset: 77% 41% 3%;
+  border-radius: 0 0 50% 50% / 0 0 19% 19%;
+  background: linear-gradient(90deg, #412321, #ce8040 14%, #ffe5a4 30%, #c57737 55%, #68321c 85%, #ad693a);
+  box-shadow:
+    inset 0 -3px #713821,
+    inset 0 -5px #f6c672;
+}
+.blendB .cushion {
+  background: radial-gradient(ellipse at 50% 26%, #682329 16%, #ac323b 42%, #f08070 60%, #a52d2f 69%);
+  box-shadow:
+    0 4px #8c3328,
+    0 7px #ffd982,
+    0 10px #9a4825,
+    0 13px 6px #4c171a99;
+}
+.blendB .cushion i {
+  position: absolute;
+  inset: 4% 3%;
+  border-radius: 50%;
+  border: 2px dashed #ffdda988;
+}
+.blendB .melody i {
+  box-shadow: inset 1px 0 #ffeaa2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blendB .engaged .melody i {
+    animation: blendB-phrase 0.8s 0.13s both;
+  }
+  .blendB .engaged .melody i:nth-child(2) {
+    animation-delay: 0.36s;
+  }
+  .blendB .engaged .melody i:nth-child(3) {
+    animation-delay: 0.58s;
+  }
+  @keyframes blendB-phrase {
+    0% {
+      opacity: 0;
+      translate: 0 110%;
+      rotate: -15deg;
+    }
+    32% {
+      opacity: 1;
+    }
+    74% {
+      opacity: 1;
+      translate: 65% 0;
+      rotate: 6deg;
+    }
+    100% {
+      opacity: 0;
+      translate: 120% -35%;
+      rotate: 12deg;
+    }
+  }
+}

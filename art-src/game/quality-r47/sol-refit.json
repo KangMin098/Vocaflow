@@ -1,0 +1,264 @@
+{
+  "input_sha256": "47fdb2024e2f1d05bf00df49f359c933191279211b4f378e627e314f8ee0877c",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "material_verdict": "PASS",
+  "layout_verdict": "HOLD",
+  "screen_verdict": "HOLD",
+  "readability_verdict": "PASS",
+  "feedback_verdict": "PASS",
+  "blank_verdict": "PASS",
+  "blank_count": 0,
+  "issues": [
+    {
+      "activity": "repeat",
+      "widths": [
+        1024,
+        1180
+      ],
+      "reason": "분홍 원 안의 흰 Tap and talk 양끝 획이 원을 넘어 밝은 바닥과 만난다. 문구 자체는 판독된다.",
+      "learning_content_hidden": false
+    },
+    {
+      "activity": "word-change-retry",
+      "widths": [
+        1180
+      ],
+      "reason": "재시도하는 1180에서 유도 손의 흰 상단 테가 문제판 아래의 초록 경계에 몇 픽셀 얹힌다. 1024에서는 거의 맞닿는다. 문자와 듣기 버튼은 온전하다. 완료 화면은 체크·발자국·정답이 분리된다.",
+      "learning_content_hidden": false
+    },
+    {
+      "activity": "repeat, odd-one-out",
+      "reason": "전체 R41 기준으로는 흰 평면 재생·발자국 버튼과 분홍 단색 원의 재질이 공용 무대의 입체 단면 및 그림자와 다르다."
+    }
+  ],
+  "checks": {
+    "layout": "두 폭 7종에서 듣기와 학습 그림·문장, 답 그림 및 문자가 잘리지 않는다. 테두리와 문구의 국소 겹침에 대한 출시 완성도를 보류한다.",
+    "feedback": "ship에서 o와 u를 비교한다. 다시 듣기 문구·점선과 흐린 오답이 나타난 후 shop과 체크, 다음 발자국이 보인다.",
+    "blank": "점선 답안 자리를 제외한 빈 그림 0개."
+  },
+  "groups": [
+    {
+      "activity": "listen",
+      "layout_verdict": "PASS",
+      "reason": "양쪽 모두 왼쪽 판 뒤에 장식 술 일부만 들어가고 두 눈과 세 보기의 동작이 모두 보인다.",
+      "picture_display": "PASS",
+      "readability_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/refit/1024-listen-1.jpg",
+          "sha256": "4e50f36859e9cdd485c90a3537462108b116d6eea5b29b4db23218f8b4a3c825"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-listen-1.jpg",
+          "sha256": "4b8cf67d2d5e15f691d37ee91e339a27ac079d4e3dcd6c991883d98eb606aada"
+        }
+      ]
+    },
+    {
+      "activity": "odd-one-out",
+      "layout_verdict": "PASS",
+      "reason": "귀 카드, 재생, 보기 네 장이 분리된다. 오른쪽 손 배지가 안내 캐릭터에서 떨어진다.",
+      "picture_display": "PASS",
+      "readability_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/refit/1024-odd-one-out-1.jpg",
+          "sha256": "e8bae6027de6f016a7b306944f3ce98b970410c121d4f2fe239324778838eff5"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-odd-one-out-1.jpg",
+          "sha256": "7fdb3c5379180e6febaf5c72a632342261a2a1f10854abb596795d7004c32307"
+        }
+      ]
+    },
+    {
+      "activity": "picture-match",
+      "layout_verdict": "PASS",
+      "reason": "배 아래 점선 세 자리가 원형으로 보이고 네 보기에 겹치지 않는다.",
+      "picture_display": "PASS",
+      "readability_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/refit/1024-picture-match-1.jpg",
+          "sha256": "ddb0c3ed1b9e17f149a4d294b55a40bc2cb8ecc8058d4b93644053d75cfbe333"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-picture-match-1.jpg",
+          "sha256": "e4daadb02c4d276de09c3fa35ce4c12e797bdf430263c1fe60ddfc28509118e8"
+        }
+      ]
+    },
+    {
+      "activity": "repeat",
+      "layout_verdict": "HOLD",
+      "reason": "분홍 원 안의 흰 Tap and talk 양끝 획이 원을 넘어 밝은 바닥과 만난다. 문구 자체는 판독된다.",
+      "picture_display": "PASS",
+      "readability_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/refit/1024-repeat-1.jpg",
+          "sha256": "ab3ed90aee12cdacaf9c792b062b9605951e8b2bd7f22892fe7373fef03b3563"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-repeat-1.jpg",
+          "sha256": "11f12ff9cc91c66063aa296e3b1eaeb8242be09a6a397d345a041ca4055999ea"
+        }
+      ]
+    },
+    {
+      "activity": "sentence-picture",
+      "layout_verdict": "PASS",
+      "reason": "세 선택 카드의 아래 이중 테두리가 사라져 학습 문장과 원하는 세 그림이 읽힌다. 손 배지가 배의 물결 끝에 닿지만 선체와 가게가 분리된다.",
+      "picture_display": "PASS",
+      "readability_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/refit/1024-sentence-picture-1.jpg",
+          "sha256": "0e8a5dc11717a42c268f75610a1ebf78f1bfa8e1edd8f45fb3bc5619e49a5e06"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-sentence-picture-1.jpg",
+          "sha256": "f2a0bcb2304f98d44fe4939116df0c8a2be3a8940e58ef37611fcb5890ddddbe"
+        }
+      ]
+    },
+    {
+      "activity": "word-bingo",
+      "layout_verdict": "PASS",
+      "reason": "1024에서도 진행 띠, 귀·스피커, 세 답 자리, 네 그림이 구분된다. 2×2 판 아래쪽도 무대에 들어온다.",
+      "picture_display": "PASS",
+      "readability_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/refit/1024-word-bingo-1.jpg",
+          "sha256": "2a7b1e37b61fd334a5e610f958dcd27b9c13f87d4259b4cfb4e2f65380febe1c"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-word-bingo-1.jpg",
+          "sha256": "3810b3efc75b9dd196dfc4d9f0b66d296695fe2669f5d665c19bc9777b2696bf"
+        }
+      ]
+    },
+    {
+      "activity": "word-change",
+      "layout_verdict": "HOLD",
+      "reason": "재시도하는 1180에서 유도 손의 흰 상단 테가 문제판 아래의 초록 경계에 몇 픽셀 얹힌다. 1024에서는 거의 맞닿는다. 문자와 듣기 버튼은 온전하다. 완료 화면은 체크·발자국·정답이 분리된다.",
+      "picture_display": "PASS",
+      "readability_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/refit/1024-word-change-1.jpg",
+          "sha256": "06878fc8a4e71fc00d0b2c38c0488b40f0f6fa525360a40431502e78f2966064"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-word-change-1.jpg",
+          "sha256": "f7f6f537065ef95468f53b7607a22d964fc4b08d6eda4ad8fe9f051bca390e82"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1024-word-change-retry.jpg",
+          "sha256": "87f2e39d5997d1bfdc5fb95d2d13fa3a54c5c1049e77de986f07b345223bd732"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-word-change-retry.jpg",
+          "sha256": "0f3a4f56e5c0641b36e38a18bca7ce4eafee57607379841d41017153552dcc46"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1024-word-change-solved.jpg",
+          "sha256": "1b113e01ecfd25d59b5b742a72a9056ab07a6201645171c3105665cf81bd0ee4"
+        },
+        {
+          "path": "output/course-r43/r2/refit/1180-word-change-solved.jpg",
+          "sha256": "8aa041d68a10d003dee092b892051bc85be3f9c1f0e62626309a47c9ae23eebd"
+        }
+      ]
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/refitgroup0.jpg",
+      "sha256": "8abd0c7c345be1ad7cedef57433d1ce3a4b3ead762ca838332a79c1381a3e516"
+    }
+  ],
+  "individual_screens": [
+    {
+      "path": "output/course-r43/r2/refit/1024-listen-1.jpg",
+      "sha256": "4e50f36859e9cdd485c90a3537462108b116d6eea5b29b4db23218f8b4a3c825"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-odd-one-out-1.jpg",
+      "sha256": "e8bae6027de6f016a7b306944f3ce98b970410c121d4f2fe239324778838eff5"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-picture-match-1.jpg",
+      "sha256": "ddb0c3ed1b9e17f149a4d294b55a40bc2cb8ecc8058d4b93644053d75cfbe333"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-repeat-1.jpg",
+      "sha256": "ab3ed90aee12cdacaf9c792b062b9605951e8b2bd7f22892fe7373fef03b3563"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-sentence-picture-1.jpg",
+      "sha256": "0e8a5dc11717a42c268f75610a1ebf78f1bfa8e1edd8f45fb3bc5619e49a5e06"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-bingo-1.jpg",
+      "sha256": "2a7b1e37b61fd334a5e610f958dcd27b9c13f87d4259b4cfb4e2f65380febe1c"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-change-1.jpg",
+      "sha256": "06878fc8a4e71fc00d0b2c38c0488b40f0f6fa525360a40431502e78f2966064"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-change-retry.jpg",
+      "sha256": "87f2e39d5997d1bfdc5fb95d2d13fa3a54c5c1049e77de986f07b345223bd732"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1024-word-change-solved.jpg",
+      "sha256": "1b113e01ecfd25d59b5b742a72a9056ab07a6201645171c3105665cf81bd0ee4"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-listen-1.jpg",
+      "sha256": "4b8cf67d2d5e15f691d37ee91e339a27ac079d4e3dcd6c991883d98eb606aada"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-odd-one-out-1.jpg",
+      "sha256": "7fdb3c5379180e6febaf5c72a632342261a2a1f10854abb596795d7004c32307"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-picture-match-1.jpg",
+      "sha256": "e4daadb02c4d276de09c3fa35ce4c12e797bdf430263c1fe60ddfc28509118e8"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-repeat-1.jpg",
+      "sha256": "11f12ff9cc91c66063aa296e3b1eaeb8242be09a6a397d345a041ca4055999ea"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-sentence-picture-1.jpg",
+      "sha256": "f2a0bcb2304f98d44fe4939116df0c8a2be3a8940e58ef37611fcb5890ddddbe"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-bingo-1.jpg",
+      "sha256": "3810b3efc75b9dd196dfc4d9f0b66d296695fe2669f5d665c19bc9777b2696bf"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-change-1.jpg",
+      "sha256": "f7f6f537065ef95468f53b7607a22d964fc4b08d6eda4ad8fe9f051bca390e82"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-change-retry.jpg",
+      "sha256": "0f3a4f56e5c0641b36e38a18bca7ce4eafee57607379841d41017153552dcc46"
+    },
+    {
+      "path": "output/course-r43/r2/refit/1180-word-change-solved.jpg",
+      "sha256": "8aa041d68a10d003dee092b892051bc85be3f9c1f0e62626309a47c9ae23eebd"
+    }
+  ],
+  "capture_hashes_verified": 18,
+  "scope": "R47 refit 7활동 1024×768 및 1180×820, 18장을 모두 파일 원본으로 열고 마이크·낱말 바꾸기 재시도·빙고를 확대 대조했다.",
+  "limitations": [
+    "정지 캡처의 표시만 확인했다. 실사용 터치·녹음·음성·점수·계정은 미검증이다."
+  ]
+}

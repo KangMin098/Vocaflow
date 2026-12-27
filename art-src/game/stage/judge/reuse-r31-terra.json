@@ -1,0 +1,69 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "원화 및 앱용 이미지의 재사용 적합성 검토. 신규 원화 제작, 앱 표시 및 터치 완료 판정이 아니다.",
+  "items": [
+    {
+      "asset": "stage-desk-island1",
+      "island": 2,
+      "source_png": "art-src/game/F/stage-desk-island1.png",
+      "source_png_sha256": "5adb7e0abdeac00c93a8c37853173d19776d9b9f7184fd24a26a9e86759b8739",
+      "input_webp": "apps/web/public/kids/papercut/stage-desk-island1.webp",
+      "input_sha256": "161231cba5c675128fb5904a13dc87603096113048602749d17556eafe5b59a5",
+      "verdict": "HOLD",
+      "findings": "빈 종이와 종이 공예 책상은 쓰기 무대로 적절하고 금지 요소는 없으나 수평선의 낮은 해와 분홍 새벽 하늘이 섬 2 아침 색과 맞지 않는다. 원본과 WebP는 시각적으로 같다."
+    },
+    {
+      "asset": "stage-desk-island1",
+      "island": 3,
+      "source_png": "art-src/game/F/stage-desk-island1.png",
+      "source_png_sha256": "5adb7e0abdeac00c93a8c37853173d19776d9b9f7184fd24a26a9e86759b8739",
+      "input_webp": "apps/web/public/kids/papercut/stage-desk-island1.webp",
+      "input_sha256": "161231cba5c675128fb5904a13dc87603096113048602749d17556eafe5b59a5",
+      "verdict": "HOLD",
+      "findings": "쓰기용 빈 종이와 재료는 적절하고 금지 요소는 없으나 낮은 해와 분홍 새벽 하늘이 섬 3의 한낮과 맞지 않는다. 원본과 WebP는 시각적으로 같다."
+    },
+    {
+      "asset": "stage-cave-island1",
+      "island": 2,
+      "source_png": "art-src/game/F/stage-cave-island1.png",
+      "source_png_sha256": "12289bf42fc40323946b79f57a5a677f4fbad739911b84828cd369a641308ff7",
+      "input_webp": "apps/web/public/kids/papercut/stage-cave-island1.webp",
+      "input_sha256": "9d92e52d48f07305ee29fd9ec725a6f3a6187c1b516123fdd923f54b2b3d3357",
+      "verdict": "HOLD",
+      "findings": "앱 WebP에는 빈 바위와 종이 동굴이 있어 말하기 무대로 읽히고 금지 요소도 없으나 분홍 새벽 하늘이 아침과 다르다. 특히 ledger canonical_file PNG는 동굴이 아닌 투명 분홍 발자국이므로 앱 그림과 원본이 일치하지 않는다. 원본 결속을 먼저 확인해야 한다."
+    },
+    {
+      "asset": "stage-cave-island1",
+      "island": 3,
+      "source_png": "art-src/game/F/stage-cave-island1.png",
+      "source_png_sha256": "12289bf42fc40323946b79f57a5a677f4fbad739911b84828cd369a641308ff7",
+      "input_webp": "apps/web/public/kids/papercut/stage-cave-island1.webp",
+      "input_sha256": "9d92e52d48f07305ee29fd9ec725a6f3a6187c1b516123fdd923f54b2b3d3357",
+      "verdict": "HOLD",
+      "findings": "앱 WebP의 빈 바위와 종이 동굴은 말하기 무대로 적절하고 금지 요소는 없으나 새벽 하늘이 한낮과 다르다. ledger canonical_file PNG가 앱 동굴과 다른 투명 분홍 발자국이므로 원본 결속을 먼저 확인해야 한다."
+    },
+    {
+      "asset": "stage-book-island1",
+      "island": 2,
+      "source_png": "art-src/game/F/stage-book-island1.png",
+      "source_png_sha256": "d86da658eda6f26066bbff16a6601010b7b0108e7d64d2a89c5eeac8a84eb528",
+      "input_webp": "apps/web/public/kids/papercut/stage-book-island1.webp",
+      "input_sha256": "4af538126abaaddadfb180cc94567da9d1607840ef01c9ddc0b7a963420189bc",
+      "verdict": "PASS",
+      "findings": "외부 하늘이 없는 중립적인 실내 독서 공간이다. 빈 타원 상판과 글자 없는 책, 종이·골판지 재료가 아침 섬의 책 시작 및 본문 배경에 어울리며 금지 요소가 보이지 않는다. 원본과 WebP는 시각적으로 같다."
+    },
+    {
+      "asset": "stage-book-island1",
+      "island": 3,
+      "source_png": "art-src/game/F/stage-book-island1.png",
+      "source_png_sha256": "d86da658eda6f26066bbff16a6601010b7b0108e7d64d2a89c5eeac8a84eb528",
+      "input_webp": "apps/web/public/kids/papercut/stage-book-island1.webp",
+      "input_sha256": "4af538126abaaddadfb180cc94567da9d1607840ef01c9ddc0b7a963420189bc",
+      "verdict": "PASS",
+      "findings": "시간대를 특정하는 외부 하늘이 없는 실내 독서 공간이다. 빈 타원 상판과 글자 없는 책, 종이·골판지 재료가 한낮 섬의 책 시작 및 본문 배경에 어울리며 금지 요소가 보이지 않는다. 원본과 WebP는 시각적으로 같다."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "review_type": "ai_review",
+  "scope": "R33 현행 낱말과 영어 표기가 다른 기존 후보 일곱 건의 독립 의미·원화 적합성 검토. 원래 빈 그림칸은 picture, 실제 후보는 replacement_picture에 기록했다. 미리보기와 각 원본 파일을 직접 확인했다. SVG 두 장은 원본의 해당 칸을 메모리에서 렌더링했다. 앱 화면과 실제 동작은 별도 검토 범위다.",
+  "supplement_sha256": "e0ecd8f7ff8327d646532c25a14ab8726cfda8529a229dacdc31c22c930a8655",
+  "items": [
+    {
+      "word": "case",
+      "meaning": "상자",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "replacement_picture": {
+        "src": "/kids/media/expansion/words-1.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "verdict": "PASS",
+      "reason": "테이프로 밀봉한 직육면체 포장 상자다. 물품을 담아 운송하는 상자라는 case의 실제 용례와 현재 뜻이 맞고, 정사각 SVG 칸에서도 윗면과 옆면을 구별하기 쉽다."
+    },
+    {
+      "word": "child",
+      "meaning": "아이",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "replacement_picture": {
+        "src": "/kids/media/letter-island/words-10.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/letter-island/words-10.webp",
+      "source_sha256": "e9f0ffd0d6036b5f86a9f2c6bed388f1c8e2840d1f92e7d66c55a9899795bde2",
+      "verdict": "FAIL",
+      "reason": "kid와 child의 뜻은 맞지만 해당 칸에 머리카락, 눈, 코 주변과 입이 있는 사람 아이의 정면 얼굴이 크고 명확하게 나온다. 사람 얼굴 제외 조건을 위반한다."
+    },
+    {
+      "word": "glad",
+      "meaning": "기쁜",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "replacement_picture": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/expansion/words-2.svg",
+      "source_sha256": "03a66bd73601d977eadbf8cd134d741eaf61c51d55548cf7a870467143924d38",
+      "verdict": "PASS",
+      "reason": "위로 휘어진 두 눈과 활짝 웃는 입, 발그레한 양 볼이 기쁨을 드러낸다. glad와 happy가 공유하는 감정이며 단색 표정 기호라 사람의 얼굴이나 인물이 아니다."
+    },
+    {
+      "word": "look",
+      "meaning": "보다",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "replacement_picture": {
+        "src": "/kids/media/phonics-island/pics/watch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "source_sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "verdict": "HOLD",
+      "reason": "수달이 TV 앞에 앉아 화면을 집중해 시청하는 watch 장면이다. look의 시선을 돌리거나 대상을 바라보는 동작을 구별할 단서가 약하며 see와 같은 수업의 분류 활동에 같은 그림이 후보로 올라 있다."
+    },
+    {
+      "word": "see",
+      "meaning": "보다",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "replacement_picture": {
+        "src": "/kids/media/phonics-island/pics/watch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "source_sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "verdict": "HOLD",
+      "reason": "화면 앞에 앉아 시청하는 장면이어서 저절로 눈에 들어오거나 보이는 see의 의미보다 watch가 먼저 읽힌다. look과 같은 분류 활동에서 그림이 중복될 수 있다."
+    },
+    {
+      "word": "sport",
+      "meaning": "운동",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "replacement_picture": {
+        "src": "/kids/media/letter-island/words-03.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": "apps/web/public/kids/media/letter-island/words-03.webp",
+      "source_sha256": "c4261d8afa7e4d1e4d8c84d4603b2affbb46773aef1b779689c2cd50a7268db8",
+      "verdict": "FAIL",
+      "reason": "사람 아이의 얼굴이 직접 보인다. 양팔과 다리를 벌린 맨손 체조는 exercise 동작을 보여 주며 운동 종목을 나타낼 기구나 경기 단서도 부족하다."
+    },
+    {
+      "word": "telephone",
+      "meaning": "전화기",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "replacement_picture": {
+        "src": "/kids/media/phonics-island/pics/phone.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/phone.webp",
+      "source_sha256": "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e",
+      "verdict": "PASS",
+      "reason": "손에 든 스마트폰은 전화기의 한 종류로 phone과 telephone이 가리키는 대상이 같다. 400×400 투명 바탕에 기기 테두리와 비어 있는 화면이 선명하며 얼굴과 글자가 없다."
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-reuse/r33/reuse-supplement.png",
+      "sha256": "b3c2a1d311b80736511d125e8aac0d5eb762a0f1f8a6e0152cc872326f9cd0b6"
+    }
+  ]
+}

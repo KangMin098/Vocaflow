@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:36:36.702Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/dog/rig.json": "75bc4ac4093e6b1681aa02e3354df3179923e4cfd7e8e36734dec0e660a6844d",
+      "cutout/animals/dog/body.png": "dae8dcf62a0b6a80d18f3dacfaf98c49e4594951bb0c90b71842d3cf6b059fcf",
+      "cutout/animals/dog/head.png": "aa9658f83aab9938a14179aa0b27b66ca98fe74fbdf640e7a1881bd97c8b85b0",
+      "cutout/animals/dog/tail.png": "cc20cfbfb8eb6c8832b7081dcf01257b157f3a3c4245e96acba3ba0e24d22aa3",
+      "cutout/animals/dog/leg-upper-front-near.png": "f253fae6ab4a5401f8bc4e3eb8959e335c5c9a7a59c27385ce93188975f4e579",
+      "cutout/animals/dog/leg-upper-front-far.png": "47f6921e6a84cac274aed4b808e0480754378c991ee10708f177bc49f69c5263",
+      "cutout/animals/dog/leg-upper-back-near.png": "f85ab8f6ea01e13f1feac44460a0b67cf2df8e92aadb9c0ec4fb6e5bc32a67f2",
+      "cutout/animals/dog/leg-upper-back-far.png": "51e90876ff034be7cd6efd372f76719639e5a55f569b4140b16c5353c6069e68",
+      "cutout/animals/dog/leg-lower-front-near.png": "6d59f012aa64943b1753b7181915ea56f945f3a4322279fd5cb7ee24bf0ed170",
+      "cutout/animals/dog/leg-lower-front-far.png": "8f86dea32abda20d97cf642bfc16cbb82f58d5eabf3d59ec269ad2d7f3312ebe",
+      "cutout/animals/dog/leg-lower-back-near.png": "eaad3fc4a2fcb2b20bbe61c041bc7fcdff5f785bc9e5dcd94456a2c206d84e03",
+      "cutout/animals/dog/leg-lower-back-far.png": "1bc56c1b6c9e5822b52e59bdffc3448542974861fcc1a0e0ff67ea4e4f90d6bc"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "갈색 늘어진 귀·크림 주둥이·분홍 혀·볼 홍조·크림 발이 낱말 그림의 개와 같은 동물로 읽히고, 조각 11개가 모두 따로 온전하다. 다리·꼬리마다 둥근 이음 원이 있고 완성 그림에서 몸·윗다리와 틈 없이 겹치며, 검은 바탕 확대에서 청록 번짐·흰 테·잘림은 보이지 않았다.",
+  "seen": [
+    "완성: 옆을 보고 선 황토색 펠트 개, 갈색 귀 2개, 혀 내민 미소, 꼬리 위로 휨",
+    "조각 그림: 머리·몸·꼬리(밑에 이음 원) + 윗다리 4(위쪽 큰 원) + 아랫다리 4(위쪽 원·크림 발), 합 11개 모두 분리",
+    "꼬리 이음 원이 몸 오른쪽 끝에 겹쳐 붙고 꼬리와 틈 없음",
+    "앞·뒷다리 윗다리 원은 몸 위, 아랫다리 원은 윗다리 아래쪽에 겹쳐 틈 없음",
+    "확대(귀·꼬리·발·엉덩이): 가장자리 매끈, 청록·흰 테 없음; 조각별 반투명 가장자리 픽셀 중 청록 경향 0.1-1% 미만, 흰색 0, 캔버스 끝 닿은 불투명 픽셀 0",
+    "글자·숫자·기호 없음, 알려진 캐릭터와 닮지 않음"
+  ]
+}

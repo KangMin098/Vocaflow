@@ -1,0 +1,4 @@
+/* apps/web/src/components/kids/papercut/paper-activity-stage.css */
+/* A non-interactive background; existing trace/voice tools keep their hit areas. */
+.pc-root .pc-activity-stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; object-position: 50% 70%; z-index: 0; user-select: none; pointer-events: none; }
+.pc-root .kids-activity-board:has(> .pc-activity-stage) > :not(.pc-activity-stage) { position: relative; z-index: 1; }

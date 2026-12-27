@@ -240,7 +240,7 @@ describe('보는 이야기', () => {
     const onEnd = vi.fn()
     await render(<PlayWatchStory bookId={horse.bookId} base="https://cdn.example/v1" childId="c1" onEnd={onEnd} now={() => new Date('2026-12-25T03:00:00Z')} />)
     const video = host.querySelector('video')!
-    expect(video.getAttribute('src')).toBe('https://cdn.example/v1/a-horse-and-a-mouse-2d-v1.mp4')
+    expect(video.getAttribute('src')).toBe('https://cdn.example/v1/a-horse-and-a-mouse-2d-v2.mp4')
     expect(play).toHaveBeenCalled()
     expect(video.hasAttribute('controls')).toBe(false)
     expect(host.querySelectorAll('button')).toHaveLength(1) // 보호자 길게 누르기 하나뿐

@@ -1,0 +1,106 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "scope": "국소 보정 원화 및 변환품 독립 검토. 기존 판정은 보존하며 앱·책 전체는 별도.",
+  "input_sha256": "1a3b9e26ad525b09c9ee7ca30c31bc03778d2030216b96cb24c79e914b6d4020",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "items": [
+    {
+      "word": "find",
+      "meaning": "찾다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.png",
+      "source_png_sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.webp",
+      "input_sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518",
+      "verdict": "PASS",
+      "reason": "잎에 부분적으로 가려진 열쇠를 찾아 손에 드는 전후가 유지되며 두 배경에서 주요 가장자리가 읽힌다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "잎에 부분적으로 가려진 열쇠를 찾아 손에 드는 전후가 유지되며 두 배경에서 주요 가장자리가 읽힌다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 외곽과 색면으로 이뤄진 평면 학습 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "행동과 사물이 구분되고 양 배경에서 실질적인 잔여물이나 잘림이 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경에서 직접 확인했다. 잎에 부분적으로 가려진 열쇠를 찾아 손에 드는 전후가 유지되며 두 배경에서 주요 가장자리가 읽힌다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP의 해시·크기 및 0~255 알파를 확인했다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 및 특정 기존 엔터테인먼트 캐릭터는 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "good",
+      "meaning": "좋은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.png",
+      "source_png_sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.webp",
+      "input_sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461",
+      "verdict": "PASS",
+      "reason": "위의 작동하는 물뿌리개를 화살표가 가리키고 아래의 새는 도구와 구별된다. 화분 단독 강조가 없어 좋은 도구와 그 작동 결과가 드러난다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위의 작동하는 물뿌리개를 화살표가 가리키고 아래의 새는 도구와 구별된다. 화분 단독 강조가 없어 좋은 도구와 그 작동 결과가 드러난다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 외곽과 색면으로 이뤄진 평면 학습 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "행동과 사물이 구분되고 양 배경에서 실질적인 잔여물이나 잘림이 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경에서 직접 확인했다. 위의 작동하는 물뿌리개를 화살표가 가리키고 아래의 새는 도구와 구별된다. 화분 단독 강조가 없어 좋은 도구와 그 작동 결과가 드러난다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP의 해시·크기 및 0~255 알파를 확인했다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 및 특정 기존 엔터테인먼트 캐릭터는 보이지 않는다."
+        }
+      }
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.png",
+      "sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.webp",
+      "sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.png",
+      "sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.webp",
+      "sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461"
+    }
+  ]
+}

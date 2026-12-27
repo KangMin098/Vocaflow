@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-animal-homes-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 주황·분홍 비늘 물고기 한 마리가 화면 아래 대부분을 채운 겹종이 파란 물결 속에 크게 보인다. 거품·수초·다른 동물·글자 없고 가장자리도 깨끗하다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

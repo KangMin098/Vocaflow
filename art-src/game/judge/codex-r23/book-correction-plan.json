@@ -1,0 +1,76 @@
+{
+  "scope": "Six independently failed pages only; originals and prior verdicts preserved",
+  "items": [
+    {
+      "id": "unit-fit-look-listen/p1",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p1.r1.png",
+      "target_sha256": "b859bc2096d4002a1dfe3dab89b039d7f0cb865cbba26ae7c4777dc1dc56594a",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-look-listen\\p1.r23.png",
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p1.r1.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Image 1 is the existing page to edit; any other images are exact continuity/character references, not additional scene objects. Reframe this existing close-up to show the same monkey eye and cheek, with NO ear visible anywhere. Crop or shift the view toward the eye; do not remove the ear from the character anatomy. The entire visible picture must contain zero ear or inner-ear fragments, so only the ear page answers the question. Keep the round dark eye, peach paper face, pink cheek, warm cream background and paper-craft texture. No new body parts or objects. Preserve the existing original character design and all unrelated material. No human face, no human hands, no letters, no captions, no watermark, no trademark. Original children book paper-craft diorama, 1536 by 1024 landscape. Make only this listed repair."
+    },
+    {
+      "id": "unit-fit-snack-party/p2",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p2.r2.png",
+      "target_sha256": "69ffa3c8df6cbfe1e66720f8afac0b40ca22d077c159e5a8843bd2d6dad9b0ee",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-snack-party\\p2.r23.png",
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p2.r2.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Image 1 is the existing page to edit; any other images are exact continuity/character references, not additional scene objects. Keep the same red felt mug, handle and cream milk on the same tabletop. Add a small plain unmarked cream paper milk jug entering diagonally from the upper right and an unmistakable white milk stream pouring from its spout INTO this mug. The mug still visibly contains milk. No hands or characters. Exactly one mug and one jug, no carton, no markings, no spilled milk. The action must answer which picture shows milk being poured into a cup. Preserve the existing original character design and all unrelated material. No human face, no human hands, no letters, no captions, no watermark, no trademark. Original children book paper-craft diorama, 1536 by 1024 landscape. Make only this listed repair."
+    },
+    {
+      "id": "unit-fit-snack-party/p6",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p6.r1.png",
+      "target_sha256": "66967e8f9ec942b10af54952d9562feaf951877e7d8396c9780ce075ab9924c9",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-snack-party\\p6.r23.png",
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p6.r1.png",
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p2.r2.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Image 1 is the existing page to edit; any other images are exact continuity/character references, not additional scene objects. Change ONLY the mint-rimmed handleless milk glass into the exact red felt mug with one curved red handle shown in the second reference, filled with cream-white milk. Keep Pip, outfit, happy expression, gaze toward the milk, composition and cream room background unchanged. No pouring jug or stream on this page; only page 2 is pouring. No extra objects. Preserve the existing original character design and all unrelated material. No human face, no human hands, no letters, no captions, no watermark, no trademark. Original children book paper-craft diorama, 1536 by 1024 landscape. Make only this listed repair."
+    },
+    {
+      "id": "unit-fit-family-trip/p2",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p2.r4.png",
+      "target_sha256": "c5f9e3d39198e9d69c3df4d4b292d73d591f010de4cb168d378e5f63f1c1d887",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-family-trip\\p2.r23.png",
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p2.r4.png",
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p1.r1.png",
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p3.r1.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Image 1 is the existing page to edit; any other images are exact continuity/character references, not additional scene objects. Fix only the two reviewed continuity/question defects. In the edit target, replace the mustached father with the MOTHER from reference 2: pink axolotl, small cream flower at head, plain lavender dress, no moustache. Keep the blue-shirt brother beside her, so TWO family owners still support the sentence Here is our car. Keep the red family car and the blue sky/green grass. Match mother size relative to this full-size family car to the adult-to-car scale in reference 3; she is a full-height adult, not a tiny toy. Do not include father anywhere in this page, no moustache, no extra people. Preserve paper felt texture, car design and page layout. This replaces only a failed picture while retaining the two-owner requirement; do not depict an empty car alone. Preserve the existing original character design and all unrelated material. No human face, no human hands, no letters, no captions, no watermark, no trademark. Original children book paper-craft diorama, 1536 by 1024 landscape. Make only this listed repair."
+    },
+    {
+      "id": "unit-fit-island-review/p5",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p5.r2.png",
+      "target_sha256": "c761457dce72a84971617c2b6e46d60b4d08c3af967be47ddd6e384c9928dc6b",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-island-review\\p5.r23.png",
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p5.r2.png",
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-pip.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Image 1 is the existing page to edit; any other images are exact continuity/character references, not additional scene objects. Correct ONLY the oversized hand at the end of the extended pink arm. Make the hand a small rounded soft mitten matching Pip reference, about the arm width and at most one third of Pip head width. Keep a clear full arm and distinct hand at its end, no human fingers, no fingernails. Preserve the partial visible Pip head, hat, yellow vest, compass, cream background, pink paper/felt texture and gentle pose. Do not enlarge the arm or change the framing. Preserve the existing original character design and all unrelated material. No human face, no human hands, no letters, no captions, no watermark, no trademark. Original children book paper-craft diorama, 1536 by 1024 landscape. Make only this listed repair."
+    },
+    {
+      "id": "unit-fit-colors-race-01/p1",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p1.r1.png",
+      "target_sha256": "55ad60c9f4b1e0d9f6a8fdb3ffd573b9fb94b9ad06107b6c2364d6684cad3ee2",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-colors-race-01\\p1.r23.png",
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p1.r1.png",
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p2.r1.png"
+      ],
+      "transparent": false,
+      "prompt": "Use case: precise-object-edit. Image 1 is the existing page to edit; any other images are exact continuity/character references, not additional scene objects. Change ONLY the peach-pink outdoor sky into the same clean light blue paper sky as the second reference, matching the majority daytime pages of this book. Keep running Pip, both legs and feet, hat, clothes, compass, green hills, motion strips, framing and every object unchanged. No sun, no clouds, no added objects, no glow, no light rays. Use even soft light and preserve tactile paper/felt material. Preserve the existing original character design and all unrelated material. No human face, no human hands, no letters, no captions, no watermark, no trademark. Original children book paper-craft diorama, 1536 by 1024 landscape. Make only this listed repair."
+    }
+  ]
+}

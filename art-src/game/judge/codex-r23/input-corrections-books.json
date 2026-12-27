@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "status": "FROZEN_FOR_INDEPENDENT_RECHECK",
+  "refs": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-pip.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-island1.r2.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-props.png"
+  ],
+  "books": [
+    {
+      "id": "unit-fit-look-listen",
+      "question": {
+        "prompt_ko": "귀는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          1,
+          2
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "This is my ear."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-look-listen/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-look-listen\\p1.r23.png",
+          "image_sha256": "15ec8f75c391d1ed549ca05e254ea4021f5d437d5d9b5bc5457371f44929d148",
+          "text": "This is my eye.",
+          "page": 1,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-look-listen/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p2.r1.png",
+          "image_sha256": "f564dc5dec97186786db2301ba0b9d0d502c3a8f15bff76675a9763d8d63e000",
+          "text": "This is my ear.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p3.r1.png",
+          "image_sha256": "e13a2c534a542d93ad4ec0df474ca0e69906573c1fbbc632c6eaa81021838a73",
+          "text": "This is my leg.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p4.r4.png",
+          "image_sha256": "b62cd07bed1c40e6cfe8bc8b0cb62d80e7b684e0d325645ede7dc4a72c9218b6",
+          "text": "This is my arm.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p5.r1.png",
+          "image_sha256": "2fd26cc8962426c9286d6d663e87dafab4cb5de7841357d38d77139917c08b77",
+          "text": "Is this my leg?",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p6.r1.png",
+          "image_sha256": "6a44bbc3faf9733057ba3d8dda3ab1a17642c0d164606ba53bfb6ad8c3b7dcb7",
+          "text": "It is my foot!",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-look-listen/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-look-listen\\p7.r1.png",
+          "image_sha256": "19a0e3cbf13ab839ae1cedf1367ca6dc6fb757404e1f69df3d2a37d04e9a1b94",
+          "text": "Here are my leg and my foot!",
+          "page": 7,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-unit-fit-look-listen.png"
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "question": {
+        "prompt_ko": "컵에 우유를 따르는 그림은 어느 쪽이었나요?",
+        "choices": [
+          0,
+          1,
+          4
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 1,
+          "basis": "picture",
+          "quote": "Milk is in the cup."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-snack-party/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\unit-fit-snack-party\\p1.png",
+          "image_sha256": "f39cb32284ec4283e9b6c3640948ffe6dbee74ba03b654aef480c01905d62483",
+          "text": "Here is the bread.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-snack-party\\p2.r23.png",
+          "image_sha256": "e73cc4c4db94db3536364e074ec2976ea0940d43c05584e3eb1cf5b42d5a9767",
+          "text": "Milk is in the cup.",
+          "page": 2,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-snack-party/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p3.r2.png",
+          "image_sha256": "9c8a845d1831b7473f4508206b1fd6b8d90fabe8d91c5877b59ac6fe6d8b5b14",
+          "text": "They eat bread with their hands.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p4.r1.png",
+          "image_sha256": "8d1668524cf8454fdc648d32bf03669fb5b70a21ff42788b05b942f6f0bebd7a",
+          "text": "They are happy!",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-snack-party\\p5.r1.png",
+          "image_sha256": "3cf8580b3f8bbc290f653f52b16cdf8c9c15f05ca27320abd8389fe534456fb6",
+          "text": "I eat bread!",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-snack-party/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-snack-party\\p6.r23.png",
+          "image_sha256": "edcc91d55221f96fc36c5b1dd04b402f0a5796bf71fed646c57fd302abae4521",
+          "text": "I see milk, and I am happy!",
+          "page": 6,
+          "full_page_review": true
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-unit-fit-snack-party.png"
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "question": {
+        "prompt_ko": "아빠는 어느 그림에 있었나요?",
+        "choices": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 2,
+          "basis": "text",
+          "quote": "I see Dad and the red car."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-family-trip/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p1.r1.png",
+          "image_sha256": "5a06b994727c440b1b0f1646c7477ab334a2ab7c4fb46929165daef9e278c5ac",
+          "text": "This is my family.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-family-trip\\p2.r23.png",
+          "image_sha256": "7acd5a3c467c6a1657bb2b6696cee9a5fb3de0203881beb447a3f4b846d92128",
+          "text": "Here is our red car.",
+          "page": 2,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-family-trip/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p3.r1.png",
+          "image_sha256": "14db929a5c39f9bbe24a166856931276ef49e18493247977a9f1f495e1fde7c1",
+          "text": "I see Dad and the red car.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p4.r1.png",
+          "image_sha256": "e54925131ae0c1a924ad9fc4fa06ecc98c9c299ab0535999b0e277c4877abdf5",
+          "text": "I see Mom and the baby.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p5.r2.png",
+          "image_sha256": "269e5711155120666325380f026b93f80019276d196c3d42f0d8db3995202188",
+          "text": "I see my brother and my sister.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p6.r1.png",
+          "image_sha256": "3a7463ca47de0098c90d7470e13bdddb3508e7e6a2634bcda4a0578c549f6a7b",
+          "text": "Here is my leg.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p7.r2.png",
+          "image_sha256": "f565a423bdd57fedb8346b6bfe3933b227d0b5264ac22c44d79c727c515e82ab",
+          "text": "I can run!",
+          "page": 7,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-family-trip/p8",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-family-trip\\p8.r1.png",
+          "image_sha256": "d88e4e1eea64825945f9298052f0ce0f500e9f3540c9508df437583d73398c46",
+          "text": "I see my family and our car!",
+          "page": 8,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-unit-fit-family-trip.png"
+    },
+    {
+      "id": "unit-fit-island-review",
+      "question": {
+        "prompt_ko": "비는 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          3,
+          6
+        ],
+        "answer": 1,
+        "evidence": {
+          "illustration": 3,
+          "basis": "text",
+          "quote": "I see blue rain."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-island-review/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p1.r1.png",
+          "image_sha256": "ac0ddb81aba497e54a649c13f68f3566df1703a76986f4db5675a0fb5f888695",
+          "text": "I see the yellow sun.",
+          "page": 1,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p2.r1.png",
+          "image_sha256": "adadd7e317dd04c77f807fb8013ba2b0b951bbf9458aadfaa5471c2d16235795",
+          "text": "I see a tree and a cow.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p3.r1.png",
+          "image_sha256": "1c2d3a7b669bf5176cf0f32c79b5868050d6232d1c13fe2b4f7bc4884def9e51",
+          "text": "Here is a brown horse.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p4.r1.png",
+          "image_sha256": "bc313b2b63daddd70e407049a5b97a5197475dca2a1c379337dc902e63b06d81",
+          "text": "I see blue rain.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-island-review\\p5.r23.png",
+          "image_sha256": "62d4f5d6be961845ea3465bbd7a034fedc433a359824f9d13ac1fa99674c051b",
+          "text": "I see my arm and my hand.",
+          "page": 5,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-island-review/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p6.r2.png",
+          "image_sha256": "2f2983d92715b176e9fab3c76ac5e112f29c2218353191e709901abe860e38bf",
+          "text": "I see my leg.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p7.r1.png",
+          "image_sha256": "1502f4c00d5c9531ba28cd08340dfd504b82e1af37d42ece304244ac93742def",
+          "text": "I see the moon and a star.",
+          "page": 7,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-island-review/p8",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-island-review\\p8.r1.png",
+          "image_sha256": "ed4dc1bf22ce0d63fde7e4928fc0f2ce3165e74d3b593e63d5331c36326d5f38",
+          "text": "I sleep in my bed.",
+          "page": 8,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-unit-fit-island-review.png"
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "question": {
+        "prompt_ko": "노란 신발 두 짝은 어느 그림에 있었나요?",
+        "choices": [
+          0,
+          4,
+          5
+        ],
+        "answer": 2,
+        "evidence": {
+          "illustration": 5,
+          "basis": "picture",
+          "quote": "I see two yellow shoes."
+        }
+      },
+      "pages": [
+        {
+          "id": "unit-fit-colors-race-01/p1",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\r23-corrections\\unit-fit-colors-race-01\\p1.r23.png",
+          "image_sha256": "7b6019612dbc8073c6e323655a47eec34bd1ab52fa358a1a80dbc4527a0e6df5",
+          "text": "I can run!",
+          "page": 1,
+          "full_page_review": true
+        },
+        {
+          "id": "unit-fit-colors-race-01/p2",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p2.r1.png",
+          "image_sha256": "fb7980aa3de0120a514eb6e8dde58e77a2072e2df0c7f9ab4d107708fa9d22ce",
+          "text": "I see a red car.",
+          "page": 2,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-colors-race-01/p3",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p3.r1.png",
+          "image_sha256": "09ca0604e0e0b28a3353438d47ea5fbbedeb6156967a0ffb61b751476c643ee1",
+          "text": "I see a brown horse.",
+          "page": 3,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-colors-race-01/p4",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p4.r1.png",
+          "image_sha256": "d5f067ad8a624deb9248882a7d687d14555585fc3113f99c76bd78421ef05273",
+          "text": "I see a yellow bird.",
+          "page": 4,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-colors-race-01/p5",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p5.r1.png",
+          "image_sha256": "4427cd30168dc5ed550f73112e74a357ef0a367eb9a5cf2a7b3d643d94e9e530",
+          "text": "I see my leg and a blue shoe.",
+          "page": 5,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-colors-race-01/p6",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p6.r1.png",
+          "image_sha256": "5ee515f6dc13fd5e6879e8770ac85d808dbb12af9e64f7a00b99b6f7f57ce901",
+          "text": "I see two yellow shoes.",
+          "page": 6,
+          "full_page_review": false
+        },
+        {
+          "id": "unit-fit-colors-race-01/p7",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\unit-fit-colors-race-01\\p7.r1.png",
+          "image_sha256": "e69bbddc1e5146e052d5aa3a5234ee67b4e69e30a8d2065d28aae1f7aa8c329a",
+          "text": "I can run, and I see a star!",
+          "page": 7,
+          "full_page_review": false
+        }
+      ],
+      "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-unit-fit-colors-race-01.png"
+    }
+  ],
+  "cards": [],
+  "large": [],
+  "cutouts": [],
+  "props": [],
+  "policy": {
+    "claude": "SKIP by user",
+    "gemini": "EXCLUDED by user",
+    "review_models": [
+      "gpt-6.1-terra",
+      "gpt-6.2-sol"
+    ],
+    "do_not_read_other_verdicts": true,
+    "contacts": "Display-only composites of exact final files; captions are NOT part of learner artwork. Open original files for uncertain details.",
+    "book_scope": "Check whole-book consistency and actual question. For pages marked full_page_review, additionally judge seven+admin. Other pages already have SHA-bound page reviews; do not redo that work."
+  },
+  "scope": "Five failed books only. Recheck actual unchanged question choices/answer and full-book consistency. Full seven+admin review for six changed pages. Other pages retain prior exact bytes. Do not read other models verdicts or production prompts."
+}

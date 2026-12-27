@@ -1,0 +1,8 @@
+/* apps/web/src/components/kids/activities/expanded-picture-layout.css */
+/* A visual prompt reserves its actual illustration height before the response slots. */
+.pc-root .play-expanded:is(.play-picture-match, .play-word-find) .kids-prompt .kids-card-art {
+  width: 140px;
+  height: 140px;
+  max-height: none;
+  flex: 0 0 140px;
+}

@@ -12,7 +12,9 @@
 | 3 | 출시 이력 `play_bundle_release_log` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
 | 4 | R10 첫 읽기 별 — 구매 검사 | `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` | 0fccea136c1b01ae | 함수 바꾸기 | 계획 · 승인 대기 |
 | 5 | 섬 2 개발 채널 열기 단계표 | `scripts/play/bundle/dev-channel/*` | 아래 표 | 단계 배포 | 1·2·2b 적용됨 · 3~5 는 §6 묶음 |
-| 6 | **M2 묶음(46차)** — 레벨 경계 고침 · 섬 2 발행(dev) · 개발 아이 · 다 배치 | §6 | 아래 표 | 함수 바꾸기 · 행 넣기 | **승인 대기(한 번에)** |
+| 6 | **M2 묶음(46차)** — 레벨 경계 고침 · 섬 2 발행(dev) · 개발 아이 · 다 배치 | §6 | 아래 표 | 함수 바꾸기 · 행 넣기 | **적용됨(47차 · 상시 승인)** |
+| 7 | M3 섬 3 낱말 관문 | §7 | b08b155884d7751d | 행 넣기 · 고치기 | **적용됨(49차)** |
+| 8 | M3 섬 3 개발 출시(나눠 올리기) | §8 | caea9868c21fa6e7 | 표 · 행 넣기 · dev 고치기 | **적용됨(50차)** |
 
 ---
 
@@ -169,3 +171,36 @@
 - 처음 실행은 파일 안 낱말 수 검사(117 이라 적었으나 실제 113)에서 멈췄다 — 한 DO 블록이라 아무것도 바뀌지 않았다. 수를 113 으로 고쳐 새 sha `b08b155884d7751d5c19b06ed8f3ebf317da793448df3353a6b7a4dac2db0b31` 로 적용 · 종료 0.
 - 확인 SELECT: 섬 3 낱말 389 가운데 관문 못 지남 **0** · 사전 50,992행(새 18) · core 새 행 36 · 층 올림 77.
 - 확인 중 발견: `play_phonics_island` 증거 키를 이전 이주 20261225150000(193행)도 쓴다. 이번 up 은 층 0 이 아닌 행만 고쳐 그 193행은 건드리지 않았다. 되돌리기 `down.sql` 은 처음 판이 그 193행까지 되돌릴 뻔해 migration 값으로 좁혔다(새 sha 위 표).
+
+## 8. M3 섬 3 개발 출시 — 상시 승인으로 적용 (50차 · 2026-12-27)
+
+| 파일 | sha256 | 하는 일 | 되돌리기 |
+|---|---|---|---|
+| `scripts/play/bundle/dev-channel/release-island3.sql` | caea9868c21fa6e70bc14b6605dab8c935a3a8c3d7eb1f2bd085c67481145f21 | `phonics-island-release@1` 꾸러미 행 1(manifest 키 정렬 sha e1ff9f495ed8fc6a65c84e3e8c73c41fb046c35f5abfdd02360cf04687f4d2da · review automated_checks · independent_review pending · media_missing 735) + dev 출시 행을 이 꾸러미로 고침. default 행은 건드리지 않는다 | `release-island3.rollback.sql` 41c27889819e88f368d87993a414be80d57b102be0e67426238f20bec82fa298(dev 를 letter-island-release@1 로 되돌림 — 고치기만). 꾸러미 행 지우기는 따로 승인 |
+
+- **적용 전 상태(SELECT):** default `colors-race-01-release@1` · dev `letter-island-release@1` · `phonics-island-release` 행 없음.
+- **영향:** 실아이 0. dev 명단 아이 1명(다)은 섬 2 자리에서 이어 간다(`island3-dev-walk.pglite.test.ts` 3번 시험). 섬 3 화면은 소리 파일이 올 때까지 코스마다 「준비 중」(load-course 관문) — 판 §56.
+- **적용 뒤 확인(SELECT):** dev 출시 행 = phonics-island-release@1 · default 불변 · 꾸러미 status published · `play_active_manifest(다)` id = phonics-island-release.
+
+### §8 나눠 올리기 — 관리 API 413(50차)
+
+- 위 파일(3.7 MB)을 그대로 보내자 관리 API 가 `413 request entity too large` 로 거절했다(섬 2 의 2.2 MB 는 통과). 요청 하나라 아무것도 바뀌지 않았다(확인 SELECT: 꾸러미 행 0 · dev 그대로).
+- 같은 내용을 `split-release.mjs` 로 나눈다: 승인 파일 안 manifest 원문을 1 MB 아래 넷으로 · 마지막 DO 블록이 이은 원문의 sha256 = e1ff9f49… 일 때만 위와 같은 두 문장을 실행한다(다르면 예외 · 아무것도 안 바뀜).
+- 새로 생기는 것: 올림 조각 표 `play_bundle_upload_parts`(RLS 켬 · public/anon/authenticated 권한 없음 · 앱은 읽지 않음)와 그 행 4(3.7 MB). 지우기는 삭제라 따로 승인 — M7 결정지에 올린다.
+
+| 차례 | 파일(`scripts/play/bundle/dev-channel/island3-parts/`) | sha256 |
+|---|---|---|
+| 1 | stage-ddl.sql | 3f508b45960fb5b240381bbb26744402158856cf260e36540ee240f150da291c |
+| 2 | stage-part-1.sql | df9384d62d4e0c4e6f8729e14fd4fcb67237d16c30a592f894ff990f8ac77a9a |
+| 3 | stage-part-2.sql | dd2b76146db6a617292de18d8805854bff3240f2e3f3ef8cfb0c39ac6056f57c |
+| 4 | stage-part-3.sql | 3e7a31387ecac8406b8e26b271699c66141943084606155846f63b9a468b2b54 |
+| 5 | stage-part-4.sql | 5e6c4144ff8e78213fbfbb61d86c02cf0015bca97590fa0524cb17d0fb657741 |
+| 6 | stage-finish.sql | 5a1307d8cd35590a116457ab8854ed20162a7ede78625595e9fa935fa16bb26c |
+
+- 되돌리기: 6 은 위 `release-island3.rollback.sql`(dev 고치기만). 1~5 는 표 · 행 지우기라 따로 승인.
+
+### §8 적용 기록 (50차)
+
+- 1~6 을 `apply-approved-sql.mjs`(앞뒤 체크포인트)로 차례대로 적용 — 여섯 모두 종료 0 · sha 위 표와 같음.
+- 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `phonics-island-release@1` · 꾸러미 status published · manifest sha e1ff9f49…(= 원문) · review automated_checks · independent_review pending · media_missing 735 · 코스 455(섬 1~3) · `play_active_manifest(eae65f0b…)` = phonics-island-release.
+- 조각 표: RLS 켬 · anon/authenticated select 권한 없음 · 행 4. 지우기는 M7 결정지.

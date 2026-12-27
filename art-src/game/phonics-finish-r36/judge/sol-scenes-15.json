@@ -1,0 +1,320 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "3c8dea2833879fed4c005442b64e2ac647f1c2c76de83c17a3719bf5bf1e32bd",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-15의 편집본 4건과 새 장면 1건을 제작에 참여하지 않고 독립 판정했다. 승인문·대조·표시 보기와 품질 여섯 축의 현재 후보에 한정한다. 앱 표시와 책 전체 수용은 범위에서 제외했다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "1254px PNG 5장과 512px WebP 5장을 직접 열었다. 두 형식 모두 140·145px에서 크림색과 짙은 남색으로 합성했다. 512px 표시본도 양 바탕에서 확인했다. find는 흰색·검은색·회색까지 추가 대조했다. 스타일 참조 2개와 기존 편집 대상 4개를 열고 원래 참조 해시를 확인했다. 설계의 실사용·표시 묶음·최소 시각 증거·정의·대조·원래 좌표가 입력과 일치한다.",
+  "delivery_check": "입력 SHA-256과 승인 설계 및 품질 기준을 확인했다. 10개 후보의 실제 알파에서 투명·불투명 픽셀이 모두 확인된다. 원본을 메모리에서 432×432로 줄여 40px 투명 여백을 사방에 더한 무손실 WebP가 모두 제출 파일 바이트 및 RGBA와 일치한다. transparent_margin_ltrb_px는 512px 알파 1 이상 범위 밖의 좌·상·우·하 여백이다. find의 반응선 안개는 두 파일에 함께 남아 있다. 판정은 제출 바이트에 결속했다.",
+  "items": [
+    {
+      "word": "feel",
+      "meaning": "느끼다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/feel.png",
+      "source_png_sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/feel.webp",
+      "input_sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e",
+      "runtime_sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e",
+      "verdict": "PASS",
+      "reason": "같은 동물이 위에서는 앞발을 컵 옆에 띄우고 아래에서는 컵 옆면에 댄다. 김이 나는 컵은 계속 탁자 위에 있고 아래에서만 접촉점에 붉은 반응선이 보인다. 입과 코는 컵에서 떨어져 있어 마시기나 냄새 맡기와 구별된다. 학습의 need·street, 평가의 meet·beach와도 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 동물이 위에서는 앞발을 컵 옆에 띄우고 아래에서는 컵 옆면에 댄다. 김이 나는 컵은 계속 탁자 위에 있고 아래에서만 접촉점에 붉은 반응선이 보인다. 입과 코는 컵에서 떨어져 있어 마시기나 냄새 맡기와 구별된다. 학습의 need·street, 평가의 meet·beach와도 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "수영 참조의 파란 수달과 흰 입가를 유지했고 노란 컵은 짙은 청색 선과 따뜻한 색면으로 분리했다. 두 장면의 빛과 명암이 같다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "위에서 손끝과 컵 사이에 틈이 있고 아래에서는 앞발 끝이 컵 옆에 닿는다. 고정된 다른 앞발과 탁자도 이어진다. 손잡이가 반대쪽에 있어 만진 곳을 가리지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "크림색·남색 140·145px에서 손과 컵 사이의 작은 틈이 닫히고 닿은 쪽에 붉은 표시가 생긴다. 배경에 따라 김의 대비는 달라지지만 입과 컵 사이의 거리와 접촉 위치는 읽힌다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px 양쪽 바탕에서 탁자 아래와 화살표, 컵 둘레에 분리된 색 얼룩이 보이지 않는다. 강조선과 김은 각 장면의 컵 윤곽과 맞고 손잡이 구멍으로 바탕이 비친다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "보통 동물과 무지 컵을 그렸고 사람 얼굴·글자·숫자·로고·연산 기호·기존 캐릭터의 고유 특징이 없다. 전후 표시와 감각 반응선이 동작을 보조한다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        53,
+        47,
+        44
+      ]
+    },
+    {
+      "word": "find",
+      "meaning": "찾다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+      "source_png_sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/find.webp",
+      "input_sha256": "687b4c5e523e3580dca35f6d016c77e4600784ab01b371a107a8040b26e9e894",
+      "runtime_sha256": "687b4c5e523e3580dca35f6d016c77e4600784ab01b371a107a8040b26e9e894",
+      "verdict": "PASS",
+      "reason": "위에서 몸을 낮춘 수달이 큰 잎 밑을 살피고 금색 열쇠 일부가 드러난다. 아래에서는 한 앞발로 잎을 젖히고 다른 앞발로 열쇠 한 개를 들어 올린다. 찾던 대상을 손에 얻는 결말이 있어 학습의 hunt 및 평가의 send·friend와 구별된다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위에서 몸을 낮춘 수달이 큰 잎 밑을 살피고 금색 열쇠 일부가 드러난다. 아래에서는 한 앞발로 잎을 젖히고 다른 앞발로 열쇠 한 개를 들어 올린다. 찾던 대상을 손에 얻는 결말이 있어 학습의 hunt 및 평가의 send·friend와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "파란 수달과 연한 주둥이, 녹색 잎과 황금색 열쇠가 평면 색면으로 나뉜다. 동일한 초록 잔디와 관목을 두 장면에 썼다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "윗장면의 잎이 열쇠 윗부분을 가리며 아래에서 앞발이 잎자루를 잡는다. 아래 들고 있는 열쇠의 고리와 이빨이 처음과 대응한다. 다만 위쪽 귀 오른쪽의 노란 반응선 사이와 주변에 아래쪽 강조선에는 없는 번진 반투명 영역이 존재한다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 두 배경에서 잎 아래 금빛 부분이 있고 다음 장면에서 온전한 열쇠가 크게 강조된다. 결과가 표정에 의존하지 않고 읽힌다."
+        },
+        "delivery": {
+          "verdict": "HOLD",
+          "evidence": "512px WebP 좌상단 기준 x=232~315, y=55~111의 위쪽 노란 반응선 사이와 귀 옆에 황회색 안개가 남는다. 반경 4px 내 알파 161 이상인 픽셀이 없는 곳에서도 309픽셀이 알파 10/255를 넘고 (272,94)의 값은 36/255다. 남색과 검정에 합성하면 세 선 주변이 뿌옇다. 강조선 면과 동물의 실선을 보존하고 사이의 반투명 막을 분리해야 한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 수달과 금색 열쇠·잎, 장면 전환 화살표를 사용했다. 사람 얼굴·문자·상표·숫자·타사 캐릭터나 연산 기호가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        40,
+        46,
+        40
+      ]
+    },
+    {
+      "word": "future",
+      "meaning": "미래",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/future.png",
+      "source_png_sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/future.webp",
+      "input_sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520",
+      "runtime_sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520",
+      "verdict": "PASS",
+      "reason": "왼쪽 흙에서 난 작은 두 잎이 오른쪽 화살표를 거쳐 같은 흙 위의 굵은 나무가 된다. 큰 나무에만 노란 선이 둘러져 지금부터 뒤에 올 상태를 짚는다. 현재 시각이나 날짜를 보여 주는 단서가 없다. 평가의 life·use와 달리 앞으로 자랄 쪽에 초점이 있다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "왼쪽 흙에서 난 작은 두 잎이 오른쪽 화살표를 거쳐 같은 흙 위의 굵은 나무가 된다. 큰 나무에만 노란 선이 둘러져 지금부터 뒤에 올 상태를 짚는다. 현재 시각이나 날짜를 보여 주는 단서가 없다. 평가의 life·use와 달리 앞으로 자랄 쪽에 초점이 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "편집 참조의 두 잎과 연두색, 갈색 둔덕을 살려 성장한 나무에도 적용했다. 줄기와 잎은 색면만으로 나뉘고 장식이나 그림자 층이 적다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "새싹 줄기와 성장한 나무의 기둥은 각각 흙에 닿는다. 가지가 수관 속으로 이어지고 가운데 화살표는 새싹과 나무의 뿌리를 침범하지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 배경의 140·145px에서 잎 두 장과 큰 수관의 크기 차, 왼쪽에서 오른쪽으로 가는 굵은 화살표, 미래 상태의 노란 외곽이 한 번에 읽힌다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px에서 나무 꼭대기와 흙의 아래 면이 완전하고 화살표 둘레는 비어 있다. 두 색 바탕에서 이전 달력과 모래시계 흔적, 노란 선 바깥 안개가 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 식물과 땅을 사용했다. 달력·시계와 숫자·문자·브랜드·사람 얼굴·타사 캐릭터 특징이 없고 성장 방향에 필요한 화살표 한 개만 남는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        53,
+        91,
+        48,
+        76
+      ]
+    },
+    {
+      "word": "good",
+      "meaning": "좋은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+      "source_png_sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/good.webp",
+      "input_sha256": "f8dd19cd59fa46f5e8bca8d7501654696dca6f10d1f06d0c95bdbaf2ebed7963",
+      "runtime_sha256": "f8dd19cd59fa46f5e8bca8d7501654696dca6f10d1f06d0c95bdbaf2ebed7963",
+      "verdict": "PASS",
+      "reason": "같은 화분을 향한 같은 형태의 두 물뿌리개가 있다. 위 도구의 물은 흙에 닿고 아래의 물은 깨진 바닥에서 바닥으로 샌다. 위 결과만 노랗게 강조해 기대한 기능을 하는 도구에 대한 좋은 평가가 표정 외의 근거로도 읽힌다. 평가의 cook·look, afternoon·cool과 구분된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 화분을 향한 같은 형태의 두 물뿌리개가 있다. 위 도구의 물은 흙에 닿고 아래의 물은 깨진 바닥에서 바닥으로 샌다. 위 결과만 노랗게 강조해 기대한 기능을 하는 도구에 대한 좋은 평가가 표정 외의 근거로도 읽힌다. 평가의 cook·look, afternoon·cool과 구분된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 파란 동물의 밝은 입가와 앞발을 유지했다. 노란 물뿌리개와 주황 화분, 파란 물의 넓은 색면을 동일한 배색으로 반복했다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "두 동물 모두 앞발이 도구 옆면에 닿고 손잡이의 안쪽이 분리된다. 위 주둥이에서 물이 흙까지 이어지고 아래 바닥은 깨진 외곽에 물방울과 웅덩이가 연결된다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 크림색과 남색에서 위로는 주둥이에서 화분으로, 아래에서는 도구 밑바닥에서 바닥 웅덩이로 물이 가는 방향이 갈린다. 작은 금만 따로 찾아보지 않아도 기능 차이가 읽힌다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px에서 위 물줄기와 아래 누수 방울에 붙은 흰 선이 유지된다. 반응선과 화분 둘레에 따로 떨어진 색점이나 번지는 노란 막이 보이지 않는다. 위·아래 피사체 모두 범위 안에 있다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "단순 선호 비교에 쓰인 사과가 사라지고 같은 목적의 물뿌리개만 남는다. 표정과 동작 표시 외에 사람 얼굴·문자·숫자·수식·상표·타사 캐릭터 특징이 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        43,
+        40,
+        40
+      ]
+    },
+    {
+      "word": "hang",
+      "meaning": "걸다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hang.png",
+      "source_png_sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hang.webp",
+      "input_sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e",
+      "runtime_sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e",
+      "verdict": "PASS",
+      "reason": "위에서는 수달이 두 앞발로 셔츠를 들고 벽의 세 고리가 비었다. 아래에서는 셔츠의 뒷목이 가운데 고리에 걸려 있고 앞발 두 개가 떨어져 있다. 옷 이름만 제시하거나 계속 들고 있는 해석과 달리 고리에 매달고 손을 뗀 결과가 있다. 학습의 bring, 평가의 long·bath와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위에서는 수달이 두 앞발로 셔츠를 들고 벽의 세 고리가 비었다. 아래에서는 셔츠의 뒷목이 가운데 고리에 걸려 있고 앞발 두 개가 떨어져 있다. 옷 이름만 제시하거나 계속 들고 있는 해석과 달리 고리에 매달고 손을 뗀 결과가 있다. 학습의 bring, 평가의 long·bath와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "이전 파란 셔츠의 연한 깃과 흰 단추 세 개를 유지했다. 밝은 입가의 파란 동물과 노란 고리의 단순한 형태가 기준 카드와 통일된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "위의 양발이 셔츠 어깨를 잡고 아래에서는 가운데 고리가 목 뒤의 둥근 틈 앞에 놓인다. 바깥 두 고리가 비고 양발과 옷 사이가 떨어져 있다. 옷이 벽걸이에서 지지되는 관계가 보인다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 140·145px에서 같은 셔츠가 동물 앞에서 오른쪽 걸이 밑으로 옮겨져 보인다. 동물이 두 발을 떼고 옆에서 가리키는 모습까지 남는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "WebP 양 배경에서 가운데 고리와 셔츠가 닿는 지점과 빈 두 고리 사이가 보인다. 아래 셔츠 외곽과 진행 화살표 사이에 분리된 색 덩어리나 흐린 막이 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 동물과 상표 없는 단추 셔츠 한 벌이다. 벽 고리는 구부러진 금속 부품의 형태로 나무판에 연결되어 있다. 글자·숫자·수식·사람 얼굴·로고·특정 캐릭터 특징이 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        49,
+        48,
+        49,
+        46
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.png",
+      "sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.webp",
+      "sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+      "sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.webp",
+      "sha256": "687b4c5e523e3580dca35f6d016c77e4600784ab01b371a107a8040b26e9e894"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.png",
+      "sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.webp",
+      "sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+      "sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.webp",
+      "sha256": "f8dd19cd59fa46f5e8bca8d7501654696dca6f10d1f06d0c95bdbaf2ebed7963"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hang.png",
+      "sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hang.webp",
+      "sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/feel.png",
+      "sha256": "e379d6e778feb12399123410cebaad8003c7808455d09aaebf3e338e169f684f"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/future.png",
+      "sha256": "c2ee775e0dbf8b338d0f8b648788a36b79cf58b7c3b4a928cd0091381dc8e64e"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/good.png",
+      "sha256": "0e817039c22feade5435d1c36ed4c48884dff926260a636a398b5e8fd1a054da"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/hang.png",
+      "sha256": "63ac1ba1298a7ce02f5e7aa4e464b14db5d8eb3d71947e19009f7ba2abf67e87"
+    },
+    {
+      "path": "art-src/game/words-isl3/_wip/r22/out/pics/feel.webp",
+      "sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5"
+    },
+    {
+      "path": "art-src/game/words-isl3/_wip/r22/out/pics/future.webp",
+      "sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405"
+    },
+    {
+      "path": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
+      "sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+      "sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "51791bb0e26279ceb42f4c41cee083a80cca255119516d8c30329964c7aa2eda",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "kick",
+      "png_sha256": "0a11af7f5b1fb8e5a707d3ad0638487c6770a257e86ca8038d7243caccda2c02",
+      "webp_sha256": "1670f8a7998d1d58958e8586ec9f325a8f7d12a1c1d83acaa120fc8f21a576eb",
+      "verdict": "PASS",
+      "reason": "한쪽 뒷발은 잔디에 딛고 반대쪽 발등이 축구공 왼쪽 면에 닿는다. 노란 충격선과 발의 뻗은 각도가 차는 순간을 보여준다. 골대나 실패 결과를 덜어 발과 공의 접점을 작게도 볼 수 있다. 접힌 귀의 두께와 공의 패널 경계, 잔디의 접촉 그림자가 선명하다.",
+      "art_only": true
+    },
+    {
+      "word": "bring",
+      "png_sha256": "4331757e1ada520a1918997a8edeebfffce7df1941537d78ab076ae8ea8dcafd",
+      "webp_sha256": "046b12cf72549b139e0c483758b4986e717ba38ec45d1b5d72575f1cb149c64b",
+      "verdict": "PASS",
+      "reason": "위 장면의 파란 수달이 주황 상자를 든 채 오른쪽으로 걷고 흰 점선이 기다리는 곰 쪽을 가리킨다. 아래 장면에서 같은 곰의 위치는 유지되고 수달과 상자가 곰의 품 앞까지 다가왔다. 소유 이전보다 운반과 도착의 전후가 먼저 읽힌다. 노란 테이프와 손의 접점, 두 장면의 간격이 축소 후에도 남는다.",
+      "art_only": true
+    },
+    {
+      "word": "morning",
+      "png_sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e",
+      "webp_sha256": "1d31efb1ff209cfc4e38fc4a63fa855531444fd33519d739f9dcd3eea3cf5155",
+      "verdict": "PASS",
+      "reason": "언덕에 절반만 뜬 해와 푸른 하늘이 창의 윗부분을 채우고 아래에서 수달이 침구를 덮은 채 기지개를 켠다. 일출과 기상 장면을 함께 보여 아침을 가리킨다. 창틀과 이불의 층, 햇빛에 닿은 가장자리와 침대 아래 그림자가 자연스럽다.",
+      "art_only": true
+    },
+    {
+      "word": "strong",
+      "png_sha256": "d19b0a09c0de2e9f6159e54cae0553d6bf9295458f316ca676142a59e70e79a5",
+      "webp_sha256": "ec5bb12781a7a05f1ec9a0da11fe9c0c0a966de4a6c489a4e52576eefa8f1afc",
+      "verdict": "PASS",
+      "reason": "두 발을 벌려 디딘 수달이 몸보다 큰 바위를 양손으로 머리 위에서 지탱한다. 바위의 각진 면, 밑면 그림자와 굽힌 팔이 무게와 버티는 힘을 보여준다. 양 팔과 바위의 두 접점이 작은 그림에서도 분리된다.",
+      "art_only": true
+    },
+    {
+      "word": "wrong",
+      "png_sha256": "1a6c77ad4f7df4fac7b817932b0f75aa8ebf48b09977ecc8463f88979c543f90",
+      "webp_sha256": "410a708d1f0ea3b3ced6ea37225c104ec1602fbfe3deba869585d14490134d66",
+      "verdict": "PASS",
+      "reason": "빨간 삼각형을 원형 구멍에 대어 원 둘레와 빈 초승달 모양 틈이 드러난다. 뾰족한 끝과 밑변 양쪽이 걸리고 오른쪽의 맞는 삼각형 구멍은 비어 있다. 손이 왼쪽 모서리 일부를 덮어도 모양의 불일치는 읽힌다. 나뭇결과 홈의 안쪽 그림자가 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "hang",
+      "png_sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed",
+      "webp_sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e",
+      "verdict": "PASS",
+      "reason": "위에서는 수달이 파란 옷을 들고 세 고리가 비어 있다. 아래에서는 두 손이 떨어진 채 가운데 고리에 같은 옷깃이 걸려 있다. 두 장면의 색과 방향이 일정하고 가는 옷깃과 고리가 축소 후에도 이어진다. 평면 그림의 굵기와 모서리, 손과 옷이 겹치는 순서가 정돈돼 있다. 이 동작은 전후 두 장면이 필요하며 현재 그림에 모두 있다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/kick.png",
+      "sha256": "0a11af7f5b1fb8e5a707d3ad0638487c6770a257e86ca8038d7243caccda2c02"
+    },
+    {
+      "path": "art-src/game/quality-r43/kick.webp",
+      "sha256": "1670f8a7998d1d58958e8586ec9f325a8f7d12a1c1d83acaa120fc8f21a576eb"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/fail.webp",
+      "sha256": "7a95cf794fab515e1d5efa328561405cb2eb3d24907a8075a0a11b7c36642d08"
+    },
+    {
+      "path": "art-src/game/quality-r43/bring.png",
+      "sha256": "4331757e1ada520a1918997a8edeebfffce7df1941537d78ab076ae8ea8dcafd"
+    },
+    {
+      "path": "art-src/game/quality-r43/bring.webp",
+      "sha256": "046b12cf72549b139e0c483758b4986e717ba38ec45d1b5d72575f1cb149c64b"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/push.webp",
+      "sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.webp",
+      "sha256": "1d31efb1ff209cfc4e38fc4a63fa855531444fd33519d739f9dcd3eea3cf5155"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/wake.webp",
+      "sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73"
+    },
+    {
+      "path": "art-src/game/quality-r43/strong.png",
+      "sha256": "d19b0a09c0de2e9f6159e54cae0553d6bf9295458f316ca676142a59e70e79a5"
+    },
+    {
+      "path": "art-src/game/quality-r43/strong.webp",
+      "sha256": "ec5bb12781a7a05f1ec9a0da11fe9c0c0a966de4a6c489a4e52576eefa8f1afc"
+    },
+    {
+      "path": "art-src/game/quality-r43/wrong.png",
+      "sha256": "1a6c77ad4f7df4fac7b817932b0f75aa8ebf48b09977ecc8463f88979c543f90"
+    },
+    {
+      "path": "art-src/game/quality-r43/wrong.webp",
+      "sha256": "410a708d1f0ea3b3ced6ea37225c104ec1602fbfe3deba869585d14490134d66"
+    },
+    {
+      "path": "art-src/game/quality-r43/hang.png",
+      "sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed"
+    },
+    {
+      "path": "art-src/game/quality-r43/hang.webp",
+      "sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hang.webp",
+      "sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e"
+    }
+  ],
+  "scope": "정본 뜻과 원화의 표현, 변환본의 가독성에 한정한다. bring과 hang의 전후 관계는 현재 한 그림 안에서 확인된다.",
+  "visual_checks": "참조 원본과 각 PNG·WebP 및 기존 그림을 직접 대조했다. 96px와 145px에서 밝고 어두운 배경에 합성한 WebP로 확인했다. 의미 단서가 유지되고 눈에 띄는 흰 잔여물, 잘림, 사람 얼굴, 새겨진 활자·숫자·상표가 없다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

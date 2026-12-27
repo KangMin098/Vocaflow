@@ -1,0 +1,211 @@
+{
+  "animal": "cat",
+  "canvas": [
+    2006,
+    2006
+  ],
+  "unit": "px (조립 캔버스)",
+  "scale_note": "긴 변 약 1600px = 화면 표시의 2배 기준(핍과 같은 캔버스)",
+  "word_art": "W/words/cat.png",
+  "view": "옆 · 왼쪽을 본다",
+  "parts": {
+    "body": {
+      "file": "body.png",
+      "size": [
+        973,
+        598
+      ],
+      "center": [
+        954,
+        941
+      ],
+      "rotation_deg": 0,
+      "z": 5,
+      "parent": null,
+      "joint": [
+        954,
+        941
+      ]
+    },
+    "head": {
+      "file": "head.png",
+      "size": [
+        632,
+        697
+      ],
+      "center": [
+        466,
+        588
+      ],
+      "rotation_deg": 0,
+      "z": 7,
+      "parent": "body",
+      "joint": [
+        614,
+        751
+      ]
+    },
+    "tail": {
+      "file": "tail.png",
+      "size": [
+        715,
+        892
+      ],
+      "center": [
+        1505,
+        623
+      ],
+      "rotation_deg": 0,
+      "z": 4,
+      "parent": "body",
+      "joint": [
+        1335,
+        816
+      ]
+    },
+    "leg-upper-front-near": {
+      "file": "leg-upper-front-near.png",
+      "size": [
+        255,
+        596
+      ],
+      "center": [
+        707,
+        1197
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        711,
+        1050
+      ]
+    },
+    "leg-upper-front-far": {
+      "file": "leg-upper-front-far.png",
+      "size": [
+        248,
+        596
+      ],
+      "center": [
+        769,
+        1197
+      ],
+      "rotation_deg": 0,
+      "z": 2,
+      "parent": "body",
+      "joint": [
+        768,
+        1050
+      ]
+    },
+    "leg-upper-back-near": {
+      "file": "leg-upper-back-near.png",
+      "size": [
+        377,
+        619
+      ],
+      "center": [
+        1196,
+        1155
+      ],
+      "rotation_deg": 0,
+      "z": 6,
+      "parent": "body",
+      "joint": [
+        1198,
+        1050
+      ]
+    },
+    "leg-upper-back-far": {
+      "file": "leg-upper-back-far.png",
+      "size": [
+        389,
+        619
+      ],
+      "center": [
+        1256,
+        1150
+      ],
+      "rotation_deg": 0,
+      "z": 2,
+      "parent": "body",
+      "joint": [
+        1254,
+        1050
+      ]
+    },
+    "leg-lower-front-near": {
+      "file": "leg-lower-front-near.png",
+      "size": [
+        310,
+        612
+      ],
+      "center": [
+        683,
+        1500
+      ],
+      "rotation_deg": 0,
+      "z": 6.5,
+      "parent": "leg-upper-front-near",
+      "joint": [
+        711,
+        1344
+      ]
+    },
+    "leg-lower-front-far": {
+      "file": "leg-lower-front-far.png",
+      "size": [
+        299,
+        612
+      ],
+      "center": [
+        744,
+        1499
+      ],
+      "rotation_deg": 0,
+      "z": 2.5,
+      "parent": "leg-upper-front-far",
+      "joint": [
+        768,
+        1344
+      ]
+    },
+    "leg-lower-back-near": {
+      "file": "leg-lower-back-near.png",
+      "size": [
+        368,
+        637
+      ],
+      "center": [
+        1164,
+        1407
+      ],
+      "rotation_deg": 0,
+      "z": 6.5,
+      "parent": "leg-upper-back-near",
+      "joint": [
+        1198,
+        1259
+      ]
+    },
+    "leg-lower-back-far": {
+      "file": "leg-lower-back-far.png",
+      "size": [
+        366,
+        637
+      ],
+      "center": [
+        1222,
+        1399
+      ],
+      "rotation_deg": 0,
+      "z": 2.5,
+      "parent": "leg-upper-back-far",
+      "joint": [
+        1254,
+        1250
+      ]
+    }
+  }
+}

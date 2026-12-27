@@ -1,0 +1,38 @@
+{
+  "input_sha256": "7c1f225d0b0831eabbcf234a92c799a0f953e281aaf1fa89e49e95a114a2ad4b",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "drink",
+      "png_sha256": "c0036ba5f3a945c5a622d01c94b24daf68e039ccc3e9714dd52139c8c166222a",
+      "webp_sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c",
+      "verdict": "PASS",
+      "reason": "컵을 입에 기울여 물을 마시는 행동이 보인다. 종이 재료와 조명, 형태가 110px에서도 읽힌다."
+    },
+    {
+      "word": "play",
+      "png_sha256": "09f846d0ac075bddd23932b5c3353fd1d59d6777716f3958c20776cd42acdd26",
+      "webp_sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b",
+      "verdict": "PASS",
+      "reason": "두 동물이 공을 사이에 두고 함께 노는 행동이 보인다. 종이 재료와 조명, 형태가 110px에서도 읽힌다."
+    },
+    {
+      "word": "take",
+      "png_sha256": "9f32113a1a20733f5d2df1c974bd76f23a255805da25ba49182bc486d2464278",
+      "webp_sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe",
+      "verdict": "PASS",
+      "reason": "바구니에서 떨어진 곳으로 사과를 품고 이동하는 방향이 보인다. 종이 재료와 조명, 형태가 110px에서도 읽힌다."
+    },
+    {
+      "word": "bake",
+      "png_sha256": "86cef90c28588909e583426e8bf7c165513f7a2d8a5f0f23355870a5a556f8c0",
+      "webp_sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a",
+      "verdict": "PASS",
+      "reason": "오븐과 장갑을 낀 채 쿠키 판을 다루는 행동으로 굽기가 구별된다. 종이 재료와 조명, 형태가 110px에서도 읽힌다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "PNG·WebP와 110px 밝고 어두운 바탕 확인. 실제 앱 연결 및 동작은 별도."
+}

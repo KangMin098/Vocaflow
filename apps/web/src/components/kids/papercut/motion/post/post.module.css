@@ -1,0 +1,56 @@
+/* apps/web/src/components/kids/papercut/motion/post/post.module.css */
+.game {
+  position: fixed;
+  inset: 0;
+  background: #402719;
+  display: grid;
+  place-items: center;
+}
+.stage {
+  width: min(100vw, 150dvh);
+  aspect-ratio: 3 / 2;
+  position: relative;
+  container-type: inline-size;
+  color: #173e3e;
+  font: 900 2rem/1.14 "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+}
+.stage button, .line, .item, .stage p, .picked {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  border: none;
+  top: 12.6%;
+  left: 50%;
+  font: inherit;
+  color: inherit;
+  font-size: 3.95cqw;
+  white-space: nowrap;
+}
+.stage button {
+  min-height: 48px;
+  min-width: 48px;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25em;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+}
+.stage button:focus-visible { outline: 5px solid #0e365c; box-shadow: 0 0 0 9px #ffeb90; }
+.stage .choice[data-hint="true"] { outline: .45cqw dashed #10484e; outline-offset: .4cqw; box-shadow: 0 0 0 .95cqw #fff5ba; }
+.stage .item { touch-action: none; cursor: grab; }
+.stage .item:active { cursor: grabbing; }
+.stage .next, .stage .close, .stage .picked {
+  background: #ffedb7;
+  border: .22cqw solid #fff8e6;
+  box-shadow: 0 .36cqw #ac5624, 0 .61cqw .63cqw #7131004d;
+  font-size: 2.2cqw;
+}
+.stage .next, .stage .picked { top: 85%; left: 79%; padding: .45em .86em; border-radius: 40% / 65%; }
+.stage .picked { left: 21%; }
+.stage .close { left: 95%; top: 7%; }
+.stage .start { width: 37%; height: 13%; }
+.stage p { font-size: 2cqw; background: #ffedbb; border-radius: 50%; padding: 1em; }

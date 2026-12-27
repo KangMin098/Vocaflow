@@ -1,0 +1,679 @@
+{
+  "factory": {
+    "path": "output/course-r43/current-factory.json",
+    "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+  },
+  "items": [
+    {
+      "word": "know",
+      "required": "이미 학습한 사실을 묻는 상대와 망설임 없이 정확한 대상을 알려 주는 동물의 관계를 보인다. 전구 아이디어만으로 대신하지 않는다.",
+      "reason": "§30 재개 조건인 추가 학습 근거 미확인",
+      "refs": [
+        {
+          "id": "i3-l14-u1-day-5-activity-3",
+          "kind": "word-sort"
+        },
+        {
+          "id": "i3-l14-u3-day-1-activity-1",
+          "kind": "picture-card"
+        },
+        {
+          "id": "i3-l14-u3-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-day-3-activity-2",
+          "kind": "letter-tiles"
+        },
+        {
+          "id": "i3-l14-u3-day-3-activity-4",
+          "kind": "word-bingo",
+          "targets": [
+            "deep",
+            "skate",
+            "space",
+            "know"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-day-3-activity-4",
+          "kind": "word-bingo",
+          "targets": [
+            "deep",
+            "skate",
+            "space",
+            "know"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-day-5-activity-3",
+          "kind": "word-sort"
+        },
+        {
+          "id": "i3-l14-u3-day-5-activity-7",
+          "kind": "sentence-blank",
+          "targets": [
+            "herself",
+            "won't",
+            "know"
+          ],
+          "line": "She can do it herself."
+        },
+        {
+          "id": "i3-l14-u5-day-5-activity-6",
+          "kind": "picture-match",
+          "targets": [
+            "low",
+            "flower",
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u5-day-5-activity-6",
+          "kind": "picture-match",
+          "targets": [
+            "low",
+            "flower",
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u6-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u6-day-2-activity-3",
+          "kind": "read-match"
+        },
+        {
+          "id": "i3-l14-u6-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u6-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u6-day-4-activity-5",
+          "kind": "repeat"
+        },
+        {
+          "id": "i3-l14-u6-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l14-u6-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "know",
+            "borrow"
+          ]
+        },
+        {
+          "id": "i3-l15-u1-day-4-activity-4",
+          "kind": "listen-order",
+          "targets": [
+            "part",
+            "borrow",
+            "know"
+          ]
+        },
+        {
+          "id": "i3-l14-u3-quiz",
+          "kind": "unit-quiz"
+        },
+        {
+          "id": "i3-l14-u5-quiz",
+          "kind": "unit-quiz"
+        },
+        {
+          "id": "i3-l14-u6-quiz",
+          "kind": "unit-quiz"
+        },
+        {
+          "id": "i3-l15-u1-quiz",
+          "kind": "unit-quiz"
+        }
+      ]
+    },
+    {
+      "word": "rich",
+      "required": "같은 필수품 가격을 기준으로 충분한 보유 자원이 지속되는 상황을 보여준다. 낮은 가격 cheap나 도덕적 가치/행복과 연결하지 않는다.",
+      "reason": "§30 재개 조건인 추가 학습 근거 미확인",
+      "refs": [
+        {
+          "id": "i3-l11-u2-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "change",
+            "rich"
+          ]
+        },
+        {
+          "id": "i3-l11-u2-day-2-activity-4",
+          "kind": "missing-letter",
+          "targets": [
+            "a",
+            "i",
+            "o"
+          ]
+        },
+        {
+          "id": "i3-l11-u2-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "change",
+            "rich"
+          ]
+        },
+        {
+          "id": "i3-l11-u2-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "change",
+            "rich"
+          ]
+        },
+        {
+          "id": "i3-l11-u2-day-4-activity-1",
+          "kind": "read-match"
+        },
+        {
+          "id": "i3-l11-u2-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "change",
+            "rich"
+          ]
+        },
+        {
+          "id": "i3-l11-u2-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "change",
+            "rich"
+          ]
+        },
+        {
+          "id": "i3-l11-u2-day-5-activity-2",
+          "kind": "read-pick",
+          "targets": [
+            "rich",
+            "choose",
+            "change"
+          ]
+        },
+        {
+          "id": "i3-l11-u2-quiz",
+          "kind": "unit-quiz"
+        },
+        {
+          "id": "i3-l11-u2-quiz",
+          "kind": "unit-quiz"
+        }
+      ]
+    },
+    {
+      "word": "believe",
+      "required": "동물 A가 물건을 돌려주겠다고 약속하고 동물 B가 그 말을 사실로 받아들여 물건을 맡기는 인과 두 장면. 기다리는 소망이나 이미 아는 정답은 제외한다.",
+      "reason": "§30 재개 조건인 추가 학습 근거 미확인",
+      "refs": [
+        {
+          "id": "i3-l13-u4-day-1-activity-1",
+          "kind": "picture-card"
+        },
+        {
+          "id": "i3-l13-u4-day-1-activity-2",
+          "kind": "listen",
+          "targets": [
+            "nice",
+            "fine",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-1-activity-5",
+          "kind": "chant"
+        },
+        {
+          "id": "i3-l13-u4-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-2-activity-3",
+          "kind": "odd-one-out",
+          "targets": [
+            "believe",
+            "blue",
+            "fine",
+            "brown"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-3-activity-5",
+          "kind": "repeat"
+        },
+        {
+          "id": "i3-l13-u4-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-4-activity-4",
+          "kind": "listen-order",
+          "targets": [
+            "future",
+            "believe",
+            "introduce"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-day-5-activity-3",
+          "kind": "word-sort"
+        },
+        {
+          "id": "i3-l13-u4-day-5-activity-5",
+          "kind": "picture-match",
+          "targets": [
+            "believe",
+            "ice",
+            "use",
+            "horn"
+          ]
+        },
+        {
+          "id": "i3-l13-u6-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u6-day-2-activity-5",
+          "kind": "chant"
+        },
+        {
+          "id": "i3-l13-u6-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u6-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u6-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u6-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "use",
+            "believe"
+          ]
+        },
+        {
+          "id": "i3-l13-u6-day-5-activity-5",
+          "kind": "repeat"
+        },
+        {
+          "id": "i3-l13-u6-day-5-activity-6",
+          "kind": "picture-match",
+          "targets": [
+            "take",
+            "write",
+            "believe",
+            "bake"
+          ]
+        },
+        {
+          "id": "i3-l13-u4-quiz",
+          "kind": "unit-quiz"
+        },
+        {
+          "id": "i3-l13-u6-quiz",
+          "kind": "unit-quiz"
+        }
+      ]
+    },
+    {
+      "word": "fool",
+      "required": "행위자의 본질을 낙인찍는 그림을 만들지 않는다. 명백히 부적절한 수단을 고집하는 구체 상황을 음성으로 설명하고 그 판단 착오만 짚는 전후 장면이 선행해야 한다. 얼굴·외모·장애·가난으로 대체 불가.",
+      "reason": "§30 재개 조건인 추가 학습 근거 미확인",
+      "refs": [
+        {
+          "id": "i3-l14-u4-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "afternoon",
+            "fool"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-2-activity-3",
+          "kind": "odd-one-out",
+          "targets": [
+            "cool",
+            "school",
+            "fool",
+            "textbook"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-2-activity-4",
+          "kind": "missing-letter",
+          "targets": [
+            "a",
+            "i",
+            "o"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "afternoon",
+            "fool"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-3-activity-3",
+          "kind": "read-pick",
+          "targets": [
+            "new",
+            "fool",
+            "afternoon"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "afternoon",
+            "fool"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "afternoon",
+            "fool"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "afternoon",
+            "fool"
+          ]
+        },
+        {
+          "id": "i3-l15-u3-day-2-activity-3",
+          "kind": "odd-one-out",
+          "targets": [
+            "remember",
+            "center",
+            "fool",
+            "number"
+          ]
+        },
+        {
+          "id": "i3-l15-u3-day-4-activity-4",
+          "kind": "listen-order",
+          "targets": [
+            "fool",
+            "watermelon",
+            "customer"
+          ]
+        },
+        {
+          "id": "i3-l15-u3-quiz",
+          "kind": "unit-quiz"
+        }
+      ]
+    },
+    {
+      "word": "poor",
+      "required": "일정 기간 필수품을 마련할 자원이 부족한 조건을 중립적인 반복 상황으로 보인다. 일시적 결제 부족·게으름·외모·불결함으로 가난을 단정하지 않는다.",
+      "reason": "일시적 부족과 지속적 자원 차이의 근거가 없음",
+      "refs": [
+        {
+          "id": "i3-l14-u4-day-1-activity-2",
+          "kind": "listen",
+          "targets": [
+            "poor",
+            "afternoon",
+            "cook"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-1-activity-5",
+          "kind": "chant"
+        },
+        {
+          "id": "i3-l14-u4-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "cool",
+            "poor"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "cool",
+            "poor"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "cool",
+            "poor"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "cool",
+            "poor"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "cool",
+            "poor"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-5-activity-2",
+          "kind": "read-pick",
+          "targets": [
+            "poor",
+            "cool",
+            "afternoon"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-5-activity-6",
+          "kind": "picture-match",
+          "targets": [
+            "cook",
+            "look",
+            "poor",
+            "textbook"
+          ]
+        },
+        {
+          "id": "i3-l14-u4-quiz",
+          "kind": "unit-quiz"
+        }
+      ]
+    },
+    {
+      "word": "name",
+      "required": "UI와 기성 음성으로 동일한 고유 이름을 부를 때마다 같은 동물이 반응하는 지시 관계를 반복한다. 그림에는 이름 글자를 넣지 않고 임의 표식만으로 이름을 가르치지 않는다.",
+      "reason": "동일한 이름 호출과 지시 관계가 없음",
+      "refs": [
+        {
+          "id": "i3-l13-u1-day-1-activity-6",
+          "kind": "book",
+          "pair": [
+            "name",
+            "age"
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-2-activity-6",
+          "kind": "book",
+          "pair": [
+            "name",
+            "age"
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-3-activity-3",
+          "kind": "read-pick",
+          "targets": [
+            "age",
+            "name",
+            "case"
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-3-activity-6",
+          "kind": "book",
+          "pair": [
+            "name",
+            "age"
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-4-activity-6",
+          "kind": "book",
+          "pair": [
+            "name",
+            "age"
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-5-activity-1",
+          "kind": "book",
+          "pair": [
+            "name",
+            "age"
+          ]
+        },
+        {
+          "id": "i3-l13-u1-quiz",
+          "kind": "unit-quiz"
+        }
+      ]
+    }
+  ]
+}

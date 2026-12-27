@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-family-trip-p2.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": "Use exactly the SAME four family axolotls as the family4 master (mom, dad, brother in blue t-shirt, sister in yellow dress) with NO baby; or show only the red car large and centered. The family must match page 8 of the same book (four members, no baby).",
+    "note": "빨간 차는 원화와 같지만, 가족 원화(family4)와 같은 책 8쪽은 넷인데 이 쪽에는 기저귀 찬 아기가 더해져 다섯이라 같은 책 인물 일관성이 깨진다. 차도 화면 오른쪽으로 밀려 가족 무리와 겹친다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25"
+  }
+}

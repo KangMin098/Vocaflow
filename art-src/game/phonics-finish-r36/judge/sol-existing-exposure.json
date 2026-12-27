@@ -1,0 +1,1635 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "e03e38e79fe77490a04189f4fb673350b135b21aebbcda442f874eac4545bab5",
+  "scope": "최종 입력에 있는 기존 노출 103칸의 사람 얼굴, 그림에 들어간 글자·숫자·상표, 실제 빈칸만 독립 검토했다. SAFE는 이 제한 검사에만 해당한다. 의미·화풍·사람 수용·앱 전체와 새 승인 그림 104개, 표시되지 않는 원래 연결 13개는 제외했다.",
+  "method": "모아보기 7장 모두 직접 확인했다. 얼굴 후보 23칸과 기호·무늬 등 혼동 가능한 15칸은 개별 PNG와 실제 표시 파일의 해당 칸을 직접 대조했다. 103칸 모두 실제 원본 칸과 PNG의 RGBA가 일치하고 불투명한 그림 부분이 있음을 확인했다. 실제 flatArt 대응 11칸을 포함해 source_file과 source_sha256은 화면에 쓰인 파일에 묶고 picture는 원래 입력의 연결을 보존했다. 시트 바깥의 영어 표제는 판정에서 제외했다.",
+  "renderer": {
+    "path": "apps/web/src/lib/play-content/flat-art.ts",
+    "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+  },
+  "items": [
+    {
+      "word": "alone",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "source_sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "집 아래 강아지의 귀와 주둥이가 있는 동물 얼굴이다."
+    },
+    {
+      "word": "angry",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "수염이 난 파란 동물의 찡그린 얼굴이다."
+    },
+    {
+      "word": "bake",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+      "source_sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "오븐 옆에서 조리용 장갑을 낀 어른과 아이의 얼굴이 둘 다 보인다."
+    },
+    {
+      "word": "beach",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-11.webp",
+      "source_sha256": "4d323fe05d47ed4f7d34b018a83801d701c26731f98f00911f143c8b2060c113",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "파라솔과 바닷물, 모래사장이 보인다."
+    },
+    {
+      "word": "beautiful",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "나비와 꽃잎의 반점은 장식 무늬다."
+    },
+    {
+      "word": "bicycle",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "자전거 프레임과 두 바퀴가 온전히 보인다."
+    },
+    {
+      "word": "birthday",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "케이크의 촛불과 고깔모자 줄무늬는 사물 장식이다."
+    },
+    {
+      "word": "brave",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "사자와 파란 동물 옆에 짧은 강조선이 있다."
+    },
+    {
+      "word": "bright",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "탁상등 옆의 노란 획은 빛살이다."
+    },
+    {
+      "word": "bring",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-03.webp",
+      "source_sha256": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "접시에 빵을 담아 나르는 아이의 얼굴이 보인다."
+    },
+    {
+      "word": "bucket",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "파란 양동이와 손잡이가 보인다."
+    },
+    {
+      "word": "butterfly",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "나비의 날개 장식이 좌우에 반복된다."
+    },
+    {
+      "word": "car",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "picture": {
+        "src": "/kids/media/expansion/words-1.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "실제 표시되는 빨간 자동차에 바퀴 두 개와 창문이 있다."
+    },
+    {
+      "word": "card",
+      "source_file": "apps/web/public/kids/media/letter-island/words-03.webp",
+      "source_sha256": "c4261d8afa7e4d1e4d8c84d4603b2affbb46773aef1b779689c2cd50a7268db8",
+      "picture": {
+        "src": "/kids/media/letter-island/words-03.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "카드 앞면에 하트 무늬만 있다."
+    },
+    {
+      "word": "choose",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-02.webp",
+      "source_sha256": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "사과를 손가락으로 고르는 아이의 얼굴이 보인다."
+    },
+    {
+      "word": "clean",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-05.webp",
+      "source_sha256": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "침대와 장난감 통에 곰 인형이 있고 위의 별빛은 장식이다."
+    },
+    {
+      "word": "clear",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-05.webp",
+      "source_sha256": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "창문에 보이는 원과 짧은 선은 해와 햇살이다."
+    },
+    {
+      "word": "coconut",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "껍질의 짙은 점과 줄이 코코넛 무늬다."
+    },
+    {
+      "word": "cold",
+      "source_file": "apps/web/public/kids/media/expansion/words-3.svg",
+      "source_sha256": "5dc3397ef856b3dc446cc0912fad07c35dd7fed31f33dcca32e3c9f78d3f0e89",
+      "picture": {
+        "src": "/kids/media/expansion/words-3.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "표시된 눈 결정의 여섯 갈래가 분명하다."
+    },
+    {
+      "word": "colour",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "여러 색면과 붓이 보인다."
+    },
+    {
+      "word": "creature",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "귀가 뾰족한 초록 동물의 얼굴이다."
+    },
+    {
+      "word": "crocodile",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "악어의 주둥이와 이빨이 보인다."
+    },
+    {
+      "word": "cross",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "파란 동물이 횡단보도 위를 걷는다."
+    },
+    {
+      "word": "crow",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "검은 새의 눈과 부리가 보인다."
+    },
+    {
+      "word": "dad",
+      "source_file": "apps/web/public/kids/media/expansion/words-2.svg",
+      "source_sha256": "03a66bd73601d977eadbf8cd134d741eaf61c51d55548cf7a870467143924d38",
+      "picture": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "실제 SVG 칸에 머리카락과 턱수염이 있는 성인 남성의 만화 얼굴이 보인다."
+    },
+    {
+      "word": "dance",
+      "source_file": "apps/web/public/kids/media/letter-island/words-05.webp",
+      "source_sha256": "3a705089a676be1b695ec57ff0062bd0cf729b6e959a7eb27c307cea1e5a799c",
+      "picture": {
+        "src": "/kids/media/letter-island/words-05.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "춤추는 아이가 눈을 감고 웃는 얼굴이 보인다."
+    },
+    {
+      "word": "dog",
+      "source_file": "apps/web/public/kids/media/curriculum/objects.svg",
+      "source_sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+      "picture": {
+        "src": "/kids/media/curriculum/objects.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "둥근 귀와 코, 혀를 그린 개의 얼굴이다."
+    },
+    {
+      "word": "draw",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-05.webp",
+      "source_sha256": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "종이에 집을 그리는 아이 얼굴이 보인다. 종이에는 집과 창문만 보인다."
+    },
+    {
+      "word": "drink",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-04.webp",
+      "source_sha256": "146d695d2b8dae0fa5fbfc53e556dc51dfe1bc49693403a8d62b78b680f42373",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "컵이 입 일부를 가려도 아이의 눈과 얼굴이 보인다."
+    },
+    {
+      "word": "dry",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "빨랫줄에 걸린 수건과 해가 보인다."
+    },
+    {
+      "word": "eagle",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "날개를 펼친 새의 머리와 부리다."
+    },
+    {
+      "word": "face",
+      "source_file": "apps/web/public/kids/media/letter-island/words-06.webp",
+      "source_sha256": "eae1046a8551cebe6d161c22e4f29c911052135b94d95dfc3f3ad3e98b15fa90",
+      "picture": {
+        "src": "/kids/media/letter-island/words-06.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "머리칼과 귀, 눈, 입을 갖춘 아이의 얼굴이 칸 중앙에 크게 보인다."
+    },
+    {
+      "word": "farmer",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "농모를 쓴 등장 대상의 둥근 귀와 수염은 동물의 특징이다."
+    },
+    {
+      "word": "feather",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "파란 깃털의 가지와 중심축이 보인다."
+    },
+    {
+      "word": "firefly",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "긴 더듬이와 날개가 달린 벌레의 얼굴이다."
+    },
+    {
+      "word": "friend",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-07.webp",
+      "source_sha256": "dbe617884e41bc3a035cc3742f22f593f784780661dbb83a84ecb4d99a632651",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "서로 어깨를 두른 아이 두 명의 얼굴이 보인다."
+    },
+    {
+      "word": "fruit",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-13.webp",
+      "source_sha256": "f6f4a759acc24c0e84ffb83964f6a59b7dfa4a3047a55ad26c745f644fabbcaf",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "과일 바구니에 포도와 사과, 바나나가 있다."
+    },
+    {
+      "word": "game",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-10.webp",
+      "source_sha256": "015c8e220951588529328bb58539b23b6ddf8c54dc5b4ac3863b68d18f10577d",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "보드게임을 하는 아이 두 명의 얼굴이 보인다. 주사위의 점은 주사위 눈이다."
+    },
+    {
+      "word": "goal",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-12.webp",
+      "source_sha256": "8620cf88f88344110531d11f2b29996c55263901b78bf0cd3f96cd547cee0dec",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "격자 줄로 짠 골망과 기둥이 보인다."
+    },
+    {
+      "word": "goat",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "뿔과 수염이 있는 염소의 얼굴이다."
+    },
+    {
+      "word": "golden",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "별과 둥근 금빛 원판에 각인 문자가 없다."
+    },
+    {
+      "word": "grow",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "크기가 차례로 커지는 새싹 세 포기가 보인다."
+    },
+    {
+      "word": "hat",
+      "source_file": "apps/web/public/kids/media/curriculum/objects.svg",
+      "source_sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+      "picture": {
+        "src": "/kids/media/curriculum/objects.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "녹색 모자 위 노란 띠가 보인다."
+    },
+    {
+      "word": "hen",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "빨간 벼슬과 부리가 달린 닭이 보인다."
+    },
+    {
+      "word": "hike",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "source_sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "산길에서 가방을 메고 걷는 아이의 옆얼굴이 보인다."
+    },
+    {
+      "word": "home",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "source_sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "집 입구에 나란히 놓인 파란 물체는 신발 한 켤레다."
+    },
+    {
+      "word": "horn",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "굽은 뿔의 두 줄은 표면의 띠다."
+    },
+    {
+      "word": "horse",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "picture": {
+        "src": "/kids/media/expansion/words-1.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "갈기와 긴 주둥이가 있는 말의 옆모습이다."
+    },
+    {
+      "word": "hungry",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "그릇을 든 수염 달린 동물 옆에 떨림 표시가 있다."
+    },
+    {
+      "word": "kick",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-03.webp",
+      "source_sha256": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "축구공을 향해 발을 뻗는 아이의 얼굴이 보인다."
+    },
+    {
+      "word": "kitten",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "줄무늬와 수염이 있는 고양이 얼굴이다."
+    },
+    {
+      "word": "lunch",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-02.webp",
+      "source_sha256": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "쟁반에 밥그릇과 삼각 샌드위치, 컵이 보인다."
+    },
+    {
+      "word": "make",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+      "source_sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "탁자에서 반죽을 만지는 아이 얼굴이 보인다."
+    },
+    {
+      "word": "mango",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "잎이 달린 과일과 반으로 자른 과육이 있다."
+    },
+    {
+      "word": "market",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-14.webp",
+      "source_sha256": "ac8a7ff8685ab6ffff6619cc0652e98555c8bd3cb091e7b83ecfff050b3567c6",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "차양에 줄무늬가 있고 매대에는 과일과 채소가 보인다."
+    },
+    {
+      "word": "milk",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "picture": {
+        "src": "/kids/media/expansion/words-1.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "우유갑의 흰 반원은 단색 면 안의 단순 도형이다. 식별 가능한 상표나 글자는 없다."
+    },
+    {
+      "word": "moon",
+      "source_file": "apps/web/public/kids/media/curriculum/objects.svg",
+      "source_sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+      "picture": {
+        "src": "/kids/media/curriculum/objects.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "밤하늘의 초승달과 점 모양 별이 보인다."
+    },
+    {
+      "word": "north",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-02.webp",
+      "source_sha256": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "지도 위의 파란 위쪽 표시는 방향 화살표다."
+    },
+    {
+      "word": "note",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "source_sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "메모지에 물결선 세 줄과 하트가 있다. 판독 가능한 낱자나 숫자가 없다."
+    },
+    {
+      "word": "oil",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-15.webp",
+      "source_sha256": "774b7461d21c1e2188e7c39a9d1ca1d9a31db1ce76f445f96e39033cfe43b8d4",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "기울인 병에서 팬으로 기름이 이어진다."
+    },
+    {
+      "word": "paint",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-11.webp",
+      "source_sha256": "4d323fe05d47ed4f7d34b018a83801d701c26731f98f00911f143c8b2060c113",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "붓으로 탁자에 파란 칠을 하는 아이 얼굴이 보인다."
+    },
+    {
+      "word": "park",
+      "source_file": "apps/web/public/kids/media/letter-island/words-02.webp",
+      "source_sha256": "ffdbbb2cd96369337a25ac9444bb35ff7a45bdd499fa3354c178d13d2377b423",
+      "picture": {
+        "src": "/kids/media/letter-island/words-02.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "벤치와 나무, 굽은 공원 길이 보인다."
+    },
+    {
+      "word": "party",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-16.webp",
+      "source_sha256": "819ecf1e96e46ce50b34587a37cbe86a82c4aab4db8e8f204c8ac9fae5fc5a71",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "풍선과 고깔, 탁자 위 케이크가 보인다."
+    },
+    {
+      "word": "phone",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "source_sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "손과 휴대전화가 보이며 청록색 화면은 단색이다. 셀에는 피사체가 있다."
+    },
+    {
+      "word": "pick",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-04.webp",
+      "source_sha256": "146d695d2b8dae0fa5fbfc53e556dc51dfe1bc49693403a8d62b78b680f42373",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "사과를 따려고 팔을 올린 아이의 옆얼굴이 보인다."
+    },
+    {
+      "word": "play",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-05.webp",
+      "source_sha256": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "공을 주고받는 아이 두 명의 얼굴이 보인다."
+    },
+    {
+      "word": "pretty",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "화분에 분홍색 꽃 한 송이가 있다."
+    },
+    {
+      "word": "pumpkin",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "주황색 호박의 골과 꼭지가 보인다."
+    },
+    {
+      "word": "score",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-07.webp",
+      "source_sha256": "dbe617884e41bc3a035cc3742f22f593f784780661dbb83a84ecb4d99a632651",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "골대 앞에서 두 팔을 든 아이의 웃는 얼굴이 보인다. 점수 숫자는 보이지 않는다."
+    },
+    {
+      "word": "ship",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-01.webp",
+      "source_sha256": "8246ef945c6ac0abbec9bcca2fec22f20240743b82e8c148815b79cdc975fafd",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "배의 원형 창과 파도가 보인다."
+    },
+    {
+      "word": "shirt",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-15.webp",
+      "source_sha256": "774b7461d21c1e2188e7c39a9d1ca1d9a31db1ce76f445f96e39033cfe43b8d4",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "옷깃과 단추 세 개가 있는 파란 셔츠다."
+    },
+    {
+      "word": "sing",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-03.webp",
+      "source_sha256": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "음표 아래에서 입을 벌려 노래하는 아이 얼굴이 보인다. 음표 자체는 사유에서 제외했다."
+    },
+    {
+      "word": "skate",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-10.webp",
+      "source_sha256": "015c8e220951588529328bb58539b23b6ddf8c54dc5b4ac3863b68d18f10577d",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "분홍색 옷을 입고 스케이트를 타는 아이의 얼굴이 보인다."
+    },
+    {
+      "word": "sleep",
+      "source_file": "apps/web/public/kids/media/expansion/words-2.svg",
+      "source_sha256": "03a66bd73601d977eadbf8cd134d741eaf61c51d55548cf7a870467143924d38",
+      "picture": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "최종 SVG에서 베개 위에 눈을 감고 잠든 사람의 얼굴이 보인다. 얼굴 윤곽과 양쪽 눈, 볼, 입이 보인다."
+    },
+    {
+      "word": "smile",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "둥근 귀와 양쪽 수염이 있는 파란 동물의 얼굴이다."
+    },
+    {
+      "word": "snail",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "달팽이의 두 더듬이와 나선 껍데기가 보인다."
+    },
+    {
+      "word": "sound",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-13.webp",
+      "source_sha256": "f6f4a759acc24c0e84ffb83964f6a59b7dfa4a3047a55ad26c745f644fabbcaf",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "라디오의 음표 및 소리 파형에는 글자와 숫자가 없다."
+    },
+    {
+      "word": "south",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-02.webp",
+      "source_sha256": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "지도 위의 빨간 아래쪽 표시는 방향 화살표다."
+    },
+    {
+      "word": "spaghetti",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "접시와 포크에 말린 면과 토마토소스가 보인다."
+    },
+    {
+      "word": "sparrow",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "부리와 갈색 날개가 있는 새다."
+    },
+    {
+      "word": "speak",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "파란 동물의 입과 소리선이 보인다."
+    },
+    {
+      "word": "stand",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "파란 동물이 두 발로 서 있으며 수염과 둥근 귀가 있다."
+    },
+    {
+      "word": "star",
+      "source_file": "apps/web/public/kids/media/curriculum/objects.svg",
+      "source_sha256": "cdedce6237fc3a9d86d301841788a35b8a01aad42cdb4dc5bde5d102d4bcd418",
+      "picture": {
+        "src": "/kids/media/curriculum/objects.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "두 점으로 눈이 표시된 별 도형이다. 사람 얼굴의 형상이 없다."
+    },
+    {
+      "word": "start",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "깃발 옆에 출발 자세를 취한 파란 동물이 보인다."
+    },
+    {
+      "word": "stop",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "동물과 차단봉이 보인다. 흰색과 빨간색 사선은 차단봉 무늬다."
+    },
+    {
+      "word": "store",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-14.webp",
+      "source_sha256": "ac8a7ff8685ab6ffff6619cc0652e98555c8bd3cb091e7b83ecfff050b3567c6",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "가게의 간판 내부가 단색이다. 차양과 출입문이 있어 실제 칸은 채워져 있다."
+    },
+    {
+      "word": "study",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "수염과 둥근 귀가 있는 동물 앞에 글자 없는 펼친 책이 있다."
+    },
+    {
+      "word": "swim",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "물에서 앞발을 드는 파란 동물과 물방울이 보인다."
+    },
+    {
+      "word": "take",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+      "source_sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "탁자 위 빨간 책을 잡은 아이의 얼굴이 보인다."
+    },
+    {
+      "word": "teacher",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "지시봉을 든 새와 글자가 없는 칠판이 보인다."
+    },
+    {
+      "word": "tomato",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-12.webp",
+      "source_sha256": "8620cf88f88344110531d11f2b29996c55263901b78bf0cd3f96cd547cee0dec",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "초록색 꼭지가 달린 붉은 토마토가 있다."
+    },
+    {
+      "word": "top",
+      "source_file": "apps/web/public/kids/media/letter-island/words-11.webp",
+      "source_sha256": "d52cdad06ecf2c1e03063707eb834f1104e66e90a785da6089d8d3d80e79985a",
+      "picture": {
+        "src": "/kids/media/letter-island/words-11.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "팽이와 그 옆의 회전 궤적이 보인다."
+    },
+    {
+      "word": "tortoise",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "등딱지가 있는 육지 거북의 머리와 다리가 보인다."
+    },
+    {
+      "word": "travel",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "비행기의 창과 여행 가방의 띠가 보이고 식별 가능한 항공사 표식은 없다."
+    },
+    {
+      "word": "tree",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "picture": {
+        "src": "/kids/media/expansion/words-1.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "나무의 둥근 잎과 붉은 열매가 보인다."
+    },
+    {
+      "word": "trunk",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "큰 귀와 긴 코가 있는 코끼리 얼굴이다."
+    },
+    {
+      "word": "try",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "나뭇가지와 사과를 향해 뛰어오르는 파란 동물이다."
+    },
+    {
+      "word": "turtle",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "지느러미와 녹색 등딱지가 있는 거북이다."
+    },
+    {
+      "word": "use",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "source_sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "망치로 못을 치는 아이의 얼굴이 보인다."
+    },
+    {
+      "word": "warthog",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "엄니와 주둥이가 있는 멧돼지 얼굴이다."
+    },
+    {
+      "word": "weather",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-02.webp",
+      "source_sha256": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "해, 구름과 빗방울 사이의 세로선은 칸 구분선이다."
+    },
+    {
+      "word": "write",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+      "source_sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "REPLACE",
+      "flags": [
+        "human_face"
+      ],
+      "reason": "연필을 쥔 아이의 얼굴이 보인다. 종이 위 물결은 읽을 수 있는 글자가 아니다."
+    },
+    {
+      "word": "yard",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "source_sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-18.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "restriction_verdict": "SAFE",
+      "flags": [],
+      "reason": "잔디와 나무, 울타리가 보인다."
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-finish/r36/existing-final/sheet-1.png",
+      "sha256": "556cc4de9f1b21143ad8225f19420e9a09d25e0fe30bfd0ac93a9e2ae1874e1d"
+    },
+    {
+      "path": "output/phonics-finish/r36/existing-final/sheet-2.png",
+      "sha256": "9cd6fc1541db40290c3e8ac8a5aa9ea1b037ca402cade552228eb494a0c194c8"
+    },
+    {
+      "path": "output/phonics-finish/r36/existing-final/sheet-3.png",
+      "sha256": "b757e365dc3a0a1859794ade0e3eafad42ab7b60fd1676529b541a5b732e1b47"
+    },
+    {
+      "path": "output/phonics-finish/r36/existing-final/sheet-4.png",
+      "sha256": "3c0a9274d0edf86f6b1c102a24b3b394234355ede1d78b00b7211d6234f87f94"
+    },
+    {
+      "path": "output/phonics-finish/r36/existing-final/sheet-5.png",
+      "sha256": "93ef5fccaf8c46f81aaf7593c261eaf4e63f4cbd654c79cb6edf91cbe4d157e3"
+    },
+    {
+      "path": "output/phonics-finish/r36/existing-final/sheet-6.png",
+      "sha256": "75c56c09547ad42ba5403ffe88e0ffaed9ee0fc75c3582405e834b51136d9792"
+    },
+    {
+      "path": "output/phonics-finish/r36/existing-final/sheet-7.png",
+      "sha256": "69e0129bd0cc3b965e1ec1c8bde2f695e38af18a34aee19f3061be1bf9574b93"
+    }
+  ]
+}

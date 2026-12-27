@@ -1,0 +1,1327 @@
+{
+  "round": 34,
+  "scope": "24 concrete missing word pictures only",
+  "policy": "Existing art preserved; no DB/Storage/main integration/push. Two independent Codex models review final bytes. No blocked item becomes PASS.",
+  "items": [
+    {
+      "word": "airplane",
+      "meanings": [
+        "비행기"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A single recognizable passenger airplane with wings, tail and small cockpit windows, viewed slightly from above at a gentle diagonal. Entire plane visible, plain white and sky-blue fuselage, no airline marks. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-f8ea7b9c-2ce3-4fad-9e0e-bfaaa63b1058.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/airplane.png",
+          "sha256": "2a4108878e398fdfd4c9231784dfbca50267423f44300fb4f9f7984368d4747f",
+          "bytes": 499740,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/airplane.webp",
+          "sha256": "1c45f2d4be990a1b7711e1a789e7f5d5a709923001665e6a9a0a2b3ee1ace47b",
+          "bytes": 62660,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "apartment",
+      "meanings": [
+        "아파트"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A modern residential apartment building, several stacked floors, many identical small windows and a shared main entrance. Small balconies clearly suggest apartments rather than an office or a single house. No floor numbers or people. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-366c9dc0-df30-46f6-a983-68dcf98714e3.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/apartment.png",
+          "sha256": "579d969e1be74d3291b419cdd1a51851718f2db4e12943fd095a3198089703f8",
+          "bytes": 957928,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/apartment.webp",
+          "sha256": "3d46f27e41075197f3d4e5d4192149f34da75d6aaf46229f00f19460fea68dae",
+          "bytes": 141182,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "bath",
+      "meanings": [
+        "목욕"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A small bathtub filled with water and a few soap bubbles, a plain soap bar and folded towel beside it. No person or animal in the tub. This illustrates taking a bath, not a sink or a swimming pool. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-6654bc2e-11ec-4c2d-9292-384c8a33df9d.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/bath.png",
+          "sha256": "fb19eab178f5f82b37d23cc8c9f56b55ef5fbea46f1817425fd6ce78f0d0d465",
+          "bytes": 685075,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/bath.webp",
+          "sha256": "6eb2714a083cbcb99f8af12ce32cd3f52758e657541a8c2206c976953a9e4595",
+          "bytes": 92960,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "beef",
+      "meanings": [
+        "소고기"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. One raw beef steak with a pale fat rim and gentle marbling on a simple plate. A tiny separate cow silhouette in a small plain circular thought cue helps specify beef rather than generic meat. No gore, blood, exposed animal parts, knives or cooking. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-d63c35e0-ecbb-4146-ae92-8e0f942287a6.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/beef.png",
+          "sha256": "264f16f31ec99e2e7128087304d9b185256dd4e367679939599313816dfbcc14",
+          "bytes": 769067,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/beef.webp",
+          "sha256": "1dda1dfb64241c3602caba97d9197c36d74bd8cde50fb96387d337aa1acdd655",
+          "bytes": 108312,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "cash",
+      "meanings": [
+        "현금"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A hand-sized fan of three plain green paper banknotes and a few coins, no card or phone. Banknotes have only blank oval and simple line decorations, absolutely no currency symbols, digits, letters or portraits. The visual meaning is cash paid in physical notes. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-9500a2fa-e6d6-46dc-834d-a04f8b59b2a8.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cash.png",
+          "sha256": "87c554dcf9032da9593075452a61df05e9d05214c301294d7625e0559c08697c",
+          "bytes": 792173,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cash.webp",
+          "sha256": "1f694b407faa280cf366aab431b419645acfd875b7ddcc994bd55c7950c72917",
+          "bytes": 107682,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "catch",
+      "meanings": [
+        "잡다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. An ordinary brown bear reaching out both paws and catching a small red ball arriving from the side, one short soft curved ball trail makes the catching movement clear. The ball is arriving into the paws, not being thrown away. No human body or human face. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-5b13df89-8a6a-446b-9391-55d69d688f9b.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/catch.png",
+          "sha256": "10d42af86262a45c73aa31ae8110e6eb3af9647be93154d4d200b6089eafc86a",
+          "bytes": 588989,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/catch.webp",
+          "sha256": "4907b6b3577c8825b02b180db8e8e8aa666403584ea8f6e647c628d0158250a0",
+          "bytes": 72276,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "chair",
+      "meanings": [
+        "의자"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A single simple sturdy blue wooden chair with a seat, backrest and four legs, slight three-quarter angle. All legs visible and no extra furniture. Clear ordinary chair silhouette. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-35dea32d-8493-4b89-9e58-ba4cde9ee141.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/chair.png",
+          "sha256": "87ec5a1649f51d9f9c20a7b29cc6585b751d32ce086b9051dacc80025e41f367",
+          "bytes": 511993,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/chair.webp",
+          "sha256": "ba9c3d215ca017b0114503718a54f0a05e9c8b4cb5524fa2d9fbe83741761db3",
+          "bytes": 69306,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "child",
+      "meanings": [
+        "아이"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A clearly young school-age bear child with a small plain backpack standing beside a much taller adult bear parent, both ordinary bears in simple unmarked clothing. The smaller bear is the visual focus; proportion, backpack and height comparison convey a child rather than an adult or newborn. Animal faces only, never human faces. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-a639c76b-07ce-432e-90ff-c52ec88fee87.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/child.png",
+          "sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b",
+          "bytes": 777966,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/child.webp",
+          "sha256": "313c49eb537df2c0c9081c966e06950dc92b8ab5aa7806196290e3aa50d9ba1a",
+          "bytes": 101388,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "cloud",
+      "meanings": [
+        "구름"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. One soft white fluffy cloud with a simple rounded scalloped silhouette and a pale blue underside. No sun, raindrops, bed, face or other weather symbols. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-cb17b350-313e-477c-b51d-f1f3faa428ca.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cloud.png",
+          "sha256": "2827d73742a27d4cd01dcaeb38d4676ceb76b7ec875b2bb94d292dbfeab52e13",
+          "bytes": 444319,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cloud.webp",
+          "sha256": "bcd8843614c7c97555053459631c8ffe223d45b6e56d431ec1a8ed25fc904b33",
+          "bytes": 58140,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "cook",
+      "meanings": [
+        "요리하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. An ordinary blue otter stirring vegetables in a small pot on a simple stovetop with a wooden spoon, a little steam, clearly preparing food rather than eating or washing. Plain small apron with no marks. Animal face only; no human face. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-865d9779-2d2b-4367-858f-9dc9f2d28bd4.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cook.png",
+          "sha256": "913b3746b5cad2b7f1b4126d4aa1df207776e050fa2b66ebb689642096b249c6",
+          "bytes": 705420,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cook.webp",
+          "sha256": "7fc4cdfbabb6e4d537deae814283df25fb1cb3a4cc397d7a0d429d2e561e1e45",
+          "bytes": 103292,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "cream",
+      "meanings": [
+        "크림"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A little open bowl of thick white dairy cream with a spoon lifting a soft dollop. Cream is off-white and visibly thick, not a glass of milk, ice cream cone, whipped dessert, cosmetics, or shaving cream. No package labels. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-bafebd4d-0abb-4a20-b9b5-0def71b61b25.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cream.png",
+          "sha256": "b0b6b99da10a486544d37e812f028fb389dc38ccac1ddd67982ed55b0b04b7af",
+          "bytes": 466458,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/cream.webp",
+          "sha256": "e04769f22c35debe58762d11f40286204cbc9d729a5cafcd992d3db4606957fa",
+          "bytes": 63620,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "football",
+      "meanings": [
+        "축구공"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A single round association-football soccer ball with classic black pentagonal and white panels. Entire sphere visible. No American football oval, beach ball stripes, club emblem, text or logo. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-db23cde1-2e34-43cd-8c92-e240d4cac2a7.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/football.png",
+          "sha256": "debfa5858ead8b0c1c5ba29c2d05472c48efba676949eac35c5b447bbb0f6534",
+          "bytes": 637378,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/football.webp",
+          "sha256": "541873806ccc6c0e59047dcfcfa6e2bc83440037a553da927d7ada3a0509a4d9",
+          "bytes": 78706,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "library",
+      "meanings": [
+        "도서관"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A simple inviting library interior with several shelves full of unmarked books and a small reading table with an open book. Clear organized public reading space, not a home bedroom or a shop. No people, faces, signs, prices, lettering or writing on the spines. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-64ce80c0-c31c-4d12-be41-e3acb8cbf224.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/library.png",
+          "sha256": "5f144a1217c22cb8fa15d434f11b7f0acada92fe4440720907f3a0711593e8a8",
+          "bytes": 967654,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/library.webp",
+          "sha256": "8b8cfa9e1e7c9ab85dea06e68c0b324a55931cdae02fe7013045eaa67bc07a33",
+          "bytes": 147420,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "marathon",
+      "meanings": [
+        "마라톤"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. Three ordinary different-colored animal runners spaced along a visibly long winding road that recedes into distant small hills; one simple water station and an unlettered finish ribbon suggest a long-distance running race. All runners move in the same direction. Tiny plain shirts, no race bibs, numbers, clocks, symbols, signs or human faces. Keep the scene compact and readable. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-6103fe57-a8ce-4815-a27c-2e9d88271050.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/marathon.png",
+          "sha256": "ee31e657a738b41553e9563c8b76aa41fc527ba10009f6931d7111dc4d4af85b",
+          "bytes": 813442,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/marathon.webp",
+          "sha256": "73d95fedee7fd9ffacbe7037422b7a5e2f4916bd7e21ab0979a7400124d7629f",
+          "bytes": 124924,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "money",
+      "meanings": [
+        "돈"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A small pile of gold and silver coins beside an open plain purse. Coins are blank simple discs without inscriptions. This means money as a physical resource, no banknotes, bank card or electronic screen. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-2ffa98c6-b4d8-481c-a964-c03f5adc33b6.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/money.png",
+          "sha256": "871367f6143752d03306c072dc526be875d3ad7181f86ba21c14319f1d704765",
+          "bytes": 605665,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/money.webp",
+          "sha256": "78abc9eb82b06e6c728743fe2ac73a071b060d1ee6c755dc255e97310b126c0f",
+          "bytes": 83934,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "pants",
+      "meanings": [
+        "바지"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. One pair of plain blue long pants, front view with waistband and two complete separate trouser legs. No wearer, body, face, brand, letters or numbers. Not shorts. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-3988533a-095c-447e-acd2-b88fc694517e.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/pants.png",
+          "sha256": "de26e6fc2725560667fe99df87f066235cf0b747927ac682050795d8ddb2d4f5",
+          "bytes": 617446,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/pants.webp",
+          "sha256": "60badd4e0f87bb698a8fed94deff63d697628e5b14ca8e466bbdddc6dae45c4f",
+          "bytes": 63796,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "point",
+      "meanings": [
+        "가리키다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. An ordinary brown bear in side view extending one paw with a clear pointing fingertip toward a red apple on a small plain stand; eyes and head also face the apple. The other paw rests by its side. Clear pointing action without touching or holding the apple. Animal face only, no human face or branded character. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-8685e1d0-5695-42c9-822d-412405b4f968.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/point.png",
+          "sha256": "da3b4620fadda5dc685e82623f465925ce141706949fa8235325883a0b947fbc",
+          "bytes": 641312,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/point.webp",
+          "sha256": "f12e4426118c254c8aa722e894a59fedaac158b20f29418c55fabd82adc13ad9",
+          "bytes": 91554,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "sandwich",
+      "meanings": [
+        "샌드위치"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. One triangular sandwich with two clearly visible bread slices enclosing green lettuce, red tomato and pale cheese. Entire sandwich, no plate of multiple meal items, drinks or human hands. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-21718708-365b-436f-b622-022a2065b9fa.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/sandwich.png",
+          "sha256": "dd0ded53f2f44f02bac1717b3ce2ef2e4f1aff57d99ba608b4fe60eda9007cab",
+          "bytes": 674576,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/sandwich.webp",
+          "sha256": "ca517284a4aee224aeb11b2dd7a7867ec8187b5467601a70759e39cb42aaa0ab",
+          "bytes": 91232,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "skirt",
+      "meanings": [
+        "치마"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. One plain coral-red skirt with a waistband and a flared lower hem, seen from the front. No wearer, body, legs, face, letters, numbers or logos. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-8671f882-c571-4b90-92ac-77293801dffa.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/skirt.png",
+          "sha256": "61a7dc0948c32bbb3715d61b88de11c2f55c246cee66c7706ba544300b73177f",
+          "bytes": 538259,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/skirt.webp",
+          "sha256": "88ba81a8c13bf14362a4f26ada7fb6b5d37e6da8b418f72e70bb859216c04a52",
+          "bytes": 64692,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "textbook",
+      "meanings": [
+        "교과서"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. Two school textbooks, one open to simple unlabeled geometric shapes and a plain globe picture, one closed with only a simple geometric cover illustration, beside a short plain pencil. Clearly school study books. No words, letters, numbers, mathematical symbols, music notation or writing anywhere. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-9268fa2b-feec-4c7c-b1fe-898cd1143f45.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/textbook.png",
+          "sha256": "15e04bbb158b88fe7d12a0c4f7aa83bab37cad1ff044ef6ca1c88c32b28aa0d0",
+          "bytes": 758693,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/textbook.webp",
+          "sha256": "c4df03be325e243e9f881bb47890c08f4088287330a7d45e85b78826500dde84",
+          "bytes": 113616,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "tooth",
+      "meanings": [
+        "이"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. One clean white human molar tooth as an isolated simplified object with a rounded crown and two smooth roots, pale blue soft edge shading. No face on the tooth, no mouth, blood, gums or dental tool. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-dc653450-4c00-4169-94ca-f4802d7ba2cd.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/tooth.png",
+          "sha256": "2a2d178e45152af08037a3e2536d7fea98ad01b77cc14da2ec99b798240691bc",
+          "bytes": 518439,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/tooth.webp",
+          "sha256": "c1508fab965fa445fe885fbf426810dcabebf94bbea8caa3d821c31695abb6bd",
+          "bytes": 67780,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "walk",
+      "meanings": [
+        "걷다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. An ordinary brown bear walking calmly in side view, one foot touching the ground and the other stepping forward, opposite arm swinging. Clear slow walking gait, not running, jumping or standing. Plain unmarked blue shorts, no accessories. Animal face only, no human face or existing named character. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-695989a1-29fb-4c83-a10b-b4e223777b95.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/walk.png",
+          "sha256": "6ac8f4cc90ef7feb860bfbe4a466c62f749c86a58f2f1d4ee557b3efd42d79da",
+          "bytes": 559915,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/walk.webp",
+          "sha256": "25e98ae329e9aec18c414030294ce0da08b91a478e69b4eb4b8d8ab98ada6894",
+          "bytes": 76406,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "wash",
+      "meanings": [
+        "씻다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. Two furry animal paws washing under a small running faucet above a simple basin, a plain soap bar and a few bubbles make the washing action explicit. No face, human skin, dishwashing, bathtub, text or symbols. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-f541674f-e385-4f9d-95d0-f393de69b245.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/wash.png",
+          "sha256": "063e456838275ea818e41ff27523743b77415583acb5b2765e0ed0fff862f5ed",
+          "bytes": 727992,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/wash.webp",
+          "sha256": "9a795ced5677879cbc445f1e72a4802a105acc4a6b4bf2cc0d35f25d02c8770d",
+          "bytes": 106638,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    },
+    {
+      "word": "watermelon",
+      "meanings": [
+        "수박"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "INDEPENDENT_REVIEW_PENDING",
+      "existing_asset_recheck": "No accepted usable card found; prior source/prop review and named-asset search preserved in R33.",
+      "prompt": "Use case: scientific-educational word illustration. Create ONE isolated flat 2D vocabulary-card illustration on a genuinely transparent background, square 1024x1024. Match the two attached approved flat vocabulary illustrations only in simple rounded shapes, clean colored outlines, bright solid fills, minimal soft shading and broad readability at 140px. Do not copy their subjects or create a papercraft, clay, plastic or 3D render. A whole green striped watermelon beside one cut wedge showing pink-red flesh, pale rind and black seeds. Entire fruit visible, no plate or other fruit, no face or label. Center the subject with at least 10 percent empty transparent margin on every side; keep the whole object/action in frame. No human faces, human figures, lettering, words, glyphs, digits, numerals, logos, trademarks, signatures, watermarks, borders, labels or UI. No resemblance to an existing entertainment character. Any animal is an ordinary original generic animal with simple dot eyes, no branded accessories. No checkerboard painted into the background. Output one image, never a sheet or collage.",
+      "reference_inputs": [
+        "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+        "apps/web/public/kids/media/phonics-island/pics/swim.webp"
+      ],
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-b29fc51e-6c38-439a-a8dc-33a8f35f7904.png",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/watermelon.png",
+          "sha256": "df1dae45104d00f9df8fb4c3cb64d20ff91aa36e485fbf18c5794c9bcc712a1a",
+          "bytes": 602466,
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-new-r34/_wip/watermelon.webp",
+          "sha256": "59c52cf9cf34c75472f8fb43a17d818da4d7d1f524d828308ed67026c6176b03",
+          "bytes": 82170,
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "calls": 1,
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ]
+    }
+  ]
+}

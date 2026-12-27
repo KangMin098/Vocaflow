@@ -1,0 +1,60 @@
+{
+  "scope": "Six corrected scenes, four context scenes, one exact reuse; held believe excluded; do not alter prior delivery",
+  "entries": [
+    {
+      "word": "borrow",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-07-r2.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-07-r2.input.json"
+    },
+    {
+      "word": "climb",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-07-r2.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-07-r2.input.json"
+    },
+    {
+      "word": "collect",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json"
+    },
+    {
+      "word": "come",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json"
+    },
+    {
+      "word": "compute",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json"
+    },
+    {
+      "word": "fail",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-08-r2.input.json"
+    },
+    {
+      "word": "hope",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-09.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-09.input.json"
+    },
+    {
+      "word": "like",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-09.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-09.input.json"
+    },
+    {
+      "word": "plan",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-09.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-09.input.json"
+    },
+    {
+      "word": "print",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-09.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-09.input.json"
+    },
+    {
+      "word": "sale",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-10-reuse.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-10-reuse.input.json"
+    }
+  ]
+}

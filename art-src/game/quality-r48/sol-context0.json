@@ -1,0 +1,165 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "e689cdb2fa07fcc9c404844d4bb23fb894421c37b6182bd6f7662d348b55b83f",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "return",
+      "png_sha256": "19916298e872cb8c1217582db69d4392252aec19ee2e3e5cc05600904875256e",
+      "webp_sha256": "e62c75b131c134c4eb571b9191f0c5edc13a703626842cfeabe472a561cc8ad2",
+      "verdict": "PASS",
+      "reason": "나무 뒤로 돌아오는 점선 끝의 빨간 화살표가 집 계단을 향한다. 열매를 안은 수달의 발과 시선도 집 쪽이다. 작은 화면에서 사과의 빨강과 문틀이 분리된다.",
+      "art_only": true
+    },
+    {
+      "word": "slow",
+      "png_sha256": "5da78d37d4859f438020770f13d04bfae45d16b3c6bce08314e3dfcc1204c6af",
+      "webp_sha256": "77adf55cdc9196b2e3c15b3359c0e006e5cac1874b2fa1c4dde981ee18d414e5",
+      "verdict": "PASS",
+      "reason": "한 시계와 공통 출발선 아래 두 주자가 달린 거리 차이가 크다. 짧게 간 수달만 아래 화살표로 지목한다. 금속 테와 갈색 주로, 날리는 흙의 층이 뚜렷하다.",
+      "art_only": true
+    },
+    {
+      "word": "kind",
+      "png_sha256": "e72bac3f08cb76116e032ffceacc989982990c6dfdc9432e34cc2e4b35f09030",
+      "webp_sha256": "d66307731eddd910bcf338ae8244d50edcdb76b299be2d2fbf8420c539955b83",
+      "verdict": "PASS",
+      "reason": "첫 장면에서 토끼의 손이 높은 병에 닿지 않는다. 옆 장면에서 선반이 비고 곰이 토끼에게 같은 병을 건네면서 둘의 표정이 바뀐다. 작은 크기에서도 병의 붉은 뚜껑과 두 손이 맞물린다.",
+      "art_only": true
+    },
+    {
+      "word": "future",
+      "png_sha256": "bdeb83a0f905279d13a099ec015e97fa20872eb95d7ae6834b17a86d0d7d77ee",
+      "webp_sha256": "200e896c7d8b89a8c8edd19bb01d45f1e4badec855c45c941bd60b3d778e5a32",
+      "verdict": "PASS",
+      "reason": "현재의 작은 싹에서 오른쪽 금빛 구름 속 열매 맺을 나무로 이어진다. 화살표가 투영된 결과를 가리키고 가지·잎·사과의 앞뒤가 또렷하다.",
+      "art_only": true
+    },
+    {
+      "word": "late",
+      "png_sha256": "372cecb393fb724483f9430c643420d8bce4e9b326a43adff18422ecdf670c44",
+      "webp_sha256": "0d4f1ed8b537b7993fe02bfeca4bdbd56990e3c101b18390a0e1d170ff3ef8d4",
+      "verdict": "PASS",
+      "reason": "같은 깃발과 빈 접시가 남은 탁자를 기준으로 친구들이 멀어진 뒤 수달이 뒤늦게 달려온다. 등에 멘 가방과 서로 반대인 진행 방향이 작은 크기에서도 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "stay",
+      "png_sha256": "cad2bc8584e24c505055bba287e34041b1726284879c2ad00b4a1c467a413c3f",
+      "webp_sha256": "cf6fc7045f4099792c035ddfd37b5a06f2a93317656b5909ad942d2a27ba443d",
+      "verdict": "PASS",
+      "reason": "해가 달로 바뀌어도 창틀·이불·양팔을 든 수달의 자리가 같다. 같은 곳에 남는 장면이 읽히며 낮과 밤의 창밖 명암이 뚜렷하다.",
+      "art_only": true
+    },
+    {
+      "word": "thirst",
+      "png_sha256": "aa66261277f92a7175e7ce651eb96dc86fbd07a77879e91632a531e384f1eb1f",
+      "webp_sha256": "0db8952974b481e8a15e40e099511c3d6afaee50cff7b0becddbf68617bbb497",
+      "verdict": "PASS",
+      "reason": "머리띠와 땀방울이 보이고, 입을 벌린 채 빈 병을 거꾸로 들어 물을 찾는다. 생각 속 물이 든 컵과 빈 병의 투명한 윤곽을 비교할 수 있다.",
+      "art_only": true
+    },
+    {
+      "word": "life",
+      "png_sha256": "7030f555562059c0cfaf000b65f90167571ccadd0435739c26e3968e96f7d045",
+      "webp_sha256": "0e04f7630a4accd680e03fdda0dc1c2d3747b6be7fe48ed2a3c7c2dcdeea36f1",
+      "verdict": "PASS",
+      "reason": "포대기에 싸인 아기에서 성체, 지팡이를 짚은 노년까지 같은 수달이 이어진다. 두 화살표와 수염·지팡이의 대비가 작은 보기에서도 생애 순서를 드러낸다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r48/source0.png",
+      "sha256": "c654e81a529b2e385d44b3ecba64761195692c9deb4d9ead9e322f93a719fd61"
+    },
+    {
+      "path": "art-src/game/quality-r48/source1.png",
+      "sha256": "76c07f8dc36479633f485bca1b4520536e89f36f7b1d3f24c541db1264bd00d2"
+    },
+    {
+      "path": "art-src/game/quality-r48/return.png",
+      "sha256": "19916298e872cb8c1217582db69d4392252aec19ee2e3e5cc05600904875256e"
+    },
+    {
+      "path": "art-src/game/quality-r48/return.webp",
+      "sha256": "e62c75b131c134c4eb571b9191f0c5edc13a703626842cfeabe472a561cc8ad2"
+    },
+    {
+      "path": "art-src/game/quality-r48/slow.png",
+      "sha256": "5da78d37d4859f438020770f13d04bfae45d16b3c6bce08314e3dfcc1204c6af"
+    },
+    {
+      "path": "art-src/game/quality-r48/slow.webp",
+      "sha256": "77adf55cdc9196b2e3c15b3359c0e006e5cac1874b2fa1c4dde981ee18d414e5"
+    },
+    {
+      "path": "art-src/game/quality-r48/kind.png",
+      "sha256": "e72bac3f08cb76116e032ffceacc989982990c6dfdc9432e34cc2e4b35f09030"
+    },
+    {
+      "path": "art-src/game/quality-r48/kind.webp",
+      "sha256": "d66307731eddd910bcf338ae8244d50edcdb76b299be2d2fbf8420c539955b83"
+    },
+    {
+      "path": "art-src/game/quality-r48/future.png",
+      "sha256": "bdeb83a0f905279d13a099ec015e97fa20872eb95d7ae6834b17a86d0d7d77ee"
+    },
+    {
+      "path": "art-src/game/quality-r48/future.webp",
+      "sha256": "200e896c7d8b89a8c8edd19bb01d45f1e4badec855c45c941bd60b3d778e5a32"
+    },
+    {
+      "path": "art-src/game/quality-r48/late.png",
+      "sha256": "372cecb393fb724483f9430c643420d8bce4e9b326a43adff18422ecdf670c44"
+    },
+    {
+      "path": "art-src/game/quality-r48/late.webp",
+      "sha256": "0d4f1ed8b537b7993fe02bfeca4bdbd56990e3c101b18390a0e1d170ff3ef8d4"
+    },
+    {
+      "path": "art-src/game/quality-r48/stay.png",
+      "sha256": "cad2bc8584e24c505055bba287e34041b1726284879c2ad00b4a1c467a413c3f"
+    },
+    {
+      "path": "art-src/game/quality-r48/stay.webp",
+      "sha256": "cf6fc7045f4099792c035ddfd37b5a06f2a93317656b5909ad942d2a27ba443d"
+    },
+    {
+      "path": "art-src/game/quality-r48/thirst.png",
+      "sha256": "aa66261277f92a7175e7ce651eb96dc86fbd07a77879e91632a531e384f1eb1f"
+    },
+    {
+      "path": "art-src/game/quality-r48/thirst.webp",
+      "sha256": "0db8952974b481e8a15e40e099511c3d6afaee50cff7b0becddbf68617bbb497"
+    },
+    {
+      "path": "art-src/game/quality-r48/life.png",
+      "sha256": "7030f555562059c0cfaf000b65f90167571ccadd0435739c26e3968e96f7d045"
+    },
+    {
+      "path": "art-src/game/quality-r48/life.webp",
+      "sha256": "0e04f7630a4accd680e03fdda0dc1c2d3747b6be7fe48ed2a3c7c2dcdeea36f1"
+    }
+  ],
+  "scope": "R48 context0 여덟 그림의 확정 뜻과 최소 장면, R41 단품 기준을 검토했다.",
+  "visual_checks": "두 시트와 분리된 PNG 및 512px WebP 원본 16개를 직접 열고 각각 110·145px로 밝고 어두운 바탕에서 대조했다. 외곽 알파 128 이상 기준 WebP 여백은 최소 12px이다. 눈에 띄는 이웃 칸 잔여물, 외곽 흰 띠, 잘림, 사람 얼굴, 글자, 숫자, 상표가 보이지 않는다. 금색 이음과 종이 겹침, 동물 실루엣, 진행 방향과 대비 단서가 두 크기에서 유지된다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

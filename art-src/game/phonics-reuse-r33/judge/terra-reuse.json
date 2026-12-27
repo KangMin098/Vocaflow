@@ -1,0 +1,1066 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "기존 그림을 현재 단어 뜻에 연결하는 독립 의미·카드 적합성 검토. 이전 수용은 출처일 뿐 이번 뜻 연결의 자동 승인 근거가 아니다. 앱 표시·DB 쓰기는 검토하지 않았다.",
+  "items": [
+    {
+      "word": "afraid",
+      "meaning": "무서워하는",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/afraid.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/afraid.webp",
+      "source_sha256": "faa7db575c604e05b1b4635027da85762fb4a2f594424661e45259cf6b01a8c1",
+      "verdict": "PASS",
+      "reason": "동물이 거미를 보고 두려워하는 표정과 몸짓이 뚜렷하다."
+    },
+    {
+      "word": "arrive",
+      "meaning": "도착하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/arrive.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/arrive.webp",
+      "source_sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55",
+      "verdict": "PASS",
+      "reason": "여행가방을 든 동물이 집 문에 도착한 장면이다."
+    },
+    {
+      "word": "baseball",
+      "meaning": "야구공",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/baseball.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/baseball.webp",
+      "source_sha256": "6f9d6efe789f87f0a54528f66920b78dfecdd06ec92a33b04fa1c79605947dff",
+      "verdict": "PASS",
+      "reason": "야구공이 중앙에 분명히 보인다."
+    },
+    {
+      "word": "board",
+      "meaning": "판자",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/board.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/board.webp",
+      "source_sha256": "126c4d359517ee6c3c43d08dd87684deee657c70aa41eda110d29b1b443bc6eb",
+      "verdict": "PASS",
+      "reason": "널빤지가 단독으로 뚜렷하다."
+    },
+    {
+      "word": "busy",
+      "meaning": "바쁜",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/busy.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/busy.webp",
+      "source_sha256": "9ff0a1bcf6687969bb7f5179ceab5b91f2b00495d2a13c6e0c49019d93afb95e",
+      "verdict": "PASS",
+      "reason": "동물이 여러 상자를 다루며 바쁘게 일한다."
+    },
+    {
+      "word": "chair",
+      "meaning": "의자",
+      "picture": {
+        "src": "/kids/home-heart-chair.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/home-heart-chair.webp",
+      "source_sha256": "d61a3aa35268be4104c4012671d3c8082ddfcff285b049aadb0580499f1499ba",
+      "verdict": "HOLD",
+      "reason": "의자는 분명하지만 작은 저해상도 입체 홈 소품으로, 기존 납작한 단어 그림과 재질·시점이 다르다."
+    },
+    {
+      "word": "cheese",
+      "meaning": "치즈",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/cheese.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/cheese.webp",
+      "source_sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e",
+      "verdict": "PASS",
+      "reason": "구멍 있는 치즈 조각이 분명하다."
+    },
+    {
+      "word": "chicken",
+      "meaning": "닭",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/chicken.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/chicken.webp",
+      "source_sha256": "08939abea0ab686ca463ad987e1b550a513be2ef9849fa713204fe20b77d0de8",
+      "verdict": "PASS",
+      "reason": "닭의 형태가 분명하다."
+    },
+    {
+      "word": "chocolate",
+      "meaning": "초콜릿",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/chocolate.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "source_sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896",
+      "verdict": "PASS",
+      "reason": "포장된 초콜릿 조각이 분명하다."
+    },
+    {
+      "word": "class",
+      "meaning": "수업",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/class.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/class.webp",
+      "source_sha256": "d9574e2db093e66ab4fd8bcdecaab5eec1a2dd638f4013b7ab0025ff51f03493",
+      "verdict": "PASS",
+      "reason": "칠판 앞 선생님과 앉은 학생들이 수업 장면을 이룬다."
+    },
+    {
+      "word": "clothes",
+      "meaning": "옷",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/clothes.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+      "source_sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+      "verdict": "PASS",
+      "reason": "셔츠와 바지가 빨랫줄에 걸려 있다."
+    },
+    {
+      "word": "cloud",
+      "meaning": "구름",
+      "picture": {
+        "src": "/kids/papercut/map-cloud-a.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/papercut/map-cloud-a.webp",
+      "source_sha256": "5413f67fb9d7f07ee266f22d7652e4400fbd7b4e7458765d22cced98c06bf800",
+      "verdict": "HOLD",
+      "reason": "구름은 식별되지만 입체적인 지도용 조각으로 기존 낱작한 단어 카드 화풍과 차이가 크다."
+    },
+    {
+      "word": "cover",
+      "meaning": "덮개",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/cover.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/cover.webp",
+      "source_sha256": "d5ec30af386eff0c6e09c690d6413550351c8c7de1bed1f828b7802412e7905b",
+      "verdict": "PASS",
+      "reason": "냄비 뚜껑이 그릇 위에 있어 덮개를 나타낸다."
+    },
+    {
+      "word": "cry",
+      "meaning": "울다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/cry.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/cry.webp",
+      "source_sha256": "1a88fcc94c3a59ed9d0d3b4c3e016dce452a24ed1e3f1ad5f9a3435a340b9722",
+      "verdict": "PASS",
+      "reason": "눈물과 우는 표정이 뚜렷하다."
+    },
+    {
+      "word": "customer",
+      "meaning": "손님",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "verdict": "PASS",
+      "reason": "가게에서 손님이 물건을 건네받는 장면이 읽힌다."
+    },
+    {
+      "word": "decide",
+      "meaning": "정하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/decide.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "source_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "verdict": "PASS",
+      "reason": "두 과일 중 하나를 가리키는 선택 장면이 나타난다."
+    },
+    {
+      "word": "drive",
+      "meaning": "운전하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/drive.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/drive.webp",
+      "source_sha256": "f7ad8fd345e069563fe1f4eecc0def31e3c38a0920540a4f885292dd704534df",
+      "verdict": "PASS",
+      "reason": "동물이 운전대를 잡고 차를 운전한다."
+    },
+    {
+      "word": "earth",
+      "meaning": "지구",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/earth.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/earth.webp",
+      "source_sha256": "d4888fdcccd105ab7e487e0702866d03e2e1324f256173dd878e568037058798",
+      "verdict": "PASS",
+      "reason": "대륙과 바다가 있는 지구가 보인다."
+    },
+    {
+      "word": "fall",
+      "meaning": "떨어지다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/fall.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/fall.webp",
+      "source_sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e",
+      "verdict": "PASS",
+      "reason": "가지에서 사과가 떨어지는 동작을 선으로 표현한다."
+    },
+    {
+      "word": "far",
+      "meaning": "멀리",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/far.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/far.webp",
+      "source_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "verdict": "HOLD",
+      "reason": "먼 집은 보이나 거리 비교 기준이 없어 길이나 집으로 읽힐 수 있다."
+    },
+    {
+      "word": "fast",
+      "meaning": "빠른",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/fast.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/fast.webp",
+      "source_sha256": "563f9278376927a24fb21f8e28a103a53d9ac9f4a10ecbd40934891ceb5a1cc1",
+      "verdict": "PASS",
+      "reason": "달리는 동물과 속도선으로 빠름이 표현된다."
+    },
+    {
+      "word": "feel",
+      "meaning": "느끼다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/feel.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/feel.webp",
+      "source_sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5",
+      "verdict": "HOLD",
+      "reason": "따뜻한 컵을 든 표정은 마시기·뜨거움·행복으로도 읽혀 느끼다를 특정하기 어렵다."
+    },
+    {
+      "word": "flower",
+      "meaning": "꽃",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/flower.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/flower.webp",
+      "source_sha256": "8865594fdeb51128040bb3a0ad41e51bd21a5f24d017a0693b6d02e6adac30b3",
+      "verdict": "PASS",
+      "reason": "꽃 한 송이가 분명하다."
+    },
+    {
+      "word": "fly",
+      "meaning": "날다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/fly.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/fly.webp",
+      "source_sha256": "f5e41b50a3e4a29085be96173056a57bd1411f955ac842332ccd274fb4aaafeb",
+      "verdict": "PASS",
+      "reason": "새가 날개를 펴고 공중을 나는 모습이다."
+    },
+    {
+      "word": "forest",
+      "meaning": "숲",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/forest.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/forest.webp",
+      "source_sha256": "066577ed7d664700af941e713dcd182a244532d009e52f6f9a31cc8254e2509e",
+      "verdict": "PASS",
+      "reason": "나무 여러 그루가 모여 숲으로 읽힌다."
+    },
+    {
+      "word": "future",
+      "meaning": "미래",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/future.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/future.webp",
+      "source_sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405",
+      "verdict": "HOLD",
+      "reason": "모래시계·달력·싹의 조합만으로 미래와 시간·성장을 구별하기 어렵다."
+    },
+    {
+      "word": "go",
+      "meaning": "가다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/go.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/go.webp",
+      "source_sha256": "b31c61e72f7e478e8cbbe282512372bc5f6cbe276837d16b97187a25610c97d5",
+      "verdict": "PASS",
+      "reason": "동물이 열린 문 쪽으로 이동한다."
+    },
+    {
+      "word": "good",
+      "meaning": "좋은",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/good.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/good.webp",
+      "source_sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+      "verdict": "HOLD",
+      "reason": "동물과 사과에 엄지를 든 모습은 맛있다 또는 사과 선택으로도 읽힌다."
+    },
+    {
+      "word": "grandfather",
+      "meaning": "할아버지",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/grandfather.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/grandfather.webp",
+      "source_sha256": "c2c8f9741dfb8d2e7371e9c85ee4d501b39414e4294738671cf395dd237be414",
+      "verdict": "PASS",
+      "reason": "안경과 지팡이를 든 나이 든 동물로 할아버지를 표현한다."
+    },
+    {
+      "word": "gray",
+      "meaning": "회색",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/gray.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/gray.webp",
+      "source_sha256": "17e27ed47e66a758963b7affef7973cd71bb4dcd3302ebf9c5f64fd67dff2412",
+      "verdict": "PASS",
+      "reason": "회색 코끼리로 회색을 눈에 띄게 보여준다."
+    },
+    {
+      "word": "hard",
+      "meaning": "단단한",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/hard.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/hard.webp",
+      "source_sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978",
+      "verdict": "HOLD",
+      "reason": "망치로 바위를 치는 그림은 단단한 성질보다 망치질 동작으로 읽힐 수 있다."
+    },
+    {
+      "word": "hunt",
+      "meaning": "사냥하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/hunt.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/hunt.webp",
+      "source_sha256": "da0cbed87e82cfbc24ce14a77fbca67d532132a2a244e6f434d44bf417a7ec8a",
+      "verdict": "PASS",
+      "reason": "여우가 흔적을 따라 뒤쫓는 사냥 장면이 드러난다."
+    },
+    {
+      "word": "ice",
+      "meaning": "얼음",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/ice.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/ice.webp",
+      "source_sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450",
+      "verdict": "PASS",
+      "reason": "얼음 조각 세 개가 분명하다."
+    },
+    {
+      "word": "introduce",
+      "meaning": "소개하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/introduce.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/introduce.webp",
+      "source_sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db",
+      "verdict": "PASS",
+      "reason": "한 동물이 다른 둘을 서로 소개하는 몸짓이다."
+    },
+    {
+      "word": "knife",
+      "meaning": "칼",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/knife.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/knife.webp",
+      "source_sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9",
+      "verdict": "PASS",
+      "reason": "칼의 손잡이와 칼날이 분명하다."
+    },
+    {
+      "word": "know",
+      "meaning": "알다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/know.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/know.webp",
+      "source_sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85",
+      "verdict": "HOLD",
+      "reason": "전구를 든 부엉이는 생각·아이디어·알다 중 특정 의미를 구별하기 어렵다."
+    },
+    {
+      "word": "large",
+      "meaning": "큰",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/large.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/large.webp",
+      "source_sha256": "da0a56d8f20818c07b378b922250cfecc0270730bac106a7ee0d40bcefa2b8d4",
+      "verdict": "PASS",
+      "reason": "큰 코끼리와 작은 코끼리의 대비로 크기를 표현한다."
+    },
+    {
+      "word": "lazy",
+      "meaning": "게으른",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/lazy.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/lazy.webp",
+      "source_sha256": "3e859cdaeec1007c920765e83235c63e546f4e71c3bc8c3a26a3b75e65449b56",
+      "verdict": "HOLD",
+      "reason": "해먹에서 쉬는 모습은 휴식·졸림으로도 읽혀 게으름을 특정하기 어렵다."
+    },
+    {
+      "word": "library",
+      "meaning": "도서관",
+      "picture": {
+        "src": "/kids/scene/place-moon-library.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/scene/place-moon-library.webp",
+      "source_sha256": "e04ed4f1b00e37e3d7d5ef7171bc9e517196a2dfdc0ebfc38cf6337f11a7b258",
+      "verdict": "HOLD",
+      "reason": "책이 많은 공간은 도서관처럼 보이지만 우주 장면 전체가 세부와 배경을 채워 작은 단어 카드에서 식별과 기존 화풍 일치가 불확실하다."
+    },
+    {
+      "word": "long",
+      "meaning": "긴",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/long.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/long.webp",
+      "source_sha256": "39d10f11e549769bd3446900bc34a657c825769c70765c20e42b5eee9ad8cecc",
+      "verdict": "PASS",
+      "reason": "길이가 다른 두 연필의 대비가 보인다."
+    },
+    {
+      "word": "low",
+      "meaning": "낮은",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/low.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/low.webp",
+      "source_sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04",
+      "verdict": "PASS",
+      "reason": "높이가 다른 두 물체를 가리켜 낮은 쪽을 강조한다."
+    },
+    {
+      "word": "need",
+      "meaning": "필요하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/need.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/need.webp",
+      "source_sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1",
+      "verdict": "HOLD",
+      "reason": "물을 주는 동물과 시든 식물은 물주기·슬픔으로도 읽혀 필요하다를 특정하기 어렵다."
+    },
+    {
+      "word": "new",
+      "meaning": "새것인",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/new.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/new.webp",
+      "source_sha256": "480d67c0c4c1ca005e9cb403395b90b21ea1d840372170e04b3cbc6507f23c0f",
+      "verdict": "PASS",
+      "reason": "상자에서 꺼낸 반짝이는 새 신발이 보인다."
+    },
+    {
+      "word": "place",
+      "meaning": "장소",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/place.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/place.webp",
+      "source_sha256": "1de2989717a1ee9749bd60c6020ab76388f2ca558a1b5596f1826e6274021002",
+      "verdict": "PASS",
+      "reason": "지도 핀과 지형으로 장소를 나타낸다."
+    },
+    {
+      "word": "plan",
+      "meaning": "계획",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/plan.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/plan.webp",
+      "source_sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55",
+      "verdict": "HOLD",
+      "reason": "점선 경로가 있는 지도는 길·지도일 수도 있어 계획의 의미가 충분히 구별되지 않는다."
+    },
+    {
+      "word": "point",
+      "meaning": "가리키다",
+      "picture": {
+        "src": "/kids/papercut/pip-pose-point.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/papercut/pip-pose-point.webp",
+      "source_sha256": "470a06d95a2d0f4a672ac8f8b40f9ddc9ef4e018935c7ccce1fcb17a67b4d7f9",
+      "verdict": "HOLD",
+      "reason": "가리키는 몸짓은 분명하지만 입체 핍 자세로 기존 납작한 단어 카드와 화풍이 다르다."
+    },
+    {
+      "word": "ready",
+      "meaning": "준비된",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/ready.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/ready.webp",
+      "source_sha256": "bc071d48d16aeab4bdd6958ccac8e5903abeee8768e8454a43f0160226742d51",
+      "verdict": "PASS",
+      "reason": "가방을 메고 신발을 신은 동물이 출발 준비를 한 모습이다."
+    },
+    {
+      "word": "safe",
+      "meaning": "안전한",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/safe.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/safe.webp",
+      "source_sha256": "8497edb10aa7fc650278f20521fde85c56d8e0c15f6081ce2339e247ed3240ec",
+      "verdict": "PASS",
+      "reason": "자전거를 탈 때 헬멧을 착용한 모습으로 안전을 나타낸다."
+    },
+    {
+      "word": "say",
+      "meaning": "말하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/say.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/say.webp",
+      "source_sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200",
+      "verdict": "PASS",
+      "reason": "입에서 소리선이 나오는 말하는 동물이 보인다."
+    },
+    {
+      "word": "school",
+      "meaning": "학교",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/school.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/school.webp",
+      "source_sha256": "83f78a81b303f08cbebb73ee7c934c4b64581b3375adb934df5623ee1375c172",
+      "verdict": "PASS",
+      "reason": "깃발과 교실 창이 있는 학교 건물이 분명하다."
+    },
+    {
+      "word": "shop",
+      "meaning": "가게",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/shop.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/shop.webp",
+      "source_sha256": "0a2cc061d5d33d1cc457559a0dc341f3d7101dc67641c46c47603799f305c267",
+      "verdict": "PASS",
+      "reason": "차양과 물건 진열대가 있는 가게가 보인다."
+    },
+    {
+      "word": "sick",
+      "meaning": "아픈",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/sick.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/sick.webp",
+      "source_sha256": "44207a62980fc3560f796c68e24efd1193712ff688bf5af12b79fafcd68cc32b",
+      "verdict": "PASS",
+      "reason": "체온계를 물고 침대에 누운 아픈 동물이 보인다."
+    },
+    {
+      "word": "space",
+      "meaning": "우주",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/space.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/space.webp",
+      "source_sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391",
+      "verdict": "PASS",
+      "reason": "로켓과 행성이 우주 공간을 나타낸다."
+    },
+    {
+      "word": "street",
+      "meaning": "거리",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/street.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/street.webp",
+      "source_sha256": "582b182255ee67c93aaf48520bfab82b2400dcd8b90ebb2c0935a00789620be6",
+      "verdict": "PASS",
+      "reason": "건물 사이 도로와 횡단보도가 거리로 읽힌다."
+    },
+    {
+      "word": "talk",
+      "meaning": "이야기하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/talk.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/talk.webp",
+      "source_sha256": "d01f76326b6b26623b6ae8bb5b5a8fea15cb50dc01ca59e54941a794ea593781",
+      "verdict": "PASS",
+      "reason": "마주 보는 두 동물 사이 소리선이 대화를 나타낸다."
+    },
+    {
+      "word": "tall",
+      "meaning": "키가 큰",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/tall.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/tall.webp",
+      "source_sha256": "854864e6b9af9053606ec5764bcf08608140448cfcb87d171437045152f1805b",
+      "verdict": "PASS",
+      "reason": "키가 다른 나무 두 그루의 높이를 대비한다."
+    },
+    {
+      "word": "teach",
+      "meaning": "가르치다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/teach.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/teach.webp",
+      "source_sha256": "b86c8d2a24111c877f6aea1b2443d593da56feef9aa63124095aebfd4668b5f3",
+      "verdict": "PASS",
+      "reason": "칠판 앞 선생님이 학생을 가르치는 모습이다."
+    },
+    {
+      "word": "think",
+      "meaning": "생각하다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/think.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/think.webp",
+      "source_sha256": "74fb329a8ebe66064b1ba3bf177a03ebc819c64261a0f54b8127a2a29e163d06",
+      "verdict": "PASS",
+      "reason": "동물이 머리를 짚고 생각 구름을 떠올린다."
+    },
+    {
+      "word": "ticket",
+      "meaning": "표",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/ticket.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/ticket.webp",
+      "source_sha256": "cb59d5af87a4e8d21d0393b348db54df58bc591c6d558eb871fd35d70faed870",
+      "verdict": "PASS",
+      "reason": "별 표식이 있는 절취선 모양의 입장권 두 장이다."
+    },
+    {
+      "word": "touch",
+      "meaning": "만지다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/touch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/touch.webp",
+      "source_sha256": "e56383133bc03261209699ce8ad15df516617eb7775c381ee48ad9648b5c4624",
+      "verdict": "PASS",
+      "reason": "동물 손이 빨간 물체에 닿아 있다."
+    },
+    {
+      "word": "town",
+      "meaning": "마을",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/town.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/town.webp",
+      "source_sha256": "e8f8c482d8aba7d72a7b97801ab4f97ee3c11b428f198fd6c17740f1165aeb03",
+      "verdict": "PASS",
+      "reason": "건물과 길이 모인 마을로 읽힌다."
+    },
+    {
+      "word": "track",
+      "meaning": "경주로",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/track.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "source_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "verdict": "PASS",
+      "reason": "타원형 달리기 트랙이 보인다."
+    },
+    {
+      "word": "turn",
+      "meaning": "돌다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/turn.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/turn.webp",
+      "source_sha256": "0d2a713d8571def8ae062bdd4ad1f98ce699fa5884b0c8141c38648f7573658a",
+      "verdict": "PASS",
+      "reason": "길을 따라 방향을 바꾸는 화살표와 동물이 보인다."
+    },
+    {
+      "word": "wait",
+      "meaning": "기다리다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/wait.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/wait.webp",
+      "source_sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d",
+      "verdict": "PASS",
+      "reason": "문 앞에서 동물이 모래시계와 함께 기다린다."
+    },
+    {
+      "word": "wake",
+      "meaning": "깨다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/wake.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/wake.webp",
+      "source_sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73",
+      "verdict": "PASS",
+      "reason": "침대 위에서 동물이 눈을 뜨고 팔을 들어 깨어난다."
+    },
+    {
+      "word": "walk",
+      "meaning": "걷다",
+      "picture": {
+        "src": "/kids/papercut/pip-pose-walk-a.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/papercut/pip-pose-walk-a.webp",
+      "source_sha256": "919e449959c8d4b013f962c01150c172528a67188bd6f6423238ebe61baf596e",
+      "verdict": "HOLD",
+      "reason": "걷는 자세는 보이지만 입체 핍 조각으로 기존 납작한 단어 카드와 화풍이 다르다."
+    },
+    {
+      "word": "watch",
+      "meaning": "보다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/watch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "source_sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "verdict": "PASS",
+      "reason": "동물이 텔레비전을 바라보아 보다라는 동사에 맞는다."
+    },
+    {
+      "word": "way",
+      "meaning": "길",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/way.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/way.webp",
+      "source_sha256": "5d6cd5a5b90ac8ed249c12e95db0e8010155c245a9a0bfb0de89b9df4eeed621",
+      "verdict": "PASS",
+      "reason": "집으로 이어진 길이 뚜렷하다."
+    },
+    {
+      "word": "wish",
+      "meaning": "소원을 빌다",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/wish.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": "apps/web/public/kids/media/phonics-island/pics/wish.webp",
+      "source_sha256": "cf4f9e9f0eee88fc0a613ac8759d63936af4ca2b1ee69301db0c3533639e5afe",
+      "verdict": "PASS",
+      "reason": "눈을 감고 손을 모아 별에 소원을 비는 모습이다."
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-reuse/r33/reuse-candidates-01.png",
+      "sha256": "8c366f366b961c6f63338ac2bac7295f60e65b793bc4f98846009051e11de8b9"
+    },
+    {
+      "path": "output/phonics-reuse/r33/reuse-candidates-02.png",
+      "sha256": "349d42b52360bfbf28e8cc4ec0e1d60264cc63fe0cab8097cfc8f2ffba597e82"
+    },
+    {
+      "path": "output/phonics-reuse/r33/reuse-candidates-03.png",
+      "sha256": "5533e4a3a335cc570b8734aa43fb7a36eea5e1586648ec63260ad208a54b6395"
+    },
+    {
+      "path": "output/phonics-reuse/r33/reuse-candidates-04.png",
+      "sha256": "744d7f931711cd05be98a4e654845aee9c9deda7712d94520fd53e0857188fc8"
+    },
+    {
+      "path": "output/phonics-reuse/r33/reuse-candidates-05.png",
+      "sha256": "27c1d0b7c2af237a7e98356af705fb0862501c7aa62cdd773ee870653a98bd7d"
+    }
+  ]
+}

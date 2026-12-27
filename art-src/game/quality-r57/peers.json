@@ -1,0 +1,134 @@
+{
+  "prompt": "Refinish the three supplied paired instructional icons with the hand-felted miniature material, warm soft directional light and three-dimensional depth of reference four. The fourth picture is a material reference only. Output one wide transparent landscape image of THREE SEPARATE tall icons side by side, left third, middle third, right third, on an exactly evenly spaced 3 column by 1 row grid. Equal outer transparent padding within each cell. All three icons are vertical sequences with TWO depictions of the same original otter per icon, a small gold down arrow between. Preserve the poses and the meanings of the supplied originals precisely. Keep the felt otters rounded, warm, fuzzy with embroidered eyes and whiskers and little velvet noses, compact shadows, readable even very small. LEFT THIRD (compute) blue otter behind a low tray with two plates, exactly THREE red and TWO yellow beads, then arrow down to same otter presenting a single plate of exactly three red and two yellow beads together. MIDDLE THIRD (like) same warm brown otter holding chocolate bar in red wrapper happily and two small red hearts, below arrow same otter enjoying the chocolate and smiling with hearts. RIGHT THIRD (see) same little blue otter resting prone with eyes closed, below arrow same otter in same pose with eyes wide open looking directly at a shiny red apple on its right. Keep all three icons separate and generously padded. No extra motifs or backgrounds. No text, letters, numbers, humans, trademarks, logos or frames. Transparent alpha.",
+  "source": {
+    "path": "art-src/game/quality-r57/peers.png",
+    "sha256": "131aed779445aca10f3b97b96db7b28ec5ef1f04acc5d7e8cafe9e2a3892a291"
+  },
+  "processing": "3 x 724 square crops, remap alpha 236..252, resize 448, transparent 16px margin",
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "items": [
+    {
+      "word": "compute",
+      "ko": [
+        "계산하다"
+      ],
+      "baseline": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/compute.webp",
+        "sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/compute.webp",
+        "sha256": "2c37f8aaeb7e0eed6d15e29a586bf852612bc0f65efdc389a49dea4a78d93ec1"
+      },
+      "questions": [
+        [
+          "i3-l13-u4",
+          "i3-l13-u4-check-1",
+          [
+            "use",
+            "compute",
+            "ice"
+          ]
+        ],
+        [
+          "i3-l13-u4",
+          "i3-l13-u4-check-4",
+          [
+            "compute",
+            "fine",
+            "time"
+          ]
+        ],
+        [
+          "i3-l14-u2",
+          "i3-l14-u2-check-2",
+          [
+            "deep",
+            "compute",
+            "cheese"
+          ]
+        ]
+      ]
+    },
+    {
+      "word": "like",
+      "ko": [
+        "좋아하다"
+      ],
+      "baseline": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/like.webp",
+        "sha256": "37fec33a166cb3cef733752bd79bb654f9ce4dd28a6022fb65e7cf21152d36ff"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/like.webp",
+        "sha256": "e307e3e8fcc5a0e5e6eed1b6fad63e02c72898a4957e8ede026c12ff5558a9be"
+      },
+      "questions": [
+        [
+          "i3-l13-u2",
+          "i3-l13-u2-check-1",
+          [
+            "knife",
+            "like",
+            "ice"
+          ]
+        ],
+        [
+          "i3-l13-u3",
+          "i3-l13-u3-check-2",
+          [
+            "phone",
+            "note",
+            "like"
+          ]
+        ]
+      ]
+    },
+    {
+      "word": "see",
+      "ko": [
+        "보다"
+      ],
+      "baseline": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r40/see.webp",
+        "sha256": "e40eee2cd589429d8685193f3a69e84c856d1a93fd3b08b03d8d5aec247ce26a"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/see.webp",
+        "sha256": "7e71c5c2f1d5fa6b7c9ba3dbc6e80ca962bdac0562fc2ee48d3ca79659595a1a"
+      },
+      "questions": [
+        [
+          "i3-l14-u2",
+          "i3-l14-u2-check-4",
+          [
+            "see",
+            "street",
+            "cream"
+          ]
+        ],
+        [
+          "i3-l14-u6",
+          "i3-l14-u6-check-1",
+          [
+            "look",
+            "say",
+            "see"
+          ]
+        ],
+        [
+          "i3-l14-u6",
+          "i3-l14-u6-check-3",
+          [
+            "see",
+            "hour",
+            "know"
+          ]
+        ]
+      ]
+    }
+  ]
+}

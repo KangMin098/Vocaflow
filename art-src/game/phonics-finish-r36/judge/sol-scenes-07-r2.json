@@ -1,0 +1,196 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "d5630e9fc3e56bf8b38d55b506d3c25a0d15059e3978348667da9fc50a62a312",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-07-r2 보정 후보의 의미와 원화 품질을 독립 판정했다. 승인 설계의 뜻 및 실제 보기와 연결해 여섯 축 각각을 판정했다. 앱과 책 전체, 사용자 수용은 별도 범위다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "1254px 원본 PNG 3개, 512px WebP 3개를 직접 열었다. 두 형식 모두 크림색과 짙은 남색 바탕에서 각각 140·145px로 읽어 보고 512px WebP도 두 배경에 합성해 확인했다. 입력에 결속된 이전 편집 대상과 공통 참조를 열어 대조했다. 승인 설계의 정의·대조·최소 장면·실사용 및 공동 보기와 좌표가 일치한다.",
+  "delivery_check": "입력·설계·품질 기준, 후보 6개와 참조 5개의 해시를 확인했다. 원본과 표시본 모두 투명·불투명 픽셀이 있다. 432×432 축소 후 사방 40px 투명 여백을 더한 무손실 WebP를 메모리에서 대조했으며 제출 파일과 바이트, 디코딩한 RGBA 모두 일치한다. transparent_margin_ltrb_px는 512px 표시본에서 알파 1 이상인 부분 바깥 여백을 좌상우하 순서로 기록했다. 판정은 현재 파일 SHA에 결속되며 향후 배포는 검토 범위에서 제외했다.",
+  "items": [
+    {
+      "word": "believe",
+      "meaning": "믿다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.png",
+      "source_png_sha256": "d2de35e4f4dffeb14740c65ecf977909211852280ba6c983b94ac2d993e1e7d4",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.webp",
+      "input_sha256": "8f2de13eca7ea9e0e39f291e467fb2b01cf65bd54d790ad6b517c288f2ea7b28",
+      "runtime_sha256": "8f2de13eca7ea9e0e39f291e467fb2b01cf65bd54d790ad6b517c288f2ea7b28",
+      "verdict": "HOLD",
+      "reason": "위에서 책을 안은 토끼는 오른쪽, 말하는 여우는 왼쪽이다. 말풍선 속 여우가 토끼에게 돌려줄 책을 보인 점은 분명해졌다. 아래에서는 토끼가 왼쪽, 여우가 오른쪽으로 자리를 바꾸고 둘이 책을 같이 쥔다. 토끼가 약속을 믿고 처음 맡기는 모습과 여우가 말한 대로 이미 돌려주는 모습을 가를 수 없다. hope·use와 구별할 인과의 핵심이 모호하다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "위에서 책을 안은 토끼는 오른쪽, 말하는 여우는 왼쪽이다. 말풍선 속 여우가 토끼에게 돌려줄 책을 보인 점은 분명해졌다. 아래에서는 토끼가 왼쪽, 여우가 오른쪽으로 자리를 바꾸고 둘이 책을 같이 쥔다. 토끼가 약속을 믿고 처음 맡기는 모습과 여우가 말한 대로 이미 돌려주는 모습을 가를 수 없다. hope·use와 구별할 인과의 핵심이 모호하다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "주황 여우와 연분홍 토끼를 둥근 색면으로 나누고 같은 파란 표지를 반복했다. 밝은 입가와 낮은 음영이 참조의 동물과 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "아래 앞발들이 책 양끝에 닿으며 소품 자체는 온전하다. 두 동물의 좌우가 바뀌어 위 그림과 아래 그림의 위치 대응이 끊긴다. 책을 내미는 쪽과 받는 쪽의 팔 자세도 거의 같다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "양 배경 140·145px에서 파란 책은 분명하다. 위 작은 말풍선과 아래 장면 모두 왼쪽에서 오른쪽으로 건네는 구도로 보이는데 두 동물은 자리를 맞바꾼다. 아래에는 맡기는 주체를 따로 판단할 방향 단서가 없다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "말풍선 안 그림과 파란 책 표지가 변환 후에도 구분된다. 아래 잔디, 화살표, 귀 주변에 표시를 흐리는 띠가 없다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 여우·토끼와 무지 책만 사용한다. 말풍선도 그림으로 구성된다. 사람 얼굴, 문자, 수식, 로고나 알려진 캐릭터 고유 표지가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        52,
+        47,
+        44,
+        43
+      ]
+    },
+    {
+      "word": "borrow",
+      "meaning": "빌리다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.png",
+      "source_png_sha256": "8ab7df10d1774bc1d5c97a146df36a2d5459a76e12a82876d1b6f0db4a6819f2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.webp",
+      "input_sha256": "25aeab9a3800f73f13580e7a2efa4ddd5bb0a9a5d0572c61387ab3dd7646b999",
+      "runtime_sha256": "25aeab9a3800f73f13580e7a2efa4ddd5bb0a9a5d0572c61387ab3dd7646b999",
+      "verdict": "PASS",
+      "reason": "오른쪽 여우에게 왼쪽 파란 동물이 빨간 책 한 권을 받아 가운데에서 펼쳐 읽고 마지막에 같은 여우에게 돌려준다. 첫 화살표는 왼쪽, 마지막 화살표는 오른쪽을 향한다. pay의 대가 지불 및 hold의 단순 소지와 구분된다. low·sound·cloud·hour가 포함된 실제 평가에서도 대조된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "오른쪽 여우에게 왼쪽 파란 동물이 빨간 책 한 권을 받아 가운데에서 펼쳐 읽고 마지막에 같은 여우에게 돌려준다. 첫 화살표는 왼쪽, 마지막 화살표는 오른쪽을 향한다. pay의 대가 지불 및 hold의 단순 소지와 구분된다. low·sound·cloud·hour가 포함된 실제 평가에서도 대조된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "참조의 파란 수영 동물과 밝은 입가를 유지하고 주황 여우와 붉은 표지를 세 장면에 일관되게 썼다. 책면과 동물의 외곽이 단순한 평면색으로 정리된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "책의 소유자와 빌리는 쪽이 좌우에 고정된다. 맨 위는 두 동물의 앞발이 책 양쪽에 닿고 가운데에서는 접힌 책등 양옆에 발이 놓인다. 아래는 주인의 받아들일 앞발과 책 사이가 약간 떨어져 있어 건네는 순간으로 읽힌다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 양 배경에서 파란 독자가 가운데 같은 책을 읽는 모습이 남고 상·하 화살표의 방향 차이가 보인다. 붉은 책이 작아져도 다른 소품과 혼동되지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "운동 방향을 나타내는 화살표의 흰 윤곽이 두 장면을 따라 보인다. 가운데 쪽의 펼친 책과 아래 닫힌 책, 세 동물 장면의 끝이 서로 겹쳐 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "특정 상표나 사람 얼굴이 없고 표지 표식은 빈 색면이다. 양방향이 다른 두 화살표는 소유자와 차용자의 책 이동을 나타낸다. 문자·숫자·수식이 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        52,
+        40,
+        53,
+        40
+      ]
+    },
+    {
+      "word": "climb",
+      "meaning": "오르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.png",
+      "source_png_sha256": "862aa934c77edd3c745d0e0543d3b0f3c2bc701a9de451017448f448e713a495",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.webp",
+      "input_sha256": "114e0985c60722144b7b30c9a8ad818289f637e322cbd7b3c31b9c8375863aea",
+      "runtime_sha256": "114e0985c60722144b7b30c9a8ad818289f637e322cbd7b3c31b9c8375863aea",
+      "verdict": "PASS",
+      "reason": "왼쪽에서 깃발을 올려다보던 여우가 오른쪽에서 사다리 중간까지 올라가 위 가로대를 잡는다. 뒷발을 서로 다른 높이에서 딛는다. 지지대가 있어 fly와 구별되고 walk·come과 이동 방향이 다르다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "왼쪽에서 깃발을 올려다보던 여우가 오른쪽에서 사다리 중간까지 올라가 위 가로대를 잡는다. 뒷발을 서로 다른 높이에서 딛는다. 지지대가 있어 fly와 구별되고 walk·come과 이동 방향이 다르다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "붉은 깃발, 연두 풀과 갈색 사다리의 조합이 두 장면에 이어진다. 여우의 크림색 입가와 꼬리, 둥근 실루엣이 참조의 간결한 동물 그림과 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "오른쪽에서 아래 두 가로대 사이에도 바위색과 사선 무늬가 이어진다. 왼쪽은 사다리가 바위 옆으로 나와 틈으로 바탕이 보인다. 오른쪽의 앞발이 가로대에 닿고 두 뒷발이 서로 다른 단에 놓여 있다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 140·145px에서 발밑과 사다리 위의 높이 차가 뚜렷하다. 가로대 간격과 정상 깃발이 보이고 진행 화살표가 발을 가리지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "남색 512px에서 오른쪽 사다리의 아래 두 칸을 포함해 뒤로 바탕이 뚫리지 않는다. 둥근 노란 외곽은 강조 장면을 감싸며 푸른 화살표와 경계가 나뉜다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 여우와 무늬 없는 깃발, 나무 사다리를 사용했다. 사람·글자·숫자·로고·타사 캐릭터의 고유 요소가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        124,
+        40,
+        40
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.png",
+      "sha256": "d2de35e4f4dffeb14740c65ecf977909211852280ba6c983b94ac2d993e1e7d4"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.webp",
+      "sha256": "8f2de13eca7ea9e0e39f291e467fb2b01cf65bd54d790ad6b517c288f2ea7b28"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.png",
+      "sha256": "8ab7df10d1774bc1d5c97a146df36a2d5459a76e12a82876d1b6f0db4a6819f2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.webp",
+      "sha256": "25aeab9a3800f73f13580e7a2efa4ddd5bb0a9a5d0572c61387ab3dd7646b999"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.png",
+      "sha256": "862aa934c77edd3c745d0e0543d3b0f3c2bc701a9de451017448f448e713a495"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.webp",
+      "sha256": "114e0985c60722144b7b30c9a8ad818289f637e322cbd7b3c31b9c8375863aea"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+      "sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+      "sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.png",
+      "sha256": "7f4acde3797968c845ade5afa4c06ba0002ad74ff8f562edd4575b2964362fe9"
+    }
+  ]
+}

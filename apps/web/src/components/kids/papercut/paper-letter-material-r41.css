@@ -1,0 +1,70 @@
+/* apps/web/src/components/kids/papercut/paper-letter-material-r41.css */
+/* User-reference material family; original controllers and fallback visuals remain authoritative. */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
+/* Independently accepted material family, scoped to verified landscape sizes. */
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-stage { filter: none; object-position: 50% 50%; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles { --pc-paper: #fff3da; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-sheet { gap: 18px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt { width: 286px; aspect-ratio: 1.15; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-figure { width: 100%; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-figure > .kids-word-art { width: 220px !important; height: 220px !important; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-figure .kids-word-picture { min-width: 220px; min-height: 220px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-figure .kids-word-picture > svg[data-kids-context-cue] { width: 100% !important; height: 100% !important; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt .pc-grain-raster { opacity: .08; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt .pc-grain-fill { opacity: .035; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) :is(.pc-tile, .pc-tiles-slot) { position: relative; aspect-ratio: 1; filter: none; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tile { width: 112px; min-width: 96px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot { width: 80px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) :is(.pc-tile, .pc-tiles-slot) > .pc-cut-bg { visibility: hidden; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) :is(.pc-tile, .pc-tiles-slot)::before { content: ''; position: absolute; inset: -22%; background: url('/kids/papercut/quality-r41/tile.webp') center / contain no-repeat; pointer-events: none; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) :is(.pc-tile, .pc-tiles-slot) > .pc-cut-body { z-index: 1; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot:not([data-filled])::before { opacity: .7; filter: saturate(.6); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot:not([data-filled]) .pc-cut-body::after { content: ''; position: absolute; inset: 19%; border: 2px dashed #816742; border-radius: 50%; pointer-events: none; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-pieces { max-width: 82vw; gap: 16px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slots { gap: 12px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-glyph { color: #153d3a; font-size: 50px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot .pc-tiles-glyph { font-size: 38px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-trail-strip .pc-cut-bg > path:nth-of-type(2) { fill: #255e55; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-trail-strip .pc-grain-raster { opacity: .12; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-trail-strip .pc-grain-fill { opacity: .04; }
+
+/* Bounded integration correction after independent first-preview HOLD. */
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-sheet { gap: 14px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt { width: 286px; aspect-ratio: 1; filter: drop-shadow(3px 6px 3px #71462b45); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt > .pc-cut-bg { visibility: hidden; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt::before { content: ''; position: absolute; inset: -22%; background: url('/kids/papercut/quality-r41/tile.webp') center / contain no-repeat; pointer-events: none; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt > .pc-cut-body { z-index: 1; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-figure .kids-word-picture { mix-blend-mode: multiply; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-horn { right: -8%; bottom: 8%; width: 68px; height: 68px; display: grid; place-items: center; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-horn::before { content: ''; position: absolute; inset: -22%; background: url('/kids/papercut/quality-r41/tile.webp') center / contain no-repeat; pointer-events: none; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-horn > * { position: relative; z-index: 1; max-width: 52px; max-height: 56px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles[data-state='retry'] .pc-tiles-horn::after { content: ''; position: absolute; inset: -9%; border: 5px double #cb7929; border-radius: 50%; pointer-events: none; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles[data-state='retry'] .pc-tiles-slot:not([data-filled]) .pc-cut-body::after { border-style: double; border-width: 4px; border-color: #b56b27; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tile { filter: drop-shadow(3px 6px 3px #71462b45); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot::before { filter: brightness(.98); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot:not([data-filled])::before { opacity: .86; filter: saturate(.6) brightness(.92); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot:not([data-filled]) .pc-cut-body::after { box-shadow: inset 2px 3px 4px #65432142; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot[data-filled] { filter: drop-shadow(2px 4px 2px #71462b42); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-trail-strip { background: url('/kids/papercut/quality-r41/rail.webp') center / 100% 200% no-repeat; filter: drop-shadow(2px 4px 2px #5e351e38); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-trail-strip > .pc-cut-bg { visibility: hidden; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock { display: flex; justify-content: center; align-items: center; gap: 18px; min-height: 92px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock > button { position: relative; display: grid; place-items: center; width: 84px; height: 84px; min-width: 84px; min-height: 84px; padding: 0; border: 0; background: none; box-shadow: none; filter: drop-shadow(2px 4px 2px #71462b38); }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock > button::before { content: ''; position: absolute; inset: -22%; background: url('/kids/papercut/quality-r41/tile.webp') center / contain no-repeat; pointer-events: none; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock > button > * { position: relative; z-index: 1; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock .kids-blend > svg { width: 38px; height: 38px; color: #153d3a; }
+
+/* Second bounded layout correction: all controls rest inside the work surface. */
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-trail-strip { inset: 0; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-foot[data-side] { translate: 0 0; rotate: 0deg; }
+.pc-root:has(.pc-tiles[data-material-quality='r41'])[data-game-art='on'] .pc-trail .pc-glint::after { top: 8px; right: -8px; width: 16px; height: 16px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-sheet { gap: 28px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt { width: 264px; margin-bottom: 4px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot { width: 68px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tile { width: 100px; min-width: 96px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock { position: absolute; top: calc(50% + 64px); right: 8.5vw; width: 168px; min-height: 76px; gap: 16px; translate: 0 -50%; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock > button { width: 76px; height: 76px; min-width: 76px; min-height: 76px; }
+
+/* Project the source1536x1024 work-plane right edge (x1318) into object-fit:cover coordinates. */
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock { --quality-stage-unit: max(calc(100vw / 1536), calc(100dvh / 1024)); right: calc(50vw - var(--quality-stage-unit) * 550 - 4px); }
+
+}

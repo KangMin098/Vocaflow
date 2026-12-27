@@ -1,0 +1,506 @@
+[
+  {
+    "word": "airplane",
+    "meanings": [
+      "비행기"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-11.webp",
+      "x": 1,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/airplane.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "1c45f2d4be990a1b7711e1a789e7f5d5a709923001665e6a9a0a2b3ee1ace47b"
+  },
+  {
+    "word": "apartment",
+    "meanings": [
+      "아파트"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-13.webp",
+      "x": 3,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/apartment.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "3d46f27e41075197f3d4e5d4192149f34da75d6aaf46229f00f19460fea68dae"
+  },
+  {
+    "word": "bath",
+    "meanings": [
+      "목욕"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-03.webp",
+      "x": 0,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/bath.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "6eb2714a083cbcb99f8af12ce32cd3f52758e657541a8c2206c976953a9e4595"
+  },
+  {
+    "word": "beef",
+    "meanings": [
+      "소고기"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-11.webp",
+      "x": 0,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/beef.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "1dda1dfb64241c3602caba97d9197c36d74bd8cde50fb96387d337aa1acdd655"
+  },
+  {
+    "word": "cash",
+    "meanings": [
+      "현금"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-01.webp",
+      "x": 2,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/cash.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "1f694b407faa280cf366aab431b419645acfd875b7ddcc994bd55c7950c72917"
+  },
+  {
+    "word": "catch",
+    "meanings": [
+      "잡다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-01.webp",
+      "x": 0,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/catch.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "4907b6b3577c8825b02b180db8e8e8aa666403584ea8f6e647c628d0158250a0"
+  },
+  {
+    "word": "chair",
+    "meanings": [
+      "의자"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-02.webp",
+      "x": 1,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/chair.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "ba9c3d215ca017b0114503718a54f0a05e9c8b4cb5524fa2d9fbe83741761db3"
+  },
+  {
+    "word": "child",
+    "meanings": [
+      "아이"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-03.webp",
+      "x": 2,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/child.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "313c49eb537df2c0c9081c966e06950dc92b8ab5aa7806196290e3aa50d9ba1a"
+  },
+  {
+    "word": "cloud",
+    "meanings": [
+      "구름"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-13.webp",
+      "x": 1,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/cloud.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "bcd8843614c7c97555053459631c8ffe223d45b6e56d431ec1a8ed25fc904b33"
+  },
+  {
+    "word": "cook",
+    "meanings": [
+      "요리하다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-12.webp",
+      "x": 2,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/cook.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "7fc4cdfbabb6e4d537deae814283df25fb1cb3a4cc397d7a0d429d2e561e1e45"
+  },
+  {
+    "word": "cream",
+    "meanings": [
+      "크림"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-11.webp",
+      "x": 3,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/cream.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "e04769f22c35debe58762d11f40286204cbc9d729a5cafcd992d3db4606957fa"
+  },
+  {
+    "word": "football",
+    "meanings": [
+      "축구공"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-15.webp",
+      "x": 0,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/football.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "541873806ccc6c0e59047dcfcfa6e2bc83440037a553da927d7ada3a0509a4d9"
+  },
+  {
+    "word": "library",
+    "meanings": [
+      "도서관"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-15.webp",
+      "x": 3,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/library.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "8b8cfa9e1e7c9ab85dea06e68c0b324a55931cdae02fe7013045eaa67bc07a33"
+  },
+  {
+    "word": "marathon",
+    "meanings": [
+      "마라톤"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-03.webp",
+      "x": 2,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/marathon.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "73d95fedee7fd9ffacbe7037422b7a5e2f4916bd7e21ab0979a7400124d7629f"
+  },
+  {
+    "word": "money",
+    "meanings": [
+      "돈"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-16.webp",
+      "x": 0,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/money.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "78abc9eb82b06e6c728743fe2ac73a071b060d1ee6c755dc255e97310b126c0f"
+  },
+  {
+    "word": "pants",
+    "meanings": [
+      "바지"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-07.webp",
+      "x": 0,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/pants.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "60badd4e0f87bb698a8fed94deff63d697628e5b14ca8e466bbdddc6dae45c4f"
+  },
+  {
+    "word": "point",
+    "meanings": [
+      "가리키다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-15.webp",
+      "x": 0,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/point.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "f12e4426118c254c8aa722e894a59fedaac158b20f29418c55fabd82adc13ad9"
+  },
+  {
+    "word": "sandwich",
+    "meanings": [
+      "샌드위치"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-03.webp",
+      "x": 0,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/sandwich.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "ca517284a4aee224aeb11b2dd7a7867ec8187b5467601a70759e39cb42aaa0ab"
+  },
+  {
+    "word": "skirt",
+    "meanings": [
+      "치마"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-14.webp",
+      "x": 3,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/skirt.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "88ba81a8c13bf14362a4f26ada7fb6b5d37e6da8b418f72e70bb859216c04a52"
+  },
+  {
+    "word": "textbook",
+    "meanings": [
+      "교과서"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-12.webp",
+      "x": 1,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/textbook.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "c4df03be325e243e9f881bb47890c08f4088287330a7d45e85b78826500dde84"
+  },
+  {
+    "word": "tooth",
+    "meanings": [
+      "이"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-13.webp",
+      "x": 1,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/tooth.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "c1508fab965fa445fe885fbf426810dcabebf94bbea8caa3d821c31695abb6bd"
+  },
+  {
+    "word": "walk",
+    "meanings": [
+      "걷다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-07.webp",
+      "x": 1,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/walk.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "25e98ae329e9aec18c414030294ce0da08b91a478e69b4eb4b8d8ab98ada6894"
+  },
+  {
+    "word": "wash",
+    "meanings": [
+      "씻다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-01.webp",
+      "x": 1,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/wash.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "9a795ced5677879cbc445f1e72a4802a105acc4a6b4bf2cc0d35f25d02c8770d"
+  },
+  {
+    "word": "watermelon",
+    "meanings": [
+      "수박"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-14.webp",
+      "x": 3,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r34/watermelon.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "59c52cf9cf34c75472f8fb43a17d818da4d7d1f524d828308ed67026c6176b03"
+  }
+]

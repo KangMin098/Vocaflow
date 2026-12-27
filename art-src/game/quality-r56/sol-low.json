@@ -1,0 +1,48 @@
+{
+  "input_sha256": "e6551837052f9fec994fb101d6fdc758464e38a6d464ccb44385056e7c27d4fb",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "scope": "R56 low 수정 원화와 최종 480×480 WebP 독립 시각 판정",
+  "word": "low",
+  "meaning": "낮은",
+  "source_png": "art-src/game/quality-r56/low.png",
+  "png_sha256": "056af0b4bf07b188766729a0798dbef15cbfc982a2144cfe8acdbf6546ad667e",
+  "webp": "apps/web/public/kids/media/phonics-island/reviewed-r56/low-r2.webp",
+  "webp_sha256": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40",
+  "final_sha256": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "verdict": "PASS",
+  "meaning_verdict": "PASS",
+  "pointing_verdict": "PASS",
+  "material_verdict": "PASS",
+  "edge_verdict": "PASS",
+  "restrictions_verdict": "PASS",
+  "r41_verdict": "PASS",
+  "reason": "왼쪽의 파란 동물이 몸을 낮춰 앞발을 가운데 낮은 상자 뚜껑에 대고 있다. 노란 강조선 세 개가 같은 뚜껑 위에 모인다. 오른쪽 높은 상자는 앞발과 떨어져 있다. 두 상자의 바닥선·폭·재질이 같아 위쪽 면의 높이 차이로 낮은 쪽을 가리킨다.",
+  "checks": {
+    "direction": "480px에서 앞발은 중앙 뚜껑의 왼쪽 위에 닿는다. 두 상자 바닥은 약 y=417이고 뚜껑 위는 중앙 약 y=319, 오른쪽 약 y=178이다. 오른쪽은 약 2.4배 높아 비교가 명확하다.",
+    "finish": "곰의 파란 펠트 털과 노란 뚜껑의 밝은 윗면, 손끝 바로 아래의 그늘, 주황 몸체와 접지 그림자가 양쪽 상자에서 같은 방향으로 이어진다.",
+    "small_size": "크림색과 어두운 청록 바탕에서 각각 220·145·110·64·48px로 대조했다. 110·145에서 세 강조선과 손의 접점이 분명하고 48에서도 손이 닿은 낮은 뚜껑과 높은 쪽의 차이가 남는다.",
+    "alpha": "최종 WebP에서 알파 10 이상 영역은 x=5~470, y=85~395로 캔버스 안에 들어온다. 외곽 한 줄의 최대 알파는 1/255이고 두 바탕에 사각 잔여물이나 잘린 윤곽이 보이지 않는다.",
+    "restrictions": "동물의 얼굴 하나가 보이고 사람 얼굴·실제 글자·숫자·상표는 보이지 않는다."
+  },
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r56/low.png",
+      "sha256": "056af0b4bf07b188766729a0798dbef15cbfc982a2144cfe8acdbf6546ad667e"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/low-r2.webp",
+      "sha256": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40"
+    }
+  ],
+  "limitations": [
+    "제출된 자산의 시각 검토만 수행했다. 실제 앱 배치·채점·음성 및 수업 수용은 별도다."
+  ]
+}

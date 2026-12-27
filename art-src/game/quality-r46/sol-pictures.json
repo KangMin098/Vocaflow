@@ -1,0 +1,103 @@
+{
+  "input_sha256": "d616f753da52718f937a6de7629bc011db44e8dcafadc57aa681087e1148e30c",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "kick",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "축구공에 닿는 발이 두 활동 왼쪽에 보인다. 오답 뒤 해당 카드의 흐린 상태도 확인했다."
+    },
+    {
+      "word": "pick",
+      "webp_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "verdict": "PASS",
+      "reason": "사과와 바나나 중 사과를 지목한다. 같은 줄의 차기·마시기와 구별된다."
+    },
+    {
+      "word": "drink",
+      "webp_sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c",
+      "verdict": "PASS",
+      "reason": "기울인 컵이 입에 닿는 지점이 오른쪽 보기 안에서 읽힌다."
+    },
+    {
+      "word": "play",
+      "webp_sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b",
+      "verdict": "PASS",
+      "reason": "두 동물이 공을 주고받아 장소 핀·경로 지도와 구별된다."
+    },
+    {
+      "word": "draw",
+      "webp_sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4",
+      "verdict": "PASS",
+      "reason": "색연필과 종이에 그린 집이 운전·울음 옆에서 선명하다."
+    },
+    {
+      "word": "take",
+      "webp_sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe",
+      "verdict": "PASS",
+      "reason": "바구니에서 사과를 들고 멀어지는 동작과 오른쪽 화살표가 두 활동에서 확인된다."
+    },
+    {
+      "word": "write",
+      "webp_sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991",
+      "verdict": "PASS",
+      "reason": "펜촉과 공책이 칼·얼음 옆의 오답 및 굽기·가져가기 사이의 정답 위치에서 보인다."
+    },
+    {
+      "word": "bake",
+      "webp_sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a",
+      "verdict": "PASS",
+      "reason": "오븐 입구와 장갑으로 받친 쿠키 판이 온전히 보인다."
+    },
+    {
+      "word": "skate",
+      "webp_sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476",
+      "verdict": "PASS",
+      "reason": "빙판과 스케이트 날이 오른쪽 배지에 가리지 않는다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "layout_verdict": "PASS",
+  "issues": [
+    "I can play.의 기존 위치 핀·경로 등 평면 아이콘이 같은 줄의 입체 장면에 비해 재질·광원 표현이 약해 화면 전체의 R41 통과를 보류한다."
+  ],
+  "scope": "R46 문장 그림 선택 30개 두 폭 초기 60장과 초콜릿 재시도·완료 4장, 6개 모음. 9종 12개 연결을 두 폭에서 확인. 촬영 후 변경된 검사 스크립트는 당시 결과 및 캡처 SHA를 기준으로 검토.",
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/pictures/grid-0.jpg",
+      "sha256": "9b8857cab7b84de950c760793227538f551a19da75321f33a80d28044c25f19e"
+    },
+    {
+      "path": "output/course-r43/r2/pictures/grid-12.jpg",
+      "sha256": "a4b21ed68c0c8d2e8e4dfcf194e8f1ab7e2899a9de79c357a3f5159de4b6846e"
+    },
+    {
+      "path": "output/course-r43/r2/pictures/grid-24.jpg",
+      "sha256": "3dd3b696b9a39394fe965b27e1f2c2bc2b1280eec482086fd0bb107a2a7afa38"
+    },
+    {
+      "path": "output/course-r43/r2/pictures/grid-36.jpg",
+      "sha256": "c799631dbe63bb6e43885c193e358c9e0ef90fef7aa083f5bae5d6011d98bc82"
+    },
+    {
+      "path": "output/course-r43/r2/pictures/grid-48.jpg",
+      "sha256": "5b0c2307c7bbfc178c2010b0b7a06546b037dd418d178448b21c534d91085b6d"
+    },
+    {
+      "path": "output/course-r43/r2/pictures/grid-60.jpg",
+      "sha256": "8efec6e4535867d46bbd5e089a94ef02032d6404ea2fc2909d6c20d8d6b9bef8"
+    }
+  ],
+  "report_refs": [
+    {
+      "path": "output/course-r43/r2/pictures/results.json",
+      "sha256": "59df324a375d62f4d3f883340ce09af159ca96f400c12f81d8752bfce65bc81f"
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "physical_pad_touch": "UNVERIFIED",
+  "live_auth_and_audio": "UNVERIFIED"
+}

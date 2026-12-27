@@ -1,0 +1,2434 @@
+{
+  "scope": "Fifteen newly connected bindings and enlarged paired word-art books. Actual five-day graphics preview and ordered book-page callbacks only; no live learning completion or whole-book narration/content acceptance.",
+  "app_sources": [
+    {
+      "path": "apps/web/tests/e2e/play-phonics-unit-art.check.ts",
+      "sha256": "35cc214d92446dd095f8746a28adb7de4ef790a5e1de15651136a5534f5668f5"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-phonics-unit-entry.tsx",
+      "sha256": "8e0c7f3dc8504c670ace249dccf919fbf4d49b2ea7ffb4b8e905b7a60742b224"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/kids-curriculum-shims.tsx",
+      "sha256": "2b5043427cf62bcb8d5b6db9f765f17b542d46335555a33e51b9acf2f3920981"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-output-forbidden.ts",
+      "sha256": "de16a7d5ab9cc6a915ab70f31af45c22c9eb9a03145283dc23390c6c4d30655f"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "bf804e85ee64d15125f4a50a231f198fa45db04855a29620e90bb0149fb67160"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsUnitQuiz.tsx",
+      "sha256": "d69fbe6e41b4c00b1952fbeb64f27d2a9fdb3f56d146a5fae91c75702d4773c0"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/BookActivity.tsx",
+      "sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "6abbfad16d860559bb5da110c917815fa2103f14e86eadb640f0e47f11ccd7c4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book.css",
+      "sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book-word-art.css",
+      "sha256": "1d6d61e05f0fa86731de54bdbbed59d2e45e3a97c91117ab2497ef611a3d5f00"
+    },
+    {
+      "path": "apps/web/src/components/kids/WordPictureCue.tsx",
+      "sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496"
+    },
+    {
+      "path": "apps/web/src/components/kids/word-picture-cue.css",
+      "sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids.css",
+      "sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-motion.css",
+      "sha256": "9a24c505400e73cb682b964761f8d23765ced52b83b7d0731a9224ea7cdbead9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r37.generated.json",
+      "sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r38.generated.json",
+      "sha256": "ad05c81926ae224b6455f5c0419d35958404102e221ff5225a5ec37aab2a847d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-restriction-reuse.generated.json",
+      "sha256": "4202d54ec0e00efbed346fa43199aede21b2ff28e64f62c5c34d889d7b3a56b7"
+    }
+  ],
+  "deliveries": [
+    {
+      "path": "art-src/game/phonics-finish-r36/scenes-delivery-r38.json",
+      "sha256": "b2f24b85bc6052d5a4c32811c90bab5219a748129c61931a20ca8bf3f34293b6"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/legacy-reuse-delivery.json",
+      "sha256": "64a9ef5af3a890718b3c573d8bf145e766715100d449186cfcdabd1ca6b0e7f4"
+    }
+  ],
+  "report": {
+    "path": "output/phonics-finish/r38/browser/results.json",
+    "sha256": "302c177869aee05039e994dc4768f883844b6be866f777a1eaea7563f7b17bd3"
+  },
+  "captures": [
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-1.png",
+      "sha256": "dd3ce1738a115cfe7e9623113fe146aa0dedfd1d3810fc2ef67e4f9ba3f45c92",
+      "kind": "picture-card",
+      "activity_id": "i3-l11-u1-day-1-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-2.png",
+      "sha256": "040043f15a6ebec9283dbecc84a39a0e14527f9a0c2e98b0814974fd6cf78989",
+      "kind": "listen",
+      "activity_id": "i3-l11-u1-day-1-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-3.png",
+      "sha256": "5c21f7c8ebe7bee775c316a1aa6dcec416e278f698c274cee4bd1defb966a77b",
+      "kind": "initial",
+      "activity_id": "i3-l11-u1-day-1-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-4.png",
+      "sha256": "8cdff2a318e37cdd5e18d6ff382f3179b781bee72b1cde92e37d1c9eee3cc7fb",
+      "kind": "final",
+      "activity_id": "i3-l11-u1-day-1-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-5",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-5.png",
+      "sha256": "59801d3d6e27d99fd6d2a2c637b1e51dda328b6388bd5a234e67bf00463121e8",
+      "kind": "chant",
+      "activity_id": "i3-l11-u1-day-1-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-0.png",
+      "sha256": "019cc985a64be60c33a423aa7361d2e3564f43b18ac415324b4c3e19d0dfdb55",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-1.png",
+      "sha256": "cf6216790e30f80a759e55e8dc6a074ebca1debce409acaa42a37a2b5339a9d9",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-2.png",
+      "sha256": "2495fff6d1e724060a3119e68207f5aea75ec8be7ae8b4a9c3297959270b7a11",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-3.png",
+      "sha256": "d8d97aec8cc66c5e1b1db72165d0ab9e89ab7a7e7647d9b1b53f45725eb29046",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-4.png",
+      "sha256": "a63254c06946a2ac0706dd41766a43f1e2c668023413b2b48282223bbfb892ee",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-1.png",
+      "sha256": "10e31d6c76fa26375056e8df676cccc466a296a8107df748ad2c0d1509adf815",
+      "kind": "sound-compare",
+      "activity_id": "i3-l11-u1-day-2-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-2.png",
+      "sha256": "b4806ed1b9ba33fbc7727f83da5492778fbdca5ecb4344ef9e399adc549e239e",
+      "kind": "rhyme-match",
+      "activity_id": "i3-l11-u1-day-2-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-3.png",
+      "sha256": "625c072b57b6bdb3c762116cbdfa69301195c9461770f78e673736819ae9d830",
+      "kind": "odd-one-out",
+      "activity_id": "i3-l11-u1-day-2-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-4.png",
+      "sha256": "5984bae091482bae3d979468a156a3fd7ff0c7bd8bdd9484795ae6086c828f6f",
+      "kind": "missing-letter",
+      "activity_id": "i3-l11-u1-day-2-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-5",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-5.png",
+      "sha256": "a8a1d9361b1de04a5550be87697607b367cf8c22f22762ae28c7fe1e7138ce66",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-2-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-6-page-0.png",
+      "sha256": "b3624dbb31dc7866090465dacecc4151e2c286b18d593596a834a6dde62da411",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-6-page-1.png",
+      "sha256": "9b67530f3a0ab945084c57acd33fe1cbe763a8771983da5c097501009ddb0b6c",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-6-page-2.png",
+      "sha256": "e1344d03a576a68e204f6454ebe6913afd0de9aff3b121ec4ffe9ae87b62bd3b",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-6-page-3.png",
+      "sha256": "d7d3bee8ef7c4378caa8247d6be16ed872be6850361b71e702f36c0c8d1bcbf1",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-6-page-4.png",
+      "sha256": "6ba4c612a6db25fa0d3396f610a7be50c79f68030fc94c0e8693785f3bc9b5df",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-1.png",
+      "sha256": "968aeed3739007a956cb31f7b141b1609d599e4a5d11495688760083056dfd27",
+      "kind": "word-change",
+      "activity_id": "i3-l11-u1-day-3-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-2.png",
+      "sha256": "d70984e7ccb7916b6fa317f9d0ab0abe20a6fb0de73d0567cdb04bb8f1545574",
+      "kind": "letter-tiles",
+      "activity_id": "i3-l11-u1-day-3-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-3.png",
+      "sha256": "4689f0e9185aa13358e2ec931c3e534dce16010956916b1a35f03a2cec549817",
+      "kind": "read-pick",
+      "activity_id": "i3-l11-u1-day-3-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-4.png",
+      "sha256": "f667f1d40ab3a8723aff2f6c3a73e3a8dcb92bf0775667ab5b464e22441c215b",
+      "kind": "word-bingo",
+      "activity_id": "i3-l11-u1-day-3-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-5",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-5.png",
+      "sha256": "6f5afcc0ea5313b581bae408fdeadf04064d6559767eb27942c8b8044fa97a26",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-3-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-6-page-0.png",
+      "sha256": "6ad5af82f920d31e13b9124914c470a8e8beb882d1cc2595ced732284378c492",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-6-page-1.png",
+      "sha256": "014d0d2374f3bb30c65afdbfffab0992c785f84791dec7d72eebd4ea7d50db54",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-6-page-2.png",
+      "sha256": "b01755b0e1834ad74b1fe6162abc791de44d84c15440e9e3a58951a72acd4028",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-6-page-3.png",
+      "sha256": "5b0f02423ea2d3a92f5f25a4656f7a702cb52ab9e5b541aaa61456ca8fcf88b9",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-6-page-4.png",
+      "sha256": "0339ecb3ac41fd213263a546c871c27b969f4f29144432d0f714539c73434cc1",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-1.png",
+      "sha256": "1737b4bc8ef9d8d194f3e6eeb4309b4eb0ac412976e244206090d4153cbce37f",
+      "kind": "read-match",
+      "activity_id": "i3-l11-u1-day-4-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-2.png",
+      "sha256": "fcdf7592f4cf5ad83d8585e90911aa8179d0e9d008571dd9a7633db3ca26c59f",
+      "kind": "spell-pick",
+      "activity_id": "i3-l11-u1-day-4-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-3.png",
+      "sha256": "421b8a402920bc0b31da642d09ed12cb0042176abef9766e3ce56862dd88312b",
+      "kind": "sentence-picture",
+      "activity_id": "i3-l11-u1-day-4-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-4.png",
+      "sha256": "96460f2a9ab7479d37139169733eae013b4eb8dbf89734fd35b1eabe9521c798",
+      "kind": "listen-order",
+      "activity_id": "i3-l11-u1-day-4-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-5",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-5.png",
+      "sha256": "6069dd285d8676d1293e1f3a251e7c2e8640cfdb0907992fd57453818544446d",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-4-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-6-page-0.png",
+      "sha256": "1a61845ed3f486edde04e1afc9bce63c3234399bc957dd5d2e967e162da57ec4",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-6-page-1.png",
+      "sha256": "89f6e35c537fe39fe85f1d65530ad1f5c9c6de7c4b3f511a807bda3a35758267",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-6-page-2.png",
+      "sha256": "0c68ec16780932bb915ce6b950f5503586154e4642e740a9975f5e62a80d6566",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-6-page-3.png",
+      "sha256": "9985694616d8db0cc7c27b63daf1784a37c2db43d5258237f7f4456ce0b7e0e2",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-6-page-4.png",
+      "sha256": "62b06efebb7c7e7ef3e6f71ea971edc8a4ef903d7e5c5cebce0a0e8a179fc2de",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-1-page-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-1-page-0.png",
+      "sha256": "69422eca34bdd63f63b167b21c47ece6372865ccb432f0480cba1ebf43cb1d29",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 0
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-1-page-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-1-page-1.png",
+      "sha256": "9ad953bbca9a621a1bf37ca6b0f918afc157a22ff7533aa692377521e7cf475b",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 1
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-1-page-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-1-page-2.png",
+      "sha256": "cd4796b8c944597db6b2d85da9e86b2e8ca16598041b611ade56f9f4358f3593",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 2
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-1-page-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-1-page-3.png",
+      "sha256": "1e765ea732bbcb1284c2ca22b34b9e575e72bf675a19301ef7fb0d74a86255cf",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 3
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-1-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-1-page-4.png",
+      "sha256": "903a63f24fcf12aad1b43ac3ca13698aadd3a02a0557526966a6038b55bc4a49",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-2.png",
+      "sha256": "07c0886c25c4c670c463ec55c680eabea6185c89cdf060e4d6815d4e0950d46c",
+      "kind": "read-pick",
+      "activity_id": "i3-l11-u1-day-5-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-3.png",
+      "sha256": "22d56eddd353a922a43d345ad6148aa239f301874109531c2c8417056bc9217c",
+      "kind": "word-sort",
+      "activity_id": "i3-l11-u1-day-5-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-4.png",
+      "sha256": "0c76a042f6334b4f56fe14b0180cf41d6ba7ba7b476ed7f287f6fa9c40af9a6e",
+      "kind": "rhyme-match",
+      "activity_id": "i3-l11-u1-day-5-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-5",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-5.png",
+      "sha256": "1de38a502f26d64c36c59b90e1b06f4129ca5cf87537c99cd9b03285b708c035",
+      "kind": "sentence-blank",
+      "activity_id": "i3-l11-u1-day-5-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-6",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-6.png",
+      "sha256": "0b80cb7b32730185c98d86e6f68e0f02317885c55f083c6db52973c6dca3d21a",
+      "kind": "picture-match",
+      "activity_id": "i3-l11-u1-day-5-activity-6",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-7",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-7.png",
+      "sha256": "a29f6de6543b9360ff3059623469a517cfab71163634224afc2fb2f61ee11e26",
+      "kind": "sentence-blank",
+      "activity_id": "i3-l11-u1-day-5-activity-7",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-0.png",
+      "sha256": "04080b3f9d78e340c98556e368279c168e481053f9f7f202726be64b404967b9",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-1.png",
+      "sha256": "2efcfb6dbf4f40e66b74727543c6e8d2c49f8222aff60b7ecba30a5184ef8517",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-2.png",
+      "sha256": "0ab1c0246426de8cf1c3602c09883f83bca5fb5a4b1ee427d21a7c58d25c6e95",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-3.png",
+      "sha256": "f6cfe3375005d2adf3f6ad7636464817f90d782af3428f7e81777a81fd258a98",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-4.png",
+      "sha256": "1575f2826fe0214dbdde13334d02d03fda01bd6aecc2a0801a0a1ffe2c567100",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-gallery",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-gallery.png",
+      "sha256": "dd55cee0e41156aee468db0df890f768836018c422a573ee49db57bda4f36e68",
+      "kind": "gallery",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-1.png",
+      "sha256": "16af585275dab1b4dcf945369700678a12e2a16534c565434b2b07d4d9cbb9b5",
+      "kind": "picture-card",
+      "activity_id": "i3-l11-u1-day-1-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-2.png",
+      "sha256": "b55f34697ab29cca496d049a2873d7efcdbaef32d38691f621c4557c20cc7d81",
+      "kind": "listen",
+      "activity_id": "i3-l11-u1-day-1-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-3.png",
+      "sha256": "d975c42d1bece99b3a02daf3f6514b0876432cf120fba3f47295bbcfcd629ef2",
+      "kind": "initial",
+      "activity_id": "i3-l11-u1-day-1-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-4.png",
+      "sha256": "80e33f278ce9742a12a4087bac0c4b876ecb7d778de0e2ed3acc1ed2e336ffca",
+      "kind": "final",
+      "activity_id": "i3-l11-u1-day-1-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-5",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-5.png",
+      "sha256": "568852c7d42a4ee0f56c5247da78b88bee12152e9ce9ce6c1e44c6bbfdedde10",
+      "kind": "chant",
+      "activity_id": "i3-l11-u1-day-1-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-0.png",
+      "sha256": "672ceff8608991e8c39848c018baa058536ddbcc418d6575345b8b52e1f4e392",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-1.png",
+      "sha256": "8b8f9c0aa6b955a735764cfd087d11dbc33347d37998e3c8b195b79c2dea8b60",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-2.png",
+      "sha256": "06e945ffd586bb48707f1fa78ad7e8de670f49719dbd5fc1358b45514d10deac",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-3.png",
+      "sha256": "15e10289068f01e219d03e8bc9de1df6198d6bed74ef85a3677b93c8b9436dfc",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-4.png",
+      "sha256": "170b0b869e1e8534a91969bb711edf7953d780ecf8e252b4ab4519462e01242a",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-1.png",
+      "sha256": "cf0f669147645be5fc47ed4f340f9fa86c9c3fe405b0d998e1b23cfae14309d0",
+      "kind": "sound-compare",
+      "activity_id": "i3-l11-u1-day-2-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-2.png",
+      "sha256": "e19c457b6304e4ddfd0f12f6ed4add5a3f134bbe0ee584ec7729849312f7fe7f",
+      "kind": "rhyme-match",
+      "activity_id": "i3-l11-u1-day-2-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-3.png",
+      "sha256": "6f568bab5c0d7dbb80a940ed5140450c0511167a64b9191204a23f957665c779",
+      "kind": "odd-one-out",
+      "activity_id": "i3-l11-u1-day-2-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-4.png",
+      "sha256": "2aff439229e9373e86a1fd628675493d6b0c72e9f975cee52855afc544007b2b",
+      "kind": "missing-letter",
+      "activity_id": "i3-l11-u1-day-2-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-5",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-5.png",
+      "sha256": "a29eb45ba9d1254320b43382edaa5cbbe8581ab07f72a6b86ac7914e6bda0133",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-2-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-6-page-0.png",
+      "sha256": "f548a4a8399f4347b29b8790550063c449968410a611a7952dc34f5461126ee2",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-6-page-1.png",
+      "sha256": "91d707090e547d9d12cb6717666b7c4a9a8adcaa0f8d4a217cb70cc1be684ea9",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-6-page-2.png",
+      "sha256": "ea3f281583f4400e3110e630cca5b660b956e911c64c2b37a040062747472cc5",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-6-page-3.png",
+      "sha256": "59fa453de09cd0c62c4140636e214cf5bbfe637d3a8a492fc77e65e93b9c5381",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-6-page-4.png",
+      "sha256": "cd49229209f325dd1f8e6d169ca72fd80cdc04bbab507a240239a7648dc8f5ba",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-1.png",
+      "sha256": "1ffab9efe42dc3168d06fc40c7d177074c82b13824831d79882d38dd54e32a2d",
+      "kind": "word-change",
+      "activity_id": "i3-l11-u1-day-3-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-2.png",
+      "sha256": "8d452154e95360227cfc9b5fdc25c69419f1d4c71d2ccf0dc7b9e20c804a8b94",
+      "kind": "letter-tiles",
+      "activity_id": "i3-l11-u1-day-3-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-3.png",
+      "sha256": "2549f444a9a6aaea5717bfd004e305a561b3f9551e4042afd9a88e385e11274d",
+      "kind": "read-pick",
+      "activity_id": "i3-l11-u1-day-3-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-4.png",
+      "sha256": "3ecd120b25bcaeee8442ecd905ee8d06fd1ec5b7c399643f5eec23f4a656230f",
+      "kind": "word-bingo",
+      "activity_id": "i3-l11-u1-day-3-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-5",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-5.png",
+      "sha256": "06029ca44d81c8d13d488e721b6515053b0c6364e15601cd085007abb3132941",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-3-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-6-page-0.png",
+      "sha256": "3191cffd62b8936b4dbc5ded520b2d57a42098173b0ce8ba1b4b20d2cec116aa",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-6-page-1.png",
+      "sha256": "95081fab0ad5e156e54c84345e94919d988ca27ebf61398c3f4c40bc70f8f5f2",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-6-page-2.png",
+      "sha256": "4dc4c788f2a4d1fcadfb7471d0e62870c978c4e5ab78cac1934a026562201136",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-6-page-3.png",
+      "sha256": "b2029ce7e5aa1f36ffe4a1981c524d45889ea1b8c59c7e2edd10864ea8575d5a",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-6-page-4.png",
+      "sha256": "e7c012f0bdeda21bfe36c0021e0d5a52095980d53937f5df9df6100a65ca157b",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-1.png",
+      "sha256": "d8a0ad641b1855ff1c669ba0bf77317c403c0362391c2c4e7e9b0648d64a585e",
+      "kind": "read-match",
+      "activity_id": "i3-l11-u1-day-4-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-2.png",
+      "sha256": "b758abb022fda0a14587aabc560b2cd14d2adaaca0206702b6312eef44a7d877",
+      "kind": "spell-pick",
+      "activity_id": "i3-l11-u1-day-4-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-3.png",
+      "sha256": "0ba466f7a4f547d3770d4a62c1744dbefc37b8b44977c93da345b36955b1c38c",
+      "kind": "sentence-picture",
+      "activity_id": "i3-l11-u1-day-4-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-4.png",
+      "sha256": "38c9452ab1aa758d2b9109efa26fd31eaf8da614b07b13947c6e4d849625ccd2",
+      "kind": "listen-order",
+      "activity_id": "i3-l11-u1-day-4-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-5",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-5.png",
+      "sha256": "4cfe6024fe559cfaa84b90b4a652ad0d98cf611881f04192bee24f609a0a8fc7",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-4-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-6-page-0.png",
+      "sha256": "96b3a277ee182b97fa838bdb017ed2d6feeeaa264a7dc071c73d30affa332fa2",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-6-page-1.png",
+      "sha256": "985c814eee14b5af5dcd65caf40cd50b929e23f39e1859e0ba1127a900eec96c",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-6-page-2.png",
+      "sha256": "eafc2cb5c3b957a6645a3489acbd446e20d408fe14bffa5dd72ed850aea7f276",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-6-page-3.png",
+      "sha256": "f07c223f4bb6b92cd275f95b719aad0f46118d62e82f126369526d617815396f",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-6-page-4.png",
+      "sha256": "d1fc6bef2e50b327af76ebc27cc2ceceaedc8accadd2e70210e6910411e46a5d",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-1-page-0.png",
+      "sha256": "dad9b96d595b0492baf37d68f8477035f60fb48e5d1bfafef5c8edd3cd2654dc",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 0
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-1-page-1.png",
+      "sha256": "e84235bc775c16b9c8d8511e6d889302de296854ce1263780af5f739fa84b2a8",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 1
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-1-page-2.png",
+      "sha256": "6f5cd9516999996c5b863edafb5333a93ac2d8aaa1aed34900d4f26b300eb441",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 2
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-1-page-3.png",
+      "sha256": "54f2a97755c21676f1632cf284c0c287ff8b26938d5ff3d4b00b1f1c3037f57b",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 3
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-1-page-4.png",
+      "sha256": "1bd5525d7b69602e6aeae353a1c578f4c4ee38ba2924b155ba439250c21419f9",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-2.png",
+      "sha256": "e5199815dc4108f20561c49a9c7f85adf9120750298cb223b8c9758b4d514b95",
+      "kind": "read-pick",
+      "activity_id": "i3-l11-u1-day-5-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-3.png",
+      "sha256": "98d7c0761bcf1abaeb9f9b513e06aaf1d493da5b1f43f0e771f08fa77b986a44",
+      "kind": "word-sort",
+      "activity_id": "i3-l11-u1-day-5-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-4.png",
+      "sha256": "e19c457b6304e4ddfd0f12f6ed4add5a3f134bbe0ee584ec7729849312f7fe7f",
+      "kind": "rhyme-match",
+      "activity_id": "i3-l11-u1-day-5-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-5",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-5.png",
+      "sha256": "0d0e0afd21f23036357d4f7c0059ca944776874778303a731c8c749712e559d4",
+      "kind": "sentence-blank",
+      "activity_id": "i3-l11-u1-day-5-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-6",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-6.png",
+      "sha256": "57f898700deac9b135b74a9855f0ccf8bf8acf39cd70d998ae7cb091b6a94fa2",
+      "kind": "picture-match",
+      "activity_id": "i3-l11-u1-day-5-activity-6",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-7",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-7.png",
+      "sha256": "0469fd1965d523fbe9207606039c66296787cc8527994960ef0f97ea4bd0908c",
+      "kind": "sentence-blank",
+      "activity_id": "i3-l11-u1-day-5-activity-7",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-0.png",
+      "sha256": "fa5fe1f2980f3f860d0b75785bdc51f4c40d283b0e88ea6e3966b279320d47c6",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-1.png",
+      "sha256": "4a6c13aed989024090db9814a114b4d5babf4c6a2240bf8bc73932254c874cce",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-2.png",
+      "sha256": "b6e3699db62884361c551725db305c4f24345a569bc89b59d2ed3838479c0d20",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-3.png",
+      "sha256": "e162752a9e2f0b5f38389b337416be0a749ccbb805110b4706978143b982e612",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-4.png",
+      "sha256": "9a3f760adc809a5dfc14dc7808f87b3904be5a6eb77e5facd340f59e6f16d07f",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-gallery",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-gallery.png",
+      "sha256": "cd0831f6833d23ef710fcfe0e6a12c42fad0ec97b3180ceb7ab243fbe9f82deb",
+      "kind": "gallery",
+      "activity_id": null,
+      "page_index": null
+    }
+  ],
+  "review_capture_subset": [
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-1.png",
+      "sha256": "dd3ce1738a115cfe7e9623113fe146aa0dedfd1d3810fc2ef67e4f9ba3f45c92",
+      "kind": "picture-card",
+      "activity_id": "i3-l11-u1-day-1-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-2.png",
+      "sha256": "040043f15a6ebec9283dbecc84a39a0e14527f9a0c2e98b0814974fd6cf78989",
+      "kind": "listen",
+      "activity_id": "i3-l11-u1-day-1-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-3.png",
+      "sha256": "5c21f7c8ebe7bee775c316a1aa6dcec416e278f698c274cee4bd1defb966a77b",
+      "kind": "initial",
+      "activity_id": "i3-l11-u1-day-1-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-4.png",
+      "sha256": "8cdff2a318e37cdd5e18d6ff382f3179b781bee72b1cde92e37d1c9eee3cc7fb",
+      "kind": "final",
+      "activity_id": "i3-l11-u1-day-1-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-5",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-5.png",
+      "sha256": "59801d3d6e27d99fd6d2a2c637b1e51dda328b6388bd5a234e67bf00463121e8",
+      "kind": "chant",
+      "activity_id": "i3-l11-u1-day-1-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-0.png",
+      "sha256": "019cc985a64be60c33a423aa7361d2e3564f43b18ac415324b4c3e19d0dfdb55",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-1.png",
+      "sha256": "cf6216790e30f80a759e55e8dc6a074ebca1debce409acaa42a37a2b5339a9d9",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-2.png",
+      "sha256": "2495fff6d1e724060a3119e68207f5aea75ec8be7ae8b4a9c3297959270b7a11",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-3.png",
+      "sha256": "d8d97aec8cc66c5e1b1db72165d0ab9e89ab7a7e7647d9b1b53f45725eb29046",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-1-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-1-activity-6-page-4.png",
+      "sha256": "a63254c06946a2ac0706dd41766a43f1e2c668023413b2b48282223bbfb892ee",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-2.png",
+      "sha256": "b4806ed1b9ba33fbc7727f83da5492778fbdca5ecb4344ef9e399adc549e239e",
+      "kind": "rhyme-match",
+      "activity_id": "i3-l11-u1-day-2-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-3.png",
+      "sha256": "625c072b57b6bdb3c762116cbdfa69301195c9461770f78e673736819ae9d830",
+      "kind": "odd-one-out",
+      "activity_id": "i3-l11-u1-day-2-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-4.png",
+      "sha256": "5984bae091482bae3d979468a156a3fd7ff0c7bd8bdd9484795ae6086c828f6f",
+      "kind": "missing-letter",
+      "activity_id": "i3-l11-u1-day-2-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-5",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-5.png",
+      "sha256": "a8a1d9361b1de04a5550be87697607b367cf8c22f22762ae28c7fe1e7138ce66",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-2-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-2-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-2-activity-6-page-4.png",
+      "sha256": "6ba4c612a6db25fa0d3396f610a7be50c79f68030fc94c0e8693785f3bc9b5df",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-1.png",
+      "sha256": "968aeed3739007a956cb31f7b141b1609d599e4a5d11495688760083056dfd27",
+      "kind": "word-change",
+      "activity_id": "i3-l11-u1-day-3-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-2.png",
+      "sha256": "d70984e7ccb7916b6fa317f9d0ab0abe20a6fb0de73d0567cdb04bb8f1545574",
+      "kind": "letter-tiles",
+      "activity_id": "i3-l11-u1-day-3-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-3.png",
+      "sha256": "4689f0e9185aa13358e2ec931c3e534dce16010956916b1a35f03a2cec549817",
+      "kind": "read-pick",
+      "activity_id": "i3-l11-u1-day-3-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-4.png",
+      "sha256": "f667f1d40ab3a8723aff2f6c3a73e3a8dcb92bf0775667ab5b464e22441c215b",
+      "kind": "word-bingo",
+      "activity_id": "i3-l11-u1-day-3-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-3-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-3-activity-6-page-4.png",
+      "sha256": "0339ecb3ac41fd213263a546c871c27b969f4f29144432d0f714539c73434cc1",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-1.png",
+      "sha256": "1737b4bc8ef9d8d194f3e6eeb4309b4eb0ac412976e244206090d4153cbce37f",
+      "kind": "read-match",
+      "activity_id": "i3-l11-u1-day-4-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-2.png",
+      "sha256": "fcdf7592f4cf5ad83d8585e90911aa8179d0e9d008571dd9a7633db3ca26c59f",
+      "kind": "spell-pick",
+      "activity_id": "i3-l11-u1-day-4-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-4.png",
+      "sha256": "96460f2a9ab7479d37139169733eae013b4eb8dbf89734fd35b1eabe9521c798",
+      "kind": "listen-order",
+      "activity_id": "i3-l11-u1-day-4-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-4-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-4-activity-6-page-4.png",
+      "sha256": "62b06efebb7c7e7ef3e6f71ea971edc8a4ef903d7e5c5cebce0a0e8a179fc2de",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-1-page-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-1-page-4.png",
+      "sha256": "903a63f24fcf12aad1b43ac3ca13698aadd3a02a0557526966a6038b55bc4a49",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 4
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-3.png",
+      "sha256": "22d56eddd353a922a43d345ad6148aa239f301874109531c2c8417056bc9217c",
+      "kind": "word-sort",
+      "activity_id": "i3-l11-u1-day-5-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-i3-l11-u1-day-5-activity-6",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-i3-l11-u1-day-5-activity-6.png",
+      "sha256": "0b80cb7b32730185c98d86e6f68e0f02317885c55f083c6db52973c6dca3d21a",
+      "kind": "picture-match",
+      "activity_id": "i3-l11-u1-day-5-activity-6",
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-0",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-0.png",
+      "sha256": "04080b3f9d78e340c98556e368279c168e481053f9f7f202726be64b404967b9",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-1",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-1.png",
+      "sha256": "2efcfb6dbf4f40e66b74727543c6e8d2c49f8222aff60b7ecba30a5184ef8517",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-2",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-2.png",
+      "sha256": "0ab1c0246426de8cf1c3602c09883f83bca5fb5a4b1ee427d21a7c58d25c6e95",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-3",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-3.png",
+      "sha256": "f6cfe3375005d2adf3f6ad7636464817f90d782af3428f7e81777a81fd258a98",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-quiz-4",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-quiz-4.png",
+      "sha256": "1575f2826fe0214dbdde13334d02d03fda01bd6aecc2a0801a0a1ffe2c567100",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1180x820-normal-gallery",
+      "path": "output/phonics-finish/r38/browser/1180x820-normal-gallery.png",
+      "sha256": "dd55cee0e41156aee468db0df890f768836018c422a573ee49db57bda4f36e68",
+      "kind": "gallery",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-1.png",
+      "sha256": "16af585275dab1b4dcf945369700678a12e2a16534c565434b2b07d4d9cbb9b5",
+      "kind": "picture-card",
+      "activity_id": "i3-l11-u1-day-1-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-2.png",
+      "sha256": "b55f34697ab29cca496d049a2873d7efcdbaef32d38691f621c4557c20cc7d81",
+      "kind": "listen",
+      "activity_id": "i3-l11-u1-day-1-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-3.png",
+      "sha256": "d975c42d1bece99b3a02daf3f6514b0876432cf120fba3f47295bbcfcd629ef2",
+      "kind": "initial",
+      "activity_id": "i3-l11-u1-day-1-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-4.png",
+      "sha256": "80e33f278ce9742a12a4087bac0c4b876ecb7d778de0e2ed3acc1ed2e336ffca",
+      "kind": "final",
+      "activity_id": "i3-l11-u1-day-1-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-5",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-5.png",
+      "sha256": "568852c7d42a4ee0f56c5247da78b88bee12152e9ce9ce6c1e44c6bbfdedde10",
+      "kind": "chant",
+      "activity_id": "i3-l11-u1-day-1-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-0.png",
+      "sha256": "672ceff8608991e8c39848c018baa058536ddbcc418d6575345b8b52e1f4e392",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 0
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-1.png",
+      "sha256": "8b8f9c0aa6b955a735764cfd087d11dbc33347d37998e3c8b195b79c2dea8b60",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 1
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-2.png",
+      "sha256": "06e945ffd586bb48707f1fa78ad7e8de670f49719dbd5fc1358b45514d10deac",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 2
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-3.png",
+      "sha256": "15e10289068f01e219d03e8bc9de1df6198d6bed74ef85a3677b93c8b9436dfc",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 3
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-4.png",
+      "sha256": "170b0b869e1e8534a91969bb711edf7953d780ecf8e252b4ab4519462e01242a",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-2.png",
+      "sha256": "e19c457b6304e4ddfd0f12f6ed4add5a3f134bbe0ee584ec7729849312f7fe7f",
+      "kind": "rhyme-match",
+      "activity_id": "i3-l11-u1-day-2-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-3.png",
+      "sha256": "6f568bab5c0d7dbb80a940ed5140450c0511167a64b9191204a23f957665c779",
+      "kind": "odd-one-out",
+      "activity_id": "i3-l11-u1-day-2-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-4.png",
+      "sha256": "2aff439229e9373e86a1fd628675493d6b0c72e9f975cee52855afc544007b2b",
+      "kind": "missing-letter",
+      "activity_id": "i3-l11-u1-day-2-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-5",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-5.png",
+      "sha256": "a29eb45ba9d1254320b43382edaa5cbbe8581ab07f72a6b86ac7914e6bda0133",
+      "kind": "repeat",
+      "activity_id": "i3-l11-u1-day-2-activity-5",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-2-activity-6-page-4.png",
+      "sha256": "cd49229209f325dd1f8e6d169ca72fd80cdc04bbab507a240239a7648dc8f5ba",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-1.png",
+      "sha256": "1ffab9efe42dc3168d06fc40c7d177074c82b13824831d79882d38dd54e32a2d",
+      "kind": "word-change",
+      "activity_id": "i3-l11-u1-day-3-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-2.png",
+      "sha256": "8d452154e95360227cfc9b5fdc25c69419f1d4c71d2ccf0dc7b9e20c804a8b94",
+      "kind": "letter-tiles",
+      "activity_id": "i3-l11-u1-day-3-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-3.png",
+      "sha256": "2549f444a9a6aaea5717bfd004e305a561b3f9551e4042afd9a88e385e11274d",
+      "kind": "read-pick",
+      "activity_id": "i3-l11-u1-day-3-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-4.png",
+      "sha256": "3ecd120b25bcaeee8442ecd905ee8d06fd1ec5b7c399643f5eec23f4a656230f",
+      "kind": "word-bingo",
+      "activity_id": "i3-l11-u1-day-3-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-3-activity-6-page-4.png",
+      "sha256": "e7c012f0bdeda21bfe36c0021e0d5a52095980d53937f5df9df6100a65ca157b",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-1.png",
+      "sha256": "d8a0ad641b1855ff1c669ba0bf77317c403c0362391c2c4e7e9b0648d64a585e",
+      "kind": "read-match",
+      "activity_id": "i3-l11-u1-day-4-activity-1",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-2.png",
+      "sha256": "b758abb022fda0a14587aabc560b2cd14d2adaaca0206702b6312eef44a7d877",
+      "kind": "spell-pick",
+      "activity_id": "i3-l11-u1-day-4-activity-2",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-4.png",
+      "sha256": "38c9452ab1aa758d2b9109efa26fd31eaf8da614b07b13947c6e4d849625ccd2",
+      "kind": "listen-order",
+      "activity_id": "i3-l11-u1-day-4-activity-4",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-4-activity-6-page-4.png",
+      "sha256": "d1fc6bef2e50b327af76ebc27cc2ceceaedc8accadd2e70210e6910411e46a5d",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-1-page-4.png",
+      "sha256": "1bd5525d7b69602e6aeae353a1c578f4c4ee38ba2924b155ba439250c21419f9",
+      "kind": "book",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "page_index": 4
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-3.png",
+      "sha256": "98d7c0761bcf1abaeb9f9b513e06aaf1d493da5b1f43f0e771f08fa77b986a44",
+      "kind": "word-sort",
+      "activity_id": "i3-l11-u1-day-5-activity-3",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-i3-l11-u1-day-5-activity-6",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-i3-l11-u1-day-5-activity-6.png",
+      "sha256": "57f898700deac9b135b74a9855f0ccf8bf8acf39cd70d998ae7cb091b6a94fa2",
+      "kind": "picture-match",
+      "activity_id": "i3-l11-u1-day-5-activity-6",
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-0",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-0.png",
+      "sha256": "fa5fe1f2980f3f860d0b75785bdc51f4c40d283b0e88ea6e3966b279320d47c6",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-1",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-1.png",
+      "sha256": "4a6c13aed989024090db9814a114b4d5babf4c6a2240bf8bc73932254c874cce",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-2",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-2.png",
+      "sha256": "b6e3699db62884361c551725db305c4f24345a569bc89b59d2ed3838479c0d20",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-3",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-3.png",
+      "sha256": "e162752a9e2f0b5f38389b337416be0a749ccbb805110b4706978143b982e612",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-quiz-4",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-quiz-4.png",
+      "sha256": "9a3f760adc809a5dfc14dc7808f87b3904be5a6eb77e5facd340f59e6f16d07f",
+      "kind": "unit-quiz",
+      "activity_id": null,
+      "page_index": null
+    },
+    {
+      "name": "1024x768-reduced-gallery",
+      "path": "output/phonics-finish/r38/browser/1024x768-reduced-gallery.png",
+      "sha256": "cd0831f6833d23ef710fcfe0e6a12c42fad0ec97b3180ceb7ab243fbe9f82deb",
+      "kind": "gallery",
+      "activity_id": null,
+      "page_index": null
+    }
+  ],
+  "book_sequences": [
+    {
+      "course_id": "i3-l11-u1-day-1",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "916d30af806e2a9b464cd212726fe1666adb1bdb483aaf0351ddcd8425a601c3",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "22db00303928890801463564eb80c201348551c64789e6c18e4ad03617b5f886",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "b53a7a1a0c13bc4d7794c25511423919447b6c85794b2378d05310b872b0a930",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-2",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "22db00303928890801463564eb80c201348551c64789e6c18e4ad03617b5f886",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "b53a7a1a0c13bc4d7794c25511423919447b6c85794b2378d05310b872b0a930",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-3",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "b53a7a1a0c13bc4d7794c25511423919447b6c85794b2378d05310b872b0a930",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "972b46a469119803c7ca2716b6a32c94ae7393ae7e80945b2a3aa1f06e7716fb",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-4",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "972b46a469119803c7ca2716b6a32c94ae7393ae7e80945b2a3aa1f06e7716fb",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "73909b6ea72cc10d60a57d0374f95dddb6847c348a9963990cbf1535b3c994ad",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-5",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-0",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-1",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "972b46a469119803c7ca2716b6a32c94ae7393ae7e80945b2a3aa1f06e7716fb",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-2",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "73909b6ea72cc10d60a57d0374f95dddb6847c348a9963990cbf1535b3c994ad",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-3",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "a75624e8469efd37d5ca30f7800fa9c9cb440db8c2bf29f2b7f2f3f71d6a254c",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-4",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "accepted_words": [
+    "close",
+    "college",
+    "company",
+    "congratulate",
+    "cool",
+    "dark",
+    "day",
+    "evening",
+    "finish",
+    "fresh",
+    "push",
+    "show",
+    "shy",
+    "choose",
+    "pick"
+  ],
+  "actual_activity_words": [
+    "finish",
+    "fresh",
+    "push",
+    "show",
+    "shy"
+  ],
+  "other_ten_gallery_only": true,
+  "external_pending": {
+    "missing_quiz_audio": [
+      "/kids/media/phonics-island/check-i3-l11-u1-1.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-2.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-3.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-4.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-5.wav"
+    ],
+    "narration_alignment_not_verified": true,
+    "whole_book_content_accepted": false,
+    "physical_pad_touch": false,
+    "live_auth_and_microphone": false
+  },
+  "initial_failure_history": [
+    "output/phonics-finish/r38/browser-initial/results.json",
+    "output/phonics-finish/r38/browser-layout-intermediate/results.json"
+  ],
+  "min_book_picture_width": 260
+}

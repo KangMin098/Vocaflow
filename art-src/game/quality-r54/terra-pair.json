@@ -1,0 +1,24 @@
+{
+  "input_sha256": "526fe2923d12b5ac25d90582073fb2210f39c7ff315781a7b45f239ceea3d450",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "items": [
+    {
+      "word": "phone",
+      "webp_sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e",
+      "verdict": "PASS",
+      "reason": "빈 화면의 휴대전화와 쥔 손이 명확하고 펠트 질감과 광원이 읽힌다. 어두운 배경 160px 합성에서 의미를 가리는 가장자리 잔여물은 보이지 않는다."
+    },
+    {
+      "word": "tomato",
+      "webp_sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a",
+      "verdict": "PASS",
+      "reason": "빨간 몸체와 초록 꼭지로 토마토가 식별되며 부피와 펠트 질감이 명확하다. 어두운 배경 160px 합성에서 눈에 띄는 잔여물은 보이지 않는다."
+    }
+  ],
+  "source_sha256": "b831bb0baafa1ac319d821764d07839b0df3d89eeb2b96cb46fe6b091424c477",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "sha_mismatches": [],
+  "scope": "원화 및 개별 WebP 판정. 실제 앱 표시·터치·학습 검증 제외."
+}

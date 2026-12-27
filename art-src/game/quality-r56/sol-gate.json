@@ -1,0 +1,249 @@
+{
+  "input_sha256": "a397f41bac77164fd11e257b843dce34a9463b760bb437aa363e58704d936f00",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "scope": "제출된 섬1 성문 활동의 1024×768 및 1180×820 로컬 화면 각 11장, 시작부터 다음 보기까지",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "verdict": "PASS",
+  "background_verdict": "PASS",
+  "box_verdict": "PASS",
+  "material_verdict": "PASS",
+  "contact_verdict": "PASS",
+  "grounding_verdict": "PASS",
+  "press_verdict": "PASS",
+  "reaction_verdict": "PASS",
+  "occlusion_verdict": "PASS",
+  "layout_verdict": "PASS",
+  "screen_verdict": "PASS",
+  "r41_verdict": "PASS",
+  "findings": {
+    "background": "양 모서리에서 빛을 받는 잎과 왼쪽 햇살, 호수와 보랏빛 산의 층이 성문 뒤로 물러나고 앞쪽의 수면과 다리 기둥이 분리된다. 양쪽 폭 모두 중앙의 재생 버튼과 결과가 놓이는 하늘에 대비가 충분하다. 오른쪽 깃발 끝은 화면 가장자리에 닿지만 성문과 두 탑의 윤곽이 읽힌다.",
+    "boxes": "같은 바닥선에 있는 작은 상자와 큰 상자가 오답에 좌우로 바뀌어도 비율이 유지된다. 뚜껑의 밝은 윗면, 앞으로 나온 띠의 양 경계, 뚜껑 턱 바로 아래의 어두운 선이 실제 화면에 남았다. 다음 보기는 빨강과 파랑의 밝기가 달라져도 뚜껑의 둥근 어깨와 띠 옆의 짙은 그늘, 하단 모서리를 읽을 수 있다.",
+    "contact": "상자 아래 짧고 짙은 선과 옆으로 번지는 옅은 그림자가 잔디와 맞닿는다. 캐릭터 발밑 그늘과 같은 지면을 쓴다. 양 폭의 갈색·빨강·파랑 모두 바닥과 상자 사이에 빈 틈이 보이지 않는다.",
+    "press": "양쪽 폭에서 처음 오른쪽 큰 상자, 재시도 왼쪽 큰 상자, 힌트 왼쪽 작은 상자의 순서로 짙은 녹색 외곽과 크림색 안쪽 선이 선택 대상 하나를 감싼다. 작은 상자의 후광과 손을 댈 때만 보이는 선이 구분되고 떼면 선이 사라진다.",
+    "response": "오답 네 표본은 갈색 원형 화살표, 성공 두 표본은 청록색 체크다. 1024 성공에서 small과 판자가 보인다. 1180 성공은 달리는 중으로 체크가 먼저 보인다. 다음 문항에서 첫 판자와 두 색의 상자가 보인다.",
+    "occlusion": "1024 성공 장면에서 판자 끝이 얼굴에 가깝지만 주인공의 눈과 입이 드러난다. 오른쪽 큰 상자가 다리 표지 기둥 일부를 배경으로 가려도 상자 윤곽과 성문, 표식, 선택 단서가 읽힌다.",
+    "r41": "펠트 캐릭터의 모자와 얼굴, 상자 표면과 띠, 성의 겹지붕에서 부피와 전후 관계가 구분된다. 잎과 꽃이 시야 바깥을 두르고 진행 표시는 하늘에 분리되어 실제 보기와 결과가 하나의 화면 안에서 선명하다."
+  },
+  "checks": {
+    "individual_images": 22,
+    "widths": [
+      1024,
+      1180
+    ],
+    "press_pairs": 6,
+    "wrong_reactions": 4,
+    "success_reactions": 2,
+    "assets_sha_verified": true
+  },
+  "pairs": [
+    {
+      "width": 1024,
+      "stage": "choose",
+      "chosen_side": "right",
+      "expected_marker": "retry_arrow",
+      "visible_marker": "retry_arrow",
+      "before": 2,
+      "pressed": 0,
+      "after": 1,
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "occlusion_verdict": "PASS"
+    },
+    {
+      "width": 1024,
+      "stage": "retry",
+      "chosen_side": "left",
+      "expected_marker": "retry_arrow",
+      "visible_marker": "retry_arrow",
+      "before": 9,
+      "pressed": 7,
+      "after": 8,
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "occlusion_verdict": "PASS"
+    },
+    {
+      "width": 1024,
+      "stage": "hint",
+      "chosen_side": "left",
+      "expected_marker": "check",
+      "visible_marker": "check",
+      "before": 5,
+      "pressed": 3,
+      "after": 4,
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "occlusion_verdict": "PASS"
+    },
+    {
+      "width": 1180,
+      "stage": "choose",
+      "chosen_side": "right",
+      "expected_marker": "retry_arrow",
+      "visible_marker": "retry_arrow",
+      "before": 13,
+      "pressed": 11,
+      "after": 12,
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "occlusion_verdict": "PASS"
+    },
+    {
+      "width": 1180,
+      "stage": "retry",
+      "chosen_side": "left",
+      "expected_marker": "retry_arrow",
+      "visible_marker": "retry_arrow",
+      "before": 20,
+      "pressed": 18,
+      "after": 19,
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "occlusion_verdict": "PASS"
+    },
+    {
+      "width": 1180,
+      "stage": "hint",
+      "chosen_side": "left",
+      "expected_marker": "check",
+      "visible_marker": "check",
+      "before": 16,
+      "pressed": 14,
+      "after": 15,
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "occlusion_verdict": "PASS"
+    }
+  ],
+  "issues": [],
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts",
+      "sha256": "effa76ea1926bc5672d065679e4a4c741b09dace39b0a64d06b40a80a631c023"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-island-one-r50.check.mts",
+      "sha256": "cddee6808513a8f7a9a6b8b5b40af265797a9f2a0da16f035e61f362186bcc2f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-games.css",
+      "sha256": "618ef446483433278105c3653ffd7fab4a9ec251b228150984fb31cf0afeb58d"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/body.webp",
+      "sha256": "b95c866bc3caf753c931393afdd37ee4fa75286dfc367706e8185d658989d7fa"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/lid.webp",
+      "sha256": "8aeb3e3ff6fd593fcb653e24c5d067bfcfd0cf2682ae7d137ee2b66fa31d3b29"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/valley.webp",
+      "sha256": "ee6af901ee32dae964c25fbc349e6c4d4e7ce5b7978fa08a77307f147254a091"
+    },
+    {
+      "path": "art-src/game/quality-r53/response.json",
+      "sha256": "3f8958a1b33109a33db52385e45dbe1972f4751cf9b6c8fe6f744c4daf4c136b"
+    },
+    {
+      "path": "output/island-one-r50/r56/results.json",
+      "sha256": "ef28e7c02c955b31cd42c9e36af7e3b00e2860880bbbf0c55735b12d7aeb0eef"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/island-one-r50/r56/1024-gate-choose-press.jpg",
+      "sha256": "1fbc0102ff54f329d249febbdef2ca447805991f16cfc41b9a0708edbafe7e0f"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-choose-reaction.jpg",
+      "sha256": "e6c6e70b6b4eb4b77b5721c6ee89e940e79c2ed227fe17ffbaae82fc4a423926"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-choose.jpg",
+      "sha256": "08849b8697e0f3343becb5de40547e34f0b36f6018cb4a5846faf7880d58b3a9"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-hint-press.jpg",
+      "sha256": "f91264bd3e0e2c20a09c29c824bb63190f6ed58c4791c5f3ab67b74f5d9bea8d"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-hint-reaction.jpg",
+      "sha256": "9c686548609503e9d6a7faf7593cf2e27c57f7b59b0bba9e641b7bc038f75c05"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-hint.jpg",
+      "sha256": "5e3afd42d1b97e171621bdd41b6277442567f802dd305f5141ea745d69c40738"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-next.jpg",
+      "sha256": "96e027bfa32cd63ea2a803808897ea096d397ca6abae0fdc5bddc0fc398aa5fc"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-retry-press.jpg",
+      "sha256": "a1cc4de62a46859cec6025bda182b76e85cb3a557ad699d84c5d1dc7c2db913d"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-retry-reaction.jpg",
+      "sha256": "8c0a3d98c0f3c9d74ee5cc972fa7494ddb8fe1de462d0323af49de0603504ed0"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-retry.jpg",
+      "sha256": "92925db517bbc3dc635d472a3add0375bbce767ba10054243280b60e0b338b18"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-start.jpg",
+      "sha256": "ba820daf6ffb221c0c7eedb8e9eba5801daff7c5cdabf90a093648de7806553e"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-choose-press.jpg",
+      "sha256": "f43e5fe978268b164ae7654580191e3a7954c77b23b52944c671e93f91db7ca6"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-choose-reaction.jpg",
+      "sha256": "5b0f975c1019699faf167426c5fb3f5fa468405181be2d150ec7f94174955129"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-choose.jpg",
+      "sha256": "d8ee388eb5ad9e61611c0a07ecd7bfb8ff364d333fddee1423f83a4eeb26471a"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-hint-press.jpg",
+      "sha256": "2f58567c7724e7db4a82071739d1dcc629cfa99c350a20fdcf19f665f45b812b"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-hint-reaction.jpg",
+      "sha256": "35d2bbfcda2074cff6d7c27568786ca54af8c2319d72d60d5949f891a8f2dfa8"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-hint.jpg",
+      "sha256": "3c72660163a6f779275ce5060c6135c9130d20846cdbe47cce85466a2c03d54a"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-next.jpg",
+      "sha256": "e5fe7722a4d25b12a8af663e92538127721f1fc17ecfd0eef5c34ba27a219f4c"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-retry-press.jpg",
+      "sha256": "efd519b1f17d54668e071591aba134dbcba5bd9524a973153295d171dc08eb99"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-retry-reaction.jpg",
+      "sha256": "9e0ceb6f58701d56d335c7119d27bf3445b03b0af67ddf5e7dfda200fbac21bf"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-retry.jpg",
+      "sha256": "740ca5ce198a1e9966aec29e755d8a4c5f1fab68bdf300713b7bed2dac696974"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-start.jpg",
+      "sha256": "a53c674ae9e03af6a95bcdb31e23086ffa8ad18dca42a9b1c23445a7070a28de"
+    }
+  ],
+  "limitations": [
+    "정지 표본과 제출된 로컬 터치 결과에 한정한다. 1180 성공 반응의 small 동시 표시는 표본에 없다. 실기기·음성·연속 프레임·진도 저장은 미검증."
+  ]
+}

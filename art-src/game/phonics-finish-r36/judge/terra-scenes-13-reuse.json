@@ -1,0 +1,170 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "scope": "기존 그림의 새 뜻 재사용 독립 검토. 앱 및 책 전체 판정은 별도.",
+  "input_sha256": "8c6b69e6fd619783ee77b77faeffd5203cff000dcb27d48947d6c681054408e1",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "items": [
+    {
+      "word": "life",
+      "meaning": "삶",
+      "source_png": "art-src/game/phonics-finish-r36/assets/scenes/age.png",
+      "source_png_sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+      "input_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "verdict": "HOLD",
+      "reason": "새끼→성체→노년의 나이 변화는 보이지만 요구한 탄생 장면이 없고 이미 태어난 새끼에서 시작한다. 나이 단계와 삶 전체를 가를 시각 근거가 부족하다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "새끼→성체→노년의 나이 변화는 보이지만 요구한 탄생 장면이 없고 이미 태어난 새끼에서 시작한다. 나이 단계와 삶 전체를 가를 시각 근거가 부족하다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 단순 평면 색면이 학습 그림에 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주체와 사물의 실루엣과 접촉이 보이고 주요 내용이 잘리지 않았다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "밝고 어두운 145px에서 구성은 보인다. 새끼→성체→노년의 나이 변화는 보이지만 요구한 탄생 장면이 없고 이미 태어난 새끼에서 시작한다. 나이 단계와 삶 전체를 가를 시각 근거가 부족하다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 대조했고 바이트 SHA·크기·0~255 알파가 입력과 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·글자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      },
+      "reuse_collision_check": {
+        "shared_with": [
+          "age"
+        ],
+        "simultaneous_duplicate_groups": []
+      }
+    },
+    {
+      "word": "meet",
+      "meaning": "만나다",
+      "source_png": "art-src/game/phonics-finish-r36/assets/scenes/come.png",
+      "source_png_sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/come.webp",
+      "input_sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310",
+      "verdict": "PASS",
+      "reason": "고양이가 강아지 쪽으로 다가가고 강아지가 반기며 마지막에 둘이 가까이 마주 접촉하므로 서로 만남이 읽힌다. 현재 동시 보기에서 come과 공유하지 않는다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "고양이가 강아지 쪽으로 다가가고 강아지가 반기며 마지막에 둘이 가까이 마주 접촉하므로 서로 만남이 읽힌다. 현재 동시 보기에서 come과 공유하지 않는다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 단순 평면 색면이 학습 그림에 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주체와 사물의 실루엣과 접촉이 보이고 주요 내용이 잘리지 않았다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 145px에서 구성은 보인다. 고양이가 강아지 쪽으로 다가가고 강아지가 반기며 마지막에 둘이 가까이 마주 접촉하므로 서로 만남이 읽힌다. 현재 동시 보기에서 come과 공유하지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 대조했고 바이트 SHA·크기·0~255 알파가 입력과 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·글자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      },
+      "reuse_collision_check": {
+        "shared_with": [
+          "come"
+        ],
+        "simultaneous_duplicate_groups": []
+      }
+    },
+    {
+      "word": "staff",
+      "meaning": "직원",
+      "source_png": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "source_png_sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "input_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "verdict": "HOLD",
+      "reason": "앞치마 부엉이가 카운터 뒤에서 일하지만 노란 강조가 가게와 손님을 통째로 감싸고 돈·쇼핑백 교환이 중심이라 직원 한쪽을 지목하지 못한다. 손님과 직원을 구별하는 학습 근거가 부족하다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "앞치마 부엉이가 카운터 뒤에서 일하지만 노란 강조가 가게와 손님을 통째로 감싸고 돈·쇼핑백 교환이 중심이라 직원 한쪽을 지목하지 못한다. 손님과 직원을 구별하는 학습 근거가 부족하다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 단순 평면 색면이 학습 그림에 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주체와 사물의 실루엣과 접촉이 보이고 주요 내용이 잘리지 않았다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "밝고 어두운 145px에서 구성은 보인다. 앞치마 부엉이가 카운터 뒤에서 일하지만 노란 강조가 가게와 손님을 통째로 감싸고 돈·쇼핑백 교환이 중심이라 직원 한쪽을 지목하지 못한다. 손님과 직원을 구별하는 학습 근거가 부족하다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 대조했고 바이트 SHA·크기·0~255 알파가 입력과 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·글자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      },
+      "reuse_collision_check": {
+        "shared_with": [
+          "buy",
+          "sale"
+        ],
+        "simultaneous_duplicate_groups": []
+      }
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/age.png",
+      "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+      "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/come.png",
+      "sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/come.webp",
+      "sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46"
+    }
+  ]
+}

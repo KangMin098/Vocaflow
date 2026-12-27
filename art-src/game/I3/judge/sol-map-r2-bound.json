@@ -1,0 +1,44 @@
+{
+  "input": "art-src/game/I3/_wip/island3-level-map.r2.png",
+  "input_sha256": "05cc480b1e015e07b234a42650d8174c43248a7da4b55d1e1299322ba0b8f4ca",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "explicit spawn_agent selector supplied by controller",
+  "response_model": null,
+  "review_method": "원본과 섬 3 월드맵, 섬 1 디오라마를 직접 대조해 배경을 독립 검토했다.",
+  "checks": {
+    "midday_phonics": {
+      "verdict": "PASS",
+      "finding": "밝은 파란 하늘과 짧은 그림자, 녹색 언덕과 무지개 실로폰이 한낮의 파닉스 섬을 드러낸다."
+    },
+    "materials": {
+      "verdict": "PASS",
+      "finding": "말아 만든 종이 나무, 펠트처럼 결이 보이는 잔디, 골판지 단면과 겹친 물결이 기준 그림과 어울린다."
+    },
+    "landmarks": {
+      "verdict": "PASS",
+      "finding": "위쪽 폭포에서 흘러내린 개울 위에 여덟 음판이 달린 실로폰 다리가 뚜렷하게 보인다."
+    },
+    "five_zones": {
+      "verdict": "PASS",
+      "finding": "왼쪽 아래 부두 옆, 오른쪽 아래 큰 나무 옆, 왼쪽 가운데, 폭포 왼쪽, 실로폰 오른쪽에 풀밭이 다섯 곳 있다. 각각 여섯 자리를 배치할 여백이 보인다."
+    },
+    "path": {
+      "verdict": "PASS",
+      "finding": "부두에서 아래쪽 풀밭 둘을 지나 작은 다리를 건너고 왼쪽 중단과 상단을 감아 두 번째 다리와 실로폰을 거쳐 오른쪽 위 풀밭까지 이어진다. 갈림길, 끊김, 자기 교차가 없다."
+    },
+    "clearance": {
+      "verdict": "PASS",
+      "finding": "꽃과 나무, 바위가 길 가장자리에 모여 있어 굽은 길과 다리 양쪽 진입부를 따라갈 수 있다."
+    },
+    "excluded_content": {
+      "verdict": "PASS",
+      "finding": "사람이나 동물의 얼굴, 캐릭터, 알려진 캐릭터의 외형, 글자, 숫자, 로고, UI와 진행 표식이 보이지 않는다. 음판 위 둥근 핀은 기준 그림과 같은 악기 부품이다."
+    }
+  },
+  "scope": "30개 터치 영역의 실제 좌표와 조작 검증은 앱에 배치한 뒤 확인할 항목이다.",
+  "verdict": "PASS"
+}

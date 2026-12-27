@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-opposite-play-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "p5·p6와 같은 핍이 크게 웃으며 두 팔을 들어 기뻐한다. 하늘이 p5·p6의 파랑과 달리 복숭아색이지만 바탕이라 인물·물건 일관성은 유지된다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-26"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-island-review-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "원화와 같은 소용돌이 잎 나무 하나(왼쪽)와 흑백 얼룩소 한 마리(오른쪽)가 나란히 크게 서 있다. 울타리·다른 동물·글자 없음, 꼬리도 잘리지 않음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-26"
+  }
+}

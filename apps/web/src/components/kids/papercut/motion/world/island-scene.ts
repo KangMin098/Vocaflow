@@ -11,6 +11,7 @@ import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { FLAG_CLOTH, FLAG_SPOTS, flagsBefore } from './flag-spots'
 import sequences from './island-sequences.json'
+import { friendRig, type FriendInput } from '../rig/friend-rig'
 
 export type IslandAssets = { bg: string; waves: readonly [string, string]; clouds: readonly [string, string, string]; boat: string; pipSheet: string; pipSit: string; pipCheer: string }
 export const ISLAND_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
@@ -33,7 +34,7 @@ export const CLOUDS: readonly { art: 0 | 1 | 2; x: number; y: number; w: number;
 ]
 
 /** 유닛 마침: 이 섬(1~6)의 길가에 깃발 하나가 새로 선다. picture = 그 유닛의 낱말 그림(투명) */
-export type FlagInput = { islandNo: 1 | 2 | 3 | 4 | 5 | 6; unitInLevel: number; flags: readonly [string, string, string]; picture?: string }
+export type FlagInput = { islandNo: 1 | 2 | 3 | 4 | 5 | 6; unitInLevel: number; flags: readonly [string, string, string]; picture?: string; friend?: FriendInput }
 /** 깃발 장면에서는 섬을 크게 본다 */
 export const ISLAND_NEAR = { x: 760, y: 664, w: 690 } as const
 /** 새 깃발을 크게 보여 주는 자리(핍의 배 뒤 — 깃대 밑의 풀은 물결에 가린다)와 배율 · 꽂힌 뒤의 배율 */
@@ -42,7 +43,7 @@ const HELD = { x: 268, y: 676, k: 3.4 } as const, NEW_K = 1.25
 export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { assets: IslandAssets; island: string; flag?: FlagInput }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
   const F = input.flag, ISLE = F ? ISLAND_NEAR : ISLAND
-  const A = input.assets, urls = [A.bg, ...A.waves, ...A.clouds, A.boat, A.pipSheet, A.pipSit, A.pipCheer, input.island, ...(F ? [...F.flags, ...(F.picture ? [F.picture] : [])] : [])]
+  const A = input.assets, urls = [A.bg, ...A.waves, ...A.clouds, A.boat, A.pipSheet, A.pipSit, A.pipCheer, input.island, ...(F ? [...F.flags, ...(F.picture ? [F.picture] : []), ...(F.friend ? [F.friend.atlas] : [])] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(77)
   const bg = new PIXI.Sprite(tex(A.bg)); bg.anchor.set(0.5, 400 / 900)
@@ -54,6 +55,8 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
   const unit = ISLE.w / isle.texture.width
   const setIsle = (k: number) => { isle.scale.set(unit * (0.9 + 0.1 * k)); isle.position.set(ISLE.x, ISLE.y + 26 * (1 - k)) }
   setIsle(F ? 1 : 0); far.addChild(isle)
+  const companion = F?.friend ? friendRig(PIXI, F.friend.name, tex(F.friend.atlas), 190) : null
+  if (companion) { companion.view.position.set(ISLE.x + 210, ISLE.y - 30); far.addChild(companion.view) }
   const mirror = new PIXI.Graphics().ellipse(ISLE.x, ISLE.y - 26, ISLE.w * 0.47, 34).fill({ color: 0x0f5f5f, alpha: 0.32 }); far.addChildAt(mirror, 0)
 
   // ── 깃발: 앞서 마친 유닛은 이미 서 있고, 이번 것이 날아와 꽂힌다 ──
@@ -161,6 +164,7 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
       puffs.forEach((p, i) => { p.s.x = p.c.x + p.c.to * p.away * (780 + (i % 3) * 90) + Math.sin(now * 0.6 + i * 1.3) * 7 * calm; p.s.y = p.c.y - p.away * 60 + Math.sin(now * 0.8 + i) * 4 * calm })
       for (const f of poles) { const amt = (0.05 + 0.12 * wave.k) * calm; f.cloth.skew.y = Math.sin(now * (2.2 + 2 * wave.k) + f.seed) * amt * 0.6; f.cloth.skew.x = Math.sin(now * 1.6 + f.seed) * amt * 0.3 }
       pip.tick(dt, now)
+      companion?.pose(now, { joy: wave.k, still: reduced || io.listening() })
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += 420 * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },
     play(name, hooks) { short = name.endsWith('-short'); return new Promise<void>(res => { const q = ISLAND_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },

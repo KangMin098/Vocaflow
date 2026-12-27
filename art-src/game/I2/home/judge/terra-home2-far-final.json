@@ -1,0 +1,34 @@
+{
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "원화와 최종 인코딩 판정; 앱 연결과 책 판정은 범위 밖",
+  "input": "art-src/game/I2/home/_wip/home2-far.r1.webp",
+  "input_sha256": "7c4f6965f51ab9ac7dfecf99b760b33bba8151ae5a686c1378efe8c8dcc42bb0",
+  "source_png": "art-src/game/I2/home/_wip/home2-far.r1.png",
+  "source_png_sha256": "038ec01cb6a58ddbd6c490b9bfd3d3903496dd4be9b192f692be41dd0fae132d",
+  "checks": {
+    "composition": {
+      "verdict": "PASS",
+      "findings": "기존 far와 수평선 높이, 먼 섬과 네 구름의 위치, 넓은 빈 공간이 일치하며 아침의 맑은 푸른 하늘로 바뀌었다."
+    },
+    "material_light": {
+      "verdict": "PASS",
+      "findings": "무광 종이 결과 종이 구름, 부드러운 왼쪽 빛이 기준 이미지와 조화롭다."
+    },
+    "prohibited": {
+      "verdict": "PASS",
+      "findings": "사람·동물·캐릭터·얼굴이나 글자·로고·진행 표시가 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP 모두 1536×1024 불투명이고 시각적으로 구도와 질감이 유지된다. SHA-256을 직접 확인했다."
+    }
+  },
+  "verdict": "PASS"
+}

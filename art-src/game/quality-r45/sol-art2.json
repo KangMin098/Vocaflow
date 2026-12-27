@@ -1,0 +1,101 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "8d8ef8720ecc4e8837c9b2f4fb0aad3ee39887ca4806addc1f7ff2f6defb4dd4",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "soft",
+      "png_sha256": "5fad8f21fad2700cd38a616eeab747a518e77a19b94dcaa9897ffc7b4fa2af7c",
+      "webp_sha256": "a050634375fe58192f27c7496f8383d43ef6621404fadc8d8e852635035c1df6",
+      "verdict": "PASS",
+      "reason": "수달이 앞발로 노란 방석을 누른 곳만 깊이 들어가고 주변은 볼록해진다. 누른 쪽에서 뻗는 주름과 다른 앞발·볼이 얹힌 높은 부분이 한 물체 안에서 대비된다. 작은 크기에서도 눈을 감은 표정보다 눌림이 크게 보인다. 천의 솔기와 주름 안쪽 그림자가 압력을 설명하며 양발과 꼬리까지 온전하다.",
+      "art_only": true
+    },
+    {
+      "word": "thank",
+      "png_sha256": "d3d77411e3c6c644db8815c117322ba52369116dfce723ab5cfb66bf67c81066",
+      "webp_sha256": "91d70e22c0241860fc24d6aaa6458d883bb964cfb8339b8d133c124663f0470e",
+      "verdict": "PASS",
+      "reason": "윗장면에서 곰이 비를 막아 주고 아랫장면에서 같은 곰을 향해 수달이 손을 모아 허리를 숙인다. 도움을 받은 주체와 고마움을 표하는 쪽이 일치한다. 기울어진 몸과 하트는 축소해도 구별된다. 우산살 아래 그림자와 물방울의 반사, 겹친 잎이 정교하다.",
+      "art_only": true
+    },
+    {
+      "word": "story",
+      "png_sha256": "ae8bac06be9f9cbafab96652364ac21cca015b377ec1d413a65b3bc0d4c50cf2",
+      "webp_sha256": "280fd46cd28071dd2145239b95240d3ff8014095223fd2eeea25c70065912533",
+      "verdict": "PASS",
+      "reason": "책 위 세 장면에 같은 수달과 빨간 풍선이 이어진다. 손에 든 풍선이 나뭇가지에 걸리고 새가 돌려주면서 수달의 표정이 바뀐다. 축소해도 풍선의 위치와 새의 개입이 보여 사건의 순서가 읽힌다. 펼친 종이의 두께와 책등, 가지와 끈이 겹치는 순서가 선명하다.",
+      "art_only": true
+    },
+    {
+      "word": "time",
+      "png_sha256": "9214a9ceeff94f0740104e6066b82257f3def3c2432567bbbf96b5e60ce32813",
+      "webp_sha256": "2fcae04b61bbd490f4a182d4c186897dc4eaca9739370a76cd4b90e693c5c930",
+      "verdict": "PASS",
+      "reason": "한 나무와 둥지를 기준으로 낮은 해와 긴 그림자, 머리 위 해와 짧은 그림자, 오른쪽 달과 잠든 새가 위에서 아래로 이어진다. 작은 화면에서도 하늘 색과 천체의 위치가 함께 바뀌어 시간의 흐름으로 읽힌다. 수관·둥지·언덕의 겹과 색온도가 각 시점에 맞는다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft-full.png",
+      "sha256": "5fad8f21fad2700cd38a616eeab747a518e77a19b94dcaa9897ffc7b4fa2af7c"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft-full.webp",
+      "sha256": "a050634375fe58192f27c7496f8383d43ef6621404fadc8d8e852635035c1df6"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft.png",
+      "sha256": "387cbe434608c48ce6c11d03e0c4bf7c608f50047ab1a82479cbbe55eece81f4"
+    },
+    {
+      "path": "art-src/game/quality-r45/thank-full.png",
+      "sha256": "d3d77411e3c6c644db8815c117322ba52369116dfce723ab5cfb66bf67c81066"
+    },
+    {
+      "path": "art-src/game/quality-r45/thank-full.webp",
+      "sha256": "91d70e22c0241860fc24d6aaa6458d883bb964cfb8339b8d133c124663f0470e"
+    },
+    {
+      "path": "art-src/game/quality-r43/bring.png",
+      "sha256": "4331757e1ada520a1918997a8edeebfffce7df1941537d78ab076ae8ea8dcafd"
+    },
+    {
+      "path": "art-src/game/quality-r45/story-full.png",
+      "sha256": "ae8bac06be9f9cbafab96652364ac21cca015b377ec1d413a65b3bc0d4c50cf2"
+    },
+    {
+      "path": "art-src/game/quality-r45/story-full.webp",
+      "sha256": "280fd46cd28071dd2145239b95240d3ff8014095223fd2eeea25c70065912533"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r45/time-full.png",
+      "sha256": "9214a9ceeff94f0740104e6066b82257f3def3c2432567bbbf96b5e60ce32813"
+    },
+    {
+      "path": "art-src/game/quality-r45/time-full.webp",
+      "sha256": "2fcae04b61bbd490f4a182d4c186897dc4eaca9739370a76cd4b90e693c5c930"
+    }
+  ],
+  "scope": "R45 후속 네 낱말 원화와 변환본의 뜻 및 마감만 판정했다. soft는 기존 두 앞발 비교 그림과 현재 전신의 접촉을 대조했다.",
+  "visual_checks": "R41 기준 원본과 참조 그림, 1254px PNG 4장과 512px WebP 4장을 직접 열었다. 밝은 바탕과 어두운 바탕에서 두 형식을 96·145px로 축소해 확인했다. story의 양옆 여백이 가장 좁으며 WebP에서 알파 128 초과 윤곽이 좌우 2·3px 안쪽에 있다. 외곽과 뜻 단서는 온전하다. 흰 테두리, 외딴 잔여물, 사람 얼굴, 글자, 숫자, 브랜드 표시가 보이지 않는다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

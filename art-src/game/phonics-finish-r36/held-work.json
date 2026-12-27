@@ -1,0 +1,55 @@
+{
+  "scope": "Not delivered; preserve both originals and bounded corrections",
+  "items": [
+    {
+      "word": "believe",
+      "attempts": 2,
+      "status": "HOLD_AFTER_CORRECTION",
+      "reasons": [
+        "Small promise bubble unreadable at145px",
+        "Actors still swap positions and entrusted vs returned book remains ambiguous"
+      ],
+      "reviews": [
+        "art-src/game/phonics-finish-r36/judge/sol-scenes-07-r2.json",
+        "art-src/game/phonics-finish-r36/judge/terra-scenes-07-r2.json"
+      ],
+      "next_requirement": "Teaching context or a larger presentation surface must be resolved before adoption. No third duplicate composition generated."
+    },
+    {
+      "word": "fool",
+      "attempts": 0,
+      "status": "CONTEXT_PENDING_VERIFICATION",
+      "reason": "Approved situational audio prerequisite not verified; no stigmatizing illustration generated."
+    },
+    {
+      "word": "face",
+      "attempts": 0,
+      "status": "CROP_FINISH_HOLD",
+      "reason": "Existing face crop leaves cut green collar fragments. Reuse the face and remove only those fragments in one edit."
+    },
+    {
+      "word": "know",
+      "attempts": 2,
+      "corrections": 1,
+      "status": "HOLD_AFTER_CORRECTION",
+      "reason": "The corrected owl still points toward the wrong closed box.",
+      "reviews": [
+        "art-src/game/phonics-finish-r36/judge/sol-scenes-14-r2.json",
+        "art-src/game/phonics-finish-r36/judge/terra-scenes-14-r2.json"
+      ],
+      "next_requirement": "Resolve semantic presentation without repeating the same failed composition; not adopted."
+    },
+    {
+      "word": "rich",
+      "attempts": 2,
+      "corrections": 1,
+      "status": "HOLD_AFTER_CORRECTION",
+      "reason": "The corrected coin reserve still does not decrease after payment.",
+      "reviews": [
+        "art-src/game/phonics-finish-r36/judge/sol-scenes-14-r2.json",
+        "art-src/game/phonics-finish-r36/judge/terra-scenes-14-r2.json"
+      ],
+      "next_requirement": "Resolve semantic presentation without repeating the same failed composition; not adopted."
+    }
+  ]
+}

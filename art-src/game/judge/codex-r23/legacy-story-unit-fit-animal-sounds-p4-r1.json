@@ -1,0 +1,52 @@
+{
+  "story-unit-fit-animal-sounds-p4": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "n/a",
+    "count": "2 ears",
+    "note": "원화의 회색 쥐가 중앙에 있고 몸에 비해 큰 분홍색 귀 2개가 강조된다. 분홍색 말린 꼬리도 일치한다.",
+    "fix": null,
+    "seen": [
+      "p4.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "mouse.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:41:23.335922+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-sounds/p4.r1.png",
+    "image_sha256": "0a601c6d4c9224fefaadccd0af1d0f2e74456b9b4bf45d200b42d34df5f932dd",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-sounds/p4.r1.png": "0a601c6d4c9224fefaadccd0af1d0f2e74456b9b4bf45d200b42d34df5f932dd",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/mouse.png": "e293608a0c416a9078869a58c693a412d42422a73cbfbff7e1e6ac52f7fa97a1"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

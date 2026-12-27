@@ -1,0 +1,165 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "b90156745557cd3866995c7a3309bf96c07825f6b9fcee7889a61215235d9194",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "draw",
+      "png_sha256": "42ac78c4f83366ef051a57d0860c43520be79e95e7fbd021cff858cd8c6590c7",
+      "webp_sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4",
+      "verdict": "PASS",
+      "reason": "빨간 연필심이 종이 위 집 왼쪽 벽과 처마가 만나는 선에 닿는다. 지붕·창·굴뚝이 작은 크기에서도 한 그림으로 묶여 그리기가 읽힌다. 나무 탁자에 닿은 종이 모서리 그림자와 연필의 깎인 나무 단면이 분명하다.",
+      "art_only": true
+    },
+    {
+      "word": "write",
+      "png_sha256": "3d82fab153f7eac19f9314e1f9c9364d72871841fbe9b7c691539631aca1014e",
+      "webp_sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991",
+      "verdict": "PASS",
+      "reason": "금속 펜촉이 줄 공책의 짙은 획 끝에 닿고 일정한 간격의 세 줄이 이어진다. 제본 고리와 펜촉, 줄을 따라가는 잉크가 필기를 암시한다. 실제 활자가 없고 draw의 집 윤곽과도 구분된다. 금빛 펜촉과 종이 단면의 광택이 다르다.",
+      "art_only": true
+    },
+    {
+      "word": "paint",
+      "png_sha256": "5637c0b48a209e167266730be86afb1cc5e82df39f6652fbcaa33381f8c1afcc",
+      "webp_sha256": "435dddec9bb3efa197e4e573513186e553d265f1afcc1ba27e16de4d106dbd7e",
+      "verdict": "PASS",
+      "reason": "넓적한 붓의 휜 털 아래로 젖은 청록 물감이 이어지고 오른쪽에 칠하기 전 나뭇결이 남아 있다. 손·붓·색 면의 연결과 끝의 반사가 축소해도 보여 선으로 그리는 동작과 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "use",
+      "png_sha256": "67e48f4c4b9878a2fccd6496d22581966f3ffd5f9b08845b9aee5fb0cced430d",
+      "webp_sha256": "96ed7c7c09067572bdc22c82e75ba21e6af24ae778e4fd4f1c4220f7757258f7",
+      "verdict": "PASS",
+      "reason": "수달이 자루를 감싸 쥐고 망치 머리를 나무토막에 박힌 못에 대고 있다. 도구를 실제 목적에 쓰는 사례가 손과 접점으로 드러난다. write와 한국어가 같아도 펜과 필기면이 명확히 다르다. 쇠의 무광 면과 나무결이 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "skate",
+      "png_sha256": "078e97b1a693038e97c36cfdcf429802053113f3e63a9486585d42aeedb96234",
+      "webp_sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476",
+      "verdict": "PASS",
+      "reason": "양팔을 펴고 한 발을 뒤로 든 수달의 빨간 신발 두 짝에 쇠날이 있다. 디딘 날 아래 얼음과 굽은 활주 흔적이 이어져 달리기와 구별된다. 축소해도 날과 흰 끈이 갈라져 보인다.",
+      "art_only": true
+    },
+    {
+      "word": "open",
+      "png_sha256": "03828ef2d1e38db276e85e73c2bab96759d08bc92d404d30ffa18a6a47c12276",
+      "webp_sha256": "1668baa96b1ba49a57c6359dc53169d377450d560a03e790cdc2d2bd50042b4c",
+      "verdict": "PASS",
+      "reason": "한 손으로 뚜껑 윗변을 잡아 올리고 경첩을 따라 열린 안쪽과 위로 휘는 화살표가 드러난다. 한 장면에서 들어 올리는 방향과 빈 상자 안쪽이 보여 닫기와 구분된다. 경첩·나무틀의 두께가 맞고 입구가 가려지지 않는다.",
+      "art_only": true
+    },
+    {
+      "word": "soft",
+      "png_sha256": "387cbe434608c48ce6c11d03e0c4bf7c608f50047ab1a82479cbbe55eece81f4",
+      "webp_sha256": "0d5df3f089e29f031ceff14b1719122de2741d7ee77e2db8e8f98968847824fd",
+      "verdict": "PASS",
+      "reason": "같은 파란 앞발 아래에서 베개는 깊게 들어가 둘레가 부풀고 돌 표면은 그대로 남는다. 왼쪽 주름과 오른쪽 돌결이 촉감 차이를 보여 준다. 양쪽 팔 윗단은 외곽 여백 안에서 대칭으로 끝나며 눌린 면과 발끝이 온전하다.",
+      "art_only": true
+    },
+    {
+      "word": "warm",
+      "png_sha256": "af9dc61faa1127cecbbd153e93da1bcce1f6e21032a5da226827b9b0592f42bf",
+      "webp_sha256": "c531c9c013aa90f9d2d9b983b25830ef3f1ad8fd1db71572a91bb7da8c555340",
+      "verdict": "PASS",
+      "reason": "빨간 두꺼운 담요를 두른 수달이 양손으로 따뜻한 잔을 감싸고 눈을 감아 웃는다. 컵의 김과 편안한 표정이 함께 읽힌다. 뜨개 코, 가장자리 술, 밝은 노란 컵에 닿는 손의 그림자가 각각 구분된다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r45/sheet-0.png",
+      "sha256": "89ce7eb705f1f1228c419de883b410ea83d2652a01e4492162df1ed37e7e4515"
+    },
+    {
+      "path": "art-src/game/quality-r45/sheet-1.png",
+      "sha256": "9fde803890a9dbaf0b57f6de4d1f24849b017c44b0ab424cb56d508aa3083514"
+    },
+    {
+      "path": "art-src/game/quality-r45/draw.png",
+      "sha256": "42ac78c4f83366ef051a57d0860c43520be79e95e7fbd021cff858cd8c6590c7"
+    },
+    {
+      "path": "art-src/game/quality-r45/draw.webp",
+      "sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4"
+    },
+    {
+      "path": "art-src/game/quality-r45/write.png",
+      "sha256": "3d82fab153f7eac19f9314e1f9c9364d72871841fbe9b7c691539631aca1014e"
+    },
+    {
+      "path": "art-src/game/quality-r45/write.webp",
+      "sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991"
+    },
+    {
+      "path": "art-src/game/quality-r45/paint.png",
+      "sha256": "5637c0b48a209e167266730be86afb1cc5e82df39f6652fbcaa33381f8c1afcc"
+    },
+    {
+      "path": "art-src/game/quality-r45/paint.webp",
+      "sha256": "435dddec9bb3efa197e4e573513186e553d265f1afcc1ba27e16de4d106dbd7e"
+    },
+    {
+      "path": "art-src/game/quality-r45/use.png",
+      "sha256": "67e48f4c4b9878a2fccd6496d22581966f3ffd5f9b08845b9aee5fb0cced430d"
+    },
+    {
+      "path": "art-src/game/quality-r45/use.webp",
+      "sha256": "96ed7c7c09067572bdc22c82e75ba21e6af24ae778e4fd4f1c4220f7757258f7"
+    },
+    {
+      "path": "art-src/game/quality-r45/skate.png",
+      "sha256": "078e97b1a693038e97c36cfdcf429802053113f3e63a9486585d42aeedb96234"
+    },
+    {
+      "path": "art-src/game/quality-r45/skate.webp",
+      "sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476"
+    },
+    {
+      "path": "art-src/game/quality-r45/open.png",
+      "sha256": "03828ef2d1e38db276e85e73c2bab96759d08bc92d404d30ffa18a6a47c12276"
+    },
+    {
+      "path": "art-src/game/quality-r45/open.webp",
+      "sha256": "1668baa96b1ba49a57c6359dc53169d377450d560a03e790cdc2d2bd50042b4c"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft.png",
+      "sha256": "387cbe434608c48ce6c11d03e0c4bf7c608f50047ab1a82479cbbe55eece81f4"
+    },
+    {
+      "path": "art-src/game/quality-r45/soft.webp",
+      "sha256": "0d5df3f089e29f031ceff14b1719122de2741d7ee77e2db8e8f98968847824fd"
+    },
+    {
+      "path": "art-src/game/quality-r45/warm.png",
+      "sha256": "af9dc61faa1127cecbbd153e93da1bcce1f6e21032a5da226827b9b0592f42bf"
+    },
+    {
+      "path": "art-src/game/quality-r45/warm.webp",
+      "sha256": "c531c9c013aa90f9d2d9b983b25830ef3f1ad8fd1db71572a91bb7da8c555340"
+    }
+  ],
+  "scope": "R45 분리 원화와 변환본 8쌍의 단독 뜻·대조·재질·납품 상태. 두 시트는 출처 해시만 확인했다.",
+  "visual_checks": "R41 사용자 첨부와 수달 참조, PNG·WebP 16개 파일을 직접 열었다. 밝고 어두운 바탕에 원본 96px와 WebP 145px를 합성해 축소 판독을 대조했다. WebP의 알파 128 초과 본체는 네 면에서 최소 8px 안쪽이다. 이웃 칸 침범이나 흰 잔여물, 사람 얼굴·실제 활자·숫자·브랜드 표시가 보이지 않는다. 제본과 도식 화살표는 사물과 동작을 표시한다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

@@ -1,0 +1,38 @@
+{
+  "input": "art-src/game/I3/_wip/island3-level-map.final.webp",
+  "input_sha256": "2839ea8416d7528ac4913e000f4cad1251e431b0f067510a59a492319ea1d2e5",
+  "input_bytes": 381424,
+  "source_png": "art-src/game/I3/_wip/island3-level-map.r3.png",
+  "source_png_sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "controller explicit spawn_agent selector",
+  "response_model": null,
+  "review_method": "최종 WebP와 3차 PNG를 각각 열어 원본 크기로 직접 대조했다.",
+  "checks": {
+    "path": {
+      "verdict": "PASS",
+      "finding": "선착장부터 실로폰까지 길의 경계가 선명하고 분기나 끊김이 없다."
+    },
+    "zones": {
+      "verdict": "PASS",
+      "finding": "다섯 풀밭의 여백과 부들, 꽃무리, 돌과 고사리, 흰 꽃, 실로폰으로 구분되는 풍경이 유지된다."
+    },
+    "bridges": {
+      "verdict": "PASS",
+      "finding": "아래쪽 다리와 폭포 아래 다리, 실로폰 다리 모두 양쪽 길이 맞닿으며 개울과 구별된다."
+    },
+    "excluded_content": {
+      "verdict": "PASS",
+      "finding": "변환 후에도 얼굴이나 캐릭터, 문자·숫자·로고, UI와 진행 표식이 보이지 않는다."
+    },
+    "material": {
+      "verdict": "PASS",
+      "finding": "길 표면의 미세한 결은 조금 부드러워졌으나 말린 종이 나무, 풀밭 결, 골판지 절벽 단면과 물결의 층이 뚜렷하다."
+    }
+  },
+  "verdict": "PASS"
+}

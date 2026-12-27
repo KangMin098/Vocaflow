@@ -5,6 +5,7 @@ import { RotateCcw, Volume2 } from 'lucide-react'
 import { TRACE_GUIDES } from '../trace-guides'
 import { densify, inkWidth, traceCoverage, traceMilestone, traceRadius, TRACE_DONE_RATIO, type Point } from '../trace-coverage'
 import { Next } from './Next'
+import { PaperActivityStage } from '../papercut/PaperActivityStage'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import { haptic } from '@/lib/play-device/haptics'
 import type { KidsActivityProps as Props, OfKind } from './types'
@@ -83,6 +84,7 @@ export function TraceActivity({ activity, play, onComplete }: Props & { activity
       y: Math.max(5, Math.min(295, Math.round((event.clientY - bounds.top) / bounds.height * 300))) }
   }
   return <div className="kids-trace-scene kids-activity-board">
+    <PaperActivityStage scene="write" />
     <svg ref={pad} className="kids-trace-pad" data-drawn={hasInput} data-lit-all={allLit} viewBox="0 0 400 300" role="application" tabIndex={0} aria-label={`${activity.letter} 따라 그리기. 손이나 펜으로 그리거나 방향키로 붓을 움직여요.`} onKeyDown={drawWithKeyboard}
       onPointerDown={event => { if (pointer.current !== null || event.button !== 0 || (!event.isPrimary && event.pointerType !== 'mouse')) return; if (penSeen.current && event.pointerType === 'touch') return; if (event.pointerType === 'pen') penSeen.current = true; lastType.current = event.pointerType || 'touch'; const position = point(event); if (!position) return; event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); pointer.current = event.pointerId; lastPoint.current = position; setCursor(position); setPaths(previous => [...previous, `M${position.x},${position.y}`]); setWidths(previous => [...previous, inkWidth(event.pointerType, event.pressure)]) }}
       onPointerMove={event => { if (pointer.current !== event.pointerId) return; const next = point(event); if (!next || (next.x === lastPoint.current.x && next.y === lastPoint.current.y)) return; lastPoint.current = next; setCursor(next); setPaths(previous => previous.map((path, index) => index === previous.length - 1 ? `${path} L${next.x},${next.y}` : path)) }}

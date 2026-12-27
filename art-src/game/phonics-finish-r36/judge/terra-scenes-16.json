@@ -1,0 +1,241 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "scope": "원화와 변환품의 독립 의미/품질 검토. 앱과 책 전체 수용 아님.",
+  "input_sha256": "60f823b0c6dbc2c30364f8534adbd2f4dc838717ed59210520ffa2c64108c6ea",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "items": [
+    {
+      "word": "hate",
+      "meaning": "싫어하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hate.png",
+      "source_png_sha256": "21afb6bb04194735c6350e952ea6e7988dea640ca4e99e7b0671f0104ac921fa",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hate.webp",
+      "input_sha256": "70c87a04e38ed10f6250d47d5fd03964ca3dc96bbfb45fa42f871d268ed59d2a",
+      "verdict": "PASS",
+      "reason": "같은 브로콜리를 앞에 두고 팔짱과 손으로 밀어내는 두 단계의 지속적인 거부가 보여 단순한 화난 얼굴과 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 브로콜리를 앞에 두고 팔짱과 손으로 밀어내는 두 단계의 지속적인 거부가 보여 단순한 화난 얼굴과 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 외곽과 색면의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 형태와 배치가 읽히고 양 배경에서 두드러지는 알파 잔여가 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 같은 브로콜리를 앞에 두고 팔짱과 손으로 밀어내는 두 단계의 지속적인 거부가 보여 단순한 화난 얼굴과 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "holiday",
+      "meaning": "휴일",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.png",
+      "source_png_sha256": "edb0eb8fcd8bb12ac037a655ac9ff1df744614d9ab92fa73ecfee21488accd8d",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.webp",
+      "input_sha256": "b139fe473b63521936a57fd91df05d1ba3e8d47ec75cc15c3b29fb9d92cd2ff8",
+      "verdict": "HOLD",
+      "reason": "달력의 한 날과 나들이는 보이나 반복된 건물 아이콘과 닫힌 건물은 집 모양 및 셔터로 학교라는 식별 단서가 부족하다. 학교를 쉬는 휴일과 일반 나들이를 명확히 구별하기 어렵다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "달력의 한 날과 나들이는 보이나 반복된 건물 아이콘과 닫힌 건물은 집 모양 및 셔터로 학교라는 식별 단서가 부족하다. 학교를 쉬는 휴일과 일반 나들이를 명확히 구별하기 어렵다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 외곽과 색면의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 형태와 배치가 읽히고 양 배경에서 두드러지는 알파 잔여가 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 달력의 한 날과 나들이는 보이나 반복된 건물 아이콘과 닫힌 건물은 집 모양 및 셔터로 학교라는 식별 단서가 부족하다. 학교를 쉬는 휴일과 일반 나들이를 명확히 구별하기 어렵다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "honest",
+      "meaning": "정직한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/honest.png",
+      "source_png_sha256": "e3208c890d9ede3d9a09bf0b91dc6c030b1327182eb882933f3f12c9baed8ccc",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/honest.webp",
+      "input_sha256": "31e8617b8df3bbe60d1ab798114c8c8c2cbfe9d8d266140ad5bb236ab69d2d7d",
+      "verdict": "HOLD",
+      "reason": "아래에서 자신과 깨진 화분을 가리키지만 위 장면에서는 화분이 이미 깨져 있고 동물이 화분을 넘어뜨리는 접촉이 보이지 않는다. 스스로 깼다는 사실의 고백이 명확히 확립되지 않는다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "아래에서 자신과 깨진 화분을 가리키지만 위 장면에서는 화분이 이미 깨져 있고 동물이 화분을 넘어뜨리는 접촉이 보이지 않는다. 스스로 깼다는 사실의 고백이 명확히 확립되지 않는다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 외곽과 색면의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 형태와 배치가 읽히고 양 배경에서 두드러지는 알파 잔여가 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 아래에서 자신과 깨진 화분을 가리키지만 위 장면에서는 화분이 이미 깨져 있고 동물이 화분을 넘어뜨리는 접촉이 보이지 않는다. 스스로 깼다는 사실의 고백이 명확히 확립되지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "kind",
+      "meaning": "친절한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/kind.png",
+      "source_png_sha256": "dd6ba92201d4a614a1c4eb50cf073f01062a941217b79c18d27c745219bb4afa",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/kind.webp",
+      "input_sha256": "6d3b1be5e94dc0a5c33ea32db19f4f36bd3414ae365d02d0a77f402f33e7877e",
+      "verdict": "PASS",
+      "reason": "손이 닿지 않는 병을 곰이 가져와 토끼에게 양손으로 건네 돕는 관계가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "손이 닿지 않는 병을 곰이 가져와 토끼에게 양손으로 건네 돕는 관계가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 외곽과 색면의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 형태와 배치가 읽히고 양 배경에서 두드러지는 알파 잔여가 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 손이 닿지 않는 병을 곰이 가져와 토끼에게 양손으로 건네 돕는 관계가 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "late",
+      "meaning": "늦은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/late.png",
+      "source_png_sha256": "0b1aa03fc69c1f4c105b1badba4554c0d7e8ea59d500f9c950b94616ea999e71",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/late.webp",
+      "input_sha256": "96f1e16800f10bd91c014670bc314e7c921ea11e34232158b0c7aabab72223c4",
+      "verdict": "PASS",
+      "reason": "친구들이 자리를 떠난 후 같은 장소로 다급히 도착하는 동물과 빈 자리가 보여 늦은 상황이 읽힌다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "친구들이 자리를 떠난 후 같은 장소로 다급히 도착하는 동물과 빈 자리가 보여 늦은 상황이 읽힌다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 외곽과 색면의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 형태와 배치가 읽히고 양 배경에서 두드러지는 알파 잔여가 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 친구들이 자리를 떠난 후 같은 장소로 다급히 도착하는 동물과 빈 자리가 보여 늦은 상황이 읽힌다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 또는 특정 엔터테인먼트 캐릭터가 보이지 않는다."
+        }
+      }
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hate.png",
+      "sha256": "21afb6bb04194735c6350e952ea6e7988dea640ca4e99e7b0671f0104ac921fa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hate.webp",
+      "sha256": "70c87a04e38ed10f6250d47d5fd03964ca3dc96bbfb45fa42f871d268ed59d2a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.png",
+      "sha256": "edb0eb8fcd8bb12ac037a655ac9ff1df744614d9ab92fa73ecfee21488accd8d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.webp",
+      "sha256": "b139fe473b63521936a57fd91df05d1ba3e8d47ec75cc15c3b29fb9d92cd2ff8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/honest.png",
+      "sha256": "e3208c890d9ede3d9a09bf0b91dc6c030b1327182eb882933f3f12c9baed8ccc"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/honest.webp",
+      "sha256": "31e8617b8df3bbe60d1ab798114c8c8c2cbfe9d8d266140ad5bb236ab69d2d7d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/kind.png",
+      "sha256": "dd6ba92201d4a614a1c4eb50cf073f01062a941217b79c18d27c745219bb4afa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/kind.webp",
+      "sha256": "6d3b1be5e94dc0a5c33ea32db19f4f36bd3414ae365d02d0a77f402f33e7877e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/late.png",
+      "sha256": "0b1aa03fc69c1f4c105b1badba4554c0d7e8ea59d500f9c950b94616ea999e71"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/late.webp",
+      "sha256": "96f1e16800f10bd91c014670bc314e7c921ea11e34232158b0c7aabab72223c4"
+    }
+  ]
+}

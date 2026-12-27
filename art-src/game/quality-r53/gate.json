@@ -1,0 +1,20 @@
+{
+  "source": {
+    "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts",
+    "sha256": "a27a12fe11cd2d81fba0c269a800a4807ef7f1300e978b1857fbfd886fb53501"
+  },
+  "edits": [
+    [
+      "    view.addChild(box.view)",
+      "    const contact = new PIXI.Graphics()\n      .ellipse(5, -1, 65, 9).fill({ color: 0x47331f, alpha: 0.18 })\n      .ellipse(1, -2, 55, 5).fill({ color: 0x382011, alpha: 0.36 })\n    contact.scale.set(scale)\n    view.addChild(contact, box.view)"
+    ],
+    [
+      "p.position.set(o.from.x, o.from.y); fx.addChild(p)",
+      "p.position.set(o.from.x, o.from.y); actors.addChildAt(p, actors.getChildIndex(pip.view))"
+    ],
+    [
+      "p.y = o.from.y - 74 * k",
+      "p.x = o.from.x + 30 * k; p.y = o.from.y - 85 * k"
+    ]
+  ]
+}

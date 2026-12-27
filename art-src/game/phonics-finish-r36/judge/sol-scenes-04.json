@@ -1,0 +1,444 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "79343c67e3aad6bd2bdf6e1ca62b4b009538af509221f75e04f317fde57f56c1",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-04의 뜻과 학습·평가 보기에서의 대조, 현재 장면 원화의 독립 납품 품질을 판정했다. 의미의 verdict와 quality_verdict의 여섯 축이 모두 PASS인 경우에만 이 검토에서 승인한다. 앱 표시와 전체 책, 사람 수용과 분리한다.",
+  "visual_checks": "1254px 원본 8장과 512px 표시 파일 8장을 직접 열었다. PNG와 WebP 각각 140·145px에서 밝은 크림색과 짙은 남색 배경에 합성해 확인하고 WebP 512px도 두 배경에서 다시 확인했다. 편집 기준의 문과 교육용 스타일 참조 두 개를 대조했다. 동시 표시 그룹과 뜻·원래 좌표는 입력의 근거 파일과 모두 일치한다.",
+  "delivery_check": "16개 파일과 참조 3건 모두 입력 바이트 SHA와 일치했다. 각 원본의 투명 채널과 무손실 VP8L을 확인하고, 같은 원본을 432×432로 비율 유지 축소해 사방 40px 여백을 준 뒤 인코딩한 결과를 메모리에서 비교했다. 여덟 건 모두 후보 WebP와 파일 바이트 및 RGBA가 일치한다. transparent_margin_ltrb_px는 WebP에서 알파가 1 이상인 픽셀 바깥의 완전 투명 여백을 좌·상·우·하 순으로 적었다. 일부는 요청한 10%보다 좁지만 최종 여백이 최소 40px이고 실제 대상의 잘림은 보이지 않는다. 판정의 근거는 현재 파일 해시이며 배포 시 동일성을 다시 확인해야 한다.",
+  "items": [
+    {
+      "word": "close",
+      "meaning": "닫다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/close.png",
+      "source_png_sha256": "857742d24117b44326c4acafd60d2df30ef8f22030627ace76e36e2b4516e0cf",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/close.webp",
+      "input_sha256": "787da2cff56177025e70401dfe2bee08cbe14681353ed3819ec4ad645d48558f",
+      "runtime_sha256": "787da2cff56177025e70401dfe2bee08cbe14681353ed3819ec4ad645d48558f",
+      "verdict": "PASS",
+      "reason": "문이 열린 왼쪽은 문짝과 문틀 사이에 푸른 세로 틈이 있다. 같은 수달이 앞발로 손잡이를 밀어 오른쪽에서는 그 틈이 닫혔다. 열린 물건이나 가까운 거리와 구별되고 climb·slow·bright와 함께 제시해도 동작이 다르다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "문이 열린 왼쪽은 문짝과 문틀 사이에 푸른 세로 틈이 있다. 같은 수달이 앞발로 손잡이를 밀어 오른쪽에서는 그 틈이 닫혔다. 열린 물건이나 가까운 거리와 구별되고 climb·slow·bright와 함께 제시해도 동작이 다르다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "편집 대상의 갈색 문과 두 면의 홈, 오른쪽 노란 손잡이를 유지한다. 수달의 청색 몸통과 밝은 입가, 문 윗부분의 얕은 명암이 둥근 평면 카드에 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "두 장면에서 앞발 끝이 손잡이와 맞닿고 그 원형이 식별된다. 열린 문짝의 위아래 변이 같은 방향으로 기울고 닫힌 뒤에는 문틀 안에 나란히 들어간다. 꼬리와 발이 문에 묻히지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "가로 두 장면을 같은 크기로 놓아 밝고 어두운 140·145px 모두에서 사라지는 푸른 문틈과 진행 방향이 보인다. 노란 테두리는 닫힌 쪽에만 있다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "꼬리·문 아래 모서리·오른쪽 위 강조선까지 최종 표시본에 들어온다. 문틈과 손잡이 경계가 축소 후에도 날카롭다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 수달과 무표기 문이다. 진행 화살표 외에는 동작을 짚는 빛살만 있고 사람 얼굴·글자·숫자·연산자·상표가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        48,
+        71,
+        40,
+        81
+      ]
+    },
+    {
+      "word": "collect",
+      "meaning": "모으다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/collect.png",
+      "source_png_sha256": "7087c51b0f6669bb614fa8788e14b6fe3cba659fa73ae1730fdaefb081dc432a",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/collect.webp",
+      "input_sha256": "baf5ea12aafb3655566f55337f2b728e97962eb71c8a7071e3811c85cc608dab",
+      "runtime_sha256": "baf5ea12aafb3655566f55337f2b728e97962eb71c8a7071e3811c85cc608dab",
+      "verdict": "PASS",
+      "reason": "처음에는 빈 바구니 앞 잔디에 같은 종류의 도토리가 흩어져 있다. 같은 다람쥐 앞의 바구니가 다음 장면에 차고 바닥은 비었다. 하나를 가리키는 선택과 다르며 call·come과도 구별된다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "처음에는 빈 바구니 앞 잔디에 같은 종류의 도토리가 흩어져 있다. 같은 다람쥐 앞의 바구니가 다음 장면에 차고 바닥은 비었다. 하나를 가리키는 선택과 다르며 call·come과도 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "갈색 외곽선과 주황색 다람쥐, 황갈색 바구니와 잔디의 넓은 색면이 밝은 윗면과 함께 반복된다. 개념 하나를 보여 주는 평면 장면이다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "위쪽 앞발 바로 아래 도토리는 한 개의 몸통과 갓에서 꼭지가 두 개 솟는다. 위에 흩어진 온전한 몸통은 세 개인데 아래 바구니에서는 앞·뒤·좌·우 네 갓이 구분된다. 서로 붙은 꼭지를 정리하고 같은 도토리들이 이동했다는 전후 대응을 맞춰야 한다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 크기에서 흩어진 여러 도토리, 빈 바구니와 아래 채워진 한 바구니가 먼저 보인다. 전체를 모은 동작은 낱알 수를 세지 않아도 전달된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "화살표, 잔디 끝, 꼬리와 손잡이가 양쪽 파일에 보인다. 앞쪽 도토리의 겹친 꼭지는 원본부터 있는 형태로 축소 변환의 절단이 아니다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "다람쥐와 일반 바구니에 상표와 문구가 없다. 손잡이 밑 획은 짜임 무늬이고 글자나 산술 기호는 보이지 않는다. 사람 얼굴도 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        60,
+        67,
+        56,
+        47
+      ]
+    },
+    {
+      "word": "college",
+      "meaning": "대학",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/college.png",
+      "source_png_sha256": "3d06729125de108753464a89efddee25719c06e485713887b932e84ad04761b8",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/college.webp",
+      "input_sha256": "ff344d1bbdb97293c1faa3b45988a8f1d3485bb1d3655c29d8c781463d13df55",
+      "runtime_sha256": "ff344d1bbdb97293c1faa3b45988a8f1d3485bb1d3655c29d8c781463d13df55",
+      "verdict": "PASS",
+      "reason": "여러 동이 붙은 캠퍼스 건물 앞에 사각모와 술, 학위 가운, 두루마리를 든 졸업 동물이 보인다. 함께 표시되는 come·kick·short와 구분되고 건물만 그릴 때의 학교·도서관 혼동이 줄었다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "여러 동이 붙은 캠퍼스 건물 앞에 사각모와 술, 학위 가운, 두루마리를 든 졸업 동물이 보인다. 함께 표시되는 come·kick·short와 구분되고 건물만 그릴 때의 학교·도서관 혼동이 줄었다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "뒤쪽의 푸른 지붕과 밝은 벽, 앞의 남색 가운과 노란 술이 서로 다른 큰 색면으로 읽힌다. 단순화한 채광과 둥근 동물 윤곽이 카드 기준과 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "두 귀와 모자의 위치가 이어지며 술은 왼쪽 모서리에 걸리고 오른쪽 발은 학위증 뒤에 연결된다. 앞은 상반신으로 마감한 구도다. 가운 밑선이 수평으로 끝나지만 학위증과 양 소매를 잘라내지 않고 건물 입구와 탑도 읽힌다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 축소 규격에서 건물 전체 형태와 전경의 각모·졸업장이 함께 남는다. 작은 창문을 세거나 깃발의 모양만 찾아야 뜻을 알 수 있는 구성이 아니다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "깃대 꼭대기부터 가운의 원래 하단선까지 투명 영역 안에 보존된다. 창틀, 술과 리본이 변환 뒤에도 분리된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "평범한 강아지와 단일 건물군이다. 실존 학교명이나 휘장, 학위증 글자와 숫자, 사람 얼굴, 연산자는 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        58,
+        45,
+        50
+      ]
+    },
+    {
+      "word": "come",
+      "meaning": "오다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/come.png",
+      "source_png_sha256": "a62db2843c6b83d3d907dc6b5202b2f0aac92559a2f689dedd56630b7b760a2a",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/come.webp",
+      "input_sha256": "2828aab4ed4c36d3be4990f0b2278d744fff63620904abe3890d4447b0011db1",
+      "runtime_sha256": "2828aab4ed4c36d3be4990f0b2278d744fff63620904abe3890d4447b0011db1",
+      "verdict": "PASS",
+      "reason": "오른쪽에서 부르는 개를 기준으로 왼쪽 고양이가 두 장면 사이에 멀리서 바로 곁으로 이동한다. 줄무늬와 색이 유지되고 거리 차이가 크다. call과 같은 평가에서도 돌아보기와 실제 접근을 구별할 수 있다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "오른쪽에서 부르는 개를 기준으로 왼쪽 고양이가 두 장면 사이에 멀리서 바로 곁으로 이동한다. 줄무늬와 색이 유지되고 거리 차이가 크다. call과 같은 평가에서도 돌아보기와 실제 접근을 구별할 수 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "갈색 개와 회색 줄무늬 고양이가 위아래 같은 쪽에 놓인다. 밝은 배와 볼, 짙은 둥근 외곽선과 녹색 땅의 평면 구성이 일치한다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "상하 두 장면 모두 개가 왼쪽으로 앞발 하나를 뻗은 채 가슴 아래에도 곧게 선 앞발 두 개가 나란히 그려졌다. 엉덩이 옆 접힌 뒷다리는 따로 보인다. 부르는 개의 어깨에서 앞다리가 셋으로 읽힌다. 내민 한 발과 지면에 닿는 한 앞발의 연결을 분명히 해야 한다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 배경의 140·145px에서 떨어진 두 잔디 받침이 하나로 이어지고 고양이가 부르는 쪽에 닿는 차이가 보인다. 이동 전후를 읽는 데 발가락의 세부가 필요하지 않다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "고양이의 왼쪽 속도선, 두 동물의 귀와 꼬리가 모두 여백 안에 남는다. 개의 발 형태는 원본과 표시본에서 같다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 줄무늬 고양이와 얼룩 강아지의 장면이다. 두 속도선은 달리는 고양이 뒤 같은 방향에 놓여 운동 표시로 읽힌다. 사람·문자·숫자·수학식·브랜드 표식은 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        55,
+        51,
+        48,
+        56
+      ]
+    },
+    {
+      "word": "company",
+      "meaning": "회사",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/company.png",
+      "source_png_sha256": "a8fcc9ad627a42c4429d5b58719cb5fafbc77c4262c78e798be8add5c36a980e",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/company.webp",
+      "input_sha256": "02362d17d7a31b384a0816b9f2c04af1de0ed4999a31e29bc3901af52b6eed65",
+      "runtime_sha256": "02362d17d7a31b384a0816b9f2c04af1de0ed4999a31e29bc3901af52b6eed65",
+      "verdict": "PASS",
+      "reason": "한 건물 안 같은 탁자에서 자료를 든 곰, 노트북을 쓰는 두 동물과 서류를 쓰는 여우가 함께 일한다. 친구 모임이나 한 도시 전경을 보여 주는 city와 달리 일하는 조직이 초점이다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "한 건물 안 같은 탁자에서 자료를 든 곰, 노트북을 쓰는 두 동물과 서류를 쓰는 여우가 함께 일한다. 친구 모임이나 한 도시 전경을 보여 주는 city와 달리 일하는 조직이 초점이다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "청색 건물과 연한 실내의 넓은 면이 창틀로 구획된다. 위쪽 유리의 같은 방향 반사광과 둥근 직원들의 단순한 음영이 평면 카드에 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "곰이 든 종이와 제시하는 팔, 양 노트북의 화면과 책상, 여우가 쥔 필기구·종이의 관계가 보인다. 귀와 인접 소품이 접해도 얼굴이나 주된 손동작을 가리지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 크기에서 사무실 창이 외벽보다 넓은 영역을 차지한다. 동물 네 명과 노트북·공유 탁자가 보이며 벽의 작은 막대 그림만으로 회사를 추측할 필요가 없다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "지붕과 양 화단의 끝이 보존된다. 밝은 바탕과 어두운 바탕에서 건물 외곽과 큰 창 내부가 모두 분리된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴 대신 동물 직원이 나온다. 세 막대는 보고 자료로 읽히며 차트에 수치나 글자가 없고, 문서와 입구에도 상표·회사명이 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        61,
+        63,
+        60,
+        48
+      ]
+    },
+    {
+      "word": "compute",
+      "meaning": "계산하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/compute.png",
+      "source_png_sha256": "f6516f2b8969843f6b6c95fda33159c673ae59d72781a2509b9332ac770f681d",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/compute.webp",
+      "input_sha256": "bfee3b1b190c731bb90114bccc3e51b2b55f8a63706396d60b59aa0a536c4e39",
+      "runtime_sha256": "bfee3b1b190c731bb90114bccc3e51b2b55f8a63706396d60b59aa0a536c4e39",
+      "verdict": "PASS",
+      "reason": "파란 동물 앞에서 빨강 세 개, 노랑 두 개가 두 접시에 있다가 한 접시에 같은 색별 개수 그대로 다섯 개로 합쳐진다. 아래에서 동물이 합친 묶음을 지목한다. 결과만 제시한 상태나 use의 도구 사용과 구분된다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "파란 동물 앞에서 빨강 세 개, 노랑 두 개가 두 접시에 있다가 한 접시에 같은 색별 개수 그대로 다섯 개로 합쳐진다. 아래에서 동물이 합친 묶음을 지목한다. 결과만 제시한 상태나 use의 도구 사용과 구분된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "푸른 몸과 크림색 볼, 둥근 앞발이 두 장면에서 유지된다. 두 색 구슬의 왼쪽 위 반사광과 접시 아래의 옅은 푸른 음영이 같은 방향이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "두 장 모두 발이 탁자 윗면에 놓인다. 아래의 다른 앞발이 결과 그릇 쪽으로 뻗어 구슬을 가리지 않는다. 구슬의 윗부분과 앞열 윤곽이 각각 분리되고 결과 쪽의 붉은 강조선이 접시를 따라 읽힌다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 배경의 140·145px에서 두 접시와 하나의 접시, 각각 세 개와 두 개, 결과 다섯 개가 구별된다. 색과 배열이 유지되어 합산을 작은 표정 단서 없이 읽을 수 있다."
+        },
+        "delivery": {
+          "verdict": "HOLD",
+          "evidence": "원본의 회백색 반투명 얼룩이 두 탁자 사이, 진행 화살표 아래에서 결과 접시 주변으로 불규칙하게 이어진다. 512px WebP를 검은 바탕에 놓아도 남고 윤곽에서 20px 이상 떨어진 (267,318)의 RGBA가 (227,227,227,37)이다. 흰 강조선 바깥의 안개 형태로 남은 알파 잔여가 있어 납품을 보류한다. 두 후보의 변환 자체는 동일하게 재현된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "개수를 실제 구슬로 제시하며 산술식·등호·숫자 글자가 없다. 진행 화살표와 결과선만 사용하고 사람이나 타사 표식은 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "word": "congratulate",
+      "meaning": "축하하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/congratulate.png",
+      "source_png_sha256": "0e32912680721c3dd495e17a5ba3bf9dde91b79ba23153c4c5e95eca397fd0cc",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/congratulate.webp",
+      "input_sha256": "3c9d0d442f9107c6b15727a8492d01d53c18931eee8e635930476bc5e65422e8",
+      "runtime_sha256": "3c9d0d442f9107c6b15727a8492d01d53c18931eee8e635930476bc5e65422e8",
+      "verdict": "PASS",
+      "reason": "사자가 메달과 우승컵을 들고 오른쪽 토끼가 몸을 사자 쪽으로 돌려 손뼉을 친다. 박수 쪽에만 강조선이 더해져 수상한 자신과 축하하는 상대가 구별된다. call·come처럼 먼 상대를 부르거나 접근하는 행동과 다르다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "사자가 메달과 우승컵을 들고 오른쪽 토끼가 몸을 사자 쪽으로 돌려 손뼉을 친다. 박수 쪽에만 강조선이 더해져 수상한 자신과 축하하는 상대가 구별된다. call·come처럼 먼 상대를 부르거나 접근하는 행동과 다르다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "사자의 주황 갈기와 금색 상, 토끼의 파란 옷이 두 장면 내내 유지된다. 큰 곡면과 얇은 명암을 써 평면 캐릭터와 상이 한 장면에 묶인다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "목의 리본과 메달이 이어지고 사자의 앞발이 컵 받침 쪽을 지지한다. 아래 토끼의 두 앞발은 사자를 향해 나란히 맞닿으며, 박수선은 얼굴과 손을 가리지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 크기에서 트로피가 수상의 근거로 남고 상대를 향해 기울어진 토끼와 박수 동작이 드러난다. 진행 화살표와 강조 외곽이 수상자와 축하하는 쪽 사이를 구별한다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "위 트로피의 강조선과 아래 토끼의 양 발, 각각의 받침까지 남는다. 접촉한 두 앞발의 어두운 선이 표시본에서도 유지된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 토끼와 사자의 수상 장면으로 메달에는 별 하나만 있다. 문구·순위 숫자·상표·사람 얼굴과 추가 축하 패널은 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        50,
+        68,
+        44
+      ]
+    },
+    {
+      "word": "cool",
+      "meaning": "시원한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/cool.png",
+      "source_png_sha256": "a4b9ffdb0e23dc43f71f04a4c91c7928151c042c7b6a5885395a26579c56625a",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/cool.webp",
+      "input_sha256": "9aa9074a21e951e1019340fe147bb470ed3ddc34774872150238e4dea14f1cd0",
+      "runtime_sha256": "9aa9074a21e951e1019340fe147bb470ed3ddc34774872150238e4dea14f1cd0",
+      "verdict": "PASS",
+      "reason": "왼쪽 고양이는 해 아래 땀을 흘리고 오른쪽에서는 같은 고양이가 부채 바람을 맞으며 편하게 웃는다. afternoon의 시간대나 good의 긍정 평가와 달리 더위에서 벗어나는 이유와 결과가 연결된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "왼쪽 고양이는 해 아래 땀을 흘리고 오른쪽에서는 같은 고양이가 부채 바람을 맞으며 편하게 웃는다. afternoon의 시간대나 good의 긍정 평가와 달리 더위에서 벗어나는 이유와 결과가 연결된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "주황과 흰색 털, 밝은 얼굴, 지면 그림자가 양쪽에 일관된다. 좌측 주황 열기와 우측 파란 부채의 평면 색 대비가 분명하다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "부채를 감싼 앞발과 그 아래로 나온 손잡이 끝이 연결되고 반대 앞발은 땅에 닿는다. 얼굴 무늬와 꼬리 줄무늬가 유지되며 바람선은 눈을 가리지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "각 화면에서 땀방울, 열기, 부채와 편안해진 표정이 읽힌다. 오른쪽 테두리가 결과 한쪽만 감싸고 가운데 화살표가 장면 진행을 보여 준다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "해와 오른쪽 강조 틀이 끝까지 들어가며 파란 바람선이 최종 투명 배경에서 유지된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 고양이와 부채가 등장한다. 태양의 물결과 푸른 바람선은 온도를 보여 주는 장면 단서다. 글자·숫자·수식·사람 얼굴·상표가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        48,
+        91,
+        45,
+        68
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/close.png",
+      "sha256": "857742d24117b44326c4acafd60d2df30ef8f22030627ace76e36e2b4516e0cf"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/close.webp",
+      "sha256": "787da2cff56177025e70401dfe2bee08cbe14681353ed3819ec4ad645d48558f"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.png",
+      "sha256": "7087c51b0f6669bb614fa8788e14b6fe3cba659fa73ae1730fdaefb081dc432a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.webp",
+      "sha256": "baf5ea12aafb3655566f55337f2b728e97962eb71c8a7071e3811c85cc608dab"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/college.png",
+      "sha256": "3d06729125de108753464a89efddee25719c06e485713887b932e84ad04761b8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/college.webp",
+      "sha256": "ff344d1bbdb97293c1faa3b45988a8f1d3485bb1d3655c29d8c781463d13df55"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.png",
+      "sha256": "a62db2843c6b83d3d907dc6b5202b2f0aac92559a2f689dedd56630b7b760a2a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.webp",
+      "sha256": "2828aab4ed4c36d3be4990f0b2278d744fff63620904abe3890d4447b0011db1"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/company.png",
+      "sha256": "a8fcc9ad627a42c4429d5b58719cb5fafbc77c4262c78e798be8add5c36a980e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/company.webp",
+      "sha256": "02362d17d7a31b384a0816b9f2c04af1de0ed4999a31e29bc3901af52b6eed65"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.png",
+      "sha256": "f6516f2b8969843f6b6c95fda33159c673ae59d72781a2509b9332ac770f681d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.webp",
+      "sha256": "bfee3b1b190c731bb90114bccc3e51b2b55f8a63706396d60b59aa0a536c4e39"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/congratulate.png",
+      "sha256": "0e32912680721c3dd495e17a5ba3bf9dde91b79ba23153c4c5e95eca397fd0cc"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/congratulate.webp",
+      "sha256": "3c9d0d442f9107c6b15727a8492d01d53c18931eee8e635930476bc5e65422e8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/cool.png",
+      "sha256": "a4b9ffdb0e23dc43f71f04a4c91c7928151c042c7b6a5885395a26579c56625a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/cool.webp",
+      "sha256": "9aa9074a21e951e1019340fe147bb470ed3ddc34774872150238e4dea14f1cd0"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/close.png",
+      "sha256": "a98b3e998b30b9142b6278a85a1af6d573636cd4e1b536345ddff34784d1bff3"
+    }
+  ]
+}

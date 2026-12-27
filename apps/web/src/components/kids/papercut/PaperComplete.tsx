@@ -8,6 +8,8 @@
 // 16차 표 5: 가운데 책 표지는 그림을 못 읽으면 다음 실제 표지(오늘의 책 · 그림 산책 · 코스 책 다른 쪽)로 넘어가고, 다 없을 때만 덮인 책 그림.
 'use client'
 import Link from 'next/link'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
+import { reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
 import type { PaperCompleteProps } from './contracts'
 import { activityWords } from '../contracts'
 import { CutPaper } from './CutPaper'
@@ -111,9 +113,9 @@ export function PaperTodayGrowth({ kinds }: { kinds: readonly string[] }) {
  * 책 쪽들에서 표지 후보를 뽑는다. 낱말 그림을 무대 위에 올리는 쪽(wordArt — 섬 2 책)의 그림은 빈 무대 배경이라 표지가 되지 않는다(27차 /dev/play-day 빈 표지).
  * 그런 쪽은 그 쪽 낱말의 종이 그림(WORD_ART)을 후보로 쓰고, 없으면 건너뛴다 — 다 없으면 덮인 책 그림이 선다.
  */
-type CoverWord = { word: string; picture?: { src: string; x: number; y: number; columns: number; rows: number } }
-export function bookPageCovers(pages: readonly { image: string; wordArt?: boolean; words?: readonly CoverWord[] }[], flat: (src: string) => string, table: Readonly<Record<string, string>> = WORD_ART): string[] {
-  return pages.flatMap(page => page.wordArt ? (page.words ?? []).flatMap(w => { const src = wordArt(w.word, true, table) ?? (w.picture ? spriteCell(w.picture, flat) : null); return src ? [src] : [] }) : page.image ? [flat(page.image)] : [])
+type CoverWord = { word: string; ko?: string; picture?: { src: string; x: number; y: number; columns: number; rows: number } }
+export function bookPageCovers(pages: readonly { image: string; line?: { text: string }; wordArt?: boolean; words?: readonly CoverWord[] }[], flat: (src: string) => string, table: Readonly<Record<string, string>> = WORD_ART): string[] {
+  return pages.flatMap((page, index) => page.wordArt ? (page.words ?? []).flatMap(w => { const picture = reviewedPhonicsWordPicture(w).picture; const src = wordArt(w.word, true, table) ?? (picture ? picture.columns === 1 && picture.rows === 1 ? flat(picture.src) : spriteCell(picture, flat) : null); return src ? [src] : [] }) : page.image ? [flat(reviewedStoryImage(page.image, index, page.line?.text ?? ''))] : [])
 }
 
 /** 낱말 그림판(가로세로 칸)의 한 칸을 표지 후보 주소로 — 주소 뒤 #cell=x,y,가로칸,세로칸(그림 파일 받기에는 영향이 없다) */

@@ -1,0 +1,89 @@
+{
+  "round": 33,
+  "scope": "Local current factory 30 units/150 courses/30 quizzes and client picture rendering; no DB publication verification",
+  "physical_empty_original_bindings": 195,
+  "physical_empty_sources_unchanged": true,
+  "reused_display_bindings": 57,
+  "unresolved_display_bindings": 138,
+  "new_image_files": 0,
+  "image_generation_calls": 0,
+  "independent_candidates_reviewed": 76,
+  "accepted_both_models": 57,
+  "not_accepted": 19,
+  "failed_candidates": 2,
+  "independent_review_pending": 0,
+  "source_meaning_and_original_coords_required": true,
+  "production_data_and_answers_unchanged": true,
+  "affected_local_reference_occurrences": 919,
+  "learning_reference_occurrences": 817,
+  "assessment_reference_occurrences": 102,
+  "affected_local_courses": 146,
+  "affected_local_activities": 442,
+  "affected_local_quizzes": 29,
+  "new_art_required": 24,
+  "context_design_first": 114,
+  "remaining": "art-src/game/phonics-reuse-r33/remaining.json",
+  "remaining_classification": "Implementation triage, not independent approval of new drawings",
+  "delivery": "art-src/game/phonics-reuse-r33/delivery.json",
+  "app_reviews": [
+    "art-src/game/phonics-reuse-r33/judge/sol-app.json",
+    "art-src/game/phonics-reuse-r33/judge/terra-app.json"
+  ],
+  "app_scope": "57 reused pictures through real KidsFigure; 8 selected authored activity views; book check limited to one resumed page, not whole book/whole activity artwork compliance",
+  "verification": {
+    "browser_configurations": 60,
+    "failures": 0,
+    "page_errors": 0,
+    "unexpected_missing": 0,
+    "network_writes": 0,
+    "unit_component_tests": 29,
+    "review_gate_tests": 2,
+    "web_typecheck": "PASS",
+    "eslint_errors": 0,
+    "existing_img_warnings": 5,
+    "ai_style_findings": 0,
+    "evidence": "output/phonics-reuse/r33/browser/results.json",
+    "fixture_only": true,
+    "authenticated_or_live_save_verified": false,
+    "microphone_recording_verified": false
+  },
+  "existing_nonempty_findings": [
+    {
+      "word": "kick",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "FOLLOW_UP_REQUIRED",
+      "reason": "Independent app reviewer found existing human faces in this out-of-scope nonempty picture; not accepted as part of the 57 reused bindings. Inventory/reuse alternatives before deciding any new drawing."
+    },
+    {
+      "word": "pick",
+      "picture": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "status": "FOLLOW_UP_REQUIRED",
+      "reason": "Independent app reviewer found existing human faces in this out-of-scope nonempty picture; not accepted as part of the 57 reused bindings. Inventory/reuse alternatives before deciding any new drawing."
+    }
+  ],
+  "weekly_usage": {
+    "used_percent": 25,
+    "window_minutes": 10080,
+    "stop_threshold_percent": 80
+  },
+  "not_performed": [
+    "DB writes",
+    "Storage writes",
+    "main integration",
+    "push",
+    "other worktree modifications"
+  ],
+  "existing_image_files_modified": 0
+}

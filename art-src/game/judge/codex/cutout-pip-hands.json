@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2 (exact subvariant unavailable)",
+    "at": "2026-12-26T08:36:06.142303+00:00",
+    "questions": [
+      "fingers",
+      "mirror_pair",
+      "wrist_disc",
+      "color_match",
+      "size_fit",
+      "pip_canon",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/_wip/pip/hands-out/arm-lower-l.png": "36af2909f1b99cbc0484a894771437a62e0b4a451f8777df571f7c2e24b42299",
+      "cutout/_wip/pip/hands-out/arm-lower-r.png": "86762daebc11537a3faf3bd3ee1e6c827d144e4b59f333cfa5e3e619e5a602b7",
+      "cutout/_wip/pip/hands-out/hand-l.png": "b3c852515c2a8c1d803b9103897af9eb52515041a6f0cd072dc767e80804a9d4",
+      "cutout/_wip/pip/hands-out/hand-r.png": "32b8a06d464279b8bbf7d234900bd40fd780c13c52ff67a791279c2b4a9b60d3",
+      "cutout/_wip/pip/hands-out/rig.json": "e937568bfe26fb7429572c26a0281ca57c3cf041f0d0f0ccf3ff9215e95c8699"
+    },
+    "attachments_sha256": {
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\pip\\hands-out\\_assembled.png": "5a02b1f1021b76fab6de3860187cf139cf057bdb24bccb659b8fe9df7856645c",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\pip\\hands-out\\_assembled-hands.png": "062699a769a9c32050675c3571793ac693fadf862014accfcbb1e61675b152ca",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\pip\\hands-out\\hand-l.png": "b3c852515c2a8c1d803b9103897af9eb52515041a6f0cd072dc767e80804a9d4",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\pip\\hands-out\\hand-r.png": "32b8a06d464279b8bbf7d234900bd40fd780c13c52ff67a791279c2b4a9b60d3",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+    },
+    "mode": "independent ChatGPT/Codex session; CLI blocked by OS access denied"
+  },
+  "verdict": "pass",
+  "checks": {
+    "fingers": true,
+    "mirror_pair": true,
+    "wrist_disc": true,
+    "color_match": true,
+    "size_fit": true,
+    "pip_canon": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "좌우 독립 손에 둥근 엄지 하나와 아래쪽 손가락 세 개가 각각 보이고 엄지가 바깥을 향한다. 확대 조립에서 팔 끝과 손목 원이 틈 없이 겹치며 색과 종이 섬유결도 팔과 유사하고 폭이 알맞다. 좌우 세 아가미·녹색 비니와 노란 장식·노란 상의·나침반·남색 반바지·굽은 꼬리가 정본과 일치한다. 손을 밝고 어두운 배경에 각각 4배 확대했을 때 손가락 끝의 엷은 분홍색 가장자리 하이라이트는 보이나 시각적으로 분리된 흰 테나 청록 띠 또는 잘림은 보이지 않는다.",
+  "seen": [
+    "pip/hands-out/_assembled.png",
+    "pip/hands-out/_assembled-hands.png",
+    "pip/hands-out/hand-l.png",
+    "pip/hands-out/hand-r.png",
+    "ref/ref-pip.png",
+    "hand edge views on dark/light backgrounds (4x)"
+  ]
+}

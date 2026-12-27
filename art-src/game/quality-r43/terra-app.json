@@ -1,0 +1,415 @@
+{
+  "input_sha256": "c2029498cbb530a909c9f0f36e907682bb1cd2947469e63174948e9a0856fb54",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "artwork_connection": {
+    "verdict": "PASS",
+    "findings": [
+      "승인된 sing·hike WebP가 낱말 매핑과 실제 수업에서 보이며 각각 노래와 산행으로 식별된다.",
+      "초기 ring→sing 및 bike→hike는 한 글자 바꾸기 활동의 전후 상태다."
+    ]
+  },
+  "screen_verdict": "HOLD",
+  "screen_findings": [
+    "세 수업의 완료 상태에서 밝은 노란 사각형 다음 버튼이 종이·금속 재료의 나머지 화면에 비해 평면적이고 시각적으로 분리되어 R41 전체 통합 완성도 기준에 미달한다."
+  ],
+  "gallery": [
+    {
+      "word": "borrow",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-borrow-1.jpg",
+        "output/course-r43/priority/1180-borrow-1.jpg"
+      ]
+    },
+    {
+      "word": "compute",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-compute-1.jpg",
+        "output/course-r43/priority/1180-compute-1.jpg"
+      ]
+    },
+    {
+      "word": "fail",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-fail-1.jpg",
+        "output/course-r43/priority/1180-fail-1.jpg"
+      ]
+    },
+    {
+      "word": "hope",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-hope-1.jpg",
+        "output/course-r43/priority/1180-hope-1.jpg"
+      ]
+    },
+    {
+      "word": "like",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-like-1.jpg",
+        "output/course-r43/priority/1180-like-1.jpg"
+      ]
+    },
+    {
+      "word": "print",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-print-1.jpg",
+        "output/course-r43/priority/1180-print-1.jpg"
+      ]
+    },
+    {
+      "word": "sale",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-sale-1.jpg",
+        "output/course-r43/priority/1180-sale-1.jpg"
+      ]
+    },
+    {
+      "word": "history",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-history-1.jpg",
+        "output/course-r43/priority/1180-history-1.jpg"
+      ]
+    },
+    {
+      "word": "old",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-old-1.jpg",
+        "output/course-r43/priority/1180-old-1.jpg"
+      ]
+    },
+    {
+      "word": "hold",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-hold-1.jpg",
+        "output/course-r43/priority/1180-hold-1.jpg"
+      ]
+    },
+    {
+      "word": "see",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-see-1.jpg",
+        "output/course-r43/priority/1180-see-1.jpg"
+      ]
+    },
+    {
+      "word": "free",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-free-1.jpg",
+        "output/course-r43/priority/1180-free-1.jpg"
+      ]
+    },
+    {
+      "word": "look",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-look-1.jpg",
+        "output/course-r43/priority/1180-look-1.jpg"
+      ]
+    },
+    {
+      "word": "hard",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-hard-1.jpg",
+        "output/course-r43/priority/1180-hard-1.jpg"
+      ]
+    },
+    {
+      "word": "hurry",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-hurry-1.jpg",
+        "output/course-r43/priority/1180-hurry-1.jpg"
+      ]
+    },
+    {
+      "word": "power",
+      "verdict": "PASS",
+      "scope": "지정 수업의 해당 그림 표시만",
+      "captures": [
+        "output/course-r43/priority/1024-power-1.jpg",
+        "output/course-r43/priority/1180-power-1.jpg"
+      ]
+    }
+  ],
+  "issues": [
+    "완료 상태의 다음 버튼 재료 통합 미흡.",
+    "paper-course-material.css 마지막 두 SVG margin 선택자는 data-book-art=story 제한이 없어 다른 책에도 적용될 가능성이 있다. 실제 다른 책 표시 영향은 미검증.",
+    "borrow 및 compute 캡처에는 대상 외 보기 중 빈 칸이 보인다. gallery 대상 그림 표시 PASS는 활동 전체 PASS가 아니다."
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/adopt/changes/1024-hike-1.jpg",
+      "sha256": "ab7e63f34603947b731509483f3b7f10c48ae3d4e78b3eae25fe784cce1f8bef"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-hike-retry.jpg",
+      "sha256": "3ef9cda8067272813b1d8ac98e41feb754e5dd4437a274e56687584ed72043f8"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-hike-solved.jpg",
+      "sha256": "6d0b6b312ef42626e661c5e45260fa3202d27bf5a6b2bcc167f4f4adef7f6b29"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-sing-1.jpg",
+      "sha256": "9c16bb99b15ba80fe9555bb90b01ffccde393463560e4a883f5b3f73ec79ca66"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-sing-retry.jpg",
+      "sha256": "e41623493ceeb6743e30d1921fbbbf9e67d31a0346ada8c50eff8f9f72c16c12"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-sing-solved.jpg",
+      "sha256": "87c50da9508f688572a55e23359d144faf01bf3f14eb8dd80c0c7253213391ce"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-sing2-1.jpg",
+      "sha256": "cd2c80082f69e0d2dc55548ca7ce5675dd44283791d55cda60d74cff0d3efa6e"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-sing2-retry.jpg",
+      "sha256": "18d14b151496b890406e99ba322764eb5e01ad3cac3d1ada4f78cef04a828d61"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1024-sing2-solved.jpg",
+      "sha256": "f1e5cf337783f467191029169897615c089906de96d9bd399091b911757d63f9"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-hike-1.jpg",
+      "sha256": "c4301906e2276c71f138035a44ee713891a956049f62d811766623e44254ed63"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-hike-retry.jpg",
+      "sha256": "c98393838d4f3060ef7c9549751393892c3a2aa36e62056c6faa31efc4c9991e"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-hike-solved.jpg",
+      "sha256": "909f5a3a6b3e2bac4b74448685c62c3089471538983e5e6c4359bdaff5933df9"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-sing-1.jpg",
+      "sha256": "5f42c0e95d3167745e7e1f5bbfa81dde6df9451d0f00b49603c14001d7a4f4f4"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-sing-retry.jpg",
+      "sha256": "bd3252333da5b1b076d3d864f575d09055181c4351b3908a65b7bedafdddb080"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-sing-solved.jpg",
+      "sha256": "9ca146fd647a36be4b00fc7f12c73abca636247bfe84106fe5b6658c620e0a01"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-sing2-1.jpg",
+      "sha256": "64f6591f9218b487024b8743e5248e293bed9a1e35581265c0ee6e91193c1369"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-sing2-retry.jpg",
+      "sha256": "948136d87c25e317f82bc87433ca1cd769b024fa20052bfb0b6c0ebd5b584f95"
+    },
+    {
+      "path": "output/course-r43/adopt/changes/1180-sing2-solved.jpg",
+      "sha256": "2906efc21bd390f60b13c407d30a988e8a5d9b8367741be580db918d9699f605"
+    },
+    {
+      "path": "output/course-r43/priority/1024-borrow-1.jpg",
+      "sha256": "80861d7151dc8876a5308fcd5050b5f24900cb552dc01051a0c7036ae8aead33"
+    },
+    {
+      "path": "output/course-r43/priority/1180-borrow-1.jpg",
+      "sha256": "89897f03aa5ca86e8c4d58c38c857f92bc96ef80284fb102d91f4421fe38e3c9"
+    },
+    {
+      "path": "output/course-r43/priority/1024-compute-1.jpg",
+      "sha256": "dd826131fdec1751e0de5d5b3d531d80ca160a17e1317e0c35e2da56197a7879"
+    },
+    {
+      "path": "output/course-r43/priority/1180-compute-1.jpg",
+      "sha256": "4bf6bba2499f877e2119aafbb5535873019f7642c2df0be7b0efe350878e2cac"
+    },
+    {
+      "path": "output/course-r43/priority/1024-fail-1.jpg",
+      "sha256": "d0293ce549e7fec653a1bb3cc9953a460238aadb1ece8e769ef344404b75b9c0"
+    },
+    {
+      "path": "output/course-r43/priority/1180-fail-1.jpg",
+      "sha256": "a989a14b74cc67b397b5b056d50b5411891214ee2b387376e7ae15c376ece48a"
+    },
+    {
+      "path": "output/course-r43/priority/1024-hope-1.jpg",
+      "sha256": "dab7c3c2fe05f8d84331ef74a4097720527b3ba0e4c20ad3292b8fbb2f1db878"
+    },
+    {
+      "path": "output/course-r43/priority/1180-hope-1.jpg",
+      "sha256": "6db418ac52426af463846ef0ae76a550ae1e0b60e7cd15d7c2b1b64c3e7ad6da"
+    },
+    {
+      "path": "output/course-r43/priority/1024-like-1.jpg",
+      "sha256": "f7451e629596dc9a3883720a5aec118f54af2b1d80a338addd793435dca972a0"
+    },
+    {
+      "path": "output/course-r43/priority/1180-like-1.jpg",
+      "sha256": "e923d35a23fa2a344d56af569d7286a4fb9d10f12d3d64f98713583b3c17d863"
+    },
+    {
+      "path": "output/course-r43/priority/1024-print-1.jpg",
+      "sha256": "acfcc1cbd29dae267a20aa13e009f1b73c38f289dfdad2f0ff56152313d3ce2a"
+    },
+    {
+      "path": "output/course-r43/priority/1180-print-1.jpg",
+      "sha256": "146478921d6990706b89f50a0f6c9f517ab48d1b390cbcbf3c84c8ea102c579f"
+    },
+    {
+      "path": "output/course-r43/priority/1024-sale-1.jpg",
+      "sha256": "b81c0ee39d0bad6d8bd0ecafeca04fbbeaa845ea85ad9613edf87fed97040149"
+    },
+    {
+      "path": "output/course-r43/priority/1180-sale-1.jpg",
+      "sha256": "5de25de113efddf1026c9c6096a540e751c6f8f1fa427c15eba6849aa7b65ecd"
+    },
+    {
+      "path": "output/course-r43/priority/1024-history-1.jpg",
+      "sha256": "57cb105e7bc151e68142755dd4ccc47575dbb943929ce739fcc92fabe805b5a7"
+    },
+    {
+      "path": "output/course-r43/priority/1180-history-1.jpg",
+      "sha256": "5510450c26e8056ff08ab91c30bce4a4bcae518b952474b19d19112a0984f77d"
+    },
+    {
+      "path": "output/course-r43/priority/1024-old-1.jpg",
+      "sha256": "66119f6d5e486b52e37a2e4837bab558b78b8bc0e1bbaaed90f359d7d5e2eeca"
+    },
+    {
+      "path": "output/course-r43/priority/1180-old-1.jpg",
+      "sha256": "6cef0a958333f4e11fe7192aaa691783e0afef9616027aa4937183c921c1d628"
+    },
+    {
+      "path": "output/course-r43/priority/1024-hold-1.jpg",
+      "sha256": "caa3a1846a4895f9dba97ba744e9fdbbdba66dafc7c5f6424e0f1fc812711d25"
+    },
+    {
+      "path": "output/course-r43/priority/1180-hold-1.jpg",
+      "sha256": "b892457d03fa285afa03c6140f2b252376cc35733a9107716b791f041c4fc1a7"
+    },
+    {
+      "path": "output/course-r43/priority/1024-see-1.jpg",
+      "sha256": "101128b2c91dabcc5d729da14d6d567955c0b814f8bc72fa728e5a8e61d96e44"
+    },
+    {
+      "path": "output/course-r43/priority/1180-see-1.jpg",
+      "sha256": "62e6b0fdc6fcc98721c8134e822a1c8fff6bd08f3cc9542a977b5ae9b3d52b6e"
+    },
+    {
+      "path": "output/course-r43/priority/1024-free-1.jpg",
+      "sha256": "6914d7ffd348c6cbf8ddb59b23d20a0e7c1647a4611b3ff252cb5d72c43e0a28"
+    },
+    {
+      "path": "output/course-r43/priority/1180-free-1.jpg",
+      "sha256": "297aeb7f4292c1eb52821d4bcbebc0eb0b39562932694dbf86079fdb505c3472"
+    },
+    {
+      "path": "output/course-r43/priority/1024-look-1.jpg",
+      "sha256": "308dc18785d0ea7514f1a7c0a1a87f5274cbfc49ae46a46e3f4878c05a0b04ff"
+    },
+    {
+      "path": "output/course-r43/priority/1180-look-1.jpg",
+      "sha256": "7ac88e1b0e9e2b19eb2134b1f0344b3aabc96aa937ca65f911cda5b61f66dd78"
+    },
+    {
+      "path": "output/course-r43/priority/1024-hard-1.jpg",
+      "sha256": "bc9a9a7ba62bf6850cd00d7ca87be1756267dc6b7a9a625895f285e682e3ccbe"
+    },
+    {
+      "path": "output/course-r43/priority/1180-hard-1.jpg",
+      "sha256": "a7c344561345734c242fddefd5f166a2dae9a3cc9622a28c2b5882bebd7670a5"
+    },
+    {
+      "path": "output/course-r43/priority/1024-hurry-1.jpg",
+      "sha256": "dfd7d7efc4cebfc45f708dd04292a0cc35909d56c8077ea06cad50b3c5fa0a41"
+    },
+    {
+      "path": "output/course-r43/priority/1180-hurry-1.jpg",
+      "sha256": "da4cf6b5e98fc8f9697a7daa6221d1ed172db0812322027d7842bd757eccbb4b"
+    },
+    {
+      "path": "output/course-r43/priority/1024-power-1.jpg",
+      "sha256": "1e7e967bb5bbb4209f4bc0180108aab0c69ffd04665c6d16a2462a944ccc78f3"
+    },
+    {
+      "path": "output/course-r43/priority/1180-power-1.jpg",
+      "sha256": "321bc96ced9039607fda7148b8f5cfb9e175a777192a77e2f38a4ed61fa9b025"
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "84f59049a2d58aeff0fdbd90e86a5216c6a90c6ac648000e091565b7f315dcc2"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "sha256": "878b556f733adf2b7ad2da753687780119b7301d91afea7d4cb264a8d77028ab"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "60eec995c7d5547fe1845af03bbe2b31c74360260eb56c057db3a19a0549a5c4"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r43.generated.json",
+      "sha256": "144b985b7b08d7abf124dcdcc1a75aba4829adfe64323217320314474c5fa732"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "af906342812ee5fde97ffdebf8b023544a55b521bf64981c71980a4a9e296497"
+    },
+    {
+      "path": "art-src/game/quality-r43/sol-art.json",
+      "sha256": "82a3666fd464e9bda5c8c7927eb238e329d2fdb7669e7faef510bdec2195419c"
+    },
+    {
+      "path": "art-src/game/quality-r43/terra-art.json",
+      "sha256": "40ac85bf539419220cb6e2d1c2211a9b53bbe57f892740c818a520753765ec27"
+    },
+    {
+      "path": "art-src/game/quality-r43/unit-audit.json",
+      "sha256": "d5c07c0f083f3e06b48013fc0c9cb5ac28a9a2b1fa6c6bbe93258ab10dc780a4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-material.css",
+      "sha256": "10410c1b4165727608c9b095406457d8e3d0d8cd1d8d36525da86fd5bbf9c564"
+    }
+  ],
+  "reused_art_review": {
+    "path": "art-src/game/quality-r43/terra-art.json",
+    "sha256": "40ac85bf539419220cb6e2d1c2211a9b53bbe57f892740c818a520753765ec27"
+  },
+  "limitations": [
+    "갤러리 16개는 각 대상 그림 표시만 검토했으며 활동 전체 또는 각 그림의 새 품질 승인 아님.",
+    "로컬 브라우저의 정적 캡처 범위이며 실기기·실계정·실제 음성·채점·전체 책은 미검증."
+  ]
+}

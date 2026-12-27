@@ -27,6 +27,7 @@ import { rememberArtRatio } from './guide/ReaderArt'
 import { TodayBookReader } from './guide/TodayBookReader'
 import { GuideStoryMeet } from './guide/GuideStoryMeet'
 import { TodayChoiceArt } from './TodayChoiceArt'
+import { reviewedBookImage, reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import { createPageClock, type PageClock } from '@/lib/play-content/reading-amount'
 import { MORE_QUESTION_COUNT } from '@/lib/play-content/more-books'
 import { clearBookmark, readBookmark, saveBookmark } from '@/lib/play-device/more-bookmark'
@@ -226,13 +227,13 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
       <PapercutRoot screen="activity" className="pt-root">
         <button type="button" className="pc-touch pt-close" aria-label="오늘의 책 닫기" onClick={close}><X size={36} aria-hidden="true" /></button>
         {watching && <PlayWatchStory bookId={book.id} base={todayPick.motion?.videoBase} childId={childId} onEnd={() => { void bookTurn.turn(() => { setWatching(false); if (step === 'read') startClock(book.pages.length) }) }} />}
-        {!watching && step === 'meet' && <PaperStoryMeet words={todayPick.meet ?? []} names={todayPick.meetNames} pages={book.pages} play={src => { void play(src) }} onDone={() => { void bookTurn.turn(() => { startClock(book.pages.length); setStep('read') }) }} />}
+        {!watching && step === 'meet' && <PaperStoryMeet words={todayPick.meet ?? []} names={todayPick.meetNames} pages={book.pages.map((page,index)=>({...page,image:reviewedStoryImage(page.image,index,page.text)}))} play={src => { void play(src) }} onDone={() => { void bookTurn.turn(() => { startClock(book.pages.length); setStep('read') }) }} />}
         {/* 읽어 주기 책은 종이 책 무대에서 문장마다 읽어 준다. 같이·혼자 읽기 방식은 옛 읽기 도구(방식 바꾸기·줄 누르기)를 종이 무대 안에서 그대로 쓴다. */}
         {/* 들으며 읽기(listen_read)도 종이 책 무대 — 이어 읽기 + 불빛 + 모르는 낱말 단추. 기록 방식은 together 그대로. */}
         {!watching && step === 'read' && (mode === 'aloud' || pressWords
           ? <PaperTodayReader key={`${source}-${book.id}`} book={book} childId={childId} onPage={onPage} startPage={current.startPage} onFinish={finishReading} pressWords={pressWords} />
           : <div className="pt-classic-reader"><TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage} onFinish={finishReading} /></div>)}
-        {step === 'ask' && question && <PaperTodayAsk question={question} index={answers.length} total={questions.length} picked={picked} shown={shown}
+        {step === 'ask' && question && <PaperTodayAsk displayImage={image => reviewedBookImage(book.pages, image)} question={question} index={answers.length} total={questions.length} picked={picked} shown={shown}
           speaking={playing && activeSrc === question.promptAudio} onReplay={() => void play(question.promptAudio)} onChoose={choose} />}
         {step === 'retell' && retellNode(true)}
         {step === 'done' && (retellDay ? <PaperTodayRetellDone onClose={close} more={moreNode} /> : <PaperTodayDone onClose={close} more={moreNode} />)}
@@ -251,7 +252,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
 
   return <section className="kids-today-book play-guide-flow" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-step={step} data-mode={mode}>
     <button type="button" className="play-guide-close" aria-label="오늘의 책 닫기" onClick={close}><X size={32} /></button>
-    {step === 'meet' && <GuideStoryMeet words={todayPick.meet ?? []} names={todayPick.meetNames} pages={book.pages} play={src => { void play(src) }} onDone={() => { startClock(book.pages.length); setStep('read') }} />}
+    {step === 'meet' && <GuideStoryMeet words={todayPick.meet ?? []} names={todayPick.meetNames} pages={book.pages.map((page,index)=>({...page,image:reviewedStoryImage(page.image,index,page.text)}))} play={src => { void play(src) }} onDone={() => { startClock(book.pages.length); setStep('read') }} />}
     {step === 'read' && <TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage}
       onFinish={finishReading} pressWords={pressWords} />}
     {step === 'ask' && question && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 820, width: '100%' }}>
@@ -261,7 +262,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, island, onRecor
       <div role="group" aria-label="그림 고르기" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
         {question.choices.map(choice => <button key={choice.image} type="button" className="kids-button" aria-label={choice.imageAlt} disabled={!!picked} data-picked={picked === choice.image} data-correct={picked && shown ? choice.image === shown : undefined} style={{ padding: 8, outline: picked && shown && choice.image === shown ? '4px solid #2E7D5A' : undefined }} onClick={() => choose(choice.image)}>
           {picked && shown === choice.image && <Check size={32} aria-hidden />}
-          <TodayChoiceArt image={choice.image} />
+          <TodayChoiceArt image={reviewedBookImage(book.pages, choice.image)} />
         </button>)}
       </div>
       <p aria-live="polite" className="kids-sr">{picked && shown ? (picked === shown ? '맞았어요!' : '이 그림이었어요.') : ''}</p>

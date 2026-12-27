@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-family-trip-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "기준·6쪽과 같은 핍이 왼쪽에서 오른쪽으로 달리고 움직임 선 두 개만 있다. 아가미 한쪽 셋씩, 발은 둥근 콩 모양, 손은 뭉툭하다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25"
+  }
+}

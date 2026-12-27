@@ -4,6 +4,7 @@
 // 계약 판 1 §4: elements.release='dev' 는 개발 환경에서만 읽힌다(dev-release.ts). 앱은 거기에 「테스트 자녀」 조건을 더한다.
 // 표시가 붙은 꾸러미가 아직 없어(2026-12-15 DB 0권) 그 사이에는 「AI 검수까지 끝난 draft」(isDevReviewedDraft)도 같은 조건으로 읽는다 — 표시가 생기면 없앨 것.
 import 'server-only'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
 import { toGuideView, type GuideView } from '@/lib/play-content/guide-view'
@@ -99,7 +100,7 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
     const list = voiceOf(i + 1)
     const clean = (s: string) => s.trim().replace(/\s+/g, ' ')
     const voice = list && clean(list.map(v => v.text).join(' ')) === clean(text) ? list : undefined
-    return { image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text, audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
+    return { image: reviewedStoryImage(ill.url!, i, text), imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text, audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
   })
   const voiced = (page: GuideBookPage) => page.voice ? page.voice.every(s => s.story || s.clear) : !!page.audio
   const twoVoice = !!v2?.sentences.length

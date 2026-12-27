@@ -1,0 +1,949 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "input_sha256": "5f3224a0e8d42d910378e47cd83493a0fe43a4ba08a0862553d6877831eb13b9",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "verdict": "HOLD",
+  "minimum_reference_finish": "HOLD",
+  "production_adopted": false,
+  "scope": "Minimum finish comparison against the exact new user reference. Two candidate assets and real-controller preview of authored buy/come/hurry, 3/4/5 letters, initial/retry/solved at1180x820 normal and1024x768 reduced. Not production adoption, live learning, audio or whole-book acceptance.",
+  "required_axes": {
+    "learning_accuracy": {
+      "verdict": "PASS",
+      "findings": "buy·come·hurry의 3·4·5글자 표적 그림과 조작 글자가 두 화면에서 보이고 필수 내용이 장식에 가려지지 않는다. 실행 결과는 별도 범위다."
+    },
+    "materials": {
+      "verdict": "PASS",
+      "findings": "배경 단독의 겹친 가장자리·화분·책상과 글자 타일의 종이 표면·둥근 테두리는 재료 두께를 나타낸다. 화면 통합은 별도로 평가한다."
+    },
+    "lighting_depth": {
+      "verdict": "HOLD",
+      "findings": "배경의 꽃·연필통은 입체 광원이 있으나, 화면 중심의 buy·come·hurry 낱말 그림은 평면 흰 판 위에 동일한 빛과 접촉 그림자 없이 놓여 첨부의 한 장면으로 이어지는 깊이에 미달한다."
+    },
+    "color_composition": {
+      "verdict": "PASS",
+      "findings": "따뜻한 책상과 초록 테두리·밝은 글자 면의 대비가 있고 3·4·5글자 조작 공간이 확보된다."
+    },
+    "character_object_craft": {
+      "verdict": "HOLD",
+      "findings": "새 배경의 섬유·입체 꽃과 낱말 그림의 작은 굵은 윤곽 평면 동물이 서로 다른 렌더링 깊이로 분리되어, 첨부의 중심 그림과 주변 사물이 공유하는 완성도에 미달한다."
+    },
+    "screen_integration": {
+      "verdict": "HOLD",
+      "findings": "중앙의 거친 흰 다각형 받침과 작은 평면 낱말 그림, 별개로 놓인 분홍 진행 띠가 새 입체 타일·책상과 한 물성으로 묶이지 않는다. 참조의 중심 대상·조작부와 환경이 서로 맞물린 완성도에 미달한다. 정착된 retry 캡처는 initial과 거의 같아 정적 화면만으로 재시도 상태 표현을 확인할 수 없다."
+    },
+    "delivery_originality": {
+      "verdict": "PASS",
+      "findings": "입력·참조·정책·원본/표시·130 소스·20 캡처 SHA가 일치한다. 불투명 배경과 투명 타일을 직접 확인했으며 밝고 어두운 합성에서 두드러진 알파 잔여나 금지 요소는 보이지 않는다."
+    }
+  },
+  "assets": [
+    {
+      "id": "stage-desk-island3-quality-r41",
+      "source_png": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.png",
+      "source_png_sha256": "a3ee832187099b07a791e5da15ef819b5f282bcc7645385de34dece502b75b32",
+      "input_webp": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.webp",
+      "input_sha256": "9dd08426c7df2a16b5aa751a9f5762951ff9bd92aeb6a28fe9a1a03c7f898d8e",
+      "verdict": "PASS",
+      "scope": "자산 단독 재질·가독성 판정; 실제 화면 전체의 새 기준 통과는 아님",
+      "findings": "종이 재질의 넓은 작업판과 입체 가장자리·빛이 보이고 중앙 사용 공간이 확보된다."
+    },
+    {
+      "id": "letter-tile-material-r41",
+      "source_png": "art-src/game/quality-r41/candidates/letter-tile-material-r41.png",
+      "source_png_sha256": "7923c9de0554bba92d127aac1dff6e21ef2816adfbabd2cff438a7f6327074b1",
+      "input_webp": "art-src/game/quality-r41/candidates/letter-tile-material-r41.webp",
+      "input_sha256": "bdb3c392a73e5ddbddee63a6c32540c19b2781753ff3f76228dec35646336a7b",
+      "verdict": "PASS",
+      "scope": "자산 단독 재질·가독성 판정; 실제 화면 전체의 새 기준 통과는 아님",
+      "findings": "밝고 어두운 배경에서 빈 타일의 테두리·종이 면이 보이고 알파 가장자리가 깨끗하다."
+    }
+  ],
+  "capture_names": [
+    "1180x820-normal-baseline-come-initial",
+    "1180x820-normal-candidate-buy-initial",
+    "1180x820-normal-candidate-buy-retry",
+    "1180x820-normal-candidate-buy-solved",
+    "1180x820-normal-candidate-come-initial",
+    "1180x820-normal-candidate-come-retry",
+    "1180x820-normal-candidate-come-solved",
+    "1180x820-normal-candidate-hurry-initial",
+    "1180x820-normal-candidate-hurry-retry",
+    "1180x820-normal-candidate-hurry-solved",
+    "1024x768-reduced-baseline-come-initial",
+    "1024x768-reduced-candidate-buy-initial",
+    "1024x768-reduced-candidate-buy-retry",
+    "1024x768-reduced-candidate-buy-solved",
+    "1024x768-reduced-candidate-come-initial",
+    "1024x768-reduced-candidate-come-retry",
+    "1024x768-reduced-candidate-come-solved",
+    "1024x768-reduced-candidate-hurry-initial",
+    "1024x768-reduced-candidate-hurry-retry",
+    "1024x768-reduced-candidate-hurry-solved"
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.png",
+      "sha256": "a3ee832187099b07a791e5da15ef819b5f282bcc7645385de34dece502b75b32",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.webp",
+      "sha256": "9dd08426c7df2a16b5aa751a9f5762951ff9bd92aeb6a28fe9a1a03c7f898d8e",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41.png",
+      "sha256": "7923c9de0554bba92d127aac1dff6e21ef2816adfbabd2cff438a7f6327074b1",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41.webp",
+      "sha256": "bdb3c392a73e5ddbddee63a6c32540c19b2781753ff3f76228dec35646336a7b",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "1180x820-normal-baseline-come-initial",
+      "word": "come",
+      "state": "initial",
+      "quality_candidate": false,
+      "path": "output/play-quality-r41/preview/1180x820-normal-baseline-come-initial.png",
+      "sha256": "ffd4dd5bd608529861e91bc595e4a9155851ed0ab5937d25efc582d8622f7606"
+    },
+    {
+      "name": "1180x820-normal-candidate-buy-initial",
+      "word": "buy",
+      "state": "initial",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-buy-initial.png",
+      "sha256": "2897da09a7212532c5502acd02ad80a9d0cac37781b631baab8fe66a70039c27"
+    },
+    {
+      "name": "1180x820-normal-candidate-buy-retry",
+      "word": "buy",
+      "state": "retry",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-buy-retry.png",
+      "sha256": "5f80f5a187b03dd3f54f35ffdd03f2f9d01a2d9e55262a7d4449f7ab42a45902"
+    },
+    {
+      "name": "1180x820-normal-candidate-buy-solved",
+      "word": "buy",
+      "state": "solved",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-buy-solved.png",
+      "sha256": "f47f432c99f3a9803106082ffc772d474c3dcad740852b794298445d9883dc5a"
+    },
+    {
+      "name": "1180x820-normal-candidate-come-initial",
+      "word": "come",
+      "state": "initial",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-come-initial.png",
+      "sha256": "6a76bcfdaa31b1b7225a59c93e19d4381f48c147939defdf9093d63165571b1a"
+    },
+    {
+      "name": "1180x820-normal-candidate-come-retry",
+      "word": "come",
+      "state": "retry",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-come-retry.png",
+      "sha256": "42ee055cfe15e60f0e71b5d8d6aeae2f24f640f28600b05b4ad7ccab7950abe0"
+    },
+    {
+      "name": "1180x820-normal-candidate-come-solved",
+      "word": "come",
+      "state": "solved",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-come-solved.png",
+      "sha256": "1e00df4ae707a32dc147c55e0b4fa68d1309787d5c573810c2560be0feced4c7"
+    },
+    {
+      "name": "1180x820-normal-candidate-hurry-initial",
+      "word": "hurry",
+      "state": "initial",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-hurry-initial.png",
+      "sha256": "12829190c0e633293ce81dfd67c1c87b597f5a4ae5fb85f1e1d4c0f3665d8d90"
+    },
+    {
+      "name": "1180x820-normal-candidate-hurry-retry",
+      "word": "hurry",
+      "state": "retry",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-hurry-retry.png",
+      "sha256": "8a6c1788156a4bb34f0d6d7c4016a06e6571c7c217b32b67b4f22bdf4b5bfeff"
+    },
+    {
+      "name": "1180x820-normal-candidate-hurry-solved",
+      "word": "hurry",
+      "state": "solved",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1180x820-normal-candidate-hurry-solved.png",
+      "sha256": "84b38cad2b05f28b94bc3d792900b2c60dd4f3fd30092db62c2b1c06d40d149c"
+    },
+    {
+      "name": "1024x768-reduced-baseline-come-initial",
+      "word": "come",
+      "state": "initial",
+      "quality_candidate": false,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-baseline-come-initial.png",
+      "sha256": "6ae6fdba8ba19d21e038cdb60ba6c0ed9b323b0cc7e0f985590e572c84bddd4d"
+    },
+    {
+      "name": "1024x768-reduced-candidate-buy-initial",
+      "word": "buy",
+      "state": "initial",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-buy-initial.png",
+      "sha256": "94308ba83ba20c1edafbfce26bcab9bdb21a6cd3ada016b7019cf037ef9f8f9c"
+    },
+    {
+      "name": "1024x768-reduced-candidate-buy-retry",
+      "word": "buy",
+      "state": "retry",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-buy-retry.png",
+      "sha256": "4c9d2db61ab16eaff80c168cd75589bfe49ab877e35a2807d87d7ad23ea02f5c"
+    },
+    {
+      "name": "1024x768-reduced-candidate-buy-solved",
+      "word": "buy",
+      "state": "solved",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-buy-solved.png",
+      "sha256": "03850ba4387ee28a39db521d7960a3e5903d0d3c933d79d1f23f9588594c0961"
+    },
+    {
+      "name": "1024x768-reduced-candidate-come-initial",
+      "word": "come",
+      "state": "initial",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-come-initial.png",
+      "sha256": "d80fe198feb7462c747643777cf0d0a6d3e3fdf18b2da5433296fa1d08c4040c"
+    },
+    {
+      "name": "1024x768-reduced-candidate-come-retry",
+      "word": "come",
+      "state": "retry",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-come-retry.png",
+      "sha256": "b5cde4e6e943e6d860e6eeead1cbe3d982bc3485958d216556a9e2a4d39d1011"
+    },
+    {
+      "name": "1024x768-reduced-candidate-come-solved",
+      "word": "come",
+      "state": "solved",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-come-solved.png",
+      "sha256": "f592024aa092dcaf7adcb91026ac0803655f26a3c5bfbdcded8a1eccf155e1f1"
+    },
+    {
+      "name": "1024x768-reduced-candidate-hurry-initial",
+      "word": "hurry",
+      "state": "initial",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-hurry-initial.png",
+      "sha256": "c08f236bd4e061850f55c81f7adc8c08f3e41f8deef2bc287109c188b09723f0"
+    },
+    {
+      "name": "1024x768-reduced-candidate-hurry-retry",
+      "word": "hurry",
+      "state": "retry",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-hurry-retry.png",
+      "sha256": "27bdb2d668de9c97e4a4d50d7a69d3f9f597a1ffe385d206656527383a7ae56d"
+    },
+    {
+      "name": "1024x768-reduced-candidate-hurry-solved",
+      "word": "hurry",
+      "state": "solved",
+      "quality_candidate": true,
+      "path": "output/play-quality-r41/preview/1024x768-reduced-candidate-hurry-solved.png",
+      "sha256": "88389587027e856a0b046047baf3a0ccf6f9cb71a171e3a6ec40b23c31a61516"
+    }
+  ],
+  "app_sources": [
+    {
+      "path": "apps/web/src/app/kids/_data/content-words.ts",
+      "sha256": "ed7f7f1565bcea74ebeb032cc00ed5df73cc1166bea5745e6623aadb03da52d2",
+      "lf_sha256": "ed7f7f1565bcea74ebeb032cc00ed5df73cc1166bea5745e6623aadb03da52d2"
+    },
+    {
+      "path": "apps/web/src/components/kids/Activities.tsx",
+      "sha256": "a471c3141b3b11a43d7fdd4c19e198788b20320e5e899b5610d646503db7ab8a",
+      "lf_sha256": "a471c3141b3b11a43d7fdd4c19e198788b20320e5e899b5610d646503db7ab8a"
+    },
+    {
+      "path": "apps/web/src/components/kids/AudioRecovery.tsx",
+      "sha256": "9b2afe2079c135b65039dc91a47cd77287e47f46e96a5817d587e1fb66116009",
+      "lf_sha256": "9b2afe2079c135b65039dc91a47cd77287e47f46e96a5817d587e1fb66116009"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484",
+      "lf_sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/PaperWord.tsx",
+      "sha256": "0e62541ba02f674954290bdf1da48721b90194138d92d15bc1467007f5875eed",
+      "lf_sha256": "0e62541ba02f674954290bdf1da48721b90194138d92d15bc1467007f5875eed"
+    },
+    {
+      "path": "apps/web/src/components/kids/PlayLocalRecordings.tsx",
+      "sha256": "c7f261472f1c831c6abb61025097ea710f4638912e038bcef5a5e7b499eba794",
+      "lf_sha256": "c7f261472f1c831c6abb61025097ea710f4638912e038bcef5a5e7b499eba794"
+    },
+    {
+      "path": "apps/web/src/components/kids/WordPictureCue.tsx",
+      "sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496",
+      "lf_sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/BookActivity.tsx",
+      "sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67",
+      "lf_sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ChoiceActivity.tsx",
+      "sha256": "455b5a2bcf7f08b82c03a388b65915d736fef434a45013c7d1a61e936a43b0c7",
+      "lf_sha256": "455b5a2bcf7f08b82c03a388b65915d736fef434a45013c7d1a61e936a43b0c7"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ExpandedActivity.tsx",
+      "sha256": "b05a513e2ed113a2426215967632f1e6ea189dee0c4adc0cffff8b307483f516",
+      "lf_sha256": "b05a513e2ed113a2426215967632f1e6ea189dee0c4adc0cffff8b307483f516"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/InitialActivity.tsx",
+      "sha256": "8a8c66f67e21837b220c62ebdb980000facdd21fea4c58a97ce5f543293e7f43",
+      "lf_sha256": "8a8c66f67e21837b220c62ebdb980000facdd21fea4c58a97ce5f543293e7f43"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/LetterFrames.tsx",
+      "sha256": "a65dba1fc11d4648cc0dc685648d47c8de865998316a48bb40946be20ac94fe3",
+      "lf_sha256": "a65dba1fc11d4648cc0dc685648d47c8de865998316a48bb40946be20ac94fe3"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ListenActivity.tsx",
+      "sha256": "e1dc6d62a722b324cc9bb1f8ece14ab762572fa0b30dc6a8722e700b7bf6d50e",
+      "lf_sha256": "e1dc6d62a722b324cc9bb1f8ece14ab762572fa0b30dc6a8722e700b7bf6d50e"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ListenColorScene.tsx",
+      "sha256": "b48d9dd62a18f1af8bb7ca9eb1b18e7cb8a30af3d7e6c1797752cdecea225b9a",
+      "lf_sha256": "b48d9dd62a18f1af8bb7ca9eb1b18e7cb8a30af3d7e6c1797752cdecea225b9a"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ListenFindScene.tsx",
+      "sha256": "89c61a953d93d0405ac67068ef270ad2cc7cb9abfac9ce34b2d1f6a3c81ec734",
+      "lf_sha256": "89c61a953d93d0405ac67068ef270ad2cc7cb9abfac9ce34b2d1f6a3c81ec734"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ListenMoveScene.tsx",
+      "sha256": "1af84c6d7552d748fe2e5a9b1bf16c487dafbf12c74cdbcbdd0ffc1b0c5711be",
+      "lf_sha256": "1af84c6d7552d748fe2e5a9b1bf16c487dafbf12c74cdbcbdd0ffc1b0c5711be"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/MottoActivity.tsx",
+      "sha256": "c3f1bbf51aa8abeb47228c5c14be093931379fac844d53f5ed58fb360cbcc3ab",
+      "lf_sha256": "c3f1bbf51aa8abeb47228c5c14be093931379fac844d53f5ed58fb360cbcc3ab"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/Next.tsx",
+      "sha256": "466acca9eb648cf643a5763cbf1c09abbde4d236e8877a5a97a2db9068460d3d",
+      "lf_sha256": "466acca9eb648cf643a5763cbf1c09abbde4d236e8877a5a97a2db9068460d3d"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe",
+      "lf_sha256": "8b1ffd7fd0c73e41bb0e1f4f173befb439ce94ff6bf4ff9be37f28fa1fe1ddbe"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/RepeatActivity.tsx",
+      "sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272",
+      "lf_sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/SpeakCheck.tsx",
+      "sha256": "0be05f980128bffdef4650342953282127e1d410abd9a38603801d31dc997e6c",
+      "lf_sha256": "0be05f980128bffdef4650342953282127e1d410abd9a38603801d31dc997e6c"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/TraceActivity.tsx",
+      "sha256": "0339b7ab87770e226fa0e8dc40e33af7425111ab5c1a1bdc756502af80547a79",
+      "lf_sha256": "0339b7ab87770e226fa0e8dc40e33af7425111ab5c1a1bdc756502af80547a79"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/expanded-picture-layout.css",
+      "sha256": "4fb46dfbb2c15bf819f869a052e8d2fafaacb4d42e5d603991da6b6db9a4e365",
+      "lf_sha256": "4fb46dfbb2c15bf819f869a052e8d2fafaacb4d42e5d603991da6b6db9a4e365"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/expansion.css",
+      "sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147",
+      "lf_sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/readAlong.ts",
+      "sha256": "615c3839b448f7a7af6e1f94df17ec15e288066323d6638384cb89839606b9e4",
+      "lf_sha256": "615c3839b448f7a7af6e1f94df17ec15e288066323d6638384cb89839606b9e4"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/registry.tsx",
+      "sha256": "4d8a16fd9da2bcd2ecfcb3445389da494d6d0f1e6672b15a8cd9c5d1735d6ed9",
+      "lf_sha256": "4d8a16fd9da2bcd2ecfcb3445389da494d6d0f1e6672b15a8cd9c5d1735d6ed9"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/useAudioSequence.ts",
+      "sha256": "ee94e0fba700dbb2ed05c54e4c7376bcdc87ebb72180df20a1e4b2abf20f6443",
+      "lf_sha256": "ee94e0fba700dbb2ed05c54e4c7376bcdc87ebb72180df20a1e4b2abf20f6443"
+    },
+    {
+      "path": "apps/web/src/components/kids/contracts.ts",
+      "sha256": "c7d4c143e1343d2ffdc04cab02775c55883c83fb0aff45c06caa9a37039a0cb5",
+      "lf_sha256": "c7d4c143e1343d2ffdc04cab02775c55883c83fb0aff45c06caa9a37039a0cb5"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-motto.css",
+      "sha256": "378d80064870602174f3247452321c53d7a643fed6bd8856b29836597abf559b",
+      "lf_sha256": "378d80064870602174f3247452321c53d7a643fed6bd8856b29836597abf559b"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966",
+      "lf_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids.css",
+      "sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a",
+      "lf_sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/CutPaper.tsx",
+      "sha256": "8812163749cbe97e35f9b4b721f23e51d927b6612ec13694b348b734919e27f6",
+      "lf_sha256": "8812163749cbe97e35f9b4b721f23e51d927b6612ec13694b348b734919e27f6"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperActivityStage.tsx",
+      "sha256": "9a57582d9982ccc31908650a59f9d6c5899f646349f2a0ec40794734ee984bfe",
+      "lf_sha256": "9a57582d9982ccc31908650a59f9d6c5899f646349f2a0ec40794734ee984bfe"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "6abbfad16d860559bb5da110c917815fa2103f14e86eadb640f0e47f11ccd7c4",
+      "lf_sha256": "6abbfad16d860559bb5da110c917815fa2103f14e86eadb640f0e47f11ccd7c4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperChoice.tsx",
+      "sha256": "1994fbe76f7b9ab4c7459348ec5a4bfe39833db02c0c7a589cd690673f11acc7",
+      "lf_sha256": "1700cdfa85d7e13042d17d768a99cc4fca019681148f35c8866deba5d8fed161"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperComplete.tsx",
+      "sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc",
+      "lf_sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperCourseGuide.tsx",
+      "sha256": "12119c995c1ebc9a1520cc45f3fe2ccc7fd4f286b87618a8711f31a0bf09b02e",
+      "lf_sha256": "12119c995c1ebc9a1520cc45f3fe2ccc7fd4f286b87618a8711f31a0bf09b02e"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperCutWord.tsx",
+      "sha256": "960e96bf511835607888577bdbd09d019506159e1b0d6f578bae65bfc3486488",
+      "lf_sha256": "960e96bf511835607888577bdbd09d019506159e1b0d6f578bae65bfc3486488"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperFrame.tsx",
+      "sha256": "3428efedd63dbae484a902e75339c5fc63b3239054ad6adf47407c570dca9ada",
+      "lf_sha256": "3428efedd63dbae484a902e75339c5fc63b3239054ad6adf47407c570dca9ada"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperLetterTiles.tsx",
+      "sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7",
+      "lf_sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperTrail.tsx",
+      "sha256": "bc7a69bb09dc8d56418e434054fbce0d0afce13a3382043536fae4f7f6862163",
+      "lf_sha256": "bc7a69bb09dc8d56418e434054fbce0d0afce13a3382043536fae4f7f6862163"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "b48e9318b16a3689591ad853686660e7c3b4cb819916a58cf541535048f07896",
+      "lf_sha256": "b48e9318b16a3689591ad853686660e7c3b4cb819916a58cf541535048f07896"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/Pip.tsx",
+      "sha256": "80545e913b8c9271e1e4769b0ad7449adb457bcaece116f184f3d1f723a4194a",
+      "lf_sha256": "4b50f0165f61a3134528d8bc604f3ef85579ec38c5041c34aff8f4aa1944a59c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/creatures.tsx",
+      "sha256": "f8c246faa0731ce379b4b58f74eb9d72706c1ea7411be47e3acbae5b605f223b",
+      "lf_sha256": "f8c246faa0731ce379b4b58f74eb9d72706c1ea7411be47e3acbae5b605f223b"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/index.ts",
+      "sha256": "01a29b16a98243b878bddd9b1be3a677a978d2360dd6f0333aeb89dcc3c041b7",
+      "lf_sha256": "01a29b16a98243b878bddd9b1be3a677a978d2360dd6f0333aeb89dcc3c041b7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/landmarks.tsx",
+      "sha256": "a6ef975ef3758cb4918a7207c6b10d1a350a06e33f591a307dba255aa3c0d407",
+      "lf_sha256": "a6ef975ef3758cb4918a7207c6b10d1a350a06e33f591a307dba255aa3c0d407"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/manifest.ts",
+      "sha256": "782d133af1be1709befd00b3c961658ec53d1539731891e1103a7cc6e8f9ef5c",
+      "lf_sha256": "02dc357dd64e64508aedb19e0cc6df66e298ced31f4ffd0ee4d5ad1057ba0c3f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/objects.tsx",
+      "sha256": "b775240086fe9b9f58224e1f6ceb2c231b3eaa475a51a57cc119157419077cda",
+      "lf_sha256": "b775240086fe9b9f58224e1f6ceb2c231b3eaa475a51a57cc119157419077cda"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/paper.tsx",
+      "sha256": "807ed0a2a96e222d226f861a5182db3316c59b3729b012da591603723f08aae8",
+      "lf_sha256": "807ed0a2a96e222d226f861a5182db3316c59b3729b012da591603723f08aae8"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/papercut-art.css",
+      "sha256": "268398f6f61543f75e24a56956d78bdd337cfe3fca1237d9a600ad3f1d4e3acb",
+      "lf_sha256": "268398f6f61543f75e24a56956d78bdd337cfe3fca1237d9a600ad3f1d4e3acb"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/art/scenery.tsx",
+      "sha256": "4cbdabf05491c2dd062a05b99d98bcb472acae96c3d48c68601af4f995ac62ee",
+      "lf_sha256": "4cbdabf05491c2dd062a05b99d98bcb472acae96c3d48c68601af4f995ac62ee"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/cut-shapes.ts",
+      "sha256": "1b7ad7f03f1aaadc32457c9007ea2014e0964c5fe25a254bb10ad32698d620a1",
+      "lf_sha256": "6847b8bc7cdf75852b79b8989c14a551b28307e4da31bb7eabf099888b05c072"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/fonts/andika-latin-400-normal.woff2",
+      "sha256": "dd6bb7266c94cd2fc5d797886050e4bb17bf2375c26b3f28c8474018d8c81b73",
+      "lf_sha256": "dd6bb7266c94cd2fc5d797886050e4bb17bf2375c26b3f28c8474018d8c81b73"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/fonts/andika-latin-700-normal.woff2",
+      "sha256": "61c90acb5f966627a0970d5742df8d9a212c2528f88caeed3cb7832234c7ee99",
+      "lf_sha256": "c32182c38a5750b4481a8e69bed6c6f322bb36986c0205d736edf17f0673f134"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/fonts/baloo-2-latin-500-normal.woff2",
+      "sha256": "b533661a076cc6e6ecd387f4665a02e923f94eec48bfe5bcecaf29213eb29a36",
+      "lf_sha256": "b533661a076cc6e6ecd387f4665a02e923f94eec48bfe5bcecaf29213eb29a36"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/fonts/baloo-2-latin-700-normal.woff2",
+      "sha256": "8e7ffc9b993aa8caa89bcab81e103c9eb2da4e3e042f37b7a5115d0ddbff12c0",
+      "lf_sha256": "8e7ffc9b993aa8caa89bcab81e103c9eb2da4e3e042f37b7a5115d0ddbff12c0"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/fonts/baloo-2-latin-800-normal.woff2",
+      "sha256": "3e36c57e37bda5b5f28cf10636d6d3aed4de5250df923f1b203b64ad857c79a7",
+      "lf_sha256": "3e36c57e37bda5b5f28cf10636d6d3aed4de5250df923f1b203b64ad857c79a7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/fonts/play-fonts.css",
+      "sha256": "84fda60a111e2d1283db2a824150e590ec82a1f5f1b999137576371016bc8089",
+      "lf_sha256": "84fda60a111e2d1283db2a824150e590ec82a1f5f1b999137576371016bc8089"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/active-scene.ts",
+      "sha256": "98909e3049ae8c6e638c8e074242e61bb5abb1e2d85e2ecf152edd5aad716cda",
+      "lf_sha256": "98909e3049ae8c6e638c8e074242e61bb5abb1e2d85e2ecf152edd5aad716cda"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/ambient.css",
+      "sha256": "ae82a3d49f05335b5113033690f49ecc94dab0187c677feb0407311d8786e1ff",
+      "lf_sha256": "ae82a3d49f05335b5113033690f49ecc94dab0187c677feb0407311d8786e1ff"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/assets.generated.ts",
+      "sha256": "df5e1d7d925b039fcaabae12a0ec2dbfc1add9dc966b7e8572ca6a82fe25fad9",
+      "lf_sha256": "df5e1d7d925b039fcaabae12a0ec2dbfc1add9dc966b7e8572ca6a82fe25fad9"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/context.tsx",
+      "sha256": "669611270319ece6010978855811b1005bdd5b0b8939056c2732248b1607b66f",
+      "lf_sha256": "669611270319ece6010978855811b1005bdd5b0b8939056c2732248b1607b66f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/hold.ts",
+      "sha256": "1415f02a52635eb25853e13822fd5e4b353e94885e528c97638e183d4b417675",
+      "lf_sha256": "1415f02a52635eb25853e13822fd5e4b353e94885e528c97638e183d4b417675"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/lipsync.ts",
+      "sha256": "81e5b36ccc06553c50f82b292fc79ee45d82d202ad22e045007f42180d8ac6d9",
+      "lf_sha256": "81e5b36ccc06553c50f82b292fc79ee45d82d202ad22e045007f42180d8ac6d9"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/prewarm.ts",
+      "sha256": "3668f384544abcd267ef2d9225ab20a250f5c96323b61327aae5018db3809182",
+      "lf_sha256": "3668f384544abcd267ef2d9225ab20a250f5c96323b61327aae5018db3809182"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/registry.ts",
+      "sha256": "07176f51235f9538416fee88a1837ae058058a9610538cece91f72a9fe9382ff",
+      "lf_sha256": "07176f51235f9538416fee88a1837ae058058a9610538cece91f72a9fe9382ff"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/scenes.ts",
+      "sha256": "50ee14cee3bc28c6ef74a1f900446adf477e2dab88516936c50749fd508e312f",
+      "lf_sha256": "50ee14cee3bc28c6ef74a1f900446adf477e2dab88516936c50749fd508e312f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/switch.ts",
+      "sha256": "0835c7784a3d74cc107d61ae733b0149aadcc609fb0a3d31f9d6af3bc08c7826",
+      "lf_sha256": "0835c7784a3d74cc107d61ae733b0149aadcc609fb0a3d31f9d6af3bc08c7826"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/use-activity-stage.ts",
+      "sha256": "b4552e931ce0ee895d994e69435d48adc607e553368fc7e08c1b8015b042cba6",
+      "lf_sha256": "b4552e931ce0ee895d994e69435d48adc607e553368fc7e08c1b8015b042cba6"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/word-art.generated.ts",
+      "sha256": "86915cef522666428be187a4256a573f4abfb43eea7088871d4184ddc4861cc1",
+      "lf_sha256": "86915cef522666428be187a4256a573f4abfb43eea7088871d4184ddc4861cc1"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/word-art.ts",
+      "sha256": "f3ca63766a8f4d5eed5403657c9f2e1a51b410b80607e1ccc38bbe859072bdff",
+      "lf_sha256": "f3ca63766a8f4d5eed5403657c9f2e1a51b410b80607e1ccc38bbe859072bdff"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/core.ts",
+      "sha256": "812f8d186b80d942661b39a9771db81a13d03a6a3545b3ade815a77abdb416dd",
+      "lf_sha256": "812f8d186b80d942661b39a9771db81a13d03a6a3545b3ade815a77abdb416dd"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/device-tier.ts",
+      "sha256": "85c9ebe0f62f2610685c1fb2a464afae9dcd243bf3e76791294459298c523871",
+      "lf_sha256": "85c9ebe0f62f2610685c1fb2a464afae9dcd243bf3e76791294459298c523871"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/timelines.ts",
+      "sha256": "52de9595b497b8ad511601d9f3bb6d47a39c80f8c29018dd50ae3f45352a54c2",
+      "lf_sha256": "52de9595b497b8ad511601d9f3bb6d47a39c80f8c29018dd50ae3f45352a54c2"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/word-motion.ts",
+      "sha256": "2c9c81baffec7a8b8bfe2f3d1a18978f4999e383daddfe3f22c758fdfd80f15c",
+      "lf_sha256": "2c9c81baffec7a8b8bfe2f3d1a18978f4999e383daddfe3f22c758fdfd80f15c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity-stage.css",
+      "sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f",
+      "lf_sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity.css",
+      "sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29",
+      "lf_sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book-word-art.css",
+      "sha256": "219b23b0ec2a1ff493bb6b2e5f7f8c8a6e34ac38985642d2a0a5f67c008aca6a",
+      "lf_sha256": "219b23b0ec2a1ff493bb6b2e5f7f8c8a6e34ac38985642d2a0a5f67c008aca6a"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book.css",
+      "sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c",
+      "lf_sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-frame.css",
+      "sha256": "f32919cbeb93090aa19844280f8f702066c1bba7fdc19179004b4d709aee285d",
+      "lf_sha256": "f32919cbeb93090aa19844280f8f702066c1bba7fdc19179004b4d709aee285d"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-letter-tiles.css",
+      "sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43",
+      "lf_sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-reward.css",
+      "sha256": "b0251966f67134977fa63ba4c1a8f7fdc811738aa2a969c8f1456fe62666ba6b",
+      "lf_sha256": "b0251966f67134977fa63ba4c1a8f7fdc811738aa2a969c8f1456fe62666ba6b"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-tree.css",
+      "sha256": "c49bd16bef6237fbff3822b7746e104bd5b89b5bb74f95537f887c3e260105c3",
+      "lf_sha256": "c49bd16bef6237fbff3822b7746e104bd5b89b5bb74f95537f887c3e260105c3"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-motion.css",
+      "sha256": "2396b7c4316bb1593b0bf4cc76f5a8b3e6e06fbe53cd841b9cc7c67b7ea5e597",
+      "lf_sha256": "2396b7c4316bb1593b0bf4cc76f5a8b3e6e06fbe53cd841b9cc7c67b7ea5e597"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/play-papercut.css",
+      "sha256": "d2f176ae289781035f4f4f3474ea8ac11846689e0e2ba02b52b096343d9d1021",
+      "lf_sha256": "6135d3d91760fb62a6996f0beeda6995cb5879c4379462a3c30200c223ceeef3"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/screen-context.ts",
+      "sha256": "044e274c7ad9b4981e3b012ebd499bcd9da1aff629fa9c7257c348a73fe71ec9",
+      "lf_sha256": "044e274c7ad9b4981e3b012ebd499bcd9da1aff629fa9c7257c348a73fe71ec9"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-motion.css",
+      "sha256": "9a24c505400e73cb682b964761f8d23765ced52b83b7d0731a9224ea7cdbead9",
+      "lf_sha256": "9a24c505400e73cb682b964761f8d23765ced52b83b7d0731a9224ea7cdbead9"
+    },
+    {
+      "path": "apps/web/src/components/kids/trace-coverage.ts",
+      "sha256": "e68c46074411418e86cc091e369dd12ffd6baa3b891d12dabc6a9f965756099d",
+      "lf_sha256": "e68c46074411418e86cc091e369dd12ffd6baa3b891d12dabc6a9f965756099d"
+    },
+    {
+      "path": "apps/web/src/components/kids/trace-guides.ts",
+      "sha256": "c37e31445b476f97d1417df06cbec84ed0b30854654c6a64de32427875906973",
+      "lf_sha256": "c37e31445b476f97d1417df06cbec84ed0b30854654c6a64de32427875906973"
+    },
+    {
+      "path": "apps/web/src/components/kids/useKidsAudio.ts",
+      "sha256": "58343555d22e6c31788120f208b6672a8fe2a042cb9a68c3eb0a8aaafee62bd8",
+      "lf_sha256": "58343555d22e6c31788120f208b6672a8fe2a042cb9a68c3eb0a8aaafee62bd8"
+    },
+    {
+      "path": "apps/web/src/components/kids/useVoiceRecorder.ts",
+      "sha256": "4119c5aa5cea51f5c8f9acac1b88cb095ba25c04f10f68e2cad2e63c02edb480",
+      "lf_sha256": "4119c5aa5cea51f5c8f9acac1b88cb095ba25c04f10f68e2cad2e63c02edb480"
+    },
+    {
+      "path": "apps/web/src/components/kids/word-picture-cue.css",
+      "sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6",
+      "lf_sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6"
+    },
+    {
+      "path": "apps/web/src/components/play-kid/Figure.tsx",
+      "sha256": "5b66e27bd35d7be41ef830113706cadba8d7a308d78888b3d6a2393e726e2c72",
+      "lf_sha256": "5b66e27bd35d7be41ef830113706cadba8d7a308d78888b3d6a2393e726e2c72"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/choice-order.ts",
+      "sha256": "ebd72bab86a1329b29dd0bf0ac646e5dd3cfe032cf74aaa81077a5743af9fee2",
+      "lf_sha256": "ebd72bab86a1329b29dd0bf0ac646e5dd3cfe032cf74aaa81077a5743af9fee2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/companions.ts",
+      "sha256": "db2b14dd3c1a38f34ce71099eed6f2eeba20f0053903ac87332d50118a732bd9",
+      "lf_sha256": "db2b14dd3c1a38f34ce71099eed6f2eeba20f0053903ac87332d50118a732bd9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/dragon.ts",
+      "sha256": "053a95302c3743ae3b25af0460edc9e013ae4b4d1e774ae858ba1339be35cbcf",
+      "lf_sha256": "053a95302c3743ae3b25af0460edc9e013ae4b4d1e774ae858ba1339be35cbcf"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/expedition.ts",
+      "sha256": "ab252009aac38376d666d3cf130236419ffde219d921cf7c67cafba559eb4b87",
+      "lf_sha256": "ab252009aac38376d666d3cf130236419ffde219d921cf7c67cafba559eb4b87"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e",
+      "lf_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/growth.ts",
+      "sha256": "afb26eff8db4d6af363167a380ed27a98599676057ab7d72bb30e1c087f8d559",
+      "lf_sha256": "afb26eff8db4d6af363167a380ed27a98599676057ab7d72bb30e1c087f8d559"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/guide-cue.ts",
+      "sha256": "0ee0f5a7c5d944a796de6853d291e2223dbb58d36caba71049ff991d82429a44",
+      "lf_sha256": "0ee0f5a7c5d944a796de6853d291e2223dbb58d36caba71049ff991d82429a44"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/josa.ts",
+      "sha256": "661cc23bac8662761d43c1e04cf4c0356f9d26252ae0042ff271a46f1936b448",
+      "lf_sha256": "661cc23bac8662761d43c1e04cf4c0356f9d26252ae0042ff271a46f1936b448"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/motto.ts",
+      "sha256": "2dc0756609f24d0835eea703a365538235d0c93458acfe6278dc05eb6f04cf73",
+      "lf_sha256": "2dc0756609f24d0835eea703a365538235d0c93458acfe6278dc05eb6f04cf73"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/output-confirmations.ts",
+      "sha256": "fbbfdcb33a6d6c88dedc7a15e43121b45e7fced899fca557f7549b2f6fbcff41",
+      "lf_sha256": "fbbfdcb33a6d6c88dedc7a15e43121b45e7fced899fca557f7549b2f6fbcff41"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+      "lf_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+      "lf_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d",
+      "lf_sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r37.generated.json",
+      "sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2",
+      "lf_sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r38.generated.json",
+      "sha256": "ad05c81926ae224b6455f5c0419d35958404102e221ff5225a5ec37aab2a847d",
+      "lf_sha256": "ad05c81926ae224b6455f5c0419d35958404102e221ff5225a5ec37aab2a847d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r39.generated.json",
+      "sha256": "fb8a33ef652161c196d59292d0d3c8ced43ab128175103e264bb18073dcafc79",
+      "lf_sha256": "fb8a33ef652161c196d59292d0d3c8ced43ab128175103e264bb18073dcafc79"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r40.generated.json",
+      "sha256": "2ff2c5d1507bb75ffbdef28a8e08b9c7e925f919e6e0046d7960c9dc0f47ba53",
+      "lf_sha256": "2ff2c5d1507bb75ffbdef28a8e08b9c7e925f919e6e0046d7960c9dc0f47ba53"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "999b363b53e045aef664f42bdc229da41d762effd47e03c774c1d8907774948d",
+      "lf_sha256": "999b363b53e045aef664f42bdc229da41d762effd47e03c774c1d8907774948d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-restriction-reuse.generated.json",
+      "sha256": "4202d54ec0e00efbed346fa43199aede21b2ff28e64f62c5c34d889d7b3a56b7",
+      "lf_sha256": "4202d54ec0e00efbed346fa43199aede21b2ff28e64f62c5c34d889d7b3a56b7"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-story-art.generated.json",
+      "sha256": "1ec9970ca131474f4c716ea717d19077e3f9dfd4bbb536298ed39a401bacf8c7",
+      "lf_sha256": "1ec9970ca131474f4c716ea717d19077e3f9dfd4bbb536298ed39a401bacf8c7"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-story-art.ts",
+      "sha256": "2394f8dc5131340f643b6047f2ae88044584b4ef1133dc38e82517d2abc142dd",
+      "lf_sha256": "2394f8dc5131340f643b6047f2ae88044584b4ef1133dc38e82517d2abc142dd"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/sfx.ts",
+      "sha256": "22f669c0d67b33b3146bcd89722b993668bc0f4a5fa85d035d480269dcd69de6",
+      "lf_sha256": "22f669c0d67b33b3146bcd89722b993668bc0f4a5fa85d035d480269dcd69de6"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/voice-g1-words.json",
+      "sha256": "f365943a929ecebf936409c7d99e3207084698a5ead84ab5f201bcf7e1ab4dc8",
+      "lf_sha256": "f365943a929ecebf936409c7d99e3207084698a5ead84ab5f201bcf7e1ab4dc8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/voice-g1.json",
+      "sha256": "d25894c3515f0099a80be96dddc79e4616705d8696e057cbe6ffefd01e0dc483",
+      "lf_sha256": "d25894c3515f0099a80be96dddc79e4616705d8696e057cbe6ffefd01e0dc483"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/voice.ts",
+      "sha256": "d3d5480cbf234f91fdbae438f81010dfec366609639f6d35ddbd141d10be18c9",
+      "lf_sha256": "d3d5480cbf234f91fdbae438f81010dfec366609639f6d35ddbd141d10be18c9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/word-tokens.ts",
+      "sha256": "cc918c5472ad88bfa0fdf76b74aab9af423978fdbbafbfa9c52c14a1fed7510c",
+      "lf_sha256": "cc918c5472ad88bfa0fdf76b74aab9af423978fdbbafbfa9c52c14a1fed7510c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/words.ts",
+      "sha256": "bbf2bd163aec6e6686858b17f6ad680bac0c920c7bdefde9ab60935952ae90a8",
+      "lf_sha256": "bbf2bd163aec6e6686858b17f6ad680bac0c920c7bdefde9ab60935952ae90a8"
+    },
+    {
+      "path": "apps/web/src/lib/play-device/haptics.ts",
+      "sha256": "2dc38f37fc4ae4e964fa6686bf133544e938b6bff351fb72f3e70db8835f221b",
+      "lf_sha256": "2dc38f37fc4ae4e964fa6686bf133544e938b6bff351fb72f3e70db8835f221b"
+    },
+    {
+      "path": "apps/web/src/lib/play-device/listen-speed.ts",
+      "sha256": "db11687e6380106ad820d9455733b20b4fb199250113c5614857595eae4df41a",
+      "lf_sha256": "db11687e6380106ad820d9455733b20b4fb199250113c5614857595eae4df41a"
+    },
+    {
+      "path": "apps/web/src/lib/play-device/speech.ts",
+      "sha256": "8e02bd3cb93b88ff356b1b9262c8edf68afc41d81164a7fe2c6fc7210927b138",
+      "lf_sha256": "8e02bd3cb93b88ff356b1b9262c8edf68afc41d81164a7fe2c6fc7210927b138"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/kids-curriculum-shims.tsx",
+      "sha256": "2b5043427cf62bcb8d5b6db9f765f17b542d46335555a33e51b9acf2f3920981",
+      "lf_sha256": "2b5043427cf62bcb8d5b6db9f765f17b542d46335555a33e51b9acf2f3920981"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-output-forbidden.ts",
+      "sha256": "de16a7d5ab9cc6a915ab70f31af45c22c9eb9a03145283dc23390c6c4d30655f",
+      "lf_sha256": "de16a7d5ab9cc6a915ab70f31af45c22c9eb9a03145283dc23390c6c4d30655f"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-quality-r41-entry.tsx",
+      "sha256": "51a58108b0858fa215ccf9eb1bcaae701776053474dbe6fb2efd402d9b60c0ea",
+      "lf_sha256": "51a58108b0858fa215ccf9eb1bcaae701776053474dbe6fb2efd402d9b60c0ea"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-quality-r41.check.ts",
+      "sha256": "acb0bb117595433219cc6f9a9280d88e2732269c148c1be96f5c7e0978014e1a",
+      "lf_sha256": "acb0bb117595433219cc6f9a9280d88e2732269c148c1be96f5c7e0978014e1a"
+    },
+    {
+      "path": "art-src/game/quality-r41/preview.css",
+      "sha256": "7f9555cab1010e60eb3ed9be9bc8674e8f36e4a15903f29e9424f9b5ff21de7d",
+      "lf_sha256": "7f9555cab1010e60eb3ed9be9bc8674e8f36e4a15903f29e9424f9b5ff21de7d"
+    },
+    {
+      "path": "packages/design-tokens/src/tokens.css",
+      "sha256": "9f059eb2f3b3ffe515a48cad8ede927ec4b0691db87c57a2748097e237397bf1",
+      "lf_sha256": "9f059eb2f3b3ffe515a48cad8ede927ec4b0691db87c57a2748097e237397bf1"
+    }
+  ],
+  "report": {
+    "path": "output/play-quality-r41/preview/results.json",
+    "sha256": "8674450821d0085965c1493070af956b7614be36353e88d3b8e4052051067d10"
+  },
+  "learning_evidence": {
+    "status": "SEPARATE",
+    "findings": "제공 실행에서 실패·오류·누락·쓰기 0이며 세 단어의 초기·재시도·정답 화면을 기록했다. 검사 코드는 첫 오답 보존과 검사 대상 63.9px 이상/중심 적중을 확인한다. 이는 새 품질 기준 PASS가 아니다."
+  },
+  "unverified": [
+    "물리 패드 터치·실계정·실제 음성 재생·전체 책·실제 학습 완료 미검증.",
+    "기존 V1 PASS는 새 기준 PASS로 확대하지 않음.",
+    "포커스와 전체 동작 계약은 이 시각 판정만으로 독립 검증하지 않음."
+  ]
+}

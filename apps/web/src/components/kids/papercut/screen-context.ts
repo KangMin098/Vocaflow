@@ -6,6 +6,12 @@ import { createContext, useContext } from 'react'
 
 export type PaperScreen = 'home' | 'map' | 'activity' | 'complete'
 export const PaperScreenContext = createContext<PaperScreen | null>(null)
+/** Cosmetic identity only; scoring and saved progress never read this. */
+export const PaperIslandContext = createContext<string | null>(null)
+
+export function usePaperIslandId(): string | null {
+  return useContext(PaperIslandContext)
+}
 
 export function usePaperScreen(): PaperScreen | null {
   return useContext(PaperScreenContext)

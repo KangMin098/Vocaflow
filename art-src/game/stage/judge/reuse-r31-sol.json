@@ -1,0 +1,77 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "scope": "섬 1의 기존 활동 무대 세 장을 섬 2 아침과 섬 3 한낮에 그대로 재사용할 수 있는지 독립 검토했다. 새 원화 제작, 앱 표시, 실제 터치 또는 쪽·책 콘텐츠의 수용 판정을 포함하지 않는다.",
+  "method": "ledger.json의 entries에서 canonical_file과 file을 확인했다. 세 무대의 PNG와 앱 배포 WebP를 각각 직접 열어 대조했다. 선택된 세 쌍은 모두 1536×1024 불투명 이미지다.",
+  "metadata_issue": {
+    "asset": "stage-cave-island1",
+    "canonical_file": "art-src/game/F/stage-cave-island1.png",
+    "canonical_file_sha256": "12289bf42fc40323946b79f57a5a677f4fbad739911b84828cd369a641308ff7",
+    "selected_file": "art-src/game/F/stage-cave-island1.r2.png",
+    "findings": "canonical_file은 투명 바탕에 분홍 발자국 두 개가 있는 정사각형 그림이다. ledger의 file이 가리키는 r2 원본과 앱 WebP에는 같은 동굴이 보인다. 아래 판정은 실제 동굴 두 파일의 재사용 적합성을 다룬다."
+  },
+  "items": [
+    {
+      "asset": "stage-desk-island1",
+      "source_png": "art-src/game/F/stage-desk-island1.png",
+      "source_png_sha256": "5adb7e0abdeac00c93a8c37853173d19776d9b9f7184fd24a26a9e86759b8739",
+      "input_webp": "apps/web/public/kids/papercut/stage-desk-island1.webp",
+      "input_sha256": "161231cba5c675128fb5904a13dc87603096113048602749d17556eafe5b59a5",
+      "island": 2,
+      "verdict": "HOLD",
+      "findings": "쓰기 시작 화면에서 화분과 크레용은 양끝에 있고 크림색 빈 종이가 중앙 대부분을 차지한다. 두 파일 모두 종이의 나뭇결과 연필통 바느질이 선명하며 인물·얼굴·문자·숫자·로고·유사 캐릭터가 없다. 크레용은 섬 2와 잘 어울리지만 상단 왼쪽 산에 걸린 해와 분홍빛 하늘이 섬 1의 동틀 녘을 강하게 드러낸다. 섬 2의 맑은 아침과 이어지려면 이 상단과 주황빛 조명을 조정할 필요가 있다."
+    },
+    {
+      "asset": "stage-desk-island1",
+      "source_png": "art-src/game/F/stage-desk-island1.png",
+      "source_png_sha256": "5adb7e0abdeac00c93a8c37853173d19776d9b9f7184fd24a26a9e86759b8739",
+      "input_webp": "apps/web/public/kids/papercut/stage-desk-island1.webp",
+      "input_sha256": "161231cba5c675128fb5904a13dc87603096113048602749d17556eafe5b59a5",
+      "island": 3,
+      "verdict": "FAIL",
+      "findings": "쓰기 시작에 쓸 넓은 빈 종이와 양쪽 소품 배치는 PNG와 WebP에서 일치한다. 무광 종이와 말아 만든 잎이 보이고 인물·얼굴·글자·숫자·로고·유사 캐릭터가 없다. 왼쪽 지평선에 걸린 해, 복숭앗빛 하늘과 책상을 가로지르는 긴 그림자가 섬 3의 한낮과 직접 충돌한다."
+    },
+    {
+      "asset": "stage-cave-island1",
+      "source_png": "art-src/game/F/stage-cave-island1.r2.png",
+      "source_png_sha256": "f3c754ed43a43cd808d1dbb6152c077a97af4c37a192b4beb1a108c46dd240e8",
+      "input_webp": "apps/web/public/kids/papercut/stage-cave-island1.webp",
+      "input_sha256": "9d92e52d48f07305ee29fd9ec725a6f3a6187c1b516123fdd923f54b2b3d3357",
+      "island": 2,
+      "verdict": "FAIL",
+      "findings": "두 파일의 겹친 청록색 종이 아치가 메아리를 나타내고 앞쪽 넓은 바위는 말하기 시작 물건을 놓기에 비어 있다. 사람·얼굴·글자·숫자·상표·유사 캐릭터는 보이지 않는다. 화면 양쪽 빨간 열매가 달린 말린 종이 나무와 강한 주황색 동틀 녘 하늘이 함께 보여 섬 1 풍경으로 읽힌다. 섬 2의 파란 아침과 색연필 숲을 구별할 단서가 부족하다."
+    },
+    {
+      "asset": "stage-cave-island1",
+      "source_png": "art-src/game/F/stage-cave-island1.r2.png",
+      "source_png_sha256": "f3c754ed43a43cd808d1dbb6152c077a97af4c37a192b4beb1a108c46dd240e8",
+      "input_webp": "apps/web/public/kids/papercut/stage-cave-island1.webp",
+      "input_sha256": "9d92e52d48f07305ee29fd9ec725a6f3a6187c1b516123fdd923f54b2b3d3357",
+      "island": 3,
+      "verdict": "FAIL",
+      "findings": "접은 종이 동굴의 푸른 층과 평평한 빈 바위는 말하기 활동에 맞고 WebP에서도 윤곽이 뚜렷하다. 사람·얼굴·글자·숫자·로고·유사 캐릭터가 없다. 위쪽 분홍 하늘과 왼쪽 낮은 광선, 양쪽의 붉은 열매 나무가 한낮의 섬 3과 맞지 않는다. 동굴 안쪽의 푸른 색만으로는 외부 시간대가 바뀌어 보이지 않는다."
+    },
+    {
+      "asset": "stage-book-island1",
+      "source_png": "art-src/game/F/stage-book-island1.png",
+      "source_png_sha256": "d86da658eda6f26066bbff16a6601010b7b0108e7d64d2a89c5eeac8a84eb528",
+      "input_webp": "apps/web/public/kids/papercut/stage-book-island1.webp",
+      "input_sha256": "4af538126abaaddadfb180cc94567da9d1607840ef01c9ddc0b7a963420189bc",
+      "island": 2,
+      "verdict": "PASS",
+      "findings": "책 시작 소품과 본문을 올릴 중앙의 넓은 빈 벽과 타원 상판이 유지됐다. 방석은 왼쪽에, 화분과 글자 없는 책 세 권은 오른쪽에 있어 중앙을 비운다. 무광 종이와 골판지 단면이 두 파일에서 잘 보이고 사람·얼굴·숫자·문자·상표·유사 캐릭터가 없다. 왼쪽 위에서 실내로 퍼지는 따뜻한 빛은 섬 2의 아침과 어울린다."
+    },
+    {
+      "asset": "stage-book-island1",
+      "source_png": "art-src/game/F/stage-book-island1.png",
+      "source_png_sha256": "d86da658eda6f26066bbff16a6601010b7b0108e7d64d2a89c5eeac8a84eb528",
+      "input_webp": "apps/web/public/kids/papercut/stage-book-island1.webp",
+      "input_sha256": "4af538126abaaddadfb180cc94567da9d1607840ef01c9ddc0b7a963420189bc",
+      "island": 3,
+      "verdict": "PASS",
+      "findings": "책 시작 화면과 본문에 쓰는 중앙 공간이 비어 있고 화분·방석·책 더미는 좌우에 한정된다. PNG와 WebP 모두 접은 잎, 종이 책장과 골판지 탁자의 결을 구별할 수 있다. 사람·얼굴·문자·숫자·로고·유사 캐릭터는 없다. 창밖이나 수평선, 낮게 뜬 해가 없는 밝은 실내여서 섬 3 한낮에도 자연스럽다."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "ai_review_art_delivery",
+  "asset": "stage-stump-island3",
+  "reviews": [
+    {
+      "path": "art-src/game/I3/stage/judge/terra-stage-stump-island3-final.json",
+      "sha256": "33668ec6c3451d9ba29263c825c8c2249d975e28d115f320db7c0f46368184e7",
+      "git_sha256": "c522d486b5eed05e666cf753456f0aa417af8ac2228eb9887304ff76825c0715",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/I3/stage/judge/sol-stage-stump-island3-final.json",
+      "sha256": "73171e3faa53b5ce3259e366584be97dd12730ea2e61b0ab85038a3c87b44e36",
+      "git_sha256": "73171e3faa53b5ce3259e366584be97dd12730ea2e61b0ab85038a3c87b44e36",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    }
+  ],
+  "files": [
+    {
+      "path": "art-src/game/I3/stage/stage-stump-island3.png",
+      "sha256": "e04ba95e4fff651efccf5722926b98c86f3ca75d1c5995a42885d41810dbc4ae",
+      "bytes": 2654879,
+      "size": [
+        1536,
+        1024
+      ],
+      "source_candidate": "art-src/game/I3/stage/_wip/stage-stump-island3.r1.png"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-stump-island3.webp",
+      "sha256": "59b8ef2a6e812baa858d3d46e6a0618d14acd1fe400eb39bda63ca9c71c247f7",
+      "bytes": 307848,
+      "size": [
+        1536,
+        1024
+      ],
+      "source_candidate": "art-src/game/I3/stage/_wip/stage-stump-island3.r1.webp"
+    }
+  ],
+  "logical_artworks": 1,
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "app_connected": false,
+  "scope": "Original and encoded artwork acceptance; app display is separate."
+}

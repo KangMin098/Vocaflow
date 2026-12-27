@@ -1,0 +1,34 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "8e160531103f5884b52546892c0f79c5b199b1483cbe1086b5ec0c49f5ecfdbd",
+  "scope": "수정본 한 낱말의 원화·표시용 그림·현재 보기 문맥 적합성에 대한 독립 검토다. 앱 화면 및 책 전체는 별도 검토 대상이다.",
+  "items": [
+    {
+      "word": "age",
+      "meaning": "나이",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+      "source_png_sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+      "input_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "verdict": "PASS",
+      "reason": "같은 주황·흰 털무늬의 고양이가 왼쪽 새끼에서 가운데 성체, 오른쪽 노년으로 이어진다. 성체와 노년의 크기가 비슷해도 하얀 눈썹, 이마 주름, 굽은 자세와 지팡이가 노년을 드러낸다. 두 파일을 각각 140px로 보아도 지팡이와 오른쪽 전환 화살표 두 개가 구분된다. 아래 비교 패널과 양방향 화살표·등호·빨간 X가 모두 사라져 score의 채점 표시와 혼동할 요소가 없다. name·case·late·hate와도 구분된다. 꼬리와 지팡이가 온전히 보이고 둥근 평면 표현을 유지한다. 글자·숫자·수학 기호·사람 얼굴·상표·추가 표식이 보이지 않는다.",
+      "margin_check": "1254px 원본은 반투명도 50% 기준 좌우 여백이 56·61px로 요청한 10%보다 좁다. 512px 표시본의 완전 투명 여백은 왼쪽 57px, 위 131px, 오른쪽 58px, 아래 118px이다. 표시본에서 사방 모두 10%를 넘고 축소 시에도 대상이 잘리지 않는다."
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+      "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+      "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+      "sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f"
+    }
+  ]
+}

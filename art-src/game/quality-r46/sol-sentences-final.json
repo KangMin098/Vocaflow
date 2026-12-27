@@ -1,0 +1,150 @@
+{
+  "input_sha256": "21b012a7d9846b26ee84ec56dee941958ff8004a0701b35b16c797dc0e66afec",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "layout_verdict": "PASS",
+  "screen_verdict": "PASS",
+  "scope": "R46 문장 빈칸 68개, 1024×768과 1180×820에서 초기 136장 및 두 활동 재시도·완료 8장. 12개 모음을 모두 직접 검토했다.",
+  "layout_reason": "귀와 다시 듣기, 문장 빈칸, 세 보기와 다음 발자국을 구분할 수 있다. 긴 낱말도 한 줄이고 첫 오답은 흐리게 남는다. 오븐 앞 동물이 쿠키 판을 꺼내는 bake가 양쪽 크기에서 읽힌다. know는 세 번째 카드 가운데에 다른 두 단어와 같은 굵기로 표시된다.",
+  "issues": [
+    {
+      "area": "decorative_overlap",
+      "verdict": "NON_BLOCKING",
+      "reason": "1024의 The dog is ___ than the cat.에서 오른쪽 꽃잎이 노란 배지 아래 우측 일부와 겹친다. 검은 손가락과 suddenly가 온전히 보이고, 완료 시 something의 체크와 다음 발자국도 읽힌다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/sentences-final/1024-i3-l13-u6-day-3-activity-7-1.jpg",
+          "sha256": "baba0a3fb14add04942faf30de2d53446ab7819da083580139f7f0563c8c4007"
+        },
+        {
+          "path": "output/course-r43/r2/sentences-final/1024-i3-l11-u4-day-5-activity-7-solved.jpg",
+          "sha256": "092b27af1037557607ce1847d13ba86f4b60a93b90352401c8ddaae85a5b5354"
+        }
+      ]
+    }
+  ],
+  "report": {
+    "path": "output/course-r43/r2/sentences-final/results.json",
+    "sha256": "2768d89b546e310c88d3c9a2bc1d26e73c99e75aee198e0f5174b24720c3debb"
+  },
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-0.jpg",
+      "sha256": "91c811f7055161e8bfacbbde4a4a48cf850e73868e5d31c3822df3ea1286b849"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-12.jpg",
+      "sha256": "e573a42d9597444aa52fa5829cbbd036cbc405951db27388b7c2228784c2d51e"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-24.jpg",
+      "sha256": "185381089837be60cdd459d1dcf36a516fa88aa1e2b7c8858a28a674f7dec5ae"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-36.jpg",
+      "sha256": "22cdc7dab37289f0e1c11e3d0154323e2ecc468ab2a39637a949a3334ba22c5b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-48.jpg",
+      "sha256": "5740e65e4b3ca8fc9f9f9668dc9e1b550a9107d9ad722530c6b997655b235b10"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-60.jpg",
+      "sha256": "7ae2f9a0509524230e8ff6fc60878b0952f816e5f8e96e4557c1fb1c6768a6dd"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-72.jpg",
+      "sha256": "764dfd9193cfffe35bdb844002fd5d65c2a3ca10da7ea4ea2f296c7ff496e8a5"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-84.jpg",
+      "sha256": "939816a4ae75a5cb24809c6d864930923fa5f0167c8b5533a31cdfa4e21d24ca"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-96.jpg",
+      "sha256": "69de56b5ad82cf7630e82dcbebd948eb2facfce6ef2ab084d2c014ad1fc462fc"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-108.jpg",
+      "sha256": "ec0da8c090ffde4815ae51e1ca4bebc74b821d50a8780c6a489f459e68f45b2d"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-120.jpg",
+      "sha256": "ea3d4aaf4f3ab626caa7d8023360280ed93b857572a9fbf4d8b6904e721ed1c9"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/grid-132.jpg",
+      "sha256": "db36289bba5df305f38ea60febedcfd0527a74ed160e6f921986999e58338258"
+    }
+  ],
+  "individual_screens": [
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l13-u1-day-5-activity-7-1.jpg",
+      "sha256": "4cbd4aa3f10449d023d2ed0db4ed91d5addc36531ebaffd38cd6a384edf99667"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l14-u3-day-5-activity-7-1.jpg",
+      "sha256": "6abb18bc795ffa7ffbfc206f3f9fcd275cbcb231e97e328a9f64984a28f51ab8"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l13-u6-day-3-activity-7-1.jpg",
+      "sha256": "baba0a3fb14add04942faf30de2d53446ab7819da083580139f7f0563c8c4007"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1180-i3-l13-u1-day-5-activity-7-1.jpg",
+      "sha256": "fd6b5cd8af882743e44fb3f92ee3c056648ec5ed05718eb27450eb1afcc71973"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1180-i3-l14-u3-day-5-activity-7-1.jpg",
+      "sha256": "5c2b4cff1aeeec5fa86ed2e2d7077830f268af639b30b28773a5adb6ada489f2"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l11-u4-day-5-activity-7-solved.jpg",
+      "sha256": "092b27af1037557607ce1847d13ba86f4b60a93b90352401c8ddaae85a5b5354"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l13-u6-day-1-activity-4-1.jpg",
+      "sha256": "e861b80f9faf4bec710c113b8c48e85448f38e614d7aa839ab0840c513500e46"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l15-u5-day-5-activity-7-1.jpg",
+      "sha256": "84f584deb6db9fa26f479adad772140ec605b267f22e5d717d80d4dc5d8a96ce"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l13-u5-day-5-activity-7-1.jpg",
+      "sha256": "fe74f6fdfc4b932d56e1f6f6f793f86563594208054ff6974f4ab569ff99452a"
+    },
+    {
+      "path": "output/course-r43/r2/sentences-final/1024-i3-l15-u1-day-5-activity-7-1.jpg",
+      "sha256": "e18a89f9d4e559d9a8714ed3e5a7ab898f86a53eede13abbb928061d33f00ada"
+    }
+  ],
+  "capture_hashes_verified": 144,
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "source_hashes_verified": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "sha256": "28fd66b6b169097324fe62add132d102ddb47074e64de44ea88c42a86540c7c9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa"
+    }
+  ],
+  "checker_at_capture": {
+    "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+    "sha256": "1832a5a12d71f25589b103ec2ebc015bc830f4b4cc11a84e13562c470c187a1e"
+  },
+  "checker_worktree_sha256": "9f9b10e63024b90c29ba8ed7141950b7d1f7ca9a06330a2915b4b432e73dece7",
+  "limitations": [
+    "know는 문장 선택지 영문 표시만 판정했다.",
+    "검사 스크립트의 작업본 SHA가 달라 촬영 시점의 보고서와 이미지에 판정을 결속했다.",
+    "실기기 터치, 실계정, 실제 소리와 전체 책은 미검증이다."
+  ]
+}

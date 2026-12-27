@@ -9,6 +9,7 @@ import { checkWordlessLayer, readWordCount, type WordlessLayer } from '@/lib/pla
 import { ISLAND_WORDS } from '@/lib/play-factory/guide-words'
 import { readWalkLayer } from '@/lib/play-factory/open-book-gate'
 import type { ShelfBook, ShelfBundleRow, ShelfOptions } from './today-book-shelf'
+import { reviewedStoryImage } from './reviewed-story-art'
 
 export interface PictureWalkPage {
   image: string
@@ -62,7 +63,8 @@ export function bundleToPictureWalk(row: ShelfBundleRow, book: ShelfBook | undef
       const word = points.get(i)
       const point = word === undefined ? null : pointWordOf([word])
       if (word !== undefined && !point) return null
-      pages.push({ image, imageAlt: scenes.get(i) ?? sorted[i].alt?.trim() ?? `${book.title} ${i + 1}`, point, sound: point && isEarlyIslandWord(point) ? clipOf(point) : null })
+      const text = e.page_words?.find(page => page.page === i + 1)?.text ?? ''
+      pages.push({ image: reviewedStoryImage(image, i, text), imageAlt: scenes.get(i) ?? sorted[i].alt?.trim() ?? `${book.title} ${i + 1}`, point, sound: point && isEarlyIslandWord(point) ? clipOf(point) : null })
     }
     if (pages.length < 3 || !pages.some(page => page.point)) return null
     return { id: row.book_id, revision: row.revision ?? 1, title: book.title, cover: book.cover_image_url || pages[0].image, pages }
@@ -71,7 +73,8 @@ export function bundleToPictureWalk(row: ShelfBundleRow, book: ShelfBook | undef
     const image = sorted[scene.illustration]?.url
     const point = pointWordOf(scene.words ?? [])
     if (!image || !/^(https?:\/\/|\/)/.test(image) || !point) return null
-    pages.push({ image, imageAlt: scene.describe_en.trim(), point, sound: isEarlyIslandWord(point) ? clipOf(point) : null })
+    const text = e.page_words?.find(page => page.page === scene.illustration + 1)?.text ?? ''
+    pages.push({ image: reviewedStoryImage(image, scene.illustration, text), imageAlt: scene.describe_en.trim(), point, sound: isEarlyIslandWord(point) ? clipOf(point) : null })
   }
   if (pages.length < 3) return null
   return { id: row.book_id, revision: row.revision ?? 1, title: book.title, cover: book.cover_image_url || pages[0].image, pages }

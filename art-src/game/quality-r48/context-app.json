@@ -1,0 +1,812 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "report": {
+    "path": "output/course-r43/r2/context/results.json",
+    "sha256": "ff0177a4bb61f65f3fe6820af890b2d41f74c9fe6a3ed3fb26749bc82f2e3a11"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "6aed4225a8e8d244ceb20db3b764a8d0d5d15b33a4918dd093a9ef5eb9ccf9c5"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r48.generated.json",
+      "sha256": "e958a00ac5d5f2dc543c27faf708203cc300446d2027650d7cb862bcc7a83d08"
+    },
+    {
+      "path": "art-src/game/quality-r48/targets.json",
+      "sha256": "5f69a27a90912276d1114f9c967ecd3486bf8798b656891771cca70bf5eeb4dc"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "9ea6030680f079bc35c1e9f03efbbdf899455fe6f1d0cde7cde5fcdabedb8886"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "86fbff43a3a9cb64f4b6355a9850c6adb5f108968fbb98b26922a9b01aad7137"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "395ddae462ad13aaca88c2a61287966bb11c791bf7bbe0c7c09f360691d2d7a1"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/hold.ts",
+      "sha256": "27a8c9395c447ca8d1d2af017c369720f4cba963f97eb609392c6ea8f4c66b69"
+    }
+  ],
+  "items": [
+    {
+      "word": "return",
+      "meanings": [
+        "돌아오다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/return.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/return.webp",
+        "sha256": "e62c75b131c134c4eb571b9191f0c5edc13a703626842cfeabe472a561cc8ad2"
+      }
+    },
+    {
+      "word": "slow",
+      "meanings": [
+        "느린"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/slow.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/slow.webp",
+        "sha256": "77adf55cdc9196b2e3c15b3359c0e006e5cac1874b2fa1c4dde981ee18d414e5"
+      }
+    },
+    {
+      "word": "kind",
+      "meanings": [
+        "친절한"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/kind.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/kind.webp",
+        "sha256": "d66307731eddd910bcf338ae8244d50edcdb76b299be2d2fbf8420c539955b83"
+      }
+    },
+    {
+      "word": "future",
+      "meanings": [
+        "미래"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/future.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/future.webp",
+        "sha256": "200e896c7d8b89a8c8edd19bb01d45f1e4badec855c45c941bd60b3d778e5a32"
+      }
+    },
+    {
+      "word": "stay",
+      "meanings": [
+        "머무르다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/stay.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/stay.webp",
+        "sha256": "cf6fc7045f4099792c035ddfd37b5a06f2a93317656b5909ad942d2a27ba443d"
+      }
+    },
+    {
+      "word": "thirst",
+      "meanings": [
+        "목마름"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/thirst.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/thirst.webp",
+        "sha256": "0db8952974b481e8a15e40e099511c3d6afaee50cff7b0becddbf68617bbb497"
+      }
+    },
+    {
+      "word": "life",
+      "meanings": [
+        "삶"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/life.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/life.webp",
+        "sha256": "0e04f7630a4accd680e03fdda0dc1c2d3747b6be7fe48ed2a3c7c2dcdeea36f1"
+      }
+    },
+    {
+      "word": "honest",
+      "meanings": [
+        "정직한"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/honest.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/honest.webp",
+        "sha256": "4fd0af5b132f07e9e44eda2ec845abb533483cde3c03f80b4ef8ebafe209a5bd"
+      }
+    },
+    {
+      "word": "mathematics",
+      "meanings": [
+        "수학"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/mathematics.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/mathematics.webp",
+        "sha256": "6989238e156e1d4d37ada608165bf583942e7e1578987d05815de1fcc590b2b0"
+      }
+    },
+    {
+      "word": "remember",
+      "meanings": [
+        "기억하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/remember.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/remember.webp",
+        "sha256": "c903f05887165c0f83ff0b6de71e6813d6003d3d821781bb66d9dd0a0fa31806"
+      }
+    },
+    {
+      "word": "staff",
+      "meanings": [
+        "직원"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/staff.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/staff.webp",
+        "sha256": "a9b65edae871abb6d133fb8109437ac7750f09bc87e51c58c239f2c3365562e3"
+      }
+    },
+    {
+      "word": "wedding",
+      "meanings": [
+        "결혼식"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/wedding.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/wedding.webp",
+        "sha256": "101aa22984ad1cf44f141f1d67c691a404b739b809609709c28b15328e8dace9"
+      }
+    },
+    {
+      "word": "need",
+      "meanings": [
+        "필요하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/need.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/need.webp",
+        "sha256": "d1b91699fc7c6bb6ccadc0bf57d682bec79a8589f64f3f40544c91e24bc8f982"
+      }
+    },
+    {
+      "word": "send",
+      "meanings": [
+        "보내다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/send.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/send.webp",
+        "sha256": "4d4888e4d6c9335ec0b43efbe63ac835e62e4f5ade8ab8fd485b5b95368877af"
+      }
+    },
+    {
+      "word": "spring",
+      "meanings": [
+        "봄"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/spring.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/spring.webp",
+        "sha256": "5816a40d8648cc5f924b2f53c322ae3c5eed90a43613feaa76dd38c956f5c95c"
+      }
+    },
+    {
+      "word": "want",
+      "meanings": [
+        "원하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/want.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/want.webp",
+        "sha256": "d654a5c32e138af5334a4e1c758478c93e01d9dc4558ef0686bbff8e8e96cda1"
+      }
+    },
+    {
+      "word": "save",
+      "meanings": [
+        "구하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/save.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/save.webp",
+        "sha256": "59ffa6bec56485b3fa5fc6a70a1d328902e5a095298190a55b580f6c594e4002"
+      }
+    },
+    {
+      "word": "feel",
+      "meanings": [
+        "느끼다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/feel.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/feel.webp",
+        "sha256": "efbb21cecccc4e2aba005b44508c8a294d0a88eef5e72bb46af419122cca4622"
+      }
+    },
+    {
+      "word": "find",
+      "meanings": [
+        "찾다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/find.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/find.webp",
+        "sha256": "e1f325f8c385cf7ac55e309a89d20a1fdf40b14cd473cd12be2e325b5dc6c67b"
+      }
+    },
+    {
+      "word": "good",
+      "meanings": [
+        "좋은"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/good.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/good.webp",
+        "sha256": "8e8e063b1d5246d364f0dc3b7a45a6aae7920a8097d5df78f35d2a6f4269d284"
+      }
+    },
+    {
+      "word": "hate",
+      "meanings": [
+        "싫어하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r48/hate.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r48/hate.webp",
+        "sha256": "0ba3568d9f7edcbe31a6a990b644be0946694ac00f6f177afc019674d3da0419"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/context/grid-0.jpg",
+        "sha256": "5e10d9fc4fd7021b174178fc9748a2f1dfab94a446de83ef882fac28735d46b3"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/context/1024-future-1.jpg",
+          "sha256": "fe1f5348e261584af295b08c6af664f9bff82465bbe7863d16c9749448fddda3"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-return-1.jpg",
+          "sha256": "2e7ad543ed87c6832d0cb5fdb3790831c8ad6edcbe24b04f4a282c5cd6a1411b"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-slow-1.jpg",
+          "sha256": "5479a0e3e14791e283c387ae352b32905289234643d011e5c03883e870e85976"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-stay-1.jpg",
+          "sha256": "53ffa5e956723e7fa1930c08e0a0ad99a36ded6961705d1067d83222ba8c7743"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-kind-1.jpg",
+          "sha256": "0320000aaf70f661a75e55b192389d6800f1de675b2e313ec43c25a19beb77cb"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-mathematics-1.jpg",
+          "sha256": "0307cf718b33846f0626890428814728802bfc0f65b5355438561beeee4c8da6"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-honest-1.jpg",
+          "sha256": "29dec2512ce81fc26a45f291e24f24a7dddbfdc39381662275e1d7fd2d143c8d"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-thirst-1.jpg",
+          "sha256": "b4b718ba6061f587a315ab137143ec5f6a342b0a42869e4542a177a46d506e44"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-life-1.jpg",
+          "sha256": "517a17aaec2231c9e1bd2a8e70a4aa0b442ccd2703bada53aee1989332e1326a"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-staff-1.jpg",
+          "sha256": "0b84c1701a6d8b94ee731d9319012bb27c3c42e5f28b5d53b27a6f6eda27aba6"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-remember-1.jpg",
+          "sha256": "28dfe03f0478a8053a130ba2c33037b56e23621f57e33681446a36d0d8ffd1aa"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-wedding-1.jpg",
+          "sha256": "1b50caaaa7552ab649f1be8c1d634388035f532877da7aba1427e23d129be525"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/context/grid-12.jpg",
+        "sha256": "3f40cee512e598f9831ee50bd56b53d5880db7747098ea396cbb701c3b2a4789"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/context/1024-need-1.jpg",
+          "sha256": "a3189e2f86d0085a18dd31e6db4ec409512ae5a4c147797eb51ac77034c5ce84"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-send-1.jpg",
+          "sha256": "4db706645b22111bae438ade354ec804c8241eab953c27b17e5a1e83f6fb72db"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-spring-1.jpg",
+          "sha256": "4573733b579ff45dd82a582018fbd66e30e2fb288ba9aeba1754908d742b0f4c"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-feel-1.jpg",
+          "sha256": "56b6dabddb55d18f26e06fb349bff5e2eebce2a9f71fbf4d62a63e1760b8e477"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-want-1.jpg",
+          "sha256": "66e3f05f8602ae0affe53a3e089e6da4dedc3212e8241a64e3e9c03a8e3db1b2"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-good-1.jpg",
+          "sha256": "4fd363010ccd21925a900f88c908f680882791c3ac4c064438b8b68e917d43d6"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-save-1.jpg",
+          "sha256": "8c31a96ba980108d3a9edb1ff2c7021331de4f6f7698df165dbfa3e40032a933"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-good-2.jpg",
+          "sha256": "0bd3465383eada23f57e4e93c02f3804d48e2d428d47411548cfd7b1246ffeae"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-good-3.jpg",
+          "sha256": "a5b4fc5754c5485ffca8299481d79a8805ffa10f9914c6a3430e4abec8b0c1a1"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-good-4.jpg",
+          "sha256": "31aca27f422e2cf6eb7c81a8d457c6467dd9ef9c2805f38ec5f4db5b8eaf8f67"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-good-5.jpg",
+          "sha256": "d4213aed9927002b2b9012f798e42fe0f0de1c09672e0cb0139ac0e2f9c839e9"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-hate-listen-1.jpg",
+          "sha256": "602a229387d2ec9d69b1170413058595b132de281e47ab47d451911249846ce5"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/context/grid-24.jpg",
+        "sha256": "48c6455764b8ab3f49daea1b27bba87e2a828d839696f6d36b399e7511891d96"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/context/1024-good-6.jpg",
+          "sha256": "4160d74d8e4fd883bfa1b1375d677e169892368699167691b72c080f794f78e3"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-find-1.jpg",
+          "sha256": "ca917a4e81ad67934afba68fc4bb79a264529833d6808abae99dec964e0bc946"
+        },
+        {
+          "path": "output/course-r43/r2/context/1024-hate-1.jpg",
+          "sha256": "cffb138ba5eec51a9cbd3239e08f04c66781a7b09aa4cf5d3e8b0c44077e5ba8"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-slow-1.jpg",
+          "sha256": "33e10d86e34d220fce849557d8b884e8b33762d9f093a73a4723bd063fb9b090"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-future-1.jpg",
+          "sha256": "edbd378c1b976ded35101cd721b1d99eddb29aa1e1acdbb02ccab2ed3e54d6a3"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-return-1.jpg",
+          "sha256": "8f5c88d62702d59b18d893ab5a32515c5fd5bc31310e4caa7aba7d06be8ec1af"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-kind-1.jpg",
+          "sha256": "a78f735b024dd6e6ffccc907eae888b2e7743ff5d212f23ed2b138cc1122b755"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-thirst-1.jpg",
+          "sha256": "fad4177aebbb1c9ab75c2eb3ef71cc4ef3b6ef55f9187a87a98ed652d9dd51df"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-stay-1.jpg",
+          "sha256": "ef8ec4171c765ebde87574bed3c0ea537a099572e4a113644dc6927ff68b4081"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-life-1.jpg",
+          "sha256": "5f7b0bb2e0d2c1a3c23d2520384e619a06137c13da7eb1c801ba60ea85ba9b79"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-honest-1.jpg",
+          "sha256": "4f5ab846e3351d9c5060b07667978e221db4f362d11eb825f13d71686095d8d5"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-mathematics-1.jpg",
+          "sha256": "acf021220069fa6fbdd704a198487a97266966b2b310a779e077488fcff336da"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/context/grid-36.jpg",
+        "sha256": "46c8e14278e65cdb9f4602abf45d691e0e8d59250778e7d162464197ed2165e9"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/context/1180-remember-1.jpg",
+          "sha256": "83e5657c0a70d92e941451d4b79fb6ea984d43a99fe6bbf6b842efd7ae1a38a1"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-staff-1.jpg",
+          "sha256": "30a11109efe5ff7c1c2a1855c92d0144addac5bea9b568befe06b0c5e430b58c"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-wedding-1.jpg",
+          "sha256": "a439aa8fc185af869034cadde4c9c604a1607dca6ca7ce446140a37193b5df85"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-need-1.jpg",
+          "sha256": "0a9c7bd7ad0d3eca7b714a7c7df2a412b47d1adf551fbebb08e5c5f9cc2802fb"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-send-1.jpg",
+          "sha256": "77b66fc2bb23dc1c8600e27eed9200b4d2134f936922c325694868a024a1f901"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-spring-1.jpg",
+          "sha256": "d8c70157fa70437c3e88cb5b75f0ae82e32c0506bd3b8d62c987898cf9df5b00"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-want-1.jpg",
+          "sha256": "0b799c0a8b04ff7f53a384565a353cb770f6711aef5629a60bcff08354690b2d"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-save-1.jpg",
+          "sha256": "3e01fc92657a153b445390eca04865b22d84e50fccdcf66f904d619ce9f49d80"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-good-1.jpg",
+          "sha256": "20f4bc4e692fe0eac8638c905f5bc8ffbfecee9a5c219db057093807edec8ecb"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-good-2.jpg",
+          "sha256": "fbec9213222bddaacece1033cccac790f39e2c6d4b01f55315364d3c3338e6d2"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-good-3.jpg",
+          "sha256": "fe3d17557245957876a38d81b698d14e7a7189baf996333e35fb9b3757f9ab72"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-good-4.jpg",
+          "sha256": "9dad3bb4dfedb248b9df56aae55d76897d31d69ded45d086933bfb275ab60c25"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/context/grid-48.jpg",
+        "sha256": "1303908264a6d2e2c2bc3d86a7b1e4dd9d355f68b6e4ce9e407291227574b0cf"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/context/1180-feel-1.jpg",
+          "sha256": "a9af1ec93d8a64352594ed165b049b943c2e09f9a1daed9568ff181bd6f7ac64"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-find-1.jpg",
+          "sha256": "4cb46de720b43053f4bbc55c44427b7aa782449d1d72e584bfbd7f3927f740a5"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-good-5.jpg",
+          "sha256": "f2028bfb91ce4004090eb30fe4b9a8d7f5ce2e2a3e49a56f5e874137cbee80d0"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-good-6.jpg",
+          "sha256": "5e40fc1dbb0d9dfadc1804e662055679a65fc1e0a6c21be7a48608c302ea250b"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-hate-1.jpg",
+          "sha256": "1b6505231637adc06fc25f8e75246a0515d31f23bf5ebf56e9952551fcb8cbfe"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-hate-listen-1.jpg",
+          "sha256": "eb180c9c199b4dcff71f4cc9adf29e249541735f9a1150d21567b381119065f9"
+        }
+      ]
+    }
+  ]
+}

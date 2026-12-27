@@ -1,0 +1,50 @@
+{
+  "story-unit-fit-together-review-p4": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "우측 달리는 방향",
+    "count": null,
+    "note": "핍이 우측으로 달리며 짧은 동작선 두 개가 뒤에 있다. 아가미 3/3·옷·나침반·꼬리·둥근 손발이 정본과 일치하며 다른 대상 없음.",
+    "fix": null,
+    "seen": [
+      "p4.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:41:50.159264+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-together-review/p4.r1.png",
+    "image_sha256": "3b0462f5b658fadda6baf81e8f76a61ecddfea93ef9a01a731bc6af3a272b05b",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-together-review/p4.r1.png": "3b0462f5b658fadda6baf81e8f76a61ecddfea93ef9a01a731bc6af3a272b05b",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

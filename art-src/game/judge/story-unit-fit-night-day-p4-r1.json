@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-night-day-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "달 1 · 별 1",
+    "fix": null,
+    "note": "원화와 같은 초승달 하나와 접힌 결의 노란 별 하나가 밤 하늘에 나란히 크게 보이며, 다른 별·구름·인물·글자 없음. p1 의 달과 같은 모양·색.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

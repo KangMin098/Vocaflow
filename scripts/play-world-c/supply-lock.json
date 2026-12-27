@@ -1,0 +1,355 @@
+{
+  "base": "c024615049a0ef36a13706fa2396acc54c8a9993",
+  "intakeSha": "f71b02bc02ae806325be693dceb485be8a1ba30bc4db76e5a45c56243fd7a5f4",
+  "bucket": "play-story-anim",
+  "bytes_limit": 10485760,
+  "sources": [
+    {
+      "source": "art-src/game/story-anim/i-run-and-i-sit-2d-v2.mp4",
+      "object": "v1/i-run-and-i-sit-2d-v2.mp4",
+      "sha256": "e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2",
+      "bytes": 7035816,
+      "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+      "storyId": "unit-fit-move-together",
+      "seconds": 32
+    },
+    {
+      "source": "art-src/game/story-c-next/big-small-review-v2/big-small.mp4",
+      "object": "v1/big-small-r2-3c23012eadf0d05d.mp4",
+      "sha256": "3c23012eadf0d05d3aad19bcbe658552e118c7acf1268e24791b4f7822ec58bc",
+      "bytes": 8509027,
+      "book_id": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+      "storyId": "unit-fit-big-small",
+      "seconds": 34.1,
+      "previous": {
+        "source": "art-src/game/story-anim/a-horse-and-a-mouse-2d-v1.mp4",
+        "sha256": "42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d",
+        "bytes": 6431571,
+        "object": "v1/a-horse-and-a-mouse-2d-v1.mp4"
+      },
+      "board42": {
+        "source": "art-src/game/story-c-next/big-small-review-v1/big-small.mp4",
+        "sha256": "07012745a068514145db502c303620b9b123f27b09486d0a20893307797b55d3",
+        "bytes": 9089769,
+        "object": "v1/big-small-r2-07012745a0685141.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-anim/we-are-a-family-2d-v1.mp4",
+      "object": "v1/we-are-a-family-2d-v1.mp4",
+      "sha256": "a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda",
+      "bytes": 6429867,
+      "book_id": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+      "storyId": "unit-fit-my-family",
+      "seconds": 29.8
+    },
+    {
+      "source": "art-src/game/story-c-next/dress-up-review-v1/dress-up.mp4",
+      "object": "v1/dress-up-r3-08cfb16fb9f1a60b.mp4",
+      "sha256": "08cfb16fb9f1a60b158b68e298866aff18173380d7b9efef8b832517b1865cfe",
+      "bytes": 3571847,
+      "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+      "storyId": "unit-fit-dress-up",
+      "seconds": 30,
+      "previous": {
+        "source": "art-src/game/story-anim/my-hat-and-my-shoe-2d-v1.mp4",
+        "sha256": "137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f",
+        "bytes": 5016820,
+        "object": "v1/my-hat-and-my-shoe-2d-v1.mp4"
+      },
+      "time_source": "scripts/play-world-c/dress-up.time.json",
+      "time_file_sha256": "2f294c0f360dbd74fce61565d5a054745ad67a309c7afd3a31b97e412c87164f"
+    },
+    {
+      "source": "art-src/game/story-anim/a-hot-cup-2d-v1.mp4",
+      "object": "v1/a-hot-cup-2d-v1.mp4",
+      "sha256": "52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea",
+      "bytes": 4257629,
+      "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+      "storyId": "unit-fit-warm-cold",
+      "seconds": 30
+    },
+    {
+      "source": "art-src/game/story-anim/rain-or-sun-2d-v1.mp4",
+      "object": "v1/rain-or-sun-2d-v1.mp4",
+      "sha256": "679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217",
+      "bytes": 5895266,
+      "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+      "storyId": "unit-fit-feelings",
+      "seconds": 31.4
+    },
+    {
+      "source": "art-src/game/story-c-next/animals-review-v6/animals.mp4",
+      "object": "v1/animals-r2-3df79797a54409d3.mp4",
+      "sha256": "3df79797a54409d3164c804082996279c954632df4669ac5559ab73b9e87e4e9",
+      "bytes": 5374913,
+      "book_id": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+      "storyId": "unit-fit-animals",
+      "seconds": 30,
+      "unit": "animals",
+      "bundle_id": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+      "revision": 2,
+      "elements_sha256": "8ee0e82330480fb18f951b8e04396a6a8cb8f1fec1ad47281b817e7fe74c4c52",
+      "time_source": "scripts/play-world-c/animals.time.json",
+      "time_file_sha256": "e167cb5bc48724fda950af68743efe26dd24db19f2cb108f7db62fdbdf1d1da2",
+      "previous": {
+        "source": "art-src/game/story-c-next/animals-review-v2/animals.mp4",
+        "sha256": "46319bec09be59f1eea4701b8fb49cb0ab9d76f739f32c575a2702f0368e6803",
+        "bytes": 5778429,
+        "object": "v1/animals-r2-46319bec09be59f1.mp4"
+      },
+      "board42": {
+        "source": "art-src/game/story-c-next/animals-review-v4/animals.mp4",
+        "sha256": "62dd9fd5be86cc79dc28dcdf8a6e1d55c6327b384f2bcb398e1bdc6c01ecd52b",
+        "bytes": 5222942,
+        "object": "v1/animals-r2-62dd9fd5be86cc79.mp4"
+      },
+      "beforeReveal": {
+        "source": "art-src/game/story-c-next/animals-review-v5/animals.mp4",
+        "sha256": "9b5b8c8c9dca398904253514be4553ede7e4ff58cd133b3a8d9e4b14c13af37c",
+        "bytes": 5010139,
+        "object": "v1/animals-r2-9b5b8c8c9dca3989.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-next/body-friends-review-v4/body-friends.mp4",
+      "object": "v1/body-friends-r2-7e498a6fb5d98ecf.mp4",
+      "sha256": "7e498a6fb5d98ecf6c9bfe86cbe6c69ce6e8f6d340eeb17748a51e72292ca39a",
+      "bytes": 5343047,
+      "book_id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+      "storyId": "unit-fit-body-friends",
+      "seconds": 30,
+      "unit": "body-friends",
+      "bundle_id": "41a90264-4611-4687-9355-d65511dbab5d",
+      "revision": 2,
+      "elements_sha256": "55f2a6d62948c3685d35d216246daab7ee9108c2b27ddc93472d7963bd615068",
+      "time_source": "scripts/play-world-c/body-friends.time.json",
+      "time_file_sha256": "5b116bc491963a177a2d84c12f2b471e428d7a0f94404e4fac23c8dba96d8740",
+      "previous": {
+        "source": "art-src/game/story-c-next/body-friends-review-v1/body-friends.mp4",
+        "sha256": "6d819ef3db0d43ce8f365ad603f690fd36b6e39431441b20a13ab94b45c7d02f",
+        "bytes": 4880481,
+        "object": "v1/body-friends-r2-6d819ef3db0d43ce.mp4"
+      },
+      "intermediate": {
+        "source": "art-src/game/story-c-next/body-friends-review-v2/body-friends.mp4",
+        "sha256": "867fe70a6f388f5b72cce99113a9fb38c064b34fec0641cee09008fab4a05eea",
+        "bytes": 4612311,
+        "object": "v1/body-friends-r2-867fe70a6f388f5b.mp4"
+      },
+      "board42": {
+        "source": "art-src/game/story-c-next/body-friends-review-v3/body-friends.mp4",
+        "sha256": "9217e039c749553f2ac43171454b079ad9fae0d57a90e7cd3fccab7c13a8104a",
+        "bytes": 5037509,
+        "object": "v1/body-friends-r2-9217e039c749553f.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-next/breakfast-review-v5/breakfast.mp4",
+      "object": "v1/breakfast-r2-ee7abc6b7c42cd05.mp4",
+      "sha256": "ee7abc6b7c42cd05fd367d9eed72555bb1578ea3130abff9253350be9a6297ba",
+      "bytes": 3072082,
+      "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+      "storyId": "unit-fit-breakfast",
+      "seconds": 30,
+      "unit": "breakfast",
+      "bundle_id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+      "revision": 2,
+      "elements_sha256": "d44dd83657207f7575829b02c02cbf3aa37f62643f683af6eb82f42baaeb7681",
+      "time_source": "scripts/play-world-c/breakfast.time.json",
+      "time_file_sha256": "7989845d6a3d0921c761024ad82a6e78b910b845551e52bf8cf7f93f7a0691e5",
+      "previous": {
+        "source": "art-src/game/story-c-next/breakfast-review-v2/breakfast.mp4",
+        "sha256": "54faae10f73ebb224832d319a2dc798a413a295a1162236b3d7fd1d9097372b2",
+        "bytes": 2931471,
+        "object": "v1/breakfast-r2-54faae10f73ebb22.mp4"
+      },
+      "intermediate": {
+        "source": "art-src/game/story-c-next/breakfast-review-v3/breakfast.mp4",
+        "sha256": "a100ee24f336234c18b98627d2c407aac2a4a71238f8fef2fbb13b20632fa98e",
+        "bytes": 2946230,
+        "object": "v1/breakfast-r2-a100ee24f336234c.mp4"
+      },
+      "board42": {
+        "source": "art-src/game/story-c-next/breakfast-review-v4/breakfast.mp4",
+        "sha256": "beab56ee35ec278226c62b65cb6df184996ff6e31d800d1a9422dcef23679dc1",
+        "bytes": 3078990,
+        "object": "v1/breakfast-r2-beab56ee35ec2782.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-next/colors-review-v4/colors.mp4",
+      "object": "v1/colors-r2-e44d8e72883abe32.mp4",
+      "sha256": "e44d8e72883abe32a182ba3f363c5afb7b6feb9df76bd1a1fa9757ae88c82dec",
+      "bytes": 3601081,
+      "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+      "storyId": "unit-fit-colors",
+      "seconds": 30,
+      "unit": "colors",
+      "bundle_id": "e62cd349-880e-436f-9483-640fa0ab0930",
+      "revision": 2,
+      "elements_sha256": "4cd83d73685be5dad8cac7d6f7000e30b0b1ae34a88abf9f5012169389205707",
+      "time_source": "scripts/play-world-c/colors.time.json",
+      "time_file_sha256": "dd46614455b158f1c4a19e1534f136a72b73325f044ffe02c7c88a8fc606268a",
+      "previous": {
+        "source": "art-src/game/story-c-next/colors-review-v2/colors.mp4",
+        "sha256": "3308a1f485882b3d7080102e1d5fbd466d5564a58357cb49a4ae7a783bdabb4e",
+        "bytes": 3892300,
+        "object": "v1/colors-r2-3308a1f485882b3d.mp4"
+      },
+      "intermediate": {
+        "source": "art-src/game/story-c-next/colors-review-v3/colors.mp4",
+        "sha256": "b739e0d2b94ceed45787bd84a4f2f22b298c5bfead3e4321da8e392528e8a804",
+        "bytes": 3613277,
+        "object": "v1/colors-r2-b739e0d2b94ceed4.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-next/feet-go-review-v7/feet-go.mp4",
+      "object": "v1/feet-go-r3-29ae5d4ae29dcde5.mp4",
+      "sha256": "29ae5d4ae29dcde57ce06a2dd107b20ee77156ec0a970148df72ab2ad9e5459c",
+      "bytes": 4858406,
+      "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+      "storyId": "unit-fit-feet-go",
+      "seconds": 30,
+      "unit": "feet-go",
+      "bundle_id": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+      "revision": 3,
+      "elements_sha256": "3444f4660ae3af2f01d8364ff710c3f994f478451a7a3afcda904eb419cf4b75",
+      "time_source": "scripts/play-world-c/feet-go.time.json",
+      "time_file_sha256": "d0472635ef01be647eb4532195e5e586d57badd1711fd2944fa3a7406bef0b92",
+      "previous": {
+        "source": "art-src/game/story-c-next/feet-go-review-v1/feet-go.mp4",
+        "sha256": "2eb3bf7d913a5a3e610da76942655c111a66a510784f193639dac4564e617b88",
+        "bytes": 4278928,
+        "object": "v1/feet-go-r3-2eb3bf7d913a5a3e.mp4"
+      },
+      "intermediate": {
+        "source": "art-src/game/story-c-next/feet-go-review-v2/feet-go.mp4",
+        "sha256": "5aa2e876e5d033348da61e1a914adb987d66e12264a7c8e58c1e8baa268e023b",
+        "bytes": 4505811,
+        "object": "v1/feet-go-r3-5aa2e876e5d03334.mp4"
+      },
+      "board42": {
+        "source": "art-src/game/story-c-next/feet-go-review-v3/feet-go.mp4",
+        "sha256": "0f277777d0b8325c938e1aee9527316cd1fb14e9e510cb97b22248d24d7a7b89",
+        "bytes": 4468314,
+        "object": "v1/feet-go-r3-0f277777d0b8325c.mp4"
+      },
+      "board50Draft": {
+        "source": "art-src/game/story-c-next/feet-go-review-v4/feet-go.mp4",
+        "sha256": "edb577dc8811f04bdab74842c586c2b8833e998949945aef9a6093b73d988702",
+        "bytes": 4540534,
+        "object": "v1/feet-go-r3-edb577dc8811f04b.mp4"
+      },
+      "strideDraft": {
+        "source": "art-src/game/story-c-next/feet-go-review-v5/feet-go.mp4",
+        "sha256": "9bc36540418ad0d7b44306b9cc01f4cbbd2ea5c29a422f3a61d14607ed3c30ea",
+        "bytes": 4537329,
+        "object": "v1/feet-go-r3-9bc36540418ad0d7.mp4"
+      },
+      "beforeReveal": {
+        "source": "art-src/game/story-c-next/feet-go-review-v6/feet-go.mp4",
+        "sha256": "5c4367a4ba608baf26714d782cd91f5409361f9775beca0bcea36a60cffbc90e",
+        "bytes": 4859464,
+        "object": "v1/feet-go-r3-5c4367a4ba608baf.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-next/hands-help-review-v5/hands-help.mp4",
+      "object": "v1/hands-help-r3-26b0448015ef12fb.mp4",
+      "sha256": "26b0448015ef12fb34ed08a1de5f88451df27b8cc238590c218843fb0df3d3f8",
+      "bytes": 4170204,
+      "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+      "storyId": "unit-fit-hands-help",
+      "seconds": 30,
+      "unit": "hands-help",
+      "bundle_id": "2e299f40-080c-4ed7-952f-747a3f737144",
+      "revision": 3,
+      "elements_sha256": "ea64278e6c4023162b3e160455212310906e9f0e5f5e88111232a2fba3c361ff",
+      "time_source": "scripts/play-world-c/hands-help.time.json",
+      "time_file_sha256": "8f9ba89354db4803c52c157386e6b192d3887c37d6c0d11a9b601134e3986fe6",
+      "previous": {
+        "source": "art-src/game/story-c-next/hands-help-review-v2/hands-help.mp4",
+        "sha256": "646d4c8c074c46ff821cb73ef9cf41afd66fd325b18c3f4617637fede7496dae",
+        "bytes": 4158797,
+        "object": "v1/hands-help-r3-646d4c8c074c46ff.mp4"
+      },
+      "board42": {
+        "source": "art-src/game/story-c-next/hands-help-review-v3/hands-help.mp4",
+        "sha256": "f3999fb7742c855c8a4a5eb126079625b50578bcd27533585a322c0dc7f9ccfd",
+        "bytes": 4114782,
+        "object": "v1/hands-help-r3-f3999fb7742c855c.mp4"
+      },
+      "beforeReveal": {
+        "source": "art-src/game/story-c-next/hands-help-review-v4/hands-help.mp4",
+        "sha256": "da4c83a1d2b200b8e69b0682f74eec3b7b849b59e4e5df6c45461654b1492811",
+        "bytes": 4178545,
+        "object": "v1/hands-help-r3-da4c83a1d2b200b8.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-next/my-room-review-v2/my-room.mp4",
+      "object": "v1/my-room-r3-4f890f828f4f5caa.mp4",
+      "sha256": "4f890f828f4f5caa102c26dbbbf0fde7bd6d3aa9290641c82fe5a4a43a9cad6a",
+      "bytes": 3201221,
+      "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+      "storyId": "unit-fit-my-room",
+      "seconds": 30,
+      "unit": "my-room",
+      "bundle_id": "954f1ec1-1db4-45ff-bd97-483093181559",
+      "revision": 3,
+      "elements_sha256": "40d63c6ae40e9f42f976f87d35e78de3f768567db6ef13d9536ed5be6b4389ca",
+      "time_source": "scripts/play-world-c/my-room.time.json",
+      "time_file_sha256": "f7745f237cdafa6d53a781796d3b40e5e95fd26343487fbde8286d4032204c2b",
+      "board42": {
+        "source": "art-src/game/story-c-next/my-room-review-v1/my-room.mp4",
+        "sha256": "b9de6fd08822ee3d04cf32bd48ee5506d0525b6585694751c315cc586667d089",
+        "bytes": 3262776,
+        "object": "v1/my-room-r3-b9de6fd08822ee3d.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-numbers/review-v7/numbers.mp4",
+      "object": "v1/numbers-r3-4a36267b27896735.mp4",
+      "sha256": "4a36267b27896735775feaf4c5dae92d62bf123ef553255a0a4b5c1d300451df",
+      "bytes": 2015323,
+      "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+      "storyId": "unit-fit-numbers",
+      "seconds": 30,
+      "unit": "numbers",
+      "bundle_id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+      "revision": 3,
+      "elements_sha256": "fa2349b81f1761a62725eb76d22bf18bbfa9ecc33cd21541aaf1d11f678dc84f",
+      "time_source": "scripts/play-world-c/numbers.time.json",
+      "time_file_sha256": "45f6d6e3b2d4f00ee54c208f42df3ccc3efab4d5724b1149487d776aec71f5b5",
+      "previous": {
+        "source": "art-src/game/story-c-numbers/review-v3/numbers.mp4",
+        "sha256": "cfedddcd6eb91d3457a443dc673cdc7eeeb528f1100bf07b9256fc0f5613e346",
+        "bytes": 3134336,
+        "object": "v1/numbers-r3-cfedddcd6eb91d34.mp4"
+      }
+    },
+    {
+      "source": "art-src/game/story-c-next/sky-things-review-v2/sky-things.mp4",
+      "object": "v1/sky-things-r3-e79ff5c2aebca2f5.mp4",
+      "sha256": "e79ff5c2aebca2f5e5229924322f17ba460a7106521c6e0497b0effab2413f70",
+      "bytes": 4125994,
+      "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+      "storyId": "unit-fit-sky-things",
+      "seconds": 30,
+      "unit": "sky-things",
+      "bundle_id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+      "revision": 3,
+      "elements_sha256": "be5e4c77db5ff0d6e499e389c43afa57071c2a05dcb2f8359b1710966fc51895",
+      "time_source": "scripts/play-world-c/sky-things.time.json",
+      "time_file_sha256": "d5d7d9ac7de9f989309afe07eeaf4bced0b7b44b8e682cae5b383d34b53fde5d",
+      "beforeReveal": {
+        "source": "art-src/game/story-c-next/sky-things-review-v1/sky-things.mp4",
+        "sha256": "21a5ddab644f65f07f7a656a6e19cbc839e24b4961c7dbbc9b727b8b719676f5",
+        "bytes": 4284837,
+        "object": "v1/sky-things-r3-21a5ddab644f65f0.mp4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "_meta": {
+    "model": "gpt-6.1-terra",
+    "review_type": "ai_review",
+    "independent": true,
+    "input_sha256": "fef792267997c26345bab455227ef9d0f74ae48a139b62f80f5398ca33eac299"
+  },
+  "books": [
+    {
+      "id": "unit-fit-look-listen",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only p2 among p1 p2 p3 shows an ear; monkey design remains coherent.",
+      "new_pages": [
+        {
+          "id": "unit-fit-look-listen/p1",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original viewed: sentence and artwork agree, with consistent paper or felt style and clear scene.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only p2 among p1 p2 p5 shows milk being poured; the red cup remains consistent in p6.",
+      "new_pages": [
+        {
+          "id": "unit-fit-snack-party/p2",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original viewed: sentence and artwork agree, with consistent paper or felt style and clear scene.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-snack-party/p6",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original viewed: sentence and artwork agree, with consistent paper or felt style and clear scene.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only p3 among p2 p3 p4 shows Dad; family appearance and red car remain coherent.",
+      "new_pages": [
+        {
+          "id": "unit-fit-family-trip/p2",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Two identifiable family members are grouped with the red car; this supplies the specified shared ownership cue. No visual defect found.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-island-review",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only p4 among p1 p4 p7 shows rain; Pip and the day and night settings remain coherent.",
+      "new_pages": [
+        {
+          "id": "unit-fit-island-review/p5",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original viewed: sentence and artwork agree, with consistent paper or felt style and clear scene.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only p6 among p1 p5 p6 shows two yellow shoes; daylight sky and Pip identity are consistent.",
+      "new_pages": [
+        {
+          "id": "unit-fit-colors-race-01/p1",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original viewed: sentence and artwork agree, with consistent paper or felt style and clear scene.",
+          "fix": ""
+        }
+      ]
+    }
+  ]
+}

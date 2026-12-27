@@ -1,0 +1,1627 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "input_sha256": "acff77736c1f8060faf6a723ed41286580b2f317fb0f53c1b01d2dbb599d8196",
+  "verdict": "PASS",
+  "scope": "15개 그림의 명시된 갤러리와 첫 단원 5단어 활동 및 25쪽 표시 검토. 원화 승인·책 전체 콘텐츠·실제 학습 완료와 별개.",
+  "checks": [
+    {
+      "name": "previous_hold_book",
+      "verdict": "PASS",
+      "findings": "1024 reduced의 push·fresh·shy와 wish는 책 경계 안에 불투명하게 표시되어 이전 캡처의 하단 잘림이 보이지 않는다. 이전 HOLD 결과는 보존한다."
+    },
+    {
+      "name": "picture_match",
+      "verdict": "PASS",
+      "findings": "두 크기의 day-5 activity-6에서 상단 배와 점선 슬롯이 떨어져 있다."
+    },
+    {
+      "name": "visual_review",
+      "verdict": "PASS",
+      "findings": "두 크기의 고유 책 9쪽, 지정 활동·평가·갤러리를 포함한 66장을 직접 보았다."
+    },
+    {
+      "name": "book_sequence_and_hashes",
+      "verdict": "PASS",
+      "findings": "5개 책의 25쪽 기록과 두 화면의 authored_page 낱말 순서, 114개 캡처·입력·소스·납품 SHA가 일치한다."
+    },
+    {
+      "name": "size_and_regression",
+      "verdict": "PASS",
+      "findings": "보고서에서 책 그림 100개 너비는 모두 260px 이상이고, 제공된 실행에는 실패·오류·예상 밖 누락·쓰기 기록이 없다. 책 잘림/불투명도 검사 및 유한 애니메이션 대기 코드와 active 중앙 정렬 규칙을 확인했다."
+    }
+  ],
+  "external_pending": {
+    "missing_quiz_audio": [
+      "/kids/media/phonics-island/check-i3-l11-u1-1.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-2.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-3.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-4.wav",
+      "/kids/media/phonics-island/check-i3-l11-u1-5.wav"
+    ],
+    "narration_alignment_not_verified": true,
+    "whole_book_content_accepted": false,
+    "physical_pad_touch": false,
+    "live_auth_and_microphone": false
+  },
+  "limitations": [
+    "평가 음성 5개는 실제 누락으로 EXTERNAL_PENDING이다.",
+    "낭독 정렬·책 전체 내용·물리 기기 터치·실계정·마이크는 미검증이다.",
+    "기존 source face 23개 중 choose/pick만 연결된 범위이며 나머지는 별도다."
+  ],
+  "prior_review": {
+    "path": "art-src/game/phonics-finish-r36/judge/terra-unit-app-r38.json",
+    "sha256": "e52716b0db48eb4b10c7447248cd0748c096d1087eb5286852399f8014b94c97"
+  },
+  "items": [
+    {
+      "word": "close",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "문의 열린 상태와 닫힌 상태가 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/close.webp",
+      "runtime_sha256": "787da2cff56177025e70401dfe2bee08cbe14681353ed3819ec4ad645d48558f"
+    },
+    {
+      "word": "college",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "학교 건물과 졸업 장면이 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/college.webp",
+      "runtime_sha256": "ff344d1bbdb97293c1faa3b45988a8f1d3485bb1d3655c29d8c781463d13df55"
+    },
+    {
+      "word": "company",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "일하는 동물들과 회사 건물이 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/company.webp",
+      "runtime_sha256": "02362d17d7a31b384a0816b9f2c04af1de0ed4999a31e29bc3901af52b6eed65"
+    },
+    {
+      "word": "congratulate",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "서로 축하하는 두 장면이 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/congratulate.webp",
+      "runtime_sha256": "3c9d0d442f9107c6b15727a8492d01d53c18931eee8e635930476bc5e65422e8"
+    },
+    {
+      "word": "cool",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "더운 상태와 시원해진 상태가 구분된다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/cool.webp",
+      "runtime_sha256": "9aa9074a21e951e1019340fe147bb470ed3ddc34774872150238e4dea14f1cd0"
+    },
+    {
+      "word": "dark",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "방의 밝고 어두운 상태가 구분된다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/dark.webp",
+      "runtime_sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139"
+    },
+    {
+      "word": "day",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "낮·밤·낮의 하루 흐름이 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/day.webp",
+      "runtime_sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3"
+    },
+    {
+      "word": "evening",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "저녁 하늘과 해가 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/evening.webp",
+      "runtime_sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637"
+    },
+    {
+      "word": "finish",
+      "verdict": "PASS",
+      "scope": "actual_activity_and_gallery",
+      "findings": "퍼즐 완성 전후가 책과 활동에 완전히 보인다. 실제 활동 표시도 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/finish.webp",
+      "runtime_sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab"
+    },
+    {
+      "word": "fresh",
+      "verdict": "PASS",
+      "scope": "actual_activity_and_gallery",
+      "findings": "신선한 채소와 시든 채소가 책과 활동에 완전히 보인다. 실제 활동 표시도 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/fresh.webp",
+      "runtime_sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94"
+    },
+    {
+      "word": "push",
+      "verdict": "PASS",
+      "scope": "actual_activity_and_gallery",
+      "findings": "상자를 미는 전후가 작은 화면의 책 안에 잘림 없이 보인다. 실제 활동 표시도 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/push.webp",
+      "runtime_sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4"
+    },
+    {
+      "word": "show",
+      "verdict": "PASS",
+      "scope": "actual_activity_and_gallery",
+      "findings": "그림을 상대에게 보여 주는 전후가 책과 활동에 보인다. 실제 활동 표시도 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/show.webp",
+      "runtime_sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b"
+    },
+    {
+      "word": "shy",
+      "verdict": "PASS",
+      "scope": "actual_activity_and_gallery",
+      "findings": "숨은 토끼의 상황이 책과 활동에 완전히 보인다. 실제 활동 표시도 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/shy.webp",
+      "runtime_sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d"
+    },
+    {
+      "word": "choose",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "고를 대상을 가리키는 기존 그림이 갤러리에 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "runtime_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    },
+    {
+      "word": "pick",
+      "verdict": "PASS",
+      "scope": "gallery_only",
+      "findings": "고를 대상을 가리키는 기존 그림이 갤러리에 보인다. 이번에는 갤러리에서만 확인했다.",
+      "runtime_path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "runtime_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    }
+  ],
+  "deliveries": [
+    {
+      "path": "art-src/game/phonics-finish-r36/scenes-delivery-r38.json",
+      "sha256": "b2f24b85bc6052d5a4c32811c90bab5219a748129c61931a20ca8bf3f34293b6"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/legacy-reuse-delivery.json",
+      "sha256": "64a9ef5af3a890718b3c573d8bf145e766715100d449186cfcdabd1ca6b0e7f4"
+    }
+  ],
+  "assets": [
+    {
+      "word": "close",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/close.png",
+      "sha256": "857742d24117b44326c4acafd60d2df30ef8f22030627ace76e36e2b4516e0cf",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/close.png",
+      "source_candidate_sha256": "857742d24117b44326c4acafd60d2df30ef8f22030627ace76e36e2b4516e0cf"
+    },
+    {
+      "word": "close",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/close.webp",
+      "sha256": "787da2cff56177025e70401dfe2bee08cbe14681353ed3819ec4ad645d48558f",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/close.webp",
+      "source_candidate_sha256": "787da2cff56177025e70401dfe2bee08cbe14681353ed3819ec4ad645d48558f"
+    },
+    {
+      "word": "college",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/college.png",
+      "sha256": "3d06729125de108753464a89efddee25719c06e485713887b932e84ad04761b8",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/college.png",
+      "source_candidate_sha256": "3d06729125de108753464a89efddee25719c06e485713887b932e84ad04761b8"
+    },
+    {
+      "word": "college",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/college.webp",
+      "sha256": "ff344d1bbdb97293c1faa3b45988a8f1d3485bb1d3655c29d8c781463d13df55",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/college.webp",
+      "source_candidate_sha256": "ff344d1bbdb97293c1faa3b45988a8f1d3485bb1d3655c29d8c781463d13df55"
+    },
+    {
+      "word": "company",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/company.png",
+      "sha256": "a8fcc9ad627a42c4429d5b58719cb5fafbc77c4262c78e798be8add5c36a980e",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/company.png",
+      "source_candidate_sha256": "a8fcc9ad627a42c4429d5b58719cb5fafbc77c4262c78e798be8add5c36a980e"
+    },
+    {
+      "word": "company",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/company.webp",
+      "sha256": "02362d17d7a31b384a0816b9f2c04af1de0ed4999a31e29bc3901af52b6eed65",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/company.webp",
+      "source_candidate_sha256": "02362d17d7a31b384a0816b9f2c04af1de0ed4999a31e29bc3901af52b6eed65"
+    },
+    {
+      "word": "congratulate",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/congratulate.png",
+      "sha256": "0e32912680721c3dd495e17a5ba3bf9dde91b79ba23153c4c5e95eca397fd0cc",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/congratulate.png",
+      "source_candidate_sha256": "0e32912680721c3dd495e17a5ba3bf9dde91b79ba23153c4c5e95eca397fd0cc"
+    },
+    {
+      "word": "congratulate",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/congratulate.webp",
+      "sha256": "3c9d0d442f9107c6b15727a8492d01d53c18931eee8e635930476bc5e65422e8",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/congratulate.webp",
+      "source_candidate_sha256": "3c9d0d442f9107c6b15727a8492d01d53c18931eee8e635930476bc5e65422e8"
+    },
+    {
+      "word": "cool",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/cool.png",
+      "sha256": "a4b9ffdb0e23dc43f71f04a4c91c7928151c042c7b6a5885395a26579c56625a",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/cool.png",
+      "source_candidate_sha256": "a4b9ffdb0e23dc43f71f04a4c91c7928151c042c7b6a5885395a26579c56625a"
+    },
+    {
+      "word": "cool",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/cool.webp",
+      "sha256": "9aa9074a21e951e1019340fe147bb470ed3ddc34774872150238e4dea14f1cd0",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/cool.webp",
+      "source_candidate_sha256": "9aa9074a21e951e1019340fe147bb470ed3ddc34774872150238e4dea14f1cd0"
+    },
+    {
+      "word": "dark",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/dark.png",
+      "sha256": "b88b40d2eac32166c782005c0c884b9059927fa7e52a9c33e584fab405d769e8",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/dark.png",
+      "source_candidate_sha256": "b88b40d2eac32166c782005c0c884b9059927fa7e52a9c33e584fab405d769e8"
+    },
+    {
+      "word": "dark",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/dark.webp",
+      "sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/dark.webp",
+      "source_candidate_sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139"
+    },
+    {
+      "word": "day",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/day.png",
+      "sha256": "f58247596eb5d248b58d3285d038026b22ecbee77e9f583afbaa45dde9a594eb",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/day.png",
+      "source_candidate_sha256": "f58247596eb5d248b58d3285d038026b22ecbee77e9f583afbaa45dde9a594eb"
+    },
+    {
+      "word": "day",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/day.webp",
+      "sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/day.webp",
+      "source_candidate_sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3"
+    },
+    {
+      "word": "evening",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/evening.png",
+      "sha256": "142fc513ff5fc2ee153fd113a28b53abf73db367e576e6ace3eabf0c53f6ae49",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/evening.png",
+      "source_candidate_sha256": "142fc513ff5fc2ee153fd113a28b53abf73db367e576e6ace3eabf0c53f6ae49"
+    },
+    {
+      "word": "evening",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/evening.webp",
+      "sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/evening.webp",
+      "source_candidate_sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637"
+    },
+    {
+      "word": "finish",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/finish.png",
+      "sha256": "fb0575a650f5e7612037d8805ae296022f2502614513fed2f9caf958c991c9a9",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/finish.png",
+      "source_candidate_sha256": "fb0575a650f5e7612037d8805ae296022f2502614513fed2f9caf958c991c9a9"
+    },
+    {
+      "word": "finish",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/finish.webp",
+      "sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/finish.webp",
+      "source_candidate_sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab"
+    },
+    {
+      "word": "fresh",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/fresh.png",
+      "sha256": "7136aff95b73892a7afe34aa749c558df2bac71bdc8dbd6fa02850914c784c30",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.png",
+      "source_candidate_sha256": "7136aff95b73892a7afe34aa749c558df2bac71bdc8dbd6fa02850914c784c30"
+    },
+    {
+      "word": "fresh",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/fresh.webp",
+      "sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.webp",
+      "source_candidate_sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94"
+    },
+    {
+      "word": "push",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/push.png",
+      "sha256": "7cdb0005bedf96aedace9a9f10367802e0932867cdd4bcf3f903710f7d569425",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/push.png",
+      "source_candidate_sha256": "7cdb0005bedf96aedace9a9f10367802e0932867cdd4bcf3f903710f7d569425"
+    },
+    {
+      "word": "push",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/push.webp",
+      "sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/push.webp",
+      "source_candidate_sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4"
+    },
+    {
+      "word": "show",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/show.png",
+      "sha256": "dfe5e1a111a8e7822eab9c413c4c80552837f1e14181b9197b03c857bd4f9741",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/show.png",
+      "source_candidate_sha256": "dfe5e1a111a8e7822eab9c413c4c80552837f1e14181b9197b03c857bd4f9741"
+    },
+    {
+      "word": "show",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/show.webp",
+      "sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/show.webp",
+      "source_candidate_sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b"
+    },
+    {
+      "word": "shy",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/shy.png",
+      "sha256": "7253eb2cbc7cbd169aeadf61871dbb0b2ef7698e834973ab23e0736b1dfaf995",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/shy.png",
+      "source_candidate_sha256": "7253eb2cbc7cbd169aeadf61871dbb0b2ef7698e834973ab23e0736b1dfaf995"
+    },
+    {
+      "word": "shy",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r38/shy.webp",
+      "sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/shy.webp",
+      "source_candidate_sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d"
+    },
+    {
+      "word": "choose",
+      "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    },
+    {
+      "word": "pick",
+      "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    }
+  ],
+  "app_sources": [
+    {
+      "path": "apps/web/tests/e2e/play-phonics-unit-art.check.ts",
+      "sha256": "6e20ea49c377d2247719d71b7b37ce95ed4bed5a0ee7ca380276136e30a19335",
+      "lf_sha256": "6e20ea49c377d2247719d71b7b37ce95ed4bed5a0ee7ca380276136e30a19335"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-phonics-unit-entry.tsx",
+      "sha256": "8e0c7f3dc8504c670ace249dccf919fbf4d49b2ea7ffb4b8e905b7a60742b224",
+      "lf_sha256": "8e0c7f3dc8504c670ace249dccf919fbf4d49b2ea7ffb4b8e905b7a60742b224"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/kids-curriculum-shims.tsx",
+      "sha256": "2b5043427cf62bcb8d5b6db9f765f17b542d46335555a33e51b9acf2f3920981",
+      "lf_sha256": "2b5043427cf62bcb8d5b6db9f765f17b542d46335555a33e51b9acf2f3920981"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-output-forbidden.ts",
+      "sha256": "de16a7d5ab9cc6a915ab70f31af45c22c9eb9a03145283dc23390c6c4d30655f",
+      "lf_sha256": "de16a7d5ab9cc6a915ab70f31af45c22c9eb9a03145283dc23390c6c4d30655f"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "bf804e85ee64d15125f4a50a231f198fa45db04855a29620e90bb0149fb67160",
+      "lf_sha256": "bf804e85ee64d15125f4a50a231f198fa45db04855a29620e90bb0149fb67160"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e",
+      "lf_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484",
+      "lf_sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsUnitQuiz.tsx",
+      "sha256": "d69fbe6e41b4c00b1952fbeb64f27d2a9fdb3f56d146a5fae91c75702d4773c0",
+      "lf_sha256": "d69fbe6e41b4c00b1952fbeb64f27d2a9fdb3f56d146a5fae91c75702d4773c0"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/BookActivity.tsx",
+      "sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67",
+      "lf_sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "6abbfad16d860559bb5da110c917815fa2103f14e86eadb640f0e47f11ccd7c4",
+      "lf_sha256": "6abbfad16d860559bb5da110c917815fa2103f14e86eadb640f0e47f11ccd7c4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book.css",
+      "sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c",
+      "lf_sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book-word-art.css",
+      "sha256": "219b23b0ec2a1ff493bb6b2e5f7f8c8a6e34ac38985642d2a0a5f67c008aca6a",
+      "lf_sha256": "219b23b0ec2a1ff493bb6b2e5f7f8c8a6e34ac38985642d2a0a5f67c008aca6a"
+    },
+    {
+      "path": "apps/web/src/components/kids/WordPictureCue.tsx",
+      "sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496",
+      "lf_sha256": "4b1557b608bc365d48cc5702275b8fcd535b11410dc24d2eae2b49f031151496"
+    },
+    {
+      "path": "apps/web/src/components/kids/word-picture-cue.css",
+      "sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6",
+      "lf_sha256": "0c81184e301c1feeab15bfa15d7995ab5500c2de33905226b160cc85191691c6"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids.css",
+      "sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a",
+      "lf_sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966",
+      "lf_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-motion.css",
+      "sha256": "9a24c505400e73cb682b964761f8d23765ced52b83b7d0731a9224ea7cdbead9",
+      "lf_sha256": "9a24c505400e73cb682b964761f8d23765ced52b83b7d0731a9224ea7cdbead9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+      "lf_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+      "lf_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d",
+      "lf_sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r37.generated.json",
+      "sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2",
+      "lf_sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r38.generated.json",
+      "sha256": "ad05c81926ae224b6455f5c0419d35958404102e221ff5225a5ec37aab2a847d",
+      "lf_sha256": "ad05c81926ae224b6455f5c0419d35958404102e221ff5225a5ec37aab2a847d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-restriction-reuse.generated.json",
+      "sha256": "4202d54ec0e00efbed346fa43199aede21b2ff28e64f62c5c34d889d7b3a56b7",
+      "lf_sha256": "4202d54ec0e00efbed346fa43199aede21b2ff28e64f62c5c34d889d7b3a56b7"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ExpandedActivity.tsx",
+      "sha256": "b05a513e2ed113a2426215967632f1e6ea189dee0c4adc0cffff8b307483f516",
+      "lf_sha256": "b05a513e2ed113a2426215967632f1e6ea189dee0c4adc0cffff8b307483f516"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/expanded-picture-layout.css",
+      "sha256": "4fb46dfbb2c15bf819f869a052e8d2fafaacb4d42e5d603991da6b6db9a4e365",
+      "lf_sha256": "4fb46dfbb2c15bf819f869a052e8d2fafaacb4d42e5d603991da6b6db9a4e365"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/expansion.css",
+      "sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147",
+      "lf_sha256": "80e88347ee2f05aab2e2253892d140b0c9d6dd0564b6571cc69516a0013a2147"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/play-papercut.css",
+      "sha256": "d2f176ae289781035f4f4f3474ea8ac11846689e0e2ba02b52b096343d9d1021",
+      "lf_sha256": "6135d3d91760fb62a6996f0beeda6995cb5879c4379462a3c30200c223ceeef3"
+    }
+  ],
+  "report": {
+    "path": "output/phonics-finish/r38/browser-r2/results.json",
+    "sha256": "c9926e1cc5fac0d996b72f08accaecd337982e0c22f4b061ec3a8d46ec4f1f32"
+  },
+  "book_sequences": [
+    {
+      "course_id": "i3-l11-u1-day-1",
+      "activity_id": "i3-l11-u1-day-1-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "916d30af806e2a9b464cd212726fe1666adb1bdb483aaf0351ddcd8425a601c3",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "22db00303928890801463564eb80c201348551c64789e6c18e4ad03617b5f886",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "b53a7a1a0c13bc4d7794c25511423919447b6c85794b2378d05310b872b0a930",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-1-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-1-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-2",
+      "activity_id": "i3-l11-u1-day-2-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "22db00303928890801463564eb80c201348551c64789e6c18e4ad03617b5f886",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "b53a7a1a0c13bc4d7794c25511423919447b6c85794b2378d05310b872b0a930",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-2-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-2-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-3",
+      "activity_id": "i3-l11-u1-day-3-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "b53a7a1a0c13bc4d7794c25511423919447b6c85794b2378d05310b872b0a930",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "972b46a469119803c7ca2716b6a32c94ae7393ae7e80945b2a3aa1f06e7716fb",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-3-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-3-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-4",
+      "activity_id": "i3-l11-u1-day-4-activity-6",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "show",
+              "meaning": "보여 주다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "97f27d544a8ac24d2d74c6b972b8fce27c6a94cd0c52e952f514360b4177542f",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-0",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-1",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-2",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "972b46a469119803c7ca2716b6a32c94ae7393ae7e80945b2a3aa1f06e7716fb",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-3",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "73909b6ea72cc10d60a57d0374f95dddb6847c348a9963990cbf1535b3c994ad",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-4-activity-6-page-4",
+            "1024x768-reduced-i3-l11-u1-day-4-activity-6-page-4"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "i3-l11-u1-day-5",
+      "activity_id": "i3-l11-u1-day-5-activity-1",
+      "pages": [
+        {
+          "index": 0,
+          "words": [
+            {
+              "word": "shop",
+              "meaning": "가게",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "ship",
+              "meaning": "배",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "dd317d64e18d66c1b46771d38baf004a81ef3c69d74ab07190a4a99f78abae08",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-0",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-0"
+          ]
+        },
+        {
+          "index": 1,
+          "words": [
+            {
+              "word": "cash",
+              "meaning": "현금",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "meaning": "밀다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "9c13ba1b59bff0d666a63c0030ecefc8f2407ad684ae28352c3a17195e91eeba",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-1",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-1"
+          ]
+        },
+        {
+          "index": 2,
+          "words": [
+            {
+              "word": "wash",
+              "meaning": "씻다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "finish",
+              "meaning": "끝내다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "972b46a469119803c7ca2716b6a32c94ae7393ae7e80945b2a3aa1f06e7716fb",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-2",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-2"
+          ]
+        },
+        {
+          "index": 3,
+          "words": [
+            {
+              "word": "wish",
+              "meaning": "소원을 빌다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "short",
+              "meaning": "짧은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "73909b6ea72cc10d60a57d0374f95dddb6847c348a9963990cbf1535b3c994ad",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-3",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-3"
+          ]
+        },
+        {
+          "index": 4,
+          "words": [
+            {
+              "word": "shy",
+              "meaning": "수줍은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "fresh",
+              "meaning": "신선한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ],
+          "page_contract_sha256": "a75624e8469efd37d5ca30f7800fa9c9cb440db8c2bf29f2b7f2f3f71d6a254c",
+          "capture_names": [
+            "1180x820-normal-i3-l11-u1-day-5-activity-1-page-4",
+            "1024x768-reduced-i3-l11-u1-day-5-activity-1-page-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-1.png",
+      "sha256": "3573335d0931ed8052f6990c552c91d0d72fdddc3e2c23aec626cbf80dda3f13"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-2.png",
+      "sha256": "e4ade7a8a0ad685f6cc3d61273ba6633d7a7cc903e5961247655d9b24d9134a0"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-3.png",
+      "sha256": "c168c82733ba4d3f135e5548f541aa7c76bcdccbd45a3aa4a1f75220106231a5"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-4.png",
+      "sha256": "94db77f3ad69f30648c44a060f791541282b4c28df8f2a0421537a6fd5f038a9"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-5.png",
+      "sha256": "5c7cd54c01862fdbe20e00c6280e3057e5d286314ca792c8bfaea37ce330c45d"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-6-page-0.png",
+      "sha256": "11df6e88027824867ceb82a6c91750977c1dcc71d1e68281f5e817131d6032dc"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-6-page-1.png",
+      "sha256": "90d67f33df4a94089bff802eac36b4c306527921432854fcb5065d807c637d40"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-6-page-2.png",
+      "sha256": "2f1908c2e18eefdd00b18db7d35a5b72904975f2e3789e644f6dd7b06052e924"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-6-page-3.png",
+      "sha256": "07f620934bf106569185b9837cb8fd2238111579b9934be169cf710fc869046e"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-1-activity-6-page-4.png",
+      "sha256": "0c585528b28c72b862a1d5aa4b551420c2fa1d21c603c41d5bfbb80bc0ffa99c"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-2-activity-2.png",
+      "sha256": "cf07957689638cf476d32053471b8a5dfeb13dcb978120a29d736719529098f7"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-2-activity-3.png",
+      "sha256": "d2b1b1db54377bd9f8e011f7b4d2659c5f1c9a4ca604e7214e5d2ee7a2976317"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-2-activity-4.png",
+      "sha256": "eec8d4a66128a0ee5071e88d656c30995c21d9059ec6415d0745189422668189"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-2-activity-5.png",
+      "sha256": "158831b6987cabb3c919412113b4ccd27482d83fbbd9f316005c0c5860eb2649"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-2-activity-6-page-4.png",
+      "sha256": "491859d76273d8b9717c0c069ffd2070fda5508b4df1ef7fd31320100e7576c8"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-3-activity-1.png",
+      "sha256": "e2cb31dc31e86de68d440256bb02cd2acd117809a46e5ee73d0fb35bed24245b"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-3-activity-2.png",
+      "sha256": "1383f42e3ebc756f8a1fba556167a8abd32ccc81e529917baa7558a0689b80ed"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-3-activity-3.png",
+      "sha256": "2a94e97c1e4083bb0ee8cafec55e8801c610232af12a0afe34c4314c115662b3"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-3-activity-4.png",
+      "sha256": "a96f2292556f7c6c70bec82a519ed4cd866f26badb9264911c070a44643a9a03"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-3-activity-6-page-4.png",
+      "sha256": "d9f6e3830528dcdc09a4ad5925c16f510e9ab65a0dffbf13299d9f47dec52848"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-4-activity-1.png",
+      "sha256": "7f29c0a9b0f915548acb3e202ddae6136db06175ef958b6b362afa589a0b32aa"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-4-activity-2.png",
+      "sha256": "bc9c2f9362b633b8870fe61350f4407315d7b168f57319b75e45c6958a5c4447"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-4-activity-4.png",
+      "sha256": "b01b80084f7e4bbf65faf58ddd655350b5bafcbc6797981b55ebac24a72a37d0"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-4-activity-6-page-4.png",
+      "sha256": "e9c0249fc4d6b1ba3f460d34ce157d2d474fc59c530fc3ef60f29bb07b182e1c"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-5-activity-1-page-4.png",
+      "sha256": "fb014362f7f03f32e27f3403fd77af6fcfaafb248a0e24b3ac4492d3d151ca02"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-5-activity-3.png",
+      "sha256": "6879e6ab6de88fb5eff60165864f9e1f0784f13cd7d2971aa6e89cb8ce04c974"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-i3-l11-u1-day-5-activity-6.png",
+      "sha256": "84c4e976e39d87c1a442a93879e05101d689ba6ce6fe7e3ca72265f974efbe6a"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-quiz-0.png",
+      "sha256": "04080b3f9d78e340c98556e368279c168e481053f9f7f202726be64b404967b9"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-quiz-1.png",
+      "sha256": "2efcfb6dbf4f40e66b74727543c6e8d2c49f8222aff60b7ecba30a5184ef8517"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-quiz-2.png",
+      "sha256": "0ab1c0246426de8cf1c3602c09883f83bca5fb5a4b1ee427d21a7c58d25c6e95"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-quiz-3.png",
+      "sha256": "f6cfe3375005d2adf3f6ad7636464817f90d782af3428f7e81777a81fd258a98"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-quiz-4.png",
+      "sha256": "1575f2826fe0214dbdde13334d02d03fda01bd6aecc2a0801a0a1ffe2c567100"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1180x820-normal-gallery.png",
+      "sha256": "dd55cee0e41156aee468db0df890f768836018c422a573ee49db57bda4f36e68"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-1.png",
+      "sha256": "16af585275dab1b4dcf945369700678a12e2a16534c565434b2b07d4d9cbb9b5"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-2.png",
+      "sha256": "b55f34697ab29cca496d049a2873d7efcdbaef32d38691f621c4557c20cc7d81"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-3.png",
+      "sha256": "d975c42d1bece99b3a02daf3f6514b0876432cf120fba3f47295bbcfcd629ef2"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-4.png",
+      "sha256": "80e33f278ce9742a12a4087bac0c4b876ecb7d778de0e2ed3acc1ed2e336ffca"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-5.png",
+      "sha256": "568852c7d42a4ee0f56c5247da78b88bee12152e9ce9ce6c1e44c6bbfdedde10"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-0.png",
+      "sha256": "f8f74f37424250eecb9f8764d9b8ca95a34c723e2ea3831b2e6c62db278f89dc"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-1.png",
+      "sha256": "6210ef267bb87b2972c8904078f859ff384da2a2e5ed5a8005a5b2dd3eeece20"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-2.png",
+      "sha256": "8719115a67dd8496b0838dcdd8612c3950e391714628157ae5eef58d6a98f877"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-3.png",
+      "sha256": "ddb30f8f66aa9a524750f1f269e21e6ebcd18ad8f7b0a8cf25d2d587903698ac"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-1-activity-6-page-4.png",
+      "sha256": "a6b4257dfcabba2ad414b0ed891f3ca5bea6249bf7f5f97ad795476f2d3aa755"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-2-activity-2.png",
+      "sha256": "e19c457b6304e4ddfd0f12f6ed4add5a3f134bbe0ee584ec7729849312f7fe7f"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-2-activity-3.png",
+      "sha256": "6f568bab5c0d7dbb80a940ed5140450c0511167a64b9191204a23f957665c779"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-2-activity-4.png",
+      "sha256": "2aff439229e9373e86a1fd628675493d6b0c72e9f975cee52855afc544007b2b"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-2-activity-5.png",
+      "sha256": "a29eb45ba9d1254320b43382edaa5cbbe8581ab07f72a6b86ac7914e6bda0133"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-2-activity-6-page-4.png",
+      "sha256": "775f6a8af7b3ab785cf14a98b17e5d70b487e1338db8226108d574e41802c680"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-3-activity-1.png",
+      "sha256": "1ffab9efe42dc3168d06fc40c7d177074c82b13824831d79882d38dd54e32a2d"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-3-activity-2.png",
+      "sha256": "8d452154e95360227cfc9b5fdc25c69419f1d4c71d2ccf0dc7b9e20c804a8b94"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-3-activity-3.png",
+      "sha256": "2549f444a9a6aaea5717bfd004e305a561b3f9551e4042afd9a88e385e11274d"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-3-activity-4.png",
+      "sha256": "3ecd120b25bcaeee8442ecd905ee8d06fd1ec5b7c399643f5eec23f4a656230f"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-3-activity-6-page-4.png",
+      "sha256": "9d5255b0410b45599cfeab9b49fda51b1b3e825a0948c401a763ffc0bd145565"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-4-activity-1.png",
+      "sha256": "d8a0ad641b1855ff1c669ba0bf77317c403c0362391c2c4e7e9b0648d64a585e"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-4-activity-2.png",
+      "sha256": "b758abb022fda0a14587aabc560b2cd14d2adaaca0206702b6312eef44a7d877"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-4-activity-4.png",
+      "sha256": "38c9452ab1aa758d2b9109efa26fd31eaf8da614b07b13947c6e4d849625ccd2"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-4-activity-6-page-4.png",
+      "sha256": "4a9be91833ccd2e9cee42af10a7a23ede7a952d42c4bbed192ce4c07e371f8bb"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-5-activity-1-page-4.png",
+      "sha256": "732c543a4b4f808abb329678a5e429d214750848cf5f8be2bb1977a3e883146b"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-5-activity-3.png",
+      "sha256": "98d7c0761bcf1abaeb9f9b513e06aaf1d493da5b1f43f0e771f08fa77b986a44"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-i3-l11-u1-day-5-activity-6.png",
+      "sha256": "430583664eb186f4bc1064f949eaf5f69e1c9ff5d714c601251eba7ca5fd096b"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-quiz-0.png",
+      "sha256": "fa5fe1f2980f3f860d0b75785bdc51f4c40d283b0e88ea6e3966b279320d47c6"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-quiz-1.png",
+      "sha256": "4a6c13aed989024090db9814a114b4d5babf4c6a2240bf8bc73932254c874cce"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-quiz-2.png",
+      "sha256": "b6e3699db62884361c551725db305c4f24345a569bc89b59d2ed3838479c0d20"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-quiz-3.png",
+      "sha256": "e162752a9e2f0b5f38389b337416be0a749ccbb805110b4706978143b982e612"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-quiz-4.png",
+      "sha256": "9a3f760adc809a5dfc14dc7808f87b3904be5a6eb77e5facd340f59e6f16d07f"
+    },
+    {
+      "path": "output/phonics-finish/r38/browser-r2/1024x768-reduced-gallery.png",
+      "sha256": "cd0831f6833d23ef710fcfe0e6a12c42fad0ec97b3180ceb7ab243fbe9f82deb"
+    }
+  ]
+}

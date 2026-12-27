@@ -1,0 +1,263 @@
+{
+  "round": 32,
+  "scope": "Four existing desk/cave island variants",
+  "size": [
+    1536,
+    1024
+  ],
+  "transparent": false,
+  "items": [
+    {
+      "asset": "stage-desk-island2",
+      "island": 2,
+      "scene": "desk",
+      "edit_target": "art-src/game/F/stage-desk-island1.png",
+      "prompt": "Use case: lighting-weather / precise-object-edit. Asset: ONE opaque 1536x1024 landscape learning activity background. Image 1 is the EDIT TARGET, not a generic inspiration. Use the attached three reference images only for matte colored cardstock, felt, corrugated cut edges and soft upper-left light; do not copy their characters or objects. A coherent handcrafted paper diorama, visible paper thickness, warm upper-left key light with cool sky fill, no glossy plastic, clay, glass or metal. Preserve the entire huge blank cream paper sheet, all its corners and silhouette, its screen position and perspective, the wooden-paper desktop, crayon cup, plant and contact shadows EXACTLY. Edit only the distant strip ABOVE the desktop; do not add anything onto the blank sheet or desk. Clear blue MORNING sky, remove the low visible dawn sun and peach sunrise hues. Replace the distant side tree decorations with small groves of blank chunky colored-paper pencils, cream folded wood and blunt rounded colored tips, at far margins only. Readably Letter island morning; no marks on pencils. Keep the original composition and everything outside the specified background edit region. References show material only. NO humans, human faces, animals, characters, eyes or mouths, text, letters, numbers, logos, signatures, watermarks, frames, UI, map markers or extra learning objects. Do not recreate any existing entertainment character. Output one complete background, not a sheet or collage.",
+      "reference_inputs": [
+        "art-src/game/F/stage-desk-island1.png",
+        "art-src/game/ref/ref-pip.png",
+        "art-src/game/ref/ref-island1.r2.png",
+        "art-src/game/ref/ref-props.png",
+        "art-src/game/I2/home/home2-mid.png"
+      ],
+      "planned_edit_calls": 1,
+      "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-ce34f283-2409-414d-bf57-c0b6b437d020.png",
+      "status": "ART_ACCEPTED_APP_CONNECTED",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-desk-island2.png",
+          "sha256": "d541268c70999360802cfbb14d8afcc8720a6b630e1760267f88d0dfee466524",
+          "bytes": 2381001,
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-desk-island2.webp",
+          "sha256": "d098ec4f2b7c19b634713a34b0dc1f4b30fc82d48e81ea86952d8f1f9a608a27",
+          "bytes": 187500,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "references": [
+        {
+          "path": "art-src/game/F/stage-desk-island1.png",
+          "sha256": "5adb7e0abdeac00c93a8c37853173d19776d9b9f7184fd24a26a9e86759b8739"
+        },
+        {
+          "path": "art-src/game/ref/ref-pip.png",
+          "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+        },
+        {
+          "path": "art-src/game/ref/ref-island1.r2.png",
+          "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+        },
+        {
+          "path": "art-src/game/ref/ref-props.png",
+          "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+        },
+        {
+          "path": "art-src/game/I2/home/home2-mid.png",
+          "sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438"
+        }
+      ],
+      "edit_calls": 1,
+      "app_connected": true
+    },
+    {
+      "asset": "stage-cave-island2",
+      "island": 2,
+      "scene": "cave",
+      "edit_target": "art-src/game/F/stage-cave-island1.r2.png",
+      "prompt": "Use case: lighting-weather / precise-object-edit. Asset: ONE opaque 1536x1024 landscape learning activity background. Image 1 is the EDIT TARGET, not a generic inspiration. Use the attached three reference images only for matte colored cardstock, felt, corrugated cut edges and soft upper-left light; do not copy their characters or objects. A coherent handcrafted paper diorama, visible paper thickness, warm upper-left key light with cool sky fill, no glossy plastic, clay, glass or metal. Preserve the whole friendly layered teal echo cave opening, arch silhouette, center position, and the entire huge empty oval rock platform including its screen position, dimensions, perspective and corrugated edge EXACTLY. Preserve foreground flowers and grass. Edit only the sky and background framing beyond the cave. Do not put anything on the rock or in the cave opening. Clear blue MORNING sky, remove the low visible dawn sun and peach sunrise hues. Replace the distant side tree decorations with small groves of blank chunky colored-paper pencils, cream folded wood and blunt rounded colored tips, at far margins only. Readably Letter island morning; no marks on pencils. Keep the original composition and everything outside the specified background edit region. References show material only. NO humans, human faces, animals, characters, eyes or mouths, text, letters, numbers, logos, signatures, watermarks, frames, UI, map markers or extra learning objects. Do not recreate any existing entertainment character. Output one complete background, not a sheet or collage.",
+      "reference_inputs": [
+        "art-src/game/F/stage-cave-island1.r2.png",
+        "art-src/game/ref/ref-pip.png",
+        "art-src/game/ref/ref-island1.r2.png",
+        "art-src/game/ref/ref-props.png",
+        "art-src/game/I2/home/home2-mid.png"
+      ],
+      "planned_edit_calls": 1,
+      "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-604d3521-06d7-451d-a9b2-ab5de0158b24.png",
+      "status": "ART_ACCEPTED_APP_CONNECTED",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-cave-island2.png",
+          "sha256": "885dc9c12f5d6d643d2eb6f7d8968d94079a3d4d15220ea4b59c0bc6dbbc610e",
+          "bytes": 2676036,
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-cave-island2.webp",
+          "sha256": "63fe1b3af9c3975f35dc920892cc57659330cb4700fd1e1ec3cc02c348ee7039",
+          "bytes": 360486,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "references": [
+        {
+          "path": "art-src/game/F/stage-cave-island1.r2.png",
+          "sha256": "f3c754ed43a43cd808d1dbb6152c077a97af4c37a192b4beb1a108c46dd240e8"
+        },
+        {
+          "path": "art-src/game/ref/ref-pip.png",
+          "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+        },
+        {
+          "path": "art-src/game/ref/ref-island1.r2.png",
+          "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+        },
+        {
+          "path": "art-src/game/ref/ref-props.png",
+          "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+        },
+        {
+          "path": "art-src/game/I2/home/home2-mid.png",
+          "sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438"
+        }
+      ],
+      "edit_calls": 1,
+      "app_connected": true
+    },
+    {
+      "asset": "stage-desk-island3",
+      "island": 3,
+      "scene": "desk",
+      "edit_target": "art-src/game/F/stage-desk-island1.png",
+      "prompt": "Use case: lighting-weather / precise-object-edit. Asset: ONE opaque 1536x1024 landscape learning activity background. Image 1 is the EDIT TARGET, not a generic inspiration. Use the attached three reference images only for matte colored cardstock, felt, corrugated cut edges and soft upper-left light; do not copy their characters or objects. A coherent handcrafted paper diorama, visible paper thickness, warm upper-left key light with cool sky fill, no glossy plastic, clay, glass or metal. Preserve the entire huge blank cream paper sheet, all its corners and silhouette, its screen position and perspective, the wooden-paper desktop, crayon cup, plant and contact shadows EXACTLY. Edit only the distant strip ABOVE the desktop; do not add anything onto the blank sheet or desk. Clear blue MIDDAY sky, remove the low visible dawn sun and peach sunrise hues. Retain existing green distant hill shapes and add one small distant turquoise paper waterfall and creek at the far right beyond the working surface, never in front of the cave or desktop. Readably Phonics island noon. Keep the original composition and everything outside the specified background edit region. References show material only. NO humans, human faces, animals, characters, eyes or mouths, text, letters, numbers, logos, signatures, watermarks, frames, UI, map markers or extra learning objects. Do not recreate any existing entertainment character. Output one complete background, not a sheet or collage.",
+      "reference_inputs": [
+        "art-src/game/F/stage-desk-island1.png",
+        "art-src/game/ref/ref-pip.png",
+        "art-src/game/ref/ref-island1.r2.png",
+        "art-src/game/ref/ref-props.png",
+        "art-src/game/I3/home/home3-mid.png"
+      ],
+      "planned_edit_calls": 1,
+      "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-5968e80f-4df2-400f-a2be-f9e69b02c05e.png",
+      "status": "ART_ACCEPTED_APP_CONNECTED",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-desk-island3.png",
+          "sha256": "77e7fdbcb59780fa9333ac1dddc5a34cbe27f7bb1d3965488d6fb1feb1990502",
+          "bytes": 2285238,
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-desk-island3.webp",
+          "sha256": "8d6a79ed5bec855a0c763753820bcf85dc675fe2d1044b80842fffbcbc978670",
+          "bytes": 173198,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "references": [
+        {
+          "path": "art-src/game/F/stage-desk-island1.png",
+          "sha256": "5adb7e0abdeac00c93a8c37853173d19776d9b9f7184fd24a26a9e86759b8739"
+        },
+        {
+          "path": "art-src/game/ref/ref-pip.png",
+          "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+        },
+        {
+          "path": "art-src/game/ref/ref-island1.r2.png",
+          "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+        },
+        {
+          "path": "art-src/game/ref/ref-props.png",
+          "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+        },
+        {
+          "path": "art-src/game/I3/home/home3-mid.png",
+          "sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9"
+        }
+      ],
+      "edit_calls": 1,
+      "app_connected": true
+    },
+    {
+      "asset": "stage-cave-island3",
+      "island": 3,
+      "scene": "cave",
+      "edit_target": "art-src/game/F/stage-cave-island1.r2.png",
+      "prompt": "Use case: lighting-weather / precise-object-edit. Asset: ONE opaque 1536x1024 landscape learning activity background. Image 1 is the EDIT TARGET, not a generic inspiration. Use the attached three reference images only for matte colored cardstock, felt, corrugated cut edges and soft upper-left light; do not copy their characters or objects. A coherent handcrafted paper diorama, visible paper thickness, warm upper-left key light with cool sky fill, no glossy plastic, clay, glass or metal. Preserve the whole friendly layered teal echo cave opening, arch silhouette, center position, and the entire huge empty oval rock platform including its screen position, dimensions, perspective and corrugated edge EXACTLY. Preserve foreground flowers and grass. Edit only the sky and background framing beyond the cave. Do not put anything on the rock or in the cave opening. Clear blue MIDDAY sky, remove the low visible dawn sun and peach sunrise hues. Retain existing green distant hill shapes and add one small distant turquoise paper waterfall and creek at the far right beyond the working surface, never in front of the cave or desktop. Readably Phonics island noon. Keep the original composition and everything outside the specified background edit region. References show material only. NO humans, human faces, animals, characters, eyes or mouths, text, letters, numbers, logos, signatures, watermarks, frames, UI, map markers or extra learning objects. Do not recreate any existing entertainment character. Output one complete background, not a sheet or collage.",
+      "reference_inputs": [
+        "art-src/game/F/stage-cave-island1.r2.png",
+        "art-src/game/ref/ref-pip.png",
+        "art-src/game/ref/ref-island1.r2.png",
+        "art-src/game/ref/ref-props.png",
+        "art-src/game/I3/home/home3-mid.png"
+      ],
+      "planned_edit_calls": 1,
+      "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-32f5b5f6-5891-48d1-b538-931013d4cb45.png",
+      "status": "ART_ACCEPTED_APP_CONNECTED",
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "candidates": [
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-cave-island3.png",
+          "sha256": "13edfb7813c1d96f7b65d63536b5fb6c0211306b91e4a4b18b27c998edb6acf2",
+          "bytes": 2853666,
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "art-src/game/stage/_wip/r32/stage-cave-island3.webp",
+          "sha256": "c37bba0b359beb65e59a086717bce046a9d5fdbba9654c5ca5fde58497cd3b05",
+          "bytes": 417460,
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ],
+      "references": [
+        {
+          "path": "art-src/game/F/stage-cave-island1.r2.png",
+          "sha256": "f3c754ed43a43cd808d1dbb6152c077a97af4c37a192b4beb1a108c46dd240e8"
+        },
+        {
+          "path": "art-src/game/ref/ref-pip.png",
+          "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+        },
+        {
+          "path": "art-src/game/ref/ref-island1.r2.png",
+          "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+        },
+        {
+          "path": "art-src/game/ref/ref-props.png",
+          "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+        },
+        {
+          "path": "art-src/game/I3/home/home3-mid.png",
+          "sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9"
+        }
+      ],
+      "edit_calls": 1,
+      "app_connected": true
+    }
+  ]
+}

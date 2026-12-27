@@ -6,6 +6,7 @@
 // 자료 의미·누름 동작은 PaperMap 이 정하고 여기는 그리기만 한다.
 'use client'
 import './game-map.css'
+import './island3-map.css'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfxStep } from '@/lib/play-content/sfx'
 import { PixiStage, pauseStagesIn } from '../motion/PixiStage'
@@ -23,6 +24,7 @@ import { wordArt } from './word-art'
 import { ISLAND1_SPOTS, ISLAND1_SUMMIT } from './island1-spots'
 import { ISLAND1_PATH_DOCK, ISLAND1_PATH_GATES, ISLAND1_PATH_LINE, ISLAND1_PATH_SPOTS, ISLAND1_PATH_SUMMIT, ISLAND1_PATH_WIDTH_PCT } from './island1-path'
 import { ISLAND2_PATH_DOCK, ISLAND2_PATH_GATES, ISLAND2_PATH_LINE, ISLAND2_PATH_SPOTS, ISLAND2_PATH_SUMMIT } from './island2-path'
+import { ISLAND3_PATH_DOCK, ISLAND3_PATH_GATES, ISLAND3_PATH_LINE, ISLAND3_PATH_SPOTS, ISLAND3_PATH_SUMMIT } from './island3-path'
 import { PathFollower } from '../motion/core'
 
 const at = ([x, y]: readonly [number, number], extra?: CSSProperties): CSSProperties => ({ ...extra, left: `${x}%`, top: `${y}%` })
@@ -343,6 +345,11 @@ export interface IslandLayout {
 export const ISLAND1_LAYOUT: IslandLayout = { bg: 'island1-path-map', stage: 'island1', label: '소리 섬 길 그림', line: ISLAND1_PATH_LINE, spots: ISLAND1_PATH_SPOTS, gates: ISLAND1_PATH_GATES, summit: ISLAND1_PATH_SUMMIT, dock: ISLAND1_PATH_DOCK, nodePct: ISLAND1_PATH_WIDTH_PCT * 1.2 }
 /** 섬 2(글자 섬) — 길 위에 빈 둥근 자리가 그려진 그림. 자리 = 그려진 원의 중심(구역마다 원 수 5·6·6·5·5), 자리 그림은 원을 덮는 지름 */
 export const ISLAND2_LAYOUT: IslandLayout = { bg: 'island2-level-map', stage: 'island2', label: '글자 섬 길 그림', line: ISLAND2_PATH_LINE, spots: ISLAND2_PATH_SPOTS, gates: ISLAND2_PATH_GATES, summit: ISLAND2_PATH_SUMMIT, dock: ISLAND2_PATH_DOCK, nodePct: 5.6 }
+/** Accepted Phonics map: five groups of six, with separately measured touch and art sizes. */
+export const ISLAND3_LAYOUT: IslandLayout = { bg: 'island3-level-map', stage: 'island3', label: 'Phonics island path', line: ISLAND3_PATH_LINE, spots: ISLAND3_PATH_SPOTS, gates: ISLAND3_PATH_GATES, summit: ISLAND3_PATH_SUMMIT, dock: ISLAND3_PATH_DOCK, nodePct: 4.2 }
+export function fitsIsland3Layout(levels: readonly { unitIds: readonly string[] }[]): boolean {
+  return levels.length === 5 && levels.every(level => level.unitIds.length === 6) && new Set(levels.flatMap(level => level.unitIds)).size === 30
+}
 /** 그 길 그림에 들어가는 섬 크기(층 ≤ 구역 수 · 층마다 자리 ≤ 그 구역 자리 수) */
 export function fitsLayout(levels: readonly { unitIds: readonly string[] }[], layout: IslandLayout): boolean {
   return levels.length <= layout.spots.length && levels.every((level, i) => level.unitIds.length <= layout.spots[i].length)
@@ -420,6 +427,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
 }) {
   // 끊김 없는 길 그림이면 그 그림에서 잰 중심선 위 자리(path-trace.cjs), 아니면 옛 디딤돌 그림의 자리
   const lay = layout ?? (bgName === 'island1-path-map' ? ISLAND1_LAYOUT : null)
+  const seenKey = lay?.stage === 'island3' ? `${SEEN_KEY}:island3` : SEEN_KEY
+  const daysKey = lay?.stage === 'island3' ? `${DAYS_KEY}:island3` : DAYS_KEY
   const bg = lay?.bg ?? bgName
   const spots = lay ? lay.spots : ISLAND1_SPOTS
   const summit = lay ? lay.summit : ISLAND1_SUMMIT
@@ -465,7 +474,9 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
     ? lay
       ? walkAlongPath(lay.line, nowAt > 0 ? spot(nodes[Math.max(0, nowAt - 2)]) : lay.dock, spot(now))
       : [...(nowAt > 0 ? nodes.slice(Math.max(0, nowAt - 2), nowAt).map(spot) : [[16, 86] as const]), spot(now)]
-    : []
+    : lay?.stage === 'island3' && nodes.some(node => node.state === 'done')
+      ? [spot(nodes.filter(node => node.state === 'done').at(-1)!)]
+      : []
   // 같은 길이면 같은 배열 — 다시 그릴 때마다 새 배열이면 DOM 핍이 처음부터 다시 걸었다(r10: 장면 층 상태가 바뀔 때마다 걸음이 되감겨 겹침 끝에 튀었다)
   const walkKey = walkNow.map(p => p.join(',')).join(' ')
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -475,14 +486,14 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
   const [celebrate] = useState(() => {
     if (typeof window === 'undefined') return { bloom: [], gates: [] }
     let seen: Set<string> | null = null
-    try { const raw = window.localStorage.getItem(SEEN_KEY); seen = raw ? new Set(JSON.parse(raw) as string[]) : null } catch { seen = null }
+    try { const raw = window.localStorage.getItem(seenKey); seen = raw ? new Set(JSON.parse(raw) as string[]) : null } catch { seen = null }
     return freshlyDone(nodes, seen)
   })
   // 어제 핀 꽃 — 지난 날 마친 자리에 작은 꽃 무리가 남아 있다(보상·점수와 무관한 기억)
   const [memory] = useState<string[]>(() => {
     if (typeof window === 'undefined') return []
     let log: DayLog = {}
-    try { log = JSON.parse(window.localStorage.getItem(DAYS_KEY) ?? '{}') as DayLog } catch { log = {} }
+    try { log = JSON.parse(window.localStorage.getItem(daysKey) ?? '{}') as DayLog } catch { log = {} }
     return lastDayBlooms(log, todayKey()).filter(id => nodes.some(n => n.id === id && n.state === 'done'))
   })
   const recorded = useRef(false)
@@ -490,10 +501,10 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
     if (!active || recorded.current) return
     recorded.current = true
     const done = nodes.filter(n => n.state === 'done').map(n => n.id)
-    try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(done)) } catch { /* 이번만 */ }
+    try { window.localStorage.setItem(seenKey, JSON.stringify(done)) } catch { /* 이번만 */ }
     let log: DayLog = {}
-    try { log = JSON.parse(window.localStorage.getItem(DAYS_KEY) ?? '{}') as DayLog } catch { log = {} }
-    try { window.localStorage.setItem(DAYS_KEY, JSON.stringify(recordDay(log, todayKey(), done))) } catch { /* 이번만 */ }
+    try { log = JSON.parse(window.localStorage.getItem(daysKey) ?? '{}') as DayLog } catch { log = {} }
+    try { window.localStorage.setItem(daysKey, JSON.stringify(recordDay(log, todayKey(), done))) } catch { /* 이번만 */ }
   // 들어온 그때 한 번
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active])
@@ -525,8 +536,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bg, late, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
-    <GameStage bg={bg} className="gm-island1" label={lay?.label ?? '소리 섬 길 그림'} canvas={canvas}>
-      {stageOn && <PixiStage name={lay?.stage ?? 'island1'} build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
+    <GameStage bg={bg} className={`gm-island1${lay?.stage === 'island3' ? ' gm-island3' : ''}`} label={lay?.label ?? '소리 섬 길 그림'} canvas={canvas}>
+      {stageOn && <PixiStage key={lay?.stage === 'island3' ? `${walkKey}:${nodes.map(n => n.state).join(',')}` : undefined} name={lay?.stage ?? 'island1'} build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}
@@ -551,7 +562,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
                       )}
                     </>
                   )
-                  const common = { className: 'pm-flag gm-node pc-touch', 'data-flag': node.state === 'now' ? 'current' : node.state === 'done' ? 'done' : 'ahead', 'data-node': node.state, 'data-done': node.state === 'done', 'data-picture': !!node.picture } as const
+                  const common = { className: 'pm-flag gm-node pc-touch', 'data-node-id': node.id, 'data-flag': node.state === 'now' ? 'current' : node.state === 'done' ? 'done' : 'ahead', 'data-node': node.state, 'data-done': node.state === 'done', 'data-picture': !!node.picture } as const
                   return (
                     <li key={node.id} className="pm-flag-spot gm-node-spot" data-current={node.state === 'now' || undefined} data-fresh={celebrate.bloom.includes(node.id) || undefined} style={at(s)}>
                       {node.state === 'now' && currentHref ? (

@@ -1,0 +1,73 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "a476d9b4c8ea10d6d0697c25907ece374f088cbd2f9a65adc72223cf9a77f1c6",
+  "scope": "독립 원화와 현재 낱말 뜻의 대응 판정이다. 원본 및 표시본 여섯 개를 직접 열었고, 140px 표시와 학습·평가 보기를 대조했다. 앱 화면과 책 전체는 별도 검토 범위다.",
+  "items": [
+    {
+      "word": "city",
+      "meaning": "도시",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/city.png",
+      "source_png_sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/city.webp",
+      "input_sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968",
+      "verdict": "PASS",
+      "reason": "두 파일 모두 높이가 다른 여러 중고층 건물이 한눈에 들어오고 교차로, 횡단보도, 버스가 시가지 규모를 보여 준다. 140px에서도 company의 단일 일터와 구분되고 money·party·thirty와 겹치지 않는다. 선명한 윤곽과 넓은 색면이 유지되며 차량에 얼굴이나 상표가 없고 글자, 숫자, 사람 얼굴도 보이지 않는다."
+    },
+    {
+      "word": "afternoon",
+      "meaning": "오후",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.png",
+      "source_png_sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.webp",
+      "input_sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14",
+      "verdict": "PASS",
+      "reason": "같은 산과 나무 및 토끼가 유지된다. 화살표가 왼쪽 머리 위 높은 해에서 오른쪽으로 낮아진 해를 향한다. 오른쪽 장면만 테두리와 빛살 표시가 강조하고 해가 산 위에 남아 정오를 지난 오후로 읽힌다. 140px에서도 해의 위치와 진행 방향이 보여 cool·school·poor와 구별된다. 두 장면의 비교는 이 뜻에 필요하고 글자·숫자·사람 얼굴이 없다."
+    },
+    {
+      "word": "age",
+      "meaning": "나이",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+      "source_png_sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/age.webp",
+      "input_sha256": "190d6773ab50e69c3896e3c7d04a920c2249e12070feb697831d806b23fe4f90",
+      "verdict": "FAIL",
+      "reason": "위쪽 고양이 세 마리의 새끼→성체→노년 흐름은 털무늬, 주름과 지팡이로 읽힌다. 아래 별도 패널이 두 고양이를 다시 비교하며 양방향 화살표와 등호 위에 빨간 X를 겹쳐 놓았다. 140px에서도 이 기호가 두드러져 나이의 흐름을 같음과 다름으로 오해할 수 있고 score와 함께 볼 때 오답 표식처럼 읽힌다. 최소 세 단계와 단방향 흐름만 허용한 범위를 벗어나 PNG와 WebP 모두 부적합하다."
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/city.png",
+      "sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/city.webp",
+      "sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.png",
+      "sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.webp",
+      "sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+      "sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.webp",
+      "sha256": "190d6773ab50e69c3896e3c7d04a920c2249e12070feb697831d806b23fe4f90"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "input_sha256": "77fdd66898b539f55523303b817db2d8f9c34e1dce3b5069c4ddb5e68ff4bb20",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "honest",
+      "png_sha256": "2ffe0b4f9e7324bf5fe8e5700d01a04811374a79d324e6ea5d0c1508908e1231",
+      "webp_sha256": "4fd0af5b132f07e9e44eda2ec845abb533483cde3c03f80b4ef8ebafe209a5bd",
+      "verdict": "PASS",
+      "reason": "깨진 화분 뒤 동물이 자신의 가슴을 짚고 상대에게 알리는 두 장면이 보인다."
+    },
+    {
+      "word": "mathematics",
+      "png_sha256": "202009ee7e1ea51b92ff5f50068f57e4ae324ac8c0594081fcee52a994ea282f",
+      "webp_sha256": "6989238e156e1d4d37ada608165bf583942e7e1578987d05815de1fcc590b2b0",
+      "verdict": "PASS",
+      "reason": "주판의 구슬 묶음과 입체 도형이 함께 나타난다."
+    },
+    {
+      "word": "remember",
+      "png_sha256": "5e1aacee39a0f6ac3d1c9f7915d52e91eb975b7887d001f50f85183758381d09",
+      "webp_sha256": "c903f05887165c0f83ff0b6de71e6813d6003d3d821781bb66d9dd0a0fa31806",
+      "verdict": "PASS",
+      "reason": "버섯 옆 숨긴 도토리를 떠올리고 같은 장소에서 꺼내는 순서가 보인다."
+    },
+    {
+      "word": "save",
+      "png_sha256": "4e3c3da1fc275d9008aae030ce37a8c432888f8cdcd85dadacfe7f5000056f25",
+      "webp_sha256": "dc6d220a79830cddd6ebcb5a4c2eead6be08803914c10cb892e6c3cd63531ca0",
+      "verdict": "HOLD",
+      "reason": "줄을 당기는 동작은 보이지만 곰은 처음부터 튜브에 있고 물에서 위험한 상태부터 안전하게 건져지는 전후 장면이 없어 명시된 구조 전후 증거를 충족하지 않는다."
+    },
+    {
+      "word": "staff",
+      "png_sha256": "322372c0f3595cb413c6b9fa35249e969f3340458afa7db926d5657c780c194b",
+      "webp_sha256": "a9b65edae871abb6d133fb8109437ac7750f09bc87e51c58c239f2c3365562e3",
+      "verdict": "PASS",
+      "reason": "작업복을 입은 동물이 가게 안에서 빵을 손님에게 내미는 역할이 보인다."
+    },
+    {
+      "word": "wedding",
+      "png_sha256": "fa0113069e5e61bb0e9a25db6291791a778aa2b1b268726b6d64160ba9475a02",
+      "webp_sha256": "101aa22984ad1cf44f141f1d67c691a404b739b809609709c28b15328e8dace9",
+      "verdict": "PASS",
+      "reason": "예복과 꽃 아치 아래 두 동물이 반지를 함께 들고 있어 결혼식이 읽힌다."
+    },
+    {
+      "word": "feel",
+      "png_sha256": "aa065f27e4b4c56766d2c5656a78114b3fbd5abeb1d96f660f67ab947d4a0baa",
+      "webp_sha256": "ea448898bf3abdd3f5227f7a43e1faac752abfc3c22ebe0abf8c7218cf7034d2",
+      "verdict": "HOLD",
+      "reason": "손으로 따뜻한 컵을 느끼는 전후는 읽히지만 동물과 소품이 굵은 평면 윤곽과 단색 위주로 R41의 종이 재료·입체 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "find",
+      "png_sha256": "b182b980829719aff5da7a3763e35ffa21b05f316a4c8733a9ea8a1b91033144",
+      "webp_sha256": "f27e01e690ea24e9ccb4d1055615c211c93a733cfe3c2ec64502683fcab1a9ac",
+      "verdict": "HOLD",
+      "reason": "잎에 가려진 열쇠를 꺼내는 전후는 보이나 동물·소품의 굵은 평면 윤곽과 단색 위주 표현이 R41의 종이 재료·입체 깊이 하한에 미달한다."
+    },
+    {
+      "word": "good",
+      "png_sha256": "4411b1f02de4718afe279141617fec8117218e604ca6e2a62389430f262df4ea",
+      "webp_sha256": "3c58f58f7b0312f9865bff9164d0124d923d6a36a3cbcc982000954d7ae0d976",
+      "verdict": "HOLD",
+      "reason": "물을 제대로 주는 도구와 새는 도구의 비교는 보이나 동물·소품이 굵은 평면 윤곽과 단색 위주여서 R41의 종이 재료·입체 깊이 하한에 미달한다."
+    },
+    {
+      "word": "hate",
+      "png_sha256": "9594d04c2a404f1f614435c17f86584425108ebb4ce8b929c1898e105461dd6a",
+      "webp_sha256": "570d9b17665b8618b1549aadf99aab4d6b68c34ed3405f994de6c2523a822af3",
+      "verdict": "HOLD",
+      "reason": "같은 브로콜리를 반복해 거부하는 뜻은 보이나 동물·소품이 굵은 평면 윤곽과 단색 위주여서 R41의 종이 재료·입체 깊이 하한에 미달한다."
+    },
+    {
+      "word": "need",
+      "png_sha256": "9430d95bdfc2573b23a642b199a71dff7e4f9b74633bb131f55eea1bd14ec34f",
+      "webp_sha256": "d1b91699fc7c6bb6ccadc0bf57d682bec79a8589f64f3f40544c91e24bc8f982",
+      "verdict": "PASS",
+      "reason": "시든 식물과 물을 생각하며 가져오는 동물로 물이 필요한 맥락을 보여 준다."
+    },
+    {
+      "word": "send",
+      "png_sha256": "54b642311fe0f944ba9cfd744ef18630423b70c0cdb8c2d22e6315468abc271e",
+      "webp_sha256": "4d4888e4d6c9335ec0b43efbe63ac835e62e4f5ade8ab8fd485b5b95368877af",
+      "verdict": "PASS",
+      "reason": "편지를 우체통에 넣고 점선 경로가 집으로 향하는 장면이 보인다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "원본 PNG 및 WebP를 직접 보고 110px 밝은 배경과 145px 어두운 배경에서 뜻·가독성·R41 품질을 검토했다. 앱 표시와 동작은 별도다."
+}

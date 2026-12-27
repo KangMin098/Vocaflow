@@ -49,6 +49,8 @@ import { useWordScenes } from './papercut/motion/day/useWordScenes'
 import type { PlayMotionView } from '@/lib/play-content/motion-places'
 import { usePlayArt } from '@/lib/play-device/art-mode'
 import { PaperHome } from './papercut/PaperHome'
+import { homeIslandId } from './papercut/game-art/home-layers'
+import { CURRICULUM_ISLANDS } from '@/lib/play-content/curriculum-plan'
 import { PaperMap } from './papercut/PaperMap'
 import { PaperTrail } from './papercut/PaperTrail'
 import { bookPageCovers, PaperComplete, parseCell } from './papercut/PaperComplete'
@@ -223,7 +225,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     const blocked = () => { if (timeBlocked) sayGoodbye(); else if (complete) openBook(); else openAdult() }
     return <>
       <PapercutRoot screen="home" inert={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || undefined}>
-        <PaperHome course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
+        <PaperHome islandId={homeIslandId(expansion?.islands ?? [], expansion?.currentUnitId)} course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
           todayBookCover={book ? bookPageCovers(book.pages, flatArt).find(src => !parseCell(src)) ?? null : null}
           onTodayBook={() => { const today = document.querySelector<HTMLButtonElement>('[data-destination="today-book"]'); if (today) today.click(); else openBook() }}
           onBooks={openBook}
@@ -351,7 +353,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   if (!activity && !onceMoreDone) {
     const again = onceMoreWords(course, session.attempts)
     // 종이 모습이면 「한 번 더」도 코스와 같은 종이 무대에 그린다(게시판 8 — 앞뒤 화면과 그림체가 갈리지 않게).
-    if (again.words.length) { const once = <PlayOnceMore paper={art === 'papercut'} words={again.words} pool={again.pool} play={src => void play(src)} stop={stop} onDone={() => setOnceMoreDone(true)} />; return art === 'papercut' ? <PapercutRoot screen="activity">{once}</PapercutRoot> : once }
+    if (again.words.length) { const once = <PlayOnceMore paper={art === 'papercut'} words={again.words} pool={again.pool} play={src => void play(src)} stop={stop} onDone={() => setOnceMoreDone(true)} />; return art === 'papercut' ? <PapercutRoot screen="activity" islandId={homeIslandId(CURRICULUM_ISLANDS, course.unitId)}>{once}</PapercutRoot> : once }
   }
   if (!activity) return renderComplete ? <>{renderComplete()}</> : <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   const paper = art === 'papercut'
@@ -370,7 +372,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     {wordScenes.layer}
     {activityCover.layer}
   </main>
-  return paper ? <PapercutRoot screen="activity">{courseMain}</PapercutRoot> : courseMain
+  return paper ? <PapercutRoot screen="activity" islandId={homeIslandId(CURRICULUM_ISLANDS, course.unitId)}>{courseMain}</PapercutRoot> : courseMain
 }
 
 

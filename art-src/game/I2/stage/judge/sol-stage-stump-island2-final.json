@@ -1,0 +1,48 @@
+{
+  "input": "art-src/game/I2/stage/_wip/stage-stump-island2.r1.webp",
+  "input_sha256": "26c8c143b690df4e12b5b5b6fc9321ae888dc7f327efe785d610a4f3603c4303",
+  "source_png": "art-src/game/I2/stage/_wip/stage-stump-island2.r1.png",
+  "source_png_sha256": "ebfb7bbc47471809cd103114eda0c94244f963cdf6cdaeed61c4347dc7edeb44",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "model_binding": "existing controller-selected session",
+  "independent_of_producer": true,
+  "scope": "섬 2 활동 무대 배경의 PNG 원화와 최종 WebP 독립 판정. 앱 연결, 실제 터치, 쪽과 책 판정은 제외했다.",
+  "method": "후보 두 파일을 각각 직접 열어 섬 1 그루터기, 섬 2 색연필 언덕, 핍·섬·소품 기준 그림과 대조했다. 제작 계획과 파일 해시를 확인하고 같은 색상 조건으로 상판 경계를 비교했다.",
+  "checks": {
+    "stump_geometry": {
+      "verdict": "PASS",
+      "findings": "윗면 뒤쪽과 앞쪽 경계는 x750에서 섬 1과 두 후보 모두 y282~730이다. y490에서 섬 1의 왼쪽·오른쪽 경계가 x84·1426, 두 후보는 x82·1426으로 폭 차이가 2px다. 가로·세로 아홉 단면의 대응 경계 차이가 최대 4px라 중심과 타원 비율, 내려다보는 시점이 육안으로 일치한다."
+    },
+    "usable_area": {
+      "verdict": "PASS",
+      "findings": "윗면에는 은은한 종이 결과 나이테만 보인다. 연필과 풀잎은 그루터기 뒤에 있어 보기 그림을 올릴 공간과 중앙 하늘을 가리지 않는다."
+    },
+    "pencil_groves": {
+      "verdict": "PASS",
+      "findings": "좌우 네 자루씩 끝이 둥근 색연필이 모여 있다. 왼쪽 무리는 x15~311, 오른쪽 무리는 x1260~1532 부근에 자리한다. 크림색으로 접은 끝과 무늬 없는 종이 몸통이 섬 2 언덕의 연필과 맞는다."
+    },
+    "morning_light": {
+      "verdict": "PASS",
+      "findings": "왼쪽 위 따뜻한 빛이 맑은 푸른 하늘로 이어지고 구름의 그림자가 오른쪽 아래로 드리운다. 완만한 언덕과 구름 세 무리의 배치가 기존 무대와 맞는다."
+    },
+    "material": {
+      "verdict": "PASS",
+      "findings": "그루터기 옆면의 겹친 종이 조각과 상판의 물결 골판지 단면, 접은 잎과 꽃의 무광 결이 선명하다. 양쪽 아래 꽃과 잔디의 위치도 유지됐다."
+    },
+    "prohibited_content": {
+      "verdict": "PASS",
+      "findings": "인물·얼굴·동물·핍·타사 유사 캐릭터나 상징, 문자·숫자·음표·상표·서명·워터마크·UI가 보이지 않는다. 연필에 인쇄된 표식이 없다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP 모두 1536×1024 불투명 RGB이고 두 파일 모두 계획의 SHA-256과 일치한다. 압축 후 표면의 미세한 결은 조금 부드러워졌으나 골판지 단면과 연필 모서리가 깨끗하고 하늘에 눈에 띄는 색 띠가 없다."
+    }
+  },
+  "verdict": "PASS"
+}

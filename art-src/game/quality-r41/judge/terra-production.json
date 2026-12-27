@@ -1,0 +1,147 @@
+{
+  "input_sha256": "5926ff117bd420dde45ea7b297299437c7e877bea1526f6cb1e77ffe9cb07121",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "verdict": "PASS",
+  "new_floor_preserved": true,
+  "production_connection_pass": true,
+  "source_review": {
+    "verdict": "PASS",
+    "findings": [
+      "세 리소스를 Promise.all로 모두 불러온 뒤에만 단일 data-material-quality 속성을 켜고 해당 속성에 CSS 전체를 묶는다. 실패 시 기존 무대와 종이 조각으로 돌아간다.",
+      "응답 전 로딩이 끝나지 않은 포인터/키 입력에서는 후속 활성화를 잠근다. 화면 범위가 벗어나거나 이미지 오류가 생기면 새 재료를 비활성화한다.",
+      "LetterFrames.tsx 학습 컨트롤러의 SHA는 승인된 미리보기 시점과 동일하다. PaperLetterTiles는 렌더링 연결과 입력 캡처를 추가했으며 기존 채점·기록을 대체하지 않는다.",
+      "매니페스트의 세 공개 경로와 SHA가 승인된 무대·타일·띠와 일치한다. 20장 보고서 및 135개 소스, 20개 캡처의 입력 해시를 확인했다."
+    ]
+  },
+  "direct_captures": [
+    "1180x820-normal-baseline-come-initial",
+    "1180x820-normal-candidate-buy-solved",
+    "1180x820-normal-candidate-come-solved",
+    "1180x820-normal-candidate-hurry-solved",
+    "1024x768-reduced-baseline-come-initial",
+    "1024x768-reduced-candidate-buy-solved",
+    "1024x768-reduced-candidate-come-solved",
+    "1024x768-reduced-candidate-hurry-solved"
+  ],
+  "direct_capture_evidence": [
+    {
+      "path": "output/play-quality-r41/production/1180x820-normal-baseline-come-initial.png",
+      "sha256": "bfdf12a693663a9b1269be8d43e2f2e9ec7a8e093481f5a2e52d28062ac76a8e",
+      "name": "1180x820-normal-baseline-come-initial",
+      "state": "initial",
+      "quality_candidate": false
+    },
+    {
+      "path": "output/play-quality-r41/production/1180x820-normal-candidate-buy-solved.png",
+      "sha256": "1d0d398c0e67338c4e69ae3ad68597580056ef3bc44b64d5189e90813425bbfe",
+      "name": "1180x820-normal-candidate-buy-solved",
+      "state": "solved",
+      "quality_candidate": true
+    },
+    {
+      "path": "output/play-quality-r41/production/1180x820-normal-candidate-come-solved.png",
+      "sha256": "1cad7b37e07097eef77bddf94c35ae3a0cf639786ab89591f40f75c3dcec34dc",
+      "name": "1180x820-normal-candidate-come-solved",
+      "state": "solved",
+      "quality_candidate": true
+    },
+    {
+      "path": "output/play-quality-r41/production/1180x820-normal-candidate-hurry-solved.png",
+      "sha256": "119bd55ba3730744303fd91e2e02f0c58fff53ab802ae759638341c2fab10e91",
+      "name": "1180x820-normal-candidate-hurry-solved",
+      "state": "solved",
+      "quality_candidate": true
+    },
+    {
+      "path": "output/play-quality-r41/production/1024x768-reduced-baseline-come-initial.png",
+      "sha256": "ca852189c715764f51de12197359b3c2b2fcfd0dbce8198a6d80e92bc652cef8",
+      "name": "1024x768-reduced-baseline-come-initial",
+      "state": "initial",
+      "quality_candidate": false
+    },
+    {
+      "path": "output/play-quality-r41/production/1024x768-reduced-candidate-buy-solved.png",
+      "sha256": "258dac3c37c2396c878d02320ba828583379edde7eab49dbd80321cffb5cb39e",
+      "name": "1024x768-reduced-candidate-buy-solved",
+      "state": "solved",
+      "quality_candidate": true
+    },
+    {
+      "path": "output/play-quality-r41/production/1024x768-reduced-candidate-come-solved.png",
+      "sha256": "5582a35e8aa403ec56c0ca591cf3be7f6fa8a83ef4d9b79561b30d9d1d257500",
+      "name": "1024x768-reduced-candidate-come-solved",
+      "state": "solved",
+      "quality_candidate": true
+    },
+    {
+      "path": "output/play-quality-r41/production/1024x768-reduced-candidate-hurry-solved.png",
+      "sha256": "2409c618a39cf8e34c0578d8964127a5eade4988288158b056703e1d50c1eb72",
+      "name": "1024x768-reduced-candidate-hurry-solved",
+      "state": "solved",
+      "quality_candidate": true
+    }
+  ],
+  "reused_review_sha256": "3289d4f7358276e17b46f80099ab96c982f62b368e2280845c636eda464f3606",
+  "asset_sha_verified": true,
+  "assets": [
+    {
+      "path": "apps/web/public/kids/papercut/quality-r41/stage.webp",
+      "sha256": "9dd08426c7df2a16b5aa751a9f5762951ff9bd92aeb6a28fe9a1a03c7f898d8e"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r41/tile.webp",
+      "sha256": "048e5c95bbb54503eb06c8b5d46e92fe792dc2abfd24cd89437c4b96fffdf053"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r41/rail.webp",
+      "sha256": "76054232df10663f0036396e2f4c3eb43811d5c5deab45f5190b83ab5045aa3c"
+    }
+  ],
+  "report": {
+    "path": "output/play-quality-r41/production/results.json",
+    "sha256": "13cc235b1c89ff1e52e2c1465b17590998069f951fbaa28b21c841a16f8419f7"
+  },
+  "previous_input": {
+    "path": "art-src/game/quality-r41/production.input.json",
+    "sha256": "eb39a0a83436edbed57cd57f6dac6f87920bb64d73f4b33804bfc584a1a04842"
+  },
+  "preview_delivery": {
+    "path": "art-src/game/quality-r41/delivery.json",
+    "sha256": "148b46d84fcbf73becd0d1c629fc73c5ba1c813fe03233434e3a27aa60e5d131"
+  },
+  "runtime_manifest": {
+    "path": "apps/web/src/components/kids/papercut/game-art/reviewed-letter-material-r41.generated.json",
+    "sha256": "d7f0a3cf19ad72bea28c75d2ef4df9d91d3fb5b771ccc62c4a58c61a4ed55ee3",
+    "git_sha256": "d7f0a3cf19ad72bea28c75d2ef4df9d91d3fb5b771ccc62c4a58c61a4ed55ee3"
+  },
+  "source_review_files": [
+    {
+      "path": "apps/web/src/components/kids/activities/LetterFrames.tsx",
+      "sha256": "a65dba1fc11d4648cc0dc685648d47c8de865998316a48bb40946be20ac94fe3",
+      "git_sha256": "a65dba1fc11d4648cc0dc685648d47c8de865998316a48bb40946be20ac94fe3"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperLetterTiles.tsx",
+      "sha256": "a2b0baf48496f3de3e734d38f5217be09ace5bf857ca5df155dfac196c2b5588",
+      "git_sha256": "a2b0baf48496f3de3e734d38f5217be09ace5bf857ca5df155dfac196c2b5588"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/use-reviewed-letter-material.ts",
+      "sha256": "110123c2c16d1159abe9af1f7cfbf44ca06c4e318761d47b24dc07278f60d054",
+      "git_sha256": "110123c2c16d1159abe9af1f7cfbf44ca06c4e318761d47b24dc07278f60d054"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-letter-material-r41.css",
+      "sha256": "90d6543b1fbacc7b4c2656ce490b9fc52cbc878f350048d3a64688ccc4b03e49",
+      "git_sha256": "90d6543b1fbacc7b4c2656ce490b9fc52cbc878f350048d3a64688ccc4b03e49"
+    }
+  ],
+  "limitations": [
+    "로컬 Chrome의 실제 컨트롤러와 터치 에뮬레이션에 한정한다.",
+    "실제 기기 터치, 실계정 및 실제 음성 재생은 검증하지 않았다.",
+    "책 전체 수용 판정이 아니다.",
+    "20장 모두 해시를 확인했으며 이 중 지정된 완료 6장과 대체 2장만 이번에 직접 보았다."
+  ],
+  "issues": []
+}

@@ -1,0 +1,82 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "3288ceadbd6149776322ec6d2d36e4d117ca422710d88018d8eae4520147a1b0"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/sentence-picture-sources.json",
+      "sha256": "26065f03ed398a4832227a4044ecd3c2d6755ab768b665a65ac3f2db6203739f"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r56.generated.json",
+      "sha256": "39f90cebc43cf2e34bc231c10fdc8fbffbc09d869a15f5658b2c96f6cf058c83"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "02791a04580e24b485045b708330fda5dbae5c7e5c707c5c6bf2693b5bacbd51"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "99cfc4036221f83a31488cee3674f40d79e595782c659f4d2d72a6e4a38c84bf"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/low-r2.webp",
+      "sha256": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/goal.webp",
+      "sha256": "fde3e1b04c371b268ea20762c73ff8ef730686eee4564afa6d8bb00de49220cd"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/note.webp",
+      "sha256": "5a863c2a7f10de9f529043a61a2ea03de38ece0614e23058128b286ed6ce0bb2"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r56/results.json",
+      "sha256": "664fbf14ed7b53393bd740547b09f69d38aac077eb39b6cc150aec81f783b35d"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/results.json",
+      "sha256": "3dc91503799f2e46181f5c035623243a7c4056f2c739574a8db6114eec023d35"
+    }
+  ],
+  "images": [
+    {
+      "path": "output/course-r43/r2/duet-r56/1024-phone-0-1.jpg",
+      "sha256": "0ba4a47bec4f7b6604e835f249ced38968bc7604ea613149ba04914a8abb8323"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r56/1180-phone-0-1.jpg",
+      "sha256": "3dadee6d66fb706dfeea36f8039a8496d41da81a09f2a3c51cf987b73dc38fe9"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "19ecc3cf1395d151b9503ee2a64beab023fe8a031e38d78d01fc7444929c3ce5"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "b0607e625e754458fa91e4b104a746be5d50a63637204ff14a9963036bc46218"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "ffd4bf8f7ee23c8e686aae48f96288d4fda97fd486be936d412c2beb08d3261e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "5bbbae995e7f764c82505810a6e8edb134b0f096398e0d1b57a4193a085a4c51"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "65cc21c366321e09819615e216be09cb347be42a6bd482e552cbf45989957a5e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r56/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "a59e05d7faa20ef166ae7bb550a19a2819d6889df5b9e23655a7cc906595c194"
+    }
+  ]
+}

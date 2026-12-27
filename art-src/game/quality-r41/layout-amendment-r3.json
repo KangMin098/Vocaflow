@@ -1,0 +1,25 @@
+{
+  "scope": "Second bounded integration correction after one R2 model held geometric spacing. Zero new or regenerated images.",
+  "previous_input": {
+    "path": "art-src/game/quality-r41/preview-r2.input.json",
+    "sha256": "b85852e1cd6d218f01ce10ddeb18f154fd73b93383dfbae6955105618ce68d74"
+  },
+  "reviews": [
+    {
+      "path": "art-src/game/quality-r41/judge/sol-preview-r2.json",
+      "sha256": "85566488d94b26449f93afa02d9297c0c287f4dca708db26d6c8df2eaf2a978f"
+    },
+    {
+      "path": "art-src/game/quality-r41/judge/terra-preview-r2.json",
+      "sha256": "9c9535c019d11efd5d16f92fdfa8467af25ad7190744a81b0817bd1e5ef03606"
+    }
+  ],
+  "changes": [
+    "Center all progress footprints within the material rail; retain current star inside its face",
+    "Increase physical picture/slot/piece clearance",
+    "Keep completion controls beside answer slots within the work surface; no forward-edge straddling"
+  ],
+  "assets_reused": 3,
+  "new_image_calls": 0,
+  "production_adopted": false
+}

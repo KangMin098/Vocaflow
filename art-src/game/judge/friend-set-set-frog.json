@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T11:02:19.769Z",
+    "questions": [
+      "same_as_canon",
+      "pieces_complete",
+      "joints_overlap",
+      "no_shadow_bg",
+      "face_overlays",
+      "original",
+      "no_text_human",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/friends/frog/arm-lower-l.png": "01cc0a6665822313c71b76eab710de82b56c8e613356c4bfc5e3fcc4097536e6",
+      "cutout/friends/frog/arm-lower-r.png": "f7910f1225b0efb1641e60d62555593c171fdcfdc3ad31f0c52ee6d3c29569f7",
+      "cutout/friends/frog/arm-upper-l.png": "1d501df489978294d3b7c87207d1e76fa881d591f7d3410a79d7440eed42864c",
+      "cutout/friends/frog/arm-upper-r.png": "33311d0778a12938291ee83b342150e51eeff243a5efcaf93dd4838ed2012fb1",
+      "cutout/friends/frog/body.png": "42ac31db38c87486e3def3c0830c28e32be540134cd8024edeb972f51bf73a22",
+      "cutout/friends/frog/earmuffs.png": "ea7edc2a3b9a7c3fe763f48b1f10b27367a6f9e6448510c6574eb4a30af6f6ac",
+      "cutout/friends/frog/eyes-closed.png": "e05571db5bc1e7834b75d3a537349367216ebb1e2880c9b0b62434e9d7599c77",
+      "cutout/friends/frog/eyes-open.png": "d8b054f0c163dcf6932b87025aa32dac9862b731d00bd4c430dcbf318d16bc0f",
+      "cutout/friends/frog/head.png": "dc071c0fa79b4db4e320c5527806bfa2e9864f0312c74ad9b38344700e317aed",
+      "cutout/friends/frog/leg-lower-l.png": "16a142a49c6550d996b71801bbde93330ea754687f5495acfa2a1d1557df7fbf",
+      "cutout/friends/frog/leg-lower-r.png": "34a96493ed354fb898ea52ff04abed2c8370c699358dcf98dcee57be152d8186",
+      "cutout/friends/frog/leg-upper-l.png": "9a73d1d0141bceaa7ad83f4fb011952aca09b164a1fe322d74d25a0fdb5dadb1",
+      "cutout/friends/frog/leg-upper-r.png": "8dd576c68a8b1bc8fa3290cc53a1697a8f08bdab27a9a62c58de601528bbb5e1",
+      "cutout/friends/frog/mouth-closed.png": "beb794a276e339c5f17ce3a4b7df9af142f6f94abae67622369dc77968cd4761",
+      "cutout/friends/frog/mouth-open.png": "378687dea77c27bcd1ec895ad75b906b7bc88ef82e750fc8c2dca9e87e2842cd",
+      "cutout/friends/frog/rig.json": "98ac2edb14829e646a0dc56f5bbafc8212da638c198059d56183e890ad95b5a4",
+      "cutout/friends/frog/_assembled-closed-open.png": "f77edbaf3a88a2e8f606a7b441493f0067e79701b84e233854f131bf51760e9f",
+      "cutout/friends/frog/_assembled.png": "0051bf9616d7323159dfb71b4eca9a6b5193c7814bf7d98e63551ddcdeb12025",
+      "cutout/friends/frog/_pieces.png": "8a5abafe73e4c5d8e5c28f3902c4088515304f74bda059aaeebc49e3a2d9d49f"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "same_as_canon": true,
+    "pieces_complete": true,
+    "joints_overlap": true,
+    "no_shadow_bg": true,
+    "face_overlays": true,
+    "original": true,
+    "no_text_human": true,
+    "kid_ok": true
+  },
+  "fix": "",
+  "note": "조립 그림이 정본과 같은 청록 머리·잎 장식·주황 귀마개·노란 배·짙은 초록 점무늬 펠트 개구리로 읽힌다. 목·어깨·팔꿈치·엉덩이·무릎 모두 둥근 끝이 겹쳐 틈이 보이지 않고, 눈·입 겹은 두 조립 그림에서 같은 자리에 맞으며 머리 조각에는 눈이 없다. 정본보다 위다리 조각이 더해져 몸이 조금 길어 보이지만 같은 인물로 읽힌다.",
+  "seen": [
+    "15 pieces: arm-upper l/r, arm-lower l/r (hands), body with yellow throat ball, earmuffs, eyes-open, eyes-closed, head without eyes, leg-upper l/r, leg-lower l/r (feet), mouth-closed, mouth-open",
+    "colors match canon: teal-green head, lighter green body/limbs, yellow belly and throat, orange layered earmuffs, leaf tuft, pink cheeks",
+    "neck: head chin tab overlaps yellow throat ball which overlaps body collar",
+    "shoulders/elbows: rounded upper-arm ends overlap body and forearm tops, no gaps",
+    "hips/knees: upper legs tuck under body bottom; boot cuffs overlap upper-leg bottoms",
+    "closed eyes and open mouth sit exactly where open eyes and closed smile sit",
+    "no shadow, base or background; no text, people or logos",
+    "friendly smiling, not scary; assembled figure a bit taller than canon due to added upper legs"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "input_sha256": "ccfd58dc1279b441dab8cf301fcd7418fb8ca51f204a68ad364ffed7575092a8",
+  "word": "late",
+  "png_sha256": "4c22e4762a7a92ba24bfa43d148daeb2749cda872b2b928c7acd114e6d6622f4",
+  "webp_sha256": "7e75b1998696ff8ce541f6a53af8a4e09e89f0596352a2fd5121d34ff65a0afe",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "verdict": "PASS",
+  "standard": "R41",
+  "reason": "같은 탁자, 접시 부스러기와 두 풍선이 이어지는 동안 해가 지고 세 동물이 멀어진다. 노란 가방을 멘 수달은 땀을 흘리며 반대 방향의 빈 자리로 뛰어든다. 110px에서도 떠나는 친구들과 뒤늦게 도착하는 주체가 구별된다.",
+  "checks": {
+    "meaning": "친구들의 뒷모습과 해의 높이, 빈 의자의 반복으로 이미 모임을 놓친 늦은 도착이 보인다. 단순 달리기나 모임 장면과 구별된다.",
+    "contrast": "age·score 및 safe·same·case, make·save·hate를 실제 수업에서 대조했고 단원 평가는 case·safe·late를 확인했다. a·e·o는 철자 보기다. 책 5곳의 late도 같은 그림 원칸을 참조한다.",
+    "material": "풍선의 솜털, 탁자보의 두 겹 단면, 의자 나뭇결과 가방의 입체 가장자리가 분리된다. 귀와 꼬리의 역광, 발밑 접촉 그림자가 이어진다.",
+    "size": "PNG와 WebP를 각각 110·145px로 밝고 어두운 바탕에서 모두 보았다. 노랑 배낭과 빨간 풍선, 해질녘의 세 실루엣이 구별되고 중앙 화살표가 동작을 덮지 않는다.",
+    "restrictions": "동물만 등장한다. 사람 얼굴, 문자, 숫자, 상표, 다른 칸 잔여물, 잘린 인물이나 표시 크기에서 눈에 띄는 알파 노이즈가 보이지 않는다."
+  },
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r50/late.png",
+      "sha256": "4c22e4762a7a92ba24bfa43d148daeb2749cda872b2b928c7acd114e6d6622f4"
+    },
+    {
+      "path": "art-src/game/quality-r50/late.webp",
+      "sha256": "7e75b1998696ff8ce541f6a53af8a4e09e89f0596352a2fd5121d34ff65a0afe"
+    },
+    {
+      "path": "art-src/game/quality-r48/late-r2.png",
+      "sha256": "117e0db715ae38cf5073e0b67e05252054ba1ba7ce5376a487a9cf8a8b387105"
+    },
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "output/course-r43/current-factory.json",
+      "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+    }
+  ],
+  "bindings": [
+    {
+      "course_id": "i3-l13-u1-day-1",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-1-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[3].words[1]",
+      "visual": true,
+      "word": "late",
+      "choices": []
+    },
+    {
+      "course_id": "i3-l13-u1-day-2",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-2-activity-2",
+      "kind": "rhyme-match",
+      "role": "learning",
+      "field": "$.choices[2]",
+      "visual": true,
+      "word": "late",
+      "choices": [
+        "age",
+        "score",
+        "late"
+      ]
+    },
+    {
+      "course_id": "i3-l13-u1-day-2",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-2-activity-4",
+      "kind": "missing-letter",
+      "role": "learning",
+      "field": "$.target",
+      "visual": true,
+      "word": "late",
+      "choices": [
+        "a",
+        "e",
+        "o"
+      ]
+    },
+    {
+      "course_id": "i3-l13-u1-day-2",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-2-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[2].words[1]",
+      "visual": true,
+      "word": "late",
+      "choices": []
+    },
+    {
+      "course_id": "i3-l13-u1-day-3",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-3-activity-4",
+      "kind": "word-bingo",
+      "role": "learning",
+      "field": "$.choices[1]",
+      "visual": true,
+      "word": "late",
+      "choices": [
+        "safe",
+        "late",
+        "same",
+        "case"
+      ]
+    },
+    {
+      "course_id": "i3-l13-u1-day-3",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-3-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[1].words[1]",
+      "visual": true,
+      "word": "late",
+      "choices": []
+    },
+    {
+      "course_id": "i3-l13-u1-day-4",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-4-activity-6",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[0].words[1]",
+      "visual": true,
+      "word": "late",
+      "choices": []
+    },
+    {
+      "course_id": "i3-l13-u1-day-5",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-5-activity-1",
+      "kind": "book",
+      "role": "learning",
+      "field": "$.pages[5].words[1]",
+      "visual": true,
+      "word": "late",
+      "choices": []
+    },
+    {
+      "course_id": "i3-l13-u1-day-5",
+      "unit_id": "i3-l13-u1",
+      "activity_id": "i3-l13-u1-day-5-activity-4",
+      "kind": "rhyme-match",
+      "role": "learning",
+      "field": "$.target",
+      "visual": true,
+      "word": "late",
+      "choices": [
+        "make",
+        "save",
+        "hate"
+      ]
+    },
+    {
+      "quiz_id": "i3-l13-u1-quiz",
+      "kind": "unit-quiz",
+      "role": "assessment",
+      "field": "$.questions[3].choices[2]",
+      "visual": true,
+      "word": "late",
+      "choices": [
+        "case",
+        "safe",
+        "late"
+      ]
+    }
+  ],
+  "art_only": true,
+  "screen_integration": "NOT_REVIEWED",
+  "whole_book_accepted": false
+}

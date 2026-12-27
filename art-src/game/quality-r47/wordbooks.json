@@ -1,0 +1,3253 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "ids": [
+    "i3-l11-u1-day-1",
+    "i3-l11-u1-day-2",
+    "i3-l11-u1-day-3",
+    "i3-l11-u1-day-4",
+    "i3-l11-u1-day-5",
+    "i3-l11-u4-day-1",
+    "i3-l11-u4-day-2",
+    "i3-l11-u4-day-3",
+    "i3-l11-u4-day-4",
+    "i3-l11-u4-day-5",
+    "i3-l11-u5-day-1",
+    "i3-l11-u5-day-2",
+    "i3-l11-u5-day-3",
+    "i3-l11-u5-day-4",
+    "i3-l11-u5-day-5",
+    "i3-l11-u6-day-1",
+    "i3-l11-u6-day-2",
+    "i3-l11-u6-day-3",
+    "i3-l11-u6-day-4",
+    "i3-l11-u6-day-5",
+    "i3-l12-u3-day-1",
+    "i3-l12-u3-day-2",
+    "i3-l12-u3-day-3",
+    "i3-l12-u3-day-4",
+    "i3-l12-u3-day-5",
+    "i3-l12-u6-day-1",
+    "i3-l12-u6-day-2",
+    "i3-l12-u6-day-3",
+    "i3-l12-u6-day-4",
+    "i3-l12-u6-day-5",
+    "i3-l13-u3-day-1",
+    "i3-l13-u3-day-2",
+    "i3-l13-u3-day-3",
+    "i3-l13-u3-day-4",
+    "i3-l13-u3-day-5",
+    "i3-l13-u5-day-1",
+    "i3-l13-u5-day-2",
+    "i3-l13-u5-day-3",
+    "i3-l13-u5-day-4",
+    "i3-l13-u5-day-5",
+    "i3-l14-u1-day-1",
+    "i3-l14-u1-day-2",
+    "i3-l14-u1-day-3",
+    "i3-l14-u1-day-4",
+    "i3-l14-u1-day-5",
+    "i3-l14-u5-day-1",
+    "i3-l14-u5-day-2",
+    "i3-l14-u5-day-3",
+    "i3-l14-u5-day-4",
+    "i3-l14-u5-day-5",
+    "i3-l15-u1-day-1",
+    "i3-l15-u1-day-2",
+    "i3-l15-u1-day-3",
+    "i3-l15-u1-day-4",
+    "i3-l15-u1-day-5",
+    "i3-l15-u2-day-1",
+    "i3-l15-u2-day-2",
+    "i3-l15-u2-day-3",
+    "i3-l15-u2-day-4",
+    "i3-l15-u2-day-5",
+    "i3-l15-u4-day-1",
+    "i3-l15-u4-day-2",
+    "i3-l15-u4-day-3",
+    "i3-l15-u4-day-4",
+    "i3-l15-u4-day-5",
+    "i3-l15-u5-day-1",
+    "i3-l15-u5-day-2",
+    "i3-l15-u5-day-3",
+    "i3-l15-u5-day-4",
+    "i3-l15-u5-day-5",
+    "i3-l15-u6-day-1",
+    "i3-l15-u6-day-2",
+    "i3-l15-u6-day-3",
+    "i3-l15-u6-day-4",
+    "i3-l15-u6-day-5"
+  ],
+  "screens": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks0.jpg",
+        "sha256": "b5161482c08fff9927497d0a898b6ac92d01ad680623130d4fc087b1e9ae875d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-1-1.jpg",
+          "sha256": "e3fae6556b24e2e170f184400cfae6190e0d38c3157d34e260ac3eb64b32ec5f"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u1-day-1-1.jpg",
+          "sha256": "5175cc2e7c3f90a153586c776ef169b33df6b4863bfd99e81c41f65c868d8afb"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-1-2.jpg",
+          "sha256": "1bd9720a858908b57579d2c576c56693422daaaab0ec3ed1ecdcd9fb637c441c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-1-2.jpg",
+          "sha256": "46728c12efc2d0efeead684a110569ddcdfbec97ec66f12a51cb610b967f2242"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-1-3.jpg",
+          "sha256": "867faca95bcf475ebe3ec5eff3926fadc3017b626b0777a3441b0162ce5ced61"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-1-3.jpg",
+          "sha256": "75c50af0335c6dec114a3668a5ba92ad8a55e085dd8e75963b2798ddaf90060c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-1-4.jpg",
+          "sha256": "baa3957febf21c8faa0e7da23dc4c91f6ec2df89216e59f1c2733a935520cd56"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-1-4.jpg",
+          "sha256": "e277066c015aba80d835ff9fecab8e182af07265a56a636cb7a17a5e4de2cd5f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-1-5.jpg",
+          "sha256": "8ab2a5a29278c90396b071eba4715c7ea391c80134221ef94bb73558a478fdcd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-1-5.jpg",
+          "sha256": "f19ba89ca6ed2c5013a469b9f2a7b3be21339c387a1b62c09c36abe0440a3a87"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-2-1.jpg",
+          "sha256": "4a65189615277f119581c61e5745dac85d2622d9ae28d44d21ed762cd18f0d17"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u1-day-2-1.jpg",
+          "sha256": "8022c003369b7840c7c2557c951131f01b77dc7189f4daa32b59f853c5f079ec"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-2-2.jpg",
+          "sha256": "cdf796cdbecadd187cf628ea1f7144533204a046cabccd4a96b5dc6b4fcc806b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-2-2.jpg",
+          "sha256": "98eaea0a0e174e34f8fce5efbac32399254f4fbb58145f1b8b2e392fe0ef3972"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-2-3.jpg",
+          "sha256": "0557b4df1456181bd9d0321870e25db426d02fe4cd6e0ccf6c567382d8e1b80d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-2-3.jpg",
+          "sha256": "6bf6140efd1ff55fd89bc5b2fd1fdf0dc8d58989afd736fb364fc22e5249d5aa"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-2-4.jpg",
+          "sha256": "8b632829ce193b6ce33e03b3f962198e8687c834c584c9a84372a0132f1962c0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-2-4.jpg",
+          "sha256": "0f209471cf4e2612c3483cb91b3703fd8bde2cc83802fdeb7a51c815a20a480e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-2-5.jpg",
+          "sha256": "b5a99a724e7012c8a970815b445f723bc8aa1d653b5341965748f65412d32db5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-2-5.jpg",
+          "sha256": "9f6c0de048938b108c59a6763e689e10bf49c6d02d2312b548e73b4b09fc9b98"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-3-1.jpg",
+          "sha256": "3939fb8bf4c57de4cfb71c81d56b9149cd971422928cb48057e1806ef2b4cdb9"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u1-day-3-1.jpg",
+          "sha256": "de7cbd18441f52a91a597d39435ae6f28e08dc9a949bbc439b8abd6a1be1e471"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-3-2.jpg",
+          "sha256": "73141a2aff42800c36da415f865ba5859035cb3596ec7219a57492a57d32493c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-3-2.jpg",
+          "sha256": "9f841f94f0086504754368070e4ee61fefaf383c535de087157d8b86d6843202"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks24.jpg",
+        "sha256": "14339c53a62bc19d2657f0776d8dff258546c0e1a452c664c4e3456c1f62fd28"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-3-3.jpg",
+          "sha256": "ae66355c883dac0132ff09e43e8be8ab1fe45a6e16090b10b56717e3c3c9000b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-3-3.jpg",
+          "sha256": "cd0ef40ac137646793ec992b4ed933ce658b87f8d47964fbbcc15f0f06e4fecd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-3-4.jpg",
+          "sha256": "2691b3ea62062d78572043e9d7041cf622865c4fcdce5b18e17772db8e708b4b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-3-4.jpg",
+          "sha256": "055dd1162b1a4828ccdf1e362923b562388f2f65bc46f7d3daa3c9538f8b694e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-3-5.jpg",
+          "sha256": "abcebed3a93d9f0569cdba78ced57894821be276cdc40d80d4178b1eb038a02b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-3-5.jpg",
+          "sha256": "d83808f4e49335b31f88162d065cc36a18c29775fbe997373c323ef0b2bfa57c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-4-1.jpg",
+          "sha256": "e9542de996d4f06db3eced645cdece1df0b72aff66dca61e9edf779811d08bdc"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u1-day-4-1.jpg",
+          "sha256": "96fe4f832f57c6d57e052ea1a0528aaf6960821aabe81c6204b85f38a6937bae"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-4-2.jpg",
+          "sha256": "79fe204a621d05b924deb044572634fd2c0786426c1e0b38ad1d5bf1f107a3b4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-4-2.jpg",
+          "sha256": "3cae35e0ff80bd85296ab8f9e6f09622d09297e58d8800fd601c54c49955f86e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-4-3.jpg",
+          "sha256": "15c23e35e1520b5c16b476276945713ed2e8a75b7fe033286c586e975d7f9043"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-4-3.jpg",
+          "sha256": "1a96c3398d377d1016b6f03e8bf17ae50c08e3bb0bccd37600627d32a1c558c3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-4-4.jpg",
+          "sha256": "a0e4c7d54d91043b90a96d22bcb6f67f8c8ec7f54b294ea689840e26517ab457"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-4-4.jpg",
+          "sha256": "45a288ba66acec6328792d21686b18fb68e4a58937be325b8eaa1705e5bfcf35"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-4-5.jpg",
+          "sha256": "a58fdb228e553c3c9c6f191c0daef9912e0e56c3350a0b97ac9934cf9e64be8e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-4-5.jpg",
+          "sha256": "320abfc7fda749772aafd548ad843e35117a1c888c4ffc7cb6b251981b8a258e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-5-1.jpg",
+          "sha256": "46322de0a66be4e33195136ff72073b908755a8108b3c77bd18357f18b69c9f2"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u1-day-5-1.jpg",
+          "sha256": "e3c4b16e95ed5f33315dfc46e8c151fd637d3dfa11aac4d7de05bfbeb612eca6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-5-2.jpg",
+          "sha256": "fb582bb6b7817dd58cbdffbe068fd7f0ca408c0139e85d10b34185ac4b6b5326"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-5-2.jpg",
+          "sha256": "f39d3cd58cb2cd25f000d5e8890f6f0032e1a86afc0f6f266b2b5088f3db6563"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-5-3.jpg",
+          "sha256": "4a93d287e013bf736c579d8012b9c9b4f5a1981a69a15b55f3628870dbb7ee14"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-5-3.jpg",
+          "sha256": "9f1c5dcd5fcdf955e8d4c7ce1994e948bc2ed95e52bbe4e71dbcca8de25c5d6a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-5-4.jpg",
+          "sha256": "4cbdaf11230f3cca55e96f0cb58b682ce53d967ba63ded129ca91209b65a644f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-5-4.jpg",
+          "sha256": "a20e3b7141d9c7a4b11845cdf6b8590934bf7c61ad6dee2f599c8c24ecdf03f2"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks48.jpg",
+        "sha256": "cd4e038b351a9bdf29b865c0ec5016edf17b41f56958e9b1dc7a61c0fda4ad5d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u1-day-5-5.jpg",
+          "sha256": "30d25b56820409a18a3398d0e0f4050c60f70149dc9fe6a446364a1035d44cbc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u1-day-5-5.jpg",
+          "sha256": "eb808f2e7a20daecd8e916977a23433705f6e627af0b567f2eecd10abd74752a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-1-1.jpg",
+          "sha256": "b7c3fd513a4f6b4f12f3fbcaf68f4579cfbbb13c08153ca8b73a5556690189cf"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u4-day-1-1.jpg",
+          "sha256": "34a6936f24d0516d80f6f492a6f2aa85dca7f65c5952cf115fb16f678900d522"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-1-2.jpg",
+          "sha256": "aa87c51b1aa687c06f7a2ba75400c67de4c5a08e394add8a9c2670d2bc520d52"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-1-2.jpg",
+          "sha256": "3c0d1bf5e9f0124303fe35c360ad845d56ea7e21923f27a8b544efb881bd6dc7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-1-3.jpg",
+          "sha256": "5ae51aea9b5d5d33a1c19e736cc2710131e204fbc760106d2dc44c71d86a1d49"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-1-3.jpg",
+          "sha256": "be966241b4b1603b43e8eb7ff6e79e92549f0b76c9661beb2655f770c6e95d01"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-1-4.jpg",
+          "sha256": "5e9cef27b13e7099dddd6361cc46bb0d7ed5b60737ef740728a70a62a38ca769"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-1-4.jpg",
+          "sha256": "fad7d59bf30a16f1d784e6ea784c8378c7a0b43d22ac9778e5734794b4159722"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-1-5.jpg",
+          "sha256": "427abe7bf1d2a23233e6c8e19ba1e52ddd7658f90d8e143fb0ba1469b3201349"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-1-5.jpg",
+          "sha256": "f27fac4bd07e1806b899fd17f4f297ba0f0b04d17429eaaddd0356a886914701"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-1-6.jpg",
+          "sha256": "f6fad67cb506fd039ff7d4a19614e969bd0976e2b698a308168c0b3e6aab0c02"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-1-6.jpg",
+          "sha256": "df46cd26040dff24497ae462006c630885a0333c943521a1c01fbd56ccbe5bf0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-2-1.jpg",
+          "sha256": "5529833b53eef9c66bf7dcaf21e3476a53bcab80fe248d7e5eeb112afa694829"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u4-day-2-1.jpg",
+          "sha256": "20a1a5cac95a2ccd2682c19392a747337a07cc16d9af3326b7b78e2078dbb7a2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-2-2.jpg",
+          "sha256": "aa56980056756f177a06471062c03910551e02c387e1379e558041b777c772b1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-2-2.jpg",
+          "sha256": "8cd748950f9e530e2ed2a091f00a38362d0d6d655838272f64f56a27cebbdcd1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-2-3.jpg",
+          "sha256": "c610a43cb1cb6f09f98ea873947d3894fa2cede999e551732e4dff6ccecc27aa"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-2-3.jpg",
+          "sha256": "04786a137cc2777c27c2eee456c0af60dac44a7869eaf1a2d794ab12ed958875"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-2-4.jpg",
+          "sha256": "7466d605ba71f645a4a371d394556c7eefe2daf73aa45c8fecb295817a045a3e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-2-4.jpg",
+          "sha256": "021128ff4079ee154012483b10664cc121fb9d914e5987e61fa5382303116ef5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-2-5.jpg",
+          "sha256": "10dd0455cc929bacba124449c3f3b5d0257287c4191eba2f1d556529b32ffeff"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-2-5.jpg",
+          "sha256": "58477a2ee053bedb0844eb45ea056cc22ad8c4a82a034a94c0b795bd76342e4f"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks72.jpg",
+        "sha256": "92fae997d61dd329385e6c43350f3ee41a48490c1033e5c01bdbfee33846a22f"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-2-6.jpg",
+          "sha256": "7d0accd788d93295499eab22ef2bda4dd87b150b5203e718e17d78b20b3c0774"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-2-6.jpg",
+          "sha256": "a63f3abaf77bfdf379f3a3775d4514c006af31008afdc1f27bebb5dc5930a0e0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-3-1.jpg",
+          "sha256": "483678d5542a467d678fd1d34b41af78018c4ef68c826b15e729b47f7a65e233"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u4-day-3-1.jpg",
+          "sha256": "b1ac746faf54827ca9c4ed58cee38c2f78047583b3cefe8e2ffe1200e9eef979"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-3-2.jpg",
+          "sha256": "29807cac3fa381c07ed254c915976dbc9c7356776e1264d238753628d28de714"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-3-2.jpg",
+          "sha256": "5598a3c33fdbdc773ff246c2d748481adf3587992a6572f008424ec0680a10e9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-3-3.jpg",
+          "sha256": "bf9bfadd6dafa611849bf4c75db568150b0e31e77b5e5f86f6b6ce3f8c87a3ef"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-3-3.jpg",
+          "sha256": "d51cef99dc5979abcc49e495ed35fcc9e8f3dfc299135f28951c12123992f103"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-3-4.jpg",
+          "sha256": "302a17cbee01ac7ab9ccf4f6cda297c32f73b361235b2f0d76ab1006209cef21"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-3-4.jpg",
+          "sha256": "c2952aeb9f391c4c9e4fa4e8e6e88c4fc930c66c717e71c457bbb0bf5fd5337e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-3-5.jpg",
+          "sha256": "92e014dd1b4125a0c72a8c8f2345d706fb861058d24ed73919fcdbf7e4aa70b4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-3-5.jpg",
+          "sha256": "64162539a88da3f40f9548c79ee962f5948cbc90674a9e2a0e0545d66879686f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-3-6.jpg",
+          "sha256": "2eb764db2ea13e8256deff77ac76185727760d7235fca62260d3a337f6c9ae65"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-3-6.jpg",
+          "sha256": "f6b4086ced205be0c70c053a7544b314418e9c929ee68522961eb6b08d9e447b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-4-1.jpg",
+          "sha256": "ea866268c71eab6a78ea95ed5ac5b590aeb18b6b1bdb0a340bb82317b64825bd"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u4-day-4-1.jpg",
+          "sha256": "dc1e202b73b849503871ac797fdf58f220cedd920dd005a5bcea75d48f3eab2b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-4-2.jpg",
+          "sha256": "1dcc0c6f4bd1e8924243d7209cb4506ad33c4220ebc15036d86a71c01ab7a399"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-4-2.jpg",
+          "sha256": "bda6fc03bd6c8ab54951836eaee0b6712515213e63e78bf8d601d447ce67f1be"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-4-3.jpg",
+          "sha256": "8a715c2af817fca2737f2ffd74dfb17bad622e43297535df84a5067d13dff113"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-4-3.jpg",
+          "sha256": "c47d9d621a5ccc1c2df23291ed84c39418d00cca8c8d267e410f64d15e217f4c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-4-4.jpg",
+          "sha256": "526de90c158f680fe13f206e4c3afe1d426c4b30f5d2c4d58b0f7635fb8945b5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-4-4.jpg",
+          "sha256": "cb5c7025539e3ca038cde3b0feade1b05b328a3c9c7a463a5ae5e3a6c1b77e6d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-4-5.jpg",
+          "sha256": "621106238de5deb75779a0bd33f293499db04ffd0df1bc1ee47ff1817ebe21de"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-4-5.jpg",
+          "sha256": "aae666474fb053c07464769fdd0346262183a6e05a920df7d653aaa5b1f8fe65"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks96.jpg",
+        "sha256": "db6ac05254905ce70665359b2099a3210eb8fb2ab23899a5d7a465a1669db0d9"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-4-6.jpg",
+          "sha256": "1ebee7b626e18e773515e74515b3cf7e7f631c8cc8fdbe995eea3dcfb75c03a8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-4-6.jpg",
+          "sha256": "7609e6553f955a8a02b3c4262af6372959b9bba78edbc9b3a9981fb028eb5ee2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-5-1.jpg",
+          "sha256": "adcdaa247b925aa87cd9f6703d2935afe1d702ccea7a15f06e7844ba08b2b309"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u4-day-5-1.jpg",
+          "sha256": "374a82df1652a34e4213420010ad94812b0bf516d860056a27d2e3c0f54b8e57"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-5-2.jpg",
+          "sha256": "329978125aab4061bd5364a1e5714b926bb924b56e9354b442d3d75c50f6d6fc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-5-2.jpg",
+          "sha256": "ff20ed3d4680f9c4d2126237dea3f2dca5c79beebd19cc78bccf6ff8dc864992"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-5-3.jpg",
+          "sha256": "6b0b3c10ffd6eaf4b0792119e602a02be2ec5355ec9f1e870395076d31098cc7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-5-3.jpg",
+          "sha256": "ec2133c3ce493b170bb1e971390c38e193dfc7e8756d9081b685b2943073657a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-5-4.jpg",
+          "sha256": "c6360b7a1c6e78bd9fc617a28c1fd66f76391199dc92f050e57b3b22bd993ac6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-5-4.jpg",
+          "sha256": "96512dbb1228ccd40ff2e0566754ebc5c0f4543e0134fc21d5dc935208fc1a87"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-5-5.jpg",
+          "sha256": "7328fc7485ce6d6032d50e3bc760919ee993dca36d916c929cb2456725278be0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-5-5.jpg",
+          "sha256": "31c0f262af8f08448fb4385a2efd13c94f45d3e110d8498e54b551e152f12850"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u4-day-5-6.jpg",
+          "sha256": "060d2396a19abe05b5f466c0228ce188b3749e7b22e7c716fa9ccd189f2032ca"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u4-day-5-6.jpg",
+          "sha256": "8dcc8b800535dd96ff0c61e0728fc2486fa3a5e5dfa019f58d98b6d494cb69de"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-1-1.jpg",
+          "sha256": "c73890b72a2e8491d247cbc6337af7c88e768a1b6edcec29f0e833f8d8cb6774"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u5-day-1-1.jpg",
+          "sha256": "c5d5d6e7db20322a90f82099dde59cd89c776c433f74729924d5a4f7ec7a745a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-1-2.jpg",
+          "sha256": "02ac19e06c5c32052356b30de7ad7f1b6e003ba743ca09ed443bac3b11123cf7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-1-2.jpg",
+          "sha256": "ba7a980380fabd321434f94d2f1b8a4c01e6779fb3e87e38fc98ca7cdbfe71e4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-1-3.jpg",
+          "sha256": "fe46eaa90b5395c8a05bc23bbcfa76ede2764dace4e33c0c0de9b3941770be2c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-1-3.jpg",
+          "sha256": "8819e8931af63612ccf0bc23a7594d602ed3bbc16c5c980ecc365e3c5421c612"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-1-4.jpg",
+          "sha256": "978252a9ddc173b3ef67396e0551ad1b774a27fa22a889326835c2edee0a9be4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-1-4.jpg",
+          "sha256": "5d5a5ccfe8d89e872d71aab88ef75a2f5b50d417b3f386c9115569b968b91c69"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-1-5.jpg",
+          "sha256": "4e9815acb6539a383e4f1d59d9989063455522420fcb0ed7a161a8bb317baf29"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-1-5.jpg",
+          "sha256": "da32f4ca5e972b55b60e05c1852019c0497bef9df9a482170ca3a93d5259a518"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks120.jpg",
+        "sha256": "0a0ea78c1eba66510b3c8d6f76e733fbacde0bb2ebd3dc1c83e53992b3248188"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-1-6.jpg",
+          "sha256": "ea62c1d69ca7439281dec019df485209cc1e84fa9fd0e4dbe3fc4a78139251e6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-1-6.jpg",
+          "sha256": "6defecd538249e71ea631059c6c2a91064c438bfff0443f6fa27286c0f7d9d8e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-2-1.jpg",
+          "sha256": "196a4346d26b9521e109f76042c6eedc1254066748d6278701c60effa91a3344"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u5-day-2-1.jpg",
+          "sha256": "ba5ae36389995772e6dda4d69eb3eae30f0147d9bc2cfb71b695b3641570347b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-2-2.jpg",
+          "sha256": "aa0c8bf2b963dcc4a0234a5aefacf8bae49476005495ddc1eb45d4bfca5c525c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-2-2.jpg",
+          "sha256": "53974c5f4dc909d702e0c62541ed92d1cf61989bbff7bff6871480e2184248d7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-2-3.jpg",
+          "sha256": "f156356f0d4787b291e351d0f033ff0e089e131b9f0c5a54529cb379f7b69f92"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-2-3.jpg",
+          "sha256": "b4323987bd462d8ede908269a10f0002144e9183a4a2bd7648a1ceb0cd5c1642"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-2-4.jpg",
+          "sha256": "bca7b1779cbab0e072d8597cd2abc76d32a3a7acf9d7b577b10ef9e6785cb39b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-2-4.jpg",
+          "sha256": "3004fab215475a77d006c660b05eb42e3b5757949318bde63c983760be4ddb17"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-2-5.jpg",
+          "sha256": "ed69a8e276bae4e89eb4c6ce71dff572f23be85090411ecf4208c8d26f4f860a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-2-5.jpg",
+          "sha256": "dfab274088590b93f78fb2b116254de63c8b9fc5fd6805a18e68bee7d0818469"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-2-6.jpg",
+          "sha256": "738845c7b7c1621e10b12c28b5c6d5eb8f684b17513ec3af7ca36963236eb3a5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-2-6.jpg",
+          "sha256": "54930531072f9833c94dbf95e8410fb4f808108b175733617d0b6c01ee1f7d15"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-3-1.jpg",
+          "sha256": "763af941926af2ee0615f9ca0bb9355043f1c3059847a97e65d1e734267ea8f4"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u5-day-3-1.jpg",
+          "sha256": "ff7eefd176c5c8aaaf7fb0651a613be20a32809e4502c3dc3c76d476f342e872"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-3-2.jpg",
+          "sha256": "f91bd575b3989ac147a0546c53c1c48297c7ec28592b9a915d106ea343fe1fd9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-3-2.jpg",
+          "sha256": "0685c206c21672fd21e73cdf484cde58329aaa960ed1d3b2beaac32873930f15"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-3-3.jpg",
+          "sha256": "bad176c3fd66f36a3a3d1766afd95e88befefd8f41847f5a3ed986373becf5a5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-3-3.jpg",
+          "sha256": "f53a2a801b0b0d9e5c4aa6badd46b5107c316d4c459a1ab7fab9ef2e03bc15fa"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-3-4.jpg",
+          "sha256": "01688bb8cff770ad3d6dcbf0ee81524a92e1537a344fb82f3d3aaa2cc9a68302"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-3-4.jpg",
+          "sha256": "662595569d4061dff19d9aa004cd309ea9ad9aa9c17c7279183055a738ee7890"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-3-5.jpg",
+          "sha256": "f909aef8f02150861fede7d4ac7b40ba5083f5b1561c5e6ecc5e1ba9113c9c10"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-3-5.jpg",
+          "sha256": "0886e39b8c08bbc3c079365e23c6cf1526b86839254fbb715f75c48ba131b7b1"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks144.jpg",
+        "sha256": "069ae3d52d691284ebd95338ca1aa01b3ac1c6d44d58eb167f48ec8156199906"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-3-6.jpg",
+          "sha256": "75f12e5a58377e6dcb86ec728bf09e292cbd3c9680f3139388edda079d764e40"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-3-6.jpg",
+          "sha256": "3b2b6a65928ad672a7eb80fa15163c2eb0cb0e2c72dcdb649dbfb13e3a279a83"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-4-1.jpg",
+          "sha256": "e12f6430c6276d4a96a148af0f04fadcea78a1ad3baca5af80eb9eb4c018da9d"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u5-day-4-1.jpg",
+          "sha256": "76f7e20d05b61148652c2abdd557b88dbf17e913535ad3210ad86d27eb0fc532"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-4-2.jpg",
+          "sha256": "da304b5c2622f6acc039efa0c91a128b38995b3fa7f305060b6c477a89b42b1c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-4-2.jpg",
+          "sha256": "ce443686ffeec33d530d27a682a9b42421291847e97ec5ec3768553b4610098f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-4-3.jpg",
+          "sha256": "49c4f30cd490bdf31231e149c7c1e1434ee19cd43fccf50da432313203bc1a3b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-4-3.jpg",
+          "sha256": "50db3b3799f067025acc846e4209b0cc012ae6877a62b3e86ef5e30bdabcc1d6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-4-4.jpg",
+          "sha256": "e232f2f42ba64196113eb4a71ce37d9cd1d2eaeb6f001eaf0ac0b309905fff5c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-4-4.jpg",
+          "sha256": "c57815a6eef055e5eb6abbeca55c90926b56127bcc856c34c1e9b30cd107b179"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-4-5.jpg",
+          "sha256": "59c1b7b3624eacde1b4e2ae80351cc4c7b9f7fec23dadc5706fc62b1e1aa0efd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-4-5.jpg",
+          "sha256": "d06ff5a531c1dad418c9de5be7f7cea3cd573b57cbbbec1b1a54143a6985707e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-4-6.jpg",
+          "sha256": "b018e4d17c565dad7ad6dad2cad26f82eda655c43b5918fb9ec40c93f35b05d4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-4-6.jpg",
+          "sha256": "9dd59b05e51fd2b0d952d7cf08b9d2ba3451dd0775e27275d76eb4aa976c57b5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-5-1.jpg",
+          "sha256": "6650f3a5b255550a6e6c4e0e421844222b81fc6d65a8d0452b86a1bea38f08b9"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u5-day-5-1.jpg",
+          "sha256": "dcd60add0be739ab3f841d9ade1256ce8de8dadec13d63252362030127313962"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-5-2.jpg",
+          "sha256": "082551ada868d5f1b960b92a35408b7c928ec378ac34287b8df66b67cbbf562a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-5-2.jpg",
+          "sha256": "eb8fc8fffaf7df05f435f7a15e2d192322043babdd3e654bc9c98bcf70deb928"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-5-3.jpg",
+          "sha256": "244d930d92dc0d2b4a8deefa22d0325288f6e9f796fdad778597eff31b05a010"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-5-3.jpg",
+          "sha256": "a033d299e3eb5d5f01877ca5f9ce9b6f6a9c08ba91a77b6a388bfb58ce28655b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-5-4.jpg",
+          "sha256": "88ea67370644340b22f680ed022d267f61a68a4759f6da6699774b483e954828"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-5-4.jpg",
+          "sha256": "60f1919717cf947afbf84b2c857d84c610cab2c171a05ec05f6e24c9e6c57635"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-5-5.jpg",
+          "sha256": "dffe987abc770f017f84d83fceb5f4623cdc45f2b282a8e25f3b9a327f6527cf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-5-5.jpg",
+          "sha256": "b1970b00a6d7872bf208a0d39894714cfde53b583106fb43c2f5eecb171b14f9"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks168.jpg",
+        "sha256": "c97dfdab57faab39c0c8ef35234fb59e4ba6f8e280ed63bab80c013454b3723a"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u5-day-5-6.jpg",
+          "sha256": "70acd0a48ee98cbabb35d3163ca4022a193593fc81bd81f04ec764d51fff742f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u5-day-5-6.jpg",
+          "sha256": "3d6fca656d92beaad22112c6eb70739b5b936c4dd06e19a476f04ad73b41baec"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-1-1.jpg",
+          "sha256": "0221b3de6db896ad10ea2c5990b92aa827a983d5ca5a73f69f3942f68c368b35"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u6-day-1-1.jpg",
+          "sha256": "3b3693bf9a6e47bb9476d864ee21b6666086a85e74fa7af01a79a8d20b7a800c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-1-2.jpg",
+          "sha256": "4c525ecac321dcf2e290840a92d9badcab8f0249d66e72b726ce5a29bc68a628"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-1-2.jpg",
+          "sha256": "faacf0078ca1d2082b4f3dd5180dd0fcd267ec767f8582069a81d09bd6585940"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-1-3.jpg",
+          "sha256": "8eb08d83247ddd8e197d421a1eb0fc4430808c88d836acb6f3a7561f016f1137"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-1-3.jpg",
+          "sha256": "dbfd923ad3929098eb04b44b352d52eceec5107b6c6c28ebb40475dd811f04c8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-1-4.jpg",
+          "sha256": "3b93a93dffb7de18cafb6d78f92f4ca8b0ec0afe06ccfc29fe819a43c8b89fed"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-1-4.jpg",
+          "sha256": "9a529bb0bf3b7f2ca41cd8c1c604be52150e7fd20002069146bff5c16c345d32"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-1-5.jpg",
+          "sha256": "58cc676c14a7840cdd74d1a44b3579823b81e3c902123057f4f6784e08ad5842"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-1-5.jpg",
+          "sha256": "01733ef9c20522e6b79ce616d265f1dfbfe77eaea5e4ca2138fc09e32a5a6e3b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-2-1.jpg",
+          "sha256": "0977995b98395f9c9f8f3f2927a0a5779e4b0349d1301a5e880ec03c27421f4a"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u6-day-2-1.jpg",
+          "sha256": "af4d9b478e5ad65e4484dd6d80ef27285bf2b8ea349c56d93baab5d770ddfc57"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-2-2.jpg",
+          "sha256": "74ed24e40e82450ae502a5c5d3a7e57ee2b0d005b7f37c8f6fc800efe461241a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-2-2.jpg",
+          "sha256": "6584a8fe910c7277e418010a47da9f302aa5746f72ef1886533b2f07a5801a42"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-2-3.jpg",
+          "sha256": "e7a3d2c19150bf509d2ca6edfdf79ddde32ed96046c48baabffd421c755b62a0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-2-3.jpg",
+          "sha256": "a512755b06fc3f68ba0d81e16f4157621153122aacb957d305750e4bebb56f40"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-2-4.jpg",
+          "sha256": "4ec92b448b5a137e60cf348900f8b726a88c89299e5c6519ece57c218872effc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-2-4.jpg",
+          "sha256": "460dfda84d4063e31c00871a9fbcedb4a6b27758671b0342e289526413a6f4fc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-2-5.jpg",
+          "sha256": "7e4fe61658c75865c8d791e2a69b322950ba985712ce506d2ea103b57f90798d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-2-5.jpg",
+          "sha256": "202057d5ed3a4c3947ef461ce6e180649f1701ab47ad892fcd96c5e6464e62b6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-3-1.jpg",
+          "sha256": "edf12135ae8e2ba402bc30234c19707c4ba310098fd65b9e6b5b1944af263825"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u6-day-3-1.jpg",
+          "sha256": "a016e9b9828dbd56031b7effe853be7ccc1abf3878f2de23bf715137887d13e8"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks192.jpg",
+        "sha256": "1e9f4e3cc36eb3a33c31ca2011de18395f4ea5ac198065912973ec29d0a831c2"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-3-2.jpg",
+          "sha256": "48ee8df218569782bfba155d982a604335f7fde5830b1d4ecfb71089322c2044"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-3-2.jpg",
+          "sha256": "4f9995ab5843a671d81dfa40dd684deab7723edcd46c54a521aabe96726cb731"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-3-3.jpg",
+          "sha256": "a450e276b4b94d3c3f04618efcd4554f9253631188fd966c5d2536ac37757454"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-3-3.jpg",
+          "sha256": "59a13f32abaea54c02e4aca442e124ba17d6bdcdc4030e30a477e2ca6d468f5a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-3-4.jpg",
+          "sha256": "46cfc831ee1d76f9af89234091c0f243cfc145ae912cff3c31d249bd1b6bbf9d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-3-4.jpg",
+          "sha256": "d0075458615b9f8ff950c7d39ad54f12577c3628b0d39731418d7fa3b3e4a008"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-3-5.jpg",
+          "sha256": "6e2b87f707584f653512d36fa1e0d081db88203875e99bc6fe9ebdfd81de4126"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-3-5.jpg",
+          "sha256": "c9dbdc2592ccfc6097a10973945a476943b37c81ae008f70b3c25af036d604bc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-4-1.jpg",
+          "sha256": "9791656f689d3de2c9ea41ef9d9f83c1ce6bcab0130a691666885265f73ebd8f"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u6-day-4-1.jpg",
+          "sha256": "9a03d70191e29c8a32ea2dd9ba119a1e5aeb9b8c86e57f0b1f537f28d2766b77"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-4-2.jpg",
+          "sha256": "6da34963b17f5153879224c7cb74e6277755fe32a61256227c77b985a6570290"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-4-2.jpg",
+          "sha256": "9ccf2726416aa04be9ddc81c2b3edd79e5ffed00412a5ff2faa950500e8b13ff"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-4-3.jpg",
+          "sha256": "1f0d37bb98a6dbd3322a7e1849939ea114daedc03239643c65f0380b7b88f5e4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-4-3.jpg",
+          "sha256": "fce4c63a655b786724ce6353b42605462d5053d6a1b61899584841c8fc2a5a2d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-4-4.jpg",
+          "sha256": "684e079e131759853904c94388b885fbec5e9c29e50d39363fb3e84af083cecd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-4-4.jpg",
+          "sha256": "ec0a70fa6a68097940490430d7ab4d23aa5154bd5628cac9f810e65bc13cf8ce"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-4-5.jpg",
+          "sha256": "d8dc5766e4d8f450336341d69a097bc9af489742cdf45bfb6598476c2f43a40b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-4-5.jpg",
+          "sha256": "f0befb5887b3bec60d73e0766b37e883e3dd956f9928dd791545926774381f0c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-5-1.jpg",
+          "sha256": "d8445442f298f8e25914581312c54de7b64293aef4fdcb394706fd366b6a19ed"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l11-u6-day-5-1.jpg",
+          "sha256": "bc9738f9bc9929558da30c55e0a12ed0a1768bc2d116493e036c36db4412bc2c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-5-2.jpg",
+          "sha256": "c16ca4923d1798ed2e13e416e3f7d2b7ad8bc8ea1ed66023849074868bc5de23"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-5-2.jpg",
+          "sha256": "455d84f85daa3f3c3fbeb97133374f3e9f8b26488905022994f9d951588791af"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-5-3.jpg",
+          "sha256": "29bb598b1a6ca0eb2435d78ab37754783af4b48acfd31e4ad7e672ac4d40b0c8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-5-3.jpg",
+          "sha256": "0fab5178958e19e0df93af20783c492c1b89c7fa38411d20707f02b729266ccd"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks216.jpg",
+        "sha256": "59e4cbd2d571bc89f6935e2634113228ee63fd6547947bb3a9c4369df9262844"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-5-4.jpg",
+          "sha256": "9fbdfeecc01a7f8ee23a401a1c0bd90f6d4d03c2112925f03fd2fd6dda3ebe34"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-5-4.jpg",
+          "sha256": "96faa2f92e81dec3e5a9bcc681d3abfec039aef6aa8e6e93816c0888c5d83307"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l11-u6-day-5-5.jpg",
+          "sha256": "01761a935a02d800377383125c2346801f9d737660a2ea25e845b2a838396394"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l11-u6-day-5-5.jpg",
+          "sha256": "a98fb5b753c07f74445596b2c81225a84c31b7c17db01cddd88de676753613bd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-1-1.jpg",
+          "sha256": "334fd1c41667d5bdd832e4d5325d39d270aaf3e7ab5406c58075c22390749a0d"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u3-day-1-1.jpg",
+          "sha256": "c711456319f3dd535600805da34408f1f9fd2f387bd1b63e5d07074d3a71c75f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-1-2.jpg",
+          "sha256": "00e8aab62afbb39cdfbe3e194baa035c2b6f9ca75ecc7de1f8c398062eb6ee86"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-1-2.jpg",
+          "sha256": "a1476d05c5f4ff96d58558fb3526de541613041b0302ee1294da6bbc5315bb36"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-1-3.jpg",
+          "sha256": "1879f3bebfd9dc5fcb81c34b780d6cb101a140ba7e1a0808b01133a9728bf3f9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-1-3.jpg",
+          "sha256": "2863df0930bd6ed0e0999a7a0a0be8e87829df90a2cd9393c4b0f1f07008da28"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-1-4.jpg",
+          "sha256": "6b8f0b8f3e919c7282c9ca5ea4c5a0f411b618ef65c482ac63c6bd68082746b1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-1-4.jpg",
+          "sha256": "69738ae0831f206d7a6504ecbe57570c58952ed1d562f544f0ed077a1fe451c7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-1-5.jpg",
+          "sha256": "f180217f585f79e600f9d05e4804f87767fdaa03ac54393c63c95b79f45fdfe9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-1-5.jpg",
+          "sha256": "faa370693fc5b055cd5070605d3b3d3c14c7008c2ed33de1f3a9424b36c1b985"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-1-6.jpg",
+          "sha256": "2ad9d3c8439794da600a658fdb901f3ef4d440fdb7e13dd7c40a6d5962af0888"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-1-6.jpg",
+          "sha256": "d1b560ce50eb4ea59aefb191c8c6df581062908680c950b06c2a43af7be1668b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-2-1.jpg",
+          "sha256": "995362c91a62d41e73c53c3ecc2444729e56347375b1d76b048141d22a51e785"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u3-day-2-1.jpg",
+          "sha256": "3078d6991206fc28ea0fdf0819822f95c4bf0490342461010278a7cd234a5e5d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-2-2.jpg",
+          "sha256": "e592be4348acdca5114c9e1793299aafa65a4490034e0980366aba165fa723c0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-2-2.jpg",
+          "sha256": "a7698be35fdc56cb06ae0481630817afcb14d4ab23eae9902824a20a3c0e2611"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-2-3.jpg",
+          "sha256": "274b00826fc1259f8e72d08a90dddb7b445051231de8978bdb9065cbfc0419db"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-2-3.jpg",
+          "sha256": "33bbc8b3f2f5750d42881366ad69435571756127e0a5eec25cd575e3cc739477"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-2-4.jpg",
+          "sha256": "9abbdca12e9417638b4a4badd4b19ec2cf1c9d4cafee373addc0a30778fc176c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-2-4.jpg",
+          "sha256": "b076842aa99d6f4312b1ed04dbb3198f3b3e8c32931df6652f9451efb284b234"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks240.jpg",
+        "sha256": "a33d96ba1c0255947ac95734a16e9a807dd5b393cf1c28cad33885b9e13cefbf"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-2-5.jpg",
+          "sha256": "78676af624a83806b0c38814275c987687e2262e8ce0754f203c9d5a195a064f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-2-5.jpg",
+          "sha256": "2d6656827df604590c802610fbe5385b95bfa794d23775c0461562d290355e99"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-2-6.jpg",
+          "sha256": "58f608b171d3f2895945cbda05c6f3ea77debf9841d9d77fc5e315074cca26b4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-2-6.jpg",
+          "sha256": "b1256b34e4dc02aafa6e9157c4b2c2f90715b43366709f5f89f4e6e25e0a7dbd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-3-1.jpg",
+          "sha256": "eebd2a8da079cd0dc7dd1071cc28809f23a906be9d03418140f67151de085871"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u3-day-3-1.jpg",
+          "sha256": "6582e610203067563a94e6d94f9df69c17379b4211822eb8756a1f3282a7afcc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-3-2.jpg",
+          "sha256": "f8abf501df12456e3da893d1cbcbf175f954559a92e8d044775258e19936603b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-3-2.jpg",
+          "sha256": "5db9cf7a387b8bd8843326b1ed01d59116b8549de3d55319773f8368d21e5739"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-3-3.jpg",
+          "sha256": "7973ffe6ae67295368f33c7752c4cebe041a2e9bcebb028db4b44fddadc0ce1f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-3-3.jpg",
+          "sha256": "9550ff22e07b838db859e4a4f22a67aa7ab96587fb5c01498f0a9e8d21602df3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-3-4.jpg",
+          "sha256": "bc8a399ca6e8fc24ae8ce2035e4e3553c54e0e99aac8138fff2571db4da84dfd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-3-4.jpg",
+          "sha256": "294fa4668b9ef070f3b8034d44cef1307cdf02840f29b4e2edf708e9f4de3ef6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-3-5.jpg",
+          "sha256": "32f8eb17c22e1a8677bf44a67551bf89d80fc52571a9e46fc5bbf91aa566549d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-3-5.jpg",
+          "sha256": "cd3a6379152da4241b09bf18ba20e89523c0f2b1704ca28a8f0dc7a726b4d07d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-3-6.jpg",
+          "sha256": "9e3fcf2ab5aba7d0f10ddd62a7f63ee96af57267717ef960fec97a47ad236d21"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-3-6.jpg",
+          "sha256": "976eb22cf15cf89ff54bc9f790be160e2c72de4b1fac5afe354d5adf6dec43de"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-4-1.jpg",
+          "sha256": "e545b48d6528570fc00e46d4c80f4338be6807ad9972c5d5ee91eac3c2b3ed5b"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u3-day-4-1.jpg",
+          "sha256": "3fe65c194ce8a582e7b86190fb27f9f58c2252c0c364c7c21c6c54dd2a1cd09b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-4-2.jpg",
+          "sha256": "99b9e04cc72e88cf1bdac9e238617b7fdfba801f5250cd775c9061be7786f7cd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-4-2.jpg",
+          "sha256": "09b18d6a3595f694e1aae723c9e8eb65ff3307ee6894e74ba0e78a915b3c9cdb"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-4-3.jpg",
+          "sha256": "5c3d7c3f135d3482bb0205fd7664ce5a2c8d28e04db65a2a0a6630138d2b1930"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-4-3.jpg",
+          "sha256": "ff5b3b6ba39f7a1e9168ae706e6a01f56546099447c23480990b2dcf32422971"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-4-4.jpg",
+          "sha256": "42dbe485e78380e4d4813fb43acbc6f31b8c613f0e1fb90e5d0be311d08c1f0f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-4-4.jpg",
+          "sha256": "684ee0f5a290ad54200ee128fd48f5fb9b9261e545acd451e59c7ef8c19c95be"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks264.jpg",
+        "sha256": "23bdb0bfc53b43d6ce74e7a4f409c4236be0ea9ffe762021fe49ec2e2416aecf"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-4-5.jpg",
+          "sha256": "371533d7f63c2cdb86897dca2936be84cfd6a905a7b9d05a0ad50ff261bd66dc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-4-5.jpg",
+          "sha256": "c9384d119a526ab3e16777631bff8aab036bc48339320c488fb89f3cee1d300f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-4-6.jpg",
+          "sha256": "37889e20587833158a287aa332dad6a92dec6dbd50d2ca3cd8c2f7dc4f8378ff"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-4-6.jpg",
+          "sha256": "69aea083feb3cf58047b4d7c7ee09503670862c33c11dd2060f31b4f77541f7b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-5-1.jpg",
+          "sha256": "3d473f19c723e980a535a9998f4521b55746252b0896813373d84bcb881dbd0c"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u3-day-5-1.jpg",
+          "sha256": "c52bae31456c02bccdddf16154b7db1c7b690c8b15db752dc9de1b8b68a086bc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-5-2.jpg",
+          "sha256": "1f41b4c46703a96dec77275ff87b9cee8c70100618fb51040d59a43d34ac0ae0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-5-2.jpg",
+          "sha256": "1e2e7362c57526cb583359b7fdb470e447711b312aebd88cb52249d8143dcf86"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-5-3.jpg",
+          "sha256": "c991307fd7c5eb7cc33006552de092c928be12fc519c45bd532ee15315c8344d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-5-3.jpg",
+          "sha256": "6ef15c55e56af84da421d36568bc748b169e1b0b1203320986cba5a7af36c87c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-5-4.jpg",
+          "sha256": "20d6b9229742baae129b5271e0cbfc8df8b2afa7cdfdfbda07dd8f0d47681352"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-5-4.jpg",
+          "sha256": "74dd1f70eb9ad7e98bdc6527dab385ef710de95eeccc320f190fb97d897b1fef"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-5-5.jpg",
+          "sha256": "edcac7bcf681d1e78c13062e3e0f7c38ac867c14edbc37133646fc6a51b63d5d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-5-5.jpg",
+          "sha256": "cf310d26f80841c9f361956d81be63a11551be5b31ffdd8b2b153d4d03c9bfce"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u3-day-5-6.jpg",
+          "sha256": "7fe2037aee26896955a843885df6db8d3967814a9966ae3619c12adbfb2c1380"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u3-day-5-6.jpg",
+          "sha256": "bc9dc632ca3496cb54affd2b225e72b18008da6c30307c45005b40f240a406b1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-1-1.jpg",
+          "sha256": "126447b84702d75a287f06b33a18b41fa55c51785bbb7e1e9178b53c95c58ec6"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u6-day-1-1.jpg",
+          "sha256": "bf337c5be6810a650e116421cdd339315f9abd1f3708844f453501c3ab011a9c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-1-2.jpg",
+          "sha256": "a2fc1451b798907f0a172758dd997328bddf452b467bde7cc42bf03549bbd265"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-1-2.jpg",
+          "sha256": "d0578130367bb9a5c77bb3d127e59fcfa06dbb14d2f2110018dc6e44f49e2285"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-1-3.jpg",
+          "sha256": "47b26a479ba2850fb616278f29f8f4459450abdef0b73c3111baa46962ec501e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-1-3.jpg",
+          "sha256": "f053bb6bf028cc0c67ef4e1bd469dd372d8ad2a8316225acef66b199cfaf1208"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-1-4.jpg",
+          "sha256": "aa2599dbd659190dd5f2f1d31ccb974da9923090d458ec587a8946f06883126e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-1-4.jpg",
+          "sha256": "0e2ca3fa655d9110944ecb081218c33de8c8970c53b9eb1fb2e640058d89b314"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks288.jpg",
+        "sha256": "84739ad9b8818484c728ae4b81d2c5436afd9c43fa599c38ac4ca2dadbed062d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-1-5.jpg",
+          "sha256": "6fb657c8b6c9d948ef283044ac29c4578ff057f41db71aad1035a0647a7e3a81"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-1-5.jpg",
+          "sha256": "8c00f97858bac7784c87c29bc22761edd605da9b533a4f42631d56a8a47efcb0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-2-1.jpg",
+          "sha256": "5f48fc65c6b8e985b2b49729a54369ff0354bca4743d7c7aa25dfa05f5dfe965"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u6-day-2-1.jpg",
+          "sha256": "9ec611982042dac31d4691cf1a28ba4d58648c2824472cbd4321d266edeae86d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-2-2.jpg",
+          "sha256": "821f867f4f8616260e5e94cc1bbd2505d53d9a592a5090354e4d8bb07eca7013"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-2-2.jpg",
+          "sha256": "67e4fc98eccefa16e26a4caf05630efd6bbf67dd54cd8890adb2c034c61defdf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-2-3.jpg",
+          "sha256": "1e1497f2eb5b02aea4595b916cc2f2aafa6f42e676fbc2072ff53ea179d976cd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-2-3.jpg",
+          "sha256": "2842322ae9e1f4ff9f02afc73adc849a1a5aa011c56bd1f2f364209ab06a8497"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-2-4.jpg",
+          "sha256": "3eb50bd39e2ae1dd71da8646d77baf66d02bfb54562e857b8429189a02aec4db"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-2-4.jpg",
+          "sha256": "476b5c908003b3556ba17a114a4151fe108cb3109e216ee781255ae27e27013c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-2-5.jpg",
+          "sha256": "7fb9ec64a117b49412bba9761d06a1fa91f49f1068deefb11946367e81de8919"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-2-5.jpg",
+          "sha256": "22ea1136128579f7466489bb85a13dfd32e511214ee846e61e7787b4dece8733"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-3-1.jpg",
+          "sha256": "09789c5e3d6d551a3a6c842ec886c9d4be6bafed5d0a21dca2e63c07d8d56727"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u6-day-3-1.jpg",
+          "sha256": "1e184c0d378e9d8e6eb916d5de5cad5783a4f006cc62624b829aed6313bcbfca"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-3-2.jpg",
+          "sha256": "dd57bc9ab221d9298f82cc47e79349377dbd42aac60c62b39af600d3a961a2ad"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-3-2.jpg",
+          "sha256": "1521878e43eda27a3e4856abb48c157c9c0181557731b56ef3bf666f6325fcdd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-3-3.jpg",
+          "sha256": "1a47a578025f9df8abebba58a8a00efd54997407a6ed92489284ed06342a4d33"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-3-3.jpg",
+          "sha256": "42e47a5d2e5ff61aeb8c01933a9eb94fed223d753abc7f0eeb7e690053707e14"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-3-4.jpg",
+          "sha256": "f2e05f47956d22257817c4cd466f639d4ae4dd8fac28c48b8e35fb928ad770b5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-3-4.jpg",
+          "sha256": "a61d74c5b5b95a922547a1ff049106a8e3975d3f5b7f5efc76e22cf0df36c52c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-3-5.jpg",
+          "sha256": "be591883450dd61bd81f8627776b99eea20473ea1b3581e7f12ff94753c6a004"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-3-5.jpg",
+          "sha256": "708d9559e09c3e587d954af6f29ffc3baaffb1ae07c0cf40b911fcf500339538"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-4-1.jpg",
+          "sha256": "8968f5492dad2f53b1a7d59211e0e17814898ab91ca302e0c59108d579080c87"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u6-day-4-1.jpg",
+          "sha256": "63cc1f98c0dccae44a2dddd0689e12e5907577ce076a9730d9e493e3168d865c"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks312.jpg",
+        "sha256": "1917c15d4965b732b64b3e13c436592df26c46dda52ac703404c3c28c2bcdd51"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-4-2.jpg",
+          "sha256": "d6634665e5f5d8a47ed8c7c0e35223928899c83efaa4524f9de482e35280b3c4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-4-2.jpg",
+          "sha256": "e4b36e169e636d53975fc18e66045b85401e32d777b406f8a06e303d8e5242fe"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-4-3.jpg",
+          "sha256": "70edf355221531d83fc0e97d431a6cf6003c4cc4a04e351063e12655b3a09819"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-4-3.jpg",
+          "sha256": "dcaaea84d6978212084806b27727cfa994ba4fe742aa578e3058003dcfbd1783"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-4-4.jpg",
+          "sha256": "b37201cc3a826de33ba1682d5555ff0608e9ac30f8d1e0be6883538c8e70d276"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-4-4.jpg",
+          "sha256": "885ea36ca0a6fbb18870759833d01e12a229546b6e7dd1ad45cab62f7ac2ff7a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-4-5.jpg",
+          "sha256": "56b674186e736aaf89a9ca8201188a2bbd961dadadd9cead57ecaae033aa32fa"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-4-5.jpg",
+          "sha256": "2f17c7ee9ab56ab3cc27d4adb23f439aab00fad65ebc056e5187510eb1950211"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-5-1.jpg",
+          "sha256": "7345631460b3cc6bbb27a206b34159141c74aa96deeb96cedd2b68b14a761b60"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l12-u6-day-5-1.jpg",
+          "sha256": "f0c6cfa7ea368c564e2bc2b494b05af660f7d950eed8142f862dc98aa5aa630d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-5-2.jpg",
+          "sha256": "0dead0760bcbd5cc3a302e99d6949953852007dc3784fdaafbb3aec624670754"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-5-2.jpg",
+          "sha256": "168f665c3b5a5399691a9f8a412bfd8ec249979895f551e68b2ad91281282529"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-5-3.jpg",
+          "sha256": "e25a5f24c7c6b7aca6000b4b2c2ec4bcfeadb204662bf8ec54fafe5a6e6dd432"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-5-3.jpg",
+          "sha256": "bd20d78e7657719a14058268f9bfa10791367152ad5275e2b921ef5f17a1c1cf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-5-4.jpg",
+          "sha256": "e4a71efd2373b47ecdaab0887e1106b07b3059ff750b4d035dc96b38d71ed438"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-5-4.jpg",
+          "sha256": "66d6cd0c2b9ea8462569589b34af0ea4838231bb15cc8b555ce742bc06a6be3a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l12-u6-day-5-5.jpg",
+          "sha256": "372f8af8cd5ab99b5c7f72e2c977c7b11ef1b12922dc937ebe98b6ab03b2091f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l12-u6-day-5-5.jpg",
+          "sha256": "2eaa8647a8f0bdc86cc21d1d16a15aaf0c7199621e7bf8b8a8f1c093c4a6561b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-1-1.jpg",
+          "sha256": "21f9a2ec330aaedd1c75d56ec3c0a563996baf967b92bbfc1280bc86e419e9ce"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u3-day-1-1.jpg",
+          "sha256": "e00aadfc62bd3edf3bde4a5bd5c1e8fb9cf1a125e8dee746e71b1cedc64434ad"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-1-2.jpg",
+          "sha256": "c5d6cacb227399fa13fde7707301d86f7ac88e09d22c0cbef4bd84a8c336946f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-1-2.jpg",
+          "sha256": "f814bf59d133d8dcac5f8708d6a9ca0cf767e94450284856e58a1a20e35470a0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-1-3.jpg",
+          "sha256": "b25ae291cceca7672e3c9fb157bd8c762fed0034f28beb49b44749e83c6a902f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-1-3.jpg",
+          "sha256": "5771c5ca8fae9aad43f8736dc97cee2bb9862ae0cdf204ac5cb36bc2ec0377b9"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks336.jpg",
+        "sha256": "5874e8c4f708b86c72898d79908aa89eb8e2f9d134bde9be34b8f742cdd561b7"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-2-1.jpg",
+          "sha256": "4be3b3c8238cdf9287940e4f85b24935cc293ec559594d0a3aadac3f504e5a9a"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u3-day-2-1.jpg",
+          "sha256": "0b784381d4cb245147340e38666cf3caef3f2513f6d0f58c84be39c3e0b6cd18"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-2-2.jpg",
+          "sha256": "1f2f395748f55131479ec446a6afeabf2bf22f3094e54da673a9b72d5f032c6a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-2-2.jpg",
+          "sha256": "e5d33acc30d9c3c80c65df9ae2d9efbced4278c94017eb5c2540c98ea7cec780"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-2-3.jpg",
+          "sha256": "c72e013774d832dd515a59894568e6d27cefc8b3ce216bc99b870edc36091942"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-2-3.jpg",
+          "sha256": "3fd2b14ee21d809cfe45fdd43c39cbb91275bbcbde35fa8b5574857589243560"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-3-1.jpg",
+          "sha256": "6fc058766b142c883e6d8f230200ffb31d97b3df6f49f3ce845011f8b84eb38f"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u3-day-3-1.jpg",
+          "sha256": "ca2f8b38b2bc37aafa11c88a22f9c33799ecda0124b5895c64556317daa02ab9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-3-2.jpg",
+          "sha256": "a8214fbc94dab6f196a22bffe9cb59684145e85d1892203ca450c7576091ba4c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-3-2.jpg",
+          "sha256": "097be6042d3645b55208096a39d9c8b01a25536b0a2990a74ef03c1c5359b11a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-3-3.jpg",
+          "sha256": "6003ac885dfc134ff7f5955fce6362d93a16ffe1cdf600e4ba610244432f211a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-3-3.jpg",
+          "sha256": "5da454a3daee9b547b8d7546ef343ea455ddab83961d3430f20b700612f80993"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-4-1.jpg",
+          "sha256": "21f9a2ec330aaedd1c75d56ec3c0a563996baf967b92bbfc1280bc86e419e9ce"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u3-day-4-1.jpg",
+          "sha256": "ed5470a1764c5ff1e0fd82cd56c25adf5166e18b0f8683e39a3e29dbb905078e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-4-2.jpg",
+          "sha256": "c5d6cacb227399fa13fde7707301d86f7ac88e09d22c0cbef4bd84a8c336946f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-4-2.jpg",
+          "sha256": "37e8f5189b0398d7ed73925dd3ea17185d42684edcd5f7b75202e606f3be720d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-4-3.jpg",
+          "sha256": "b25ae291cceca7672e3c9fb157bd8c762fed0034f28beb49b44749e83c6a902f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-4-3.jpg",
+          "sha256": "a43953848dcf8a27949b381f3ee2fdb7446626dbad0ab91ea0f8513fffe53aaf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-5-1.jpg",
+          "sha256": "b8d42922540df73017d7a172c729cb96088a6042ad8c6b1acf5acd5b74dc7946"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u3-day-5-1.jpg",
+          "sha256": "fe8f3ca5112a937d92a0834aa829f448f1bcccb11fccd5641cd10b960fbb41b8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-5-2.jpg",
+          "sha256": "de2b79d38dea868be9509e033018fba31802f00d9940cfee5d50e2084cc4d114"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-5-2.jpg",
+          "sha256": "d9f012d7718a6ad871c1f066053a4c8ac60153231fe5987e3020c76458bcc55f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u3-day-5-3.jpg",
+          "sha256": "c94715684901093b238b6036e98816dcb64abd058e3f66119f1a78a88b5a20ee"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u3-day-5-3.jpg",
+          "sha256": "01e9ea3d2ac51776c61e50e3033cd1f77e5eb49aded7ecd54cc187c5b5b49185"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks360.jpg",
+        "sha256": "f71f0df446d5ebc06f26afd321b679a05853bcd052114a78e8ff6c019e7fcf37"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-1-1.jpg",
+          "sha256": "e312fbece33ee666d2e3919296125d80750ded92e1490e3cd9c1715c809b6988"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u5-day-1-1.jpg",
+          "sha256": "b94521e615a888729cad031bb6ef985321f7ac6d552c59b562b06541721d08d8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-1-2.jpg",
+          "sha256": "f19d6f53abf20bd570f9352c63aaec890609925e23a95a053fc4809d4c376e62"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-1-2.jpg",
+          "sha256": "d0c022903a24107683a7f541c80864438d3e6ff8024a1e2e691316d5b7ed4b6e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-1-3.jpg",
+          "sha256": "29f57e2313122c13d4785a9f5e55e2410c8d039c222866bcba0735833b59b0ad"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-1-3.jpg",
+          "sha256": "57d13dba080f2a7c2367f78bb84412ae82de3df97971fd12d18792b7cf5ab7e6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-1-4.jpg",
+          "sha256": "0c453647345543cbe8b2dfed6ffedee0dbe30a2625b9d3ff25fb983570310caf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-1-4.jpg",
+          "sha256": "752ad82d96644161ffb503a1ce80c7608b4948d240246f5f445fd12243eaa3fe"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-2-1.jpg",
+          "sha256": "3e534f24ef44d242048a4e9ecbfda122fd1941d96259bbbb81ca924b3fc75a9a"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u5-day-2-1.jpg",
+          "sha256": "48e7dd1bc089ff6da2055075e67ce8d746cfca5adee8b110eda83e30794a9319"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-2-2.jpg",
+          "sha256": "1082377121ee69588d5d3d64d51d023bbd76f4b92fd904e62e69d6ab748245fa"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-2-2.jpg",
+          "sha256": "c25abd0a7b2a5ba1b5214817cc9f4b57a9e11a77f29da74d893d16ff95711702"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-2-3.jpg",
+          "sha256": "c6aa234e03b9c03d7cd873ce2a97b001eeeb34321d8678bef8e8c825231b7535"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-2-3.jpg",
+          "sha256": "d38dcffb0a4ffd169d7c8e4cb3efeb60b6e33013a9dd04820524277a1d3fb5f5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-2-4.jpg",
+          "sha256": "d15ce7cef27554de15d73d7654627896666bfe3c609ca2356cef768aa6fd54bf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-2-4.jpg",
+          "sha256": "cb71f143516bd52b26d196074868bd70bcc6c46fbeb489beaa91b25baa9d3e68"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-3-1.jpg",
+          "sha256": "f06d542fd950636287cd9faada4568cdd060695f04dd5d4bf9300c1b3bf26f8d"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u5-day-3-1.jpg",
+          "sha256": "7d1a36e5d7f2fa641eceea3a402ac5b5442d326af95dc93e0d84eb9f2e0f9b1a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-3-2.jpg",
+          "sha256": "fe09ef44f1e6f5f780079c8a2141a9df8a944bac9fe87d3de9cc1dc9eb2fbc54"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-3-2.jpg",
+          "sha256": "669f84ce954b90af4358ed4a8751fd1d535a2ff731b2ad3de5d55341850bb1fe"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-3-3.jpg",
+          "sha256": "5b2a37f3260425d8ce4621a8b04016f1bfe402cf34a2d314111244598be267db"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-3-3.jpg",
+          "sha256": "14d6006d6346aa5c84cd86715c9e5d2319c0268e59fc1a4fe2c0a3b2f5afee9e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-3-4.jpg",
+          "sha256": "fd119310edec308c4fd7b1817453e05c5273ea71dd61fe0b797166610129416c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-3-4.jpg",
+          "sha256": "b2d8eb08e0e9f0f07861060149fcb63103ebd18a4fe04bfda53a9553b373fd0a"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks384.jpg",
+        "sha256": "0a496be32203da48586670b49fac746bb4c2f1eec4c59b1b133bfed5e8f5f9e4"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-4-1.jpg",
+          "sha256": "56a0b8f6b1e0549b228c03284e5f6b47d39431f296d9f3999df557efc3e149ce"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u5-day-4-1.jpg",
+          "sha256": "2c91b3f2236f0c8f6062704211c8a5ee01261bcf8bac4cb5a684f8d4f7f99964"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-4-2.jpg",
+          "sha256": "ffdc8364e79373ac64a32ab3aa257e3196d86b66709004c551b0acf51101562d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-4-2.jpg",
+          "sha256": "9afd5d235791da76b5eef0b40b1e00dbd32592a2db7f2fb3c763a37d578ae729"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-4-3.jpg",
+          "sha256": "819f2004899d1dadbdb945aaa50958a8fc5ff34167e85f9cb5662427c09532ab"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-4-3.jpg",
+          "sha256": "6ca2845a2e0b5f2966662c5529dd129495a1081160aab342e69c29d752561de5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-4-4.jpg",
+          "sha256": "163afe676646b93dbb1bb98aa3a2ff583cf88da10ae1f2f27ca305fd664195e7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-4-4.jpg",
+          "sha256": "e48f38c80801217c760076598462fbfba2ec70cdb632feb03a717a5971f24df6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-5-1.jpg",
+          "sha256": "0edd0581aa40a5b7d33c2ff190d72dc0e1ba58e066fb3050445a9cbecf4ceee4"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l13-u5-day-5-1.jpg",
+          "sha256": "4faec1d5dcad529faa2b62236a89e8c0bb1ddac5cac981906877acd7be0d07d2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-5-2.jpg",
+          "sha256": "3d6270602fcbcb13e10bb3ee87562e033f5e4d96e1907e3efed4f413d5bae2c7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-5-2.jpg",
+          "sha256": "e0f14ff5914f180251d37eedd11484c8accd51f1514ae4220142c82f4d966ec3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-5-3.jpg",
+          "sha256": "54210683666d64d74da28e8431f180136214ceba89781b7131bbe42202b2a5a3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-5-3.jpg",
+          "sha256": "4983cf2986b91e67558b7197b79550e36ffa035e1ed56862648350d9c6a1ab18"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l13-u5-day-5-4.jpg",
+          "sha256": "27c0aeec09d5a1a89ca41e2e6b3d30ebe8aaa7c2ad9928960f9ce1bcd9924d49"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l13-u5-day-5-4.jpg",
+          "sha256": "0428f1095e402f2aa9b4013d5c27966f84e042f9e914e5a6a40ae6994181d7f4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-1-1.jpg",
+          "sha256": "39892b1f50f7b44b258f01f8043200f4e278bc20487197957bee81bd62a328a7"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u1-day-1-1.jpg",
+          "sha256": "fa362f7a4b650f12658de670edf6ad66bffeb696bc4161f77d44745c4eaf2505"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-1-2.jpg",
+          "sha256": "48d3415ff6cd717cc19f8e652a24e1f1cfb8c79596d08740ce7af1d0245784f2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-1-2.jpg",
+          "sha256": "c870a1c7c47858b7b97fe97833f577729ee74d8695c3dcc65fd266a6e8237e17"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-1-3.jpg",
+          "sha256": "15c2749ebe34e41a486a13e952befe2bca05bef8f9ac002e632460ea22c1ed9e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-1-3.jpg",
+          "sha256": "68ca6a336b831d799373bffbdd73cc905feae142fc72db140b254e8b75310eb2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-1-4.jpg",
+          "sha256": "f81d8f06d59b15d507fd2258c6885d52d636e3efa00a0bda23dac5a0a364c203"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-1-4.jpg",
+          "sha256": "0060514ed1408dc028f2c8c562c0d5639626d43d882dab7f4b5182fa5e3255b1"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks408.jpg",
+        "sha256": "8f9520b6594391cb72fd97c0b9f10c50c0416e2c832a49c8c1f9706138bd6219"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-1-5.jpg",
+          "sha256": "d722f8d9fa8dc8c6ebbf76e6a25d2b8089ad8a8f58fac32c2109f386110904e6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-1-5.jpg",
+          "sha256": "38040a8938912b243fef3f65991cfcf81e3cf84f0db45488ba43cb8cf0b530cf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-1-6.jpg",
+          "sha256": "e30a44eff906fd54671ec294ef6d6a4ecf5791688816f6d21cacb8d5cb3cfdf9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-1-6.jpg",
+          "sha256": "bcda6d3588ce03491dcf698cb31d64ae8a730a2c0ee550961a956f52dbd74207"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-2-1.jpg",
+          "sha256": "c6d2e19c14500517f0e04f62ad5e8c61b733f893cad146f7809ec5d3ae2511b7"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u1-day-2-1.jpg",
+          "sha256": "07733ecb3ca7e081ee7752b8edc84c6de9672892e074c12c45893c5b99f9be25"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-2-2.jpg",
+          "sha256": "a04a6f8e96439ec4e0cd8727a96a88286aee2b446048c57ade0a6471b6f8e94d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-2-2.jpg",
+          "sha256": "114e260815730202c8c2b3ddc2c9783b7930703b3a3dbf3a3327c0194131d222"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-2-3.jpg",
+          "sha256": "aa1c9cb4a9cd44ebc00382530c478ee85f2517c073f09a52d07e42a0f9580159"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-2-3.jpg",
+          "sha256": "833abf202af67db18640b4837277bb0c0c43b9e8dd15c93768f78d3e13216dc2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-2-4.jpg",
+          "sha256": "ffd1133739d0a6119dcf558f131a33fc6dfd4b780a2701e9fbb52d9eab15203c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-2-4.jpg",
+          "sha256": "9601f6fd7adec49e7e612510ca7de79fc435c834d34bdbe1b02515bbe0927942"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-2-5.jpg",
+          "sha256": "41a714fc1cd28b5f5fe78f33dbb6fe7fba8b0e66a9027cda5ead49742ed57f77"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-2-5.jpg",
+          "sha256": "44e10cbadf3d18b76839294527be7ad087cf4027f6670276c04e95c2ac6a5075"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-2-6.jpg",
+          "sha256": "4e448f3cfdb77858700c029b35a94d4c5bf6cbbc7543ee765cc57654a9c0331c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-2-6.jpg",
+          "sha256": "5689add34a862929cdc2f944fd1e863252e7c0d0823fd9dff8943aa87b437385"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-3-1.jpg",
+          "sha256": "12d3725859053407dba2b67f0c961d19141b4f46e3524dc4b88ebf4d4a8f6593"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u1-day-3-1.jpg",
+          "sha256": "4ff3b451965933d0f368e87e1085586271537f936fbee340fe902986f401efb6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-3-2.jpg",
+          "sha256": "7e13a0f855ba06dbfc79223b925b56373dff979e6ba3a6e064611d86a5e41475"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-3-2.jpg",
+          "sha256": "a19cb95a35fe78157c76ec9f8a95d2bc837225abb9d9f9311522f9ffe434e2ba"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-3-3.jpg",
+          "sha256": "a4b6f62596e4e7ce9d5044a1f184a47263e6f0c370a577c8f8cc62862ed843c6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-3-3.jpg",
+          "sha256": "64f167b4e6dab608fb23cd10f33658b34c3b91bb99819df21ce78f8a71802178"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-3-4.jpg",
+          "sha256": "ddf2fa48e3332593c17cd8ff4b88e9bb95390ac85a7a2734b93321346baa7152"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-3-4.jpg",
+          "sha256": "c2b051b97a88a4fd99250b2c2b43993e913abb6e98fa659a04ccedbcaebae4fe"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks432.jpg",
+        "sha256": "dae2f2007d1b40014350e469174bd0a88fac1153576dd6d8223621f1ef92b0d5"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-3-5.jpg",
+          "sha256": "618e41157bf2f7d6efaaaaab876138ed72d5e406ae3a840a89dda99eefb2f7db"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-3-5.jpg",
+          "sha256": "e13caa68434f914badf0c6b982ff3627dc007663610bce3a95eb194226c00c5a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-3-6.jpg",
+          "sha256": "a79774168c3d9d249e635b2b21b8fb36cd0eb752124581c0e5a63e917eaf391e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-3-6.jpg",
+          "sha256": "f31e5e0f96d6c18f92adf038342c7db1edcf7b0750238a60302494be09e8e68d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-4-1.jpg",
+          "sha256": "3545e4fd7e0f44def0e331bfa3e9dc725bb2ad1385e87e845fc77d7035b3e7ee"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u1-day-4-1.jpg",
+          "sha256": "47995ed9e5113c2e8cdde03a02c60913d158e7339adb1c315ebdc3ba779b2729"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-4-2.jpg",
+          "sha256": "9fb6c706b2f628f667a96ebedbc1106e518a5741521604339522554201e7e958"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-4-2.jpg",
+          "sha256": "b3c0dd62ec2982aaeddf586b28202a3ea221ff674bad2d823225afa2a7478548"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-4-3.jpg",
+          "sha256": "f6f4b59fe4d437c1bca515792c005e45d3052c1a47fcd4d96ea56a0d964c65ec"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-4-3.jpg",
+          "sha256": "a2d79db6fbdc3b18b10c69034f60810b1712389daee6ae491b951dbb1fe43742"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-4-4.jpg",
+          "sha256": "cf132aa55223d80f680afa3aee61413c4ecbe1545d46f4494dfb91f72b3e0049"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-4-4.jpg",
+          "sha256": "d2a3e601c778fbe6958ff86bb272620a4c4a881eb79ea3af76093b3fc0bfd451"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-4-5.jpg",
+          "sha256": "5e1ca4c071de9af0418e5b2b5a1dc819da737dbe8aca67ed202b2d1db510d4e7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-4-5.jpg",
+          "sha256": "420abfa01accea470ef2d52fcbcf02ebf5330064aca9d24f752f1a57e81ae99b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-4-6.jpg",
+          "sha256": "d5973b450cee97a65673478116956e1535b5391cb67932e9323957e8cef52c7f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-4-6.jpg",
+          "sha256": "d5c17da359ec36cd3473038e3c041332a98bbce61619385f2d01d10ad092ed02"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-5-1.jpg",
+          "sha256": "105426ecd83612c26547aac8d132a0c7807e7085907960ceb1ee2eddd41df386"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u1-day-5-1.jpg",
+          "sha256": "384cfbce85a719970cf8efccff2f436f08b268671a4493879686b7e1786060bf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-5-2.jpg",
+          "sha256": "918c0ff45734334a9e24f0e5760617bee7c726579f198ca2aeb6a7266192a5f4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-5-2.jpg",
+          "sha256": "eb194bfbcc9c091e6fc311ad6050509b5f631c3b5fd5dfaeadf9c8e0fbae0737"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-5-3.jpg",
+          "sha256": "2caa92ecee32784acb9e4c99553ac906830f44c4f15d0fbbdcedd00f2f16dcc4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-5-3.jpg",
+          "sha256": "99b7a793a1868d159214800c9946612a2a52c4edcd7b44c6bd29a878e6a0c87c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-5-4.jpg",
+          "sha256": "0e0cdc49edb394659c2387e0eccfb38f7de647fbccd288c881ed4b3cbe3fa8f7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-5-4.jpg",
+          "sha256": "a32d69cea11a3aba98453f5ffed37871bad908ea2cc690823fccafef044700e4"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks456.jpg",
+        "sha256": "88ecce2e1c3ee98fd7b79f3bff318166ff863f224cdc1c0560c669a39d8fedbc"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-5-5.jpg",
+          "sha256": "2c82193b84a65bf1cdcdfa8b02cf95675176a7c6cd527fd8ac60ffed89f38bdf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-5-5.jpg",
+          "sha256": "8fc0f149d3ea3c7534029da5808aa4f48fccd203d4504163c9b3b37374166d68"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u1-day-5-6.jpg",
+          "sha256": "3baad43a2e061c0a32292065422d1a08416c64046bfe61997ad06e97e1ab2f85"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u1-day-5-6.jpg",
+          "sha256": "a3c72e9d25fed69852e4b0bb6d1a230ab802b55fc1435ce3f0a08518249a5023"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-1-1.jpg",
+          "sha256": "ed4b9e8d17c8ecccee8e1103c1b968d3d4126f0605395218a237d3b6e8ad9f2e"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u5-day-1-1.jpg",
+          "sha256": "31c26153321a1ac0f3eff3b24a90f0b0ad3750e7c3e356e1eeddc746d095400f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-1-2.jpg",
+          "sha256": "c7db056250a750335a521deb454e88acf9934a723b4da1f704fb03576bc79abf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-1-2.jpg",
+          "sha256": "fed69855bfbd2c43e5c5b0b8971b7e4622dbaa1042a81890b7e4267218eac485"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-1-3.jpg",
+          "sha256": "94132a8ff0f2cd729ffe9467f377e18e1ae4eeec9f3f4baece3a5bdc7cd269c5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-1-3.jpg",
+          "sha256": "f9276c151b70b91630b2170eda413874c7f5ed9a6b1514cbdb3cf66670baa517"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-2-1.jpg",
+          "sha256": "eeeb562a65386c9c4689c3b1ff6f21cc5f00a4461f785558b60c9138c7c37807"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u5-day-2-1.jpg",
+          "sha256": "c33a330de7348793674dcf4dae4378ae2322891bd8c7c9b80716941326931cf4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-2-2.jpg",
+          "sha256": "4d643a6db774a36179b696bc888ec6d18f1d58786ac2fb3191befee5ef9f62c5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-2-2.jpg",
+          "sha256": "31b3f5699d9b845e4e5dadbc3fd12217ea5b5a07141326624c08556ecd3cd040"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-2-3.jpg",
+          "sha256": "a18c10f37206c633695036be6bb7cfcde9482eb3dd77be91e39f4a75c26fd7d0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-2-3.jpg",
+          "sha256": "071ce6b79a172ec36fc8b1f96056b75474948721a933a68ba3005cf04fb8f95f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-3-1.jpg",
+          "sha256": "7858cf2f31c8ac1c26287751aafefd007045e7cf53c15e5b29a91e8d9c07e5f4"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u5-day-3-1.jpg",
+          "sha256": "ae92a76f47cdf414f22843aa38ad09f74c59f1ee91838d4ea57c076891d60616"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-3-2.jpg",
+          "sha256": "bb0ec14e21ca8187821e10010913743f0423a83157622967ad68300914bfe2e6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-3-2.jpg",
+          "sha256": "9308727880b982df805240e5df7ffa919c15c99586cd15d8e6b201338dc4bd6f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-3-3.jpg",
+          "sha256": "68c5852129ed019b978762fffce9347f5d33c2b40336da7e4c31c88d8f22e126"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-3-3.jpg",
+          "sha256": "535a2c298d48fd5081de9ee57b5402d5169662d121e6343c158245832fbcd2fc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-4-1.jpg",
+          "sha256": "ed4b9e8d17c8ecccee8e1103c1b968d3d4126f0605395218a237d3b6e8ad9f2e"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u5-day-4-1.jpg",
+          "sha256": "d30d0b0cfd5f1b02e1ebd587485280668c27bb327ad5c5669af3f7815513cdfd"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks480.jpg",
+        "sha256": "e78042f41b22866535bee0c36be7d76e689aff2fda3a923126ed8021b56ff328"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-4-2.jpg",
+          "sha256": "c7db056250a750335a521deb454e88acf9934a723b4da1f704fb03576bc79abf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-4-2.jpg",
+          "sha256": "f5e751b0bb602220ba8281b2cff52a7547e2eb02684acea2328923387a57f140"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-4-3.jpg",
+          "sha256": "94132a8ff0f2cd729ffe9467f377e18e1ae4eeec9f3f4baece3a5bdc7cd269c5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-4-3.jpg",
+          "sha256": "c49daaf39468a8180c264f02b71c8cc3eca45ff61e60cc912182cd6df8c108ad"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-5-1.jpg",
+          "sha256": "cce70736e8fd2f232f47f99c1a8a92d8ef6c332fc8118d80eb3d7631bab220f5"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l14-u5-day-5-1.jpg",
+          "sha256": "c09b6a00e67a3093b814f694611dc62b4cfe4320d8be9642ab56e397ae78e193"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-5-2.jpg",
+          "sha256": "bdbd4c42b88d25ef66d383500fcd69c5a92b518f000e1d0e5c15a4685f633a21"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-5-2.jpg",
+          "sha256": "e5738492fcc262b599971091532d0b385d4517d8edf590ed4bfa65dc64bf744b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l14-u5-day-5-3.jpg",
+          "sha256": "47477c2ebe0f05e0d999927b157af5e06a54b7279a1b972de29de35fd0dbfa66"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l14-u5-day-5-3.jpg",
+          "sha256": "66ab5c216abd48af38297175baec28e656c86e119a26463223a3708eb5865596"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-1-1.jpg",
+          "sha256": "9844a0db07c525710d7ccaf191b302b8dd5a1eb8aa40700faf03f0c828d8373a"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u1-day-1-1.jpg",
+          "sha256": "edfd9125bf7451682fc6c7c169bf8ca0985c6898c045491c0eca928a18089b90"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-1-2.jpg",
+          "sha256": "4d61948f3116ddadf2a12c55432b31a58155fda7ee90a6fa158c1d81033ed653"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-1-2.jpg",
+          "sha256": "405c7b4aca02bdada8a2a49b11b48c186976fb2c86cca7629d5ab5a3b185e564"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-1-3.jpg",
+          "sha256": "5d87c82e12e349d55a5c48abb7b69c90e8ba3411797b589df7fe489ad6060a36"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-1-3.jpg",
+          "sha256": "78af00bf4e2287854ec98633e908b6591a67176cb8979707318aa34ff78c70fa"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-1-4.jpg",
+          "sha256": "da476dd7f5bbe4abb7d11ab157d5c992f0a76a77245c27528824caf476cb9bfe"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-1-4.jpg",
+          "sha256": "1f16ba8cc4f40fd2380dbe01b98f5a69fd9b9de6e3bb7ff7ef883499b66a243b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-2-1.jpg",
+          "sha256": "4e9b438417aaabbc95862ea7cbd57c277ed18cba46635be198fd4d80be486c27"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u1-day-2-1.jpg",
+          "sha256": "5e3065146dc74fb1620750791369ebd5f934f5326ef9e5f90e229edb0144b5f2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-2-2.jpg",
+          "sha256": "45d5971d74241d97504aaa6cb7dda9b1829c58393bc1a79e92d7f691e1781c88"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-2-2.jpg",
+          "sha256": "efd8ee9f113e42689a6d6a664c726cb87b9e686e9c6a57748891c019933f5046"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-2-3.jpg",
+          "sha256": "fed8ab4e1ee59b409e7f27db6f6eec9d095460392de9b949b12bfe76e15328b4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-2-3.jpg",
+          "sha256": "f0df9c037ca79c95c6091b753e9e9c7428df2706fbc29c95ffe8f10fac3b1178"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks504.jpg",
+        "sha256": "f742e7407a68eeeb8209150202e98613b4c86ff859bb4f31735d242d2695e1f8"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-2-4.jpg",
+          "sha256": "a3d7a94fe8562cc094b20b57342c4b832218c5f4ac5c9b66ff5735222aba33a9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-2-4.jpg",
+          "sha256": "402483eb2e63333d646813032a60721c1dd1efddb0eb99f9df3593c973b77b25"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-3-1.jpg",
+          "sha256": "66ed88b20c39f472d97eda398fab066845e2d3d6f785b0e4b2ef18b3ebcf78d0"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u1-day-3-1.jpg",
+          "sha256": "78258e2b7a9c2ba62f474852b3fc82231b30cf0b2ed6f13ea4da5111f52258f2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-3-2.jpg",
+          "sha256": "fcf71617d8b921a18e0f6ee6aa78d7c216c006fb7793e5bdbf9904ed35501007"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-3-2.jpg",
+          "sha256": "6f33359d86bf287c3bfc304e4c9d453b40b0fe51f025101a717146ac60c9b4f9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-3-3.jpg",
+          "sha256": "79fd0f488f6074a2eb9135f08a5f69bf8a85708bb6c97a6245f8b0f84d4c7def"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-3-3.jpg",
+          "sha256": "d73057a3b1a668966486d8413c8c4797dbacdc74f7a62d3275888d91f5c83c90"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-3-4.jpg",
+          "sha256": "e9906912fa89fe6ab4524040d2332bab531f255d6ec16f289e847ed4c8d72094"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-3-4.jpg",
+          "sha256": "22ce0de8f2e4ec44e45e0b121dce942e1e523fbd5e6b9ad622f72cd4fbc9d428"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-4-1.jpg",
+          "sha256": "61e0e0a5d740555be7d29044ca25b15bd2bcc78f164a71da6414d956ef8fc518"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u1-day-4-1.jpg",
+          "sha256": "85e750a40e6564ddc4be57a0162b979140c37fb1d6c3386055f83f7b28338fd0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-4-2.jpg",
+          "sha256": "94f6bb52d7fa4ae45c1f2d70a988fea9cb992a0b32c160efc57b303f003b67ed"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-4-2.jpg",
+          "sha256": "4fb1ce0a51ceaf5b65507ed1ee8e733dc02e0b485a6c126e5a1d540f26dc91f6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-4-3.jpg",
+          "sha256": "9c696b9049592a6f8cb16fb9046667fd7e095e35615447badf8550dbcd8e3e8d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-4-3.jpg",
+          "sha256": "01ffe7defb6bcbfd0508f1ff8143eb2c5a658e0d4cc0fd625a41a17f589cba6f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-4-4.jpg",
+          "sha256": "331476e55ca5e46e334d09f808254c88040814ae33de7ef1f77eb493424f5a60"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-4-4.jpg",
+          "sha256": "3e0be55efab473e2614c9a6fe9c06f25fade1a8869cbd013e65454c3c1a8d5c9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-5-1.jpg",
+          "sha256": "15b67ff2505bb242c053c075defbdb6d957e2e2a0d79bcf4bebc0e164b6acb8c"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u1-day-5-1.jpg",
+          "sha256": "f8da07721002e7d382aadf45aadf2a7c0601333577c7da7164214bae23f95b14"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-5-2.jpg",
+          "sha256": "1f49d16546ce72a4f8febc9d48855f7d4297b9ba605d2d86c2b8814d2f8309d3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-5-2.jpg",
+          "sha256": "cfa64722924745cbdebd117b3e7731702dab60bbd985208c7c08d0b1b6cca4a2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-5-3.jpg",
+          "sha256": "b0648667bb837d03b484cbeb94fc6c297763238fa7513c3b03a2632bea65d551"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-5-3.jpg",
+          "sha256": "754a048c2944e446137c28c03a54fa2d276a799984f120b0c89367bf53d27df5"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks528.jpg",
+        "sha256": "2e007135653509a93229f2d5a8aeb686845486fdc1d37aa006b817f3a60d099c"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u1-day-5-4.jpg",
+          "sha256": "d671db64b3d0e110b5c908cfa239b39933e3ee82efe83ead1ce85ce1164d3ebd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u1-day-5-4.jpg",
+          "sha256": "daca164af059a68f412a411a39f44533e1a399790b264e9760aecedd1fdd1fbd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-1-1.jpg",
+          "sha256": "c47b0eb1a2cfd6d7f90e0a5933b0f1bfb4298c4dc1cc350c0e613358cc049b45"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u2-day-1-1.jpg",
+          "sha256": "390214600d79b3adf0ad163ca85a38266de8543b294f77111943259997b3e58e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-1-2.jpg",
+          "sha256": "4835aba353e8cc3ab5c09c0979d146fedfaaef68987fb2ebcc225242841ce6c7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-1-2.jpg",
+          "sha256": "bc23a205aa31ae4d3721b24f896e4961d9a8b1d383eb2b7c6bc39094a898cb14"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-1-3.jpg",
+          "sha256": "299a3c57aae4891a967dae64ad256a12e61db1185bd2c8821a3825f60ce15b09"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-1-3.jpg",
+          "sha256": "33f8096613bae7e0a9d706158a37ac4db48c3ba390c28a58815dcd60db658f35"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-1-4.jpg",
+          "sha256": "21ca582bcfa1646193f7c5b210fa4a959a59622141a9f83703dc381d5febe435"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-1-4.jpg",
+          "sha256": "50cea549942c5cbf2be3b94bb33523fea76b6723d9e1cb64d21294f9ece83637"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-1-5.jpg",
+          "sha256": "867b065b3096554ce5888fc0708fda6056c1903e21744a6c13103b680515fe3d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-1-5.jpg",
+          "sha256": "96b09e0eb1bb2da9052fd8dee88837b9bfaea444d27e72fc14c78df2bbf1e5bf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-2-1.jpg",
+          "sha256": "5dac7c82900a2b856edaf553d05a414724cc3ed9975fbef9d0e0e43c0df64bd8"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u2-day-2-1.jpg",
+          "sha256": "e7a20e41bb3851e1407d50faa70714f6677c0d919537941198fdae9d9ca22f74"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-2-2.jpg",
+          "sha256": "41539914e5bedca2727291c8ad363309b47527af51896534fe9d2a3f3427ea39"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-2-2.jpg",
+          "sha256": "6c1056b1cbd82823d5583bbb733671398eaef04331995951d1bf5374cf0788a8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-2-3.jpg",
+          "sha256": "962caaeff0182eaafa08715d1f06c9f882b807329e49cc18b1194960709fba5f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-2-3.jpg",
+          "sha256": "b97a8f0128f13f019711945f1e42e95f0ec11da71be975ba326d38756befda8e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-2-4.jpg",
+          "sha256": "bfb82449a9d4616c30add5c9cbb05eb66b7e3f43305936c84e053ccdf41e81d3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-2-4.jpg",
+          "sha256": "70d6dfb160dd96a6c2a337de1bdcce6f04803c32a40f27386e0e92ea879ee858"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-2-5.jpg",
+          "sha256": "c43353888d15b5ce8fd916f45dc10191cda3a4794511ec60dc7cb79c68b60bc8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-2-5.jpg",
+          "sha256": "24a9aa19bf3451dbbe92b5623e506cc92c4fbd2e2515afc19188530a6804dcf7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-3-1.jpg",
+          "sha256": "63d5246c4c88dee4a5b055b11c7847523515e02e63373abe3e6b85a3e143e878"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u2-day-3-1.jpg",
+          "sha256": "cc95ca62eb46c941f8d36e319118d64170df0f6ee4279739ce12c506b79b0568"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks552.jpg",
+        "sha256": "5e0e63f5481ee952f493ef3204e8ea109f156ffe6ed886d003fd8583ba05c561"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-3-2.jpg",
+          "sha256": "ed4808aebe6efb5494346182d87205234b91ff4421a692b17bfcf6c33ec38c3b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-3-2.jpg",
+          "sha256": "6bbad1a2d7457f3b2e164df3e646730dbd912becba21636394d7659dd36fe8fb"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-3-3.jpg",
+          "sha256": "6e7c73185f97969a721ae7777cc494e2f48af4438620e2aa8cf3e181d395910c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-3-3.jpg",
+          "sha256": "d3ace0b306649d275bd4ec1a58e5ae9e89f5cbe68e8a663e7f2d036c49415956"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-3-4.jpg",
+          "sha256": "97cbae1cb39307008a54c13e67aca0051938a802221815ac54a328280da883d8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-3-4.jpg",
+          "sha256": "18634e75ecef35f7188c1c31a192bf9089272b07c73ac050ba1002b1b67869f4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-3-5.jpg",
+          "sha256": "8205b6bece0c280a5769ff7228487cb462a216e84e6387465959edafc822ed96"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-3-5.jpg",
+          "sha256": "3a675d662e88726ab321f95f37f933dd0203083c27fed60413a478dec3f8da93"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-4-1.jpg",
+          "sha256": "4845ecaa44636264f7f058f2728f5ee2bd1f0f14f95e9c1ca4b4e62c66d9a5e1"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u2-day-4-1.jpg",
+          "sha256": "54bb8161122088b7b8f0253d5cb3dc47b719114d6b590276adb69fa736fdd589"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-4-2.jpg",
+          "sha256": "20b8f232303f4defc52190dbae3fb20f170df5a9c1b7a93a87b05528ca66e484"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-4-2.jpg",
+          "sha256": "6fa83c0ada0e0341322623a5f97e940b3e5e389eb0c103588bfe787c4877cd4b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-4-3.jpg",
+          "sha256": "40661fcf736aad692fd96ac1338d4537d88c9931b020d196eb6bf37fb811a43f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-4-3.jpg",
+          "sha256": "0c2864cf25bf72f68eda943a3169aef9ae3b778fc4ef49067fec5bac5a9fbe46"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-4-4.jpg",
+          "sha256": "743b5ec536a0e4be7abd4fa954929cbb7faff36651bed0a65116efeb48da7b62"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-4-4.jpg",
+          "sha256": "ee84090eff62de08fca13a2ccfcb5fd8cf0ffc968388362b24dd725c60d62eaf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-4-5.jpg",
+          "sha256": "2360705f403299e755557f0464a5ccaa8b411cb79cb871502762ddac6cdf2475"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-4-5.jpg",
+          "sha256": "325469cc65884591f0055a4264ca3ea9124ae69e8b0716a1a036800fc4ff58f6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-5-1.jpg",
+          "sha256": "c070e1171b24b5e88442605023460d69fc69763b5e3e9961365354c453c44e28"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u2-day-5-1.jpg",
+          "sha256": "7cf9c1842472072ff347242611869e62793633f822ab1bda4ddd1077c7ce53f8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-5-2.jpg",
+          "sha256": "63460217a4de6bdb072c95641878f81aac0749d6aa408f8e1831b01585a2e54c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-5-2.jpg",
+          "sha256": "44398f6a30a25dba0215097b193876d238589135d77d74c4531a334d7e47bc86"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-5-3.jpg",
+          "sha256": "89e77160a790d793ab615db71d55f912f4cb124cd2ed6cd26fde81e6bbc6b28d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-5-3.jpg",
+          "sha256": "0009574341b9ba7c91c0476927f9b9f80b7f07cdd72ad419a0ceff09c35c386c"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks576.jpg",
+        "sha256": "d46ba775c0706d56b315233acb62cb1217ee1c7648c143e0b51db1d2069dd28a"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-5-4.jpg",
+          "sha256": "a43f25531a81e604e4a37717960c53f29c0d9e202f067ff7409bd5692a107407"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-5-4.jpg",
+          "sha256": "c1138f3d4bbbb379dc9ea14fa3196ca250021a44ad4cef85ba37d0b19f5af76d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u2-day-5-5.jpg",
+          "sha256": "a2fd3590e7d7830e81071378217c50d8d9d5ac28fe69af2f1a6723cec68d96ae"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u2-day-5-5.jpg",
+          "sha256": "1e8d5bc071cbc19e3194393c39b471b9ddfc38b52a370ca4a4110030a756b564"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-1-1.jpg",
+          "sha256": "52a1482fefc31fa95fba38d23526769775e17697cb3deca809b2145fcd49b4fb"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u4-day-1-1.jpg",
+          "sha256": "0e1c31c47137973ad6ab1e676272af3279ad11d0d478328b7406eb848c8b1544"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-1-2.jpg",
+          "sha256": "0dbe1ede227b48a4c027492f520e67f52f7d945b697a0160a79fcf3c87944658"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-1-2.jpg",
+          "sha256": "b42a389d83c8dd12f8af138bfba8e4919162a303630d22b662ed5a51d6eefaa1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-1-3.jpg",
+          "sha256": "e1cb25e4c580c550f986773170132c9c73e40ab5339afa80c268fe7348975e63"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-1-3.jpg",
+          "sha256": "391c9aaa2d36eea609e4beeb2352628283835385da84f36eb1e32f4458cb2f32"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-1-4.jpg",
+          "sha256": "e513755ab62ee4b50b1b52b904783cd8604548ade89c907ce2a824d5a6c3205c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-1-4.jpg",
+          "sha256": "df2f7af5a93834037ad6fe6b1b4436e3ce3d93126a9127a3f2d0b0a44c3ed5c2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-2-1.jpg",
+          "sha256": "92d3cd50315a2dae956ad91a4573c9a0a6716e720caed7be9ef02b2f2d802114"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u4-day-2-1.jpg",
+          "sha256": "7cdb25921ec8f0ddab17efe7d9351ba0560206d56784fb6a25d8a3ba8d71309b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-2-2.jpg",
+          "sha256": "10d3d399c11594da8c92225f2f72491d93e459c31ae22ece1b825f3e06b1e08d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-2-2.jpg",
+          "sha256": "ed8b3eba2561192a25ae0403f4e942999dbb545708022472e22303ad44ead3bb"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-2-3.jpg",
+          "sha256": "cf258288fe44aacde2399d4f11ed832a0fc0091593cf1d2874d0d7be7d014844"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-2-3.jpg",
+          "sha256": "205ce868c8ed1af992fbf81b6da1ee158f6569e3467dee3da363e0c6947a32d2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-2-4.jpg",
+          "sha256": "6e75a1fed06174ac8e98f19fdace95f3718656cf840321d628b3b182e777b841"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-2-4.jpg",
+          "sha256": "582557b4531c9076b22854f5b88d3b78a27611a69bee99c1b361876c5f0408f9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-3-1.jpg",
+          "sha256": "9cf265ad92f8fb2d49745966d67f61df83274168c64ea5fe534a2a21fbef178b"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u4-day-3-1.jpg",
+          "sha256": "623e89f37d221bf0c1595210e0e543c169ed7473eee2fd026ccc8a5a29942252"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-3-2.jpg",
+          "sha256": "c110503a8ea9f4fef4321d54cb447d4da7f9de564983823af136424bf607580f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-3-2.jpg",
+          "sha256": "a9ac10645a73ca40b7908fa0a7a7afccb994d824494fa2ba9e3f0c984df27ac7"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks600.jpg",
+        "sha256": "b90e7ee16b6bb417798064436be0808b9add9607bedc3e731f5aaae33631261c"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-3-3.jpg",
+          "sha256": "581d6a9dc4dcdea47d42920c28f7b14a506c97cb7505ac1fa156988c4e66acfb"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-3-3.jpg",
+          "sha256": "e3a130660e9a682d6d72f26bbfa77059c56dedb632906cc9901ce664fb1d55a9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-3-4.jpg",
+          "sha256": "8c7c9fb65c64505f0f25488fd6891b37b2632b790c1862a4e7da7d43e41011b0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-3-4.jpg",
+          "sha256": "3010e9d81a850004effaa3f2a19ab8293aa95d4afab950515a8374599f70c851"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-4-1.jpg",
+          "sha256": "45d6f8d0fc9a8c012ac20a958a8b4de8ca03ad78bc23f4e1c5fe5fc6db111fbd"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u4-day-4-1.jpg",
+          "sha256": "676aff5ec61d8f2ec745ed08f1b4597007f48a4a41d15f4b46b6ee35b37ab4f5"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-4-2.jpg",
+          "sha256": "86255c3a7bcb9276d2efbd5e77241f81b5fdd88850df2832797dc506ae69839f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-4-2.jpg",
+          "sha256": "67589d0b69688dc2f64aacf9fac561fc0e2554aef84787e19a3e3fe59e635ff0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-4-3.jpg",
+          "sha256": "665a509ec934c7620dcdc5ddce44f919eb5b4000b8b04a789bf96a12f8232462"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-4-3.jpg",
+          "sha256": "eef1c28f2480762ac185b35b3b583175d3471975792ce1406d91d8b4fd086e0a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-4-4.jpg",
+          "sha256": "fff53c02443c2026ebb737e7c3e5faff342b1792d89acefcc671e506adafa4ed"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-4-4.jpg",
+          "sha256": "65f2a79c2d2fc9dca9937385dd2380f0301f999c285a5aa36a73e3278811519a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-5-1.jpg",
+          "sha256": "0f6ce9cbb6c837cc77559b031e2eb7b1422b92393ea05c1b37ba72b12b8bc2d3"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u4-day-5-1.jpg",
+          "sha256": "35e4799bfff41e908f2457ec694c6591a42b6c0faa6fb2cd2204328c1cb2588c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-5-2.jpg",
+          "sha256": "f0cd84d6a80bea72a55bb3a13f5717f41063d091f4e8d8ee41bc48ba3b4187dd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-5-2.jpg",
+          "sha256": "5d150c13e918912d2c3fa0bed01b31f11c39d6fdc5f1c8fd106d821b5b0ea224"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-5-3.jpg",
+          "sha256": "f2bb50e2284813e564d0cc38cf2ec7177c97affb6aca16efb503ef9709a130d1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-5-3.jpg",
+          "sha256": "1939984176895eccb5d1af8b50ad1ca2a776c80ba3cd161ea4cdd64c8a233b0a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u4-day-5-4.jpg",
+          "sha256": "494e57119510190a7b98466523d36a2b6be01b0b89fc8f6ebd2f7695697bf8f9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u4-day-5-4.jpg",
+          "sha256": "bafff944033e5e59f4567e1f113394a43f7d48137c5fb51c78a7a1c6e0ec7fa1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-1-1.jpg",
+          "sha256": "4ce7cc4806161c05c01ab31ad4be66bcb285e0570dae9f2816d5514106c58188"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u5-day-1-1.jpg",
+          "sha256": "f580f0b96d04ab6ee13fd9c681cec30de41e83097cc6f963a6def81d954d5e75"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-1-2.jpg",
+          "sha256": "3a4c235eb4acc1a88a1f45b1be17a53199f958c04d83827b05f6b39d3dac308e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-1-2.jpg",
+          "sha256": "e74227ebea297bd197807f44c5a8b896d8c83a80f16ab66c51aa1bc3bae7470e"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks624.jpg",
+        "sha256": "78958436f96bbae1c26fd31976b918824f99f12738d4dce14bf1cbbb51eadf5d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-1-3.jpg",
+          "sha256": "5049a13d4c490e271ac518b4091bf47db021dbdcfccb94f2f8c44e62c9b2dc56"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-1-3.jpg",
+          "sha256": "2e450e37783f45b13515afe8ff3afaed33045970fdf6410ad6f2643ed3b0f878"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-1-4.jpg",
+          "sha256": "d20f04e47ff4085decc559f8700f49ff7d7e5f3bee6c8e080af08cda18d169bd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-1-4.jpg",
+          "sha256": "6fddce798cf9ebc2bcbb49fe38f31221f5deff63671db34f995e9884a1525b40"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-1-5.jpg",
+          "sha256": "51adfa2adcbffd27806270765e1ca1e70fc004f00104fdd9a055ef64b839f430"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-1-5.jpg",
+          "sha256": "93c48ccb58eed6183a265104e56d0dea5e7686038720f35ab9cc2f1355c13879"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-1-6.jpg",
+          "sha256": "6917daee0051404586725dee2263d71001a6e6486762b22ce90cf819cf3ae731"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-1-6.jpg",
+          "sha256": "5209852808d0f1a6758d4ff8a04c95408d80e470c7611a494634dbf605c8021a"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-2-1.jpg",
+          "sha256": "ae6ffe8622b3b744b59ee018688e523f06c2fcb12dfcb4257c157026c5cd3e4b"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u5-day-2-1.jpg",
+          "sha256": "9fa845523166bd3f0fb0f6ff59360c0734d60a2c4c714304d6ffefc5b53c2ac3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-2-2.jpg",
+          "sha256": "f1137886771092deaa984f40dd503b4344c44ad7ba8391084805d5108695cadd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-2-2.jpg",
+          "sha256": "96f9b951acf7af69ba622dca3ddb1d7153fd52be44aec0cb9d56f083bf8e5149"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-2-3.jpg",
+          "sha256": "5503c94bbb0506f2a9f7d50d7b9237eec5fe846a3195b72b9f42e14e01662832"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-2-3.jpg",
+          "sha256": "ccc67eab3a8734eddb23e267b608f57d3b913891b190ee6a0ac0a329363eb13e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-2-4.jpg",
+          "sha256": "7d6f3d6f62a19d2d62d545610cdbec83b7a5c98ae4d365d1385474d4cb5e744c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-2-4.jpg",
+          "sha256": "c05ac0a385a38a8b290b198d6c90b577f8f8215c66dd3079aff8e085b811c3e8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-2-5.jpg",
+          "sha256": "75eb1963e09a010caedf69691c584a19cd5cc54f30014b964ae8165a642b67bd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-2-5.jpg",
+          "sha256": "9e8c40d25797401e94ca93755a249aac35078c14f63fe695dc2e1da456d62090"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-2-6.jpg",
+          "sha256": "85e076391790bdec9c46b99086be6b503e1c05ecc063becd81f57ec779210c56"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-2-6.jpg",
+          "sha256": "9da150c2c639f98a1f9f1f10959da92e080fad13e1a377971cc39420a86bbd30"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-3-1.jpg",
+          "sha256": "e0ab6b25711a3e283da83036414fbaab5d029aa4bea5e9c6af86542cdbcee19d"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u5-day-3-1.jpg",
+          "sha256": "5fe15fc663c75f8b86d628f661307dd43e80889db7655a3f92bf0ce1b5f0308d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-3-2.jpg",
+          "sha256": "bc12c2a65ef47af00f63a561e98291ffc037032f35739a4108b7ca97635d3067"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-3-2.jpg",
+          "sha256": "0429ce2d6ab689c2dc41ff1cb59f4b5e28f0b40a041421f186a6b6da82731372"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks648.jpg",
+        "sha256": "14de83c5cec41d1f1548e46afe7e4f322d7463099ef47c8738cc0f382084db05"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-3-3.jpg",
+          "sha256": "c748ae9e4e475c1a51f57b328b0814615afc651262dfa9809145534e9778e2f6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-3-3.jpg",
+          "sha256": "59c2fed3d9ea9a6904a410b33d4d4153f7d0f660f4dbbedc9e262aec3fd756bf"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-3-4.jpg",
+          "sha256": "8f8f932666ababda0f86fb4fe9a1090a1a3060b5290bb30b5a1f785c98cc9a30"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-3-4.jpg",
+          "sha256": "3b175d1927a2e074eb260a65c9182012549f874cc0b4a2a5e2255d910926ab00"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-3-5.jpg",
+          "sha256": "81856733d9cb24648873daa89883a6c449ffc39f451b162babfd4a84c5724fd3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-3-5.jpg",
+          "sha256": "3868b09e2f967f48fec88da76c8382492e5ca634f796cc2e1f4e36ad574415ef"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-3-6.jpg",
+          "sha256": "ac2b5e3fb1777ae2d4be592ed0f9ffefe96800b40a8fccf50f35b8bad1749a3f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-3-6.jpg",
+          "sha256": "40943a229b37f6c257aa3e40ba61554bc25c2baec60a62d0e924ab8d28840cae"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-4-1.jpg",
+          "sha256": "4be1882ddf1acc299614762855e1cd7b18c9004cae18720e5fb9f1619ef55374"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u5-day-4-1.jpg",
+          "sha256": "baf534bc204fbecb26adb3a03bbe1d78b95754cbca3750ec748aea50e2d3ea07"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-4-2.jpg",
+          "sha256": "5f807a6db2107cb4fd2babd8246bf7813feb7a021d0fbe72449d15ef4f629e1d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-4-2.jpg",
+          "sha256": "fa7dc11619445b188d4b0a7e1dfa1d9088d61b3805f1d7ee201a8a48f9ace4a8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-4-3.jpg",
+          "sha256": "c7cef1688e0eb1c490ae387a110a986e6b5b3e6394e44e0de7d6a975038d44f2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-4-3.jpg",
+          "sha256": "d2c70142043316116cea088a76e7c2f46cd7285a108ef346e8f861be6e8d8ffe"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-4-4.jpg",
+          "sha256": "9a67b0c0c97bf2a7350c284d14456909b9c50182823527007ff2fdf5facd5cc9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-4-4.jpg",
+          "sha256": "a9da399fc671dcb61fd8918fc71648b8677bd0cce4add5b56c085a727ed05bd3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-4-5.jpg",
+          "sha256": "20f839e210880f18c6e324b652e8db1cbb0adef76e156526b54c40f07da1cad8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-4-5.jpg",
+          "sha256": "ca4145866c10efbcae553e8c0e2a720d717c1d7ea77a86a1dbbe35e6e77704a2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-4-6.jpg",
+          "sha256": "308860fe82a3a3a7c3759d4a20ff84aa1eab433fe92d98346fb0679eecd8e9b2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-4-6.jpg",
+          "sha256": "d034239b04890a3a4a1f86b0f78b5faead7b03f860dff78ca0bd08cc3ba4605b"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-5-1.jpg",
+          "sha256": "0d3dc723a3adb1ebeb3db66c82323705375b8e5d8975752320bc455e0a1a57a8"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u5-day-5-1.jpg",
+          "sha256": "0460d63e703167622b0399dd00491be9393b217bc263b52bf39d5b2d5e902614"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-5-2.jpg",
+          "sha256": "e06c335cb535844c37d48febe142f59ff651f712174c9bd3ef5fa173cb20118d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-5-2.jpg",
+          "sha256": "490cad27ba71bfc0e95a1f1f6eb45e1d1b588e6c46914c27e4f375e3808783e6"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks672.jpg",
+        "sha256": "0941e6c7c1b4ad2547b7422d63692baa67dbbce7c612d15328021a0bde8dcf99"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-5-3.jpg",
+          "sha256": "f58f16621b6911ed794c05d308746d07b33897336b5fe5c4b44073f6fb1a176d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-5-3.jpg",
+          "sha256": "f11689f35aaa80f46665b5f5062ffaf4e27eb7a0ae9965a4af92744c51e899b3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-5-4.jpg",
+          "sha256": "8a7d9c46b22acc93fc6b88553a356d2acf331ad39417760ad0ae2f534cf955c0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-5-4.jpg",
+          "sha256": "76f7584bb26bb3759a86ed73e5e01d32a840561d2ab638caf56e2a167b86f86f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-5-5.jpg",
+          "sha256": "472e778291707f18e657fd4da98ccf605dba9950b7270ab9558eceea2d22fb18"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-5-5.jpg",
+          "sha256": "1cabe1341d3ddc03049ba452d76b8807b54047e07f7a6dd108b2713f7e7ca52c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u5-day-5-6.jpg",
+          "sha256": "baad349b39bc8dde3a0a53899c889a2069ad8e4d5d7adf147d2a6aa2cd9cc6a9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u5-day-5-6.jpg",
+          "sha256": "82989c201608295efb16736bc3bc0085221d498132b43c15bca43aceec375056"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-1-1.jpg",
+          "sha256": "449416d8e9cf3334d6dfb3afde3f076e54aafe456dcaf79298daf28495020861"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u6-day-1-1.jpg",
+          "sha256": "e6777599cf54e55408dcd029d81be9ebdd634155902d8b1aea2e2e4cf05cddd8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-1-2.jpg",
+          "sha256": "df899f5d8bd032e8a2e0cecbaf01aca03a6a304d8b42c5826202638abcd7a5cc"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-1-2.jpg",
+          "sha256": "cf0ad3348fae087bef3a42dc6a4eaa1ac32206e35542250b5ea3b62521a0abf9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-1-3.jpg",
+          "sha256": "17f823562d72bb2b91e020e09ab5b81df40ab30267bbda783df1e3846aedcffd"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-1-3.jpg",
+          "sha256": "9861b4a469f0f35655e82d957e3fb4b624fefef3f490d1b86d15ece52f592476"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-1-4.jpg",
+          "sha256": "097ef36940e4de09b7ccbeadaca9b45c8de0337452588b9e960a909efca4b1c7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-1-4.jpg",
+          "sha256": "d899238e0b682e3497fc0a38c012b6151f5966d1da88db3d144fb914f5f16ef4"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-1-5.jpg",
+          "sha256": "94d768d1a3577addfa7fc9e932954e671d1c7b1542f8b43966c001ab3495a9b0"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-1-5.jpg",
+          "sha256": "d7b275ebc11bf9ab7002ae92a8aed212dff2e5674742f2ecc0c130d8745621a7"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-2-1.jpg",
+          "sha256": "16ad17211f97556f6b1ff45cc97f9df864c9f438899312b205e526cc5262a813"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u6-day-2-1.jpg",
+          "sha256": "6fcb07c0587d0f90677dc44cb0b46d4e970bda50eea745a4e4240abfed2afbca"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-2-2.jpg",
+          "sha256": "b05a8e4f124a31ed8ceb44b6d103582de1163b111efccfe8071641236cc21617"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-2-2.jpg",
+          "sha256": "03b604fe5f19541b2d6f8b70535f10bf4ea7a5ada233f19badea44ae408a4b6c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-2-3.jpg",
+          "sha256": "5ba2d8145c9314b735b28513e46b8148b3727f2848c9f748b956737ae761e919"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-2-3.jpg",
+          "sha256": "d273729fec75f19aca87c496b07b404ba18e5fa9475dba2f5556dd39f27c27ec"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks696.jpg",
+        "sha256": "94782f7dbf1f38360b5cb107c247549cd14e4fd0476ed4c74f7d1567d00606c9"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-2-4.jpg",
+          "sha256": "b62a295a098e97734081abfe694dd4bab82ea8a0a28f6ce729511375dd6c7782"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-2-4.jpg",
+          "sha256": "41a46c0260362c7618b9d85cf24c6d4af26a61a0465abcf02c8fb1cdf17b5a11"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-2-5.jpg",
+          "sha256": "eb89f115f83e9aca027da5aa0283f18ad573a601e898056b62d15e2843fd1144"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-2-5.jpg",
+          "sha256": "35a0fa6937f0521029faef4a5a802122a378745a0acb6fa200a22481a47147ba"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-3-1.jpg",
+          "sha256": "5c7806ce62999d42b906c1e313cf2be36e3f4c32b9ba05d99106c434ce2b6907"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u6-day-3-1.jpg",
+          "sha256": "48b0a587dcabda394115f26f7b8dd405be6279307a6f597859d6839688582ec9"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-3-2.jpg",
+          "sha256": "87a8adae0090dd382874c216827c7ecbe4634df59fd90759472c2b930e31f09e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-3-2.jpg",
+          "sha256": "2f1e21370742fc8617a14da9c64fb75bac27b672ae26d33964fceb6b1b2a2bf1"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-3-3.jpg",
+          "sha256": "e2b55425e27ba5a9133022cd04cb26243232b6662cf3bcbd262253e1065e16a6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-3-3.jpg",
+          "sha256": "e3a35ff769f6e132190cd5db76bf958b430e7a72b736b192bddd166ce943ea76"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-3-4.jpg",
+          "sha256": "64e07727b7077eec7f2a424240b109be4acc2ca4fd543ec2cebcc7f27d941327"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-3-4.jpg",
+          "sha256": "e2ce998be819c4f9d908c3a360a463c62cf050b1fc12d8568f35447a93920e64"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-3-5.jpg",
+          "sha256": "1a2d9d2fdb8fc7d459dc1f5482de726d8be846557f7e57f2b3e69310f09e0f90"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-3-5.jpg",
+          "sha256": "b89f52f85dec1163dc98315357c12dcd48228756b14dba853b3c8cd1c72ff0a3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-4-1.jpg",
+          "sha256": "d28cd1f022484132139d731b9db08b66360bf80121548f84735cbc0bce34c42f"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u6-day-4-1.jpg",
+          "sha256": "5302c34da8cfc7963eaf77927d54783ed0ec5d1921c53dab2945d2e86dc1fa30"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-4-2.jpg",
+          "sha256": "c82649224ada7ad69200e48e6dbff0b809f18fc420b45d301ee052508c201dc6"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-4-2.jpg",
+          "sha256": "6e80f9ee81676653e7f7297287603ef7cfa7919f198df599e560142ccb878d56"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-4-3.jpg",
+          "sha256": "787f29904f987510606c553d28d5c64d9cd0a87ca920df3f95377e791b1d08e3"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-4-3.jpg",
+          "sha256": "1654337186cb0adc1ce6bf581654b2ed98bb32c164f38ac638585e7b4432bda8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-4-4.jpg",
+          "sha256": "7b6445500d0dc6b874894ca89c26123b827af9fbd6b770c374a2ef82661c9b0f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-4-4.jpg",
+          "sha256": "1003fe5e47eae625a4e53bbaac56843b9f6b5d995304590798e3211f1754c9cb"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-4-5.jpg",
+          "sha256": "fd9cf0ba9ad8a33cfc8f9419fa0824f7b548a6fbc165f00b425f5578ab355c9f"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-4-5.jpg",
+          "sha256": "47c7a21d2cc224d7c58a5dd7c6d0940ae43528880e5f4c88eab1934f99c13dc2"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/wordbooks720.jpg",
+        "sha256": "449e0c87c7525e63859a84690dfdc627643a3744ca451f91326d44026470657d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-5-1.jpg",
+          "sha256": "8189945e3fc00f73e4f9836ba8741a57873a4c5b4fe2d31073186691caa500fd"
+        },
+        {
+          "path": "output/course-r43/r2/entries/1180-word-i3-l15-u6-day-5-1.jpg",
+          "sha256": "ea511af46a78cbcff5a426af3f388b3d680e769b4b4b4605298dea7bfedd00e8"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-5-2.jpg",
+          "sha256": "e2c9b5ed3f0301314ef5e2ce9732796dafe76f64a0793c4d2e7288d36800d975"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-5-2.jpg",
+          "sha256": "2b99e14f7213c7fe378e1a668570af24951e1cfef425ffa212175000ea66dfdb"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-5-3.jpg",
+          "sha256": "59a3b6bd5283081b28092f3eb41a34950656fd1d2b181d6a36cdbb58f062066e"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-5-3.jpg",
+          "sha256": "acbb255f4bb8da34628b995a0ac8ee254eaa25bc2f162bf58dbed1ba479f444c"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-5-4.jpg",
+          "sha256": "3b828f92e82b985ba655f921d66ab7753aa8e8eb45c90dcf6a28461ad6525c4d"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-5-4.jpg",
+          "sha256": "07960bcd61b7be206b0f27f4821ce5fed54e5ae93153c7517563b2d607771680"
+        },
+        {
+          "path": "output/course-r43/r2/words/1024-word-i3-l15-u6-day-5-5.jpg",
+          "sha256": "c0d4413dd4454ce1bf43fe6bffa3ab15caa8fbe2b41f51c71b21b32f41d527f2"
+        },
+        {
+          "path": "output/course-r43/r2/words/1180-word-i3-l15-u6-day-5-5.jpg",
+          "sha256": "4b9d149557d19d38339405163763b8130b8d8e9d1513a59ec4177f8b26ac7ae1"
+        }
+      ]
+    }
+  ]
+}

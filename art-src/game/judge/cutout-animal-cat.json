@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:35:08.684Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/cat/rig.json": "22e4c055f5677dde4a876547a78f3f1dee1aaa373738ce696afc00ae375eeca3",
+      "cutout/animals/cat/body.png": "2e0ec5fd80e0e8c30198db21e0d8d1a06d86ef655444409b44e55a8d8e8ce19b",
+      "cutout/animals/cat/head.png": "debbc28b862a2a8f60b4f6143835bd37a95a0d775b2059196e1fc0e9ed11837b",
+      "cutout/animals/cat/tail.png": "7e2bd09049044b5b4fdbe20d38e349cdcd7d5b5ed2bac98e0956aca7233238fc",
+      "cutout/animals/cat/leg-upper-front-near.png": "7e0f02b2aa7e74d0103c6cb9c6eddb33ea9be23e974c857ae3ea9b5ab3057b45",
+      "cutout/animals/cat/leg-upper-front-far.png": "bccd215691830afa2bbb785ec8f98b04452ed95fad296f9fee525057c5f54b24",
+      "cutout/animals/cat/leg-upper-back-near.png": "99ccd4feffdb5cbb1d8ece0f91794ca64d3e2d661f1c4ecbd71609e2949a830e",
+      "cutout/animals/cat/leg-upper-back-far.png": "b4fb6c0e78531f52d183290165cf7a9a97ac33b97d0ffabafc0e7df759907440",
+      "cutout/animals/cat/leg-lower-front-near.png": "e4b55947ca0d62b1da3967f423933c1c57e3695a3ca11a11072fe28c771b3e59",
+      "cutout/animals/cat/leg-lower-front-far.png": "c6b09d810b73a30a81fd02d013391c7e3986a1e61c6cc2c516c269ba4de86331",
+      "cutout/animals/cat/leg-lower-back-near.png": "cfc0bc11d582b8a494ef59f8e3591cfe83fa46fab5c92ad9227fc76bf2a78f85",
+      "cutout/animals/cat/leg-lower-back-far.png": "5ff5e95d598f533ec320ebf0654bbf44199ac8af2cd2bb56357565d30614c5b3"
+    }
+  },
+  "verdict": "fail",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": false
+  },
+  "fix": "Remove the teal/green dotted fringe on piece edges (visible at zoom along the front-leg joint circles, leg shaft outer edges and the tail joint): erode the alpha matte ~2px or recolour the 2-3px edge ring from interior felt colour.",
+  "note": "주황 줄무늬 고양이 정체·11조각·둥근 이음 원·완성 자세는 맞다. 셋 중 번짐이 가장 적지만 확대하면 다리 원과 다리 가장자리에 청록 점선이 여전히 보인다.",
+  "seen": [
+    "완성: 주황 줄무늬 고양이, 분홍 귀·코, 흰 수염, 크림 발, 말린 꼬리, 서서 왼쪽을 봄",
+    "조각 그림: 머리·몸·꼬리(원 달림)·윗다리 4·아랫다리 4(발) = 11개, 모두 분리",
+    "모든 다리·꼬리에 둥근 이음 원, 완성에서 몸·윗다리와 틈 없이 겹침; 머리는 몸 어깨와 겹쳐 떠 있지 않음",
+    "낱말 그림(앉은 고양이)과 색·줄무늬·얼굴 일치, 자세만 다름",
+    "확대(6x): 다리 원 윤곽과 다리 바깥 가장자리에 청록 점 픽셀; 조각마다 불투명 청록 37~88개",
+    "글자·숫자 없음, 알려진 캐릭터와 닮지 않음"
+  ]
+}

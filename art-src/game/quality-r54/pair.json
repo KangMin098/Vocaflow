@@ -1,0 +1,285 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "source": {
+    "path": "art-src/game/quality-r54/source.png",
+    "sha256": "b831bb0baafa1ac319d821764d07839b0df3d89eeb2b96cb46fe6b091424c477"
+  },
+  "method": "image_gen",
+  "model": null,
+  "prompt": "Material pass on the two supplied original vocabulary cutouts, matching the third reference's physical warm high-relief paper and felt craft. A 2:1 horizontal transparent asset sheet with TWO completely separate isolated objects of equal visual size. Left half: retain the first reference's upright dark cobalt blue rounded smartphone with completely blank turquoise screen, smoothly beveled thick stacked paper case, a single small warm peach paper hand holding it correctly from behind, thumb on left and four matching rounded fingertips curling around right edge visibly connected at back, short blue sleeve cuff fully inside frame. No person visible beyond the isolated hand, no face. Right half: keep second reference's one bright ripe red tomato, curved green raised leaf calyx and short stem, full volume, natural lobes, soft orange highlights, deep red shadows. Give both meticulous handmade cut paper edges and rich material texture, strong top-left golden key light, soft reflected cool shadows, convincing contact shadows within objects. Perfect clear silhouettes at 100 pixels. No writing, typography, numerals, screen icons, marks, logo, border, extra objects, background or ground plane. Keep all contours safely inside their respective half with clean transparent margins. No dark outlines.",
+  "refs": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/phone.webp",
+      "sha256": "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/tomato.webp",
+      "sha256": "72a6fd9ee436474a99ef44a266fcaac1d93d9629b39e593246c226abcaaaa737"
+    },
+    {
+      "path": "art-src/game/quality-r50/late.png",
+      "sha256": "4c22e4762a7a92ba24bfa43d148daeb2749cda872b2b928c7acd114e6d6622f4"
+    }
+  ],
+  "items": [
+    {
+      "word": "phone",
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "meanings": [
+        "전화기"
+      ],
+      "webp": {
+        "path": "art-src/game/quality-r54/phone.webp",
+        "sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e"
+      },
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 887,
+        "height": 887
+      },
+      "uses": [
+        {
+          "course_id": "i3-l13-u3-day-1",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-1-activity-5",
+          "kind": "chant",
+          "role": "learning",
+          "field": "$.words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-1",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-2",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-3",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-3-activity-5",
+          "kind": "repeat",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-3",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-4",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-5",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-5",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-5",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.sequence[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u3-day-5",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l13-u3-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[1].choices[0]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l13-u3-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[3].choices[2]",
+          "visual": true
+        }
+      ]
+    },
+    {
+      "word": "tomato",
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "meanings": [
+        "토마토"
+      ],
+      "webp": {
+        "path": "art-src/game/quality-r54/tomato.webp",
+        "sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a"
+      },
+      "crop": {
+        "left": 887,
+        "top": 0,
+        "width": 887,
+        "height": 887
+      },
+      "uses": [
+        {
+          "course_id": "i3-l14-u3-day-1",
+          "unit_id": "i3-l14-u3",
+          "activity_id": "i3-l14-u3-day-1-activity-5",
+          "kind": "chant",
+          "role": "learning",
+          "field": "$.words[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u3-day-1",
+          "unit_id": "i3-l14-u3",
+          "activity_id": "i3-l14-u3-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u3-day-2",
+          "unit_id": "i3-l14-u3",
+          "activity_id": "i3-l14-u3-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u3-day-3",
+          "unit_id": "i3-l14-u3",
+          "activity_id": "i3-l14-u3-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u3-day-4",
+          "unit_id": "i3-l14-u3",
+          "activity_id": "i3-l14-u3-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u3-day-5",
+          "unit_id": "i3-l14-u3",
+          "activity_id": "i3-l14-u3-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u3-day-5",
+          "unit_id": "i3-l14-u3",
+          "activity_id": "i3-l14-u3-day-5-activity-5",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u5-day-3",
+          "unit_id": "i3-l14-u5",
+          "activity_id": "i3-l14-u5-day-3-activity-4",
+          "kind": "word-bingo",
+          "role": "learning",
+          "field": "$.choices[3]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u5-day-4",
+          "unit_id": "i3-l14-u5",
+          "activity_id": "i3-l14-u5-day-4-activity-1",
+          "kind": "read-match",
+          "role": "learning",
+          "field": "$.words[1]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l14-u3-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[4].choices[2]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l14-u5-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[0].choices[2]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l15-u2-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[4].choices[1]",
+          "visual": true
+        }
+      ]
+    }
+  ]
+}

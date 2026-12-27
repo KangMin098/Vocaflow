@@ -3,7 +3,9 @@
 // 바탕: 원본 알파가 있으면 그대로, 없으면 청록(#00FFFF) 키(색 거리 → 알파 + 가장자리 청록 번짐 제거).
 // 조각: 알파 > 128 연결 성분 중 큰 것부터 · 위→아래 줄, 줄 안 왼→오른 순서로 이름을 붙인다. 개수가 다르면 저장하지 않고 실패.
 // 저장: 조각마다 꽉 맞게 자른 뒤 네 변 10% 여백(투명) · 크기는 scale 로 맞춘다(조립 2배 기준).
-// 사용(art-src/game 에서): node cutout/cut.mjs <sheet png> <out dir> <name,name,...> [--scale 1]
+// 사용(art-src/game 에서): node cutout/cut.mjs <sheet png> <out dir> <name,name,...> [--scale 1] [--tight]
+// --tight(18회차 새): 몸 색이 하늘색인 판(새) — 청록 정도 c 대신 순수 #00FFFF 까지의 색 거리로 알파를 정한다(거리 < 40 투명 · > 100 불투명).
+//   번짐 제거는 거리 < 100 화소에만. 하늘색 몸(136,209,234 · 거리 ≈ 145)이 반투명·회색이 되던 것.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -12,7 +14,7 @@ import { createRequire } from 'node:module'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const sharp = createRequire(path.resolve(HERE, '../../../apps/web/package.json'))('sharp')
 
-export async function keyed(file) {
+export async function keyed(file, tight = process.argv.includes('--tight')) {
   const meta = await sharp(file).metadata()
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const { width: w, height: h } = info
@@ -24,6 +26,14 @@ export async function keyed(file) {
       const r = data[i], g = data[i + 1], b = data[i + 2]
       // 청록 정도: g·b 가 r 보다 얼마나 큰가(종이 분홍·초록·노랑·남색은 작다)
       // g·b 차이가 크면(파랑·초록) 청록이 아니다 — 파랑 블록·건반이 투명·검게 되던 것(17회차 섬 2·3)
+      if (tight) {
+        const d = Math.hypot(r, 255 - g, 255 - b)
+        const a = d < 40 ? 0 : d > 100 ? 255 : Math.round(255 * (d - 40) / 60)
+        data[i + 3] = a
+        if (a < 255) { const t = r + 30; data[i + 1] = Math.min(g, t); data[i + 2] = Math.min(b, t) }
+        if (a === 0) { data[i] = 0; data[i + 1] = 0; data[i + 2] = 0 }
+        continue
+      }
       const c = Math.min(g, b) - r - Math.max(0, Math.abs(g - b) - 40)
       const a = c > 150 ? 0 : c > 60 ? Math.round(255 * (150 - c) / 90) : 255
       data[i + 3] = a
